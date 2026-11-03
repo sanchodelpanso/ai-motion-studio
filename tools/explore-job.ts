@@ -11,7 +11,7 @@ import { EXPLORE_COUNT, MAX_EXPLORE_ASK, drawIdeaDirection, helperSignature, rea
   type Exploration, type ExploreJob, type ExploreOption, type ExploreRequest, type ExploreStatus } from '../src/storyboard/explore.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { depictionOf, depictsLine, helperOf, helperUse, shownThings, spliceHelper } from '../src/storyboard/look-helpers.ts';
-import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
+import { contentHash, contentParts } from '../src/storyboard/content-hash.ts';
 import { beatsOf, durationOf, earlierDrawings, type Look2D, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { checkAnimaticCode, probeTimes } from './animatic-check.ts';
 import { during } from './activity.ts';

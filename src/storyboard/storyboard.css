@@ -3603,6 +3603,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 /* ── Motion graph workspace (MotionGraph.tsx) ── */
 .mg { display: grid; gap: 12px; min-width: 0; }
 .mg-empty { display: grid; gap: 8px; justify-items: start; padding: 32px 4px; }
+.mg-start { max-width: 640px; }
+.mg-start h2 { margin: 0; font-size: 18px; }
+.mg-start-notes { font-size: 12px; }
 .mg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .mg-scene { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--text-caption); }
 .mg-scene select { max-width: 320px; }
@@ -3789,3 +3792,32 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .mgc-gl { display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: var(--text-caption); }
 .mgc-gl h4 { margin: 0; font-size: var(--text-ui); }
 .mgc-gl p { margin: 0; }
+
+/* New storyboard: the approaches (MG-20) */
+.sb .approach-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.sb .approach-pick { text-align: left; display: grid; align-content: start; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.sb .approach-pick:hover { border-color: color-mix(in oklab, var(--cyan) 50%, var(--line)); }
+.sb .approach-pick.on { border-color: var(--cyan); background: color-mix(in oklab, var(--cyan) 9%, transparent); }
+.sb .approach-pick[aria-disabled="true"] { cursor: default; opacity: .7; }
+.sb .approach-pick-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sb .approach-pick-head .glyph { margin-left: auto; color: var(--cyan); }
+.sb .approach-pick.new { display: flex; align-items: center; justify-content: center; gap: 6px; border-style: dashed; color: var(--muted, inherit); }
+.sb .approach-maker { width: min(780px, 94vw); }
+.sb .approach-maker .slides-modal-body { display: grid; gap: 12px; }
+.sb .approach-maker input, .sb .approach-maker textarea { width: 100%; box-sizing: border-box; }
+.sb .approach-body { font-family: "DM Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.5; }
+
+/* The Plan page of a storyboard planned as a graph (MG-20) */
+.sb .graph-plan .gp-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 4px 0 14px; }
+.sb .graph-plan .gp-meta > div { display: contents; }
+.sb .graph-plan .gp-meta dt { color: var(--muted, #9aa2ad); }
+.sb .graph-plan .gp-meta dd { margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.sb .graph-plan .gp-brief, .sb .graph-plan .gp-types { margin: 6px 0; }
+.sb .graph-plan .gp-brief summary, .sb .graph-plan .gp-types summary { cursor: pointer; }
+.sb .graph-plan .gp-types ul, .sb .graph-plan .gp-notes { margin: 8px 0; padding-left: 18px; display: grid; gap: 4px; }
+.sb .graph-plan .gp-chapter > h3 { margin: 22px 0 6px; }
+.sb .graph-plan .gp-scene { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; background: var(--panel); margin: 10px 0; }
+.sb .graph-plan .gp-scene-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.sb .graph-plan .gp-scene-head .link { font-weight: 600; }
+.sb .graph-plan .gp-field { display: grid; gap: 4px; }
+.sb .graph-plan .gp-field textarea { width: 100%; box-sizing: border-box; font-family: "DM Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; resize: vertical; }

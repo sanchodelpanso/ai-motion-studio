@@ -2,6 +2,7 @@
 // plan's every field (beats, what a scene keeps, what it assumes and establishes, its link to the next), in the
 // chapters' themes, in each scene's drawing and in the look's shared code, so a change to one scene can be followed
 // to every other scene that depends on it.
+import { draftLines, scriptOf } from '../../src/storyboard/graph-plan.ts';
 import { timeText } from '../../src/chat/types.ts';
 import { ownCode } from '../../src/storyboard/shared-code.ts';
 import { beatsOf, partText, sceneLookOf, type Look2D, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
@@ -35,6 +36,8 @@ function around(text: string, re: RegExp): string | null {
 function planFields(s: StoryScene): [string, string[]][] {
   const cues = (list: [number, string, ...unknown[]][] | undefined) => (list ?? []).map(([t, what]) => `${+t.toFixed(2)} s: ${what}`);
   const beats = beatsOf(s);
+  // a scene planned as a graph (MG-20): its narration with tags and the things on screen are its whole plan
+  if (s.draft) return [['title', [s.title, s.short ?? ''].filter(Boolean)], ['script', [scriptOf(s)]], ['nodes', draftLines(s)], ['sfx', cues(s.sfx)]];
   return [
     ['title', [s.title, s.short ?? ''].filter(Boolean)],
     ['narration', s.narration.map(n => `${n.id}: ${partText(n)}`)],

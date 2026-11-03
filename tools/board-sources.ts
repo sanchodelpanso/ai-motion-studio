@@ -4,7 +4,7 @@
 // them) and are copied to the board when its plan is saved. A draft nobody planned from is cleared after a week.
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { BOARD_NAME, type PresentationAttachment } from '../src/storyboard/types.ts';
 import { DATA_ROOT } from './paths.ts';
@@ -99,3 +99,25 @@ export async function adoptSources(p: PresentationAttachment, board: string): Pr
 export async function readSource(src: string): Promise<Buffer | null> {
   try { return await readFile(fileOf(src)); } catch { return null; }
 }
+
+/**
+ * The presentation kept whole beside board `board` (source.json in its sources folder), and the copy the board keeps:
+ * each slide's number, title and pictures, without its text (MG-20: a board carried its deck's whole transcription).
+ */
+export async function keepSource(p: PresentationAttachment, board: string): Promise<PresentationAttachment> {
+  const dir = boardSourcesDir(board), file = path.join(dir, 'source.json'), tmp = `${file}.${process.pid}.tmp`;
+  await mkdir(dir, { recursive: true });
+  await writeFile(tmp, `${JSON.stringify(p, null, 1)}\n`);
+  await rename(tmp, file);
+  return {
+    ...(p.kind && { kind: p.kind }), filename: p.filename, slideCount: p.slideCount, summaryText: '', stored: rel(file),
+    slides: p.slides.map(s => ({ number: s.number, title: s.title, bullets: [], text: '', ...(s.pictures && { pictures: s.pictures }), ...(s.pictureAlts && { pictureAlts: s.pictureAlts }) })),
+  };
+}
+
+/** A presentation as a job reads it: whole, loaded from beside its board when the board keeps only its outline. */
+export async function fullSource(p: PresentationAttachment | undefined): Promise<PresentationAttachment | undefined> {
+  if (!p?.stored) return p;
+  try { return JSON.parse(await readFile(fileOf(p.stored), 'utf8')) as PresentationAttachment; } catch { return p; }
+}
+

@@ -13,7 +13,9 @@ import { extractJson, normalizeScene, planTokens, repairPrompt, rewritePrompt } 
 import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, isFrameArea, isPause, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type ShortenAsk, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { hold } from './busy.ts';
-import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
+import { earlierVideos, guidanceFor, loadGuidance, readGuidanceSnapshot } from './learning.ts';
+import { graphRewritePrompt, normalizeGraphScene, scriptOf } from '../src/storyboard/graph-plan.ts';
+import { fullSource } from './board-sources.ts';
 import type { GuidanceStamp, RewriteOrigin } from '../src/storyboard/types.ts';
 import { explainFailure } from './limits.ts';
 import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from './storyboard-store.ts';
@@ -170,7 +172,7 @@ export function importCut(board: string, doc: StoryboardDoc) {
 export function clientFor(engine: ShotEngine, effort?: string): ChatClient { return engineClient(engine, { effort }); }
 
 /** A rewritten scene as the edit that would make it, for the creator to look at before keeping it. */
-export interface Rewrite extends RewriteOrigin { edit: Required<SceneEdit>; cost?: number }
+export interface Rewrite extends RewriteOrigin { edit: Required<Omit<SceneEdit, 'script' | 'nodes' | 'dim'>> & Pick<SceneEdit, 'script' | 'nodes' | 'dim'>; cost?: number }
 
 /**
  * Scene `sceneId` rewritten with the original engine and today's guidance, snapshotted and returned with its origin.
@@ -181,12 +183,14 @@ export function rewriteScene(board: string, sceneId: string, note: string): Prom
     const doc = await readStoryboard(board), index = doc.scenes.findIndex(s => s.id === sceneId);
     if (index < 0) throw fail(404, `No scene "${sceneId}" in "${board}".`);
     if (!doc.brief) throw fail(400, 'Rewriting needs the brief the board was planned from; edit this one by hand.');
-    const { system, hash, cards, prompt } = await loadGuidance();
+    const loaded = await guidanceFor(doc), { system, hash, cards, prompt } = loaded, graph = doc.plan === 'graph';
     const engine = (doc.guidance?.engine ?? 'claude') as ShotEngine, model = doc.guidance?.model ?? 'opus';
     const effort = doc.guidance?.effort ?? (engine === 'ollama' ? undefined : 'medium');
     const client = clientFor(engine, effort);
-    const request = { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) };
-    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: rewritePrompt(request, doc, index, note) }];
+    const brief = { ...doc.brief, presentation: await fullSource(doc.brief.presentation) };
+    const request = { prompt: brief.topic, minutes: brief.minutes, brief, earlier: await earlierVideos(brief.buildsOn) };
+    const approach = loaded.approach && { name: loaded.approach.name, medium: loaded.approach.medium };
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: graph ? graphRewritePrompt({ ...request, approach }, doc, index, note) : rewritePrompt(request, doc, index, note) }];
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
@@ -194,12 +198,13 @@ export function rewriteScene(board: string, sceneId: string, note: string): Prom
         cost += reply.cost ?? 0;
         let errors: string[];
         try {
-          const { scene, errors: wrong } = normalizeScene(extractJson(reply.content), doc, index);
+          const { scene, errors: wrong } = (graph ? normalizeGraphScene : normalizeScene)(extractJson(reply.content), doc, index);
           if (scene) {
-            const edit: Required<SceneEdit> = {
+            const edit: Rewrite['edit'] = {
               title: scene.title, narration: scene.narration, beats: scene.beats ?? [], type: scene.type ?? [], sfx: scene.sfx ?? [],
               motion: scene.motion, composition: scene.composition, keep: scene.keep ?? [], duration: durationOf(scene),
               purpose: scene.purpose ?? '', assumes: scene.assumes ?? [], establishes: scene.establishes ?? [], link: scene.link ?? '',
+              ...(scene.draft && { script: scriptOf(scene), nodes: scene.draft.nodes, dim: scene.draft.dim ?? '2d' }),
             };
             const guidance: GuidanceStamp = { prompt, hash, cards, engine, model, ...(effort && { effort }), at: Date.now(), ...(cost && { cost }) };
             return { board, scene: sceneId, revision: doc.review?.revision ?? 0, note, guidance, edit, ...(cost && { cost }) };

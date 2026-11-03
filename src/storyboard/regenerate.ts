@@ -1,11 +1,12 @@
-// The plan regenerated from review notes the creator accepted (specialists.ts, the note writers'): one call to the
-// engine that planned it, with the planner's own instructions, the plan as it is and the notes. The reply names
+// The plan regenerated from the creator's instructions (the review notes that once fed it went with the specialists,
+// MG-20; a regeneration kept from before still lists its notes): one call to the engine that planned it, with the
+// planner's own instructions, the plan as it is and what to change. The reply names
 // every scene of the revised plan in order, and writes out only the ones it changes or adds; a scene it names by
 // id alone is taken from the plan as it is, so a scene no note touches cannot drift. Nothing on the board changes
 // until the creator has looked at the regenerated plan and kept it, as one revision.
 import { planChanges, retime, spokenSeconds } from './edit.ts';
 import { boardPrompt, lengthOf, normalizeBoard, sceneForPrompt, slug, type BoardRequest } from './generate.ts';
-import type { ReviewNote } from './specialists.ts';
+import { graphBoardPrompt, graphPlanForPrompt, graphSceneForPrompt, normalizeGraphBoard, type GraphBoardRequest, type Medium } from './graph-plan.ts';
 import { anchoredTimes, durationOf, timecode, type GuidanceStamp, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** The parts of a board a regeneration may change: the plan itself, none of what was produced from it. */
@@ -18,7 +19,7 @@ export const MAX_EXTRA_CHARS = 6000;
 export type PlanPart = Pick<StoryboardDoc, (typeof PLAN_FIELDS)[number] | 'scenes' | 'duration'>;
 
 /** A note as it was sent: which review and note it came from, and its words then. */
-export type SentNote = Pick<ReviewNote, 'kind' | 'severity' | 'scenes' | 'problem' | 'fix'> & { review: string; note: string };
+export interface SentNote { kind: string; severity: string; scenes: string[]; problem: string; fix: string; review: string; note: string }
 
 export interface Regeneration {
   id: string;
@@ -78,6 +79,7 @@ export function planForPrompt(doc: StoryboardDoc, chapters?: string[]) {
  * the plan outside them is sent in outline, which is most of what a one-chapter change would otherwise read.
  */
 export function regeneratePrompt(request: BoardRequest, doc: StoryboardDoc, notes: SentNote[], extra?: string, chapters?: string[]): string {
+  if (doc.plan === 'graph') return graphRegeneratePrompt(request, doc, extra, chapters);
   const name = (id: string) => `"${id}"`;
   const held = chapters?.length ? doc.chapters.filter(c => chapters.includes(c.id)) : [];
   // The brief's length was the first plan's target: a revision takes the time its changes need, and the creator trims.
@@ -117,6 +119,32 @@ Apply the creator instructions and every accepted note above, and change nothing
   ].filter(Boolean).join('\n\n');
 }
 
+/** A plan written as a graph (MG-20), revised: the same request in the graph planner's form. */
+function graphRegeneratePrompt(request: GraphBoardRequest, doc: StoryboardDoc, extra?: string, chapters?: string[]): string {
+  const held = chapters?.length ? doc.chapters.filter(c => chapters.includes(c.id)) : [];
+  return [
+    graphBoardPrompt(request, 'revise'),
+    `THE PLAN AS IT IS (in your own form; scene ids are kept from it)\n${JSON.stringify(graphPlanForPrompt(doc, chapters))}`,
+    held.length ? `THE CHAPTERS TO REWRITE\nOnly ${held.map(c => `chapter "${c.id}" ("${c.title}")`).join(' and ')} change. Every other scene is an outline ("outline": true): name it by id alone ({"id": "<scene id>"}), in its place, and never write it out, move it or leave it out.` : '',
+    extra?.trim() ? `INSTRUCTIONS FROM THE CREATOR\n${extra.trim()}` : '',
+    `REVISE THE PLAN
+Apply the creator's instructions and change nothing else. Reply with one JSON object, nothing else:
+{
+  "scenes": [ every scene of the revised plan, in order:
+    {"id": "<scene id>"} for a scene you leave exactly as it is,
+    {"id": "<scene id>", "chapter": "<chapter id>"} for one you leave as it is in another chapter,
+    a whole scene in the planner's form ({id, title, short, chapter, nodes, narration}) for a scene you change (its id kept) or add (a new id) ],
+  "applied": [],
+  and, only where the instructions need it changed, the whole new value of "title", "chapters" or "types"
+}
+- A scene left out of "scenes" is dropped: drop, split or move a scene only where the instructions ask for it.
+- In a scene you change, keep every sentence you do not need to change word for word: a sentence kept keeps its voice-over. Keep node ids where the thing stays.
+- A new scene has an id no scene has, a chapter of "chapters" and nodes of "types" (send "types" whole if you add to it).
+- Where a scene is dropped, split or merged, the scenes around it still join: the one before leads into what now follows.
+- Every number and fact stays correct and agrees with the creator's notes.`,
+  ].filter(Boolean).join('\n\n');
+}
+
 const text = (v: unknown) => typeof v === 'string' ? v.trim() : '';
 const round = (n: number) => Math.round(n * 10) / 10;
 
@@ -132,8 +160,10 @@ export function planPart(doc: Pick<StoryboardDoc, (typeof PLAN_FIELDS)[number] |
  * words. What cannot be used is listed, for one more try. Its length is never a reason to send it back. Held to
  * `chapters`, a scene outside them and its chapter are taken as they are, whatever the reply wrote for them.
  */
-export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number, chapters?: string[]): { plan?: PlanPart; applied: Regeneration['applied']; changes: SceneChange[]; errors: string[] } {
+export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number, chapters?: string[], medium?: Medium): { plan?: PlanPart; applied: Regeneration['applied']; changes: SceneChange[]; errors: string[] } {
   const held = new Set(chapters ?? []), outside = (s: StoryScene) => held.size > 0 && !held.has(s.chapter);
+  // A plan written as a graph is read in the graph planner's form: its scenes' narration with tags, and their nodes.
+  const graph = doc.plan === 'graph', sceneForm = graph ? graphSceneForPrompt : sceneForPrompt;
   const sent = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, errors: string[] = [];
   const r = held.size && Array.isArray(sent.chapters)
     ? { ...sent, chapters: (sent.chapters as Record<string, unknown>[]).map(c => doc.chapters.find(d => d.id === text(c?.id) && !held.has(d.id)) ?? c) }
@@ -157,13 +187,13 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
     if (id && seen.has(id)) errors.push(`Scene "${id}" is listed twice.`);
     if (id) seen.add(id);
     const outlined = current.get(id);
-    if (outlined && outside(outlined)) { kept.set(id, outlined.chapter); return sceneForPrompt(outlined); }
+    if (outlined && outside(outlined)) { kept.set(id, outlined.chapter); return sceneForm(outlined); }
     if (alone) {
       const was = current.get(id);
       if (!was) { errors.push(`Scene ${i + 1} is named only by "${id}", which is not a scene of the plan: write it out in full.`); return item; }
       const chapter = slug(text(item.chapter)) || was.chapter;
       kept.set(id, chapter);
-      return { ...sceneForPrompt(was), chapter };
+      return { ...sceneForm(was), chapter };
     }
     return item;
   });
@@ -172,8 +202,12 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
     if (missing.length) errors.push(`Name every scene outside the chapters being rewritten by id alone, in its place: ${missing.map(name => `"${name}"`).join(', ')} ${missing.length === 1 ? 'is' : 'are'} missing.`);
     else if (items.map(i => text(i?.id)).filter(id => outlined.includes(id)).join() !== outlined.join()) errors.push('The scenes outside the chapters being rewritten stay in the order the plan has them.');
   }
-  const board ={ ...planForPrompt(doc), ...Object.fromEntries(PLAN_FIELDS.flatMap(f => r[f] === undefined ? [] : [[f, r[f]]])), scenes };
-  const { doc: made, errors: wrong } = normalizeBoard(board, doc.id, undefined, undefined, doc.scenes);
+  // (a graph plan names its kinds of thing "types": what the board keeps as its entities)
+  const sentField = (f: string) => graph && f === 'entities' ? r.types ?? r.entities : r[f];
+  const board = graph
+    ? { ...graphPlanForPrompt(doc), ...(r.title !== undefined && { title: r.title }), ...(r.chapters !== undefined && { chapters: r.chapters }), ...(sentField('entities') !== undefined && { types: sentField('entities') }), scenes }
+    : { ...planForPrompt(doc), ...Object.fromEntries(PLAN_FIELDS.flatMap(f => r[f] === undefined ? [] : [[f, r[f]]])), scenes };
+  const { doc: made, errors: wrong } = graph ? normalizeGraphBoard(board, doc.id, { medium, known: doc.scenes }) : normalizeBoard(board, doc.id, undefined, undefined, doc.scenes);
   if (!made) return { applied, changes: [], errors: [...errors, ...wrong] };
   // The planner's check puts a scene of a chapter it does not know in the last one: a kept scene is never moved so.
   for (const s of made.scenes) {
@@ -200,7 +234,7 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
   const { scenes: timed, duration } = retime(laid);
   // A field the reply did not send stays exactly as it was (not as the planner's check rewrites it); categories and
   // chapters follow the scenes: new ones a new scene brought, none left empty.
-  const fields = Object.fromEntries(PLAN_FIELDS.map(f => [f, r[f] !== undefined ? made[f] : doc[f]])) as Partial<PlanPart>;
+  const fields = Object.fromEntries(PLAN_FIELDS.map(f => [f, sentField(f) !== undefined ? made[f] : doc[f]])) as Partial<PlanPart>;
   fields.categories = r.categories !== undefined ? made.categories : { ...made.categories, ...doc.categories };
   fields.chapters = (r.chapters !== undefined ? made.chapters : doc.chapters).filter(c => timed.some(s => s.chapter === c.id));
   const plan = planPart({ ...doc, ...fields, scenes: timed, duration });

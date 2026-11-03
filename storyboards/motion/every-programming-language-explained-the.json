@@ -245,6 +245,24 @@
      "default": 0,
      "about": "How many quadrants have drained into their system so far, in order: 1 upper-left, 2 upper-right, 3 lower-left, 4 lower-right. Fractions are mid-drain. At 4 only a sparse scatter remains."
     }
+   },
+   "code": {
+    "file": "cube-field.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793319763419,
+    "cost": 0.3303,
+    "spend": {
+     "tokens": 53320,
+     "cached": 21569,
+     "output": 5996,
+     "calls": 2,
+     "session": 0.35,
+     "week": 0.37,
+     "sessionAtStart": 0.35
+    }
    }
   },
   "cube-system": {

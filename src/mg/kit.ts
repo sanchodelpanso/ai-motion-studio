@@ -7,30 +7,31 @@ import type { ComponentCode, ComponentDef } from './types.ts';
 const IN = { in: { kind: 'progress' as const, default: 1, about: '0: not drawn; 1: whole, drawn on the way the look brings things in' } };
 const COLOR = { kind: 'choice' as const, about: 'a name of the look\'s palette (ink, accent, warn, muted…) or a colour' };
 const TO = { kind: 'text' as const, about: 'the node it points at: "id", or "id.anchor" (center, top, bottom, left, right, topleft, topright, bottomleft, bottomright)' };
+const PIN = { kind: 'text' as const, about: 'in a 3D world: the node it rides on ("id" or "id.anchor"), where that is in the picture; its x, y are then px from there' };
 
 export const KIT_DEFS: Record<string, ComponentDef> = {
   group: { type: 'group', about: 'A plain container with a transform: its children move, scale and fade as one.', size: [0, 0], channels: {} },
   camera: {
     type: 'camera', about: 'The scene\'s camera: the point at the centre of the frame and the zoom, keyed on "view".', size: [1600, 900],
-    params: { view: { kind: 'list', default: [800, 450, 1], about: '[x, y, zoom] when the scene starts' }, view3d: { kind: 'list', about: 'in a 3D sequence: [eye x, y, z, target x, y, z, lens°] when the scene starts' } }, channels: {},
+    params: { view: { kind: 'list', default: [800, 450, 1], about: '[x, y, zoom] when the scene starts' }, view3d: { kind: 'list', about: 'in a 3D sequence: [eye x, y, z, target x, y, z, lens°, ortho?] when the scene starts' }, orbit: { kind: 'list', about: 'in a 3D sequence, instead of view3d: [target x, y, z, yaw°, pitch°, distance, lens°, ortho?] when the scene starts, keyed on "orbit"' } }, channels: {},
   },
   text: {
     type: 'text', about: 'Words on screen in the look\'s type: a title rising in, a label on a pill, or a line typed on.', size: [640, 90],
     params: {
       text: { kind: 'text', default: '' }, size: { kind: 'number', default: 56, about: 'type size in px' },
       role: { kind: 'choice', default: 'title', about: 'title, label or typed' }, align: { kind: 'choice', default: 'center', about: 'left, center or right, in its box' },
-      color: { ...COLOR, default: 'ink' },
+      color: { ...COLOR, default: 'ink' }, pin: PIN,
     },
     channels: IN,
   },
   media: {
     type: 'media', about: 'One of the video\'s pictures or clips (its assets): a real logo, a photo, footage, fitted in its box.', size: [480, 270],
-    params: { asset: { kind: 'asset', about: 'the asset\'s id' }, fit: { kind: 'choice', default: 'contain', about: 'contain or cover' } },
+    params: { asset: { kind: 'asset', about: 'the asset\'s id' }, fit: { kind: 'choice', default: 'contain', about: 'contain or cover' }, pin: PIN },
     channels: { ...IN, play: { kind: 'seconds', default: 0, about: 'seconds into a clip: drive it to play the clip' } },
   },
   tag: {
     type: 'tag', about: 'A label on a pill where it is placed, with a leader line to the node it names.', size: [240, 56],
-    params: { text: { kind: 'text', default: '' }, to: TO, size: { kind: 'number', default: 26 }, color: { ...COLOR, default: 'ink' } },
+    params: { text: { kind: 'text', default: '' }, to: TO, size: { kind: 'number', default: 26 }, color: { ...COLOR, default: 'ink' }, pin: PIN },
     channels: IN,
   },
   flow: {
@@ -48,11 +49,18 @@ export const KIT_DEFS: Record<string, ComponentDef> = {
   },
   placeholder: {
     type: 'placeholder', about: 'A labelled box standing in for something not drawn yet, its channels shown as bars.', size: [320, 180],
-    params: { label: { kind: 'text', default: '' } }, channels: IN,
+    params: { label: { kind: 'text', default: '' }, pin: PIN }, channels: IN,
   },
 };
 /** The kit's types that point at other nodes, whose targets evaluate resolves first. */
 export const POINTING = new Set(['tag', 'flow', 'focus']);
+/**
+ * The kit's 2D types. In a 3D world (MG-19) they are drawn over the picture in frame px, in the 3D look's labels style:
+ * what they point at, and what they are pinned to, is found where the camera sees it (render3d.ts).
+ */
+export const SCREEN_KIT = new Set(['text', 'media', 'tag', 'flow', 'focus', 'placeholder']);
+/** The kit's 2D types that can be pinned to a node (pin). */
+export const PINNED = new Set(['text', 'media', 'tag', 'placeholder']);
 
 const colour = 'function __col(v, d) { return (typeof P !== \'undefined\' && P && P[v]) || (typeof v === \'string\' && /^(#|rgb|hsl)/.test(v) ? v : (P && P[d]) || \'#fff\'); }';
 const eased = 'function __e(v) { v = Math.max(0, Math.min(1, v)); return 1 - Math.pow(1 - v, 3); }';

@@ -7,9 +7,15 @@ import { componentsJobStatus, startComponentsJob } from '../motion/components-jo
 import { isWord } from '../../src/mg/time.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
 import { componentsOf, logOps, motionPlay, motionSource, motionView, readMotion, sceneView, writeMotion } from '../motion/store.ts';
-import { readStoryboard } from '../storyboard-store.ts';
+import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
+import { readApproach } from '../approaches.ts';
+import { listLibraryLooks } from '../look-library-store.ts';
+import { listLooks3d } from '../motion/looks3d.ts';
+import type { MotionDoc } from '../../src/mg/types.ts';
 
 /**
+ *   POST  /api/storyboards/<name>/approach                {approach}: how the board is shown (library/approaches), until its
+ *                                                         first take is written; 409 once it has one
  *   GET   /api/storyboards/<name>/motion                  the board's graphs: components, and each scene's nodes and
  *                                                         clips solved on its voice, with its problems (MotionView)
  *   GET   /api/storyboards/<name>/motion/<scene>/source   the look's components compiled for that scene, to draw it in full
@@ -34,6 +40,15 @@ import { readStoryboard } from '../storyboard-store.ts';
  *                                                         the scene plays its drawing again
  *   POST  /api/storyboards/<name>/motion/share            {key, types?}: a take's own types made the board's, with their
  *                                                         code and sheets; says which stayed the take's and why
+ *   GET   /api/storyboards/<name>/motion/look             the look its graphs are made in (null: the board is not a motion
+ *                                                         graph yet), whether it can still change (no take written), and
+ *                                                         the looks it can be made in: the board's own 2D looks, the
+ *                                                         library's drawn 2D looks, and the library's 3D looks
+ *   POST  /api/storyboards/<name>/motion/look             {look}: the board made a motion graph in that look ("<board look
+ *                                                         id>", {library, version}, or {library, dim: "3d"}), or its look
+ *                                                         changed while it has no take; 409 once it has one. {look3d}: the
+ *                                                         3D world a board that mixes 2D and 3D makes its 3D scenes in
+ *                                                         ({library}, or null), until one is written
  */
 /** Ops on one board's graph one batch at a time, so two drags never read the same graph. */
 const queues = new Map<string, Promise<unknown>>();
@@ -44,11 +59,69 @@ const inTurn = <T>(board: string, job: () => Promise<T>): Promise<T> => {
 };
 
 export const motionRoutes: Routes = async (req, res, url) => {
+  const apr = /^\/api\/storyboards\/([^/]+)\/approach$/.exec(url);
+  if (apr) {
+    // how the board is shown (MG-20): changeable until the first take is written in it
+    const board = decodeURIComponent(apr[1]);
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { approach?: unknown };
+    const approach = typeof body.approach === 'string' ? await readApproach(body.approach).catch(() => null) : null;
+    if (!approach) return reply(res, 400, { error: '{approach}: an approach of the library (GET /api/storyboards-new/approaches lists them).' });
+    return inTurn(board, async () => {
+      const motion = await readMotion(board);
+      if (motion && Object.keys(motion.sequences).length) return reply(res, 409, { error: 'Its takes are written in the approach it has: a new approach is a new storyboard, or a new take of each scene.' });
+      const { doc } = await updateStoryboard(board, d => { if (!d) throw Object.assign(new Error(`No storyboard "${board}".`), { status: 404 }); return { ...d, approach: approach.id }; });
+      return reply(res, 200, { approach: approach.id, doc });
+    });
+  }
+  const lk = /^\/api\/storyboards\/([^/]+)\/motion\/look$/.exec(url);
+  if (lk) {
+    const board = decodeURIComponent(lk[1]), doc = await readStoryboard(board);
+    if (req.method === 'GET') {
+      const motion = await readMotion(board), lib = await listLibraryLooks();
+      return reply(res, 200, {
+        look: motion?.look ?? null, look3d: motion?.look3d ?? null, open: !motion || !Object.keys(motion.sequences).length,
+        board: (doc.looks2d ?? []).filter(l => l.style).map(l => ({ look: l.id, name: l.name })),
+        library: lib.filter(l => l.drawnAt).map(l => ({ look: { library: l.id, version: l.version }, name: `${l.name} ${l.version}` })),
+        worlds: (await listLooks3d()).map(l => ({ look: { library: l.id, version: 'v1', dim: '3d' }, name: l.name, notes: l.notes })),
+      });
+    }
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET or POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { look?: unknown; look3d?: unknown };
+    // the 3D world the 3D scenes of a board that mixes 2D and 3D are made in, beside its 2D look
+    if (body.look3d !== undefined && body.look === undefined) {
+      const w = body.look3d as { library?: unknown } | null;
+      if (w !== null && !(w && typeof w.library === 'string' && (await listLooks3d()).some(x => x.id === w.library))) return reply(res, 400, { error: '{look3d}: a 3D look {library} (GET lists them), or null.' });
+      return inTurn(board, async () => {
+        const motion = await readMotion(board);
+        if (!motion) return reply(res, 409, { error: 'Pick the board\'s look first.' });
+        if (Object.values(motion.sequences).some(q => q.dim === '3d')) return reply(res, 409, { error: 'Its 3D scenes are written in the world they have.' });
+        if (w === null) delete motion.look3d; else motion.look3d = { library: w.library as string, version: 'v1', dim: '3d' };
+        await writeMotion(board, motion);
+        return reply(res, 200, { look: motion.look, look3d: motion.look3d ?? null });
+      });
+    }
+    const l = body.look as MotionDoc['look'] | undefined;
+    const ok = typeof l === 'string' ? !!doc.looks2d?.some(x => x.id === l && x.style)
+      : !!l && typeof l === 'object' && typeof l.library === 'string' && (l.dim === '3d' ? (await listLooks3d()).some(x => x.id === l.library) : typeof l.version === 'string' && (await listLibraryLooks()).some(x => x.id === l.library));
+    if (!ok) return reply(res, 400, { error: '{look}: one of the board\'s drawn 2D looks by id, a library look {library, version}, or a 3D look {library, dim: "3d"} (GET lists them).' });
+    return inTurn(board, async () => {
+      const motion = await readMotion(board);
+      if (motion && Object.keys(motion.sequences).length) return reply(res, 409, { error: 'Its graphs are written in the look it has: a new look is a new storyboard.' });
+      const look = typeof l === 'string' ? l : l!.dim === '3d' ? { library: l!.library, version: l!.version || 'v1', dim: '3d' as const } : { library: l!.library, version: l!.version };
+      await writeMotion(board, { ...(motion ?? { version: 1, components: {}, sequences: {} }), look } as MotionDoc);
+      return reply(res, 200, { look });
+    });
+  }
   const pl = /^\/api\/storyboards\/([^/]+)\/motion\/play$/.exec(url);
   if (pl) {
     const board = decodeURIComponent(pl[1]);
     // (asked for by anything the video's drawing draws, a look's preview of a stand-in board too: none chosen there)
-    if (req.method === 'GET') return reply(res, 200, await readMotion(board) ? await motionPlay(await readStoryboard(board)) : { scenes: [], left: [] });
+    if (req.method === 'GET') {
+      // a board planned as a graph plays its drafts before it has a motion graph; a stand-in board has neither
+      const doc = await readStoryboard(board).catch(() => null);
+      return reply(res, 200, doc && (doc.plan === 'graph' || await readMotion(board)) ? await motionPlay(doc) : { scenes: [], left: [] });
+    }
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET or POST.' });
     const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; key?: unknown };
     if (typeof body.scene !== 'string' || !(typeof body.key === 'string' || body.key === null)) return reply(res, 400, { error: '{scene, key}: the scene, and the take it plays (null: its drawing).' });

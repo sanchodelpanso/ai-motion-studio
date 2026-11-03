@@ -3,6 +3,7 @@
 // draws its box as far as it has come; its scale, turn and any channel in motion are written beside it. Through the
 // camera it is the frame as the viewer sees it; from the world it is the whole stage with the camera's frame moving
 // over it. It returns each node's outline on the canvas, to pick a node by.
+import { SCREEN_KIT } from './kit.ts';
 import type { FrameState, LayerState, View } from './types.ts';
 
 export interface WireOptions {
@@ -162,6 +163,8 @@ export function paintWorld3d(c: CanvasRenderingContext2D, frame: FrameState, o: 
     const presence = pa * l.at.a * Math.max(.15, Math.min(1, l.ch.in ?? 1));
     const place = ([u, v]: [number, number]): [number, number] => [x + (u * Math.cos(rot) + v * Math.sin(rot)) * sc, z + (-u * Math.sin(rot) + v * Math.cos(rot)) * sc];
     const [, , w, d] = l.box, path = Array.isArray(l.params.points) ? (l.params.points as [number, number][]).filter(p => Array.isArray(p) && p.length >= 2).map(place) : undefined;
+    // (the kit's 2D types are drawn over the picture, not on the ground)
+    if (SCREEN_KIT.has(l.type)) return;
     if (l.type !== 'group' && (w > 0 || path)) feet.push({ l, presence, path, pts: ([[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]] as [number, number][]).map(place) });
     for (const k of l.children) walk(k, x, z, rot, sc, pa * l.at.a);
   };
@@ -199,7 +202,7 @@ export function paintWorld3d(c: CanvasRenderingContext2D, frame: FrameState, o: 
   const [ex, ey] = S([v[0], v[2]]), [tx, ty] = S([v[3], v[5]]);
   c.setLineDash([8, 6]); c.beginPath(); c.moveTo(ex, ey); c.lineTo(tx, ty); c.stroke(); c.setLineDash([]);
   c.beginPath(); c.arc(ex, ey, 8, 0, Math.PI * 2); c.fill();
-  c.font = '500 14px "DM Mono", monospace'; c.textBaseline = 'top'; c.fillText(`camera · ${Math.round(v[1])} up · ${Math.round(v[6])}°`, ex + 12, ey + 6);
+  c.font = '500 14px "DM Mono", monospace'; c.textBaseline = 'top'; c.fillText(`camera · ${Math.round(v[1])} up · ${v[7] ? `isometric, ${Math.round(v[7])} tall` : `${Math.round(v[6])}°`}`, ex + 12, ey + 6);
   c.fillStyle = MUTED; c.textBaseline = 'bottom'; c.fillText('seen from above · x across, z down', 16, H - 14);
   c.restore();
   return hits;

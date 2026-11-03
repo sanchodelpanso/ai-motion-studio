@@ -14,7 +14,8 @@ const times = (flag('--at') ?? '10').split(',').map(Number), width = Number(flag
 const dir = path.join(ROOT, 'library/looks3d', look), ex = path.join(dir, 'examples');
 const { seq, defs } = JSON.parse(await readFile(path.join(ex, 'scene.json'), 'utf8'));
 const codes = await Promise.all((await readdir(ex)).filter(f => f.endsWith('.js')).map(async f => ({ type: f.slice(0, -3), code: await readFile(path.join(ex, f), 'utf8') })));
-const input: Frames3DInput = { style: await readFile(path.join(dir, 'look.js'), 'utf8'), codes, seq, defs, times, width, height: Math.round(width * 9 / 16) };
+const labels = await readFile(path.join(dir, 'labels.js'), 'utf8').catch(() => undefined);
+const input: Frames3DInput = { style: await readFile(path.join(dir, 'look.js'), 'utf8'), labels, codes, seq, defs, times, width, height: Math.round(width * 9 / 16) };
 try {
   const page = await readyMgPage();
   const frames = await page.evaluate(i => window.__mg3d!.frames(JSON.parse(i)), JSON.stringify(input)) as Frame3D[];

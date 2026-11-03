@@ -25,7 +25,7 @@ import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { perspectiveAsk, perspectiveOf, perspectivesUsed } from '../looks/perspectives.ts';
 import { LookRunPanel } from './LookRun.tsx';
 import { ProduceModal } from './ProduceModal.tsx';
-import { contentParts } from './mock-plan.ts';
+import { contentParts } from './content-hash.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { Cell, Chips, Colored, Section, Tip } from './Sections.tsx';

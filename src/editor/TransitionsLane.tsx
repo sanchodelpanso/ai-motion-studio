@@ -22,7 +22,7 @@ export function TransitionsLane({ board, doc, program, graphs, zoom, top, height
   const [drag, setDrag] = useState<{ scene: string; length: number } | null>(null);
   const [note, setNote] = useState<{ text: string; left: number; error?: boolean } | null>(null);
 
-  const keep = async (g: MotionScene, value: { kind: Transition; length: number }, label: string, left: number) => {
+  const keep = async (g: MotionScene, value: Exclude<SceneTransition, string>, label: string, left: number) => {
     setNote({ text: `${label}…`, left });
     try {
       const r = await motionApi.ops(board, g.motion, [{ op: 'set', path: 'transition', value }]);
@@ -32,7 +32,7 @@ export function TransitionsLane({ board, doc, program, graphs, zoom, top, height
       onSeek(time());
     } catch (e) { setNote({ text: (e as Error).message, left, error: true }); }
   };
-  const stretch = (e: ReactPointerEvent, scene: string, g: MotionScene, now: { kind: Transition; length: number }, left: number) => {
+  const stretch = (e: ReactPointerEvent, scene: string, g: MotionScene, now: Exclude<SceneTransition, string>, left: number) => {
     e.stopPropagation();
     if (readOnly || e.button !== 0) return;
     const x0 = e.clientX;
@@ -41,7 +41,8 @@ export function TransitionsLane({ board, doc, program, graphs, zoom, top, height
     const up = () => {
       removeEventListener('pointermove', move); removeEventListener('pointerup', up);
       setDrag(null);
-      if (length !== now.length) void keep(g, { kind: now.kind === 'cut' ? 'dissolve' : now.kind, length }, `${tr('Scene')} ${doc.scenes.findIndex(s => s.id === scene) + 1}: ${now.kind === 'cut' ? 'dissolve' : now.kind} ${length.toFixed(2)} s`, left);
+      // (a zoom keeps where it dives and how far)
+      if (length !== now.length) void keep(g, { ...now, kind: now.kind === 'cut' ? 'dissolve' : now.kind, length }, `${tr('Scene')} ${doc.scenes.findIndex(s => s.id === scene) + 1}: ${now.kind === 'cut' ? 'dissolve' : now.kind} ${length.toFixed(2)} s`, left);
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up);
   };
@@ -70,7 +71,7 @@ export function TransitionsLane({ board, doc, program, graphs, zoom, top, height
           onChange={e => {
             const kind = e.target.value as Transition;
             setOpen(null);
-            void keep(g, { kind, length: kind === 'cut' ? 0 : now.length > 0 ? now.length : transitionLength(kind) }, `${tr('Scene')} ${i + 1}: ${kind}`, s.start * zoom);
+            void keep(g, { ...(kind === 'zoom' && now.kind === 'zoom' ? now : {}), kind, length: kind === 'cut' ? 0 : now.length > 0 ? now.length : transitionLength(kind) }, `${tr('Scene')} ${i + 1}: ${kind}`, s.start * zoom);
           }}>
           {TRANSITIONS.map(k => <option key={k} value={k}>{k}</option>)}
         </select>}

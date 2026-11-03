@@ -1,0 +1,878 @@
+{
+ "seq": {
+  "scene": "board",
+  "length": 11,
+  "dim": "3d",
+  "instances": [
+   {
+    "id": "camera",
+    "type": "camera",
+    "about": "An isometric camera turning slowly round the board, then tilting to straight overhead and closing in on the CPU.",
+    "at": {
+     "x": 0,
+     "y": 0
+    },
+    "params": {
+     "orbit": [
+      0,
+      0,
+      0,
+      30,
+      35.26,
+      600,
+      30,
+      330
+     ]
+    }
+   },
+   {
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "id": "board",
+    "type": "motherboard",
+    "about": "The motherboard filling the middle of the world.",
+    "params": {
+     "w": 300,
+     "d": 220,
+     "seed": 2
+    }
+   },
+   {
+    "at": {
+     "x": -40,
+     "y": 3,
+     "z": -30
+    },
+    "id": "cpu",
+    "type": "bga-chip",
+    "about": "The CPU: the largest chip, left of centre towards the back.",
+    "params": {
+     "size": 44,
+     "h": 4.5,
+     "grid": 22
+    }
+   },
+   {
+    "at": {
+     "x": -40,
+     "y": 3,
+     "z": -82
+    },
+    "id": "vrm",
+    "type": "heatsink",
+    "about": "A long heatsink over the power stages, behind the CPU.",
+    "params": {
+     "w": 96,
+     "d": 18,
+     "h": 16,
+     "fins": 18
+    }
+   },
+   {
+    "at": {
+     "x": 50,
+     "y": 3,
+     "z": -20,
+     "rot": 1.5707963267948966
+    },
+    "id": "ram",
+    "type": "memory",
+    "about": "Two memory sticks right of the CPU, running front to back.",
+    "params": {
+     "count": 2,
+     "len": 120,
+     "h": 28,
+     "gap": 10
+    }
+   },
+   {
+    "at": {
+     "x": -105,
+     "y": 3,
+     "z": 45
+    },
+    "id": "caps",
+    "type": "capacitors",
+    "about": "A cluster of capacitors at the front left.",
+    "params": {
+     "count": 14,
+     "w": 56,
+     "d": 40
+    }
+   },
+   {
+    "at": {
+     "x": 40,
+     "y": 3,
+     "z": 62
+    },
+    "id": "parts",
+    "type": "smd-field",
+    "about": "A field of small parts across the front right.",
+    "params": {
+     "w": 130,
+     "d": 60,
+     "density": 1.2
+    }
+   },
+   {
+    "at": {
+     "x": -115,
+     "y": 3,
+     "z": -35
+    },
+    "id": "parts2",
+    "type": "smd-field",
+    "about": "Small parts round the CPU's left.",
+    "params": {
+     "w": 50,
+     "d": 70,
+     "seed": 8
+    }
+   },
+   {
+    "at": {
+     "x": 92,
+     "y": 3,
+     "z": 40
+    },
+    "id": "chipset",
+    "type": "bga-chip",
+    "about": "The chipset, a smaller chip at the front.",
+    "params": {
+     "size": 26,
+     "h": 3,
+     "grid": 12
+    }
+   },
+   {
+    "at": {
+     "x": 410,
+     "y": 96
+    },
+    "id": "title",
+    "type": "text",
+    "about": "The scene's title, top left.",
+    "params": {
+     "text": "The motherboard",
+     "size": 50,
+     "align": "left"
+    }
+   },
+   {
+    "at": {
+     "x": 120,
+     "y": -150
+    },
+    "id": "cpu-tag",
+    "type": "tag",
+    "about": "A tag naming the CPU, riding above it.",
+    "params": {
+     "text": "the CPU",
+     "to": "cpu.top",
+     "pin": "cpu.top"
+    }
+   },
+   {
+    "at": {
+     "x": 0,
+     "y": 0
+    },
+    "id": "cpu-focus",
+    "type": "focus",
+    "about": "Brackets round the CPU as the camera closes in.",
+    "params": {
+     "to": "cpu",
+     "pad": 14
+    }
+   }
+  ],
+  "clips": [
+   {
+    "id": "camera-move",
+    "target": "camera",
+    "verb": "keys",
+    "channel": "orbit",
+    "start": {
+     "at": 0
+    },
+    "length": 11,
+    "by": "model",
+    "keys": [
+     [
+      0,
+      [
+       0,
+       0,
+       0,
+       30,
+       35.26,
+       600,
+       30,
+       330
+      ]
+     ],
+     [
+      0.45,
+      [
+       0,
+       0,
+       0,
+       120,
+       35.26,
+       600,
+       30,
+       300
+      ],
+      "eio"
+     ],
+     [
+      0.72,
+      [
+       -40,
+       3,
+       -30,
+       135,
+       90,
+       600,
+       30,
+       200
+      ],
+      "eio"
+     ],
+     [
+      1,
+      [
+       -40,
+       3,
+       -30,
+       135,
+       90,
+       600,
+       30,
+       58
+      ],
+      "eio"
+     ]
+    ]
+   },
+   {
+    "id": "board-in-1",
+    "target": "board",
+    "verb": "enter",
+    "start": {
+     "at": 0.1
+    },
+    "length": 1.1,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpu-in-2",
+    "target": "cpu",
+    "verb": "enter",
+    "start": {
+     "at": 1.2
+    },
+    "length": 0.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpu-lift-3",
+    "target": "cpu",
+    "verb": "drive",
+    "channel": "lift",
+    "start": {
+     "at": 3.4
+    },
+    "length": 1.1,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpu-lift-4",
+    "target": "cpu",
+    "verb": "drive",
+    "channel": "lift",
+    "start": {
+     "at": 6
+    },
+    "length": 0.9,
+    "ease": "eio",
+    "by": "model",
+    "from": 1,
+    "to": 0
+   },
+   {
+    "id": "vrm-in-5",
+    "target": "vrm",
+    "verb": "enter",
+    "start": {
+     "at": 1.6
+    },
+    "length": 1.2,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "ram-in-6",
+    "target": "ram",
+    "verb": "enter",
+    "start": {
+     "at": 2
+    },
+    "length": 1,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "caps-in-7",
+    "target": "caps",
+    "verb": "enter",
+    "start": {
+     "at": 2.2
+    },
+    "length": 1.2,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "parts-in-8",
+    "target": "parts",
+    "verb": "enter",
+    "start": {
+     "at": 2.4
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "parts2-in-9",
+    "target": "parts2",
+    "verb": "enter",
+    "start": {
+     "at": 2.6
+    },
+    "length": 1.2,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "chipset-in-10",
+    "target": "chipset",
+    "verb": "enter",
+    "start": {
+     "at": 2.8
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "title-in-11",
+    "target": "title",
+    "verb": "enter",
+    "start": {
+     "at": 0.5
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "title-in-12",
+    "target": "title",
+    "verb": "exit",
+    "start": {
+     "at": 6.4
+    },
+    "length": 0.5,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpu-tag-in-13",
+    "target": "cpu-tag",
+    "verb": "enter",
+    "start": {
+     "at": 3.6
+    },
+    "length": 0.5,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpu-tag-in-14",
+    "target": "cpu-tag",
+    "verb": "exit",
+    "start": {
+     "at": 6.6
+    },
+    "length": 0.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpu-focus-in-15",
+    "target": "cpu-focus",
+    "verb": "enter",
+    "start": {
+     "at": 8.4
+    },
+    "length": 0.5,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpu-focus-in-16",
+    "target": "cpu-focus",
+    "verb": "exit",
+    "start": {
+     "at": 10.3
+    },
+    "length": 0.5,
+    "ease": "eio",
+    "by": "model"
+   }
+  ]
+ },
+ "defs": {
+  "motherboard": {
+   "type": "motherboard",
+   "about": "The motherboard (1 unit = 1 mm): a notched slate-teal plate etched with planes, traces and vias, orange slots along its front, orange contacts on one side, mounting points at its corners. Its top is at y = 3.",
+   "size": [
+    300,
+    220
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 300,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 220,
+     "about": ""
+    },
+    "seed": {
+     "kind": "number",
+     "default": 1,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: settled into place from above"
+    }
+   }
+  },
+  "bga-chip": {
+   "type": "bga-chip",
+   "about": "A chip: a dark package with a faint grid on an olive substrate, a gold corner mark, solder balls under it.",
+   "size": [
+    40,
+    40
+   ],
+   "params": {
+    "size": {
+     "kind": "number",
+     "default": 40,
+     "about": "its width, units"
+    },
+    "h": {
+     "kind": "number",
+     "default": 4,
+     "about": ""
+    },
+    "lid": {
+     "kind": "number",
+     "default": 0.72,
+     "about": "the package's share of the substrate"
+    },
+    "grid": {
+     "kind": "number",
+     "default": 18,
+     "about": ""
+    },
+    "balls": {
+     "kind": "number",
+     "default": 14,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: dropped into place"
+    },
+    "lift": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: seated; 1: lifted off the board, its lid off its substrate (exploded)"
+    }
+   }
+  },
+  "smd-field": {
+   "type": "smd-field",
+   "about": "A field of small parts over w × d: rows of black resistors, cream capacitors, small dark chips and orange pads.",
+   "size": [
+    120,
+    80
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 120,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 80,
+     "about": ""
+    },
+    "density": {
+     "kind": "number",
+     "default": 1,
+     "about": ""
+    },
+    "seed": {
+     "kind": "number",
+     "default": 3,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: none; 1: all up, in a wave spreading from the middle"
+    }
+   }
+  },
+  "capacitors": {
+   "type": "capacitors",
+   "about": "A cluster of electrolytic capacitors: cream cans with lavender or blue tops in loose rows.",
+   "size": [
+    50,
+    30
+   ],
+   "params": {
+    "count": {
+     "kind": "number",
+     "default": 12,
+     "about": ""
+    },
+    "w": {
+     "kind": "number",
+     "default": 50,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 30,
+     "about": ""
+    },
+    "blue": {
+     "kind": "number",
+     "default": 0.25,
+     "about": "the share with blue tops"
+    },
+    "seed": {
+     "kind": "number",
+     "default": 5,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: none; 1: all risen, one by one"
+    }
+   }
+  },
+  "heatsink": {
+   "type": "heatsink",
+   "about": "A heatsink: a dark base with thin silver fins along x.",
+   "size": [
+    60,
+    50
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 60,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 50,
+     "about": ""
+    },
+    "h": {
+     "kind": "number",
+     "default": 28,
+     "about": ""
+    },
+    "fins": {
+     "kind": "number",
+     "default": 14,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: none; 1: every fin risen, one after another"
+    },
+    "lift": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: seated; 1: lifted apart above what it cools"
+    }
+   }
+  },
+  "memory": {
+   "type": "memory",
+   "about": "Memory sticks standing on their edges along x, side by side: thin dark boards with black chips and orange contacts.",
+   "size": [
+    130,
+    20
+   ],
+   "params": {
+    "count": {
+     "kind": "number",
+     "default": 2,
+     "about": ""
+    },
+    "len": {
+     "kind": "number",
+     "default": 130,
+     "about": ""
+    },
+    "h": {
+     "kind": "number",
+     "default": 30,
+     "about": ""
+    },
+    "gap": {
+     "kind": "number",
+     "default": 9,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: none; 1: every stick dropped into its slot, one after another"
+    }
+   }
+  },
+  "hdd": {
+   "type": "hdd",
+   "about": "A hard disk lying flat: a dark case, a white platter with its spindle, a grey arm over it.",
+   "size": [
+    112,
+    95
+   ],
+   "params": {
+    "r": {
+     "kind": "number",
+     "default": 45,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: dropped into place"
+    },
+    "spin": {
+     "kind": "number",
+     "default": 0,
+     "about": "turns of the platter"
+    },
+    "seek": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: the arm parked; 1: at the centre"
+    }
+   }
+  },
+  "die": {
+   "type": "die",
+   "about": "The die (1 unit = 0.1 mm): a slab of silicon laid out in raised blocks: cores in a grid over the top two thirds (core 1 centred at x -32, z -36), a band of cache along the bottom third, a ring of orange pads round the edge. Its top is at y = 5.",
+   "size": [
+    140,
+    120
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 140,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 120,
+     "about": ""
+    },
+    "cores": {
+     "kind": "number",
+     "default": 4,
+     "about": ""
+    },
+    "seed": {
+     "kind": "number",
+     "default": 9,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: settled into place"
+    },
+    "blocks": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare silicon; 1: every block raised, one by one"
+    }
+   }
+  },
+  "cells": {
+   "type": "cells",
+   "about": "A block of standard cells (1 unit = 1 µm): rows of cells of different widths on silicon, cream power rails between rows, and above them two layers of metal (orange lines across, cream lines along) with grey vias.",
+   "size": [
+    200,
+    160
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 200,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 160,
+     "about": ""
+    },
+    "rows": {
+     "kind": "number",
+     "default": 12,
+     "about": ""
+    },
+    "seed": {
+     "kind": "number",
+     "default": 4,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare silicon; 1: every cell risen, in a wave from the left"
+    },
+    "metal": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: the metal close over the cells; 1: its layers lifted apart above them"
+    }
+   }
+  },
+  "metal-stack": {
+   "type": "metal-stack",
+   "about": "The metal stack over a patch of silicon: layers of metal lines, each across the one below, orange and cream in turn, wider higher up, joined by grey vias.",
+   "size": [
+    160,
+    160
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 160,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 160,
+     "about": ""
+    },
+    "layers": {
+     "kind": "number",
+     "default": 6,
+     "about": ""
+    },
+    "seed": {
+     "kind": "number",
+     "default": 6,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare silicon; 1: built up layer by layer"
+    },
+    "explode": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: layers close; 1: lifted apart"
+    }
+   }
+  },
+  "transistor": {
+   "type": "transistor",
+   "about": "One FinFET transistor (1 unit = 1 nm): silicon under a grey oxide, light fins standing out of it, orange gates straddling the fins, lavender source and drain blocks on the fins, cream contacts on them. About 200 long and 130 deep, 105 tall.",
+   "size": [
+    200,
+    130
+   ],
+   "params": {
+    "fins": {
+     "kind": "number",
+     "default": 3,
+     "about": ""
+    },
+    "gates": {
+     "kind": "number",
+     "default": 2,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare silicon; 1: built up, layer by layer"
+    },
+    "explode": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: assembled; 1: its layers lifted apart"
+    },
+    "on": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: off; 1: current flowing along the fins from source to drain"
+    }
+   }
+  }
+ }
+}

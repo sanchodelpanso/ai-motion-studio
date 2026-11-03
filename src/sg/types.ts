@@ -242,7 +242,7 @@ export interface Theme {
   source?: { look: string; version: string };
 }
 
-export type Transition = 'cut' | 'fade' | 'dissolve' | 'slide' | 'clock' | 'punch' | 'whip' | 'iris' | 'wipe';
+export type Transition = 'cut' | 'fade' | 'dissolve' | 'slide' | 'clock' | 'punch' | 'whip' | 'iris' | 'wipe' | 'zoom';
 
 export interface SceneDoc {
   sg: 1;

@@ -16,6 +16,7 @@ import type { AnimaticScene } from '../storyboard/animatic.ts';
 import type { StoryAsset } from '../storyboard/types.ts';
 import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
+import { paintPlaceholder } from './placeholder.ts';
 import type { Window } from './time.ts';
 import type { ComponentDef, Sequence, Value } from './types.ts';
 
@@ -189,7 +190,7 @@ window.__mg = {
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save();
       try {
         const frame = evaluate(seq, t, { timing, defs });
-        compiled.frame(c, t, d, x => paintFlat(x, frame, compiled));
+        compiled.frame(c, t, d, x => paintFlat(x, frame, compiled, { missing: paintPlaceholder }));
       } catch (e) { error = (e as Error).message; }
       c.restore();
       k.drawImage(c.canvas, 0, 0, out.width, out.height);

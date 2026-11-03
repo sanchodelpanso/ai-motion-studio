@@ -569,6 +569,84 @@
       },
       "palettes": [
         {
+          "name": "Slate Citrine",
+          "mood": "Cool slate daylight warmed by a single golden signal",
+          "colors": {
+            "#F4F4F3": "#F2F4F5",
+            "#FAFAFA": "#FAFBFC",
+            "#6B6B6B": "#4A5560",
+            "#8E8E8E": "#C9A227",
+            "#BDBDBD": "#A9B4BC",
+            "#D9D7D3": "#D7DDE1",
+            "#ECEAE6": "#E7EBED"
+          }
+        },
+        {
+          "name": "Carbon Frost",
+          "mood": "Dark-and-light swapped into a glassy night lit by icy cyan",
+          "colors": {
+            "#F4F4F3": "#1B1E21",
+            "#FAFAFA": "#14171A",
+            "#6B6B6B": "#E8EAEC",
+            "#8E8E8E": "#7FD1E8",
+            "#BDBDBD": "#5B6166",
+            "#D9D7D3": "#33373B",
+            "#ECEAE6": "#262A2D"
+          }
+        },
+        {
+          "name": "Quartz Mono",
+          "mood": "Restrained warm-gray quiet with a single rose pulse",
+          "colors": {
+            "#F4F4F3": "#F3F1EF",
+            "#FAFAFA": "#FBFAF9",
+            "#6B6B6B": "#6B655F",
+            "#8E8E8E": "#C9637A",
+            "#BDBDBD": "#B8B2AC",
+            "#D9D7D3": "#D6D1CC",
+            "#ECEAE6": "#EAE6E2"
+          }
+        },
+        {
+          "name": "Lagoon Copper",
+          "mood": "Cool teal calm cut by a warm copper flash",
+          "colors": {
+            "#F4F4F3": "#EFF5F5",
+            "#FAFAFA": "#F7FBFB",
+            "#6B6B6B": "#3F5A5A",
+            "#8E8E8E": "#C2703C",
+            "#BDBDBD": "#A9C4C4",
+            "#D9D7D3": "#CFE0E0",
+            "#ECEAE6": "#E3EDED"
+          }
+        },
+        {
+          "name": "Dove Indigo",
+          "mood": "Soft gray-blue paper with a deep indigo focus",
+          "colors": {
+            "#F4F4F3": "#F1F1F6",
+            "#FAFAFA": "#F8F8FB",
+            "#6B6B6B": "#3A3A55",
+            "#8E8E8E": "#4B3F9E",
+            "#BDBDBD": "#AEAEC8",
+            "#D9D7D3": "#D1D1E0",
+            "#ECEAE6": "#E6E6EF"
+          }
+        },
+        {
+          "name": "Sand Cobalt",
+          "mood": "Warm sand study grounded by a bold cobalt note",
+          "colors": {
+            "#F4F4F3": "#F5F1E9",
+            "#FAFAFA": "#FBF9F5",
+            "#6B6B6B": "#5A4A32",
+            "#8E8E8E": "#2C5FB8",
+            "#BDBDBD": "#C2B38E",
+            "#D9D7D3": "#DFD4BC",
+            "#ECEAE6": "#EDE6D8"
+          }
+        },
+        {
           "name": "Graphite Amber",
           "mood": "Restrained near-monochrome night desk with one warm amber signal",
           "colors": {

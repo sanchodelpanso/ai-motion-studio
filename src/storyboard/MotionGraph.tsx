@@ -14,12 +14,12 @@ import { applyOps, refused, type Op } from '../mg/ops.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
 import { andSpend } from '../agents/spend.ts';
 import { isWord, solveTiming, type Timing } from '../mg/time.ts';
-import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionSceneView, MotionView, ParamSpec, Value, View } from '../mg/types.ts';
+import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionDoc, MotionSceneView, MotionView, ParamSpec, Value, View } from '../mg/types.ts';
 import { SYNC } from './sync.ts';
 import { channelOf } from '../mg/validate.ts';
 import { hitAt, paintWireframe, paintWorld3d, typeColour, worldView, type Hit } from '../mg/wireframe.ts';
 import { Renderer3D, compile3D } from '../mg/render3d.ts';
-import { motionApi } from './api.ts';
+import { motionApi, type MotionLooks } from './api.ts';
 import { loadAssetImages } from './asset-images.ts';
 import { useScenePlay } from './useScenePlay.ts';
 import type { StoryboardDoc } from './types.ts';
@@ -187,7 +187,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     const only = alone && selected ? new Set([selected]) : null;
     if (sv.seq.dim === '3d') {
       // a 3D world: drawn by its renderer, or seen from above as footprints (to pick by in both)
-      if (mode === 'render' && compiled?.r3) { compiled.r3.frame(only ? { ...frame, layers: frame.layers.filter(l => only.has(l.id)) } : frame); c.drawImage(compiled.r3.canvas, 0, 0, W, H); hits.current = []; }
+      if (mode === 'render' && compiled?.r3) { compiled.r3.draw(c, only ? { ...frame, layers: frame.layers.filter(l => only.has(l.id)) } : frame); hits.current = []; }
       else hits.current = paintWorld3d(c, frame, { selected, only });
       return;
     }
@@ -256,7 +256,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
 
   if (error) return <div className="mg-empty"><p>{tr('The motion graph could not be read.')}</p><p className="hint">{error}</p><button type="button" className="btn" onClick={load}>{tr('Try again')}</button></div>;
   if (!data) return <div className="mg-empty"><p className="hint">{tr('Reading the motion graph…')}</p></div>;
-  if (!sv) return <div className="mg-empty"><p>{tr('No scene of this storyboard is a motion graph yet.')}</p><p className="hint">{tr('A scene becomes one when its graph is written to storyboards/motion/{board}.json.', { board: doc.id })}</p></div>;
+  if (!sv) return <MotionStart doc={doc} index={index} data={data} agent={agent} onLook={load} onWrite={writeTake} />;
 
   const camera = cameraOf(sv.seq), camId = camera?.id ?? 'camera';
   const retime: Retime | null = saved && !errors.length ? {
@@ -328,7 +328,9 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
         {selected === camId && <section>
           <h3>{camId} <span className="mg-type">camera</span></h3>
           {camera && <p>{camera.about}</p>}
-          <p className="mg-kv"><span>{tr('view')}</span> [{(frame?.view ?? REFERENCE_VIEW).map(v => v.toFixed(v < 10 ? 3 : 1)).join(', ')}]</p>
+          {frame?.view3d
+            ? <p className="mg-kv"><span>{frame.view3d[7] ? tr('isometric view') : tr('view3d')}</span> [{frame.view3d.map(v => v.toFixed(1)).join(', ')}]</p>
+            : <p className="mg-kv"><span>{tr('view')}</span> [{(frame?.view ?? REFERENCE_VIEW).map(v => v.toFixed(v < 10 ? 3 : 1)).join(', ')}]</p>}
           <ClipList clips={sv.seq.clips.filter(c => c.target === camId)} sv={sv} selected={clipSel} onSelect={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} retime={retime} />
         </section>}
         {!selected && sv.seq.made?.notes && <section><p className="mg-kv"><span>{tr('staging')}</span> {sv.seq.made.notes}</p></section>}
@@ -610,5 +612,64 @@ export function Timeline({ sv, t, playing, selected, clipSel, camId, retime, sho
       {guide && <g className="mg-guide"><line x1={X(guide.at)} x2={X(guide.at)} y1={18} y2={height} />{guide.label && <text x={X(guide.at) + 4} y={26} className="mg-tl-text">{guide.label}</text>}</g>}
       <line x1={X(t)} x2={X(t)} y1={18} y2={height} className="mg-head" />
     </svg></div>
+  </div>;
+}
+
+/**
+ * Where a storyboard starts as a motion graph: the look its graphs are made in (a 2D look, or a 3D world for scenes
+ * built in real 3D), then the selected scene's first graph, written by the sequence agent. The look can change until
+ * a take is written.
+ */
+function MotionStart({ doc, index, data, agent, onLook, onWrite }: {
+  doc: StoryboardDoc; index: number; data: MotionView; agent: { busy: boolean; note: string; error?: boolean };
+  onLook(): void; onWrite(scene: string): void;
+}) {
+  const [looks, setLooks] = useState<MotionLooks | null>(null);
+  const [pick, setPick] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ text: string; error?: boolean }>({ text: '' });
+  const [changing, setChanging] = useState(false);
+  useEffect(() => { motionApi.looks(doc.id).then(setLooks, e => setNote({ text: (e as Error).message, error: true })); }, [doc.id, data.look]);
+  const options = useMemo(() => looks ? [
+    ...looks.worlds.map(l => ({ group: tr('3D worlds'), id: `3d:${l.look.library}`, name: l.name, look: l.look as MotionDoc['look'], notes: l.notes })),
+    ...looks.board.map(l => ({ group: tr('This storyboard\'s 2D looks'), id: `board:${l.look}`, name: l.name, look: l.look as MotionDoc['look'], notes: '' })),
+    ...looks.library.map(l => ({ group: tr('Library 2D looks'), id: `lib:${l.look.library}@${l.look.version}`, name: l.name, look: l.look as MotionDoc['look'], notes: '' })),
+  ] : [], [looks]);
+  const chosen = options.find(o => o.id === pick) ?? options[0];
+  const scene = doc.scenes[index];
+  const setLook = async () => {
+    if (!chosen || busy) return;
+    setBusy(true); setNote({ text: tr('Making it a motion graph…') });
+    try { await motionApi.setLook(doc.id, chosen.look); setNote({ text: '' }); setChanging(false); onLook(); }
+    catch (e) { setNote({ text: (e as Error).message, error: true }); }
+    setBusy(false);
+  };
+  const choosing = !data.look || changing;
+  return <div className="mg-empty mg-start">
+    {choosing ? <>
+      <h2>{data.look ? tr('Change the look') : tr('Make this video as a motion graph')}</h2>
+      <p className="hint">{tr('Its scenes become graphs of nodes timed to the voice, each kind of thing drawn by code written once in the look. A 3D world builds its scenes in real 3D: isometric views, things that turn and tip, a camera that orbits; its words on screen are drawn over the picture.')}</p>
+      {!looks ? <p className="hint">{note.text || tr('Reading the looks…')}</p> : <>
+        <label className="mg-scene">{tr('Look')}
+          <select value={chosen?.id ?? ''} onChange={e => setPick(e.target.value)}>
+            {[...new Set(options.map(o => o.group))].map(g => <optgroup key={g} label={g}>{options.filter(o => o.group === g).map(o => <option key={o.id} value={o.id}>{o.name}</option>)}</optgroup>)}
+          </select>
+        </label>
+        {chosen?.notes && <p className="hint mg-start-notes">{chosen.notes}</p>}
+        <div className="mgc-actions">
+          <button type="button" className="btn" disabled={!chosen || busy} onClick={setLook}>{data.look ? tr('Use this look') : tr('Make it a motion graph')}</button>
+          {changing && <button type="button" className="btn ghost" onClick={() => setChanging(false)}>{tr('Cancel')}</button>}
+        </div>
+      </>}
+    </> : <>
+      <h2>{tr('No scene is a graph yet')}</h2>
+      <p className="hint">{tr('Its graphs are made in')} {data.look}. {tr('The sequence agent writes a scene as a graph from its storyboard, its voice and its stills (about two minutes, some 20k tokens); the code of the kinds of things it places is written after you have seen it.')}</p>
+      <div className="mgc-actions">
+        <button type="button" className="btn" disabled={!scene || agent.busy} onClick={() => scene && onWrite(scene.id)}>{tr('Write scene {n} as a graph', { n: index + 1 })}</button>
+        {looks?.open && <button type="button" className="btn ghost" disabled={agent.busy} onClick={() => setChanging(true)}>{tr('Change the look')}</button>}
+      </div>
+      {agent.note && <p className={`mg-note${agent.error ? ' err' : ''}`}>{agent.note}</p>}
+    </>}
+    {note.text && <p className={`mg-note${note.error ? ' err' : ''}`}>{note.text}</p>}
   </div>;
 }

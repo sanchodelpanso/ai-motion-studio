@@ -4,7 +4,10 @@
 // sun and sky, and helpers its components build with (setup, and whatever its code defines). Deterministic: no
 // randomness but the look's seeded one, so a frame is the same whenever it is drawn.
 import * as THREE from 'three';
-import type { FrameState, LayerState, Value } from './types.ts';
+import { anchorOf } from './evaluate.ts';
+import { paintFlat, type CompiledComponents } from './flat.ts';
+import { POINTING, SCREEN_KIT } from './kit.ts';
+import type { FrameState, LayerState, Value, View3D } from './types.ts';
 
 /** A 3D component's code: build its object from its params; update it from its channels (and the ambient clock x.t). */
 export interface Component3D {
@@ -15,17 +18,27 @@ export interface Compiled3D {
   components: Record<string, Component3D>;
   /** The look's world: sky, fog, lights, the ground, the renderer's tone (its setup). */
   setup?(scene: THREE.Scene, renderer: THREE.WebGLRenderer): void;
+  /** The kit's 2D types (text, tag, flow…) in the look's labels style, drawn over the picture. */
+  overlay?: CompiledComponents;
 }
 
 export { look3dSource } from './source3d.ts';
 export const compile3D = (source: string) => new Function('THREE', source)(THREE) as Compiled3D;
 
 interface Built { obj: THREE.Object3D; key: string; alpha: number }
+const FW = 1600, FH = 900;
+/** A frame's layers of the kit's 2D types, drawn over the picture (null when it has none). */
+export const overlaid = (frame: FrameState) => { const l = frame.layers.filter(x => SCREEN_KIT.has(x.type)); return l.length ? l : null; };
 
 export class Renderer3D {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
-  readonly camera = new THREE.PerspectiveCamera(35, 16 / 9, 1, 6000);
+  private readonly perspective = new THREE.PerspectiveCamera(35, 16 / 9, 1, 6000);
+  // an orthographic camera sees what is behind its eye too (near below 0), so an eye placed as for the perspective
+  // one shows the same world, its fog measured from the same place
+  private readonly orthographic = new THREE.OrthographicCamera(-1, 1, 1, -1, -4000, 8000);
+  /** The camera the last frame was drawn with. */
+  camera: THREE.PerspectiveCamera | THREE.OrthographicCamera = this.perspective;
   private built = new Map<string, Built>();
 
   constructor(readonly canvas: HTMLCanvasElement, private compiled: Compiled3D) {
@@ -67,11 +80,99 @@ export class Renderer3D {
     };
     for (const l of frame.layers) place(l, this.scene);
     for (const [id, b] of this.built) if (!seen.has(id)) { b.obj.removeFromParent(); dispose(b.obj); this.built.delete(id); }
-    const v = frame.view3d ?? [0, 60, 80, 0, 0, 0, 35];
-    this.camera.position.set(v[0], v[1], v[2]);
-    this.camera.fov = v[6]; this.camera.aspect = this.canvas.width / this.canvas.height; this.camera.updateProjectionMatrix();
-    this.camera.lookAt(v[3], v[4], v[5]);
+    this.aim(frame.view3d ?? [0, 60, 80, 0, 0, 0, 35], frame.up3d);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** The camera set as the view has it: perspective, or orthographic (isometric) when it gives how much it shows. */
+  private aim(v: View3D, up?: [number, number, number]) {
+    const aspect = this.canvas.width / this.canvas.height, ortho = v[7] ?? 0;
+    if (ortho > 0) {
+      const o = this.orthographic;
+      o.top = ortho / 2; o.bottom = -ortho / 2; o.left = -ortho * aspect / 2; o.right = ortho * aspect / 2;
+      this.camera = o;
+    } else {
+      this.perspective.fov = v[6]; this.perspective.aspect = aspect;
+      this.camera = this.perspective;
+    }
+    this.camera.position.set(v[0], v[1], v[2]);
+    // which way is up in the picture: as the camera says, or the sky's (a camera looking nearly straight down with no
+    // up of its own turns to face away from the world's far side, so it never spins on the spot)
+    const f = new THREE.Vector3(v[3] - v[0], v[4] - v[1], v[5] - v[2]).normalize();
+    if (up) this.camera.up.set(up[0], up[1], up[2]);
+    else if (Math.abs(f.y) > .9999) this.camera.up.set(0, 0, -1);
+    else this.camera.up.set(0, 1, 0);
+    this.camera.lookAt(v[3], v[4], v[5]);
+    this.camera.updateProjectionMatrix();
+    this.camera.updateMatrixWorld();
+  }
+
+  /**
+   * The frame drawn whole into a 2D canvas of the frame's size (1600 × 900): the world, then the kit's 2D types over
+   * it, where the camera sees what they point at and ride on.
+   */
+  draw(c: CanvasRenderingContext2D, frame: FrameState) {
+    this.frame(frame);
+    c.drawImage(this.canvas, 0, 0, FW, FH);
+    const over = this.compiled.overlay, flat = over && overlaid(frame);
+    if (!over || !flat) return;
+    c.save();
+    paintFlat(c, { ...frame, view: [800, 450, 1], layers: this.screenLayers(flat) }, over, { placed: true });
+    c.restore();
+  }
+
+  /** Where a node is in the picture, in frame px: the bounds of what it built as the camera sees them. */
+  rectOf(id: string): [number, number, number, number] | null {
+    const o = this.built.get(id)?.obj;
+    if (!o) return null;
+    const b = new THREE.Box3().setFromObject(o);
+    const corners = b.isEmpty() ? [o.getWorldPosition(new THREE.Vector3())]
+      : [0, 1, 2, 3, 4, 5, 6, 7].map(i => new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+    const pts = corners.map(p => p.project(this.camera)).filter(p => p.z <= 1).map(p => [(p.x + 1) / 2 * FW, (1 - p.y) / 2 * FH] as const);
+    if (!pts.length) return null;
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys);
+    return [x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0];
+  }
+
+  /**
+   * The frame's 2D layers placed on the picture: each pinned one where its node is (its x, y px from there), then
+   * what tag, flow and focus point at found where it shows, a 3D node by its bounds in the picture, a 2D one by its box.
+   */
+  private screenLayers(flat: LayerState[]): LayerState[] {
+    const ids = new Map<string, LayerState>(), boxOf = (l: LayerState): [number, number, number, number] => {
+      const [x, y, w, h] = l.box, c = Math.cos(l.at.rot) * l.at.sc, s = Math.sin(l.at.rot) * l.at.sc;
+      const pts = ([[x, y], [x + w, y], [x, y + h], [x + w, y + h]] as const).map(([u, v]) => [l.at.x + c * u - s * v, l.at.y + s * u + c * v]);
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+    };
+    const where = (ref: Value | undefined) => {
+      if (typeof ref !== 'string') return null;
+      const dot = ref.indexOf('.'), id = dot < 0 ? ref : ref.slice(0, dot), l = ids.get(id), r = l ? boxOf(l) : this.rectOf(id);
+      return r ? { r, anchor: dot < 0 ? 'center' : ref.slice(dot + 1) } : null;
+    };
+    const out = flat.map(l => {
+      const pin = where(l.params.pin), [px, py] = pin ? anchorOf(pin.r, pin.anchor) : [0, 0];
+      const placed = pin ? { ...l, at: { ...l.at, x: px + l.at.x, y: py + l.at.y } } : l;
+      ids.set(l.id, placed);
+      return placed;
+    });
+    return out.map(l => {
+      if (!POINTING.has(l.type)) return l;
+      // a point in frame px, in the layer's own px (its transform undone)
+      const c = Math.cos(-l.at.rot) / (l.at.sc || 1), s = Math.sin(-l.at.rot) / (l.at.sc || 1);
+      const local = ([x, y]: [number, number]): [number, number] => { const dx = x - l.at.x, dy = y - l.at.y; return [c * dx - s * dy, s * dx + c * dy]; };
+      const { _to, _from, _rect, ...params } = l.params;
+      void _to; void _from; void _rect;
+      if (l.type === 'focus') {
+        const g = where(l.params.to);
+        if (g) { const [x, y] = local([g.r[0], g.r[1]]); params._rect = [x, y, g.r[2] / (l.at.sc || 1), g.r[3] / (l.at.sc || 1)]; }
+      } else {
+        const to = where(l.params.to), from = where(l.params.from);
+        if (to) params._to = local(anchorOf(to.r, to.anchor));
+        if (from) params._from = local(anchorOf(from.r, from.anchor));
+      }
+      return { ...l, params };
+    });
   }
 
   /** The object built for a node, once a frame has placed it. */

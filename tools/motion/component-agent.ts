@@ -22,6 +22,8 @@ import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
 import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sheetFile, sheetUrl, writeMotion } from './store.ts';
+import { readApproach } from '../approaches.ts';
+import { DATA_ROOT } from '../paths.ts';
 
 /** Sends back code that fails its checks, at most this many times. */
 const REPAIRS = 2;
@@ -82,7 +84,10 @@ async function setup(r: ComponentRequest) {
   const all = seq ? resolveDefs(sequenceDefs(defs, seq)) : resolveDefs(defs), def = all[r.type];
   if (def.parts) throw new Error(`"${r.type}" is made of parts: its parts draw it.`);
   const uses = usesOf(motion, defs, r.type, r.key);
-  const lookCode = await lookCodeOf(doc, motion), look3d = is3d(motion) ? await readLook3d((motion.look as { library: string }).library) : null;
+  // a type placed in 3D worlds of a board that mixes 2D and 3D is built in the board's 3D look
+  const in3d = r.key ? seq!.dim === '3d' : uses.length > 0 && uses.every(u => motion.sequences[u.scene]?.dim === '3d');
+  const world = is3d(motion) ? (motion.look as { library: string }).library : in3d ? motion.look3d?.library : undefined;
+  const lookCode = await lookCodeOf(doc, motion, in3d ? '3d' : undefined), look3d = world ? await readLook3d(world) : null;
   const look = look3d ? { name: look3d.name, notes: look3d.notes, style: look3d.style } : typeof motion.look === 'string'
     ? { name: doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look, notes: doc.looks2d?.find(l => l.id === motion.look)?.notes, style: lookCode.style }
     : await (async () => { const lib = await readLibraryLook((motion.look as { library: string }).library), v = versionOf(lib, (motion.look as { version: string }).version); return { name: lib.name, notes: v.notes, style: lookCode.style }; })();
@@ -115,7 +120,18 @@ async function setup(r: ComponentRequest) {
       }
     }
   };
-  return { doc, motion, def, uses, look, base, draw, look3d };
+  // the video's other kinds of thing, and the code of the two nearest to this one, so the family is drawn in one hand
+  const words = (t: string) => new Set(t.toLowerCase().match(/[a-z]{4,}/g) ?? []), mine = words(`${r.type} ${def.about}`);
+  const near = (t: string, about: string) => [...words(`${t} ${about}`)].filter(w => mine.has(w)).length;
+  const others = Object.entries(all).filter(([t, d]) => t !== r.type && !(t in KIT_DEFS) && !d.parts).map(([t, d]) => ({ type: t, about: d.about, near: near(t, d.about) }));
+  const coded = new Map(codes.map(k => [k.type, k.code]));
+  const nearest = new Set(others.filter(o => coded.has(o.type) && o.near > 0).sort((a, b) => b.near - a.near).slice(0, 2).map(o => o.type));
+  const siblings = look3d ? [] : others.slice(0, 30).map(o => ({ type: o.type, about: o.about, ...(nearest.has(o.type) && { code: coded.get(o.type)!.slice(0, 6000) }) }));
+  // the pictures of the real thing, from the video's assets the type names
+  const refAssets = (def.refs ?? []).flatMap(id => { const a = doc.assets?.find(x => x.id === id && x.file); return a ? [a] : []; }).slice(0, 4);
+  const refs = (await Promise.all(refAssets.map(a => readFile(path.join(DATA_ROOT, a.file!.src)).then(b => ({ name: a.name, b64: b.toString('base64') }), () => null)))).filter((x): x is { name: string; b64: string } => !!x);
+  const approach = doc.approach || doc.plan === 'graph' ? await readApproach(doc.approach).catch(() => undefined) : undefined;
+  return { doc, motion, def, uses, look, base, draw, look3d, siblings, refs, approach };
 }
 
 const problemsOf = (code: string, s: SpecimenResult | null, dim3 = false): Problem[] => [
@@ -142,13 +158,17 @@ export async function checkComponent(r: Pick<ComponentRequest, 'board' | 'type' 
 
 async function write(r: ComponentRequest, log: (line: string) => void) {
   const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
-  const { motion, def, uses, look, base, draw, look3d } = await setup(r), check = look3d ? code3dProblems : codeProblems;
+  const { motion, def, uses, look, base, draw, look3d, siblings, refs, approach } = await setup(r), check = look3d ? code3dProblems : codeProblems;
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0, spend: Spend | undefined;
   const job = `motion:component ${r.type}${r.key ? ` (${r.key})` : ''}`;
   const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages, job }); cost += reply.cost ?? 0; spend = addSpend(spend, reply); return reply.content; };
 
-  const messages: ChatMessage[] = [{ role: 'user', content: look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: look3d.examples }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code } }) }];
+  const extra = { refs: refs.map(x => x.name), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
+  const messages: ChatMessage[] = [{
+    role: 'user', content: look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: look3d.examples, ...extra }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code }, siblings, ...extra }),
+    ...(refs.length && { images: refs.map(x => x.b64) }),
+  }];
   let code = '', sheet: SpecimenResult | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${r.type}…`);

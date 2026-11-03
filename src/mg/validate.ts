@@ -2,7 +2,7 @@
 // its base's params, channels and size; a higher-level component is made of parts. A graph is checked with no code at
 // all: every problem is listed, so the views can show them, and evaluate refuses a graph with errors.
 import { TRANSITIONS } from '../storyboard/animatic.ts';
-import { KIT_DEFS, POINTING } from './kit.ts';
+import { KIT_DEFS, PINNED, POINTING, SCREEN_KIT } from './kit.ts';
 
 /** The points of a node's box another node can point at (the kit's tag, flow and focus). */
 export const ANCHORS = ['center', 'top', 'bottom', 'left', 'right', 'topleft', 'topright', 'bottomleft', 'bottomright'];
@@ -32,7 +32,7 @@ export function sequenceDefs(defs: Record<string, ComponentDef>, seq: Sequence):
   return { ...defs, ...Object.fromEntries(Object.entries(seq.components ?? {}).map(([type, d]) => [type, { ...d, type }])) };
 }
 
-const TRANSFORM = new Set(['x', 'y', 'sc', 'rot', 'a']);
+const TRANSFORM = new Set(['x', 'y', 'sc', 'rot', 'a']), TRANSFORM_3D = new Set([...TRANSFORM, 'z', 'rx', 'rz']);
 export const channelOf = (clip: Sequence['clips'][number]) => clip.verb === 'enter' || clip.verb === 'exit' ? 'in' : clip.channel!;
 
 export function validate(seq: Sequence, board: Record<string, ComponentDef>): Problem[] {
@@ -66,6 +66,7 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
   const byId = new Map(seq.instances.map(n => [n.id, n]));
   const cameras = seq.instances.filter(n => n.type === 'camera');
   if (cameras.length > 1) err('camera', `${cameras.length} camera nodes: a scene has one.`);
+  if (cameras[0]?.params?.orbit !== undefined && cameras[0]?.params?.view3d !== undefined) err(`node ${cameras[0].id}`, 'is given both "view3d" and "orbit": a camera is placed one way.');
   for (const n of seq.instances) {
     if (!n.about?.trim()) err(`node ${n.id}`, 'has no description (about): what it is and how it looks here.');
     if (!defs[n.type]) err(`node ${n.id}`, `is a "${n.type}", which no component defines.`);
@@ -81,16 +82,35 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
       else if (!byId.has(ref.split('.')[0]) || ref.split('.')[0] === n.id) err(`node ${n.id}`, `points ${k} "${ref}", which is not another node of the scene.`);
       else if (ref.includes('.') && !ANCHORS.includes(ref.slice(ref.indexOf('.') + 1))) err(`node ${n.id}`, `points ${k} "${ref}": an anchor is one of ${ANCHORS.join(', ')}.`);
     }
+    // in a 3D world the kit's 2D types are drawn over the picture: pinned to a node, never inside one
+    if (PINNED.has(n.type) && n.params?.pin !== undefined) {
+      const ref = n.params.pin;
+      if (seq.dim !== '3d') err(`node ${n.id}`, 'is pinned ("pin"), which only a 3D world has: place it, or point at the node with a tag.');
+      else if (typeof ref !== 'string' || !byId.has(ref.split('.')[0]) || ref.split('.')[0] === n.id) err(`node ${n.id}`, `is pinned to "${String(ref)}", which is not another node of the scene.`);
+      else if (ref.includes('.') && !ANCHORS.includes(ref.slice(ref.indexOf('.') + 1))) err(`node ${n.id}`, `is pinned to "${ref}": an anchor is one of ${ANCHORS.join(', ')}.`);
+    }
+    if (seq.dim === '3d' && SCREEN_KIT.has(n.type) && n.parent) err(`node ${n.id}`, `is a ${n.type}, drawn over the 3D picture: it cannot stand inside "${n.parent}" (pin it to a node instead).`);
   }
 
   if (seq.transition && (!(TRANSITIONS as readonly string[]).includes(seq.transition.kind) || !(seq.transition.length >= 0 && seq.transition.length <= 3)))
     err('transition', `is ${JSON.stringify(seq.transition)}: one of ${TRANSITIONS.join(', ')}, 0–3 s long.`);
+  else if (seq.transition && seq.transition.at !== undefined && !(Array.isArray(seq.transition.at) && seq.transition.at.length === 2 && seq.transition.at.every(v => typeof v === 'number')))
+    err('transition', 'dives "at" [x, y]: the point of the scene before\'s last frame, in frame px.');
+  else if (seq.transition && seq.transition.scale !== undefined && !(seq.transition.scale > 1 && seq.transition.scale <= 40))
+    err('transition', 'zooms by a "scale" from 1 to 40.');
   const camera = cameras[0]?.id ?? 'camera';
   for (const clip of seq.clips) {
     const where = `clip ${clip.id}`;
     if (clip.target === camera) {
-      if (clip.verb !== 'keys' || (clip.channel !== 'view' && clip.channel !== 'view3d')) err(where, 'the camera takes only keys on "view" ("view3d" in a 3D sequence).');
+      if (clip.verb !== 'keys' || !['view', 'view3d', 'orbit'].includes(clip.channel ?? '')) err(where, 'the camera takes only keys on "view" ("view3d" or "orbit" in a 3D sequence).');
       if (!clip.keys?.length) err(where, 'has no keys.');
+      if (seq.dim === '3d') {
+        const orbit = Array.isArray(cameras[0]?.params?.orbit), given = cameras[0]?.params?.[orbit ? 'orbit' : 'view3d'], n = Array.isArray(given) ? given.length : 7;
+        if (orbit ? clip.channel !== 'orbit' : clip.channel === 'orbit') err(where, `keys "${clip.channel}" on a camera given ${orbit ? '"orbit": key "orbit"' : '"view3d": key "view3d"'}.`);
+        if (clip.keys?.some(k => !Array.isArray(k[1]) || (k[1].length !== 7 && k[1].length !== 8) || k[1].some(v => typeof v !== 'number')))
+          err(where, orbit ? 'keys "orbit" with something other than [target x, y, z, yaw, pitch, distance, lens] (and ortho, for an isometric camera).' : 'keys "view3d" with something other than [eye x, y, z, target x, y, z, lens] (and ortho, for an isometric camera).');
+        else if (clip.keys?.some(k => (k[1] as unknown[]).length !== n)) err(where, `keys "view3d" with ${n === 8 ? 'no ortho' : 'an ortho'} where the camera's view3d has ${n === 8 ? 'one' : 'none'}: keep the camera one kind all through the scene.`);
+      }
       continue;
     }
     const n = byId.get(clip.target);
@@ -99,7 +119,7 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
     if (!d) continue;
     const ch = channelOf(clip);
     if (clip.verb === 'keys') {
-      if (!(ch?.startsWith('at.') && TRANSFORM.has(ch.slice(3)))) err(where, `keys "${ch}": keys go on at.x, at.y, at.sc, at.rot or at.a.`);
+      if (!(ch?.startsWith('at.') && (seq.dim === '3d' ? TRANSFORM_3D : TRANSFORM).has(ch.slice(3)))) err(where, `keys "${ch}": keys go on at.x, at.y, ${seq.dim === '3d' ? 'at.z, at.rx, at.rz, ' : ''}at.sc, at.rot or at.a.`);
       if (!clip.keys?.length) err(where, 'has no keys.');
     } else if (!(ch in d.channels)) err(where, `drives "${ch}" on "${n.id}", which a ${n.type} does not have.`);
     if (!(clip.length >= 0)) err(where, 'has no length.');

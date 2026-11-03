@@ -126,7 +126,7 @@ test('longer speech keeps legacy gestures at normal speed and adds a hold before
 test('unanchored cues survive measured voice as [time, text], and a board saved with null anchors opens again', async () => {
   const { checkStoryboard } = await import('./types.ts');
   const { upgradeStoryboard } = await import('./upgrade.ts');
-  const { contentHash } = await import('./mock-plan.ts');
+  const { contentHash } = await import('./content-hash.ts');
   const doc: StoryboardDoc = { ...fixture(), look2d: undefined };
   doc.scenes = doc.scenes.map(s => ({ ...s, beats: [[0, 'Arrive'], [8, 'Move']], type: [[2, 'ORDER']], sfx: [] }));
   const next = applyMeasuredVoice(doc, recordings(doc));

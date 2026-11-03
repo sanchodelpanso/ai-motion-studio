@@ -23,9 +23,9 @@ export interface Sequence {
   /** A world in 3D (MG-19): its nodes placed in world units and drawn by 3D components in a 3D look, its camera a 3D view. */
   dim?: '3d';
   /** How it opens from the scene before (MG-11): a transition and its length; left out, the storyboard's camera note's. */
-  transition?: { kind: Transition; length: number };
-  /** Who wrote it, when, and what it cost, for a take an agent wrote. */
-  made?: Made & { notes?: string };
+  transition?: { kind: Transition; length: number; at?: [number, number]; scale?: number };
+  /** Who wrote it, when, and what it cost, for a take an agent wrote; from "draft": completed from the planner's draft (MG-20). */
+  made?: Made & { notes?: string; from?: 'draft' };
 }
 
 /** Who wrote something (an agent's take, a type's code), when, and what its model calls used: tokens, and the estimate at API prices. */
@@ -126,6 +126,8 @@ export interface ComponentDef {
   parts?: Part[];
   /** Who wrote its code, and what that used (kept with the board's or a take's type). */
   made?: Made;
+  /** The video's pictures (asset ids) that show the real thing it depicts: the component agent draws it from them (MG-21). */
+  refs?: string[];
 }
 export interface ParamSpec { kind: 'text' | 'number' | 'choice' | 'asset' | 'list'; default?: Value; about?: string }
 /**
@@ -161,6 +163,11 @@ export interface MotionDoc {
    * 3D look (dim "3d": library/looks3d/<library>), whose scenes are 3D worlds.
    */
   look: string | { library: string; version: string; dim?: '3d' };
+  /**
+   * The 3D look its 3D scenes are made in, on a board whose approach mixes 2D and 3D (MG-20): \`look\` is then its 2D
+   * look, and a sequence with dim "3d" is drawn in this one.
+   */
+  look3d?: { library: string; version: string; dim: '3d' };
   /** The components its scenes place: their vocabulary, and their code in the look once the component job wrote it. */
   components: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] }; made?: Made }>;
   sequences: Record<string, Sequence>;
@@ -178,12 +185,24 @@ export type View = [number, number, number];
 export interface FrameState {
   t: number;
   view: View;
-  /** A 3D sequence's camera: [eye x, y, z, target x, y, z, lens (vertical field of view, degrees)]. */
+  /** A 3D sequence's camera: [eye x, y, z, target x, y, z, lens (vertical field of view, degrees), ortho?]. */
   view3d?: View3D;
+  /** Which way is up in the picture, for a 3D camera that looks straight down (an orbit camera gives it). */
+  up3d?: [number, number, number];
   layers: LayerState[];
 }
-/** A 3D camera: where the eye is, what it looks at, and its vertical field of view in degrees. */
-export type View3D = [number, number, number, number, number, number, number];
+/**
+ * A 3D camera: where the eye is, what it looks at, and its vertical field of view in degrees; with an eighth number
+ * above 0, an orthographic camera (isometric, for an eye on the diagonal) showing that many world units top to bottom,
+ * seen along the eye's direction (its lens is then not used).
+ */
+export type View3D = [number, number, number, number, number, number, number] | [number, number, number, number, number, number, number, number];
+/**
+ * A 3D camera by angles, keyed as such, so a turn round the world arcs and a tilt to straight down stays upright:
+ * [target x, y, z, yaw° (where it looks from: 0 from +z, 90 from +x), pitch° (above the ground: 0 level, 90 straight
+ * down; true isometric 35.26), distance, lens°, ortho?] (ortho above 0: orthographic, that many units top to bottom).
+ */
+export type Orbit3D = View3D;
 export interface LayerState {
   /** The node's id; a part of a higher-level component is "<node>/<part>". */
   id: string;

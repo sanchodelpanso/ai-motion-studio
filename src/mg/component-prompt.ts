@@ -17,12 +17,27 @@ export interface ComponentPromptInput {
   look: { name: string; notes?: string; style: string };
   /** The base's code, for a type that extends another. */
   base?: { type: string; code: string };
+  /** The video's other kinds of thing, what each is, and the code of the nearest ones (MG-21: one drawing per kind of thing, all of a piece). */
+  siblings?: { type: string; about: string; code?: string }[];
+  /** The reference pictures attached, by name, in order. */
+  refs?: string[];
+  /** How the video is shown (library/approaches, MG-20): its fidelity rules. */
+  approach?: { name: string; body: string };
 }
+
+/** How a component is drawn to hold up in the video (MG-21): what the creator's comments on the first video asked of drawings. */
+export const FIDELITY_RULES = `# Fidelity
+- Recognisable without a caption: a real thing (a chip, a phone, a laptop, an app's window, a building) has the parts and proportions of the real one. A real interface is a faithful mock of it, never a prop picture.
+- Solid, never outline-only: filled faces; in 2.5D or isometric, blocks with real thickness and their faces shaded; a layer has height.
+- One shadow for everything lifted off the page: soft and blurred (blur about 18–30 px, offset 6–8), never a hard offset shadow; nothing else casts its own kind.
+- A brand's mark in its own colours (pic of the video's picture), never redrawn; a product's own mark beside its name, not the company's logo.
+- Detail where the eye lands, at the size it is drawn: no texture or line too fine to read at 1600 × 900, no clutter round the part the words are about.
+- Living things move: a channel or the ambient clock (x.t) keeps a feed, a screen, a running machine alive while it is on screen.`;
 
 /** Styles longer than this are sent as their card (recipe and helper signatures), not whole. */
 const WHOLE_STYLE = 40_000;
 
-export function componentPrompt({ type, def, uses, look, base }: ComponentPromptInput): string {
+export function componentPrompt({ type, def, uses, look, base, siblings, refs, approach }: ComponentPromptInput): string {
   const params = Object.entries(def.params ?? {}).map(([k, p]) => `- ${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})${p.about ? `: ${p.about}` : ''}`).join('\n') || '- (none)';
   const channels = Object.entries(def.channels).map(([k, c]) => `- ${k} (${c.kind}, rests at ${c.default}): ${c.about}`).join('\n') || '- (none)';
   const style = look.style.length <= WHOLE_STYLE ? `Its code, the style every component runs in (call its helpers):\n\`\`\`js\n${look.style}\n\`\`\`` : `${styleCard(look.style)}`;
@@ -39,6 +54,16 @@ ${base ? `It extends "${base.type}": \`base(c, p, ch, x)\` draws that one (its c
 # Every node that places it
 ${uses.map(u => `- ${u.id} (scene ${u.scene}): ${u.about}\n  params: ${JSON.stringify(u.params)} · box [x, y, w, h] from its origin: ${JSON.stringify(u.box)}${u.driven.length ? `\n  its clips: ${u.driven.join('; ')}` : ''}`).join('\n') || '- (none yet)'}
 
+${siblings?.length ? `# The video's other kinds of thing
+Every kind of thing in the video is drawn by one component, and they are drawn as one family: the same line, radius, type, shadow and level of detail. Where this one is a kind of thing another one also shows (a phone, a window, an engine), draw it the same way.
+${siblings.map(k => `- ${k.type}: ${k.about}`).join('\n')}
+${siblings.filter(k => k.code).map(k => `\nThe code of ${k.type}, for the family's hand:\n\`\`\`js\n${k.code}\n\`\`\``).join('\n')}
+
+` : ''}${refs?.length ? `# Reference pictures
+The pictures attached show the real thing (${refs.join(', ')}). Draw it from them: its shape, parts, proportions and details, in the look's hand and palette, so it is recognisable without a caption.
+
+` : ''}${FIDELITY_RULES}
+${approach?.body.trim() ? `\n# The approach: ${approach.name}\n${approach.body.trim()}\n` : ''}
 # The contract
 - Define \`function draw(c, p, ch, x)\`. Helper functions of your own may sit beside it, in the same code.
 - c is a Canvas 2D context already placed at the node's origin, the centre of its box, with its scale and opacity applied. Draw in the node's own px round (0, 0), inside its box (a glow or shadow may spill over a little). Save and restore any state you change.
@@ -66,7 +91,7 @@ export function codeProblems(code: string): string[] {
 }
 
 /** The component job in a 3D world (MG-19): the type's Three.js code in the 3D look, from its description and its nodes. */
-export function component3dPrompt({ type, def, uses, look, examples }: Omit<ComponentPromptInput, 'base'> & { examples: { type: string; code: string }[] }): string {
+export function component3dPrompt({ type, def, uses, look, examples, refs, approach }: Omit<ComponentPromptInput, 'base'> & { examples: { type: string; code: string }[] }): string {
   const params = Object.entries(def.params ?? {}).map(([k, p]) => `- ${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})${p.about ? `: ${p.about}` : ''}`).join('\n') || '- (none)';
   const channels = Object.entries(def.channels).map(([k, c]) => `- ${k} (${c.kind}, rests at ${c.default}): ${c.about}`).join('\n') || '- (none)';
   return `You write the code for one component of an explainer video set in a 3D world, in the video's 3D look, as JavaScript with Three.js. The video's scenes are graphs of nodes; every node of type "${type}" is built and moved by your code, in every scene that places one.
@@ -82,6 +107,11 @@ ${channels}
 # Every node that places it
 ${uses.map(u => `- ${u.id} (scene ${u.scene}): ${u.about}\n  params: ${JSON.stringify(u.params)}${u.driven.length ? `\n  its clips: ${u.driven.join('; ')}` : ''}`).join('\n') || '- (none yet)'}
 
+${refs?.length ? `# Reference pictures
+The pictures attached show the real thing (${refs.join(', ')}). Build it from them: its shape, parts and proportions, low-poly in the look's materials, recognisable without a caption.
+
+` : ''}${FIDELITY_RULES}
+${approach?.body.trim() ? `\n# The approach: ${approach.name}\n${approach.body.trim()}\n` : ''}
 # The contract
 - Define \`function build(p, x)\`: it returns a THREE.Object3D (a THREE.Group of meshes) for a node with params p, standing on y = 0 round its origin, about its footprint. Keep in obj.userData what update needs (the meshes it shows or moves, their places along a path).
 - Define \`function update(obj, p, ch, x)\`: it sets the object from its channels, every frame: what shows, how far it has risen, drawn on or grown. Cheap: never make geometry or materials in update; only set visible, scale, position, rotation, an InstancedMesh's count.

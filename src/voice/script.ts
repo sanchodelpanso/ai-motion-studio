@@ -160,7 +160,11 @@ export function numberWords(n: number): string {
 }
 
 /** Words the voice misreads as written, respelled the way it reads them right (the captions keep the written form). */
-const RESPELL: [RegExp, string][] = [[/\bPokémon\b/g, 'Pokemon']];
+const RESPELL: [RegExp, string][] = [
+  [/\bPokémon\b/g, 'Pokemon'],
+  // read "Z dot uh I", "kyoo-wen", "ee-uhp-TAH-link" and "in-NAH-lit" as written
+  [/\bZ(?:\.ai\b| dot A I\b)(?:\.(?=\s|$))?/g, 'Zee dot A.I.'], [/\bQwen\b/g, 'Kwen'], [/\bEoptolink\b/g, 'E-opto-link'], [/\bInnolight\b/g, 'In-o-light'],
+];
 const respell = (text: string) => RESPELL.reduce((t, [re, to]) => t.replace(re, to), text);
 
 /**

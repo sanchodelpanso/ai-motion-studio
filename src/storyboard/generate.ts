@@ -35,10 +35,12 @@ export const PLANNING_VERSION = 7;
  * that long once it is voiced at the pace it was written for.
  */
 const SCENE_PAD = 0.9;
+/** A scene's length before its voice is measured: its narration spoken at the plan's rate, and the room around it. */
+export const estimateSeconds = (narration: NarrationItem[]) => narration.reduce((n, p) => n + partSeconds(p), 0) + SCENE_PAD;
 /** The share of a video that is narration: the rest is the room around each scene and its pauses. */
 const SPOKEN_SHARE = 0.92;
 /** The rate narration in the brief's language is timed at: wordsPerSecond, before there are words to look at. */
-const speechRate = (language?: string) => /ukr|україн|russian|русск|росій/i.test(language ?? '') ? CYRILLIC_WORDS_PER_SECOND : WORDS_PER_SECOND;
+export const speechRate = (language?: string) => /ukr|україн|russian|русск|росій/i.test(language ?? '') ? CYRILLIC_WORDS_PER_SECOND : WORDS_PER_SECOND;
 
 /**
  * The planner's instructions before the guidance is added (planningSystem). Domain-neutral, and about the
@@ -144,7 +146,7 @@ const listOf = (items: string[] = []) => items.map(x => `- ${x}`).join('\n');
 export function boardPrompt(r: BoardRequest, stage: 'plan' | 'revise' = 'plan'): string {
   const seconds = Math.round(r.minutes * 60), b = r.brief, rate = speechRate(b?.language);
   const pres = r.presentation ?? b?.presentation;
-  const about = pointsOf(b?.audience.notes), objective = pointsOf(b?.objective);
+  const about = pointsOf(b?.audience?.notes), objective = pointsOf(b?.objective);
   const hook = !b?.hook || b.hook.mode === 'auto'
     ? 'Open on the question the whole video answers, with something concrete and true the viewer recognises or did not expect (a surprising fact, a real event and its stakes, a puzzle, something shown happening) that the video pays off. Never open on a definition, a correction of terms, a greeting or a list of what is coming.'
     : b.hook.mode === 'none' ? 'No attention-getter: start from something this audience recognises and say plainly what the video will let them do. Still never a definition or a correction of terms as the first sentence.'
@@ -158,7 +160,7 @@ export function boardPrompt(r: BoardRequest, stage: 'plan' | 'revise' = 'plan'):
   return [
     `Plan this video: ${(b?.topic ?? r.prompt).trim()}`,
     pres && `${sourceHeading(pres)}:\n${pres.summaryText}\n\nPresentation Instructions:\n- Ground the video explanation in the presentation's structure, facts, and progression.\n- Adapt the slide material into spoken narration and animated visual beats suited for an engaging motion graphics video.${r.slidePictures?.count ? `\n\nTHE SLIDES' PICTURES: the ${r.slidePictures.count === 1 ? 'picture attached is a picture' : `${r.slidePictures.count} pictures attached are the pictures`} from the slides, in order (${r.slidePictures.key}). They are source material as much as the notes, and where a slide has no text they are the slide: read their headings, statements, numbers, diagrams and citations, and what each diagram relates to what. Take the facts, the structure and the things they picture; name as entities the real things they show (say in "means" what each physically is), so the director depicts those. Their layout, colours and style are not the video's.` : ''}`,
-    b && `AUDIENCE: ${b.audience.name}${about.length ? `\nAbout them:\n${listOf(about)}` : ''}\nThey know:\n${listOf(b.audience.knows) || '- Nothing stated: introduce what you rely on.'}\nNew to them:\n${listOf(b.audience.newTo) || '- Nothing stated.'}`,
+    b?.audience && `AUDIENCE: ${b.audience.name}${about.length ? `\nAbout them:\n${listOf(about)}` : ''}\nThey know:\n${listOf(b.audience.knows) || '- Nothing stated: introduce what you rely on.'}\nNew to them:\n${listOf(b.audience.newTo) || '- Nothing stated.'}`,
     r.earlier?.length && `EARLIER VIDEOS THEY HAVE SEEN (what these explained counts as known; refer back to them where it helps):\n${r.earlier.map(e => `- ${e.title}${e.objective ? `: ${pointsOf(e.objective).join(' ')}` : ''}`).join('\n')}`,
     b && (objective.length ? `OBJECTIVE (what the viewer can explain afterwards):\n${listOf(objective)}` : 'OBJECTIVE: choose one that fits the topic and this audience, and state it in the lede.'),
     b?.misconceptions?.length && `MISCONCEPTIONS TO CORRECT (each one):\n${listOf(b.misconceptions)}`,
@@ -229,10 +231,10 @@ export const transliterate = (s: string) => s.replace(/[а-яіїєґёыэ]/gi,
 export const slug = (s: string, max = 40) =>
   transliterate(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max).replace(/-+$/, '');
 
-const text = (v: unknown, fallback = '') => typeof v === 'string' ? v.trim() : fallback;
+export const text = (v: unknown, fallback = '') => typeof v === 'string' ? v.trim() : fallback;
 const strings = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()).map(x => x.trim()) : [];
 const round = (n: number, step = 0.5) => Math.round(n / step) * step;
-const GREYS = ['#8E9AA6', '#AFA77C', '#C49A86', '#B98A9A', '#9FB48E', '#D9A54E'];
+export const GREYS = ['#8E9AA6', '#AFA77C', '#C49A86', '#B98A9A', '#9FB48E', '#D9A54E'];
 
 const PAUSE_SECONDS = [0.3, 20] as const;
 

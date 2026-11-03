@@ -11,7 +11,7 @@ import { compileComponents, paintFlat } from './flat.ts';
 import { Renderer3D, compile3D } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
 import type { ComponentDef, MotionPart, Sequence } from './types.ts';
-import { typeColour } from './wireframe.ts';
+import { paintPlaceholder } from './placeholder.ts';
 
 /** A scene's chosen take as the server sends it: its graph, its windows on the voice, and its components' code. */
 export interface PlayedScene {
@@ -44,8 +44,8 @@ export function motionScene(p: PlayedScene): MotionScene {
   const made = compileComponents(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
   let now = { seq: p.seq, timing };
   const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }), made, {
-    // a node whose component has no code yet shows where it is, as the workspace's wireframe has it
-    missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); },
+    // a node whose component has no code yet (a draft's, or a take's before its code is written) is its placeholder
+    missing: paintPlaceholder,
   });
   return {
     motion: p.key, played: p, timing, inFor: p.transition ? transitionLength(p.transition) : .6,
@@ -63,22 +63,20 @@ export function motionScene(p: PlayedScene): MotionScene {
 
 /**
  * A 3D take as a scene the players draw (MG-19): its world built and drawn by Three.js on a canvas of its own, which
- * each frame is laid into the player's frame. (A transition in shows as a fade from black, for now.)
+ * each frame is laid into the player's frame, its labels over it, opening on its transition in (opening).
  */
 function motionScene3d(p: PlayedScene): MotionScene {
   const glc = document.createElement('canvas'); glc.width = 1600; glc.height = 900;
   const r = new Renderer3D(glc, compile3D(p.source)), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
   let now = { seq: p.seq, timing };
-  const paint = (c: CanvasRenderingContext2D, s: number) => { r.frame(evaluate(now.seq, s, { timing: now.timing, defs: p.defs })); c.drawImage(glc, 0, 0, 1600, 900); };
-  const fadeIn = p.transition && (typeof p.transition === 'object' ? p.transition.kind : p.transition) !== 'cut' ? transitionLength(p.transition) : 0;
+  const paint = (c: CanvasRenderingContext2D, s: number) => r.draw(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }));
+  // the look's sky, round the scene while a zoom grows it out of the scene before
+  const sky = r.scene.background as { getHexString?(): string } | null, ground = sky?.getHexString ? `#${sky.getHexString()}` : '#000';
   return {
-    motion: p.key, played: p, timing, inFor: fadeIn,
+    motion: p.key, played: p, timing, inFor: p.transition ? transitionLength(p.transition) : 0,
     shown: () => now,
     preview: seq => { now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing }; generation++; },
-    frame: (c, s) => {
-      paint(c, s);
-      if (fadeIn && s < fadeIn) { c.save(); c.globalAlpha = 1 - s / fadeIn; c.fillStyle = '#000'; c.fillRect(0, 0, 1600, 900); c.restore(); }
-    },
+    frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground),
     draw: (c, s) => paint(c, s),
     background: () => {},
     palette: {},
@@ -126,4 +124,30 @@ const EMPTY = new Map<string, MotionScene>();
 export function playedMotionScene(board: string, sceneId: string): MotionScene | null {
   const b = boards.get(board);
   return b && b !== 'loading' ? b.scenes.get(sceneId) ?? null : null;
+}
+
+const eio = (p: number) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+/**
+ * A 3D scene's opening, given the scene before's last frame (prev): a cut; a fade from black; a zoom diving into a
+ * point of the scene before (it grows about that point and fades as this scene grows out of it to fill the frame);
+ * and every other kind as a dissolve from the scene before (from black without one).
+ */
+export function opening(c: CanvasRenderingContext2D, t: SceneTransition | undefined, s: number, prev: CanvasImageSource | null, paint: (c: CanvasRenderingContext2D) => void, ground = '#000') {
+  const kind = !t ? 'cut' : typeof t === 'object' ? t.kind : t, len = t ? transitionLength(t) : 0, u = len > 0 ? clamp01(s / len) : 1;
+  if (kind === 'cut' || u >= 1) { paint(c); return; }
+  const e = eio(u);
+  if (kind === 'zoom') {
+    const [px, py] = (typeof t === 'object' && t.at) || [800, 450], z = (typeof t === 'object' && t.scale) || 6;
+    const cx = px + (800 - px) * e, cy = py + (450 - py) * e;
+    c.save(); c.fillStyle = ground; c.fillRect(0, 0, 1600, 900); c.restore();
+    c.save(); const k = Math.pow(z, e - 1); c.translate(cx, cy); c.scale(k, k); c.translate(-800, -450); paint(c); c.restore();
+    if (prev) { c.save(); c.globalAlpha = 1 - clamp01((e - .3) / .55); const k = Math.pow(z, e); c.translate(cx, cy); c.scale(k, k); c.translate(-px, -py); c.drawImage(prev, 0, 0, 1600, 900); c.restore(); }
+    return;
+  }
+  paint(c);
+  c.save();
+  if (prev && kind !== 'fade') { c.globalAlpha = 1 - e; c.drawImage(prev, 0, 0, 1600, 900); }
+  else { c.globalAlpha = 1 - u; c.fillStyle = '#000'; c.fillRect(0, 0, 1600, 900); }
+  c.restore();
 }

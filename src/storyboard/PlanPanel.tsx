@@ -1,17 +1,15 @@
 // The plan's review: the brief it was planned from, its explanation, and what is still open in it.
 // This is where the plan as a whole is judged.
-import { lang, tr } from '../i18n/index.ts';
+import { tr } from '../i18n/index.ts';
 import { useState } from 'react';
 import { planApi, type FindingRequest } from './api.ts';
 import { planProblems } from './edit.ts';
 import Explanation from './Explanation.tsx';
 import PlanBrief from './PlanBrief.tsx';
-import { Change } from './ChangeView.tsx';
 import { planText } from './plan-text.ts';
 import { CopyButton } from './SelectedScenePlan.tsx';
 import { pad2, type StoryboardDoc } from './types.ts';
 
-const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 interface Props {
   doc: StoryboardDoc;
@@ -63,14 +61,6 @@ export default function PlanPanel({ doc, onRefresh, onSeek }: Props) {
       )}
       {error && <p className="error" role="alert">{error}</p>}
 
-      {!!doc.mockPlan?.corrections?.length && <div className="shot">
-        <div className="shot-head"><h3>{tr('Sketch corrections')}</h3><span className="state">{doc.mockPlan.corrections.length} {tr('kept')}</span></div>
-        <p className="hint">{tr('Hand fixes are kept here even after a scene is sketched again.')}</p>
-        {[...doc.mockPlan.corrections].reverse().map((c, i) => <details key={`${c.at}-${i}`}>
-          <summary>{name(c.scene)} {tr('· plan r')}{c.revision} · {when(c.at)}</summary>
-          <Change scene={name(c.scene)} c={{ scene: c.scene, field: 'mock plan', before: c.before, after: c.after }} />
-        </details>)}
-      </div>}
     </section>
   );
 }

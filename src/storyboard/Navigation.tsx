@@ -6,7 +6,7 @@ import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film
 
 export const WORKSPACES = [
   { id: 'plan', label: tr('Plan') },
-  { id: 'sketch', label: tr('Sketch') },
+  { id: 'sketch', label: tr('Stills') },
   { id: 'animatic', label: tr('2D animatic') },
   { id: 'motion', label: tr('Motion graph') },
   { id: 'sequence', label: tr('3D sequence') },

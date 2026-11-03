@@ -1,5 +1,6 @@
 // Writing a new storyboard from a prompt, with a scripted model: what it is asked, how a reply with broken
-// timing or references becomes a storyboard the page can play, and the job's repair turn and save.
+// timing or references becomes a storyboard the page can play, and the job's repair turn and save. The job plans
+// as a motion graph (MG-20: src/storyboard/graph-plan.ts); the prose planner's normalizer is kept for old boards.
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rm } from 'node:fs/promises';
@@ -12,7 +13,7 @@ import { STORYBOARDS_DIR, readStoryboard } from '../tools/storyboard-store.ts';
 
 const TITLE = 'ZZ Hash tables in one step';
 const ID = 'zz-hash-tables-in-one-step';
-after(() => rm(path.join(STORYBOARDS_DIR, `${ID}.json`), { force: true }));
+after(() => Promise.all([path.join(STORYBOARDS_DIR, `${ID}.json`), path.join(STORYBOARDS_DIR, 'revisions', `${ID}.json`)].map(f => rm(f, { force: true }))));
 
 /** What a model writes: mostly right, with the mistakes models make. */
 const reply = {
@@ -90,13 +91,29 @@ test('a new storyboard gets an id of its own from its title', () => {
   assert.equal(freeBoardId('???', new Set()), 'storyboard');
 });
 
+/** What a model writes in the graph planner's form: a repeated id and an unknown chapter, as models write them. */
+const graphReply = {
+  title: TITLE,
+  chapters: [{ id: 'the-problem', name: 'Problem', title: 'Finding things fast' }],
+  types: { coat: 'one coat on its hook', ticket: 'the numbered ticket the coat check hands back' },
+  scenes: [
+    { id: 'cold-open', title: 'A thousand coats', short: 'Coats', chapter: 'the-problem',
+      nodes: [{ id: 'coats', type: 'coat', about: 'rows of coats on hooks' }, { id: 't', type: 'ticket', about: 'ticket 42' }, { id: 'how', type: 'text', about: 'the question', params: { text: 'How?' } }],
+      narration: '[in coats] A coat check holds a thousand coats. You hand over yours and [in t] get a ticket. [pause 1.5: in how] How does yours come back in seconds?' },
+    { id: 'cold-open', title: 'The ticket is a number', chapter: 'unknown',
+      nodes: [{ id: 't', type: 'ticket', about: 'ticket 42, its number lit' }],
+      narration: 'The ticket is just a number. [pause 2: t.lit] It says which hook.' },
+  ],
+};
+
 test('the job sends an unusable reply back once with what was wrong, then saves the storyboard and names it', async () => {
   const seen: ChatRequest[] = [];
-  const replies = ['Sure! Here is a plan, in prose, with no JSON.', `\`\`\`json\n${JSON.stringify(reply)}\n\`\`\``];
+  const replies = ['Sure! Here is a plan, in prose, with no JSON.', `\`\`\`json\n${JSON.stringify(graphReply)}\n\`\`\``];
   const client: ChatClient = {
     async chat(req) {
       seen.push(req);
-      const content = replies[seen.length - 1];
+      // (the plan is far short of the two minutes asked: it is sent back to be filled, then the closest is kept)
+      const content = replies[Math.min(seen.length, replies.length) - 1];
       req.onToken?.(content, content);
       return { content, evalCount: 0, evalSeconds: 0, loadSeconds: 0, totalSeconds: 0, cost: 0.01 };
     },
@@ -111,22 +128,33 @@ test('the job sends an unusable reply back once with what was wrong, then saves 
   assert.equal(done.name, ID);
   assert.equal(saved, ID);
   assert.equal(done.scenes, 2);
-  assert.equal(done.cost, 0.02);
-  assert.equal(seen.length, 2);
-  assert.match(seen[1].messages.at(-1)!.content, /could not be used:\n- The reply has no JSON object in it\./);
+  assert.equal(done.cost, 0.03);
+  assert.equal(seen.length, 3);
+  // (the turns share one message list: the first repair is its fourth message, the second its sixth)
+  assert.match(seen[2].messages[3].content, /could not be used:\n- The reply has no JSON object in it\./);
+  assert.match(seen[2].messages[5].content, /seconds short/);
   const board = await readStoryboard(ID);
   assert.equal(board.title, TITLE);
-  assert.equal(board.source, 'Written from a prompt on the storyboard page');
+  assert.equal(board.source, 'Planned as a motion graph');
+  assert.equal(board.plan, 'graph');
+  assert.equal(board.approach, 'paper-2d');
+  assert.deepEqual(board.scenes.map(s => s.id), ['cold-open', 'cold-open-2'], 'a repeated id is made unique');
+  assert.equal(board.scenes[1].chapter, 'the-problem', 'an unknown chapter falls back to the last one declared');
+  assert.deepEqual(board.scenes[0].draft!.clips.map(c => `${c.verb} ${c.target}`), ['enter coats', 'enter t', 'enter how']);
+  assert.deepEqual(board.entities!.map(e => e.id), ['coat', 'ticket']);
+  // the planner is told the graph form, the approach and the planning procedure
+  assert.match(seen[0].messages[0].content, /THE NARRATION AND ITS TAGS[\s\S]*THE PLANNING PROCEDURE[\s\S]*THE APPROACH: Paper 2D/);
+  assert.match(seen[0].messages[1].content, /THE APPROACH: Paper 2D\. Every scene is 2D/);
 });
 
-// A plan in the planner's form, `words` spoken words a scene: three scenes of 48 run 63 s as a plan is timed.
+// A plan in the graph planner's form, `words` spoken words a scene: three scenes of 48 run 63 s as a plan is timed.
 const sized = (title: string, words: number) => ({
-  title, entities: [{ id: 'thing', name: 'Thing', means: 'what it is about' }],
-  chapters: [{ id: 'main', name: 'Main', title: 'Main' }], categories: { step: { label: 'Step', color: '#8E9AA6' } },
+  title, types: { thing: 'what it is about' },
+  chapters: [{ id: 'main', name: 'Main', title: 'Main' }],
   scenes: [1, 2, 3].map(i => ({
-    id: `s${i}`, title: `Scene ${i}`, short: `S${i}`, category: 'step', chapter: 'main',
-    purpose: 'Take one step.', assumes: [], establishes: ['One thing more.'], link: 'On to the next.',
-    narration: [`${Array.from({ length: words }, () => 'word').join(' ')}.`], beats: [{ says: 0, shows: 'It happens', attend: 'thing' }], type: [], sfx: [], keep: [],
+    id: `s${i}`, title: `Scene ${i}`, short: `S${i}`, chapter: 'main',
+    nodes: [{ id: 'a', type: 'thing', about: 'the thing' }],
+    narration: `[in a] ${Array.from({ length: words }, () => 'word').join(' ')}.`,
   })),
 });
 const LENGTH_IDS = ['zz-length-cut-to-fit', 'zz-length-never-fits', 'zz-length-closest'];

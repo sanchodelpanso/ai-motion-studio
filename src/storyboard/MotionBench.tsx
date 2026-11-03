@@ -91,12 +91,15 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
           const f = frames[Math.min(frames.length - 1, Math.floor(at * 30))];
           fitted.current ??= fitView(r, target.entry.type, use.params, target.entry.def);
           r.frame({ t: at, view: [800, 450, 1], view3d: orbitView(fitted.current, ob), layers: [layerOf(target.entry.type, use.params, f.ch)] });
+          c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(r.canvas, 0, 0, W, H);
           label = f.label;
         } else {
+          // the scene's world and its labels over it, the labels following what they name as the camera orbits
           const frame = evaluate(sv.seq, at, { timing, defs: data.defs });
-          r.frame({ ...frame, layers: only ? frame.layers.filter(l => only.has(l.id)) : frame.layers, view3d: orbitView(frame.view3d ?? [0, 60, 80, 0, 0, 0, 35], ob) });
+          c.setTransform(W / 1600, 0, 0, H / 900, 0, 0);
+          const moved = ob.yaw || ob.pitch || ob.zoom !== 1 || ob.x || ob.z;
+          r.draw(c, { ...frame, layers: only ? frame.layers.filter(l => only.has(l.id)) : frame.layers, view3d: orbitView(frame.view3d ?? [0, 60, 80, 0, 0, 0, 35], ob), ...(moved && { up3d: undefined }) });
         }
-        c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(r.canvas, 0, 0, W, H);
         setLive(l => ({ ms: l ? l.ms * .9 + (performance.now() - a) * .1 : performance.now() - a, label }));
         return;
       }

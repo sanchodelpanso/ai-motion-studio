@@ -9,7 +9,7 @@ import { Renderer3D, compile3D, look3dSource } from './render3d.ts';
 import { solveTiming } from './time.ts';
 import type { ComponentCode, ComponentDef, LayerState, Sequence, Value, View3D } from './types.ts';
 
-export interface Frames3DInput { style: string; codes: ComponentCode[]; seq: Sequence; defs: Record<string, ComponentDef>; times: number[]; width?: number; height?: number }
+export interface Frames3DInput { style: string; labels?: string; codes: ComponentCode[]; seq: Sequence; defs: Record<string, ComponentDef>; times: number[]; width?: number; height?: number }
 export interface Frame3D { t: number; jpeg: string; ms: number; error?: string }
 /** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
 export interface Specimen3DInput { style: string; codes: ComponentCode[]; type: string; def: ComponentDef; samples: { label: string; params: Record<string, Value> }[] }
@@ -17,18 +17,22 @@ declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Fra
 
 window.__mg3d = {
   ready: true,
-  async frames({ style, codes, seq, defs, times, width = 1600, height = 900 }) {
-    const canvas = document.createElement('canvas');
-    canvas.width = width; canvas.height = height;
-    const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes))), timing = solveTiming(seq), all = { ...KIT_DEFS, ...defs };
+  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900 }) {
+    const canvas = document.createElement('canvas'), out = document.createElement('canvas');
+    canvas.width = out.width = width; canvas.height = out.height = height;
+    const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes, labels))), timing = solveTiming(seq), all = { ...KIT_DEFS, ...defs };
+    const c = out.getContext('2d')!;
+    await document.fonts?.ready;
     try {
       return times.map(t => {
         const a = performance.now();
         try {
-          r.frame(evaluate(seq, t, { timing, defs: all }));
+          // the world, and the kit's labels over it
+          c.setTransform(width / 1600, 0, 0, height / 900, 0, 0);
+          r.draw(c, evaluate(seq, t, { timing, defs: all }));
           r.renderer.getContext().finish();
           const ms = performance.now() - a;
-          return { t, ms, jpeg: canvas.toDataURL('image/jpeg', .9) };
+          return { t, ms, jpeg: out.toDataURL('image/jpeg', .9) };
         } catch (e) { return { t, ms: 0, jpeg: '', error: (e as Error).message }; }
       });
     } finally { r.dispose(); }

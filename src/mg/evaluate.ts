@@ -2,7 +2,7 @@
 // nothing: every channel's value, every transform and the camera, which the flat path (flat.ts) hands to the
 // components' code. Seeking is playing: nothing is kept between calls.
 import type { Timing, Window } from './time.ts';
-import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, Sequence, Transform, Value, View, View3D } from './types.ts';
+import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, Orbit3D, Sequence, Transform, Value, View, View3D } from './types.ts';
 import { POINTING } from './kit.ts';
 import { channelOf, resolveDefs, sequenceDefs, validate } from './validate.ts';
 
@@ -14,7 +14,8 @@ const EASES: Record<Ease, (p: number) => number> = {
   eout: p => 1 - Math.pow(1 - p, 3),
   eio: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
   expo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
-  bout: p => { const k = 1.70158; return 1 + (k + 1) * Math.pow(p - 1, 3) + k * Math.pow(p - 1, 2); },
+  // (0 at its start exactly: the sum leaves 2e-16 there, and a component drawn at any "in" above 0 shows before it enters)
+  bout: p => { if (p <= 0) return 0; const k = 1.70158; return 1 + (k + 1) * Math.pow(p - 1, 3) + k * Math.pow(p - 1, 2); },
 };
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
@@ -88,8 +89,12 @@ export function evaluate(seq: Sequence, t: number, env: Env): FrameState {
   if (errors.length) throw new Error(`${errors[0].where}: ${errors[0].message}${errors.length > 1 ? ` (and ${errors.length - 1} more)` : ''}`);
   const defs = resolveDefs(sequenceDefs(env.defs, seq)), camera = cameraOf(seq), camId = camera?.id ?? 'camera';
   const on = new Map<string, Clip[]>();
+  // (a 3D world's camera has only its 3D view, by eye and target or by angles: its keys are on it, whichever channel
+  // they name)
+  const orbiting = seq.dim === '3d' && Array.isArray(camera?.params?.orbit);
+  const cameraChannel = seq.dim !== '3d' ? 'view' : orbiting ? 'orbit' : 'view3d';
   for (const clip of seq.clips) {
-    const key = `${clip.target}|${clip.target === camId ? 'view' : channelOf(clip)}`;
+    const key = `${clip.target}|${clip.target === camId ? cameraChannel : channelOf(clip)}`;
     on.set(key, [...on.get(key) ?? [], clip]);
   }
   for (const list of on.values()) list.sort((x, y) => env.timing.solved.get(x.id)![0] - env.timing.solved.get(y.id)![0]);
@@ -127,8 +132,22 @@ export function evaluate(seq: Sequence, t: number, env: Env): FrameState {
   };
   const layers = seq.instances.filter(i => !i.parent && i.type !== 'camera').map(layer);
   resolvePointing(layers);
-  const view3d = seq.dim === '3d' ? value(camId, 'view3d', (camera?.params?.view3d as View3D | undefined) ?? REFERENCE_VIEW3D) as View3D : undefined;
-  return { t, view: value(camId, 'view', (camera?.params?.view as View | undefined) ?? REFERENCE_VIEW) as View, ...(view3d && { view3d }), layers };
+  const view = (camera?.params?.view as View | undefined) ?? REFERENCE_VIEW;
+  if (seq.dim !== '3d') return { t, view: value(camId, 'view', view) as View, layers };
+  if (orbiting) return { t, view, ...orbitView3d(value(camId, 'orbit', camera!.params!.orbit) as Orbit3D), layers };
+  return { t, view, view3d: value(camId, 'view3d', (camera?.params?.view3d as View3D | undefined) ?? REFERENCE_VIEW3D) as View3D, layers };
+}
+
+/**
+ * An orbit camera as the eye and target it puts the camera at, and which way is up in its picture: the ground's
+ * direction away from the eye as it looks straight down, the sky's as it looks level, and between them all the way.
+ */
+export function orbitView3d(o: Orbit3D): { view3d: View3D; up3d: [number, number, number] } {
+  const [tx, ty, tz, yaw, pitch, dist, lens, ortho] = o, y = yaw * Math.PI / 180, p = Math.min(90, Math.max(-89.9, pitch)) * Math.PI / 180;
+  const d = [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)];
+  const view3d: View3D = [tx + d[0] * dist, ty + d[1] * dist, tz + d[2] * dist, tx, ty, tz, lens];
+  if (ortho) view3d.push(ortho);
+  return { view3d, up3d: [-Math.sin(y) * Math.sin(p), Math.cos(p), -Math.cos(y) * Math.sin(p)] };
 }
 
 /** A 2D affine transform, [a, b, c, d, e, f] as a canvas has it. */

@@ -75,8 +75,7 @@ export function MotionNodes({ doc, data, index, onPick, compiledFor, onOpen, onC
     if (made.made3d) {
       // a 3D world: its renderer draws on a canvas of its own, laid into the player (nodes are picked on the timeline)
       if (r3.current?.c !== made.made3d) { r3.current?.r.dispose(); const g = document.createElement('canvas'); g.width = W; g.height = H; r3.current = { c: made.made3d, r: new Renderer3D(g, made.made3d) }; }
-      r3.current.r.frame(alone && selected ? { ...frame, layers: frame.layers.filter(l => l.id === selected) } : frame);
-      c.drawImage(r3.current.r.canvas, 0, 0, W, H);
+      r3.current.r.draw(c, alone && selected ? { ...frame, layers: frame.layers.filter(l => l.id === selected) } : frame);
       hits.current = [];
       return;
     }

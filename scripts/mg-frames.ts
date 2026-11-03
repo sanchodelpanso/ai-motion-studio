@@ -28,7 +28,7 @@ console.log(`Timing: ${seq.clips.length} clips${timing.dropped.length ? `; dropp
 for (const c of seq.clips) console.log(`  ${c.id.padEnd(14)} ${timing.laid.get(c.id)!.map(v => v.toFixed(3)).join('–').padEnd(14)} → ${timing.solved.get(c.id)!.map(v => v.toFixed(3)).join('–')}`);
 
 const times = at ? at.split(',').map(Number) : Array.from({ length: Math.floor(d / every) + 1 }, (_, i) => Math.round(i * every * 1000) / 1000).filter(t => t <= d);
-const { defs } = await componentsOf(board, motion), codes = await codesFor(board, motion, sceneId), look = await lookCodeOf(doc, motion);
+const { defs } = await componentsOf(board, motion), codes = await codesFor(board, motion, sceneId), look = await lookCodeOf(doc, motion, seq.dim);
 const input: FramesInput = {
   components: seq.dim === '3d' ? '' : componentsSource(look.style, codes, look.shared, transitionOf(scene)),
   seq, defs, laid: [...timing.laid], solved: [...timing.solved], d, times, assets: readyAssets(doc), width,
@@ -46,7 +46,7 @@ try {
   // (passed as plain JSON: Playwright's types for a value this deep do not resolve)
   // a 3D world (MG-19): built and drawn by Three.js in its 3D look, on its own clock as solved
   if (seq.dim === '3d') {
-    const input3d: Frames3DInput = { style: look.style, codes: codes.filter(k => !(k.type in KIT_DEFS)), seq, defs, times, width, height: Math.round(width * 9 / 16) };
+    const input3d: Frames3DInput = { style: look.style, labels: look.labels, codes: codes.filter(k => !(k.type in KIT_DEFS)), seq, defs, times, width, height: Math.round(width * 9 / 16) };
     const got = await page.evaluate(i => window.__mg3d!.frames(JSON.parse(i) as Frames3DInput), JSON.stringify(input3d));
     for (const f of got) if (!f.error) console.log(`  ${f.t.toFixed(2)} s drawn in ${f.ms.toFixed(1)} ms`);
     frames = got.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }) }));

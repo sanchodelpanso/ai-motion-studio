@@ -1,7 +1,10 @@
 // The sequence agent (docs/motion-graph-plan.md, MG-13): one call writes a scene of the storyboard as a motion graph
-// (src/mg/sequence-prompt.ts); the graph is checked (validate, every anchor on the word it names, the clips solved on
-// the voice) and sent back with what is wrong, at most REPAIRS times. It is kept as a take beside the scene,
-// "<scene>@<take>", so the Motion graph workspace shows it next to any other; nothing else of the board changes.
+// (src/mg/sequence-prompt.ts), completing the planner's draft where the scene has one (MG-20); the graph is checked
+// (validate, every anchor on the word it names, the clips solved on the voice) and sent back with what is wrong, at
+// most REPAIRS times; then once with what the checks that need no model see (src/mg/lint.ts, MG-21: off the frame,
+// words that overlap, the voice talking over a still frame, a carried scene that opens elsewhere), and once with its
+// own frames drawn, to look at. It is kept as a take beside the scene, "<scene>@<take>", so the Motion graph
+// workspace shows it next to any other; nothing else of the board changes.
 import { addSpend, type Spend } from '../../src/agents/spend.ts';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,17 +12,30 @@ import { engineClient } from '../engine-client.ts';
 import { is3d, readLook3d } from './looks3d.ts';
 import { STILLS_DIR } from '../stills-store.ts';
 import { evaluate } from '../../src/mg/evaluate.ts';
-import { readSequenceReply, sequencePrompt, type PromptPart } from '../../src/mg/sequence-prompt.ts';
+import { readSequenceReply, sequencePrompt, videoChannels, type PromptPart } from '../../src/mg/sequence-prompt.ts';
 import { isWord, solveTiming } from '../../src/mg/time.ts';
 import type { ComponentDef, LayerState, MotionDoc, Sequence, View } from '../../src/mg/types.ts';
 import { sequenceDefs, validate, type Problem } from '../../src/mg/validate.ts';
+import { draftKept, lint, type EndState } from '../../src/mg/lint.ts';
+import { componentsSource } from '../../src/mg/flat.ts';
+import { transitionOf } from '../../src/storyboard/animatic.ts';
+import { readyAssets } from '../../src/storyboard/assets.ts';
+import type { FramesInput } from '../../src/mg/render-page.ts';
+import { readyMgPage } from './page.ts';
+import { readApproach } from '../approaches.ts';
+import { shareTypes } from './share.ts';
+import { componentRunning } from './component-agent.ts';
+import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
 import { extractJson } from '../../src/storyboard/generate.ts';
 import { durationOf } from '../../src/storyboard/types.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
-import { componentsOf, readMotion, sayWords, timingOf, wordAtIn, writeMotion } from './store.ts';
+import { codesFor, componentsOf, lookCodeOf, readMotion, sayWords, timingOf, wordAtIn, writeMotion } from './store.ts';
 import type { ChatMessage } from '../../src/agents/ollama.ts';
 import type { StoryboardDoc } from '../../src/storyboard/types.ts';
+
+/** How a follow-up (the checks, the look at the frames) is answered: the changes alone, as ops on the graph. */
+const OPS_FORM = '{"ops": [ … ]}, each one of {"op": "set", "path": "instances.<id>.at.x" (or .at.y, .at.sc, .box, .params.<name>, .about), "value": …} · {"op": "set", "path": "clips.<id>.length" (or .start), "value": …} · {"op": "add", "instance": { a whole node }} · {"op": "remove", "id": "<node id>"} · {"op": "clip", "clip": { a whole clip, new or in place of the one with its id }} · {"op": "unclip", "id": "<clip id>"}.';
 
 /** Sends back a graph with errors, at most this many times. */
 const REPAIRS = 2;
@@ -35,6 +51,8 @@ export interface SequenceRequest {
   /** The look, for a board with no motion graph yet. */
   look?: { library: string; version: string };
   engine?: string; model?: string; effort?: string;
+  /** Leave out the look at its own frames (the checks without a model still run). */
+  noReview?: boolean;
 }
 
 const bare = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, '');
@@ -57,7 +75,8 @@ function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: 
   const all = sequenceDefs(defs, seq);
   // (in a 3D world, nodes are placed in world units: no box to see on a frame)
   if (seq.dim !== '3d') for (const n of seq.instances) {
-    if (n.type === 'camera' || n.type === 'group' || !all[n.type]) continue;
+    // (a flow or a focus draws between, or round, the nodes it points at: it is placed at the origin, with no box)
+    if (n.type === 'camera' || n.type === 'group' || n.type === 'flow' || n.type === 'focus' || !all[n.type]) continue;
     const [w, h] = n.box ? [n.box[2], n.box[3]] : all[n.type].size ?? [0, 0];
     if (!(w * (n.at?.sc ?? 1) >= 16 && h * (n.at?.sc ?? 1) >= 16)) out.push({ level: 'error', where: `node ${n.id}`, message: `draws in a box of ${w} × ${h} px round its origin, too small to see where it is: give it "box": [x, y, w, h] covering where it draws, in its own px from its origin.` });
   }
@@ -71,7 +90,7 @@ function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: 
 
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
 /** How a sequence ends: the camera's view and every node still drawn, a line each, for the scene after to carry on from. */
-function endOf(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<string, ComponentDef>): { key: string; view: View; nodes: string[] } {
+function endOf(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<string, ComponentDef>): { key: string; view: View; nodes: string[]; state: EndState } {
   const seq = motion.sequences[key], scene = doc.scenes.find(s => s.id === seq.scene)!, d = durationOf(scene);
   const frame = evaluate(seq, d - .001, { timing: timingOf(doc, motion, key), defs });
   const line = (l: LayerState, inside?: string): string[] => {
@@ -80,7 +99,8 @@ function endOf(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<
     const own = `${l.id} (${l.type}) at (${r3(l.at.x)}, ${r3(l.at.y)})${l.at.sc !== 1 ? ` scale ${r3(l.at.sc)}` : ''}${l.at.rot ? ` rot ${r3(l.at.rot)}` : ''}${l.at.a < 1 ? ` opacity ${r3(l.at.a)}` : ''}${inside ? ` inside ${inside}` : ''}, box ${JSON.stringify(l.box)}${Object.keys(l.params).length ? `, params ${JSON.stringify(l.params)}` : ''}${chs ? `, channels ${chs}` : ''}: ${l.about.split(/(?<=\.)\s/)[0]}`;
     return [own, ...(l.composite ? [] : l.children.flatMap(c => line(c, l.id)))];
   };
-  return { key, view: frame.view.map(r3) as View, nodes: frame.layers.flatMap(l => line(l)) };
+  const state: EndState = { view: frame.view.map(r3) as View, nodes: frame.layers.filter(l => l.at.a > .01 && (l.ch.in ?? 1) > .01 && l.type !== 'camera').map(l => ({ id: l.id, type: l.type, x: l.at.x, y: l.at.y })) };
+  return { key, view: frame.view.map(r3) as View, nodes: frame.layers.flatMap(l => line(l)), state };
 }
 
 const running = new Map<string, string>();
@@ -97,14 +117,48 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
   const doc = await readStoryboard(r.board), scene = doc.scenes.find(s => s.id === r.scene);
   if (!scene) throw new Error(`"${doc.title}" has no scene "${r.scene}".`);
-  const motion: MotionDoc = await readMotion(r.board) ?? (r.look ? { version: 1, look: r.look, components: {}, sequences: {} } : (() => { throw new Error('This board has no motion graph yet: say which library look it is in ({library, version}).'); })());
-  // The look as the brief describes it: its words, palette, recipe and what its helpers depict.
-  const look = is3d(motion)
-    ? await (async () => { const l = await readLook3d((motion.look as { library: string }).library); return { name: l.name, notes: l.notes, style: l.style, dim: '3d' as const }; })()
+  let motion: MotionDoc = await readMotion(r.board) ?? (r.look ? { version: 1, look: r.look, components: {}, sequences: {} } : (() => { throw new Error('This board has no motion graph yet: say which library look it is in ({library, version}).'); })());
+  // One type per kind of thing for the whole video (MG-20, MG-21): the types earlier takes made for themselves that the
+  // planner named, and those of the things this scene carries on from, are made the board's before it is written, so
+  // it places them as known types (and their code is written once) instead of placing a type no one defines here.
+  if (!r.fresh && !componentRunning(r.board)) {
+    const named = new Set((doc.entities ?? []).map(e => e.id)), carried = new Set(scene.draft?.nodes.map(n => n.type) ?? []);
+    const earlier = new Set(doc.scenes.slice(0, doc.scenes.indexOf(scene)).map(s => s.id)), before = doc.scenes[doc.scenes.indexOf(scene) - 1];
+    // the take this scene carries on from gives all its types: its things may stay on screen, and be built on
+    const from = r.after ?? (before && [r.take && `${before.id}@${r.take}`, before.id].find(k => k && motion.sequences[k]));
+    let shared = 0;
+    for (const [key, q] of Object.entries(motion.sequences)) {
+      if (!earlier.has(q.scene) || !q.components) continue;
+      const types = Object.keys(q.components).filter(t => key === from || named.has(t) || carried.has(t));
+      if (types.length) shared += (await shareTypes(r.board, key, types)).shared.length;
+    }
+    if (shared) { motion = (await readMotion(r.board))!; log(`Made ${shared} type${shared === 1 ? '' : 's'} of earlier takes the board's, for this scene to place.`); }
+    // a board type the planner named takes every channel the drafts drive on it, so no scene has to drop a change
+    let grown = 0;
+    for (const [t, d] of Object.entries(motion.components)) {
+      if (!named.has(t)) continue;
+      const missing = videoChannels(doc, t).filter(ch => !(ch in d.channels));
+      if (!missing.length) continue;
+      d.channels = { ...d.channels, ...Object.fromEntries(missing.map(ch => [ch, { kind: 'progress' as const, default: 0, about: `${ch}: 0 before, 1 after (a change the plan drives on it)` }])) };
+      grown += missing.length;
+      log(`"${t}" gains the channel${missing.length === 1 ? '' : 's'} ${missing.join(', ')} the plan drives on it${d.code ? ': its code does not draw them yet; write the type again (POST …/motion/component) once the graphs are settled' : ''}.`);
+    }
+    if (grown) await writeMotion(r.board, motion);
+  }
+  // The look as the brief describes it: its words, palette, recipe and what its helpers depict. A 3D scene of a board
+  // that mixes 2D and 3D is written in the board's 3D look.
+  const world = is3d(motion) ? (motion.look as { library: string }).library : scene.draft?.dim === '3d' ? motion.look3d?.library : undefined;
+  if (scene.draft?.dim === '3d' && !world) throw new Error(`"${scene.title}" is a 3D world, and this board has no 3D look: pick one (POST …/motion/look {look3d}).`);
+  const look = world
+    ? await (async () => { const l = await readLook3d(world); return { name: l.name, notes: l.notes, style: l.style, dim: '3d' as const }; })()
     : typeof motion.look === 'string'
     ? (() => { const l = doc.looks2d?.find(x => x.id === motion.look); if (!l) throw new Error(`No look ${motion.look}.`); return { name: l.name, notes: l.notes, spec: l.spec, style: l.style }; })()
     : await (async () => { const lib = await readLibraryLook((motion.look as { library: string }).library), v = versionOf(lib, (motion.look as { version: string }).version); return { name: lib.name, notes: v.notes, spec: v.spec, style: v.sketch?.style ?? '' }; })();
   const { defs } = await componentsOf(r.board, motion);
+  // the approach the video is shown in, read beside the look's recipe
+  const approach = doc.approach || doc.plan === 'graph' ? await readApproach(doc.approach).catch(() => undefined) : undefined;
+  // (a 3D world on a board in 2D is offered none of its 2D types to place)
+  const offered = r.fresh || (world && !is3d(motion)) ? {} : defs;
   const parts = sayWords(doc, scene.id), wordAt = wordAtIn(doc, scene.id), duration = durationOf(scene);
   const prev = doc.scenes[doc.scenes.indexOf(scene) - 1];
   const afterKey = r.after ?? (prev && [r.take && `${prev.id}@${r.take}`, prev.id].find(k => k && motion.sequences[k]));
@@ -122,7 +176,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   if (pictures.length) log(`With ${pictures.length} still${pictures.length > 1 ? 's' : ''} of the scene as its design.`);
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0, spend: Spend | undefined;
-  const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: r.fresh ? {} : defs, before, stills: pictures.map(p => ({ t: p.t, prompt: p.prompt })) }), ...(pictures.length && { images: pictures.map(p => p.b64) }) }];
+  const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: offered, before, stills: pictures.map(p => ({ t: p.t, prompt: p.prompt })), ...(approach && { approach: { name: approach.name, body: approach.body } }) }), ...(pictures.length && { images: pictures.map(p => p.b64) }) }];
   let result: { sequence: Sequence; notes: string } | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${key}…`);
@@ -136,16 +190,78 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
       continue;
     }
     if ('dim' in look) result.sequence.dim = '3d';
-    problems = problemsOf(result.sequence, defs, parts, wordAt, duration, !r.fresh);
+    problems = problemsOf(result.sequence, defs, parts, wordAt, duration, Object.keys(offered).length > 0);
     const errors = problems.filter(p => p.level === 'error');
-    log(`${result.sequence.instances.length} nodes, ${result.sequence.clips.length} clips, ${Object.keys(result.sequence.components ?? {}).length} types of its own; ${errors.length} errors, ${problems.length - errors.length} warnings.`);
+    log(`${result.sequence.instances.length} nodes, ${result.sequence.clips.length} clips, ${Object.keys(result.sequence.components ?? {}).length} types of its own; ${errors.length} errors, ${problems.length - errors.length} warnings.${errors.length ? ` ${errors.slice(0, 4).map(p => `${p.where}: ${p.message}`).join(' | ')}` : ''}`);
     if (!errors.length) break;
     messages.push({ role: 'user', content: `The graph has these problems. Fix them and reply again with the whole JSON object, nothing else:\n${errors.map(p => `- ${p.where}: ${p.message}`).join('\n')}` });
   }
   if (!result) throw new Error(`No usable graph came back: ${problems.map(p => p.message).join(' ')}`);
+
+  // What the checks that need no model see (MG-21), sent back once: fixed, or kept with the agent's reason.
+  const spokenAt = parts.filter(p => p.say).map(p => [p.words.find(w => w.t != null)?.t ?? p.start, p.end] as const);
+  const speech: [number, number] | undefined = spokenAt.length ? [spokenAt[0][0], spokenAt.at(-1)![1]] : undefined;
+  const lintOf = (seq: Sequence) => { try { return [...(scene.draft ? draftKept(seq, scene.draft) : []), ...lint(seq, { timing: solveTiming(seq, { duration, wordAt }), defs, duration, speech, before: before?.state })]; } catch { return []; } };
+
+  // A follow-up's changes as ops on the graph: kept when they apply and pass, else the graph before them stays, and why is said.
+  const applyReply = (reply: string, what: string) => {
+    try {
+      const ops = (extractJson(reply) as { ops?: Op[] }).ops ?? [];
+      if (!ops.length) { log(`It changed nothing for ${what}.`); return; }
+      const all = { ...defs, ...Object.fromEntries(Object.entries(result!.sequence.components ?? {}).map(([t, d]) => [t, { type: t, ...d }])) };
+      const applied = applyOps(result!.sequence, ops, { by: 'model', defs: all });
+      if (refused(applied)) { log(`Its changes for ${what} were refused (${applied.error}): the graph before them is kept.`); return; }
+      const p2 = problemsOf(applied.seq, defs, parts, wordAt, duration, Object.keys(offered).length > 0), bad = p2.filter(p => p.level === 'error');
+      if (bad.length) { log(`Its changes for ${what} did not pass (${bad[0].where}: ${bad[0].message}): the graph before them is kept.`); return; }
+      result = { ...result!, sequence: applied.seq }; problems = p2;
+      log(`It changed what ${what} showed: ${ops.length} op${ops.length === 1 ? '' : 's'}.`);
+    } catch { log(`Its changes for ${what} could not be read: the graph before them is kept.`); }
+  };
+  const seen = lintOf(result.sequence);
+  if (seen.length) {
+    log(`The checks see ${seen.length} thing${seen.length === 1 ? '' : 's'} to fix…`);
+    messages.push({ role: 'user', content: `The graph passes, but these checks of how it reads on screen do not. Fix each one where it is wrong; leave one that is right as it is. Reply with only the changes, as one JSON object of ops, nothing else: ${OPS_FORM}\n${seen.map(p => `- ${p.where}: ${p.message}`).join('\n')}` });
+    const reply = await chat.chat({ model, messages, job: `motion:sequence ${key} checks` });
+    cost += reply.cost ?? 0; spend = addSpend(spend, reply);
+    messages.push({ role: 'assistant', content: reply.content });
+    applyReply(reply.content, 'the checks');
+  }
+
+  // It looks at its own frames once (2D: each moment just after it settles, types with no code as placeholders).
+  if (!r.noReview && !world && engine !== 'ollama') {
+    try {
+      const frames = await drawFrames(doc, motion, result!.sequence, defs, duration);
+      if (frames.length) {
+        log(`Looking at ${frames.length} frames of it…`);
+        messages.push({ role: 'user', content: `Here is your scene drawn at ${frames.map(f => `${f.t} s`).join(', ')} (in this order; a type with no code yet is a dashed box at its box, with its channels as bars). Look at each against the draft, the narration and "How it reads on screen": something off the frame or crowded, words overlapping or unreadable, an empty half of the frame, the eye with nowhere to go. If it is right, reply OK. Otherwise reply with only the changes, as one JSON object of ops, nothing else: ${OPS_FORM}`, images: frames.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, '')) });
+        const reply = await chat.chat({ model, messages, job: `motion:sequence ${key} look` });
+        cost += reply.cost ?? 0; spend = addSpend(spend, reply);
+        if (/^\s*OK\.?\s*$/i.test(reply.content)) log('It found its frames right.'); else applyReply(reply.content, 'its frames');
+      }
+    } catch (e) { log(`Its frames could not be drawn to look at: ${(e as Error).message.split('\n')[0]}`); }
+  }
+  const final = result!;
   // Saved even with errors left, so they can be looked at in the workspace (it lists them and does not play it).
   const latest = await readMotion(r.board) ?? motion;
-  latest.sequences[key] = { ...result.sequence, made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }), notes: result.notes } };
+  latest.sequences[key] = { ...final.sequence, made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }), notes: final.notes, ...(scene.draft && { from: 'draft' as const }) } };
   await writeMotion(r.board, latest);
   return { key, problems, cost, spend };
 }
+
+/** A take's frames at the moments it settles (at most six), drawn on the render page in the look, placeholders where a type has no code. */
+async function drawFrames(doc: StoryboardDoc, motion: MotionDoc, seq: Sequence, defs: Record<string, ComponentDef>, d: number): Promise<{ t: number; jpeg: string }[]> {
+  const scene = doc.scenes.find(s => s.id === seq.scene)!, timing = solveTiming(seq, { duration: d, wordAt: wordAtIn(doc, seq.scene) });
+  const moments = new Map<string, number>();
+  for (const c of seq.clips) { const w = timing.solved.get(c.id); if (w) moments.set(c.moment ?? c.id, Math.max(moments.get(c.moment ?? c.id) ?? 0, w[1])); }
+  const all = [...new Set([...moments.values()].map(t => Math.round(Math.min(d - .05, t + .15) * 10) / 10))].sort((a, b) => a - b);
+  const times = all.length <= 6 ? all : Array.from({ length: 6 }, (_, k) => all[Math.round(k * (all.length - 1) / 5)]);
+  if (!times.length) return [];
+  // the board's code for the types it shares, and none for the take's own (not written yet)
+  const look = await lookCodeOf(doc, motion), board = { ...motion, sequences: { ...motion.sequences, __look: { ...seq, components: {} } } };
+  const codes = (await codesFor(doc.id, board, '__look')).filter(k => !(k.type in (seq.components ?? {})));
+  const input: FramesInput = { components: componentsSource(look.style, codes, look.shared, seq.transition ?? transitionOf(scene)), seq, defs, laid: [...timing.laid], solved: [...timing.solved], d, times, assets: readyAssets(doc), width: 800 };
+  const page = await readyMgPage();
+  const frames = await page.evaluate(i => window.__mg!.frames(JSON.parse(i) as FramesInput), JSON.stringify(input));
+  return frames.filter(f => !f.error);
+}
+

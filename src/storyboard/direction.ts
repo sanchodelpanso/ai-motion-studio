@@ -4,7 +4,7 @@
 // sketch mock, which stays for review only: the director never gets the mock's plan, frames or code.
 import type { LookApplication } from '../looks/library.ts';
 import { TRANSITIONS, lookLines, subjectSection, type Transition } from './animatic.ts';
-import { contentHash } from './mock-plan.ts';
+import { contentHash } from './content-hash.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type LookSpec, type StoryboardDoc } from './types.ts';
 
 export interface DirectedThing {
@@ -138,7 +138,7 @@ View: ${shot.view}. Opens: ${shot.opens} Closes: ${shot.closes}${shot.carries?.l
     `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
     doc.lede ?? '',
     `${timecode(doc.duration)} long, ${doc.scenes.length} scenes.`,
-    brief && `## Who it is for\n${brief.audience.name}: knows ${brief.audience.knows.join('; ') || 'the basics'}; new to ${brief.audience.newTo.join('; ') || 'the topic'}.${brief.objective ? `\nObjective: ${brief.objective}` : ''}`,
+    brief?.audience && `## Who it is for\n${brief.audience.name}: knows ${brief.audience.knows.join('; ') || 'the basics'}; new to ${brief.audience.newTo.join('; ') || 'the topic'}.${brief.objective ? `\nObjective: ${brief.objective}` : ''}`,
     depict.length ? `## ${fixed ? 'Things to depict now (depict each once)' : 'Entities (depict each once)'}\n${(doc.entities ?? []).filter(e => depict.includes(e.id)).map(e => `- ${e.id}: ${e.name}, ${e.means}${e.states?.length ? `; states: ${e.states.join(', ')}` : ''}`).join('\n')}` : '',
     doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
     doc.production?.continuity?.length ? `## Continuity rules from the plan\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',

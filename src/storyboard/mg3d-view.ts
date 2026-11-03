@@ -26,7 +26,8 @@ export function orbit(v: View3D, o: Orbit): View3D {
   const s = new THREE.Spherical().setFromVector3(eye);
   s.theta += o.yaw; s.phi = Math.min(Math.PI / 2 - .02, Math.max(.05, s.phi - o.pitch)); s.radius /= o.zoom;
   const e = new THREE.Vector3().setFromSpherical(s).add(t);
-  return [e.x, e.y, e.z, t.x, t.y, t.z, v[6]];
+  // an orthographic camera comes closer by showing less
+  return v[7] ? [e.x, e.y, e.z, t.x, t.y, t.z, v[6], v[7] / o.zoom] : [e.x, e.y, e.z, t.x, t.y, t.z, v[6]];
 }
 
 /** One renderer for every still of a look's compiled components (a page has only a few WebGL contexts to give). */

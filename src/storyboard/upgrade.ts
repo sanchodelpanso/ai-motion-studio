@@ -4,7 +4,7 @@
 // (the Session 0 baseline) stays as it is on disk. Cues get the part they land with, marked inferred, and the
 // sketches and looks drawn for the scene keep matching it: the upgrade changes how the scene is written, not
 // what it says.
-import { contentHash, legacyContentHash } from './mock-plan.ts';
+import { contentHash, legacyContentHash } from './content-hash.ts';
 import { SENTENCE_BREAK, beatsOf, partAt, type Cue, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
 type LegacyItem = string | { id?: unknown; pause?: unknown; say?: unknown; [k: string]: unknown };
