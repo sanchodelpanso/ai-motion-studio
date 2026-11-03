@@ -2030,6 +2030,37 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .tag-empty p { margin: 0 0 4px; color: var(--text); }
 .tag-empty span { font-size: var(--text-caption); }
 
+/* YouTube workspace (YouTubePanel.tsx): title, description, chapters and hashtags above the tag research. */
+.youtube-panel { display: grid; gap: 14px; max-width: 1180px; }
+.yt-generate .actions { align-items: center; }
+.yt-generate .hint, .yt-generate .error { margin: 10px 0 0; }
+.yt-section { display: grid; gap: 10px; min-width: 0; }
+.yt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0; }
+.yt-head h2, h2.yt-head { margin: 0; font-size: var(--text-heading); }
+.yt-head .hint { flex: 1; min-width: 0; margin: 0; }
+.yt-head .quiet { margin-left: auto; }
+.yt-head .quiet + .quiet { margin-left: 0; }
+.yt-count { color: var(--faint); font: var(--text-label) var(--mono); font-variant-numeric: tabular-nums; }
+.yt-count.long { color: var(--warn); }
+.yt-count.over { color: var(--err); }
+.yt-section input:not([type="radio"]), .yt-description { width: 100%; min-width: 0; box-sizing: border-box; }
+.yt-title { font-size: var(--text-body); font-weight: 550; }
+.yt-description { resize: vertical; line-height: 1.5; font: inherit; font-size: var(--text-ui); }
+.yt-titles { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; }
+.yt-titles legend { padding: 0; margin-bottom: 4px; }
+.yt-titles label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: var(--text-ui); }
+.yt-titles label:hover { background: var(--panel2); }
+.yt-titles label:has(input:checked) { background: var(--panel2); }
+.yt-section p.hint { margin: 0; }
+.yt-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.yt-chapters li { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 10px; }
+.yt-time { color: var(--muted); font: var(--text-caption) var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.yt-problems { margin: 0; padding-left: 18px; display: grid; gap: 3px; color: var(--warn); font-size: var(--text-caption); }
+.yt-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.yt-tags span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: var(--text-caption) var(--mono); }
+.yt-tags span.shown { border-color: var(--accent); color: var(--text); }
+.yt-tags-h { margin-top: 6px; }
+
 /* Assets: the real-world pictures the video shows, from proposal to file */
 .assets-panel, .sb .asset-modal { --checker-a: #F4F5F7; --checker-b: #E2E5E9; }
 .assets-panel { display: grid; gap: 18px; }

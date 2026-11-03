@@ -96,7 +96,7 @@ export default function TagExplorer({ doc }: { doc: StoryboardDoc }) {
   };
 
   return <section className="tag-explorer" aria-labelledby="tag-explorer-h">
-    <h2 className="visually-hidden" id="tag-explorer-h">Tag Explorer</h2>
+    <h3 className="visually-hidden" id="tag-explorer-h">Tag Explorer</h3>
 
     <div className="tag-setup">
       <div className="tag-card">

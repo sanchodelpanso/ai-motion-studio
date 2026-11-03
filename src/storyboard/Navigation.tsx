@@ -2,7 +2,7 @@ import { tr } from '../i18n/index.ts';
 import { createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
-import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Shapes, ShieldCheck, Tag, Workflow, X, type LucideIcon } from 'lucide-react';
+import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Shapes, ShieldCheck, TvMinimalPlay, Workflow, X, type LucideIcon } from 'lucide-react';
 
 export const WORKSPACES = [
   { id: 'plan', label: tr('Plan') },
@@ -16,7 +16,7 @@ export const WORKSPACES = [
   { id: 'objects', label: tr('Objects') },
   { id: 'assets', label: tr('Assets') },
   { id: 'thumbnails', label: tr('Thumbnails') },
-  { id: 'tags', label: 'Tag Explorer' },
+  { id: 'tags', label: 'YouTube' },
   { id: 'final', label: tr('Final review') },
   { id: 'export', label: tr('Export') },
   { id: 'production', label: tr('Production notes') },
@@ -39,7 +39,7 @@ const WORKSPACE_ICONS: Record<Workspace, LucideIcon> = {
   objects: Shapes,
   assets: Images,
   thumbnails: ImageIcon,
-  tags: Tag,
+  tags: TvMinimalPlay,
   final: ShieldCheck,
   export: Download,
   production: NotebookPen,

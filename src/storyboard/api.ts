@@ -7,6 +7,7 @@ import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, Asse
 import type { Spend } from '../agents/spend.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
+import type { YoutubeGenerateRequest, YoutubeGeneration } from './youtube.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
@@ -235,6 +236,8 @@ export const objectsApi = {
 export const tagExplorerApi = {
   generate: (name: string, request: TagGenerateRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/tags/generate`, send('POST', request)).then(r => json<TagGeneration>(r)),
   score: (name: string, request: TagScoreRequest, signal?: AbortSignal) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/tags/score`, { ...send('POST', request), signal }).then(r => json<TagScore>(r)),
+  /** Titles, description, chapter titles and hashtags for YouTube (src/storyboard/youtube.ts), not written to the storyboard. */
+  youtube: (name: string, request: YoutubeGenerateRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/youtube/generate`, send('POST', request)).then(r => json<YoutubeGeneration>(r)),
 };
 
 export const shotApi = {

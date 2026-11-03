@@ -1,19 +1,30 @@
-// What a video is published with: its YouTube tags and its thumbnails.
+// What a video is published with: its YouTube title, description, chapters, hashtags and tags, and its thumbnails.
 import type { ShotEngine } from '../../src/storyboard/api.ts';
 import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobStatus } from '../thumbnail-job.ts';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../../src/storyboard/thumbnail.ts';
 import { generateVideoTags, scoreVideoTag, tagGenerateErrors, tagScoreErrors } from '../tag-explorer.ts';
+import { generateYoutubeMeta, youtubeGenerateErrors } from '../youtube-meta.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { readBody, reply, type Routes } from '../http.ts';
 import { ENGINES } from './common.ts';
 
 /**
+ *   POST  /api/storyboards/<name>/youtube/generate {engine, model, effort?, only?: 'chapters', previous?}: titles, description,
+ *         chapter titles, hashtags (or only new chapter titles)
  *   POST  /api/storyboards/<name>/tags/generate   generate 100 relevant YouTube tags with the selected AI model
  *   POST  /api/storyboards/<name>/tags/score      score one tag through TubeBuddy (server-throttled)
  *   POST  /api/storyboards/<name>/thumbnails      {look, prompt, count, engine, model, effort?}: draw thumbnails in a 2D look
  *   GET   …/thumbnails/status, POST …/thumbnails/cancel, POST …/thumbnails/delete {id}
  */
 export const publishingRoutes: Routes = async (req, res, url, query) => {
+  const youtube = /^\/api\/storyboards\/([^/]+)\/youtube\/generate$/.exec(url);
+  if (youtube) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse(await readBody(req)), wrong = youtubeGenerateErrors(body);
+    if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
+    return reply(res, 200, await generateYoutubeMeta(await readStoryboard(decodeURIComponent(youtube[1])), body));
+  }
+
   const tags = /^\/api\/storyboards\/([^/]+)\/tags\/(generate|score)$/.exec(url);
   if (tags) {
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });

@@ -4,7 +4,7 @@
 // (and the web, with Claude) and keeps it in the project; a logo is finished as an SVG (redrawn by a model) or a PNG
 // cut out of its background here. Ready assets are drawn in the 2D look with pic() (src/storyboard/assets.ts).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Check, Code, Loader2, MessageSquare, PenTool, Scissors, Search, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
+import { Check, Code, Download, Loader2, MessageSquare, PenTool, Scissors, Search, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { chatInsert, onOpenAsset } from '../chat/context.ts';
 import { Overlay, useModalFocus } from './LookPicker.tsx';
@@ -22,6 +22,7 @@ const FORMAT_LABEL: Record<AssetFormat, string> = { svg: 'SVG or transparent PNG
 const FORMAT_WANTED: Record<AssetFormat, string> = { svg: 'an SVG or a transparent PNG', png: 'a PNG', jpg: 'a photo' };
 const SOURCE_LABEL: Record<AssetCandidate['source'], string> = { simpleicons: 'Simple Icons', wikipedia: 'Wikipedia', commons: 'Wikimedia Commons', openverse: 'Openverse', web: 'The web' };
 const MIME_LABEL: Record<AssetFile['mime'], string> = { 'image/svg+xml': 'SVG', 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/webp': 'WebP' };
+const MIME_EXT: Record<AssetFile['mime'], string> = { 'image/svg+xml': 'svg', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 const BACKDROP_KEY = 'cs-motion.storyboard.asset-backdrop';
 
 function howLabel(f: AssetFile): string {
@@ -88,6 +89,13 @@ const usable = (a: StoryAsset) => a.status === 'accepted' && !!a.file;
 const raster = (a: StoryAsset) => !!a.file && a.file.mime !== 'image/svg+xml';
 const vectorable = (a: StoryAsset) => raster(a) && (a.kind === 'logo' || a.kind === 'icon' || a.format === 'svg');
 const picCall = (a: StoryAsset) => `pic(c, '${a.id}', x, y, w, h)`;
+/** Saves a file of an asset to the computer as it is kept in the project: its current one named by the id pic() takes. */
+function download(a: StoryAsset, f: AssetFile) {
+  const link = document.createElement('a');
+  link.href = `/${f.src}`;
+  link.download = f === a.file ? `${a.id}.${MIME_EXT[f.mime]}` : f.src.split('/').pop()!;
+  link.click();
+}
 const confirmRemove = (a: StoryAsset) => confirm(tr('Delete “{name}”{files}? You can’t undo this.', { name: a.name, files: a.file ? tr(' and its pictures') : '' }));
 
 /** One icon of a tile, its words as its tooltip. */
@@ -131,6 +139,7 @@ function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFi
       </>}
       {a.status === 'rejected' && <IconButton icon={Undo2} label={tr('Accept instead')} disabled={locked} onClick={() => change({ status: 'accepted' })} />}
       <IconButton icon={MessageSquare} label={`${tr('Ask in chat')}: ${assetRef(undefined, a.id)}`} onClick={() => chatInsert(assetRef(undefined, a.id))} />
+      {a.file && <IconButton icon={Download} label={`${tr('Download')} ${a.id}.${MIME_EXT[a.file.mime]}`} onClick={() => download(a, a.file!)} />}
       {usable(a) && <IconButton icon={copied ? Check : Code} label={copied ? tr('Copied') : `${tr('Copy')} ${picCall(a)}`} onClick={() => void copy()} />}
       <IconButton icon={Trash2} label={tr('Delete asset')} tone="danger" disabled={locked} onClick={() => { if (confirmRemove(a)) run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] })); }} />
     </div>
@@ -182,6 +191,9 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
             <button type="button" className="asset-chat" onClick={() => { chatInsert(assetRef(undefined, a.id)); onClose(); }} title={`${tr('Point the chat at this asset')}: ${assetRef(undefined, a.id)}`}>
               <MessageSquare aria-hidden="true" />{tr('Ask in chat')}
             </button>
+            {a.file && <button type="button" className="asset-chat" onClick={() => download(a, a.file!)} title={`${tr('Download')} ${a.id}.${MIME_EXT[a.file.mime]}`}>
+              <Download aria-hidden="true" />{tr('Download')}
+            </button>}
           </p>
           {editing
             ? <AssetEditor doc={doc} asset={a} onCancel={() => setEditing(false)} onSave={c => { setEditing(false); change(c); }} />
@@ -250,6 +262,7 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
               <figcaption>
                 <span className="hint">{MIME_LABEL[f.mime]} · {howLabel(f)}</span>
                 <button type="button" className="quiet" disabled={locked} onClick={() => run(`use:${a.id}`, () => assetsApi.use(doc.id, a.id, f.src))}>{tr('Use again')}</button>
+                <button type="button" className="quiet" onClick={() => download(a, f)}>{tr('Download')}</button>
               </figcaption>
             </figure>)}</div>
           </details>}

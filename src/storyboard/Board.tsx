@@ -25,7 +25,7 @@ import ReviewerComments, { CommentTabs, reviewerComments, type CommentTab } from
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
-import TagExplorer from './TagExplorer.tsx';
+import YouTubePanel from './YouTubePanel.tsx';
 import MotionGraph from './MotionGraph.tsx';
 import MotionComponents from './MotionComponents.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
@@ -1184,9 +1184,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       </div>
 
       <div id="workspace-panel-tags" role="tabpanel" aria-labelledby="workspace-tab-tags" hidden={workspace !== 'tags'}>
-      <ViewToolbar helpLabel={tr('About the Tag Explorer workspace')}
-        help={tr('Generate search phrases from the whole video, then rank each one with your channel’s TubeBuddy score.')} />
-      {workspace === 'tags' && <TagExplorer doc={doc} />}
+      <ViewToolbar helpLabel={tr('About the YouTube workspace')}
+        help={tr('What the video goes up with: the model proposes titles, writes the description, words the chapters (their times are the board’s) and picks hashtags, all from the whole video. Below, tag ideas ranked with your channel’s TubeBuddy score.')} />
+      {workspace === 'tags' && <YouTubePanel key={doc.id} doc={doc} />}
       </div>
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>
