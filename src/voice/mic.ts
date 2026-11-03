@@ -44,8 +44,12 @@ export class Mic {
       ...(options.deviceId && { deviceId: { exact: options.deviceId } }), channelCount: 1,
       echoCancellation: false, autoGainControl: false, noiseSuppression: options.noiseSuppression,
     } }).catch((e: DOMException) => {
-      throw new Error(e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for the studio (on a Mac: System Settings › Privacy & Security › Microphone), then try again.'
-        : e.name === 'NotFoundError' || e.name === 'OverconstrainedError' ? 'That microphone is not connected. Choose another input.' : e.message);
+      const gone = e.name === 'NotFoundError' || e.name === 'OverconstrainedError';
+      const error = new Error(e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for the studio (on a Mac: System Settings › Privacy & Security › Microphone), then try again.'
+        : gone ? 'That microphone is not connected. Choose another input.' : e.message);
+      // The input asked for is not there (unplugged, or its id changed since it was chosen): the system's may be.
+      if (gone) error.name = 'MicGone';
+      throw error;
     });
     const ctx = new AudioContext();
     try {
@@ -69,6 +73,9 @@ export class Mic {
   get recording() { return !!this.chunks; }
   /** Seconds since the take began. */
   get elapsed() { return this.chunks ? (performance.now() - this.started) / 1000 : 0; }
+  /** Seconds into the take now: its pre-roll and the time since it began. */
+  get position() { return this.chunks ? this.prerolled + this.elapsed : 0; }
+  private prerolled = 0;
 
   private heard(chunk: Float32Array) {
     if (!chunk.length) return;
@@ -86,6 +93,7 @@ export class Mic {
   /** Begins a take; with pre-roll, from a moment before now. */
   start(preroll = true) {
     this.chunks = preroll && !this.ending.length ? [...this.recent] : [];
+    this.prerolled = this.chunks.reduce((n, c) => n + c.length, 0) / this.rate;
     this.recent = [];
     this.started = performance.now();
   }

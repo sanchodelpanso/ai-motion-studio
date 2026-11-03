@@ -41,3 +41,18 @@ export async function alignClips(board: string, { only, force = false, python = 
   }
   return { aligned, kept: clips.filter(c => !todo.includes(c)).map(c => c.id), failed };
 }
+
+/**
+ * The words of these lines found in one recording that reads them all (a scene read in one take): each line's words
+ * as [start, end] seconds, null for one not found; undefined when the recording cannot be aligned at all.
+ */
+export async function alignLines(wav: string, lines: string[], { python = xttsPython(), signal }: { python?: string; signal?: AbortSignal } = {}): Promise<([number, number] | null)[][] | undefined> {
+  const words = lines.map(l => l.split(/\s+/).filter(Boolean).map(spokenLetters));
+  let times: ([number, number] | null)[] | undefined;
+  await pythonJob<{ id: string; words?: ([number, number] | null)[] }>(python, RUNNER, { items: [{ id: 'take', wav, words: words.flat() }] }, {
+    signal, setup: 'npm run voice:setup:xtts', onEvent: e => { if (e.words) times = e.words; },
+  });
+  if (times?.length !== words.flat().length) return undefined;
+  let at = 0;
+  return words.map(w => times!.slice(at, at += w.length));
+}

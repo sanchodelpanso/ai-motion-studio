@@ -268,38 +268,23 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .record-entry .quiet { display: inline-flex; align-items: center; gap: 8px; }
 .sb .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--err); }
 /* The recording booth: every line down the left, the one being read large, its takes and the trim of one below. */
-/* The recording studio: the whole window, the script by section on the left, the section being read in the middle, its takes on the right. */
-.sb .record-studio { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--text); overflow: hidden; }
-.sb .record-studio[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-.sb .record-studio::backdrop { background: var(--ground); }
-.sb .studio-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--panel); }
-.sb .studio-title { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
-.sb .studio-title h2 { margin: 0; font-size: var(--text-heading); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sb .studio-progress { display: grid; gap: 5px; flex: 0 1 260px; min-width: 160px; }
-.sb .studio-progress .mono { font: var(--text-caption) var(--mono); color: var(--muted); }
-.sb .studio-progress .bar { height: 5px; border-radius: 3px; background: var(--ground); overflow: hidden; }
-.sb .studio-progress .bar i { display: block; height: 100%; background: var(--ok); transition: width .3s; }
-.sb .studio-as { display: grid; gap: 4px; flex: 0 1 260px; min-width: 180px; }
-.sb .studio-as select { width: 100%; }
-.sb .studio-body { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(260px, 360px); min-height: 0; }
-.sb .studio-script { overflow: hidden auto; border-right: 1px solid var(--line); padding: 12px 8px 12px 12px; background: var(--panel); }
-.sb .studio-script ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.sb .studio-section { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; width: 100%; padding: 8px 10px; border-radius: 7px; cursor: pointer; font-size: var(--text-ui); color: var(--soft); }
-.sb .studio-section > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sb .studio-section .mono { font: var(--text-caption) var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
-.sb .studio-section .mono.all { color: var(--ok); }
-.sb .section-bar { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
-.sb .section-bar b { display: block; height: 100%; background: var(--ok); }
-.sb .studio-section:hover:not(:disabled) { background: var(--panel2); }
-.sb .studio-section:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
-.sb .studio-script li.open > .studio-section { color: var(--text); background: var(--panel2); }
-.sb .studio-lines { margin: 2px 0 8px !important; padding-left: 8px !important; }
-.sb .studio-lines button { all: unset; box-sizing: border-box; display: flex; gap: 8px; align-items: baseline; width: 100%; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: var(--text-caption); color: var(--soft); }
-.sb .studio-lines button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sb .studio-lines button:hover:not(:disabled) { background: var(--panel2); }
-.sb .studio-lines button[aria-current="true"] { background: var(--panel2); color: var(--text); box-shadow: inset 2px 0 var(--cyan); }
-.sb .studio-lines button:disabled, .sb .studio-section:disabled { cursor: default; }
-.sb .studio-lines button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+/* The recording studio, a view of the Voice-over workspace as tall as the window leaves it: the scenes along the top,
+   the section being read with its scene, its takes on the right. */
+.sb .board-workspace:has(#workspace-panel-voice:not([hidden]) .record-studio) { padding-bottom: 16px; }
+.sb .voice-studio { display: grid; gap: 12px; }
+.sb .studio-entry { max-width: 640px; }
+.sb .record-studio { height: calc(100dvh - 200px); min-height: 560px; margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line); border-radius: 12px; background: var(--ground); color: var(--text); overflow: hidden; }
+.sb .record-studio > .scene-strip { margin: 10px 20px 0; min-width: 0; }
+.sb .studio-sections .chip .mono { margin-left: 6px; font: var(--text-micro) var(--mono); color: var(--faint); }
+/* Placing the takes and the settings, at the top of the takes: what is recorded under them. */
+.sb .studio-place { display: grid; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.sb .studio-place .actions { display: flex; align-items: center; gap: 8px; margin: 0; }
+.sb .studio-place .go { flex: 1; }
+.sb .studio-place .mono { font: var(--text-caption) var(--mono); color: var(--muted); }
+.sb .studio-place .bar { height: 4px; border-radius: 2px; background: var(--ground); overflow: hidden; }
+.sb .studio-place .bar i { display: block; height: 100%; background: var(--ok); transition: width .3s; }
+.sb .studio-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); min-height: 0; }
 .sb .studio-stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px; padding: 16px 24px; min-height: 0; overflow: hidden; }
 .sb .studio-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .sb .studio-section-head h3 { margin: 0; font-size: var(--text-title); font-weight: 600; }
@@ -314,11 +299,39 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .studio-page li[aria-current="true"] button { color: var(--text); }
 .sb .studio-page .prompter-line { display: block; font-size: 1.7em; line-height: 1.35; }
 .sb .studio-page li.heard button { color: var(--cyan); }
+.sb .studio-read { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-height: 0; overflow: hidden; }
+.sb .studio-read.with-picture { grid-template-columns: minmax(0, 1fr) minmax(260px, 46%); }
+@media (max-width: 900px) { .sb .studio-read.with-picture { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .sb .studio-read.with-picture .studio-picture { order: -1; width: min(100%, 480px, calc(22vh * 16 / 9)); } }
+.sb .studio-picture { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.sb .picture-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+.sb .picture-frame canvas { display: block; width: 100%; height: 100%; }
+.sb .picture-empty { position: absolute; inset: 0; display: grid; place-items: center; font: var(--text-caption) var(--mono); color: var(--faint); }
+.sb .picture-head { display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-caption); color: var(--muted); font-variant-numeric: tabular-nums; }
+.sb .picture-head span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .narration-timeline { position: relative; height: 46px; border-radius: 6px; background: var(--ground); border: 1px solid var(--line); }
+.sb .narration-timeline > * { position: absolute; top: 3px; bottom: 3px; box-sizing: border-box; }
+.sb .tl-run { all: unset; position: absolute; top: 3px; bottom: 3px; box-sizing: border-box; border-radius: 4px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; cursor: pointer; margin: 0 1px; }
+.sb .tl-run:disabled { cursor: default; }
+.sb .tl-run:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sb .tl-run .tl-fill { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in oklab, var(--faint) 22%, transparent); }
+.sb .tl-run.recorded .tl-fill { background: color-mix(in oklab, var(--cyan) 30%, transparent); }
+.sb .tl-run.placed .tl-fill { background: color-mix(in oklab, var(--ok) 30%, transparent); }
+.sb .tl-run.over { border-color: var(--warn, var(--err)); }
+.sb .tl-run.at { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.sb .tl-run > span { position: relative; display: block; padding: 3px 5px; font-size: var(--text-micro); line-height: 1.25; color: var(--soft); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sb .tl-pause { margin: 0 1px; border-radius: 4px; border: 1px dashed var(--line); background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--faint) 18%, transparent) 5px 6px); display: grid; place-items: center; overflow: hidden; }
+.sb .tl-pause span { font: var(--text-micro) var(--mono); color: var(--faint); white-space: nowrap; }
+.sb .tl-head { top: -3px !important; bottom: -3px !important; width: 2px; margin-left: -1px; background: var(--err); pointer-events: none; }
 .sb .studio-next { font: var(--text-caption) var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .08em; padding-top: 1em; border-top: 1px dashed var(--line); }
 .sb .studio-transport { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(160px, 300px); align-items: center; gap: 10px 18px; }
 .sb .studio-transport > .actions { grid-column: 1 / -1; }
 .sb .studio-transport .booth-record { width: 60px; height: 60px; }
 .sb .studio-transport .booth-record i { width: 24px; height: 24px; }
+.sb .pace-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); font-size: var(--text-caption); }
+.sb .pace-facts dt { color: var(--muted); }
+.sb .pace-facts dd { margin: 0; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.sb .take-flag.over { color: var(--warn, #e0a33a); }
+.sb .take-flag.under { color: var(--muted); border-color: var(--line); }
 .sb .rec-clock { color: var(--err); font-variant-numeric: tabular-nums; }
 .sb .rec-clock:not(:empty)::before { content: '● '; }
 .sb .studio-level { display: grid; gap: 3px; }
@@ -338,16 +351,22 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .strip-empty { position: absolute; inset: 0 4px 16px; display: grid; place-items: center; font: var(--text-micro) var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; }
 .sb .strip-time { position: absolute; left: 6px; bottom: 2px; font-size: var(--text-micro); color: var(--faint); }
 .sb .studio-takes { overflow-y: auto; border-left: 1px solid var(--line); padding: 16px; display: grid; align-content: start; gap: 10px; background: var(--panel); }
-.sb .studio-takes .listen { justify-self: start; }
 .sb .studio-takes .take-list li { cursor: pointer; align-items: center; }
 .sb .studio-takes .take-list li.shown { background: var(--panel2); }
 .sb .studio-takes .take-list.aside li { opacity: .7; }
+.sb .studio-takes .take-list.generated li { cursor: default; border-style: dashed; }
 .sb .studio-takes .icon-btn { margin-left: 0; }
 .sb .size-btns { display: flex; align-items: center; gap: 6px; }
 .sb .size-btns .mono { font: var(--text-caption) var(--mono); color: var(--soft); min-width: 4.5ch; text-align: center; }
-.sb .record-studio .booth-foot { padding: 10px 20px 12px; background: var(--panel); }
-@media (max-width: 1100px) { .sb .studio-body { grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); } .sb .studio-takes { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); max-height: 34vh; } }
-@media (max-width: 760px) { .sb .studio-body { grid-template-columns: minmax(0, 1fr); overflow-y: auto; } .sb .studio-script { max-height: 28vh; border-right: 0; border-bottom: 1px solid var(--line); } .sb .studio-stage { padding: 12px 16px; } .sb .studio-page { min-height: 40vh; padding: 10vh 16px; } .sb .studio-transport { grid-template-columns: auto minmax(0, 1fr); } .sb .studio-level { grid-column: 1 / -1; } }
+.sb .studio-gear { anchor-name: --studio-gear; }
+/* Under its gear. */
+.sb .studio-settings { position: fixed; position-anchor: --studio-gear; inset: auto; top: calc(anchor(bottom) + 6px); right: anchor(right); margin: 0; position-try-fallbacks: flip-block; width: min(380px, calc(100vw - 40px)); max-height: calc(100dvh - 84px); overflow-y: auto; padding: 14px 16px;
+  display: none; flex-direction: column; gap: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
+.sb .studio-settings:popover-open { display: flex; }
+.sb .studio-settings .vfield select { width: 100%; }
+.sb .studio-settings .booth-keys { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.8; }
+@media (max-width: 1100px) { .sb .studio-body { grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); } }
+@media (max-width: 760px) { .sb .studio-body { grid-template-columns: minmax(0, 1fr); overflow-y: auto; } .sb .studio-stage { padding: 12px 16px; } .sb .studio-page { min-height: 40vh; padding: 10vh 16px; } .sb .studio-transport { grid-template-columns: auto minmax(0, 1fr); } .sb .studio-level { grid-column: 1 / -1; } }
 /* Not recorded a ring, recorded for earlier words an amber ring, recorded a cyan dot, in the voice-over a green one. */
 .sb .booth-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ghost); transform: translateY(-1px); }
 .sb .booth-dot.old { box-shadow: inset 0 0 0 1.5px var(--warning); }
@@ -3696,3 +3715,17 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .nh-put:hover:not(:disabled) { border-color: var(--cyan); }
 .sb .nh-put:disabled { opacity: .5; cursor: default; }
 @media (max-width: 900px) { .sb .narration-history { grid-template-columns: minmax(0, 1fr); } .sb .nh-scenes { max-height: 240px; } .sb .nh-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* Copying the narration (a scene's, its chapter's or the video's) from the Voice tab, a menu under its button. */
+.sb .narr-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.sb .narr-head > .field-label { flex: 1; min-width: 0; margin: 0; }
+.sb .narr-copy { anchor-name: --narr-copy; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: var(--text-caption); }
+.sb .narr-copy .glyph { width: 13px; height: 13px; }
+.sb .narr-copy-menu { position: fixed; position-anchor: --narr-copy; inset: auto; top: calc(anchor(bottom) + 6px); right: anchor(right); position-try-fallbacks: flip-block; margin: 0;
+  width: min(360px, calc(100vw - 32px)); padding: 6px; display: none; flex-direction: column; gap: 2px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
+.sb .narr-copy-menu:popover-open { display: flex; }
+.sb .narr-copy-menu button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: var(--text-body); }
+.sb .narr-copy-menu button span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .narr-copy-menu button .mono { flex: none; font: var(--text-caption) var(--mono); color: var(--faint); }
+.sb .narr-copy-menu button:hover, .sb .narr-copy-menu button:focus-visible { background: var(--panel2); }
+.sb .narr-copy-menu .hint { margin: 4px 10px 4px; }

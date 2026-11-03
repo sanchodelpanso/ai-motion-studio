@@ -4,6 +4,7 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { MAX_SCENE_TAKE_SECONDS, splitSceneTake, type SceneSplit } from '../src/voice/scene-take.ts';
 import { MAX_TAKE_SECONDS, peakOf, placeRecording, speechBounds, takeFileName, takeInUse, type RecordedTake, type Recordings, type TakeEdit } from '../src/voice/recording.ts';
 import { fail } from './http.ts';
 import { decodeWav, encodeWav } from './wav.ts';
@@ -54,6 +55,35 @@ export async function addTake(voiceDir: string, clip: string, text: string, wav:
     return { ...r, lines: { ...r.lines, [clip]: { use: take, takes: [...line.takes, added] } } };
   });
   return { recordings, take: added };
+}
+
+/**
+ * A scene read in one take: kept whole (recordings/scenes/<scene>/<when>.wav), then cut into its lines, each a new take
+ * of its line, in use (src/voice/scene-take.ts). `align` finds the lines' words in the whole take; `marks` are when
+ * the narrator began each line after the first.
+ */
+export async function addSceneTake(voiceDir: string, scene: string, lines: { clip: string; text: string }[], wav: Buffer,
+  { marks, align }: { marks?: number[]; align?(file: string, lines: string[]): Promise<([number, number] | null)[][] | undefined> } = {}): Promise<{ recordings: Recordings; split: SceneSplit; takes: { clip: string; take: number }[] }> {
+  if (!CLIP_ID.test(scene) || !lines.length || lines.some(l => !CLIP_ID.test(l.clip))) throw fail(400, 'Say which lines the take reads.');
+  let pcm;
+  try { pcm = decodeWav(wav); } catch (e) { throw fail(400, (e as Error).message); }
+  const seconds = pcm.samples.length / pcm.rate;
+  if (seconds < 0.3 * lines.length) throw fail(400, 'The take is too short for the lines it reads.');
+  if (seconds > MAX_SCENE_TAKE_SECONDS) throw fail(400, `A take of a whole section can run ${MAX_SCENE_TAKE_SECONDS / 60} minutes at most.`);
+  const file = path.join(recordingsDir(voiceDir), 'scenes', scene, `${Date.now()}.wav`);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, wav);
+  const words = await align?.(file, lines.map(l => l.text)).catch(() => undefined);
+  let split: SceneSplit;
+  try { split = splitSceneTake(pcm.samples, pcm.rate, lines.length, { words, marks }); } catch (e) { throw fail(422, (e as Error).message); }
+  let recordings!: Recordings;
+  const takes: { clip: string; take: number }[] = [];
+  for (const [i, [from, to]] of split.lines.entries()) {
+    const part = pcm.samples.slice(Math.round(from * pcm.rate), Math.round(to * pcm.rate));
+    const added = await addTake(voiceDir, lines[i].clip, lines[i].text, encodeWav({ rate: pcm.rate, samples: part }));
+    recordings = added.recordings; takes.push({ clip: lines[i].clip, take: added.take.take });
+  }
+  return { recordings, split, takes };
 }
 
 /** Picks a take, sets its trim, puts it aside or back, or keeps it for the line's words as they are now. */

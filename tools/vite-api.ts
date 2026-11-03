@@ -2,7 +2,7 @@
 // started when it is not running, and its log is printed here as if it were still part of the dev server. A dev
 // server restarted (by hand, or by Vite for a changed config) finds it still running, with its runs.
 import { spawn, type ChildProcess } from 'node:child_process';
-import { closeSync, existsSync, mkdirSync, openSync, readSync, renameSync, statSync, unwatchFile, watchFile } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readSync, renameSync, statSync, unwatchFile, watchFile } from 'node:fs';
 import http, { type IncomingMessage, type OutgoingHttpHeaders, type ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Logger, Plugin } from 'vite';
@@ -34,7 +34,10 @@ function spawnApi(): ChildProcess {
   mkdirSync(path.dirname(API_LOG), { recursive: true });
   try { if (statSync(API_LOG).size > MAX_LOG) renameSync(API_LOG, `${API_LOG}.old`); } catch { /* no log yet */ }
   const out = openSync(API_LOG, 'a');
-  const child = spawn(process.execPath, ['--import', 'tsx', path.join('tools', 'api-server.ts')], { cwd: ROOT, detached: true, windowsHide: true, stdio: ['ignore', out, out], env: process.env });
+  // A board of a long video is hundreds of megabytes (every drawing version kept), and each read or write of it holds
+  // the text and the parsed board at once, a gigabyte or two: a voice run lays the cut out and syncs its scenes while
+  // the page reads the board too, which went past Node's 4 GB default (an out-of-memory crash ends every run).
+  const child = spawn(process.execPath, ['--max-old-space-size=16384', '--import', 'tsx', path.join('tools', 'api-server.ts')], { cwd: ROOT, detached: true, windowsHide: true, stdio: ['ignore', out, out], env: process.env });
   closeSync(out);
   child.unref();
   return child;
@@ -89,6 +92,27 @@ function forward(req: IncomingMessage, res: ServerResponse, body: Buffer): Promi
   });
 }
 
+/**
+ * A write to a connection whose other end is gone (a page closed or a stream stopped mid-answer) must not end the dev
+ * server: Node throws an unhandled EPIPE from a socket nobody listens on, which ended the studio as a chat turn was
+ * stopped. Those are written down beside the API log (not to stdout, which may be the broken pipe); anything else still
+ * ends the process as Node would. Once per process: Vite loads this file again each time it restarts itself.
+ */
+function surviveClosedConnections() {
+  const g = globalThis as { __csMotionClosedConnections?: true };
+  if (g.__csMotionClosedConnections) return;
+  g.__csMotionClosedConnections = true;
+  const file = path.join(path.dirname(API_LOG), 'dev-server-errors.log');
+  process.on('uncaughtException', e => {
+    const code = (e as NodeJS.ErrnoException).code;
+    if (code !== 'EPIPE' && code !== 'ECONNRESET') {
+      console.error(e);
+      process.exit(1);
+    }
+    try { appendFileSync(file, `${new Date().toISOString()} ${code} on a closed connection, kept running\n${e.stack}\n\n`); } catch { /* nowhere to write it */ }
+  });
+}
+
 /** Print the API process's log as it grows: whichever dev server started it, each shows what it says. */
 function tailLog(logger: Logger) {
   let offset = existsSync(API_LOG) ? statSync(API_LOG).size : 0, partial = '';
@@ -113,6 +137,7 @@ export function apiProcess(): Plugin {
     name: 'cs-motion-api-process',
     configureServer(server) {
       const { logger } = server.config;
+      surviveClosedConnections();
       server.httpServer?.once('close', tailLog(logger));
       ensureApi().then(
         h => logger.info(`API process ${h.pid}, up since ${new Date(h.started).toLocaleTimeString()}${h.busy ? ', busy' : ''}: runs keep going when this dev server restarts.`),

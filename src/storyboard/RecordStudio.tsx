@@ -1,25 +1,35 @@
 import { tr } from '../i18n/index.ts';
-import { Minus, Play, Plus, Square } from 'lucide-react';
+import { Minus, Play, Plus, Settings, Square } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Mic, audioInputs, type MicOptions } from '../voice/mic.ts';
-import { convertKey, currentTakes, peakOf, placeRecording, sameWords, speechBounds, stsCredits, takeInUse, wavBytes, type ConvertTo, type RecordedTake, type Recordings } from '../voice/recording.ts';
-import { takeUrl, voiceApi, voiceUrl, type SpokenClip } from '../voice/api.ts';
-import { approveCharacters } from './ElevenVoice.tsx';
+import { convertKey, currentTakes, peakOf, placeRecording, sameWords, speechBounds, takeInUse, wavBytes, type ConvertTo, type RecordedTake, type Recordings } from '../voice/recording.ts';
+import { takeUrl, voiceApi, voiceUrl, type GeneratedRead } from '../voice/api.ts';
+import { VOICE_ENGINE_NAMES, isClonedVoice } from '../voice/engines.ts';
+import StudioPicture from './StudioPicture.tsx';
+import { SceneStrip, type SceneStatus } from './Navigation.tsx';
+import { narrationClipId } from './narration.ts';
+import { durationOf, narrationParts, type StoryboardDoc } from './types.ts';
+import type { SplitBy } from '../voice/scene-take.ts';
 
-// The recording studio: the narration read into the microphone section by section, line by line, in as many takes
-// as each line needs. The script is laid out as its sections; the one being read is a page, its line in reading size;
-// under it the section as a strip of its lines, to hear it run together. Each take is kept on the server as it ends;
-// the one in use of each line is placed in the voice-over with "Place", one voice run for all of them, so recording
-// never saves the board. With a voice to hear the recordings in (speech to speech), every take can be heard both
-// ways, the narrator's own and converted, before it is placed.
+// The recording studio, a view of the Voice-over workspace: the narration read into the microphone section by section,
+// line by line, in as many takes as each line needs. The sections run along the top as the other tabs' scene strip;
+// the one being read is a page, its line in reading size, any line picked there; the studio's settings are a menu on
+// the gear beside Place, at the top of the takes; under it the section as a strip of its lines, to hear it run together. Each take is kept on
+// the server as it ends; the one in use of each line is placed in the voice-over with "Place", one voice run for all of
+// them, so recording never saves the board. Takes are heard as recorded: the voice they are placed in (speech to
+// speech) and the cloned voice are chosen on the Voice view. A line's generated read (a voice engine's) plays
+// beside its takes, and a section's run of them, to compare; it is kept when a take is placed over it. A section can be
+// read in one take too, cut into its lines on the server (by their words, the narrator's Enter as each line begins, or
+// the pauses), and beside the script plays the section's scene as the video has it, over a timeline of its
+// narration's runs and pauses (StudioPicture).
 
 export interface StudioLine {
   id: string;
   text: string;
   /** The section it is in, as the script heads it ("03 · The cold open"). */
   group: string;
-  /** The audio the line has now when it is not a recording (a voice engine's scratch read), to pace against and cue from. */
-  scratch?: SpokenClip;
+  /** The voice engine's read of the line (its scratch read), in the voice-over or kept beside the take placed over it: to compare, pace against and cue from. */
+  scratch?: GeneratedRead;
   /** Its take in use is the one in the voice-over. */
   placed: boolean;
 }
@@ -32,7 +42,7 @@ export function lineState(line: StudioLine, recordings: Recordings): LineState {
 }
 const STATE_LABEL: Record<LineState, string> = { none: 'Not recorded', old: 'Recorded for earlier words', recorded: 'Recorded · to place', placed: 'In the voice-over' };
 
-/** A voice the recordings can be heard in, as the "Hear as" list offers it. */
+/** A voice the recordings can be heard in, as the Voice view's "Hear your recordings as" list offers it. */
 export interface VoiceTarget { label: string; to: ConvertTo }
 export interface VoiceTargetGroup { label: string; targets: VoiceTarget[] }
 
@@ -46,11 +56,11 @@ export function SpeakAs({ value, groups, disabled, onChange }: { value?: Convert
   </select>;
 }
 
-interface Settings extends MicOptions { countIn: number; cue: boolean; size: number }
+interface Settings extends MicOptions { countIn: number; cue: boolean; size: number; /** The scene shown beside the script. */ picture: boolean; /** A take reads the whole section, not one line (Space records either). */ whole: boolean }
 const SETTINGS_KEY = 'ems.booth';
 const SIZES = [0.8, 1, 1.25, 1.5];
 const readSettings = (): Settings => {
-  const fallback: Settings = { noiseSuppression: false, countIn: 0, cue: false, size: 1 };
+  const fallback: Settings = { noiseSuppression: false, countIn: 0, cue: false, size: 1, picture: true, whole: false };
   try { return { ...fallback, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') as Partial<Settings> }; } catch { return fallback; }
 };
 
@@ -59,7 +69,8 @@ type Raw = { samples: Float32Array; rate: number };
 
 interface Props {
   board: string;
-  title: string;
+  /** The board, for the scene each section is said over; none for a script of its own. */
+  doc?: StoryboardDoc;
   lines: StudioLine[];
   start: number;
   recordings: Recordings;
@@ -70,22 +81,27 @@ interface Props {
   /** While placing: the lines placed so far, of how many. */
   progress?: { done: number; total: number };
   onPlace(): void;
-  onClose(): void;
-  /** The voice the recordings are heard in (speech to speech), the voices offered, and choosing one. */
-  convert?: ConvertTo;
-  convertName: string;
-  targets: VoiceTargetGroup[];
-  onConvert(to?: ConvertTo): void;
 }
 
 const secs = (s: number) => `${s.toFixed(1)} s`;
+const SPLIT_BY: Record<SplitBy, string> = { words: 'its words', marks: 'your Enter presses', pauses: 'its pauses' };
 const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 const kept = (t: RecordedTake) => t.trim[1] - t.trim[0];
+const wordCount = (text: string) => text.split(/\s+/).filter(Boolean).length;
+/** Words a minute, reading `text` in `seconds`. */
+const wpm = (text: string, seconds: number) => Math.round(wordCount(text) / Math.max(0.1, seconds) * 60);
+/** A peak under this for three seconds (−66 dB) is an input sending next to nothing: a room heard through a working microphone peaks well above it. */
+const SILENT_PEAK = 0.0005;
 /** About how long a line takes to read, before it has any audio: 2.6 words a second. */
 const guess = (text: string) => Math.max(1, text.split(/\s+/).filter(Boolean).length / 2.6);
+/** The engine and voice of a generated read, as "Kokoro af_heart"; an ElevenLabs voice is an id, so its engine alone. */
+const readBy = (r: GeneratedRead) => {
+  const engine = r.engine ?? 'kokoro';
+  return isClonedVoice(r) ? tr('your voice, cloned') : engine === 'elevenlabs' ? VOICE_ENGINE_NAMES[engine] : `${VOICE_ENGINE_NAMES[engine]} ${r.voice}`;
+};
 
-export default function RecordStudio({ board, title, lines, start, recordings, onRecordings, toPlace, placing, progress, onPlace, onClose, convert, convertName, targets, onConvert }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null), recordButton = useRef<HTMLButtonElement>(null);
+export default function RecordStudio({ board, doc, lines, start, recordings, onRecordings, toPlace, placing, progress, onPlace }: Props) {
+  const root = useRef<HTMLElement>(null), recordButton = useRef<HTMLButtonElement>(null);
   const [at, setAt] = useState(Math.max(0, Math.min(lines.length - 1, start)));
   const [settings, setSettings] = useState(readSettings);
   const [mic, setMic] = useState<Mic | null>(null);
@@ -101,10 +117,6 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
   const [heard, setHeard] = useState<string | null>(null);
   const [showAside, setShowAside] = useState(false);
   const [uploads, setUploads] = useState(0);
-  /** Listening to the takes converted to the chosen voice, or as recorded. */
-  const [listenAs, setListenAs] = useState(true);
-  const [converting, setConverting] = useState(0);
-  const as = !!convert && listenAs;
 
   const line = lines[at];
   const rec = line ? recordings.lines[line.id] : undefined;
@@ -124,20 +136,34 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
   const section = sections.find(s => at >= s.from && at < s.to) ?? sections[0];
   const sectionLines = lines.slice(section.from, section.to);
   const done = (from: number, to: number) => lines.slice(from, to).filter(l => takeInUse(recordings.lines[l.id], l.text)).length;
+  // The scene the section is said over, and where each of its lines starts in it.
+  const sceneIndex = doc ? doc.scenes.findIndex(sc => sectionLines[0]?.id.startsWith(`${sc.id}__`)) : -1;
+  const scene = doc && sceneIndex >= 0 ? doc.scenes[sceneIndex] : undefined;
+  const starts = useMemo(() => scene ? new Map(narrationParts(scene).map(p => [narrationClipId(scene.id, p.id), p.a * durationOf(scene)])) : new Map<string, number>(), [scene]);
+  // How long each line has in the scene (its run, breath included: longer and the scene grows), and the section's
+  // spoken stretch; without a scene, the generated read's length.
+  const spans = useMemo(() => scene ? new Map(narrationParts(scene).filter(p => !p.pause).map(p => [narrationClipId(scene.id, p.id), (p.b - p.a) * durationOf(scene)])) : new Map<string, number>(), [scene]);
+  const roomOf = (l: StudioLine) => spans.get(l.id) ?? l.scratch?.seconds;
+  const sectionRoom = scene ? Math.max(0, ...narrationParts(scene).filter(p => !p.pause).map(p => p.b)) * durationOf(scene) : undefined;
+  /** Each scene in the strip: how many of its lines are recorded. */
+  const sceneStatuses = useMemo((): SceneStatus[] => (doc?.scenes ?? []).map(sc => {
+    const own = lines.filter(l => l.id.startsWith(`${sc.id}__`)), n = own.filter(l => takeInUse(recordings.lines[l.id], l.text)).length;
+    if (!own.length) return { label: tr('No narration'), detail: tr('nothing to read'), tone: 'muted' };
+    return { label: tr('{n} of {total} recorded', { n, total: own.length }), detail: own.length === 1 ? tr('1 line') : tr('{n} lines', { n: own.length }), tone: n === own.length ? 'ready' : n ? 'warning' : 'muted' };
+  }), [doc?.scenes, lines, recordings]);
   const length = (l: StudioLine) => { const t = takeInUse(recordings.lines[l.id], l.text); return t ? kept(t) : l.scratch?.seconds ?? guess(l.text); };
 
-  useEffect(() => { dialog.current?.showModal(); }, []);
   // On the record button once the microphone is open (it is disabled until then), so Space records rather than
   // reaching the first control in the header.
   useEffect(() => {
-    const working = [...dialog.current?.querySelectorAll('.studio-body, .booth-foot') ?? []].some(el => el.contains(document.activeElement));
-    if (mic && !working) recordButton.current?.focus();
+    const working = [...root.current?.querySelectorAll('.studio-body, .booth-foot') ?? []].some(el => el.contains(document.activeElement));
+    if (mic && !working) recordButton.current?.focus({ preventScroll: true });
   }, [mic]);
   useEffect(() => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* the defaults next time */ } }, [settings]);
   useEffect(() => { setSelected(null); setShowAside(false); setNote(''); }, [at]);
   useEffect(() => {
-    dialog.current?.querySelector('.studio-script [aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
-    dialog.current?.querySelector('.studio-page [aria-current="true"]')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    root.current?.querySelector('.studio-script [aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+    root.current?.querySelector('.studio-page [aria-current="true"]')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [at]);
 
   // The microphone, opened again when the input or its noise reduction changes.
@@ -148,9 +174,31 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
       if (gone) { void m.close(); return; }
       open = m; setMic(m);
       audioInputs().then(setInputs, () => undefined);
-    }, e => { if (!gone) { setMic(null); setMicError((e as Error).message); } });
+    }, e => {
+      if (gone) return;
+      setMic(null);
+      // The inputs there are, to choose another; an input chosen before that is gone falls back to the system's.
+      audioInputs().then(setInputs, () => undefined);
+      if ((e as Error).name === 'MicGone' && settings.deviceId) { setSettings(s => ({ ...s, deviceId: undefined })); return; }
+      setMicError((e as Error).message);
+    });
     return () => { gone = true; void open?.close(); setMic(null); };
   }, [settings.deviceId, settings.noiseSuppression]);
+  // An input that sends next to nothing (an interface with its gain down, no microphone in it, or a condenser
+  // without phantom power): said, with its loudest moment of the last few seconds, until it is heard.
+  const [silent, setSilent] = useState<number | null>(null);
+  useEffect(() => {
+    setSilent(null);
+    if (!mic) return;
+    const peaks: number[] = [];
+    const tick = setInterval(() => {
+      peaks.push(mic.level.peak);
+      if (peaks.length > 6) peaks.shift();
+      const loudest = Math.max(...peaks);
+      setSilent(peaks.length === 6 && loudest < SILENT_PEAK ? +(20 * Math.log10(loudest || 1e-6)).toFixed(0) : null);
+    }, 500);
+    return () => clearInterval(tick);
+  }, [mic]);
   useEffect(() => {
     const changed = () => { audioInputs().then(setInputs, () => undefined); };
     navigator.mediaDevices?.addEventListener?.('devicechange', changed);
@@ -178,7 +226,7 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
     return () => cancelAnimationFrame(frame);
   }, [mic]);
 
-  // ---- listening: each take as it is placed (cut, filtered and levelled, or heard in the chosen voice), the scratch read as it is ----
+  // ---- listening: each take as it is placed (cut, filtered and levelled), the scratch read as it is ----
   const ctx = useRef<AudioContext | null>(null), source = useRef<AudioBufferSourceNode | null>(null), raws = useRef(new Map<string, Raw>());
   const player = () => (ctx.current ??= new AudioContext());
   useEffect(() => () => { source.current?.stop(); void ctx.current?.close(); }, []);
@@ -194,31 +242,21 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
   };
   const takeRaw = (clip: string, t: RecordedTake) => rawOf(takeUrl(board, clip, t.take), `${clip}:${t.take}`);
   const asPlaced = async (clip: string, t: RecordedTake) => { const raw = await takeRaw(clip, t); return { samples: placeRecording(raw.samples, raw.rate, t.trim).samples, rate: raw.rate }; };
-  /** A take heard in the chosen voice: converted on the server once (ElevenLabs credits approved first), then kept here too. */
-  const asConverted = async (clip: string, t: RecordedTake) => {
-    const key = `${convertKey(convert)}|${clip}:${t.take}:${t.edited}`, cached = raws.current.get(key);
-    if (cached) return cached;
-    let budget: number | undefined;
-    if (convert?.engine === 'elevenlabs') {
-      budget = stsCredits(kept(t));
-      if (!await approveCharacters(budget, 'credits')) throw new Error(tr('The take was not changed: the ElevenLabs credits were not approved.'));
-    }
-    setConverting(n => n + 1);
-    try { const r = await voiceApi.convertTake(board, clip, t.take, budget); return await rawOf(r.url, key); } finally { setConverting(n => n - 1); }
-  };
-  const hear = (clip: string, t: RecordedTake) => as ? asConverted(clip, t) : asPlaced(clip, t);
+  const hear = asPlaced;
+  const scratchAudio = async (l: StudioLine): Promise<Raw | null> => l.scratch ? rawOf(voiceUrl(board, l.scratch.file), `scratch:${l.id}:${readBy(l.scratch)}:${l.scratch.speed}:${l.scratch.text}`) : null;
   /** A line's audio as the voice-over will have it: its take in use, or its scratch read. */
   const lineAudio = async (l: StudioLine | undefined): Promise<Raw | null> => {
     if (!l) return null;
     const t = takeInUse(recordings.lines[l.id], l.text);
-    if (t) return hear(l.id, t);
-    return l.scratch ? rawOf(voiceUrl(board, l.scratch.file), `scratch:${l.id}:${l.scratch.text}`) : null;
+    return t ? hear(l.id, t) : scratchAudio(l);
   };
   const pending = useRef<((done: boolean) => void) | null>(null), follow = useRef(0);
+  /** What plays now, for the picture: when it began and where each line starts in it. */
+  const playback = useRef<{ began: number; marks: { id: string; at: number }[] } | null>(null);
   const stopPlaying = () => {
     const s = source.current; source.current = null;
     if (s) { s.onended = null; try { s.stop(); } catch { /* not started */ } }
-    cancelAnimationFrame(follow.current);
+    cancelAnimationFrame(follow.current); playback.current = null;
     pending.current?.(false); pending.current = null; setPlaying(null); setHeard(null);
   };
   /** Plays these one after the other, a breath apart, saying which line is heard; resolves when they end, or false when stopped first. */
@@ -238,9 +276,10 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
     }
     void ac.resume();
     const s = ac.createBufferSource(); s.buffer = buffer; s.connect(ac.destination);
-    s.onended = () => { if (source.current === s) { source.current = null; pending.current = null; cancelAnimationFrame(follow.current); setPlaying(null); setHeard(null); resolve(true); } };
+    s.onended = () => { if (source.current === s) { source.current = null; pending.current = null; playback.current = null; cancelAnimationFrame(follow.current); setPlaying(null); setHeard(null); resolve(true); } };
     source.current = s; pending.current = resolve; setPlaying(key); s.start();
     const began = ac.currentTime;
+    playback.current = { began, marks };
     if (list.length > 1) {
       let last = '';
       const track = () => {
@@ -264,6 +303,16 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
     if (playing === 'section') return stopPlaying();
     setError(''); void run(Promise.all(sectionLines.map(async l => ({ id: l.id, raw: await lineAudio(l) }))).then(parts => playAll('section', parts)));
   };
+  /** The line's generated read, to hear against its takes. */
+  const playGenerated = () => {
+    if (playing === 'generated') return stopPlaying();
+    setError(''); void run(scratchAudio(line).then(a => playAll('generated', [{ id: line.id, raw: a }])));
+  };
+  /** The section as the voice engine read it, recorded lines too, to hear against the section played as recorded. */
+  const playSectionGenerated = () => {
+    if (playing === 'section-generated') return stopPlaying();
+    setError(''); void run(Promise.all(sectionLines.map(async l => ({ id: l.id, raw: await scratchAudio(l) }))).then(parts => playAll('section-generated', parts)));
+  };
 
   // ---- recording ----
   const queue = useRef<Promise<unknown>>(Promise.resolve());
@@ -271,13 +320,16 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
   const cancelCount = () => { if (countdown.current) clearInterval(countdown.current); countdown.current = null; };
   useEffect(() => cancelCount, []);
   const begin = (preroll: boolean) => { if (!mic) return; mic.start(preroll); setPhase('recording'); setNote(''); };
-  const record = async () => {
+  /** A take of the whole section in progress: its lines, and when the narrator began each after the first (Enter). */
+  const whole = useRef<{ from: number; to: number; marks: number[] } | null>(null);
+  const [wholeOn, setWholeOn] = useState(false);
+  const record = async (first = at) => {
     if (!mic || phase !== 'idle') return;
     stopPlaying(); setError('');
-    if (settings.cue && at > 0) {
+    if (settings.cue && first > 0) {
       setPhase('cue');
-      const done = await lineAudio(lines[at - 1]).then(a => playAll('cue', [{ id: lines[at - 1].id, raw: a }]), e => { setError((e as Error).message); return false; });
-      if (!done) { setPhase('idle'); return; }
+      const done = await lineAudio(lines[first - 1]).then(a => playAll('cue', [{ id: lines[first - 1].id, raw: a }]), e => { setError((e as Error).message); return false; });
+      if (!done) { setPhase('idle'); whole.current = null; setWholeOn(false); return; }
       return begin(false);
     }
     if (!settings.countIn) return begin(true);
@@ -312,6 +364,45 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
       .catch(e => (e as { quiet?: boolean }).quiet ? setNote((e as Error).message) : setError(`${tr('The take was not saved:')} ${(e as Error).message}`))
       .finally(() => setUploads(n => n - 1));
   };
+  /** The section read in one take, from its first line, the picture playing from the scene's start. */
+  const recordWhole = () => {
+    if (!mic || phase !== 'idle') return;
+    whole.current = { from: section.from, to: section.to, marks: [] }; setWholeOn(true);
+    setAt(section.from);
+    void record(section.from);
+  };
+  /** Ends the take of the whole section: kept (cut into its lines on the server) or dropped. */
+  const finishWhole = (keep: boolean) => {
+    const w = whole.current;
+    if (!mic || !w) return;
+    whole.current = null; setWholeOn(false);
+    const ended = mic.stop(), rate = mic.rate;
+    setPhase('idle');
+    if (!keep) { setNote(tr('Take dropped.')); return; }
+    const ids = lines.slice(w.from, w.to).map(l => l.id), key = scene?.id ?? `section-${w.from}`;
+    setUploads(n => n + 1); setSplitting(true);
+    queue.current = queue.current.catch(() => undefined).then(() => ended).then(samples => {
+      if (samples.length < rate * 0.3 || !speechBounds(samples, rate)) throw Object.assign(new Error(tr('Nothing was heard, so the take was not kept. Check the input and its level.')), { quiet: true });
+      return voiceApi.addSceneTake(board, key, ids, w.marks, wavBytes(samples, rate));
+    })
+      .then(({ recordings: next, split }) => {
+        onRecordings(next);
+        setNote(tr('The section take was cut into its {n} lines by {by}. Play each one, and drag its edges if a cut is off.', { n: ids.length, by: tr(SPLIT_BY[split.by]) }));
+      })
+      .catch(e => (e as { quiet?: boolean }).quiet ? setNote((e as Error).message) : setError(`${tr('The take was not saved:')} ${(e as Error).message}`))
+      .finally(() => { setUploads(n => n - 1); setSplitting(false); });
+  };
+  const [splitting, setSplitting] = useState(false);
+  /** Where the picture is in the scene: the take of the whole section from its start, a line's take or the line heard from where it starts. */
+  const pictureTime = (): number | null => {
+    if (whole.current && mic?.recording) return mic.elapsed;
+    // A line's take: the scene from where the line is said.
+    if (mic?.recording) { const from = starts.get(line.id); return from === undefined ? null : from + mic.elapsed; }
+    const p = playback.current, ac = ctx.current;
+    if (!p || !ac) return null;
+    const now = ac.currentTime - p.began, mark = p.marks.findLast(m => m.at <= now), from = mark && starts.get(mark.id);
+    return from === undefined || !mark ? null : from + now - mark.at;
+  };
   const go = (to: number) => { if (phase === 'idle' && to >= 0 && to < lines.length) { stopPlaying(); setAt(to); } };
   const nextToRecord = () => {
     const i = lines.findIndex((l, k) => k > at && lineState(l, recordings) !== 'recorded' && lineState(l, recordings) !== 'placed');
@@ -334,9 +425,26 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
   keys.current = e => {
     const target = e.target as HTMLElement;
     if (e.metaKey || e.ctrlKey || e.altKey || target.closest('input, select, textarea, [role="slider"]')) return;
+    // A view of the board: its keys while the focus is in the studio, or nowhere (a take disables the button that had it).
+    if (target !== document.body && !root.current?.contains(target)) return;
+    if (whole.current && (e.key === ' ' || e.key === 'r' || e.key === 'R' || e.key === 'Enter' || e.key === 'Escape')) {
+      e.preventDefault();
+      const w = whole.current;
+      if (phase === 'count' || phase === 'cue') { cancelCount(); stopPlaying(); setPhase('idle'); whole.current = null; setWholeOn(false); return; }
+      if (e.key === 'Escape') finishWhole(false);
+      // The next line begins: marked where it is in the take, and the script moves on to it.
+      else if (e.key === 'Enter') {
+        if (mic && w.from + w.marks.length + 1 < w.to) {
+          w.marks.push(+mic.position.toFixed(3));
+          setAt(w.from + w.marks.length);
+        }
+      }
+      else finishWhole(true);
+      return;
+    }
     if (e.key === ' ' || e.key === 'r' || e.key === 'R') {
       e.preventDefault();
-      if (phase === 'recording') finish(true, line); else if (phase === 'count') { cancelCount(); setPhase('idle'); } else if (phase === 'idle') void record();
+      if (phase === 'recording') finish(true, line); else if (phase === 'count') { cancelCount(); setPhase('idle'); } else if (phase === 'idle') settings.whole ? recordWhole() : void record();
     } else if (e.key === 'Enter' && phase === 'recording') {
       e.preventDefault();
       finish(true, line);
@@ -350,10 +458,11 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
     else if (e.key === 'PageUp') { e.preventDefault(); const s = sections[sections.indexOf(section) - 1]; if (s) openSection(s.from, s.to); }
     else if (e.key === 'PageDown') { e.preventDefault(); const s = sections[sections.indexOf(section) + 1]; if (s) openSection(s.from, s.to); }
     else if (e.key === 'n' || e.key === 'N') nextToRecord();
+    else if (e.key === 'w' || e.key === 'W') setSettings({ ...settings, whole: !settings.whole });
     else if ((e.key === 'p' || e.key === 'P') && shown) playTake(shown);
+    else if ((e.key === 'g' || e.key === 'G') && line.scratch) playGenerated();
     else if (e.key === 'l' || e.key === 'L') playInContext();
     else if (e.key === 's' || e.key === 'S') playSection();
-    else if ((e.key === 'a' || e.key === 'A') && convert) { stopPlaying(); setListenAs(!listenAs); }
     else if (/^[1-9]$/.test(e.key) && takes[Number(e.key) - 1]) edit(takes[Number(e.key) - 1], { use: true });
     else if ((e.key === 'Delete' || e.key === 'Backspace') && shown && !shown.discarded) { e.preventDefault(); edit(shown, { discarded: true }); }
   };
@@ -369,57 +478,27 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
   const state = lineState(line, recordings), next = sections[sections.indexOf(section) + 1];
   const sectionSeconds = sectionLines.reduce((n, l) => n + length(l), 0);
 
-  return <dialog ref={dialog} className="record-studio" aria-labelledby="studio-h"
-    onCancel={e => { if (busy || uploads) e.preventDefault(); }} onClose={onClose}>
-    <header className="studio-head">
-      <div className="studio-title">
-        <span className="field-label">{tr('Recording studio')}</span>
-        <h2 id="studio-h">{title}</h2>
+  return <section ref={root} className="record-studio" aria-label={tr('Recording studio')}>
+    {doc ? <SceneStrip doc={doc} index={Math.max(0, sceneIndex)} statuses={sceneStatuses} onSelect={i => {
+      // A scene without narration has no section: the next one that has.
+      const s = sections.find(x => doc.scenes.findIndex(sc => lines[x.from].id.startsWith(`${sc.id}__`)) >= i);
+      if (s) openSection(s.from, s.to);
+    }} /> : <nav className="scene-strip" aria-label={tr('Sections')}>
+      <div className="seq-shots scene-strip-chips studio-sections">
+        {sections.map(s => <button key={s.from} type="button" className={`chip ${done(s.from, s.to) === s.to - s.from ? 'ready' : 'muted'}`} aria-pressed={s === section} disabled={busy} onClick={() => openSection(s.from, s.to)}>
+          {s.group} <span className="mono">{done(s.from, s.to)}/{s.to - s.from}</span>
+        </button>)}
       </div>
-      <div className="studio-progress" title={tr('{n} of {total} lines recorded', { n: recorded, total: lines.length })}>
-        <span className="mono">{tr('{n} of {total} lines recorded', { n: recorded, total: lines.length })}{toPlace ? ` · ${tr('{n} to place', { n: toPlace })}` : ''}</span>
-        <div className="bar"><i style={{ width: `${recorded / lines.length * 100}%` }} /></div>
-      </div>
-      <label className="studio-as">
-        <span className="field-label">{tr('Hear as')}</span>
-        <SpeakAs value={convert} groups={targets} disabled={busy || placing} onChange={to => { stopPlaying(); setListenAs(true); onConvert(to); }} />
-      </label>
-      <div className="actions">
-        <button className="go" disabled={!toPlace || placing || busy || uploads > 0} onClick={onPlace}>
-          {placing ? progress ? tr('Placing {n} of {total}…', { n: Math.min(progress.total, progress.done + 1), total: progress.total }) : tr('Placing…') : tr('Place {n} in the voice-over', { n: toPlace })}
-        </button>
-        <button className="quiet" disabled={busy || uploads > 0} onClick={() => dialog.current?.close()}>{tr('Close')}</button>
-      </div>
-    </header>
+    </nav>}
 
     <div className="studio-body">
-      <nav className="studio-script" aria-label={tr('Script')}>
-        <ol>
-          {sections.map(s => {
-            const open = s === section, n = done(s.from, s.to), total = s.to - s.from;
-            return <li key={`${s.from}`} className={open ? 'open' : ''}>
-              <button className="studio-section" disabled={busy} aria-expanded={open} onClick={() => openSection(s.from, s.to)}>
-                <span>{s.group}</span>
-                <span className={`mono${n === total ? ' all' : ''}`}>{n}/{total}</span>
-                <i className="section-bar" aria-hidden="true"><b style={{ width: `${n / total * 100}%` }} /></i>
-              </button>
-              {open && <ol className="studio-lines">
-                {lines.slice(s.from, s.to).map((l, k) => <li key={l.id}>
-                  <button aria-current={s.from + k === at} disabled={busy} onClick={() => go(s.from + k)} title={tr(STATE_LABEL[lineState(l, recordings)])}>
-                    <i className={`booth-dot ${lineState(l, recordings)}`} aria-hidden="true" /><span>{l.text}</span>
-                  </button>
-                </li>)}
-              </ol>}
-            </li>;
-          })}
-        </ol>
-      </nav>
 
       <main className="studio-stage">
         <div className="studio-section-head">
           <h3>{section.group}</h3>
-          <span className="mono">{tr('line {n} of {total}', { n: at - section.from + 1, total: sectionLines.length })} · {tr('{n} recorded', { n: done(section.from, section.to) })} · {tr('about {s}', { s: clock(sectionSeconds) })}</span>
+          <span className="mono">{tr('line {n} of {total}', { n: at - section.from + 1, total: sectionLines.length })} · {tr('{n} recorded', { n: done(section.from, section.to) })} · {sectionRoom ? tr('your reading about {s} · the scene has {room}', { s: clock(sectionSeconds), room: clock(sectionRoom) }) : tr('about {s}', { s: clock(sectionSeconds) })}</span>
         </div>
+        <div className={`studio-read${scene && settings.picture ? ' with-picture' : ''}`}>
         <ol className="studio-page" aria-live="polite" style={{ '--size': settings.size } as React.CSSProperties}>
           {sectionLines.map((l, k) => {
             const i = section.from + k, st = lineState(l, recordings);
@@ -431,29 +510,41 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
           })}
           {next && <li className="studio-next" aria-hidden="true"><span>{tr('Next section')} · {next.group}</span></li>}
         </ol>
+        {doc && scene && settings.picture && <StudioPicture doc={doc} scene={sceneIndex} current={line.id} clock={pictureTime} disabled={busy} onPick={id => go(lines.findIndex(l => l.id === id))}
+          lines={sectionLines.map(l => { const t = takeInUse(recordings.lines[l.id], l.text); return { id: l.id, state: lineState(l, recordings), seconds: t ? kept(t) : l.scratch?.seconds ?? 0 }; })} />}
+        </div>
 
         <div className="studio-transport">
-          <button ref={recordButton} className={`booth-record${phase === 'recording' ? ' on' : ''}`} disabled={!mic || phase === 'cue'} onClick={() => phase === 'recording' ? finish(true, line) : phase === 'count' ? (cancelCount(), setPhase('idle')) : void record()}
-            aria-label={phase === 'recording' ? tr('Stop and keep the take') : tr('Record a take')}>
+          <button ref={recordButton} className={`booth-record${phase === 'recording' ? ' on' : ''}`} disabled={!mic || phase === 'cue'}
+            onClick={() => phase === 'recording' ? (wholeOn ? finishWhole(true) : finish(true, line)) : phase === 'count' ? (cancelCount(), setPhase('idle'), whole.current = null, setWholeOn(false)) : settings.whole ? recordWhole() : void record()}
+            aria-label={phase === 'recording' ? tr('Stop and keep the take') : settings.whole ? tr('Record the whole section') : tr('Record a take')}>
             {phase === 'recording' ? <Square className="glyph filled" /> : <i aria-hidden="true" />}
           </button>
           <div className="booth-status" role="status">
-            <strong>{phase === 'count' ? tr('Starting in {n}…', { n: count }) : phase === 'cue' ? tr('Playing the line before…') : phase === 'recording' ? tr('Recording') : tr(STATE_LABEL[state])}</strong>
-            <span className="mono"><span ref={clockEl} className="rec-clock" />{line.scratch ? ` ${tr('scratch read')} ${secs(line.scratch.seconds)}` : ''}{uploads ? ` · ${tr('saving the take…')}` : ''}{converting ? ` · ${tr('changing the voice…')}` : ''}</span>
+            <strong>{phase === 'count' ? tr('Starting in {n}…', { n: count }) : phase === 'cue' ? tr('Playing the line before…') : phase === 'recording' ? (wholeOn ? tr('Recording the whole section · line {n} of {total}', { n: at - section.from + 1, total: sectionLines.length }) : tr('Recording')) : settings.whole ? tr('Whole section · {n} lines in one take', { n: sectionLines.length }) : tr(STATE_LABEL[state])}</strong>
+            <span className="mono"><span ref={clockEl} className="rec-clock" />{wholeOn && phase === 'recording' ? ` ${tr('Enter as each line begins')}` : ''}{splitting ? ` · ${tr('cutting the take into its lines…')}` : ''}{line.scratch ? ` ${tr('scratch read')} ${secs(line.scratch.seconds)}` : ''}{uploads ? ` · ${tr('saving the take…')}` : ''}</span>
           </div>
           <div className="studio-level">
             <div ref={meter} className="booth-meter" aria-hidden="true"><i className="rms" /><i className="peak" /><i className="hold" /></div>
             <div className="meter-scale mono" aria-hidden="true"><span>−60</span><span>−40</span><span>−20</span><span>0</span><span ref={db} className="meter-db" /></div>
           </div>
           <div className="actions">
+            <div className="seg-btns take-mode" role="radiogroup" aria-label={tr('What a take reads')}
+              title={tr('Whole section: every line in one take, Enter as each line begins; the take is cut into its lines, each a take of that line.')}>
+              <button role="radio" aria-checked={!settings.whole} disabled={busy} onClick={() => setSettings({ ...settings, whole: false })}>{tr('Line by line')}</button>
+              <button role="radio" aria-checked={settings.whole} disabled={busy} onClick={() => setSettings({ ...settings, whole: true })}>{tr('Whole section')}</button>
+            </div>
             <button className="quiet" disabled={busy || at === 0} onClick={() => go(at - 1)}>{tr('Previous')}</button>
             <button className="quiet" disabled={busy || at + 1 >= lines.length} onClick={() => go(at + 1)}>{tr('Next')}</button>
             <button className="quiet" disabled={busy} onClick={nextToRecord}>{tr('Next to record')}</button>
             <button className="quiet" disabled={busy || (at === 0 && !inUse && !line.scratch)} onClick={playInContext}>{playing === 'context' ? tr('Stop') : tr('Play with the line before')}</button>
             <button className="quiet" disabled={busy} onClick={playSection}>{playing === 'section' ? tr('Stop') : tr('Play the section')}</button>
+            <button className="quiet" disabled={busy || !sectionLines.some(l => l.scratch)} onClick={playSectionGenerated}
+              title={tr('Every line of the section as the voice engine read it, the recorded ones too')}>{playing === 'section-generated' ? tr('Stop') : tr('Play the section generated')}</button>
           </div>
         </div>
         {micError && <p className="error" role="alert">{micError}</p>}
+        {silent !== null && !micError && <p className="warn-text" role="status">{tr('Almost no sound comes from {input} (its loudest is {db} dB). Turn up its gain, check the microphone is plugged into it (a condenser microphone needs 48V phantom power on), or choose another input in the studio settings.', { input: mic?.label || tr('this input'), db: silent })}</p>}
         {note && <p className="warn-text">{note}</p>}
         {error && <p className="error" role="alert">{error}</p>}
 
@@ -470,14 +561,34 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
       </main>
 
       <aside className="studio-takes" aria-label={tr('Takes of this line')}>
+        <div className="studio-place">
+          <div className="actions">
+            <button className="go" disabled={!toPlace || placing || busy || uploads > 0} onClick={onPlace}>
+              {placing ? progress ? progress.done >= progress.total ? tr('Syncing the scenes to your takes…') : tr('Placing {n} of {total}…', { n: progress.done + 1, total: progress.total }) : tr('Placing…') : tr('Place {n} in the voice-over', { n: toPlace })}
+            </button>
+            <button type="button" className="icon-btn studio-gear" popoverTarget="studio-settings" aria-label={tr('Studio settings')} title={tr('Studio settings')}><Settings className="glyph" /></button>
+          </div>
+          <span className="mono">{tr('{n} of {total} lines recorded', { n: recorded, total: lines.length })}</span>
+          <div className="bar" aria-hidden="true"><i style={{ width: `${recorded / lines.length * 100}%` }} /></div>
+        </div>
+        {!!(roomOf(line) || line.scratch || inUse) && <dl className="pace-facts" aria-label={tr('Pace of this line')}>
+          {roomOf(line) !== undefined && <><dt>{tr('Time in the scene')}</dt><dd className="mono">{secs(roomOf(line)!)}</dd></>}
+          {line.scratch && <><dt>{tr('Generated read')}</dt><dd className="mono">{secs(line.scratch.seconds)} · {wpm(line.text, line.scratch.seconds)} {tr('wpm')}</dd></>}
+          {inUse && <><dt>{tr('Your take')}</dt><dd className="mono">{secs(kept(inUse))} · {wpm(line.text, kept(inUse))} {tr('wpm')}{line.scratch ? ` · ${wpm(line.text, kept(inUse)) < wpm(line.text, line.scratch.seconds) ? tr('slower') : tr('faster')}` : ''}</dd></>}
+          {!inUse && roomOf(line) !== undefined && <><dt>{tr('To fit')}</dt><dd className="mono">{wpm(line.text, roomOf(line)!)} {tr('wpm or faster')}</dd></>}
+        </dl>}
         <div className="field-label">{tr('Takes of this line')}<span>{takes.length ? tr('{n} kept', { n: takes.length }) : ''}</span></div>
-        {convert && <div className="seg-btns listen" role="radiogroup" aria-label={tr('Listen to')}>
-          <button role="radio" aria-checked={!listenAs} onClick={() => { stopPlaying(); setListenAs(false); }}>{tr('Your voice')}</button>
-          <button role="radio" aria-checked={listenAs} onClick={() => { stopPlaying(); setListenAs(true); }}>{tr('As {voice}', { voice: convertName })}</button>
-        </div>}
-        {!takes.length && !older.length && <p className="hint">{tr('No takes yet. Press Space to record this line; press it again to stop. Every take is kept.')}</p>}
+        {line.scratch && <ul className="take-list generated" aria-label={tr('The generated read, to compare')}>
+          <li className={playing === 'generated' ? 'shown' : ''}>
+            <button type="button" className="icon-btn" disabled={busy} aria-label={playing === 'generated' ? tr('Stop the generated read') : tr('Play the generated read')} onClick={playGenerated}>
+              {playing === 'generated' ? <Square className="glyph filled" /> : <Play className="glyph filled" />}
+            </button>
+            <span><kbd>G</kbd> {tr('Generated')} · {readBy(line.scratch)} · <span className="mono">{secs(line.scratch.seconds)}</span></span>
+          </li>
+        </ul>}
+        {!takes.length && !older.length && <p className="hint">{settings.whole ? tr('No takes yet. Press Space to read the whole section, Enter as each line begins, and Space again to stop: each line gets its own take.') : tr('No takes yet. Press Space to record this line; press it again to stop. Every take is kept.')}</p>}
         {!!takes.length && <ul className="take-list">
-          {takes.map((t, i) => <TakeRow key={t.take} t={t} n={i + 1} on={t.take === inUse?.take} shown={t.take === shown?.take} playing={playing === `take:${t.take}`} disabled={busy}
+          {takes.map((t, i) => <TakeRow key={t.take} t={t} n={i + 1} room={roomOf(line)} on={t.take === inUse?.take} shown={t.take === shown?.take} playing={playing === `take:${t.take}`} disabled={busy}
             onShow={() => setSelected(t.take)} onPlay={() => playTake(t)} onUse={() => edit(t, { use: true })} onAside={() => edit(t, { discarded: true })} />)}
         </ul>}
         {!!older.length && <>
@@ -489,11 +600,10 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
         {showAside && <ul className="take-list aside">{aside.map(t => <TakeRow key={t.take} t={t} shown={t.take === shown?.take} playing={playing === `take:${t.take}`} disabled={busy}
           onShow={() => setSelected(t.take)} onPlay={() => playTake(t)} onRestore={() => edit(t, { discarded: false })} />)}</ul>}
         {shown && <TakeWave key={`${line.id}:${shown.take}`} load={() => takeRaw(line.id, shown)} take={shown} disabled={busy} onTrim={trim => edit(shown, { trim })} />}
-        {convert && <p className="hint">{tr('Heard as {voice}, your takes keep your reading: the pace, the pauses, where you rise and fall. Only the voice changes.', { voice: convertName })}{convert.engine === 'elevenlabs' ? ` ${tr('ElevenLabs charges 1,000 credits a minute; each take is changed once and kept.')}` : ''}</p>}
       </aside>
     </div>
 
-    <footer className="booth-foot">
+    <div id="studio-settings" popover="auto" role="group" aria-label={tr('Studio settings')} className="studio-settings">
       <label className="vfield"><span className="field-label">{tr('Input')}</span>
         <select value={settings.deviceId ?? ''} disabled={busy} onChange={e => setSettings({ ...settings, deviceId: e.target.value || undefined })}>
           <option value="">{tr('System default')}{mic && !settings.deviceId ? ` · ${mic.label}` : ''}</option>
@@ -516,22 +626,24 @@ export default function RecordStudio({ board, title, lines, start, recordings, o
           <button className="icon-btn" aria-label={tr('Larger script')} disabled={settings.size >= SIZES.at(-1)!} onClick={() => setSettings({ ...settings, size: SIZES[Math.min(SIZES.length - 1, SIZES.indexOf(settings.size) + 1)] ?? 1 })}><Plus className="glyph" /></button>
         </div>
       </div>
+      {doc && <label className="check"><input type="checkbox" checked={settings.picture} onChange={e => setSettings({ ...settings, picture: e.target.checked })} />{tr('Show the scene')}</label>}
       <label className="check"><input type="checkbox" checked={settings.noiseSuppression} disabled={busy} onChange={e => setSettings({ ...settings, noiseSuppression: e.target.checked })} />{tr('Reduce background noise')}</label>
-      <p className="hint booth-keys"><kbd>Space</kbd> {tr('record / stop')} · <kbd>Enter</kbd> {tr('keep and read on without stopping')} · <kbd>Esc</kbd> {tr('drop the take')} · <kbd>↑</kbd><kbd>↓</kbd> {tr('lines')} · <kbd>PgUp</kbd><kbd>PgDn</kbd> {tr('sections')} · <kbd>N</kbd> {tr('next to record')} · <kbd>P</kbd> {tr('play')} · <kbd>L</kbd> {tr('with the line before')} · <kbd>S</kbd> {tr('the section')}{convert ? <> · <kbd>A</kbd> {tr('your voice / converted')}</> : null} · <kbd>1</kbd>–<kbd>9</kbd> {tr('use a take')} · <kbd>Delete</kbd> {tr('put aside')}</p>
-    </footer>
-  </dialog>;
+      <p className="hint booth-keys"><kbd>Space</kbd> {tr('record / stop')} · <kbd>Enter</kbd> {tr('keep and read on without stopping; in a whole-section take, the next line begins')} · <kbd>Esc</kbd> {tr('drop the take')} · <kbd>↑</kbd><kbd>↓</kbd> {tr('lines')} · <kbd>PgUp</kbd><kbd>PgDn</kbd> {tr('sections')} · <kbd>N</kbd> {tr('next to record')} · <kbd>W</kbd> {tr('line by line / whole section')} · <kbd>P</kbd> {tr('play')} · <kbd>G</kbd> {tr('the generated read')} · <kbd>L</kbd> {tr('with the line before')} · <kbd>S</kbd> {tr('the section')} · <kbd>1</kbd>–<kbd>9</kbd> {tr('use a take')} · <kbd>Delete</kbd> {tr('put aside')}</p>
+    </div>
+  </section>;
 }
 
 interface RowProps {
-  t: RecordedTake; n?: number; on?: boolean; shown: boolean; playing: boolean; disabled: boolean;
+  t: RecordedTake; n?: number; on?: boolean; /** The line's time in the scene, to say how the take sits against it. */ room?: number; shown: boolean; playing: boolean; disabled: boolean;
   onShow(): void; onPlay(): void; onUse?(): void; onAside?(): void; onKeep?(): void; onRestore?(): void;
 }
-function TakeRow({ t, n, on, shown, playing, disabled, onShow, onPlay, onUse, onAside, onKeep, onRestore }: RowProps) {
+function TakeRow({ t, n, room, on, shown, playing, disabled, onShow, onPlay, onUse, onAside, onKeep, onRestore }: RowProps) {
   return <li className={`${on ? 'on' : ''}${shown ? ' shown' : ''}`} onClick={onShow}>
     <button type="button" className="icon-btn" aria-label={`${playing ? tr('Stop') : tr('Play')} ${tr('take')} ${t.take + 1}`} onClick={e => { e.stopPropagation(); onShow(); onPlay(); }}>
       {playing ? <Square className="glyph filled" /> : <Play className="glyph filled" />}
     </button>
     <span>{n !== undefined && <kbd>{n}</kbd>} {tr('Take')} {t.take + 1} · <span className="mono">{secs(kept(t))}</span>{on ? ` · ${tr('in use')}` : ''}</span>
+    {room !== undefined && Math.abs(kept(t) - room) > 0.05 && <span className={`take-flag ${kept(t) > room ? 'over' : 'under'}`} title={tr('Against its {room} in the scene', { room: secs(room) })}>{kept(t) > room ? '+' : '−'}{secs(Math.abs(kept(t) - room))}</span>}
     {t.peak >= 0.99 && <span className="take-flag">{tr('clipped')}</span>}
     {t.peak < 0.06 && <span className="take-flag">{tr('quiet')}</span>}
     <span className="take-actions">

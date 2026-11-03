@@ -1,18 +1,20 @@
 import { createHash } from 'node:crypto';
-import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, deliveryOf, elevenKey, engineOf, isUkVoice, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
+import { CLONED_VOICE, DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, deliveryOf, elevenKey, engineOf, isClonedVoice, isUkVoice, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
 import { convertKey, takeInUse, type ConvertTo } from '../src/voice/recording.ts';
+import { cloneReference } from './voice-clone.ts';
 import { convertTakes } from './voice-convert.ts';
 import { elevenCacheKey, elevenProblems, nextTake, pruneTakes, speakEleven } from './voice-eleven.ts';
 import { decodeWav, encodeWav, mixClips } from './wav.ts';
 import { placeTake, readRecordings } from './voice-record.ts';
 import { pythonJob } from './voice-python.ts';
-// Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, Silero TTS, or XTTS-v2, or places the narrator's own
-// recordings (the `mic` engine).
+import { speakStudio, studioProblems, studioVoiceIds } from './voice-voicestudio.ts';
+// Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, Silero TTS, XTTS-v2, the VoiceStudio app or ElevenLabs,
+// or places the narrator's own recordings (the `mic` engine).
 import { existsSync, readdirSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } from '../src/voice/api.ts';
+import type { GeneratedRead, SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } from '../src/voice/api.ts';
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
 import { DATA_ROOT, RENDERS_DIR, ROOT } from './paths.ts';
 import { hold } from './busy.ts';
@@ -66,6 +68,8 @@ export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string
   if (engine === 'elevenlabs') return elevenProblems();
   // The narrator's own voice needs a microphone, nothing installed.
   if (engine === 'mic') return [];
+  // VoiceStudio is an app of its own, on any platform: it only has to be open.
+  if (engine === 'voicestudio') return studioProblems();
   // The desktop app ships one local engine (VOICE_TTS_ENGINES); the others need more memory than it is built for.
   const shipped = process.env.VOICE_TTS_ENGINES?.split(',');
   if (shipped && !shipped.includes(engine)) return [{ message: `This build of the app speaks with ${shipped.map(e => e[0].toUpperCase() + e.slice(1)).join(', ')} only.` }];
@@ -119,6 +123,8 @@ export interface VoiceRun {
   engine?: VoiceEngine;
   /** The microphone: the voice the recordings are heard in, their reading kept; none for the narrator's own. */
   convert?: ConvertTo;
+  /** XTTS in the narrator's cloned voice: the folder whose takes it is taken from first; `out` by default. */
+  cloneFrom?: string;
   instructions?: string;
   /** ElevenLabs: the model and how the voice is set (ED-16). */
   model?: string;
@@ -152,6 +158,19 @@ const clipFile = (id: string) => `clip-${id}.wav`;
 /** Word timings beside a clip, when its engine gives them (ElevenLabs). */
 export const alignFile = (id: string) => `clip-${id}.align.json`;
 
+/** A voice engine's read of a line, kept when a recording is placed over its clip. */
+const generatedFile = (id: string) => `clip-${id}.generated.wav`;
+/**
+ * The read a line's recording replaces, so the studio can still play it against the takes: copied aside the first
+ * time a take is placed over it, and carried on by every placing after.
+ */
+async function keepGenerated(out: string, old?: SpokenClip): Promise<GeneratedRead | undefined> {
+  if (!old) return undefined;
+  if (old.engine === 'mic') return old.generated && existsSync(path.join(out, old.generated.file)) ? old.generated : undefined;
+  await copyFile(path.join(out, old.file), path.join(out, generatedFile(old.id)));
+  return { engine: old.engine, model: old.model, voice: old.voice, speed: old.speed, seconds: old.seconds, text: old.text, file: generatedFile(old.id) };
+}
+
 export async function readVoiceManifest(out: string): Promise<VoiceManifest | null> {
   const manifest: VoiceManifest | null = await readFile(path.join(out, 'manifest.json'), 'utf8').then(JSON.parse, () => null);
   if (!manifest) return null;
@@ -166,7 +185,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const voice = run.voice ?? DEFAULT_VOICES[engine], speed = run.speed ?? 1;
   if (new Set(run.script.clips.map(c => c.id)).size !== run.script.clips.length || run.script.clips.some(c => !/^[a-z0-9][a-z0-9_-]{0,150}$/i.test(c.id))) throw new Error('Voice clip IDs must be unique and use letters, numbers, underscores or hyphens.');
   // An ElevenLabs voice is one of the account's; the Kokoro pack has nothing to say about it.
-  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? XTTS_VOICES.map(v => v.id) : engine === 'elevenlabs' || engine === 'mic' ? [] : listVoices();
+  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? [...XTTS_VOICES.map(v => v.id), CLONED_VOICE] : engine === 'voicestudio' ? studioVoiceIds() : engine === 'elevenlabs' || engine === 'mic' ? [] : listVoices();
   if (voices.length && !voices.includes(voice)) throw new Error(`No voice "${voice}". Choose one of: ${voices.join(', ')}.`);
   await mkdir(run.out, { recursive: true });
   const previous = await readVoiceManifest(run.out);
@@ -183,7 +202,10 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const clips = run.clips ?? run.script.clips;
   const staging = await mkdtemp(path.join(run.out, '.voice-'));
   try {
+    // The narrator's own voice: XTTS takes it from their recorded takes, this board's first.
+    const clone = engine === 'xtts' && voice === CLONED_VOICE ? await cloneReference(run.cloneFrom ?? run.out) : undefined;
     const job = {
+      ...(clone && { reference: clone.files, voice_dir: clone.dir }),
       model, engine, instructions, voice, speed,
       lang: engine === 'qwen' ? 'English' : engine === 'silero' ? (voice.startsWith('en_') ? 'English' : 'uk') : engine === 'xtts' ? xttsLanguage(run.language) : voice[0],
       fit: run.timing || engine === 'qwen' ? undefined : run.fit,
@@ -218,11 +240,21 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       for (const c of clips) {
         if (run.signal?.aborted) throw new Error('Stopped.');
         const placed = await placeTake(run.out, recordings, c.id, c.text, path.join(staging, clipFile(c.id)), converted?.get(c.id));
+        const generated = await keepGenerated(run.out, previous?.clips.find(x => x.id === c.id));
         const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: placed.seconds, speed: speed * (c.speed ?? 1), voice, engine, model, text: say(c), file: clipFile(c.id),
-          take: placed.take.take, recorded: placed.take.edited, ...(to && { converted: convertKey(to) }) };
+          take: placed.take.take, recorded: placed.take.edited, ...(to && { converted: convertKey(to) }), ...(generated && { generated }) };
         known.set(c.id, done);
         run.onClip?.(done);
       }
+    } else if (engine === 'voicestudio') {
+      await speakStudio({ model, voice, language: run.language, fit: run.timing ? undefined : run.fit, signal: run.signal,
+        clips: clips.map(c => ({ id: c.id, text: say(c), speed: speed * (c.speed ?? 1), slot: c.slot, out: path.join(staging, clipFile(c.id)) })),
+        onClip: e => {
+          const c = byId.get(e.id)!;
+          const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: e.speed, voice, engine, model, text: say(c), file: clipFile(c.id) };
+          known.set(c.id, done);
+          run.onClip?.(done);
+        } });
     } else await speak(job, run.signal, engine === 'xtts', event => {
       if (event.event !== 'clip') return;
       const c = byId.get(event.id)!;
@@ -295,7 +327,9 @@ export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' 
   job = current;
   hold(runVoice({ ...run, out: target?.out ?? boardVoiceDir(board), name: target?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) })
     .then(async () => {
-      // The voice is spoken whatever happens after it: a failure there is reported, not the run's.
+      // The voice is spoken whatever happens after it: a failure there is reported, not the run's. On a long board it
+      // takes minutes (every synced scene after a clip that changed length is solved again), so it is said.
+      if (after) (current as VoiceJob).phase = 'Laying the cut out on the new voice and syncing the scenes to it';
       await after?.().catch(e => console.error(`[voice] ${board}: ${(e as Error).message}`));
       last = { id: current.id, board, finished: Date.now() };
     },
@@ -314,21 +348,25 @@ export const voiceJobStatus = () => ({ job: job && publicJob(job), last });
 
 
 export const voicePreviewDir = (key: string) => path.join(RENDERS_DIR, 'voice-previews', key);
-export function voicePreviewKey(settings: VoiceIdentity & { speed: number }): string {
+/** `clone`: for the narrator's own voice, the folder of the takes it is taken from, which changes as more are recorded. */
+export function voicePreviewKey(settings: VoiceIdentity & { speed: number }, clone?: string): string {
   const engine = engineOf(settings);
-  return createHash('sha256').update(JSON.stringify([2, modelOf(settings), engine, settings.voice, settings.speed, deliveryOf(settings), previewTextOf(settings), ...(engine === 'elevenlabs' ? [elevenKey(settings)] : [])])).digest('hex').slice(0, 32);
+  return createHash('sha256').update(JSON.stringify([2, modelOf(settings), engine, settings.voice, settings.speed, deliveryOf(settings), previewTextOf(settings), ...(engine === 'elevenlabs' ? [elevenKey(settings)] : []), ...(clone ? [clone] : [])])).digest('hex').slice(0, 32);
 }
 
 /** A preview has its own cache and uses the same GPU lock as narration; it never touches a storyboard. */
-export async function previewVoice(settings: VoiceIdentity & { speed: number }): Promise<VoicePreview> {
-  const key = voicePreviewKey(settings), out = voicePreviewDir(key);
-  const text = previewTextOf(settings);
+/** `line`: a line of a board's narration instead of the preview sentence (heard in the cloned voice, its takes first). */
+export async function previewVoice(settings: VoiceIdentity & { speed: number }, line?: { text: string; board: string }): Promise<VoicePreview> {
+  const cloneFrom = line && boardVoiceDir(line.board);
+  const clone = isClonedVoice(settings) ? await cloneReference(cloneFrom) : undefined;
+  const sample = voicePreviewKey(settings, clone && path.basename(clone.dir)), text = line?.text ?? previewTextOf(settings);
+  const key = line ? createHash('sha256').update(JSON.stringify([sample, text])).digest('hex').slice(0, 32) : sample, out = voicePreviewDir(key);
   const result = (manifest: VoiceManifest): VoicePreview => ({ key, url: `/api/voice/preview/${key}.wav`, seconds: manifest.clips[0].seconds });
   const cached = await readVoiceManifest(out);
   if (cached?.track && cached.clips.length) return result(cached);
   return new Promise((resolve, reject) => {
     startVoiceJob('voice-preview', {
-      ...settings,
+      ...settings, cloneFrom,
       script: { title: 'Voice preview', format: 'narration', clips: [{ id: 'sample', title: 'Voice preview', start: 0, text }] },
     }, () => {
       const error = last?.error;

@@ -32,7 +32,7 @@ import { measuredVoiceRun } from './voice-timing.ts';
 import { readSyncStore, resyncBoard, type SyncStore } from './voice-sync.ts';
 
 /** Engines this can speak with unasked: local ones. ElevenLabs spends credits and the mic needs the narrator. */
-const LOCAL = ['kokoro', 'qwen', 'silero', 'xtts'];
+const LOCAL = ['kokoro', 'qwen', 'silero', 'xtts', 'voicestudio'];
 const r2 = (n: number) => Math.round(n * 100) / 100;
 type Narration = ReturnType<typeof sceneForPrompt>['narration'];
 

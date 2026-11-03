@@ -81,6 +81,11 @@ const SEQUENCE_VIEWS = [
   { id: 'blender', label: tr('Whole video in Blender') },
 ] as const;
 type SequenceView = typeof SEQUENCE_VIEWS[number]['id'];
+const VOICE_VIEWS = [
+  { id: 'voice', label: tr('Voice') },
+  { id: 'studio', label: tr('Recording studio') },
+] as const;
+type VoiceView = typeof VOICE_VIEWS[number]['id'];
 const ALL_LOOK_VIEWS = [
   { id: '2d', label: tr('In 2D') },
   { id: '3d', label: tr('In 3D') },
@@ -223,6 +228,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [freestyle, setFreestyle] = useState<string | null>(null);
   /** Voice-over's side panel: the selected scene's per-sentence speed and pauses. */
   const [timingOpen, setTimingOpen] = useState(false);
+  const [voiceView, setVoiceView] = useUIState<VoiceView>(doc.id, 'voice-view', 'voice', v => VOICE_VIEWS.some(view => view.id === v));
+  /** The Recording studio, in place of the voice-over's view; a language's narration has none. */
+  const studioView = !dub && voiceView === 'studio';
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [specialistsOpen, setSpecialistsOpen] = useState(false);
   const [specialists, setSpecialists] = useState<SpecialistsStatus>({ running: 0, waiting: 0, perScene: {} });
@@ -1139,16 +1147,21 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       </div>}
 
       <div id="workspace-panel-voice" role="tabpanel" aria-labelledby="workspace-tab-voice" hidden={workspace !== 'voice'}>
-      <ViewToolbar helpLabel={tr('About the Voice-over workspace')}
-        help={tr('Generate narration locally with Kokoro, Qwen3-TTS, Silero or XTTS-v2. Preview a voice before recording your sections.') + ' ' + tr('Or record it yourself: Record with your microphone opens a recording studio to read it section by section, line by line, keeping every take, and can hear your reading in another voice (speech to speech).') + ' ' + tr('Scene timing, on the right, sets the selected scene\'s speed and pauses sentence by sentence.') + ' ' + tr('Language adds the narration in another language, spoken over the same pictures: each sentence starts with its own pictures, and where one runs longer the picture slows down to wait for it. The 2D animatic and Export play the language chosen.')}>
-        <PanelToggle panel="voice-timing-panel" open={timingOpen} onToggle={() => setTimingOpen(open => !open)} label={tr('Scene timing')} icon={TIMING_ICON} />
+      <ViewToolbar<VoiceView> {...(!dub && { tabs: { id: 'voice-view', label: tr('Voice-over views'), items: VOICE_VIEWS, value: voiceView, onChange: setVoiceView } })} helpLabel={tr('About the Voice-over workspace')}
+        help={tr('Generate narration locally with Kokoro, Qwen3-TTS, Silero or XTTS-v2. Preview a voice before recording your sections.') + ' ' + tr('Or record it yourself: the Recording studio view reads it section by section, line by line or a section at a time, keeping every take, with the scene playing beside the script. Your takes can be placed in another voice (speech to speech), and the lines you have not recorded spoken in your cloned voice, from the Voice view.') + ' ' + tr('Scene timing, on the right, sets the selected scene\'s speed and pauses sentence by sentence.') + ' ' + tr('Language adds the narration in another language, spoken over the same pictures: each sentence starts with its own pictures, and where one runs longer the picture slows down to wait for it. The 2D animatic and Export play the language chosen.')}>
+        {!studioView && <PanelToggle panel="voice-timing-panel" open={timingOpen} onToggle={() => setTimingOpen(open => !open)} label={tr('Scene timing')} icon={TIMING_ICON} />}
       </ViewToolbar>
-      {workspace === 'voice' && <SceneStrip doc={play} index={index} onSelect={pick} statuses={dubStatuses ?? voiceStatuses} />}
-      <LanguageBar doc={doc} dub={dub} busy={narrationJob(voice.status?.job) || voice.status?.job?.kind === 'dub'} onChoose={chooseDub} onPatch={onPatch} />
+      {!studioView && <>
+        {workspace === 'voice' && <SceneStrip doc={play} index={index} onSelect={pick} statuses={dubStatuses ?? voiceStatuses} />}
+        <LanguageBar doc={doc} dub={dub} busy={narrationJob(voice.status?.job) || voice.status?.job?.kind === 'dub'} onChoose={chooseDub} onPatch={onPatch} />
+      </>}
       {dub && dubbed
         ? <DubPanel doc={doc} dub={dub} dubbed={dubbed} status={voice.status} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} onRemoved={() => chooseDub('')} active={workspace === 'voice'} selectedIndex={index} />
-        : <VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} />}
-      {workspace === 'voice' && <SidePanel id="voice-timing-panel" kicker={`${tr('Voice-over')} · ${s.title}`} title={`${tr('Scene timing')} · ${tr('Scene')} ${pad2(index + 1)}`} open={timingOpen} onClose={() => setTimingOpen(false)} closeLabel={tr('Close scene timing')}>
+        : <div id={`voice-view-panel-${voiceView}`} role="tabpanel" aria-labelledby={`voice-view-tab-${voiceView}`}>
+          <VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo}
+            studio={studioView && workspace === 'voice'} onStudio={open => setVoiceView(open ? 'studio' : 'voice')} />
+        </div>}
+      {workspace === 'voice' && !studioView && <SidePanel id="voice-timing-panel" kicker={`${tr('Voice-over')} · ${s.title}`} title={`${tr('Scene timing')} · ${tr('Scene')} ${pad2(index + 1)}`} open={timingOpen} onClose={() => setTimingOpen(false)} closeLabel={tr('Close scene timing')}>
             <div className="voice-timing" role="group" aria-label={tr('Voice timing')}>
               <p className="hint">{tr('Adjust speed for each sentence, or insert pauses. Speed is relative to the voice\'s own: above 1 is faster, below 1 slower. The new timing is heard after the next voice run. Pauses are measured in seconds.')}</p>
               <div className="voice-parts">

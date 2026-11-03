@@ -8120,6 +8120,352 @@
         "at": 1793291443889,
         "transparent": true
       }
+    },
+    {
+      "id": "tech-field-1-the-chip-farmstead",
+      "name": "Tech field 1 · The chip farmstead",
+      "kind": "illustration",
+      "description": "The circuit board seen as farmland from the air: the CPU is the barn at the centre, 16 grain silos are the memory boxes 0x00–0x0F, and petrol paths show MOVE, ADD and STORE carrying numbers between them. Pulses of light run in along the copper roads: billions of tiny steps.",
+      "scenes": [
+        "silicon-truth",
+        "billions-of-steps"
+      ],
+      "format": "png",
+      "query": "Tech field 1 · The chip farmstead",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793323221332,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/tech-field-1-the-chip-farmstead-mvuacdi6.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2793042,
+        "how": "upload",
+        "at": 1793323221342,
+        "transparent": true
+      }
+    },
+    {
+      "id": "tech-field-2-the-terraced-hill-of-langua",
+      "name": "Tech field 2 · The terraced hill of languages",
+      "kind": "illustration",
+      "description": "The language stack as a terraced hill rising out of the circuit-board farmland. The bottom terrace is the chip, with thousands of fine copper rows. Each terrace above covers the one below with fewer, bigger fields, up to Python's single lawn at the top. Higher means easier and safer; lower means faster, with more control.",
+      "scenes": [
+        "layers",
+        "two-axes",
+        "whole-map"
+      ],
+      "format": "png",
+      "query": "Tech field 2 · The terraced hill of languages",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793323307934,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/tech-field-2-the-terraced-hill-of-langua-mvuae8br.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 3102744,
+        "how": "upload",
+        "at": 1793323307943,
+        "transparent": true
+      }
+    },
+    {
+      "id": "tech-field-3-one-plot-too-far",
+      "name": "Tech field 3 · One plot too far",
+      "kind": "illustration",
+      "description": "Memory boxes as fenced plots in a row. The pointer's signpost aims at plot 0x04, but the plough writing into it doesn't stop at the fence: its furrow breaks through into 0x05, which belonged to something else, and turns that crop red. There is no gate anywhere along the path. That's C's missing check, shown as farmland.",
+      "scenes": [
+        "memory-bug",
+        "manual-memory"
+      ],
+      "format": "png",
+      "query": "Tech field 3 · One plot too far",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793323377214,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/tech-field-3-one-plot-too-far-mvuakikh.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2579852,
+        "how": "upload",
+        "at": 1793323601153,
+        "transparent": true
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-the/tech-field-3-one-plot-too-far-mvuafps7.png",
+          "mime": "image/png",
+          "width": 1600,
+          "height": 900,
+          "bytes": 2588026,
+          "how": "upload",
+          "at": 1793323377223,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "tech-field-4-one-crate-any-field",
+      "name": "Tech field 4 · One crate, any field",
+      "kind": "illustration",
+      "description": "Four farms with four different soils stand for four chips. Petrol roads carry the same crate of bytecode from one depot to every farm. At each gate an amber JVM barn, the cushion, unpacks it for that soil. The fourth farm's JVM barn is just being lowered into place: porting Java means building a new barn, never repacking the crate. A small sweeper in one yard is the garbage collector.",
+      "scenes": [
+        "jvm-reveal",
+        "jvm-predict",
+        "bytecode"
+      ],
+      "format": "png",
+      "query": "Tech field 4 · One crate, any field",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793323441278,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/tech-field-4-one-crate-any-field-mvuai9r4.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2810422,
+        "how": "upload",
+        "at": 1793323496417,
+        "transparent": true
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-the/tech-field-4-one-crate-any-field-mvuah37r.png",
+          "mime": "image/png",
+          "width": 1600,
+          "height": 900,
+          "bytes": 2852740,
+          "how": "upload",
+          "at": 1793323441287,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "tech-field-5-one-plot-three-jobs",
+      "name": "Tech field 5 · One plot, three jobs",
+      "kind": "illustration",
+      "description": "The web chapter as one farm plot shown three times. HTML stakes out the skeleton with string and pegs. CSS plants and paints it. JavaScript, the yellow pump house, switches it on: sprinklers spray, the tractor moves, the gate answers. Same layout every time; each language adds its own job.",
+      "scenes": [
+        "web-turn",
+        "html",
+        "css",
+        "js-life"
+      ],
+      "format": "png",
+      "query": "Tech field 5 · One plot, three jobs",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793323556321,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/tech-field-5-one-plot-three-jobs-mvuajjzf.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2657311,
+        "how": "upload",
+        "at": 1793323556332,
+        "transparent": true
+      }
+    },
+    {
+      "id": "direction-1-assembly-manual-one-box-too",
+      "name": "Direction 1 · Assembly manual · One box too far",
+      "kind": "illustration",
+      "description": "Flat-pack manual, step 12: the pointer (blue) puts 4 screws in tray box 0x04, but 2 more spill into 0x05 and knock out the dowel that lived there. The red dimension line marks the overrun, and a callout points at the missing stop between the boxes.",
+      "scenes": [
+        "memory-bug"
+      ],
+      "format": "png",
+      "query": "Direction 1 · Assembly manual · One box too far",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793324307663,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/direction-1-assembly-manual-one-box-too-mvub0jao.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 335890,
+        "how": "upload",
+        "at": 1793324348592,
+        "transparent": true
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-the/direction-1-assembly-manual-one-box-too-mvuaznpz.png",
+          "mime": "image/png",
+          "width": 1600,
+          "height": 900,
+          "bytes": 326244,
+          "how": "upload",
+          "at": 1793324307671,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "direction-6-x-ray-lightbox-one-box-too-f",
+      "name": "Direction 6 · X-ray lightbox · One box too far",
+      "kind": "illustration",
+      "description": "Memory as an X-ray film on a lightbox: the boxes are glowing vertebrae, each holding a value. The pointer marker aims at 0x04, the write (bright cyan contrast) runs through the gap into 0x05, its 07 becomes 9F, and an amber fracture crosses the box and the rail under it. Amber grease-pencil marks the damage.",
+      "scenes": [
+        "memory-bug"
+      ],
+      "format": "png",
+      "query": "Direction 6 · X-ray lightbox · One box too far",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793324384096,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/direction-6-x-ray-lightbox-one-box-too-f-mvub25bw.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 1759787,
+        "how": "upload",
+        "at": 1793324423805,
+        "transparent": true
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-the/direction-6-x-ray-lightbox-one-box-too-f-mvub1ap5.png",
+          "mime": "image/png",
+          "width": 1600,
+          "height": 900,
+          "bytes": 1733078,
+          "how": "upload",
+          "at": 1793324384106,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "direction-11-charcoal-iso-modules-one-bo",
+      "name": "Direction 11 · Charcoal iso modules · One box too far",
+      "kind": "illustration",
+      "description": "Memory as hardware modules on one charcoal board, hairline edges, one orange accent (after the pasted infra-landing reference). The pointer aims at 0x04; the white write fills its 4 slots and 2 more land in 0x05, which lights orange (overwritten, the board cracks). A dotted line shows 0x05 belonged to other data.",
+      "scenes": [
+        "memory-bug"
+      ],
+      "format": "png",
+      "query": "Direction 11 · Charcoal iso modules · One box too far",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793324977335,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/direction-11-charcoal-iso-modules-one-bo-mvubeyxh.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2247173,
+        "how": "upload",
+        "at": 1793325022038,
+        "transparent": true
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-the/direction-11-charcoal-iso-modules-one-bo-mvube0g0.png",
+          "mime": "image/png",
+          "width": 1600,
+          "height": 900,
+          "bytes": 2246567,
+          "how": "upload",
+          "at": 1793324977345,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "direction-12-paper-tower-b-the-basement",
+      "name": "Direction 12 · Paper tower · B: the basement",
+      "kind": "illustration",
+      "description": "Light architectural axonometric: the video as one tower climbed floor by floor. Opening scene: the site block is cut open to show the basement (the chip) in terracotta, 16 memory boxes, MOVE/ADD/STORE in cobalt, an elevator core rising out of frame and a floor gauge on the right marking B · Silicon.",
+      "scenes": [
+        "silicon-truth"
+      ],
+      "format": "png",
+      "query": "Direction 12 · Paper tower · B: the basement",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793326761413,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/direction-12-paper-tower-b-the-basement-mvucg91q.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 399297,
+        "how": "upload",
+        "at": 1793326761422,
+        "transparent": true
+      }
+    },
+    {
+      "id": "direction-12-paper-tower-floor-1-one-box",
+      "name": "Direction 12 · Paper tower · Floor 1: one box too far",
+      "kind": "illustration",
+      "description": "The climb, mid-tower: the floor we are on (1 · C, C++, Rust) is cut open in terracotta, the floor passed below is closed white, the floors still to come are dashed ghosts. Memory boxes are floor tiles holding byte cubes; the cobalt write of 6 bytes into 4-byte box 0x04 spills into 0x05, whose old bytes break (charcoal).",
+      "scenes": [
+        "memory-bug"
+      ],
+      "format": "png",
+      "query": "Direction 12 · Paper tower · Floor 1: one box too far",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793326864438,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/direction-12-paper-tower-floor-1-one-box-mvucigjj.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 573861,
+        "how": "upload",
+        "at": 1793326864447,
+        "transparent": true
+      }
+    },
+    {
+      "id": "direction-12-paper-tower-the-whole-tower",
+      "name": "Direction 12 · Paper tower · The whole tower",
+      "kind": "illustration",
+      "description": "The map of the whole climb: one terracotta tower in a white paper city, each floor a family of languages, setting back as it rises (higher = easier and safer, lower = faster with more control). The site block is cut to show the silicon basement; a cobalt dashed elevator line runs from B to the roof.",
+      "scenes": [
+        "layers",
+        "whole-map"
+      ],
+      "format": "png",
+      "query": "Direction 12 · Paper tower · The whole tower",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793326980300,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/direction-12-paper-tower-the-whole-tower-mvuclzkn.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 230217,
+        "how": "upload",
+        "at": 1793327029079,
+        "transparent": true
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-the/direction-12-paper-tower-the-whole-tower-mvuckxxw.png",
+          "mime": "image/png",
+          "width": 1600,
+          "height": 900,
+          "bytes": 212246,
+          "how": "upload",
+          "at": 1793326980308,
+          "transparent": true
+        }
+      ]
     }
   ],
   "stills": {

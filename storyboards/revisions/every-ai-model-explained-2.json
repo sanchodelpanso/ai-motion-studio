@@ -149109,6 +149109,118 @@
           ]
         }
       ]
+    },
+    {
+      "n": 375,
+      "parent": 374,
+      "at": 1793717850890,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, the US stock market recorded a ghost in the machine."
+            },
+            {
+              "id": "pyv8020",
+              "say": "In a single day, Nvidia lost 600 billion dollars—the largest one-day drop in US history, erasing nearly one percent of the entire stock market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "No scandal. No bad earnings report."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "The trigger? A piece of free software from a small lab in China."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Why did a free app strike terror into the heart of a 3.5-trillion-dollar giant? Understanding this crash reveals which AI stocks will survive—and which are hype."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, the US stock market recorded a ghost in the machine."
+            },
+            {
+              "id": "pyv8020",
+              "say": "In a single day, Nvidia lost 600 billion dollars—the largest one-day drop in US history, erasing nearly one percent of the entire stock market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "No scandal. No bad earnings report."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "The trigger?A free AI model from a small lab in China."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Why did a free model send shockwaves through the core of a 3.5-trillion-dollar giant? Understanding this crash reveals how today's AI models connect—and which fits you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 376,
+      "parent": 375,
+      "at": 1793718545518,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pr9cumc",
+              "say": "Then it does one thing, over and over: predict the next token."
+            },
+            {
+              "id": "pnx5iiv",
+              "say": "Feed in \"The capital of France is\", and it scores every token it knows."
+            },
+            {
+              "id": "p2h2o3f",
+              "say": "\"Paris\" comes out on top."
+            },
+            {
+              "id": "pqke8cw",
+              "say": "Notice it isn't looking that fact up: it adds \"Paris\" to the row, shifts one slot right, and runs the same calculation again."
+            }
+          ],
+          "after": [
+            {
+              "id": "pr9cumc",
+              "say": "Then it does one thing, over and over: predict the next token."
+            },
+            {
+              "id": "pnx5iiv",
+              "say": "Feed in \"The capital of France is\", and it scores every token it knows."
+            },
+            {
+              "id": "p2h2o3f",
+              "say": "\"Paris\" comes out on top."
+            },
+            {
+              "id": "pqke8cw",
+              "say": "It doesn't look the answer up anywhere: it drops \"Paris\" into the slot, opens the next space, and guesses all over again."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

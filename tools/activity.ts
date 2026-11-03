@@ -122,7 +122,7 @@ export function activityOf(board: string): ActivityStatus {
 
   const vo = voiceJobStatus();
   if (vo.job) add({ id: vo.job.id, kind: 'voice', board: vo.job.board, title: 'Speaking the voice-over', started: vo.job.started,
-    progress: { done: vo.job.done.length, of: vo.job.total, unit: 'clips' }, stop: { path: '/api/voice/cancel' } });
+    progress: { done: vo.job.done.length, of: vo.job.total, unit: 'clips' }, ...(vo.job.phase && { phase: vo.job.phase }), stop: { path: '/api/voice/cancel' } });
   if (vo.last) add({ id: vo.last.id, kind: 'voice', board: vo.last.board, title: 'Speaking the voice-over', finished: vo.last.finished, ok: !vo.last.error, ...(vo.last.error && { error: vo.last.error }) });
 
   for (const r of requests.values()) add(r);

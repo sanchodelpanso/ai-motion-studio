@@ -3,6 +3,7 @@ import type { NarrationItem } from '../storyboard/types.ts';
 import type { Silence } from '../editor/analysis.ts';
 import type { Cue } from './subtitles.ts';
 import type { RecordedTake, Recordings, TakeEdit } from './recording.ts';
+import type { SceneSplit } from './scene-take.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
@@ -32,9 +33,14 @@ export interface SpokenClip {
   recorded?: number;
   /** A recording heard in another voice: which (convertKey); none in the narrator's own. */
   converted?: string;
+  /** A recording placed over a voice engine's read: that read, kept beside it, for the recording studio to play to compare. */
+  generated?: GeneratedRead;
   /** The pauses inside its audio, from the audio analysis: where the Editor's pause edits cut it (src/editor/cut.ts). */
   silences?: Silence[];
 }
+
+/** A voice engine's read of a line: what it said, in which voice, and its file beside the voice-over's clips. */
+export type GeneratedRead = Pick<SpokenClip, 'engine' | 'model' | 'voice' | 'speed' | 'seconds' | 'text' | 'file'>;
 
 export interface VoiceManifest {
   script: string;
@@ -51,15 +57,19 @@ export interface VoiceManifest {
 /** The version of the whole track, for its URL: it changes whenever the track is written again. */
 export const trackVersion = (manifest: Pick<VoiceManifest, 'built' | 'mixed'>) => Math.max(manifest.built ?? 0, manifest.mixed ?? 0) || undefined;
 
-export interface VoiceJob { kind?: 'narration' | 'preview' | 'dub'; /** The dub a dub job speaks. */ dub?: string; id: string; board: string; started: number; total: number; done: SpokenClip[] }
+export interface VoiceJob { kind?: 'narration' | 'preview' | 'dub'; /** The dub a dub job speaks. */ dub?: string; id: string; board: string; started: number; total: number; done: SpokenClip[];
+  /** Once every clip is spoken: what the job does before it ends (the cut laid out on the new audio, the synced scenes solved again on it). */ phase?: string }
 /** A job speaking the board's own narration: not a preview, and not a dub. */
 export const narrationJob = (job?: VoiceJob | null) => !!job && job.kind !== 'preview' && job.kind !== 'dub';
 export interface VoiceDone { id: string; board: string; finished: number; error?: string }
 
 /** ElevenLabs runs spend characters: the most a run may use, and the clips to speak as a new take. */
-export interface GenerateOptions { budget?: number; newTake?: string[] }
+export interface GenerateOptions { budget?: number; newTake?: string[]; /** Recording: speak these lines, the ones without a take, in the narrator's cloned voice. */ cloned?: boolean;
+  /** Recording: speak these lines, the ones without a take, in the voice the board had before the microphone (VoiceSettings.generated). */ standIn?: boolean }
 export interface ElevenVoice { id: string; name: string; category: string; labels: Record<string, string>; previewUrl?: string }
 export interface ElevenQuota { used: number; limit: number; resets?: number }
+/** The VoiceStudio app's saved voice profiles (cloned and designed voices) and the engines it speaks with. */
+export interface StudioCatalog { voices: { id: string; name: string; language?: string }[]; models: string[] }
 
 export interface VoiceEngineStatus { ready: boolean; problems: { message: string; fix?: string }[]; voices: string[] }
 export interface VoicePreview { url: string; key: string; seconds: number }
@@ -73,6 +83,8 @@ export interface VoiceStatus {
   last: VoiceDone | null;
   /** The board's voice-over as it is on disk. */
   manifest: VoiceManifest | null;
+  /** The narrator's recorded takes the cloned voice (XTTS-v2's `you`) is taken from: how many, and how long together. */
+  clone?: { seconds: number; takes: number };
   /** Each dub's audio as it is on disk (renders/voice/<board>/dubs/<id>/), by dub id. */
   dubs?: Record<string, VoiceManifest | null>;
 }
@@ -116,6 +128,8 @@ export const voiceUrl = (board: string, file: string, built?: number) => `/api/v
 
 export const voiceApi = {
   preview: (settings: VoiceIdentity & { speed: number }, signal?: AbortSignal) => apiFetch('/api/voice/preview', { ...send(settings), signal }).then(r => json<VoicePreview>(r)),
+  /** A line heard in the narrator's cloned voice (XTTS-v2 from their takes, this board's first), spoken once and kept. */
+  cloneLine: (board: string, text: string) => apiFetch('/api/voice/clone/line', send({ board, text })).then(r => json<VoicePreview>(r)),
   cancelPreview: () => apiFetch('/api/voice/preview/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   rewrite: (board: string, scene: string, prompt: string) => apiFetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
   status: (board: string) => apiFetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),
@@ -127,6 +141,7 @@ export const voiceApi = {
   /** Translate these scenes' narration into a dub's language, by clip id; nothing is saved. */
   translateDub: (board: string, dub: string, scenes: string[], language?: string) => apiFetch('/api/voice/dub/translate', send({ board, dub, scenes, ...(language && { language }) })).then(r => json<{ lines: Record<string, string> }>(r)),
   elevenVoices: () => apiFetch('/api/voice/eleven/voices').then(r => json<ElevenVoice[]>(r)),
+  studioVoices: () => apiFetch('/api/voice/voicestudio/voices').then(r => json<StudioCatalog>(r)),
   elevenQuota: () => apiFetch('/api/voice/eleven/quota').then(r => json<ElevenQuota>(r)),
   cancel: () => apiFetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** The narrator's recorded takes of each line (src/voice/recording.ts). */
@@ -135,6 +150,10 @@ export const voiceApi = {
   addTake: (board: string, clip: string, text: string, wav: ArrayBuffer) => apiFetch(`/api/voice/record/take?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}`, {
     method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Line-Text': encodeURIComponent(text) }, body: wav,
   }).then(r => json<{ recordings: Recordings; take: RecordedTake }>(r)),
+  /** A section read in one take, as a 16-bit mono WAV: cut into these lines (by their words, the marks, or the pauses), a new take of each. */
+  addSceneTake: (board: string, scene: string, clips: string[], marks: number[], wav: ArrayBuffer) => apiFetch(`/api/voice/record/scene?board=${encodeURIComponent(board)}&scene=${encodeURIComponent(scene)}`, {
+    method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Lines': encodeURIComponent(JSON.stringify(clips)), 'X-Marks': encodeURIComponent(JSON.stringify(marks)) }, body: wav,
+  }).then(r => json<{ recordings: Recordings; split: SceneSplit; takes: { clip: string; take: number }[] }>(r)),
   editTake: (board: string, edit: TakeEdit) => apiFetch('/api/voice/record/edit', send({ board, ...edit })).then(r => json<Recordings>(r)),
   /** A take heard in the voice the board's recordings are converted to, as it would be placed; ElevenLabs credits only once for each take. */
   convertTake: (board: string, clip: string, take: number, budget?: number, signal?: AbortSignal) =>

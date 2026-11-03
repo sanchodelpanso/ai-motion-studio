@@ -18,9 +18,13 @@ interface Props {
   onSeek(): void;
   /** With the microphone: the section is recorded in the recording studio, opened at its first line, rather than generated. */
   onRecord?(): void;
+  /** With the microphone: the voice standing in for lines not recorded, how many of this section's changed since it spoke them, and speaking them (with these parts). */
+  standIn?: string;
+  changed?: number;
+  onSpeakChanged?(parts: string[]): Promise<void>;
 }
 
-export default function VoiceSection({ doc, scene, index, busy, ready, playable, playing, onPlay, onGenerate, onRefresh, onSeek, onRecord }: Props) {
+export default function VoiceSection({ doc, scene, index, busy, ready, playable, playing, onPlay, onGenerate, onRefresh, onSeek, onRecord, standIn, changed = 0, onSpeakChanged }: Props) {
   const [draft, setDraft] = useState<NarrationItem[] | null>(null);
   const [revision, setRevision] = useState(0);
   const [prompt, setPrompt] = useState('');
@@ -34,14 +38,17 @@ export default function VoiceSection({ doc, scene, index, busy, ready, playable,
     setDraft(items);
   };
   const update = (i: number, n: NarrationItem) => edit(items.map((old, k) => k === i ? n : old));
+  /** The spoken parts the draft words differently from the saved narration, or adds. */
+  const edited = () => (draft ?? []).filter(n => !isPause(n) && n.say.trim() && (scene.narration.find(o => o.id === n.id) as { say?: string } | undefined)?.say !== n.say).map(n => n.id);
   const save = async (speak: boolean) => {
     setError(''); setWorking(true);
     try {
+      const parts = edited();
       if (draft) {
         await planApi.edit(doc.id, { scene: scene.id, revision, edit: { narration: draft }, note: proposal ? `Narration prompt: ${prompt}`.slice(0, 2000) : 'Edited narration in Voice-over.' });
         setDraft(null); setProposal(false); onRefresh();
       }
-      if (speak) await onGenerate();
+      if (speak) await (onSpeakChanged ? onSpeakChanged(parts) : onGenerate());
     } catch (e) { setError((e as Error).message); }
     finally { setWorking(false); }
   };
@@ -78,9 +85,12 @@ export default function VoiceSection({ doc, scene, index, busy, ready, playable,
     <div className="actions">
       <button className="quiet" disabled={locked} onClick={() => edit([...items, { id: newPartId(items.map(n => n.id)), say: '' }])}>{tr('Add spoken part')}</button>
       {draft && <><button disabled={locked} onClick={() => save(false)}>{tr('Save narration')}</button><button className="quiet" disabled={locked} onClick={() => { setDraft(null); setProposal(false); setError(''); }}>{tr('Discard edits')}</button></>}
+      {onSpeakChanged && (draft ? edited().length > 0 : changed > 0) && <button disabled={locked} onClick={() => save(true)}
+        title={tr('Spoken in {voice} until you record them; lines with a take of their words keep it', { voice: standIn ?? '' })}>
+        {draft ? tr('Save & speak changed lines') : tr('Speak {n} changed lines', { n: changed })}</button>}
       {onRecord
         ? <button disabled={working} onClick={() => save(false).then(onRecord)}>{draft ? tr('Save & record this section') : tr('Record this section')}</button>
-        : <button disabled={locked || !ready} onClick={() => save(true)}>{draft ? tr('Save & generate section audio') : tr('Generate section audio')}</button>}
+        :<button disabled={locked || !ready} onClick={() => save(true)}>{draft ? tr('Save & generate section audio') : tr('Generate section audio')}</button>}
     </div>
     <details className="section-rewrite">
       <summary>{tr('Rewrite narration with a prompt')}</summary>

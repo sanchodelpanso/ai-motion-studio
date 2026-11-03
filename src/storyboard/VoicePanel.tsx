@@ -1,15 +1,15 @@
 import { tr } from '../i18n/index.ts';
-import { Play, RefreshCw, Square } from 'lucide-react';
-import { DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
+import { Copy, Play, RefreshCw, Square } from 'lucide-react';
+import { CLONED_VOICE, DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, MIN_CLONE_SECONDS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, isClonedVoice, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import { ElevenVoiceSettings, approveCharacters, recordingBudget } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
 import RecordStudio, { SpeakAs, type StudioLine, type VoiceTargetGroup } from './RecordStudio.tsx';
 import { convertKey, takeInUse, type ConvertTo, type Recordings } from '../voice/recording.ts';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { trackVersion, voiceApi, voiceUrl, type ElevenVoice, type SpokenClip, type VoiceStatus } from '../voice/api.ts';
+import { trackVersion, voiceApi, voiceUrl, type ElevenVoice, type SpokenClip, type StudioCatalog, type VoiceStatus } from '../voice/api.ts';
 import { formatClips, formatTimecode, parseVoiceScript, speakable, wordsPerMinute, type VoiceClip, type VoiceScript } from '../voice/script.ts';
-import { narrationClipId, narrationScript, voiceSource } from './narration.ts';
+import { narrationClipId, narrationScript, narrationToCopy, voiceSource } from './narration.ts';
 import { pad2, timecode, type StoryboardDoc, type StoryboardPatch, type VoiceSettings, type VoiceSource } from './types.ts';
 
 const DEFAULTS: VoiceSettings = { script: '', voice: 'af_heart', speed: 1, numbers: true };
@@ -27,12 +27,15 @@ interface Props {
   onBoardRefresh(): void;
   active: boolean;
   selectedIndex: number;
+  /** The Recording studio view, in place of the voice-over's, and opening or leaving it. */
+  studio: boolean;
+  onStudio(open: boolean): void;
 }
 
 /** `recorded`: with the microphone, the line has a take of its words to place. */
 type Row = { clip: VoiceClip; spoken?: SpokenClip; stale: boolean; over: boolean; recorded: boolean };
 
-export default function VoicePanel({ doc, status, statusError, onPatch, onRefresh, onSeek, onBoardRefresh, active, selectedIndex }: Props) {
+export default function VoicePanel({ doc, status, statusError, onPatch, onRefresh, onSeek, onBoardRefresh, active, selectedIndex, studio, onStudio }: Props) {
   const saved = doc.voice ?? DEFAULTS;
   const engine = engineOf(saved);
   const engineStatus = status?.engines?.[engine] ?? status;
@@ -47,13 +50,20 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   const [speed, setSpeed] = useState(saved.speed);
   const mic = engine === 'mic';
   const [recordings, setRecordings] = useState<Recordings>({ lines: {} });
-  /** The recording studio, open at this line. */
+  /** The line the recording studio opens at, when opened from a section or for the next line to record; else the selected scene's. */
   const [booth, setBooth] = useState<number | null>(null);
+  const openStudio = (at: number) => { setBooth(at); onStudio(true); };
+  useEffect(() => { if (!studio) setBooth(null); }, [studio]);
   /** The account's ElevenLabs voices, for hearing the recordings in one. */
   const [elevenVoices, setElevenVoices] = useState<ElevenVoice[]>([]);
   const elevenReady = !!status?.engines?.elevenlabs?.ready;
   useEffect(() => { if (mic && elevenReady) voiceApi.elevenVoices().then(setElevenVoices, () => undefined); }, [mic, elevenReady]);
   useEffect(() => { if (mic) voiceApi.recordings(doc.id).then(setRecordings, e => setError((e as Error).message)); }, [mic, doc.id]);
+  /** VoiceStudio's saved voices and engines, asked again when it opens or closes. */
+  const [studioCatalog, setStudioCatalog] = useState<StudioCatalog | null>(null);
+  const studioReady = !!status?.engines?.voicestudio?.ready;
+  useEffect(() => { if (engine === 'voicestudio' && studioReady) voiceApi.studioVoices().then(setStudioCatalog, () => setStudioCatalog(null)); }, [engine, studioReady]);
+  const studioName = (v: string) => v === 'default' ? tr('The engine\'s own voice') : studioCatalog?.voices.find(x => x.id === v)?.name ?? v;
 
   const sections = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -90,15 +100,19 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     const stale = mic ? !(said && spoken!.engine === 'mic' && !!use && spoken!.take === use.take && spoken!.recorded === use.edited && (spoken!.converted ?? '') === convertKey(saved.convert))
       : !said || !sameVoice(spoken!, saved) || ((source === 'narration' || saved.fit === undefined) && Math.abs(spoken!.speed - saved.speed * (clip.speed ?? 1)) > 0.001);
     return { clip, spoken, stale, recorded: !!use, over: !!spoken && clip.slot !== undefined && spoken.seconds > clip.slot + 0.05 };
-  }), [parsed.script, manifest, job, saved.numbers, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, source, mic, recordings, convertKey(saved.convert)]);
+  }), [parsed.script, manifest, job, saved.numbers, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, saved.model, source, mic, recordings, convertKey(saved.convert)]);
   const staleIds = rows.filter(r => r.stale).map(r => r.clip.id);
   const toPlace = rows.filter(r => r.recorded && r.stale).map(r => r.clip.id);
   const boothLines = useMemo((): StudioLine[] => {
     const scenes = new Map(doc.scenes.map((sc, i) => [sc.id, `${pad2(i + 1)} · ${sc.title}`]));
-    return rows.map(r => ({
-      id: r.clip.id, text: r.clip.text, group: (source === 'narration' && scenes.get(r.clip.id.split('__')[0])) || r.clip.title, placed: r.recorded && !r.stale,
-      ...(r.spoken && r.spoken.engine !== 'mic' && r.spoken.text === speakable(r.clip.text, { numbers: saved.numbers ?? true }) && { scratch: r.spoken }),
-    }));
+    return rows.map(r => {
+      // The voice engine's read: playing in the voice-over, or kept beside the recording placed over it.
+      const read = r.spoken?.engine === 'mic' ? r.spoken.generated : r.spoken;
+      return {
+        id: r.clip.id, text: r.clip.text, group: (source === 'narration' && scenes.get(r.clip.id.split('__')[0])) || r.clip.title, placed: r.recorded && !r.stale,
+        ...(read && read.text === speakable(r.clip.text, { numbers: saved.numbers ?? true }) && { scratch: read }),
+      };
+    });
   }, [rows, doc.scenes, source, saved.numbers]);
   const overCount = rows.filter(r => r.over && !r.stale).length;
 
@@ -118,19 +132,23 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     const { voice, speed, fit, instructions, model, eleven } = saved;
     if (next === 'mic') return save({ engine: 'mic', voice: DEFAULT_VOICES.mic, speed: 1, fit: undefined, generated: { engine, voice, speed, fit, instructions, model, eleven } });
     const back = saved.generated?.engine === next ? saved.generated : undefined;
+    // ElevenLabs and VoiceStudio each keep a model; the other's is not theirs to take.
+    const own = (m?: string) => m && (next === 'elevenlabs') === m.startsWith('eleven_') ? m : undefined;
     return save({ engine: next, voice: back?.voice ?? DEFAULT_VOICES[next], speed: back?.speed ?? 1, fit: back?.fit, ...(back?.instructions !== undefined && { instructions: back.instructions }), generated: undefined,
-      ...(next === 'elevenlabs' ? { model: back?.model ?? saved.model ?? VOICE_MODELS.elevenlabs, eleven: back?.eleven ?? saved.eleven ?? DEFAULT_ELEVEN } : {}) });
+      ...(next === 'elevenlabs' ? { model: own(back?.model) ?? own(saved.model) ?? VOICE_MODELS.elevenlabs, eleven: back?.eleven ?? saved.eleven ?? DEFAULT_ELEVEN }
+        : next === 'voicestudio' ? { model: own(back?.model) ?? own(saved.model) ?? VOICE_MODELS.voicestudio } : {}) });
   };
-  const ENGINE_LABEL: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', elevenlabs: 'ElevenLabs', mic: tr('your voice') };
-  const nameOf = (e: VoiceEngine, v: string) => e === 'elevenlabs' ? elevenVoices.find(x => x.id === v)?.name ?? tr('an ElevenLabs voice') : e === 'qwen' ? v.replace('_', ' ')
-    : e === 'silero' ? SILERO_VOICES.find(x => x.id === v)?.name ?? v : e === 'kokoro' ? voiceLabel(v) : v;
+  const ENGINE_LABEL: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', voicestudio: 'VoiceStudio', elevenlabs: 'ElevenLabs', mic: tr('your voice') };
+  const nameOf = (e: VoiceEngine, v: string) => e === 'elevenlabs' ? elevenVoices.find(x => x.id === v)?.name ?? tr('an ElevenLabs voice') : e === 'xtts' && v === CLONED_VOICE ? tr('your voice, cloned') : e === 'qwen' ? v.replace('_', ' ')
+    : e === 'silero' ? SILERO_VOICES.find(x => x.id === v)?.name ?? v : e === 'kokoro' ? voiceLabel(v) : e === 'voicestudio' ? studioName(v) : v;
   /** The voices the recordings can be heard in: ElevenLabs' changes them in the cloud, the local ones through OpenVoice, which runs in XTTS-v2's environment. */
   const targets = useMemo((): VoiceTargetGroup[] => {
     const e = status?.engines;
     if (!mic || !e) return [];
     const local = (engine: VoiceEngine) => !!e.xtts?.ready && !!e[engine]?.ready, groups: VoiceTargetGroup[] = [];
     const g = saved.generated, before = g?.engine ?? 'kokoro';
-    if (g && (before === 'elevenlabs' ? elevenReady : local(before))) groups.push({ label: tr('The voice before'), targets: [{ label: `${ENGINE_LABEL[before]} · ${nameOf(before, g.voice)}`, to: { engine: before, voice: g.voice, ...(before === 'elevenlabs' && g.eleven && { eleven: g.eleven }) } }] });
+    // The cloned voice is the narrator's own already: nothing to hear the takes in.
+    if (g && !(before === 'xtts' && g.voice === CLONED_VOICE) && (before === 'elevenlabs' ? elevenReady : local(before))) groups.push({ label: tr('The voice before'), targets: [{ label: `${ENGINE_LABEL[before]} · ${nameOf(before, g.voice)}`, to: { engine: before, voice: g.voice, ...(before === 'elevenlabs' && g.eleven && { eleven: g.eleven }) } }] });
     if (elevenReady && elevenVoices.length) groups.push({ label: tr('ElevenLabs · closest to your reading'), targets: elevenVoices.map(v => ({ label: v.name, to: { engine: 'elevenlabs', voice: v.id } })) });
     if (local('kokoro')) groups.push({ label: tr('Kokoro · on this Mac'), targets: e.kokoro.voices.map(v => ({ label: `${voiceLabel(v)} · ${ACCENT[v.slice(0, 2)] ?? ''}`, to: { engine: 'kokoro', voice: v } })) });
     if (local('xtts')) groups.push({ label: tr('XTTS-v2 · on this Mac'), targets: XTTS_VOICES.map(v => ({ label: v.id, to: { engine: 'xtts', voice: v.id } })) });
@@ -143,7 +161,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   const recordWithMic = async () => {
     setError('');
     try { await chooseEngine('mic'); } catch { return; }
-    setBooth(Math.max(0, rows.findIndex(r => !r.recorded)));
+    openStudio(Math.max(0, rows.findIndex(r => !r.recorded)));
   };
 
   const setSource = (next: VoiceSource) => { if (next !== source) save({ source: next }); };
@@ -171,6 +189,38 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
       const budget = await budgetFor(only);
       if (!budget) return;
       await voiceApi.generate(doc.id, only, { ...budget, ...(newTake && { newTake }) });
+      await onRefresh();
+    } catch (e) { setError((e as Error).message); }
+  };
+  /** Recording: the lines not recorded spoken in the narrator's cloned voice; the recorded ones keep their takes. */
+  const [cloning, setCloning] = useState(false);
+  useEffect(() => { if (!job) setCloning(false); }, [!!job]);
+  const fillCloned = async (ids: string[]) => {
+    setError('');
+    try { await saving.current; setCloning(true); await voiceApi.generate(doc.id, ids, { cloned: true }); await onRefresh(); } catch (e) { setCloning(false); setError((e as Error).message); }
+  };
+  // The cloned voice: enough takes to take it from, and the lines it could speak (not recorded, not in it already).
+  const cloneSeconds = status?.clone?.seconds ?? 0, cloneReady = cloneSeconds >= MIN_CLONE_SECONDS;
+  const toClone = boothLines.filter(l => !takeInUse(recordings.lines[l.id], l.text) && !(l.scratch && isClonedVoice(l.scratch))).map(l => l.id);
+  const speakCloned = () => {
+    if (!window.confirm(tr('Speak the {n} lines you have not recorded in your cloned voice? Their audio in the voice-over is replaced and the scenes are laid out again to the new lengths; the lines you recorded keep your takes.', { n: toClone.length }))) return;
+    void fillCloned(toClone);
+  };
+  /** Recording: the voice standing in for the lines not recorded, the one before the microphone, and the lines whose words changed since it last spoke them. */
+  const standIn = saved.generated ?? { engine: 'kokoro' as const, voice: DEFAULT_VOICES.kokoro, speed: 1 };
+  const standInName = `${ENGINE_LABEL[engineOf(standIn)]} · ${nameOf(engineOf(standIn), standIn.voice)}`;
+  const changedLines = mic ? rows.filter(r => !r.recorded && r.spoken?.text !== speakable(r.clip.text, { numbers: saved.numbers ?? true })).map(r => r.clip.id) : [];
+  const speakStandIn = async (ids: string[]) => {
+    setError('');
+    try {
+      await saving.current;
+      let budget = {};
+      if (engineOf(standIn) === 'elevenlabs') {
+        const chars = rows.filter(r => ids.includes(r.clip.id)).reduce((n, r) => n + speakable(r.clip.text, { numbers: saved.numbers ?? true }).length, 0);
+        if (!await approveCharacters(chars)) return;
+        budget = { budget: chars };
+      }
+      await voiceApi.generate(doc.id, ids, { standIn: true, ...budget });
       await onRefresh();
     } catch (e) { setError((e as Error).message); }
   };
@@ -225,7 +275,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     const controller = new AbortController(); previewRequest.current = controller;
     try {
       await saving.current;
-      const result = await voiceApi.preview({ engine, voice: saved.voice, speed, instructions: delivery }, controller.signal);
+      const result = await voiceApi.preview({ engine, voice: saved.voice, speed, instructions: delivery, ...(engine === 'voicestudio' && { model: saved.model }) }, controller.signal);
       if (controller.signal.aborted) return;
       const a = new Audio(result.url); audio.current = a;
       a.onended = () => { if (audio.current === a) setPlaying(null); };
@@ -255,12 +305,31 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           { label: tr('English voices'), voices: SILERO_VOICES.filter(v => v.language === 'English').map(v => v.id) },
         ].filter(g => g.voices.length)
       : engine === 'xtts'
-        ? [{ label: tr('Built-in voices · speak Russian and English'), voices: XTTS_VOICES.map(v => v.id) }]
+        ? [{ label: tr('Cloned from your recorded takes'), voices: [CLONED_VOICE] }, { label: tr('Built-in voices · speak Russian and English'), voices: XTTS_VOICES.map(v => v.id) }]
+      : engine === 'voicestudio'
+        // The board's voice stays listed while VoiceStudio is closed, or after its profile was deleted there.
+        ? [{ label: tr('Saved in VoiceStudio'), voices: [...new Set([...(studioCatalog?.voices.map(v => v.id) ?? []), ...(saved.voice !== 'default' ? [saved.voice] : [])])] }, { label: tr('No profile'), voices: ['default'] }].filter(g => g.voices.length)
       : Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
-  const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : engine === 'silero' ? (SILERO_VOICES.find(s => s.id === v)?.name ?? v) : engine === 'xtts' ? v : voiceLabel(v);
+  const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : engine === 'silero' ? (SILERO_VOICES.find(s => s.id === v)?.name ?? v) : engine === 'xtts' ? (v === CLONED_VOICE ? tr('Your voice') : v) : engine === 'voicestudio' ? studioName(v) : voiceLabel(v);
   const selectedVoice = engine === 'qwen' ? QWEN_VOICES.find(v => v.id === saved.voice) : engine === 'silero' ? SILERO_VOICES.find(v => v.id === saved.voice) : engine === 'xtts' ? XTTS_VOICES.find(v => v.id === saved.voice) : null;
   const busy = !!status?.job || previewPending;
   const s = parsed.script;
+
+  if (studio) {
+    // Opened on the selected scene: its first line still to record, or its first.
+    const own = (i: number) => boothLines[i]?.id.startsWith(`${doc.scenes[selectedIndex]?.id}__`);
+    const first = boothLines.findIndex((l, i) => own(i) && !takeInUse(recordings.lines[l.id], l.text));
+    const start = booth ?? Math.max(0, first >= 0 ? first : boothLines.findIndex((_, i) => own(i)));
+    return <div className="voice-studio">
+      {!mic ? <div className="record-entry studio-entry">
+        <button className="go" disabled={busy || !rows.length} onClick={recordWithMic}><i className="rec-dot" aria-hidden="true" />{tr('Record with your microphone')}</button>
+        <span className="hint">{tr('Read the narration yourself, line by line or a section at a time, in as many takes as each line needs. Lines you have not recorded keep the {engine} voice until you do.', { engine: ENGINE_LABEL[engine] })}</span>
+      </div> : boothLines.length ? <RecordStudio board={doc.id} doc={doc} lines={boothLines} start={start} recordings={recordings} onRecordings={setRecordings}
+        toPlace={toPlace.length} placing={!!job && !cloning} progress={job ? { done: job.done.length, total: job.total } : undefined} onPlace={() => generate(toPlace)} />
+        : <p className="hint">{tr('There is no narration to read yet.')}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+    </div>;
+  }
 
   return (
     <section aria-labelledby="vo-h">
@@ -272,7 +341,10 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             <button role="radio" aria-checked={source === 'script'} disabled={busy} onClick={() => setSource('script')}>{tr('A script')}</button>
           </div>
           {source === 'narration' ? <>
-          <div className="field-label">{tr('Narration')}<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]} · ${formatTimecode(doc.duration)}` : tr('No scene has narration yet')}</span></div>
+          <div className="narr-head">
+            <div className="field-label">{tr('Narration')}<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]} · ${formatTimecode(doc.duration)}` : tr('No scene has narration yet')}</span></div>
+            {!!s && <CopyNarration doc={doc} index={selectedIndex} />}
+          </div>
           <ol ref={sections} className="narr-edit">
             {doc.scenes.map((scene, i) => {
               const playable = !!manifest?.track && scene.voiceTiming?.signature === JSON.stringify(scene.narration) && scene.narration.every(n => {
@@ -290,7 +362,12 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                   await voiceApi.generateSection(doc.id, scene.id, budget); await onRefresh();
                 }}
                 onRefresh={onBoardRefresh} onSeek={() => onSeek(scene.start)}
-                {...(mic && { onRecord: () => setBooth(Math.max(0, rows.findIndex(r => r.clip.id.startsWith(`${scene.id}__`)))) })} />;
+                {...(mic && {
+                  onRecord: () => openStudio(Math.max(0, rows.findIndex(r => r.clip.id.startsWith(`${scene.id}__`)))),
+                  standIn: standInName, changed: changedLines.filter(id => id.startsWith(`${scene.id}__`)).length,
+                  // The parts just edited, and those changed before: the server keeps the ones with a take of their words.
+                  onSpeakChanged: (parts: string[]) => speakStandIn([...new Set([...changedLines.filter(id => id.startsWith(`${scene.id}__`)), ...parts.map(p => narrationClipId(scene.id, p))])]),
+                })} />;
             })}
           </ol>
           <div className="actions" style={{ marginTop: 8 }}>
@@ -319,6 +396,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               <option value="qwen">{tr('Qwen3-TTS · expressive delivery')}</option>
               <option value="silero">{tr('Silero · Ukrainian & multilingual')}</option>
               <option value="xtts">{tr('XTTS-v2 · Russian & multilingual')}</option>
+              <option value="voicestudio">{tr('VoiceStudio · your saved and cloned voices')}</option>
               <option value="elevenlabs">{tr('ElevenLabs · production voice')}</option>
               <option value="mic">{tr('Your voice · recorded with a microphone')}</option>
             </select>
@@ -339,6 +417,16 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               ? tr('Your takes are placed in {voice}\'s voice with your reading kept: its pace, pauses, emphasis and feeling.', { voice: convertName })
               : tr('Keep your own voice, or choose one to hear your takes in: your reading is kept (pace, pauses, emphasis, feeling) and only the voice changes.')}</p>
             {!status?.engines?.xtts?.ready && <p className="hint">{tr('To use a voice on this Mac, install XTTS-v2 (npm run voice:setup:xtts): OpenVoice converts in its environment.')}</p>}
+            <div className="vfield">
+              <span className="field-label">{tr('Your cloned voice')}<span>{tr('{s} s of takes', { s: cloneSeconds.toFixed(0) })}</span></span>
+              {cloneReady ? <>
+                <button className="quiet" disabled={busy || !toClone.length} onClick={speakCloned}
+                  title={tr('The lines you have not recorded, spoken in your voice cloned from your takes; the recorded lines keep your takes')}>
+                  {cloning && job ? tr('Speaking in your voice {n} of {total}…', { n: Math.min(job.total, job.done.length + 1), total: job.total }) : tr('Speak {n} not recorded in your cloned voice', { n: toClone.length })}
+                </button>
+                <p className="hint">{tr('XTTS-v2 speaks in your voice, taken from your takes. More takes make it closer.')}</p>
+              </> : <p className="hint">{tr('Record {min} s of takes or more ({s} s so far) to have the lines you have not recorded spoken in your voice, cloned from them.', { min: MIN_CLONE_SECONDS, s: cloneSeconds.toFixed(0) })}</p>}
+            </div>
           </div> : engine === 'elevenlabs' ? <ElevenVoiceSettings saved={saved} busy={busy} onSave={save} onError={setError} /> : <>
           <label className="vfield">
             <span className="field-label">{tr('Voice')}</span>
@@ -347,6 +435,22 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             </select>
           </label>
           {selectedVoice && <p className="hint">{selectedVoice.description}{tr('. Native language:')} {selectedVoice.language}</p>}
+          {engine === 'voicestudio' && <>
+            <label className="vfield">
+              <span className="field-label">{tr('VoiceStudio engine')}</span>
+              <select aria-label={tr('VoiceStudio engine')} value={saved.model ?? VOICE_MODELS.voicestudio} onChange={e => save({ model: e.target.value })} disabled={busy}>
+                {[...new Set([...(studioCatalog?.models ?? []), saved.model ?? VOICE_MODELS.voicestudio])].map(m => <option key={m} value={m}>{m}</option>)}
+              </select>
+            </label>
+            <p className={studioReady ? 'hint' : 'warn-text'}>{studioReady
+              ? tr('Spoken by the VoiceStudio app on this computer, in a voice saved there. Clone or design voices in VoiceStudio and they appear here.')
+              : `${engineStatus?.problems[0]?.message ?? tr('VoiceStudio is not running.')}`}</p>
+          </>}
+          {engine === 'xtts' && saved.voice === CLONED_VOICE && <p className={(status?.clone?.seconds ?? 0) < MIN_CLONE_SECONDS ? 'warn-text' : 'hint'}>
+            {(status?.clone?.seconds ?? 0) < MIN_CLONE_SECONDS
+              ? tr('Your voice is taken from the takes you record in the recording studio: {s} s so far, and it needs at least {min} s (a minute or more sounds closer). Choose “Your voice · recorded with a microphone”, record a few lines, then come back.', { s: (status?.clone?.seconds ?? 0).toFixed(0), min: MIN_CLONE_SECONDS })
+              : tr('Spoken in your voice, taken from {n} of your recorded takes ({s} s, this board\'s first). More takes make it closer; lines spoken before keep the voice they were spoken in.', { n: status!.clone!.takes, s: status!.clone!.seconds.toFixed(0) })}
+          </p>}
           <div className="voice-audition">
             <button className="quiet" disabled={!previewPending && (busy || !engineStatus?.ready)} onClick={preview}>
               {previewPending ? tr('Cancel voice preview') : playing === 'preview' ? tr('Stop voice preview') : `Preview ${voiceName(saved.voice)}`}
@@ -381,8 +485,11 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             {job
               ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
               : mic ? <>
-                <button className="go" onClick={() => setBooth(Math.max(0, rows.findIndex(r => !r.recorded)))} disabled={!rows.length}>{tr('Open the recording studio')}</button>
+                <button className="go" onClick={() => openStudio(Math.max(0, rows.findIndex(r => !r.recorded)))} disabled={!rows.length}>{tr('Open the recording studio')}</button>
                 {!!toPlace.length && <button className="quiet" onClick={() => generate(toPlace)} disabled={busy}>{tr('Place {n} recorded lines', { n: toPlace.length })}</button>}
+                {!!changedLines.length && <button className="quiet" onClick={() => speakStandIn(changedLines)} disabled={busy}
+                  title={tr('Lines whose words changed and have no take of yours: spoken in {voice} until you record them', { voice: standInName })}>
+                  {tr('Speak {n} changed lines in {voice}', { n: changedLines.length, voice: standInName })}</button>}
               </>
               : <button className="go" onClick={() => generate()} disabled={busy || !engineStatus?.ready || !s}>{manifest?.clips.length ? tr('Generate all again') : tr('Generate voice-over')}</button>}
             {!job && !mic && !!manifest?.clips.length && staleIds.length > 0 && staleIds.length < rows.length && (
@@ -437,9 +544,37 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           </tbody>
         </table>
       )}
-      {booth !== null && !!boothLines.length && <RecordStudio board={doc.id} title={doc.title} lines={boothLines} start={booth} recordings={recordings} onRecordings={setRecordings}
-        toPlace={toPlace.length} placing={!!job} progress={job ? { done: job.done.length, total: job.total } : undefined} onPlace={() => generate(toPlace)} onClose={() => setBooth(null)}
-        convert={saved.convert} convertName={convertName} targets={targets} onConvert={setConvert} />}
     </section>
   );
+}
+
+/**
+ * Copies the narration of the selected scene, its chapter or the whole video, to paste into a voice tool: the
+ * sentences as written, each pause as `<break time="…s" />`.
+ */
+function CopyNarration({ doc, index }: { doc: StoryboardDoc; index: number }) {
+  const [copied, setCopied] = useState('');
+  const scene = doc.scenes[index], chapter = doc.chapters.find(c => c.id === scene?.chapter), n = doc.chapters.indexOf(chapter!) + 1;
+  const copy = async (label: string, scenes: StoryboardDoc['scenes']) => {
+    const text = narrationToCopy(scenes);
+    document.getElementById('narration-copy')?.hidePopover();
+    try { await navigator.clipboard.writeText(text); setCopied(label); } catch { window.prompt(tr('Copy'), text); }
+    setTimeout(() => setCopied(c => c === label ? '' : c), 2000);
+  };
+  const choices = [
+    ...(scene ? [{ label: tr('Scene {n} · {title}', { n: pad2(index + 1), title: scene.title }), scenes: [scene] }] : []),
+    ...(chapter ? [{ label: tr('Chapter {n} · {title}', { n, title: chapter.name }), scenes: doc.scenes.filter(s => s.chapter === chapter.id) }] : []),
+    { label: tr('Whole video'), scenes: doc.scenes },
+  ];
+  return <>
+    <button type="button" className="quiet narr-copy" popoverTarget="narration-copy" aria-label={tr('Copy narration')}>
+      <Copy className="glyph" />{copied ? tr('Copied: {what}', { what: copied }) : tr('Copy')}
+    </button>
+    <div id="narration-copy" popover="auto" role="menu" aria-label={tr('Copy narration of')} className="narr-copy-menu">
+      {choices.map(c => <button key={c.label} type="button" role="menuitem" onClick={() => copy(c.label, c.scenes)}>
+        <span>{c.label}</span><span className="mono">{c.scenes.reduce((k, s) => k + s.narration.filter(x => !('pause' in x)).length, 0)} {tr('sentences')}</span>
+      </button>)}
+      <p className="hint">{tr('Pauses are copied as <break time="1.2s" />.')}</p>
+    </div>
+  </>;
 }

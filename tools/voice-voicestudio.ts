@@ -1,0 +1,130 @@
+// VoiceStudio (github.com/debpalash/VoiceStudio), running on this computer: its OpenAI-compatible speech API speaks
+// each sentence with one of its engines (VoxCPM2, OmniVoice, …) in one of its saved voice profiles, cloned voices
+// among them. The app must be open; nothing is installed here. VOICESTUDIO_URL points elsewhere (default
+// http://127.0.0.1:3900); VOICESTUDIO_API_KEY is sent when the backend asks for one off loopback (its docs/api-auth.md).
+import http from 'node:http';
+import https from 'node:https';
+import { writeFile } from 'node:fs/promises';
+import { decodeWav, encodeWav, trimEdges, type Pcm } from './wav.ts';
+import { fail } from './http.ts';
+
+export const studioUrl = () => (process.env.VOICESTUDIO_URL || 'http://127.0.0.1:3900').replace(/\/+$/, '');
+
+export interface StudioVoice { id: string; name: string; language?: string }
+export interface StudioCatalog { voices: StudioVoice[]; models: string[] }
+interface Answer { status: number; type: string; body: Buffer }
+
+/**
+ * One request. node:http rather than fetch: a long sentence on a cold engine can take minutes before the first byte,
+ * past fetch's five-minute header timeout. Swappable for tests.
+ */
+let transport = (method: 'GET' | 'POST', pathname: string, json?: object, signal?: AbortSignal) => new Promise<Answer>((resolve, reject) => {
+  const url = new URL(`${studioUrl()}${pathname}`), body = json && Buffer.from(JSON.stringify(json));
+  const key = process.env.VOICESTUDIO_API_KEY;
+  const req = (url.protocol === 'https:' ? https : http).request(url, {
+    method, signal,
+    headers: { ...(body && { 'Content-Type': 'application/json', 'Content-Length': body.length }), ...(key && { Authorization: `Bearer ${key}` }) },
+  }, res => {
+    const chunks: Buffer[] = [];
+    res.on('data', (c: Buffer) => chunks.push(c));
+    res.on('end', () => resolve({ status: res.statusCode ?? 0, type: String(res.headers['content-type'] ?? ''), body: Buffer.concat(chunks) }));
+    res.on('error', reject);
+  });
+  // Asking what it has is quick or VoiceStudio is not there; speaking takes as long as it takes.
+  if (method === 'GET') req.setTimeout(3000, () => req.destroy(new Error('VoiceStudio did not answer.')));
+  req.on('error', reject);
+  req.end(body);
+});
+export function setStudioTransport(next: typeof transport) { transport = next; }
+
+const notRunning = () => `VoiceStudio is not running at ${studioUrl()}. Open the VoiceStudio app (or set VOICESTUDIO_URL).`;
+
+async function ask(method: 'GET' | 'POST', pathname: string, json?: object, signal?: AbortSignal): Promise<Answer> {
+  try { return await transport(method, pathname, json, signal); } catch (e) {
+    if (signal?.aborted || (e as Error).name === 'AbortError') throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
+    throw fail(503, notRunning());
+  }
+}
+
+/** The message of an OpenAI-shaped error ({ error: { message } }) or a FastAPI one ({ detail }), or the text cut short. */
+export function studioDetail(answer: Answer): string {
+  const text = answer.body.toString('utf8');
+  try {
+    const j = JSON.parse(text) as { error?: { message?: string }; detail?: unknown };
+    const message = j.error?.message ?? (typeof j.detail === 'string' ? j.detail : j.detail && typeof j.detail === 'object' && 'message' in j.detail ? String((j.detail as { message: unknown }).message) : undefined);
+    if (message) return message;
+  } catch { /* not JSON */ }
+  return text.slice(0, 400) || `status ${answer.status}`;
+}
+
+// ---- whether it is running, and its voices: read synchronously by voiceProblems and the status, so kept fresh here ----
+
+let known: { at: number; catalog: StudioCatalog | null; problem?: string } | null = null;
+let checking: Promise<StudioCatalog | null> | null = null;
+
+/** The voice profiles saved in VoiceStudio and its speech engines, asked again when `fresh` or older than a few seconds. */
+export async function studioCatalog(fresh = false): Promise<StudioCatalog | null> {
+  if (!fresh && known && Date.now() - known.at < 4000) return known.catalog;
+  checking ??= (async () => {
+    try {
+      const [voices, models] = await Promise.all([ask('GET', '/v1/audio/voices'), ask('GET', '/v1/models')]);
+      if (voices.status === 401 || voices.status === 403) throw new Error(`VoiceStudio refused the request: ${studioDetail(voices)} Set VOICESTUDIO_API_KEY.`);
+      if (voices.status !== 200 || models.status !== 200) throw new Error(`VoiceStudio answered ${voices.status !== 200 ? voices.status : models.status}: ${studioDetail(voices.status !== 200 ? voices : models)}`);
+      const v = JSON.parse(voices.body.toString('utf8')) as { voices: { id: string; name?: string; type?: string; language?: string }[] };
+      const m = JSON.parse(models.body.toString('utf8')) as { data: { id: string; voicestudio?: { kind?: string; alias_for_active_engine?: boolean } }[] };
+      const catalog: StudioCatalog = {
+        // Profiles only: the OpenAI names (alloy, ash, …) all mean the engine's default voice, which `default` already is.
+        voices: v.voices.filter(x => x.type === 'profile').map(x => ({ id: x.id, name: x.name || x.id, ...(x.language && { language: x.language }) })),
+        // The engines themselves, not tts-1 and the other aliases for whichever one is active in the app.
+        models: m.data.filter(x => x.voicestudio?.kind === 'tts' && !x.voicestudio.alias_for_active_engine).map(x => x.id),
+      };
+      known = { at: Date.now(), catalog };
+    } catch (e) {
+      known = { at: Date.now(), catalog: null, problem: (e as { status?: number }).status === 503 ? notRunning() : (e as Error).message };
+    } finally { checking = null; }
+    return known!.catalog;
+  })();
+  return checking;
+}
+
+/** What stands in the way, from the last check (a new one starts when it is old). Unknown yet counts as ready: speaking says why if not. */
+export function studioProblems(): { message: string; fix?: string }[] {
+  if (!known || Date.now() - known.at > 4000) void studioCatalog();
+  return known && !known.catalog ? [{ message: known.problem ?? notRunning(), fix: 'Open the VoiceStudio app' }] : [];
+}
+export const studioVoiceIds = () => known?.catalog ? ['default', ...known.catalog.voices.map(v => v.id)] : [];
+export const resetStudio = () => { known = null; checking = null; };
+
+// ---- speaking ----
+
+export interface StudioClip { id: string; text: string; speed: number; out: string; /** Seconds it has in the edit; spoken again faster up to `fit` when it overruns. */ slot?: number }
+export interface StudioRun { model: string; voice: string; language?: string; fit?: number; clips: StudioClip[]; signal?: AbortSignal; onClip?(e: { id: string; seconds: number; speed: number }): void }
+
+/** The engine's range is 0.25–4; past what a narration needs, so it is held to the range the other engines have. */
+const clampSpeed = (s: number) => Math.min(2, Math.max(0.5, s));
+
+async function speakOne(run: StudioRun, text: string, speed: number): Promise<Pcm> {
+  const answer = await ask('POST', '/v1/audio/speech', {
+    model: run.model, voice: run.voice, input: text, speed: clampSpeed(speed), response_format: 'wav',
+    ...(run.language && { language: run.language }),
+  }, run.signal);
+  if (answer.status !== 200) throw fail(answer.status === 404 || answer.status === 409 ? 400 : answer.status >= 500 ? 502 : answer.status, `VoiceStudio could not speak "${text.slice(0, 60)}${text.length > 60 ? '…' : ''}" (${answer.status}): ${studioDetail(answer)}`);
+  return trimEdges(decodeWav(answer.body));
+}
+
+/** Speaks every clip into its `out`, one at a time (VoiceStudio runs one engine on the GPU), each trimmed of its silent edges. */
+export async function speakStudio(run: StudioRun): Promise<void> {
+  if (run.clips.some(c => c.text.length > 4096)) throw fail(400, 'VoiceStudio speaks up to 4096 characters at a time; split the longer sentence.');
+  for (const c of run.clips) {
+    if (run.signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
+    let speed = c.speed, pcm = await speakOne(run, c.text, speed);
+    const seconds = () => pcm.samples.length / pcm.rate;
+    // Too long for its slot: once more, as much faster as it needs, up to `fit` (as the local runners do).
+    if (run.fit !== undefined && c.slot && seconds() > c.slot + 0.05 && speed < run.fit) {
+      speed = Math.min(run.fit, speed * seconds() / c.slot);
+      pcm = await speakOne(run, c.text, speed);
+    }
+    await writeFile(c.out, encodeWav(pcm));
+    run.onClip?.({ id: c.id, seconds: +seconds().toFixed(3), speed: +speed.toFixed(3) });
+  }
+}

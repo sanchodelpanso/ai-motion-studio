@@ -1069,7 +1069,7 @@ export interface VoiceSettings {
   fit?: number;
   /** Speak numbers of four digits or more as quantities ("1016" → "one thousand sixteen"). */
   numbers?: boolean;
-  /** ElevenLabs only: the model, and how the voice is spoken (ED-16). */
+  /** ElevenLabs: the model, and how the voice is spoken (ED-16). VoiceStudio: the engine it speaks with (voxcpm2, omnivoice, …). */
   model?: string;
   eleven?: ElevenSettings;
   /** With the microphone (`mic`): the voice engine and its settings before it, to go back to. */
@@ -1730,7 +1730,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
   if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !validVoice(d.voice.engine ?? 'kokoro', d.voice.voice)
     || (d.voice.engine !== undefined && !VOICE_ENGINES.includes(d.voice.engine))
-    || (d.voice.model !== undefined && (typeof d.voice.model !== 'string' || !/^[a-z0-9_]{3,60}$/.test(d.voice.model)))
+    || (d.voice.model !== undefined && (typeof d.voice.model !== 'string' || !/^[a-z0-9_.-]{2,60}$/.test(d.voice.model)))
     || (d.voice.eleven !== undefined && !isElevenSettings(d.voice.eleven))
     || (d.voice.instructions !== undefined && (typeof d.voice.instructions !== 'string' || d.voice.instructions.length > MAX_DELIVERY_CHARS))
     || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
@@ -1740,7 +1740,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     || (d.voice.generated !== undefined && (!d.voice.generated || typeof d.voice.generated !== 'object' || d.voice.generated.engine === 'mic'
       || (d.voice.generated.engine !== undefined && !VOICE_ENGINES.includes(d.voice.generated.engine)) || typeof d.voice.generated.voice !== 'string' || typeof d.voice.generated.speed !== 'number'))
     || (d.voice.convert !== undefined && !isConvertTo(d.voice.convert)))) {
-    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts", "voicestudio" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.dubs !== undefined && (!Array.isArray(d.dubs) || new Set(d.dubs.map(x => x?.id)).size !== d.dubs.length || !d.dubs.every(isDub))) {
     errors.push(`dubs must be a list of {id (unique, like "ru"), language, voice {engine?, voice (a preset for that engine), speed 0.5–2, …}, lines {<scene>__<part>: text up to ${MAX_DUB_LINE} characters}, pacing? "slow" or "hold"}.`);

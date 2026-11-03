@@ -1,7 +1,7 @@
 // The voice-over a storyboard speaks: its scenes' own narration, or a script saved with it (doc.voice.script).
 // The page, the voice job and the video's subtitles all read the clips from here, so they always agree.
 import { parseVoiceScript, type VoiceClip, type VoiceScript } from '../voice/script.ts';
-import { SENTENCE_BREAK, durationOf, isPause, narrationParts, newPartId, partText, type NarrationItem, type SpokenPart, type StoryboardDoc, type VoiceSource } from './types.ts';
+import { SENTENCE_BREAK, durationOf, isPause, narrationParts, newPartId, partText, pauseSeconds, type NarrationItem, type SpokenPart, type StoryScene, type StoryboardDoc, type VoiceSource } from './types.ts';
 
 export const voiceSource = (doc: StoryboardDoc): VoiceSource => doc.voice?.source ?? (doc.voice?.script.trim() ? 'script' : 'narration');
 
@@ -43,6 +43,14 @@ export function boardVoiceScript(doc: StoryboardDoc): VoiceScript {
 }
 
 /** A scene's narration as editable text: one part to a paragraph, a pause as a line in brackets. */
+/**
+ * Scenes' narration to paste into a voice tool: each scene a paragraph, its sentences run on, each pause an SSML break
+ * of its seconds (`<break time="1.2s" />`, as ElevenLabs reads it).
+ */
+export const narrationToCopy = (scenes: StoryScene[]) => scenes
+  .map(s => s.narration.map(n => isPause(n) ? `<break time="${+pauseSeconds(n).toFixed(1)}s" />` : n.say.trim()).filter(Boolean).join(' '))
+  .filter(Boolean).join('\n\n');
+
 export const narrationText = (items: NarrationItem[]) => items.map(n => isPause(n) ? `[${n.pause}]` : n.say).join('\n\n');
 
 /**

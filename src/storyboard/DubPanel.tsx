@@ -3,8 +3,8 @@
 import { tr } from '../i18n/index.ts';
 import { Languages, Play, Plus, RefreshCw, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { DEFAULT_VOICES, QWEN_VOICES, SILERO_VOICES, SPEAKING_ENGINES, XTTS_VOICES, engineOf, previewTextOf, type VoiceEngine } from '../voice/engines.ts';
-import { voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
+import { CLONED_VOICE, DEFAULT_VOICES, QWEN_VOICES, SILERO_VOICES, SPEAKING_ENGINES, VOICE_ENGINE_NAMES, XTTS_VOICES, engineOf, previewTextOf, type VoiceEngine } from '../voice/engines.ts';
+import { voiceApi, voiceUrl, type StudioCatalog, type VoiceStatus } from '../voice/api.ts';
 import { formatTimecode } from '../voice/script.ts';
 import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
 import { dubSummary, dubToSpeak, type DubLine, type Dubbed } from './dub.ts';
@@ -18,7 +18,6 @@ const LANGUAGES: { id: string; language: string; engine: VoiceEngine }[] = [
   { id: 'it', language: 'Italian', engine: 'xtts' }, { id: 'pl', language: 'Polish', engine: 'xtts' }, { id: 'tr', language: 'Turkish', engine: 'xtts' },
   { id: 'ja', language: 'Japanese', engine: 'xtts' }, { id: 'zh', language: 'Chinese', engine: 'xtts' }, { id: 'ko', language: 'Korean', engine: 'xtts' },
 ];
-const ENGINE_NAMES: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', elevenlabs: 'ElevenLabs', mic: 'Microphone' };
 const STATE: Record<DubLine['state'], { label: string; tone: string }> = {
   spoken: { label: 'Spoken', tone: 'ready' }, stale: { label: 'Changed since spoken', tone: 'warning' },
   unspoken: { label: 'Not spoken', tone: 'muted' }, untranslated: { label: 'Not translated', tone: 'muted' },
@@ -82,6 +81,9 @@ export function DubPanel({ doc, dub, dubbed, status, onPatch, onRefresh, onSeek,
   const [playing, setPlaying] = useState<string | null>(null);
   const [speed, setSpeed] = useState(dub.voice.speed);
   const [previewPending, setPreviewPending] = useState(false);
+  /** VoiceStudio's saved voices, by name. */
+  const [studio, setStudio] = useState<StudioCatalog | null>(null);
+  useEffect(() => { if (engine === 'voicestudio' && engineStatus?.ready) voiceApi.studioVoices().then(setStudio, () => setStudio(null)); }, [engine, engineStatus?.ready]);
   const busy = !!status?.job || !!translating || previewPending;
   const audio = useRef<HTMLAudioElement | null>(null);
   const saving = useRef<Promise<unknown>>(Promise.resolve());
@@ -170,7 +172,9 @@ export function DubPanel({ doc, dub, dubbed, status, onPatch, onRefresh, onSeek,
     try { await onPatch({ dubs: { [dub.id]: null } }); onRemoved(); } catch (e) { setError((e as Error).message); }
   };
 
-  const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? XTTS_VOICES.map(v => v.id) : status?.engines?.kokoro?.voices ?? [dub.voice.voice];
+  const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? [...XTTS_VOICES.map(v => v.id), CLONED_VOICE]
+    : engine === 'voicestudio' ? [...new Set([...(status?.engines?.voicestudio?.voices ?? []), dub.voice.voice])] : status?.engines?.kokoro?.voices ?? [dub.voice.voice];
+  const voiceName = (v: string) => engine === 'xtts' && v === CLONED_VOICE ? tr('Your voice · cloned from your takes') : engine === 'voicestudio' ? (v === 'default' ? tr('The engine\'s own voice') : studio?.voices.find(x => x.id === v)?.name ?? v) : v;
   const more = summary.duration - summary.board;
 
   return <div className="voice dub">
@@ -219,17 +223,17 @@ export function DubPanel({ doc, dub, dubbed, status, onPatch, onRefresh, onSeek,
       <label className="vfield">
         <span className="field-label">{tr('Voice engine')}</span>
         <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => { const next = e.target.value as VoiceEngine; saveVoice({ engine: next, voice: DEFAULT_VOICES[next], model: undefined, eleven: undefined, instructions: undefined }); }}>
-          {SPEAKING_ENGINES.map(x => <option key={x} value={x} disabled={!status?.engines?.[x]?.ready && x !== engine}>{ENGINE_NAMES[x]}{status?.engines?.[x]?.ready ? '' : ` · ${tr('not installed')}`}</option>)}
+          {SPEAKING_ENGINES.map(x => <option key={x} value={x} disabled={!status?.engines?.[x]?.ready && x !== engine}>{VOICE_ENGINE_NAMES[x]}{status?.engines?.[x]?.ready ? '' : ` · ${tr('not installed')}`}</option>)}
         </select>
       </label>
       {engine === 'elevenlabs' ? <ElevenVoiceSettings saved={{ script: '', ...dub.voice }} busy={busy} onSave={change => saveVoice(change)} onError={setError} /> : <label className="vfield">
         <span className="field-label">{tr('Voice')}</span>
         <select aria-label={tr('Narrator voice')} value={dub.voice.voice} disabled={busy} onChange={e => saveVoice({ voice: e.target.value })}>
-          {voices.map(v => <option key={v} value={v}>{v}</option>)}
+          {voices.map(v => <option key={v} value={v}>{voiceName(v)}</option>)}
         </select>
       </label>}
       <div className="voice-audition">
-        <button className="quiet" disabled={busy || !engineStatus?.ready} onClick={preview}>{previewPending ? tr('Preparing…') : playing === 'preview' ? tr('Stop voice preview') : `${tr('Preview')} ${dub.voice.voice}`}</button>
+        <button className="quiet" disabled={busy || !engineStatus?.ready} onClick={preview}>{previewPending ? tr('Preparing…') : playing === 'preview' ? tr('Stop voice preview') : `${tr('Preview')} ${voiceName(dub.voice.voice)}`}</button>
         <p className="hint">{previewTextOf({ ...dub.voice })}</p>
       </div>
       <label className="vfield">
