@@ -21,7 +21,8 @@ import { engineClient } from '../engine-client.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
-import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sheetFile, sheetUrl, writeMotion } from './store.ts';
+import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sheetFile, sheetUrl, updateMotion } from './store.ts';
+import { isPause, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { readApproach } from '../approaches.ts';
 import { DATA_ROOT } from '../paths.ts';
 
@@ -46,29 +47,46 @@ function drivenOf(seq: Sequence, id: string): string[] {
   });
 }
 
-/** Every node that places a type: in its own sequence for a sequence's type, else in every sequence that does not define its own. */
-export function usesOf(motion: MotionDoc, defs: Record<string, ComponentDef>, type: string, key?: string): ComponentUse[] {
+/** The first words of a text, whole words, at most n characters. */
+const clip = (t: string, n: number) => t.length <= n ? t : `${t.slice(0, n).replace(/\s+\S*$/, '')} …`;
+
+/**
+ * Every node that places a type: in its own sequence for a sequence's type, else in every sequence that does not define
+ * its own. With the storyboard, each comes with its moment: what the voice says over its scene, what else is on screen
+ * with it, and whether the plan made it a set piece.
+ */
+export function usesOf(motion: MotionDoc, defs: Record<string, ComponentDef>, type: string, key?: string, doc?: StoryboardDoc): ComponentUse[] {
   const seqs = key ? [[key, motion.sequences[key]] as const] : Object.entries(motion.sequences).filter(([, s]) => !(type in (s.components ?? {})));
   return seqs.flatMap(([k, seq]) => {
     const d = resolveDefs(sequenceDefs(defs, seq))[type];
     if (!d) return [];
+    const scene = doc?.scenes.find(s => s.id === seq.scene);
+    const said = scene ? clip(scene.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' '), 420) : '';
     return seq.instances.filter(n => n.type === type).map(n => ({
       id: n.id, scene: k, about: n.about,
       params: { ...Object.fromEntries(Object.entries(d.params ?? {}).flatMap(([p, s]) => s.default === undefined ? [] : [[p, s.default as Value]])), ...n.params },
       box: n.box ?? [-d.size[0] / 2, -d.size[1] / 2, d.size[0], d.size[1]],
       driven: drivenOf(seq, n.id),
+      ...(said && { moment: said }),
+      ...(scene && { beside: seq.instances.filter(o => o.id !== n.id && o.type !== 'camera' && o.type !== 'group').slice(0, 10).map(o => `${o.id} (${o.type}): ${clip(o.about, 110)}`) }),
+      ...(scene?.draft?.nodes.find(x => x.id === n.id)?.set && { set: true }),
     }));
   });
 }
 
-const running = new Map<string, string>();
+/** The types being written, by board: one at a time from the workspace, several side by side from a run. */
+const running = new Map<string, string[]>();
 /** The type the component job is writing for a board, if it is writing one. */
-export const componentRunning = (board: string) => running.get(board) ?? null;
+export const componentRunning = (board: string) => running.get(board)?.[0] ?? null;
 
-export async function writeComponent(r: ComponentRequest, log: (line: string) => void = () => {}) {
-  if (running.has(r.board)) throw Object.assign(new Error(`The component job is already writing ${running.get(r.board)} for this storyboard.`), { status: 409 });
-  running.set(r.board, r.type);
-  try { return await write(r, log); } finally { running.delete(r.board); }
+export async function writeComponent(r: ComponentRequest & { alongside?: boolean }, log: (line: string) => void = () => {}) {
+  const now = running.get(r.board) ?? [], id = `${r.type}${r.key ? ` (${r.key})` : ''}`;
+  if (now.includes(id) || (now.length && !r.alongside)) throw Object.assign(new Error(`The component job is already writing ${now[0]} for this storyboard.`), { status: 409 });
+  running.set(r.board, [...now, id]);
+  try { return await write(r, log); } finally {
+    const left = (running.get(r.board) ?? []).filter(t => t !== id);
+    if (left.length) running.set(r.board, left); else running.delete(r.board);
+  }
 }
 
 /** Everything a type's code is written and drawn from: its definition, the nodes that place it, the look, its base. */
@@ -83,7 +101,7 @@ async function setup(r: ComponentRequest) {
   const { defs } = await componentsOf(r.board, motion);
   const all = seq ? resolveDefs(sequenceDefs(defs, seq)) : resolveDefs(defs), def = all[r.type];
   if (def.parts) throw new Error(`"${r.type}" is made of parts: its parts draw it.`);
-  const uses = usesOf(motion, defs, r.type, r.key);
+  const uses = usesOf(motion, defs, r.type, r.key, doc);
   // a type placed in 3D worlds of a board that mixes 2D and 3D is built in the board's 3D look
   const in3d = r.key ? seq!.dim === '3d' : uses.length > 0 && uses.every(u => motion.sequences[u.scene]?.dim === '3d');
   const world = is3d(motion) ? (motion.look as { library: string }).library : in3d ? motion.look3d?.library : undefined;
@@ -198,11 +216,13 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   await mkdir(path.dirname(codePath(r.board, file)), { recursive: true });
   await writeFile(codePath(r.board, file), `${code.trim()}\n`);
   await saveSheet(r, sheet);
-  const latest = await readMotion(r.board) ?? motion;
   const made = { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }) };
-  if (r.key) latest.sequences[r.key].components![r.type] = { ...latest.sequences[r.key].components![r.type], code: { file }, made };
-  else latest.components[r.type] = { ...latest.components[r.type], code: { ...latest.components[r.type].code, file }, made };
-  await writeMotion(r.board, latest);
+  await updateMotion(r.board, () => undefined, current => {
+    const latest = current ?? motion;
+    if (r.key) latest.sequences[r.key].components![r.type] = { ...latest.sequences[r.key].components![r.type], code: { file }, made };
+    else latest.components[r.type] = { ...latest.components[r.type], code: { ...latest.components[r.type].code, file }, made };
+    return latest;
+  });
   return { file, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null, problems, cost: Math.round(cost * 10000) / 10000, spend };
 }
 

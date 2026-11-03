@@ -1,0 +1,15 @@
+{"seq": {"scene": "test", "length": 6, "dim": "3d", "instances": [
+ {"id": "camera", "type": "camera", "about": "A low three-quarter view over the board.", "at": {"x": 0, "y": 0}, "params": {"orbit": [0, 60, 0, 25, 28, 900, 32]}},
+ {"id": "map", "type": "map-land", "about": "A coast.", "at": {"x": -180, "y": 0, "z": 40}, "params": {"w": 520, "d": 300, "places": "Shanghai:120:-20|Hong Kong:40:90"}},
+ {"id": "star", "type": "valuation-tower", "about": "The STAR 50's column.", "at": {"x": 220, "y": 0, "z": -60}, "params": {"name": "STAR 50", "value": 250, "k": 1.4, "tone": "fail"}},
+ {"id": "ndx", "type": "valuation-tower", "about": "The Nasdaq 100's column.", "at": {"x": 310, "y": 0, "z": -60}, "params": {"name": "NASDAQ 100", "value": 30, "k": 1.4, "tone": "calm"}},
+ {"id": "loss", "type": "loss-figure", "about": "The loss.", "at": {"x": 40, "y": 0, "z": 180}, "params": {"text": "$480,000,000,000", "size": 34}}
+], "clips": [
+ {"id": "c1", "target": "star", "verb": "drive", "channel": "crack", "start": {"at": 3}, "length": 1, "by": "model"},
+ {"id": "c2", "target": "loss", "verb": "drive", "channel": "crumble", "start": {"at": 4}, "length": 1.5, "by": "model"}
+]},
+"defs": {
+ "map-land": {"type": "map-land", "about": "paper map", "size": [600, 360], "params": {}, "channels": {"in": {"kind": "progress", "default": 1, "about": ""}, "places": {"kind": "progress", "default": 1, "about": ""}}},
+ "valuation-tower": {"type": "valuation-tower", "about": "tower", "size": [46, 46], "params": {}, "channels": {"in": {"kind": "progress", "default": 1, "about": ""}, "crack": {"kind": "progress", "default": 0, "about": ""}}},
+ "loss-figure": {"type": "loss-figure", "about": "letters", "size": [400, 40], "params": {}, "channels": {"in": {"kind": "progress", "default": 1, "about": ""}, "crumble": {"kind": "progress", "default": 0, "about": ""}}}
+}}

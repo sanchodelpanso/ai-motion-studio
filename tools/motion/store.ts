@@ -32,11 +32,27 @@ const codeDir = (board: string) => path.join(STORYBOARDS_DIR, 'motion', board);
 export async function readMotion(board: string): Promise<MotionDoc | null> {
   try { return JSON.parse(await readFile(motionPath(board), 'utf8')) as MotionDoc; } catch { return null; }
 }
+let tmpN = 0;
 export async function writeMotion(board: string, motion: MotionDoc) {
   await mkdir(path.dirname(motionPath(board)), { recursive: true });
-  const tmp = `${motionPath(board)}.${process.pid}.tmp`;
+  // a name of its own for every write, so two writes of one process never share a temporary file
+  const tmp = `${motionPath(board)}.${process.pid}.${++tmpN}.tmp`;
   await writeFile(tmp, `${JSON.stringify(motion, null, 1)}\n`);
   await rename(tmp, motionPath(board));
+}
+const updating = new Map<string, Promise<unknown>>();
+/**
+ * The board's motion graph read, changed and written as one step, after every other update of this process to the
+ * same board: jobs running side by side (a chapter each, several components at once) never write over each other.
+ */
+export function updateMotion<T>(board: string, change: (motion: MotionDoc | null) => Promise<T> | T, write: (motion: MotionDoc | null) => MotionDoc | null = m => m): Promise<T> {
+  const run = (updating.get(board) ?? Promise.resolve()).catch(() => undefined).then(async () => {
+    const motion = await readMotion(board), out = await change(motion), next = write(motion);
+    if (next) await writeMotion(board, next);
+    return out;
+  });
+  updating.set(board, run);
+  return run;
 }
 /** Every op kept on a board's graph, one JSON line each, with what undoes it (MG-15: revisions log ops, not copies). */
 export const opsLogPath = (board: string) => path.join(STORYBOARDS_DIR, 'motion', `${board}.ops.jsonl`);
@@ -69,7 +85,12 @@ export async function codesFor(board: string, motion: MotionDoc, key: string): P
   const seq = sequenceAt(motion, key), own = seq.components ?? {};
   const local = await Promise.all(Object.entries(own).filter(([, d]) => d.code).map(async ([type, d]) =>
     ({ type, base: d.extends, uses: d.code!.uses, code: await readFile(path.join(codeDir(board), d.code!.file), 'utf8') })));
-  return [...(await componentsOf(board, motion)).codes.filter(k => !(k.type in own)), ...local];
+  // Only the types the sequence places, with what they are built on: a board that mixes 2D and 3D keeps each
+  // dimension's code apart (a 2D scene never compiles a 3D type's build, nor a 3D world a 2D type's draw).
+  const { defs, codes } = await componentsOf(board, motion), all = resolveDefs(sequenceDefs(defs, seq)), need = new Set<string>();
+  const add = (t: string) => { if (need.has(t)) return; need.add(t); const d = all[t]; if (d?.extends) add(d.extends); for (const p of d?.parts ?? []) add(p.type); };
+  for (const n of seq.instances) add(n.type);
+  return [...codes.filter(k => !(k.type in own) && (k.type in KIT_DEFS || need.has(k.type))), ...local];
 }
 /** Where a type's code is kept: beside the board's motion graph, or in its sequence's folder for a sequence's own type. */
 export function codeFile(type: string, key?: string) {

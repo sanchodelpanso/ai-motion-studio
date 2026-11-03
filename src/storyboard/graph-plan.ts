@@ -12,7 +12,7 @@ import { GREYS, estimateSeconds, slug, speechRate, text, type BoardRequest, type
 import { LENGTH_TOLERANCE, SENTENCE_BREAK, SHORT_TOLERANCE, anchoredTimes, checkStoryboard, isPause, newPartId, timecode, type Cue, type DraftClip, type DraftNode, type Entity, type NarrationItem, type ProductionTarget, type SceneDraft, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** Raised whenever the graph planner's instructions change, so a board says which ones planned it. */
-export const GRAPH_PLANNING_VERSION = 8;
+export const GRAPH_PLANNING_VERSION = 9;
 /** The kit's types a draft can place without naming them: the engine draws them in every look. */
 export const DRAFT_KIT = ['text', 'media', 'tag', 'flow', 'focus', 'group'] as const;
 /** The channels the kit's types have besides "in" (src/mg/kit.ts). */
@@ -178,7 +178,7 @@ export function nodesFrom(v: unknown, types: Set<string>, where: string, errors:
     if (!about) errors.push(`${where}: node "${id}" needs "about": what it is here, in a sentence.`);
     const params = n?.params && typeof n.params === 'object' && !Array.isArray(n.params)
       ? Object.fromEntries(Object.entries(n.params as Record<string, unknown>).filter((e): e is [string, string | number | boolean] => ['string', 'number', 'boolean'].includes(typeof e[1]))) : undefined;
-    nodes.push({ id, type, about: about.slice(0, 400), ...(params && Object.keys(params).length && { params }) });
+    nodes.push({ id, type, about: about.slice(0, 600), ...(params && Object.keys(params).length && { params }), ...(n?.set === true && { set: true }) });
   }
   const ids = new Set(nodes.map(n => n.id));
   for (const n of nodes) {
@@ -366,6 +366,7 @@ THE NODES
 - "about" is what this one is here, in a sentence: its state, its value, the words it shows. Never where it sits, its size or colour, or how it moves.
 - "params" holds the values a thing shows that its type does not fix (a number, a name): plain strings, numbers or true/false.
 - One type per kind of thing for the whole video: name it once in "types" with what it is, and place it in every scene that shows that thing. The same thing in another state is the same type with another "about" or another channel, never a new type.
+- A set piece: where the explanation turns one thing into another (letters gathering into a shape, a grid opening out into a map, a figure crumbling into cells, a drawing becoming the real part), make it one node that owns the whole change, with "set": true, its channels the stages of the change in order and its "about" every stage, rather than one node that leaves as another comes in. One programmer draws the whole change as one continuous picture.
 
 RULES
 - Reply with the JSON object only: no markdown fence, no commentary.

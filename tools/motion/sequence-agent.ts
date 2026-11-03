@@ -26,11 +26,12 @@ import { readApproach } from '../approaches.ts';
 import { shareTypes } from './share.ts';
 import { componentRunning } from './component-agent.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
+import { KIT_DEFS } from '../../src/mg/kit.ts';
 import { extractJson } from '../../src/storyboard/generate.ts';
 import { durationOf } from '../../src/storyboard/types.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
-import { codesFor, componentsOf, lookCodeOf, readMotion, sayWords, timingOf, wordAtIn, writeMotion } from './store.ts';
+import { codesFor, componentsOf, lookCodeOf, readMotion, sayWords, timingOf, updateMotion, wordAtIn } from './store.ts';
 import type { ChatMessage } from '../../src/agents/ollama.ts';
 import type { StoryboardDoc } from '../../src/storyboard/types.ts';
 
@@ -57,10 +58,24 @@ export interface SequenceRequest {
 
 const bare = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, '');
 
+/**
+ * The board's types placed only in 3D worlds (MG-19 on a board that mixes 2D and 3D): what a 3D world is offered to
+ * place, and what a 2D scene is not. A type no scene places yet counts as 2D.
+ */
+export function worldTypes(motion: MotionDoc): Set<string> {
+  const dims = new Map<string, Set<'2d' | '3d'>>();
+  for (const seq of Object.values(motion.sequences)) for (const n of seq.instances) {
+    if (!(n.type in motion.components) || (seq.components && n.type in seq.components)) continue;
+    dims.set(n.type, (dims.get(n.type) ?? new Set()).add(seq.dim === '3d' ? '3d' : '2d'));
+  }
+  return new Set([...dims].filter(([, d]) => d.size === 1 && d.has('3d')).map(([t]) => t));
+}
+
 /** What is wrong with a sequence for its scene: validation, and every word start on the word it names. */
-function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: PromptPart[], wordAt: ReturnType<typeof wordAtIn>, duration: number, offered: boolean): Problem[] {
+function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: PromptPart[], wordAt: ReturnType<typeof wordAtIn>, duration: number, offered: Record<string, unknown>): Problem[] {
   const out = validate(seq, defs);
-  if (offered) for (const t of Object.keys(seq.components ?? {})) if (t in defs) out.push({ level: 'error', where: `type ${t}`, message: 'the video already has a type of that name: place that one, or extend it under a new name.' });
+  // a type of its own may not take the name of one it was offered (a 3D world may name one after a 2D type: it shadows it)
+  for (const t of Object.keys(seq.components ?? {})) if (t in offered || t in KIT_DEFS) out.push({ level: 'error', where: `type ${t}`, message: 'the video already has a type of that name: place that one, or extend it under a new name.' });
   for (const c of seq.clips) {
     const ref = c.start;
     if (!ref || !isWord(ref)) continue;
@@ -103,14 +118,19 @@ function endOf(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<
   return { key, view: frame.view.map(r3) as View, nodes: frame.layers.flatMap(l => line(l)), state };
 }
 
-const running = new Map<string, string>();
+/** The scenes being written, by board: one at a time from the workspace, a chapter each side by side from a run. */
+const running = new Map<string, string[]>();
 /** The scene the agent is writing for a board, if it is writing one. */
-export const sequenceRunning = (board: string) => running.get(board) ?? null;
+export const sequenceRunning = (board: string) => running.get(board)?.[0] ?? null;
 
-export async function writeSequence(r: SequenceRequest, log: (line: string) => void = () => {}) {
-  if (running.has(r.board)) throw Object.assign(new Error(`The agent is already writing ${running.get(r.board)} for this storyboard.`), { status: 409 });
-  running.set(r.board, r.scene);
-  try { return await write(r, log); } finally { running.delete(r.board); }
+export async function writeSequence(r: SequenceRequest & { alongside?: boolean }, log: (line: string) => void = () => {}) {
+  const now = running.get(r.board) ?? [];
+  if (now.includes(r.scene) || (now.length && !r.alongside)) throw Object.assign(new Error(`The agent is already writing ${now[0]} for this storyboard.`), { status: 409 });
+  running.set(r.board, [...now, r.scene]);
+  try { return await write(r, log); } finally {
+    const left = (running.get(r.board) ?? []).filter(s => s !== r.scene);
+    if (left.length) running.set(r.board, left); else running.delete(r.board);
+  }
 }
 
 async function write(r: SequenceRequest, log: (line: string) => void) {
@@ -134,16 +154,17 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
     }
     if (shared) { motion = (await readMotion(r.board))!; log(`Made ${shared} type${shared === 1 ? '' : 's'} of earlier takes the board's, for this scene to place.`); }
     // a board type the planner named takes every channel the drafts drive on it, so no scene has to drop a change
-    let grown = 0;
-    for (const [t, d] of Object.entries(motion.components)) {
-      if (!named.has(t)) continue;
-      const missing = videoChannels(doc, t).filter(ch => !(ch in d.channels));
-      if (!missing.length) continue;
-      d.channels = { ...d.channels, ...Object.fromEntries(missing.map(ch => [ch, { kind: 'progress' as const, default: 0, about: `${ch}: 0 before, 1 after (a change the plan drives on it)` }])) };
-      grown += missing.length;
-      log(`"${t}" gains the channel${missing.length === 1 ? '' : 's'} ${missing.join(', ')} the plan drives on it${d.code ? ': its code does not draw them yet; write the type again (POST …/motion/component) once the graphs are settled' : ''}.`);
-    }
-    if (grown) await writeMotion(r.board, motion);
+    motion = await updateMotion(r.board, latest => {
+      if (!latest) return motion;
+      for (const [t, d] of Object.entries(latest.components)) {
+        if (!named.has(t)) continue;
+        const missing = videoChannels(doc, t).filter(ch => !(ch in d.channels));
+        if (!missing.length) continue;
+        d.channels = { ...d.channels, ...Object.fromEntries(missing.map(ch => [ch, { kind: 'progress' as const, default: 0, about: `${ch}: 0 before, 1 after (a change the plan drives on it)` }])) };
+        log(`"${t}" gains the channel${missing.length === 1 ? '' : 's'} ${missing.join(', ')} the plan drives on it${d.code ? ': its code does not draw them yet; write the type again (POST …/motion/component) once the graphs are settled' : ''}.`);
+      }
+      return latest;
+    });
   }
   // The look as the brief describes it: its words, palette, recipe and what its helpers depict. A 3D scene of a board
   // that mixes 2D and 3D is written in the board's 3D look.
@@ -157,8 +178,11 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   const { defs } = await componentsOf(r.board, motion);
   // the approach the video is shown in, read beside the look's recipe
   const approach = doc.approach || doc.plan === 'graph' ? await readApproach(doc.approach).catch(() => undefined) : undefined;
-  // (a 3D world on a board in 2D is offered none of its 2D types to place)
-  const offered = r.fresh || (world && !is3d(motion)) ? {} : defs;
+  // A 3D world on a board in 2D is offered the board's types that only 3D worlds place (one per kind of thing there
+  // too), and a 2D scene none of those: each is drawn by code of its own dimension.
+  const in3d = worldTypes(motion), mixed3d = !!world && !is3d(motion);
+  const mine = (t: string) => t in KIT_DEFS || is3d(motion) || (mixed3d ? in3d.has(t) : !in3d.has(t));
+  const offered = r.fresh ? {} : Object.fromEntries(Object.entries(defs).filter(([t]) => mine(t)));
   const parts = sayWords(doc, scene.id), wordAt = wordAtIn(doc, scene.id), duration = durationOf(scene);
   const prev = doc.scenes[doc.scenes.indexOf(scene) - 1];
   const afterKey = r.after ?? (prev && [r.take && `${prev.id}@${r.take}`, prev.id].find(k => k && motion.sequences[k]));
@@ -190,7 +214,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
       continue;
     }
     if ('dim' in look) result.sequence.dim = '3d';
-    problems = problemsOf(result.sequence, defs, parts, wordAt, duration, Object.keys(offered).length > 0);
+    problems = problemsOf(result.sequence, defs, parts, wordAt, duration, offered);
     const errors = problems.filter(p => p.level === 'error');
     log(`${result.sequence.instances.length} nodes, ${result.sequence.clips.length} clips, ${Object.keys(result.sequence.components ?? {}).length} types of its own; ${errors.length} errors, ${problems.length - errors.length} warnings.${errors.length ? ` ${errors.slice(0, 4).map(p => `${p.where}: ${p.message}`).join(' | ')}` : ''}`);
     if (!errors.length) break;
@@ -211,7 +235,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
       const all = { ...defs, ...Object.fromEntries(Object.entries(result!.sequence.components ?? {}).map(([t, d]) => [t, { type: t, ...d }])) };
       const applied = applyOps(result!.sequence, ops, { by: 'model', defs: all });
       if (refused(applied)) { log(`Its changes for ${what} were refused (${applied.error}): the graph before them is kept.`); return; }
-      const p2 = problemsOf(applied.seq, defs, parts, wordAt, duration, Object.keys(offered).length > 0), bad = p2.filter(p => p.level === 'error');
+      const p2 = problemsOf(applied.seq, defs, parts, wordAt, duration, offered), bad = p2.filter(p => p.level === 'error');
       if (bad.length) { log(`Its changes for ${what} did not pass (${bad[0].where}: ${bad[0].message}): the graph before them is kept.`); return; }
       result = { ...result!, sequence: applied.seq }; problems = p2;
       log(`It changed what ${what} showed: ${ops.length} op${ops.length === 1 ? '' : 's'}.`);
@@ -233,7 +257,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
       const frames = await drawFrames(doc, motion, result!.sequence, defs, duration);
       if (frames.length) {
         log(`Looking at ${frames.length} frames of it…`);
-        messages.push({ role: 'user', content: `Here is your scene drawn at ${frames.map(f => `${f.t} s`).join(', ')} (in this order; a type with no code yet is a dashed box at its box, with its channels as bars). Look at each against the draft, the narration and "How it reads on screen": something off the frame or crowded, words overlapping or unreadable, an empty half of the frame, the eye with nowhere to go. If it is right, reply OK. Otherwise reply with only the changes, as one JSON object of ops, nothing else: ${OPS_FORM}`, images: frames.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, '')) });
+        messages.push({ role: 'user', content: `Here is your scene drawn at ${frames.map(f => `${f.t} s`).join(', ')} (in this order; a type with no code yet is a dashed box at its box, with its channels as bars). Look at each against the draft, the narration and "How it reads on screen": something off the frame or crowded, words overlapping or unreadable, an empty half of the frame, the eye with nowhere to go. Look too at how it tells the idea: where a moment would read better staged another way (one node that owns a change, a set piece, in place of two drawings swapped; a thing that moves on through its words in place of one that only appears on a word; a node the picture needs; two nodes that are better one), restage it: the draft is where the scene starts, not a cage. Keep every event the narration names on its word. If it is right, reply OK. Otherwise reply with only the changes, as one JSON object of ops, nothing else: ${OPS_FORM}`, images: frames.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, '')) });
         const reply = await chat.chat({ model, messages, job: `motion:sequence ${key} look` });
         cost += reply.cost ?? 0; spend = addSpend(spend, reply);
         if (/^\s*OK\.?\s*$/i.test(reply.content)) log('It found its frames right.'); else applyReply(reply.content, 'its frames');
@@ -242,9 +266,11 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   }
   const final = result!;
   // Saved even with errors left, so they can be looked at in the workspace (it lists them and does not play it).
-  const latest = await readMotion(r.board) ?? motion;
-  latest.sequences[key] = { ...final.sequence, made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }), notes: final.notes, ...(scene.draft && { from: 'draft' as const }) } };
-  await writeMotion(r.board, latest);
+  await updateMotion(r.board, () => undefined, latest => {
+    const out = latest ?? motion;
+    out.sequences[key] = { ...final.sequence, made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }), notes: final.notes, ...(scene.draft && { from: 'draft' as const }) } };
+    return out;
+  });
   return { key, problems, cost, spend };
 }
 

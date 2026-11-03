@@ -5,10 +5,13 @@ import { existsSync } from 'node:fs';
 import { mkdir, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { KIT_DEFS } from '../../src/mg/kit.ts';
-import { codeFile, codePath, readMotion, sheetFile, writeMotion } from './store.ts';
+import type { MotionDoc } from '../../src/mg/types.ts';
+import { codeFile, codePath, sheetFile, updateMotion } from './store.ts';
 
-export async function shareTypes(board: string, key: string, only?: string[]) {
-  const motion = await readMotion(board);
+/** Read, changed and written as one update of the board's graph, so jobs running side by side never undo it. */
+export const shareTypes = (board: string, key: string, only?: string[]) => updateMotion(board, motion => share(motion, key, board, only));
+
+async function share(motion: MotionDoc | null, key: string, board: string, only?: string[]) {
   const seq = motion?.sequences[key];
   if (!motion || !seq) throw Object.assign(new Error(`No motion graph "${key}".`), { status: 404 });
   const own = seq.components ?? {}, kept: { type: string; why: string }[] = [];
@@ -35,6 +38,5 @@ export async function shareTypes(board: string, key: string, only?: string[]) {
     delete own[t];
   }
   if (!Object.keys(own).length) delete seq.components;
-  await writeMotion(board, motion);
   return { shared: [...asked], kept };
 }

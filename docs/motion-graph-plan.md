@@ -981,6 +981,16 @@ The chapter was written four times, each run fixing what the one before showed: 
 
 **Where they live.** The rules go into the prompts named, and the same text into the approach skills of MG-20 only where an approach differs (a paper-2D approach's shadow and depth rules, a 3D approach's camera rules). The 2D code skill's §5–7 are the source for the 2D ones.
 
+
+**MG-22 · Set pieces, restaging, and whole videos (3 November)**
+
+What comparing the China AI crash video's two plans showed: the engine never limited the pixels (a component is canvas or Three.js code, as a look2d scene was), but splitting a scene into separately drawn things, written by three agents that each saw only their part, lost the moments where one thing becomes another, and the draft's "a thing enters on a word" form pushed scenes toward slideshows. Built:
+- **Set pieces.** A draft node may be `"set": true`: one type that owns a whole change from its first state to its last (letters gathering into a bubble, a grid opening into a map, a number crumbling into the cells it stands for). The planner is told when to make one (prompt v9); the sequence agent gives it the room the whole change takes and its stages as channels; the component agent draws it as one continuous picture.
+- **Restaging.** The draft is where a scene starts, not a cage: the sequence agent may merge, add or restage nodes where its frames show a better way (a node that owns a change in place of two swapped, a move that runs through its words in place of an entrance on a word), keeping every event on its word. The draft check accepts a node folded into a set piece.
+- **The moment, for the component agent.** Each node that places a type comes with what the voice says over its scene and what else is on screen with it, so a drawing is made for the idea, not only for its description.
+- **One type per kind of thing in 3D too.** A 3D world on a mixed board is offered the board's types that only 3D worlds place (and a 2D scene none of those); `npm run mg:video` merges what the takes defined for themselves into one board type per name and dimension, a name drawn in both becoming `<name>` and `<name>-3d`.
+- **Whole videos.** `npm run mg:video -- <board>` writes every scene (the chapters side by side, each act opening on a cut), unifies the types, writes every type's code several at once (motion graph writes are serialised through `updateMotion`), and sets every take to play; `npm run export:video -- <board>` runs the app's own export in headless Chrome.
+- **Newsprint Diorama** (`library/looks3d/newsprint-diorama`): the Newsprint Collage made solid, a paper tabletop with cardboard models, cut-letter tiles, paper maps and yarn; and the **collage-depth** approach (mixed): collage boards and paper dioramas in one hand, at high fidelity.
 ---
 
 **MG-18 · Decisions for the creator**

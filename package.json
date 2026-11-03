@@ -22,6 +22,8 @@
     "mg:component": "node --import tsx scripts/mg-component.ts",
     "mg:chapter": "node --import tsx scripts/mg-chapter.ts",
     "mg:components": "node --import tsx scripts/mg-components.ts",
+    "mg:video": "node --import tsx scripts/mg-video.ts",
+    "export:video": "node --import tsx scripts/export-video.ts",
     "mg3d:demo": "node --import tsx scripts/mg3d-demo.ts",
     "mg3d:frames": "node --import tsx scripts/mg3d-frames.ts",
     "mg3d:check": "node --import tsx scripts/mg3d-check.ts",

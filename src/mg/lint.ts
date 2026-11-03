@@ -133,7 +133,7 @@ export function draftKept(seq: Sequence, draft: SceneDraft): Problem[] {
   const out: Problem[] = [], byId = new Map(seq.instances.map(n => [n.id, n]));
   for (const n of draft.nodes) {
     const got = byId.get(n.id);
-    if (!got) out.push({ level: 'warning', where: `node ${n.id}`, message: `the draft has "${n.id}" (${n.type}: ${n.about}), and the take does not: place it.` });
+    if (!got) out.push({ level: 'warning', where: `node ${n.id}`, message: `the draft has "${n.id}" (${n.type}: ${n.about}), and the take does not: place it, unless the take shows it as part of another node (a set piece that owns the change), which is right.` });
     else if (got.type !== n.type) out.push({ level: 'warning', where: `node ${n.id}`, message: `the draft makes "${n.id}" a ${n.type}; the take makes it a ${got.type}: keep the draft's type, so it is drawn as the video's ${n.type} everywhere.` });
   }
   for (const c of draft.clips) {

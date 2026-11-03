@@ -9,6 +9,12 @@ export interface ComponentUse {
   id: string; scene: string; about: string; params: Record<string, Value>; box: [number, number, number, number];
   /** What its clips do to the type's channels: "in 0 → 1 (enter)", "writes 0 → 1, then 1 → 2". */
   driven: string[];
+  /** The moment it is in: what the voice says over the scene, so the drawing serves the idea, not only the node. */
+  moment?: string;
+  /** What else is on screen with it in that scene, a short line each: what it sits beside, turns into or answers. */
+  beside?: string[];
+  /** A set piece: it owns a whole change from its first state to its last, drawn as one continuous picture. */
+  set?: boolean;
 }
 export interface ComponentPromptInput {
   type: string;
@@ -52,8 +58,8 @@ Channels:
 ${channels}
 ${base ? `It extends "${base.type}": \`base(c, p, ch, x)\` draws that one (its code is below). Draw the base, then what this type adds.\n\`\`\`js\n${base.code}\n\`\`\`\n` : ''}
 # Every node that places it
-${uses.map(u => `- ${u.id} (scene ${u.scene}): ${u.about}\n  params: ${JSON.stringify(u.params)} · box [x, y, w, h] from its origin: ${JSON.stringify(u.box)}${u.driven.length ? `\n  its clips: ${u.driven.join('; ')}` : ''}`).join('\n') || '- (none yet)'}
-
+${uses.map(u => `- ${u.id} (scene ${u.scene})${u.set ? ' [set piece]' : ''}: ${u.about}\n  params: ${JSON.stringify(u.params)} · box [x, y, w, h] from its origin: ${JSON.stringify(u.box)}${u.driven.length ? `\n  its clips: ${u.driven.join('; ')}` : ''}${u.moment ? `\n  the moment: the voice says "${u.moment}"` : ''}${u.beside?.length ? `\n  on screen with it: ${u.beside.join('; ')}` : ''}`).join('\n') || '- (none yet)'}
+${uses.some(u => u.set) ? `\nA set piece owns a whole change, from its first state to its last: draw every stage its channels pass through as one continuous picture (the same parts moving, gathering, opening, breaking), never one picture cut to another.\n` : ''}${uses.some(u => u.moment) ? `Draw it for its moments: what the voice says is what the drawing has to make plain, and what is on screen with it is what it sits beside or turns into.\n` : ''}
 ${siblings?.length ? `# The video's other kinds of thing
 Every kind of thing in the video is drawn by one component, and they are drawn as one family: the same line, radius, type, shadow and level of detail. Where this one is a kind of thing another one also shows (a phone, a window, an engine), draw it the same way.
 ${siblings.map(k => `- ${k.type}: ${k.about}`).join('\n')}
@@ -105,8 +111,8 @@ Channels:
 ${channels}
 
 # Every node that places it
-${uses.map(u => `- ${u.id} (scene ${u.scene}): ${u.about}\n  params: ${JSON.stringify(u.params)}${u.driven.length ? `\n  its clips: ${u.driven.join('; ')}` : ''}`).join('\n') || '- (none yet)'}
-
+${uses.map(u => `- ${u.id} (scene ${u.scene})${u.set ? ' [set piece]' : ''}: ${u.about}\n  params: ${JSON.stringify(u.params)}${u.driven.length ? `\n  its clips: ${u.driven.join('; ')}` : ''}${u.moment ? `\n  the moment: the voice says "${u.moment}"` : ''}${u.beside?.length ? `\n  in the world with it: ${u.beside.join('; ')}` : ''}`).join('\n') || '- (none yet)'}
+${uses.some(u => u.set) ? `\nA set piece owns a whole change, from its first state to its last: build every stage its channels pass through as one continuous change of the same parts (moving, gathering, opening, breaking), never one object swapped for another.\n` : ''}
 ${refs?.length ? `# Reference pictures
 The pictures attached show the real thing (${refs.join(', ')}). Build it from them: its shape, parts and proportions, low-poly in the look's materials, recognisable without a caption.
 

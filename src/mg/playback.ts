@@ -61,22 +61,42 @@ export function motionScene(p: PlayedScene): MotionScene {
   };
 }
 
+/** The 3D worlds built and drawn lately, the most recent last; past MAX_WORLDS, the oldest lets its WebGL context go. */
+const LIVE_WORLDS: { release(): void }[] = [];
+const MAX_WORLDS = 6;
+
 /**
  * A 3D take as a scene the players draw (MG-19): its world built and drawn by Three.js on a canvas of its own, which
  * each frame is laid into the player's frame, its labels over it, opening on its transition in (opening).
  */
 function motionScene3d(p: PlayedScene): MotionScene {
-  const glc = document.createElement('canvas'); glc.width = 1600; glc.height = 900;
-  const r = new Renderer3D(glc, compile3D(p.source)), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
+  const compiled = compile3D(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
+  // Its world is built when it is first drawn, and let go when other worlds have been drawn since: a browser keeps
+  // only about 16 WebGL contexts, and a video of many 3D scenes would lose its first worlds to its last.
+  let r: Renderer3D | null = null;
+  const live = { release: () => { if (!r) return; r.dispose(); r.renderer.forceContextLoss(); r = null; } };
+  const world = () => {
+    if (!r) {
+      const glc = document.createElement('canvas'); glc.width = 1600; glc.height = 900;
+      r = new Renderer3D(glc, compiled);
+    }
+    const i = LIVE_WORLDS.indexOf(live);
+    if (i !== LIVE_WORLDS.length - 1) {
+      if (i >= 0) LIVE_WORLDS.splice(i, 1);
+      LIVE_WORLDS.push(live);
+      while (LIVE_WORLDS.length > MAX_WORLDS) LIVE_WORLDS.shift()!.release();
+    }
+    return r;
+  };
   let now = { seq: p.seq, timing };
-  const paint = (c: CanvasRenderingContext2D, s: number) => r.draw(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }));
+  const paint = (c: CanvasRenderingContext2D, s: number) => world().draw(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }));
   // the look's sky, round the scene while a zoom grows it out of the scene before
-  const sky = r.scene.background as { getHexString?(): string } | null, ground = sky?.getHexString ? `#${sky.getHexString()}` : '#000';
+  const ground = () => { const sky = world().scene.background as { getHexString?(): string } | null; return sky?.getHexString ? `#${sky.getHexString()}` : '#000'; };
   return {
     motion: p.key, played: p, timing, inFor: p.transition ? transitionLength(p.transition) : 0,
     shown: () => now,
     preview: seq => { now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing }; generation++; },
-    frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground),
+    frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground()),
     draw: (c, s) => paint(c, s),
     background: () => {},
     palette: {},

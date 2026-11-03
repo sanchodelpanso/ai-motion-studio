@@ -169,6 +169,11 @@ export interface DraftNode {
   /** What this one is here, in a sentence: its state, the words it shows. Never where it sits or how it is drawn. */
   about: string;
   params?: Record<string, string | number | boolean>;
+  /**
+   * A set piece: one thing that owns a whole change from its first state to its last (letters gathering into a shape,
+   * a grid opening out into a map), drawn as one continuous picture rather than two things swapped.
+   */
+  set?: boolean;
 }
 /** What happens to a node, and the word it lands on: the scene's narration with its tags (src/storyboard/graph-plan.ts). */
 export interface DraftClip {
