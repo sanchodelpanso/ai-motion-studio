@@ -15,7 +15,8 @@ import { takeRenderStatus } from '../blender-shot-render.ts';
 import { variantsJobStatus } from '../look-variants-job.ts';
 import { runningShotJob } from '../shot-job.ts';
 import { listStoryboards, readStoryboard, updateStoryboard } from '../storyboard-store.ts';
-import { previewOf } from '../../src/storyboard/board-preview.ts';
+import { previewOf, thumbnailPreview } from '../../src/storyboard/board-preview.ts';
+import { motionPreview } from '../motion/store.ts';
 import { fail, readBody, reply, type Routes } from '../http.ts';
 
 /** A note change the page sends: new notes inside the video with something to say, changes to notes that exist. */
@@ -49,7 +50,10 @@ function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: Storyboar
 export const boardRoutes: Routes = async (req, res, url, query) => {
   if (url === '/api/storyboards' && req.method === 'GET') return reply(res, 200, await listStoryboards());
   const preview = /^\/api\/storyboards\/([^/]+)\/preview$/.exec(url);
-  if (preview && req.method === 'GET') return reply(res, 200, previewOf(await readStoryboard(decodeURIComponent(preview[1]))));
+  if (preview && req.method === 'GET') {
+    const doc = await readStoryboard(decodeURIComponent(preview[1]));
+    return reply(res, 200, thumbnailPreview(doc) ?? await motionPreview(doc) ?? previewOf(doc));
+  }
 
   const board = /^\/api\/storyboards\/([^/]+)$/.exec(url);
   if (board) {

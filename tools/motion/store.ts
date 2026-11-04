@@ -11,6 +11,7 @@ import { isWord, solveTiming, type Timing } from '../../src/mg/time.ts';
 import { resolveDefs, sequenceDefs, validate } from '../../src/mg/validate.ts';
 import { transitionOf } from '../../src/storyboard/animatic.ts';
 import type { PlayedScene } from '../../src/mg/playback.ts';
+import { motionPreviewAt, type BoardPreview } from '../../src/storyboard/board-preview.ts';
 import type { PromptPart } from '../../src/mg/sequence-prompt.ts';
 import type { ComponentCode, ComponentDef, MotionDoc, MotionPart, MotionSceneView, MotionView, WordRef } from '../../src/mg/types.ts';
 import { narrationClipId } from '../../src/storyboard/narration.ts';
@@ -166,13 +167,28 @@ export async function motionPlay(doc: StoryboardDoc): Promise<{ scenes: PlayedSc
   if (!motion?.play) return { scenes, left };
   const { defs, codes } = await componentsOf(doc.id, motion), resolved = resolveDefs(defs);
   for (const [scene, key] of Object.entries(motion.play)) {
-    const view = motion.sequences[key] ? sceneView(doc, motion, key, defs, codes) : null;
-    const error = view ? view.problems.find(p => p.level === 'error') : { where: key, message: 'there is no such take' };
-    if (!view || error) { left.push({ scene, key, why: `${error!.where}: ${error!.message}` }); continue; }
-    scenes.push({ scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true,
-      transition: view.seq.transition ?? transitionOf(doc.scenes.find(s => s.id === scene)!) });
+    const played = await playedTake(doc, motion, scene, key, defs, codes, resolved);
+    if ('why' in played) left.push({ scene, key, why: played.why }); else scenes.push(played);
   }
   return { scenes, left };
+}
+
+/** One scene's chosen take as it plays, or why it does not. */
+async function playedTake(doc: StoryboardDoc, motion: MotionDoc, scene: string, key: string, defs: Record<string, ComponentDef>, codes: ComponentCode[], resolved = resolveDefs(defs)): Promise<PlayedScene | { why: string }> {
+  const view = motion.sequences[key] ? sceneView(doc, motion, key, defs, codes) : null;
+  const error = view ? view.problems.find(p => p.level === 'error') : { where: key, message: 'there is no such take' };
+  if (!view || error) return { why: `${error!.where}: ${error!.message}` };
+  return { scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true,
+    transition: view.seq.transition ?? transitionOf(doc.scenes.find(s => s.id === scene)!) };
+}
+
+/** The frame the storyboards list shows of a board the motion graph plays (src/storyboard/board-preview.ts), or null. */
+export async function motionPreview(doc: StoryboardDoc): Promise<BoardPreview | null> {
+  const motion = await readMotion(doc.id), at = motion && motionPreviewAt(doc, motion.play);
+  if (!motion || !at) return null;
+  const { defs, codes } = await componentsOf(doc.id, motion);
+  const played = await playedTake(doc, motion, at.scene, at.key, defs, codes);
+  return 'why' in played ? null : { motion: played, assets: doc.assets, s: at.s, d: at.d };
 }
 
 /**

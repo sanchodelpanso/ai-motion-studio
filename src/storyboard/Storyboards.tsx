@@ -6,7 +6,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ellipsis } from 'lucide-react';
 import { lang, tr, trn } from '../i18n/index.ts';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
+import { motionScene } from '../mg/playback.ts';
+import type { AnimaticScene } from './animatic.ts';
 import { boardApi, type StoryboardSummary } from './api.ts';
+import { loadAssetImages } from './asset-images.ts';
 import { show3d } from './features.ts';
 import { WORKSPACES } from './Navigation.tsx';
 import { useBoardJob } from './NewStoryboard.tsx';
@@ -47,11 +50,17 @@ function drawPreview(b: StoryboardSummary): Promise<string | null> {
     const p = await boardApi.preview(b.name).catch(() => null);
     if (!p) return null;
     await fonts();
-    const scene = compileThumbnail(p.style, p.code);
+    let scene: Pick<AnimaticScene, 'frame'> | null;
+    if ('motion' in p) {
+      // a take of the motion graph: its pictures loaded first, as a drawing cannot wait for them
+      await loadAssetImages(p).catch(() => undefined);
+      await document.fonts?.ready;
+      try { scene = motionScene(p.motion); } catch { return null; }
+    } else scene = compileThumbnail(p.style, p.code);
     if (!scene) return null;
     const full = document.createElement('canvas'), small = document.createElement('canvas');
     full.width = 1600; full.height = 900; small.width = 640; small.height = 360;
-    try { scene.frame(full.getContext('2d')!, p.s, p.d); } catch { return null; }
+    try { scene.frame(full.getContext('2d')!, p.s, p.d, null); } catch { return null; }
     small.getContext('2d')!.drawImage(full, 0, 0, 640, 360);
     const url = small.toDataURL('image/jpeg', 0.82);
     try { localStorage.setItem(PREVIEW_KEY(b.name), JSON.stringify({ key: b.preview, url })); } catch { /* storage full: drawn again next time */ }

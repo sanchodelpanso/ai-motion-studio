@@ -3,7 +3,7 @@
 // all go through the same file, so every change is a read-modify-write, one at a time.
 import { mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { previewKey, previewOf } from '../src/storyboard/board-preview.ts';
+import { hashKey, motionPreviewAt, previewKey, previewOf, thumbnailPreview } from '../src/storyboard/board-preview.ts';
 import { BOARD_NAME, checkStoryboard, notesFollowScenes, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { DATA_ROOT } from './paths.ts';
@@ -24,6 +24,18 @@ export function storyboardPath(name: string) {
   return path.join(STORYBOARDS_DIR, `${name}.json`);
 }
 
+// What of a board's motion graph its card needs, read again only when the file changes (some are half a megabyte).
+const played = new Map<string, { at: number; play: Record<string, string> | undefined }>();
+async function motionPlayed(name: string) {
+  const file = path.join(STORYBOARDS_DIR, 'motion', `${name}.json`), at = await stat(file).then(i => i.mtimeMs, () => 0);
+  if (!at) return null;
+  const had = played.get(name);
+  if (had?.at === at) return had;
+  const next = { at, play: (JSON.parse(await readFile(file, 'utf8')) as { play?: Record<string, string> }).play };
+  played.set(name, next);
+  return next;
+}
+
 export async function listStoryboards(): Promise<StoryboardSummary[]> {
   const files = (await readdir(STORYBOARDS_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json'));
   const out = await Promise.all(files.map(async file => {
@@ -32,7 +44,12 @@ export async function listStoryboards(): Promise<StoryboardSummary[]> {
       const full = path.join(STORYBOARDS_DIR, file), [text, info] = await Promise.all([readFile(full, 'utf8'), stat(full)]);
       const doc = JSON.parse(text) as StoryboardDoc;
       let preview: string | undefined;
-      try { const p = previewOf(doc); if (p) preview = previewKey(p); } catch { /* A board too old to have one shows without. */ }
+      try {
+        // in the order previewOf and the preview route take them: a thumbnail, a take the motion graph plays, a drawing
+        const thumb = thumbnailPreview(doc), motion = !thumb && await motionPlayed(name), at = motion && motionPreviewAt(doc, motion.play);
+        const p = thumb ?? (at ? null : previewOf(doc));
+        preview = p ? previewKey(p) : at ? hashKey(`motion|${at.key}|${at.s}|${motion.at}`) : undefined;
+      } catch { /* A board too old to have one shows without. */ }
       return {
         name, title: String(doc.title ?? name), scenes: doc.scenes?.length ?? 0, shots: doc.scenes?.filter(s => s.shot?.blender?.takes?.length).length ?? 0,
         updated: info.mtimeMs, ...(typeof doc.duration === 'number' && { duration: doc.duration }), ...(typeof doc.kicker === 'string' && doc.kicker && { kicker: doc.kicker }), ...(preview && { preview }),
