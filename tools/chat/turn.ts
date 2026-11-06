@@ -12,14 +12,30 @@ import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
 import { runToolAgent } from '../mcp-agent.ts';
 import { ROOT } from '../paths.ts';
 import { promptFor, systemFor } from './prompt.ts';
+import { readMotion } from '../motion/store.ts';
+import type { MotionDoc } from '../../src/mg/types.ts';
 import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 
-export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'routes', 'api'];
+export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'routes', 'api'];
+/** A review loop's reviewer (tools/chat/review-loop.ts): it reads, looks and comments on areas of frames, and changes nothing else. */
+export const REVIEWER_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'review_note'];
+/**
+ * A review loop's fixer: what reads and looks, answer_note, and what changes the kind of board it is on (a motion
+ * graph's code and ops, a 3D world's stills, else scenes drawn as canvas code); none of the creator's own (sketches,
+ * stills, themes, decisions, comments, copying assets).
+ */
+export function fixerTools(motion: MotionDoc | null): string[] {
+  const world = !!motion && typeof motion.look === 'object' && motion.look.dim === '3d';
+  return ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'edit_scene', 'answer_note', 'routes', 'api',
+    ...(motion ? ['edit_motion'] : ['edit_drawing', 'edit_shared']), world ? 'still3d' : 'canvas_guide'];
+}
 /** The most one answer may spend, in US dollars (Claude). */
 const TURN_BUDGET = 5;
+/** A review loop's answer goes through a whole chapter, so it has more room. */
+const LOOP_BUDGET = 12;
 
-export const chatServer = (scope: string, chat: string, turn: string): McpServerSpec =>
-  ({ name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${scope}/${chat}/${turn}` }), tools: CHAT_TOOLS });
+export const chatServer = (scope: string, chat: string, turn: string, tools = CHAT_TOOLS): McpServerSpec =>
+  ({ name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${scope}/${chat}/${turn}`, ...(tools !== CHAT_TOOLS && { CS_MOTION_TOOLS: tools.join(',') }) }), tools });
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 /** A tool call as the chat shows it: "read @board:…/tokens". */
@@ -40,10 +56,14 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
     case 'edit_shared': return `${a.code ? 'make' : a.edits ? 'change' : 'put scenes on'} the shared code "${str(a.id)}" of @board:${str(a.board)}${Array.isArray(a.join) && a.join.length ? `, joining ${(a.join as { scene?: unknown }[]).map(j => str(j.scene)).join(', ')}` : ''}`;
     case 'attachment': return a.asset ? `save picture ${str(a.id)} as asset "${str((a.asset as { name?: unknown }).name)}"` : str(a.id).startsWith('file-') ? `read file ${str(a.id)}${a.from ? ` from ${String(a.from)}` : ''}` : `look at picture ${str(a.id)}`;
     case 'sketch': return `sketch "${str(a.title)}"`;
+    case 'edit_motion': return `${String(a.action ?? 'change').replace('_', ' ')} on @board:${str(a.board)}${a.key ? ` ${str(a.key)}` : ''}${a.type ? ` (${str(a.type)})` : ''}: ${str(a.why)}`;
+    case 'still3d': return `${a.replace ? 'build again' : 'build'} the 3D still "${str(a.title)}" of ${scene(a.board, a.scene)}`;
     case 'set_stills': return `${a.clear ? 'clear the stills of' : 'set the stills of'} ${scene(a.board, a.scene)}${a.asset ? ` to asset ${str(a.asset)}` : a.code ? ' from sketch code' : ''}`;
     case 'edit_scene': return `edit ${scene(a.board, a.scene)} (${Object.keys((a.edit as object) ?? {}).join(', ')})`;
     case 'edit_chapter': return `${a.theme ? 'set the theme of' : 'take the theme off'} chapter ${str(a.chapter)} of @board:${str(a.board)}`;
     case 'comment': return `comment on ${scene(a.board, a.scene)}`;
+    case 'review_note': return a.action === 'add' ? `comment on an area of ${scene(a.board, a.scene)} at ${String(a.at)} s` : `${a.action === 'accept' ? 'accept the fix of' : 'open again'} comment ${String(a.note)}`;
+    case 'answer_note': return `${a.done ? 'mark done' : 'decline'} comment ${String(a.note)}`;
     case 'copy_assets': return `copy ${Array.isArray(a.assets) ? a.assets.length : ''} assets from @board:${str(a.from)} to @board:${str(a.to)}`;
     case 'routes': return `read the API${a.filter ? ` (${str(a.filter)})` : ''}`;
     case 'api': return `${str(a.method)} ${str(a.path)}`;
@@ -71,10 +91,14 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     return Promise.resolve();
   };
   await save(true);
+  const calls = new Map<string, number>();
   const onEvent = (e: AgentEvent) => {
-    if (e.type === 'tool') { const label = labelOf(e.name, e.arguments); state.parts.push({ type: 'tool', at: Date.now(), name: e.name, label }); state.doing = label; }
+    if (e.type === 'tool') { const label = labelOf(e.name, e.arguments); state.parts.push({ type: 'tool', at: Date.now(), name: e.name, label }); state.doing = label; if (e.id) calls.set(e.id, state.parts.length - 1); }
     if (e.type === 'result') {
-      const p = [...state.parts].reverse().find((x): x is Extract<ChatPart, { type: 'tool' }> => x.type === 'tool' && x.name === e.name && x.ok === undefined);
+      // a result goes to its own call: by the call's id, else the oldest call of that tool still waiting (calls side by side
+      // answer in the order they were made)
+      const mine = e.id !== undefined ? state.parts[calls.get(e.id) ?? -1] : undefined;
+      const p = mine?.type === 'tool' ? mine : state.parts.find((x): x is Extract<ChatPart, { type: 'tool' }> => x.type === 'tool' && x.name === e.name && x.ok === undefined);
       if (p) { p.ok = e.ok; p.summary = e.summary.slice(0, 200); }
     }
     if (e.type === 'text' && e.text.trim()) state.text = e.text.trim();
@@ -89,7 +113,10 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
   let cost: number | undefined, error: string | undefined, phase: ChatTurn['phase'] = 'done';
   try {
     if (!message) throw new Error('The chat has no message to answer.');
-    const [system, prompt] = await Promise.all([systemFor(chat), promptFor(chat, message)]);
+    // a review loop's message is for one of its agents: the reviewer has only the tools that look and comment, the
+    // fixer those that change what its board is made of
+    const agent = message.agent, tools = agent === 'reviewer' ? REVIEWER_TOOLS : agent === 'fixer' ? fixerTools(await readMotion(o.scope).catch(() => null)) : CHAT_TOOLS;
+    const [system, prompt] = await Promise.all([systemFor(chat, agent), promptFor(chat, message)]);
     const e = chat.engine;
     const run = o.run ?? (async ({ system, prompt, onEvent, onProgress }) => {
       if (e.engine === 'ollama') {
@@ -99,13 +126,13 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
           model: e.model, prompt, system, vision: true, maxSteps: 24, numCtx: 65_536, signal: o.signal, onEvent,
           connect() {
             const client = new Client({ name: 'cs-motion-chat', version: '0.1.0' });
-            const transport = new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', 'mcp/chat-server.ts'], cwd: ROOT, stderr: 'ignore', env: { ...process.env, CS_MOTION_CHAT: `${o.scope}/${o.chat}/${o.turn}` } as Record<string, string> });
+            const transport = new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', 'mcp/chat-server.ts'], cwd: ROOT, stderr: 'ignore', env: { ...process.env, CS_MOTION_CHAT: `${o.scope}/${o.chat}/${o.turn}`, ...(tools !== CHAT_TOOLS && { CS_MOTION_TOOLS: tools.join(',') }) } as Record<string, string> });
             return { client, connected: client.connect(transport) };
           },
         });
         return { text: r.text };
       }
-      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn), budget: TURN_BUDGET, research: e.engine === 'claude', signal: o.signal, onEvent, onProgress });
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), budget: agent ? LOOP_BUDGET : TURN_BUDGET, research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress });
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });
@@ -127,7 +154,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
   const seconds = Math.round((Date.now() - started) / 100) / 10;
   await updateChat(o.scope, o.chat, c => ({
     ...c, updated: Date.now(), cost: Math.round((c.cost + (cost ?? 0)) * 10_000) / 10_000,
-    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: c.engine, ...(cost !== undefined && { cost }), seconds, ...(error && { error }) }],
+    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: c.engine, ...(cost !== undefined && { cost }), seconds, ...(error && { error }), ...(message?.agent && { agent: message.agent }) }],
     approvals: [...c.approvals, ...approvals.filter(a => !c.approvals.some(x => x.id === a.id))],
     changes: [...c.changes, ...changes.filter(x => !c.changes.some(y => y.id === x.id))],
   }));

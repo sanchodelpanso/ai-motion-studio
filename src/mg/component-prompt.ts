@@ -35,6 +35,9 @@ export interface ComponentPromptInput {
 export const FIDELITY_RULES = `# Fidelity
 - Recognisable without a caption: a real thing (a chip, a phone, a laptop, an app's window, a building) has the parts and proportions of the real one. A real interface is a faithful mock of it, never a prop picture.
 - Solid, never outline-only: filled faces; in 2.5D or isometric, blocks with real thickness and their faces shaded; a layer has height.
+- One model per thing: what opens, gets marked or lights up does it through its own channels (open, engrave, glow), never by being swapped for another part; its copies are the same component with other params. Its layers stay in order opening and closing, each always above the one under it.
+- Wiring is real geometry: every trace starts and ends at a pin, a pad or a via, turns at 45 degrees and never crosses another; none painted into a ground's picture.
+- Metal reads as metal: glossy, its markings cut in with a bump map rather than printed flat; small black chips carry faint laser-marked codes. Colour is scarce: dark matte parts, metal where metal is, muted copper rather than gold.
 - One shadow for everything lifted off the page: soft and blurred (blur about 18–30 px, offset 6–8), never a hard offset shadow; nothing else casts its own kind.
 - A brand's mark in its own colours (pic of the video's picture), never redrawn; a product's own mark beside its name, not the company's logo.
 - Detail where the eye lands, at the size it is drawn: no texture or line too fine to read at 1600 × 900, no clutter round the part the words are about.

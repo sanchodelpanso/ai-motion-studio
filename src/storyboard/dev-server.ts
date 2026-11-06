@@ -1,5 +1,5 @@
 // The dev server's own, for every page: a reference picture uploaded into scenes/refs/ (tools/vite-studio.ts), and
-// its pushes over Vite's websocket when a storyboard file changes (tools/vite-api.ts).
+// its pushes over Vite's websocket when a storyboard file or a board's motion graph changes (tools/vite-api.ts).
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -15,8 +15,8 @@ export const api = {
 
 type Handler<T> = (data: T) => void;
 
-/** Server pushes: a storyboard file changed. */
-export function onServerEvent<T>(event: 'cs-motion:storyboard-changed', handler: Handler<T>) {
+/** Server pushes: a storyboard file changed; a board's motion graph changed ({name, at}: when its last write was). */
+export function onServerEvent<T>(event: 'cs-motion:storyboard-changed' | 'cs-motion:motion-changed', handler: Handler<T>) {
   if (!import.meta.hot) return () => undefined;
   import.meta.hot.on(event, handler);
   return () => import.meta.hot?.off(event, handler);

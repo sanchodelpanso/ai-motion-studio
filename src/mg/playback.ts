@@ -3,8 +3,10 @@
 // Editor, Review and the export, all of which draw through drawSketch. A board's chosen takes are fetched once, solved
 // on the voice by the server and with the look's components compiled, and kept here; each becomes an AnimaticScene, so
 // the players need not know a scene is a graph. Until they are fetched, or where none is chosen, scenes play as before.
+// They are fetched again whenever the board's motion graph is saved, here or anywhere else (the dev server says so).
 import { useEffect, useState } from 'react';
 import { transitionLength, type AnimaticScene, type SceneTransition } from '../storyboard/animatic.ts';
+import { onServerEvent } from '../storyboard/dev-server.ts';
 import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
@@ -24,14 +26,29 @@ export interface PlayedScene {
   transition?: SceneTransition;
   /** Its voice's sentences and words (scene seconds), and whether numbers are spoken as words: what retiming snaps to. */
   parts: MotionPart[]; numbers: boolean;
+  /**
+   * A scene of a span (a shot with no cuts, Sequence.span): where in the take it starts and how long it is. The take's
+   * duration, parts and windows are then the whole shot's, on its clock.
+   */
+  span?: { offset: number; length: number };
 }
 /**
  * A scene drawn from its graph: an AnimaticScene that says which take it is, with the graph and windows it was sent.
  * `preview` draws it from another state of its graph (solved here, at once) while a clip is dragged; null goes back.
  */
-export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; /** How long its transition in runs: the scene before shows through it that long. */ inFor: number; timing: Timing; shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void };
+export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; /** A 3D scene's nodes in the frame it drew last, where each shows (frame px). */ nodes?: () => { id: string; type: string; rect: [number, number, number, number] }[]; /** How long its transition in runs: the scene before shows through it that long. */ inFor: number; /** Its clips' windows in scene seconds (a span's, moved onto this scene). */ timing: Timing; /** The take as it draws, on the take's clock. */ shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void; /** Lets its 3D world go at once (when the takes are fetched again). */ release?(): void };
 
-const boards = new Map<string, { scenes: Map<string, MotionScene>; at: number } | 'loading'>();
+/** A take's windows in a scene's own seconds: a span's moved back by where the scene starts in it. */
+function sceneTiming(timing: Timing, off: number): Timing {
+  if (!off) return timing;
+  const move = (m: Map<string, [number, number]>) => new Map([...m].map(([id, [a, b]]) => [id, [a - off, b - off] as [number, number]]));
+  return { laid: move(timing.laid), solved: move(timing.solved), dropped: timing.dropped };
+}
+
+/** A board's takes as fetched: `since` is when the fetch began, so everything saved before then is in them. */
+const boards = new Map<string, { scenes: Map<string, MotionScene>; at: number; since: number } | 'loading'>();
+/** The fetch under way for a board (one at a time), and the one asked for while it runs. */
+const fetching = new Map<string, { since: number; done: Promise<Map<string, MotionScene>>; again?: Promise<Map<string, MotionScene>> }>();
 let generation = 0;
 const listeners = new Set<() => void>();
 /** Bumped whenever a board's chosen takes change, so what was drawn from the old ones is drawn again. */
@@ -41,14 +58,14 @@ export function onMotionPlayback(fn: () => void) { listeners.add(fn); return () 
 /** A take as a scene the players draw: each frame is its graph evaluated at that second on the voice. */
 export function motionScene(p: PlayedScene): MotionScene {
   if (p.seq.dim === '3d') return motionScene3d(p);
-  const made = compileComponents(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
+  const made = compileComponents(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
   let now = { seq: p.seq, timing };
-  const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }), made, {
+  const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), made, {
     // a node whose component has no code yet (a draft's, or a take's before its code is written) is its placeholder
     missing: paintPlaceholder,
   });
   return {
-    motion: p.key, played: p, timing, inFor: p.transition ? transitionLength(p.transition) : .6,
+    motion: p.key, played: p, timing: sceneTiming(timing, off), inFor: p.transition ? transitionLength(p.transition) : p.span?.offset ? 0 : .6,
     shown: () => now,
     preview: seq => {
       now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing };
@@ -70,7 +87,7 @@ const MAX_WORLDS = 6;
  * each frame is laid into the player's frame, its labels over it, opening on its transition in (opening).
  */
 function motionScene3d(p: PlayedScene): MotionScene {
-  const compiled = compile3D(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
+  const compiled = compile3D(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
   // Its world is built when it is first drawn, and let go when other worlds have been drawn since: a browser keeps
   // only about 16 WebGL contexts, and a video of many 3D scenes would lose its first worlds to its last.
   let r: Renderer3D | null = null;
@@ -88,27 +105,40 @@ function motionScene3d(p: PlayedScene): MotionScene {
     }
     return r;
   };
-  let now = { seq: p.seq, timing };
-  const paint = (c: CanvasRenderingContext2D, s: number) => world().draw(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }));
+  let now = { seq: p.seq, timing }, last: ReturnType<typeof evaluate> | null = null;
+  // (a scene of a span draws the shot from where it has got to: s seconds into the scene is off + s into the take)
+  const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world().draw(c, last); };
   // the look's sky, round the scene while a zoom grows it out of the scene before
   const ground = () => { const sky = world().scene.background as { getHexString?(): string } | null; return sky?.getHexString ? `#${sky.getHexString()}` : '#000'; };
   return {
-    motion: p.key, played: p, timing, inFor: p.transition ? transitionLength(p.transition) : 0,
+    motion: p.key, played: p, timing: sceneTiming(timing, off), inFor: p.transition ? transitionLength(p.transition) : 0,
     shown: () => now,
     preview: seq => { now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing }; generation++; },
     frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground()),
     draw: (c, s) => paint(c, s),
+    nodes: () => (last && r ? r.nodes(last) : []),
     background: () => {},
     palette: {},
+    release: () => { const i = LIVE_WORLDS.indexOf(live); if (i >= 0) LIVE_WORLDS.splice(i, 1); live.release(); },
   };
 }
 
-/** The chosen takes of a board, fetched and compiled (again, when `fresh`). A take that does not compile plays as before. */
-export async function loadMotionPlayback(board: string, { fresh = false } = {}) {
+/**
+ * The chosen takes of a board, fetched and compiled (again, when `fresh`). A take that does not compile plays as before.
+ * One fetch at a time: asked again while one runs, the next starts when it ends (once, for every ask meanwhile).
+ */
+export function loadMotionPlayback(board: string, { fresh = false } = {}): Promise<Map<string, MotionScene>> {
   const had = boards.get(board);
-  if (had && had !== 'loading' && !fresh) return had.scenes;
+  if (had && had !== 'loading' && !fresh) return Promise.resolve(had.scenes);
+  const run = fetching.get(board);
+  if (run) return fresh ? (run.again ??= run.done.catch(() => undefined).then(() => loadMotionPlayback(board, { fresh: true }))) : run.done;
   // fetched again, the takes it had keep playing (and the Graph lane keeps showing) until the new ones are here
-  if (!had || had === 'loading') boards.set(board, 'loading');
+  if (!had) boards.set(board, 'loading');
+  const since = Date.now(), done = fetchPlayback(board, since).finally(() => fetching.delete(board));
+  fetching.set(board, { since, done });
+  return done;
+}
+async function fetchPlayback(board: string, since: number) {
   const scenes = new Map<string, MotionScene>();
   try {
     const res = await fetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`);
@@ -117,11 +147,26 @@ export async function loadMotionPlayback(board: string, { fresh = false } = {}) 
       try { scenes.set(p.scene, motionScene(p)); } catch (e) { console.warn(`[motion graph] ${p.key} does not compile: ${(e as Error).message}`); }
     }
   } catch { /* no API here: the scenes play as before */ }
-  boards.set(board, { scenes, at: Date.now() });
+  const before = boards.get(board);
+  boards.set(board, { scenes, at: Date.now(), since });
+  // the takes they replace let their worlds go now, not when other worlds have been drawn since
+  if (before && before !== 'loading') for (const old of before.scenes.values()) old.release?.();
   generation++;
   listeners.forEach(fn => fn());
   return scenes;
 }
+
+/**
+ * A board's motion graph saved (at: its last write), here or anywhere else (a take written by hand, a part's code, the
+ * chat, a run): its takes fetched again where this page plays them, unless what this page has was fetched since.
+ */
+function savedElsewhere(board: string, at: number) {
+  const had = boards.get(board), run = fetching.get(board);
+  if (!had || (run ? run.since > at : had !== 'loading' && had.since > at)) return;
+  void loadMotionPlayback(board, { fresh: true });
+}
+const offSaved = onServerEvent<{ name: string; at: number }>('cs-motion:motion-changed', ({ name, at }) => savedElsewhere(name, at));
+import.meta.hot?.dispose(offSaved);
 
 /** The board's scenes drawn from their graphs, by scene id, kept up to date (fetched on first use). */
 export function useMotionPlayback(board: string): Map<string, MotionScene> {

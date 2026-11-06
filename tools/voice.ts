@@ -327,6 +327,12 @@ export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' 
   job = current;
   hold(runVoice({ ...run, out: target?.out ?? boardVoiceDir(board), name: target?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) })
     .then(async () => {
+      // A local voice (Kokoro, XTTS, VoiceStudio) says no word times of its own: each clip is aligned to its words now,
+      // so the scenes anchored to words land on them (ElevenLabs aligns its own). A clip that cannot be keeps estimates.
+      if (kind === 'narration' && run.engine !== 'elevenlabs') {
+        (current as VoiceJob).phase = 'Measuring where each word is spoken';
+        await import('./voice-align.ts').then(m => m.alignClips(board)).catch(e => console.error(`[voice] ${board}: aligning: ${(e as Error).message}`));
+      }
       // The voice is spoken whatever happens after it: a failure there is reported, not the run's. On a long board it
       // takes minutes (every synced scene after a clip that changed length is solved again), so it is said.
       if (after) (current as VoiceJob).phase = 'Laying the cut out on the new voice and syncing the scenes to it';

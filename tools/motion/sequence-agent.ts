@@ -22,6 +22,7 @@ import { transitionOf } from '../../src/storyboard/animatic.ts';
 import { readyAssets } from '../../src/storyboard/assets.ts';
 import type { FramesInput } from '../../src/mg/render-page.ts';
 import { readyMgPage } from './page.ts';
+import { drawSequenceFrames, settledMoments } from './frames.ts';
 import { readApproach } from '../approaches.ts';
 import { shareTypes } from './share.ts';
 import { componentRunning } from './component-agent.ts';
@@ -31,7 +32,10 @@ import { extractJson } from '../../src/storyboard/generate.ts';
 import { durationOf } from '../../src/storyboard/types.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
-import { codesFor, componentsOf, lookCodeOf, readMotion, sayWords, timingOf, updateMotion, wordAtIn } from './store.ts';
+import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sayWords, spanOf, timingOf, updateMotion, wordAtIn } from './store.ts';
+import { readDecisions } from '../chat/decisions.ts';
+import { stillCode } from './still3d.ts';
+import { mkdir, writeFile } from 'node:fs/promises';
 import type { ChatMessage } from '../../src/agents/ollama.ts';
 import type { StoryboardDoc } from '../../src/storyboard/types.ts';
 
@@ -54,6 +58,8 @@ export interface SequenceRequest {
   engine?: string; model?: string; effort?: string;
   /** Leave out the look at its own frames (the checks without a model still run). */
   noReview?: boolean;
+  /** A 3D still the creator chose (its asset id, motion.stills): the take keeps its nodes and camera at its moment. */
+  still?: string;
 }
 
 const bare = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, '');
@@ -104,10 +110,11 @@ function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: 
 }
 
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
-/** How a sequence ends: the camera's view and every node still drawn, a line each, for the scene after to carry on from. */
-function endOf(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<string, ComponentDef>): { key: string; view: View; nodes: string[]; state: EndState } {
-  const seq = motion.sequences[key], scene = doc.scenes.find(s => s.id === seq.scene)!, d = durationOf(scene);
-  const frame = evaluate(seq, d - .001, { timing: timingOf(doc, motion, key), defs });
+/** How a sequence ends: the camera's view and every node still drawn, a line each, for the scene after to carry on from
+ *  (a take spanning several scenes: as it is at the end of `sceneId`, on its clock). */
+function endOf(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<string, ComponentDef>, sceneId?: string): { key: string; view: View; nodes: string[]; state: EndState } {
+  const seq = motion.sequences[key], row = spanOf(doc, seq).find(x => x.scene.id === (sceneId ?? seq.scene)) ?? spanOf(doc, seq)[0];
+  const frame = evaluate(seq, row.at + durationOf(row.scene) - .001, { timing: timingOf(doc, motion, key), defs });
   const line = (l: LayerState, inside?: string): string[] => {
     if (l.at.a <= .01 || (l.ch.in ?? 1) <= .01 || l.type === 'camera') return [];
     const chs = Object.entries(l.ch).filter(([k]) => k !== 'in').map(([k, v]) => `${k} ${r3(v)}`).join(', ');
@@ -124,11 +131,12 @@ const running = new Map<string, string[]>();
 export const sequenceRunning = (board: string) => running.get(board)?.[0] ?? null;
 
 export async function writeSequence(r: SequenceRequest & { alongside?: boolean }, log: (line: string) => void = () => {}) {
-  const now = running.get(r.board) ?? [];
-  if (now.includes(r.scene) || (now.length && !r.alongside)) throw Object.assign(new Error(`The agent is already writing ${now[0]} for this storyboard.`), { status: 409 });
-  running.set(r.board, [...now, r.scene]);
+  // what is being written: the scene, or (side by side) the scene's take by name
+  const now = running.get(r.board) ?? [], what = r.alongside && r.take ? `${r.scene}@${r.take}` : r.scene;
+  if (now.includes(what) || now.includes(r.scene) || (now.length && !r.alongside)) throw Object.assign(new Error(`The agent is already writing ${now[0]} for this storyboard.`), { status: 409 });
+  running.set(r.board, [...now, what]);
   try { return await write(r, log); } finally {
-    const left = (running.get(r.board) ?? []).filter(s => s !== r.scene);
+    const left = (running.get(r.board) ?? []).filter(s => s !== what);
     if (left.length) running.set(r.board, left); else running.delete(r.board);
   }
 }
@@ -145,7 +153,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
     const named = new Set((doc.entities ?? []).map(e => e.id)), carried = new Set(scene.draft?.nodes.map(n => n.type) ?? []);
     const earlier = new Set(doc.scenes.slice(0, doc.scenes.indexOf(scene)).map(s => s.id)), before = doc.scenes[doc.scenes.indexOf(scene) - 1];
     // the take this scene carries on from gives all its types: its things may stay on screen, and be built on
-    const from = r.after ?? (before && [r.take && `${before.id}@${r.take}`, before.id].find(k => k && motion.sequences[k]));
+    const from = r.after ?? (before && [motion.play?.[before.id], r.take && `${before.id}@${r.take}`, before.id].find(k => k && motion.sequences[k]));
     let shared = 0;
     for (const [key, q] of Object.entries(motion.sequences)) {
       if (!earlier.has(q.scene) || !q.components) continue;
@@ -182,16 +190,23 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   // too), and a 2D scene none of those: each is drawn by code of its own dimension.
   const in3d = worldTypes(motion), mixed3d = !!world && !is3d(motion);
   const mine = (t: string) => t in KIT_DEFS || is3d(motion) || (mixed3d ? in3d.has(t) : !in3d.has(t));
-  const offered = r.fresh ? {} : Object.fromEntries(Object.entries(defs).filter(([t]) => mine(t)));
+  // a still the creator chose may bring objects of its own (one-offs): offered like the board's, their code comes with it
+  const fromStill = r.still ? motion.stills?.[r.still] : undefined;
+  for (const o of fromStill?.oneoffs ?? []) defs[o.type] = { type: o.type, about: o.about, size: o.size ?? [20, 20], params: o.params ?? {}, channels: o.channels ?? { in: { kind: 'number', default: 1, about: 'how far it has come in' } } } as ComponentDef;
+  const offered = r.fresh ? {} : Object.fromEntries(Object.entries(defs).filter(([t]) => mine(t) || fromStill?.oneoffs?.some(o => o.type === t)));
   const parts = sayWords(doc, scene.id), wordAt = wordAtIn(doc, scene.id), duration = durationOf(scene);
   const prev = doc.scenes[doc.scenes.indexOf(scene) - 1];
-  const afterKey = r.after ?? (prev && [r.take && `${prev.id}@${r.take}`, prev.id].find(k => k && motion.sequences[k]));
+  const afterKey = r.after ?? (prev && [motion.play?.[prev.id], r.take && `${prev.id}@${r.take}`, prev.id].find(k => k && motion.sequences[k]));
   let before: ReturnType<typeof endOf> | undefined;
   if (afterKey) {
     if (!motion.sequences[afterKey]) throw new Error(`No motion graph "${afterKey}" to carry on from.`);
-    try { before = endOf(doc, motion, afterKey, defs); log(`Carrying on from ${afterKey}: ${before.nodes.length} nodes on screen at its end.`); }
+    try { before = endOf(doc, motion, afterKey, defs, prev?.id); log(`Carrying on from ${afterKey}${motion.sequences[afterKey].span ? ` (at the end of ${prev?.id})` : ''}: ${before.nodes.length} nodes on screen there.`); }
     catch (e) { log(`${afterKey} could not be read to carry on from: ${(e as Error).message}`); }
   }
+  // the look as the take it carries on from has it (its own turn, and in a span its scene's), so a cut into a shot keeps
+  // the shot's look
+  const was = afterKey ? motion.sequences[afterKey] : undefined, a1 = was?.look, a2 = prev ? was?.looks?.[prev.id] : undefined;
+  const lookTurn = !a1 ? a2 : !a2 ? a1 : { palette: { ...a1.palette, ...a2.palette }, tune: { ...a1.tune, ...a2.tune }, ...((a1.code || a2.code) && { code: [a1.code, a2.code].filter(Boolean).join('\n') }) };
   const n = Object.keys(motion.sequences).filter(k => k.startsWith(`${scene.id}@agent-`)).length + 1, key = `${scene.id}@${r.take ?? `agent-${n}`}`;
 
   // the stills settled for the scene: their pictures go with the brief, as its design
@@ -200,7 +215,18 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   if (pictures.length) log(`With ${pictures.length} still${pictures.length > 1 ? 's' : ''} of the scene as its design.`);
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0, spend: Spend | undefined;
-  const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: offered, before, stills: pictures.map(p => ({ t: p.t, prompt: p.prompt })), ...(approach && { approach: { name: approach.name, body: approach.body } }) }), ...(pictures.length && { images: pictures.map(p => p.b64) }) }];
+  const rules = (await readDecisions(r.board).catch(() => [])).map(d => `- ${d.text}`).join('\n');
+  const messages: ChatMessage[] = [{ role: 'user', content: (rules ? `# The creator's rules for this video (keep every one)\n${rules}\n\n` : '') + sequencePrompt({ doc, scene, parts, look, components: offered, before, stills: pictures.map(p => ({ t: p.t, prompt: p.prompt })), ...(approach && { approach: { name: approach.name, body: approach.body } }) }), ...(pictures.length && { images: pictures.map(p => p.b64) }) }];
+  const chosen = r.still ? motion.stills?.[r.still] : undefined;
+  if (r.still && !chosen) throw Object.assign(new Error(`No 3D still "${r.still}" in this storyboard's motion graph.`), { status: 400 });
+  // a still of another scene restages this one: its frame is kept, at the moment this scene's words call for it
+  const borrowed = chosen && chosen.scene !== scene.id ? doc.scenes.find(s => s.id === chosen.scene)?.title ?? chosen.scene : undefined;
+  if (chosen) {
+    log(borrowed ? `Starting from the still "${chosen.title}", made for "${borrowed}": kept where this scene's words call for it.` : `Starting from the chosen still "${chosen.title}".`);
+    const held = chosen.seq.clips.map(c => ({ node: c.target, channel: c.channel, value: c.to }));
+    const when = borrowed ? `, made for the scene "${borrowed}" (${chosen.at} s into that one), to restage this one: at the moment this scene's words call for it` : ` for the scene: at about ${chosen.at} s into it`;
+    messages[0].content += `\n\n# The chosen still: keep it\nThe creator chose this still${when} the frame is exactly this, built from the video's own parts. Keep its nodes (ids, types, params and places) and its camera as they are at that moment, with these channel values, and time the rest of the scene around it to the words: what comes in before it, what moves after.\n\`\`\`json\n${JSON.stringify({ instances: chosen.seq.instances, channels: held })}\n\`\`\``;
+  }
   let result: { sequence: Sequence; notes: string } | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${key}…`);
@@ -266,28 +292,41 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   }
   const final = result!;
   // Saved even with errors left, so they can be looked at in the workspace (it lists them and does not play it).
+  // a take written from a still keeps the still's own code: its part copies and one-offs as the take's own types, its
+  // canvas layer as the take's overlay
+  const own: NonNullable<Sequence['components']> = {};
+  let overlay: Sequence['overlay'];
+  if (r.still && fromStill) {
+    const kept = await stillCode(r.board, r.still);
+    for (const [type, code] of Object.entries(kept.parts)) {
+      const file = codeFile(type, key), base = motion.components[type];
+      if (!base) continue;
+      await mkdir(path.dirname(codePath(r.board, file)), { recursive: true }); await writeFile(codePath(r.board, file), code);
+      const { code: _c, made: _m, ...def } = base; void _c; void _m;
+      own[type] = { ...def, code: { file }, made: { by: 'hand', at: Date.now() } as never };
+    }
+    for (const o of kept.oneoffs) {
+      const file = codeFile(o.type, key), { code, ...def } = o;
+      await mkdir(path.dirname(codePath(r.board, file)), { recursive: true }); await writeFile(codePath(r.board, file), code);
+      own[o.type] = { ...defs[o.type], ...def, size: o.size ?? [20, 20], channels: o.channels ?? defs[o.type]?.channels ?? {}, code: { file }, made: { by: 'hand', at: Date.now() } as never };
+    }
+    if (kept.overlay) { const file = `${key}/overlay.js`; await mkdir(path.dirname(codePath(r.board, file)), { recursive: true }); await writeFile(codePath(r.board, file), kept.overlay); overlay = { file }; }
+    if (Object.keys(own).length || overlay) log(`It keeps the still's own code: ${[...Object.keys(own), ...(overlay ? ['its canvas layer'] : [])].join(', ')}.`);
+  }
   await updateMotion(r.board, () => undefined, latest => {
     const out = latest ?? motion;
-    out.sequences[key] = { ...final.sequence, made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }), notes: final.notes, ...(scene.draft && { from: 'draft' as const }) } };
+    out.sequences[key] = { ...final.sequence, ...(lookTurn && !final.sequence.look && { look: lookTurn }), ...(Object.keys(own).length && { components: { ...final.sequence.components, ...own } }), ...(overlay && { overlay }), made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }), notes: final.notes, ...(scene.draft && { from: 'draft' as const }) } };
     return out;
   });
   return { key, problems, cost, spend };
 }
 
-/** A take's frames at the moments it settles (at most six), drawn on the render page in the look, placeholders where a type has no code. */
+/** A take's frames at the moments it settles (at most six), drawn on the render page in the look (a 3D take in its 3D look), placeholders where a type has no code. */
 async function drawFrames(doc: StoryboardDoc, motion: MotionDoc, seq: Sequence, defs: Record<string, ComponentDef>, d: number): Promise<{ t: number; jpeg: string }[]> {
-  const scene = doc.scenes.find(s => s.id === seq.scene)!, timing = solveTiming(seq, { duration: d, wordAt: wordAtIn(doc, seq.scene) });
-  const moments = new Map<string, number>();
-  for (const c of seq.clips) { const w = timing.solved.get(c.id); if (w) moments.set(c.moment ?? c.id, Math.max(moments.get(c.moment ?? c.id) ?? 0, w[1])); }
-  const all = [...new Set([...moments.values()].map(t => Math.round(Math.min(d - .05, t + .15) * 10) / 10))].sort((a, b) => a - b);
-  const times = all.length <= 6 ? all : Array.from({ length: 6 }, (_, k) => all[Math.round(k * (all.length - 1) / 5)]);
-  if (!times.length) return [];
+  void d;
   // the board's code for the types it shares, and none for the take's own (not written yet)
-  const look = await lookCodeOf(doc, motion), board = { ...motion, sequences: { ...motion.sequences, __look: { ...seq, components: {} } } };
-  const codes = (await codesFor(doc.id, board, '__look')).filter(k => !(k.type in (seq.components ?? {})));
-  const input: FramesInput = { components: componentsSource(look.style, codes, look.shared, seq.transition ?? transitionOf(scene)), seq, defs, laid: [...timing.laid], solved: [...timing.solved], d, times, assets: readyAssets(doc), width: 800 };
-  const page = await readyMgPage();
-  const frames = await page.evaluate(i => window.__mg!.frames(JSON.parse(i) as FramesInput), JSON.stringify(input));
-  return frames.filter(f => !f.error);
+  const local = { ...seq, components: {} }, times = settledMoments(doc, seq);
+  const frames = await drawSequenceFrames(doc, motion, local, defs, times, { width: 800 });
+  return frames.filter(f => !f.error && f.jpeg);
 }
 

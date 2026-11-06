@@ -4,11 +4,11 @@
 // requests started that the API follows to their end (runs.json, written by the API process alone) and the messages
 // the creator scheduled to go later (scheduled.json, written by the API process alone), so no two processes write
 // one file. The chat file itself is written by the API process, and by a turn as it ends.
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { appendFile, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { CHAT_ID, SCOPE, type Chat, type ChatEffect, type ChatScheduled, type ChatSummary, type ChatTurn } from '../../src/chat/types.ts';
+import { CHAT_ID, SCOPE, type Chat, type ChatEffect, type ChatScheduled, type ChatSummary, type ChatTurn, type KeptText } from '../../src/chat/types.ts';
 import { RENDERS_DIR } from '../paths.ts';
 import { fail } from '../http.ts';
 
@@ -26,6 +26,8 @@ export const turnFile = (scope: string, id: string) => path.join(chatDir(scope, 
 export const runsFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'runs.json');
 export const effectsFile = (scope: string, id: string, turn: string) => path.join(chatDir(scope, id), `effects-${turn.replace(/[^a-z0-9-]/g, '')}.jsonl`);
 export const scheduledFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'scheduled.json');
+/** Texts the chat's undos put back (KeptText), each once, by its sha-1. */
+const keptFile = (scope: string, id: string, name: string) => { if (!/^[0-9a-f]{40}$/.test(name)) throw fail(400, `Invalid kept text "${name}".`); return path.join(chatDir(scope, id), 'kept', name); };
 
 /** A short id that sorts by time: "mvd3k2-a8f1". */
 export const newId = () => `${Date.now().toString(36)}-${randomBytes(2).toString('hex')}`;
@@ -41,7 +43,41 @@ export async function readChat(scope: string, id: string): Promise<Chat> {
   try { return JSON.parse(await readFile(chatFile(scope, id), 'utf8')) as Chat; }
   catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') throw fail(404, 'No such chat.'); throw e; }
 }
-export const writeChat = (chat: Chat) => atomic(chatFile(chat.scope, chat.id), `${JSON.stringify(chat, null, 1)}\n`);
+/** A file's text kept in the chat's folder for an undo, once whatever how many changes name it. */
+export async function keepText(scope: string, id: string, text: string | null): Promise<KeptText> {
+  if (text === null) return null;
+  const name = createHash('sha1').update(text).digest('hex'), file = keptFile(scope, id, name);
+  if (!existsSync(file)) await atomic(file, text);
+  return { kept: name };
+}
+/** The text a KeptText stands for. */
+export const keptText = async (scope: string, id: string, t: KeptText): Promise<string | null> =>
+  t === null || typeof t === 'string' ? t : readFile(keptFile(scope, id, t.kept), 'utf8');
+
+/** Whether a chat holds an undo's file texts inline, as chats from before did (9 MB a change). */
+export const holdsTexts = (chat: Chat) => chat.changes.some(c => c.undo.kind === 'motion-files' && c.undo.files.some(f => typeof f.was === 'string' || typeof f.after === 'string'));
+/** A chat with every undo's file texts kept beside it, not in it. */
+async function slim(chat: Chat): Promise<Chat> {
+  if (!holdsTexts(chat)) return chat;
+  const changes = await Promise.all(chat.changes.map(async c => c.undo.kind !== 'motion-files' ? c : {
+    ...c, undo: { ...c.undo, files: await Promise.all(c.undo.files.map(async f => ({ ...f, was: typeof f.was === 'string' ? await keepText(chat.scope, chat.id, f.was) : f.was, after: typeof f.after === 'string' ? await keepText(chat.scope, chat.id, f.after) : f.after }))) },
+  }));
+  return { ...chat, changes };
+}
+export const writeChat = async (chat: Chat) => atomic(chatFile(chat.scope, chat.id), `${JSON.stringify(await slim(chat), null, 1)}\n`);
+/**
+ * A chat holding undo texts inline written again with them kept beside it, unless the chat changed meanwhile: a turn
+ * of another process (a review loop started before this) may write it, and its write is never lost to this one.
+ */
+export async function compactChat(scope: string, id: string): Promise<boolean> {
+  const file = chatFile(scope, id), before = (await stat(file)).mtimeMs, chat = await readChat(scope, id);
+  if (!holdsTexts(chat)) return false;
+  const tmp = `${file}.${process.pid}.${randomBytes(3).toString('hex')}.tmp`;
+  await writeFile(tmp, `${JSON.stringify(await slim(chat), null, 1)}\n`);
+  if ((await stat(file)).mtimeMs !== before) { await rm(tmp, { force: true }); return false; }
+  await rename(tmp, file);
+  return true;
+}
 
 /** Changes to one chat land one after another in this process, each on the chat as the last one left it. */
 const queues = new Map<string, Promise<unknown>>();
@@ -72,6 +108,8 @@ export async function liveTurn(scope: string, id: string): Promise<ChatTurn | nu
   return t;
 }
 export const turnRunning = (t: ChatTurn | null) => !!t && !ENDED.has(t.phase);
+/** A review loop going in the chat: its process is still there. One whose process is gone has ended, whatever it says. */
+export const loopRunning = (c: Pick<Chat, 'loop'> | null | undefined) => c?.loop?.status === 'running' && alive(c.loop.pid);
 
 export const addEffect = (scope: string, id: string, turn: string, effect: ChatEffect) =>
   mkdir(chatDir(scope, id), { recursive: true }).then(() => appendFile(effectsFile(scope, id, turn), `${JSON.stringify(effect)}\n`));

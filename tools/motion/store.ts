@@ -13,7 +13,7 @@ import { transitionOf } from '../../src/storyboard/animatic.ts';
 import type { PlayedScene } from '../../src/mg/playback.ts';
 import { motionPreviewAt, type BoardPreview } from '../../src/storyboard/board-preview.ts';
 import type { PromptPart } from '../../src/mg/sequence-prompt.ts';
-import type { ComponentCode, ComponentDef, MotionDoc, MotionPart, MotionSceneView, MotionView, WordRef } from '../../src/mg/types.ts';
+import type { ComponentCode, ComponentDef, LookPatch, MotionDoc, MotionPart, MotionSceneView, MotionView, Sequence, WordRef } from '../../src/mg/types.ts';
 import { narrationClipId } from '../../src/storyboard/narration.ts';
 import { clipWord } from '../../src/storyboard/sync.ts';
 import { durationOf, isPause, narrationParts, type DraftClip, type StoryboardDoc } from '../../src/storyboard/types.ts';
@@ -22,7 +22,7 @@ import { lint } from '../../src/mg/lint.ts';
 import { alignmentWords } from '../../src/voice/alignment.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { is3d, readLook3d } from './looks3d.ts';
-import { look3dSource } from '../../src/mg/source3d.ts';
+import { look3dSource, lookPatchSource, type Overlay3D } from '../../src/mg/source3d.ts';
 import { STORYBOARDS_DIR } from '../storyboard-store.ts';
 import { alignFile, boardVoiceDir } from '../voice.ts';
 import { RENDERS_DIR } from '../paths.ts';
@@ -103,16 +103,70 @@ export const codePath = (board: string, file: string) => path.join(codeDir(board
 /** The look's code the components run in: its style, and the shared kits they may use (a library look has none). */
 export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc, dim?: '3d'): Promise<{ style: string; shared: Record<string, string>; labels?: string }> {
   // a 3D scene of a board that mixes 2D and 3D: the board's 3D look
-  if (dim === '3d' && motion.look3d && !is3d(motion)) { const l = await readLook3d(motion.look3d.library); return { style: l.style, shared: {}, labels: l.labels }; }
+  if (dim === '3d' && motion.look3d && !is3d(motion)) { const l = await readLook3d(motion.look3d.library); return { style: l.style + lookPatchSource(motion.lookPatch), shared: {}, labels: l.labels }; }
   if (typeof motion.look === 'string') {
     const look = doc.looks2d?.find(l => l.id === motion.look);
     if (!look) throw new Error(`"${doc.title}" has no look ${motion.look}.`);
     return { style: look.style, shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
   }
-  if (motion.look.dim === '3d') { const l = await readLook3d(motion.look.library); return { style: l.style, shared: {}, labels: l.labels }; }
+  if (motion.look.dim === '3d') { const l = await readLook3d(motion.look.library); return { style: l.style + lookPatchSource(motion.lookPatch), shared: {}, labels: l.labels }; }
   const { library, version } = motion.look, style = versionOf(await readLibraryLook(library), version).sketch?.style;
   if (!style) throw new Error(`The library look ${library} ${version} has no style drawn.`);
   return { style, shared: {} };
+}
+
+/**
+ * A 3D scene's look as it draws: the board's look with its turn, then the scene's own turn (and, in a span, its
+ * turn for `sceneId`) and any `extra` (a still trying one); and the scene's canvas overlay, if it has one, on the take's
+ * clock with its scenes' times and words.
+ */
+export async function scene3dLook(doc: StoryboardDoc, motion: MotionDoc, seq: Sequence, extra?: LookPatch | null, sceneId?: string): Promise<{ style: string; labels?: string; overlay?: Overlay3D }> {
+  const look = await lookCodeOf(doc, motion, '3d');
+  const code = seq.overlay ? await readFile(codePath(doc.id, seq.overlay.file), 'utf8').catch(() => '') : '';
+  return { style: look.style + lookPatchSource(seq.look) + lookPatchSource(sceneId ? seq.looks?.[sceneId] : undefined) + lookPatchSource(extra), labels: look.labels, ...(code.trim() && { overlay: overlayOf(doc, seq, code) }) };
+}
+
+/** An overlay's code with the take's length, its scenes' [start, end] and their words, on the take's clock. */
+export function overlayOf(doc: StoryboardDoc, seq: Sequence, code: string): Overlay3D {
+  let span: ReturnType<typeof spanOf>;
+  try { span = spanOf(doc, seq); } catch { return { code, d: seq.length }; }
+  const words = takeWords(doc, seq);
+  return {
+    code, d: spanLength(span),
+    scenes: Object.fromEntries(span.map(x => [x.scene.id, [x.at, ms(x.at + durationOf(x.scene))]])),
+    words: Object.fromEntries(span.map(x => [x.scene.id, words.filter(p => (p.scene ?? seq.scene) === x.scene.id).flatMap(p => p.words.map(w => [w.text, w.start] as [string, number]))])),
+  };
+}
+
+/**
+ * The scenes a take plays through, each with where it starts on the take's clock: its span (a shot with no cuts,
+ * MG-23), scenes that follow each other in the video, or its one scene.
+ */
+export function spanOf(doc: StoryboardDoc, seq: Sequence): { scene: StoryboardDoc['scenes'][number]; at: number }[] {
+  const ids = seq.span ?? [seq.scene], i0 = doc.scenes.findIndex(s => s.id === ids[0]);
+  if (i0 < 0) throw new Error(`"${doc.title}" has no scene "${ids[0]}".`);
+  ids.forEach((id, k) => {
+    if (doc.scenes[i0 + k]?.id !== id) throw new Error(`its span runs ${ids.join(', ')}, which do not follow each other in the video: after ${ids[k - 1]} comes ${doc.scenes[i0 + k]?.id ?? 'nothing'}.`);
+  });
+  const t0 = doc.scenes[i0].start;
+  return ids.map((_, k) => ({ scene: doc.scenes[i0 + k], at: ms(doc.scenes[i0 + k].start - t0) }));
+}
+/** How long a take plays: its scene's length, or its span's, from the first's start to the last's end. */
+const spanLength = (span: ReturnType<typeof spanOf>) => ms(span.at(-1)!.at + durationOf(span.at(-1)!.scene));
+
+/** A take's voice on its clock: its scene's sentences, or each of its span's, moved to where its scene starts and named by it. */
+export function takeWords(doc: StoryboardDoc, seq: Sequence): MotionPart[] {
+  if (!seq.span) return voiceWords(doc, seq.scene);
+  return spanOf(doc, seq).flatMap(({ scene, at }) => voiceWords(doc, scene.id).map(p => ({
+    ...p, scene: scene.id, start: ms(p.start + at), end: ms(p.end + at), words: p.words.map(w => ({ ...w, start: ms(w.start + at), end: ms(w.end + at) })),
+  })));
+}
+/** The voice time a take's word refs land on (a span's in any of its scenes), on the take's clock. */
+export const takeWordAt = (doc: StoryboardDoc, seq: Sequence) => wordAtOf(takeWords(doc, seq), doc.voice?.numbers ?? true);
+/** How long a take plays on the voice, and where its words are: what its clips are solved on. */
+export function takeVoice(doc: StoryboardDoc, seq: Sequence): { duration: number; wordAt: (ref: WordRef) => number | null; voiced: boolean } {
+  const span = spanOf(doc, seq);
+  return { duration: spanLength(span), wordAt: takeWordAt(doc, seq), voiced: span.every(x => !!x.scene.voiceTiming) };
 }
 
 /** The voice time a word ref's moment lands on in a scene: its word's start in its part, less the lead (VS-05). */
@@ -124,9 +178,8 @@ export function wordAtIn(doc: StoryboardDoc, sceneId: string): (ref: WordRef) =>
 
 /** A sequence's clips on its scene's voice as it is now (key: the scene's id, or "<scene>@<take>"). */
 export function timingOf(doc: StoryboardDoc, motion: MotionDoc, key: string): Timing {
-  const seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
-  if (!scene) throw new Error(`"${doc.title}" has no scene "${seq.scene}".`);
-  return solveTiming(seq, scene.voiceTiming ? { duration: durationOf(scene), wordAt: wordAtIn(doc, seq.scene) } : undefined);
+  const seq = sequenceAt(motion, key), { voiced, ...env } = takeVoice(doc, seq);
+  return solveTiming(seq, voiced ? env : undefined);
 }
 
 /** A scene's sentences on its voice, each with its words' times in scene seconds where its clip is aligned. */
@@ -150,7 +203,8 @@ export async function motionView(doc: StoryboardDoc): Promise<MotionView> {
   const look = typeof motion.look === 'string' ? doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look
     : motion.look.dim === '3d' ? `${(await readLook3d(motion.look.library).catch(() => null))?.name ?? motion.look.library} (3D)` : `${(await readLibraryLook(motion.look.library).catch(() => null))?.name ?? motion.look.library} ${motion.look.version}`;
   const scenes = Object.keys(motion.sequences).flatMap(key => sceneView(doc, motion, key, defs, codes) ?? []);
-  return { look, defs: resolveDefs(defs), coded: codes.map(k => k.type), scenes: scenes.sort((a, b) => a.index - b.index || a.key.localeCompare(b.key)), play: motion.play ?? {} };
+  const stills = Object.entries(motion.stills ?? {}).map(([asset, st]) => ({ asset, scene: st.scene, title: st.title, at: st.at, made: st.made, look: !!st.look, parts: st.parts ?? [], oneoffs: (st.oneoffs ?? []).map(o => o.type), overlay: !!st.overlay, src: doc.assets?.find(a => a.id === asset)?.file?.src ?? null }));
+  return { look, defs: resolveDefs(defs), coded: codes.map(k => k.type), scenes: scenes.sort((a, b) => a.index - b.index || a.key.localeCompare(b.key)), play: motion.play ?? {}, stills, lookTurn: motion.lookPatch?.name ?? (motion.lookPatch ? 'by hand' : null) };
 }
 
 /**
@@ -173,13 +227,20 @@ export async function motionPlay(doc: StoryboardDoc): Promise<{ scenes: PlayedSc
   return { scenes, left };
 }
 
-/** One scene's chosen take as it plays, or why it does not. */
+/**
+ * One scene's chosen take as it plays, or why it does not. A scene of a span plays the shot from where it starts in
+ * it, opening on a cut (the frame the scene before ended on); only the span's first opens on the take's transition.
+ */
 async function playedTake(doc: StoryboardDoc, motion: MotionDoc, scene: string, key: string, defs: Record<string, ComponentDef>, codes: ComponentCode[], resolved = resolveDefs(defs)): Promise<PlayedScene | { why: string }> {
   const view = motion.sequences[key] ? sceneView(doc, motion, key, defs, codes) : null;
   const error = view ? view.problems.find(p => p.level === 'error') : { where: key, message: 'there is no such take' };
   if (!view || error) return { why: `${error!.where}: ${error!.message}` };
-  return { scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true,
-    transition: view.seq.transition ?? transitionOf(doc.scenes.find(s => s.id === scene)!) };
+  const at = view.seq.span && spanOf(doc, view.seq).find(x => x.scene.id === scene);
+  if (view.seq.span && !at) return { why: `${key} does not play through ${scene} (its span)` };
+  const first = !at || at.at === 0;
+  return { scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key, scene)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true,
+    transition: first ? view.seq.transition ?? transitionOf(doc.scenes.find(s => s.id === scene)!) : 'cut',
+    ...(at && { span: { offset: at.at, length: durationOf(at.scene) } }) };
 }
 
 /** The frame the storyboards list shows of a board the motion graph plays (src/storyboard/board-preview.ts), or null. */
@@ -221,16 +282,19 @@ export function sceneView(doc: StoryboardDoc, motion: MotionDoc, key: string, de
   const seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
   if (!scene) return null;
   const problems = validate(seq, defs);
+  let span: ReturnType<typeof spanOf> = [{ scene, at: 0 }];
+  try { span = spanOf(doc, seq); } catch (e) { problems.push({ level: 'error', where: 'span', message: (e as Error).message }); }
+  const spanned = span.length === (seq.span?.length ?? 1), duration = spanLength(span), parts = spanned ? takeWords(doc, seq) : voiceWords(doc, seq.scene);
   let timing: Timing | null = null;
   try { timing = timingOf(doc, motion, key); } catch (e) { problems.push({ level: 'error', where: 'timing', message: (e as Error).message }); }
-  const wordAt = wordAtIn(doc, seq.scene);
+  const wordAt = wordAtOf(parts, doc.voice?.numbers ?? true);
   const anchors = Object.fromEntries(seq.clips.flatMap(c => isWord(c.start) ? [[c.id, wordAt(c.start)]] : []));
   for (const [id, a] of Object.entries(anchors)) if (a === null) problems.push({ level: 'warning', where: `clip ${id}`, message: 'its word is not found in the voice: it plays where it is laid out.' });
   for (const d of timing?.dropped ?? []) problems.push({ level: 'warning', where: `moment ${d.moment}`, message: `left its word: ${d.why}.` });
   // what the checks that need no model see (MG-21): off the frame, words over words, the voice over a still frame
   if (timing && !problems.some(p => p.level === 'error')) {
-    const spoken = voiceWords(doc, seq.scene).filter(p => p.say), speech: [number, number] | undefined = spoken.length ? [spoken[0].words[0]?.start ?? spoken[0].start, spoken.at(-1)!.end] : undefined;
-    try { problems.push(...lint(seq, { timing, defs, duration: durationOf(scene), speech })); } catch { /* a frame that cannot be evaluated is validate's to say */ }
+    const spoken = parts.filter(p => p.say), speech: [number, number] | undefined = spoken.length ? [spoken[0].words[0]?.start ?? spoken[0].start, spoken.at(-1)!.end] : undefined;
+    try { problems.push(...lint(seq, { timing, defs, duration, speech })); } catch { /* a frame that cannot be evaluated is validate's to say */ }
   }
   const own = seq.components ?? {};
   const coded = [...codes.map(k => k.type).filter(t => !(t in own)), ...Object.keys(own).filter(t => own[t].code)];
@@ -239,13 +303,13 @@ export function sceneView(doc: StoryboardDoc, motion: MotionDoc, key: string, de
     return existsSync(sheetFile(doc.id, t, where)) ? [[t, `${sheetUrl(doc.id, t, where)}?v=${Math.round(statSync(sheetFile(doc.id, t, where)).mtimeMs)}`]] : [];
   }));
   return { coded, sheets,
-    key, scene: seq.scene, index: doc.scenes.indexOf(scene), title: scene.title, duration: durationOf(scene), seq, problems, anchors,
-    laid: timing ? [...timing.laid] : [], solved: timing ? [...timing.solved] : [], dropped: timing?.dropped ?? [], parts: voiceWords(doc, seq.scene),
+    key, scene: seq.scene, index: doc.scenes.indexOf(scene), title: span.length > 1 ? `${scene.title} → ${span.at(-1)!.scene.title} (one shot, ${span.length} scenes)` : scene.title, duration, seq, problems, anchors,
+    laid: timing ? [...timing.laid] : [], solved: timing ? [...timing.solved] : [], dropped: timing?.dropped ?? [], parts,
   };
 }
 
 /** The look's components compiled for one scene (its transition in), to draw it in full; and the types with no code yet. */
-export async function motionSource(doc: StoryboardDoc, key: string): Promise<{ source: string; missing: string[] }> {
+export async function motionSource(doc: StoryboardDoc, key: string, sceneId?: string): Promise<{ source: string; missing: string[] }> {
   const motion = await readMotion(doc.id), seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
   if (!scene) throw Object.assign(new Error(`"${doc.title}" has no scene "${seq.scene}".`), { status: 404 });
   const { defs } = await componentsOf(doc.id, motion!), look = await lookCodeOf(doc, motion!, seq.dim), resolved = resolveDefs(sequenceDefs(defs, seq));
@@ -253,7 +317,10 @@ export async function motionSource(doc: StoryboardDoc, key: string): Promise<{ s
   const codes = await codesFor(doc.id, motion!, key), coded = new Set(codes.map(k => k.type));
   const missing = [...new Set(seq.instances.map(n => n.type))].filter(t => !coded.has(t) && !resolved[t]?.parts && t !== 'camera');
   // a 3D world compiles its components in the 3D look, without the 2D kit's code (its group is built in)
-  if (seq.dim === '3d' || is3d(motion!)) return { source: look3dSource(look.style, codes.filter(k => !(k.type in KIT_DEFS)), look.labels), missing: missing.filter(t => t !== 'group') };
+  if (seq.dim === '3d' || is3d(motion!)) {
+    const l3 = await scene3dLook(doc, motion!, seq, null, sceneId);
+    return { source: look3dSource(l3.style, codes.filter(k => !(k.type in KIT_DEFS)), l3.labels, l3.overlay), missing: missing.filter(t => t !== 'group') };
+  }
   return { source: componentsSource(look.style, codes, look.shared, seq.transition ?? transitionOf(scene)), missing };
 }
 

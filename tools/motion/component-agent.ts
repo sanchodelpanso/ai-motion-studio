@@ -11,7 +11,7 @@ import { componentsSource } from '../../src/mg/flat.ts';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
 import type { SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
 import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
-import { is3d, readLook3d } from './looks3d.ts';
+import { examplesFor, is3d, readLook3d } from './looks3d.ts';
 import type { ComponentDef, MotionDoc, Sequence, Value } from '../../src/mg/types.ts';
 import { channelOf, resolveDefs, sequenceDefs, type Problem } from '../../src/mg/validate.ts';
 import { addSpend, type Spend } from '../../src/agents/spend.ts';
@@ -23,6 +23,7 @@ import { readStoryboard } from '../storyboard-store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
 import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sheetFile, sheetUrl, updateMotion } from './store.ts';
 import { isPause, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { readDecisions } from '../chat/decisions.ts';
 import { readApproach } from '../approaches.ts';
 import { DATA_ROOT } from '../paths.ts';
 
@@ -183,8 +184,10 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages, job }); cost += reply.cost ?? 0; spend = addSpend(spend, reply); return reply.content; };
 
   const extra = { refs: refs.map(x => x.name), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
+  // the creator's rules for the video (kept by its chats), which every part is built to as well
+  const rules = (await readDecisions(r.board).catch(() => [])).map(d => `- ${d.text}`).join('\n');
   const messages: ChatMessage[] = [{
-    role: 'user', content: look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: look3d.examples, ...extra }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code }, siblings, ...extra }),
+    role: 'user', content: (rules ? `# The creator's rules for this video (keep every one)\n${rules}\n\n` : '') + (look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: examplesFor(look3d, r.type), ...extra }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code }, siblings, ...extra })),
     ...(refs.length && { images: refs.map(x => x.b64) }),
   }];
   let code = '', sheet: SpecimenResult | null = null, problems: Problem[] = [];

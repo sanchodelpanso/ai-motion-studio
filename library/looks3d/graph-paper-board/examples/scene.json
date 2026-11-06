@@ -1,0 +1,1300 @@
+{
+ "seq": {
+  "scene": "board",
+  "length": 10,
+  "dim": "3d",
+  "instances": [
+   {
+    "id": "camera",
+    "type": "camera",
+    "about": "An isometric camera turning slowly round the board, then closing on the C++ chip.",
+    "at": {
+     "x": 0,
+     "y": 0
+    },
+    "params": {
+     "orbit": [
+      0,
+      0,
+      0,
+      32,
+      35.26,
+      1500,
+      30,
+      470
+     ]
+    }
+   },
+   {
+    "id": "board",
+    "type": "motherboard",
+    "about": "The tour's board, filling the world.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "params": {
+     "seed": 4
+    }
+   },
+   {
+    "id": "c",
+    "type": "chip",
+    "about": "The C chip in socket 1.",
+    "at": {
+     "x": -231,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "C",
+     "logo": "logo-c",
+     "seed": 7
+    }
+   },
+   {
+    "id": "cpp",
+    "type": "chip",
+    "about": "The C++ chip in socket 2.",
+    "at": {
+     "x": -165,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "C++",
+     "logo": "logo-cpp",
+     "seed": 8
+    }
+   },
+   {
+    "id": "rust",
+    "type": "chip",
+    "about": "The Rust chip in socket 3.",
+    "at": {
+     "x": -99,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "Rust",
+     "logo": "logo-rust",
+     "tint": "white",
+     "seed": 9
+    }
+   },
+   {
+    "id": "go",
+    "type": "chip",
+    "about": "The Go chip in socket 4.",
+    "at": {
+     "x": -33,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "Go",
+     "logo": "logo-go",
+     "seed": 10
+    }
+   },
+   {
+    "id": "java",
+    "type": "chip",
+    "about": "The Java chip in socket 5.",
+    "at": {
+     "x": 33,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "Java",
+     "logo": "logo-java",
+     "seed": 11
+    }
+   },
+   {
+    "id": "js",
+    "type": "chip",
+    "about": "The JS chip in socket 6.",
+    "at": {
+     "x": 99,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "JS",
+     "logo": "logo-javascript",
+     "seed": 12
+    }
+   },
+   {
+    "id": "ts",
+    "type": "chip",
+    "about": "The TS chip in socket 7.",
+    "at": {
+     "x": 165,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "TS",
+     "logo": "logo-typescript",
+     "seed": 13
+    }
+   },
+   {
+    "id": "py",
+    "type": "chip",
+    "about": "The Python chip in socket 8.",
+    "at": {
+     "x": 231,
+     "y": 5.64,
+     "z": -30
+    },
+    "params": {
+     "label": "Python",
+     "logo": "logo-python",
+     "seed": 14
+    }
+   },
+   {
+    "id": "cs",
+    "type": "chip",
+    "about": "The C# chip in edge socket 1.",
+    "at": {
+     "x": -168,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "C#",
+     "logo": "logo-csharp",
+     "seed": 30
+    }
+   },
+   {
+    "id": "php",
+    "type": "chip",
+    "about": "The PHP chip in edge socket 2.",
+    "at": {
+     "x": -120,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "PHP",
+     "logo": "logo-php",
+     "seed": 31
+    }
+   },
+   {
+    "id": "swift",
+    "type": "chip",
+    "about": "The Swift chip in edge socket 3.",
+    "at": {
+     "x": -72,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "Swift",
+     "logo": "logo-swift",
+     "seed": 32
+    }
+   },
+   {
+    "id": "kotlin",
+    "type": "chip",
+    "about": "The Kotlin chip in edge socket 4.",
+    "at": {
+     "x": -24,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "Kotlin",
+     "logo": "logo-kotlin",
+     "seed": 33
+    }
+   },
+   {
+    "id": "sql",
+    "type": "chip",
+    "about": "The SQL chip in edge socket 5.",
+    "at": {
+     "x": 24,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "SQL",
+     "seed": 34
+    }
+   },
+   {
+    "id": "r",
+    "type": "chip",
+    "about": "The R chip in edge socket 6.",
+    "at": {
+     "x": 72,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "R",
+     "logo": "logo-r",
+     "seed": 35
+    }
+   },
+   {
+    "id": "cobol",
+    "type": "chip",
+    "about": "The COBOL chip in edge socket 7.",
+    "at": {
+     "x": 120,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "COBOL",
+     "seed": 36
+    }
+   },
+   {
+    "id": "asm",
+    "type": "chip",
+    "about": "The ASM chip in edge socket 8.",
+    "at": {
+     "x": 168,
+     "y": 4.56,
+     "z": 124
+    },
+    "params": {
+     "size": 20,
+     "pins": 8,
+     "label": "ASM",
+     "seed": 37
+    }
+   },
+   {
+    "id": "cpp-tag",
+    "type": "tag",
+    "about": "A tag naming the C++ chip.",
+    "at": {
+     "x": 70,
+     "y": -120
+    },
+    "params": {
+     "text": "C++",
+     "to": "cpp.top",
+     "pin": "cpp.top"
+    }
+   }
+  ],
+  "clips": [
+   {
+    "id": "camera-move",
+    "target": "camera",
+    "verb": "keys",
+    "channel": "orbit",
+    "start": {
+     "at": 0
+    },
+    "length": 10,
+    "by": "model",
+    "keys": [
+     [
+      0,
+      [
+       0,
+       0,
+       0,
+       32,
+       35.26,
+       1500,
+       30,
+       470
+      ]
+     ],
+     [
+      0.42,
+      [
+       0,
+       0,
+       0,
+       44,
+       35.26,
+       1500,
+       30,
+       460
+      ],
+      "eio"
+     ],
+     [
+      0.72,
+      [
+       -165,
+       6,
+       -30,
+       50,
+       44,
+       1500,
+       30,
+       150
+      ],
+      "eio"
+     ],
+     [
+      1,
+      [
+       -165,
+       6,
+       -30,
+       56,
+       46,
+       1500,
+       30,
+       118
+      ],
+      "eio"
+     ]
+    ]
+   },
+   {
+    "id": "board-in",
+    "target": "board",
+    "verb": "enter",
+    "start": {
+     "at": 0
+    },
+    "length": 1.1,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "board-parts",
+    "target": "board",
+    "verb": "drive",
+    "channel": "parts",
+    "start": {
+     "at": 0.4
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model",
+    "from": 0,
+    "to": 1
+   },
+   {
+    "id": "board-live",
+    "target": "board",
+    "verb": "drive",
+    "channel": "live",
+    "start": {
+     "at": 2.2
+    },
+    "length": 7.8,
+    "ease": "linear",
+    "by": "model",
+    "from": 0,
+    "to": 3
+   },
+   {
+    "id": "c-in",
+    "target": "c",
+    "verb": "enter",
+    "start": {
+     "at": 1.4
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cpp-in",
+    "target": "cpp",
+    "verb": "enter",
+    "start": {
+     "at": 1.6199999999999999
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "rust-in",
+    "target": "rust",
+    "verb": "enter",
+    "start": {
+     "at": 1.8399999999999999
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "go-in",
+    "target": "go",
+    "verb": "enter",
+    "start": {
+     "at": 2.06
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "java-in",
+    "target": "java",
+    "verb": "enter",
+    "start": {
+     "at": 2.28
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "js-in",
+    "target": "js",
+    "verb": "enter",
+    "start": {
+     "at": 2.5
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "ts-in",
+    "target": "ts",
+    "verb": "enter",
+    "start": {
+     "at": 2.7199999999999998
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "py-in",
+    "target": "py",
+    "verb": "enter",
+    "start": {
+     "at": 2.94
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cs-in",
+    "target": "cs",
+    "verb": "enter",
+    "start": {
+     "at": 3.4
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "php-in",
+    "target": "php",
+    "verb": "enter",
+    "start": {
+     "at": 3.52
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "swift-in",
+    "target": "swift",
+    "verb": "enter",
+    "start": {
+     "at": 3.6399999999999997
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "kotlin-in",
+    "target": "kotlin",
+    "verb": "enter",
+    "start": {
+     "at": 3.76
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "sql-in",
+    "target": "sql",
+    "verb": "enter",
+    "start": {
+     "at": 3.88
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "r-in",
+    "target": "r",
+    "verb": "enter",
+    "start": {
+     "at": 4
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "cobol-in",
+    "target": "cobol",
+    "verb": "enter",
+    "start": {
+     "at": 4.12
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "asm-in",
+    "target": "asm",
+    "verb": "enter",
+    "start": {
+     "at": 4.24
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "c-lit",
+    "target": "c",
+    "verb": "drive",
+    "channel": "lit",
+    "start": {
+     "at": 4.2
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model",
+    "from": 0,
+    "to": 1
+   },
+   {
+    "id": "cpp-on",
+    "target": "cpp",
+    "verb": "drive",
+    "channel": "on",
+    "start": {
+     "at": 5.2
+    },
+    "length": 0.7,
+    "ease": "eio",
+    "by": "model",
+    "from": 0,
+    "to": 1
+   },
+   {
+    "id": "cpp-open",
+    "target": "cpp",
+    "verb": "drive",
+    "channel": "open",
+    "start": {
+     "at": 7.2
+    },
+    "length": 1.2,
+    "ease": "eio",
+    "by": "model",
+    "from": 0,
+    "to": 1
+   },
+   {
+    "id": "cpp-pulse",
+    "target": "cpp",
+    "verb": "drive",
+    "channel": "pulse",
+    "start": {
+     "at": 6
+    },
+    "length": 4,
+    "ease": "linear",
+    "by": "model",
+    "from": 0,
+    "to": 2
+   },
+   {
+    "id": "cpp-tag-in",
+    "target": "cpp-tag",
+    "verb": "enter",
+    "start": {
+     "at": 6.2
+    },
+    "length": 0.5,
+    "ease": "eio",
+    "by": "model"
+   }
+  ]
+ },
+ "defs": {
+  "motherboard": {
+   "about": "The tour's motherboard (1 unit = 1 mm), 760 \u00d7 320, its top at y = 3: a charcoal-violet slab with a lighter rim and a sparse print; four blue memory slots with green sticks, a blue power connector and a gold heatsink at its left end (-x); a row of light grey sockets along x at z = row, centres at x = -(n-1)/2\u00b7pitch \u2026 (n-1)/2\u00b7pitch, socket tops at y = 5.64; one larger empty socket at (0, 72), its top at y = 6.6; small sockets along the front edge (z 124, edge of them, edgePitch apart, centred; their tops at y = 4.56); the back panel's ports at its right end facing +x; white capacitors in loose groups.",
+   "size": [
+    760,
+    320
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 760,
+     "about": ""
+    },
+    "d": {
+     "kind": "number",
+     "default": 360,
+     "about": ""
+    },
+    "sockets": {
+     "kind": "number",
+     "default": 8,
+     "about": "sockets in the row"
+    },
+    "pitch": {
+     "kind": "number",
+     "default": 66,
+     "about": "their spacing"
+    },
+    "edge": {
+     "kind": "number",
+     "default": 8,
+     "about": "small sockets along the front edge"
+    },
+    "edgePitch": {
+     "kind": "number",
+     "default": 48,
+     "about": "their spacing"
+    },
+    "row": {
+     "kind": "number",
+     "default": -30,
+     "about": "z of the row"
+    },
+    "seed": {
+     "kind": "number",
+     "default": 4,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: settled onto the paper"
+    },
+    "parts": {
+     "kind": "progress",
+     "default": 1,
+     "about": "0: bare board; 1: every part risen, in a wave from the left end"
+    },
+    "live": {
+     "kind": "number",
+     "default": 0,
+     "about": "runs of sparks along the traces from the memory to the sockets and on to the ports: each whole turn one run"
+    }
+   }
+  },
+  "chip": {
+   "about": "A language's processor chip (1 unit = 1 mm): a green circuit board size across on silver gull-wing pins, darker traces and tiny parts on it, a raised black die printed in white with the language's real logo (logo: a picture id; tint \"white\" for a dark mark) or its name (label). Its base is at y = 0: place it at the top of its socket (y 5.64 on the motherboard).",
+   "size": [
+    34,
+    34
+   ],
+   "params": {
+    "size": {
+     "kind": "number",
+     "default": 34,
+     "about": ""
+    },
+    "label": {
+     "kind": "text",
+     "default": "C",
+     "about": "the name printed until the logo is there"
+    },
+    "logo": {
+     "kind": "text",
+     "default": "",
+     "about": "the logo's picture id"
+    },
+    "tint": {
+     "kind": "text",
+     "default": "",
+     "about": "\"white\" prints a dark logo in white"
+    },
+    "pins": {
+     "kind": "number",
+     "default": 12,
+     "about": "pins a side"
+    },
+    "seed": {
+     "kind": "number",
+     "default": 7,
+     "about": ""
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: dropped into its socket"
+    },
+    "on": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: unlit; 1: a glowing orange frame closing in round it, being visited"
+    },
+    "lit": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: unvisited; 1: a steady green frame round it, visited"
+    },
+    "open": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: closed; 1: its die lifted off the board, to dive in"
+    },
+    "pulse": {
+     "kind": "number",
+     "default": 0,
+     "about": "runs of sparks from the die out to the pins: each whole turn one run"
+    }
+   }
+  },
+  "box": {
+   "about": "One memory box on the die (1 unit = 1 \u00b5m), standing on y = 0: a chunky white key 28 \u00d7 14 \u00d7 28 with softened edges, drawn in a little toward its top, in the dark well of a blue pad 32 across, its top at y = 1.4 (pad \"no\" leaves it out, for a box standing on a die's own memory pad: place it on the pad's top); its number printed big in ink on its top, its address small on its front face (+z). Space a row of them 38 to 44 apart.",
+   "size": [
+    32,
+    32
+   ],
+   "params": {
+    "value": {
+     "kind": "text",
+     "default": "",
+     "about": "the number (or short text) it holds, printed big on its top; nothing when empty"
+    },
+    "address": {
+     "kind": "text",
+     "default": "",
+     "about": "its address, printed small on its front face, like \"0x0A\""
+    },
+    "wrong": {
+     "kind": "text",
+     "default": "",
+     "about": "the number it holds once hit (its value when empty)"
+    },
+    "pad": {
+     "kind": "choice",
+     "default": "yes",
+     "about": "yes: on a blue pad of its own; no: standing straight on what it is placed on (a die's memory pad)"
+    },
+    "size": {
+     "kind": "number",
+     "default": 28,
+     "about": "the key's width; its height is half of it, its pad 8/7 of it"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: its pad open and the key risen out of it"
+    },
+    "fills": {
+     "kind": "progress",
+     "default": 1,
+     "about": "0: empty; 1: holding value: a small orange tile settles into its top and sinks in, the key glows orange as it lands and cools back to white"
+    },
+    "hit": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: as it is; 1: overwritten by something not meant for it: it flashes red once and holds red, its number now wrong"
+    },
+    "done": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: plain; 1: a steady green frame round its base"
+    }
+   }
+  },
+  "checker": {
+   "about": "A checkpoint gate in front of a program's run switch (board level, 1 unit = 1 mm), about 60 \u00d7 44, standing on y = 0 (on the motherboard, at.y 3): a light grey sill with a tall post (a status lamp on top) and a short one, a white barrier arm with charcoal bands across between them, and just behind the gate (-z) the run switch, a chunky black block on silver legs with a big round white button printed with a \u25b6. The gate faces +z.",
+   "size": [
+    60,
+    44
+   ],
+   "params": {
+    "side": {
+     "kind": "number",
+     "default": -1,
+     "about": "which way the gate slides aside: -1 to -x, 1 to +x"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: risen out of the paper part by part, the arm reaching across and the lamp last"
+    },
+    "reject": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: waiting, the lamp unlit; 1: the lamp red, a red frame flashed once round the gate's base and held, the arm kept down"
+    },
+    "pass": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: waiting, the arm down; 1: the lamp green, the arm lifted, the run button lit green (wins over reject)"
+    },
+    "aside": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: the gate in front of the switch; 1: the gate slid aside and dimmed, out of the way"
+    }
+   }
+  },
+  "code": {
+   "about": "A few lines of real source code on a flat editor panel standing on a small easel (1 unit = 1 mm; about 120 wide, 60 deep and 80 tall, 80 deep with its output out; its foot's footprint centred on its origin, the panel facing +z turned by face): a white panel tilted back from upright, a light grey title bar with three dots and the file's tab, numbered monospace lines with keywords in blue, strings in deep gold, comments in soft ink; a wrong line that gets a red squiggle and marker, a fix that turns its marker green, and a dark output strip that slides out of the foot.",
+   "size": [
+    120,
+    80
+   ],
+   "params": {
+    "file": {
+     "kind": "text",
+     "default": "main.c",
+     "about": "the file's name on its tab; its ending picks the keywords (c, h, cpp, py, js, ts, rs, go)"
+    },
+    "lines": {
+     "kind": "list",
+     "default": [
+      "int main(void) {",
+      "    return 0;",
+      "}"
+     ],
+     "about": "the code, one string a line (up to about 9 lines of 35 characters at full size; more shrinks the type)"
+    },
+    "redLine": {
+     "kind": "number",
+     "default": -1,
+     "about": "the wrong line, 0 the first (-1: none)"
+    },
+    "fixed": {
+     "kind": "text",
+     "default": "",
+     "about": "the wrong line corrected (empty: only the marks clear)"
+    },
+    "output": {
+     "kind": "text",
+     "default": "",
+     "about": "what running it prints, one or two lines"
+    },
+    "tilt": {
+     "kind": "number",
+     "default": 30,
+     "about": "degrees back from upright (0 to 70)"
+    },
+    "face": {
+     "kind": "number",
+     "default": 0,
+     "about": "yaw in degrees, 0 facing +z: give it the camera's orbit yaw to face the camera"
+    },
+    "w": {
+     "kind": "number",
+     "default": 112,
+     "about": "the panel's width"
+    },
+    "h": {
+     "kind": "number",
+     "default": 74,
+     "about": "the panel's height along its face"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: the easel and panel risen and every line typed on in order (an orange caret at the head while typing)"
+    },
+    "red": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: no mark; 1: a red squiggle under the wrong line (redLine) and a red marker in its gutter"
+    },
+    "fix": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: the wrong line as written; 1: retyped as fixed, the squiggle gone, its marker green"
+    },
+    "run": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: no output; 1: a dark output strip slid out of the foot with the output typed on it"
+    }
+   }
+  },
+  "collector": {
+   "about": "The garbage collector (board or die level), about 25 long, 19 wide and 15 tall to its lamp: a small toylike sweeping robot facing +x, its origin the middle of where it stands: a rounded white body (a little lidded bin) on two dark wheels, a cream lamp on its lid, two ink dot eyes on a light face, a little charcoal scoop in front on two arms. At a half sweep its scoop lies flat on the paper with its seat 7 in front of the origin: hold the sweep there and drive the robot forward to scoop up a box standing in its way (a box 5.4 across, its centre 7 ahead).",
+   "size": [
+    25,
+    19
+   ],
+   "params": {
+    "label": {
+     "kind": "text",
+     "default": "",
+     "about": "a number the carried box prints in ink (the memory box's); empty for none"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: risen out of the paper, its lamp last"
+    },
+    "sweep": {
+     "kind": "number",
+     "default": 0,
+     "about": "sweeps: each whole turn one: the scoop swings down flat onto the paper and back up, the body dips and nods into it, the lamp blinks orange once (at a half turn the scoop is down and the lamp lit)"
+    },
+    "carry": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: an empty scoop; 1: a small grey box held in the scoop, as when it takes away a memory box nothing points to"
+    }
+   }
+  },
+  "die": {
+   "about": "The silicon inside a chip (1 unit = 1 \u00b5m), 460 \u00d7 320, 8 thick, lying on the paper with its top at y = 8: a light grey-violet slab with a ring of small gold bond pads round its edge. Toward the back (-z) three chunky charcoal-violet blocks, centred at z = -93, fronts at z = -56, tops at y = 21 to 23: the cache at x -135 (a grid of white cells), the ALU at x 0 (its notched symbol, inputs facing front) and the control block at x 135. In front a marked area of 4 \u00d7 4 blue pads where memory boxes about 28 across stand: pad centres at x = -57, -19, 19, 57 and z = 0, 38, 76, 114, pad tops at y = 10 (stand a box on a pad at (x, 10, z)).",
+   "size": [
+    460,
+    320
+   ],
+   "params": {
+    "seed": {
+     "kind": "number",
+     "default": 5,
+     "about": "varies the faint wiring printed on the floor"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: settled onto the paper"
+    },
+    "blocks": {
+     "kind": "progress",
+     "default": 1,
+     "about": "0: a bare floor with its pads; 1: the cache, the ALU and the control block risen one by one from the left, the cache's cells in a wave"
+    },
+    "live": {
+     "kind": "number",
+     "default": 0,
+     "about": "runs of sparks along four wires, out of the cache and the control block into the back corner pads, then from the back middle pads into the ALU's inputs: each whole turn one run"
+    }
+   }
+  },
+  "display": {
+   "about": "The screen plugged into the board's display output (1 unit = 1 mm): a toy flat monitor on a stand, its panel 150 wide and 95 tall (about 125 tall on its stand), a light grey bezel round a 136 \u00d7 76.5 screen, its base's centre on the paper at its at, turned about y by face to look at the camera. Its screen shows a web page made in one continuous change: outline, paint, fill, alive.",
+   "size": [
+    150,
+    95
+   ],
+   "params": {
+    "face": {
+     "kind": "number",
+     "default": 0,
+     "about": "where the screen looks, in degrees, as the camera's yaw (0 faces +z, 90 faces +x): set it to the camera's yaw"
+    },
+    "title": {
+     "kind": "text",
+     "default": "Hello",
+     "about": "the heading word the painted page prints (one word; empty for none)"
+    },
+    "cable": {
+     "kind": "list",
+     "default": [],
+     "about": "the cable's way on the paper, [[x, z], \u2026] in mm from the base's centre (not turned by face), ending at the face of the board's display output, its last leg straight into it and 40 or more long; [] for no cable"
+    },
+    "plug": {
+     "kind": "number",
+     "default": 10.6,
+     "about": "the plug's height above the paper: the middle of the display output (10.6 for the tour board's video port)"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: settled onto the paper, its cable run in from the plug, the screen lit (a browser, its page blank)"
+    },
+    "outline": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: a blank page; 1: bare ink boxes in one packed column, each marked by a pictogram: a heading, a picture, a button, a feed, an email form (drawn on in that order, the pen's head orange)"
+    },
+    "paint": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare boxes; 1: painted and spaced into two columns: a dark header with the heading word, a landscape picture, a blue menu button, grey cards in the feed, an email card"
+    },
+    "fill": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: an empty feed of grey cards; 1: a visitor's own posts in it, their avatar in the header"
+    },
+    "alive": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: a still page; 1: working: the orange pointer has opened the button's menu, a new post has scrolled into the feed, an email typed into the form is flagged in red"
+    }
+   }
+  },
+  "game": {
+   "about": "A small mobile game on a toy phone (1 unit = 1 mm): a rounded dark slab 28 \u00d7 54 \u00d7 6 with a light rim, leaning back on a light grey stand 36 \u00d7 22 centred on the origin, turned by face to look at the camera; its screen (middle about 30 above the paper) a light court with the score in big digits at the top, a bouncing ball and a paddle that always returns it.",
+   "size": [
+    36,
+    22
+   ],
+   "params": {
+    "face": {
+     "kind": "number",
+     "default": 0,
+     "about": "degrees it turns about the upright: the camera's yaw turns its screen square to the camera, a little less shows its side"
+    },
+    "lean": {
+     "kind": "number",
+     "default": 14,
+     "about": "degrees it leans back on its stand"
+    },
+    "score": {
+     "kind": "number",
+     "default": 0,
+     "about": "the score at run 0"
+    },
+    "seed": {
+     "kind": "number",
+     "default": 1,
+     "about": "where the ball starts and how it runs"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: the stand risen, the phone slid down into it, its screen lit"
+    },
+    "run": {
+     "kind": "number",
+     "default": 0,
+     "about": "the game's time in seconds: the ball, the paddle and the score follow from it (a point each time the paddle returns the ball)"
+    },
+    "hitch": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: smooth; 1: one late frame: the ball doubled with a faint ghost where the frame before had it, and a small red mark in the screen's corner"
+    }
+   }
+  },
+  "logo": {
+   "about": "A real product or company by its own logo on a little stand (1 unit = 1 mm): a white rounded card 40 \u00d7 28 leaning back a little in a grey rail on a light grey plinth 50 \u00d7 22, 9 tall, 37 tall in all; its real logo printed on the card in its own colours (its name in bold ink until the picture is there, or when there is none), its name small in uppercase ink on the plinth's front. Its base is at y = 0, centred on the plinth; face turns it (the camera's yaw turns the card to face it). A row of them about 70 apart, so a frame clears the next stand.",
+   "size": [
+    50,
+    22
+   ],
+   "params": {
+    "name": {
+     "kind": "text",
+     "default": "",
+     "about": "its name, printed small on the plinth (and on the card until the logo is there)"
+    },
+    "logo": {
+     "kind": "asset",
+     "default": "",
+     "about": "the logo's picture id, printed on the card in its own colours"
+    },
+    "face": {
+     "kind": "number",
+     "default": 0,
+     "about": "yaw in degrees the stand is turned to: the camera's yaw turns the card square to it; ten or so toward the sun (at yaw -54) lights its face"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: risen out of the paper, the card standing in its rail"
+    },
+    "on": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: unlit; 1: a glowing orange frame on the paper round its plinth, drawn on from the front, as the voice names it"
+    }
+   }
+  },
+  "move": {
+   "about": "One machine move as the chip reads it (die level, 1 unit = 1 \u00b5m), with no words: a row of small white tiles, each printed in ink with one of its bits (eight tiles 4.4 across, 41 long), on a slim dark tray 43 \u00d7 7 with a low lip, floating 5 above the floor, and a small gold contact at its right end (+x) where the move leaves. Its centre is the tray's middle, over (0, 0). run lights the tiles orange left to right, then a spark shoots out of the contact along a short glowing line straight to the point on the floor where the move acts (to), a small ring opens there, and the line fades after while the tiles cool.",
+   "size": [
+    44,
+    8
+   ],
+   "params": {
+    "bits": {
+     "kind": "text",
+     "default": "10110000",
+     "about": "the move's bits, left to right, one tile each (eight; up to 16)"
+    },
+    "to": {
+     "kind": "list",
+     "default": [
+      60,
+      18
+     ],
+     "about": "[dx, dz]: the point on the floor the move acts on, from its centre; best ahead of its right end (dx above about 40)"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: settled, floating over the floor (the tray drops in, then the tiles rise onto it left to right)"
+    },
+    "run": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: unlit; \u00bd: the tiles lit orange left to right and a spark shooting from its end along a glowing line to the point it acts on; 1: unlit again, the line faded and gone"
+    }
+   }
+  },
+  "pinout": {
+   "about": "A chip's datasheet pin-out drawn in ink on the graph paper (1 unit = 1 mm), about 300 \u00d7 190, flat on y = 0 and read from overhead: a square chip outline 84 across with a pin-1 notch, seven numbered pins a side and its real logo (logo) or its name (label) in the middle; thin ink leader lines from its left pins bend once at 45\u00b0 out to small open circles, each with a pictogram and its words (pros); the same in red from its right pins (cons). Every chip gets the same layout, so pin-outs compare side by side.",
+   "size": [
+    300,
+    190
+   ],
+   "params": {
+    "logo": {
+     "kind": "text",
+     "default": "",
+     "about": "the chip's real logo, a picture id"
+    },
+    "label": {
+     "kind": "text",
+     "default": "",
+     "about": "its name, printed while there is no logo"
+    },
+    "pros": {
+     "kind": "list",
+     "default": [],
+     "about": "up to five [{icon, text}]: a pictogram by name (speed, slow, memory, control, shield, people, globe, gear, puzzle, rocket, clock, brain, check, bug, crash, lock, maze, warning, weight, hourglass, tiny, hand, wrench, code) and one to three words, in ink from the left pins"
+    },
+    "cons": {
+     "kind": "list",
+     "default": [],
+     "about": "the same, in red from the right pins"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: nothing; 1: the chip outline drawn on from its notch, each pin drawn out as the outline passes it in their numbered order, then its logo printed (an exit runs it back, the sides going first)"
+    },
+    "pros": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: no lines; 1: every left line drawn out one by one, each item (circle, pictogram, words) appearing as its line arrives (once the chip is in)"
+    },
+    "cons": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: no lines; 1: every right line drawn out in red the same way (once the chip is in)"
+    }
+   }
+  },
+  "value": {
+   "about": "One value travelling a wire (board or die level, about 16 across): a small tag standing up on a round grey foot like a game piece, leaning back a little and turned to face the camera. A number is a white rounded-square tile with its digits in ink; a text is a lower, wider white pill with the text in quotes, so the two read apart by their shape. Its foot is at y = 0: place it on what it rides (the motherboard's top, y 3) and move it along the wire with keys on at.x / at.z.",
+   "size": [
+    16,
+    13
+   ],
+   "params": {
+    "kind": {
+     "kind": "choice",
+     "default": "number",
+     "about": "\"number\": a rounded-square tile, its digits in ink; \"text\": a pill, the text in quotes"
+    },
+    "value": {
+     "kind": "text",
+     "default": "42",
+     "about": "the number or the text it carries"
+    },
+    "fixed": {
+     "kind": "text",
+     "default": "",
+     "about": "the number a fixed tag shows (left empty: the value itself, unquoted)"
+    },
+    "face": {
+     "kind": "number",
+     "default": 45,
+     "about": "which way it faces, in degrees: the camera's yaw"
+    },
+    "size": {
+     "kind": "number",
+     "default": 15,
+     "about": "the tile's side"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: popped up from its foot, standing (no overshoot)"
+    },
+    "red": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: as it came; 1: marked wrong: turned red, its print white, a small red x written above it (on a tag already fixed, a green tick instead)"
+    },
+    "fix": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: as it came; 1: turned over on its foot into a white number tile showing fixed (a text's pill becomes a square tile), the x taken away and, if it was marked, a green tick written where it was"
+    }
+   }
+  }
+ }
+}

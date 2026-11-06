@@ -1,5 +1,5 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
+import { Aperture, BookOpen, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { takeClock, visualTime } from './voice-timing.ts';
@@ -29,6 +29,7 @@ import YouTubePanel from './YouTubePanel.tsx';
 import MotionGraph from './MotionGraph.tsx';
 import MotionComponents from './MotionComponents.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
+import { ReviewLoopButton } from './ReviewLoop.tsx';
 import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from './chapter-draft.ts';
 import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
@@ -54,14 +55,16 @@ import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/
 import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useMotion } from '../editor/useMotion.ts';
 import { clipMotion, motionSpans } from '../editor/motion.ts';
-import { loadMotionPlayback, useMotionPlayback } from '../mg/playback.ts';
+import { loadMotionPlayback, playedMotionScene, useMotionPlayback } from '../mg/playback.ts';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { changedSinceDrawn } from './staleness.ts';
-import { sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
-import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, openNotes, sceneLookOf } from './types.ts';
+import { noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
+import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
+import { api as devApi } from './dev-server.ts';
+import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 /** A dub's cut is never edited, so it never hands back a voice-over. */
@@ -304,6 +307,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     document.getElementById('animatic-timeline')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
   }, [timelineOpen]);
   const [second, setSecond] = useState(0);
+  /** The playhead to a tenth of a second: what the comments' areas on the video follow. */
+  const [tenth, setTenth] = useState(0);
+  /** Whether open comments show on the video, as the canvas scene player has it (the same setting). */
+  const [notesOnVideo, setNotesOnVideo] = useUIState('', 'player.comments', true, v => typeof v === 'boolean');
   const [playing, setPlaying] = useState(false);
   // It plays at normal speed, straight on, until J, K and L shuttle it (backwards too, silently).
   const loop: boolean = false, guides: boolean = false;
@@ -380,6 +387,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [marquee, setMarquee] = useState<{ x0: number, y0: number, x1: number, y1: number } | null>(null);
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [areaText, setAreaText] = useState('');
+  // A picture with the area comment (a reference to match, a sketch of the change), uploaded as it is attached.
+  const [areaImages, setAreaImages] = useState<string[]>([]);
+  const [areaImageBusy, setAreaImageBusy] = useState(false);
+  const [areaImageError, setAreaImageError] = useState('');
+  /** A comment open for editing from its label on the video: its words (the area stays as it was) and its picture. */
+  const [editingNote, setEditingNote] = useState<{ id: string; n: number; words: string; images: string[] } | null>(null);
   const [frameObjects, setFrameObjects] = useState<FrameNode[]>([]);
   const [hoverObject, setHoverObject] = useState<FrameNode | null>(null);
   // The 2D in the look it is produced in, drawn over the mock: what the Look view plays.
@@ -395,6 +408,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const editorPlayhead = useRef<HTMLDivElement>(null);
   const editorClock = useRef<HTMLSpanElement>(null);
   const editorFollow = useRef<((t: number, playing: boolean) => void) | null>(null);
+  /** The player's scrubber over the scene at the playhead, while the timeline is closed: moved by the loop each frame. */
+  const scrub = useRef<HTMLInputElement | null>(null);
   const editorMeter = useRef<HTMLElement>(null);
   const meterLevel = useRef(0);
 
@@ -614,6 +629,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         // A scene's transition in shows the scene before it, when that one is in 2D here too.
         const joined = i > 0 && (!wants3d || view === 'compare' || !L.takes[i - 1]);
         if (L.frameShown && (!take || view === 'compare')) drawSketch(sketch, (view === 'look' || view === 'compare') && L.lookDoc ? L.lookDoc : d, i, f, false, tree, joined);
+        // a 3D scene played from its graph: its nodes where its renderer drew them, so an area names them
+        if (tree && !tree.length) { const ms = playedMotionScene(d.id, s.id); for (const n of ms?.nodes?.() ?? []) tree.push({ type: n.type, label: n.id, bounds: [n.rect[0] / 1600, n.rect[1] / 900, n.rect[2] / 1600, n.rect[3] / 900] }); }
         const treeKey = inspecting ? `${i}:${f}:${view}:${L.lookDoc === null}` : '';
         if (tree && treeKey !== L.treeKey) setFrameObjects(tree);
         L.treeKey = treeKey;
@@ -633,7 +650,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           editorMeter.current.title = Number.isFinite(db) ? `${db.toFixed(1)} dBFS` : tr('Silent');
           editorMeter.current.setAttribute('aria-valuenow', String(Number.isFinite(db) ? Math.max(-48, Math.round(db)) : -48));
         }
-        setIndex(i); setSecond(Math.floor(T.current));
+        if (scrub.current) { const sc = d.scenes[i]; scrub.current.max = String(Math.max(0.01, sc.end - sc.start)); scrub.current.value = String(Math.max(0, T.current - sc.start)); }
+        setIndex(i); setSecond(Math.floor(T.current)); setTenth(Math.round(T.current * 10) / 10);
         L.dirty = false;
       }
       if (L.playing) wake.current();
@@ -754,7 +772,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
   /** A chapter's tools, on its name in the scene strip. */
   const chapterBuildTools = (chapter: string) => <>{drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
-    onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /></>;
+    onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /><ReviewLoopButton doc={doc} scope="chapter" chapter={chapter} scene={doc.scenes[index]?.chapter === chapter ? doc.scenes[index].id : undefined} /></>;
   const dragWipe = (e: ReactPointerEvent) => { const r = frame.current!.getBoundingClientRect(); setWipe(clamp((e.clientX - r.left) / r.width, 0.02, 0.98)); };
   /** A moment watched: the 2D animatic opened on it, its player in view. */
   const seekTo = (t: number) => {
@@ -812,15 +830,47 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const boxStyle = ([x, y, w, h]: FrameNode['bounds']): CSSProperties => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
   const overlaps = ([ax, ay, aw, ah]: FrameNode['bounds'], [bx, by, bw, bh]: FrameNode['bounds']) => ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
   const shownObjects = marquee && !(marquee.x0 === marquee.x1 && marquee.y0 === marquee.y1) ? frameObjects.filter(o => overlaps(o.bounds, marqueeBounds(marquee))) : frameObjects;
-  const cancelArea = () => { setShowAreaDialog(false); setMarquee(null); setAreaText(''); };
+  const cancelArea = () => { setShowAreaDialog(false); setMarquee(null); setAreaText(''); setAreaImages([]); setAreaImageBusy(false); setAreaImageError(''); };
+  const saveEditedNote = async () => {
+    if (!editingNote || areaImageBusy) return;
+    const was = (doc.sequence?.notes ?? []).find(n => n.id === editingNote.id);
+    if (!was) { setEditingNote(null); return; }
+    const area = (/\n?\[Area:[^\]]*\]\s*$/.exec(was.text)?.[0] ?? '').replace(/^(?!\n)/, '\n').replace(/^\n$/, '');
+    await onPatch({ notes: { change: { [editingNote.id]: { text: `${editingNote.words.trim() || tr('See the attached image.')}${area}`, images: editingNote.images } } } });
+    setEditingNote(null); setAreaImageError('');
+  };
+  const uploadPictures = async (files: File[], room: number): Promise<string[]> => {
+    const good = files.filter(f => f.type.startsWith('image/')).slice(0, Math.max(0, room)), paths: string[] = [];
+    if (!good.length) { if (files.length) setAreaImageError(tr('Use a PNG, JPEG, WebP or GIF image.')); return []; }
+    setAreaImageBusy(true); setAreaImageError('');
+    try {
+      for (const file of good) {
+        const ext = file.name && file.name.includes('.') ? '' : `.${file.type.split('/')[1] || 'png'}`;
+        paths.push((await devApi.uploadReference(ext ? new File([file], `${file.name || 'image'}${ext}`, { type: file.type }) : file)).path);
+      }
+    } catch (e) { setAreaImageError((e as Error).message || tr('Failed to upload image.')); }
+    finally { setAreaImageBusy(false); }
+    return paths;
+  };
+  const attachAreaImages = async (files: File[]) => { const got = await uploadPictures(files, MAX_NOTE_PICTURES - areaImages.length); if (got.length) setAreaImages(list => [...list, ...got].slice(0, MAX_NOTE_PICTURES)); };
+  const attachEditImages = async (files: File[]) => { const got = await uploadPictures(files, MAX_NOTE_PICTURES - (editingNote?.images.length ?? 0)); if (got.length) setEditingNote(x => x && { ...x, images: [...x.images, ...got].slice(0, MAX_NOTE_PICTURES) }); };
+  // Pictures pasted while selecting: with no area drawn yet, the comment is about most of the frame.
+  const pasteAreaImage = async (e: React.ClipboardEvent) => {
+    const files = imagesIn(e.clipboardData?.items);
+    if (!files.length) return;
+    e.preventDefault();
+    if (!showAreaDialog) { setMarquee(m => m && Math.abs(m.x1 - m.x0) > .02 ? m : { x0: .1, y0: .1, x1: .9, y1: .9 }); setShowAreaDialog(true); }
+    await attachAreaImages(files);
+  };
   const closeInspect = () => { cancelArea(); setSelectArea(false); setHoverObject(null); };
   const addAreaNote = async () => {
-    if (!marquee || !areaText.trim()) return;
+    if (!marquee || (!areaText.trim() && !areaImages.length) || areaImageBusy) return;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r2 = (v: number) => Math.round(v * 100) / 100;
     const [x, y, w, h] = marqueeBounds(marquee).map(v => Math.round(v * 100)), at = dubbed ? sameMoment(T.current, dubbed, null) : T.current;
     const parts = shownObjects.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
-    const text = `${areaText.trim()}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}]`;
-    await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(doc.duration, at + 1)), text, at: Date.now() }] } });
+    const take = playedMotionScene(doc.id, doc.scenes[index]?.id ?? '')?.motion;
+    const text = `${areaText.trim() || tr('See the attached image.')}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}${take ? `; take ${take}` : ''}]`;
+    await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(doc.duration, at + 1)), text, ...(areaImages.length && { images: areaImages }), at: Date.now() }] } });
     cancelArea(); setSelectedNote(id);
   };
 
@@ -880,6 +930,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           {!!commentsOpen && <span className="panel-toggle-count" title={tr('Your open comments')}>{commentsOpen}</span>}
           {!!reviewersOpen && <span className="panel-toggle-count reviewers" title={tr('Open comments from reviewers')}>{reviewersOpen}</span>}
         </button>
+          <ReviewLoopButton doc={doc} scope="video" chapter={doc.scenes[index]?.chapter} scene={doc.scenes[index]?.id} className="panel-toggle head-icon" />
           <button type="button" className="panel-toggle head-icon" onClick={() => openPerspectives()} aria-label={tr('Perspectives')} data-tooltip={tr('Perspectives: every way a scene can be seen. Re-stage a scene in one from Build scene.')}><Aperture /></button>
           <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic plays the whole video, scene after scene, with its voice, music and effects as the cut has them: the scene navigator, the scene at the playhead in its look with its visual direction around the player, and its beats under it. The frame shows the 2D, or the sketch, 3D or both. Timeline opens the cut under the player: View only plays and scrubs it, Edit changes it (drag sentences, pauses, music and effects; ⌘Z undoes), and the Inspector shows the levels and what is selected. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
         </div>}
@@ -965,9 +1016,14 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           </SidePanel>
           </>} />}
         </>}
+        {workspace === 'animatic' && graphFrame && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
+          <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
+            agent={<SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => { setPlaying(false); seek(onPlay(n.start)); }} />}
+            reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => { setPlaying(false); seek(onPlay(at)); }} />} />
+        </SidePanel>}
         <div className="review-workspace board-player" hidden={!frameShown}>
         <section className="stage">
-          <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
+          <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onPaste={selectArea ? e => void pasteAreaImage(e) : undefined} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
             <div className="frame-fit"><div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
               onPointerDown={e => {
                 if (!selectArea) return;
@@ -1007,6 +1063,32 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               {shownView === 'look' && !inLook && <div className="frame-tag right">{tr('Not drawn in the look yet')}</div>}
               {show3d && view === 'compare' && <><div className="frame-tag sides">2D</div><div className="frame-tag sides right">3D</div></>}
 
+              {selectArea && !marquee && <div className="frame-tag sides">{tr('Drag over the frame to select an area')}</div>}
+              {notesOnVideo && !selectArea && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
+                .map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}>
+                  {/* its label takes the mouse (the box does not): a double click opens the comment to edit */}
+                  <span style={{ pointerEvents: 'auto', cursor: 'pointer' }} title={`${noteWords(n.text)}\n${tr('Double-click to edit')}`}
+                    onPointerDown={e => e.stopPropagation()} onClick={e => e.stopPropagation()}
+                    onDoubleClick={e => { e.stopPropagation(); setPlaying(false); setEditingNote({ id: n.id, n: n.n ?? 0, words: noteWords(n.text), images: noteImages(n) }); }}>{tr('Note')} {n.n}</span>
+                </div>)}
+              {editingNote && (
+                <div className="inspect-dialog" role="dialog" aria-label={`${tr('Edit comment')} ${editingNote.n}`} onPointerDown={e => e.stopPropagation()} onClick={e => e.stopPropagation()}
+                  onPaste={e => { const files = imagesIn(e.clipboardData?.items); if (!files.length) return; e.preventDefault(); e.stopPropagation(); void attachEditImages(files); }}
+                  onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void attachEditImages(imagesIn(e.dataTransfer.files)); }}>
+                  <h3>{tr('Edit comment')} {editingNote.n}</h3>
+                  <p className="hint">{tr('Its area and moment stay as they are.')}</p>
+                  <textarea autoFocus value={editingNote.words} onChange={e => setEditingNote({ ...editingNote, words: e.target.value })} onKeyDown={e => {
+                    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void saveEditedNote(); }
+                    if (e.key === 'Escape') setEditingNote(null);
+                  }} />
+                  <NotePictures images={editingNote.images} busy={areaImageBusy} error={areaImageError} onAdd={files => void attachEditImages(files)}
+                    onRemove={i => setEditingNote({ ...editingNote, images: editingNote.images.filter((_, k) => k !== i) })} />
+                  <div className="inspect-actions">
+                    <button className="quiet" onClick={() => setEditingNote(null)}>{tr('Cancel')}</button>
+                    <button className="go" disabled={(!editingNote.words.trim() && !editingNote.images.length) || areaImageBusy} onClick={() => void saveEditedNote()}>{tr('Save')}</button>
+                  </div>
+                </div>
+              )}
               {selectArea && marquee && <div className="inspect-marquee" style={boxStyle(marqueeBounds(marquee))} />}
               {selectArea && hoverObject && <div className="inspect-hover" style={boxStyle(hoverObject.bounds)} />}
               {selectArea && !playing && (
@@ -1023,16 +1105,19 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 </div>
               )}
               {selectArea && showAreaDialog && marquee && (
-                <div className="inspect-dialog" role="dialog" aria-label={tr('Request change to area')} onPointerDown={e => e.stopPropagation()}>
+                <div className="inspect-dialog" role="dialog" aria-label={tr('Request change to area')} onPointerDown={e => e.stopPropagation()}
+                  onPaste={e => { e.stopPropagation(); void pasteAreaImage(e); }} onDragOver={e => e.preventDefault()}
+                  onDrop={e => { e.preventDefault(); void attachAreaImages(imagesIn(e.dataTransfer.files)); }}>
                   <h3>{tr('Request change to area')}</h3>
                   <p className="hint">{tr('Saved as an edit note at')} {timecode(T.current)}{tr(', with the area and the objects in it.')}</p>
                   <textarea autoFocus placeholder={tr('e.g. make the box red')} value={areaText} onChange={e => setAreaText(e.target.value)} onKeyDown={e => {
                     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addAreaNote(); }
                     if (e.key === 'Escape') cancelArea();
                   }} />
+                  <NotePictures images={areaImages} busy={areaImageBusy} error={areaImageError} onAdd={files => void attachAreaImages(files)} onRemove={i => setAreaImages(list => list.filter((_, k) => k !== i))} />
                   <div className="inspect-actions">
                     <button className="quiet" onClick={cancelArea}>{tr('Cancel')}</button>
-                    <button className="go" disabled={!areaText.trim()} onClick={addAreaNote}>{tr('Send note')}</button>
+                    <button className="go" disabled={(!areaText.trim() && !areaImages.length) || areaImageBusy} onClick={addAreaNote}>{tr('Send note')}</button>
                   </div>
                 </div>
               )}
@@ -1042,8 +1127,21 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               <button className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={togglePlay}><Play playing={playing} /></button>
               <button className="icon" disabled={index === doc.scenes.length - 1} title={tr('Next scene (→)')} aria-label={tr('Next scene')} onClick={() => step(1)}><SkipForward className="filled" /></button>
               <span className="tc">{timecode(second)} / {timecode(play.duration)}</span>
-              <span className="spacer" />
+              {/* with the timeline closed, the scene at the playhead scrubs here, as a scene in a 2D look does in its own player */}
+              {!timelineShown && play.scenes[index] ? <div className="scene-scrub">
+                <input ref={el => { scrub.current = el; const sc = play.scenes[index]; if (el && sc) { el.max = String(Math.max(0.01, sc.end - sc.start)); el.value = String(Math.max(0, T.current - sc.start)); } }} type="range" min={0} step={0.01} defaultValue={0} aria-label={tr('Time in this scene')}
+                  onChange={e => { setPlaying(false); seek(play.scenes[index].start + Number(e.target.value)); }} />
+              </div> : <span className="spacer" />}
               {playerTools}
+              <button className="icon" aria-pressed={notesOnVideo} onClick={() => setNotesOnVideo(!notesOnVideo)} aria-label={tr('Comments on the video')}
+                title={notesOnVideo ? tr('Hide comments from the video (settled ones are only ever in the panel)') : tr('Show open comments on the video: areas at their moment, comments on the whole scene as icons')}>
+                {notesOnVideo ? <MessageSquare /> : <MessageSquareOff />}
+              </button>
+              {/* the area comment, as a scene drawn in canvas code has it: drag a box over the frame, say what to change */}
+              <button className="icon" aria-pressed={selectArea} onClick={() => { if (selectArea) closeInspect(); else { setSelectArea(true); setPlaying(false); } invalidate(); }}
+                title={tr('Select an area of the frame and comment on it: saved as an edit note at this moment, with the area and what is in it')} aria-label={tr('Comment on an area')}>
+                <SquareDashed />
+              </button>
               <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>
                 {full ? <Minimize /> : <Maximize />}
               </button>

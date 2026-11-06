@@ -4,8 +4,9 @@
 export type AgentEvent =
   | { type: 'step'; step: number; of: number }
   | { type: 'text'; text: string }
-  | { type: 'tool'; name: string; arguments: Record<string, unknown> }
-  | { type: 'result'; name: string; ok: boolean; summary: string; detail: string; images: number }
+  // (id: the call's, where the runner's stream gives one, so a result finds its call when calls run side by side)
+  | { type: 'tool'; name: string; arguments: Record<string, unknown>; id?: string }
+  | { type: 'result'; name: string; ok: boolean; summary: string; detail: string; images: number; id?: string }
   | { type: 'retry'; attempt: number; message: string }
   | { type: 'done'; reason: 'answered' | 'out-of-steps' | 'stopped'; text: string };
 

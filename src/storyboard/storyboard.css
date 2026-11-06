@@ -1680,6 +1680,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .comment-attach-btn:hover { border-color: var(--cyan); color: var(--text); }
 .comment-attach-tip { font-size: var(--text-caption); color: var(--muted); font-style: italic; }
 .comment-attach-loading { display: flex; align-items: center; gap: 6px; font-size: var(--text-caption); color: var(--cyan); }
+.comment-attached-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .comment-attached-preview { position: relative; width: 88px; height: 56px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #000; display: inline-block; }
 .comment-attached-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .comment-remove-attach { position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: rgba(0, 0, 0, 0.75); color: #fff; font-size: var(--text-ui); line-height: 1; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
@@ -3075,6 +3076,17 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .restyle-sources select { width: 100%; }
 .sb .restyle-image { display: flex; align-items: center; gap: 8px; }
 .sb .restyle-image img { max-width: 120px; max-height: 68px; border-radius: 6px; }
+.sb .review-loop { width: min(640px, calc(100vw - 32px)); }
+.sb .review-loop-scope { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
+.sb .review-loop-scope .check { display: grid; grid-template-columns: auto 9em 1fr; align-items: center; gap: 8px; }
+.sb .review-loop-scope select { min-width: 0; }
+.sb .review-loop-pics { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border: 1px dashed var(--line); border-radius: 8px; }
+.sb .review-loop-pics figure { position: relative; margin: 0; }
+.sb .review-loop-pics img { display: block; height: 72px; max-width: 160px; object-fit: cover; border-radius: 6px; }
+.sb .review-loop-pics figure .comments-close { position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,.6); }
+.sb .review-loop-pick { display: grid; place-items: center; height: 72px; padding: 0 14px; border-radius: 6px; background: var(--panel-2, rgba(255,255,255,.04)); color: var(--muted); cursor: pointer; }
+.sb .review-loop-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.sb .review-loop-rounds { display: flex; align-items: center; gap: 10px; }
 .sb .restyle-own { display: grid; gap: 4px; margin: 6px 0 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
 .sb .restyle-own .check { display: flex; align-items: center; gap: 8px; font-size: var(--text-ui); }
 .sb .earlier-styles { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -3908,3 +3920,28 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .graph-plan .gp-scene-head .link { font-weight: 600; }
 .sb .graph-plan .gp-field { display: grid; gap: 4px; }
 .sb .graph-plan .gp-field textarea { width: 100%; box-sizing: border-box; font-family: "DM Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; resize: vertical; }
+
+/* The 3D look's knobs beside the Motion graph stage (LookKnobs.tsx) */
+.sb .mg-look details { margin: 6px 0; }
+.sb .mg-look summary { cursor: pointer; color: var(--soft); font-size: var(--text-caption); }
+.sb .mg-knob { display: grid; grid-template-columns: 110px 1fr 44px; align-items: center; gap: 8px; margin: 4px 0; font: var(--text-label) var(--mono); color: var(--muted); }
+.sb .mg-knob input[type="range"] { width: 100%; accent-color: var(--cyan); }
+.sb .mg-knob input[type="color"] { width: 44px; height: 22px; padding: 0; border: 1px solid var(--line); background: none; }
+.sb .mg-knob output { text-align: right; color: var(--soft); }
+.sb .mg-palette { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 10px; }
+.sb .mg-palette .mg-knob { grid-template-columns: 1fr 44px; }
+.sb .mg-look-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+/* A scene's 3D stills side by side in the Motion graph workspace (StillsStrip) */
+.sb .mg-stills { margin: 6px 0 10px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+.sb .mg-stills-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.sb .mg-stills-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; min-width: 0; max-width: 100%; }
+.sb .mg-stills figure { flex: 0 0 240px; margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--ground); }
+.sb .mg-stills figure.on { border-color: var(--cyan); }
+.sb .mg-stills img, .sb .mg-stills-none { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.sb .mg-stills figcaption { display: grid; gap: 4px; padding: 6px; font-size: var(--text-caption); }
+.sb .mg-stills-acts { display: flex; gap: 4px; flex-wrap: wrap; }
+.sb .mg-history { margin: 8px 0; font-size: var(--text-caption); }
+.sb .mg-history summary { cursor: pointer; color: var(--soft); }
+.sb .mg-history ul { margin: 6px 0; padding-left: 16px; }
+.sb .mg-history li { margin: 3px 0; }

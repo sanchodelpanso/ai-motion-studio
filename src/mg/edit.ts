@@ -22,8 +22,9 @@ export function spokenWords(parts: MotionPart[], numbers = true): SpokenWord[] {
 }
 /** The voice time a word start lands on, from a scene's words: the page's own wordAt, as the server's finds it. */
 export function wordAtOf(parts: MotionPart[], numbers = true) {
+  // (a span's parts are its scenes', each named: a word with no scene is in the first)
   return (ref: WordRef): number | null => {
-    const p = parts.find(x => x.id === ref.part);
+    const scene = ref.scene ?? parts[0]?.scene, p = parts.find(x => x.id === ref.part && x.scene === scene);
     if (!p?.say || !p.words.length) return null;
     const w = p.words[Math.min(clipWord(p.say, ref.word, numbers), p.words.length - 1)];
     return ms(ref.edge === 'end' ? w.end : w.start - (ref.lead ?? SYNC.lead));

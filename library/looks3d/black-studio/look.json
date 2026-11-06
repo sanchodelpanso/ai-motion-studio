@@ -1,0 +1,8 @@
+{
+  "id": "black-studio",
+  "name": "Black Studio",
+  "notes": "Circuitry as a product shot in a dark studio, from the creator's reference pictures. Matte-to-satin black boards (#0c0d10) densely packed with chunky black components (P.part), a hard key light with deep falloff to black, and a thin silver rim light along every edge (the look draws the edges itself: never outline a part by hand). Stylised and clean, never photoreal or grimy. One hero at a time: a processor glows warm gold (P.hero #f0a447, its lid lit from within, a bright rim at its foot and warm light spilling onto the board under it); memory shows as clean white chips (P.memory) with printed names, floating above the hero; accelerators wear silver lids (P.silver) ringed with copper parts whose tops glow warm (P.copper). Colour, one meaning each: the signal (P.signal) is a thin glowing amber line, what is happening now; red (P.wrong) only for something wrong; green (P.right) for right or done; real logos keep their own colours. Going inside a part is an exploded view: its layers lift into an even stack (build it as real layers with an open channel); with the x-ray (an xray node's channel k) the frame becomes thin white lines on black, words set as technical typography (large thin numbers, small caps captions). The board has no end (endless surfaces, prints melting into them with fadeEdges); the camera travels over it, low and close for heroes, high and wide for the layout. Motion is slow and precise: parts rise, lift apart, light up; nothing bounces or flashes. Knobs (TUNE) and palette (P) can be turned per scene or for the whole video.",
+  "examples": [
+    "xray"
+  ]
+}

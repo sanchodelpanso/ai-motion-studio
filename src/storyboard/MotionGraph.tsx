@@ -7,19 +7,23 @@
 // solves at once while dragging, and sends the change as ops when it is dropped; ⌘Z undoes it.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { cameraOf, evaluate, REFERENCE_VIEW } from '../mg/evaluate.ts';
+import { cameraOf, evaluate, orbitView3d, REFERENCE_VIEW } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import { keyOps, moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie } from '../mg/edit.ts';
 import { applyOps, refused, type Op } from '../mg/ops.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
 import { andSpend } from '../agents/spend.ts';
 import { isWord, solveTiming, type Timing } from '../mg/time.ts';
-import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionDoc, MotionSceneView, MotionView, ParamSpec, Value, View } from '../mg/types.ts';
+import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, LookPatch, MotionDoc, MotionSceneView, MotionView, Orbit3D, ParamSpec, Value, View, View3D } from '../mg/types.ts';
 import { SYNC } from './sync.ts';
 import { channelOf } from '../mg/validate.ts';
 import { hitAt, paintWireframe, paintWorld3d, typeColour, worldView, type Hit } from '../mg/wireframe.ts';
 import { Renderer3D, compile3D } from '../mg/render3d.ts';
+import { lookPatchSource } from '../mg/source3d.ts';
+import { LookKnobs } from './LookKnobs.tsx';
 import { motionApi, type MotionLooks } from './api.ts';
+import { onServerEvent } from './dev-server.ts';
+import { apiFetch } from '../api-fetch.ts';
 import { loadAssetImages } from './asset-images.ts';
 import { useScenePlay } from './useScenePlay.ts';
 import type { StoryboardDoc } from './types.ts';
@@ -66,6 +70,12 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   const [edit, setEdit] = useState<{ note: string; error?: boolean; busy?: boolean }>({ note: '' });
   // What a node dragged on the stage changes: its place for the whole scene, or a key at the playhead.
   const [stageMode, setStageMode] = useState<'layout' | 'animate'>('layout');
+  // A 3D world's stage: dragging moves a node on the ground, or (Camera) turns the view, kept as a camera move when asked.
+  const [tool3d, setTool3d] = useState<'move' | 'camera'>('move');
+  const [camView, setCamView] = useState<Orbit3D | null>(null);
+  // The look's knobs beside the stage, and the turn being tried on it (not kept until it is kept).
+  const [lookOpen, setLookOpen] = useState(false);
+  const [lookTry, setLookTry] = useState<LookPatch | null>(null);
 
   const load = useCallback(() => {
     setError('');
@@ -76,7 +86,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   // The scene: the one picked on the board when it has a graph, else the first with one.
   const sv: MotionSceneView | undefined = data?.scenes.find(s => s.key === sceneId) ?? data?.scenes.find(s => s.index === index) ?? data?.scenes[0];
   useEffect(() => { if (sv && sv.key !== sceneId) { setSceneId(sv.key); setT(0); setSelected(null); setClipSel(null); } }, [sv, sceneId]);
-  useEffect(() => { if (sv && history.key !== sv.key) { setHistory({ key: sv.key, undo: [], redo: [] }); setDraft(null); setEdit({ note: '' }); } }, [sv, history.key]);
+  useEffect(() => { if (sv && history.key !== sv.key) { setHistory({ key: sv.key, undo: [], redo: [] }); setDraft(null); setEdit({ note: '' }); setCamView(null); } }, [sv, history.key]);
   const numbers = doc.voice?.numbers ?? true;
   const words = useMemo(() => sv ? spokenWords(sv.parts, numbers) : [], [sv, numbers]);
   const solveEnv = useMemo(() => sv && sv.parts.some(p => p.words.length) ? { duration: sv.duration, wordAt: wordAtOf(sv.parts, numbers) } : undefined, [sv, numbers]);
@@ -158,24 +168,37 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   }, [sv, saved, data, errors.length]);
   const layers = useMemo(() => layersById(frame), [frame]);
 
-  // Render: the look's components compiled for the scene, once.
+  // Render: the look's components compiled for the scene, once (again when their code is saved: codeRev).
+  const [codeRev, setCodeRev] = useState(0), compiledSource = useRef('');
+  const compiledKey = sv ? `${sv.key}#${codeRev}#${lookTry ? JSON.stringify(lookTry) : ''}` : '';
   useEffect(() => {
-    if (mode !== 'render' || !sv || compiled?.scene === sv.key) return;
+    if (mode !== 'render' || !sv || compiled?.scene === compiledKey) return;
     let gone = false;
     Promise.all([motionApi.source(doc.id, sv.key), loadAssetImages(doc)]).then(([{ source, missing }]) => {
       if (gone) return;
-      // a 3D world is built and drawn by Three.js on a canvas of its own, laid into the stage
+      compiledSource.current = source;
+      // a 3D world is built and drawn by Three.js on a canvas of its own, laid into the stage; a turn of the look being
+      // tried runs after the look's code, before any part is built
       if (sv.seq.dim === '3d') {
-        try { const glc = document.createElement('canvas'); glc.width = W; glc.height = H; setCompiled({ scene: sv.key, made: null, r3: new Renderer3D(glc, compile3D(source)), missing }); }
-        catch (e) { setCompiled({ scene: sv.key, made: null, missing, error: (e as Error).message }); }
+        const at = source.lastIndexOf('return { components: __components'), tried = lookTry && at >= 0 ? source.slice(0, at) + lookPatchSource(lookTry) + source.slice(at) : source;
+        try { const glc = document.createElement('canvas'); glc.width = W; glc.height = H; setCompiled({ scene: compiledKey, made: null, r3: new Renderer3D(glc, compile3D(tried)), missing }); }
+        catch (e) { setCompiled({ scene: compiledKey, made: null, missing, error: (e as Error).message }); }
         return;
       }
-      try { setCompiled({ scene: sv.key, made: compileComponents(source), missing }); }
-      catch (e) { setCompiled({ scene: sv.key, made: null, missing, error: (e as Error).message }); }
-    }, e => !gone && setCompiled({ scene: sv.key, made: null, missing: [], error: (e as Error).message }));
+      try { setCompiled({ scene: compiledKey, made: compileComponents(source), missing }); }
+      catch (e) { setCompiled({ scene: compiledKey, made: null, missing, error: (e as Error).message }); }
+    }, e => !gone && setCompiled({ scene: compiledKey, made: null, missing: [], error: (e as Error).message }));
     return () => { gone = true; };
-  }, [mode, sv, compiled?.scene, doc]);
+  }, [mode, sv, compiled?.scene, compiledKey, lookTry, doc]);
   useEffect(() => () => compiled?.r3?.dispose(), [compiled]);
+  // The motion graph saved anywhere else (a take written by hand, a part's code, the chat, a run): the graph fetched
+  // again, and the Render built again only when the code it was compiled from has changed
+  const sceneKey = sv?.key;
+  useEffect(() => onServerEvent<{ name: string }>('cs-motion:motion-changed', ({ name }) => {
+    if (name !== doc.id) return;
+    load();
+    if (sceneKey && compiledSource.current) motionApi.source(doc.id, sceneKey).then(({ source }) => { if (source !== compiledSource.current) setCodeRev(n => n + 1); }, () => undefined);
+  }), [doc.id, load, sceneKey]);
 
   // Drawing the stage.
   const canvas = useRef<HTMLCanvasElement>(null), hits = useRef<Hit[]>([]);
@@ -187,7 +210,16 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     const only = alone && selected ? new Set([selected]) : null;
     if (sv.seq.dim === '3d') {
       // a 3D world: drawn by its renderer, or seen from above as footprints (to pick by in both)
-      if (mode === 'render' && compiled?.r3) { compiled.r3.draw(c, only ? { ...frame, layers: frame.layers.filter(l => only.has(l.id)) } : frame); hits.current = []; }
+      if (mode === 'render' && compiled?.r3) {
+        // the view being turned (Camera), else the scene's own
+        const shown = camView ? { ...frame, ...orbitView3d(camView) } : frame, drawn = only ? { ...shown, layers: shown.layers.filter(l => only.has(l.id)) } : shown;
+        compiled.r3.draw(c, drawn);
+        // picked by where each node shows, the smallest box last so it wins over what it stands on
+        const boxes = compiled.r3.nodes(drawn).sort((a, b) => b.rect[2] * b.rect[3] - a.rect[2] * a.rect[3]);
+        hits.current = boxes.map(n => { const [x, y, w, h] = n.rect; return { id: n.id, pts: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] as [number, number][] }; });
+        const on = selected && boxes.find(n => n.id === selected);
+        if (on) { c.save(); c.strokeStyle = '#e8603c'; c.lineWidth = 2; c.setLineDash([8, 5]); c.strokeRect(...on.rect); c.restore(); }
+      }
       else hits.current = paintWorld3d(c, frame, { selected, only });
       return;
     }
@@ -210,17 +242,60 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     } else {
       hits.current = paintWireframe(c, frame, { mode: mode === 'render' ? 'camera' : eye, world, selected, only });
     }
-  }, [mode, eye, frame, world, selected, alone, compiled, sv, t]);
+  }, [mode, eye, frame, world, selected, alone, compiled, sv, t, camView]);
   // A click selects the node under it. Dragged on the stage, a node moves its place for the whole scene (Layout: its
   // `at`), or is keyed where it is put at the playhead (Animate: a key in the keys clip running there, else a short
   // move into it, set by hand). Kept as ops when let go.
   const pressStage = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect(), k = W / r.width;
+    // a 3D world's camera turned by hand: drag to turn round its target, Shift-drag to slide it over the ground
+    const r3 = mode === 'render' && sv?.seq.dim === '3d' ? compiled?.r3 : undefined;
+    if (r3 && frame && tool3d === 'camera' && e.button === 0) {
+      const base = camView ?? orbitOf(frame.view3d);
+      if (!base) return;
+      const x0 = e.clientX, y0 = e.clientY, g0 = r3.groundPoint((x0 - r.left) * k, (y0 - r.top) * k, base[1]);
+      const move = (ev: PointerEvent) => {
+        const next = [...base] as Orbit3D;
+        if (ev.shiftKey && g0) {
+          const g = r3.groundPoint((ev.clientX - r.left) * k, (ev.clientY - r.top) * k, base[1]);
+          if (g) { next[0] = base[0] - (g[0] - g0[0]); next[2] = base[2] - (g[1] - g0[1]); }
+        } else { next[3] = base[3] - (ev.clientX - x0) * .3; next[4] = Math.min(89, Math.max(4, base[4] + (ev.clientY - y0) * .2)); }
+        setCamView(next.map(v => Math.round(v * 100) / 100) as Orbit3D);
+      };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+      return;
+    }
     const hit = hitAt(hits.current, (e.clientX - r.left) * k, (e.clientY - r.top) * k);
     const id = hit && hit.includes('/') && !layers.has(hit) ? hit.split('/')[0] : hit;
     setSelected(id); setClipSel(null);
     const node = id ? sv?.seq.instances.find(n => n.id === id) : undefined;
-    // (a 3D world's nodes are moved on the ground: not by this 2D drag)
+    // a 3D world's node moved over the ground it stands on (Layout: its place; Animate: a key at the playhead)
+    if (r3 && sv && node && node.type !== 'camera' && frame && !errors.length && !edit.busy && e.button === 0 && saved) {
+      const ny = node.at.y ?? 0, g0 = r3.groundPoint((e.clientX - r.left) * k, (e.clientY - r.top) * k, ny), at3 = node.at, animate = stageMode === 'animate';
+      if (!g0) return;
+      const now = layersById(evaluate(sv.seq, t, { timing: saved, defs: data!.defs })).get(node.id)?.at ?? { ...at3, z: at3.z ?? 0 };
+      let ops: Op[] | null = null, label = '';
+      const move = (ev: PointerEvent) => {
+        const g = r3.groundPoint((ev.clientX - r.left) * k, (ev.clientY - r.top) * k, ny);
+        if (!g) return;
+        const dx = g[0] - g0[0], dz = g[1] - g0[1], r1 = (v: number) => Math.round(v * 10) / 10;
+        if (!ops && Math.hypot(dx, dz) < .5) return;
+        if (animate) {
+          ops = keyOps(sv.seq, saved, node.id, t, { 'at.x': r1(now.x + dx), 'at.z': r1((now.z ?? 0) + dz) });
+          if (!ops) { setEdit({ note: tr('No room for a move into the playhead here: a keys clip ends right before it.'), error: true }); return; }
+          label = `${node.id}: ${tr('keyed at')} ${r1(now.x + dx)}, ${r1((now.z ?? 0) + dz)} ${tr('at')} ${t.toFixed(2)} s`;
+        } else {
+          ops = [{ op: 'set', path: `instances.${node.id}.at.x`, value: r1(at3.x + dx) }, { op: 'set', path: `instances.${node.id}.at.z`, value: r1((at3.z ?? 0) + dz) }];
+          label = `${node.id}: ${tr('placed at')} ${r1(at3.x + dx)}, ${r1((at3.z ?? 0) + dz)}`;
+        }
+        setDraft(preview(ops));
+        setEdit({ note: animate ? `${tr('Animate')}: ${label}` : `${tr('Layout')}: ${label} ${tr('for the whole scene')}` });
+      };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); if (ops) void commit(ops, label); };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+      return;
+    }
     if (!node || node.type === 'camera' || !sv || sv.seq.dim === '3d' || errors.length || edit.busy || e.button !== 0 || !frame) return;
     // canvas px to the node's own px: the view's zoom, and the scale of every group it sits in
     let scale = (mode === 'wire' && eye === 'world' ? world : frame.view)[2];
@@ -249,6 +324,47 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       if (ops) void commit(ops, label);
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up);
+  };
+
+  // The wheel on a 3D world's stage: scales the selected node (kept when the wheel rests), or zooms the camera being turned.
+  const wheelOps = useRef<{ ops: Op[]; label: string; timer: number } | null>(null);
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el || mode !== 'render' || sv?.seq.dim !== '3d') return;
+    const wheel = (e: WheelEvent) => {
+      const f = Math.exp(-e.deltaY * .0015);
+      if (tool3d === 'camera' && frame) {
+        e.preventDefault();
+        const base = camView ?? orbitOf(frame.view3d);
+        if (!base) return;
+        const next = [...base] as Orbit3D;
+        if (next[7]) next[7] = Math.max(5, next[7] / f); else next[5] = Math.max(5, next[5] / f);
+        setCamView(next.map(v => Math.round(v * 100) / 100) as Orbit3D);
+        return;
+      }
+      const node = selected ? sv.seq.instances.find(n => n.id === selected) : undefined;
+      if (!node || node.type === 'camera' || errors.length || edit.busy) return;
+      e.preventDefault();
+      const was = wheelOps.current, sc0 = was ? Number((was.ops[0] as { value: number }).value) : node.at.sc ?? 1;
+      const sc = Math.round(Math.min(20, Math.max(.05, sc0 * f)) * 100) / 100, ops: Op[] = [{ op: 'set', path: `instances.${node.id}.at.sc`, value: sc }];
+      if (was) clearTimeout(was.timer);
+      const label = `${node.id}: ${tr('scale')} ${sc}`;
+      setDraft(preview(ops)); setEdit({ note: `${label} ${tr('for the whole scene')}` });
+      wheelOps.current = { ops, label, timer: window.setTimeout(() => { const w = wheelOps.current; wheelOps.current = null; if (w) void commit(w.ops, w.label); }, 450) };
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
+  }, [mode, sv, tool3d, frame, camView, selected, errors.length, edit.busy, preview, commit]);
+  // The view turned by hand kept: a camera move at the playhead, from the scene's view there to this one.
+  const keepView = () => {
+    if (!sv || !camView || !frame || !saved) return;
+    const cam = cameraOf(sv.seq), camId = cam?.id ?? 'camera', orbiting = Array.isArray(cam?.params?.orbit), from = orbiting ? orbitOf(frame.view3d) : frame.view3d;
+    if (!from) return;
+    let n = 1;
+    while (sv.seq.clips.some(c => c.id === `${camId}-view-${n}`)) n++;
+    const to: Value = orbiting ? camView : orbitView3d(camView).view3d, at = Math.round(t * 100) / 100;
+    const clip = { id: `${camId}-view-${n}`, target: camId, verb: 'keys', channel: orbiting ? 'orbit' : 'view3d', start: { at }, length: .8, by: 'hand', keys: [[0, from as Value], [1, to, 'eio']] } as unknown as Clip;
+    void commit([{ op: 'clip', clip } as unknown as Op], `${camId}: ${tr('moves to this view at')} ${at.toFixed(2)} s`).then(() => setCamView(null));
   };
 
   // Playing, with the scene's voice.
@@ -293,6 +409,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       <span className="mg-meta">{data.look ? `${tr('Look')}: ${data.look}` : ''} · {sv.seq.instances.length} {tr('nodes')} · {sv.seq.clips.length} {tr('clips')}{sv.seq.made ? ` · ${tr('written by')} ${sv.seq.made.model ?? sv.seq.made.by}${andSpend(sv.seq.made.cost, sv.seq.made.spend)}` : ''}</span>
       <button type="button" className="btn ghost" disabled={!history.undo.length || edit.busy} onClick={undo} title={`${tr('Undo')} (⌘Z)${history.undo.length ? `: ${history.undo.at(-1)!.label}` : ''}`}>{tr('Undo')}</button>
       <button type="button" className="btn ghost" disabled={!history.redo.length || edit.busy} onClick={redo} title={`${tr('Redo')} (⇧⌘Z)${history.redo.length ? `: ${history.redo.at(-1)!.label}` : ''}`}>{tr('Redo')}</button>
+      {sv.seq.dim === '3d' && <button type="button" className={`btn ghost${lookOpen ? ' on' : ''}`} aria-pressed={lookOpen} onClick={() => { setLookOpen(!lookOpen); if (!lookOpen) setMode('render'); else setLookTry(null); }} title={tr('The 3D look\u2019s knobs and palette, tried on the stage')}>{tr('Look')}</button>}
       <button type="button" className="btn ghost" onClick={() => { setCompiled(null); load(); }}>{tr('Reload')}</button>
     </div>
     <div className="mg-bar mg-agent">
@@ -301,6 +418,8 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       {agent.note && <span className={`mg-note${agent.error ? ' err' : ''}`} role="status">{agent.note}</span>}
       {edit.note && <span className={`mg-note${edit.error ? ' err' : ''}`} role="status">{edit.note}</span>}
     </div>
+    {(data.stills ?? []).some(x => x.scene === sv.scene) && <StillsStrip board={doc.id} scene={sv.scene} stills={(data.stills ?? []).filter(x => x.scene === sv.scene)} lookTurn={data.lookTurn ?? null}
+      onDone={key => { setCompiled(null); load(); if (key) setSceneId(key); }} />}
 
     <div className="mg-main">
       <div className="mg-stage">
@@ -313,6 +432,14 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
             <button type="button" className={`btn ghost${stageMode === 'animate' ? ' on' : ''}`} aria-pressed={stageMode === 'animate'} onClick={() => setStageMode('animate')}>{tr('Animate')}</button>
           </div>
           <span>{stageMode === 'layout' ? tr('A node dragged here moves for the whole scene.') : `${tr('A node dragged here is keyed where you put it, at')} ${t.toFixed(2)} s.`}</span>
+          {sv.seq.dim === '3d' && mode === 'render' && <>
+            <div className="mg-seg" role="group" aria-label={tr('What dragging on the stage does')}>
+              <button type="button" className={`btn ghost${tool3d === 'move' ? ' on' : ''}`} aria-pressed={tool3d === 'move'} onClick={() => setTool3d('move')} title={tr('Drag a node over the ground; the wheel scales the selected node')}>{tr('Move')}</button>
+              <button type="button" className={`btn ghost${tool3d === 'camera' ? ' on' : ''}`} aria-pressed={tool3d === 'camera'} onClick={() => setTool3d('camera')} title={tr('Drag to turn the view, Shift-drag to slide it, the wheel to zoom')}>{tr('Camera')}</button>
+            </div>
+            {camView && <><button type="button" className="btn" disabled={!!edit.busy} onClick={keepView}>{tr('Keep this view at')} {t.toFixed(2)} s</button>
+              <button type="button" className="btn ghost" onClick={() => setCamView(null)}>{tr('Reset view')}</button></>}
+          </>}
         </div>}
         {mode === 'render' && compiled?.error && <p className="mg-note err">{compiled.error}</p>}
         {mode === 'render' && !!compiled?.missing.length && <p className="mg-note">{tr('No code yet, drawn as boxes')}: {compiled.missing.join(', ')}</p>}
@@ -320,6 +447,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       </div>
 
       <aside className="mg-side" aria-label={tr('Node')}>
+        {lookOpen && sv.seq.dim === '3d' && <LookKnobs board={doc.id} sceneKey={sv.key} onTry={setLookTry} onKept={() => { setCompiled(null); load(); }} />}
         {sv.problems.length > 0 && <section className="mg-problems">
           <h3>{tr('Problems')} ({sv.problems.length})</h3>
           <ul>{sv.problems.map((p, i) => <li key={i} className={p.level}><b>{p.where}</b> {p.message}</li>)}</ul>
@@ -334,7 +462,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
           <ClipList clips={sv.seq.clips.filter(c => c.target === camId)} sv={sv} selected={clipSel} onSelect={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} retime={retime} />
         </section>}
         {!selected && sv.seq.made?.notes && <section><p className="mg-kv"><span>{tr('staging')}</span> {sv.seq.made.notes}</p></section>}
-        {(node || nodeLayer) && selected !== camId && <NodeDetails node={node} layer={nodeLayer} id={selected!} sv={sv} data={data} typeOf={typeOf} codeState={codeState}
+        {(node || nodeLayer) && selected !== camId && <NodeDetails board={doc.id} node={node} layer={nodeLayer} id={selected!} sv={sv} data={data} typeOf={typeOf} codeState={codeState}
           clipSel={clipSel} onClip={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} retime={retime} />}
         {node && node.type !== 'camera' && retime && <NodeFields node={node} def={typeOf(node.type)} retime={retime} />}
       </aside>
@@ -346,8 +474,8 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   </div>;
 }
 
-function NodeDetails({ node, layer, id, sv, typeOf, codeState, clipSel, onClip, retime }: {
-  node?: Instance; layer?: LayerState; id: string; sv: MotionSceneView; data: MotionView; typeOf(type: string): ComponentDef | undefined; codeState(type: string): string; clipSel: string | null; onClip(c: Clip): void; retime: Retime | null;
+function NodeDetails({ board, node, layer, id, sv, typeOf, codeState, clipSel, onClip, retime }: {
+  board: string; node?: Instance; layer?: LayerState; id: string; sv: MotionSceneView; data: MotionView; typeOf(type: string): ComponentDef | undefined; codeState(type: string): string; clipSel: string | null; onClip(c: Clip): void; retime: Retime | null;
 }) {
   const type = node?.type ?? layer?.type ?? '', def = typeOf(type);
   return <section>
@@ -355,6 +483,7 @@ function NodeDetails({ node, layer, id, sv, typeOf, codeState, clipSel, onClip, 
     <p>{node?.about ?? layer?.about}</p>
     {node?.means && <p className="mg-kv"><span>{tr('stands for')}</span> {node.means}</p>}
     <p className="mg-kv"><span>{tr('component')}</span> {def?.about ?? tr('not defined')} · <i>{codeState(type)}</i>{def?.extends ? ` · ${tr('extends')} ${def.extends}` : ''}</p>
+    {sv.coded.includes(type) && <CodeHistory board={board} type={type} sceneKey={sv.seq.components?.[type] ? sv.key : undefined} />}
     {layer && <>
       <p className="mg-kv"><span>{tr('place')}</span> x {fmt(layer.at.x)} · y {fmt(layer.at.y)}{layer.at.sc !== 1 ? ` · ×${fmt(layer.at.sc)}` : ''}{layer.at.rot ? ` · ↻ ${fmt(layer.at.rot * 180 / Math.PI)}°` : ''}{layer.at.a !== 1 ? ` · a ${fmt(layer.at.a)}` : ''} · {layer.space}</p>
       {Object.keys(layer.params).length > 0 && <div className="mg-params">{Object.entries(layer.params).map(([k, v]) => <p key={k} className="mg-kv"><span>{k}</span> <code>{fmt(v)}</code></p>)}</div>}
@@ -672,4 +801,79 @@ function MotionStart({ doc, index, data, agent, onLook, onWrite }: {
     </>}
     {note.text && <p className={`mg-note${note.error ? ' err' : ''}`}>{note.text}</p>}
   </div>;
+}
+
+/** A 3D view (eye, target, lens, ortho) as the orbit that puts the camera there: [target x, y, z, yaw°, pitch°, distance, lens°, ortho]. */
+function orbitOf(v: View3D | undefined): Orbit3D | null {
+  if (!v) return null;
+  const [ex, ey, ez, tx, ty, tz, lens, ortho] = v, ox = ex - tx, oy = ey - ty, oz = ez - tz, dist = Math.hypot(ox, oy, oz) || 1;
+  const o: Orbit3D = [tx, ty, tz, Math.atan2(ox, oz) * 180 / Math.PI, Math.asin(Math.max(-1, Math.min(1, oy / dist))) * 180 / Math.PI, dist, lens];
+  if (ortho) o.push(ortho);
+  return o;
+}
+
+/**
+ * A scene's 3D stills side by side (built by the chat, or by hand), to choose from: a still that tried a turn of the
+ * look applies it to the whole video; any still can be written as a take that keeps its staging; several ticked are
+ * written as takes side by side, to compare.
+ */
+function StillsStrip({ board, scene, stills, lookTurn, onDone }: { board: string; scene: string; stills: NonNullable<MotionView['stills']>; lookTurn: string | null; onDone(key?: string): void }) {
+  const [chosen, setChosen] = useState<Set<string>>(new Set()), [busy, setBusy] = useState(''), [note, setNote] = useState<{ text: string; error?: boolean } | null>(null);
+  const run = async (what: string, work: () => Promise<string | undefined>) => {
+    setBusy(what); setNote(null);
+    try { const key = await work(); onDone(key); } catch (e) { setNote({ text: (e as Error).message, error: true }); }
+    setBusy('');
+  };
+  const take = (asset: string) => `from-${asset}`.slice(0, 48);
+  return <div className="mg-stills" aria-label={tr('The scene\u2019s stills')}>
+    <div className="mg-stills-head">
+      <b>{tr('Stills')}</b> <span className="hint">{lookTurn ? `${tr('Look turned')}: ${lookTurn}` : tr('The look as it is')}</span>
+      {chosen.size > 1 && <button type="button" className="btn" disabled={!!busy} onClick={() => void run('many', async () => {
+        setNote({ text: `${tr('Writing')} ${chosen.size} ${tr('takes side by side: a few minutes…')}` });
+        const r = await motionApi.writeMany(board, scene, [...chosen]), bad = r.takes.filter(x => x.error);
+        if (bad.length) setNote({ text: bad.map(x => `${x.still}: ${x.error}`).join(' · '), error: true });
+        setChosen(new Set());
+        return r.takes.find(x => x.key)?.key;
+      })}>{busy === 'many' ? tr('Writing…') : `${tr('Write')} ${chosen.size} ${tr('takes to compare')}`}</button>}
+      {lookTurn && <button type="button" className="btn ghost" disabled={!!busy} onClick={() => void run('back', async () => { await motionApi.applyLook(board, { back: true }); await loadMotionPlayback(board, { fresh: true }); return undefined; })}>{tr('Look: back')}</button>}
+      {note && <span className={`mg-note${note.error ? ' err' : ''}`} role="status">{note.text}</span>}
+    </div>
+    <div className="mg-stills-row">{stills.map(x => <figure key={x.asset} className={chosen.has(x.asset) ? 'on' : undefined}>
+      {x.src ? <img src={`/${x.src}`} alt={x.title} loading="lazy" /> : <div className="mg-stills-none">{tr('No picture')}</div>}
+      <figcaption>
+        <label className="mg-check"><input type="checkbox" checked={chosen.has(x.asset)} disabled={!!busy} onChange={e => setChosen(c => { const n = new Set(c); if (e.target.checked) n.add(x.asset); else n.delete(x.asset); return n; })} /> {x.title}</label>
+        <span className="mg-stills-acts">
+          {(x.parts.length > 0 || x.oneoffs.length > 0 || x.overlay) && <span className="hint">{[...x.parts.map(t => `${tr('own')} ${t}`), ...x.oneoffs.map(t => `${tr('one-off')} ${t}`), ...(x.overlay ? [tr('canvas layer')] : [])].join(' · ')}</span>}
+          {(x.parts.length > 0 || x.oneoffs.length > 0) && <button type="button" className="btn ghost" disabled={!!busy} title={tr('Make this still\u2019s own parts the video\u2019s: reshaped parts replace the video\u2019s, new ones become its parts (old code is kept)')} onClick={() => void run(`parts-${x.asset}`, async () => { await motionApi.applyStillParts(board, x.asset); await loadMotionPlayback(board, { fresh: true }); return undefined; })}>{busy === `parts-${x.asset}` ? tr('Applying…') : tr('Apply its parts')}</button>}
+          {x.look && <button type="button" className="btn ghost" disabled={!!busy} title={tr('Draw the whole video in this still\u2019s turn of the look')} onClick={() => void run(`look-${x.asset}`, async () => { await motionApi.applyLook(board, { from: x.asset }); await loadMotionPlayback(board, { fresh: true }); return undefined; })}>{busy === `look-${x.asset}` ? tr('Applying…') : tr('Apply its look')}</button>}
+          <button type="button" className="btn ghost" disabled={!!busy} title={tr('Write the scene as a take that keeps this still\u2019s staging (a minute or two)')} onClick={() => void run(`take-${x.asset}`, async () => (await motionApi.writeFromStill(board, scene, x.asset, take(x.asset))).key)}>{busy === `take-${x.asset}` ? tr('Writing…') : tr('Write a take')}</button>
+        </span>
+      </figcaption>
+    </figure>)}</div>
+  </div>;
+}
+
+
+/** A type's earlier code, kept by each hand edit (the chat's, or a restore), with a button to put each back. */
+function CodeHistory({ board, type, sceneKey }: { board: string; type: string; sceneKey?: string }) {
+  const [open, setOpen] = useState(false), [list, setList] = useState<{ at: number; lines: number }[] | null>(null), [note, setNote] = useState(''), [busy, setBusy] = useState(false);
+  const q = `type=${encodeURIComponent(type)}${sceneKey ? `&key=${encodeURIComponent(sceneKey)}` : ''}`;
+  const read = () => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/history?${q}`).then(r => r.json()).then(r => setList(r.versions ?? []), e => setNote((e as Error).message));
+  useEffect(() => { if (open && board) void read(); }, [open, board, q]); // eslint-disable-line react-hooks/exhaustive-deps
+  const restore = async (at: number) => {
+    setBusy(true); setNote('');
+    try {
+      const r = await apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/history/restore`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, key: sceneKey, at }) });
+      if (!r.ok) throw new Error((await r.json()).error ?? r.statusText);
+      await loadMotionPlayback(board, { fresh: true });
+      setNote(`${tr('Put back as it was at')} ${new Date(at).toLocaleString()}. ${tr('Reload to see it on the stage.')}`); await read();
+    } catch (e) { setNote((e as Error).message); }
+    setBusy(false);
+  };
+  return <details className="mg-history" open={open} onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}>
+    <summary>{tr('Code history')}{sceneKey ? ` · ${tr('this scene\u2019s copy')}` : ''}</summary>
+    {!list ? <p className="hint">{tr('Reading…')}</p> : !list.length ? <p className="hint">{tr('No earlier versions: its code has not been edited by hand.')}</p>
+      : <ul>{list.map(v => <li key={v.at}>{new Date(v.at).toLocaleString()} · {v.lines} {tr('lines')} <button type="button" className="btn ghost" disabled={busy} onClick={() => void restore(v.at)}>{tr('Put back')}</button></li>)}</ul>}
+    {note && <p className="mg-note" role="status">{note}</p>}
+  </details>;
 }

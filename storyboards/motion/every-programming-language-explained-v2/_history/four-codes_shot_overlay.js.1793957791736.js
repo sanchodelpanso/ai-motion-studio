@@ -1,0 +1,100 @@
+// The shot's type over the picture, scene by scene: each part draws on its own scene's clock (s from its start, d its
+// length) and its times are words of the voice (x.word), so they move when the voice does.
+const PARTS = {};
+PARTS["same-pulses"] = (function () {
+// Probes on the pins, on "oscilloscope": three small readouts, each on a pin, its trace the very bits arriving there
+const PROBES = [[726.0, 393.1, 476.0, 243.10000000000002, 1, 14], [848.2, 416.8, 888.2, 211.8, 4, 17], [932.1, 433.0, 1182.1, 313.0, 6, 19]], BYTES = ["10110010", "01101100", "11010001", "00111010", "10010111", "01011100", "11100011", "00101101"], SPEED = 20.0, BITLEN = 1.7, REF = 220.0;
+const times = (x) => ({ on: x.word("same-pulses", "oscilloscope", 0) + 0.0 - x.scenes["same-pulses"][0], off: x.word("same-pulses", "processor,", 0) + 0.6 - x.scenes["same-pulses"][0] });
+function draw(c, s, d, X) {
+  const T = times(X);
+  const k = Math.max(0, Math.min(1, (s - T.on) / .35)) * Math.max(0, Math.min(1, (T.off - s) / .5));
+  if (k <= 0) return;
+  const now = s + X.scenes['same-pulses'][0], bit = (lane, t) => { const n = Math.floor((t * SPEED - REF) / BITLEN), b = BYTES[((n % 8) + 8) % 8]; return b[lane] === '1'; };
+  c.save(); c.globalAlpha = k;
+  for (const [px, py, bx, by, lane, num] of PROBES) {
+    const W = 228, H = 92, x0 = bx - W / 2, y0 = by - H / 2;
+    // the leader from the readout to its pin, and the probe's tip on the pin
+    c.strokeStyle = 'rgba(232,236,240,.75)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx, by + (py > by ? H / 2 : -H / 2)); c.lineTo(px, py); c.stroke();
+    c.fillStyle = '#ffa630'; c.beginPath(); c.arc(px, py, 4, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(8,10,12,.88)'; c.fillRect(x0, y0, W, H); c.strokeStyle = 'rgba(232,236,240,.35)'; c.lineWidth = 1; c.strokeRect(x0 + .5, y0 + .5, W - 1, H - 1);
+    c.strokeStyle = 'rgba(232,236,240,.08)';
+    for (let gx = 1; gx < 8; gx++) { c.beginPath(); c.moveTo(x0 + gx * W / 8, y0 + 22); c.lineTo(x0 + gx * W / 8, y0 + H - 8); c.stroke(); }
+    c.fillStyle = '#9aa3ac'; c.font = '600 12px "JetBrains Mono", monospace'; c.textBaseline = 'alphabetic';
+    c.fillText('PIN ' + num, x0 + 10, y0 + 16); c.textAlign = 'right'; c.fillText('5 V', x0 + W - 10, y0 + 16); c.textAlign = 'left';
+    // the last 1.4 seconds of its pin, the newest at the right, high 5 V and low 0 V
+    const top = y0 + 32, low = y0 + H - 14, span = 1.4;
+    c.strokeStyle = '#ffa630'; c.lineWidth = 2.2; c.lineJoin = 'miter'; c.beginPath();
+    let last = null;
+    for (let i = 0; i <= 200; i++) {
+      const t = now - span + span * i / 200, v = bit(lane, t) ? top : low, x = x0 + 10 + (W - 20) * i / 200;
+      if (last === null) c.moveTo(x, v); else if (v !== last) { c.lineTo(x, last); c.lineTo(x, v); } else c.lineTo(x, v);
+      last = v;
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+;return draw;
+})();
+PARTS["the-maze"] = (function () {
+// Technical typography over the processor coming apart: the title, then what it does not know, each on its word
+const times = (x) => ([x.word("the-maze", "Pause", 0) + 0.0 - x.scenes["the-maze"][0], x.word("the-maze", "'website'", 0) + 0.0 - x.scenes["the-maze"][0], x.word("the-maze", "'list", 0) + 0.0 - x.scenes["the-maze"][0], x.word("the-maze", "'variable.'", 0) + 0.0 - x.scenes["the-maze"][0], x.word("the-maze", "'variable.'", 0) + 1.1 - x.scenes["the-maze"][0]]);
+function draw(c, s, d, X) {
+  const T = times(X);
+  const out = Math.max(0, Math.min(1, (T[4] - s) / .6)), on = (t) => Math.max(0, Math.min(1, (s - t) / .5)) * out;
+  c.save(); c.textBaseline = 'alphabetic';
+  c.globalAlpha = on(T[0]); c.fillStyle = '#e8ecf0'; c.font = '300 52px "Archivo Variable", Archivo, sans-serif'; c.fillText('Inside the processor', 60, 112);
+  c.font = '600 28px "JetBrains Mono", monospace'; c.fillStyle = '#d6dade'; let x = 62;
+  for (const [i, t] of [[1, 'NO WEBSITES'], [2, '  ·  NO NUMBERS'], [3, '  ·  NO VARIABLES']]) { c.globalAlpha = on(T[i]); c.fillText(t, x, 160); x += c.measureText(t).width; }
+  c.restore();
+}
+;return draw;
+})();
+PARTS["routes"] = (function () {
+// The pattern and what it opens: the title and what goes in, in small type (the labels on the silicon say the rest)
+const times = (x) => ({ title: 0.4 });
+function draw(c, s, d, X) {
+  const T = times(X);
+  const out = Math.max(0, Math.min(1, (d - s) / .8)), on = (t) => Math.max(0, Math.min(1, (s - t) / .5)) * out;
+  c.save();
+  c.globalAlpha = on(T.title); c.fillStyle = '#e8ecf0'; c.font = '300 52px "Archivo Variable", Archivo, sans-serif'; c.fillText('A pattern opens a path', 60, 112);
+  c.font = '600 28px "JetBrains Mono", monospace'; c.fillStyle = '#d6dade'; c.fillText('HIGH AND LOW VOLTAGES ON THE INPUT PINS', 62, 160);
+  c.restore();
+}
+;return draw;
+})();
+PARTS["bridge"] = (function () {
+// The fire's name, on "Doom": where it comes from, in small type under it
+const times = (x) => ({ on: x.word("bridge", "Doom", 0) + -0.2 - x.scenes["bridge"][0], off: x.word("bridge", "There\u2019s", 0) + 0.3 - x.scenes["bridge"][0] });
+function draw(c, s, d, X) {
+  const T = times(X);
+  const k = Math.max(0, Math.min(1, (s - T.on) / .5)) * Math.max(0, Math.min(1, (T.off - s) / .5));
+  if (k <= 0) return;
+  c.save(); c.globalAlpha = k; c.textBaseline = 'alphabetic';
+  // a soft dark band behind it, so it reads over the screen it names
+  const band = c.createLinearGradient(0, 0, 1080, 0); band.addColorStop(0, 'rgba(4,5,6,.97)'); band.addColorStop(.84, 'rgba(4,5,6,.95)'); band.addColorStop(1, 'rgba(4,5,6,0)');
+  c.fillStyle = band; c.fillRect(0, 40, 1080, 152);
+  c.fillStyle = '#e8ecf0'; c.font = '300 52px "Archivo Variable", Archivo, sans-serif'; c.fillText('The Doom fire', 60, 112);
+  c.font = '600 28px "JetBrains Mono", monospace'; c.fillStyle = '#d6dade'; c.fillText('PLAYSTATION  ·  1995  ·  SPARE CYCLES, SPENT ON FLAMES', 62, 160);
+  c.restore();
+}
+;return draw;
+})();
+function draw(c, s, d, x) { __X = x; if (__dbg(c, s)) return; return __D0(c, s, d, x); }
+let __DBGOFF = 0, __X = null;
+function __keys(o, dep) { if (!o || typeof o !== 'object' || dep > 2) return String(o).slice(0, 60); return '{' + Object.keys(o).slice(0, 25).map(k => k + ':' + (typeof o[k] === 'function' ? 'fn' : __keys(o[k], dep + 1))).join(', ') + '}'; }
+function __dbg(c, s) {
+  const h = Math.round(s * 100); if (Math.abs(s * 100 - h) > 1e-4 || h % 100 !== 77 || s > 15) return false;
+  const page = Math.floor(s), src = (globalThis.__SCR ? String(globalThis.__SCR.update) + '\n' + String(globalThis.__SCR.build) : 'NO SCR').split('\n'), lines = [];
+  for (const l of src) { for (let i = 0; i < Math.max(1, l.length); i += 100) lines.push(l.slice(i, i + 100)); }
+  c.save(); c.fillStyle = '#000'; c.fillRect(0, 0, 1600, 900); c.fillStyle = '#fff'; c.font = '600 25px monospace'; c.textBaseline = 'top';
+  const st = __DBGOFF + page * 32; c.fillText('L' + st + '/' + lines.length, 1450, 4);
+  for (let k = 0; k < 32; k++) { const l = lines[st + k]; if (l != null) c.fillText(l, 6, 4 + k * 28); }
+  c.restore(); return true;
+}
+function __D0(c, s, d, x) {
+  for (const id in PARTS) {
+    const [a, b] = x.scenes[id] || [0, -1];
+    if (s >= a && s < b) { c.save(); PARTS[id](c, s - a, b - a, x); c.restore(); }
+  }
+}

@@ -26,7 +26,27 @@ export interface Sequence {
   transition?: { kind: Transition; length: number; at?: [number, number]; scale?: number };
   /** Who wrote it, when, and what it cost, for a take an agent wrote; from "draft": completed from the planner's draft (MG-20). */
   made?: Made & { notes?: string; from?: 'draft' };
+  /** A 3D scene's own turn of the look, on top of the board's (palette, knobs, code): a hero shot darker, a rim brighter. */
+  look?: LookPatch;
+  /** Free canvas code drawn over a 3D scene's picture, on its clock (draw(c, s, d, x) in frame px), kept in this file. */
+  overlay?: { file: string };
+  /**
+   * A shot with no cuts (MG-23): the scenes this take plays through, in the video's order, the first its `scene`. Its
+   * clock starts where the first starts and runs on through each, so `length` is the whole shot's; every scene of it
+   * plays the one take from where the shot has got to, and opens on the frame the one before ended on. A word in a
+   * later scene names it (WordRef.scene).
+   */
+  span?: string[];
+  /** A span's turns of the look for some of its scenes, by scene id, on top of `look` (a shot that pulls far back needs its fog further off). */
+  looks?: Record<string, LookPatch>;
 }
+
+/**
+ * A turn of a 3D look without writing it again: palette entries (P), the look's knobs (TUNE: light, sheen, edges,
+ * grain, density…) and, past those, code run after the look's own. Kept per board (MotionDoc.lookPatch), per scene
+ * (Sequence.look) and with a 3D still that tried it.
+ */
+export interface LookPatch { palette?: Record<string, string>; tune?: Record<string, number | string>; code?: string }
 
 /** Who wrote something (an agent's take, a type's code), when, and what its model calls used: tokens, and the estimate at API prices. */
 export interface Made { by: string; model?: string; at: number; cost?: number; spend?: Spend }
@@ -75,7 +95,11 @@ export interface Clip {
   channel?: string;
   /** drive: 0 → 1 by default. */
   from?: number; to?: number;
-  /** Keys at fractions of the clip's length, so stretching keeps their shape; a key's ease is the ease into it. */
+  /**
+   * Keys at fractions of the clip's length, so stretching keeps their shape; a key's ease is the ease into it. A first
+   * key of null is wherever the property is as the clip starts (the clips before it, or its rest), so a move need not
+   * repeat where it comes from.
+   */
   keys?: [number, Value, Ease?][];
   /** When it starts in the layout, or the word it lands on. */
   start: TimeRef;
@@ -92,6 +116,8 @@ export interface Clip {
 /** A word of the narration a moment lands on (VS-05). `at` is where the layout put it, for the order and when the word is lost. */
 export interface WordRef {
   part: string;
+  /** In a span (Sequence.span), the scene whose voice the part is in; the span's first when left out. */
+  scene?: string;
   /** The word in the part's text, counted on spaces from 0. */
   word: number;
   /** The word itself, to find it again when the sentence is reworded. */
@@ -164,7 +190,7 @@ export interface MotionDoc {
    */
   look: string | { library: string; version: string; dim?: '3d' };
   /**
-   * The 3D look its 3D scenes are made in, on a board whose approach mixes 2D and 3D (MG-20): \`look\` is then its 2D
+   * The 3D look its 3D scenes are made in, on a board whose approach mixes 2D and 3D (MG-20): `look` is then its 2D
    * look, and a sequence with dim "3d" is drawn in this one.
    */
   look3d?: { library: string; version: string; dim: '3d' };
@@ -176,6 +202,23 @@ export interface MotionDoc {
    * A scene not named here plays its drawing as before.
    */
   play?: Record<string, string>;
+  /**
+   * The 3D stills the chat built (tools/motion/still3d.ts), by the asset id of their picture: one frozen moment of a
+   * scene as nodes and a camera, so a take written from it (motion/write {still}) starts from exactly that staging.
+   */
+  stills?: Record<string, {
+    scene: string; title: string; at: number; seq: Sequence; made: number; look?: LookPatch;
+    /** The take it was started from, frozen at that moment of its clock (its world, camera and turn of the look). */
+    from?: { key: string; at: number };
+    /** Parts it drew with code of its own (kept under the code folder's _stills/<asset>/), one-off objects, a canvas layer. */
+    parts?: string[]; oneoffs?: { type: string; about: string; size?: [number, number]; params?: Record<string, ParamSpec>; channels?: Record<string, ChannelSpec> }[]; overlay?: boolean;
+    /** The creator's picture it was compared with (never drawn into it). */
+    ref?: string;
+  }>;
+  /** The board's turn of its 3D look, chosen from a still's (look/apply): drawn everywhere the video plays. */
+  lookPatch?: LookPatch & { name?: string; from?: string; at?: number };
+  /** The turns it had before, the latest last, to go back to. */
+  lookHistory?: ((LookPatch & { name?: string; from?: string; at?: number }) | null)[];
 }
 
 /** The camera: the point at the centre of the frame and the zoom, as the kit's camera() keys have it. */
@@ -221,7 +264,7 @@ export interface LayerState {
 }
 
 /** A sentence of a scene's voice, its words in scene seconds (none until its clip is aligned). */
-export interface MotionPart { id: string; start: number; end: number; say?: string; pause?: string; words: { text: string; start: number; end: number }[] }
+export interface MotionPart { id: string; /** Its scene, in a span's voice (its times then on the span's clock). */ scene?: string; start: number; end: number; say?: string; pause?: string; words: { text: string; start: number; end: number }[] }
 /** A scene's graph as the Motion graph workspace shows it: its windows solved on the voice, and what is wrong with it. */
 export interface MotionSceneView {
   /** The sequence's key: the scene's id, or "<scene>@<take>". */
@@ -244,4 +287,8 @@ export interface MotionView {
   look: string | null; defs: Record<string, ComponentDef>; coded: string[]; scenes: MotionSceneView[];
   /** The take each scene plays in the video, by scene id (the motion graph's `play`). */
   play?: Record<string, string>;
+  /** The 3D stills the chat built, each with its picture and whether it tried a turn of the look. */
+  stills?: { asset: string; scene: string; title: string; at: number; made: number; look: boolean; parts: string[]; oneoffs: string[]; overlay: boolean; src: string | null }[];
+  /** The board's turn of its 3D look, by name (null: none). */
+  lookTurn?: string | null;
 }

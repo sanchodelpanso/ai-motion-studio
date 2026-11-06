@@ -37,11 +37,12 @@ import { ExploreDialog, type ExploreAsk } from './Explore.tsx';
 import type { Exploration } from './explore.ts';
 import { callsHelper, helperOf, shownThings } from './look-helpers.ts';
 import { AddStateDialog } from './LookThings.tsx';
-import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
+import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteImages, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import { noteRef } from '../chat/refs.ts';
 import { reviewerComments } from './ReviewerComments.tsx';
 import type { CommentTab } from './ReviewerComments.tsx';
 import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes, type SceneClock } from './ScenePlayer.tsx';
+import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './dev-server.ts';
 import WebglPanel from './WebglPanel.tsx';
@@ -606,17 +607,15 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
 }) {
   const choice = useEngine({ tools: false });
   const { job, last, start, cancel } = run;
-  const [editing, setEditing] = useState<{ id: string; text: string; image?: string | null } | null>(null);
+  const [editing, setEditing] = useState<{ id: string; text: string; images: string[] } | null>(null);
   const [editingUploading, setEditingUploading] = useState(false);
   const [editingError, setEditingError] = useState('');
-  const editFileInputRef = useRef<HTMLInputElement>(null);
 
   const [composerOpen, setComposerOpen] = useState(false);
   const [newText, setNewText] = useState('');
-  const [newImage, setNewImage] = useState<string | null>(null);
+  const [newImages, setNewImages] = useState<string[]>([]);
   const [newUploading, setNewUploading] = useState(false);
   const [newError, setNewError] = useState('');
-  const newFileInputRef = useRef<HTMLInputElement>(null);
 
   const [error, setError] = useState('');
   const [restyle, setRestyle] = useState<RestyleAsk | null>(null);
@@ -629,10 +628,11 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
     catch (e) { setError((e as Error).message); }
   };
   const now = useNow(job?.id);
+  // a board with no 2D look (one played from its motion graph) lists, edits and settles its comments here all the same;
+  // only applying them in 2D and changing the look need a look
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  if (!look) return null;
-  const scene = doc.scenes[index], notes = sceneNotes(doc, index);
   const [dropping, setDropping] = useState<number | null>(null);
+  const scene = doc.scenes[index], notes = sceneNotes(doc, index);
   // A must-keep line a comment collides with, dropped from the plan (a revision of it), so the comment can apply.
   const dropKeep = async (n: EditNote, k: number) => {
     const line = scene.keep![k];
@@ -647,26 +647,28 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
   // Applying comments waits only for a run on the scenes they touch (and the scene before a cut they span); changing
   // the look itself, for any run on it. Runs on other scenes go on beside them.
   const notesHeld = (items: EditNote[]) => {
+    if (!look) return undefined;
     const work = items.map(n => noteWork(doc, n)), cuts = work.flatMap(w => w.cuts);
     return blockedBy(doc, run.jobs, { look: look.id, whole: false, scenes: withCutsBefore(doc, [...work.flatMap(w => w.revise.map(r => r.scene)), ...cuts], cuts) });
   };
-  const sceneHeld = blockedBy(doc, run.jobs, { look: look.id, whole: false, scenes: [scene.id] });
-  const lookHeld = blockedBy(doc, run.jobs, { look: look.id, whole: true, scenes: [] });
+  const sceneHeld = look ? blockedBy(doc, run.jobs, { look: look.id, whole: false, scenes: [scene.id] }) : undefined;
+  const lookHeld = look ? blockedBy(doc, run.jobs, { look: look.id, whole: true, scenes: [] }) : undefined;
   const at = (n: EditNote) => `${Math.max(0, n.start - scene.start).toFixed(1)} s`;
   const apply = async (items: EditNote[]) => {
+    if (!look) return;
     setError('');
     const work = items.map(n => noteWork(doc, n)), cuts = [...new Set(work.flatMap(w => w.cuts))];
     const scenes = [...new Set([...work.flatMap(w => w.revise.map(r => r.scene)), ...cuts])];
     try { await start({ look: look.id, notes: items.map(n => n.id), scenes, frames: cutFrames(doc, look, cuts), ...engineOf(choice) }); } catch (e) { setError((e as Error).message); }
   };
-  const change = (id: string, c: { text?: string; image?: string | null; done?: EditNote['done'] | null }) => onPatch({ notes: { change: { [id]: c } } });
+  const change = (id: string, c: { text?: string; images?: string[] | null; done?: EditNote['done'] | null }) => onPatch({ notes: { change: { [id]: c } } });
   /** A note declined because it changes how the look draws a thing: that change, asked of the look. */
   const lookChange = (n: EditNote): RestyleAsk | null => {
     const m = /draws\s+(.+?):\s*apply it to the look/i.exec(n.declined?.reason ?? ''), said = m?.[1].trim().toLowerCase();
     const e = said && doc.entities?.find(x => x.name.toLowerCase() === said || x.id === said || said.includes(x.name.toLowerCase()));
     if (!e) return null;
-    const from = scenesPointedTo(doc, index, n.text).map(i => doc.scenes[i].id).find(id => look.scenes[id]);
-    return { thing: e.id, change: noteWords(n.text), ...(from && { from }), ...(n.image && { image: n.image }) };
+    const from = scenesPointedTo(doc, index, n.text).map(i => doc.scenes[i].id).find(id => look?.scenes[id]);
+    return { thing: e.id, change: noteWords(n.text), ...(from && { from }), ...(noteImages(n)[0] && { image: noteImages(n)[0] }) };
   };
   const save = (n: EditNote) => {
     if (!editing) return;
@@ -674,82 +676,42 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
     const content = editing.text.trim() || tr('See attached image');
     change(n.id, {
       text: `${content}${area}`,
-      image: editing.image !== undefined ? (editing.image || null) : undefined,
+      images: editing.images,
     });
     setEditing(null);
   };
 
-  const uploadEditImage = async (file: File) => {
-    if (!file.type.startsWith('image/')) {
-      setEditingError(tr('Use a PNG, JPEG, WebP or GIF image.'));
-      return;
-    }
-    setEditingUploading(true);
-    setEditingError('');
+  const uploadMany = async (files: File[], room: number, busy: (b: boolean) => void, fail: (m: string) => void): Promise<string[]> => {
+    const good = files.filter(f => f.type.startsWith('image/')).slice(0, Math.max(0, room)), paths: string[] = [];
+    if (!good.length) { if (files.length) fail(tr('Use a PNG, JPEG, WebP or GIF image.')); return []; }
+    busy(true); fail('');
     try {
-      const ext = file.name && file.name.includes('.') ? '' : `.${file.type.split('/')[1] || 'png'}`;
-      const safeFile = ext ? new File([file], `${file.name || 'image'}${ext}`, { type: file.type }) : file;
-      const res = await api.uploadReference(safeFile);
-      setEditing(prev => prev ? ({ ...prev, image: res.path }) : null);
-    } catch (e) {
-      setEditingError((e as Error).message || tr('Failed to upload image.'));
-    } finally {
-      setEditingUploading(false);
-    }
+      for (const file of good) {
+        const ext = file.name && file.name.includes('.') ? '' : `.${file.type.split('/')[1] || 'png'}`;
+        paths.push((await api.uploadReference(ext ? new File([file], `${file.name || 'image'}${ext}`, { type: file.type }) : file)).path);
+      }
+    } catch (e) { fail((e as Error).message || tr('Failed to upload image.')); }
+    finally { busy(false); }
+    return paths;
   };
-
+  const uploadEditImages = async (files: File[]) => {
+    const got = await uploadMany(files, MAX_NOTE_PICTURES - (editing?.images.length ?? 0), setEditingUploading, setEditingError);
+    if (got.length) setEditing(prev => prev ? ({ ...prev, images: [...prev.images, ...got].slice(0, MAX_NOTE_PICTURES) }) : null);
+  };
+  const uploadNewImages = async (files: File[]) => {
+    const got = await uploadMany(files, MAX_NOTE_PICTURES - newImages.length, setNewUploading, setNewError);
+    if (got.length) setNewImages(list => [...list, ...got].slice(0, MAX_NOTE_PICTURES));
+  };
   const handleEditPaste = async (e: React.ClipboardEvent) => {
-    const items = e.clipboardData?.items;
-    if (!items) return;
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
-      if (item.type.startsWith('image/')) {
-        e.preventDefault();
-        const file = item.getAsFile();
-        if (file) await uploadEditImage(file);
-        return;
-      }
-    }
+    const files = imagesIn(e.clipboardData?.items);
+    if (files.length) { e.preventDefault(); await uploadEditImages(files); }
   };
-
-  const uploadNewImage = async (file: File) => {
-    if (!file.type.startsWith('image/')) {
-      setNewError(tr('Use a PNG, JPEG, WebP or GIF image.'));
-      return;
-    }
-    setNewUploading(true);
-    setNewError('');
-    try {
-      const ext = file.name && file.name.includes('.') ? '' : `.${file.type.split('/')[1] || 'png'}`;
-      const safeFile = ext ? new File([file], `${file.name || 'image'}${ext}`, { type: file.type }) : file;
-      const res = await api.uploadReference(safeFile);
-      setNewImage(res.path);
-    } catch (e) {
-      setNewError((e as Error).message || tr('Failed to upload image.'));
-    } finally {
-      setNewUploading(false);
-    }
-  };
-
   const handleNewPaste = async (e: React.ClipboardEvent) => {
-    const items = e.clipboardData?.items;
-    if (!items) return;
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
-      if (item.type.startsWith('image/')) {
-        e.preventDefault();
-        const file = item.getAsFile();
-        if (file) {
-          if (!composerOpen) setComposerOpen(true);
-          await uploadNewImage(file);
-        }
-        return;
-      }
-    }
+    const files = imagesIn(e.clipboardData?.items);
+    if (files.length) { e.preventDefault(); await uploadNewImages(files); }
   };
-
   const submitNewComment = async () => {
-    if (!newText.trim() && !newImage) return;
+    if (!newText.trim() && !newImages.length) return;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
     const text = newText.trim() || tr('See attached image');
     const at = scene.start;
@@ -760,18 +722,18 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
           start: at,
           end: Math.min(scene.end, at + 1),
           text,
-          ...(newImage && { image: newImage }),
+          ...(newImages.length && { images: newImages }),
           at: Date.now(),
         }],
       },
     });
     setNewText('');
-    setNewImage(null);
+    setNewImages([]);
     setComposerOpen(false);
   };
 
   return <div className="build-panel sections scene-comments-list">
-    <p className="hint">{tr('Comment on an area with the player’s comment tool. Applying a comment redraws only what it touches, in 2D.')}</p>
+    <p className="hint">{look ? tr('Comment on an area with the player’s comment tool. Applying a comment redraws only what it touches, in 2D.') : tr('Comment on an area with the player’s comment tool. This board plays from its motion graph: ask the chat to apply a comment.')}</p>
 
     {!composerOpen ? (
       <div className="actions" style={{ marginTop: 0 }}>
@@ -782,101 +744,46 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
     ) : (
       <div className="note-card note-composer" onPaste={handleNewPaste} onDragOver={e => e.preventDefault()} onDrop={e => {
         e.preventDefault();
-        const file = e.dataTransfer.files?.[0];
-        if (file && file.type.startsWith('image/')) void uploadNewImage(file);
+        void uploadNewImages(imagesIn(e.dataTransfer.files));
       }}>
         <header>
           <span className="mono">{tr('New comment')} · {tr('Scene')} {pad2(index + 1)}</span>
         </header>
         <textarea autoFocus rows={3} placeholder={tr('Write a comment for this scene…')} value={newText} onChange={e => setNewText(e.target.value)} />
-        <div className="comment-attach-area">
-          {newUploading ? (
-            <div className="comment-attach-loading"><span className="scene-spinner" /> {tr('Uploading image…')}</div>
-          ) : newImage ? (
-            <div className="comment-attached-preview">
-              <a href={noteImageUrl(newImage)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
-                <img src={noteImageUrl(newImage)} alt={tr('Attached reference')} />
-              </a>
-              <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setNewImage(null)}><X className="glyph" /></button>
-            </div>
-          ) : (
-            <div className="comment-attach-bar">
-              <button type="button" className="quiet comment-attach-btn" onClick={() => newFileInputRef.current?.click()} title={tr('Attach image from computer (or paste with Cmd+V / Ctrl+V)')}>
-                <ImagePlus />
-                {tr('Attach image')}
-              </button>
-              <span className="comment-attach-tip">{tr('or paste (Ctrl/Cmd+V)')}</span>
-            </div>
-          )}
-          <input ref={newFileInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={e => {
-            const f = e.target.files?.[0];
-            if (f) void uploadNewImage(f);
-            e.target.value = '';
-          }} />
-          {newError && <p className="error comment-attach-error">{newError}</p>}
-        </div>
+        <NotePictures images={newImages} busy={newUploading} error={newError} onAdd={files => void uploadNewImages(files)} onRemove={i => setNewImages(list => list.filter((_, k) => k !== i))} />
         <div className="actions">
-          <button type="button" className="go" disabled={(!newText.trim() && !newImage) || newUploading} onClick={submitNewComment}>{tr('Add comment')}</button>
-          <button type="button" className="quiet" onClick={() => { setComposerOpen(false); setNewText(''); setNewImage(null); }}>{tr('Cancel')}</button>
+          <button type="button" className="go" disabled={(!newText.trim() && !newImages.length) || newUploading} onClick={submitNewComment}>{tr('Add comment')}</button>
+          <button type="button" className="quiet" onClick={() => { setComposerOpen(false); setNewText(''); setNewImages([]); }}>{tr('Cancel')}</button>
         </div>
       </div>
     )}
 
     {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
-      : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}<RunUse from={last.finished - last.seconds * 1000} to={last.finished} /></p>}
+      : last && look && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}<RunUse from={last.finished - last.seconds * 1000} to={last.finished} /></p>}
     {error && <p className="error">{error}</p>}
     {!notes.length && !composerOpen && <p className="brief-empty">{tr('No comments on this scene yet.')}</p>}
     {notes.map(n => {
       const state = noteState(n), area = noteArea(n.text);
       return <article key={n.id} className={`note-card ${state}`}>
         <header>
-          <button type="button" className="link" onClick={() => onSeek?.(n)} title={tr('Show this moment in the player')}>{tr('Note')} {n.n} · {at(n)}</button>
+          <button type="button" className="link" onClick={() => onSeek?.(n)} title={tr('Show this moment in the player')}>{tr('Note')} {n.n} · {at(n)}{n.by ? ` · ${tr(n.by)}` : ''}</button>
           <span className={`status-pill ${state === 'done' ? 'ready' : state === 'declined' ? 'warning' : 'rendering'}`}>{state === 'done' ? (n.done!.run !== undefined ? tr('Applied') : tr('Done')) : state === 'declined' ? tr('Not applied') : tr('Open')}</span>
         </header>
         {editing?.id === n.id ? (
           <div className="note-edit-box" onPaste={handleEditPaste} onDragOver={e => e.preventDefault()} onDrop={e => {
             e.preventDefault();
-            const file = e.dataTransfer.files?.[0];
-            if (file && file.type.startsWith('image/')) void uploadEditImage(file);
+            void uploadEditImages(imagesIn(e.dataTransfer.files));
           }}>
             <textarea autoFocus rows={3} value={editing.text} onChange={e => setEditing(prev => prev ? ({ ...prev, text: e.target.value }) : null)} aria-label={tr('The comment')} />
-            <div className="comment-attach-area">
-              {editingUploading ? (
-                <div className="comment-attach-loading"><span className="scene-spinner" /> {tr('Uploading image…')}</div>
-              ) : editing.image ? (
-                <div className="comment-attached-preview">
-                  <a href={noteImageUrl(editing.image)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
-                    <img src={noteImageUrl(editing.image)} alt={tr('Attached reference')} />
-                  </a>
-                  <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setEditing(prev => prev ? ({ ...prev, image: null }) : null)}><X className="glyph" /></button>
-                </div>
-              ) : (
-                <div className="comment-attach-bar">
-                  <button type="button" className="quiet comment-attach-btn" onClick={() => editFileInputRef.current?.click()} title={tr('Attach image from computer (or paste with Cmd+V / Ctrl+V)')}>
-                    <ImagePlus />
-                    {tr('Attach image')}
-                  </button>
-                  <span className="comment-attach-tip">{tr('or paste (Ctrl/Cmd+V)')}</span>
-                </div>
-              )}
-              <input ref={editFileInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={e => {
-                const f = e.target.files?.[0];
-                if (f) void uploadEditImage(f);
-                e.target.value = '';
-              }} />
-              {editingError && <p className="error comment-attach-error">{editingError}</p>}
-            </div>
+            <NotePictures images={editing.images} busy={editingUploading} error={editingError} onAdd={files => void uploadEditImages(files)}
+              onRemove={i => setEditing(prev => prev ? ({ ...prev, images: prev.images.filter((_, k) => k !== i) }) : null)} />
           </div>
         ) : (
           <>
             <p className="note-words">{noteWords(n.text)}</p>
-            {n.image && (
-              <div className="note-image-preview">
-                <a href={noteImageUrl(n.image)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
-                  <img src={noteImageUrl(n.image)} alt={tr('Attached image')} />
-                </a>
-              </div>
-            )}
+            {!!noteImages(n).length && <div className="note-image-preview note-image-list">
+              {noteImages(n).map((src, k) => <a key={`${src}-${k}`} href={noteImageUrl(src)} target="_blank" rel="noreferrer" title={tr('Open full image')}><img src={noteImageUrl(src)} alt={`${tr('Attached image')} ${k + 1}`} /></a>)}
+            </div>}
           </>
         )}
         {area && <p className="scene-subtle">{tr('Area')} x {Math.round(area[0] * 100)}–{Math.round((area[0] + area[2]) * 100)}%, y {Math.round(area[1] * 100)}–{Math.round((area[1] + area[3]) * 100)}%</p>}
@@ -895,13 +802,14 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
           </li>)}</ul></details>}
         </div>}
         {state === 'done' && n.done!.reply && <p className="note-reply"><b>{tr('What changed')}:</b> {n.done!.reply}</p>}
+        {n.replies?.map((r, k) => <p key={k} className="note-reply"><b>{tr(r.by)}{r.verdict ? ` · ${r.verdict === 'accepted' ? tr('accepted') : tr('opened again')}` : ''}:</b> {r.text}</p>)}
         <div className="actions">
           {editing?.id === n.id ? <>
-            <button className="go" disabled={(!editing.text.trim() && !editing.image) || editingUploading} onClick={() => save(n)}>{tr('Save')}</button>
+            <button className="go" disabled={(!editing.text.trim() && !editing.images.length) || editingUploading} onClick={() => save(n)}>{tr('Save')}</button>
             <button className="quiet" onClick={() => setEditing(null)}>{tr('Cancel')}</button>
           </> : state !== 'done' ? <>
-            <button className="go" disabled={!!notesHeld([n]) || !choice.ready} title={notesHeld([n]) || undefined} onClick={() => apply([n])}>{state === 'declined' ? tr('Apply again') : tr('Apply in 2D')}</button>
-            <button className="quiet" disabled={!!sceneHeld} onClick={() => { setEditing({ id: n.id, text: noteWords(n.text), image: n.image ?? null }); setEditingError(''); }}>{tr('Edit')}</button>
+            {look && <button className="go" disabled={!!notesHeld([n]) || !choice.ready} title={notesHeld([n]) || undefined} onClick={() => apply([n])}>{state === 'declined' ? tr('Apply again') : tr('Apply in 2D')}</button>}
+            <button className="quiet" disabled={!!sceneHeld} onClick={() => { setEditing({ id: n.id, text: noteWords(n.text), images: noteImages(n) }); setEditingError(''); }}>{tr('Edit')}</button>
             <button className="quiet" disabled={!!sceneHeld} onClick={() => change(n.id, { done: { at: Date.now() } })}>{tr('Mark done')}</button>
           </> : <button className="quiet" onClick={() => change(n.id, { done: null })}>{tr('Reopen')}</button>}
           {editing?.id !== n.id && <button className="quiet" onClick={() => void copyRef(n)} title={`${tr('Copy its reference, to paste into a chat')}: ${noteRef(doc.id, n.n)}`}>
@@ -910,12 +818,12 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
         </div>
       </article>;
     })}
-    {open.length > 1 && <div className="actions">
+    {look && open.length > 1 && <div className="actions">
       <button className="go" disabled={!!notesHeld(open) || !choice.ready} title={notesHeld(open) || undefined} onClick={() => apply(open)}>{tr('Apply all')} {open.length} {tr('in 2D')}</button>
     </div>}
     <EngineNote choice={choice} />
-    {restyle && <RestyleDialog doc={doc} look={look} run={run} ask={restyle} onClose={() => setRestyle(null)} />}
-    {addState && <AddStateDialog doc={doc} look={look} thing={addState.thing} means={addState.means} onClose={() => setAddState(null)} />}
+    {look && restyle && <RestyleDialog doc={doc} look={look} run={run} ask={restyle} onClose={() => setRestyle(null)} />}
+    {look && addState && <AddStateDialog doc={doc} look={look} thing={addState.thing} means={addState.means} onClose={() => setAddState(null)} />}
   </div>;
 }
 

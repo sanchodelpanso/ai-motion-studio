@@ -47,6 +47,26 @@ export function onChatInsert(take: (text: string) => void): () => void {
   return () => window.removeEventListener(INSERT, drain);
 }
 
+/** Open a chat of this page's in the drawer (a review loop just started): the drawer opens, and shows it once it is there. */
+const CHAT_OPEN = 'cs-motion:chat-open';
+let openWaiting: string | null = null;
+export function openChat(id: string) {
+  openWaiting = id;
+  window.dispatchEvent(new Event(CHAT_OPEN));
+}
+/** Hear that a chat is to be opened (to open the drawer); the chat is taken by onOpenChat. */
+export function onOpenChatAsked(heard: () => void): () => void {
+  window.addEventListener(CHAT_OPEN, heard);
+  return () => window.removeEventListener(CHAT_OPEN, heard);
+}
+/** Take the chat to open: the one waiting now, and those after. */
+export function onOpenChat(take: (id: string) => void): () => void {
+  const drain = () => { const id = openWaiting; openWaiting = null; if (id) take(id); };
+  drain();
+  window.addEventListener(CHAT_OPEN, drain);
+  return () => window.removeEventListener(CHAT_OPEN, drain);
+}
+
 /** Open an asset's details on the Assets tab (a followed chat reference), once the tab has drawn its grid. */
 const ASSET_OPEN = 'cs-motion:asset-open';
 export const openAsset = (asset: string) => window.dispatchEvent(new CustomEvent<string>(ASSET_OPEN, { detail: asset }));

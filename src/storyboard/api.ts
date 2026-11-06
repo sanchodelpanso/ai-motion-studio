@@ -103,7 +103,7 @@ export interface ShotDone {
 export interface ShotStatus { job: ShotJob | null; last: ShotDone | null }
 
 /** The kinds of work the API process does for a storyboard. */
-export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'stills' | 'look2d' | 'render' | 'voice' | 'assets' | 'request' | 'rewrite';
+export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'stills' | 'look2d' | 'render' | 'voice' | 'assets' | 'request' | 'rewrite' | 'components';
 
 /** One piece of work going on in the API process, or how it last ended: what the page's status bar lists. */
 export interface Activity {
@@ -174,6 +174,14 @@ export const motionApi = {
   /** The sequence agent writes a scene as a new take; answers once it is saved (a minute or two). */
   write: (board: string, scene: string, fresh: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, fresh }))
     .then(r => json<{ key: string; problems: { level: string; where: string; message: string }[]; cost: number; spend?: Spend }>(r)),
+  /** A take written from a 3D still: it keeps the still's nodes and camera at its moment. */
+  writeFromStill: (board: string, scene: string, still: string, take: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, still, take })).then(r => json<{ key: string }>(r)),
+  /** A take from each of several 3D stills, written side by side. */
+  writeMany: (board: string, scene: string, stills: string[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write-many`, send('POST', { scene, stills })).then(r => json<{ takes: { still: string; key?: string; error?: string }[] }>(r)),
+  /** A 3D still's own copies of parts made the video's. */
+  applyStillParts: (board: string, asset: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/still/apply-parts`, send('POST', { asset })).then(r => json<{ parts: string[] }>(r)),
+  /** The board's turn of its 3D look: a still's, or back to the one before. */
+  applyLook: (board: string, body: { from?: string; back?: boolean; clear?: boolean }) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/look/apply`, send('POST', body)).then(r => json<{ look: unknown; earlier: number }>(r)),
   /** The component job writes a type's code in the look (key: the take whose own type it is); answers once it is saved. */
   component: (board: string, type: string, key?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/component`, send('POST', { type, key }))
     .then(r => json<{ file: string; sheet: string | null; problems: { level: string; where: string; message: string }[]; cost: number; spend?: Spend }>(r)),

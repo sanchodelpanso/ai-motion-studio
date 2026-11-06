@@ -39,6 +39,10 @@ export async function renderStill(source: string, d: number, times: number[], as
 export async function shrinkPictures(srcs: string[], width = 768): Promise<(string | null)[]> {
   return (await (await ready()).evaluate(([s, w]) => window.__sg!.shrink(s, w), [srcs, width] as const)).map(f => (f ? strip(f) : null));
 }
+/** A part of a picture, [x, y, w, h] in percent of it: a JPEG (base64) at most `width` wide. `src`: a data: URL or a URL on this server. */
+export async function cropPicture(src: string, rect: [number, number, number, number], width = 1200): Promise<string> {
+  return strip(await (await ready()).evaluate(([s, r, w]) => window.__sg!.crop(s, r, w), [src, rect, width] as const));
+}
 /** Rows of frames side by side under headings: one JPEG (base64). */
 export async function sheet(rows: { label: string; frames: string[] }[], heads: string[], width = 640) {
   const withPrefix = rows.map(r => ({ ...r, frames: r.frames.map(f => (f.startsWith('data:') ? f : `data:image/jpeg;base64,${f}`)) }));

@@ -11,11 +11,23 @@ export interface Look3D { id: string; name: string; notes: string; style: string
 const dir = (id: string) => path.join(ROOT, 'library', 'looks3d', id);
 
 export async function readLook3d(id: string): Promise<Look3D> {
-  const meta = JSON.parse(await readFile(path.join(dir(id), 'look.json'), 'utf8').catch(() => { throw new Error(`No 3D look "${id}" in library/looks3d.`); })) as { name: string; notes: string };
+  const meta = JSON.parse(await readFile(path.join(dir(id), 'look.json'), 'utf8').catch(() => { throw new Error(`No 3D look "${id}" in library/looks3d.`); })) as { name: string; notes: string; examples?: string[] };
   const ex = path.join(dir(id), 'examples');
   const examples = await Promise.all((await readdir(ex).catch(() => [] as string[])).filter(f => f.endsWith('.js')).map(async f => ({ type: f.slice(0, -3), code: await readFile(path.join(ex, f), 'utf8') })));
   const labels = await readFile(path.join(dir(id), 'labels.js'), 'utf8').catch(() => undefined);
+  // the look's own order first (look.json "examples": the ones that show its form best), then the rest by name
+  const rank = (t: string) => { const i = (meta.examples ?? []).indexOf(t); return i < 0 ? Infinity : i; };
+  examples.sort((a, b) => rank(a.type) - rank(b.type) || a.type.localeCompare(b.type));
   return { id, name: meta.name, notes: meta.notes, style: await readFile(path.join(dir(id), 'look.js'), 'utf8'), ...(labels && { labels }), examples };
+}
+
+/**
+ * The look's examples for writing `type`: one of the same kind first (its name, or a name sharing a word with it, as
+ * "chip" for "language-chip"), then the look's own order. The component agent is shown the first two.
+ */
+export function examplesFor(look: Look3D, type: string): Look3D['examples'] {
+  const words = new Set(type.split('-')), near = (t: string) => t === type ? 2 : t.split('-').some(w => words.has(w)) ? 1 : 0;
+  return [...look.examples].sort((a, b) => near(b.type) - near(a.type));
 }
 
 /** The 3D looks in the library, by id, with their names and notes (what a storyboard can be made in). */

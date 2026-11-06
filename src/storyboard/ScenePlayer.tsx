@@ -15,6 +15,7 @@ import { beatsOf, durationOf, isPause, visualLine, type EditNote, type Look2D, t
 import { Colored } from './Sections.tsx';
 import { api } from './dev-server.ts';
 import { stillsApi } from './api.ts';
+import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { stillAt } from './StillsPanel.tsx';
 
 type Box = [number, number, number, number];
@@ -107,12 +108,11 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
   const [text, setText] = useState('');
   /** The comment is about the cut into the next scene: it spans it, so applying it connects the next scene to this one. */
   const [onCut, setOnCut] = useState(false);
-  const [attachedImage, setAttachedImage] = useState<string | null>(null);
+  const [attachedImages, setAttachedImages] = useState<string[]>([]);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageError, setImageError] = useState('');
   /** What copying the selected area did, shown for a moment. */
   const [copied, setCopied] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [objects, setObjects] = useState<FrameNode[]>([]);
   const [fonts, setFonts] = useState(0);
   const [full, setFull] = useState(false);
@@ -137,7 +137,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
     setWriting(false);
     setText('');
     setOnCut(false);
-    setAttachedImage(null);
+    setAttachedImages([]);
     setUploadingImage(false);
     setImageError('');
   };
@@ -173,18 +173,18 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
   useEffect(() => { if (seekTo && seekTo.at < s.end && seekTo.at >= s.start - 0.01) { pause(); seek(seekTo.at - s.start); } }, [seekTo?.k]);
   const seek = (sec: number) => { time.current = Math.max(0, Math.min(d - 0.01, sec)); setT(time.current); if (!playing) draw(time.current); clock.seek(s.start + time.current); };
   const comment = (on: boolean) => { setCommenting(on); cancelArea(); if (on) pause(); };
-  const uploadImageFile = async (file: File) => {
-    if (!file.type.startsWith('image/')) {
-      setImageError(tr('Use a PNG, JPEG, WebP or GIF image.'));
-      return;
-    }
-    setUploadingImage(true);
-    setImageError('');
+  // pictures for the comment: several at once (from the computer, a paste or a drop), each uploaded and appended
+  const uploadImageFiles = async (files: File[]) => {
+    const good = files.filter(f => f.type.startsWith('image/')).slice(0, Math.max(0, MAX_NOTE_PICTURES - attachedImages.length));
+    if (!good.length) { if (files.length) setImageError(tr('Use a PNG, JPEG, WebP or GIF image.')); return; }
+    setUploadingImage(true); setImageError('');
     try {
-      const ext = file.name && file.name.includes('.') ? '' : `.${file.type.split('/')[1] || 'png'}`;
-      const safeFile = ext ? new File([file], `${file.name || 'image'}${ext}`, { type: file.type }) : file;
-      const res = await api.uploadReference(safeFile);
-      setAttachedImage(res.path);
+      const got: string[] = [];
+      for (const file of good) {
+        const ext = file.name && file.name.includes('.') ? '' : `.${file.type.split('/')[1] || 'png'}`;
+        got.push((await api.uploadReference(ext ? new File([file], `${file.name || 'image'}${ext}`, { type: file.type }) : file)).path);
+      }
+      setAttachedImages(list => [...list, ...got].slice(0, MAX_NOTE_PICTURES));
     } catch (e) {
       setImageError((e as Error).message || tr('Failed to upload image.'));
     } finally {
@@ -193,29 +193,20 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
   };
 
   const handlePaste = async (e: React.ClipboardEvent) => {
-    const items = e.clipboardData?.items;
-    if (!items) return;
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
-      if (item.type.startsWith('image/')) {
-        e.preventDefault();
-        const file = item.getAsFile();
-        if (file) {
-          if (!writing && commenting) {
-            setMarquee({ x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 });
-            setWriting(true);
-          }
-          await uploadImageFile(file);
-        }
-        return;
-      }
+    const files = imagesIn(e.clipboardData?.items);
+    if (!files.length) return;
+    e.preventDefault();
+    if (!writing && commenting) {
+      setMarquee({ x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 });
+      setWriting(true);
     }
+    await uploadImageFiles(files);
   };
 
   const area: Box | null = marquee ? [Math.min(marquee.x0, marquee.x1), Math.min(marquee.y0, marquee.y1), Math.abs(marquee.x1 - marquee.x0), Math.abs(marquee.y1 - marquee.y0)] : null;
   const covered = area ? objects.filter(o => overlaps(o.bounds, area)) : [];
   const save = async () => {
-    if (!area || (!text.trim() && !attachedImage)) return;
+    if (!area || (!text.trim() && !attachedImages.length)) return;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r2 = (v: number) => Math.round(v * 100) / 100;
     const [x, y, w, h] = area.map(v => Math.round(v * 100));
     const parts = covered.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
@@ -224,7 +215,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
     const at = s.start + time.current, next = doc.scenes[index + 1];
     // On the cut: half a second either side of it, too little of this scene to redraw it, so the next one is connected.
     const [start, end] = onCut && next ? [Math.max(s.start, s.end - CUT_SIDE), Math.min(next.end, s.end + CUT_SIDE)] : [at, Math.min(s.end, at + 1)];
-    await onPatch({ notes: { add: [{ id, start: r2(start), end: r2(end), text: words, ...(attachedImage && { image: attachedImage }), at: Date.now() }] } });
+    await onPatch({ notes: { add: [{ id, start: r2(start), end: r2(end), text: words, ...(attachedImages.length && { images: attachedImages }), at: Date.now() }] } });
     cancelArea();
     setCommenting(false);
     onCommented?.(id);
@@ -324,7 +315,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
           </>}
         </div>
       </div>}
-      {here.map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}><span>{tr('Note')} {n.n}</span></div>)}
+      {here.map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}><span>{n.by ? tr(n.by) : tr('Note')} {n.n}</span></div>)}
       {reviewers.map(({ f, a }) => <div key={f.id} className={`note-area reviewer${a.w || a.h ? '' : ' spot'}`} style={boxStyle([a.x, a.y, a.w, a.h])} title={`${f.by}: ${f.text}`}><span>{f.by}</span></div>)}
       {(!!wholeOwn.length || !!wholeReviewers.length) && <div className="frame-comments" onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
         {!!wholeOwn.length && <button type="button" className={`frame-comment own${ownNow ? ' now' : ''}`} onClick={() => onOpenComments?.('agent')}
@@ -343,8 +334,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
         onDragOver={e => e.preventDefault()}
         onDrop={e => {
           e.preventDefault();
-          const file = e.dataTransfer.files?.[0];
-          if (file && file.type.startsWith('image/')) void uploadImageFile(file);
+          void uploadImageFiles(imagesIn(e.dataTransfer.files));
         }}>
         <h3>{tr('Comment on this area')}</h3>
         <p className="hint">{tr('At')} {seconds(time.current)} {tr('of this scene')}{covered.length ? ` · ${tr('covers')} ${covered.map(o => o.label || o.type).slice(0, 6).join(', ')}` : ''}</p>
@@ -355,38 +345,13 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
         {doc.scenes[index + 1] && <label className="comment-on-cut" title={tr('The comment spans the cut: applying it rewrites how the next scene opens from this one, and redraws neither scene')}>
           <input type="checkbox" checked={onCut} onChange={e => setOnCut(e.target.checked)} /> {tr('About the cut into the next scene')}
         </label>}
-        <div className="comment-attach-area">
-          {uploadingImage ? (
-            <div className="comment-attach-loading"><span className="scene-spinner" /> {tr('Uploading image…')}</div>
-          ) : attachedImage ? (
-            <div className="comment-attached-preview">
-              <a href={noteImageUrl(attachedImage)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
-                <img src={noteImageUrl(attachedImage)} alt={tr('Attached reference')} />
-              </a>
-              <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setAttachedImage(null)}><X className="glyph" /></button>
-            </div>
-          ) : (
-            <div className="comment-attach-bar">
-              <button type="button" className="quiet comment-attach-btn" onClick={() => fileInputRef.current?.click()} title={tr('Attach image from computer (or paste with Cmd+V / Ctrl+V)')}>
-                <ImagePlus />
-                {tr('Attach image')}
-              </button>
-              <span className="comment-attach-tip">{tr('or paste (Ctrl/Cmd+V)')}</span>
-            </div>
-          )}
-          <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={e => {
-            const f = e.target.files?.[0];
-            if (f) void uploadImageFile(f);
-            e.target.value = '';
-          }} />
-          {imageError && <p className="error comment-attach-error">{imageError}</p>}
-        </div>
+        <NotePictures images={attachedImages} busy={uploadingImage} error={imageError} onAdd={files => void uploadImageFiles(files)} onRemove={i => setAttachedImages(list => list.filter((_, k) => k !== i))} />
         <div className="inspect-actions">
           <button className="quiet" onClick={cancelArea}>{tr('Cancel')}</button>
           {copied && <span className="hint" role="status">{copied}</span>}
           <button className="quiet" disabled={uploadingImage} onClick={() => void copyArea()} title={tr('Copy this area (the frame with it outlined, the area up close, and its reference) to paste into another storyboard\'s chat')}>
             <Copy className="glyph" /> {tr('Copy')}</button>
-          <button className="go" disabled={(!text.trim() && !attachedImage) || uploadingImage} onClick={save}>{tr('Add comment')}</button>
+          <button className="go" disabled={(!text.trim() && !attachedImages.length) || uploadingImage} onClick={save}>{tr('Add comment')}</button>
         </div>
       </div>}
     </div></div>{aside}</div>

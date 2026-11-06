@@ -4,7 +4,8 @@
 // one, a 2D type and a 3D one of the same name are told apart as "rack" and "rack-3d"); then every type's code written,
 // several at once, each seeing every node that uses it; then each scene's take chosen to play. Takes and code already
 // written are kept, so it can be run again after a stop.
-//   npm run mg:video -- <board> [--take agent-1] [--chapters 8] [--workers 6] [--only graphs|unify|code|play]
+//   npm run mg:video -- <board> [--take agent-1] [--chapters 8] [--workers 6] [--only graphs|unify|code|play] [--chapter <id>]
+// --chapter writes only that chapter's scenes (a pilot); unify, code and play then cover the takes written so far.
 import { existsSync } from 'node:fs';
 import { mergeSpend, type Spend } from '../src/agents/spend.ts';
 import { KIT_DEFS } from '../src/mg/kit.ts';
@@ -19,9 +20,9 @@ import { readStoryboard } from '../tools/storyboard-store.ts';
 
 const args = process.argv.slice(2);
 const flag = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
-const take = flag('--take') ?? 'agent-1', only = flag('--only'), chapters = Number(flag('--chapters') ?? 8), workers = Number(flag('--workers') ?? 6);
+const take = flag('--take') ?? 'agent-1', only = flag('--only'), chapters = Number(flag('--chapters') ?? 8), workers = Number(flag('--workers') ?? 6), oneChapter = flag('--chapter');
 const [board] = args;
-if (!board) throw new Error('Usage: npm run mg:video -- <board> [--take agent-1] [--chapters 8] [--workers 6] [--only graphs|unify|code|play]');
+if (!board) throw new Error('Usage: npm run mg:video -- <board> [--take agent-1] [--chapters 8] [--workers 6] [--only graphs|unify|code|play] [--chapter <id>]');
 const stamp = () => new Date().toLocaleTimeString('en-GB');
 const say = (line: string) => console.log(`${stamp()} ${line}`);
 let cost = 0, spend: Spend | undefined;
@@ -34,8 +35,9 @@ async function pool<T>(items: T[], n: number, fn: (item: T) => Promise<void>) {
 
 async function graphs() {
   const doc = await readStoryboard(board);
-  const order = [...new Set(doc.scenes.map(s => s.chapter))];
-  say(`Graphs: ${doc.scenes.length} scenes in ${order.length} chapters, ${chapters} side by side.`);
+  const order = [...new Set(doc.scenes.map(s => s.chapter))].filter(c => !oneChapter || c === oneChapter);
+  if (!order.length) throw new Error(`No chapter "${oneChapter}" in ${board}.`);
+  say(`Graphs: ${doc.scenes.filter(s => order.includes(s.chapter)).length} scenes in ${order.length} chapter${order.length === 1 ? '' : 's'}, ${chapters} side by side.`);
   await pool(order, chapters, async chapter => {
     for (const scene of doc.scenes.filter(s => s.chapter === chapter)) {
       const key = `${scene.id}@${take}`;

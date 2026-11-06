@@ -1,0 +1,21 @@
+{
+  "id": "dark-board",
+  "name": "Dark Board",
+  "notes": "The tour board as a hard-surface concept drawing at night: the Graph Paper Board's toylike low-poly parts on a near-black ground (#0c0f12, a very faint grid), every edge drawn as one thin even line (lighter than a dark part, darker than a light one), like a designer's technical illustration made solid, with clean matte surfaces carrying fine printed detail (the look draws the edges itself: never draw outlines in a part). Matte and flat-shaded under a soft cool sun. The palette is a dark circuit board's: a slate-teal board (#2f3e44, darker sides), copper-amber pads, pin rows and heatsinks (#d9913f), olive-green chip boards (#5a7a3c) with black dies printed in white, white and silver parts, muted blue slots, a little violet. Signals are thin glowing lines, never bold ribbons or painted halos: the look's wire, outline and ring draw thin and its bloom gives every lit line its glow (a glow under .4 opacity is not drawn). Colour, one meaning each: the signal (#ffa630) is a hot glowing amber, brighter than anything painted: what is happening now; red (#ff4d5a) only for something wrong; green (#3ddc84) for right or done; the languages' own colours only in their logos. Labels are light pills with dark type; anything drawn on the ground is chalk (P.chalk). A dive into a part goes through the x-ray: an xray node's channel k fades every face to the dark and draws every edge as a thin light line (hidden ones dimmer), the signal stays lit and parts marked solid (userData.solid, e.g. the die inside a chip) stay solid; key k up as the camera starts in, down once the next level is reached. The camera is isometric, high on one side: it turns slowly, tilts toward overhead and dives level by level (board, chip, die). Nothing spins fast, bounces or flashes. The board has no end: the look's surfaces (the motherboard, a die's floor) are endless and the print of a part melts into them, so never frame a part, a board or a die as an object on a void: the camera travels over the board from part to part. Going inside a part is an exploded view: a chip's open takes it apart into an evenly spaced stack (pins, green board, silicon with an amber edge, the printed lid) with thin chalk guide lines up its corners; stage it with the camera lower and to one side, then dive into the layer that matters.",
+  "examples": [
+    "chip",
+    "motherboard",
+    "box",
+    "code",
+    "pinout",
+    "display",
+    "die",
+    "checker",
+    "logo",
+    "move",
+    "value",
+    "game",
+    "collector",
+    "xray"
+  ]
+}

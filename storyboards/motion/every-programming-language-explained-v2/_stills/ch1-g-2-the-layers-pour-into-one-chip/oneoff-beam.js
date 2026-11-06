@@ -1,0 +1,2 @@
+function build(p) { const g = new THREE.Group(), h = Number(p.h) || 100; const m = new THREE.Mesh(new THREE.BoxGeometry(.7, h, .7).translate(0, h / 2, 0), glow(P.signal)); m.userData.flat = true; g.add(m); return g; }
+function update() {}

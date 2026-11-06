@@ -4,11 +4,12 @@
 // run of its ending, reads what happened since its last answer in place of a new message. A CLI turn is one prompt, so the conversation is
 // written into it, the newest whole and the oldest cut short.
 import { findChatRefs } from '../../src/chat/refs.ts';
-import { LIBRARY_SCOPE, MAX_WAKES, sizeText, timeText, type Chat, type ChatMessage, type PageContext } from '../../src/chat/types.ts';
+import { LIBRARY_SCOPE, MAX_WAKES, sizeText, timeText, type Chat, type ChatMessage, type LoopAgent, type PageContext } from '../../src/chat/types.ts';
 import { MAX_EXTRA_CHARS } from '../../src/storyboard/regenerate.ts';
 import { decisionsText, readDecisions } from './decisions.ts';
 import { board, catalog, describeRef } from './index.ts';
 import { readMotion } from '../motion/store.ts';
+import type { MotionDoc } from '../../src/mg/types.ts';
 
 export const CHAT_GUIDE = `You are the creator's collaborator inside Explanation Motion Studio, the app where they make explainer videos. They talk to you in a chat beside their work, the way they would with someone in the room: they ask, you look, answer, and make the changes they ask for.
 
@@ -103,14 +104,30 @@ You can also search the web (WebSearch) and read a page (WebFetch). What you kno
 export const motionGuide = (board: string, look: string, takes: string, world = false) => `THIS VIDEO IS MADE AS A MOTION GRAPH
 Its scenes are graphs, not canvas code: nodes described in words and placed on the frame, their clips timed to the voice's words (data, no code); each kind of thing (a component type) has its code written once in the video's look, ${look}, and every node of it is drawn live from that code. On this storyboard, this replaces "A still first, then the drawing" above: never write a scene's draw(c, s, d), edit_drawing or edit_shared for it, and start no look2d run. Its graphs now: ${takes}.
 A STILL, THEN THE GRAPH, THEN THE CODE
-1. When the creator talks about drawing, rendering or producing a scene, propose a still first, ${world ? `a picture of its key moment: its scenes are built as a 3D world, so the still is a picture, not canvas code: a concept still (sketch) of that moment as the world's look has things, or a picture the creator gave, set with set_stills and asset` : `as above (set_stills, one key moment), drawn in the video's look: look "${look}"`}. The still is what the graph is staged from: its picture goes to the agent that writes the graph.${world ? ' In a 3D world the graph places things in world units, under a 3D camera (an isometric one when the scene asks for it), and its words on screen (titles, labels pinned to things, tags, arrows) are drawn over the picture.' : ''}
-2. When they like it, ask to write the scene's graph: api POST /api/storyboards/${board}/motion/write {"scene": "<scene id>", "take": "<a short name: v1, v2…>", and this chat's engine fields}. It waits for their OK and takes a minute or two (about 20k tokens); the answer names the take ("<scene>@<take>") and any problems. Then read it with api GET /api/storyboards/${board}/motion/<scene>@<take>/summary and say in a few lines what it staged (its nodes, what happens on which words), and where to watch it: the Motion graph workspace (Wireframe, Play with voice) or Objects, Nodes by scene. Types it needs that the video has no code for show as dashed boxes until step 3.
+1. When the creator talks about drawing, rendering or producing a scene, propose a still first, ${world ? `a 3D still (still3d) of its key moment, built from the video's own parts and drawn in its 3D look as the video will show it: no code and no model, seconds each, so when the idea is open offer two or three (another framing, another moment). Read the parts, their params and channels with api GET /api/storyboards/${board}/motion (defs), and how a take of the scene or the one before places them (…/motion/<key>/summary), so the world matches; a scene that plays inside a shot (below) is stilled from the shot itself (still3d from: {key, at: <seconds on its clock>}), its world, camera and look as they are at that moment, with only what the idea changes given as nodes. When the creator wants one changed, build it again with replace; when they pick one, set_stills with its asset. A kind of part the video has no code for cannot be in a still: stage the moment with the parts it has and say what the take will add (step 3). A sketch is only for an idea no part shows yet` : `as above (set_stills, one key moment), drawn in the video's look: look "${look}"`}. The still is what the graph is staged from: its picture goes to the agent that writes the graph.${world ? ' In a 3D world the graph places things in world units, under a 3D camera (an isometric one when the scene asks for it), and its words on screen (titles, labels pinned to things, tags, arrows) are drawn over the picture.' : ''}
+2. When they like it, ask to write the scene's graph: api POST /api/storyboards/${board}/motion/write {"scene": "<scene id>", "take": "<a short name: v1, v2…>",${world ? ' "still": "<the picked 3D still\'s asset>" (the take keeps its nodes and camera at its moment),' : ''} and this chat's engine fields}. It waits for their OK and takes a minute or two (about 20k tokens); the answer names the take ("<scene>@<take>") and any problems. Then read it with api GET /api/storyboards/${board}/motion/<scene>@<take>/summary, look at it with look_at (key: "<scene>@<take>"; it draws the take as the players do), and say in a few lines what it staged (its nodes, what happens on which words), and where to watch it: the Motion graph workspace (Wireframe, Play with voice) or Objects, Nodes by scene. Types it needs that the video has no code for show as dashed boxes until step 3.
 3. When they approve the graph, ask to write the code of every type it places that has none: api POST /api/storyboards/${board}/motion/components {"key": "<scene>@<take>", and this chat's engine fields}. It waits for their OK and runs in the background (about a minute and 50–60k tokens a new type; a type the video has already is reused, not written again); a note says how it ended. Say what it starts and end your answer.
 4. When it has ended, offer to play the take in the video: api POST /api/storyboards/${board}/motion/play {"scene": "<scene id>", "key": "<scene>@<take>"} (waits for the OK). The Animatic, the Editor and the export then draw the scene from its graph.
 For a chapter or more, settle a still or two first, then the graphs one scene after another in order (each carries on from how the one before ends), then the code once for them all.
+A SCENE INSIDE A SHOT
+A take may span several scenes: one shot with no cuts ("span" in its graph; the list of graphs above says which take plays which scenes). Such a take is the scene: never write a take of one of its scenes alone, nor play one in its place: that cuts the shot at both ends, and the new take starts from nothing, without the shot's world, its parts or its look (motion/write and motion/play refuse it, 409). Its stills start from the shot (still3d from: {key, at}). When the creator picks one, restage the scene in the shot itself: what its parts must show by hand, in the board's types (edit_motion code: the one model of a thing changes everywhere it appears, so look at the other scenes that show it too), new parts as board types made in the look's own way, the shot's clips on the scene's words (ops on the shot's key, the times on its clock), its overlay; then look_at the scene and the cuts round it. A cut there only when the creator asks for one: then cut: true.
 ${PLANNED_AS_GRAPH}
 CHANGES AFTER: OPS ON THE GRAPH, NOT NEW RUNS
-What the creator wants different is changed in the graph, cheaply, with api POST /api/storyboards/${board}/motion/ops {"key": "<scene>@<take>", "ops": [...]} (waits for the OK; the creator can undo it): a label's text {"op": "set", "path": "instances.<node>.params.<param>", "value": …}, a node's place {"op": "set", "path": "instances.<node>.at.x", "value": …}, a description {"op": "set", "path": "instances.<node>.about", "value": …}, a clip's length {"op": "set", "path": "clips.<clip>.length", "value": …}, a transition in {"op": "set", "path": "transition", "value": {"kind": "dissolve", "length": 0.4}}; a node added ({"op": "add", "instance": …}) or a clip ({"op": "clip", "clip": …}). Read the take's summary first, and the routes (routes) for the rest. Retiming by dragging is the creator's, on the timeline. Only a change to how a type looks is new code: describe it in the type, then api POST /api/storyboards/${board}/motion/component {"type": "<type>"} (waits for the OK). A scene staged all wrong is a new take (step 2 with another take name), not ops.`;
+What the creator wants different is changed in the graph, cheaply (look_at the take before and after), with api POST /api/storyboards/${board}/motion/ops {"key": "<scene>@<take>", "ops": [...]} (waits for the OK; the creator can undo it): a label's text {"op": "set", "path": "instances.<node>.params.<param>", "value": …}, a node's place {"op": "set", "path": "instances.<node>.at.x", "value": …}, a description {"op": "set", "path": "instances.<node>.about", "value": …}, a clip's length {"op": "set", "path": "clips.<clip>.length", "value": …}, a transition in {"op": "set", "path": "transition", "value": {"kind": "dissolve", "length": 0.4}}; a node added ({"op": "add", "instance": …}) or removed with the clips that drive it ({"op": "remove", "id": "<node>"}); a clip added or put in place of the one with its id ({"op": "clip", "clip": {"id": "<new id>", "target": "<node>", "verb": "drive", "channel": "<its channel>", "to": 1, "start": {"part": "<part id>", "word": <index>, "said": "<the word>"}, "length": 0.6}}: verb enter, exit, drive or keys; start on a word of the voice, else {"at": <s>}, {"after": "<clip>"} or {"with": "<clip>"}), or removed ({"op": "unclip", "id": "<clip>"}); a field set to null is removed. A keys clip's keys are [[fraction, value, ease?]…], each at a fraction of the clip's length (0 its start, 1 its end, never seconds), a first value null for wherever the property is: a hold from 1.2 s into a 9.6 s clip is [[0, null], [0.125, v], [1, v]]. The camera is keyed so on its view (in a 3D world on "orbit" [target x, y, z, yaw, pitch, distance, lens, ortho?] or "view3d" [eye x, y, z, target x, y, z, lens, ortho?], whichever its node is given, with as many numbers as its node has). Where clips on one property overlap, the one that starts later takes over from wherever the property is: to hold or change a framing, change the camera clip already running there (its keys, its length), not one laid over it. Read the take's summary first (its clips are shown for reading, node, does and plays: send them in the shape above; ?clip=<id>,<id> reads clips whole, keys and all, so never send an op to read one), and the routes (routes) for the rest. A change a part does not have yet (a switch, a state it moves into) is a channel, so a clip lands it on its word: declare it with api POST /api/storyboards/${board}/motion/type {"type": "<type>", "key": "<scene>@<take>" for a take's own copy, "channels": {"<name>": {"kind": "progress", "default": 0, "about": "0 before, 1 after"}}} (waits for the OK), read it in the code (edit_motion code), then clip it; not a param holding a time, which misses the word when the voice moves. Retiming by dragging is the creator's, on the timeline. Only a change to how a type looks is new code: describe it in the type (api POST /api/storyboards/${board}/motion/type {"type": "<type>", "about": "<the whole new description>"}, waits for the OK; the description only, not ops), then api POST /api/storyboards/${board}/motion/component {"type": "<type>"} (waits for the OK). A type made by hand (made: "hand" in a take's summary) is the look's own part: its code comes from the video's look and carries what the look gives every scene (in a 3D world: its endless board, its exploded views, its print and glow), so the component job must never write it again: change it by hand (edit_motion code), or the look's turn. A scene staged all wrong is a new take (step 2 with another take name), not ops; inside a shot, it is restaged in the shot (above).
+EVERY EDIT, THE CHEAPEST THAT DOES IT
+Nothing the creator asks is out of reach: what the graph's data cannot say, its code can, edited by hand as canvas code was. Route each request:
+- When, where, which text, how long: ops on the graph (above).
+- How one thing looks in this scene only: edit_motion fork (the board type into the take), then edit_motion code with key.
+- How a kind of thing looks in every scene: edit_motion code on the board type (read its code first: api GET /api/storyboards/${board}/motion/code?type=<type>; a long one comes as an outline, then &find=<words> or &lines=<first>-<last>). Small edits ({find, replace}) over whole rewrites; its specimen comes back: look at it.
+- Something no part does (a one-off object, an effect, a hero detail): edit_motion local, a type of the take with free code built in the look's helpers, and its node.
+- Something on the screen rather than in the world (a hand-drawn arrow, a callout, a highlight, a sketch over the picture): edit_motion overlay, canvas code draw(c, s, d) in frame px on the scene's clock.
+- The scene staged wrong: new 3D stills of it, then a new take written from the chosen one (inside a shot: stills from the shot, then restaged in it).
+After any of these, look_at the scene and say what changed. The creator points with an area of the frame (an edit note: it names the nodes it covers and the take) or by words and pictures; look_at lists where every node shows, to find what they mean. A picture they give is a reference to build toward.
+${world ? `STILLS CLOSE TO A REFERENCE
+A 3D still is a sandbox, as a canvas sketch was: past placing the video's parts and turning the look, it can reshape parts for itself alone (still3d parts: edits of their 3D code), add objects of free 3D code (oneoffs) and paint a canvas layer over the picture (overlay). When the creator gives a picture to get close to, pass it as ref: the still comes back beside it; say how close it is and what is off (shapes, proportions, density, light, colour), and build it again with replace, changing what is off, until it reads as close or they say stop. A reference picture is only compared with: never draw it into a still or a scene (no texture or print of it) unless the creator asks. When they pick a still: its look (edit_motion apply_look from), its parts made the video's (edit_motion apply_still from), or a take written from it, which keeps its staging and its own code (motion/write still); the scene agent gets the chosen still, never the reference.
+THE LOOK, IN VARIATIONS
+When the creator wants the look different, or variations of it: read its knobs (api GET /api/storyboards/${board}/motion/look/knobs: its palette P and its settings TUNE: light, sheen, edges, print, vignette, glow, density), then build two to four 3D stills of the same moment, each with a different turn (still3d look: {palette, tune, code}), each titled by what it changes, so they compare side by side. When they pick one, edit_motion apply_look {from: <its asset>} draws the whole video in it (back: true goes to the turn before). For one scene alone, edit_motion scene_look. A turn past the knobs is code run after the look's (look.code): it can set materials, lights or helpers anew.
+` : ''}`;
 
 /**
  * What a chat on a storyboard planned as a graph is told (MG-20): its plan is data the scenes play from, so a change
@@ -141,18 +158,73 @@ const MAX_TURNS = 40, MAX_TEXT = 6000, MAX_OLD = 1500, MAX_REFS = 6, MAX_REF = 7
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const clock = (at: number) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-export async function systemFor(chat: Chat): Promise<string> {
+/** A board's graphs as the guide lists them: each take, the shot it is when it spans scenes, and what it plays. */
+function takesText(motion: MotionDoc): string {
+  const plays = (key: string) => Object.entries(motion.play ?? {}).filter(([, k]) => k === key).map(([scene]) => scene);
+  return Object.entries(motion.sequences).map(([key, seq]) => {
+    const span = seq.span ?? [], on = plays(key);
+    return `${key}${span.length > 1 ? ` (one shot with no cuts through ${span.length} scenes, ${span[0]} … ${span.at(-1)})` : ''}${on.length ? `, plays ${span.length > 1 && on.length === span.length ? 'all of them' : on.join(', ')}` : ', not played'}`;
+  }).join('; ') || 'none yet';
+}
+
+/** A review loop's two agents (tools/chat/review-loop.ts): what each one's answers are for, after the whole guide. */
+export const LOOP_GUIDE: Record<LoopAgent, string> = {
+  reviewer: `YOU ARE THE REVIEWER OF A REVIEW LOOP
+This chat is a review loop on a scene, a chapter or the whole video: you and a fixer take turns, with no word from the creator between. You look; the fixer changes. You change nothing yourself (your tools read, look and comment): you look at each scene's important frames and leave a comment on the area of the frame where something is wrong, as the creator does in the player, with review_note add. The fixer carries your comments out; then you check its fixes against them.
+LOOKING: at most four moments in a look_at, so each frame comes whole and full size (more come as a small contact sheet, too small to see artifacts in). Look at every moment the loop names, and through a stretch where something moves or a cut plays out.
+WHAT TO LOOK FOR, frame by frame:
+- Layout: things overlapping that should not, cut off at the frame's edge, crowded on one side and empty on the other, the subject too small to read, text over a busy picture, nothing leading the eye.
+- Content: the picture does not show what the narration says at that moment (read the scene for its words), a wrong or missing thing, logo, label or number, something that goes against the creator's decisions above.
+- Light and colour: too dark or blown out, flat with no depth, the subject lost against the background, colour off the look's palette or the decisions.
+- Artifacts: z-fighting, flicker, parts clipping through each other, broken or missing geometry, seams, jagged edges, a part shown as a dashed box (no code yet), stray debug shapes, garbled glyphs.
+- Text: legible at a glance (size, contrast), spelled right, inside its box, not too much at once.
+- Motion and cuts, between frames: a jump, a freeze, a thing popping in, a cut that does not open on the scene before.
+THE CREATOR'S AIM: when the loop's task gives one, or pictures of how it should look, judge every frame against them as well as for its faults. Look at each picture first (attachment), closely: what each kind of surface is made of and how it takes light (matte, satin, brushed or polished metal, ceramic, copper, glass), where the light comes from, how soft it is and how dark the darks, the reflections and highlights, the palette and how saturated it is, the finish (grain, depth of field, edges, vignette), how dense the detail. Where a frame falls short, say how, in those terms, and give ref: the picture and the area of it that shows how that area should look (the fixer sees the cut beside your words). Match the look, not the content: what the scenes show and say stays (their parts, labels, the highlights that carry the story), unless the aim says otherwise. What holds across every scene the loop reviews (the same light or material everywhere), comment once without a scene, not on each frame.
+A COMMENT: one problem, on the smallest area that holds it (put it on the thing you mean: look_at lists where each node shows, in the same percent of the frame), at a moment you looked at. Say what is wrong and what right looks like, concretely (which thing, where it goes, what it reads), so the fixer can act on it without you. Only what a viewer would notice, or what breaks the creator's decisions: no matters of taste, no nitpicks. At most four on a scene, the worst first; a scene with nothing wrong gets none, and you say so.
+CHECKING FIXES: when the loop asks you to check, look again at each of your comments' moments, the scene as it is now, and judge each with review_note: accept when the area now looks right (or the fixer's reason for leaving it as it was holds), reopen with what is still wrong when it does not. Then look over those scenes once for what the fixes broke, and comment on that only: not on what was there before and you let pass.
+End your answer with how many comments you left, accepted and opened again, scene by scene, in a few lines.`,
+  fixer: `YOU ARE THE FIXER OF A REVIEW LOOP
+This chat is a review loop on a scene, a chapter or the whole video: a reviewer looked at its frames and left comments on areas of them (notes on the timeline by the Reviewer; each names the area of the frame and what it covers). You carry them out by hand, as you would the creator's, each with the cheapest edit that does it (the guide above), without asking: this chat runs by itself (what the guide says waits for the creator's OK runs at once when you call api; only deleting waits), and the creator can take each change back. On a motion graph, read a take with api GET …/motion/<key>/summary: a shot's clips scene by scene (?scene=<id>), a node whole with its clips (?node=<id>), clips whole before you change them with ops (?clip=<id>,…); a part's code with api GET …/motion/code?type=<type> (a long one as an outline, then &find=<words> or &lines=<first>-<last>). For each comment: look_at its scene at its moment, make the change, look_at it again, then answer_note: done with what you changed, in a line, or declined with why (the comment is wrong, it goes against the creator's decisions, or it would break another scene). A comment the reviewer opened again has a reply saying what is still wrong: start there. A comment given with a picture (How it should look: img-…) is matched to it: look at it with attachment beside the frame before you change anything, and again after. A comment across every scene is a change made once where every scene takes it from: the look's turn (in a 3D world: GET …/motion/look/knobs for its palette and knobs, try the turn on a 3D still (still3d with look, and ref: the creator's picture saved once as an asset with attachment's asset, so the still comes back beside it), then edit_motion apply_look from that still), the board's types (edit_motion code) and shared parts; never scene by scene. The creator's aim and pictures, when the task gives them, are what the comments serve: match the look, keep what the scenes show and say. Keep to the loop's scenes; a board type changed shows in every scene that places it, so look at the others that show it. Start nothing that runs on in the background (components, drawing runs): the loop does not wait for them. End your answer with one line per comment: its number, done or declined, and what changed.`,
+};
+
+/** The guide's parts a review loop's agents leave out: the creator's workflows (stills first, plan changes, runs to approve, sketches) and the chat's budget. */
+const LOOP_LEAVES = ["WHAT WAITS FOR THE CREATOR'S OK", 'A STILL FIRST, THEN THE DRAWING', "SCENES AND CHAPTERS: THE PLANNER'S WORK", 'CONCEPT SKETCHES', 'BUDGET',
+  'A STILL, THEN THE GRAPH, THEN THE CODE', 'A PLAN WRITTEN AS THE DRAFT OF THE GRAPH'];
+/** And what the reviewer, which changes nothing, leaves out besides. */
+const REVIEWER_LEAVES = ['WHAT YOU CHANGE AT ONCE', 'THE WHOLE VIDEO', 'BY HAND, WITHOUT A RUN', 'CHANGES AFTER: OPS ON THE GRAPH, NOT NEW RUNS', 'EVERY EDIT, THE CHEAPEST THAT DOES IT', 'STILLS CLOSE TO A REFERENCE', 'THE LOOK, IN VARIATIONS'];
+/** The guide without the parts under these headings (a heading is a line in capitals; its part runs to the next heading). */
+export function withoutParts(guide: string, headings: string[]): string {
+  let skip = false;
+  return guide.split('\n').filter(l => { if (/^[A-Z][A-Z0-9 ,:'’()&-]{4,}$/.test(l.trim())) skip = headings.includes(l.trim()); return !skip; }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/**
+ * The chat's system prompt: the guide and what the chat is on. A review loop's agents get what their work needs: no
+ * catalog, no engine fields or web (they start no runs and search nothing), no creator's workflows, and the reviewer
+ * nothing on how to change things.
+ */
+export async function systemFor(chat: Chat, agent?: LoopAgent): Promise<string> {
   const e = chat.engine, here = chat.scope === LIBRARY_SCOPE ? null : await board(chat.scope).catch(() => null);
   const decided = await readDecisions(chat.scope).catch(() => []);
   // a storyboard made as a motion graph: its chat works on graphs, not canvas code
   const motion = here ? await readMotion(here.id).catch(() => null) : null;
+  if (agent) {
+    const leaves = [...LOOP_LEAVES, ...(agent === 'reviewer' ? REVIEWER_LEAVES : motion ? ['WHAT YOU CHANGE AT ONCE', 'BY HAND, WITHOUT A RUN'] : [])];
+    return [
+      withoutParts(CHAT_GUIDE, leaves).replace('The catalog below lists everything the creator has made. Their message comes with where they are (the storyboard, the selected scene, the playhead) and what each @reference in it points to, already read. ', 'The loop\'s task names what to look at, by @reference: read what you need. '),
+      here ? `THE STORYBOARD THIS CHAT IS ON: @board:${here.id} "${here.title}". "This video", "here" and a bare @t: range mean it.` : '',
+      ...(motion ? [withoutParts(motionGuide(here!.id, typeof motion.look === 'string' ? motion.look : motion.look.dim === '3d' ? `the 3D world ${motion.look.library} (library/looks3d)` : `@${motion.look.library}/${motion.look.version}`, takesText(motion), typeof motion.look === 'object' && motion.look.dim === '3d'), leaves)] : []),
+      `THE CREATOR'S DECISIONS FOR THIS STORYBOARD (follow them in everything you ${agent === 'reviewer' ? 'judge' : 'change'})\n${decided.length ? decisionsText(decided) : '(none kept yet)'}`,
+      LOOP_GUIDE[agent],
+    ].filter(Boolean).join('\n\n');
+  }
   return [
     CHAT_GUIDE,
     `THIS CHAT runs on ${e.engine} (${e.model}${e.effort ? `, ${e.effort} effort` : ''}). A run you ask for takes these as top-level fields of its request body, beside the others (never nested in an object): "engine": "${e.engine}", "model": "${e.model}"${e.effort ? `, "effort": "${e.effort}"` : ''}.`,
     ...(e.engine === 'claude' ? [WEB_GUIDE] : []),
     ...(chat.auto ? [AUTO_GUIDE] : []),
     here ? `THE STORYBOARD THIS CHAT IS ON: @board:${here.id} "${here.title}". "This video", "here" and a bare @t: range mean it.` : 'This chat is on the library, not on one storyboard.',
-    ...(motion ? [motionGuide(here!.id, typeof motion.look === 'string' ? motion.look : motion.look.dim === '3d' ? `the 3D world ${motion.look.library} (library/looks3d)` : `@${motion.look.library}/${motion.look.version}`, Object.keys(motion.sequences).join(', ') || 'none yet', typeof motion.look === 'object' && motion.look.dim === '3d')] : here && !here.look2d ? [newMotionGuide(here.id), ...(here.plan === 'graph' ? [PLANNED_AS_GRAPH] : [])] : []),
+    ...(motion ? [motionGuide(here!.id, typeof motion.look === 'string' ? motion.look : motion.look.dim === '3d' ? `the 3D world ${motion.look.library} (library/looks3d)` : `@${motion.look.library}/${motion.look.version}`, takesText(motion), typeof motion.look === 'object' && motion.look.dim === '3d')] : here && !here.look2d ? [newMotionGuide(here.id), ...(here.plan === 'graph' ? [PLANNED_AS_GRAPH] : [])] : []),
     `THE CREATOR'S DECISIONS FOR ${here ? 'THIS STORYBOARD' : 'THE LIBRARY'} (kept with remember, by any chat on it: follow them in everything you change, and say so when a request goes against one)\n${decided.length ? decisionsText(decided) : '(none kept yet)'}`,
     `THE CATALOG\n${await catalog()}`,
   ].join('\n\n');
@@ -160,10 +232,11 @@ export async function systemFor(chat: Chat): Promise<string> {
 
 function said(m: ChatMessage, full: boolean): string {
   const n = full ? MAX_TEXT : MAX_OLD;
+  if (m.role === 'user' && m.agent) return `### The review loop, to the ${m.agent} (${clock(m.at)})\n${clip(m.text, n)}`;
   if (m.role === 'user') return `### The creator (${clock(m.at)})\n${clip(m.text, n)}${m.images?.length ? `\n(Pasted ${pictureList(m)})` : ''}${m.files?.length ? `\n(Attached ${fileList(m)})` : ''}`;
   if (m.role === 'note') return `### Note (${clock(m.at)})\n${clip(m.text, n)}`;
   const used = (m.parts ?? []).map(p => (p.type === 'tool' ? `${p.label}${p.ok === false ? ' (failed)' : ''}` : `drew "${p.caption}"${p.asset ? ` (asset ${p.asset})` : ''}`));
-  return `### You\n${clip(m.text || (m.error ? `(stopped: ${m.error})` : '(no answer)'), n)}${used.length && full ? `\n(On the way: ${used.join('; ')})` : ''}`;
+  return `### ${m.agent ? `The ${m.agent}` : 'You'}\n${clip(m.text || (m.error ? `(stopped: ${m.error})` : '(no answer)'), n)}${used.length && full ? `\n(On the way: ${used.join('; ')})` : ''}`;
 }
 
 /** A message's pictures as the prompt names them: "2 pictures: img-… (name), img-…". */
@@ -189,16 +262,19 @@ export function whereText(c?: PageContext): string {
 export async function promptFor(chat: Chat, message: ChatMessage): Promise<string> {
   const at = chat.messages.findIndex(m => m.id === message.id), after = chat.messages.slice(at + 1);
   if (after.length) return wokenPrompt(chat, message, after);
-  const before = chat.messages.slice(0, at).slice(-MAX_TURNS * 2);
+  // a review loop's task holds all its turn needs (the comments, their answers, each scene's words and moments): no
+  // conversation before it, and its scenes are read when needed rather than each plan written in
+  const loop = !!message.agent;
+  const before = loop ? [] : chat.messages.slice(0, at).slice(-MAX_TURNS * 2);
   const waiting = chat.approvals.filter(a => a.status === 'waiting');
-  const refs = findChatRefs(message.text).slice(0, MAX_REFS);
+  const refs = loop ? [] : findChatRefs(message.text).slice(0, MAX_REFS);
   const here = message.context?.board ?? (chat.scope === LIBRARY_SCOPE ? undefined : chat.scope);
   const read = await Promise.all(refs.map(r => describeRef(r, here).then(t => clip(t, MAX_REF), e => `${r.raw}: ${(e as Error).message}`)));
   return [
     before.length ? `## The conversation so far\n\n${before.map((m, i) => said(m, i >= before.length - 12)).join('\n\n')}` : '',
     waiting.length ? `## Waiting for the creator's OK\n${waiting.map(a => `- "${a.title}" (${a.method} ${a.path})`).join('\n')}` : '',
     message.context ? `## Where the creator is\nThey wrote this ${whereText(message.context)}.` : '',
-    `## The creator says now\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}`,
+    `## ${message.agent ? `The review loop asks you, the ${message.agent}, now` : 'The creator says now'}\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}`,
     message.images?.length ? `## The pictures with it\nThey pasted ${pictureList(message)}. Look at each with attachment before you answer: it is what their words are about.` : '',
     message.files?.length ? `## The files with it\nThey attached ${fileList(message)}. Read each with attachment before you answer (a long one a window at a time, as far as what they ask needs): it is what their words are about.` : '',
     read.length ? `## What their references point to\n\n${read.join('\n\n')}` : '',

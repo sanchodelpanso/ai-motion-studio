@@ -4,7 +4,7 @@ import type { SceneExample } from '../../src/storyboard/animatic.ts';
 import { depictsLine, helperOf } from '../../src/storyboard/look-helpers.ts';
 import { thingsIn } from '../../src/storyboard/direction.ts';
 import { changedSinceDrawn } from '../../src/storyboard/staleness.ts';
-import { noteWork, openNotes, pad2, sceneLookOf, scenesPointedTo, type Entity, type Look2D, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { noteImages, noteWork, openNotes, pad2, sceneLookOf, scenesPointedTo, type Entity, type Look2D, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { clashText, clashingRun, withCutsBefore, type Look2DClaim } from '../../src/storyboard/look-claims.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { copyGraphLook } from '../sg/produce.ts';
@@ -100,19 +100,21 @@ export async function planRun(input: Look2DJobInput) {
   // Fixing notes touches only what they are about: per scene, the notes to revise it for, and the notes on its cut in.
   const fixing = kind === 'fix' ? openNotes(doc).filter(n => input.notes!.includes(n.id)).map(n => ({ note: n, ...noteWork(doc, n) })) : [];
   const reviseFor: Record<string, string[]> = {}, cutFor: Record<string, string[]> = {};
-  const noteImages: Record<string, string[]> = {};
+  const noteImages_: Record<string, string[]> = {};
   /** Per scene revised, the other scenes its notes point to ("as in SC 03", "the scene before"): their code goes with it. */
   const pointedFor: Record<string, string[]> = {};
   for (const { note, revise, cuts } of fixing) {
     for (const r of revise) {
       const at = doc.scenes.findIndex(s => s.id === r.scene);
       for (const i of scenesPointedTo(doc, at, note.text)) if (!(pointedFor[r.scene] ??= []).includes(doc.scenes[i].id)) pointedFor[r.scene].push(doc.scenes[i].id);
-      (reviseFor[r.scene] ??= []).push(`- Note ${note.n}, ${r.from.toFixed(1)}–${r.to.toFixed(1)} s into this scene: ${note.text}${note.image ? ' (attached reference image provided)' : ''}`);
-      if (note.image) (noteImages[r.scene] ??= []).push(note.image);
+      const pics = noteImages(note);
+      (reviseFor[r.scene] ??= []).push(`- Note ${note.n}, ${r.from.toFixed(1)}–${r.to.toFixed(1)} s into this scene: ${note.text}${pics.length ? ` (${pics.length > 1 ? `${pics.length} attached reference images` : 'attached reference image'} provided)` : ''}`);
+      if (pics.length) (noteImages_[r.scene] ??= []).push(...pics);
     }
     for (const c of cuts) {
-      (cutFor[c] ??= []).push(`- Note ${note.n}: ${note.text}${note.image ? ' (attached reference image provided)' : ''}`);
-      if (note.image) (noteImages[c] ??= []).push(note.image);
+      const pics = noteImages(note);
+      (cutFor[c] ??= []).push(`- Note ${note.n}: ${note.text}${pics.length ? ` (${pics.length > 1 ? `${pics.length} attached reference images` : 'attached reference image'} provided)` : ''}`);
+      if (pics.length) (noteImages_[c] ??= []).push(...pics);
     }
   }
   if (kind === 'fix') {
@@ -173,5 +175,5 @@ export async function planRun(input: Look2DJobInput) {
     look: look.id, whole: kind === 'produce' || kind === 'restyle' || plan.some(p => p !== 'scenes' && p !== 'connect'),
     scenes: plan.includes('connect') ? withCutsBefore(doc, ids, kind === 'fix' ? ids.filter(id => cutFor[id]) : ids) : [...ids],
   };
-  return { kind, others, ids, look, reference, toStills, quickExamples, inVideo, owns, otherBefore, restaging, fixing, reviseFor, cutFor, noteImages, pointedFor, restyle, staging, quick, setup, undirected, needsDirection, needsStyle, plan, claim };
+  return { kind, others, ids, look, reference, toStills, quickExamples, inVideo, owns, otherBefore, restaging, fixing, reviseFor, cutFor, noteImages: noteImages_, pointedFor, restyle, staging, quick, setup, undirected, needsDirection, needsStyle, plan, claim };
 }

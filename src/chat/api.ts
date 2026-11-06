@@ -1,5 +1,5 @@
 // The chat's routes (tools/vite-chat.ts), for the page.
-import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatScheduled, ChatSummary, ChatTurn, PageContext } from './types.ts';
+import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatScheduled, ChatSummary, ChatTurn, LoopScope, PageContext } from './types.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
 
 async function json<T>(res: Response): Promise<T> {
@@ -22,6 +22,12 @@ export const chatApi = {
   schedule: (scope: string, o: Message & { chat?: string; at?: number; reset?: boolean }) => post<{ chat: Chat; scheduled: ChatScheduled[] }>(at(scope, 'schedule'), o),
   unschedule: (scope: string, chat: string, scheduled: string) => post<{ scheduled: ChatScheduled[] }>(at(scope, chat, 'unschedule'), { scheduled }),
   reschedule: (scope: string, chat: string, scheduled: string, when: number) => post<{ scheduled: ChatScheduled[] }>(at(scope, chat, 'reschedule'), { scheduled, at: when }),
+  /**
+   * A scene, a chapter or the whole video reviewed and improved by two agents in turn, in a chat of its own
+   * (tools/chat/review-loop.ts), against the creator's aim and pictures (data: URLs) when given.
+   */
+  reviewLoop: (scope: string, o: { scope: LoopScope; chapter?: string; scene?: string; brief?: string; images?: { data: string; name?: string }[]; rounds?: number; engine: ChatEngine }) =>
+    post<{ chat: Chat }>(at(scope, 'review-loop'), o),
   stop: (scope: string, chat: string) => post(at(scope, chat, 'stop')),
   engine: (scope: string, chat: string, engine: ChatEngine) => post<Chat>(at(scope, chat, 'engine'), { engine }),
   rename: (scope: string, chat: string, title: string) => post<Chat>(at(scope, chat, 'rename'), { title }),

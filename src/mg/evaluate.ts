@@ -40,14 +40,18 @@ const mix = (a: Value, b: Value, p: number): Value =>
     : Array.isArray(a) && Array.isArray(b) ? a.map((v, i) => mix(v, b[i], p))
       : p < 1 ? a : b;
 
-/** A keys clip's value at progress p: the keys at fractions of its length, each eased in by its own ease. */
-function keyed(keys: NonNullable<Clip['keys']>, p: number): Value {
-  if (p <= keys[0][0]) return keys[0][1];
+/**
+ * A keys clip's value at progress p: the keys at fractions of its length, each eased in by its own ease; a first key
+ * of null is `was`, wherever the property is as the clip starts.
+ */
+function keyed(keys: NonNullable<Clip['keys']>, p: number, was: Value): Value {
+  const at = (i: number) => i === 0 && keys[0][1] === null ? was : keys[i][1];
+  if (p <= keys[0][0]) return at(0);
   for (let i = 1; i < keys.length; i++) {
-    const [f0, v0] = keys[i - 1], [f1, v1, ease] = keys[i];
-    if (p <= f1) return mix(v0, v1, EASES[ease ?? 'linear'](f1 > f0 ? (p - f0) / (f1 - f0) : 1));
+    const [f0] = keys[i - 1], [f1, , ease] = keys[i];
+    if (p <= f1) return mix(at(i - 1), at(i), EASES[ease ?? 'linear'](f1 > f0 ? (p - f0) / (f1 - f0) : 1));
   }
-  return keys[keys.length - 1][1];
+  return at(keys.length - 1);
 }
 
 export interface Env {
@@ -67,7 +71,7 @@ function driven(clips: Clip[], rest: Value, t: number, env: Env): Value {
     const laid = env.timing.laid.get(clip.id)!, solved = env.timing.solved.get(clip.id)!;
     if (i > 0 && t < solved[0]) return;
     const p = EASES[clip.ease ?? 'linear'](progress(laid, solved, t));
-    if (clip.verb === 'keys') { v = keyed(clip.keys!, p); return; }
+    if (clip.verb === 'keys') { v = keyed(clip.keys!, p, v); return; }
     // A drive goes 0 → 1 unless told otherwise; a later clip with no `from` starts where the one before left it.
     const was = i ? v as number : undefined;
     const from = clip.from ?? (clip.verb === 'enter' ? 0 : clip.verb === 'exit' ? was ?? 1 : was ?? 0);

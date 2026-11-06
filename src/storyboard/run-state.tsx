@@ -7,7 +7,7 @@ import { scriptHeadline, viewedAt, type AgentEvent } from '../agents/agent-event
 import { shotApi, type ShotDone, type ShotJob } from './api.ts';
 import { pad2 } from './types.ts';
 
-export interface Line { id: number; name: string; detail: string; state: 'running' | 'ok' | 'failed' }
+export interface Line { id: number; name: string; detail: string; state: 'running' | 'ok' | 'failed'; call?: string }
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 export const usd = (n: number) => n < 0.01 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`;
@@ -28,10 +28,11 @@ function fold(lines: Line[], e: AgentEvent): Line[] {
     const detail = Array.isArray(a.changes) ? `${a.changes.length} change${a.changes.length === 1 ? '' : 's'}` : typeof a.name === 'string' ? a.name
       : typeof a.code === 'string' ? scriptHeadline(a.code) : Array.isArray(a.times) || Array.isArray(a.frames) ? viewedAt(a)
         : typeof a.shot === 'number' ? `shot ${pad2(a.shot)}` : typeof a.layout === 'string' ? a.layout : '';
-    return [...lines, { id: lines.length, name: e.name, detail, state: 'running' }];
+    return [...lines, { id: lines.length, name: e.name, detail, state: 'running', ...(e.id && { call: e.id }) }];
   }
   if (e.type === 'result') {
-    const i = lines.findLastIndex(l => l.name === e.name && l.state === 'running');
+    // its own call by id, else the oldest of that tool still running (calls side by side answer in the order made)
+    const own = e.id ? lines.findIndex(l => l.call === e.id) : -1, i = own >= 0 ? own : lines.findIndex(l => l.name === e.name && l.state === 'running');
     if (i < 0) return lines;
     // A refused call says why in its detail ("- objects[25] (spot).intensity: must be ≤ 400"), not its headline.
     const errors = e.detail.split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2));

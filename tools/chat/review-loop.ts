@@ -1,0 +1,244 @@
+// A scene, a chapter or the whole video reviewed and improved by two agents in turn (ChatLoop, src/chat/types.ts), in a
+// chat of its own: the reviewer looks at each scene's important frames and comments on areas of them, as the creator
+// does in the player, against the creator's aim and pictures when they gave them; the fixer carries the comments out
+// and answers each; the reviewer checks the fixes against its comments, accepting each or opening it again for one
+// more round, at most LOOP_ROUNDS; after the last, it checks once more and what is still open waits for the creator.
+// A whole video goes chapter by chapter, each a turn of its own (one turn could not hold every frame), after a first
+// look at the whole of it against the aim; what holds across every scene is one comment, fixed first, once.
+// Each answer is a turn of the chat (turn.ts), so the chat shows the whole exchange and every change can be taken back
+// from it. A process of its own, started by POST /api/chat/<board>/review-loop, so it carries on through the API's
+// restarts; stopping the chat's answer stops it.
+import { appendFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import type { ChatLoop, LoopAgent } from '../../src/chat/types.ts';
+import { beatsOf, durationOf, isPause, NOTE_REVIEWER, type EditNote, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import type { MotionDoc } from '../../src/mg/types.ts';
+import { settledMoments } from '../motion/frames.ts';
+import { readMotion, spanOf } from '../motion/store.ts';
+import { readStoryboard } from '../storyboard-store.ts';
+import { newId, readChat, updateChat } from './store.ts';
+import { runTurn, type TurnOptions } from './turn.ts';
+
+const r1 = (t: number) => Math.round(t * 10) / 10;
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+/** The most moments the reviewer is pointed at in one scene. */
+const MOMENTS = 6;
+
+/** The reviewer's comments of this loop: on its scenes, written since it started. */
+export function loopNotes(doc: StoryboardDoc, loop: Pick<ChatLoop, 'scenes' | 'started'>): EditNote[] {
+  const mine = doc.scenes.filter(s => loop.scenes.includes(s.id));
+  return (doc.sequence?.notes ?? []).filter(n => n.by === NOTE_REVIEWER && n.at >= loop.started && mine.some(s => n.start >= s.start - 0.01 && n.start < s.end))
+    .sort((a, b) => a.start - b.start || a.n - b.n);
+}
+
+/** What the loop does after the reviewer's answer: stop when nothing is open, or out of rounds; else the fixer goes. */
+export function afterReview(open: number, round: number, max: number): 'accepted' | 'rounds' | 'fix' {
+  return !open ? 'accepted' : round > max ? 'rounds' : 'fix';
+}
+
+/** The scene a note is on: the one its start is in. */
+const sceneOf = (doc: StoryboardDoc, n: EditNote) => doc.scenes.find(s => n.start >= s.start - 0.01 && n.start < s.end);
+
+/** The take that plays a scene in the video, and where the scene starts on its clock (inside a shot: past its start). */
+function takeOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: StoryScene) {
+  const key = motion?.play?.[scene.id], seq = key ? motion!.sequences[key] : undefined;
+  if (!key || !seq) return null;
+  const off = (seq.span?.length ?? 0) > 1 ? spanOf(doc, seq).find(x => x.scene.id === scene.id)?.at ?? 0 : 0;
+  return { key, seq, off };
+}
+
+/**
+ * The moments of a scene worth a frame, in seconds into it: just after each of its take's moments settles (a scene
+ * inside a shot, those in its stretch of the shot), else after each beat, else three through it.
+ */
+export function momentsOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: StoryScene): number[] {
+  const d = durationOf(scene), take = takeOf(doc, motion, scene);
+  let all: number[] = [];
+  if (take) {
+    try { all = settledMoments(doc, take.seq, 48).filter(t => t >= take.off && t < take.off + d).map(t => r1(t - take.off)); } catch { all = []; }
+  } else all = beatsOf(scene).map(([at]) => r1(Math.min(d - 0.1, at + 0.6)));
+  all = [...new Set(all)].filter(t => t >= 0 && t < d).sort((a, b) => a - b);
+  if (!all.length) return [d * 0.2, d * 0.6, d * 0.95].map(r1);
+  return all.length <= MOMENTS ? all : Array.from({ length: MOMENTS }, (_, k) => all[Math.round(k * (all.length - 1) / (MOMENTS - 1))]);
+}
+
+const said = (s: StoryScene) => clip(s.narration.map(p => (isPause(p) ? `[pause: ${p.pause}]` : p.say)).join(' '), 400);
+/** A comment across every scene the loop reviews, not on one frame (review_note add without a scene). */
+export const across = (n: EditNote) => n.end - n.start > 1.5;
+const where = (doc: StoryboardDoc, n: EditNote) => { if (across(n)) return 'every scene the loop reviews'; const s = sceneOf(doc, n); return s ? `@board:${doc.id}/${s.id} at ${r1(n.start - s.start)} s into it` : `${clock(n.start)} in the video`; };
+const stands = (n: EditNote) => (n.done ? `the fixer: done, "${clip(n.done.reply ?? 'marked done', 400)}"` : n.declined ? `the fixer left it as it was: "${clip(n.declined.reason, 400)}"` : 'the fixer did not answer it');
+const lastReopen = (n: EditNote) => [...(n.replies ?? [])].reverse().find(r => r.verdict === 'reopened');
+/** The reviewer accepted it as it stands now: after it was last marked done. */
+export const accepted = (n: EditNote) => !!n.done && !!n.replies?.some(r => r.verdict === 'accepted' && r.at >= n.done!.at);
+/** The picture the reviewer gave with a comment, by the id the fixer looks at it by (review_note keeps it as refs/review-<id>). */
+const refOf = (n: EditNote) => (n.images ?? (n.image ? [n.image] : [])).map(p => /review-(img-[a-z0-9-]+)\.\w+$/.exec(p)?.[1]).find(Boolean);
+
+/** What a loop reviews, in words. */
+export function scopeLabel(doc: StoryboardDoc, loop: Pick<ChatLoop, 'scope' | 'chapter' | 'scenes'>): string {
+  if (loop.scope === 'video') return 'the whole video';
+  if (loop.scope === 'scene') { const s = doc.scenes.find(x => x.id === loop.scenes[0]); return `the scene @board:${doc.id}/${loop.scenes[0]}${s ? ` "${s.title}"` : ''}`; }
+  const at = doc.chapters.findIndex(c => c.id === loop.chapter);
+  return `chapter ${at + 1}, "${doc.chapters[at]?.name ?? loop.chapter}"`;
+}
+
+/** A part of the loop's work, each a turn: a chapter of a whole video, else all of it; `all`: its comments across every scene. */
+export interface LoopGroup { all?: true; label: string; scenes: StoryScene[] }
+
+/** The loop's parts: a whole video's chapters (the scenes of each it reviews), else its scenes as one. */
+export function groupsOf(doc: StoryboardDoc, loop: Pick<ChatLoop, 'scope' | 'chapter' | 'scenes'>): LoopGroup[] {
+  const mine = doc.scenes.filter(s => loop.scenes.includes(s.id));
+  if (loop.scope !== 'video') return [{ label: scopeLabel(doc, loop), scenes: mine }];
+  const chapters = doc.chapters.filter(c => mine.some(s => s.chapter === c.id));
+  return chapters.map((c, k) => ({ label: `chapter ${doc.chapters.indexOf(c) + 1}${chapters.length > 1 ? ` (${k + 1} of the ${chapters.length} drawn)` : ''}, "${c.name}"`, scenes: mine.filter(s => s.chapter === c.id) }));
+}
+const allOf = (doc: StoryboardDoc, loop: ChatLoop): LoopGroup => ({ all: true, label: `${scopeLabel(doc, loop)}, across every scene`, scenes: doc.scenes.filter(s => loop.scenes.includes(s.id)) });
+/** Whether a comment is that part's to fix and to check. */
+const inGroup = (doc: StoryboardDoc, g: LoopGroup, n: EditNote) => (g.all ? across(n) : !across(n) && g.scenes.some(s => s.id === sceneOf(doc, n)?.id));
+
+/** A whole video with an aim is looked at as a whole first, for what holds across it, before its chapters one by one. */
+export const surveys = (loop: ChatLoop, groups: LoopGroup[]) => loop.scope === 'video' && groups.length > 1 && !!(loop.brief || loop.refs?.length);
+
+/** The creator's aim and pictures, in every task: what the frames are judged against, besides their own faults. */
+function aimOf(loop: ChatLoop): string[] {
+  if (!loop.brief && !loop.refs?.length) return [];
+  return [loop.brief ? `The creator's aim for this loop: "${clip(loop.brief, 2000)}"` : 'The creator gave pictures of how it should look.',
+    ...(loop.refs?.length ? [`Their picture${loop.refs.length === 1 ? '' : 's'} of how it should look: ${loop.refs.map(r => `${r.id}${r.name ? ` (${r.name})` : ''}`).join(', ')}. Look at ${loop.refs.length === 1 ? 'it' : 'each'} with attachment before anything else.`] : [])];
+}
+
+const sceneLine = (doc: StoryboardDoc, motion: MotionDoc | null, s: StoryScene) => {
+  const take = takeOf(doc, motion, s);
+  return `- @board:${doc.id}/${s.id} "${s.title}" (${clock(s.start)}–${clock(s.end)}, ${r1(durationOf(s))} s)${take ? `, played by ${take.key}${take.off ? ` (one shot from ${take.seq.span![0]}, the scene ${take.off} s into it)` : ''}` : ''}. Important moments: ${momentsOf(doc, motion, s).join(', ')} s into it. It says: "${said(s)}"`;
+};
+
+/** A whole video's first look: the creator's pictures, then a few frames of each chapter, for what holds across it. */
+export function surveyTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, groups: LoopGroup[]): string {
+  const each = Math.min(3, Math.max(1, Math.floor(9 / groups.length)));
+  const picks = groups.flatMap(g => Array.from(new Set(Array.from({ length: Math.min(each, g.scenes.length) }, (_, k) => g.scenes[Math.floor((k + 0.5) * g.scenes.length / Math.min(each, g.scenes.length))]))).map(s => {
+    const m = momentsOf(doc, motion, s);
+    return `- ${g.label}: @board:${doc.id}/${s.id} "${s.title}" at ${m[Math.floor(m.length / 2)]} s into it`;
+  }));
+  return [`Review the whole video of @board:${doc.id} against the creator's aim: round 1 of at most ${loop.max}, its first look. ${groups.reduce((k, g) => k + g.scenes.length, 0)} drawn scenes in ${groups.length} chapters; the chapters come one by one after this, each a turn of its own.`,
+    ...aimOf(loop),
+    `First the look of the whole of it. Look at the creator's pictures, then at these frames (look_at, one scene at a time):`, ...picks,
+    `Leave a comment without a scene (review_note add with no scene, at or area) for each way the video falls short of the aim across all of it: light (where it comes from, how soft, how bright against how dark, reflections), materials (what each kind of surface is and how it takes light), colour (palette, saturation, how black the blacks are), finish (grain, depth of field, edges, vignette), detail. Each with ref: the creator's picture and the area of it that shows how it should look. Nothing scene by scene yet: that is the chapters' turns. Then say what you found.`].join('\n');
+}
+
+/** A review of the loop's scenes, or of one chapter of them, at their important moments. */
+export function reviewTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, group = groupsOf(doc, loop)[0], at: { k: number; n: number; across: EditNote[] } = { k: 1, n: 1, across: [] }): string {
+  const aim = aimOf(loop);
+  return [`Review ${group.label} of @board:${doc.id}${at.n > 1 ? `, part ${at.k} of ${at.n} of ${scopeLabel(doc, loop)}` : ''}: round 1 of at most ${loop.max}. Its scenes, in order:`, ...group.scenes.map(s => sceneLine(doc, motion, s)),
+    ...aim,
+    ...(at.across.length ? [`Comments across every scene left already (don't repeat them; comment on what is particular to these scenes):`, ...at.across.map(n => `- Comment ${n.n}: "${clip(n.text.split('\n')[0], 300)}"`)] : []),
+    `Look at each scene at its important moments (look_at with those times, at most four at a time), through a stretch wherever things move, and at the cut into each scene (cut: true). Leave a comment on each area of a frame that is wrong (review_note add)${aim.length ? ', or that falls short of the aim: then with ref, the creator\'s picture and the area of it that shows how that area should look' : ''}.${at.n === 1 ? ' What holds across all of these scenes, say once, in a comment without a scene.' : ''} Then say, scene by scene, what you found.`].join('\n');
+}
+
+/** A check of the fixer's work: the reviewer's comments of one part it answered, with what it said. */
+export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[], group?: LoopGroup): string {
+  const judged = notes.filter(n => !accepted(n)), last = loop.round > loop.max;
+  return [`Check ${loop.round - 1} of ${loop.max}${group ? ` on ${group.label}` : ''}: the fixer has worked through your comments. Check ${judged.length === 1 ? 'it' : `each of the ${judged.length}`} against the scene as it is now (look_at at its moment${group?.all ? '; a comment across every scene, on several scenes, one of each chapter at least' : ''}), and judge ${judged.length === 1 ? 'it' : 'each'} with review_note (accept or reopen):`,
+    ...judged.map(n => `- Comment ${n.n} on ${where(doc, n)}: "${clip(n.text, 700)}". ${stands(n)}.`),
+    ...aimOf(loop),
+    last ? `This is the last check: a comment you open again stays open for the creator. Say for each what is still wrong.` : `Then look over those scenes once for what the fixes broke, and comment on that only.`].join('\n');
+}
+
+/** The fixer's work: the reviewer's comments still open in one part, with what it said on those it opened again. */
+export function fixTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, open: EditNote[], group = groupsOf(doc, loop)[0]): string {
+  return [`Round ${loop.round} of at most ${loop.max}: carry out the reviewer's ${open.length} open comment${open.length === 1 ? '' : 's'} on ${group.label} of @board:${doc.id}:`,
+    ...open.map(n => {
+      const s = across(n) ? undefined : sceneOf(doc, n), take = s && takeOf(doc, motion, s), again = lastReopen(n), ref = refOf(n);
+      return `- Comment ${n.n} (id ${n.id}) on ${where(doc, n)}${take ? `, played by ${take.key}${take.off ? ` (${r1(n.start - s!.start + take.off)} s on the shot's clock)` : ''}` : ''}: "${clip(n.text, 900)}"${ref ? `\n  How it should look: ${ref} (attachment)` : ''}${again ? `\n  Opened again by the reviewer: "${clip(again.text, 600)}"` : ''}`;
+    }),
+    ...aimOf(loop),
+    ...(group.all ? [`These hold across every scene the loop reviews (${group.scenes.length}): change them where every scene takes them from, once (the look's turn, the board's types and shared parts), never scene by scene, and look at several scenes, one of each chapter at least, before and after.`] : []),
+    `Answer each with answer_note once its change is made and looked at: done, or declined with why.`].join('\n');
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+
+class Stopped extends Error { constructor() { super('Stopped.'); this.name = 'AbortError'; } }
+
+/** `run` stands in for the engine in tests. */
+export async function runLoop(board: string, chat: string, signal: AbortSignal, log: (line: string) => void, run?: TurnOptions['run']): Promise<ChatLoop['status']> {
+  const setLoop = (p: Partial<ChatLoop>) => updateChat(board, chat, c => ({ ...c, updated: Date.now(), loop: { ...c.loop!, ...p } }));
+  const note = (text: string) => updateChat(board, chat, c => ({ ...c, updated: Date.now(), messages: [...c.messages, { id: newId(), role: 'note', at: Date.now(), text }] }));
+  /** One answer of one agent: the loop's task for it (the creator's pictures with the first), then its turn. */
+  const ask = async (agent: LoopAgent, text: string) => {
+    if (signal.aborted) throw new Stopped();
+    await updateChat(board, chat, c => {
+      const refs = !c.messages.some(m => m.agent) ? c.loop?.refs ?? [] : [];
+      return { ...c, updated: Date.now(), messages: [...c.messages, { id: newId(), role: 'user', at: Date.now(), text, agent, ...(refs.length && { images: refs }) }] };
+    });
+    const t = await runTurn({ scope: board, chat, turn: newId(), signal, log, ...(run && { run }) });
+    if (t.phase === 'stopped' || signal.aborted) throw new Stopped();
+    if (t.phase === 'failed') throw new Error(`The ${agent}'s answer failed: ${t.error ?? 'no reason given'}`);
+  };
+  const end = async (status: ChatLoop['status'], text: string, error?: string) => {
+    await setLoop({ status, ended: Date.now(), ...(error && { error }) });
+    await note(text);
+    log(`review loop ${status}`);
+    return status;
+  };
+
+  let loop = (await readChat(board, chat)).loop;
+  if (!loop) throw new Error(`Chat ${chat} is not a review loop.`);
+  loop = (await setLoop({ pid: process.pid, status: 'running' })).loop!;
+  try {
+    for (let round = loop.round; ; round++) {
+      const step = round === 1 ? 'review' : 'check';
+      loop = (await setLoop({ round, step })).loop!;
+      const doc = await readStoryboard(board), motion = await readMotion(board).catch(() => null), groups = groupsOf(doc, loop), parts = [allOf(doc, loop), ...groups];
+      if (step === 'review') {
+        if (surveys(loop, groups)) {
+          loop = (await setLoop({ on: scopeLabel(doc, loop) })).loop!;
+          await ask('reviewer', surveyTask(doc, motion, loop, groups));
+        }
+        for (const [k, g] of groups.entries()) {
+          loop = (await setLoop({ on: g.label })).loop!;
+          const now = await readStoryboard(board);
+          await ask('reviewer', reviewTask(now, motion, loop, g, { k: k + 1, n: groups.length, across: loopNotes(now, loop).filter(across) }));
+        }
+      } else {
+        // each part's comments checked in a turn of its own, those across every scene first
+        for (const g of parts) {
+          const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => inGroup(now, g, n) && !accepted(n));
+          if (!mine.length) continue;
+          loop = (await setLoop({ on: g.label })).loop!;
+          await ask('reviewer', checkTask(now, loop, mine, groups.length > 1 || g.all ? g : undefined));
+        }
+      }
+      const after = await readStoryboard(board), notes = loopNotes(after, loop), open = notes.filter(n => !n.done);
+      const next = afterReview(open.length, round, loop.max);
+      const unjudged = notes.filter(n => n.done && !accepted(n));
+      if (next === 'accepted') return await end('accepted', notes.length
+        ? `Review loop done: nothing is open (${notes.length} comment${notes.length === 1 ? '' : 's'} in ${round - 1} round${round === 2 ? '' : 's'}${unjudged.length ? `; the reviewer did not judge ${unjudged.map(n => `comment ${n.n}`).join(', ')}, marked done by the fixer` : ', every fix accepted'}).`
+        : 'Review loop done: the reviewer found nothing to change.');
+      if (next === 'rounds') return await end('rounds', `Review loop out of rounds after ${loop.max}: ${open.length} of the reviewer's ${notes.length} comments stay open for you (${open.map(n => `comment ${n.n}`).join(', ')}).`);
+      loop = (await setLoop({ step: 'fix' })).loop!;
+      // what holds across every scene is fixed first, once, then each part's own
+      for (const g of parts) {
+        const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => !n.done && inGroup(now, g, n));
+        if (!mine.length) continue;
+        loop = (await setLoop({ on: g.label })).loop!;
+        await ask('fixer', fixTask(now, await readMotion(board).catch(() => null), loop, mine, g));
+      }
+    }
+  } catch (e) {
+    if (e instanceof Stopped || signal.aborted) return end('stopped', 'Review loop stopped: what each agent did stays (take changes back above).');
+    return end('failed', `Review loop failed: ${(e as Error).message}`, (e as Error).message);
+  }
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const [board, chat] = process.argv.slice(2);
+  if (!board || !chat) { console.log('Usage: review-loop.ts <board> <chat>'); process.exit(1); }
+  const { enableDetachedMonitor } = await import('../dev-monitor.ts');
+  const { API_LOG } = await import('../api-process.ts');
+  enableDetachedMonitor({ source: `Review loop · ${board}`, board });
+  const controller = new AbortController();
+  process.on('SIGTERM', () => controller.abort());
+  process.on('SIGINT', () => controller.abort());
+  const log = (line: string) => { console.log(line); appendFile(API_LOG, `${new Date().toLocaleTimeString()} [review loop ${board}/${chat}] ${line}\n`).catch(() => undefined); };
+  const status = await runLoop(board, chat, controller.signal, log).catch(e => { log(`failed: ${(e as Error).message}`); return 'failed' as const; });
+  process.exit(status === 'failed' ? 1 : 0);
+}

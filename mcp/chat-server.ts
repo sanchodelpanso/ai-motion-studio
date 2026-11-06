@@ -16,7 +16,7 @@ import { scriptOf } from '../src/storyboard/graph-plan.ts';
 import { ownCode, scenesOn, sharedLine } from '../src/storyboard/shared-code.ts';
 import { stillMoments } from '../src/storyboard/still-moments.ts';
 import { ENGINE_IDS } from '../src/agents/engines.ts';
-import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, sceneLookOf, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, NOTE_REVIEWER, noteImages, sceneLookOf, type EditNote, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import { currentVersion } from '../src/looks/library.ts';
 import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
@@ -24,15 +24,19 @@ import { alwaysAsks, type ChatApproval, type ChatChange, type ChatEffect, type C
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
 import { READ_BUDGET, codePart, codeWindow } from '../tools/chat/code-read.ts';
+import { whereNodes } from '../tools/chat/where-nodes.ts';
 import { attachedFile, clipSheet, readAttached } from '../tools/chat/files.ts';
-import { addEffect, chatDir, filesDir, imagesDir, newId, readChat } from '../tools/chat/store.ts';
+import { addEffect, chatDir, filesDir, imagesDir, keepText, newId, readChat } from '../tools/chat/store.ts';
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
 import { readLibraryLooks } from '../tools/look-library-store.ts';
 import { ensureStudio } from '../tools/studio-server.ts';
 import { DATA_ROOT } from '../tools/paths.ts';
 import { stillsCode } from '../tools/stills-store.ts';
-import { changed, closeFrames, renderStill, sheet, shrinkPictures } from '../tools/sg/frames.ts';
+import { changed, closeFrames, cropPicture, renderStill, sheet, shrinkPictures } from '../tools/sg/frames.ts';
 import { grepBoard } from '../tools/chat/grep.ts';
+import { codeFile, codePath, motionPath, readMotion, spanOf } from '../tools/motion/store.ts';
+import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
+import { existsSync as fileThere } from 'node:fs';
 import { MAX_DECISION_CHARS, forgetDecision, readDecisions, rememberDecision } from '../tools/chat/decisions.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
@@ -45,6 +49,33 @@ const fail = (t: string) => ({ content: [text(t)], isError: true });
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}\n…(cut at ${n} of ${s.length} characters)` : s);
 /** What is left of a read's budget for code once its other parts are in. */
 const room = (parts: string[]) => Math.max(4_000, READ_BUDGET - parts.join('\n\n').length);
+
+/**
+ * A 3D look of the library read by its @reference (library/looks3d/<id>): what it is, how a turn of it runs over its
+ * code, the board's turn now, and its code (look.js), an outline of its functions when long, read on with find or
+ * lines as a scene's is; with an example's name (@<look>/v1/<example>), that example component's code.
+ */
+async function look3dRead(l: Look3D, example: string | undefined, part: { find?: string; lines?: [number, number]; from?: number }) {
+  if (example) {
+    const ex = l.examples.find(e => e.type === example);
+    return ex ? done(text(`The example component "${ex.type}" of the 3D look ${l.name} (@${l.id}):\n${codePart(ex.code, part)}`))
+      : fail(`@${l.id} has no example "${example}": it has ${l.examples.map(e => e.type).join(', ') || 'none'}.`);
+  }
+  // a part of its code: the code alone, what it is and how a turn runs came with the first read
+  if (part.find || part.lines || part.from) return done(text(`The code of the 3D look ${l.name} (@${l.id}, look.js):\n${codePart(l.style, part)}`));
+  const motion = HERE ? await readMotion(HERE).catch(() => null) : null;
+  const mine = !!motion && (typeof motion.look === 'object' && motion.look.dim === '3d' ? motion.look.library : motion.look3d?.library) === l.id;
+  const turn = mine ? motion!.lookPatch : undefined;
+  const parts = [
+    `@${l.id}: the 3D look "${l.name}" (library/looks3d/${l.id})${mine ? `, the one ${boardRef(HERE!)}'s 3D worlds are drawn in` : ''}. ${l.notes}`,
+    `How it runs: every picture runs the code below, then the board's turn of it (edit_motion apply_look), a take's own (scene_look) and a scene's, each as its palette into P, its tune into TUNE, then its code. A turn's code runs after this code, so it can put any function of it anew: keep the look's first (const __setup = setup), then assign (setup = function (scene, renderer) { __setup(scene, renderer); … }). setup builds the lights and the studio round the board, render the passes and the finish, mat, glow and surface the materials. This file is the library's, every board's: a video changes it through a turn (try it on still3d with look, then apply_look), never here.`,
+    turn ? `The board's turn now, "${turn.name ?? 'by hand'}": ${[turn.palette && `palette ${JSON.stringify(turn.palette)}`, turn.tune && `tune ${JSON.stringify(turn.tune)}`].filter(Boolean).join('; ') || 'no palette or tune'}${turn.code?.trim() ? `; its code:\n${codeWindow(turn.code, 0, 12_000)}` : '; no code.'}`
+      : mine ? 'The board has no turn of it yet: it draws as the code below.' : '',
+    l.examples.length ? `Its example components (@${l.id}/v1/<example>): ${l.examples.map(e => e.type).join(', ')}.` : '',
+  ].filter(Boolean);
+  parts.push(`Its code (look.js):\n${codePart(l.style, part, room(parts))}`);
+  return done(text(parts.join('\n\n')));
+}
 
 /** What the chat's tools did, for the turn and the page: written as it happens. */
 const effect = (e: ChatEffect) => (CHAT && TURN ? addEffect(SCOPE, CHAT, TURN, e) : Promise.resolve());
@@ -75,12 +106,12 @@ const FILE_WINDOW = 40_000;
 const change = (boardId: string, what: string, undo: ChatUndo) =>
   effect({ type: 'change', change: { id: newId(), turn: TURN, at: Date.now(), board: boardId, what, undo } satisfies ChatChange });
 
-/** The app's API, through the dev server (which starts the API process when it is not running). */
-async function api<T = unknown>(method: string, p: string, body?: unknown, type = 'application/json'): Promise<T> {
+/** The app's API, through the dev server (which starts the API process when it is not running); `ms`, how long it waits. */
+async function api<T = unknown>(method: string, p: string, body?: unknown, type = 'application/json', ms = 120_000): Promise<T> {
   const base = await ensureStudio();
   const res = await fetch(`${base}${p}`, {
     method, ...(body !== undefined && { headers: { 'Content-Type': type }, body: Buffer.isBuffer(body) ? new Uint8Array(body) : JSON.stringify(body) }),
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(ms),
   });
   const raw = await res.text();
   let json: unknown;
@@ -241,6 +272,12 @@ const savedStills = new Set<string>();
 
 function createServer() {
   const server = new McpServer({ name: 'studio', version: '0.1.0' }, { capabilities: { tools: {} } });
+  // A turn given only some of the tools (the review loop's reviewer, which looks and comments) is served only those.
+  const only = process.env.CS_MOTION_TOOLS?.split(',').filter(Boolean);
+  if (only?.length) {
+    const register = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
+    server.registerTool = ((name: string, ...rest: unknown[]) => (only.includes(name) ? register(name, ...rest) : undefined)) as unknown as typeof server.registerTool;
+  }
 
   server.registerTool('find', {
     title: 'Search everything',
@@ -283,7 +320,7 @@ function createServer() {
 
   server.registerTool('read', {
     title: 'Read by reference',
-    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes as an outline of what it holds (its functions, by line). Read the part you change with code: true and find (words or text in it; several as "a | b"), which answers the lines that have it with the lines around them, or lines: [first, last]. Those come numbered in a gutter that is not part of the code: copy an edit\'s find without it. from reads the code a window of characters at a time, only when you need all of it. A scene\'s code shows each copy of shared code it runs on (code several scenes draw with, kept once) folded to its first line: read that with ref @board:<id> and shared: its id (with find, lines or from as for a scene), and change it with edit_shared.`,
+    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @<3D look> (a 3D look of library/looks3d, as the one a 3D world is drawn in: how a turn of it runs, the board's turn now, and its code, look.js: its lights and studio in setup, its passes in render, its materials in mat, glow and surface; read those with find or lines), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes as an outline of what it holds (its functions, by line). Read the part you change with code: true and find (words or text in it; several as "a | b"), which answers the lines that have it with the lines around them, or lines: [first, last]. Those come numbered in a gutter that is not part of the code: copy an edit\'s find without it. from reads the code a window of characters at a time, only when you need all of it. A scene\'s code shows each copy of shared code it runs on (code several scenes draw with, kept once) folded to its first line: read that with ref @board:<id> and shared: its id (with find, lines or from as for a scene), and change it with edit_shared.`,
     inputSchema: z.object({
       ref: z.string().min(2).max(200), code: z.boolean().optional(), from: z.number().int().min(0).optional(),
       find: z.string().min(2).max(300).optional(), lines: z.tuple([z.number().int().min(1), z.number().int().min(1)]).optional(),
@@ -296,6 +333,11 @@ function createServer() {
     if (!refs.length) return fail(`"${ref}" is not a reference. Write @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset>, @asset:<asset>, @t:<from>-<to>, @board:<id>/note:<n>, @<look>[/vN[/example]], @machine:<id> or @perspective:<id>.`);
     try {
       const r = refs[0];
+      // A 3D look (library/looks3d), which the 2D look library does not hold: its code, read as a scene's is.
+      if (r.kind === 'look' && !shared) {
+        const l3 = await readLook3d(r.look).catch(() => null);
+        if (l3) return await look3dRead(l3, r.app, part);
+      }
       // Code several scenes of a look draw with, kept once.
       if (shared) {
         if (r.kind !== 'board') return fail('Read shared code with ref @board:<id> and shared: its id.');
@@ -330,11 +372,11 @@ function createServer() {
           return done(text(parts.join('\n\n')), ...(picture ? [{ type: 'image' as const, data: picture, mimeType: 'image/jpeg' }] : []));
         }
       }
-      // A comment: the picture it was left with, to look at.
+      // A comment: every picture it was left with, to look at.
       if (r.kind === 'note') {
-        const image = (await board(r.board)).sequence?.notes?.find(n => n.n === r.note)?.image;
-        const [picture] = image ? await shrinkPictures([/^(https?:|data:|\/)/.test(image) ? image : `/scenes/${image}`]) : [];
-        if (picture) return done(text(parts.join('\n\n')), { type: 'image' as const, data: picture, mimeType: 'image/jpeg' });
+        const note = (await board(r.board)).sequence?.notes?.find(n => n.n === r.note), images = note ? noteImages(note) : [];
+        const pictures = (images.length ? await shrinkPictures(images.map(image => /^(https?:|data:|\/)/.test(image) ? image : `/scenes/${image}`)) : []).filter((x): x is string => !!x);
+        if (pictures.length) return done(text(parts.join('\n\n')), ...pictures.map(picture => ({ type: 'image' as const, data: picture, mimeType: 'image/jpeg' })));
       }
       return done(text(parts.join('\n\n')));
     } catch (e) { return fail((e as Error).message); }
@@ -347,12 +389,37 @@ function createServer() {
       board: boardArg, scene: sceneArg, times: z.array(z.number().min(0).max(600)).max(MAX_LOOK).optional(),
       stretch: z.object({ from: z.number().min(0).max(600), to: z.number().min(0).max(600), count: z.number().int().min(2).max(MAX_LOOK).optional() }).optional(),
       cut: z.boolean().optional(), look: z.string().max(80).optional(),
+      key: z.string().max(120).optional().describe('On a storyboard made as a motion graph: the take to look at ("<scene>@<take>"); left out, the take the scene plays in the video.'),
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, scene, times, stretch, cut, look }) => {
+  }, async ({ board: b, scene, times, stretch, cut, look, key }) => {
     try {
       const doc = await board(b), index = doc.scenes.findIndex(x => x.id === scene), s = doc.scenes[index];
       if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
+      // a scene played from its motion graph (2D or a 3D world): drawn by the API as the players draw it
+      const motion = await readMotion(b).catch(() => null), take = key ?? motion?.play?.[scene];
+      if (key && !motion?.sequences[key]) return fail(`No motion graph "${key}" in ${boardRef(b)}. Its takes of ${scene}: ${Object.keys(motion?.sequences ?? {}).filter(k => motion!.sequences[k].scene === scene).join(', ') || 'none'}.`);
+      if (take && motion?.sequences[take]) {
+        const d = durationOf(s), r1 = (t: number) => Math.min(d, Math.round(t * 100) / 100);
+        const n = stretch?.count ?? STRETCH_COUNT;
+        let at = stretch ? Array.from({ length: n }, (_v: unknown, i: number) => stretch.from + (Math.min(stretch.to, d) - stretch.from) * i / (n - 1)).map(r1) : times?.map(r1);
+        // A scene inside a shot is drawn on the shot's clock, from where the scene starts in it: its own moments by default.
+        const seq = motion.sequences[take], inShot = (seq.span?.length ?? 0) > 1, off = inShot ? spanOf(doc, seq).find(x => x.scene.id === scene)?.at ?? 0 : 0;
+        if (!at?.length && inShot) {
+          const { settledMoments } = await import('../tools/motion/frames.ts');
+          const mine = settledMoments(doc, seq, 48).filter(t => t >= off && t < off + d).map(t => r1(t - off));
+          at = mine.length > 6 ? Array.from({ length: 6 }, (_v: unknown, k: number) => mine[Math.round(k * (mine.length - 1) / 5)]) : mine.length ? mine : [d * 0.2, d * 0.6, d * 0.95].map(r1);
+        }
+        const drawn = await api<{ frames: { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: number[] }[] }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { ...(at?.length && { times: at.map(t => Math.round((t + off) * 100) / 100) }), width: 960, rects: true });
+        const got = { frames: drawn.frames.map(f => ({ ...f, t: Math.round((f.t - off) * 100) / 100 })) };
+        const ok = got.frames.filter(f => f.jpeg && !f.error), broken = got.frames.flatMap(f => f.error ?? []);
+        const where = whereNodes(got.frames);
+        const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}, drawn in its look at ${got.frames.map(f => f.t).join(', ')} s into the scene${off ? ` (${off} s later on the shot's clock: ${take} starts with ${seq.span![0]})` : ''}.${broken.length ? ` It failed to draw: ${broken.join('; ')}` : ''}\nWhere each node shows (in percent of the frame${got.frames.length > 1 ? '; where it moves, at each moment' : ''}):\n${where || '(none)'}\nA change to it: ops on its graph (api POST …/motion/ops) for places, text and timing; edit_motion for code, a scene's own copy of a part, a one-off part, an overlay or the look; or a new take.`;
+        const shown = ok.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, ''));
+        if (shown.length <= 4) return done(text(said), ...shown.map(f => ({ type: 'image' as const, data: f, mimeType: 'image/jpeg' })));
+        const rows = Array.from({ length: Math.ceil(shown.length / 3) }, (_, r) => ({ label: ok.slice(r * 3, r * 3 + 3).map(f => `${f.t} s`).join('   ·   '), frames: shown.slice(r * 3, r * 3 + 3) }));
+        return done(text(said), { type: 'image', data: await sheet(rows, [], SHEET_FRAME), mimeType: 'image/jpeg' });
+      }
       const l = look ? doc.looks2d?.find(x => x.id === look) : sceneLookOf(doc, scene);
       const code = l?.scenes[scene]?.code ?? (look ? undefined : doc.animatic?.scenes[scene]);
       if (!code) return fail(`${boardRef(b, scene)} is not drawn${l ? ` in ${l.name}` : ''} yet.`);
@@ -600,6 +667,92 @@ function createServer() {
     } catch (e) { return fail((e as Error).message); }
   });
 
+  server.registerTool('still3d', {
+    title: 'Build a 3D still',
+    description: 'On a storyboard made as a 3D world: a still of one moment of a scene, built from the video\'s own parts (no code, no model): its nodes placed in world units with their params and channel values, and a camera, drawn in the video\'s 3D look as the players draw it. It is saved as a picture asset of the storyboard, shown to the creator in the chat and returned to you: look at it, and build it again (replace) until it reads. The parts and their params and channels: api GET /api/storyboards/<board>/motion (defs); how a take places them: api GET …/motion/<key>/summary (a shot\'s scenes one at a time with ?scene=<id>, a node whole with ?node=<id>). from: {key, at} starts it from a take frozen at that moment (seconds on its clock): its whole world, its camera and its look as the video shows them then, your nodes added or put in place of its nodes of the same id, camera optional; a scene that plays inside a shot (a take spanning several scenes) is always stilled that way. It is for pictures, not for reading code: the look\'s code reads with read @<look>, a type\'s with api GET …/motion/code?type= (a long one comes as an outline: then &find= or &lines=). When the creator picks one, set_stills with its asset makes it the scene\'s still; then api POST …/motion/write {scene, take, still: <asset>} writes the scene from it, keeping its staging at its moment, except for a scene inside a shot, which is restaged in the shot itself (never a take of it alone).',
+    inputSchema: z.object({
+      board: boardArg, scene: sceneArg, title: z.string().min(1).max(80), about: z.string().min(1).max(400).describe('What moment it shows and how it explains the idea.'),
+      at: z.number().min(0).max(600).optional().describe('The moment of the scene it shows, in seconds.'),
+      from: z.object({ key: z.string().min(1).max(100), at: z.number().min(0) }).optional()
+        .describe('Start from a take frozen at this moment (at: seconds on the take\'s clock; a span\'s clock runs through all its scenes): its world, camera and look as they are then. nodes are then only what changes.'),
+      camera: z.object({ orbit: z.array(z.number()).min(7).max(8).optional().describe('[target x, y, z, yaw°, pitch°, distance, lens°, ortho span (the world height in frame; 0 or left out: perspective)]'), view3d: z.array(z.number()).min(7).max(8).optional() }).optional()
+        .describe('Left out with from: the take\'s camera at that moment.'),
+      nodes: z.array(z.object({
+        id: z.string().min(1).max(40), type: z.string().min(1).max(60), about: z.string().max(300).optional(), params: z.record(z.string(), z.any()).optional(),
+        at: z.object({ x: z.number(), y: z.number().optional(), z: z.number().optional(), rot: z.number().optional(), sc: z.number().optional() }),
+        ch: z.record(z.string(), z.number()).optional().describe('Channel values at this moment, e.g. {"open": 1, "on": 1}; the rest at their defaults.'),
+      })).max(80).default([]),
+      replace: z.string().max(48).optional().describe('A 3D still drawn before (its asset), to build again in its place.'),
+      look: z.object({ palette: z.record(z.string(), z.string()).optional(), tune: z.record(z.string(), z.union([z.number(), z.string()])).optional(), code: z.string().max(20_000).optional() }).optional()
+        .describe('A turn of the look to try in this still only (a variation): palette entries (P), knobs (TUNE), code run after the look\'s; api GET …/motion/look/knobs lists them. Kept with the still, so it can be applied (edit_motion apply_look from).'),
+      parts: z.record(z.string(), z.object({ code: z.string().max(80_000).optional(), edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).max(40).optional() })).optional()
+        .describe('Parts drawn with code of this still alone, to reshape them toward the reference: {<type>: {edits: [{find, replace}]} | {code}}. Edits apply to the still\'s own copy when building it again (replace), else to the part as the video has it; read it with api GET /api/storyboards/<board>/motion/code?type=<type>&still=<asset>. The video\'s parts are untouched until the creator applies them.'),
+      oneoffs: z.array(z.object({ type: z.string().min(1).max(60), about: z.string().min(1).max(600), code: z.string().max(80_000), size: z.tuple([z.number(), z.number()]).optional(), params: z.record(z.string(), z.any()).optional(), channels: z.record(z.string(), z.any()).optional() })).max(12).optional()
+        .describe('Objects of free 3D code in this still alone (function build(p, x), update(obj, p, ch, x), in the look\'s helpers): place their nodes among nodes by type. A one-off kept from before stays unless given anew.'),
+      overlay: z.object({ code: z.string().max(60_000).optional(), edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).max(40).optional() }).nullable().optional()
+        .describe('A canvas layer drawn over the still: function draw(c, s, d) in frame px (1600 × 900), the look\'s code in scope; null takes it away.'),
+      ref: z.string().max(48).optional().describe('A picture the creator gave (its asset) to compare with: the still comes back beside it. It is never drawn into the still or the scene.'),
+    }),
+  }, async ({ board: b, scene, title, about, at, from, camera, nodes, replace, look, parts, oneoffs, overlay, ref }) => {
+    try {
+      const r = await api<{ asset: string; src: string; jpeg: string; compare?: string; parts?: string[]; oneoffs?: string[]; shot?: { key: string; scenes: number } }>('POST', `${boardPath(b)}/motion/still`, { scene, title, about, ...(at !== undefined && { at }), ...(from && { from }), ...(camera && { camera }), nodes, ...(replace && { replace }), ...(look && { look }), ...(parts && { parts }), ...(oneoffs && { oneoffs }), ...(overlay !== undefined && { overlay }), ...(ref && { ref }) });
+      if (!replace) await change(b, `3D still "${title}" added as asset ${r.asset}`, { kind: 'assets', remove: [r.asset] });
+      if (r.src) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: `/${r.src}`, caption: title, board: b, asset: r.asset } });
+      const own = [...(r.parts ?? []).map(t => `its own ${t}`), ...(r.oneoffs ?? []).map(t => `one-off ${t}`)];
+      const pick = r.shot
+        ? `set_stills {scene: "${scene}", asset: "${r.asset}"}, then restage ${scene} in ${r.shot.key}, the shot it plays in (${r.shot.scenes} scenes, no cuts): its parts by hand (edit_motion code on the board's types${r.parts?.length ? `, or edit_motion apply_still {from: "${r.asset}"} for the parts this still reshaped` : ''}), ops on ${r.shot.key}'s clips on the scene's words, its overlay. Never a take of ${scene} alone: it would cut the shot and lose its world and look.${from ? '' : ` This still was built on an empty stage: build it again from the shot (from: {key: "${r.shot.key}", at}) so it shows the shot's world.`}`
+        : `set_stills {scene: "${scene}", asset: "${r.asset}"}, then api POST /api/storyboards/${b}/motion/write {"scene": "${scene}", "take": "<v1, v2…>", "still": "${r.asset}", and this chat's engine fields} (the take keeps its staging and its own code)${r.parts?.length ? `, or edit_motion apply_still {from: "${r.asset}"} to make its parts the video's` : ''}`;
+      return done(text(`Built in the video's 3D look and saved as asset ${r.asset} of ${boardRef(b)}${own.length ? `, with ${own.join(', ')}` : ''}. The creator sees it in the chat.${r.compare ? ' Beside it, the reference it is compared with: say how close it comes and what is still off, and build it again (replace) to get closer.' : ''} When they pick it: ${pick}${look ? `, or edit_motion apply_look {from: "${r.asset}"} for its look` : ''}.`),
+        { type: 'image', data: (r.compare ?? r.jpeg).replace(/^data:image\/\w+;base64,/, ''), mimeType: 'image/jpeg' });
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('edit_motion', {
+    title: 'Change a motion graph by hand',
+    description: 'On a storyboard made as a motion graph, change what its data cannot: the code itself, as you changed canvas code. Done at once, each one undoable by the creator from the chat. action:\n- code: a type\'s code (key: a take\'s own copy of it; else the board\'s), by edits ([{find, replace}], each find exactly once) or whole; read it first with api GET /api/storyboards/<board>/motion/code?type=<type>&key=<take> (a long one comes as an outline of its functions, by line: then read the part you change with &find=<words in it> or &lines=<first>-<last>). It is checked (the contract; a 3D type\'s specimen must build) before it is kept, and its specimen sheet comes back. A board type changes in every scene that places it.\n- fork: copy a board type into one take (key, type), so code edits with key change it there alone.\n- local: a one-off type of a take with free code (key, type, about, code, size?, params?, channels?) and a node of it (node: {id, at: {x, y?, z?}, params?}): anything no part does, built in the look\'s helpers.\n- overlay: a 3D take\'s canvas code drawn over its picture (key, code | edits | clear): function draw(c, s, d, x), c the frame in frame px (1600 × 900), s seconds into the scene (a span\'s: the whole shot), d its length, x.scenes[id] each scene\'s [start, end] and x.word(scene, text, nth) the time a word is spoken; the look\'s code is in scope (P, ease, eio). For what is drawn on the screen rather than in the world: hand-drawn arrows, callouts, a highlight, a sketch.\n- scene_look: a take\'s own turn of the 3D look, on top of the board\'s (key, look: {palette?, tune?, code?} | null).\n(A take may span several scenes, a shot with no cuts: "span": [its scene, the scenes after it] in its graph, one clock through all of them, its word refs naming their scene, a keys clip\'s first key null to move from wherever it is; it plays in every scene of it.)\n- apply_look: the board\'s turn of its 3D look, everywhere it plays: from a 3D still that tried one (from: <asset>), or look, or clear, or back (the turn before).\n- apply_still: a 3D still\'s own code made the video\'s (from: <asset>): its reshaped parts replace the video\'s (every scene that places them changes), and its one-offs the video has no type of become its parts.\nThen look_at the scene to see it.',
+    inputSchema: z.object({
+      board: boardArg, action: z.enum(['code', 'fork', 'local', 'overlay', 'scene_look', 'apply_look', 'apply_still']), why: z.string().min(1).max(300).describe('What it changes, in a line, as the creator will read it.'),
+      type: z.string().max(80).optional(), key: z.string().max(120).optional(),
+      edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).max(40).optional(), code: z.string().max(80_000).optional(),
+      about: z.string().max(2000).optional(), size: z.tuple([z.number(), z.number()]).optional(), params: z.record(z.string(), z.any()).optional(), channels: z.record(z.string(), z.any()).optional(),
+      node: z.object({ id: z.string().min(1).max(40), at: z.object({ x: z.number(), y: z.number().optional(), z: z.number().optional(), rot: z.number().optional(), sc: z.number().optional() }), params: z.record(z.string(), z.any()).optional(), about: z.string().max(300).optional() }).optional(),
+      look: z.object({ palette: z.record(z.string(), z.string()).optional(), tune: z.record(z.string(), z.union([z.number(), z.string()])).optional(), code: z.string().max(20_000).optional() }).nullable().optional(),
+      clear: z.boolean().optional(), from: z.string().max(48).optional(), back: z.boolean().optional(), name: z.string().max(80).optional(),
+    }),
+  }, async (a) => {
+    const b = a.board;
+    try {
+      const motion = await readMotion(b);
+      if (!motion) return fail(`${boardRef(b)} is not made as a motion graph.`);
+      // the files this change may write, as they are now, to put back on undo
+      const files = [motionPath(b)];
+      const own = a.key ? motion.sequences[a.key]?.components?.[a.type ?? ''] : undefined;
+      if (a.action === 'code' && a.type) files.push(codePath(b, own?.code?.file ?? motion.components[a.type]?.code?.file ?? codeFile(a.type)));
+      if ((a.action === 'fork' || a.action === 'local') && a.type && a.key) files.push(codePath(b, codeFile(a.type, a.key)));
+      if (a.action === 'overlay' && a.key) files.push(codePath(b, motion.sequences[a.key]?.overlay?.file ?? `${a.key}/overlay.js`));
+      if (a.action === 'apply_still' && a.from) { for (const t of motion.stills?.[a.from]?.parts ?? []) if (motion.components[t]?.code) files.push(codePath(b, motion.components[t].code!.file)); for (const o of motion.stills?.[a.from]?.oneoffs ?? []) if (!motion.components[o.type]) files.push(codePath(b, codeFile(o.type))); }
+      const read = async (f: string) => (fileThere(f) ? await readFile(f, 'utf8') : null);
+      const was = await Promise.all(files.map(read));
+      const body: Record<string, unknown> = a.action === 'code' ? { type: a.type, key: a.key, ...(a.code !== undefined ? { code: a.code } : { edits: a.edits }) }
+        : a.action === 'fork' ? { key: a.key, type: a.type }
+        : a.action === 'local' ? { key: a.key, type: a.type, about: a.about, code: a.code, size: a.size, params: a.params, channels: a.channels, node: a.node }
+        : a.action === 'overlay' ? { key: a.key, ...(a.clear ? { clear: true } : a.code !== undefined ? { code: a.code } : { edits: a.edits }) }
+        : a.action === 'scene_look' ? { key: a.key, look: a.look ?? null }
+        : a.action === 'apply_still' ? { asset: a.from }
+        : { ...(a.from && { from: a.from }), ...(a.look && { look: a.look }), ...(a.clear && { clear: true }), ...(a.back && { back: true }), ...(a.name && { name: a.name }) };
+      const route = { code: 'code', fork: 'fork', local: 'local', overlay: 'overlay', scene_look: 'scene-look', apply_look: 'look/apply', apply_still: 'still/apply-parts' }[a.action];
+      const r = await api<Record<string, unknown>>('POST', `${boardPath(b)}/motion/${route}`, body);
+      const after = await Promise.all(files.map(read));
+      // the texts kept in the chat's folder, the change naming them: a motion graph is megabytes, and the chat file is read every second
+      const keep = (t: string | null) => (CHAT ? keepText(SCOPE, CHAT, t) : t);
+      const touched = await Promise.all(files.flatMap((f, i) => was[i] === after[i] ? [] : [(async () => ({ path: path.relative(DATA_ROOT, f), was: await keep(was[i]), after: await keep(after[i]) }))()]));
+      if (touched.length) await change(b, a.why, { kind: 'motion-files', files: touched });
+      const { specimen, ...said } = r as { specimen?: string };
+      const out = text(`Done: ${a.why}. ${JSON.stringify(said)}. Look at the scene with look_at to see it${a.action === 'code' && !a.key ? ' (a board type: every scene that places it)' : ''}.`);
+      return typeof specimen === 'string' && specimen.startsWith('data:') ? done(out, { type: 'image', data: specimen.replace(/^data:image\/\w+;base64,/, ''), mimeType: specimen.slice(5, specimen.indexOf(';')) }) : done(out);
+    } catch (e) { return fail((e as Error).message); }
+  });
+
   server.registerTool('edit_scene', {
     title: 'Change a scene\'s plan',
     description: `Change one scene of a storyboard's plan, saved at once as a revision of the plan (the creator can take it back). On a storyboard planned as a graph (its scenes have a draft), edit holds title, script (the whole narration with its tags, as one text: [pause 2], [in a b], [out a], [a.channel], [a.channel=2], [sfx …]), nodes (the whole list of the things on screen, each {id, type, about, params?}), dim ("3d" or "2d") and duration; nothing else. Otherwise edit holds only the fields to change, each whole: title, narration, beats, type, sfx, motion, composition, keep, purpose, assumes, establishes, link, duration (seconds). narration is the whole list of parts in order, each {"id","say"} or a pause {"id","pause","seconds"?,"reason"?}: keep the id of every part you keep or reword, leave id out of a new one. beats, type and sfx are [seconds into the scene, text] lists. Read the scene first.`,
@@ -638,16 +791,16 @@ function createServer() {
 
   server.registerTool('comment', {
     title: 'Leave a comment on a scene',
-    description: 'Leave a comment on a scene, as the creator would. On its drawing (the default): a note on the video\'s timeline at a moment of the scene (from and to, seconds into it; the whole scene left out), which a fix run addresses by revising the scene\'s drawing as it is, keeping what earlier comments changed; it answers with the note\'s id and the fix run to ask for. cut: true puts it on the cut into the scene instead (half a second either side): the fix run then rewrites how the scene opens from the one before, and redraws neither. On its plan (on: "plan"): a comment for the plan\'s review, anchored by section (scene, role, narration, visuals, onScreen, keep) and quote; no drawing run reads it. image: a picture the fix run looks at with the comment (a reference of how it should look): an asset id of the storyboard, or a picture the creator pasted in this chat (img-…). edit: the id of a comment on the drawing to change instead of leaving a new one: text (and image, if given) replace its own, and a comment done already opens again, for a new fix run.',
+    description: 'Leave a comment on a scene, as the creator would. On its drawing (the default): a note on the video\'s timeline at a moment of the scene (from and to, seconds into it; the whole scene left out), which a fix run addresses by revising the scene\'s drawing as it is, keeping what earlier comments changed; it answers with the note\'s id and the fix run to ask for. cut: true puts it on the cut into the scene instead (half a second either side): the fix run then rewrites how the scene opens from the one before, and redraws neither. On its plan (on: "plan"): a comment for the plan\'s review, anchored by section (scene, role, narration, visuals, onScreen, keep) and quote; no drawing run reads it. image (or images, a list of up to 12): a picture the fix run looks at with the comment (a reference of how it should look): an asset id of the storyboard, or a picture the creator pasted in this chat (img-…). edit: the id of a comment on the drawing to change instead of leaving a new one: text (and image, if given) replace its own, and a comment done already opens again, for a new fix run.',
     inputSchema: z.object({
       board: boardArg, scene: sceneArg, text: z.string().min(1).max(MAX_NOTE_CHARS), on: z.enum(['drawing', 'plan']).optional(),
       from: z.number().min(0).optional(), to: z.number().min(0).optional(), cut: z.boolean().optional(),
       section: z.enum(['scene', 'role', 'narration', 'visuals', 'onScreen', 'keep']).optional(), quote: z.string().max(400).optional(),
-      image: z.string().max(120).optional(), edit: z.string().max(40).optional(),
+      image: z.string().max(120).optional(), images: z.array(z.string().max(120)).max(12).optional(), edit: z.string().max(40).optional(),
     }),
-  }, async ({ board: b, scene, text: words, on = 'drawing', from, to, cut, section, quote, image, edit }) => {
+  }, async ({ board: b, scene, text: words, on = 'drawing', from, to, cut, section, quote, image, images, edit }) => {
     try {
-      if (on === 'plan' && (image || edit)) return fail('image and edit are for a comment on the drawing.');
+      if (on === 'plan' && (image || images?.length || edit)) return fail('image, images and edit are for a comment on the drawing.');
       if (on === 'plan') {
         const before = await api<StoryboardDoc>('GET', boardPath(b)), known = new Set((before.review?.findings ?? []).map(f => f.id));
         const after = await api<StoryboardDoc>('POST', `${boardPath(b)}/findings`, { add: { kind: 'note', text: words, scenes: [scene], ...(section && { anchor: { section, ...(quote && { quote }) } }) } });
@@ -657,12 +810,15 @@ function createServer() {
       }
       const doc = await api<StoryboardDoc>('GET', boardPath(b)), s = doc.scenes.find(x => x.id === scene);
       if (!s) return fail(`No scene "${scene}" in ${boardRef(b)}.`);
-      const picture = image ? await notePicture(doc, image) : undefined;
+      // its pictures: image and images together, each found (or fetched) as the creator's would be
+      const asked = [...(image ? [image] : []), ...(images ?? [])], pics: string[] = [];
+      for (const one of asked) pics.push(await notePicture(doc, one));
+      const picture = pics.length ? pics.join(', ') : undefined;
       if (edit) {
         const was = doc.sequence?.notes?.find(n => n.id === edit);
         if (!was) return fail(`No comment "${edit}" on ${boardRef(b)}'s timeline. Read the scene: its comments are listed with their ids.`);
-        await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { change: { [edit]: { text: words, ...(picture && { image: picture }), ...(was.done && { done: null }) } } } });
-        await change(b, `Comment ${was.n} on ${boardRef(b, scene)} changed: ${words.slice(0, 80)}`, { kind: 'note-edit', id: edit, was: { text: was.text, image: was.image ?? null, done: was.done ?? null } });
+        await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { change: { [edit]: { text: words, ...(pics.length && { images: pics }), ...(was.done && { done: null }) } } } });
+        await change(b, `Comment ${was.n} on ${boardRef(b, scene)} changed: ${words.slice(0, 80)}`, { kind: 'note-edit', id: edit, was: { text: was.text, image: was.image ?? null, images: was.images ?? null, done: was.done ?? null } });
         const look = sceneLookOf(doc, scene);
         return done(text(`Comment ${was.n} (id ${edit}) changed${picture ? `, with the picture ${picture}` : ''}${was.done ? '; it was done, and is open again' : ''}.${look?.scenes[scene] ? ` To have the drawing changed for it, change it by hand: edit_drawing {"board": "${b}", "scene": "${scene}", edits, "notes": [${was.n}], change}; the fix run (POST ${boardPath(b)}/look2d {"look": "${look.id}", "notes": ["${edit}"], with this chat's engine}) only when the creator wants a run.` : ''}`));
       }
@@ -673,13 +829,131 @@ function createServer() {
       const prev = doc.scenes[doc.scenes.indexOf(s) - 1];
       if (cut && !prev) return fail(`${boardRef(b, scene)} opens the video: there is no cut into it.`);
       const [start, end] = cut ? [Math.max(prev.start, s.start - 0.5), Math.min(s.end, s.start + 0.5)] : [s.start + a, s.start + z];
-      const after = await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { add: [{ id, start: r2(start), end: r2(end), text: words, at: Date.now(), ...(picture && { image: picture }) }] } });
+      const after = await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { add: [{ id, start: r2(start), end: r2(end), text: words, at: Date.now(), ...(pics.length && { images: pics }) }] } });
       const n = after.sequence?.notes?.find(x => x.id === id)?.n;
       await change(b, `Comment ${n ?? ''} on ${boardRef(b, scene)}: ${words.slice(0, 80)}`, { kind: 'note', remove: id });
       const look = sceneLookOf(after, scene), drawn = !!look?.scenes[scene];
       return done(text(`Comment ${n ?? ''} (id ${id})${picture ? `, with the picture ${picture},` : ''} left on ${cut ? `the cut into ${boardRef(b, scene)}` : `${boardRef(b, scene)}, ${a.toFixed(1)}–${z.toFixed(1)} s into it`}.${drawn
         ? ` To have the drawing changed for it, change it by hand: edit_drawing {"board": "${b}", "scene": "${scene}", edits, "notes": [${n}], change${cut ? ', "cut": true' : ''}}${cut ? ', rewriting how the scene opens from the one before' : ', keeping what earlier comments changed'}. The fix run (POST ${boardPath(b)}/look2d {"look": "${look!.id}", "notes": ["${id}"], with this chat's engine}) only when the creator wants a run.`
         : ' The scene is not drawn in a look yet.'}`));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  /** A timeline comment by its number or id. */
+  const noteOf = (doc: StoryboardDoc, note: number | string) => doc.sequence?.notes?.find(n => (typeof note === 'number' ? n.n === note : n.id === note || n.n === Number(note)));
+  const wasOf = (n: EditNote) => ({ text: n.text, image: n.image ?? null, images: n.images ?? null, done: n.done ?? null });
+  const noteArg = z.union([z.number().int().min(1), z.string().max(40)]).describe('The comment: its number (Comment 3) or its id.');
+
+  /** A picture a reviewer's comment points at: one the creator gave (img-…, in this chat) or an asset of the storyboard, as a data: URL. */
+  const pictureData = async (doc: StoryboardDoc, image: string) => {
+    const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+    let file: string | undefined;
+    if (/^img-/.test(image)) {
+      const name = (await readdir(imagesDir(SCOPE, CHAT)).catch(() => [] as string[])).find(f => f.startsWith(`${image}.`));
+      file = name && path.join(imagesDir(SCOPE, CHAT), name);
+    } else {
+      const src = doc.assets?.find(a => a.id === image)?.file?.src;
+      file = src && path.join(DATA_ROOT, src);
+    }
+    if (!file || !fileThere(file)) throw new Error(`No picture "${image}": a picture the creator gave this chat (img-…) or an asset of ${boardRef(doc.id)}.`);
+    return `data:${MIME[path.extname(file).slice(1).toLowerCase()] ?? 'image/png'};base64,${(await readFile(file)).toString('base64')}`;
+  };
+  const pctBox = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), w: z.number().min(0).max(100), h: z.number().min(0).max(100) });
+  /** A box in percent kept inside the frame, whole numbers. */
+  const inFrame = (a: z.infer<typeof pctBox>) => { const x = Math.round(Math.min(a.x, 99)), y = Math.round(Math.min(a.y, 99)); return { x, y, w: Math.round(Math.max(1, Math.min(a.w, 100 - x))), h: Math.round(Math.max(1, Math.min(a.h, 100 - y))) }; };
+
+  server.registerTool('review_note', {
+    title: 'Comment on an area of a frame, or judge a fix',
+    description: `For the review loop's reviewer. action "add": a comment on an area of a scene's frame at a moment of it, as the creator leaves one in the player: at (seconds into the scene: a moment you looked at), area {x, y, w, h} in percent of the frame from its top left (put it on the thing you mean: look_at lists where each node shows), kind, and text: what is wrong there and what right looks like, in a sentence or two, concrete enough to act on without you. Left without a scene (and without at and area), it is a comment on everything the loop reviews: what holds across all of its scenes (the look's light, materials, colour, finish), said once. ref {image, area?}: a picture that shows how it should look, given to the fixer with the comment: one the creator gave the loop (img-…) or an asset of the storyboard, and area {x, y, w, h} in percent of that picture to cut out the part that shows it (the answer shows you the cut). It answers with the comment's number. action "accept" (note: its number): the fix of one of your comments is right, or its reason for leaving it is sound; text says what you checked. action "reopen": it is not fixed, or the fix broke something: text says what is still wrong; the comment opens again for the next round. Only your own comments are judged.`,
+    inputSchema: z.object({
+      board: boardArg, action: z.enum(['add', 'accept', 'reopen']),
+      scene: sceneArg.optional(), at: z.number().min(0).max(600).optional(), area: pctBox.optional(),
+      kind: z.enum(['layout', 'content', 'light', 'material', 'colour', 'style', 'artifact', 'text', 'motion', 'cut']).optional(),
+      ref: z.object({ image: z.string().min(1).max(120), area: pctBox.optional() }).optional(),
+      note: noteArg.optional(), text: z.string().min(1).max(1500),
+    }),
+  }, async ({ board: b, action, scene, at, area, kind, ref, note, text: words }) => {
+    try {
+      const doc = await api<StoryboardDoc>('GET', boardPath(b));
+      if (action !== 'add') {
+        if (note === undefined) return fail('Say which comment: note, its number.');
+        const n = noteOf(doc, note);
+        if (!n) return fail(`No comment ${note} on ${boardRef(b)}'s timeline.`);
+        if (n.by !== NOTE_REVIEWER) return fail(`Comment ${n.n} is the creator's: only your own comments are judged.`);
+        const now = Date.now(), reply = { by: NOTE_REVIEWER, at: now, text: words, verdict: action === 'accept' ? 'accepted' as const : 'reopened' as const };
+        // accepted: settled, the fixer's reason kept when it left the comment as it was; reopened: open for the next round
+        const settle = action === 'accept' ? (n.done ? {} : { done: { at: now, reply: n.declined ? `Left as it was: ${n.declined.reason}` : 'Accepted by the reviewer.' }, declined: null }) : { done: null, declined: null };
+        await api('PATCH', boardPath(b), { notes: { change: { [n.id]: { ...settle, reply } } } });
+        await change(b, `Comment ${n.n} ${action === 'accept' ? 'accepted' : 'opened again'}: ${words.slice(0, 80)}`, { kind: 'note-edit', id: n.id, was: wasOf(n) });
+        return done(text(`Comment ${n.n} ${action === 'accept' ? 'accepted: it is settled' : 'opened again, for the next round'}.`));
+      }
+      // where it goes: an area of a scene's frame at a moment, or across everything the loop reviews
+      const s = scene ? doc.scenes.find(x => x.id === scene) : undefined;
+      if (scene && !s) return fail(`No scene "${scene}" in ${boardRef(b)}.`);
+      let start: number, end: number, place: string, covers: string[] = [], box: ReturnType<typeof inFrame> | undefined;
+      if (s) {
+        if (at === undefined || !area) return fail('A comment on the frame needs at (seconds into the scene) and area {x, y, w, h} in percent of the frame. Left without a scene, it is on everything the loop reviews.');
+        const d = durationOf(s), t = Math.round(Math.min(Math.max(at, 0), d - 0.05) * 100) / 100;
+        box = inFrame(area);
+        const { x, y, w, h } = box;
+        // what the area covers, as the player names it: the nodes of a motion graph's frame at that moment
+        const motion = await readMotion(b).catch(() => null), take = motion?.play?.[s.id], seq = take ? motion?.sequences[take] : undefined;
+        if (take && seq) {
+          try {
+            const off = (seq.span?.length ?? 0) > 1 ? spanOf(doc, seq).find(v => v.scene.id === s.id)?.at ?? 0 : 0;
+            const got = await api<{ frames: { nodes?: { id: string; type: string; rect: number[] }[] }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { times: [Math.round((t + off) * 100) / 100], width: 480, rects: true });
+            covers = (got.frames[0]?.nodes ?? []).filter(n => { const [nx, ny, nw, nh] = [n.rect[0] / 16, n.rect[1] / 9, n.rect[2] / 16, n.rect[3] / 9]; return nx < x + w && x < nx + nw && ny < y + h && y < ny + nh; })
+              .map(n => `${n.type} "${n.id}"`).slice(0, 12);
+          } catch { /* named by its words alone */ }
+        }
+        [start, end, place] = [s.start + t, Math.min(s.end, s.start + t + 1), `${boardRef(b, s.id)} at ${t} s, the area x ${x}–${x + w}%, y ${y}–${y + h}%`];
+      } else {
+        const loop = CHAT ? (await readChat(SCOPE, CHAT)).loop : undefined, mine = doc.scenes.filter(x => loop?.scenes.includes(x.id));
+        if (!mine.length) return fail('Say which scene the comment is on (scene, at and area): only a review loop comments on all of its scenes at once.');
+        [start, end, place] = [mine[0].start, mine.at(-1)!.end, `all ${mine.length} scenes the loop reviews`];
+      }
+      // the picture that shows how it should look: the part of it the reviewer cut out, kept in this chat (for the fixer
+      // to look at by its id) and with the comment (for the creator)
+      let shown: string | undefined, picked: string | undefined, picture: string | undefined;
+      if (ref) {
+        if (!CHAT) return fail('A picture goes with a comment only in a chat.');
+        const whole = await pictureData(doc, ref.image), cut = ref.area && inFrame(ref.area);
+        shown = cut ? await cropPicture(whole, [cut.x, cut.y, cut.w, cut.h], 1200) : (await shrinkPictures([whole], 1600))[0] ?? undefined;
+        if (!shown) return fail(`The picture ${ref.image} did not load.`);
+        picked = `img-${newId()}`;
+        await mkdir(imagesDir(SCOPE, CHAT), { recursive: true });
+        await writeFile(path.join(imagesDir(SCOPE, CHAT), `${picked}.jpg`), Buffer.from(shown, 'base64'));
+        await mkdir(path.join(DATA_ROOT, 'scenes', 'refs'), { recursive: true });
+        picture = `refs/review-${picked}.jpg`;
+        await copyFile(path.join(imagesDir(SCOPE, CHAT), `${picked}.jpg`), path.join(DATA_ROOT, 'scenes', picture));
+        place += `, with ${picked} (${cut ? `x ${cut.x}–${cut.x + cut.w}%, y ${cut.y}–${cut.y + cut.h}% of ${ref.image}` : ref.image}) as how it should look`;
+      }
+      // (the area last: the player reads it off the end)
+      const lines = [`${kind ? `[${kind}] ` : ''}${words.trim()}`,
+        ...(picked ? [`[Reference: ${picked}, ${ref!.area ? 'cut from' : 'the whole of'} ${ref!.image}]`] : []),
+        box ? `[Area: x ${box.x}–${box.x + box.w}%, y ${box.y}–${box.y + box.h}% of the frame${covers.length ? `; covers ${covers.join(', ')}` : ''}]` : '[Across every scene the loop reviews]'];
+      const r2 = (v: number) => Math.round(v * 100) / 100, id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      const after = await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { add: [{ id, start: r2(start), end: r2(end), text: lines.join('\n').slice(0, MAX_NOTE_CHARS), at: Date.now(), by: NOTE_REVIEWER, ...(picture && { images: [picture] }) }] } });
+      const n = after.sequence?.notes?.find(v => v.id === id)?.n;
+      await change(b, `Reviewer's comment ${n ?? ''} on ${s ? boardRef(b, s.id) : 'the loop\'s scenes'}: ${words.slice(0, 80)}`, { kind: 'note', remove: id });
+      const said = text(`Comment ${n ?? ''} (id ${id}) left on ${place}${covers.length ? ` (it covers ${covers.join(', ')})` : ''}.${shown ? ' The picture given with it, below:' : ''}`);
+      return shown ? done(said, { type: 'image' as const, data: shown, mimeType: 'image/jpeg' }) : done(said);
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('answer_note', {
+    title: 'Answer a comment on the timeline',
+    description: 'Say how a comment on a scene (a note on the timeline, by its number) stands once you have worked on it: done, what you changed for it, in a line or two (it is marked done); or declined, why you left it as it is (it stays open, with your reason). Answer each comment you carried out, after looking at the scene as it is now.',
+    inputSchema: z.object({ board: boardArg, note: noteArg, done: z.string().min(1).max(1500).optional(), declined: z.string().min(1).max(1500).optional() }),
+  }, async ({ board: b, note, done: did, declined }) => {
+    try {
+      if (!did === !declined) return fail('Give one of done (what you changed) or declined (why not).');
+      const doc = await api<StoryboardDoc>('GET', boardPath(b)), n = noteOf(doc, note);
+      if (!n) return fail(`No comment ${note} on ${boardRef(b)}'s timeline.`);
+      const at = Date.now();
+      await api('PATCH', boardPath(b), { notes: { change: { [n.id]: did ? { done: { at, reply: did.slice(0, 400) }, declined: null } : { done: null, declined: { at, reason: declined! } } } } });
+      await change(b, `Comment ${n.n} ${did ? 'done' : 'declined'}: ${(did ?? declined!).slice(0, 80)}`, { kind: 'note-edit', id: n.id, was: wasOf(n) });
+      return done(text(`Comment ${n.n} ${did ? 'marked done' : 'left open, with your reason'}.`));
     } catch (e) { return fail((e as Error).message); }
   });
 
@@ -760,7 +1034,8 @@ function createServer() {
     if (method === 'GET') {
       try {
         const r = await api('GET', p), out = typeof r === 'string' ? r : JSON.stringify(r);
-        return done(text(clip(out, 14_000) + (out.length > 14_000 && p.startsWith('/api/storyboards/') ? '\nRead a storyboard with read(@board:<id>) instead: it is shorter.' : '')));
+        // a storyboard itself reads shorter by reference; any other long answer, by the part of it the route can give
+        return done(text(clip(out, 14_000) + (out.length <= 14_000 ? '' : /^\/api\/storyboards\/[^/?]+\/?$/.test(p) ? '\nRead a storyboard with read(@board:<id>) instead: it is shorter.' : '\nThe rest was not read: ask the route for the part you need (routes lists what it takes), never the same path again.')));
       } catch (e) { return fail((e as Error).message); }
     }
     const bare = p.split('?')[0];
@@ -824,7 +1099,8 @@ function createServer() {
     // A chat set to run by itself: the API runs it now and follows a 2D run it starts to its end.
     if (!alwaysAsks(method, p) && (await readChat(SCOPE, CHAT).catch(() => null))?.auto) {
       const ran: ChatApproval = { ...approval, status: 'running', auto: true };
-      const r = await api<{ ok: boolean; result: string }>('POST', `/api/chat/${SCOPE}/${CHAT}/run`, { approval: ran }).catch(e => ({ ok: false, result: (e as Error).message }));
+      // as long as the run route waits on it (a take written takes minutes): cut off sooner, it reads as failed while it goes on
+      const r = await api<{ ok: boolean; result: string }>('POST', `/api/chat/${SCOPE}/${CHAT}/run`, { approval: ran }, 'application/json', 10 * 60_000).catch(e => ({ ok: false, result: (e as Error).message }));
       await effect({ type: 'approval', approval: { ...ran, status: r.ok ? 'done' : 'failed', result: r.result, decided: Date.now() } });
       if (!r.ok) return fail(`"${title}" failed: ${r.result}`);
       const run = method === 'POST' && /\/look2d(?:\/resume)?$/.test(bare);

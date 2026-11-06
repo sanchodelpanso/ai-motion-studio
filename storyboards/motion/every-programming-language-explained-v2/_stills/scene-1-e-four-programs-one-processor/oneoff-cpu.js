@@ -1,0 +1,20 @@
+// The one processor all four programs run on: a black package with a gold lid lit from within, its foot glowing,
+// warm light spilling onto the board, and an amber trace coming in from each program
+function build(p) {
+  const g = new THREE.Group(), s = 56;
+  g.add(rbox(s, 3, s, P.part, { r: 2.5, side: P.partSide }));
+  const lid = rbox(s * .8, 3.6, s * .8, P.hero, { r: 3, bevel: 1, side: P.heroSide }); lid.position.y = 3;
+  const gm = new THREE.MeshStandardMaterial({ color: P.hero, emissive: '#ff8a1f', emissiveIntensity: .3, roughness: .3, metalness: .55, flatShading: true });
+  lid.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => gm) : gm; });
+  g.add(lid);
+  const pr = printed(s * .66, s * .3, String(p.label || 'CPU'), { color: P.heroInk, size: 9, weight: 800 }); pr.position.y = 6.66; g.add(pr);
+  g.add(outline(s * .82, s * .82, 1, { col: P.signalHot, y: 6.72 }));
+  g.add(outline(s * 1.1, s * 1.1, 2.2, { col: P.signalHot, y: .4 }));
+  const L = new THREE.PointLight('#ffa64a', 6000, 240, 2); L.position.set(0, 1, 0); g.add(L);
+  for (const pt of (p.inputs || [])) {
+    const x = pt[0], z = pt[1], mid = z * .5;
+    const w = wire([[x, z], [x, mid], [x * .3, mid * .35], [0, -s * .55]], { width: 2.2, y: .3 }); w.draw(1); g.add(w.group);
+  }
+  return g;
+}
+function update() {}

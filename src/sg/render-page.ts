@@ -28,6 +28,8 @@ interface SgPage {
   still(source: string, d: number, times: number[], width?: number, assets?: StoryAsset[]): Promise<{ png: string; jpeg: string; full: string; error?: string }[]>;
   /** Pictures (URLs on this server) as JPEGs `width` wide, for a model to look at: null for one that does not load. */
   shrink(srcs: string[], width?: number): Promise<(string | null)[]>;
+  /** A part of a picture (a data: URL or a URL on this server), [x, y, w, h] in percent of it, as a JPEG at most `width` wide. */
+  crop(src: string, rect: [number, number, number, number], width?: number): Promise<string>;
   sheet(rows: { label: string; frames: string[] }[], heads: string[], width?: number): Promise<string>;
   /** How far apart two frames are: the mean difference per channel (0–255), on a 160 × 90 copy of each. */
   diff(a: string, b: string): Promise<number>;
@@ -86,6 +88,20 @@ window.__sg = {
       im.onerror = () => done(null);
       im.src = src;
     })));
+  },
+  crop(src, [x, y, w, h], width = 1200) {
+    return new Promise<string>((done, fail) => {
+      const im = new Image();
+      im.onload = () => {
+        const sx = im.naturalWidth * x / 100, sy = im.naturalHeight * y / 100, sw = Math.max(1, im.naturalWidth * w / 100), sh = Math.max(1, im.naturalHeight * h / 100);
+        const k = Math.min(1, width / sw), cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(sw * k)); cv.height = Math.max(1, Math.round(sh * k));
+        cv.getContext('2d')!.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+        done(cv.toDataURL('image/jpeg', 0.9));
+      };
+      im.onerror = () => fail(new Error('The picture did not load.'));
+      im.src = src;
+    });
   },
   async diff(a, b) {
     const load = (src: string) => new Promise<HTMLImageElement>((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src.startsWith('data:') ? src : `data:image/jpeg;base64,${src}`; });

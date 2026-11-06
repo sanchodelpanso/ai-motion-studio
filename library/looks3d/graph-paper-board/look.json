@@ -1,0 +1,20 @@
+{
+  "id": "graph-paper-board",
+  "name": "Graph Paper Board",
+  "notes": "A computer board as a light, clean, toylike 3D model on cream graph paper: a vector illustration made solid, low-poly and flat-shaded under a soft warm sun with long soft shadows, never realistic. The paper (#f3eee2) carries a faint warm grid, darker every fifth line, and ink annotations. The board is a slab of soft charcoal-violet (#55546a, darker sides) with a few neat lighter traces bending at 45\u00b0 and short gold pin rows, nothing dense or noisy. Its parts are chunky and simple: bright blue slots and connectors (#3485e8) with cream latches; white capacitors (#f1f2f5) in loose groups; light grey sockets with a grid of pin holes; white port blocks with small coloured jacks; gold heatsinks with fins (#d9bd80); small black chips with gold legs. A processor is a green circuit board (#45a352, darker green traces, tiny black parts) with silver gull-wing pins on all four sides and a raised black die in the middle printed in white with its language's name or logo. Colour has one meaning each: hot orange (#ff8a1f) is the signal, what is happening now, a line that runs along a trace and glows; red (#e0343f) only for something wrong, failing or costly; green (#2fbf71) for something right or done; the languages' own colours only in their logos. Labels are dark ink on the paper, like a datasheet's pin-out drawing: thin leader lines ending in a small circle, short uppercase monospace words. The camera is isometric, high on one side: it turns slowly round the board, tilts toward overhead to read a layout and dives into a chip, level by level (board, chip, die), each level its own scene joined by a zoom. Parts rise out of the board in waves, chips drop into their sockets, a chip's layers lift apart to show what is inside, a signal draws on along its trace. Nothing spins fast, bounces or flashes.",
+  "examples": [
+    "chip",
+    "motherboard",
+    "box",
+    "code",
+    "pinout",
+    "display",
+    "die",
+    "checker",
+    "logo",
+    "move",
+    "value",
+    "game",
+    "collector"
+  ]
+}

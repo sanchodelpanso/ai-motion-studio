@@ -85,6 +85,18 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-context svg { width: 12px; height: 12px; }
 .chat-note { margin: 0; padding: 6px 10px; border-radius: 7px; background: color-mix(in oklab, var(--c-panel2) 60%, transparent); color: var(--c-muted); font-size: var(--text-caption); overflow-wrap: anywhere; }
 .chat-meta { margin: 0; font-size: var(--text-label); color: var(--c-faint); }
+/* a review loop's two agents: whose task, whose answer, and how the loop stands */
+.chat-agent { margin: 0; font-size: var(--text-label); font-weight: 600; letter-spacing: .02em; color: var(--c-muted); }
+.chat-loop-task { padding: 6px 10px; border-radius: 7px; background: color-mix(in oklab, var(--c-panel2) 60%, transparent); font-size: var(--text-caption); color: var(--c-muted); overflow-wrap: anywhere; }
+.chat-loop-task > summary { cursor: pointer; }
+.chat-loop-task > .chat-md { margin-top: 6px; }
+.chat-loop-aim { margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--line, #2a2f35); border-radius: 8px; }
+.chat-loop-aim p { margin: 0 0 6px; }
+.chat-loop-aim .chat-pics { margin: 0; }
+.chat-loop-line { margin: 0; padding: 4px 10px; border-left: 2px solid var(--c-faint); font-size: var(--text-caption); color: var(--c-muted); }
+.chat-loop-line.running { border-left-color: var(--c-cyan); }
+.chat-loop-line.accepted { border-left-color: var(--c-ok); }
+.chat-loop-line.failed { border-left-color: var(--c-err); color: var(--c-err); }
 .chat-hint { color: var(--c-muted); font-size: var(--text-caption); margin: 0; }
 .chat-error { color: var(--c-err); font-size: var(--text-caption); margin: 0 14px 6px; overflow-wrap: anywhere; }
 .chat-msg .chat-error { margin: 0; }

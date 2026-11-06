@@ -448,3 +448,18 @@ test('notes on the timeline stay on the scenes they were left on when the scenes
   const set = { ...before, scenes: at([['a', 15], ['b', 10], ['c', 10]]), sequence: { notes: [{ ...before.sequence!.notes![0], start: 1, end: 2 }] } } as StoryboardDoc;
   assert.deepEqual(where(notesFollowScenes(before, set)), [['on-b', 1, 2]]);
 });
+
+test('a comment keeps every picture attached to it, the first as its image', async () => {
+  const { noteImages } = await import('./types.ts');
+  const added = mergeStoryboard(arrays, { notes: { add: [{ id: 'abcd1', start: 1, end: 2, text: 'see these', images: ['refs/a.png', 'refs/b.png'], at: 1 }] } });
+  const note = added.sequence!.notes!.find(n => n.id === 'abcd1')!;
+  assert.deepEqual(noteImages(note), ['refs/a.png', 'refs/b.png']);
+  assert.equal(note.image, 'refs/a.png');
+  const changed = mergeStoryboard(added, { notes: { change: { abcd1: { images: ['refs/c.png'] } } } }).sequence!.notes!.find(n => n.id === 'abcd1')!;
+  assert.deepEqual(noteImages(changed), ['refs/c.png']);
+  const cleared = mergeStoryboard(added, { notes: { change: { abcd1: { images: [] } } } }).sequence!.notes!.find(n => n.id === 'abcd1')!;
+  assert.deepEqual(noteImages(cleared), []);
+  // one picture the old way still reads as a list of one
+  const single = mergeStoryboard(added, { notes: { change: { abcd1: { image: 'refs/d.png' } } } }).sequence!.notes!.find(n => n.id === 'abcd1')!;
+  assert.deepEqual(noteImages(single), ['refs/d.png']);
+});

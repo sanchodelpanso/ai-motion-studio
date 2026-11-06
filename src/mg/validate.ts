@@ -6,7 +6,7 @@ import { KIT_DEFS, PINNED, POINTING, SCREEN_KIT } from './kit.ts';
 
 /** The points of a node's box another node can point at (the kit's tag, flow and focus). */
 export const ANCHORS = ['center', 'top', 'bottom', 'left', 'right', 'topleft', 'topright', 'bottomleft', 'bottomright'];
-import { layout } from './time.ts';
+import { isWord, layout } from './time.ts';
 import type { ComponentDef, Sequence } from './types.ts';
 
 export interface Problem { level: 'error' | 'warning'; where: string; message: string }
@@ -34,6 +34,22 @@ export function sequenceDefs(defs: Record<string, ComponentDef>, seq: Sequence):
 
 const TRANSFORM = new Set(['x', 'y', 'sc', 'rot', 'a']), TRANSFORM_3D = new Set([...TRANSFORM, 'z', 'rx', 'rz']);
 export const channelOf = (clip: Sequence['clips'][number]) => clip.verb === 'enter' || clip.verb === 'exit' ? 'in' : clip.channel!;
+
+const EASE_NAMES = ['linear', 'ein', 'eout', 'eio', 'expo', 'bout'];
+const KEYS_SHAPE = 'keys are [[fraction, value, ease?]…]: each key at a fraction of the clip\'s length, 0 its start and 1 its end (not seconds), in order, eased into by linear, ein, eout, eio, expo or bout; a first key\'s value null starts from wherever the property is. A hold from 1.2 s into a 9.6 s clip to its end: [[0, null], [0.125, v], [1, v]]';
+
+/** What is wrong with a clip's keys, read from a model's op before anything plays them; empty when nothing is. */
+function keysProblem(keys: unknown): string {
+  if (!Array.isArray(keys)) return `has keys ${JSON.stringify(keys).slice(0, 40)}: ${KEYS_SHAPE}.`;
+  for (const [i, k] of keys.entries()) {
+    if (!Array.isArray(k) || k.length < 2 || k.length > 3 || typeof k[0] !== 'number') return `has key ${i + 1} ${JSON.stringify(k)?.slice(0, 60)}: ${KEYS_SHAPE}.`;
+    if (!(k[0] >= 0 && k[0] <= 1)) return `has a key at ${k[0]}, outside the clip: ${KEYS_SHAPE}.`;
+    if (i > 0 && k[0] < keys[i - 1][0]) return `has its keys out of order (${keys[i - 1][0]} before ${k[0]}): ${KEYS_SHAPE}.`;
+    if (i > 0 && k[1] === null) return `has key ${i + 1} with no value (only the first key's null means "from wherever it is"): ${KEYS_SHAPE}.`;
+    if (k[2] != null && !EASE_NAMES.includes(k[2])) return `eases into key ${i + 1} by "${k[2]}": ${KEYS_SHAPE}.`;
+  }
+  return '';
+}
 
 export function validate(seq: Sequence, board: Record<string, ComponentDef>): Problem[] {
   const out: Problem[] = [], err = (where: string, message: string) => out.push({ level: 'error', where, message });
@@ -98,18 +114,33 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
     err('transition', 'dives "at" [x, y]: the point of the scene before\'s last frame, in frame px.');
   else if (seq.transition && seq.transition.scale !== undefined && !(seq.transition.scale > 1 && seq.transition.scale <= 40))
     err('transition', 'zooms by a "scale" from 1 to 40.');
+  if (seq.span && (!Array.isArray(seq.span) || seq.span[0] !== seq.scene || new Set(seq.span).size !== seq.span.length || seq.span.some(id => typeof id !== 'string')))
+    err('span', `is ${JSON.stringify(seq.span)}: the scenes the take plays through, each once, the first its scene ("${seq.scene}").`);
+  if (seq.looks && Object.keys(seq.looks).some(id => !seq.span?.includes(id))) err('looks', 'turns the look for a scene the take does not play through (span).');
   const camera = cameras[0]?.id ?? 'camera';
   for (const clip of seq.clips) {
+    // a clip written by hand or by a model's op is checked for its shape before anything reads it
+    if (typeof clip.target !== 'string' || !['enter', 'exit', 'drive', 'keys'].includes(clip.verb) || !clip.start || typeof clip.start !== 'object' || typeof clip.length !== 'number') {
+      err(`clip ${clip.id}`, 'is not a clip: {id, target: <node id>, verb: enter | exit | drive | keys, channel? (drive, keys), from?, to?, keys? ([[fraction, value]…]), start: {part, word} (a word of the voice) | {at: <s>} | {after: <clip id>, gap?} | {with: <clip id>, offset?}, length: <s>}.');
+      continue;
+    }
+    if (isWord(clip.start) && clip.start.scene !== undefined && !(seq.span ?? [seq.scene]).includes(clip.start.scene))
+      err(`clip ${clip.id}`, `lands on a word of "${clip.start.scene}", which the take does not play through (span).`);
     const where = `clip ${clip.id}`;
+    // keys are [fraction of the clip's length, value, ease?], the fractions 0 to 1 in order: never seconds
+    const keysBad = clip.keys !== undefined && keysProblem(clip.keys);
+    if (keysBad) err(where, keysBad);
+    const keys = keysBad ? undefined : clip.keys;
     if (clip.target === camera) {
       if (clip.verb !== 'keys' || !['view', 'view3d', 'orbit'].includes(clip.channel ?? '')) err(where, 'the camera takes only keys on "view" ("view3d" or "orbit" in a 3D sequence).');
-      if (!clip.keys?.length) err(where, 'has no keys.');
-      if (seq.dim === '3d') {
+      if (!keysBad && !keys?.length) err(where, 'has no keys.');
+      if (seq.dim === '3d' && keys) {
         const orbit = Array.isArray(cameras[0]?.params?.orbit), given = cameras[0]?.params?.[orbit ? 'orbit' : 'view3d'], n = Array.isArray(given) ? given.length : 7;
+        const named = orbit ? 'orbit' : 'view3d', shape = orbit ? '[target x, y, z, yaw, pitch, distance, lens' : '[eye x, y, z, target x, y, z, lens';
         if (orbit ? clip.channel !== 'orbit' : clip.channel === 'orbit') err(where, `keys "${clip.channel}" on a camera given ${orbit ? '"orbit": key "orbit"' : '"view3d": key "view3d"'}.`);
-        if (clip.keys?.some(k => !Array.isArray(k[1]) || (k[1].length !== 7 && k[1].length !== 8) || k[1].some(v => typeof v !== 'number')))
-          err(where, orbit ? 'keys "orbit" with something other than [target x, y, z, yaw, pitch, distance, lens] (and ortho, for an isometric camera).' : 'keys "view3d" with something other than [eye x, y, z, target x, y, z, lens] (and ortho, for an isometric camera).');
-        else if (clip.keys?.some(k => (k[1] as unknown[]).length !== n)) err(where, `keys "view3d" with ${n === 8 ? 'no ortho' : 'an ortho'} where the camera's view3d has ${n === 8 ? 'one' : 'none'}: keep the camera one kind all through the scene.`);
+        if (keys.some((k, i) => !(i === 0 && k[1] === null) && (!Array.isArray(k[1]) || (k[1].length !== 7 && k[1].length !== 8) || k[1].some(v => typeof v !== 'number'))))
+          err(where, `keys "${named}" with something other than ${shape}] (and ortho, for an isometric camera), a first key's value null for wherever the camera is.`);
+        else if (keys.some(k => k[1] !== null && (k[1] as unknown[]).length !== n)) err(where, `keys "${named}" with ${n === 8 ? 'no ortho' : 'an ortho'} where the camera's ${named} has ${n === 8 ? `one: ${shape}, ortho] (ortho 0 for a perspective camera)` : `none: ${shape}]`}; keep the camera one kind all through the scene.`);
       }
       continue;
     }
@@ -120,7 +151,7 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
     const ch = channelOf(clip);
     if (clip.verb === 'keys') {
       if (!(ch?.startsWith('at.') && (seq.dim === '3d' ? TRANSFORM_3D : TRANSFORM).has(ch.slice(3)))) err(where, `keys "${ch}": keys go on at.x, at.y, ${seq.dim === '3d' ? 'at.z, at.rx, at.rz, ' : ''}at.sc, at.rot or at.a.`);
-      if (!clip.keys?.length) err(where, 'has no keys.');
+      if (!keysBad && !keys?.length) err(where, 'has no keys.');
     } else if (!(ch in d.channels)) err(where, `drives "${ch}" on "${n.id}", which a ${n.type} does not have.`);
     if (!(clip.length >= 0)) err(where, 'has no length.');
   }

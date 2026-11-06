@@ -41,6 +41,32 @@ test('an op batch comes back with the batch that undoes it, and a bad one is ref
   assert.ok(refused(applyOps(hand, [{ op: 'set', path: 'clips.k2.length', value: 3 }], { by: 'model', defs })));
 });
 
+test('keys are fractions of their clip, checked before anything plays them; a clip holds only what a clip is', () => {
+  const s = scene(), keys = (k: unknown) => applyOps(s, [{ op: 'clip', clip: clip({ id: 'x', verb: 'keys', channel: 'at.x', start: { at: 1 }, length: 9.6, keys: k as Clip['keys'] }) }], { by: 'model', defs });
+  assert.ok(!refused(keys([[0, null], [0.125, 50], [1, 50, 'eio']])));
+  // what a model sent while it felt out the shape: each refused with the shape, none of them a crash
+  for (const [k, says] of [['?', /keys "\?"/], [[null, [0, 1]], /key 1 null/], [[[0, 0], [1.2, 50], [9.6, 50]], /at 1.2, outside the clip.*not seconds/],
+    [[[0, 0], [1, 5], [.5, 9]], /out of order/], [[[0, 0], [1, null]], /key 2 with no value/], [[[0, 0], [1, 5, 'bounce']], /by "bounce"/], [[{ t: 0, v: 1 }], /key 1/]] as const) {
+    const r = keys(k);
+    assert.ok(refused(r) && says.test(r.error), `${JSON.stringify(k)}: ${refused(r) ? r.error : 'kept'}`);
+  }
+  // a 3D camera keyed on its orbit, with as many numbers as its node is given; the refusal names the channel it keyed
+  const cam = { ...s, dim: '3d' as const, instances: [...s.instances, { id: 'camera', type: 'camera', about: 'the camera', at: { x: 0, y: 0 }, params: { orbit: [0, 0, 0, 0, 50, 100, 30, 0] } }] };
+  const orbit = (v: number[]) => applyOps(cam, [{ op: 'clip', clip: clip({ id: 'c', target: 'camera', verb: 'keys', channel: 'orbit', start: { at: 1 }, length: 2, keys: [[0, null], [1, v]] }) }], { by: 'model', defs });
+  assert.ok(!refused(orbit([0, 0, 58, 0, 52, 100, 30, 0])));
+  const short = orbit([0, 0, 58, 0, 52, 100, 30]);
+  assert.ok(refused(short) && /keys "orbit" with no ortho where the camera's orbit has one/.test(short.error) && !/view3d/.test(short.error), refused(short) ? short.error : '');
+  // a set to null removes the field, and a field a clip does not have is refused (a removal of one is not)
+  const gone = apply(s, [{ op: 'set', path: 'clips.k1.moment', value: null }]).seq.clips.find(c => c.id === 'k1')!;
+  assert.ok(!('moment' in gone));
+  const probe = applyOps(s, [{ op: 'set', path: 'clips.k1.zzprobe', value: 1 }], { by: 'hand', defs });
+  assert.ok(refused(probe) && /has no "zzprobe".*\?clip=k1/.test(probe.error));
+  assert.ok(refused(applyOps(s, [{ op: 'set', path: 'clips.k1.start.zz.yy', value: 1 }], { by: 'hand', defs })));
+  const junk = { ...s, clips: s.clips.map(c => c.id === 'k1' ? { ...c, zzprobe: null, start: { ...c.start, zz: { yy: null } } } as unknown as Clip : c) };
+  const clean = apply(junk, [{ op: 'set', path: 'clips.k1.zzprobe' }, { op: 'set', path: 'clips.k1.start.zz' }, { op: 'set', path: 'clips.k1.start.nope.deeper' }]).seq.clips.find(c => c.id === 'k1')!;
+  assert.deepEqual(clean, s.clips.find(c => c.id === 'k1'));
+});
+
 test('a moment dropped on a word lands on it, set by hand, its clips with it, and the solve keeps it there', () => {
   const s = scene(), timing = solveTiming(s, env);
   assert.equal(timing.solved.get('in')![0], 2 - SYNC.lead);

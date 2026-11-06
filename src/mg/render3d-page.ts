@@ -6,21 +6,36 @@ import { KIT_DEFS } from './kit.ts';
 import * as THREE from 'three';
 import type { SpecimenResult } from './render-page.ts';
 import { Renderer3D, compile3D, look3dSource } from './render3d.ts';
+import type { Overlay3D } from './source3d.ts';
 import { solveTiming } from './time.ts';
+import { loadAssetImages } from '../storyboard/asset-images.ts';
+import type { StoryAsset } from '../storyboard/types.ts';
 import type { ComponentCode, ComponentDef, LayerState, Sequence, Value, View3D } from './types.ts';
 
-export interface Frames3DInput { style: string; labels?: string; codes: ComponentCode[]; seq: Sequence; defs: Record<string, ComponentDef>; times: number[]; width?: number; height?: number }
-export interface Frame3D { t: number; jpeg: string; ms: number; error?: string }
+export interface Frames3DInput {
+  style: string; labels?: string; codes: ComponentCode[]; seq: Sequence; defs: Record<string, ComponentDef>; times: number[]; width?: number; height?: number;
+  /** The board's pictures, so components print real logos as the players do. */
+  assets?: StoryAsset[];
+  /** Its clips laid and solved on the voice, as the players solve them; left out, solved without the voice. */
+  laid?: [string, [number, number]][]; solved?: [string, [number, number]][];
+  /** The scene's own canvas code over the picture. */
+  overlay?: Overlay3D;
+  /** Also say where each node shows in each frame (frame px). */
+  rects?: boolean;
+}
+export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number] }[] }
 /** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
 export interface Specimen3DInput { style: string; codes: ComponentCode[]; type: string; def: ComponentDef; samples: { label: string; params: Record<string, Value> }[] }
 declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]>; specimens(input: Specimen3DInput): Promise<SpecimenResult> } } }
 
 window.__mg3d = {
   ready: true,
-  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900 }) {
+  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects }) {
+    if (assets) await loadAssetImages({ assets });
     const canvas = document.createElement('canvas'), out = document.createElement('canvas');
     canvas.width = out.width = width; canvas.height = out.height = height;
-    const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes, labels))), timing = solveTiming(seq), all = { ...KIT_DEFS, ...defs };
+    const timing = laid && solved ? { laid: new Map(laid), solved: new Map(solved), dropped: [] } : solveTiming(seq);
+    const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes, labels, overlay))), all = { ...KIT_DEFS, ...defs };
     const c = out.getContext('2d')!;
     await document.fonts?.ready;
     try {
@@ -29,10 +44,11 @@ window.__mg3d = {
         try {
           // the world, and the kit's labels over it
           c.setTransform(width / 1600, 0, 0, height / 900, 0, 0);
-          r.draw(c, evaluate(seq, t, { timing, defs: all }));
+          const state = evaluate(seq, t, { timing, defs: all });
+          r.draw(c, state);
           r.renderer.getContext().finish();
           const ms = performance.now() - a;
-          return { t, ms, jpeg: out.toDataURL('image/jpeg', .9) };
+          return { t, ms, jpeg: out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }) };
         } catch (e) { return { t, ms: 0, jpeg: '', error: (e as Error).message }; }
       });
     } finally { r.dispose(); }

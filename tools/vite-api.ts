@@ -169,13 +169,32 @@ export function apiProcess(): Plugin {
   };
 }
 
-/** What stays in the dev server of the storyboard API: telling open pages that a storyboard file changed. */
+/**
+ * What stays in the dev server of the storyboard API: telling open pages that a storyboard file changed, and that a
+ * board's motion graph did (storyboards/motion/<board>.json, and its parts' code and takes' overlays in
+ * storyboards/motion/<board>/), so a page draws what is saved without being reloaded, whoever saved it. A motion graph
+ * is written in bursts (a take and its overlay, a part's code and its registration): one push once a burst has
+ * settled, with the time of its last write, so a page that has fetched since need not fetch again.
+ */
 export function storyboardChanges(): Plugin {
   return {
     name: 'cs-motion-storyboard-changes',
     configureServer(server) {
+      const MOTION_DIR = path.join(STORYBOARDS_DIR, 'motion'), BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
+      const settling = new Map<string, { timer: NodeJS.Timeout; at: number }>();
+      const motion = (name: string, file: string) => {
+        const was = settling.get(name);
+        let at = was?.at ?? 0;
+        try { at = Math.max(at, statSync(file).mtimeMs); } catch { at = Math.max(at, Date.now()); }
+        if (was) clearTimeout(was.timer);
+        settling.set(name, { at, timer: setTimeout(() => { settling.delete(name); server.ws.send('cs-motion:motion-changed', { name, at }); }, 300) });
+      };
       const watched = (file: string) => {
         if (path.dirname(file) === STORYBOARDS_DIR && file.endsWith('.json')) server.ws.send('cs-motion:storyboard-changed', { name: path.basename(file, '.json') });
+        const rel = path.relative(MOTION_DIR, file);
+        if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return;
+        const [top, ...inside] = rel.split(path.sep), name = inside.length ? top : top.endsWith('.json') ? top.slice(0, -5) : '';
+        if (BOARD.test(name)) motion(name, file);
       };
       server.watcher.add(STORYBOARDS_DIR);
       server.watcher.on('change', watched);

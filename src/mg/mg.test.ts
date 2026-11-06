@@ -133,3 +133,50 @@ test('every kit component compiles in the motion kit and draws its rest without 
   const made = compileComponents(componentsSource('const P = { ink: "#fff", ind: "#000", accent: "#f80", warn: "#f00" }; const LOOK = { r: 8 };', KIT_CODE, {}, 'cut'));
   for (const k of KIT_CODE) assert.equal(typeof made.components[k.type], 'function', k.type);
 });
+
+test('a keys clip whose first key is null moves from wherever its property is', () => {
+  const s: Sequence = { ...seq([
+    clip({ id: 'a', verb: 'keys', channel: 'at.x', start: { at: 0 }, length: 1, keys: [[0, 100], [1, 300]] }),
+    clip({ id: 'b', verb: 'keys', channel: 'at.x', start: { at: 2 }, length: 2, keys: [[0, null], [1, 500]] }),
+    clip({ id: 'c', verb: 'keys', channel: 'at.y', start: { at: 1 }, length: 2, keys: [[0, null], [1, 400]] }),
+  ]) };
+  assert.equal(validate(s, defs).filter(p => p.level === 'error').length, 0);
+  const at = (t: number) => evaluate(s, t, { timing: solveTiming(s), defs }).layers[0].at;
+  assert.equal(at(1.5).x, 300);
+  assert.equal(at(3).x, 400);
+  assert.equal(at(1).y, 200);   // from its rest
+  assert.equal(at(2).y, 300);
+});
+
+test('a span finds its words in each of its scenes, and names only scenes it plays through', async () => {
+  const { wordAtOf } = await import('./edit.ts');
+  const words = (scene: string, at: number) => ({ id: 'p', scene, start: at, end: at + 2, say: 'one two', words: [{ text: 'one', start: at, end: at + .5 }, { text: 'two', start: at + 1, end: at + 1.5 }] });
+  const wordAt = wordAtOf([words('a', 0), words('b', 10)]);
+  assert.equal(wordAt({ part: 'p', word: 1, said: 'two', lead: 0, by: 'hand', at: 0 }), 1);
+  assert.equal(wordAt({ part: 'p', scene: 'b', word: 1, said: 'two', lead: 0, by: 'hand', at: 0 }), 11);
+  const s: Sequence = { ...seq([clip({ id: 'w', start: { part: 'p', scene: 'c', word: 0, said: 'one', by: 'hand', at: 0 }, length: 1 })]), scene: 'a', span: ['a', 'b'] };
+  assert.match(validate(s, defs).map(p => p.message).join(' '), /does not play through/);
+  assert.match(validate({ ...s, clips: [], span: ['b', 'a'] }, defs).map(p => p.message).join(' '), /the first its scene/);
+});
+
+test('a 3D still started from a frozen take keeps its world: its nodes put in place by id or added, their channels held, its camera unless one is given', async () => {
+  const { stillSequence } = await import('../../tools/motion/still3d.ts');
+  const hold = (target: string, channel: string, v: number) => ({ id: `${target}-${channel}`, target, verb: 'drive', channel, from: v, to: v, start: { at: 0 }, length: .05 }) as Clip;
+  const base: Sequence = { scene: 'maze', length: 1, dim: '3d', look: { tune: { edge: 0 } }, instances: [
+    { id: 'camera', type: 'camera', about: 'the take\'s camera', at: { x: 0, y: 0 }, params: { view3d: [0, 40, 40, 0, 0, 0, 28] } },
+    { id: 'die', type: 'die', about: 'the silicon', at: { x: 0, y: 49, z: 0, sc: .24 }, params: { gap: 22 } },
+    { id: 'gate', type: 'gate', about: 'one switch', at: { x: -25, y: 3.4, z: 25 }, params: {}, parent: 'die' }],
+    clips: [hold('die', 'open', 1), hold('die', 'pat', 0)] };
+  const seq = stillSequence({ scene: 'maze', title: 'core 1', nodes: [{ id: 'die', type: 'die', at: { x: 0 }, params: { avs: [5] }, ch: { pat: 2 } }, { id: 'note', type: 'text', at: { x: 80, y: 60 } }] }, base);
+  const die = seq.instances.find(n => n.id === 'die')!;
+  assert.deepEqual(die.params, { gap: 22, avs: [5] });
+  assert.equal(die.at.y, 49);
+  assert.deepEqual(seq.clips.filter(c => c.target === 'die').map(c => [c.channel, c.to]).sort(), [['open', 1], ['pat', 2]]);
+  assert.equal(seq.instances.find(n => n.id === 'gate')!.parent, 'die');
+  assert.ok(seq.instances.some(n => n.id === 'note'));
+  assert.deepEqual(seq.instances.find(n => n.id === 'camera')!.params, { view3d: [0, 40, 40, 0, 0, 0, 28] });
+  assert.deepEqual(seq.look, { tune: { edge: 0 } });
+  const framed = stillSequence({ scene: 'maze', title: 'wide', camera: { orbit: [0, 50, 0, 0, 52, 57, 28] }, nodes: [] }, base);
+  assert.deepEqual(framed.instances.find(n => n.id === 'camera')!.params, { orbit: [0, 50, 0, 0, 52, 57, 28] });
+  assert.throws(() => stillSequence({ scene: 'maze', title: 'bare', nodes: [{ id: 'x', type: 'text', at: { x: 0 } }] }), /camera/);
+});

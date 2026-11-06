@@ -31,7 +31,7 @@ export function codeOutline(s: string): string {
   return `It is ${lines.length} lines (${s.length} characters), too long to read whole. What it holds:\n${clip(rows.join('\n') || '(no top-level functions)', 12_000)}\nRead the part you change with find (words in it) or lines ([first, last]).`;
 }
 /** The code's lines that have any of find's alternatives ("a | b"), each with the lines around it, overlapping stretches merged. */
-export function codeFound(s: string, find: string, around = 6): string {
+export function codeFound(s: string, find: string, around = 6, most = READ_BUDGET): string {
   const lines = s.split('\n'), terms = find.split(' | ').map(t => t.trim().toLowerCase()).filter(Boolean);
   const hits = lines.flatMap((l, i) => (terms.some(t => l.toLowerCase().includes(t)) ? [i] : []));
   if (!hits.length) return `No line of the code has ${terms.map(t => `"${t}"`).join(' or ')}.`;
@@ -41,18 +41,21 @@ export function codeFound(s: string, find: string, around = 6): string {
     if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b); else spans.push([a, b]);
   }
   const out = spans.map(([a, b]) => numbered(lines.slice(a, b + 1), a + 1)).join('\n   …\n');
-  return `${hits.length} line${hits.length === 1 ? '' : 's'} of ${lines.length} ${hits.length === 1 ? 'has' : 'have'} it:\n\`\`\`\n${clip(out, READ_BUDGET)}\n\`\`\``;
+  return `${hits.length} line${hits.length === 1 ? '' : 's'} of ${lines.length} ${hits.length === 1 ? 'has' : 'have'} it:\n\`\`\`\n${clip(out, most)}\n\`\`\``;
 }
 /** Lines first to last of the code, numbered. */
-export function codeLines(s: string, [first, last]: [number, number]): string {
+export function codeLines(s: string, [first, last]: [number, number], most = READ_BUDGET): string {
   const lines = s.split('\n'), a = Math.max(1, first), b = Math.min(lines.length, last);
   if (a > b) return `It is ${lines.length} lines: nothing in ${first}–${last}.`;
-  return `Lines ${a}–${b} of ${lines.length}:\n\`\`\`\n${clip(numbered(lines.slice(a - 1, b), a), READ_BUDGET)}\n\`\`\``;
+  return `Lines ${a}–${b} of ${lines.length}:\n\`\`\`\n${clip(numbered(lines.slice(a - 1, b), a), most)}\n\`\`\``;
 }
-/** Code as a read asks for it: what has find, a stretch of lines, a window from a character, or whole (an outline when long). */
-export function codePart(s: string, o: { find?: string; lines?: [number, number]; from?: number }, room = READ_BUDGET): string {
-  if (o.find) return codeFound(s, o.find);
-  if (o.lines) return codeLines(s, o.lines);
-  if (o.from || s.length <= room) return codeWindow(s, o.from, o.from ? READ_BUDGET : room);
+/**
+ * Code as a read asks for it: what has find, a stretch of lines, a window from a character, or whole (an outline when
+ * long). room: how long it may come whole; most: the most any part of it comes to (an answer cut shorter than a read's).
+ */
+export function codePart(s: string, o: { find?: string; lines?: [number, number]; from?: number }, room = READ_BUDGET, most = READ_BUDGET): string {
+  if (o.find) return codeFound(s, o.find, 6, most);
+  if (o.lines) return codeLines(s, o.lines, most);
+  if (o.from || s.length <= room) return codeWindow(s, o.from, o.from ? most : room);
   return codeOutline(s);
 }

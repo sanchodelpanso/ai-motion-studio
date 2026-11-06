@@ -4,6 +4,9 @@
 // sun and sky, and helpers its components build with (setup, and whatever its code defines). Deterministic: no
 // randomness but the look's seeded one, so a frame is the same whenever it is drawn.
 import * as THREE from 'three';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { anchorOf } from './evaluate.ts';
 import { paintFlat, type CompiledComponents } from './flat.ts';
 import { POINTING, SCREEN_KIT } from './kit.ts';
@@ -18,15 +21,28 @@ export interface Compiled3D {
   components: Record<string, Component3D>;
   /** The look's world: sky, fog, lights, the ground, the renderer's tone (its setup). */
   setup?(scene: THREE.Scene, renderer: THREE.WebGLRenderer): void;
+  /** How the look draws a frame when it does more than one plain pass (outlines, an x-ray): in place of renderer.render. */
+  render?(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera): void;
   /** The kit's 2D types (text, tag, flow…) in the look's labels style, drawn over the picture. */
   overlay?: CompiledComponents;
+  /** The scene's own canvas code over everything (Sequence.overlay), s seconds into the scene (a span's: the shot). */
+  drawOver?: ((c: CanvasRenderingContext2D, s: number) => void) | null;
 }
 
 export { look3dSource } from './source3d.ts';
-export const compile3D = (source: string) => new Function('THREE', source)(THREE) as Compiled3D;
+/** Three.js's lines wider than a pixel (WebGL draws its own lines 1 px wide), for a look's code as LINES. */
+const LINES = { LineMaterial, LineSegments2, LineSegmentsGeometry };
+export const compile3D = (source: string) => new Function('THREE', 'LINES', source)(THREE, LINES) as Compiled3D;
 
 interface Built { obj: THREE.Object3D; key: string; alpha: number }
 const FW = 1600, FH = 900;
+/**
+ * How sharp a world is drawn. Its canvas is the size of the canvas it is laid into (the player's pixels, an export's
+ * frame), never wider than `max`; when `supersample` times that still fits in `max`, it is drawn that many times larger
+ * and laid in smaller, which smooths its edges. The players keep the default; an export raises both, so a 4K export is
+ * drawn at 3840 × 2160 and a 1080p one at twice its size.
+ */
+export const QUALITY = { supersample: 1, max: 2400 };
 /** A frame's layers of the kit's 2D types, drawn over the picture (null when it has none). */
 export const overlaid = (frame: FrameState) => { const l = frame.layers.filter(x => SCREEN_KIT.has(x.type)); return l.length ? l : null; };
 
@@ -45,7 +61,7 @@ export class Renderer3D {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
     this.renderer.setSize(canvas.width, canvas.height, false);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;   // soft already (PCFSoftShadowMap is deprecated since r182)
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     compiled.setup?.(this.scene, this.renderer);
@@ -60,11 +76,15 @@ export class Renderer3D {
       if (!c) return;
       const key = `${l.type}|${JSON.stringify(l.params)}`;
       let b = this.built.get(l.id);
+      // a node not shown yet is built when it first shows: a shot's world has every part of all its scenes
+      if (!b && l.at.a <= 0) return;
       if (!b || b.key !== key) {
         if (b) { b.obj.removeFromParent(); dispose(b.obj); }
         const obj = c.build(l.params, x);
-        // every mesh casts and takes shadows, unless its component says not (a flat decal on the ground)
-        obj.traverse(o => { if ((o as THREE.Mesh).isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } else if ((o as THREE.Mesh).isMesh) o.receiveShadow = true; });
+        // every mesh casts and takes shadows, unless its component says not: a flat decal on the ground takes them only,
+        // and a part marked noShadow (a layer lifted off a chip in an exploded view) casts none on what is below it
+        const quiet = !!obj.userData.noShadow;
+        obj.traverse(o => { if ((o as THREE.Mesh).isMesh && !o.userData.flat && !quiet) { o.castShadow = true; o.receiveShadow = true; } else if ((o as THREE.Mesh).isMesh) o.receiveShadow = true; });
         b = { obj, key, alpha: 1 };
         this.built.set(l.id, b);
       }
@@ -81,7 +101,8 @@ export class Renderer3D {
     for (const l of frame.layers) place(l, this.scene);
     for (const [id, b] of this.built) if (!seen.has(id)) { b.obj.removeFromParent(); dispose(b.obj); this.built.delete(id); }
     this.aim(frame.view3d ?? [0, 60, 80, 0, 0, 0, 35], frame.up3d);
-    this.renderer.render(this.scene, this.camera);
+    if (this.compiled.render) this.compiled.render(this.renderer, this.scene, this.camera);
+    else this.renderer.render(this.scene, this.camera);
   }
 
   /** The camera set as the view has it: perspective, or orthographic (isometric) when it gives how much it shows. */
@@ -112,13 +133,44 @@ export class Renderer3D {
    * it, where the camera sees what they point at and ride on.
    */
   draw(c: CanvasRenderingContext2D, frame: FrameState) {
+    this.fit(c.canvas.width);
     this.frame(frame);
+    const smooth = c.imageSmoothingQuality;
+    c.imageSmoothingQuality = 'high';
     c.drawImage(this.canvas, 0, 0, FW, FH);
+    c.imageSmoothingQuality = smooth;
     const over = this.compiled.overlay, flat = over && overlaid(frame);
-    if (!over || !flat) return;
-    c.save();
-    paintFlat(c, { ...frame, view: [800, 450, 1], layers: this.screenLayers(flat) }, over, { placed: true });
-    c.restore();
+    if (over && flat) {
+      c.save();
+      paintFlat(c, { ...frame, view: [800, 450, 1], layers: this.screenLayers(flat) }, over, { placed: true });
+      c.restore();
+    }
+    if (this.compiled.drawOver) {
+      c.save();
+      try { this.compiled.drawOver(c, frame.t); } catch (e) { console.warn(`[overlay] ${(e as Error).message}`); }
+      c.restore();
+    }
+  }
+
+  /** Every node the last frame showed, with where it is in the picture (frame px), for picking by area or point. */
+  nodes(frame: FrameState): { id: string; type: string; rect: [number, number, number, number] }[] {
+    const out: { id: string; type: string; rect: [number, number, number, number] }[] = [];
+    const walk = (l: LayerState) => {
+      const b = this.built.get(l.id);
+      if (b && b.obj.visible && l.type !== 'camera' && l.type !== 'group') { const r = this.rectOf(l.id); if (r) { const x0 = Math.max(0, r[0]), y0 = Math.max(0, r[1]), x1 = Math.min(FW, r[0] + r[2]), y1 = Math.min(FH, r[1] + r[3]); if (x1 > x0 && y1 > y0) out.push({ id: l.id, type: l.type, rect: [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)] }); } }
+      for (const k of l.children) walk(k);
+    };
+    for (const l of frame.layers) walk(l);
+    return out;
+  }
+
+  /** The world's canvas sized for a canvas `target` px wide that it is laid into (QUALITY), changed only when it must. */
+  private fit(target: number) {
+    const fits = Math.min(QUALITY.max, Math.max(320, target || FW)), ss = fits * QUALITY.supersample <= QUALITY.max ? QUALITY.supersample : 1;
+    const w = Math.round(fits * ss / 2) * 2, h = Math.round(w * FH / FW / 2) * 2;
+    if (this.canvas.width === w && this.canvas.height === h) return;
+    this.canvas.width = w; this.canvas.height = h;
+    this.renderer.setSize(w, h, false);
   }
 
   /** Where a node is in the picture, in frame px: the bounds of what it built as the camera sees them. */
@@ -175,6 +227,13 @@ export class Renderer3D {
     });
   }
 
+  /** Where a point of the picture (frame px) meets the level ground at height y, under the last frame's camera: [x, z], or null. */
+  groundPoint(px: number, py: number, y = 0): [number, number] | null {
+    const ray = new THREE.Raycaster(), hit = new THREE.Vector3();
+    ray.setFromCamera(new THREE.Vector2(px / FW * 2 - 1, 1 - py / FH * 2), this.camera);
+    return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), hit) ? [hit.x, hit.z] : null;
+  }
+
   /** The object built for a node, once a frame has placed it. */
   objectOf(id: string): THREE.Object3D | undefined { return this.built.get(id)?.obj; }
 
@@ -191,8 +250,11 @@ function fade(o: THREE.Object3D, a: number) {
     const mesh = m as THREE.Mesh;
     if (!mesh.isMesh) return;
     const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map(mat => {
-      const own = mat.userData.owner === mesh.uuid ? mat : Object.assign(mat.clone(), { userData: { owner: mesh.uuid, base: mat.opacity } });
-      own.transparent = a < 1 || own.userData.base < 1; own.opacity = (own.userData.base ?? 1) * a;
+      const own = mat.userData.owner === mesh.uuid ? mat : Object.assign(mat.clone(), { userData: { ...mat.userData, owner: mesh.uuid } });
+      // its own opacity and see-through as they were before any fade, so a print's clear background stays clear at a = 1
+      if (own.userData.base === undefined) own.userData.base = own.opacity;
+      if (own.userData.seeThrough === undefined) own.userData.seeThrough = own.transparent;
+      own.transparent = a < 1 || own.userData.base < 1 || own.userData.seeThrough; own.opacity = own.userData.base * a;
       return own;
     });
     mesh.material = Array.isArray(mesh.material) ? mats : mats[0];

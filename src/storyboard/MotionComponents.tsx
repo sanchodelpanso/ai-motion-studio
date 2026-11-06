@@ -13,6 +13,7 @@ import { loadMotionPlayback } from '../mg/playback.ts';
 import type { MotionView } from '../mg/types.ts';
 import { resolveDefs, sequenceDefs } from '../mg/validate.ts';
 import { motionApi } from './api.ts';
+import { onServerEvent } from './dev-server.ts';
 import { loadAssetImages } from './asset-images.ts';
 import { Bench, sceneName, type CompiledFor, type Entry, type Target } from './MotionBench.tsx';
 import { compile3D } from '../mg/render3d.ts';
@@ -38,6 +39,11 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
   const dataRef = useRef(data);
   dataRef.current = data;
   useEffect(() => { void load(); }, [load]);
+  // saved anywhere else (a part's code, a take, the chat, a run): drawn again from what is saved now
+  useEffect(() => onServerEvent<{ name: string }>('cs-motion:motion-changed', ({ name }) => {
+    if (name !== doc.id) return;
+    compiled.current.clear(); forgetStills(); void load();
+  }), [doc.id, load]);
 
   // Every type the graphs place, with the nodes that place it.
   const entries = useMemo<Entry[]>(() => {

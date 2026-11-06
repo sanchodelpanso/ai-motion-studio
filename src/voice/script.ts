@@ -175,5 +175,8 @@ const respell = (text: string) => RESPELL.reduce((t, [re, to]) => t.replace(re, 
 export function speakable(text: string, { numbers = true } = {}) {
   text = respell(text);
   if (!numbers || /[а-яіїєґ]/i.test(text)) return text;
+  // a bit pattern or a code with leading zeros (00000001, 10111000) is read digit by digit, never as a quantity
+  const DIGIT = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  text = text.replace(/(?<![\d.,])(0\d+|[01]{6,})(?![\d]|[.,]\d)/g, m => [...m].map(d => DIGIT[Number(d)]).join(' '));
   return text.replace(/(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d{4,12})(?![\d]|[.,]\d)/g, m => numberWords(Number(m.replace(/,/g, ''))));
 }

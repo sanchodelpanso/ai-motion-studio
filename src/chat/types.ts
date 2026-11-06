@@ -95,6 +95,51 @@ export interface ChatMessage {
   cost?: number;
   seconds?: number;
   error?: string;
+  /** In a review loop's chat: the agent a message of the loop's is for (its task), or the agent that answered. */
+  agent?: LoopAgent;
+}
+
+/** The two agents of a review loop: one looks at the frames and comments on areas of them, the other carries the comments out. */
+export type LoopAgent = 'reviewer' | 'fixer';
+/** How many times the fixer works through the reviewer's comments at most; the reviewer checks once after the last. */
+export const LOOP_ROUNDS = 3;
+
+/**
+ * A chapter reviewed and improved by two agents in turn (tools/chat/review-loop.ts), in a chat of its own: the reviewer
+ * looks at each scene's important frames and leaves comments on areas of them (edit notes by NOTE_REVIEWER); the fixer
+ * carries them out and answers each; the reviewer checks the fixes against its comments, accepting each or opening it
+ * again, for one more round, at most LOOP_ROUNDS. Run by a process of its own, which outlives the API's restarts.
+ */
+export type LoopScope = 'scene' | 'chapter' | 'video';
+/** The most pictures the creator gives a review loop as its target, and the most words of its aim. */
+export const LOOP_REFS = 6;
+export const MAX_LOOP_BRIEF = 2000;
+
+export interface ChatLoop {
+  kind: 'review';
+  /** What it reviews: one scene, a chapter (left out on loops started before scopes), or the whole video. */
+  scope?: LoopScope;
+  /** The chapter, for a chapter's loop. */
+  chapter?: string;
+  /** Its scenes when it started, in order (a whole video's: those drawn by then). */
+  scenes: string[];
+  /** The creator's aim for it, in their words: what the reviewer judges the frames against, besides their faults. */
+  brief?: string;
+  /** The pictures the creator gave as the target, kept in the chat's images. */
+  refs?: ChatImage[];
+  /** What it works on now, for the line under the chat: "chapter 2 of 9, Machine code and assembly". */
+  on?: string;
+  /** The round it is in, from 1: a round is a review (or a check of the fixes) and the fixes after it. */
+  round: number;
+  max: number;
+  /** What it does now: the first review, the fixes, or a check of them. */
+  step: 'review' | 'fix' | 'check';
+  /** accepted: the reviewer has nothing open; rounds: out of rounds, with comments left open for the creator. */
+  status: 'running' | 'accepted' | 'rounds' | 'stopped' | 'failed';
+  pid?: number;
+  started: number;
+  ended?: number;
+  error?: string;
 }
 
 /** A request the chat may not make by itself: it runs when the creator approves it. */
@@ -138,10 +183,20 @@ export type ChatUndo =
   /** A chapter's theme as it was (null: it had none). */
   | { kind: 'theme'; chapter: string; was: ChapterTheme | null }
   /** A timeline comment changed: its words, picture and done as they were. */
-  | { kind: 'note-edit'; id: string; was: { text: string; image: string | null; done: EditNote['done'] | null } }
+  | { kind: 'note-edit'; id: string; was: { text: string; image: string | null; images?: string[] | null; done: EditNote['done'] | null } }
   /** A decision the chat kept for every chat on its storyboard (tools/chat/decisions.ts): what it said before (null:
    *  the chat added it). */
-  | { kind: 'decision'; scope: string; id: string; was: string | null };
+  | { kind: 'decision'; scope: string; id: string; was: string | null }
+  /** A motion graph changed by hand (edit_motion): each file it wrote as it was (null: it made it) and as it left it;
+   *  put back only while still as the change left it. Paths are under storyboards/motion/. */
+  | { kind: 'motion-files'; files: { path: string; was: KeptText; after: KeptText }[] };
+
+/**
+ * A file's text an undo puts back or compares with: kept in the chat's own folder (kept/<its sha-1>, each text once:
+ * a change's after is the next one's was), so a motion graph's megabytes are not in the chat file once per change;
+ * written inline by chats from before, null when there was no file.
+ */
+export type KeptText = string | { kept: string } | null;
 
 /** A small change the chat made at once. */
 export interface ChatChange {
@@ -174,6 +229,8 @@ export interface Chat {
    * started ends, up to MAX_WAKES answers after the creator's last message.
    */
   auto?: boolean;
+  /** A review loop's chat: how it stands. */
+  loop?: ChatLoop;
 }
 
 /** The most answers an auto chat writes by itself, woken by its runs ending, before it waits for the creator again. */

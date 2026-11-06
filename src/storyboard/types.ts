@@ -1105,15 +1105,26 @@ export interface EditNote {
   start: number;
   end: number;
   text: string;
-  /** Attached reference picture (path under refs/ or URL). */
+  /** Attached reference picture (path under refs/ or URL): the first of `images` where it has several. */
   image?: string;
+  /** Every picture attached to it, in order (image is the first, for what reads only one). */
+  images?: string[];
   /** When it was written (epoch ms). */
   at: number;
   /** Addressed: by a run (its `at`) and what that run said it changed, or marked done by hand. */
   done?: { at: number; run?: number; reply?: string };
   /** The last run left it open on purpose: why it did not make the change. Cleared when a run addresses it. */
   declined?: { at: number; reason: string };
+  /** Who wrote it, when not the creator: the review loop's reviewer (NOTE_REVIEWER). */
+  by?: string;
+  /** What was said on it after: the reviewer's verdict on a fix, in order. */
+  replies?: NoteReply[];
 }
+
+/** The reviewer of a chapter's review loop (tools/chat/review-loop.ts), as its notes and replies name it. */
+export const NOTE_REVIEWER = 'Reviewer';
+/** A word on an edit note after it was written: the reviewer accepting a fix, or opening the note again with what is still wrong. */
+export interface NoteReply { by: string; at: number; text: string; verdict?: 'accepted' | 'reopened' }
 
 export interface VoiceSettings {
   /** Missing on older boards means Kokoro. */
@@ -1698,13 +1709,20 @@ const isAnchor = (a: unknown) => {
   return !!x && typeof x === 'object' && typeof x.part === 'string' && (x.at === undefined || x.at === 'start' || x.at === 'end')
     && (x.attend === undefined || typeof x.attend === 'string') && (x.inferred === undefined || x.inferred === true);
 };
+/** A note's pictures, in order, whichever way it keeps them (several, or the one image of an older note). */
+export const noteImages = (n: Pick<EditNote, 'image' | 'images'>): string[] => n.images?.length ? n.images : n.image ? [n.image] : [];
+/** Pictures as a note keeps them: all of them, and the first as its image. */
+const pictures = (list: string[]): Pick<EditNote, 'image' | 'images'> => list.length ? { image: list[0], images: list } : {};
 export const NOTE_ID = /^[a-z0-9]{4,24}$/;
 export const MAX_NOTE_CHARS = 2000;
 const isNote = (n: Partial<EditNote>) => !!n && typeof n.id === 'string' && NOTE_ID.test(n.id) && Number.isInteger(n.n) && n.n! > 0
   && typeof n.start === 'number' && typeof n.end === 'number' && n.start >= 0 && n.end > n.start
   && typeof n.text === 'string' && n.text.length <= MAX_NOTE_CHARS && typeof n.at === 'number'
   && (n.image === undefined || typeof n.image === 'string')
-  && (n.done === undefined || (!!n.done && typeof n.done.at === 'number'));
+  && (n.images === undefined || (Array.isArray(n.images) && n.images.every(i => typeof i === 'string')))
+  && (n.done === undefined || (!!n.done && typeof n.done.at === 'number'))
+  && (n.by === undefined || typeof n.by === 'string')
+  && (n.replies === undefined || (Array.isArray(n.replies) && n.replies.every(r => !!r && typeof r.by === 'string' && typeof r.text === 'string' && typeof r.at === 'number')));
 const text = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
 export const isSpec = (v: unknown): v is LookSpec => {
   const s = v as LookSpec;
@@ -1927,8 +1945,9 @@ export interface StoryboardPatch {
   narration?: Record<string, NarrationItem[]>;
   /** Edit notes on the video: new ones (numbered as they are added), changes by id, and ids to delete. */
   notes?: {
-    add?: (Pick<EditNote, 'id' | 'start' | 'end' | 'text' | 'at'> & { image?: string })[];
-    change?: Record<string, { text?: string; image?: string | null; done?: EditNote['done'] | null }>;
+    add?: (Pick<EditNote, 'id' | 'start' | 'end' | 'text' | 'at'> & { image?: string; images?: string[]; by?: string })[];
+    /** reply is added after the note's replies; declined null opens a declined note again. */
+    change?: Record<string, { text?: string; image?: string | null; images?: string[] | null; done?: EditNote['done'] | null; declined?: EditNote['declined'] | null; reply?: NoteReply }>;
     remove?: string[];
   };
   /** Chapter themes to set, by chapter id; null removes one. */
@@ -1990,19 +2009,24 @@ function mergeNotes(sequence: BlenderSequence, patch: NonNullable<StoryboardPatc
     start: a.start,
     end: a.end,
     text: a.text,
-    ...(a.image && { image: a.image }),
+    ...pictures(a.images ?? (a.image ? [a.image] : [])),
     at: a.at,
+    ...(a.by && { by: a.by }),
   }));
   const gone = new Set(patch.remove ?? []);
   const merged = [...notes, ...added].filter(n => !gone.has(n.id)).map(n => {
     const change = patch.change?.[n.id];
     if (!change) return n;
-    const { done: _, ...open } = n;
+    const { done: _, declined: __, ...open } = n;
     return {
-      ...(change.done === null ? open : n),
+      ...open,
+      ...(change.done !== null && n.done && { done: n.done }),
+      ...(change.declined !== null && n.declined && { declined: n.declined }),
       ...(change.text !== undefined && { text: change.text }),
-      ...(change.image !== undefined && { image: change.image || undefined }),
+      ...(change.images !== undefined ? { image: undefined, images: undefined, ...pictures(change.images ?? []) } : change.image !== undefined && { image: change.image || undefined, images: change.image ? [change.image] : undefined }),
       ...(change.done && { done: change.done }),
+      ...(change.declined && { declined: change.declined }),
+      ...(change.reply && { replies: [...(n.replies ?? []), change.reply] }),
     };
   });
   return { ...sequence, notes: merged, ...(next && { lastNote: next }) };

@@ -6,12 +6,27 @@ import { shareTypes } from '../motion/share.ts';
 import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
 import { isWord } from '../../src/mg/time.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
-import { componentsOf, logOps, motionPlay, motionSource, motionView, readMotion, sceneView, writeMotion } from '../motion/store.ts';
+import { componentsOf, logOps, motionPlay, motionSource, motionView, readMotion, sceneView, spanOf, writeMotion } from '../motion/store.ts';
 import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { readApproach } from '../approaches.ts';
 import { listLibraryLooks } from '../look-library-store.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
-import type { MotionDoc } from '../../src/mg/types.ts';
+import { applyStillParts, makeStill, stillCode, type StillRequest } from '../motion/still3d.ts';
+import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
+import { addLocalType, applyLook, editTypeCode, forkType, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, typeHistory } from '../motion/edits.ts';
+import { during } from '../activity.ts';
+import { codePart } from '../chat/code-read.ts';
+import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
+import { durationOf, type StoryboardDoc } from '../../src/storyboard/types.ts';
+
+/** The take that plays a scene when it spans several scenes (one shot through them), if one does. */
+async function shotOf(board: string, scene: string): Promise<{ key: string; span: string[] } | null> {
+  const motion = await readMotion(board), key = motion?.play?.[scene], span = key ? motion?.sequences[key]?.span : undefined;
+  return key && span && span.length > 1 ? { key, span } : null;
+}
+/** Why a scene inside a shot is not given a take of its own: it is restaged in the shot (or cut, when the creator asks). */
+const inShotError = (scene: string, shot: { key: string; span: string[] }, what: string) =>
+  `${scene} plays inside ${shot.key}, one shot with no cuts through ${shot.span.length} scenes (${shot.span[0]} … ${shot.span.at(-1)}): to ${what} would cut the shot at both ends, and the new take would start from nothing, without the shot's world or look. Restage it in ${shot.key} itself: the parts it needs by hand (edit_motion code on the board's types, so each thing stays one model wherever it appears), ops on ${shot.key}'s clips on the scene's words, its overlay; its stills start from the shot (still3d from: {key: "${shot.key}", at}). Send cut: true only when the creator asks for a cut there.`;
 
 /**
  *   POST  /api/storyboards/<name>/approach                {approach}: how the board is shown (library/approaches), until its
@@ -19,13 +34,52 @@ import type { MotionDoc } from '../../src/mg/types.ts';
  *   GET   /api/storyboards/<name>/motion                  the board's graphs: components, and each scene's nodes and
  *                                                         clips solved on its voice, with its problems (MotionView)
  *   GET   /api/storyboards/<name>/motion/<scene>/source   the look's components compiled for that scene, to draw it in full
- *   GET   /api/storyboards/<name>/motion/<key>/summary    a take's graph in short, for the chat: its nodes (what each is, where,
- *                                                         whether its type has code), its clips with their windows and words,
- *                                                         and its problems
- *   POST  /api/storyboards/<name>/motion/write            {scene, fresh?, take?, engine?, model?}: the sequence agent writes
- *                                                         the scene as a new take, and answers when it is saved; GET says
- *                                                         which scene it is writing, if any
- *   POST  /api/storyboards/<name>/motion/component        {type, key?}: the component job writes a type's code in the look
+ *   GET   /api/storyboards/<name>/motion/<key>/summary    a take's graph in short, for the chat: where each scene of a shot
+ *                                                         plays on its clock, its nodes and types, its clips one line each
+ *                                                         while they fit, else counted by scene and node, and its problems;
+ *                                                         ?scene=<id>,<id>: those scenes' clips and the nodes they move;
+ *                                                         ?node=<id>,<id>: those nodes whole and their clips; ?clip=<id>,<id>:
+ *                                                         those clips whole (keys and all), with where each plays
+ *   POST  /api/storyboards/<name>/motion/still/apply-parts {asset}: a still's part copies made the video's (each kept old)
+ *   POST  /api/storyboards/<name>/motion/still            StillRequest {scene, title, about?, at?, camera, nodes, replace?, look?,
+ *                                                         parts?: {<type>: {edits | code}}, oneoffs?, overlay?, ref?}: a
+ *                                                         3D still, one frozen moment built from the video's own parts and
+ *                                                         drawn in its 3D look, kept as a picture asset and in motion.stills
+ *                                                         (no model): {asset, src, jpeg}
+ *   POST  /api/storyboards/<name>/motion/<key>/frames     {times?, width?}: a take drawn as the players draw it, at those
+ *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}]}
+ *   POST  /api/storyboards/<name>/motion/write-many       {scene, stills: [asset…], engine?, model?, effort?}: a take written
+ *                                                         from each 3D still, side by side, at once (take "from-<asset>");
+ *                                                         answers when all are done: {takes: [{still, key?, error?}]}
+ *   POST  /api/storyboards/<name>/motion/write            {scene, fresh?, take?, still?, engine?, model?, cut?}: the sequence agent writes
+ *                                                         the scene as a new take (from a still of it or of another scene,
+ *                                                         kept), and answers when it is saved; GET says
+ *                                                         which scene it is writing, if any. A scene that plays
+ *                                                         inside a take spanning several scenes (one shot) is 409:
+ *                                                         it is restaged in that take, unless cut: true (the
+ *                                                         creator wants the shot cut there)
+ *   GET   /api/storyboards/<name>/motion/code?type=&key=  a type's code (a take's own copy, with key, else the board's): whole
+ *                                                         when short, else an outline; &find=, &lines=<a>-<b>, &from=: a part
+ *   POST  /api/storyboards/<name>/motion/code             {type, key?, edits?: [{find, replace}] | code}: the code changed by
+ *                                                         hand, checked (the contract, a 3D type's specimen) and kept, the old
+ *                                                         one under _history/: {file, local, specimen?}
+ *   GET   /api/storyboards/<name>/motion/history?type=&key=  a type's earlier code, each version kept by a hand edit
+ *   POST  /api/storyboards/<name>/motion/history/restore  {type, key?, at}: a kept version put back (the code now is kept)
+ *   POST  /api/storyboards/<name>/motion/fork             {key, type}: a board type copied into the take, to change there alone
+ *   POST  /api/storyboards/<name>/motion/local            {key, type, about, code, size?, params?, channels?, node?: {id, at,
+ *                                                         params?}}: a one-off type of the take with free code, and its node
+ *   POST  /api/storyboards/<name>/motion/overlay          {key, code? | edits? | clear: true}: a 3D take's canvas code over its
+ *                                                         picture, function draw(c, s, d) in frame px
+ *   POST  /api/storyboards/<name>/motion/scene-look       {key, look: {palette?, tune?, code?} | null}: the take's own turn of
+ *                                                         the 3D look, on top of the board's
+ *   GET   /api/storyboards/<name>/motion/look/knobs       the 3D look's palette and knobs as its code has them, and the turn
+ *   POST  /api/storyboards/<name>/motion/look/apply       {from: <still asset>} | {look, name?} | {clear: true} | {back: true}:
+ *                                                         the board's turn of its 3D look, drawn everywhere
+ *   POST  /api/storyboards/<name>/motion/type             {type, key?, about?, channels?}: a type's description, what its code
+ *                                                         is written from (its code is not written again by this), and
+ *                                                         channels added to it for clips to drive (key: a take's own copy)
+ *   POST  /api/storyboards/<name>/motion/component        {type, key?, force?}: the component job writes a type's code in the look
+ *                                                         (a type made by hand is refused without force: true)
  *                                                         (key: the take whose own type it is), checked on its specimen
  *                                                         sheet; answers when it is saved. GET says which type it is writing
  *   POST  /api/storyboards/<name>/motion/components       {key, engine?, model?, effort?}: the code of every type the take
@@ -36,8 +90,10 @@ import type { MotionDoc } from '../../src/mg/types.ts';
  *                                                         and the ops that undo them, or 422 with where it is refused
  *   GET   /api/storyboards/<name>/motion/play             the takes chosen to play in the video, solved and with their
  *                                                         components' code, for every player (src/mg/playback.ts)
- *   POST  /api/storyboards/<name>/motion/play             {scene, key}: that take plays the scene in the video; key null:
- *                                                         the scene plays its drawing again
+ *   POST  /api/storyboards/<name>/motion/play             {scene, key, cut?}: that take plays the scene in the video; key null:
+ *                                                         the scene plays its drawing again; a take put in the middle
+ *                                                         of a shot (a take spanning several scenes) is 409 unless
+ *                                                         cut: true
  *   POST  /api/storyboards/<name>/motion/share            {key, types?}: a take's own types made the board's, with their
  *                                                         code and sheets; says which stayed the take's and why
  *   GET   /api/storyboards/<name>/motion/look             the look its graphs are made in (null: the board is not a motion
@@ -57,6 +113,74 @@ const inTurn = <T>(board: string, job: () => Promise<T>): Promise<T> => {
   queues.set(board, next);
   return next;
 };
+
+/** Who wrote a board type's code ("hand": made by hand, often from the look's own parts; "model": the component job). */
+const motionMade = (view: { defs: Record<string, unknown> }, type: string) => ((view.defs[type] as { made?: { by?: string } } | undefined)?.made?.by);
+
+/** How much of a summary's clips come as lines before it says to read them by scene or by node (the chat's api answers are cut at 14k). */
+const SUMMARY_CLIPS = 6000;
+/**
+ * A take's graph in short, for the chat: what it is, where each scene of a shot plays on its clock, its nodes and types,
+ * and its clips one line each while they fit, else counted by scene and node. ?scene=<id>,…: those scenes' clips and
+ * the nodes they move; ?node=<id>,…: those nodes whole and their clips; ?clip=<id>,…: clips whole (keys and all), with
+ * the ids near any it does not have.
+ */
+export function takeSummary(doc: StoryboardDoc, view: MotionView, sv: MotionSceneView, q: URLSearchParams): [number, unknown] {
+  const { key, seq } = sv, solved = new Map(sv.solved), cut = (t: string, n: number) => t.length > n ? `${t.slice(0, n - 1)}…` : t;
+  const list = (k: string) => q.get(k)?.split(',').map(s => s.trim()).filter(Boolean) ?? [];
+  const r2 = (t: number) => Math.round(t * 100) / 100;
+  // where each scene of a shot plays on its clock; a take of one scene is that scene, through all of it
+  const windows = (seq.span?.length ?? 0) > 1 ? spanOf(doc, seq).map(x => ({ scene: x.scene.id, title: x.scene.title, from: r2(x.at), to: r2(x.at + durationOf(x.scene)) }))
+    : [{ scene: sv.scene, title: sv.title, from: 0, to: r2(sv.duration) }];
+  const sceneOf = (c: Clip) => { const t = solved.get(c.id)?.[0] ?? 0; return (windows.findLast(w => t >= w.from - 0.001) ?? windows[0]).scene; };
+  const does = (c: Clip) => c.verb === 'keys' ? `keys ${c.channel}` : c.verb === 'drive' ? `${c.channel} → ${c.to ?? 1}` : c.verb;
+  const clipLine = (c: Clip) => { const p = solved.get(c.id); return `${c.id} · ${c.target} · ${does(c)}${p ? ` · ${r2(p[0])}–${r2(p[1])} s` : ''}${isWord(c.start) ? ` · on "${c.start.said}"` : ''}${c.by === 'hand' ? ' · by hand' : ''}`; };
+  const at = (n: Instance) => [n.at.x, n.at.y, ...(n.at.z !== undefined ? [n.at.z] : [])].map(v => r2(v)).join(', ');
+  const nodeLine = (n: Instance, about = 0) => `${n.id} (${n.type})${n.parent ? ` in ${n.parent}` : ''} at ${at(n)}${n.type === 'camera' || n.type === 'group' || sv.coded.includes(n.type) ? '' : ' · no code'}${about ? ` — ${cut(n.about, about)}` : ''}`;
+  const clipsOf = (keep: (c: Clip) => boolean) => seq.clips.filter(keep).map(clipLine);
+  const READ = 'Read more of it on this route: ?scene=<id>,… a scene\'s clips (one line each) and the nodes they move; ?node=<id>,… those nodes whole (params and all) and their clips; ?clip=<id>,… clips whole (keys and all): read one before changing it with ops.';
+
+  const clips = list('clip');
+  if (clips.length) {
+    const found = clips.filter(id => seq.clips.some(c => c.id === id)), missing = clips.filter(id => !found.includes(id));
+    // what a missing id comes near: clips that start the same way (up to its last part), the nearest numbers first,
+    // else those on the node it names
+    const near = (id: string) => {
+      const stem = id.includes('-') ? id.slice(0, id.lastIndexOf('-') + 1) : id, head = id.split('-')[0], n = Number(id.slice(stem.length));
+      const like = seq.clips.filter(c => c.id.startsWith(stem)), on = like.length ? like : seq.clips.filter(c => c.target === head || c.target === id);
+      const by = Number.isFinite(n) && like.length ? [...on].sort((a, b) => Math.abs(Number(a.id.slice(stem.length)) - n) - Math.abs(Number(b.id.slice(stem.length)) - n) || 0) : on;
+      return on.length ? `${id}: none; ${on.length > 12 ? `${on.length} like it, the nearest` : 'like it'}: ${by.slice(0, 12).map(c => `${c.id} (${solved.get(c.id)?.map(r2).join('–') ?? '?'} s)`).join(', ')}` : `${id}: none, and none like it (read the clips by ?scene= or ?node=)`;
+    };
+    if (!found.length) return [404, { error: `${key} has no clip ${missing.map(id => `"${id}"`).join(', ')}.\n${missing.map(near).join('\n')}` }];
+    return [200, { key, clips: found.map(id => ({ ...seq.clips.find(c => c.id === id)!, plays: solved.get(id) })), ...(missing.length && { missing: missing.map(near) }) }];
+  }
+  const scenes = list('scene'), nodes = list('node');
+  if (scenes.length) {
+    const bad = scenes.filter(s => !windows.some(w => w.scene === s));
+    if (bad.length) return [404, { error: `${key} does not play ${bad.join(', ')}: it plays ${windows.map(w => w.scene).join(', ')}.` }];
+    const mine = seq.clips.filter(c => scenes.includes(sceneOf(c))), moved = new Set(mine.map(c => c.target));
+    return [200, { key, scenes: windows.filter(w => scenes.includes(w.scene)).map(w => `${w.scene} "${w.title}": ${w.from}–${w.to} s on ${key}'s clock`),
+      nodes: seq.instances.filter(n => moved.has(n.id)).map(n => nodeLine(n, 120)), clips: mine.map(clipLine), read: READ }];
+  }
+  if (nodes.length) {
+    const bad = nodes.filter(id => !seq.instances.some(n => n.id === id));
+    if (bad.length) return [404, { error: `${key} has no node ${bad.map(id => `"${id}"`).join(', ')}. Its nodes: ${seq.instances.map(n => n.id).join(', ')}.` }];
+    return [200, { key, nodes: seq.instances.filter(n => nodes.includes(n.id)).map(n => ({ ...n, ...(seq.instances.some(x => x.parent === n.id) && { holds: seq.instances.filter(x => x.parent === n.id).map(x => x.id) }) })),
+      clips: clipsOf(c => nodes.includes(c.target)), read: READ }];
+  }
+  const all = seq.clips.map(clipLine), fits = all.join('\n').length <= SUMMARY_CLIPS;
+  const count = (by: (c: Clip) => string) => [...seq.clips.reduce((m, c) => m.set(by(c), (m.get(by(c)) ?? 0) + 1), new Map<string, number>())].map(([k, n]) => `${k} ${n}`).join(', ');
+  return [200, {
+    key, scene: sv.scene, title: sv.title, seconds: sv.duration, look: view.look, playsInTheVideo: view.play?.[sv.scene] === key,
+    problems: sv.problems.length > 12 ? [...sv.problems.slice(0, 12).map(p => `${p.level} · ${p.where}: ${p.message}`), `…and ${sv.problems.length - 12} more`] : sv.problems.map(p => `${p.level} · ${p.where}: ${p.message}`),
+    ...(windows.length > 1 && { shot: windows.map(w => `${w.scene} "${w.title}": ${w.from}–${w.to} s`) }),
+    nodes: seq.instances.map(n => nodeLine(n, seq.instances.length > 30 ? 0 : 160)),
+    types: [...new Set(seq.instances.map(n => n.type))].filter(t => t !== 'camera' && t !== 'group').map(t => `${t}${sv.coded.includes(t) ? '' : ' (no code)'}${motionMade(view, t) ? `, made by ${motionMade(view, t)}` : ''}: ${cut(view.defs[t]?.about ?? seq.components?.[t]?.about ?? '', 140)}`),
+    ...(fits ? { clips: all } : { clips: `${all.length} clips, too many to list here: by scene ${count(sceneOf)}; by node ${count(c => c.target)}.` }),
+    read: READ,
+    ...(seq.transition && { transition: seq.transition }),
+  }];
+}
 
 export const motionRoutes: Routes = async (req, res, url) => {
   const apr = /^\/api\/storyboards\/([^/]+)\/approach$/.exec(url);
@@ -123,15 +247,23 @@ export const motionRoutes: Routes = async (req, res, url) => {
       return reply(res, 200, doc && (doc.plan === 'graph' || await readMotion(board)) ? await motionPlay(doc) : { scenes: [], left: [] });
     }
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET or POST.' });
-    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; key?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; key?: unknown; cut?: unknown };
     if (typeof body.scene !== 'string' || !(typeof body.key === 'string' || body.key === null)) return reply(res, 400, { error: '{scene, key}: the scene, and the take it plays (null: its drawing).' });
     const { scene, key } = body as { scene: string; key: string | null };
     return inTurn(board, async () => {
       const motion = await readMotion(board);
       if (!motion) return reply(res, 404, { error: 'This storyboard has no motion graph.' });
-      if (key !== null && motion.sequences[key]?.scene !== scene) return reply(res, 400, { error: `"${key}" is not a take of ${scene}.` });
+      const take = key === null ? null : motion.sequences[key], span = take?.span ?? (take ? [take.scene] : []);
+      if (key !== null && !span.includes(scene)) return reply(res, 400, { error: `"${key}" is not a take of ${scene}.` });
+      // a take played in the middle of a shot (a take spanning several scenes) cuts the shot there: only when asked to
+      const shot = motion.play?.[scene], shotSpan = shot && shot !== key ? motion.sequences[shot]?.span ?? [] : [];
+      if (key !== null && shotSpan.length > 1 && !shotSpan.every(id => span.includes(id)) && body.cut !== true)
+        return reply(res, 409, { error: inShotError(scene, { key: shot!, span: shotSpan }, `play "${key}" in its place`) });
       const play = { ...motion.play };
-      if (key === null) delete play[scene]; else play[scene] = key;
+      // a span (one shot through several scenes) plays in all of them, or none: taking one of its scenes off takes it off
+      const playing = play[scene], was = playing ? motion.sequences[playing]?.span : undefined;
+      if (key === null) { for (const id of was ?? [scene]) if (play[id] === playing) delete play[id]; }
+      else for (const id of span) play[id] = key;
       motion.play = play;
       if (!Object.keys(play).length) delete motion.play;
       await writeMotion(board, motion);
@@ -161,19 +293,44 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const board = decodeURIComponent(w[1]);
     if (req.method === 'GET') return reply(res, 200, { running: sequenceRunning(board) });
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
-    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; fresh?: unknown; take?: unknown; engine?: unknown; model?: unknown; effort?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; fresh?: unknown; take?: unknown; still?: unknown; engine?: unknown; model?: unknown; effort?: unknown; cut?: unknown };
     if (typeof body.scene !== 'string') return reply(res, 400, { error: '{scene}: the id of the scene to write.' });
+    const inShot = await shotOf(board, body.scene);
+    if (inShot && body.cut !== true) return reply(res, 409, { error: inShotError(body.scene, inShot, 'write a take of it alone') });
     const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
-    return reply(res, 200, await writeSequence({ board, scene: body.scene, fresh: body.fresh === true, take: str(body.take), engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
+    // counted as the board's work while it goes on (the status bar, the dev page's jobs), its steps as it says them
+    const scene = body.scene;
+    return reply(res, 200, await during(board, 'Writing a take', say => writeSequence({ board, scene, fresh: body.fresh === true, take: str(body.take), still: str(body.still), engine: str(body.engine), model: str(body.model), effort: str(body.effort) }, say), { scenes: [scene], drawing: [scene] }));
+  }
+  const wm = /^\/api\/storyboards\/([^/]+)\/motion\/write-many$/.exec(url);
+  if (wm) {
+    const board = decodeURIComponent(wm[1]);
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; stills?: unknown; engine?: unknown; model?: unknown; effort?: unknown };
+    const stills = Array.isArray(body.stills) ? body.stills.filter((x): x is string => typeof x === 'string').slice(0, 4) : [];
+    if (typeof body.scene !== 'string' || !stills.length) return reply(res, 400, { error: '{scene, stills: [asset…]}: up to four 3D stills of the scene, a take from each.' });
+    const inShot = await shotOf(board, body.scene);
+    if (inShot && (body as { cut?: unknown }).cut !== true) return reply(res, 409, { error: inShotError(body.scene, inShot, 'write takes of it alone') });
+    const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined), scene = body.scene;
+    const takes = await during(board, `Writing ${stills.length} takes of ${scene} from stills`, say => Promise.all(stills.map(async still => {
+      const take = `from-${still}`.slice(0, 48);
+      try { const r = await writeSequence({ board, scene, take, still, alongside: true, engine: str(body.engine), model: str(body.model), effort: str(body.effort) }, line => say(`${take}: ${line}`)); return { still, key: (r as { key?: string }).key ?? `${scene}@${take}` }; }
+      catch (e) { return { still, error: (e as Error).message }; }
+    })), { scenes: [scene], drawing: [scene] });
+    return reply(res, 200, { takes });
   }
   const k = /^\/api\/storyboards\/([^/]+)\/motion\/component$/.exec(url);
   if (k) {
     const board = decodeURIComponent(k[1]);
     if (req.method === 'GET') return reply(res, 200, { running: componentRunning(board) });
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
-    const body = JSON.parse((await readBody(req)) || '{}') as { type?: unknown; key?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { type?: unknown; key?: unknown; force?: unknown };
     if (typeof body.type !== 'string') return reply(res, 400, { error: '{type, key?}: the component type to write.' });
-    return reply(res, 200, await writeComponent({ board, type: body.type, key: typeof body.key === 'string' && body.key ? body.key : undefined }));
+    // a type made by hand (the look's own part) is not written again by the job unless asked to, by name
+    const made = typeof body.key === 'string' && body.key ? undefined : (await readMotion(board))?.components[body.type]?.made?.by;
+    if (made === 'hand' && body.force !== true) return reply(res, 409, { error: `"${body.type}" is made by hand from the video's look: its code carries what the look gives every scene, so the component job does not write it again. Change it in the look, or send force: true to replace it anyway.` });
+    const type = body.type, key = typeof body.key === 'string' && body.key ? body.key : undefined, scene = key?.split('@')[0];
+    return reply(res, 200, await during(board, 'Writing a part\'s code', say => writeComponent({ board, type, key }, line => say(`${type}: ${line}`)), scene ? { scenes: [scene], drawing: [scene] } : {}));
   }
   const cj = /^\/api\/storyboards\/([^/]+)\/motion\/components$/.exec(url);
   if (cj) {
@@ -185,20 +342,123 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     return reply(res, 200, await startComponentsJob(board, body.key, { engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
   }
+  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|local|overlay|scene-look|look\/apply|look\/knobs|history|history\/restore)(?:\?.*)?$/.exec(url);
+  if (ed) {
+    const board = decodeURIComponent(ed[1]), what = ed[2];
+    if (req.method === 'GET' && what === 'code') {
+      const q = new URL(req.url ?? url, 'http://localhost').searchParams, type = q.get('type'), still = q.get('still');
+      const unknown = [...q.keys()].filter(k => !['type', 'key', 'still', 'find', 'lines', 'from'].includes(k));
+      if (!type || unknown.length) return reply(res, 400, { error: `?type=<type>&key=<take> | still=<asset>: whose code; &find=<words> (several as "a | b"), &lines=<first>-<last> or &from=<character>: a part of it${unknown.length ? ` (not ${unknown.map(k => `?${k}=`).join(', ')})` : ''}.` });
+      // a long part reads as an outline, then the stretch a change needs: the chat's api answers are cut at 14k
+      const lines = /^(\d+)\s*[-–,]\s*(\d+)$/.exec(q.get('lines') ?? ''), part = { ...(q.get('find') && { find: q.get('find')! }), ...(lines && { lines: [Number(lines[1]), Number(lines[2])] as [number, number] }), ...(Number(q.get('from')) > 0 && { from: Number(q.get('from')) }) };
+      const read = (code: string) => ({ size: `${code.split('\n').length} lines, ${code.length} characters`, code: codePart(code, part, 11_000, 11_000),
+        ...(!Object.keys(part).length && code.length > 11_000 && { parts: 'Read the part you change with &find=<words in it> (several as "a | b") or &lines=<first>-<last>; the whole of it over several reads with &from=<character>.' }) });
+      if (still) {
+        // a 3D still's own copy of a part (or a one-off of it), else the part as the video has it
+        const kept = await stillCode(board, still), one = kept.oneoffs.find(o => o.type === type);
+        if (kept.parts[type] ?? one) return reply(res, 200, { type, still, own: true, ...read(kept.parts[type] ?? one!.code) });
+      }
+      const c = await readTypeCode(board, type, q.get('key') || undefined);
+      return reply(res, 200, { ...c, ...read(c.code) });
+    }
+    if (req.method === 'GET' && what === 'look/knobs') return reply(res, 200, await lookKnobs(board));
+    if (req.method === 'GET' && what === 'history') {
+      const q = new URL(req.url ?? url, 'http://localhost').searchParams, type = q.get('type');
+      if (!type) return reply(res, 400, { error: '?type=<type>&key=<take>: whose code history.' });
+      return reply(res, 200, await typeHistory(board, type, q.get('key') || undefined));
+    }
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>, str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
+    const edits = Array.isArray(b.edits) && b.edits.every(e => e && typeof (e as { find?: unknown }).find === 'string' && typeof (e as { replace?: unknown }).replace === 'string') ? b.edits as { find: string; replace: string }[] : undefined;
+    return inTurn(board, async () => {
+      if (what === 'code') {
+        if (!str(b.type) || (typeof b.code !== 'string' && !edits)) return reply(res, 400, { error: '{type, key?, edits: [{find, replace}] | code}.' });
+        return reply(res, 200, await editTypeCode(board, { type: b.type as string, key: str(b.key), ...(typeof b.code === 'string' ? { code: b.code } : { edits }) }));
+      }
+      if (what === 'history/restore') {
+        if (!str(b.type) || typeof b.at !== 'number') return reply(res, 400, { error: '{type, key?, at}: the version to put back (its at, from GET …/motion/history).' });
+        return reply(res, 200, await restoreTypeCode(board, { type: b.type as string, key: str(b.key), at: b.at }));
+      }
+      if (what === 'fork') {
+        if (!str(b.key) || !str(b.type)) return reply(res, 400, { error: '{key, type}: the take, and the board type to copy into it.' });
+        return reply(res, 200, await forkType(board, b.key as string, b.type as string));
+      }
+      if (what === 'local') {
+        if (!str(b.key) || !str(b.type) || !str(b.about) || typeof b.code !== 'string') return reply(res, 400, { error: '{key, type, about, code, size?, params?, channels?, node?: {id, at: {x, y?, z?}, params?}}.' });
+        return reply(res, 200, await addLocalType(board, b as never));
+      }
+      if (what === 'overlay') {
+        if (!str(b.key) || (b.clear !== true && typeof b.code !== 'string' && !edits)) return reply(res, 400, { error: '{key, code | edits | clear: true}.' });
+        return reply(res, 200, await setOverlay(board, b.key as string, b.clear === true ? null : typeof b.code === 'string' ? { code: b.code } : { edits }));
+      }
+      if (what === 'scene-look') {
+        if (!str(b.key) || !('look' in b)) return reply(res, 400, { error: '{key, look: {palette?, tune?, code?} | null}.' });
+        return reply(res, 200, await setSceneLook(board, b.key as string, (b.look ?? null) as never));
+      }
+      return reply(res, 200, await applyLook(board, b as never));
+    });
+  }
+  const ty = /^\/api\/storyboards\/([^/]+)\/motion\/type$/.exec(url);
+  if (ty) {
+    const board = decodeURIComponent(ty[1]);
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { type?: unknown; key?: unknown; about?: unknown; channels?: unknown };
+    // channels added to a type (or put in place of those of their names), so a clip can drive what its code is given to read
+    const about = typeof body.about === 'string' ? body.about.trim() : undefined, key = typeof body.key === 'string' && body.key ? body.key : undefined;
+    const channels = body.channels && typeof body.channels === 'object' && !Array.isArray(body.channels) ? body.channels as Record<string, ChannelSpec> : undefined;
+    const badChannel = channels && Object.entries(channels).some(([n, c]) => !/^[A-Za-z_]\w{0,39}$/.test(n) || !c || typeof c !== 'object' || !['progress', 'number', 'seconds'].includes(c.kind) || typeof c.default !== 'number' || typeof c.about !== 'string' || !c.about.trim());
+    if (typeof body.type !== 'string' || (about === undefined && !channels) || (about !== undefined && (!about || about.length > 4000)) || badChannel)
+      return reply(res, 400, { error: '{type, key?, about?, channels?}: a type (key: a take\'s own copy of it, else the board\'s), its new description (at most 4000 characters) and/or channels to add, each {"<name>": {kind: progress | number | seconds, default, about}}.' });
+    const type = body.type;
+    return inTurn(board, async () => {
+      const motion = await readMotion(board), seq = key ? motion?.sequences[key] : undefined;
+      if (key && !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
+      const owner = (key ? seq!.components ?? {} : motion?.components ?? {}) as Record<string, { about: string; channels: Record<string, ChannelSpec>; code?: unknown; made?: { by?: string } }>, def = owner[type];
+      if (!motion || !def) return reply(res, 404, { error: key ? `${key} has no type "${type}" of its own: fork it into the take first (edit_motion fork), or leave out key for the board's.` : `No board type "${type}". Its types: ${Object.keys(motion?.components ?? {}).join(', ') || 'none'}.` });
+      const was = def.about;
+      owner[type] = { ...def, ...(about && { about }), ...(channels && { channels: { ...def.channels, ...channels } }) };
+      await writeMotion(board, motion);
+      return reply(res, 200, { type, ...(key && { key }), about: owner[type].about, channels: Object.keys(owner[type].channels), was, made: def.made?.by ?? null, code: !!def.code });
+    });
+  }
+  const sp = /^\/api\/storyboards\/([^/]+)\/motion\/still\/apply-parts$/.exec(url);
+  if (sp) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { asset?: unknown }, board = decodeURIComponent(sp[1]);
+    if (typeof body.asset !== 'string') return reply(res, 400, { error: '{asset}: the 3D still whose part copies become the video\'s.' });
+    return inTurn(board, async () => reply(res, 200, await applyStillParts(board, body.asset as string)));
+  }
+  const st = /^\/api\/storyboards\/([^/]+)\/motion\/still$/.exec(url);
+  if (st) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as Partial<StillRequest>;
+    const from = body.from && typeof body.from === 'object' && typeof body.from.key === 'string' && typeof body.from.at === 'number';
+    if (body.from !== undefined && !from) return reply(res, 400, { error: 'from: {key: <a take>, at: <seconds on its clock>}.' });
+    body.nodes ??= [];
+    if (typeof body.scene !== 'string' || typeof body.title !== 'string' || !body.title.trim() || (!from && (!body.camera || typeof body.camera !== 'object' || !body.nodes.length)) || !Array.isArray(body.nodes)
+      || !body.nodes.every(n => n && typeof n.id === 'string' && typeof n.type === 'string' && n.at && typeof n.at.x === 'number'))
+      return reply(res, 400, { error: 'A 3D still is {scene, title, about?, at?, camera: {orbit: [target x, y, z, yaw°, pitch°, distance, lens°, ortho span]}, nodes: [{id, type, about?, params?, at: {x, y?, z?, rot?, sc?}, ch?: {<channel>: value}}], replace?: <asset>}, or from: {key, at} (a take frozen at that moment) with camera and nodes optional.' });
+    return reply(res, 200, await makeStill(decodeURIComponent(st[1]), body as StillRequest));
+  }
+  const fr = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/frames$/.exec(url);
+  if (fr) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const board = decodeURIComponent(fr[1]), key = decodeURIComponent(fr[2]), doc = await readStoryboard(board), motion = await readMotion(board), seq = motion?.sequences[key];
+    if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
+    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown };
+    const times = Array.isArray(body.times) && body.times.length ? body.times.filter((t): t is number => typeof t === 'number' && t >= 0).slice(0, 12) : settledMoments(doc, seq);
+    const width = typeof body.width === 'number' ? Math.max(320, Math.min(1600, body.width)) : 960;
+    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true });
+    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }) })) });
+  }
   const sm = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/summary$/.exec(url);
   if (sm) {
     if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' });
-    const view = await motionView(await readStoryboard(decodeURIComponent(sm[1]))), key = decodeURIComponent(sm[2]), sv = view.scenes.find(x => x.key === key);
+    const q = new URL(req.url ?? url, 'http://localhost').searchParams, unknown = [...q.keys()].filter(k => !['clip', 'scene', 'node'].includes(k));
+    if (unknown.length) return reply(res, 400, { error: `…/summary reads ?scene=, ?node= or ?clip= alone, not ${unknown.map(k => `?${k}=`).join(', ')}.` });
+    const doc = await readStoryboard(decodeURIComponent(sm[1])), view = await motionView(doc), key = decodeURIComponent(sm[2]), sv = view.scenes.find(x => x.key === key);
     if (!sv) return reply(res, 404, { error: `No motion graph "${key}". Takes: ${view.scenes.map(x => x.key).join(', ')}.` });
-    const solved = new Map(sv.solved), cut = (t: string, n: number) => t.length > n ? `${t.slice(0, n - 1)}…` : t;
-    return reply(res, 200, {
-      key, scene: sv.scene, title: sv.title, seconds: sv.duration, look: view.look, playsInTheVideo: view.play?.[sv.scene] === key,
-      problems: sv.problems.map(p => `${p.level} · ${p.where}: ${p.message}`),
-      nodes: sv.seq.instances.map(n => ({ id: n.id, type: n.type, ...(n.parent && { in: n.parent }), at: [n.at.x, n.at.y], about: cut(n.about, 220), code: n.type === 'camera' || n.type === 'group' || sv.coded.includes(n.type) })),
-      clips: sv.seq.clips.map(c => ({ id: c.id, node: c.target, does: c.verb === 'keys' ? `keys ${c.channel}` : c.verb === 'drive' ? `${c.channel} → ${c.to ?? 1}` : c.verb, plays: solved.get(c.id), ...(isWord(c.start) && { on: c.start.said }), ...(c.moment && { moment: c.moment }), ...(c.by === 'hand' && { byHand: true }) })),
-      types: [...new Set(sv.seq.instances.map(n => n.type))].filter(t => t !== 'camera' && t !== 'group').map(t => ({ type: t, code: sv.coded.includes(t), about: cut(view.defs[t]?.about ?? sv.seq.components?.[t]?.about ?? '', 160) })),
-      ...(sv.seq.transition && { transition: sv.seq.transition }),
-    });
+    return reply(res, ...takeSummary(doc, view, sv, q));
   }
   const s = /^\/api\/storyboards\/([^/]+)\/motion\/share$/.exec(url);
   if (s) {

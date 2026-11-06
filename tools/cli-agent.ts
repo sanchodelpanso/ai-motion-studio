@@ -271,7 +271,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
           if (block.type === 'tool_use' && block.name) {
             const name = bare(block.name);
             pending.set(block.id ?? '', name);
-            o.onEvent?.({ type: 'tool', name, arguments: block.input ?? {} });
+            o.onEvent?.({ type: 'tool', name, arguments: block.input ?? {}, ...(block.id && { id: block.id }) });
           }
           if (block.type === 'tool_result') {
             const name = pending.get(block.tool_use_id ?? '') ?? 'tool';
@@ -283,7 +283,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
             const images = parts.filter(c => c.type === 'image').length;
             const [headline, ...rest] = body.split('\n');
             calls.push({ name, ok: !block.is_error });
-            o.onEvent?.({ type: 'result', name, ok: !block.is_error, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images });
+            o.onEvent?.({ type: 'result', name, ok: !block.is_error, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images, ...(block.tool_use_id && { id: block.tool_use_id }) });
           }
         }
         if (e.type === 'result') {
@@ -438,7 +438,7 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
             const name = short(su.tool_name ?? su.tool_info?.name ?? '');
             pending.set(su.tool_id ?? String(su.tool_name), name);
             o.onProgress?.({ phase: 'writing', tool: name, chars: 0 });
-            o.onEvent?.({ type: 'tool', name, arguments: su.tool_info?.parameters ?? {} });
+            o.onEvent?.({ type: 'tool', name, arguments: su.tool_info?.parameters ?? {}, ...(su.tool_id && { id: su.tool_id }) });
           }
           if (su.step_type === 'tool' && su.state === 'DONE') {
             const name = pending.get(su.tool_id ?? String(su.tool_name)) ?? 'tool';
@@ -447,7 +447,7 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
             const output = su.tool_info?.output ?? '';
             const [headline, ...rest] = output.split('\n');
             calls.push({ name, ok });
-            o.onEvent?.({ type: 'result', name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: 0 });
+            o.onEvent?.({ type: 'result', name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: 0, ...(su.tool_id && { id: su.tool_id }) });
           }
         }
         if (e.event === 'result') {
@@ -478,7 +478,7 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
           const name = short(e.tool_name);
           pending.set(e.tool_id ?? '', name);
           o.onProgress?.({ phase: 'writing', tool: name, chars: 0 });
-          o.onEvent?.({ type: 'tool', name, arguments: e.parameters ?? {} });
+          o.onEvent?.({ type: 'tool', name, arguments: e.parameters ?? {}, ...(e.tool_id && { id: e.tool_id }) });
         }
         if (e.type === 'tool_result') {
           const name = pending.get(e.tool_id ?? '') ?? 'tool';
@@ -487,7 +487,7 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
           const [headline, ...rest] = (ok ? e.output ?? '' : e.error?.message ?? e.output ?? '').split('\n');
           calls.push({ name, ok });
           // The stream carries each result's text only; a picture goes to the model but is not reported here.
-          o.onEvent?.({ type: 'result', name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: 0 });
+          o.onEvent?.({ type: 'result', name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: 0, ...(e.tool_id && { id: e.tool_id }) });
         }
         if (e.type === 'result') {
           const s = e.stats ?? {}, seconds = (performance.now() - started) / 1000;

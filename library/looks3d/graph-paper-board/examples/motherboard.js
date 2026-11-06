@@ -1,0 +1,86 @@
+// The tour's motherboard (board level, 1 unit = 1 mm), lying on the paper, its top at y = 3. A charcoal-violet slab
+// with a lighter rim and a sparse print; at its left end (-x) four blue memory slots with green sticks, a blue power
+// connector and a gold heatsink over the power stage; a row of light grey sockets along x at z = row (default -30),
+// their centres at x = -(n-1)/2·pitch … +(n-1)/2·pitch (default eight, 66 apart); one larger empty socket in the middle
+// in front of the row (x 0, z 72), small sockets along the front edge (z 124, default eight, 48 apart, centred); at its
+// right end (+x) the back panel's ports facing +x (two USB towers, network, audio, a video output); white capacitors in
+// loose groups. in settles it onto the paper; parts raises its furniture in a wave from the left; live runs sparks
+// along its traces, from the memory to the sockets and on to the ports (a number: each whole turn is one run).
+function build(p) {
+  const w = p.w || 760, d = p.d || 320, t = 3, seed = p.seed || 4, n = p.sockets ?? 8, pitch = p.pitch || 66, row = p.row ?? -30, ne = p.edge ?? 8, ep = p.edgePitch || 48;
+  const g = new THREE.Group(), all = new THREE.Group(), body = new THREE.Group(), furniture = new THREE.Group();
+  const sx = (i) => (i - (n - 1) / 2) * pitch;
+  const holes = [[-w / 2 + 10, -d / 2 + 10, 3], [w / 2 - 10, -d / 2 + 10, 3], [-w / 2 + 10, d / 2 - 10, 3], [w / 2 - 10, d / 2 - 10, 3], [0, -d / 2 + 10, 3], [0, d / 2 - 10, 3]];
+  const outline = rounded(w, d, 9, 4);
+  body.add(slab(outline, t, P.board, P.boardSide, holes));
+  // where parts stand: kept clear of the print
+  const clear = [[-w / 2 + 52, 0, 70, 250], [0, row, n * pitch, 60], [0, 72, 70, 70], [0, 124, ne * ep + 30, 36], [w / 2 - 34, -10, 52, 280], [-w / 2 + 120, -d / 2 + 40, 120, 40]];
+  const top = surface(w, d, `tourboard-${w}x${d}-${seed}`, (c, W, D) => {
+    c.save(); c.beginPath(); outline.forEach(([x, z], i) => i ? c.lineTo(x + W / 2, z + D / 2) : c.moveTo(x + W / 2, z + D / 2)); c.closePath(); c.clip();
+    boardPrint(c, W, D, seed, { bundles: 22, pads: 24, vias: 60, clear });
+    // the main bus: three thin lines along the row of sockets, tying them together
+    c.strokeStyle = P.trace; c.lineWidth = .9;
+    for (let k = 0; k < 3; k++) { const y = row + 30 + 4 + k * 3 + D / 2; c.beginPath(); c.moveTo(W / 2 + sx(0) - 20, y); c.lineTo(W / 2 + sx(n - 1) + 20, y); c.stroke(); }
+    c.restore();
+    // the lighter rim round the top edge
+    c.strokeStyle = P.boardRim; c.lineWidth = 1.6; c.beginPath(); outline.forEach(([x, z], i) => i ? c.lineTo(x + W / 2, z + D / 2) : c.moveTo(x + W / 2, z + D / 2)); c.closePath(); c.stroke();
+    for (const [x, z] of holes) { c.fillStyle = P.gold; c.beginPath(); c.arc(x + W / 2, z + D / 2, 5.4, 0, Math.PI * 2); c.fill(); }
+  }, 6);
+  top.position.y = t + .02; body.add(top);
+  all.add(body);
+
+  const parts = [];
+  const put = (o, x, z, turn) => { at(o, x, t, z, turn); furniture.add(o); parts.push({ o, x, z }); return o; };
+  // the left end: memory slots with sticks, the power connector, the heatsink over the power stage
+  for (let i = 0; i < 4; i++) {
+    const x = -w / 2 + 34 + i * 12, s = slot(210, { w: 7, h: 6 });
+    put(s.group, x, 0, Math.PI / 2);
+    const m = stick(196, 30); m.position.set(0, 5.4, 0); s.group.add(m);
+  }
+  put(connector(12, 2, { pitch: 4.2 }).group, -w / 2 + 120, -d / 2 + 26);
+  put(connector(4, 2, { pitch: 4.2 }).group, -w / 2 + 190, -d / 2 + 26);
+  put(heatsink(150, 22, 20, 16).group, sx(1), row - 60);
+  // sockets: the row, the empty middle one, the small ones along the front edge
+  const sockets = [];
+  for (let i = 0; i < n; i++) sockets.push(put(socket(44).group, sx(i), row));
+  put(socket(60).group, 0, 72);
+  for (let i = 0; i < ne; i++) put(socket(26, { lever: false }).group, (i - (ne - 1) / 2) * ep, 124);
+  // the back panel at the right end, facing +x
+  const kinds = ['usb', 'usb', 'lan', 'audio', 'video'];
+  kinds.forEach((k, i) => { const q = port(k); q.scale.setScalar(1.7); put(q, w / 2 - 22, -112 + i * 50, Math.PI / 2); });
+  // capacitors in loose groups, a coin cell, a couple of small chips, a pin header
+  const r = rng(seed + 11);
+  for (const [cx, cz, count] of [[sx(0) - 10, row - 62, 6], [sx(4), row - 62, 5], [sx(7), row - 62, 6], [w / 2 - 70, 100, 5], [-w / 2 + 110, 120, 6]]) {
+    for (let k = 0; k < count; k++) put(cap(3.4 + r() * 1.2, 9 + r() * 4), cx + (k % 3) * 9 + r() * 2, cz + Math.floor(k / 3) * 9 + r() * 2);
+  }
+  put(battery(10), w / 2 - 66, 118);
+  put(heatsink(46, 46, 12, 9).group, w / 2 - 78, 34);
+  put(smd(14, 9, 1.6), 120, 78);
+  put(smd(10, 8, 1.4), -120, 78);
+  put(header(10, 2), -40, 168);
+  all.add(furniture);
+  // traces the sparks run along when live: memory → each socket → the ports
+  const runs = [];
+  const bus = row + 34;
+  runs.push(wire([[-w / 2 + 60, 60], [-w / 2 + 90, bus], [sx(n - 1) + 30, bus], [w / 2 - 40, bus - 40]], { width: 1.2, y: t + .06 }));
+  for (let i = 0; i < n; i += 3) runs.push(wire([[sx(i), bus], [sx(i), row + 24]], { width: 1, y: t + .06 }));
+  for (const rr of runs) all.add(rr.group);
+  g.add(all);
+  g.userData = { all, body, furniture, parts, runs, w };
+  return g;
+}
+function update(g, p, ch) {
+  const u = g.userData;
+  settle(u.all, ch.in, 40);
+  // the furniture rises in a wave from the left end
+  for (const q of u.parts) {
+    const k = Math.max(0, Math.min(1, (ch.parts * 1.4 - (q.x + u.w / 2) / u.w * .4) / 1));
+    rise(q.o, k);
+  }
+  // live: each whole turn sends one run of sparks along the traces; the lines draw on and clear as they pass
+  const turn = ch.live > 0 ? ch.live - Math.floor(ch.live) : 0;
+  for (let i = 0; i < u.runs.length; i++) {
+    const k = ch.live > 0 ? Math.max(0, Math.min(1, turn * 1.25 - i * .03)) : 0;
+    u.runs[i].draw(k >= 1 || ch.live <= 0 ? 0 : k);
+  }
+}

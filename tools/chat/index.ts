@@ -11,7 +11,7 @@ import { GROUPS, PERSPECTIVE_LIST, perspectiveOf, perspectiveRef, type Perspecti
 import type { Machine } from '../../src/machine/types.ts';
 import { assetRef, boardRef, noteRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
 import { timeText } from '../../src/chat/types.ts';
-import { beatsOf, isPause, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { beatsOf, isPause, noteImages, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { clipSeconds } from '../../src/storyboard/assets.ts';
 import { shownThings } from '../../src/storyboard/look-helpers.ts';
 import { lookThings } from '../../src/storyboard/look-things.ts';
@@ -171,7 +171,7 @@ function describeScene(doc: StoryboardDoc, s: StoryScene): string {
 
 /** A timeline comment as the chat reads it: its number, id, where it lies, what it asks, and how it stands. */
 const noteLine = (n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number]) =>
-  `- Comment ${n.n} (id ${n.id}, ${timeText(n.start)}–${timeText(n.end)}${n.image ? `, with the picture ${n.image}` : ''}): ${clip(line(n.text), 600)}\n  ${n.done ? `Done: ${n.done.reply ?? 'marked done'}` : n.declined ? `Declined by the last fix run (still open): ${n.declined.reason}` : 'Open: no fix run has addressed it yet.'}`;
+  `- Comment ${n.n} (id ${n.id}, ${timeText(n.start)}–${timeText(n.end)}${noteImages(n).length ? `, with the picture${noteImages(n).length > 1 ? 's' : ''} ${noteImages(n).join(', ')}` : ''}): ${clip(line(n.text), 600)}\n  ${n.done ? `Done: ${n.done.reply ?? 'marked done'}` : n.declined ? `Declined by the last fix run (still open): ${n.declined.reason}` : 'Open: no fix run has addressed it yet.'}`;
 
 /** A timeline comment by its number: what it asks and how it stands, the scene it is on and the moment in it to look at. */
 function describeNote(doc: StoryboardDoc, n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number]): string {

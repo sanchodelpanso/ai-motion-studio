@@ -4,6 +4,7 @@
 import { loadAssetImages } from './asset-images.ts';
 import { videoApi, type VideoFile, type VideoRequest } from '../voice/api.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
+import { QUALITY } from '../mg/render3d.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
 import { activeTake, durationOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
@@ -157,6 +158,10 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   const takeCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const takePainter = takeCanvas.getContext('2d')!;
   const takeFrames = new TakeFrames();
+  // 3D scenes drawn at the export's own size, not the players': a 4K export at 3840 × 2160, a 1080p one at twice its
+  // size and laid in smaller (QUALITY); put back as it was when the export ends
+  const quality3d = { ...QUALITY };
+  Object.assign(QUALITY, { supersample: 2, max: 4096 });
   const blurCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const blurPainter = blurCanvas.getContext('2d')!;
   // The last frame encoded of the scene before, which the transition into the next scene shows.
@@ -247,5 +252,6 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   } finally {
     if (encoder.state !== 'closed') encoder.close();
     takeFrames.dispose();
+    Object.assign(QUALITY, quality3d);
   }
 }

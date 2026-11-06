@@ -1,0 +1,5722 @@
+{
+ "version": 1,
+ "look": {
+  "library": "dark-board",
+  "version": "v1",
+  "dim": "3d"
+ },
+ "components": {
+  "board": {
+   "about": "Built from slab, boardPrint, connector, slot, stick, port, cap, socket and heatsink, in the high-detail black style of ref-black-rim-lit-board-1 and -2. A 480 \u00d7 320 \u00d7 4 mm slab with rounded corners, near-black satin (#121216) with a faint sheen and a thin cool-silver rim light on its top edge. Fine silver-grey traces (#8a8d96) fill it edge to edge in parallel bundles that bend at 45\u00b0, wrap round the sockets and are dotted with tiny vias. Every gap is filled with tiny dark parts: resistors and capacitors with silver ends, small black chip packages with fine pin rows, oval crystals, mounting rings and connector pin rows. Grey on black; the only accents are a few gold pads and the scene's orange. Power connector, memory slots and sticks at \u2212x, ports at +x, all black with silver details. Same layout as before: eight 46 mm sockets at z = \u221260, 50 mm apart, from x = \u2212175 to x = 175; one 72 mm socket at x = 0, z = 35; eight 26 mm sockets at z = 128; black heatsink with silver fin edges by the power end. Dense, but the sockets, slots and ports stay readable.",
+   "size": [
+    480,
+    320
+   ],
+   "params": {},
+   "channels": {
+    "live": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: the traces are quiet. 1: tiny hot-orange (#ff8a1f) pulses, each a short glowing dash, run along the lighter traces at a steady rate, from the power end toward the sockets and the ports. While the channel is above 0 the pulses are animated by scene time, so they keep moving at rest. Between 0 and 1, their number and brightness scale with it."
+    }
+   },
+   "code": {
+    "file": "board.js"
+   },
+   "made": {
+    "model": "claude-opus-5-5",
+    "at": 1793824657440,
+    "cost": 0.83,
+    "spend": {
+     "tokens": 79398,
+     "cached": 0,
+     "output": 16236,
+     "calls": 2,
+     "session": 0.18,
+     "week": 0.13,
+     "sessionAtStart": 0.12
+    },
+    "by": "hand",
+    "notes": "The Dark Board look's own part, by hand (an adapter over library/looks3d/dark-board): its style changes with the look, not by the component job."
+   }
+  },
+  "chip": {
+   "about": "One processor chip seated in its socket, built with chip and gullwing, in the black style of ref-chip-close-up-ibm. A dark graphite package (#1c1c21) with a satin shine and a thin silver rim light, standing on fine silver gull-wing pins along all four sides, with a few tiny black parts round its lid. In the middle is a slightly raised dark lid printed small in white with the language's real logo (params.language, drawn from its logo picture) and a line of tiny grey part-number text under it. A chip in one of the row's sockets is about 40 mm across; a chip in a near-edge socket is drawn at about 0.55 of that. The chip itself stays solid and unchanged; its channels only move or light its parts: in drops it into its socket, on rings it in orange while visited, lit leaves a steady green frame, open lifts the lid off the dark package into an exploded view, pulse runs sparks from the lid out to the pins.",
+   "size": [
+    40,
+    40
+   ],
+   "refs": [
+    "logo-c",
+    "logo-cpp",
+    "logo-rust",
+    "logo-go",
+    "logo-java",
+    "logo-javascript",
+    "logo-typescript",
+    "logo-python"
+   ],
+   "params": {
+    "language": {
+     "kind": "text",
+     "default": "C",
+     "about": "Which language's logo is printed on the die: C, C++, Rust, Go, Java, JavaScript, TypeScript or Python. Later scenes may name others that have a logo asset."
+    },
+    "small": {
+     "kind": "choice",
+     "default": "no",
+     "about": "yes: an edge chip, drawn at about 0.55 scale for the near-edge sockets."
+    },
+    "solid": {
+     "kind": "text",
+     "default": "no",
+     "about": "\"yes\": stays solid inside an x-ray (the chip a dive goes into)"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "Entrance. The chip drops from about 60 mm above into its socket (settle, eased out) and lands without any bounce. At 0 it is hidden."
+    },
+    "on": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Being visited. A hot-orange (#ff8a1f) glowing outline frames its socket, fading and growing in as the channel goes from 0 to 1."
+    },
+    "lit": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Visited, done. A green (#2fbf71) glowing outline frames its socket and replaces the orange outline as on falls."
+    },
+    "open": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The black die with its printed logo lifts straight up off the green package by about 30 mm (lift, eased both ways), its underside showing a soft orange glow. This lets the camera go down into the chip."
+    },
+    "pulse": {
+     "kind": "number",
+     "default": 0,
+     "about": "Passes of the three tiny moves flickering across the die. Each whole step is one pass: three short hot-orange ticks light in turn along a thin line beside the logo (load, add, store), then fade. Fractional values are partway through a pass. Driving it steadily upward keeps the die quietly busy; the flicker is never bright or fast."
+    }
+   },
+   "code": {
+    "file": "chip.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1793829281363
+   }
+  },
+  "die": {
+   "about": "The silicon inside a chip, the world the camera enters when a chip's die lifts. It is a low-poly slab about 480 \u00d7 300 \u00b5m and 6 \u00b5m thick, made with slab. Its top is near-black charcoal-violet (#2e2d3a) and its sides are darker, with a thin lighter rim and a row of small gold bond pads round all four edges. Neat lighter traces (#6e6d85) cross the floor, bending at 45\u00b0, between the pads and the memory area. In the middle is a grid of memory boxes, 9 columns \u00d7 4 rows on a 40 \u00b5m pitch, centred at x = 0 and running from z = -60 to z = 60. Each grid box looks exactly like a 'box' node: a light grey (#d9d8de) block 30 \u00b5m square and 10 tall, with a recessed cream (#f3eee2) well in its top and a tiny dark ink address on its front face. Grid places listed in params.gaps are left bare, so 'box' nodes can stand there. Everything is chunky and flat-shaded under the look's sun, never dense.",
+   "size": [
+    480,
+    300
+   ],
+   "params": {
+    "gaps": {
+     "kind": "list",
+     "default": [],
+     "about": "[[x, z], \u2026] grid places left bare for named box nodes, in die units from its centre"
+    }
+   },
+   "channels": {
+    "live": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: the traces are quiet. 1: tiny hot-orange (#ff8a1f) glowing dashes run along the traces from the edge pads toward the memory grid at a steady, slow rate. They are animated by scene time, so they keep moving at rest. Between 0 and 1 their number and brightness scale with the channel."
+    },
+    "rows": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: the grid boxes are sunk flush into the floor and show only as faint lighter outlines. 1: every grid box stands at full height. In between, they rise (the rise helper) in a wave that runs from the front row toward the back, row by row, each box taking about a third of the span."
+    }
+   },
+   "code": {
+    "file": "die.js"
+   },
+   "made": {
+    "model": "claude-opus-5-5",
+    "at": 1793824657440,
+    "cost": 0.8313,
+    "spend": {
+     "tokens": 81445,
+     "cached": 0,
+     "output": 14980,
+     "calls": 2,
+     "session": 0.19,
+     "week": 0.13,
+     "sessionAtStart": 0.12
+    },
+    "by": "hand",
+    "notes": "The Dark Board look's own part, by hand (an adapter over library/looks3d/dark-board): its style changes with the look, not by the component job."
+   }
+  },
+  "box": {
+   "about": "One memory box on the die. It is a light grey (#d9d8de) rounded block 30 \u00b5m square and 10 \u00b5m tall (rbox with a small bevel), with darker grey sides. A recessed cream (#f3eee2) well, 20 \u00b5m square, sits in its top, where a number would lie. Its front face carries its address (params.address) in small dark ink uppercase monospace. When empty, the well is bare. When full, a chunky ink-dark number (params.value) lies in the well.",
+   "size": [
+    30,
+    30
+   ],
+   "params": {
+    "address": {
+     "kind": "text",
+     "default": "0x00",
+     "about": "the address printed on its front face"
+    },
+    "value": {
+     "kind": "text",
+     "default": "",
+     "about": "the number it holds when filled"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "Entrance. The box rises out of the die floor to full height (the rise helper, eased out). At 0 it is hidden."
+    },
+    "fills": {
+     "kind": "progress",
+     "default": 0,
+     "about": "A number drops in. params.value falls from about 25 \u00b5m above into the well (settle) and lands without a bounce. While it lands, the well's rim glows a faint hot orange, then fades. Driven back to 0, the number lifts out and fades, leaving the well empty."
+    },
+    "hit": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Overwritten by something not meant for it. The well and the box's top edge turn red (#e0343f) with a soft red glow, scaled by the channel. At 1 it is fully red. It fades back as the channel falls and never flickers."
+    }
+   },
+   "code": {
+    "file": "box.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806614666,
+    "cost": 0.7106,
+    "spend": {
+     "tokens": 73615,
+     "cached": 0,
+     "output": 10138,
+     "calls": 2,
+     "session": 0.15,
+     "week": 0.13,
+     "sessionAtStart": 0.12
+    }
+   }
+  },
+  "move": {
+   "about": "One machine move as the chip reads it. It is a low light grey (#d9d8de) rounded slab, 60 \u00b5m long on x, 14 \u00b5m deep and 4 \u00b5m tall, lying on the die floor (rbox with a small bevel and darker grey sides). Along its top runs one row of eight small raised cream (#f3eee2) tiles. Each tile is printed with a chunky dark ink '1' or '0' (params.bits), with no words. A tiny gold contact sits at its right end (+x), where its pulse leaves. It stays solid. Its channels only light its tiles and draw its pulse.",
+   "size": [
+    60,
+    14
+   ],
+   "params": {
+    "bits": {
+     "kind": "text",
+     "default": "10110001",
+     "about": "The eight digits printed on its tiles, left to right."
+    },
+    "aims": {
+     "kind": "list",
+     "default": [],
+     "about": "One entry per firing, used in turn and cycling: each entry is a list of [dx, dz] targets in \u00b5m from the move's own origin. One pulse runs to each target together."
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "Entrance. The strip rises out of the die floor (rise, eased out), then its tiles pop up left to right in a quick wave. At 0 it is hidden."
+    },
+    "run": {
+     "kind": "number",
+     "default": 0,
+     "about": "Firings so far. Each whole step is one firing, using the next entry of params.aims. In the first 40% of a step the tiles light hot orange (#ff8a1f) one after another, left to right. Over the rest, a thin glowing hot-orange line draws on along the die floor, 1 \u00b5m above it, from the gold contact to each target. It runs straight along x, then bends at 45\u00b0 onto the target, with a small bright spark at its head. It ends in a soft orange flash at the target. The tiles and the line then fade back to quiet. At whole values the strip is at rest and unlit."
+    }
+   },
+   "code": {
+    "file": "move.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806593786,
+    "cost": 0.6864,
+    "spend": {
+     "tokens": 73130,
+     "cached": 0,
+     "output": 8445,
+     "calls": 2,
+     "session": 0.16,
+     "week": 0.13,
+     "sessionAtStart": 0.12
+    }
+   }
+  },
+  "code": {
+   "about": "A few lines of real source code on a flat editor panel standing upright on the floor of the world it is in. The panel is a white (#f1f2f5) rounded slab with real thickness and darker grey edges, on a short light grey foot. A slim quiet grey title bar runs along its top with three small grey dots. Its lines are set in a chunky monospace in quiet ink colours, never orange, red or green: names in dark ink, operators in mid grey, numbers in muted slate blue. A pale grey gutter on the left shows the line numbers. The language's real logo sits small in the title bar's right corner.",
+   "size": [
+    150,
+    8
+   ],
+   "refs": [
+    "logo-python"
+   ],
+   "params": {
+    "lines": {
+     "kind": "list",
+     "default": [],
+     "about": "The source lines, top to bottom."
+    },
+    "logo": {
+     "kind": "asset",
+     "default": "logo-python",
+     "about": "The language's logo for the title bar."
+    },
+    "height": {
+     "kind": "number",
+     "default": 80,
+     "about": "The panel's height above its foot, in world units."
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "Entrance. The panel rises out of the floor on its foot (rise, eased out), then its lines type on left to right. At 0 it is hidden."
+    },
+    "red": {
+     "kind": "progress",
+     "default": 0,
+     "about": "A line is marked wrong. A soft red (#e0343f) band fades in behind the marked line, with a thin red underline. At 1 it is fully marked."
+    },
+    "fix": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The marked line is rewritten correctly. Its old text wipes out and the new text types on. The red band turns to a soft green (#2fbf71), then fades."
+    },
+    "run": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Its output appears. A small cream output strip slides down out of the panel's bottom edge and the program's output types onto it in dark ink."
+    }
+   },
+   "code": {
+    "file": "code.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806863830,
+    "cost": 1.8154,
+    "spend": {
+     "tokens": 166289,
+     "cached": 0,
+     "output": 40426,
+     "calls": 3,
+     "session": 0.22,
+     "week": 0.14,
+     "sessionAtStart": 0.12
+    }
+   }
+  },
+  "reader": {
+   "about": "The interpreter: a small, chunky toy robot about 40 units tall, standing on the floor of the world it is in. Its boxy body and short legs are light grey (#d9d8de) blocks with darker sides. Each block is faced with a row of tiny cream bit tiles printed '1' and '0', the same as a move strip, so it is visibly made of moves. Its rounded charcoal-violet (#55546a) head carries one round lens eye, quiet grey when idle. Two stubby arms hang at its sides. It turns its whole body to face params.look.",
+   "size": [
+    24,
+    18
+   ],
+   "params": {
+    "look": {
+     "kind": "list",
+     "default": [
+      0,
+      30,
+      -100
+     ],
+     "about": "[dx, dy, dz] in world units from the robot's feet to the middle of the line it reads."
+    },
+    "span": {
+     "kind": "number",
+     "default": 110,
+     "about": "How wide the line it scans is, in world units, along the panel's face."
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "Entrance. The robot rises out of the floor (rise, eased out), its body tiles lighting up briefly bottom to top. At 0 it is hidden."
+    },
+    "read": {
+     "kind": "number",
+     "default": 0,
+     "about": "Lines read so far. While it is between whole values, the eye glows hot orange (#ff8a1f) and a faint, thin, hot-orange beam runs from the eye to the line at params.look. The beam's spot sweeps left to right across params.span as the fraction runs from 0 to 0.7. Over the rest of the step, the bit tiles on its body flicker orange in quick rows, bottom to top: it is turning the line into moves. At whole values the eye dims and the beam fades. Driven steadily upward, it keeps reading, calm and never fast."
+    }
+   },
+   "code": {
+    "file": "reader.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806840088,
+    "cost": 1.3316,
+    "spend": {
+     "tokens": 126190,
+     "cached": 0,
+     "output": 26841,
+     "calls": 3,
+     "session": 0.23,
+     "week": 0.14,
+     "sessionAtStart": 0.17
+    }
+   }
+  },
+  "xray": {
+   "about": "The x-ray (draws nothing itself): its channel k turns the frame into its line drawing for a dive: faces fade to the dark, every edge a thin light line, the signal and parts marked solid stay.",
+   "size": [
+    0,
+    0
+   ],
+   "params": {},
+   "channels": {
+    "k": {
+     "kind": "number",
+     "default": 0,
+     "about": "0 solid, 1 the line drawing"
+    }
+   },
+   "code": {
+    "file": "xray.js"
+   },
+   "made": {
+    "at": 1793824657440,
+    "by": "hand",
+    "notes": "The Dark Board look's own part, by hand (an adapter over library/looks3d/dark-board): its style changes with the look, not by the component job."
+   }
+  }
+ },
+ "sequences": {
+  "ten-chips@pilot": {
+   "scene": "ten-chips",
+   "length": 23.317,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "An isometric orthographic camera, high on the front-right of the board, looking down at the whole board. It turns slowly round the board, tilts toward overhead to read the row of sockets, then pushes in close on the Python chip.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "orbit": [
+       0,
+       0,
+       10,
+       22,
+       35.26,
+       600,
+       30,
+       370
+      ]
+     }
+    },
+    {
+     "id": "board",
+     "type": "board",
+     "about": "The whole computer board on the graph paper, centred on the origin, 480 \u00d7 320 mm. Its eight row sockets are empty until the chips drop in. The larger middle socket and the eight near-edge sockets stay empty through the scene. At first its traces are quiet; from \"every\" on, orange pulses run along them.",
+     "means": "a computer: the place every language's code ends up running",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    },
+    {
+     "id": "c",
+     "type": "chip",
+     "about": "The C chip in the first row socket, nearest the power connector. It has a green package on silver gull-wing pins, and its black die is printed with the C logo. It has not been visited yet.",
+     "means": "the C language",
+     "at": {
+      "x": -175,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "C"
+     }
+    },
+    {
+     "id": "cpp",
+     "type": "chip",
+     "about": "The C++ chip in the second row socket. Its black die is printed with the C++ logo. It has not been visited yet.",
+     "means": "the C++ language",
+     "at": {
+      "x": -125,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "C++"
+     }
+    },
+    {
+     "id": "rust",
+     "type": "chip",
+     "about": "The Rust chip in the third row socket. Its black die is printed with the Rust logo. It has not been visited yet.",
+     "means": "the Rust language",
+     "at": {
+      "x": -75,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "Rust"
+     }
+    },
+    {
+     "id": "go",
+     "type": "chip",
+     "about": "The Go chip in the fourth row socket. Its black die is printed with the Go logo. It has not been visited yet.",
+     "means": "the Go language",
+     "at": {
+      "x": -25,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "Go"
+     }
+    },
+    {
+     "id": "java",
+     "type": "chip",
+     "about": "The Java chip in the fifth row socket. Its black die is printed with the Java logo. It has not been visited yet.",
+     "means": "the Java language",
+     "at": {
+      "x": 25,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "Java"
+     }
+    },
+    {
+     "id": "js",
+     "type": "chip",
+     "about": "The JavaScript chip in the sixth row socket. Its black die is printed with the JavaScript logo. It has not been visited yet.",
+     "means": "the JavaScript language",
+     "at": {
+      "x": 75,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "JavaScript"
+     }
+    },
+    {
+     "id": "ts",
+     "type": "chip",
+     "about": "The TypeScript chip in the seventh row socket. Its black die is printed with the TypeScript logo. It has not been visited yet.",
+     "means": "the TypeScript language",
+     "at": {
+      "x": 125,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "TypeScript"
+     }
+    },
+    {
+     "id": "py",
+     "type": "chip",
+     "about": "The Python chip in the last row socket, nearest the ports. Its black die is printed with the Python logo. On its name its socket gets an orange frame, and in the closing pause its die lifts off so the camera can go inside.",
+     "means": "the Python language, the first one opened",
+     "at": {
+      "x": 175,
+      "y": 4,
+      "z": -60
+     },
+     "params": {
+      "language": "Python",
+      "solid": "yes"
+     }
+    },
+    {
+     "id": "xray",
+     "type": "xray",
+     "about": "The x-ray for the dive.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    }
+   ],
+   "clips": [
+    {
+     "id": "cam-turn",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        10,
+        22,
+        35.26,
+        600,
+        30,
+        370
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        0,
+        34,
+        37,
+        600,
+        30,
+        350
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "at": 0
+     },
+     "length": 11,
+     "ease": "linear",
+     "moment": "arrive",
+     "by": "model"
+    },
+    {
+     "id": "in-c",
+     "target": "c",
+     "verb": "enter",
+     "start": {
+      "part": "pzb6rme",
+      "word": 0,
+      "said": "Eight",
+      "by": "model",
+      "at": 0.05
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "in-cpp",
+     "target": "cpp",
+     "verb": "enter",
+     "start": {
+      "with": "in-c",
+      "offset": 0.28
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "in-rust",
+     "target": "rust",
+     "verb": "enter",
+     "start": {
+      "with": "in-c",
+      "offset": 0.56
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "in-go",
+     "target": "go",
+     "verb": "enter",
+     "start": {
+      "with": "in-c",
+      "offset": 0.84
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "in-java",
+     "target": "java",
+     "verb": "enter",
+     "start": {
+      "with": "in-c",
+      "offset": 1.12
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "in-js",
+     "target": "js",
+     "verb": "enter",
+     "start": {
+      "with": "in-c",
+      "offset": 1.4
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "in-ts",
+     "target": "ts",
+     "verb": "enter",
+     "start": {
+      "with": "in-c",
+      "offset": 1.68
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "in-py",
+     "target": "py",
+     "verb": "enter",
+     "start": {
+      "with": "in-c",
+      "offset": 1.96
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "moment": "chips-drop",
+     "by": "model"
+    },
+    {
+     "id": "board-live",
+     "target": "board",
+     "verb": "drive",
+     "channel": "live",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pcgufz4",
+      "word": 6,
+      "said": "every",
+      "by": "model",
+      "at": 5.25
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "live",
+     "by": "model"
+    },
+    {
+     "id": "pulse-c",
+     "target": "c",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "part": "pcgufz4",
+      "word": 13,
+      "said": "moves,",
+      "by": "model",
+      "at": 8.25
+     },
+     "length": 14.5,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "pulse-cpp",
+     "target": "cpp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "with": "pulse-c",
+      "offset": 0.06
+     },
+     "length": 14.5,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "pulse-rust",
+     "target": "rust",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "with": "pulse-c",
+      "offset": 0.12
+     },
+     "length": 14.5,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "pulse-go",
+     "target": "go",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "with": "pulse-c",
+      "offset": 0.18
+     },
+     "length": 14.5,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "pulse-java",
+     "target": "java",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "with": "pulse-c",
+      "offset": 0.24
+     },
+     "length": 14.5,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "pulse-js",
+     "target": "js",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "with": "pulse-c",
+      "offset": 0.3
+     },
+     "length": 14.5,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "pulse-ts",
+     "target": "ts",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "with": "pulse-c",
+      "offset": 0.36
+     },
+     "length": 14.4,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "pulse-py",
+     "target": "py",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "with": "pulse-c",
+      "offset": 0.42
+     },
+     "length": 14.4,
+     "ease": "linear",
+     "moment": "moves",
+     "by": "model"
+    },
+    {
+     "id": "cam-layout",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        0,
+        34,
+        37,
+        600,
+        30,
+        350
+       ]
+      ],
+      [
+       0.6,
+       [
+        0,
+        0,
+        10,
+        38,
+        62,
+        600,
+        30,
+        330
+       ],
+       "eio"
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        -50,
+        40,
+        52,
+        600,
+        30,
+        290
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "p0n2d4m",
+      "word": 0,
+      "said": "In",
+      "by": "model",
+      "at": 14.22
+     },
+     "length": 5.1,
+     "ease": "linear",
+     "moment": "share",
+     "by": "model"
+    },
+    {
+     "id": "cam-push",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        -50,
+        40,
+        52,
+        600,
+        30,
+        290
+       ]
+      ],
+      [
+       1,
+       [
+        175,
+        6,
+        -60,
+        42,
+        56,
+        600,
+        30,
+        100
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pxyuy6e",
+      "word": 0,
+      "said": "Open",
+      "by": "model",
+      "at": 19.5
+     },
+     "length": 3.75,
+     "ease": "linear",
+     "moment": "open-python",
+     "by": "model"
+    },
+    {
+     "id": "py-on",
+     "target": "py",
+     "verb": "drive",
+     "channel": "on",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pxyuy6e",
+      "word": 6,
+      "said": "Python.",
+      "by": "model",
+      "at": 21.95
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "python-on",
+     "by": "model"
+    },
+    {
+     "id": "py-open",
+     "target": "py",
+     "verb": "drive",
+     "channel": "open",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "after": "py-on",
+      "gap": 0.2
+     },
+     "length": 0.65,
+     "ease": "eio",
+     "moment": "python-on",
+     "by": "model"
+    },
+    {
+     "id": "xray-0",
+     "target": "xray",
+     "verb": "drive",
+     "channel": "k",
+     "start": {
+      "at": 20
+     },
+     "length": 2.6,
+     "ease": "eio",
+     "by": "hand",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "transition": {
+    "kind": "fade",
+    "length": 0.8
+   },
+   "dim": "3d",
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806037368,
+    "cost": 0.5313,
+    "spend": {
+     "tokens": 43658,
+     "cached": 0,
+     "output": 15169,
+     "calls": 2,
+     "session": 0.07,
+     "week": 0.13,
+     "sessionAtStart": 0.06
+    },
+    "notes": "The video opens with a fade onto the whole board, seen isometrically from high on one side. On \"Eight\", the eight chips drop into their row of sockets one after another, from C by the power to Python by the ports. On \"every\" the traces come alive, and on \"moves\" every die starts flickering with the three moves; both keep running to the last frame. The camera makes one move for each idea. First it turns slowly round the board while the chips arrive. Then it tilts toward overhead, passing over the empty middle socket (the one shared processor), and settles on the row (each chip has its own). Last it pushes in close on Python, which turns orange on its name and lifts its die open in the closing pause, ready for the zoom inside.",
+    "from": "draft"
+   }
+  },
+  "python-die@pilot": {
+   "scene": "python-die",
+   "length": 6.727,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "An isometric orthographic camera, high on the die's front-right side, landing from the zoom. It settles lower and closer onto the front rows of memory boxes, then drifts very slowly round them until the end.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "orbit": [
+       0,
+       0,
+       40,
+       30,
+       62,
+       200,
+       30,
+       300
+      ]
+     }
+    },
+    {
+     "id": "die",
+     "type": "die",
+     "about": "The Python chip's silicon, seen from inside: a near-black charcoal-violet floor, 480 \u00d7 300 \u00b5m, with gold bond pads round its rim and lighter traces bending at 45\u00b0. A 9 \u00d7 4 grid of memory boxes sits in its middle, sunk flush at first as faint outlines. Three places in the front row, at x = -40, 0 and 40, are left bare for m1, m2 and m3.",
+     "means": "the place where a program's numbers live",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "gaps": [
+       [
+        -40,
+        60
+       ],
+       [
+        0,
+        60
+       ],
+       [
+        40,
+        60
+       ]
+      ]
+     }
+    },
+    {
+     "id": "m1",
+     "type": "box",
+     "about": "Memory box one, in the front row of the die's grid, left of centre. It is a light grey 30 \u00b5m block with a bare cream well, so it is empty. Its address 0x00 is in ink on its front face.",
+     "means": "one place that can hold one number",
+     "at": {
+      "x": -40,
+      "y": 6,
+      "z": 60
+     },
+     "params": {
+      "address": "0x00",
+      "value": ""
+     }
+    },
+    {
+     "id": "m2",
+     "type": "box",
+     "about": "Memory box two, in the front row at the centre. It is a light grey 30 \u00b5m block with a bare cream well, so it is empty. Its address 0x01 is in ink on its front face.",
+     "means": "one place that can hold one number",
+     "at": {
+      "x": 0,
+      "y": 6,
+      "z": 60
+     },
+     "params": {
+      "address": "0x01",
+      "value": ""
+     }
+    },
+    {
+     "id": "m3",
+     "type": "box",
+     "about": "Memory box three, in the front row, right of centre. It is a light grey 30 \u00b5m block with a bare cream well, so it is empty. Its address 0x02 is in ink on its front face.",
+     "means": "one place that can hold one number",
+     "at": {
+      "x": 40,
+      "y": 6,
+      "z": 60
+     },
+     "params": {
+      "address": "0x02",
+      "value": ""
+     }
+    },
+    {
+     "id": "xray",
+     "type": "xray",
+     "about": "The x-ray for the dive.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    }
+   ],
+   "clips": [
+    {
+     "id": "cam-settle",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "start": {
+      "at": 0
+     },
+     "length": 6.727,
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        40,
+        30,
+        62,
+        200,
+        30,
+        300
+       ]
+      ],
+      [
+       0.33,
+       [
+        0,
+        0,
+        50,
+        22,
+        44,
+        200,
+        30,
+        180
+       ],
+       "eio"
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        55,
+        16,
+        40,
+        200,
+        30,
+        165
+       ],
+       "eio"
+      ]
+     ],
+     "moment": "land",
+     "by": "model"
+    },
+    {
+     "id": "die-live",
+     "target": "die",
+     "verb": "drive",
+     "channel": "live",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "land",
+     "by": "model"
+    },
+    {
+     "id": "m1-in",
+     "target": "m1",
+     "verb": "enter",
+     "start": {
+      "part": "pawumo6",
+      "word": 5,
+      "said": "rows",
+      "by": "model",
+      "at": 1.55
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "rows",
+     "by": "model"
+    },
+    {
+     "id": "m2-in",
+     "target": "m2",
+     "verb": "enter",
+     "start": {
+      "with": "m1-in",
+      "offset": 0.12
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "rows",
+     "by": "model"
+    },
+    {
+     "id": "m3-in",
+     "target": "m3",
+     "verb": "enter",
+     "start": {
+      "with": "m1-in",
+      "offset": 0.24
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "rows",
+     "by": "model"
+    },
+    {
+     "id": "die-rows",
+     "target": "die",
+     "verb": "drive",
+     "channel": "rows",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "m1-in",
+      "offset": 0.2
+     },
+     "length": 1.2,
+     "ease": "eio",
+     "moment": "rows",
+     "by": "model"
+    },
+    {
+     "id": "xray-0",
+     "target": "xray",
+     "verb": "drive",
+     "channel": "k",
+     "start": {
+      "at": 0
+     },
+     "length": 1.4,
+     "ease": "eio",
+     "by": "hand",
+     "from": 1,
+     "to": 0
+    }
+   ],
+   "transition": {
+    "kind": "zoom",
+    "length": 0.6,
+    "at": [
+     1255,
+     410
+    ]
+   },
+   "dim": "3d",
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806105680,
+    "cost": 0.3591,
+    "spend": {
+     "tokens": 34031,
+     "cached": 0,
+     "output": 7243,
+     "calls": 2,
+     "session": 0.07,
+     "week": 0.13,
+     "sessionAtStart": 0.07
+    },
+    "notes": "The scene opens on a zoom into the Python chip's raised die, so we land on the silicon itself. The die is a dark floor of circuitry whose traces keep pulsing orange, and the isometric camera, starting high, settles lower toward the front rows. On \"rows\" the die's grid of memory boxes rises out of the floor in a wave. The three named boxes rise first in the near row and stay empty to the end.",
+    "from": "draft"
+   }
+  },
+  "three-moves@pilot": {
+   "scene": "three-moves",
+   "length": 17.927,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "An isometric camera, high on one side, turned 30\u00b0 round the die. It opens close on the front row of boxes where the scene before ended, then eases back and left to take in the column of move strips. On 'In Python' one pan widens and slides right to hold moves, boxes, code panel and reader together.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "orbit": [
+       0,
+       6,
+       60,
+       30,
+       35.26,
+       200,
+       30,
+       150
+      ]
+     }
+    },
+    {
+     "id": "die",
+     "type": "die",
+     "about": "The Python chip's silicon, carried on from the scene before: a near-black charcoal-violet floor 480 \u00d7 300 \u00b5m and 6 \u00b5m thick, with gold bond pads round its rim and lighter traces bending at 45\u00b0. Its grid of memory boxes stands at full height, with three gaps in the front row where m1, m2 and m3 stand. Its slow orange dashes keep running along the traces the whole scene.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "gaps": [
+       [
+        -40,
+        60
+       ],
+       [
+        0,
+        60
+       ],
+       [
+        40,
+        60
+       ]
+      ]
+     }
+    },
+    {
+     "id": "m1",
+     "type": "box",
+     "about": "Memory box one, in the front row of the die's grid, left of centre: a light grey 30 \u00b5m block with a cream well and the address 0x00 on its front. It starts empty, and the put move drops a chunky ink 7 into its well.",
+     "means": "The box that takes seven.",
+     "at": {
+      "x": -40,
+      "y": 6,
+      "z": 60
+     },
+     "params": {
+      "address": "0x00",
+      "value": "7"
+     }
+    },
+    {
+     "id": "m2",
+     "type": "box",
+     "about": "Memory box two, in the front row at the centre, with the address 0x01 on its front. It starts empty, and the put move's second firing drops a chunky ink 5 into its well.",
+     "means": "The box that takes five.",
+     "at": {
+      "x": 0,
+      "y": 6,
+      "z": 60
+     },
+     "params": {
+      "address": "0x01",
+      "value": "5"
+     }
+    },
+    {
+     "id": "m3",
+     "type": "box",
+     "about": "Memory box three, in the front row, right of centre, with the address 0x02 on its front. It starts empty, and the store move drops a chunky ink 12 into its well.",
+     "means": "The stored sum.",
+     "at": {
+      "x": 40,
+      "y": 6,
+      "z": 60
+     },
+     "params": {
+      "address": "0x02",
+      "value": "12"
+     }
+    },
+    {
+     "id": "put",
+     "type": "move",
+     "about": "The put move: a light grey strip of eight cream bit tiles reading 1 0 1 1 0 0 0 1. It lies on the die floor at the top of a short column of three moves, left of the boxes. Its first firing sends a pulse into box one and its second into box two.",
+     "means": "Put a number in a box.",
+     "at": {
+      "x": -160,
+      "y": 6,
+      "z": 10
+     },
+     "params": {
+      "bits": "10110001",
+      "aims": [
+       [
+        [
+         120,
+         50
+        ]
+       ],
+       [
+        [
+         160,
+         50
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "add",
+     "type": "move",
+     "about": "The add move: the same kind of strip, reading 0 1 1 0 1 0 1 0, in the middle of the column. One firing sends two pulses together, into box one and box two, the two it adds.",
+     "means": "Add two boxes.",
+     "at": {
+      "x": -160,
+      "y": 6,
+      "z": 50
+     },
+     "params": {
+      "bits": "01101010",
+      "aims": [
+       [
+        [
+         120,
+         10
+        ],
+        [
+         160,
+         10
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "store",
+     "type": "move",
+     "about": "The store move: the same kind of strip, reading 1 1 0 0 1 1 1 0, at the bottom of the column. Its pulse runs along the floor, past the first two boxes, into box three.",
+     "means": "Store the result in a third box.",
+     "at": {
+      "x": -160,
+      "y": 6,
+      "z": 90
+     },
+     "params": {
+      "bits": "11001110",
+      "aims": [
+       [
+        [
+         200,
+         -30
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "code",
+     "type": "code",
+     "about": "An upright white editor panel, 150 \u00b5m wide and 80 tall, standing on the die floor to the right of the boxes. It is turned 30\u00b0 so its face is square to the camera, with the Python logo small in its title bar. It holds one line, numbered 1: total = 7 + 5, with 'total' in dark ink, '=' and '+' in mid grey, and 7 and 5 in muted slate blue.",
+     "means": "The same sum as one short line of Python.",
+     "at": {
+      "x": 150,
+      "y": 6,
+      "z": 0,
+      "rot": 0.5236
+     },
+     "params": {
+      "lines": [
+       "total = 7 + 5"
+      ],
+      "logo": "logo-python",
+      "height": 80
+     }
+    },
+    {
+     "id": "rd",
+     "type": "reader",
+     "about": "Python's reader: a small grey toy robot about 40 \u00b5m tall, its body faced with bit tiles like the move strips. It stands on the die floor in front of and left of the code panel, facing it. While it reads, its eye glows orange and a faint beam sweeps along the line total = 7 + 5, and its body tiles flicker as it turns the line into moves.",
+     "means": "The interpreter, itself made of moves, running the line as the program runs.",
+     "at": {
+      "x": 105,
+      "y": 6,
+      "z": 105
+     },
+     "params": {
+      "look": [
+       45,
+       46,
+       -105
+      ],
+      "span": 110
+     }
+    },
+    {
+     "id": "xray",
+     "type": "xray",
+     "about": "The x-ray for the dive.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    }
+   ],
+   "clips": [
+    {
+     "id": "cam-back",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "start": {
+      "at": 0.2
+     },
+     "length": 2.6,
+     "ease": "eio",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        6,
+        60,
+        30,
+        35.26,
+        200,
+        30,
+        150
+       ]
+      ],
+      [
+       1,
+       [
+        -80,
+        6,
+        55,
+        30,
+        35.26,
+        200,
+        30,
+        210
+       ],
+       "eio"
+      ]
+     ],
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "put-in",
+     "target": "put",
+     "verb": "enter",
+     "start": {
+      "part": "ppo33mb",
+      "word": 0,
+      "said": "Put",
+      "by": "model",
+      "at": 3.01
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "put",
+     "by": "model"
+    },
+    {
+     "id": "put-run1",
+     "target": "put",
+     "verb": "drive",
+     "channel": "run",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "put-in",
+      "offset": 0.3
+     },
+     "length": 0.75,
+     "moment": "put",
+     "by": "model"
+    },
+    {
+     "id": "m1-fill",
+     "target": "m1",
+     "verb": "drive",
+     "channel": "fills",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "put-run1",
+      "offset": 0.55
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "put",
+     "by": "model"
+    },
+    {
+     "id": "put-run2",
+     "target": "put",
+     "verb": "drive",
+     "channel": "run",
+     "from": 1,
+     "to": 2,
+     "start": {
+      "part": "ppo33mb",
+      "word": 5,
+      "said": "box.",
+      "by": "model",
+      "at": 4.05
+     },
+     "length": 0.65,
+     "moment": "put2",
+     "by": "model"
+    },
+    {
+     "id": "m2-fill",
+     "target": "m2",
+     "verb": "drive",
+     "channel": "fills",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "put-run2",
+      "offset": 0.45
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "put2",
+     "by": "model"
+    },
+    {
+     "id": "add-in",
+     "target": "add",
+     "verb": "enter",
+     "start": {
+      "part": "p5qqjgd",
+      "word": 0,
+      "said": "Add",
+      "by": "model",
+      "at": 4.73
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "add-run1",
+     "target": "add",
+     "verb": "drive",
+     "channel": "run",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "add-in",
+      "offset": 0.3
+     },
+     "length": 0.85,
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "store-in",
+     "target": "store",
+     "verb": "enter",
+     "start": {
+      "part": "pxod9ub",
+      "word": 0,
+      "said": "Store",
+      "by": "model",
+      "at": 6.4
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "store-run1",
+     "target": "store",
+     "verb": "drive",
+     "channel": "run",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "store-in",
+      "offset": 0.3
+     },
+     "length": 0.8,
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "m3-fill",
+     "target": "m3",
+     "verb": "drive",
+     "channel": "fills",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "store-run1",
+      "offset": 0.6
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "cam-wide",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "start": {
+      "part": "p9fofqw",
+      "word": 0,
+      "said": "In",
+      "by": "model",
+      "at": 9.17
+     },
+     "length": 1.1,
+     "ease": "eio",
+     "keys": [
+      [
+       0,
+       [
+        -80,
+        6,
+        55,
+        30,
+        35.26,
+        200,
+        30,
+        210
+       ]
+      ],
+      [
+       1,
+       [
+        30,
+        6,
+        50,
+        30,
+        35.26,
+        200,
+        30,
+        280
+       ],
+       "eio"
+      ]
+     ],
+     "moment": "code",
+     "by": "model"
+    },
+    {
+     "id": "code-in",
+     "target": "code",
+     "verb": "enter",
+     "start": {
+      "with": "cam-wide",
+      "offset": 0.35
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "code",
+     "by": "model"
+    },
+    {
+     "id": "rd-in",
+     "target": "rd",
+     "verb": "enter",
+     "start": {
+      "part": "p3p7c14",
+      "word": 0,
+      "said": "A",
+      "by": "model",
+      "at": 11.72
+     },
+     "length": 0.6,
+     "ease": "eout",
+     "moment": "reader",
+     "by": "model"
+    },
+    {
+     "id": "rd-read",
+     "target": "rd",
+     "verb": "drive",
+     "channel": "read",
+     "from": 0,
+     "to": 3,
+     "start": {
+      "with": "rd-in",
+      "offset": 0.4
+     },
+     "length": 5.75,
+     "moment": "reader",
+     "by": "model"
+    },
+    {
+     "id": "put-run3",
+     "target": "put",
+     "verb": "drive",
+     "channel": "run",
+     "from": 2,
+     "to": 3,
+     "start": {
+      "part": "p3p7c14",
+      "word": 7,
+      "said": "makes",
+      "by": "model",
+      "at": 14.35
+     },
+     "length": 0.6,
+     "moment": "refire",
+     "by": "model"
+    },
+    {
+     "id": "add-run2",
+     "target": "add",
+     "verb": "drive",
+     "channel": "run",
+     "from": 1,
+     "to": 2,
+     "start": {
+      "with": "put-run3",
+      "offset": 0.55
+     },
+     "length": 0.7,
+     "moment": "refire",
+     "by": "model"
+    },
+    {
+     "id": "store-run2",
+     "target": "store",
+     "verb": "drive",
+     "channel": "run",
+     "from": 1,
+     "to": 2,
+     "start": {
+      "with": "put-run3",
+      "offset": 1.2
+     },
+     "length": 0.7,
+     "moment": "refire",
+     "by": "model"
+    },
+    {
+     "id": "put-run4",
+     "target": "put",
+     "verb": "drive",
+     "channel": "run",
+     "from": 3,
+     "to": 4,
+     "start": {
+      "with": "put-run3",
+      "offset": 1.95
+     },
+     "length": 0.6,
+     "moment": "refire",
+     "by": "model"
+    },
+    {
+     "id": "add-run3",
+     "target": "add",
+     "verb": "drive",
+     "channel": "run",
+     "from": 2,
+     "to": 3,
+     "start": {
+      "with": "put-run3",
+      "offset": 2.5
+     },
+     "length": 0.65,
+     "moment": "refire",
+     "by": "model"
+    },
+    {
+     "id": "xray-0",
+     "target": "xray",
+     "verb": "drive",
+     "channel": "k",
+     "start": {
+      "at": 16.9
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "by": "hand",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "transition": {
+    "kind": "dissolve",
+    "length": 0.3
+   },
+   "dim": "3d",
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806260687,
+    "cost": 0.6198,
+    "spend": {
+     "tokens": 51280,
+     "cached": 0,
+     "output": 17464,
+     "calls": 2,
+     "session": 0.09,
+     "week": 0.13,
+     "sessionAtStart": 0.08
+    },
+    "notes": "The scene carries straight on from the die: the camera eases back from the front row of memory boxes to show a column of three move strips on the die floor to their left. Each move lands on its word and fires a hot-orange pulse along the floor into the box it acts on: put fills 7 and then 5, add reads both, and store drops 12 into the third box. On 'In Python' one camera pan brings in an upright editor panel on the right holding total = 7 + 5. A small reader robot, built from the same bit tiles, then stands in front of the panel and reads the line with a scanning beam. On 'makes them' the three moves fire again in turn, and the reader keeps reading to the last frame.",
+    "from": "draft"
+   }
+  },
+  "same-moves@pilot": {
+   "scene": "same-moves",
+   "length": 9.15,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "An isometric (orthographic) orbit camera, high on the board's front-right side. It opens close on the Python chip with its die lifted, then pulls back and tilts slightly lower to frame the whole board, with the row of eight chips across the upper middle of the picture.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "orbit": [
+       175,
+       10,
+       -60,
+       20,
+       55,
+       200,
+       20,
+       90
+      ]
+     }
+    },
+    {
+     "id": "board",
+     "type": "board",
+     "about": "The computer board from the tour: a soft charcoal-violet slab about 480 \u00d7 320 \u00d7 4 mm on cream graph paper. The power connector and memory slots are at its left end and the ports and display output at its right. Eight grey processor sockets stand in a row at z = \u221260, with the larger empty socket in front at x = 0 and eight small empty sockets along the near edge. Its traces start quiet and wake with tiny hot-orange pulses that keep running to the scene's end.",
+     "means": "the whole computer, where every language's chip runs",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    },
+    {
+     "id": "c",
+     "type": "chip",
+     "about": "The C chip seated in the first row socket, nearest the power connector. It is a green circuit board on silver gull-wing pins, its black die printed with the C logo. It has not been visited, so it has no frame round its socket. Its die starts quiet and then flickers its three tiny moves.",
+     "means": "a language translated ahead of time, running the same moves",
+     "at": {
+      "x": -175,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "C"
+     }
+    },
+    {
+     "id": "cpp",
+     "type": "chip",
+     "about": "The C++ chip in the second row socket: a green package on gull-wing pins with the C++ logo on its black die. It is not yet visited and has no frame. Its die flickers its three moves once the voice says \"runs\".",
+     "at": {
+      "x": -125,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "C++"
+     }
+    },
+    {
+     "id": "rust",
+     "type": "chip",
+     "about": "The Rust chip in the third row socket: a green package on gull-wing pins with the Rust logo on its black die. It is not yet visited and has no frame. Its die flickers its three moves once the voice says \"runs\".",
+     "at": {
+      "x": -75,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Rust"
+     }
+    },
+    {
+     "id": "go",
+     "type": "chip",
+     "about": "The Go chip in the fourth row socket: a green package on gull-wing pins with the Go logo on its black die. It is not yet visited and has no frame. Its die flickers its three moves once the voice says \"runs\".",
+     "at": {
+      "x": -25,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Go"
+     }
+    },
+    {
+     "id": "java",
+     "type": "chip",
+     "about": "The Java chip in the fifth row socket: a green package on gull-wing pins with the Java logo on its black die. It is not yet visited and has no frame. Its die flickers its three moves once the voice says \"runs\".",
+     "at": {
+      "x": 25,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Java"
+     }
+    },
+    {
+     "id": "js",
+     "type": "chip",
+     "about": "The JavaScript chip in the sixth row socket: a green package on gull-wing pins with the JavaScript logo on its black die. It is not yet visited and has no frame. Its die flickers its three moves once the voice says \"runs\".",
+     "at": {
+      "x": 75,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "JavaScript"
+     }
+    },
+    {
+     "id": "ts",
+     "type": "chip",
+     "about": "The TypeScript chip in the seventh row socket: a green package on gull-wing pins with the TypeScript logo on its black die. It is not yet visited and has no frame. Its die flickers its three moves once the voice says \"runs\".",
+     "at": {
+      "x": 125,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "TypeScript"
+     }
+    },
+    {
+     "id": "py",
+     "type": "chip",
+     "about": "The Python chip in the last row socket, nearest the ports: the chip the camera just came out of. It opens with its black Python-logo die lifted about 30 mm off the green package, glowing soft orange underneath, and its socket framed in hot orange (open 1, on 1). In the first second the die settles back onto the package and the orange frame fades away. Its die then flickers its three moves from \"every\" to the scene's end.",
+     "means": "a language read as it runs, running the same moves",
+     "at": {
+      "x": 175,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Python",
+      "solid": "yes"
+     }
+    },
+    {
+     "id": "xray",
+     "type": "xray",
+     "about": "The x-ray for the dive.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    }
+   ],
+   "clips": [
+    {
+     "id": "cam-pull",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       [
+        175,
+        10,
+        -60,
+        20,
+        55,
+        200,
+        20,
+        90
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        -20,
+        20,
+        42,
+        200,
+        20,
+        300
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "padamhn",
+      "word": 0,
+      "said": "Up",
+      "by": "model",
+      "at": 0
+     },
+     "length": 2.8,
+     "ease": "eio",
+     "moment": "pull-back",
+     "by": "model"
+    },
+    {
+     "id": "py-open",
+     "target": "py",
+     "verb": "drive",
+     "channel": "open",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "with": "cam-pull"
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "pull-back",
+     "by": "model"
+    },
+    {
+     "id": "py-on",
+     "target": "py",
+     "verb": "drive",
+     "channel": "on",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "with": "cam-pull",
+      "offset": 0.4
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "moment": "pull-back",
+     "by": "model"
+    },
+    {
+     "id": "board-live",
+     "target": "board",
+     "verb": "drive",
+     "channel": "live",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "cam-pull",
+      "offset": 0.3
+     },
+     "length": 1.2,
+     "ease": "eout",
+     "moment": "pull-back",
+     "by": "model"
+    },
+    {
+     "id": "py-pulse",
+     "target": "py",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 7,
+     "start": {
+      "part": "padamhn",
+      "word": 4,
+      "said": "every",
+      "by": "model",
+      "at": 1.2
+     },
+     "length": 7.95,
+     "ease": "linear",
+     "moment": "py-busy",
+     "by": "model"
+    },
+    {
+     "id": "c-pulse",
+     "target": "c",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 6,
+     "start": {
+      "part": "padamhn",
+      "word": 6,
+      "said": "runs",
+      "by": "model",
+      "at": 1.85
+     },
+     "length": 7.3,
+     "ease": "linear",
+     "moment": "all-busy",
+     "by": "model"
+    },
+    {
+     "id": "cpp-pulse",
+     "target": "cpp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 6,
+     "start": {
+      "with": "c-pulse",
+      "offset": 0.08
+     },
+     "length": 7.22,
+     "ease": "linear",
+     "moment": "all-busy",
+     "by": "model"
+    },
+    {
+     "id": "rust-pulse",
+     "target": "rust",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 6,
+     "start": {
+      "with": "c-pulse",
+      "offset": 0.16
+     },
+     "length": 7.14,
+     "ease": "linear",
+     "moment": "all-busy",
+     "by": "model"
+    },
+    {
+     "id": "go-pulse",
+     "target": "go",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 6,
+     "start": {
+      "with": "c-pulse",
+      "offset": 0.24
+     },
+     "length": 7.06,
+     "ease": "linear",
+     "moment": "all-busy",
+     "by": "model"
+    },
+    {
+     "id": "java-pulse",
+     "target": "java",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 6,
+     "start": {
+      "with": "c-pulse",
+      "offset": 0.32
+     },
+     "length": 6.98,
+     "ease": "linear",
+     "moment": "all-busy",
+     "by": "model"
+    },
+    {
+     "id": "js-pulse",
+     "target": "js",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 6,
+     "start": {
+      "with": "c-pulse",
+      "offset": 0.4
+     },
+     "length": 6.9,
+     "ease": "linear",
+     "moment": "all-busy",
+     "by": "model"
+    },
+    {
+     "id": "ts-pulse",
+     "target": "ts",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 6,
+     "start": {
+      "with": "c-pulse",
+      "offset": 0.48
+     },
+     "length": 6.82,
+     "ease": "linear",
+     "moment": "all-busy",
+     "by": "model"
+    },
+    {
+     "id": "xray-0",
+     "target": "xray",
+     "verb": "drive",
+     "channel": "k",
+     "start": {
+      "at": 0
+     },
+     "length": 2.2,
+     "ease": "eio",
+     "by": "hand",
+     "from": 1,
+     "to": 0
+    }
+   ],
+   "transition": {
+    "kind": "zoom",
+    "length": 0.8,
+    "at": [
+     800,
+     450
+    ]
+   },
+   "dim": "3d",
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806330910,
+    "cost": 0.4505,
+    "spend": {
+     "tokens": 43254,
+     "cached": 0,
+     "output": 8703,
+     "calls": 2,
+     "session": 0.1,
+     "week": 0.13,
+     "sessionAtStart": 0.09
+    },
+    "notes": "The scene opens on a zoom out of the die: the camera starts close and high over the Python chip at the row's right end. As its die settles back and its orange frame clears, the camera pulls back in one eased move to the whole board, with tiny pulses waking along the traces. On \"every\" the Python die starts flickering its three moves. On \"runs\" the seven other chips join in a quick wave from C to TypeScript, and they keep flickering steadily to the last frame, so the board is visibly busy through the hold.",
+    "from": "draft"
+   }
+  },
+  "question@pilot": {
+   "scene": "question",
+   "length": 7.474,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "An isometric orthographic camera high on the board's front-right side, framing the whole board with its row of eight chips. Over the scene it turns slowly round the board and closes in a little, so the row of chips fills more of the frame.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "orbit": [
+       0,
+       0,
+       -10,
+       28,
+       35.26,
+       600,
+       30,
+       400
+      ]
+     }
+    },
+    {
+     "id": "board",
+     "type": "board",
+     "about": "The computer board from the tour: a soft charcoal-violet slab about 480 \u00d7 320 \u00d7 4 mm on cream graph paper. Its power connector and memory slots sit at the left end, its ports at the right end, and the row of eight seated chips runs along z = -60. Tiny hot-orange pulses run along its lighter traces. They dim when the voice asks why we don't stop at one language, and run at full again as the answer is promised.",
+     "means": "The one machine that every language ends up running on.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    },
+    {
+     "id": "c",
+     "type": "chip",
+     "about": "The C chip seated in the first row socket, nearest the power connector. It is a green package on silver gull-wing pins with the C logo printed in white on its raised black die. The three tiny moves keep flickering quietly across its die.",
+     "means": "C, one of the many languages.",
+     "at": {
+      "x": -175,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "C",
+      "small": "no"
+     }
+    },
+    {
+     "id": "cpp",
+     "type": "chip",
+     "about": "The C++ chip in the second row socket. It is a green package on gull-wing pins with the C++ logo on its black die. Its die flickers the three moves.",
+     "at": {
+      "x": -125,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "C++",
+      "small": "no"
+     }
+    },
+    {
+     "id": "rust",
+     "type": "chip",
+     "about": "The Rust chip in the third row socket. It is a green package on gull-wing pins with the Rust logo on its black die. Its die flickers the three moves.",
+     "at": {
+      "x": -75,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Rust",
+      "small": "no"
+     }
+    },
+    {
+     "id": "go",
+     "type": "chip",
+     "about": "The Go chip in the fourth row socket. It is a green package on gull-wing pins with the Go logo on its black die. Its die flickers the three moves.",
+     "at": {
+      "x": -25,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Go",
+      "small": "no"
+     }
+    },
+    {
+     "id": "java",
+     "type": "chip",
+     "about": "The Java chip in the fifth row socket. It is a green package on gull-wing pins with the Java logo on its black die. Its die flickers the three moves.",
+     "at": {
+      "x": 25,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Java",
+      "small": "no"
+     }
+    },
+    {
+     "id": "js",
+     "type": "chip",
+     "about": "The JavaScript chip in the sixth row socket. It is a green package on gull-wing pins with the JavaScript logo on its black die. Its die flickers the three moves.",
+     "at": {
+      "x": 75,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "JavaScript",
+      "small": "no"
+     }
+    },
+    {
+     "id": "ts",
+     "type": "chip",
+     "about": "The TypeScript chip in the seventh row socket. It is a green package on gull-wing pins with the TypeScript logo on its black die. Its die flickers the three moves.",
+     "at": {
+      "x": 125,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "TypeScript",
+      "small": "no"
+     }
+    },
+    {
+     "id": "py",
+     "type": "chip",
+     "about": "The Python chip in the last row socket, nearest the ports: the chip the camera has just come out of. It is a green package on gull-wing pins with the Python logo on its black die. Its die flickers the three moves.",
+     "at": {
+      "x": 175,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Python",
+      "small": "no"
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "cam-turn",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        -10,
+        28,
+        35.26,
+        600,
+        30,
+        400
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        -30,
+        42,
+        38,
+        600,
+        30,
+        340
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "at": 0
+     },
+     "length": 7.4,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "c-p1",
+     "target": "c",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6,
+     "to": 8.5,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "cpp-p1",
+     "target": "cpp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6,
+     "to": 8.5,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "rust-p1",
+     "target": "rust",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6,
+     "to": 8.5,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "go-p1",
+     "target": "go",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6,
+     "to": 8.5,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "java-p1",
+     "target": "java",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6,
+     "to": 8.5,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "js-p1",
+     "target": "js",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6,
+     "to": 8.5,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "ts-p1",
+     "target": "ts",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6,
+     "to": 8.5,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "py-p1",
+     "target": "py",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 6.999,
+     "to": 9.499,
+     "start": {
+      "with": "cam-turn"
+     },
+     "length": 2.9,
+     "ease": "linear",
+     "moment": "survey",
+     "by": "model"
+    },
+    {
+     "id": "board-dim",
+     "target": "board",
+     "verb": "drive",
+     "channel": "live",
+     "from": 1,
+     "to": 0.3,
+     "start": {
+      "part": "py1h80w",
+      "word": 8,
+      "said": "stop?",
+      "by": "model",
+      "at": 2.25
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "c-p2",
+     "target": "c",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 11.5,
+     "start": {
+      "after": "board-dim",
+      "gap": 0
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "cpp-p2",
+     "target": "cpp",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 11.5,
+     "start": {
+      "with": "c-p2"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "rust-p2",
+     "target": "rust",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 11.5,
+     "start": {
+      "with": "c-p2"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "go-p2",
+     "target": "go",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 11.5,
+     "start": {
+      "with": "c-p2"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "java-p2",
+     "target": "java",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 11.5,
+     "start": {
+      "with": "c-p2"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "js-p2",
+     "target": "js",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 11.5,
+     "start": {
+      "with": "c-p2"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "ts-p2",
+     "target": "ts",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 11.5,
+     "start": {
+      "with": "c-p2"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "py-p2",
+     "target": "py",
+     "verb": "drive",
+     "channel": "pulse",
+     "to": 12.499,
+     "start": {
+      "with": "c-p2"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "stop",
+     "by": "model"
+    },
+    {
+     "id": "board-live",
+     "target": "board",
+     "verb": "drive",
+     "channel": "live",
+     "to": 1,
+     "start": {
+      "part": "psdal51",
+      "word": 6,
+      "said": "the",
+      "by": "model",
+      "at": 5.28
+     },
+     "length": 0.7,
+     "ease": "eout",
+     "moment": "answer",
+     "by": "model"
+    }
+   ],
+   "transition": {
+    "kind": "dissolve",
+    "length": 0.3
+   },
+   "dim": "3d",
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806398533,
+    "cost": 0.4418,
+    "spend": {
+     "tokens": 42438,
+     "cached": 0,
+     "output": 8529,
+     "calls": 2,
+     "session": 0.1,
+     "week": 0.13,
+     "sessionAtStart": 0.1
+    },
+    "notes": "The scene carries straight on from the board tour. The board and its eight seated chips stay where they ended, each die still flickering its three moves, so the question is asked over the whole row of languages. One slow isometric turn with a gentle push in runs under the whole question. The board's trace pulses dim as the voice says \"stop?\" and surge back to full on \"the answer decides it\", while the chips' pulse channels keep counting upward to the last frame so the machine never freezes.",
+    "from": "draft"
+   }
+  },
+  "the-order@pilot": {
+   "scene": "the-order",
+   "length": 17.712,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Isometric orthographic camera, high on the near side of the board. It opens framing the whole board and turns slowly round it. It then squares onto the socket row and tilts toward overhead to read the order. At the end it eases a little toward the C chip at the power end.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "orbit": [
+       0,
+       0,
+       0,
+       20,
+       40,
+       600,
+       30,
+       400
+      ]
+     }
+    },
+    {
+     "id": "board",
+     "type": "board",
+     "about": "The computer board from the tour, as the scene before left it: a soft charcoal-violet slab about 480 \u00d7 320 \u00d7 4 mm on cream graph paper. Its power connector and memory slots are at the left end, its ports and display output at the right, and its eight row sockets are filled with the language chips. Its traces stay live for the whole scene, tiny hot-orange pulses running from the power end toward the sockets and the ports.",
+     "means": "The machine, one end close to the hardware, the other close to the people using it.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {}
+    },
+    {
+     "id": "c",
+     "type": "chip",
+     "about": "The C chip seated in the first row socket, nearest the power connector. It is a green package on silver gull-wing pins, its black die printed with the C logo. Its die keeps up a quiet flicker of moves.",
+     "means": "The language nearest the machine; the first stop of the tour.",
+     "at": {
+      "x": -175,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "C",
+      "small": "no"
+     }
+    },
+    {
+     "id": "cpp",
+     "type": "chip",
+     "about": "The C++ chip in the second row socket: a green package on gull-wing pins, its black die printed with the C++ logo, flickering quietly.",
+     "at": {
+      "x": -125,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "C++",
+      "small": "no"
+     }
+    },
+    {
+     "id": "rust",
+     "type": "chip",
+     "about": "The Rust chip in the third row socket: a green package on gull-wing pins, its black die printed with the Rust logo, flickering quietly.",
+     "at": {
+      "x": -75,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Rust",
+      "small": "no"
+     }
+    },
+    {
+     "id": "go",
+     "type": "chip",
+     "about": "The Go chip in the fourth row socket: a green package on gull-wing pins, its black die printed with the Go logo, flickering quietly.",
+     "at": {
+      "x": -25,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Go",
+      "small": "no"
+     }
+    },
+    {
+     "id": "java",
+     "type": "chip",
+     "about": "The Java chip in the fifth row socket: a green package on gull-wing pins, its black die printed with the Java logo, flickering quietly.",
+     "at": {
+      "x": 25,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Java",
+      "small": "no"
+     }
+    },
+    {
+     "id": "js",
+     "type": "chip",
+     "about": "The JavaScript chip in the sixth row socket: a green package on gull-wing pins, its black die printed with the JavaScript logo, flickering quietly.",
+     "at": {
+      "x": 75,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "JavaScript",
+      "small": "no"
+     }
+    },
+    {
+     "id": "ts",
+     "type": "chip",
+     "about": "The TypeScript chip in the seventh row socket: a green package on gull-wing pins, its black die printed with the TypeScript logo, flickering quietly.",
+     "at": {
+      "x": 125,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "TypeScript",
+      "small": "no"
+     }
+    },
+    {
+     "id": "py",
+     "type": "chip",
+     "about": "The Python chip in the last row socket, nearest the ports: the chip the camera has just come out of. It is a green package on gull-wing pins, its black die printed with the Python logo, flickering quietly.",
+     "means": "The language nearest the people.",
+     "at": {
+      "x": 175,
+      "y": 0,
+      "z": -60
+     },
+     "params": {
+      "language": "Python",
+      "small": "no"
+     }
+    },
+    {
+     "id": "tm",
+     "type": "tag",
+     "about": "The power-and-memory end's label: dark ink uppercase monospace on the paper with a small lightning pictogram. It sits high on the left above the C chip, and a thin ink leader line runs down to C.",
+     "means": "This end is about the machine's speed.",
+     "at": {
+      "x": 270,
+      "y": 170
+     },
+     "params": {
+      "text": "\u26a1 MACHINE SPEED",
+      "to": "c",
+      "size": 26,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "th",
+     "type": "tag",
+     "about": "The ports end's label: dark ink uppercase monospace on the paper with a small person pictogram. It sits high on the right above the Python chip, and a thin ink leader line runs down to Python.",
+     "means": "This end is about people's time.",
+     "at": {
+      "x": 1330,
+      "y": 170
+     },
+     "params": {
+      "text": "\ud83d\udc64 HUMAN TIME",
+      "to": "py",
+      "size": 26,
+      "color": "ink"
+     }
+    },
+    {
+     "id": "fc",
+     "type": "focus",
+     "about": "A hot-orange ring drawn round the C chip and its socket, marking the tour's first stop.",
+     "means": "The tour starts here, by the power.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "to": "c",
+      "style": "ring",
+      "pad": 18,
+      "color": "accent"
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "cam-turn",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "start": {
+      "at": 0
+     },
+     "length": 3.9,
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        0,
+        20,
+        40,
+        600,
+        30,
+        400
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        0,
+        12,
+        42,
+        600,
+        30,
+        395
+       ],
+       "eio"
+      ]
+     ],
+     "ease": "linear",
+     "moment": "turn",
+     "by": "model"
+    },
+    {
+     "id": "cam-order",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "start": {
+      "part": "pnwp2gl",
+      "word": 1,
+      "said": "look",
+      "by": "model",
+      "at": 4.17
+     },
+     "length": 1.2,
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        0,
+        12,
+        42,
+        600,
+        30,
+        395
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        -20,
+        0,
+        62,
+        600,
+        30,
+        380
+       ],
+       "eio"
+      ]
+     ],
+     "ease": "linear",
+     "moment": "order",
+     "by": "model"
+    },
+    {
+     "id": "tm-in",
+     "target": "tm",
+     "verb": "enter",
+     "start": {
+      "part": "pdns9ve",
+      "word": 0,
+      "said": "This",
+      "by": "model",
+      "at": 5.53
+     },
+     "length": 0.6,
+     "ease": "eout",
+     "moment": "power",
+     "by": "model"
+    },
+    {
+     "id": "th-in",
+     "target": "th",
+     "verb": "enter",
+     "start": {
+      "part": "pdns9ve",
+      "word": 8,
+      "said": "that",
+      "by": "model",
+      "at": 8.38
+     },
+     "length": 0.6,
+     "ease": "eout",
+     "moment": "ports",
+     "by": "model"
+    },
+    {
+     "id": "c-pa",
+     "target": "c",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 11.5,
+     "to": 12.3,
+     "start": {
+      "at": 0
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "cpp-pa",
+     "target": "cpp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 11.5,
+     "to": 12.3,
+     "start": {
+      "with": "c-pa"
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "rust-pa",
+     "target": "rust",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 11.5,
+     "to": 12.3,
+     "start": {
+      "with": "c-pa"
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "go-pa",
+     "target": "go",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 11.5,
+     "to": 12.3,
+     "start": {
+      "with": "c-pa"
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "java-pa",
+     "target": "java",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 11.5,
+     "to": 12.3,
+     "start": {
+      "with": "c-pa"
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "js-pa",
+     "target": "js",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 11.5,
+     "to": 12.3,
+     "start": {
+      "with": "c-pa"
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "ts-pa",
+     "target": "ts",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 11.5,
+     "to": 12.3,
+     "start": {
+      "with": "c-pa"
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "py-pa",
+     "target": "py",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.499,
+     "to": 13.3,
+     "start": {
+      "with": "c-pa"
+     },
+     "length": 12,
+     "ease": "linear",
+     "moment": "alive",
+     "by": "model"
+    },
+    {
+     "id": "cpp-wave",
+     "target": "cpp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.3,
+     "to": 13.3,
+     "start": {
+      "part": "pssw0uu",
+      "word": 0,
+      "said": "Every",
+      "by": "model",
+      "at": 12.05
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "rust-wave",
+     "target": "rust",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.3,
+     "to": 13.3,
+     "start": {
+      "with": "cpp-wave",
+      "offset": 0.12
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "go-wave",
+     "target": "go",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.3,
+     "to": 13.3,
+     "start": {
+      "with": "cpp-wave",
+      "offset": 0.24
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "java-wave",
+     "target": "java",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.3,
+     "to": 13.3,
+     "start": {
+      "with": "cpp-wave",
+      "offset": 0.36
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "js-wave",
+     "target": "js",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.3,
+     "to": 13.3,
+     "start": {
+      "with": "cpp-wave",
+      "offset": 0.48
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "ts-wave",
+     "target": "ts",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.3,
+     "to": 13.3,
+     "start": {
+      "with": "cpp-wave",
+      "offset": 0.6
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "c-pc",
+     "target": "c",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 12.3,
+     "to": 13,
+     "start": {
+      "with": "cpp-wave"
+     },
+     "length": 5.66,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "py-pc",
+     "target": "py",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 13.3,
+     "to": 14,
+     "start": {
+      "with": "cpp-wave"
+     },
+     "length": 5.66,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "cpp-pc",
+     "target": "cpp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 13.3,
+     "to": 13.9,
+     "start": {
+      "after": "cpp-wave"
+     },
+     "length": 4.76,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "rust-pc",
+     "target": "rust",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 13.3,
+     "to": 13.9,
+     "start": {
+      "after": "rust-wave"
+     },
+     "length": 4.64,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "go-pc",
+     "target": "go",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 13.3,
+     "to": 13.9,
+     "start": {
+      "after": "go-wave"
+     },
+     "length": 4.52,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "java-pc",
+     "target": "java",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 13.3,
+     "to": 13.9,
+     "start": {
+      "after": "java-wave"
+     },
+     "length": 4.4,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "js-pc",
+     "target": "js",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 13.3,
+     "to": 13.9,
+     "start": {
+      "after": "js-wave"
+     },
+     "length": 4.28,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "ts-pc",
+     "target": "ts",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 13.3,
+     "to": 13.9,
+     "start": {
+      "after": "ts-wave"
+     },
+     "length": 4.16,
+     "ease": "linear",
+     "moment": "trade",
+     "by": "model"
+    },
+    {
+     "id": "fc-in",
+     "target": "fc",
+     "verb": "enter",
+     "start": {
+      "part": "pssw0uu",
+      "word": 8,
+      "said": "and",
+      "by": "model",
+      "at": 14.65
+     },
+     "length": 0.7,
+     "ease": "eout",
+     "moment": "start",
+     "by": "model"
+    },
+    {
+     "id": "cam-start",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "start": {
+      "with": "fc-in"
+     },
+     "length": 1.8,
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        -20,
+        0,
+        62,
+        600,
+        30,
+        380
+       ]
+      ],
+      [
+       1,
+       [
+        -60,
+        0,
+        -30,
+        0,
+        62,
+        600,
+        30,
+        340
+       ],
+       "eio"
+      ]
+     ],
+     "ease": "linear",
+     "moment": "start",
+     "by": "model"
+    }
+   ],
+   "transition": {
+    "kind": "dissolve",
+    "length": 0.4
+   },
+   "dim": "3d",
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793806511789,
+    "cost": 0.5689,
+    "spend": {
+     "tokens": 50196,
+     "cached": 0,
+     "output": 13942,
+     "calls": 2,
+     "session": 0.11,
+     "week": 0.13,
+     "sessionAtStart": 0.11
+    },
+    "notes": "The scene carries on over the board from the scene before. The board's traces keep pulsing, and every chip's die keeps flickering quietly to the last frame. On 'look' the camera, already turning slowly round the board, swings square to the row and tilts toward overhead so the order reads left to right. 'Machine speed' then lands on the power end at 'This', and 'Human time' lands on the ports end at 'that'. On 'Every chip between' a wave of die flickers runs along the six middle chips from C's side to Python's. On 'and the tour starts by the power' a ring closes round C and the camera eases a little toward it, ready for the C scene.",
+    "from": "draft"
+   }
+  }
+ },
+ "play": {
+  "ten-chips": "ten-chips@pilot",
+  "python-die": "python-die@pilot",
+  "three-moves": "three-moves@pilot",
+  "same-moves": "same-moves@pilot",
+  "question": "question@pilot",
+  "the-order": "the-order@pilot"
+ },
+ "stills": {
+  "c-comes-apart": {
+   "scene": "c-runs",
+   "title": "C comes apart",
+   "at": 9.5,
+   "seq": {
+    "scene": "c-runs",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        -175,
+        22,
+        -60,
+        38,
+        22,
+        1500,
+        30,
+        150
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "the tour board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "the C chip",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "the C++ chip",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "the Rust chip",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "the Go chip",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "the Java chip",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "the JavaScript chip",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "the TypeScript chip",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "the Python chip",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 5.64,
+       "z": -60,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "board-live",
+      "target": "board",
+      "verb": "drive",
+      "channel": "live",
+      "from": 0,
+      "to": 0,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "c-on",
+      "target": "c",
+      "verb": "drive",
+      "channel": "on",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "c-open",
+      "target": "c",
+      "verb": "drive",
+      "channel": "open",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793825100169
+  },
+  "a-low-hero-along-the-chip-row": {
+   "scene": "ten-chips",
+   "title": "A \u00b7 Low hero along the chip row",
+   "at": 9,
+   "seq": {
+    "scene": "ten-chips",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        40,
+        0,
+        -20,
+        35,
+        22,
+        260,
+        32,
+        0
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "c",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "cpp",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "rust",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "go",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "java",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "js",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "ts",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "py",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "board-live",
+      "target": "board",
+      "verb": "drive",
+      "channel": "live",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "c-pulse",
+      "target": "c",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.4,
+      "to": 0.4,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "cpp-pulse",
+      "target": "cpp",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.6,
+      "to": 0.6,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "rust-pulse",
+      "target": "rust",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.2,
+      "to": 0.2,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "go-pulse",
+      "target": "go",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.8,
+      "to": 0.8,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "java-pulse",
+      "target": "java",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-pulse",
+      "target": "js",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.3,
+      "to": 0.3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "ts-pulse",
+      "target": "ts",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.7,
+      "to": 0.7,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-pulse",
+      "target": "py",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.1,
+      "to": 0.1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793825099758
+  },
+  "b-macro-on-python-the-row-falling-away": {
+   "scene": "ten-chips",
+   "title": "B2 \u00b7 Macro on Python, black board",
+   "at": 22,
+   "seq": {
+    "scene": "ten-chips",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        140,
+        4,
+        -55,
+        -35,
+        24,
+        230,
+        28
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "c",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "cpp",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "rust",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "go",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "java",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "js",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "ts",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "py",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "c-in",
+      "target": "c",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "cpp-in",
+      "target": "cpp",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "rust-in",
+      "target": "rust",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "go-in",
+      "target": "go",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "java-in",
+      "target": "java",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-in",
+      "target": "js",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "ts-in",
+      "target": "ts",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "ts-pulse",
+      "target": "ts",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-in",
+      "target": "py",
+      "verb": "drive",
+      "channel": "in",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-on",
+      "target": "py",
+      "verb": "drive",
+      "channel": "on",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-pulse",
+      "target": "py",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793828772890
+  },
+  "c-steep-three-quarter-board-fills-the-fr": {
+   "scene": "ten-chips",
+   "title": "C \u00b7 Steep three-quarter, board fills the frame",
+   "at": 12,
+   "seq": {
+    "scene": "ten-chips",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        0,
+        0,
+        10,
+        20,
+        58,
+        330,
+        36,
+        0
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "c",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "cpp",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "rust",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "go",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "java",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "js",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "ts",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "py",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 175
+      }
+     },
+     {
+      "id": "e1",
+      "type": "chip",
+      "about": "e1",
+      "params": {
+       "language": "C",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": -175
+      }
+     },
+     {
+      "id": "e2",
+      "type": "chip",
+      "about": "e2",
+      "params": {
+       "language": "Go",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": -125
+      }
+     },
+     {
+      "id": "e3",
+      "type": "chip",
+      "about": "e3",
+      "params": {
+       "language": "Rust",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": -75
+      }
+     },
+     {
+      "id": "e4",
+      "type": "chip",
+      "about": "e4",
+      "params": {
+       "language": "Java",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": -25
+      }
+     },
+     {
+      "id": "e5",
+      "type": "chip",
+      "about": "e5",
+      "params": {
+       "language": "C++",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": 25
+      }
+     },
+     {
+      "id": "e6",
+      "type": "chip",
+      "about": "e6",
+      "params": {
+       "language": "JavaScript",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": 75
+      }
+     },
+     {
+      "id": "e7",
+      "type": "chip",
+      "about": "e7",
+      "params": {
+       "language": "TypeScript",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": 125
+      }
+     },
+     {
+      "id": "e8",
+      "type": "chip",
+      "about": "e8",
+      "params": {
+       "language": "Python",
+       "small": "yes"
+      },
+      "at": {
+       "y": 4,
+       "z": 128,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "board-live",
+      "target": "board",
+      "verb": "drive",
+      "channel": "live",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "c-pulse",
+      "target": "c",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.4,
+      "to": 0.4,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "cpp-pulse",
+      "target": "cpp",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.6,
+      "to": 0.6,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "go-pulse",
+      "target": "go",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.8,
+      "to": 0.8,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-pulse",
+      "target": "js",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.3,
+      "to": 0.3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-pulse",
+      "target": "py",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.1,
+      "to": 0.1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793825100035
+  },
+  "look-a-glossy-cold-back-light": {
+   "scene": "ten-chips",
+   "title": "Look A \u00b7 glossy, cold back light",
+   "at": 22,
+   "seq": {
+    "scene": "ten-chips",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        150,
+        6,
+        -60,
+        -40,
+        24,
+        170,
+        24,
+        0
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "c",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "cpp",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "rust",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "go",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "java",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "js",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "ts",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "py",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "board-live",
+      "target": "board",
+      "verb": "drive",
+      "channel": "live",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "java-pulse",
+      "target": "java",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-pulse",
+      "target": "js",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.3,
+      "to": 0.3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "ts-pulse",
+      "target": "ts",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.7,
+      "to": 0.7,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-on",
+      "target": "py",
+      "verb": "drive",
+      "channel": "on",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-pulse",
+      "target": "py",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793826590792,
+   "look": {
+    "tune": {
+     "roughness": 0.25,
+     "metalness": 0.55,
+     "back": 2.6,
+     "backColor": "#b8ccff",
+     "vignette": 0.78
+    }
+   }
+  },
+  "look-b-matte-graphite-denser": {
+   "scene": "ten-chips",
+   "title": "Look B \u00b7 matte graphite, denser",
+   "at": 22,
+   "seq": {
+    "scene": "ten-chips",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        150,
+        6,
+        -60,
+        -40,
+        24,
+        170,
+        24,
+        0
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "c",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "cpp",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "rust",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "go",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "java",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "js",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "ts",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "py",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "board-live",
+      "target": "board",
+      "verb": "drive",
+      "channel": "live",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "java-pulse",
+      "target": "java",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-pulse",
+      "target": "js",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.3,
+      "to": 0.3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "ts-pulse",
+      "target": "ts",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.7,
+      "to": 0.7,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-on",
+      "target": "py",
+      "verb": "drive",
+      "channel": "on",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-pulse",
+      "target": "py",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793826590926,
+   "look": {
+    "palette": {
+     "board": "#0e0e11"
+    },
+    "tune": {
+     "roughness": 0.85,
+     "metalness": 0.1,
+     "density": 1.7,
+     "edgeDark": 0.05,
+     "edgeDarkJump": 0.12
+    }
+   }
+  },
+  "look-c-warm-sun-copper": {
+   "scene": "ten-chips",
+   "title": "Look C \u00b7 warm sun, copper",
+   "at": 22,
+   "seq": {
+    "scene": "ten-chips",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        150,
+        6,
+        -60,
+        -40,
+        24,
+        170,
+        24,
+        0
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "c",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "cpp",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "rust",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "go",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "java",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "js",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "ts",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "py",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "board-live",
+      "target": "board",
+      "verb": "drive",
+      "channel": "live",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "java-pulse",
+      "target": "java",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-pulse",
+      "target": "js",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.3,
+      "to": 0.3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "ts-pulse",
+      "target": "ts",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.7,
+      "to": 0.7,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-on",
+      "target": "py",
+      "verb": "drive",
+      "channel": "on",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-pulse",
+      "target": "py",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793826591049,
+   "look": {
+    "palette": {
+     "metal": "#7a5532",
+     "metalSide": "#5a3d22",
+     "gold": "#d4923f"
+    },
+    "tune": {
+     "sunColor": "#ffe2bd",
+     "sun": 2.1,
+     "back": 1
+    }
+   }
+  },
+  "look-d-macro-lens": {
+   "scene": "ten-chips",
+   "title": "Look D \u00b7 macro lens",
+   "at": 22,
+   "seq": {
+    "scene": "ten-chips",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        150,
+        6,
+        -60,
+        -40,
+        24,
+        170,
+        24,
+        0
+       ]
+      }
+     },
+     {
+      "id": "board",
+      "type": "board",
+      "about": "board",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "c",
+      "type": "chip",
+      "about": "c",
+      "params": {
+       "language": "C"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -175
+      }
+     },
+     {
+      "id": "cpp",
+      "type": "chip",
+      "about": "cpp",
+      "params": {
+       "language": "C++"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -125
+      }
+     },
+     {
+      "id": "rust",
+      "type": "chip",
+      "about": "rust",
+      "params": {
+       "language": "Rust"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -75
+      }
+     },
+     {
+      "id": "go",
+      "type": "chip",
+      "about": "go",
+      "params": {
+       "language": "Go"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": -25
+      }
+     },
+     {
+      "id": "java",
+      "type": "chip",
+      "about": "java",
+      "params": {
+       "language": "Java"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 25
+      }
+     },
+     {
+      "id": "js",
+      "type": "chip",
+      "about": "js",
+      "params": {
+       "language": "JavaScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 75
+      }
+     },
+     {
+      "id": "ts",
+      "type": "chip",
+      "about": "ts",
+      "params": {
+       "language": "TypeScript"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 125
+      }
+     },
+     {
+      "id": "py",
+      "type": "chip",
+      "about": "py",
+      "params": {
+       "language": "Python"
+      },
+      "at": {
+       "y": 4,
+       "z": -60,
+       "x": 175
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "board-live",
+      "target": "board",
+      "verb": "drive",
+      "channel": "live",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "java-pulse",
+      "target": "java",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-pulse",
+      "target": "js",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.3,
+      "to": 0.3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "ts-pulse",
+      "target": "ts",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.7,
+      "to": 0.7,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-on",
+      "target": "py",
+      "verb": "drive",
+      "channel": "on",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "py-pulse",
+      "target": "py",
+      "verb": "drive",
+      "channel": "pulse",
+      "from": 0.5,
+      "to": 0.5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1793827758486,
+   "look": {
+    "tune": {
+     "aperture": 1.3,
+     "focusRange": 0.25
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,327 @@
+{
+  "id": "test",
+  "name": "Test",
+  "at": 1793967628522,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1793967628522,
+      "notes": "",
+      "refs": [
+        "refs/gemini_generated_image_g40xg6g40xg6g40x-1793967642017.jpeg"
+      ],
+      "applications": [
+        {
+          "id": "supply-shock-curves",
+          "title": "Supply Shock Curves",
+          "perspective": "chart or data graphic",
+          "domain": "economics",
+          "brief": "A flat front-on price-quantity chart on the hairline grid: a cyan supply line and an amber demand line cross at a glowing equilibrium dot; the supply line slides left in red and the dot climbs, dragging dotted readout lines to the axes.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Axes draw on, grid fades up"
+            ],
+            [
+              1.5,
+              "Supply and demand lines draw in, equilibrium dot blooms"
+            ],
+            [
+              3,
+              "Supply line shifts left and turns red, ghost of old line stays dim"
+            ],
+            [
+              4.5,
+              "Dot rises along demand line; price readout ticks up"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "PRICE"
+            ],
+            [
+              1,
+              "QUANTITY"
+            ]
+          ]
+        },
+        {
+          "id": "order-book-swept",
+          "title": "Order Book Swept",
+          "perspective": "screen or interface",
+          "domain": "finance",
+          "brief": "A trading terminal fills the frame: two columns of tiny monospace price levels, bids in cyan and asks in amber with depth bars; a large market buy order hits and eats through five ask levels, each row flashing red and vanishing as the price ladder jumps.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Terminal panel draws on, rows of numbers flicker with small updates"
+            ],
+            [
+              1.5,
+              "A red BUY 5000 order slides in from the left"
+            ],
+            [
+              2.5,
+              "Ask rows flash red and collapse one by one"
+            ],
+            [
+              4,
+              "Last price readout jumps up, glowing amber"
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "MARKET BUY"
+            ],
+            [
+              4,
+              "SLIPPAGE"
+            ]
+          ]
+        },
+        {
+          "id": "light-through-glass",
+          "title": "Light Through Glass",
+          "perspective": "low-angle hero close-up",
+          "domain": "physics",
+          "brief": "A triangular glass prism looms from a low angle, drawn as doubled glowing edges with faint inner reflections; a thin near-white beam enters one face and fans out of the other as a spread of lines shading from cyan through amber to red.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Camera low, prism edges draw on with a bright rim glint"
+            ],
+            [
+              1.5,
+              "Single white beam strikes the near face, bends inside"
+            ],
+            [
+              3,
+              "Beam fans out into a graded spread of coloured rays"
+            ],
+            [
+              4,
+              "Rays sweep across the grid floor toward camera"
+            ]
+          ],
+          "type": [
+            [
+              3.5,
+              "REFRACTION"
+            ]
+          ]
+        },
+        {
+          "id": "piano-hammer-action",
+          "title": "Piano Hammer Action",
+          "perspective": "exploded view",
+          "domain": "music and the arts",
+          "brief": "The action of one piano key floats in isometric with its parts pulled apart along a dotted axis: key lever, wippen, jack, felt hammer, damper and steel string, each labelled; they slide back together and the key press flicks the hammer into the string, which vibrates in amber.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Assembled action sits on the grid"
+            ],
+            [
+              1.5,
+              "Parts separate along dotted guide lines, small labels pop on"
+            ],
+            [
+              4,
+              "Parts reassemble with a snap"
+            ],
+            [
+              5.5,
+              "Key dips, hammer strikes, string shimmers amber"
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "HAMMER"
+            ],
+            [
+              2,
+              "DAMPER"
+            ]
+          ]
+        },
+        {
+          "id": "too-many-jars",
+          "title": "Too Many Jars",
+          "perspective": "character moment",
+          "domain": "psychology",
+          "brief": "A simple outline figure stands before a towering shelf of sixty identical jam-jar outlines; jars light up amber one after another faster and faster as the figure's head turns, until the whole shelf flickers and the figure's hand drops and it walks away empty-handed.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Figure walks in and stops in front of the shelf"
+            ],
+            [
+              2,
+              "Jars start lighting up one at a time as its gaze moves"
+            ],
+            [
+              4,
+              "Highlights race across the shelf, figure's shoulders sag"
+            ],
+            [
+              6,
+              "Shelf dims; figure turns and leaves"
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "CHOICE OVERLOAD"
+            ]
+          ]
+        },
+        {
+          "id": "orbit-to-sand-grain",
+          "title": "Orbit to Sand Grain",
+          "perspective": "continuous zoom through scales",
+          "domain": "geography and earth science",
+          "brief": "One unbroken push-in: a wireframe globe on black, then a river delta in contour lines, then a sandbar's ripples, then a single quartz grain drawn as a faceted crystal, each scale handing off through a glowing amber target square.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Latitude-longitude globe turns slowly, amber square marks a delta"
+            ],
+            [
+              2.5,
+              "Dive into a contour map of branching channels"
+            ],
+            [
+              5,
+              "Ripple marks on the sandbar fill the frame"
+            ],
+            [
+              7,
+              "Lands on one faceted quartz grain, gently rotating"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "10,000 KM"
+            ],
+            [
+              3,
+              "10 KM"
+            ]
+          ]
+        },
+        {
+          "id": "salt-lattice-dissolves",
+          "title": "Salt Lattice Dissolves",
+          "perspective": "macro detail",
+          "domain": "chemistry",
+          "brief": "Extreme close-up of a salt crystal's corner as a cubic lattice of cyan sodium and amber chloride spheres; small V-shaped water molecules crowd in, swing their ends toward the corner ions and pull them off one by one into the dark.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Lattice corner fills frame, ions in a perfect grid"
+            ],
+            [
+              1.5,
+              "Water molecules drift in and turn to face the ions"
+            ],
+            [
+              3,
+              "Corner ion loosens, ringed by water, and pulls away"
+            ],
+            [
+              5,
+              "A second and third ion follow; the corner erodes"
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "Na+"
+            ],
+            [
+              3,
+              "Cl−"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Glowing vector line art on a near-black ground, like a dark-mode technical blueprint or an oscilloscope schematic, built from thin luminous strokes and almost no filled shapes",
+        "palette": {
+          "paper": "#111518",
+          "inks": [
+            {
+              "color": "#5EC4CC",
+              "role": "structure: every object outline, wire, pin and container, the default line colour"
+            },
+            {
+              "color": "#E9B349",
+              "role": "signal and data in motion: bus traces, packets, the active or highlighted thing"
+            },
+            {
+              "color": "#E8573B",
+              "role": "error, chaos or cost: tangled paths, warnings, locked or broken states"
+            },
+            {
+              "color": "#E6E8E8",
+              "role": "labels and captions, the only near-white"
+            },
+            {
+              "color": "#1E2A2E",
+              "role": "background grid, panel rules and recessed hatching, barely above the ground"
+            }
+          ],
+          "limit": 5
+        },
+        "texture": "No grain or paper tooth; a fine square grid of hairlines at about 1/60 of frame width on floors and panels, plus dense cross-hatch or dot-mesh fills inside chip dies and surfaces to read as tone",
+        "shading": "No modelled light; form is shown by doubled parallel edges, inset outlines and mesh density. Active elements emit a soft bloom halo in their own colour, as if lit from within",
+        "shadows": "None cast; depth comes from stacked offset outlines and from inactive parts being dimmer and thinner than active ones",
+        "line": "Uniform thin strokes about 2px at 1080p, rounded corners on traces, parallel bundles of 3 to 6 lines running together and turning in smooth 90 degree bends; dotted thin lines with small arrowheads for flow and callouts",
+        "camera": {
+          "projection": "isometric",
+          "note": "Mostly a raised isometric view looking down at about 30 degrees on a gridded floor plane, with flat front-on panels for code and text; subject framed off-centre inside a thin panel border with corner brackets"
+        },
+        "composition": "One hero object per panel set on a grid floor, with line bundles sweeping in from the frame edges toward it; a tall vertical column or rail at one side as a counterweight; generous dark space; captions sit under each panel separated by thin vertical rules",
+        "type": "Clean geometric sans (Roboto-like) in near-white for captions and callouts, set flat or laid onto the isometric planes along object edges; monospace in amber and cyan for code, addresses and binary strings; labels short, often prefixed like variables ($CPU_1)",
+        "signatures": [
+          "Near-black ground with every object drawn as thin cyan outlines, no solid fills",
+          "Parallel bundles of rounded-cornered traces sweeping across the floor into the hero object",
+          "Amber and red used only for what moves or goes wrong, with a soft glow halo",
+          "Fine hairline grid floor in isometric projection under everything",
+          "Thin panel frames with corner brackets and a centred caption beneath"
+        ],
+        "avoid": [
+          "Solid colour fills or flat graphic shapes",
+          "Light or paper backgrounds",
+          "Painted shading, gradients across forms or cast shadows",
+          "Textured or hand-drawn wobbly lines",
+          "More than three accent hues or saturated rainbow colour",
+          "Photographic or realistic material rendering"
+        ]
+      },
+      "sketch": {
+        "style": "/* RECIPE: Glow Schematic (dark blueprint, thin luminous line art)\n * Frame: the panel (thin rule, corner brackets) holds ONE hero at about 40–55% of the panel, set off-centre on a grid floor; a sideRail at the far edge as counterweight; the rest is dark space.\n * At most 3–4 things share a frame: the hero, the rail, a traceBundle sweeping in from an edge, one or two tags. Code and text sit on flat front-on gridPanels.\n * Everything is a 2px structure-cyan outline. The only tone is mesh or hatch inside dies and surfaces, plus the ground-colour knockout that hides lines behind a thing.\n * A beat: appear (lines draw on, 0.6 s) → act (amber signal travels along a flow or bundle, 0.5–1.2 s) → focus (amber corner brackets close in, 0.4 s) → hold dead still.\n * Change of state: the thing's lines change colour (cyan → amber when active, → red when broken or costly) and gain a bloom halo; inactive parts go dimmer and thinner.\n * Comparison: two identically built outlines on the same floor, differing only in line colour. Quantity: repeated identical outlines (rows, cells, bundle lines) or a mono readout ticking.\n * Type: near-white sans tags with dotted leaders, laid flat or rotated onto iso edges; mono amber or cyan for values, code and addresses.\n * Never: solid colour shapes, gradients, cast shadows, wobbly or hand-drawn lines, a fourth hue, bouncy toon pops, drifting or pulsing backgrounds during a hold.\n */\n\nconst P = {\n  bg: '#111518',\n  bg2: '#161D20',\n  ink: '#5EC4CC',\n  ind: '#111518',\n  muted: '#4A959B',\n  dim: '#2C4F53',\n  shadow: '#0A0D0F',\n  deep: '#0A0D0F',\n  accent: '#E9B349',\n  warn: '#E8573B',\n  structure: '#5EC4CC', // every outline, wire, pin, container\n  signal: '#E9B349',    // data in motion, the active / highlighted thing\n  error: '#E8573B',     // chaos, cost, locked or broken\n  label: '#E6E8E8',     // labels and captions, the only near-white\n  grid: '#1E2A2E',      // background grid, panel rules, recessed hatching\n  right: '#5EC4CC',\n  wrong: '#E8573B',\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 4,\n  line: { col: '#5EC4CC', lw: 2 },\n  font: '\"DM Sans Variable\", \"Archivo Variable\", sans-serif',\n  weight: 400,\n  mono: '\"JetBrains Mono\", \"DM Mono\", monospace',\n};\n\nconst PANEL = { x: 56, y: 34, w: 1488, h: 782 };\nconst GRID = W / 60;\nconst ISO_C = 0.8660254, ISO_S = 0.5;\n\n// background: near-black ground, a static hairline grid inside the panel, a thin panel rule and corner brackets\nfunction background(c, s) {\n  c.save();\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  const { x, y, w, h } = PANEL;\n  c.save();\n  c.beginPath(); c.rect(x, y, w, h); c.clip();\n  c.strokeStyle = P.grid; c.lineWidth = 1; c.beginPath();\n  for (let i = 0; i * GRID <= W; i++) { const gx = Math.round(i * GRID) + .5; c.moveTo(gx, y); c.lineTo(gx, y + h); }\n  for (let j = 0; j * GRID <= H; j++) { const gy = Math.round(j * GRID) + .5; c.moveTo(x, gy); c.lineTo(x + w, gy); }\n  c.stroke();\n  c.restore();\n  c.strokeStyle = P.dim; c.lineWidth = 1.5; c.strokeRect(x + .5, y + .5, w, h);\n  const b = 12, L = 30;\n  c.strokeStyle = P.muted; c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round';\n  c.beginPath();\n  for (const [cx, cy, sx, sy] of [[x, y, -1, -1], [x + w, y, 1, -1], [x + w, y + h, 1, 1], [x, y + h, -1, 1]]) {\n    const ox = cx + sx * b, oy = cy + sy * b;\n    c.moveTo(ox - sx * L, oy); c.lineTo(ox, oy); c.lineTo(ox, oy - sy * L);\n  }\n  c.stroke();\n  c.restore();\n}\n// (no overlay: the look has no grain or finish over the frame)\n\n/* ---------- line utilities (used by every helper) ---------- */\n\n// util: the polyline pts cut to the first p (0..1) of its length\nfunction polyCut(pts, p) {\n  if (p >= 1) return pts;\n  const lens = []; let L = 0;\n  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); lens.push(l); L += l; }\n  let rem = L * clamp(p); const out = [pts[0]];\n  for (let i = 1; i < pts.length; i++) {\n    const l = lens[i - 1];\n    if (rem >= l) { out.push(pts[i]); rem -= l; }\n    else { const f = l ? rem / l : 0; out.push([lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]); break; }\n  }\n  return out;\n}\n\n// util: the stretch of pts between fractions a and b of its length\nfunction polySlice(pts, a, b) {\n  if (b <= a) return [];\n  const rev = polyCut(pts, b).slice().reverse();\n  return polyCut(rev, b > 0 ? 1 - a / b : 0).slice().reverse();\n}\n\n// util: a path through q with corners rounded by r (or radii[i] per corner)\nfunction polyRound(c, q, r, radii) {\n  c.moveTo(q[0][0], q[0][1]);\n  for (let i = 1; i < q.length - 1; i++) {\n    const [ax, ay] = q[i - 1], [bx, by] = q[i], [nx, ny] = q[i + 1];\n    const want = radii ? (radii[i] ?? r) : r;\n    const lim = Math.min(Math.hypot(bx - ax, by - ay), Math.hypot(nx - bx, ny - by)) / 2;\n    const rad = Math.max(0, Math.min(want, lim));\n    if (rad > .5) c.arcTo(bx, by, nx, ny, rad); else c.lineTo(bx, by);\n  }\n  const e = q[q.length - 1]; c.lineTo(e[0], e[1]);\n}\n\n// util: pts offset sideways by off (positive = left normal), mitred at corners\nfunction polyOffset(pts, off) {\n  if (!off) return pts;\n  const n = pts.length, out = [];\n  const dir = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };\n  for (let i = 0; i < n; i++) {\n    const d1 = i > 0 ? dir(pts[i - 1], pts[i]) : dir(pts[0], pts[1]);\n    const d2 = i < n - 1 ? dir(pts[i], pts[i + 1]) : d1;\n    const n1 = [-d1[1], d1[0]], n2 = [-d2[1], d2[0]];\n    let mx = n1[0] + n2[0], my = n1[1] + n2[1]; const ml = Math.hypot(mx, my) || 1; mx /= ml; my /= ml;\n    const k = off / Math.max(.25, mx * n1[0] + my * n1[1]);\n    out.push([pts[i][0] + mx * k, pts[i][1] + my * k]);\n  }\n  return out;\n}\n\n// util: points along a curve from x0, y0 to x1, y1 bowed sideways by bend\nfunction arcPts(x0, y0, x1, y1, bend = 0, n = 28) {\n  const cx = (x0 + x1) / 2 - (y1 - y0) * bend, cy = (y0 + y1) / 2 + (x1 - x0) * bend;\n  const out = [];\n  for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push([u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]); }\n  return out;\n}\n\n// util: the soft bloom of an active line: a wide faint stroke of the current path, then a glow for the core stroke\nfunction halo(c, k, col) {\n  if (!(k > 0)) return;\n  c.save(); c.globalAlpha *= .16 * k; c.lineWidth = c.lineWidth * 5; c.setLineDash([]); c.stroke(); c.restore();\n  c.shadowColor = col; c.shadowBlur = 12 * k;\n}\n\n// util: the screen point of isometric floor coords u (right-down), v (left-down), height w, around cx, cy\nfunction isoXY(cx, cy, u, v, w = 0, sc = 1) {\n  return [cx + (u - v) * ISO_C * sc, cy + (u + v) * ISO_S * sc - w * sc];\n}\n\n/* ---------- helpers: the look's recurring things ---------- */\n\n// neonLine(c, pts, {p = 1, col = P.structure, lw = 2, glow = 0, r = 10, radii, dash, closed, a = 1}): a thin luminous polyline with rounded corners, drawing on as p goes 0→1\nfunction neonLine(c, pts, o = {}) {\n  const p = o.p ?? 1, a = o.a ?? 1;\n  if (p <= 0 || a <= 0 || !pts || pts.length < 2) return;\n  let q = pts;\n  if (o.closed) { const m = [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2]; q = [m, ...pts.slice(1), pts[0], m]; }\n  q = polyCut(q, p);\n  if (q.length < 2) return;\n  const col = o.col ?? P.structure;\n  c.save(); c.globalAlpha *= a;\n  c.strokeStyle = col; c.lineWidth = o.lw ?? 2; c.lineCap = 'round'; c.lineJoin = 'round';\n  if (o.dash) c.setLineDash(o.dash === true ? [2, 6] : o.dash);\n  c.beginPath(); polyRound(c, q, o.r ?? 10, o.radii);\n  halo(c, o.glow ?? 0, col);\n  c.stroke();\n  c.restore();\n}\n\n// traceBundle(c, pts, {n = 4, gap = 9, r, p = 1, stagger = .06, col = P.structure, cols, glow = 0, lw = 2, a = 1, pulse, pulseLine, pulseLen = .08, pulseCol = P.signal}): 3–6 parallel traces turning in concentric rounded bends along pts; pulse 0..1 runs a glowing signal along one line\nfunction traceBundle(c, pts, o = {}) {\n  const n = o.n ?? 4, gap = o.gap ?? 9, p = o.p ?? 1, st = o.stagger ?? .06;\n  if (p <= 0 || !pts || pts.length < 2) return;\n  const R = o.r ?? Math.max(28, n * gap);\n  const turns = pts.map((q, i) => {\n    if (i === 0 || i === pts.length - 1) return 0;\n    const ax = q[0] - pts[i - 1][0], ay = q[1] - pts[i - 1][1], bx = pts[i + 1][0] - q[0], by = pts[i + 1][1] - q[1];\n    return Math.sign(ax * by - ay * bx);\n  });\n  const span = Math.max(.2, 1 - (n - 1) * st);\n  const len = o.pulseLen ?? .08, pl = o.pulseLine ?? Math.floor(n / 2);\n  for (let k = 0; k < n; k++) {\n    const off = (k - (n - 1) / 2) * gap;\n    const line = polyOffset(pts, off);\n    const radii = turns.map(t => Math.max(3, R - off * t));\n    const col = o.cols ? o.cols[k % o.cols.length] : (o.col ?? P.structure);\n    neonLine(c, line, { p: clamp((p - k * st) / span), col, lw: o.lw ?? 2, glow: o.glow ?? 0, a: o.a ?? 1, radii, r: R });\n    if (o.pulse != null && k === pl && o.pulse > 0 && o.pulse < 1 + len) {\n      const sl = polySlice(line, clamp(o.pulse - len), clamp(o.pulse));\n      neonLine(c, sl, { col: o.pulseCol ?? P.signal, lw: 3, glow: 1, r: R * .5, a: o.a ?? 1 });\n    }\n  }\n}\n\n// isoFloor(c, x, y, sc = 1, {n = 10 cells a side, cell = 40, in = 1, knock = true, rim = true, col = P.grid, a = 1}): a hairline-gridded isometric floor plane centred on x, y, fading at its edges\nfunction isoFloor(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1, a = o.a ?? 1; if (k <= 0 || a <= 0) return;\n  const n = o.n ?? 10, cell = o.cell ?? 40, hf = n * cell / 2;\n  const at = (u, v) => isoXY(x, y, u, v, 0, sc);\n  const corners = [at(-hf, -hf), at(hf, -hf), at(hf, hf), at(-hf, hf)];\n  c.save(); c.globalAlpha *= a;\n  if (o.knock ?? true) {\n    c.save(); c.globalAlpha *= clamp(k * 2); c.fillStyle = P.bg;\n    c.beginPath(); corners.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fill();\n    c.restore();\n  }\n  c.strokeStyle = o.col ?? P.grid; c.lineWidth = 1.2;\n  const base = c.globalAlpha;\n  for (let i = 0; i <= n; i++) {\n    const t = -hf + i * cell, fall = 1 - .65 * Math.pow(Math.abs(t) / hf, 2);\n    c.globalAlpha = base * fall;\n    let A = at(-hf * k, t), B = at(hf * k, t);\n    c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke();\n    A = at(t, -hf * k); B = at(t, hf * k);\n    c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke();\n  }\n  c.globalAlpha = base;\n  if (o.rim ?? true) neonLine(c, corners, { closed: true, p: k, col: P.dim, lw: 1.5, r: 0 });\n  c.restore();\n}\n\n// isoBox(c, x, y, sc = 1, {w = 120, d = 120, h = 60, col = P.structure, in = 1, glow = 0, inset = true, mesh = 0, knock = true, lw = 2, a = 1}): a wireframe isometric block centred on its volume, doubled top edge, cross-hatch mesh on top when mesh > 0\nfunction isoBox(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1, a = o.a ?? 1; if (k <= 0 || a <= 0) return;\n  const w = (o.w ?? 120) / 2, d = (o.d ?? 120) / 2, h = (o.h ?? 60) / 2;\n  const col = o.col ?? P.structure, glow = o.glow ?? 0, lw = o.lw ?? 2;\n  const m = o.mesh === true ? 1 : (o.mesh || 0);\n  const at = (u, v, z) => isoXY(x, y, u, v, z, sc);\n  const sil = [at(-w, -d, h), at(w, -d, h), at(w, -d, -h), at(w, d, -h), at(-w, d, -h), at(-w, d, h)];\n  const f = .78;\n  const top = [at(-w * f, -d * f, h), at(w * f, -d * f, h), at(w * f, d * f, h), at(-w * f, d * f, h)];\n  const path = q => { c.beginPath(); q.forEach((pt, i) => i ? c.lineTo(pt[0], pt[1]) : c.moveTo(pt[0], pt[1])); c.closePath(); };\n  c.save(); c.globalAlpha *= a;\n  if (o.knock ?? true) { c.save(); c.globalAlpha *= clamp(k * 2); c.fillStyle = P.bg; path(sil); c.fill(); c.restore(); }\n  if (m > 0) {\n    c.save(); c.globalAlpha *= .45 * m * seg(k, .5, 1);\n    path(top);\n    c.fillStyle = texture('hatch', { col, gap: 6, lw: 1, angle: Math.PI / 6 }); c.fill();\n    c.fillStyle = texture('hatch', { col, gap: 6, lw: 1, angle: -Math.PI / 6 }); c.fill();\n    c.restore();\n  }\n  neonLine(c, sil, { closed: true, p: k, col, glow, lw, r: 3 });\n  const ik = seg(k, .35, 1);\n  neonLine(c, [at(w, -d, h), at(w, d, h), at(-w, d, h)], { p: ik, col, glow, lw, r: 2 });\n  neonLine(c, [at(w, d, h), at(w, d, -h)], { p: ik, col, glow, lw, r: 0 });\n  if (o.inset ?? true) neonLine(c, top, { closed: true, p: seg(k, .6, 1), col, lw: lw * .6, a: .55, r: 2 });\n  c.restore();\n}\n\n// orb(c, x, y, r, {col = P.structure, in = 1, glow = 0, mesh = 0, knock = true, lw = 2, a = 1, label, labelCol = P.label}): an outlined sphere (atom, ion, equilibrium point, node) with a doubled inner edge, optional dot-mesh tone and a mono label\nfunction orb(c, x, y, r, o = {}) {\n  const k = o.in ?? 1, a = o.a ?? 1; if (k <= 0 || a <= 0 || r <= 0) return;\n  const col = o.col ?? P.structure, glow = o.glow ?? 0;\n  const m = o.mesh === true ? 1 : (o.mesh || 0);\n  c.save(); c.globalAlpha *= a;\n  if (o.knock ?? true) { c.save(); c.globalAlpha *= clamp(k * 2); c.fillStyle = P.bg; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore(); }\n  if (m > 0) {\n    c.save(); c.globalAlpha *= .5 * m * k;\n    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);\n    c.fillStyle = texture('halftone', { col, gap: 5, density: .25 }); c.fill();\n    c.restore();\n  }\n  c.save();\n  c.strokeStyle = col; c.lineWidth = o.lw ?? 2; c.lineCap = 'round';\n  c.beginPath(); c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);\n  halo(c, glow, col); c.stroke();\n  c.shadowBlur = 0;\n  if (k > .5 && r > 6) {\n    c.globalAlpha *= .55 * seg(k, .5, 1);\n    c.beginPath(); c.arc(x, y, r * .7, Math.PI * 1.05, Math.PI * 1.45); c.stroke();\n  }\n  c.restore();\n  if (o.label) {\n    c.globalAlpha *= seg(k, .6, 1);\n    c.fillStyle = o.labelCol ?? P.label; c.font = FM(Math.max(10, r * .55), 500);\n    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.label, x, y);\n  }\n  c.restore();\n}\n\n// gridPanel(c, x, y, sc = 1, {w = 1100, h = 600, cell = W/60, in = 1, grid = true, knock = true, a = 1}): a flat front-on panel (chart plate, terminal, code card) with its own hairline grid, thin rule and corner brackets, centred on x, y\nfunction gridPanel(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1, a = o.a ?? 1; if (k <= 0 || a <= 0) return;\n  const w = (o.w ?? 1100) * sc, h = (o.h ?? 600) * sc, cell = (o.cell ?? GRID) * sc;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save(); c.globalAlpha *= a;\n  if (o.knock ?? true) { c.save(); c.globalAlpha *= clamp(k * 2); c.fillStyle = P.bg; c.fillRect(x0, y0, w, h); c.restore(); }\n  if (o.grid ?? true) {\n    c.save(); c.beginPath(); c.rect(x0, y0, w, h); c.clip();\n    c.globalAlpha *= seg(k, .3, 1); c.strokeStyle = P.grid; c.lineWidth = 1; c.beginPath();\n    for (let gx = x0 + cell; gx < x0 + w; gx += cell) { c.moveTo(Math.round(gx) + .5, y0); c.lineTo(Math.round(gx) + .5, y0 + h); }\n    for (let gy = y0 + cell; gy < y0 + h; gy += cell) { c.moveTo(x0, Math.round(gy) + .5); c.lineTo(x0 + w, Math.round(gy) + .5); }\n    c.stroke(); c.restore();\n  }\n  neonLine(c, [[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], { closed: true, p: k, col: P.dim, lw: 1.5, r: 0 });\n  const b = 10 * sc, L = 26 * sc;\n  for (const [cx, cy, sx, sy] of [[x0, y0, -1, -1], [x0 + w, y0, 1, -1], [x0 + w, y0 + h, 1, 1], [x0, y0 + h, -1, 1]]) {\n    const ox = cx + sx * b, oy = cy + sy * b;\n    neonLine(c, [[ox - sx * L, oy], [ox, oy], [ox, oy - sy * L]], { p: k, col: P.muted, lw: 2, r: 0 });\n  }\n  c.restore();\n}\n\n// codeLine(c, text, x, y, sc = 1, {size = 28, col = P.structure, align = 'left', chars, glow = 0, rot = 0, weight = 500, a = 1}): one line of monospace code, value, price or address, vertically centred on y; chars types it out\nfunction codeLine(c, text, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1; if (a <= 0 || sc <= 0) return;\n  const full = String(text);\n  const str = o.chars == null ? full : full.slice(0, Math.max(0, Math.floor(o.chars)));\n  if (!str) return;\n  const col = o.col ?? P.structure;\n  c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(sc, sc); if (o.rot) c.rotate(o.rot);\n  c.font = FM(o.size ?? 28, o.weight ?? 500); c.textAlign = o.align ?? 'left'; c.textBaseline = 'middle';\n  c.fillStyle = col;\n  if (o.glow) { c.shadowColor = col; c.shadowBlur = 10 * o.glow; }\n  c.fillText(str, 0, 0);\n  c.restore();\n}\n\n// outlineFigure(c, x, y, sc = 1, {face = 1, look = 0, arm = 0, walk, in = 1, col = P.structure, glow = 0, a = 1}): a plain outline person about 290 px tall centred on x, y; look −1..1 turns the head, arm 0..1 raises the reaching hand, walk is a stride phase in radians (leave it out to stand still)\nfunction outlineFigure(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1, a = o.a ?? 1; if (k <= 0 || a <= 0 || sc <= 0) return;\n  const col = o.col ?? P.structure, glow = o.glow ?? 0, arm = clamp(o.arm ?? 0), look = clamp(o.look ?? 0, -1, 1);\n  const sw = o.walk == null ? 0 : Math.sin(o.walk);\n  const lw = 2 / sc;\n  const limb = (x0, y0, a1, l1, a2, l2) => {\n    const ex = x0 + Math.cos(a1) * l1, ey = y0 + Math.sin(a1) * l1;\n    return [[x0, y0], [ex, ey], [ex + Math.cos(a2) * l2, ey + Math.sin(a2) * l2]];\n  };\n  c.save(); c.translate(x, y); c.scale(sc * (o.face ?? 1), sc); c.globalAlpha *= a;\n  // far limbs: dimmer, behind\n  const backArm = limb(-12, -76, 1.75 + sw * .35, 52, 1.85 + sw * .35, 48);\n  const backLeg = limb(-8, 16, Math.PI / 2 + sw * .4, 62, Math.PI / 2 + sw * .4 + .12 * Math.abs(sw), 62);\n  neonLine(c, backArm, { p: k, col, lw, r: 6, a: .5 });\n  neonLine(c, [...backLeg, [backLeg[2][0] + 14, backLeg[2][1]]], { p: k, col, lw, r: 4, a: .5 });\n  // torso and neck\n  neonLine(c, [[-20, -88], [20, -88], [20, 16], [-20, 16]], { closed: true, p: k, col, lw, glow, r: 16 });\n  neonLine(c, [[0, -94], [0, -88]], { p: k, col, lw, glow, r: 0 });\n  // head\n  c.save();\n  c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round';\n  c.beginPath(); c.arc(look * 3, -118, 24, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);\n  halo(c, glow, col); c.stroke();\n  c.restore();\n  if (k > .6) {\n    c.save(); c.globalAlpha *= seg(k, .6, 1); c.fillStyle = col;\n    c.beginPath(); c.arc(look * 12, -122, 2.5, 0, Math.PI * 2); c.fill();\n    c.restore();\n  }\n  // near limbs\n  const a1 = lerp(1.35, -.25, arm) - sw * .35 * (1 - arm);\n  const frontArm = limb(12, -76, a1, 52, a1 - lerp(.15, .05, arm), 50);\n  const frontLeg = limb(8, 16, Math.PI / 2 - sw * .4, 62, Math.PI / 2 - sw * .4 + .12 * Math.abs(sw), 62);\n  neonLine(c, frontArm, { p: k, col, lw, glow, r: 6 });\n  neonLine(c, [...frontLeg, [frontLeg[2][0] + 14, frontLeg[2][1]]], { p: k, col, lw, glow, r: 4 });\n  c.restore();\n}\n\n// sideRail(c, x, y, sc = 1, {w = 96, h = 700, cells = [], title, col = P.structure, hl = -1, hlCol = P.signal, in = 1, a = 1}): the tall front-on counterweight column with doubled rails, hatched strips, cell rules and mono labels, centred on x, y; hl lights one cell\nfunction sideRail(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1, a = o.a ?? 1; if (k <= 0 || a <= 0) return;\n  const w = (o.w ?? 96) * sc, h = (o.h ?? 700) * sc, col = o.col ?? P.structure, gap = 8 * sc;\n  const x0 = x - w / 2, y0 = y - h / 2, cells = o.cells ?? [], hl = o.hl ?? -1;\n  c.save(); c.globalAlpha *= a;\n  c.save(); c.globalAlpha *= clamp(k * 2); c.fillStyle = P.bg; c.fillRect(x0 - gap, y0, w + 2 * gap, h); c.restore();\n  c.save(); c.globalAlpha *= .8 * seg(k, .4, 1);\n  c.fillStyle = texture('hatch', { col: P.dim, gap: 7, lw: 1, angle: -Math.PI / 4 });\n  c.fillRect(x0 - gap, y0, gap, h); c.fillRect(x0 + w, y0, gap, h);\n  c.restore();\n  for (const vx of [x0 - gap, x0, x0 + w, x0 + w + gap]) {\n    neonLine(c, [[vx, y0], [vx, y0 + h]], { p: k, col, lw: vx === x0 || vx === x0 + w ? 2 : 1.4, a: vx === x0 || vx === x0 + w ? 1 : .6, r: 0 });\n  }\n  const titleH = o.title ? 70 * sc : 0;\n  if (o.title) {\n    c.save(); c.globalAlpha *= seg(k, .5, 1);\n    c.translate(x, y0 + 38 * sc); c.rotate(-.35);\n    c.fillStyle = P.label; c.font = FD(26 * sc, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(o.title, 0, 0);\n    c.restore();\n  }\n  if (cells.length) {\n    const rowH = (h - titleH) / cells.length;\n    for (let i = 0; i < cells.length; i++) {\n      const ry = y0 + titleH + i * rowH;\n      neonLine(c, [[x0, ry], [x0 + w, ry]], { p: seg(k, .3, 1), col, lw: 1.4, a: .7, r: 0 });\n      if (i === hl) neonLine(c, [[x0 + 6 * sc, ry + 6 * sc], [x0 + w - 6 * sc, ry + 6 * sc], [x0 + w - 6 * sc, ry + rowH - 6 * sc], [x0 + 6 * sc, ry + rowH - 6 * sc]], { closed: true, col: o.hlCol ?? P.signal, glow: 1, r: 3 });\n      codeLine(c, cells[i], x, ry + rowH / 2, sc, { align: 'center', size: 20, col: i === hl ? (o.hlCol ?? P.signal) : P.muted, glow: i === hl ? 1 : 0, a: seg(k, .5, 1) });\n    }\n  }\n  c.restore();\n}\n\n/* ---------- the look's way of composing and moving ---------- */\n\n// appear(s, t, d = .6) → {a, sc, p}: lines draw on with an ease-in-out, opacity leads, scale barely settles (no pops in this look)\nfunction appear(s, t, d = .6) {\n  const k = seg(s, t, t + d);\n  return { a: eout(clamp(k * 2)), sc: lerp(.97, 1, eout(k)), p: eio(k) };\n}\n\n// vanish(s, t, d = .45) → {a, sc, p}: lines retract and dim from t\nfunction vanish(s, t, d = .45) {\n  const k = seg(s, t, t + d);\n  return { a: 1 - ein(k), sc: lerp(1, .97, k), p: 1 - ein(k) };\n}\n\n// focus(c, x, y, w, h, p): amber corner brackets that close in on a thing centred on x, y (w × h) with a soft bloom\nfunction focus(c, x, y, w, h, p) {\n  if (p <= 0) return;\n  const e = eout(clamp(p)), off = lerp(26, 8, e), L = clamp(Math.min(w, h) * .28, 14, 56) * e;\n  const hw = w / 2 + off, hh = h / 2 + off;\n  c.save(); c.globalAlpha *= clamp(p * 2);\n  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {\n    const cx = x + sx * hw, cy = y + sy * hh;\n    neonLine(c, [[cx - sx * L, cy], [cx, cy], [cx, cy - sy * L]], { col: P.signal, glow: .9, lw: 2.5, r: 3 });\n  }\n  c.restore();\n}\n\n// tag(c, text, x, y, {size = 26, col = P.label, mono, weight = 400, rot = 0, shear, to: [x, y], bend = .18, p = 1, knock = true, glow, sc = 1, a = 1}): a near-white label on a ground-colour knockout, centred on x, y; to draws a dotted curved leader ending in a small ring\nfunction tag(c, text, x, y, o = {}) {\n  const a = o.a ?? 1, sc = o.sc ?? 1; if (a <= 0 || sc <= 0 || !text) return;\n  const size = o.size ?? 26, col = o.col ?? P.label;\n  c.save(); c.globalAlpha *= a;\n  c.font = o.mono ? FM(size, 500) : FD(size, o.weight ?? 400);\n  const tw = c.measureText(text).width, padX = size * .5, padY = size * .35;\n  if (o.to) {\n    const [tx, ty] = o.to, dx = tx - x, dy = ty - y;\n    const hw = (tw / 2 + padX) * sc, hh = (size / 2 + padY) * sc;\n    const f = Math.min(hw / Math.max(Math.abs(dx), 1e-3), hh / Math.max(Math.abs(dy), 1e-3), 1);\n    const lp = clamp(o.p ?? 1);\n    const q = polyCut(arcPts(x + dx * f, y + dy * f, tx, ty, o.bend ?? .18), lp);\n    neonLine(c, q, { col: P.label, a: .55, lw: 1.5, dash: [2, 5], r: 0 });\n    if (lp >= 1) { c.save(); c.strokeStyle = P.structure; c.lineWidth = 1.5; c.beginPath(); c.arc(tx, ty, 4, 0, Math.PI * 2); c.stroke(); c.restore(); }\n  }\n  c.translate(x, y); if (o.rot) c.rotate(o.rot); if (o.shear) c.transform(1, o.shear, 0, 1, 0, 0); c.scale(sc, sc);\n  if (o.knock ?? true) { c.save(); c.globalAlpha *= .85; c.fillStyle = P.bg; c.fillRect(-tw / 2 - padX, -size / 2 - padY, tw + 2 * padX, size + 2 * padY); c.restore(); }\n  c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle';\n  if (o.glow) { c.shadowColor = col; c.shadowBlur = 10 * o.glow; }\n  c.fillText(text, 0, 0);\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, {col = P.structure, packet = P.signal | false, head = true, bend = 0, dash = [2, 6], lw = 2, glow = 0, a = 1}): a dotted link drawing on with a glowing amber packet at its head; on arrival the packet gives way to a small arrowhead\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  if (p <= 0) return;\n  const q = polyCut(arcPts(x0, y0, x1, y1, o.bend ?? 0), clamp(p));\n  if (q.length < 2) return;\n  const col = o.col ?? P.structure;\n  c.save(); c.globalAlpha *= o.a ?? 1;\n  neonLine(c, q, { col, lw: o.lw ?? 2, dash: o.dash ?? [2, 6], r: 0, a: .85, glow: o.glow ?? 0 });\n  const [hx, hy] = q[q.length - 1];\n  let j = q.length - 2;\n  while (j > 0 && Math.hypot(hx - q[j][0], hy - q[j][1]) < .5) j--;\n  const ang = Math.atan2(hy - q[j][1], hx - q[j][0]);\n  if (p < 1 && o.packet !== false) {\n    const pk = typeof o.packet === 'string' ? o.packet : P.signal;\n    c.save(); c.translate(hx, hy); c.rotate(ang);\n    c.globalAlpha *= .3; c.fillStyle = pk; c.fillRect(-9, -5, 18, 10); c.globalAlpha /= .3;\n    c.strokeStyle = pk; c.lineWidth = 2; c.beginPath(); c.rect(-9, -5, 18, 10);\n    halo(c, 1, pk); c.stroke();\n    c.restore();\n  } else if (p >= 1 && o.head !== false) {\n    c.save(); c.strokeStyle = col; c.lineWidth = o.lw ?? 2; c.lineCap = 'round'; c.lineJoin = 'round';\n    c.beginPath();\n    c.moveTo(hx + Math.cos(ang + 2.6) * 10, hy + Math.sin(ang + 2.6) * 10);\n    c.lineTo(hx, hy);\n    c.lineTo(hx + Math.cos(ang - 2.6) * 10, hy + Math.sin(ang - 2.6) * 10);\n    c.stroke(); c.restore();\n  }\n  c.restore();\n}",
+        "scenes": {
+          "supply-shock-curves": "// Scene 01: Supply Shock Curves (d = 6 s)\n// One front-on chart plate (the hero) centred where the eye lands; axes, then curves,\n// then a supply shift that turns the supply line red and lifts the equilibrium price.\n\nconst CHART_X = 800, CHART_Y = 450;   // chart plate centre (eye lands at 800, 450)\nconst AXES_AT = 0.0;                  // axes draw on, grid fades up\nconst LABELS_AT = 1.0;                // PRICE / QUANTITY\nconst CURVES_AT = 1.5;                // supply and demand draw in\nconst DOT_AT = 1.9;                   // equilibrium dot blooms\nconst SHIFT_AT = 3.0;                 // supply shifts left, turns red\nconst RISE_AT = 4.5;                  // dot rises along demand, price ticks up\nconst RISE_END = 5.3;\nconst PRICE_FROM = 49, PRICE_TO = 59;\n\n// Draws: a supply-and-demand chart plate with axes, both curves, the equilibrium dot and its price readout\nfunction supplyDemandChart(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1; if (k <= 0) return;\n  const lines = o.lines ?? 1, shift = clamp(o.shift ?? 0), rise = clamp(o.rise ?? 0), dotIn = o.dot ?? 1;\n  const price = o.price ?? '$49.00';\n\n  // plot geometry, local to the plate centre\n  const OX = -420, OY = 270, TOP = -280, RIGHT = 460;\n  const D0 = [-360, -230], D1 = [380, 230];          // demand: falls left to right\n  const S0 = [-360, 230], S1 = [380, -230];          // supply: rises left to right\n  const SHIFT_PX = 170, RUN = D1[0] - D0[0];\n  const tOld = .5, tNew = .5 - SHIFT_PX / (2 * RUN); // where demand meets the old and the shifted supply\n\n  gridPanel(c, x, y, sc, { w: 1100, h: 680, in: k });\n\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n\n  // axes\n  neonLine(c, [[OX, TOP], [OX, OY], [RIGHT, OY]], { p: eio(k), col: P.structure, lw: 2, r: 0 });\n  // small axis-end chevrons once drawn\n  if (k >= 1) {\n    neonLine(c, [[OX - 7, TOP + 10], [OX, TOP], [OX + 7, TOP + 10]], { col: P.structure, lw: 2, r: 0 });\n    neonLine(c, [[RIGHT - 10, OY - 7], [RIGHT, OY], [RIGHT - 10, OY + 7]], { col: P.structure, lw: 2, r: 0 });\n  }\n\n  // curves, clipped to the plot area\n  c.save();\n  c.beginPath(); c.rect(OX + 1, TOP, RIGHT - OX, OY - TOP - 1); c.clip();\n  neonLine(c, [D0, D1], { p: lines, col: P.structure, lw: 2, r: 0 });\n  if (shift > 0) {\n    neonLine(c, [S0, S1], { col: P.dim, lw: 1.5, r: 0, a: .9 });               // ghost of the old supply\n    const dx = -SHIFT_PX * eio(shift);\n    const moved = [[S0[0] + dx, S0[1]], [S1[0] + dx, S1[1]]];\n    neonLine(c, moved, { col: P.structure, lw: 2, r: 0, a: 1 - shift });\n    neonLine(c, moved, { col: P.error, lw: 2, r: 0, a: shift, glow: .9 * shift });\n  } else {\n    neonLine(c, [S0, S1], { p: lines, col: P.structure, lw: 2, r: 0 });\n  }\n  c.restore();\n\n  // equilibrium point on the demand line\n  if (dotIn > 0) {\n    const t = lerp(tOld, tNew, eio(rise));\n    const px = lerp(D0[0], D1[0], t), py = lerp(D0[1], D1[1], t);\n    neonLine(c, [[OX, py], [px, py]], { p: eio(clamp(dotIn * 1.4)), col: P.signal, lw: 1.5, dash: [2, 6], r: 0, a: .55 });\n    orb(c, px, py, 13, { col: P.signal, in: eout(dotIn), glow: dotIn, mesh: .6 });\n    codeLine(c, price, OX - 16, py, 1, { align: 'right', size: 24, col: P.signal, glow: .6, a: seg(dotIn, .4, 1) });\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const axes = appear(s, AXES_AT, .9);\n  const curves = appear(s, CURVES_AT, .6);\n  const dotK = seg(s, DOT_AT, DOT_AT + .5);\n  const shiftK = seg(s, SHIFT_AT, SHIFT_AT + .8);\n  const riseK = seg(s, RISE_AT, RISE_END);\n  const p = count(s, RISE_AT, RISE_END, PRICE_FROM, PRICE_TO);\n\n  supplyDemandChart(c, CHART_X, CHART_Y, axes.sc, {\n    in: axes.p,\n    lines: s >= CURVES_AT ? curves.p : 0,\n    dot: dotK,\n    shift: shiftK,\n    rise: riseK,\n    price: '$' + p + '.00',\n  });\n\n  // axis labels\n  const lab = appear(s, LABELS_AT, .4);\n  if (s >= LABELS_AT) {\n    tag(c, 'PRICE', 380, 140, { size: 24, weight: 500, a: lab.a });\n    tag(c, 'QUANTITY', 1196, 756, { size: 24, weight: 500, a: lab.a });\n  }\n}",
+          "order-book-swept": "// Scene 02: Order Book Swept\n\nconst TERM_X = 800, TERM_Y = 450, TERM_W = 1240, TERM_H = 640;\nconst BOOK_X = 770, SPREAD_Y = 450;\nconst TICKET_X = 380, TICKET_Y = 411;\nconst TICKET_START_X = 40;\nconst READ_X = 1200, READ_Y = 450;\nconst ORDER_AT = 1.5, SWEEP_AT = 2.5, SWEEP_STEP = .35, JUMP_AT = 4.0;\nconst FLICKER_END = 2.5;\n\nconst ASKS = [['100.10', 1200], ['100.20', 1500], ['100.30', 1100], ['100.40', 1200], ['100.50', 2400]];\nconst BIDS = [['100.00', 1400], ['99.90', 2100], ['99.80', 900], ['99.70', 1600], ['99.60', 2300]];\n\n// Draws: a terminal order book, asks stacked above the spread, bids below, depth bars as outlines\nfunction orderBook(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1; if (k <= 0) return;\n  const asks = o.asks ?? ASKS, bids = o.bids ?? BIDS, swept = o.swept ?? 0;\n  const rowH = 50, gap = 14, maxSize = 2400, barW = 130;\n  const tick = o.t == null ? null : Math.floor(o.t * 6);\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n\n  const rowA = idx => seg(k, .25 + idx * .04, .55 + idx * .04);\n\n  // the spread rule\n  neonLine(c, [[-200, 0], [210, 0]], { p: seg(k, 0, .5), col: P.dim, lw: 1.5, dash: [4, 6], r: 0 });\n\n  const drawRow = (price, size, ry, id, a, col, flash, hgt) => {\n    if (a <= 0 || hgt <= 0.01) return;\n    let sz = size, changed = false;\n    if (tick != null && hash(tick, id) > .62) { sz = size + Math.round((hash(tick + 97, id) - .5) * 8) * 10; changed = true; }\n    c.save(); c.translate(0, ry); c.scale(1, hgt); c.globalAlpha *= a * clamp(hgt * 1.5);\n    const tc = flash > 0 ? P.error : (changed ? P.label : col);\n    codeLine(c, price, -180, 0, 1, { size: 26, col: flash > 0 ? P.error : col, glow: flash });\n    codeLine(c, String(sz), 30, 0, 1, { size: 26, col: tc, align: 'right', glow: flash });\n    const bw = clamp(sz / maxSize) * barW;\n    neonLine(c, [[50, -rowH / 2 + 10], [50 + bw, -rowH / 2 + 10], [50 + bw, rowH / 2 - 10], [50, rowH / 2 - 10]],\n      { closed: true, col: flash > 0 ? P.error : P.structure, lw: 1.5, a: flash > 0 ? 1 : .6, r: 2, glow: flash });\n    if (flash > 0) {\n      neonLine(c, [[-196, -rowH / 2 + 4], [204, -rowH / 2 + 4], [204, rowH / 2 - 4], [-196, rowH / 2 - 4]],\n        { closed: true, col: P.error, lw: 2, glow: flash, a: flash, r: 3 });\n    }\n    c.restore();\n  };\n\n  // asks: best (index 0) nearest the spread; swept rows flash, then collapse and the rest slide down\n  let off = gap;\n  for (let i = 0; i < asks.length; i++) {\n    const lk = clamp(swept - i);\n    const flash = lk > 0 ? Math.sin(Math.PI * seg(lk, 0, .5)) * .7 + .3 * (lk < .45 ? 1 : 0) : 0;\n    const hgt = 1 - eio(seg(lk, .45, 1));\n    const ry = -(off + rowH * hgt / 2);\n    drawRow(asks[i][0], asks[i][1], ry, i, rowA(asks.length - 1 - i), P.structure, lk > 0 && lk < 1 ? Math.max(flash, .3) : 0, hgt);\n    off += rowH * hgt;\n  }\n  // bids\n  for (let i = 0; i < bids.length; i++) {\n    drawRow(bids[i][0], bids[i][1], gap + rowH * (i + .5), 10 + i, rowA(asks.length + i), P.muted, 0, 1);\n  }\n  c.restore();\n}\n\n// Draws: a red market order ticket, a doubled outline with its mono order text\nfunction orderTicket(c, x, y, sc = 1, o = {}) {\n  const k = o.in ?? 1; if (k <= 0) return;\n  const w = 220, h = 84, col = o.col ?? P.error, text = o.text ?? 'BUY 5000';\n  c.save(); c.translate(x, y); c.scale(sc, sc); c.globalAlpha *= clamp(k * 2);\n  c.save(); c.fillStyle = P.bg; c.fillRect(-w / 2, -h / 2, w, h); c.restore();\n  neonLine(c, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], { closed: true, col, glow: .8, r: 4 });\n  neonLine(c, [[-w / 2 + 7, -h / 2 + 7], [w / 2 - 7, -h / 2 + 7], [w / 2 - 7, h / 2 - 7], [-w / 2 + 7, h / 2 - 7]], { closed: true, col, lw: 1.2, a: .5, r: 3 });\n  codeLine(c, text, 0, 0, 1, { size: 32, col, align: 'center', glow: .8 });\n  c.restore();\n}\n\n// Draws: the last-trade price readout, a framed mono value that jumps up and lights amber\nfunction lastPriceReadout(c, x, y, sc = 1, o = {}) {\n  const k0 = o.in ?? 1; if (k0 <= 0) return;\n  const w = 300, h = 170, from = o.from ?? '100.05', value = o.value ?? '100.40';\n  const k = o.k ?? 1;\n  const lit = k > 0, col = lit ? P.signal : P.structure;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  c.save(); c.globalAlpha *= clamp(k0 * 2); c.fillStyle = P.bg; c.fillRect(-w / 2, -h / 2, w, h); c.restore();\n  neonLine(c, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], { closed: true, p: k0, col, glow: lit ? 1 : 0, r: 4 });\n  neonLine(c, [[-w / 2 + 8, -h / 2 + 8], [w / 2 - 8, -h / 2 + 8], [w / 2 - 8, h / 2 - 8], [-w / 2 + 8, h / 2 - 8]], { closed: true, p: seg(k0, .4, 1), col, lw: 1.2, a: .5, r: 3 });\n  const ta = seg(k0, .5, 1);\n  codeLine(c, 'LAST', -w / 2 + 24, -h / 2 + 32, 1, { size: 18, col: P.muted, a: ta });\n  c.save(); c.beginPath(); c.rect(-w / 2 + 10, -h / 2 + 50, w - 20, h - 60); c.clip();\n  const vy = 18;\n  if (!lit) {\n    codeLine(c, from, 0, vy, 1, { size: 60, col: P.structure, align: 'center', a: ta });\n  } else {\n    const e = expo(clamp(k));\n    codeLine(c, from, 0, vy - 60 * e, 1, { size: 60, col: P.structure, align: 'center', a: 1 - clamp(k * 3) });\n    codeLine(c, value, 0, vy + 60 * (1 - e), 1, { size: 60, col: P.signal, align: 'center', glow: 1, a: clamp(k * 3) });\n  }\n  c.restore();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  // 0.0 the terminal panel draws on\n  const panel = appear(s, 0, .6);\n  gridPanel(c, TERM_X, TERM_Y, 1, { w: TERM_W, h: TERM_H, in: panel.p, a: panel.a });\n\n  // the book: rows flicker until the sweep, then sit still\n  const swept = clamp((s - SWEEP_AT) / SWEEP_STEP, 0, 4);\n  orderBook(c, BOOK_X, SPREAD_Y, 1, {\n    in: seg(s, .2, 1.0),\n    t: s < FLICKER_END ? s : undefined,\n    swept,\n  });\n\n  // last price readout, jumping at 4.0\n  lastPriceReadout(c, READ_X, READ_Y, 1, { in: seg(s, .4, 1.0), k: seg(s, JUMP_AT, JUMP_AT + .4) });\n\n  // 1.5 the red BUY 5000 order slides in from the left\n  if (s >= ORDER_AT) {\n    const mv = eout(seg(s, ORDER_AT, ORDER_AT + .6));\n    const tx = lerp(TICKET_START_X, TICKET_X, mv);\n    const ent = appear(s, ORDER_AT, .5);\n    c.save();\n    c.beginPath(); c.rect(TERM_X - TERM_W / 2, TERM_Y - TERM_H / 2, TERM_W, TERM_H); c.clip();\n    orderTicket(c, tx, TICKET_Y, 1, { in: ent.a });\n    c.restore();\n    tag(c, 'MARKET BUY', tx, TICKET_Y - 88, { size: 28, a: seg(s, ORDER_AT, ORDER_AT + .3) });\n\n    // the order reaches into the asks\n    flow(c, TICKET_X + 114, TICKET_Y, BOOK_X - 204, TICKET_Y, seg(s, 2.1, SWEEP_AT),\n      { col: P.error, packet: P.error });\n  }\n\n  // 4.0 slippage: the readout is the focus\n  if (s >= JUMP_AT) {\n    focus(c, READ_X, READ_Y, 300, 170, seg(s, JUMP_AT, JUMP_AT + .4));\n    tag(c, 'SLIPPAGE', READ_X, READ_Y + 160, {\n      size: 30, to: [READ_X, READ_Y + 92], bend: 0,\n      p: seg(s, JUMP_AT, JUMP_AT + .4), a: seg(s, JUMP_AT, JUMP_AT + .3),\n    });\n  }\n}"
+        },
+        "at": 1793967751559,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": []
+      }
+    }
+  ]
+}

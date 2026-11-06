@@ -9,22 +9,25 @@ import { variantsJobStatus } from './look-variants-job.ts';
 import { look2DJobStatus } from './look2d-job.ts';
 import { shotJobStatus } from './shot-job.ts';
 import { boardJobStatus } from './storyboard-job.ts';
+import { componentsJobStatus } from './motion/components-job.ts';
 import { voiceJobStatus } from './voice.ts';
 
 const requests = new Map<string, Activity>();
 /** How each kind of request on each board last ended, by board and title. */
 const requestLasts = new Map<string, Activity>();
 
-/** Count `work`, answered within a request on `board`, as going on until it settles. */
-export async function during<T>(board: string, title: string, work: () => Promise<T>): Promise<T> {
-  const started = Date.now(), a: Activity = { id: `${started.toString(36)}${Math.random().toString(36).slice(2, 6)}`, kind: 'request', board, title, started };
+/** Count `work`, answered within a request on `board`, as going on until it settles. It may say what it is doing
+ * (`say`: its phase, and the last lines of its log); `more` adds what it works on (its scenes). */
+export async function during<T>(board: string, title: string, work: (say: (line: string) => void) => Promise<T>, more: Partial<Activity> = {}): Promise<T> {
+  const started = Date.now(), a: Activity = { id: `${started.toString(36)}${Math.random().toString(36).slice(2, 6)}`, kind: 'request', board, title, started, ...more };
   requests.set(a.id, a);
+  const say = (line: string) => { a.phase = line.length > 160 ? `${line.slice(0, 159)}…` : line; a.log = [...(a.log ?? []), line].slice(-8); };
   const end = (error?: string) => {
     requests.delete(a.id);
     const finished = Date.now();
     requestLasts.set(`${board}\n${title}`, { ...a, finished, seconds: (finished - started) / 1000, ok: !error, ...(error && { error }) });
   };
-  try { const r = await work(); end(); return r; } catch (e) { end((e as Error).message); throw e; }
+  try { const r = await work(say); end(); return r; } catch (e) { end((e as Error).message); throw e; }
 }
 
 export function activityOf(board: string): ActivityStatus {
@@ -111,6 +114,20 @@ export function activityOf(board: string): ActivityStatus {
   if (as.last) add({ id: as.last.id, kind: 'assets', board, title: as.last.kind === 'vector' ? 'Redrawing an asset as an SVG' : 'Finding pictures for assets', finished: as.last.finished,
     ok: as.last.ok, seconds: as.last.seconds, ...(as.last.cost && { cost: as.last.cost }), ...(as.last.error && { error: as.last.error }),
     summary: as.last.kind === 'vector' ? (as.last.kept ? 'Redrawn as an SVG.' : 'Nothing kept.') : `${as.last.kept} found${as.last.missed ? `, ${as.last.missed} with nothing right` : ''}.` });
+
+  // The code of a take's parts, written one after another in the background (POST …/motion/components).
+  const cj = componentsJobStatus(board), sceneOf = (key: string) => key.split('@')[0];
+  if (cj.running) {
+    const j = cj.running;
+    add({ id: `components-${j.started}`, kind: 'components', board, title: 'Writing parts\' code', started: j.started, scenes: [sceneOf(j.key)], drawing: [sceneOf(j.key)],
+      phase: j.current ? `writing ${j.current}` : 'starting', progress: { done: j.done, of: j.types.length, unit: 'parts' }, ...(j.cost && { cost: j.cost }) });
+  }
+  if (cj.last) {
+    const j = cj.last;
+    add({ id: `components-${j.started}`, kind: 'components', board, title: 'Writing parts\' code', finished: j.ended, ok: !j.failed.length, seconds: (j.ended! - j.started) / 1000, scenes: [sceneOf(j.key)],
+      ...(j.cost && { cost: j.cost }), ...(j.failed.length && { error: j.failed.map(f => `${f.type}: ${f.error}`).join(' · ') }),
+      summary: `${j.written.length ? `${j.written.join(', ')} written` : 'Nothing written'}${j.failed.length ? `; ${j.failed.map(f => f.type).join(', ')} not` : ''}.` });
+  }
 
   const vo = voiceJobStatus();
   if (vo.job) add({ id: vo.job.id, kind: 'voice', board: vo.job.board, title: 'Speaking the voice-over', started: vo.job.started,

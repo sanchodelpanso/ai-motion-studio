@@ -27,13 +27,19 @@ function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: Storyboar
     if (typeof a.start !== 'number' || typeof a.end !== 'number' || !(a.start >= 0 && a.end > a.start && a.end <= doc.duration + 0.5)) throw fail(400, `A note's range must lie inside the video (0–${doc.duration} s), its end after its start.`);
     if (typeof a.text !== 'string' || !a.text.trim() || a.text.length > MAX_NOTE_CHARS) throw fail(400, `Say what to change, in at most ${MAX_NOTE_CHARS} characters.`);
     if (a.image !== undefined && typeof a.image !== 'string') throw fail(400, 'A note image must be a string path or URL.');
+    if (a.images !== undefined && !(Array.isArray(a.images) && a.images.length <= 12 && a.images.every(i => typeof i === 'string'))) throw fail(400, 'A note\'s images are a list of at most 12 string paths or URLs.');
     if (typeof a.at !== 'number') throw fail(400, 'A new note needs the time it was written.');
+    if (a.by !== undefined && (typeof a.by !== 'string' || !a.by.trim() || a.by.length > 40)) throw fail(400, 'Who wrote a note is a name of at most 40 characters.');
   }
   const unknown = [...Object.keys(notes.change ?? {}), ...(notes.remove ?? [])].filter(id => !ids.has(id));
   if (unknown.length) throw Object.assign(new Error(`No note ${unknown.map(id => `"${id}"`).join(', ')} in "${doc.id}".`), { status: 404 });
   for (const c of Object.values(notes.change ?? {})) {
     if (c.text !== undefined && (typeof c.text !== 'string' || !c.text.trim() || c.text.length > MAX_NOTE_CHARS)) throw fail(400, `A note says what to change, in at most ${MAX_NOTE_CHARS} characters.`);
     if (c.image !== undefined && c.image !== null && typeof c.image !== 'string') throw fail(400, 'A note image must be a string path or URL.');
+    if (c.images !== undefined && c.images !== null && !(Array.isArray(c.images) && c.images.length <= 12 && c.images.every(i => typeof i === 'string'))) throw fail(400, 'A note\'s images are a list of at most 12 string paths or URLs.');
+    if (c.declined !== undefined && c.declined !== null && !(typeof c.declined?.at === 'number' && typeof c.declined.reason === 'string' && c.declined.reason.trim() && c.declined.reason.length <= MAX_NOTE_CHARS)) throw fail(400, `A declined note says why, in at most ${MAX_NOTE_CHARS} characters.`);
+    if (c.reply !== undefined && !(typeof c.reply?.by === 'string' && c.reply.by.length <= 40 && typeof c.reply.at === 'number' && typeof c.reply.text === 'string' && c.reply.text.trim() && c.reply.text.length <= MAX_NOTE_CHARS
+      && (c.reply.verdict === undefined || c.reply.verdict === 'accepted' || c.reply.verdict === 'reopened'))) throw fail(400, `A reply on a note is {by, at, text of at most ${MAX_NOTE_CHARS} characters, verdict?: "accepted" | "reopened"}.`);
   }
 }
 

@@ -16,10 +16,10 @@ import { ENGINE_LABEL, useEngine, type EngineChoice } from '../storyboard/engine
 import { inTime, RunUse, useMeters } from '../storyboard/meters.tsx';
 import { PerspectivesHost, openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { chatApi, type ChatState } from './api.ts';
-import { onChatInsert, onChatInsertAsked, onPageContext, pageContext } from './context.ts';
+import { onChatInsert, onChatInsertAsked, onOpenChat, onOpenChatAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
-import { LIBRARY_SCOPE, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatScheduled, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
+import { LIBRARY_SCOPE, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatScheduled, type ChatSummary, type ChatTurn, type ChatLoop, type LoopAgent, type PageContext } from './types.ts';
 import './chat.css';
 import { lang } from '../i18n/index.ts';
 
@@ -50,6 +50,8 @@ export function ChatDock() {
   const scope = useMemo(pageScope, []);
   // Something put into the chat from the page (an asset's Ask in chat) opens it.
   useEffect(() => onChatInsertAsked(() => setOpen(true)), []);
+  // So does a chat opened from the page (a review loop started on a chapter).
+  useEffect(() => onOpenChatAsked(() => setOpen(true)), []);
   return <>
     <button type="button" ref={toggle} className={`chat-toggle${open ? ' on' : ''}`} onClick={() => { asked.current = !open; setOpen(!open); }} aria-pressed={open} title="Chat: ask for changes, point at anything with @">
       <MessageSquare /><span>Chat</span>
@@ -130,6 +132,9 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
       return { tabs: next, current: added.key };
     });
   };
+  const opening = useRef(open);
+  opening.current = open;
+  useEffect(() => onOpenChat(id => opening.current(id)), []);
   const close = (key: string) => setTabs(({ tabs, current }) => {
     const at = tabs.findIndex(t => t.key === key), rest = tabs.filter(t => t.key !== key);
     if (!rest.length) { const fresh = tab(''); return { tabs: [fresh], current: fresh.key }; }
@@ -371,12 +376,14 @@ function Conversation({ scope, active, state, onChanged, onError, onUnschedule, 
   const act = async (work: () => Promise<ChatState['chat']>) => { try { onChanged(await work()); } catch (e) { onError((e as Error).message); } };
   const running = !!turn && ['starting', 'working'].includes(turn.phase);
   return <div className="chat-scroll" ref={box} onCopy={copyWithRefs}>
+    {chat.loop && <LoopAim loop={chat.loop} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} />}
     {chat.messages.map(m => <Message key={m.id} m={m} here={here} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} files={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/files/`}
       approvals={m.role === 'assistant' ? chat.approvals.filter(a => a.turn === m.turn) : []}
       changes={m.role === 'assistant' ? chat.changes.filter(c => c.turn === m.turn) : []}
       onApprove={(a, ok) => act(() => chatApi.approve(scope, chat.id, a.id, ok))}
       onUndo={c => act(() => chatApi.undo(scope, chat.id, c.id))} />)}
-    {running && turn && <Live turn={turn} live={live} here={here} />}
+    {running && turn && <Live turn={turn} live={live} here={here} agent={chat.loop ? chat.messages.findLast(m => m.role === 'user')?.agent : undefined} />}
+    {chat.loop && <LoopLine loop={chat.loop} />}
     {!running && turn?.phase === 'failed' && !chat.messages.some(m => m.turn === turn.turn) && <p className="chat-error">{turn.error}</p>}
     {!!scheduled.length && <ScheduledQueue scheduled={scheduled} here={here} onUnschedule={onUnschedule} onSendNow={onSendNow} />}
     <div ref={end} />
@@ -445,6 +452,11 @@ function Message({ m, here, pictures, files, approvals, changes, onApprove, onUn
   m: ChatMessage; here?: string; pictures: string; files: string; approvals: ChatApproval[]; changes: ChatChange[]; onApprove(a: ChatApproval, ok: boolean): void; onUndo(c: ChatChange): void;
 }) {
   if (m.role === 'note') return <p className="chat-note">{inline(m.text, here)}</p>;
+  // a review loop's task for one of its agents: folded to its first line
+  if (m.role === 'user' && m.agent) return <details className="chat-loop-task">
+    <summary><span className="chat-agent">Review loop → {AGENT_LABEL[m.agent]}</span> {inline(m.text.split('\n')[0], here)}</summary>
+    <Markdown text={m.text.split('\n').slice(1).join('\n')} here={here} />
+  </details>;
   if (m.role === 'user') return <div className="chat-msg chat-user">
     {!!m.images?.length && <div className="chat-pics">{m.images.map(p => <a key={p.id} href={pictures + p.file} target="_blank" rel="noreferrer" title={p.name ?? p.id}>
       <img src={pictures + p.file} alt={p.name ?? 'Pasted picture'} loading="lazy" /></a>)}</div>}
@@ -455,6 +467,7 @@ function Message({ m, here, pictures, files, approvals, changes, onApprove, onUn
   </div>;
   const dollars = showDollars();
   return <div className="chat-msg chat-assistant">
+    {m.agent && <p className="chat-agent">{AGENT_LABEL[m.agent]}</p>}
     {!!m.parts?.length && <Steps parts={m.parts} here={here} />}
     {m.text ? <Markdown text={m.text} here={here} /> : !m.error && <p className="chat-hint">No answer.</p>}
     {m.error && <p className="chat-error">{m.error}</p>}
@@ -512,8 +525,31 @@ function Changes({ changes, here, onUndo }: { changes: ChatChange[]; here?: stri
   </div>;
 }
 
-function Live({ turn, live, here }: { turn: ChatTurn; live: ChatState['live']; here?: string }) {
+/** What a review loop aims for, as the creator gave it: their words and pictures, above its exchange. */
+function LoopAim({ loop, pictures }: { loop: ChatLoop; pictures: string }) {
+  if (!loop.brief && !loop.refs?.length) return null;
+  return <div className="chat-loop-aim">
+    <p className="chat-agent">Aim</p>
+    {loop.brief && <p>{loop.brief}</p>}
+    {!!loop.refs?.length && <div className="chat-pics">{loop.refs.map(p => <a key={p.id} href={pictures + p.file} target="_blank" rel="noreferrer" title={p.name ?? p.id}>
+      <img src={pictures + p.file} alt={p.name ?? 'Reference picture'} loading="lazy" /></a>)}</div>}
+  </div>;
+}
+
+/** The review loop's agents as the chat names them. */
+const AGENT_LABEL: Record<LoopAgent, string> = { reviewer: 'Reviewer', fixer: 'Fixer' };
+
+/** How a review loop stands: its round and who works now, or how it ended. */
+function LoopLine({ loop }: { loop: ChatLoop }) {
+  const round = loop.round > loop.max ? 'last check' : `round ${loop.round} of ${loop.max}`;
+  const now = `${loop.step === 'fix' ? 'the fixer carries out the comments' : loop.step === 'review' ? 'the reviewer looks at the frames' : 'the reviewer checks the fixes'}${loop.on ? ` on ${loop.on}` : ''}`;
+  const ended = { accepted: 'done: nothing left open', rounds: `out of rounds: what is open is yours`, stopped: 'stopped', failed: `failed${loop.error ? `: ${loop.error}` : ''}` } as const;
+  return <p className={`chat-loop-line ${loop.status}`}>Review loop · {loop.status === 'running' ? `${round} · ${now}` : ended[loop.status]}</p>;
+}
+
+function Live({ turn, live, here, agent }: { turn: ChatTurn; live: ChatState['live']; here?: string; agent?: LoopAgent }) {
   return <div className="chat-msg chat-assistant chat-live">
+    {agent && <p className="chat-agent">{AGENT_LABEL[agent]}</p>}
     <Steps parts={turn.parts} here={here} open />
     {turn.text && <Markdown text={turn.text} here={here} />}
     {live.approvals.map(a => <div key={a.id} className={`chat-approval ${a.auto ? a.status : 'waiting'}`}><div className="chat-approval-head"><strong>{a.title}</strong><span className="chat-status">{a.auto ? (a.status === 'failed' ? 'failed' : 'ran without asking') : 'will need your OK'}</span></div></div>)}

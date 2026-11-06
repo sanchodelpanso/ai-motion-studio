@@ -3,7 +3,7 @@
 // engine answers from a script while its tools write what they did, which ends in the chat as one answer with its
 // steps, pictures, changes and requests.
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import JSZip from 'jszip';
 import { existsSync } from 'node:fs';
 import os from 'node:os';
@@ -21,7 +21,7 @@ const { routeDocs, routePatterns, requestTypes, typeDefs } = await import('../to
 const { copyAssets } = await import('../tools/asset-job.ts');
 const { describeRef, search, catalog, refOptions } = await import('../tools/chat/index.ts');
 const { runTurn, labelOf } = await import('../tools/chat/turn.ts');
-const { addEffect, readChat, readTurn, writeChat } = await import('../tools/chat/store.ts');
+const { addEffect, compactChat, keepText, readChat, readTurn, writeChat } = await import('../tools/chat/store.ts');
 const { clipSheet, readAttached } = await import('../tools/chat/files.ts');
 const { isAnimatedPicture } = await import('../src/chat/types.ts');
 const { undo } = await import('../tools/vite-chat.ts');
@@ -324,6 +324,32 @@ test('a chat set to run by itself: told so, woken by a run ending with what happ
   assert.match(seen.prompt, /## The creator says now\nHi/);
 });
 
+test('calls of one tool side by side: each step gets its own result, by the call\'s id, else in the order they were made', async () => {
+  const at = Date.now();
+  await writeChat({ id: 'test-side-1', scope: 'dst-board', title: 'Side by side', at, updated: at, engine: { engine: 'claude', model: 'opus' }, approvals: [], changes: [], cost: 0,
+    messages: [{ id: 'u1', role: 'user', at, text: 'Look at both' }] });
+  await runTurn({
+    scope: 'dst-board', chat: 'test-side-1', turn: 't1',
+    run: async ({ onEvent }) => {
+      onEvent({ type: 'tool', name: 'read', arguments: { ref: '@board:dst-board/one' }, id: 'call-1' });
+      onEvent({ type: 'tool', name: 'read', arguments: { ref: '@board:dst-board/two' }, id: 'call-2' });
+      onEvent({ type: 'result', name: 'read', ok: false, summary: 'two failed', detail: '', images: 0, id: 'call-2' });
+      onEvent({ type: 'result', name: 'read', ok: true, summary: 'one read', detail: '', images: 0, id: 'call-1' });
+      // a runner whose stream gives no ids: the oldest call still waiting
+      onEvent({ type: 'tool', name: 'find', arguments: { query: 'a' } });
+      onEvent({ type: 'tool', name: 'find', arguments: { query: 'b' } });
+      onEvent({ type: 'result', name: 'find', ok: true, summary: 'found a', detail: '', images: 0 });
+      onEvent({ type: 'result', name: 'find', ok: false, summary: 'b failed', detail: '', images: 0 });
+      return { text: 'Looked.' };
+    },
+  });
+  const parts = (await readChat('dst-board', 'test-side-1')).messages.at(-1)!.parts!;
+  assert.deepEqual(parts.map(p => p.type === 'tool' ? `${p.label} · ${p.summary} · ${p.ok}` : ''), [
+    'read @board:dst-board/one · one read · true', 'read @board:dst-board/two · two failed · false',
+    `${labelOf('find', { query: 'a' })} · found a · true`, `${labelOf('find', { query: 'b' })} · b failed · false`,
+  ]);
+});
+
 test('a file attached to a message: named in the prompt, and read as its words, sheets or what it is', async () => {
   const dir = path.join(tmp, 'attached');
   await mkdir(dir, { recursive: true });
@@ -562,6 +588,38 @@ test('grep finds every place a storyboard names a thing: plan fields, themes, dr
   assert.equal(labelOf('look_at', { board: 'b', scene: 's', cut: true, stretch: { from: 0, to: 2 } }), 'look at the cut into @board:b/s from 0 to 2 s');
 });
 
+test('the motion graph files an undo puts back are kept beside the chat, each text once, not in it; a chat from before slims as it is written', async () => {
+  const big = (n: number) => JSON.stringify({ v: n, pad: 'x'.repeat(200_000) });
+  const rel = 'storyboards/motion/kept-board.json', file = path.join(tmp, rel), where = { scope: 'dst-board', chat: 'test-chat-kept' };
+  await mkdir(path.dirname(file), { recursive: true });
+  const at = Date.now(), change = (id: string, was: string, after: string) => ({ id, turn: 't', at, board: 'dst-board', what: id, undo: { kind: 'motion-files' as const, files: [{ path: rel, was, after }] } });
+  // a chat from before, its texts inline: two changes in a row, the first one's after the second one's was
+  await writeChat({ id: 'test-chat-kept', scope: 'dst-board', title: 'K', at, updated: at, engine: { engine: 'claude', model: 'opus' }, approvals: [], messages: [], cost: 0, changes: [change('c1', big(0), big(1)), change('c2', big(1), big(2))] });
+  const raw = await readFile(path.join(tmp, 'chats', 'dst-board', 'test-chat-kept.json'), 'utf8');
+  assert.ok(raw.length < 4000, `the chat file is ${raw.length} characters`);
+  assert.equal((await readdir(path.join(tmp, 'chats', 'dst-board', 'test-chat-kept', 'kept'))).length, 3);
+  // taken back newest first, each putting its file back only while it is as the change left it
+  await writeFile(file, big(2));
+  const { changes } = await readChat('dst-board', 'test-chat-kept');
+  await undo(changes[1], where);
+  assert.equal(await readFile(file, 'utf8'), big(1));
+  await undo(changes[1], where);
+  assert.equal(await readFile(file, 'utf8'), big(1));
+  await undo(changes[0], where);
+  assert.equal(await readFile(file, 'utf8'), big(0));
+  // a file the change made goes again; kept texts are read from their chat, which has to be named
+  await undo({ ...changes[0], undo: { kind: 'motion-files', files: [{ path: rel, was: null, after: await keepText('dst-board', 'test-chat-kept', big(0)) }] } }, where);
+  assert.ok(!existsSync(file));
+  await assert.rejects(undo(changes[0]), /kept in its chat/);
+  // one a process from before wrote with its texts inline is written again with them kept, the texts it shares kept once
+  const own = path.join(tmp, 'chats', 'dst-board', 'test-chat-kept.json');
+  await writeFile(own, JSON.stringify({ ...(await readChat('dst-board', 'test-chat-kept')), changes: [change('c1', big(0), big(1)), change('c3', big(1), big(3))] }));
+  assert.equal(await compactChat('dst-board', 'test-chat-kept'), true);
+  assert.ok((await readFile(own, 'utf8')).length < 4000);
+  assert.equal((await readdir(path.join(tmp, 'chats', 'dst-board', 'test-chat-kept', 'kept'))).length, 4);
+  assert.equal(await compactChat('dst-board', 'test-chat-kept'), false);
+});
+
 test('decisions: kept for every chat on a storyboard, given to each answer, changed, forgotten and taken back', async () => {
   const { rememberDecision, forgetDecision, readDecisions } = await import('../tools/chat/decisions.ts');
   const { decision } = await rememberDecision('dst-board', '  Meta lives in the hub as an engine,\n never on a plot  ');
@@ -589,4 +647,171 @@ test('a scene edit refused says which field and what an edit can change', async 
   assert.equal(readSceneEdit({ beats: [], keep: ['a'], camera: 'low' }), null);
   assert.match(sceneEditProblem({ beats: [], keep: ['a'], camera: 'low' }), /An edit changes title, .*keep.*; not camera \(a camera move goes in beats or motion/);
   assert.match(sceneEditProblem({ motion: 'slow' }), /motion, keep, assumes and establishes lists of text/);
+});
+
+test('a review loop: the reviewer comments on areas, the fixer answers, the reviewer accepts or opens again, rounds at most', async () => {
+  const { mergeStoryboard, checkStoryboard, NOTE_REVIEWER } = await import('../src/storyboard/types.ts');
+  const { updateStoryboard } = await import('../tools/storyboard-store.ts');
+  const { runLoop, loopNotes, afterReview, accepted, fixTask, reviewTask } = await import('../tools/chat/review-loop.ts');
+  const { LOOP_GUIDE } = await import('../tools/chat/prompt.ts');
+  const { chatServer, REVIEWER_TOOLS, fixerTools } = await import('../tools/chat/turn.ts');
+
+  // A note by the reviewer keeps who wrote it; a reply is added after the others; declined and done are each cleared by null.
+  const doc = await readStoryboard('dst-board'), s = doc.scenes.find(x => x.id === 'memory-layout')!;
+  let d = mergeStoryboard(doc, { notes: { add: [{ id: 'rv1abc', start: s.start + 2, end: s.start + 3, text: '[layout] The label sits on the box.\n[Area: x 10–30%, y 20–40% of the frame]', at: 5, by: NOTE_REVIEWER }] } });
+  d = mergeStoryboard(d, { notes: { change: { rv1abc: { declined: { at: 6, reason: 'It reads.' } } } } });
+  assert.equal(d.sequence!.notes![0].declined?.reason, 'It reads.');
+  d = mergeStoryboard(d, { notes: { change: { rv1abc: { declined: null, done: { at: 7, reply: 'Moved the label up.' } } } } });
+  d = mergeStoryboard(d, { notes: { change: { rv1abc: { reply: { by: NOTE_REVIEWER, at: 8, text: 'Clear now.', verdict: 'accepted' } } } } });
+  const n = d.sequence!.notes![0];
+  assert.equal(n.by, NOTE_REVIEWER);
+  assert.equal(n.declined, undefined);
+  assert.equal(n.done?.reply, 'Moved the label up.');
+  assert.deepEqual(n.replies?.map(r => r.verdict), ['accepted']);
+  assert.ok(accepted(n));
+  assert.deepEqual(checkStoryboard(d).errors, []);
+
+  // Its comments are those on the chapter's scenes since it started; it stops when none is open, or out of rounds.
+  const loop = { kind: 'review' as const, chapter: 'memory', scenes: ['memory-layout'], round: 1, max: 3, step: 'review' as const, status: 'running' as const, started: 1 };
+  assert.deepEqual(loopNotes(d, loop).map(x => x.id), ['rv1abc']);
+  assert.deepEqual(loopNotes(d, { ...loop, started: 10 }), []);
+  assert.deepEqual(loopNotes(d, { ...loop, scenes: ['two-questions'] }), []);
+  assert.equal(afterReview(0, 2, 3), 'accepted');
+  assert.equal(afterReview(2, 3, 3), 'fix');
+  assert.equal(afterReview(2, 4, 3), 'rounds');
+  assert.match(reviewTask(doc, null, loop), /@board:dst-board\/memory-layout .*Important moments: [\d., ]+ s into it/);
+  const reopened = mergeStoryboard(d, { notes: { change: { rv1abc: { done: null, reply: { by: NOTE_REVIEWER, at: 9, text: 'Still over the box at 3 s.', verdict: 'reopened' } } } } });
+  assert.match(fixTask(reopened, null, { ...loop, round: 2, step: 'fix' }, loopNotes(reopened, loop)), /Comment 1 \(id rv1abc\)[^]*Opened again by the reviewer: "Still over the box at 3 s\."/);
+
+  // The reviewer's turns are served only the tools that look and comment.
+  assert.equal(chatServer('dst-board', 'c', 't', REVIEWER_TOOLS).env?.CS_MOTION_TOOLS, REVIEWER_TOOLS.join(','));
+  assert.equal(chatServer('dst-board', 'c', 't').env?.CS_MOTION_TOOLS, undefined);
+  // The fixer's, those that change what its board is made of: canvas code here, a 3D world's graph and stills there;
+  // never the creator's own (sketches, stills, decisions).
+  const world = { look: { dim: '3d', library: 'black-studio' }, sequences: {} } as unknown as Parameters<typeof fixerTools>[0];
+  assert.ok(fixerTools(null).includes('edit_drawing') && !fixerTools(null).includes('edit_motion'));
+  assert.ok(fixerTools(world).includes('edit_motion') && fixerTools(world).includes('still3d') && !fixerTools(world).includes('edit_drawing'));
+  for (const t of ['sketch', 'set_stills', 'remember', 'comment', 'review_note']) assert.ok(!fixerTools(null).includes(t) && !fixerTools(world).includes(t), t);
+
+  // A whole loop with engines that answer from a script: round 1 the reviewer leaves a comment, the fixer marks it
+  // done; the check opens it again; the fixer goes again; the second check accepts it, and the loop ends there.
+  await writeChat({ id: 'test-loop-1', scope: 'dst-board', title: 'Review & improve · 2 Memory', at: Date.now(), updated: Date.now(), engine: { engine: 'claude', model: 'opus' }, messages: [], approvals: [], changes: [], cost: 0, auto: true,
+    loop: { ...loop, started: Date.now() } });
+  const asked: { agent: string; system: string; prompt: string }[] = [];
+  let checks = 0;
+  const status = await runLoop('dst-board', 'test-loop-1', new AbortController().signal, () => undefined, async ({ system, prompt }) => {
+    const agent = /The review loop asks you, the (\w+), now/.exec(prompt)?.[1] ?? '?';
+    asked.push({ agent, system, prompt });
+    const b = await readStoryboard('dst-board'), mine = b.sequence?.notes?.find(x => x.by === NOTE_REVIEWER && x.at >= (b.sequence?.notes?.[0]?.at ?? 0) && x.id === 'rv2abc');
+    if (agent === 'reviewer' && !mine) await updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { add: [{ id: 'rv2abc', start: s.start + 1, end: s.start + 2, text: '[light] Too dark.\n[Area: x 0–50%, y 0–50% of the frame]', at: Date.now(), by: NOTE_REVIEWER }] } }));
+    else if (agent === 'fixer') await updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { change: { rv2abc: { done: { at: Date.now(), reply: 'Lit it.' }, declined: null } } } }));
+    else if (agent === 'reviewer') await updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { change: { rv2abc: ++checks === 1
+      ? { done: null, reply: { by: NOTE_REVIEWER, at: Date.now(), text: 'Still dark on the left.', verdict: 'reopened' } }
+      : { reply: { by: NOTE_REVIEWER, at: Date.now(), text: 'Right now.', verdict: 'accepted' } } } } }));
+    return { text: `${agent} answered.` };
+  });
+  assert.equal(status, 'accepted');
+  assert.deepEqual(asked.map(a => a.agent), ['reviewer', 'fixer', 'reviewer', 'fixer', 'reviewer']);
+  assert.ok(asked[0].system.endsWith(LOOP_GUIDE.reviewer) && asked[1].system.endsWith(LOOP_GUIDE.fixer));
+  // what the loop's agents are given: no catalog, web or creator's workflows; the reviewer nothing on how to change;
+  // each task alone, without the conversation before it or the plans of the scenes it names
+  for (const a of asked) {
+    assert.doesNotMatch(a.system, /THE CATALOG|THE WEB|The catalog below|CONCEPT SKETCHES|WHAT WAITS FOR THE CREATOR'S OK|THIS CHAT RUNS BY ITSELF/);
+    assert.match(a.system, /THE CREATOR'S DECISIONS/);
+    assert.doesNotMatch(a.prompt, /## The conversation so far|## What their references point to/);
+  }
+  assert.doesNotMatch(asked[0].system, /BY HAND, WITHOUT A RUN|WHAT YOU CHANGE AT ONCE/);
+  assert.match(asked[1].system, /BY HAND, WITHOUT A RUN/);
+  assert.match(asked[2].prompt, /Check 1 of 3[^]*Comment \d+ on @board:dst-board\/memory-layout[^]*the fixer: done, "Lit it\."/);
+  assert.match(asked[3].prompt, /Opened again by the reviewer: "Still dark on the left\."/);
+  const after = await readChat('dst-board', 'test-loop-1');
+  assert.equal(after.loop?.status, 'accepted');
+  assert.deepEqual(after.messages.filter(m => m.role === 'assistant').map(m => m.agent), ['reviewer', 'fixer', 'reviewer', 'fixer', 'reviewer']);
+  assert.match(after.messages.at(-1)!.text, /Review loop done: nothing is open \(1 comment in 2 rounds, every fix accepted\)/);
+});
+
+test('a review loop on the whole video, with an aim and a picture: a first look, then chapter by chapter; what holds across every scene fixed first', async () => {
+  const { mergeStoryboard, NOTE_REVIEWER } = await import('../src/storyboard/types.ts');
+  const { updateStoryboard } = await import('../tools/storyboard-store.ts');
+  const { runLoop, groupsOf, scopeLabel, fixTask, across } = await import('../tools/chat/review-loop.ts');
+  const doc = await readStoryboard('dst-board');
+  const loop = { kind: 'review' as const, scope: 'video' as const, scenes: ['two-questions', 'memory-layout'], brief: 'Match the picture: matte board, soft light from the top left.',
+    refs: [{ id: 'img-ref1', file: 'img-ref1.png', mime: 'image/png', name: 'board.png' }], round: 1, max: 3, step: 'review' as const, status: 'running' as const, started: Date.now() };
+  assert.equal(scopeLabel(doc, loop), 'the whole video');
+  assert.deepEqual(groupsOf(doc, loop).map(g => [g.label, g.scenes.map(s => s.id)]), [['chapter 1 (1 of the 2 drawn), "Question"', ['two-questions']], ['chapter 2 (2 of the 2 drawn), "Memory"', ['memory-layout']]]);
+  assert.deepEqual(groupsOf(doc, { ...loop, scope: 'scene', scenes: ['memory-layout'] }).map(g => g.label), [`the scene @board:dst-board/memory-layout "${doc.scenes[1].title}"`]);
+  // a comment with a picture: the fixer is told the picture's id, to look at it
+  const withPicture = { id: 'rvp1', n: 9, start: 15, end: 16, text: '[material] The board shines.\n[Area: x 0–50%, y 0–50% of the frame]', at: Date.now(), by: NOTE_REVIEWER, images: ['refs/review-img-cut42.jpg'] };
+  assert.match(fixTask(doc, null, loop, [withPicture], groupsOf(doc, loop)[1]), /Comment 9 \(id rvp1\) on @board:dst-board\/memory-layout[^]*How it should look: img-cut42 \(attachment\)[^]*The creator's aim for this loop: "Match the picture/);
+
+  await writeChat({ id: 'test-loop-video', scope: 'dst-board', title: 'Review & improve · Whole video', at: Date.now(), updated: Date.now(), engine: { engine: 'claude', model: 'opus' }, messages: [], approvals: [], changes: [], cost: 0, auto: true, loop });
+  const asked: string[] = [];
+  const add = (id: string, start: number, end: number, text: string) => updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { add: [{ id, start, end, text, at: Date.now(), by: NOTE_REVIEWER }] } }));
+  const change = (id: string, c: object) => updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { change: { [id]: c } } }));
+  const status = await runLoop('dst-board', 'test-loop-video', new AbortController().signal, () => undefined, async ({ prompt }) => {
+    const now = prompt.slice(prompt.lastIndexOf('The review loop asks you')), agent = /asks you, the (\w+)/.exec(now)?.[1];
+    const step = /its first look/.test(now) ? 'survey' : /part 1 of 2/.test(now) ? 'chapter 1' : /part 2 of 2/.test(now) ? 'chapter 2'
+      : /These hold across every scene/.test(now) ? 'fix across' : agent === 'fixer' ? 'fix chapter' : /across every scene/.test(now) ? 'check across' : 'check chapter';
+    asked.push(step);
+    assert.match(now, /The creator's aim for this loop: "Match the picture[^]*img-ref1 \(board\.png\)/, step);
+    if (step === 'survey') await add('rvall', 0, 32.5, '[material] The board is glossy; the picture\'s is matte.\n[Across every scene the loop reviews]');
+    if (step === 'chapter 1') { assert.match(now, /Comments across every scene left already[^]*glossy/); await add('rvq1', 3, 4, '[light] Too flat.\n[Area: x 0–40%, y 0–40% of the frame]'); }
+    if (step === 'fix across') { assert.doesNotMatch(now, /Too flat/); await change('rvall', { done: { at: Date.now(), reply: 'Roughness up in the look.' }, declined: null }); }
+    if (step === 'fix chapter') { assert.match(now, /Too flat/); await change('rvq1', { done: { at: Date.now(), reply: 'Key light from the top left.' }, declined: null }); }
+    if (step === 'check across') await change('rvall', { reply: { by: NOTE_REVIEWER, at: Date.now(), text: 'Matte now.', verdict: 'accepted' } });
+    if (step === 'check chapter') await change('rvq1', { reply: { by: NOTE_REVIEWER, at: Date.now(), text: 'Lit.', verdict: 'accepted' } });
+    return { text: `${step} answered.` };
+  });
+  assert.equal(status, 'accepted');
+  assert.deepEqual(asked, ['survey', 'chapter 1', 'chapter 2', 'fix across', 'fix chapter', 'check across', 'check chapter']);
+  const after = await readChat('dst-board', 'test-loop-video'), tasks = after.messages.filter(m => m.role === 'user');
+  // the creator's picture goes with the first task alone; the aim is named in every one
+  assert.deepEqual(tasks.map(m => m.images?.map(i => i.id) ?? []), [['img-ref1'], [], [], [], [], [], []]);
+  assert.ok(across((await readStoryboard('dst-board')).sequence!.notes!.find(n => n.id === 'rvall')!));
+  assert.match(after.messages.at(-1)!.text, /Review loop done: nothing is open \(2 comments in 1 round, every fix accepted\)/);
+});
+
+test('a guide without some of its parts: the part under each heading runs to the next heading', async () => {
+  const { withoutParts } = await import('../tools/chat/prompt.ts');
+  const guide = 'Opening line.\n\nTHE STUDIO\nWhat it is.\n\nBUDGET\nFive dollars.\n\nHOW TO ANSWER\n- Short.';
+  assert.equal(withoutParts(guide, ['BUDGET']), 'Opening line.\n\nTHE STUDIO\nWhat it is.\n\nHOW TO ANSWER\n- Short.');
+  assert.equal(withoutParts('A\nTHE STUDIO\nx\nA SCENE INSIDE A SHOT\ny', ['THE STUDIO']), 'A\nA SCENE INSIDE A SHOT\ny');
+});
+
+test('where each node shows: once where it stays put, at each moment where it moves, the whole frame in one line', async () => {
+  const { whereNodes } = await import('../tools/chat/where-nodes.ts');
+  const frames = [
+    { t: 1, nodes: [{ id: 'board', type: 'mobo', rect: [0, 0, 1600, 900] }, { id: 'die', type: 'die', rect: [160, 90, 320, 180] }, { id: 'cap', type: 'label', rect: [800, 450, 160, 90] }, { id: 'edge', type: 'bus', rect: [1596, 0, 4, 900] }] },
+    { t: 2, nodes: [{ id: 'board', type: 'mobo', rect: [0, 0, 1600, 900] }, { id: 'die', type: 'die', rect: [176, 90, 320, 180] }, { id: 'cap', type: 'label', rect: [0, 0, 160, 90] }] },
+  ];
+  assert.equal(whereNodes(frames), 'Over the whole frame: board (mobo).\ndie: x 10–31%, y 10–30%\ncap (label): 1 s x 50–60%, y 50–60%; 2 s x 0–10%, y 0–10%');
+});
+
+test('a take summary: its clips one line each while they fit, read by scene, node or clip, an id it has not answered with the ones near it', async () => {
+  const { takeSummary } = await import('../tools/storyboard-api/motion.ts');
+  const word = (said: string, at: number) => ({ part: 'p1', word: 0, said, at, lead: 0, by: 'hand' });
+  const seq = {
+    scene: 'chip', instances: [{ id: 'camera', type: 'camera', about: 'The camera.', at: { x: 0, y: 0 } }, { id: 'die', type: 'die', about: 'The silicon.', at: { x: 1, y: 2, z: 3 }, params: { gap: 2 } }],
+    clips: [{ id: 'cam-1', target: 'camera', verb: 'keys', channel: 'orbit', keys: [[0, null], [1, [0, 0, 1]]], start: word('Look', 1), length: 2, by: 'hand' },
+      { id: 'cam-3', target: 'camera', verb: 'keys', channel: 'orbit', keys: [[0, null], [1, [0, 0, 2]]], start: { at: 4 }, length: 1, by: 'model' },
+      { id: 'die-open-0', target: 'die', verb: 'drive', channel: 'open', to: 1, start: { at: 2 }, length: 1, by: 'hand' }],
+  };
+  const sv = { key: 'chip@v1', scene: 'chip', index: 0, title: 'The chip', duration: 6, seq, laid: [], solved: [['cam-1', [1, 3]], ['cam-3', [4, 5]], ['die-open-0', [2, 3]]], dropped: [], anchors: {}, parts: [], problems: [], coded: ['die'], sheets: {} };
+  const view = { look: 'Black Studio (3D)', defs: { die: { type: 'die', about: 'A die.' } }, coded: ['die'], scenes: [sv], play: { chip: 'chip@v1' } };
+  const doc = { id: 'b', scenes: [] } as unknown as Parameters<typeof takeSummary>[0];
+  const ask = (q = '') => takeSummary(doc, view as unknown as Parameters<typeof takeSummary>[1], sv as unknown as Parameters<typeof takeSummary>[2], new URLSearchParams(q));
+  const [, all] = ask() as [number, { clips: string[]; nodes: string[]; types: string[] }];
+  assert.deepEqual(all.clips, ['cam-1 · camera · keys orbit · 1–3 s · on "Look" · by hand', 'cam-3 · camera · keys orbit · 4–5 s', 'die-open-0 · die · open → 1 · 2–3 s · by hand']);
+  assert.deepEqual(all.nodes, ['camera (camera) at 0, 0 — The camera.', 'die (die) at 1, 2, 3 — The silicon.']);
+  assert.deepEqual(all.types, ['die: A die.']);
+  const [, one] = ask('node=die') as [number, { nodes: { id: string; params: object }[]; clips: string[] }];
+  assert.deepEqual([one.nodes[0].params, one.clips], [{ gap: 2 }, ['die-open-0 · die · open → 1 · 2–3 s · by hand']]);
+  const [, scene] = ask('scene=chip') as [number, { clips: string[] }];
+  assert.equal(scene.clips.length, 3);
+  assert.equal(ask('scene=elsewhere')[0], 404);
+  const [code, miss] = ask('clip=cam-2') as [number, { error: string }];
+  assert.equal(code, 404);
+  assert.match(miss.error, /cam-2: none; like it: cam-1 \(1–3 s\), cam-3 \(4–5 s\)/);
+  const [, some] = ask('clip=cam-3,cam-9') as [number, { clips: { id: string; keys: unknown[] }[]; missing: string[] }];
+  assert.deepEqual([some.clips.map(c => c.id), some.missing.length], [['cam-3'], 1]);
 });

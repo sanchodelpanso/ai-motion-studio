@@ -1,0 +1,2173 @@
+{
+ "version": 1,
+ "id": "dark-board-lab",
+ "plan": "graph",
+ "approach": "full-3d",
+ "title": "3D Lab: Dark Board",
+ "kicker": "A 3D motion graph test",
+ "lede": "The Dark Board look: the tour board of language chips and every example part, for Every Programming Language Explained.",
+ "source": "A lab storyboard for the Graph Paper Board 3D look.",
+ "duration": 194.5,
+ "legend": [
+  {
+   "color": "#ff8a1f",
+   "label": "Orange: the signal, what is happening now"
+  },
+  {
+   "color": "#e0343f",
+   "label": "Red: wrong or costly"
+  },
+  {
+   "color": "#2fbf71",
+   "label": "Green: right or done"
+  }
+ ],
+ "categories": {
+  "lab": {
+   "label": "Lab",
+   "color": "#ff8a1f"
+  }
+ },
+ "chapters": [
+  {
+   "id": "lab",
+   "name": "Lab",
+   "title": "Dark Board"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "board",
+   "title": "The tour board",
+   "short": "The tour board",
+   "start": 0,
+   "end": 10,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s The tour board"
+   ],
+   "beats": [
+    [
+     0,
+     "The tour board"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "The tour board",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "die",
+   "title": "Inside a chip: the die",
+   "short": "Inside a chip: the die",
+   "start": 10,
+   "end": 19,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Inside a chip: the die"
+   ],
+   "beats": [
+    [
+     0,
+     "Inside a chip: the die"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Inside a chip: the die",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "box",
+   "title": "Memory boxes",
+   "short": "Memory boxes",
+   "start": 19,
+   "end": 26,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Memory boxes"
+   ],
+   "beats": [
+    [
+     0,
+     "Memory boxes"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Memory boxes",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "move",
+   "title": "Machine moves",
+   "short": "Machine moves",
+   "start": 26,
+   "end": 34,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Machine moves"
+   ],
+   "beats": [
+    [
+     0,
+     "Machine moves"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Machine moves",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "code",
+   "title": "Code on an easel",
+   "short": "Code on an easel",
+   "start": 34,
+   "end": 46,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Code on an easel"
+   ],
+   "beats": [
+    [
+     0,
+     "Code on an easel"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Code on an easel",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "pinout",
+   "title": "A pin-out on the paper",
+   "short": "A pin-out on the paper",
+   "start": 46,
+   "end": 55,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s A pin-out on the paper"
+   ],
+   "beats": [
+    [
+     0,
+     "A pin-out on the paper"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "A pin-out on the paper",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "checker",
+   "title": "The checker at the door",
+   "short": "The checker at the door",
+   "start": 55,
+   "end": 63,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s The checker at the door"
+   ],
+   "beats": [
+    [
+     0,
+     "The checker at the door"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "The checker at the door",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "logo",
+   "title": "Real products on stands",
+   "short": "Real products on stands",
+   "start": 63,
+   "end": 70,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Real products on stands"
+   ],
+   "beats": [
+    [
+     0,
+     "Real products on stands"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Real products on stands",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "collector",
+   "title": "The collector",
+   "short": "The collector",
+   "start": 70,
+   "end": 79.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s The collector"
+   ],
+   "beats": [
+    [
+     0,
+     "The collector"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "The collector",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "value",
+   "title": "Values on a wire",
+   "short": "Values on a wire",
+   "start": 79.5,
+   "end": 88.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Values on a wire"
+   ],
+   "beats": [
+    [
+     0,
+     "Values on a wire"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Values on a wire",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "game",
+   "title": "A game on a phone",
+   "short": "A game on a phone",
+   "start": 88.5,
+   "end": 97.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s A game on a phone"
+   ],
+   "beats": [
+    [
+     0,
+     "A game on a phone"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "A game on a phone",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "display",
+   "title": "The page on the display",
+   "short": "The page on the display",
+   "start": 97.5,
+   "end": 111.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s The page on the display"
+   ],
+   "beats": [
+    [
+     0,
+     "The page on the display"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "The page on the display",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-xray-dive",
+   "title": "Hero: xray-dive",
+   "short": "Hero: xray-dive",
+   "start": 111.5,
+   "end": 121.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: xray-dive"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: xray-dive"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: xray-dive",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-board-open",
+   "title": "Hero: board-open",
+   "short": "Hero: board-open",
+   "start": 121.5,
+   "end": 131.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: board-open"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: board-open"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: board-open",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-ai-chip",
+   "title": "Hero: ai-chip",
+   "short": "Hero: ai-chip",
+   "start": 131.5,
+   "end": 140.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: ai-chip"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: ai-chip"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: ai-chip",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-inside-die",
+   "title": "Hero: inside-die",
+   "short": "Hero: inside-die",
+   "start": 140.5,
+   "end": 150.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: inside-die"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: inside-die"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: inside-die",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-rust-bouncer",
+   "title": "Hero: rust-bouncer",
+   "short": "Hero: rust-bouncer",
+   "start": 150.5,
+   "end": 162.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: rust-bouncer"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: rust-bouncer"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: rust-bouncer",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-python-runs",
+   "title": "Hero: python-runs",
+   "short": "Hero: python-runs",
+   "start": 162.5,
+   "end": 170.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: python-runs"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: python-runs"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: python-runs",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-c-pinout",
+   "title": "Hero: c-pinout",
+   "short": "Hero: c-pinout",
+   "start": 170.5,
+   "end": 180.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: c-pinout"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: c-pinout"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: c-pinout",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  },
+  {
+   "id": "hero-web-display",
+   "title": "Hero: web-display",
+   "short": "Hero: web-display",
+   "start": 180.5,
+   "end": 194.5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s Hero: web-display"
+   ],
+   "beats": [
+    [
+     0,
+     "Hero: web-display"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "Hero: web-display",
+   "purpose": "A lab of the Graph Paper Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.6
+  }
+ ],
+ "brief": {
+  "topic": "The Graph Paper Board look",
+  "audience": {
+   "name": "The creator",
+   "knows": [
+    "The look"
+   ],
+   "newTo": [
+    "How it moves"
+   ]
+  },
+  "minutes": 3.2,
+  "language": "English",
+  "objective": "See the look",
+  "facts": [],
+  "hook": {
+   "mode": "none"
+  }
+ },
+ "assets": [
+  {
+   "id": "logo-css3",
+   "name": "CSS3 logo",
+   "kind": "logo",
+   "description": "The blue CSS3 shield with a white 3, the HTML5 badge's companion, without the CSS wordmark above it.",
+   "scenes": [],
+   "format": "svg",
+   "query": "CSS3 logo shield",
+   "subject": "CSS",
+   "website": "w3.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892657,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-css3-mw22kpjd.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 512,
+    "bytes": 640,
+    "how": "upload",
+    "at": 1793793902668
+   }
+  },
+  {
+   "id": "logo-cpp",
+   "name": "C++ logo",
+   "kind": "logo",
+   "description": "The Standard C++ Foundation's logo (isocpp.org): a faceted blue hexagon with a white C and ++.",
+   "scenes": [],
+   "format": "svg",
+   "query": "Standard C++ Foundation C++ logo",
+   "subject": "C++",
+   "website": "isocpp.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892663,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-cpp-mw22kpj0.svg",
+    "mime": "image/svg+xml",
+    "width": 306,
+    "height": 344.35,
+    "bytes": 1677,
+    "how": "upload",
+    "at": 1793793902655
+   }
+  },
+  {
+   "id": "logo-c",
+   "name": "C logo",
+   "kind": "logo",
+   "description": "The blue hexagon C mark: a white C on a faceted blue hexagon, drawn after the C++ logo. C has no official logo; this public-domain community mark is the one in general use.",
+   "scenes": [],
+   "format": "svg",
+   "query": "C programming language hexagon logo",
+   "subject": "C (programming language)",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892667,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-c-mw22kpiy.svg",
+    "mime": "image/svg+xml",
+    "width": 380,
+    "height": 420,
+    "bytes": 3305,
+    "how": "upload",
+    "at": 1793793902650
+   }
+  },
+  {
+   "id": "logo-html5",
+   "name": "HTML5 logo",
+   "kind": "logo",
+   "description": "W3C's HTML5 badge: the orange shield with a white 5, without the HTML wordmark above it.",
+   "scenes": [],
+   "format": "svg",
+   "query": "HTML5 logo",
+   "subject": "HTML5",
+   "website": "w3.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892670,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-html5-mw22kpjf.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 512,
+    "bytes": 640,
+    "how": "upload",
+    "at": 1793793902668
+   }
+  },
+  {
+   "id": "logo-csharp",
+   "name": "C# logo",
+   "kind": "logo",
+   "description": "Microsoft's C# logo (2023): a purple hexagon with a white C#.",
+   "scenes": [],
+   "format": "svg",
+   "query": "C# logo 2023",
+   "subject": "C Sharp (programming language)",
+   "website": "dotnet.microsoft.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892674,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-csharp-mw22kpj7.svg",
+    "mime": "image/svg+xml",
+    "width": 204.8,
+    "height": 204.8,
+    "bytes": 5429,
+    "how": "upload",
+    "at": 1793793902662
+   }
+  },
+  {
+   "id": "logo-go",
+   "name": "Go logo",
+   "kind": "logo",
+   "description": "Go's logo from go.dev: the italic GO wordmark with speed lines, in Gopher Blue (cyan).",
+   "scenes": [],
+   "format": "svg",
+   "query": "Go programming language logo",
+   "subject": "Go (programming language)",
+   "website": "go.dev",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892677,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-go-mw22kpj5.svg",
+    "mime": "image/svg+xml",
+    "width": 207,
+    "height": 78,
+    "bytes": 1472,
+    "how": "upload",
+    "at": 1793793902660
+   }
+  },
+  {
+   "id": "logo-javascript",
+   "name": "JavaScript logo",
+   "kind": "logo",
+   "description": "The yellow square with a black JS in its lower right corner. JavaScript has no official logo; this community mark (Chris Williams, public domain) is the one in general use.",
+   "scenes": [],
+   "format": "svg",
+   "query": "JavaScript JS logo yellow square",
+   "subject": "JavaScript",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892680,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-javascript-mw22kpj6.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 512,
+    "bytes": 712,
+    "how": "upload",
+    "at": 1793793902662
+   }
+  },
+  {
+   "id": "logo-python",
+   "name": "Python logo",
+   "kind": "logo",
+   "description": "Python's logo without its wordmark: the two interlocked snakes, one blue, one yellow.",
+   "scenes": [],
+   "format": "svg",
+   "query": "Python logo",
+   "subject": "Python (programming language)",
+   "website": "python.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892683,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-python-mw22kpjb.svg",
+    "mime": "image/svg+xml",
+    "width": 110,
+    "height": 110,
+    "bytes": 2107,
+    "how": "upload",
+    "at": 1793793902666
+   }
+  },
+  {
+   "id": "logo-typescript",
+   "name": "TypeScript logo",
+   "kind": "logo",
+   "description": "TypeScript's logo (2020): a blue square with a white TS in its lower right corner.",
+   "scenes": [],
+   "format": "svg",
+   "query": "TypeScript logo",
+   "subject": "TypeScript",
+   "website": "typescriptlang.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892687,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-typescript-mw22kpja.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 512,
+    "bytes": 1729,
+    "how": "upload",
+    "at": 1793793902665
+   }
+  },
+  {
+   "id": "logo-kotlin",
+   "name": "Kotlin logo",
+   "kind": "logo",
+   "description": "Kotlin's logo (since 2021): the K-shaped mark in a purple to pink to orange gradient.",
+   "scenes": [],
+   "format": "svg",
+   "query": "Kotlin logo",
+   "subject": "Kotlin (programming language)",
+   "website": "kotlinlang.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892695,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-kotlin-mw22kpjd.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 511.73,
+    "bytes": 501,
+    "how": "upload",
+    "at": 1793793902668
+   }
+  },
+  {
+   "id": "logo-rust",
+   "name": "Rust logo",
+   "kind": "logo",
+   "description": "The Rust logo from the Rust project's artwork: a cog ring with an R at its centre, all in black. One colour and black: on a dark ground print it in white.",
+   "scenes": [],
+   "format": "svg",
+   "query": "Rust programming language logo",
+   "subject": "Rust (programming language)",
+   "website": "rust-lang.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892698,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-rust-mw22kpj0.svg",
+    "mime": "image/svg+xml",
+    "width": 106,
+    "height": 106,
+    "bytes": 3318,
+    "how": "upload",
+    "at": 1793793902656
+   }
+  },
+  {
+   "id": "logo-php",
+   "name": "PHP logo",
+   "kind": "logo",
+   "description": "PHP's logo from php.net: the black php lettering on a lavender oval.",
+   "scenes": [],
+   "format": "svg",
+   "query": "PHP logo",
+   "subject": "PHP",
+   "website": "php.net",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892701,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-php-mw22kpj9.svg",
+    "mime": "image/svg+xml",
+    "width": 711.2,
+    "height": 383.6,
+    "bytes": 10254,
+    "how": "upload",
+    "at": 1793793902664
+   }
+  },
+  {
+   "id": "logo-r",
+   "name": "R logo",
+   "kind": "logo",
+   "description": "The R Foundation's logo (2016): a blue R in front of a grey ring.",
+   "scenes": [],
+   "format": "svg",
+   "query": "R programming language logo",
+   "subject": "R (programming language)",
+   "website": "r-project.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892704,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-r-mw22kpjg.svg",
+    "mime": "image/svg+xml",
+    "width": 724,
+    "height": 561,
+    "bytes": 2007,
+    "how": "upload",
+    "at": 1793793902668
+   }
+  },
+  {
+   "id": "logo-java",
+   "name": "Java logo",
+   "kind": "logo",
+   "description": "Oracle's Java logo: the blue coffee cup with red-orange steam rising from it, the blue Java wordmark below.",
+   "scenes": [],
+   "format": "svg",
+   "query": "Java programming language logo",
+   "subject": "Java (programming language)",
+   "website": "dev.java",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892707,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-java-mw22kpj6.svg",
+    "mime": "image/svg+xml",
+    "width": 233.55,
+    "height": 428.17,
+    "bytes": 3882,
+    "how": "upload",
+    "at": 1793793902661
+   }
+  },
+  {
+   "id": "logo-swift",
+   "name": "Swift logo",
+   "kind": "logo",
+   "description": "Swift's bird from swift.org: the orange swift in flight on its own, without the rounded square or the wordmark.",
+   "scenes": [],
+   "format": "svg",
+   "query": "Swift programming language logo",
+   "subject": "Swift (programming language)",
+   "website": "swift.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793793892710,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-swift-mw22kpjg.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 512,
+    "bytes": 946,
+    "how": "upload",
+    "at": 1793793902668
+   }
+  },
+  {
+   "id": "logo-macos",
+   "name": "macOS logo",
+   "kind": "logo",
+   "description": "Apple's black macOS wordmark (2017)",
+   "scenes": [
+    "c-runs"
+   ],
+   "format": "svg",
+   "query": "macOS wordmark",
+   "subject": "macOS",
+   "website": "apple.com/macos",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060414,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-macos-mw239ivm.svg",
+    "mime": "image/svg+xml",
+    "width": 248.05,
+    "height": 58.24,
+    "bytes": 2523,
+    "how": "upload",
+    "at": 1793795060435
+   }
+  },
+  {
+   "id": "logo-windows",
+   "name": "Windows logo",
+   "kind": "logo",
+   "description": "The current Windows logo (2021): four blue panes beside the blue Windows wordmark; also for the Windows PC device",
+   "scenes": [
+    "c-runs",
+    "rust-runs",
+    "cs-runs",
+    "cs-pinout",
+    "java-wall",
+    "java-vm",
+    "java-strict"
+   ],
+   "format": "svg",
+   "query": "Windows logo 2021",
+   "subject": "Microsoft Windows",
+   "website": "microsoft.com/windows",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060418,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-windows-mw239ivq.svg",
+    "mime": "image/svg+xml",
+    "width": 871.82,
+    "height": 184.24,
+    "bytes": 4463,
+    "how": "upload",
+    "at": 1793795060439
+   }
+  },
+  {
+   "id": "logo-apple",
+   "name": "Apple logo",
+   "kind": "logo",
+   "description": "Apple's black bitten-apple logo, for the Mac device",
+   "scenes": [
+    "java-wall",
+    "java-vm",
+    "java-strict"
+   ],
+   "format": "svg",
+   "query": "Apple logo",
+   "subject": "Apple Inc.",
+   "website": "apple.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060421,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-apple-mw239ivz.svg",
+    "mime": "image/svg+xml",
+    "width": 814,
+    "height": 1000,
+    "bytes": 683,
+    "how": "upload",
+    "at": 1793795060449
+   }
+  },
+  {
+   "id": "logo-linux",
+   "name": "Linux logo",
+   "kind": "logo",
+   "description": "Tux, the Linux penguin, the mascot used as Linux's logo; also for the Linux server device",
+   "scenes": [
+    "c-runs",
+    "rust-runs",
+    "java-wall",
+    "java-vm",
+    "java-strict",
+    "java-wordy"
+   ],
+   "format": "svg",
+   "query": "Tux Linux logo",
+   "subject": "Linux",
+   "website": "kernel.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060424,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-linux-mw239iw1.svg",
+    "mime": "image/svg+xml",
+    "width": 432,
+    "height": 512,
+    "bytes": 49968,
+    "how": "upload",
+    "at": 1793795060450
+   }
+  },
+  {
+   "id": "logo-nasa",
+   "name": "NASA logo",
+   "kind": "logo",
+   "description": "NASA's meatball insignia (2023 colours): blue disc with stars, a red chevron, a white orbit and white NASA lettering",
+   "scenes": [
+    "c-runs",
+    "py-runs"
+   ],
+   "format": "svg",
+   "query": "NASA meatball logo",
+   "subject": "NASA",
+   "website": "nasa.gov",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060463,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-nasa-mw239iwz.svg",
+    "mime": "image/svg+xml",
+    "width": 110,
+    "height": 92,
+    "bytes": 6569,
+    "how": "upload",
+    "at": 1793795060484
+   }
+  },
+  {
+   "id": "logo-bell-labs",
+   "name": "Bell Labs logo",
+   "kind": "logo",
+   "description": "Bell Laboratories' logo of the C and C++ years: Saul Bass's 1969 Bell System bell in a circle beside the words Bell Laboratories",
+   "scenes": [
+    "c-arrive",
+    "cpp-arrive"
+   ],
+   "format": "svg",
+   "query": "Bell Laboratories logo 1969",
+   "subject": "Bell Labs",
+   "website": "bell-labs.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060468,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-bell-labs-mw239ix7.svg",
+    "mime": "image/svg+xml",
+    "width": 220,
+    "height": 42,
+    "bytes": 33294,
+    "how": "upload",
+    "at": 1793795060492
+   }
+  },
+  {
+   "id": "logo-unix",
+   "name": "UNIX logo",
+   "kind": "logo",
+   "description": "The UNIX trademark logo: green UNIX lettering, An Open Group Standard",
+   "scenes": [
+    "c-arrive",
+    "go-arrive"
+   ],
+   "format": "svg",
+   "query": "UNIX logo Open Group",
+   "subject": "Unix",
+   "website": "opengroup.org/unix",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060473,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-unix-mw239ixb.svg",
+    "mime": "image/svg+xml",
+    "width": 122,
+    "height": 50,
+    "bytes": 14315,
+    "how": "upload",
+    "at": 1793795060496
+   }
+  },
+  {
+   "id": "logo-unreal-engine",
+   "name": "Unreal Engine logo",
+   "kind": "logo",
+   "description": "Unreal Engine's black U in a circle above the UNREAL ENGINE wordmark",
+   "scenes": [
+    "cpp-runs"
+   ],
+   "format": "svg",
+   "query": "Unreal Engine logo",
+   "subject": "Unreal Engine",
+   "website": "unrealengine.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060481,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-unreal-engine-mw239ixk.svg",
+    "mime": "image/svg+xml",
+    "width": 421.6,
+    "height": 512,
+    "bytes": 3484,
+    "how": "upload",
+    "at": 1793795060505
+   }
+  },
+  {
+   "id": "logo-chrome",
+   "name": "Google Chrome logo",
+   "kind": "logo",
+   "description": "Google Chrome's icon (2022): a red, yellow and green ring round a blue centre",
+   "scenes": [
+    "cpp-runs"
+   ],
+   "format": "svg",
+   "query": "Google Chrome icon 2022",
+   "subject": "Google Chrome",
+   "website": "google.com/chrome",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060510,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-chrome-mw239iyd.svg",
+    "mime": "image/svg+xml",
+    "width": 48,
+    "height": 48,
+    "bytes": 1429,
+    "how": "upload",
+    "at": 1793795060534
+   }
+  },
+  {
+   "id": "logo-cloudflare",
+   "name": "Cloudflare logo",
+   "kind": "logo",
+   "description": "Cloudflare's orange cloud above the dark CLOUDFLARE wordmark",
+   "scenes": [
+    "rust-runs"
+   ],
+   "format": "svg",
+   "query": "Cloudflare logo",
+   "subject": "Cloudflare",
+   "website": "cloudflare.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060519,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-cloudflare-mw239iyk.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 169.15,
+    "bytes": 2487,
+    "how": "upload",
+    "at": 1793795060541
+   }
+  },
+  {
+   "id": "logo-aws",
+   "name": "Amazon Web Services logo",
+   "kind": "logo",
+   "description": "The AWS logo: dark aws lettering above Amazon's orange smile arrow",
+   "scenes": [
+    "rust-runs"
+   ],
+   "format": "svg",
+   "query": "Amazon Web Services logo",
+   "subject": "Amazon Web Services",
+   "website": "aws.amazon.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060524,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-aws-mw239iyo.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 306.53,
+    "bytes": 3364,
+    "how": "upload",
+    "at": 1793795060545
+   }
+  },
+  {
+   "id": "logo-microsoft",
+   "name": "Microsoft logo",
+   "kind": "logo",
+   "description": "Microsoft's four-colour square beside the grey Microsoft wordmark (2012)",
+   "scenes": [
+    "rust-runs",
+    "cs-arrive",
+    "ts-arrive",
+    "ts-runs"
+   ],
+   "format": "svg",
+   "query": "Microsoft logo",
+   "subject": "Microsoft",
+   "website": "microsoft.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060531,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-microsoft-mw239iyx.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 109.19,
+    "bytes": 3151,
+    "how": "upload",
+    "at": 1793795060556
+   }
+  },
+  {
+   "id": "logo-stack-overflow",
+   "name": "Stack Overflow logo",
+   "kind": "logo",
+   "description": "Stack Overflow's logo of the survey years 2016 to 2024: the orange stacked tray beside the stack overflow wordmark (before its 2026 black redesign)",
+   "scenes": [
+    "rust-loved"
+   ],
+   "format": "svg",
+   "query": "Stack Overflow logo",
+   "subject": "Stack Overflow",
+   "website": "stackoverflow.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060559,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-stack-overflow-mw239izm.svg",
+    "mime": "image/svg+xml",
+    "width": 800.12,
+    "height": 157.16,
+    "bytes": 6445,
+    "how": "upload",
+    "at": 1793795060580
+   }
+  },
+  {
+   "id": "logo-google",
+   "name": "Google logo",
+   "kind": "logo",
+   "description": "Google's current multicoloured wordmark (2026 colours), as google.com shows it",
+   "scenes": [
+    "go-arrive"
+   ],
+   "format": "svg",
+   "query": "Google logo",
+   "subject": "Google",
+   "website": "google.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060567,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-google-mw23te8f.svg",
+    "mime": "image/svg+xml",
+    "width": 272,
+    "height": 92,
+    "bytes": 1863,
+    "how": "upload",
+    "at": 1793795987537
+   },
+   "earlier": [
+    {
+     "src": "scenes/assets/every-programming-language-explained/logo-google-mw239izx.svg",
+     "mime": "image/svg+xml",
+     "width": 269.59,
+     "height": 81.59,
+     "bytes": 3151,
+     "how": "upload",
+     "at": 1793795060590
+    }
+   ]
+  },
+  {
+   "id": "logo-docker",
+   "name": "Docker logo",
+   "kind": "logo",
+   "description": "Docker's current logo: the blue whale carrying containers beside the blue docker wordmark",
+   "scenes": [
+    "go-runs"
+   ],
+   "format": "svg",
+   "query": "Docker logo",
+   "subject": "Docker (software)",
+   "website": "docker.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060574,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-docker-mw239j07.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 116.44,
+    "bytes": 6770,
+    "how": "upload",
+    "at": 1793795060601
+   }
+  },
+  {
+   "id": "logo-kubernetes",
+   "name": "Kubernetes logo",
+   "kind": "logo",
+   "description": "Kubernetes' blue heptagon with a white ship's wheel beside the kubernetes wordmark (the project's own artwork, CNCF)",
+   "scenes": [
+    "go-runs"
+   ],
+   "format": "svg",
+   "query": "Kubernetes logo",
+   "subject": "Kubernetes",
+   "website": "kubernetes.io",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060579,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-kubernetes-mw239j0a.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 132.82,
+    "bytes": 15421,
+    "how": "upload",
+    "at": 1793795060604
+   }
+  },
+  {
+   "id": "logo-uber",
+   "name": "Uber logo",
+   "kind": "logo",
+   "description": "Uber's black Uber wordmark (2018)",
+   "scenes": [
+    "go-runs"
+   ],
+   "format": "svg",
+   "query": "Uber logo",
+   "subject": "Uber",
+   "website": "uber.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060603,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-uber-mw239j0y.svg",
+    "mime": "image/svg+xml",
+    "width": 926.91,
+    "height": 321.78,
+    "bytes": 3338,
+    "how": "upload",
+    "at": 1793795060627
+   }
+  },
+  {
+   "id": "logo-sun-microsystems",
+   "name": "Sun Microsystems logo",
+   "kind": "logo",
+   "description": "Sun Microsystems' logo: the blue-purple diamond of interlocking sun letters beside the Sun microsystems wordmark",
+   "scenes": [
+    "java-arrive"
+   ],
+   "format": "svg",
+   "query": "Sun Microsystems logo",
+   "subject": "Sun Microsystems",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060616,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-sun-microsystems-mw239j1a.svg",
+    "mime": "image/svg+xml",
+    "width": 129,
+    "height": 56,
+    "bytes": 7742,
+    "how": "upload",
+    "at": 1793795060640
+   }
+  },
+  {
+   "id": "logo-android",
+   "name": "Android logo",
+   "kind": "logo",
+   "description": "Android's green 3D robot head, the bugdroid (Android's own brand file); the earlier file is the 2023 lockup with the Android wordmark",
+   "scenes": [
+    "java-runs"
+   ],
+   "format": "svg",
+   "query": "Android logo",
+   "subject": "Android (operating system)",
+   "website": "android.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060624,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-android-mw23te8p.svg",
+    "mime": "image/svg+xml",
+    "width": 430,
+    "height": 252,
+    "bytes": 22401,
+    "how": "upload",
+    "at": 1793795987545
+   },
+   "earlier": [
+    {
+     "src": "scenes/assets/every-programming-language-explained/logo-android-mw239j1i.svg",
+     "mime": "image/svg+xml",
+     "width": 224.83,
+     "height": 35.45,
+     "bytes": 50754,
+     "how": "upload",
+     "at": 1793795060648
+    }
+   ]
+  },
+  {
+   "id": "logo-minecraft",
+   "name": "Minecraft logo",
+   "kind": "logo",
+   "description": "Minecraft's blocky stone MINECRAFT title logo, as in the game files",
+   "scenes": [
+    "java-runs"
+   ],
+   "format": "png",
+   "query": "Minecraft logo",
+   "subject": "Minecraft",
+   "website": "minecraft.net",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060628,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-minecraft-mw239j1m.png",
+    "mime": "image/png",
+    "width": 763,
+    "height": 131,
+    "bytes": 28305,
+    "how": "upload",
+    "at": 1793795060652,
+    "transparent": true
+   }
+  },
+  {
+   "id": "logo-dotnet",
+   "name": ".NET logo",
+   "kind": "logo",
+   "description": "The .NET logo: white .NET on a purple square",
+   "scenes": [
+    "cs-unity",
+    "cs-split",
+    "cs-stutter"
+   ],
+   "format": "svg",
+   "query": ".NET logo",
+   "subject": ".NET",
+   "website": "dotnet.microsoft.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060651,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-dotnet-mw239j2h.svg",
+    "mime": "image/svg+xml",
+    "width": 456,
+    "height": 456,
+    "bytes": 1146,
+    "how": "upload",
+    "at": 1793795060681
+   }
+  },
+  {
+   "id": "logo-wikipedia",
+   "name": "Wikipedia logo",
+   "kind": "logo",
+   "description": "Wikipedia's puzzle globe",
+   "scenes": [
+    "php-runs"
+   ],
+   "format": "svg",
+   "query": "Wikipedia logo",
+   "subject": "Wikipedia",
+   "website": "wikipedia.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060664,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-wikipedia-mw23b7e9.svg",
+    "mime": "image/svg+xml",
+    "width": 103,
+    "height": 94,
+    "bytes": 167436,
+    "how": "upload",
+    "at": 1793795138865
+   }
+  },
+  {
+   "id": "logo-gmail",
+   "name": "Gmail logo",
+   "kind": "logo",
+   "description": "Gmail's current M icon (2026) in Google's gradient colours (Google's own file)",
+   "scenes": [
+    "js-runs"
+   ],
+   "format": "svg",
+   "query": "Gmail icon",
+   "subject": "Gmail",
+   "website": "mail.google.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060674,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-gmail-mw23te7e.svg",
+    "mime": "image/svg+xml",
+    "width": 192,
+    "height": 192,
+    "bytes": 1298,
+    "how": "upload",
+    "at": 1793795987499
+   },
+   "earlier": [
+    {
+     "src": "scenes/assets/every-programming-language-explained/logo-gmail-mw239j2v.svg",
+     "mime": "image/svg+xml",
+     "width": 800,
+     "height": 636.36,
+     "bytes": 3683,
+     "how": "upload",
+     "at": 1793795060698
+    }
+   ]
+  },
+  {
+   "id": "logo-vscode",
+   "name": "Visual Studio Code logo",
+   "kind": "logo",
+   "description": "VS Code's blue folded-ribbon icon",
+   "scenes": [
+    "ts-runs"
+   ],
+   "format": "svg",
+   "query": "Visual Studio Code icon",
+   "subject": "Visual Studio Code",
+   "website": "code.visualstudio.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060683,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-vscode-mw239j37.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 512,
+    "bytes": 4450,
+    "how": "upload",
+    "at": 1793795060709
+   }
+  },
+  {
+   "id": "logo-github",
+   "name": "GitHub logo",
+   "kind": "logo",
+   "description": "GitHub's Invertocat mark, black (publisher of the Octoverse report)",
+   "scenes": [
+    "ts-runs"
+   ],
+   "format": "svg",
+   "query": "GitHub Invertocat logo",
+   "subject": "GitHub",
+   "website": "github.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060702,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-github-mw239j3n.svg",
+    "mime": "image/svg+xml",
+    "width": 240,
+    "height": 240,
+    "bytes": 1130,
+    "how": "upload",
+    "at": 1793795060726
+   }
+  },
+  {
+   "id": "logo-instagram",
+   "name": "Instagram logo",
+   "kind": "logo",
+   "description": "Instagram's gradient camera glyph",
+   "scenes": [
+    "py-runs"
+   ],
+   "format": "svg",
+   "query": "Instagram logo",
+   "subject": "Instagram",
+   "website": "instagram.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060711,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-instagram-mw239j3z.svg",
+    "mime": "image/svg+xml",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 8948,
+    "how": "upload",
+    "at": 1793795060736
+   }
+  },
+  {
+   "id": "logo-netflix",
+   "name": "Netflix logo",
+   "kind": "logo",
+   "description": "Netflix's red NETFLIX wordmark",
+   "scenes": [
+    "py-runs"
+   ],
+   "format": "svg",
+   "query": "Netflix logo",
+   "subject": "Netflix",
+   "website": "netflix.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060724,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-netflix-mw239j4c.svg",
+    "mime": "image/svg+xml",
+    "width": 1024,
+    "height": 276.74,
+    "bytes": 1117,
+    "how": "upload",
+    "at": 1793795060750
+   }
+  },
+  {
+   "id": "logo-pytorch",
+   "name": "PyTorch logo",
+   "kind": "logo",
+   "description": "PyTorch's orange-red flame beside the dark PyTorch wordmark (from the PyTorch repository); for the library module's front",
+   "scenes": [
+    "py-runs",
+    "py-puzzle",
+    "py-libraries",
+    "py-wheel"
+   ],
+   "format": "svg",
+   "query": "PyTorch logo",
+   "subject": "PyTorch",
+   "website": "pytorch.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060737,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-pytorch-mw239j4n.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 103.07,
+    "bytes": 1973,
+    "how": "upload",
+    "at": 1793795060759
+   }
+  },
+  {
+   "id": "logo-numpy",
+   "name": "NumPy logo",
+   "kind": "logo",
+   "description": "NumPy's blue cube of blocks forming an N beside the blue NumPy wordmark (from NumPy's branding folder); for the library module's front",
+   "scenes": [
+    "py-libraries",
+    "py-wheel"
+   ],
+   "format": "svg",
+   "query": "NumPy logo",
+   "subject": "NumPy",
+   "website": "numpy.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060749,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-numpy-mw239j4y.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 230.33,
+    "bytes": 3410,
+    "how": "upload",
+    "at": 1793795060772
+   }
+  },
+  {
+   "id": "logo-pandas",
+   "name": "pandas logo",
+   "kind": "logo",
+   "description": "pandas' mark of dark blue bars with a yellow and a pink square beside the dark blue pandas wordmark (from pandas.pydata.org); for the library module's front",
+   "scenes": [
+    "py-libraries",
+    "py-wheel"
+   ],
+   "format": "svg",
+   "query": "pandas logo",
+   "subject": "Pandas (software)",
+   "website": "pandas.pydata.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795060761,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-pandas-mw239j55.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 207.15,
+    "bytes": 2651,
+    "how": "upload",
+    "at": 1793795060777
+   }
+  },
+  {
+   "id": "logo-ecma",
+   "name": "Ecma International logo",
+   "kind": "logo",
+   "description": "Ecma International's logo (orange dot, ecma, INTERNATIONAL): the standards body that publishes JavaScript's official standard, ECMAScript",
+   "scenes": [
+    "not-java"
+   ],
+   "format": "svg",
+   "query": "Ecma International logo",
+   "subject": "Ecma International",
+   "website": "ecma-international.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795987390,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-ecma-mw23te5p.svg",
+    "mime": "image/svg+xml",
+    "width": 340,
+    "height": 120,
+    "bytes": 12895,
+    "how": "upload",
+    "at": 1793795987444
+   }
+  },
+  {
+   "id": "logo-white-house",
+   "name": "The White House logo",
+   "kind": "logo",
+   "description": "The White House mark printed on the cover of the February 2024 ONCD report Back to the Building Blocks: the building drawn in navy above THE WHITE HOUSE, WASHINGTON; the report's publisher",
+   "scenes": [
+    "rust-loved"
+   ],
+   "format": "png",
+   "query": "The White House logo",
+   "subject": "White House",
+   "website": "whitehouse.gov",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795987394,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-white-house-mw23te65.png",
+    "mime": "image/png",
+    "width": 640,
+    "height": 276,
+    "bytes": 7676,
+    "how": "upload",
+    "at": 1793795987455,
+    "transparent": true
+   }
+  },
+  {
+   "id": "logo-netscape",
+   "name": "Netscape logo",
+   "kind": "logo",
+   "description": "Netscape Navigator's white N over a dark horizon on teal, the browser's icon from 1994 to 2007",
+   "scenes": [
+    "js-arrive",
+    "not-java"
+   ],
+   "format": "svg",
+   "query": "Netscape Navigator logo",
+   "subject": "Netscape Navigator",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795987398,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-netscape-mw23te6b.svg",
+    "mime": "image/svg+xml",
+    "width": 128.03,
+    "height": 128,
+    "bytes": 8421,
+    "how": "upload",
+    "at": 1793795987460
+   }
+  },
+  {
+   "id": "logo-youtube",
+   "name": "YouTube logo",
+   "kind": "logo",
+   "description": "YouTube's red play button beside the dark YouTube wordmark (YouTube's own logo file)",
+   "scenes": [
+    "js-runs"
+   ],
+   "format": "svg",
+   "query": "YouTube logo",
+   "subject": "YouTube",
+   "website": "youtube.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795987403,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-youtube-mw23te6c.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 114.47,
+    "bytes": 3234,
+    "how": "upload",
+    "at": 1793795987463
+   }
+  },
+  {
+   "id": "logo-unity",
+   "name": "Unity logo",
+   "kind": "logo",
+   "description": "Unity's black cube mark beside the black Unity wordmark (2021)",
+   "scenes": [
+    "cs-runs",
+    "cs-unity",
+    "cs-pinout",
+    "close-answer"
+   ],
+   "format": "svg",
+   "query": "Unity logo",
+   "subject": "Unity (game engine)",
+   "website": "unity.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795987478,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-unity-mw23te7k.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 172.81,
+    "bytes": 20788,
+    "how": "upload",
+    "at": 1793795987506
+   }
+  },
+  {
+   "id": "logo-wordpress",
+   "name": "WordPress logo",
+   "kind": "logo",
+   "description": "WordPress's W in a circle beside the WordPress wordmark, dark grey (the standard logotype from wordpress.org)",
+   "scenes": [
+    "php-runs",
+    "php-pinout"
+   ],
+   "format": "svg",
+   "query": "WordPress logo",
+   "subject": "WordPress",
+   "website": "wordpress.org",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795987485,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-wordpress-mw23te7n.svg",
+    "mime": "image/svg+xml",
+    "width": 512,
+    "height": 109.71,
+    "bytes": 3735,
+    "how": "upload",
+    "at": 1793795987508
+   }
+  },
+  {
+   "id": "logo-google-maps",
+   "name": "Google Maps logo",
+   "kind": "logo",
+   "description": "Google Maps' current pin icon in Google's gradient colours (Google's own file)",
+   "scenes": [
+    "js-runs"
+   ],
+   "format": "svg",
+   "query": "Google Maps icon",
+   "subject": "Google Maps",
+   "website": "maps.google.com",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1793795987488,
+   "file": {
+    "src": "scenes/assets/every-programming-language-explained/logo-google-maps-mw23te7t.svg",
+    "mime": "image/svg+xml",
+    "width": 192,
+    "height": 192,
+    "bytes": 15275,
+    "how": "upload",
+    "at": 1793795987515
+   }
+  }
+ ]
+}

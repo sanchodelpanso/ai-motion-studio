@@ -991,6 +991,16 @@ What comparing the China AI crash video's two plans showed: the engine never lim
 - **One type per kind of thing in 3D too.** A 3D world on a mixed board is offered the board's types that only 3D worlds place (and a 2D scene none of those); `npm run mg:video` merges what the takes defined for themselves into one board type per name and dimension, a name drawn in both becoming `<name>` and `<name>-3d`.
 - **Whole videos.** `npm run mg:video -- <board>` writes every scene (the chapters side by side, each act opening on a cut), unifies the types, writes every type's code several at once (motion graph writes are serialised through `updateMotion`), and sets every take to play; `npm run export:video -- <board>` runs the app's own export in headless Chrome.
 - **Newsprint Diorama** (`library/looks3d/newsprint-diorama`): the Newsprint Collage made solid, a paper tabletop with cardboard models, cut-letter tiles, paper maps and yarn; and the **collage-depth** approach (mixed): collage boards and paper dioramas in one hand, at high fidelity.
+
+**MG-23 · Shots with no cuts: one take through several scenes (5 November)**
+
+Chapters 1–2 of Every Programming Language Explained v2 are one camera move with no cuts through 14 scenes. The first build sliced one long timeline into 14 takes, using a script outside the app, and every re-voice meant running that script again. Now the engine supports a shot like this directly.
+- **`span`.** A take may list the scenes it plays through, in the video's order, its `scene` first (`"span": ["four-codes", …, "lock-in"]`). Its clock starts where the first scene starts and runs on through the rest, so its `length` is the whole shot. Every scene in the span plays the same take, starting `offset` seconds in. Only the first scene opens on the take's transition; the rest open on a cut, so each scene starts on the frame the one before ended on. The ambient clock (`x.t`) runs on unbroken. `POST …/motion/play` sets a span to play in all of its scenes, and taking it off one scene takes it off all of them.
+- **Words in any scene.** A word ref may name the scene its sentence belongs to (`"scene": "routes"`; the first scene when left out). The take is solved against the voice of all its scenes, laid end to end, so after a re-voice every move follows its own word.
+- **Moves from wherever it is.** A keys clip whose first key is `null` starts from wherever its property is when the clip starts. A move written this way doesn't repeat where it came from, and it still joins up when moves before it shift.
+- **Look and overlay.** `looks` turns the look for particular scenes in the span (a shot that pulls far back needs its fog further off). An overlay is drawn on the take's clock as `draw(c, s, d, x)`: `x.scenes[id]` gives each scene's `[start, end]` and `x.word(scene, text, nth)` the time a word is spoken, so on-screen type lands on the voice too (any 3D take's overlay gets `x`).
+- **Only what shows is built.** A 3D world builds a part the first time it is shown, since a shot's world holds the parts of every scene in it.
+- **First use.** `four-codes@shot` on `every-programming-language-explained-v2`: 51 nodes and 242 clips, all but the 9 before the first word landing on a word. Its export matches the 14-take build at 56 dB PSNR on average over all 7,946 frames.
 ---
 
 **MG-18 · Decisions for the creator**
