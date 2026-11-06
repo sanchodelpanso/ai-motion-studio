@@ -21,7 +21,7 @@ import { boardApi, chapterDraftApi, planApi, stillsApi } from './api.ts';
 import { ENGINE_LABEL, useEngine } from './engine.tsx';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
-import ReviewerComments, { CommentTabs, reviewerComments, type CommentTab } from './ReviewerComments.tsx';
+import ReviewerComments, { CommentTabs, reviewerComments, type CommentStatus, type CommentTab } from './ReviewerComments.tsx';
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
@@ -249,6 +249,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [beatAsk, setBeatAsk] = useState<{ scene: string; k: number; n: number } | null>(null);
   /** Which of the scene's comments its panel shows: the creator's for the agent, or the reviewers'. */
   const [commentTab, setCommentTab] = useState<CommentTab>('agent');
+  /** Which of the creator's comments it lists by how they stand: the open ones, unless asked for the closed or rejected. */
+  const [commentStatus, setCommentStatus] = useState<CommentStatus>('open');
   const toggleAnimaticPanel = (panel: 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review') => {
     // The panels over the right of the page take turns with the Inspector.
     setInspectorOpen(false);
@@ -900,7 +902,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     if (animaticPanel === 'comments') { setAnimaticPanel(''); return; }
     const agentAt = (i: number) => sceneNotes(doc, i).some(n => !n.done), reviewersAt = (i: number) => reviewerComments(doc, doc.scenes[i].id).some(f => !f.resolved);
     const at = agentAt(index) || reviewersAt(index) ? index : doc.scenes.findIndex((_, i) => agentAt(i) || reviewersAt(i));
-    if (at >= 0) { setCommentTab(agentAt(at) ? 'agent' : 'reviewers'); if (at !== index) pick(at); }
+    if (at >= 0) {
+      setCommentTab(agentAt(at) ? 'agent' : 'reviewers');
+      setCommentStatus(sceneNotes(doc, at).some(n => noteState(n) === 'open') || !agentAt(at) ? 'open' : 'rejected');
+      if (at !== index) pick(at);
+    }
     setView('look'); setInspectorOpen(false); setAnimaticPanel('comments');
   };
   return (
@@ -1000,7 +1006,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />}
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
         {view === 'look' && !graphFrame && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} beatAsk={beatAsk} underTimeline={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
-          commenting={animaticPanel === 'comments'} onComments={(open, tab) => { if (tab) setCommentTab(tab); if (open) { setInspectorOpen(false); setAnimaticPanel('comments'); } else toggleAnimaticPanel('comments'); }}
+          commenting={animaticPanel === 'comments'} onComments={(open, tab, status) => { if (tab) setCommentTab(tab); if (status) setCommentStatus(status); if (open) { setInspectorOpen(false); setAnimaticPanel('comments'); } else toggleAnimaticPanel('comments'); }}
           inspecting={editing && inspectorOpen && dockInspector}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
           takes={playedTakes} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
@@ -1008,7 +1014,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           {editing && dockInspector && <SidePanel id="editor-inspector" kicker={tr('Timeline')} title={tr('Inspector')} docked open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>{inspectorBody}</SidePanel>}
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
             <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
-              agent={<SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
+              agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
               reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => setPlayerSeek(p => ({ at: onPlay(at), k: (p?.k ?? 0) + 1 }))} />} />
           </SidePanel>
           <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'scene'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
@@ -1018,7 +1024,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </>}
         {workspace === 'animatic' && graphFrame && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
           <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
-            agent={<SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => { setPlaying(false); seek(onPlay(n.start)); }} />}
+            agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} onPatch={onPatch} onReplace={onReplace} onSeek={n => { setPlaying(false); seek(onPlay(n.start)); }} />}
             reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => { setPlaying(false); seek(onPlay(at)); }} />} />
         </SidePanel>}
         <div className="review-workspace board-player" hidden={!frameShown}>

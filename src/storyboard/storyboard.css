@@ -987,6 +987,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .note-area.reviewer span { background: var(--violet, #b18cff); }
 .sb .note-area.reviewer.spot { width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px; border-radius: 50%; }
 .sb .comment-tabs { margin: 0 0 12px; }
+.sb .status-tabs { justify-self: start; }
 .sb .reviewer-comment blockquote { margin: 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: var(--text-ui); }
 .sb .note-declined-line { margin: 10px 0 0; padding: 8px 12px; border-left: 2px solid var(--warning); border-radius: 0 6px 6px 0; background: color-mix(in oklab, var(--warning) 7%, transparent); font-size: var(--text-ui); color: var(--soft); }
 .sb .note-declined-line b { color: var(--warning); }

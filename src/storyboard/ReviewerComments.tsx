@@ -26,6 +26,16 @@ export function CommentTabs({ agent, reviewers, agentCount, reviewerCount, tab: 
   </>;
 }
 
+/** How a comment stands: still to do, closed (applied, done or resolved), or rejected (a run left it unapplied, saying why). */
+export type CommentStatus = 'open' | 'closed' | 'rejected';
+const STATUS_LABELS: Record<CommentStatus, string> = { open: 'Open', closed: 'Closed', rejected: 'Rejected' };
+/** A list's comments by how they stand, one tab each with its count: the open ones first, the others a click away. */
+export function StatusTabs({ shown, counts, titles, onShow }: { shown: CommentStatus; counts: Partial<Record<CommentStatus, number>>; titles?: Partial<Record<CommentStatus, string>>; onShow(status: CommentStatus): void }) {
+  return <div className="seg-btns status-tabs" role="radiogroup" aria-label={tr('Comments by status')}>
+    {(Object.keys(counts) as CommentStatus[]).map(s => <button key={s} type="button" role="radio" aria-checked={shown === s} onClick={() => onShow(s)} title={titles?.[s] && tr(titles[s]!)}>{tr(STATUS_LABELS[s])} {counts[s]}</button>)}
+  </div>;
+}
+
 /** Where a reviewer's comment points: the picture or the scene at a moment, or (older ones) a line of the plan. */
 function whereOf(doc: StoryboardDoc, f: Finding) {
   const a = f.anchor!, s = doc.scenes.find(x => x.id === f.scenes![0])!;
@@ -42,6 +52,7 @@ export default function ReviewerComments({ doc, index, onPatch, onSeek }: {
 }) {
   const scene = doc.scenes[index];
   const [all, setAll] = useState(false);
+  const [status, setStatus] = useState<CommentStatus>('open');
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [replying, setReplying] = useState<{ id: string; text: string } | null>(null);
@@ -99,8 +110,11 @@ export default function ReviewerComments({ doc, index, onPatch, onSeek }: {
     </div>
     <p className="hint">{tr('What reviewers wrote through an invite link. Nothing changes until you hand a comment to the agent.')}</p>
     {error && <p className="error">{error}</p>}
-    {!open.length && <p className="brief-empty">{all ? tr('No open reviewer comments.') : tr('No open reviewer comments on this scene.')}</p>}
-    {open.map(card)}
-    {!!settled.length && <details><summary>{tr('Resolved')} ({settled.length})</summary>{settled.map(card)}</details>}
+    <StatusTabs shown={status} counts={{ open: open.length, closed: settled.length }} onShow={setStatus}
+      titles={{ open: 'Waiting for you to hand them to the agent, answer or resolve', closed: 'Handed to the agent or resolved with no change' }} />
+    {status === 'open'
+      ? !open.length && <p className="brief-empty">{all ? tr('No open reviewer comments.') : tr('No open reviewer comments on this scene.')}</p>
+      : !settled.length && <p className="brief-empty">{all ? tr('No closed reviewer comments.') : tr('No closed reviewer comments on this scene.')}</p>}
+    {(status === 'open' ? open : settled).map(card)}
   </div>;
 }

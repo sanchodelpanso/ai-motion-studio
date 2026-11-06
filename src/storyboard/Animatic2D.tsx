@@ -40,7 +40,7 @@ import { AddStateDialog } from './LookThings.tsx';
 import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteImages, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import { noteRef } from '../chat/refs.ts';
 import { reviewerComments } from './ReviewerComments.tsx';
-import type { CommentTab } from './ReviewerComments.tsx';
+import { StatusTabs, type CommentStatus, type CommentTab } from './ReviewerComments.tsx';
 import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { useUIState } from './ui-state.tsx';
@@ -596,14 +596,18 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
 /**
  * A scene's comments: the edit notes on it (made on its player, or on the Review page's timeline), each applied in 2D on
  * its own or all together, edited, marked done or deleted. A comment the last run did not apply says why: the run's
- * own words, and what the scene must keep that a comment most often runs into.
+ * own words, and what the scene must keep that a comment most often runs into. The open ones are listed; the closed
+ * and the rejected are a tab away each.
  */
-export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
+export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, status: asked, onStatus }: {
   doc: StoryboardDoc; index: number; run: Look2DRun; onPatch(patch: StoryboardPatch): unknown;
   /** The storyboard after a plan edit made here (a must-keep line dropped for a comment). */
   onReplace?(doc: StoryboardDoc): void;
   /** Show a comment's moment in the scene's player. */
   onSeek?(note: EditNote): void;
+  /** Which comments are listed by how they stand (open when not given), and switching it. */
+  status?: CommentStatus;
+  onStatus?(status: CommentStatus): void;
 }) {
   const choice = useEngine({ tools: false });
   const { job, last, start, cancel } = run;
@@ -633,6 +637,10 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   const [dropping, setDropping] = useState<number | null>(null);
   const scene = doc.scenes[index], notes = sceneNotes(doc, index);
+  const [own, setOwn] = useState<CommentStatus>('open');
+  const status = asked ?? own, setStatus = (s: CommentStatus) => { setOwn(s); onStatus?.(s); };
+  const statusOf = (n: EditNote): CommentStatus => n.done ? 'closed' : n.declined ? 'rejected' : 'open';
+  const listed = notes.filter(n => statusOf(n) === status);
   // A must-keep line a comment collides with, dropped from the plan (a revision of it), so the comment can apply.
   const dropKeep = async (n: EditNote, k: number) => {
     const line = scene.keep![k];
@@ -643,7 +651,8 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
       onReplace?.(result.doc);
     } catch (e) { setError((e as Error).message); } finally { setDropping(null); }
   };
-  const open = notes.filter(n => !n.done);
+  // Apply all takes the open comments, or the rejected ones again: the ones listed, never the closed.
+  const open = status === 'closed' ? [] : listed;
   // Applying comments waits only for a run on the scenes they touch (and the scene before a cut they span); changing
   // the look itself, for any run on it. Runs on other scenes go on beside them.
   const notesHeld = (items: EditNote[]) => {
@@ -730,6 +739,7 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
     setNewText('');
     setNewImages([]);
     setComposerOpen(false);
+    setStatus('open');
   };
 
   return <div className="build-panel sections scene-comments-list">
@@ -761,8 +771,12 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
     {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
       : last && look && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}<RunUse from={last.finished - last.seconds * 1000} to={last.finished} /></p>}
     {error && <p className="error">{error}</p>}
+    {!!notes.length && <StatusTabs shown={status} onShow={setStatus}
+      counts={{ open: notes.filter(n => statusOf(n) === 'open').length, closed: notes.filter(n => statusOf(n) === 'closed').length, rejected: notes.filter(n => statusOf(n) === 'rejected').length }}
+      titles={{ open: 'Waiting to be applied', closed: 'Applied by a run, or marked done', rejected: 'The last run did not apply them, and said why' }} />}
     {!notes.length && !composerOpen && <p className="brief-empty">{tr('No comments on this scene yet.')}</p>}
-    {notes.map(n => {
+    {!!notes.length && !listed.length && <p className="brief-empty">{status === 'open' ? tr('No open comments on this scene.') : status === 'closed' ? tr('No closed comments on this scene.') : tr('No rejected comments on this scene.')}</p>}
+    {listed.map(n => {
       const state = noteState(n), area = noteArea(n.text);
       return <article key={n.id} className={`note-card ${state}`}>
         <header>
@@ -819,7 +833,7 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
       </article>;
     })}
     {look && open.length > 1 && <div className="actions">
-      <button className="go" disabled={!!notesHeld(open) || !choice.ready} title={notesHeld(open) || undefined} onClick={() => apply(open)}>{tr('Apply all')} {open.length} {tr('in 2D')}</button>
+      <button className="go" disabled={!!notesHeld(open) || !choice.ready} title={notesHeld(open) || undefined} onClick={() => apply(open)}>{status === 'rejected' ? `${tr('Apply all')} ${open.length} ${tr('again')}` : `${tr('Apply all')} ${open.length} ${tr('in 2D')}`}</button>
     </div>}
     <EngineNote choice={choice} />
     {look && restyle && <RestyleDialog doc={doc} look={look} run={run} ask={restyle} onClose={() => setRestyle(null)} />}
@@ -836,9 +850,9 @@ interface SceneProps {
   /** The board's controls among the player's: the playback speed, the audio tracks and, in full screen, the timeline. */
   sound?: ReactNode;
   onPatch(patch: StoryboardPatch): unknown;
-  /** The scene's Comments panel: open, and opening it (open = true, on `tab` when given) or toggling it. */
+  /** The scene's Comments panel: open, and opening it (open = true, on `tab` and `status` when given) or toggling it. */
   commenting: boolean;
-  onComments(open?: boolean, tab?: CommentTab): void;
+  onComments(open?: boolean, tab?: CommentTab, status?: CommentStatus): void;
   /** A moment (seconds into the video) to show in the player. */
   seekTo?: { at: number; k: number } | null;
   /** Codex's latest review of this scene, when it has one, and opening the review panel. */
@@ -953,7 +967,7 @@ function StaleBadge({ doc, sceneId, since, drawnFor, label, tone, onReplace }: {
  */
 function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onComments, onReplace }: {
   doc: StoryboardDoc; index: number; beat: number; staging?: string; building: boolean; onBuild(): void;
-  onPatch(patch: StoryboardPatch): unknown; onComments(open?: boolean): void; onReplace(doc: StoryboardDoc): void;
+  onPatch(patch: StoryboardPatch): unknown; onComments(open?: boolean, tab?: CommentTab, status?: CommentStatus): void; onReplace(doc: StoryboardDoc): void;
 }) {
   const scene = doc.scenes[index], beats = beatsOf(scene), cue = beats[beat];
   const [text, setText] = useState('');
@@ -978,7 +992,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
     try {
       const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
       await onPatch({ notes: { add: [{ id, start: r2(scene.start + from), end: r2(scene.start + to), text: text.trim(), at: Date.now() }] } });
-      setText(''); onComments(true);
+      setText(''); onComments(true, 'agent', 'open');
     } catch (e) { setError((e as Error).message); } finally { setSaving(false); }
   };
   // Narration comments are the plan's comments on the line (the same threads the Plan workspace lists and applies to
@@ -1240,7 +1254,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />}
       <div className="stage-main">
         {webgl && look ? <div className="stage-scroll"><WebglPreview doc={doc} look={look} scene={scene.id} busy={!!job} /></div>
-          : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch} onCommented={() => onComments(true)} onOpenComments={tab => onComments(true, tab)} seekTo={seek}
+          : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch} onCommented={() => onComments(true, 'agent', 'open')} onOpenComments={(tab, status) => onComments(true, tab, status)} seekTo={seek}
             beats={underTimeline ? undefined : beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
             rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile}
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
@@ -1255,7 +1269,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
             }} />}
         {error && <p className="error" role="alert">{error}</p>}
         {failed && <p className="error">{failed}</p>}
-        {!!declinedCount && <p className="note-declined-line" role="status"><b>{declinedCount} {declinedCount === 1 ? tr('comment was not applied') : tr('comments were not applied')}</b> {tr('— the last 2D run said why.')} <button type="button" className="link" onClick={() => onComments(true)}>{tr('See why')}</button></p>}
+        {!!declinedCount && <p className="note-declined-line" role="status"><b>{declinedCount} {declinedCount === 1 ? tr('comment was not applied') : tr('comments were not applied')}</b> {tr('— the last 2D run said why.')} <button type="button" className="link" onClick={() => onComments(true, 'agent', 'rejected')}>{tr('See why')}</button></p>}
       </div>
       {webgl && asidePanel}
       {webgl && dock}

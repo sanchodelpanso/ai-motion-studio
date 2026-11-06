@@ -5,7 +5,7 @@
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
 // the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas
 // (comments on the whole scene as an icon on the frame, the reviewers' apart), unless comments are hidden from the video.
-import { reviewerComments, type CommentTab } from './ReviewerComments.tsx';
+import { reviewerComments, type CommentStatus, type CommentTab } from './ReviewerComments.tsx';
 import { useUIState } from './ui-state.tsx';
 import { tr } from '../i18n/index.ts';
 import { Copy, ImagePlus, Maximize, MessageSquare, MessageSquareOff, Minimize, Pause, Play, SquareDashed, Users, X } from 'lucide-react';
@@ -75,8 +75,8 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
   onPatch(patch: StoryboardPatch): unknown;
   /** A comment was added: its id. */
   onCommented?(id: string): void;
-  /** The scene's comments opened, on the creator's (agent) or the reviewers' from the icons on the frame. */
-  onOpenComments?(tab: CommentTab): void;
+  /** The scene's comments opened, on the creator's (agent) or the reviewers' from the icons on the frame, listing the ones the icon counts. */
+  onOpenComments?(tab: CommentTab, status?: CommentStatus): void;
   /** A moment (seconds into the video) to pause on, asked from outside; k tells the same moment asked again. */
   seekTo?: { at: number; k: number } | null;
   /** Draw the scene in the look: what the frame offers while it has no drawing yet. */
@@ -318,7 +318,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
       {here.map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}><span>{n.by ? tr(n.by) : tr('Note')} {n.n}</span></div>)}
       {reviewers.map(({ f, a }) => <div key={f.id} className={`note-area reviewer${a.w || a.h ? '' : ' spot'}`} style={boxStyle([a.x, a.y, a.w, a.h])} title={`${f.by}: ${f.text}`}><span>{f.by}</span></div>)}
       {(!!wholeOwn.length || !!wholeReviewers.length) && <div className="frame-comments" onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
-        {!!wholeOwn.length && <button type="button" className={`frame-comment own${ownNow ? ' now' : ''}`} onClick={() => onOpenComments?.('agent')}
+        {!!wholeOwn.length && <button type="button" className={`frame-comment own${ownNow ? ' now' : ''}`} onClick={() => onOpenComments?.('agent', wholeOwn.some(n => noteState(n) === 'open') ? 'open' : 'rejected')}
           aria-label={`${wholeOwn.length} ${tr('comments on the scene, for the agent')}`} title={`${tr('On the scene, for the agent')}:\n${listed(wholeOwn.map(n => `${n.n}. ${noteWords(n.text)}`))}`}>
           <MessageSquare /><span>{wholeOwn.length}</span></button>}
         {!!wholeReviewers.length && <button type="button" className={`frame-comment reviewer${reviewersNow ? ' now' : ''}`} onClick={() => onOpenComments?.('reviewers')}
