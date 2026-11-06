@@ -44,19 +44,20 @@ function whereOf(doc: StoryboardDoc, f: Finding) {
 }
 const pct = (n: number) => Math.round(Math.min(1, Math.max(0, n)) * 100);
 
-export default function ReviewerComments({ doc, index, onPatch, onSeek }: {
+export default function ReviewerComments({ doc, index, whole = false, onPatch, onSeek }: {
   doc: StoryboardDoc; index: number;
+  /** Every scene's (the whole video's comments panel), else the scene at `index`'s. */
+  whole?: boolean;
   onPatch(patch: StoryboardPatch): unknown;
   /** Show a moment (seconds into the video) in the player. */
   onSeek(at: number): void;
 }) {
   const scene = doc.scenes[index];
-  const [all, setAll] = useState(false);
   const [status, setStatus] = useState<CommentStatus>('open');
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [replying, setReplying] = useState<{ id: string; text: string } | null>(null);
-  const comments = reviewerComments(doc, all ? undefined : scene.id).slice().sort((a, b) => b.at - a.at);
+  const comments = reviewerComments(doc, whole ? undefined : scene.id).slice().sort((a, b) => b.at - a.at);
   const open = comments.filter(f => !f.resolved), settled = comments.filter(f => f.resolved);
   const momentOf = (f: Finding) => { const s = doc.scenes.find(x => x.id === f.scenes![0])!; return s.start + (f.anchor?.at ?? 0); };
   const act = async (id: string, work: () => Promise<unknown>) => {
@@ -76,7 +77,7 @@ export default function ReviewerComments({ doc, index, onPatch, onSeek }: {
   const card = (f: Finding) => <article key={f.id} className={`note-card reviewer-comment${f.resolved ? ' done' : ''}`}>
     <header>
       <button type="button" className="link" onClick={() => onSeek(momentOf(f))} title={tr('Show this moment in the player')}>
-        {all ? `${tr('SC')} ${pad2(doc.scenes.findIndex(s => s.id === f.scenes![0]) + 1)} · ` : ''}{whereOf(doc, f)}
+        {whole ? `${tr('SC')} ${pad2(doc.scenes.findIndex(s => s.id === f.scenes![0]) + 1)} · ` : ''}{whereOf(doc, f)}
       </button>
       <b className="comment-by">{authorOf(f)}</b>
     </header>
@@ -104,17 +105,13 @@ export default function ReviewerComments({ doc, index, onPatch, onSeek }: {
   </article>;
 
   return <div className="build-panel sections scene-comments-list">
-    <div className="seg-btns" role="radiogroup" aria-label={tr('Reviewer comments on')}>
-      <button type="button" role="radio" aria-checked={!all} onClick={() => setAll(false)}>{tr('Scene')} {pad2(index + 1)}</button>
-      <button type="button" role="radio" aria-checked={all} onClick={() => setAll(true)}>{tr('All scenes')} {reviewerComments(doc).filter(f => !f.resolved).length}</button>
-    </div>
     <p className="hint">{tr('What reviewers wrote through an invite link. Nothing changes until you hand a comment to the agent.')}</p>
     {error && <p className="error">{error}</p>}
     <StatusTabs shown={status} counts={{ open: open.length, closed: settled.length }} onShow={setStatus}
       titles={{ open: 'Waiting for you to hand them to the agent, answer or resolve', closed: 'Handed to the agent or resolved with no change' }} />
     {status === 'open'
-      ? !open.length && <p className="brief-empty">{all ? tr('No open reviewer comments.') : tr('No open reviewer comments on this scene.')}</p>
-      : !settled.length && <p className="brief-empty">{all ? tr('No closed reviewer comments.') : tr('No closed reviewer comments on this scene.')}</p>}
+      ? !open.length && <p className="brief-empty">{whole ? tr('No open reviewer comments.') : tr('No open reviewer comments on this scene.')}</p>
+      : !settled.length && <p className="brief-empty">{whole ? tr('No closed reviewer comments.') : tr('No closed reviewer comments on this scene.')}</p>}
     {(status === 'open' ? open : settled).map(card)}
   </div>;
 }

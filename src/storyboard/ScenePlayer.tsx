@@ -8,7 +8,7 @@
 import { reviewerComments, type CommentStatus, type CommentTab } from './ReviewerComments.tsx';
 import { useUIState } from './ui-state.tsx';
 import { tr } from '../i18n/index.ts';
-import { Copy, ImagePlus, Maximize, MessageSquare, MessageSquareOff, Minimize, Pause, Play, SquareDashed, Users, X } from 'lucide-react';
+import { Copy, ImagePlus, Maximize, MessageSquare, MessageSquareOff, MessagesSquare, Minimize, Pause, Play, SquareDashed, Users, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
 import { beatsOf, durationOf, isPause, visualLine, type EditNote, type Look2D, type StoryScene, type StoryboardDoc, type StoryboardPatch } from './types.ts';
@@ -66,12 +66,23 @@ export interface SceneClock {
   onFrame(draw: (t: number) => void): () => void;
 }
 
-export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, onCommented, onOpenComments, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside }: {
+/** The scene's comments panel, opened from the player's controls (the top bar's opens the whole video's): with its open ones counted. */
+export function SceneCommentsButton({ index, open, count, countTitle, onToggle }: { index: number; open: boolean; count: number; countTitle?: string; onToggle(): void }) {
+  const label = `${tr('Comments on scene')} ${String(index + 1).padStart(2, '0')}`;
+  return <button type="button" className={`scene-comments-toggle${count ? '' : ' icon'}`} aria-expanded={open} aria-controls="scene-comments-panel" onClick={onToggle}
+    aria-label={count ? `${label}: ${countTitle ?? count}` : label} title={count ? `${label} · ${countTitle ?? count}` : label}>
+    <MessagesSquare />{!!count && <span className="panel-toggle-count">{count}</span>}
+  </button>;
+}
+
+export default function ScenePlayer({ doc, index, look, clock, sound, comments, onPatch, onCommented, onOpenComments, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside }: {
   doc: StoryboardDoc; index: number; look: Look2D;
   /** The video's clock: the player shows its moment in this scene, and play, the scrubber and comments move it. */
   clock: SceneClock;
   /** The board's controls, among the player's: the playback speed, the audio tracks and, in full screen, the timeline. */
   sound?: ReactNode;
+  /** The scene's comments button, among the controls before showing comments on the video. */
+  comments?: ReactNode;
   onPatch(patch: StoryboardPatch): unknown;
   /** A comment was added: its id. */
   onCommented?(id: string): void;
@@ -366,6 +377,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
           title={`${tr('Note')} ${n.n}: ${noteWords(n.text)}`} aria-label={`${tr('Note')} ${n.n}`} onClick={() => { pause(); seek(n.start - s.start); }} />)}
       </div>
       {sound}
+      {comments}
       <button className="icon" aria-pressed={onVideo} onClick={() => setOnVideo(!onVideo)} aria-label={tr('Comments on the video')}
         title={onVideo ? tr('Hide comments from the video (settled ones are only ever in the panel)') : tr('Show open comments on the video: areas at their moment, comments on the whole scene as icons')}>
         {onVideo ? <MessageSquare /> : <MessageSquareOff />}

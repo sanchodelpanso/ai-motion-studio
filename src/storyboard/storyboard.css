@@ -85,22 +85,22 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; overflow: hidden; background: #0B0C0E; }
 .sb .frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .sb .frame canvas.guides { pointer-events: none; }
-.sb .frame.show-3d:not(.compare) canvas.sketch { visibility: hidden; }
+.sb .frame.show-3d canvas.sketch { visibility: hidden; }
 .sb .frame video.take { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: #0B0C0E; visibility: hidden; }
 .sb .frame.show-3d video.take { visibility: visible; }
-.sb .frame.compare video.take { clip-path: inset(0 0 0 var(--wipe)); }
-.sb .wipe { position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 28px; margin-left: -14px; cursor: ew-resize; touch-action: none; display: none; }
-.sb .frame.compare.show-3d .wipe { display: block; }
-.sb .wipe::before { content: ""; position: absolute; top: 0; bottom: 0; left: 13px; width: 2px; background: var(--text); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
-.sb .wipe::after { content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--ground); display: grid; place-items: center; font-size: var(--text-ui); }
-.sb .wipe:focus-visible::after { box-shadow: 0 0 0 3px var(--cyan); }
 .sb .frame-tag { position: absolute; top: 10px; left: 12px; font-family: var(--mono); font-size: var(--text-label); letter-spacing: .06em; color: rgba(230,232,235,.75); background: rgba(10,11,13,.6); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
 .sb .frame-tag.right { left: auto; right: 12px; }
 .sb .frame-tag.warn { color: var(--warning); }
 .sb .frame-tag.sides { top: auto; bottom: 10px; }
+/* A scene playing its Blender take in the render, with another take to go back to. */
+.sb .frame-take-switch { position: absolute; top: 8px; right: 12px; font: inherit; font-size: var(--text-caption); color: var(--text); background: rgba(10,11,13,.72); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.sb .frame-take-switch:hover { border-color: var(--cyan); }
+.sb .frame-take-switch:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .sb .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .sb .controls button, .sb .controls select { font: inherit; font-size: var(--text-ui); color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; height: 36px; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .sb .controls button.icon { width: 36px; padding: 0; justify-content: center; }
+.sb .controls button.scene-comments-toggle:not(.icon) { padding: 0 8px; }
+.sb .controls button.scene-comments-toggle[aria-expanded="true"] { border-color: var(--cyan); color: var(--cyan); }
 .sb .controls button.primary { background: var(--text); color: var(--ground); border-color: var(--text); width: 46px; justify-content: center; padding: 0; }
 /* The play triangle's weight sits left of its box: nudged toward its point so it looks centred. */
 :is(.sb .controls, .sb .review-controls) button.primary svg.lucide-play { translate: 1px 0; }
@@ -1030,6 +1030,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .head-views button:last-child { border-radius: 0 6px 6px 0; }
 .sb .head-views button[aria-checked="true"] { position: relative; z-index: 1; color: var(--cyan); border-color: var(--cyan); }
 .sb .head-views button:focus-visible { position: relative; z-index: 2; }
+.sb .head-views button:disabled { opacity: .45; cursor: default; }
 .sb .frame-row { flex: 1; min-height: 160px; display: flex; gap: 14px; }
 .sb .stage-aside.dock-panel { width: auto; z-index: auto; }
 .sb .frame-row > .stage-aside { flex: none; width: var(--aside-w, 340px); }
@@ -3513,7 +3514,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .look-rail { flex: none; width: 84px; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 2px 2px 8px; }
 .sb .look-rail > .field-label { margin: 0; align-self: center; }
 .sb .look-rail-tile { position: relative; display: grid; justify-items: center; gap: 3px; width: 76px; padding: 4px; border: 1px solid transparent; border-radius: 11px; background: none; color: var(--muted); cursor: pointer; }
-.sb .look-rail-tile canvas { width: 64px; height: 64px; border-radius: 6px; background: var(--ground); }
+.sb .look-rail-tile canvas, .sb .look-rail-tile img { width: 64px; height: 64px; border-radius: 6px; background: var(--ground); }
+.sb .look-rail-tile img { object-fit: cover; }
 .sb .look-rail-tile canvas.elsewhere { opacity: .5; }
 .sb .look-rail-tile:hover:not(:disabled) { border-color: var(--line); color: var(--text); }
 .sb .look-rail-tile.on { border-color: var(--cyan); color: var(--text); }

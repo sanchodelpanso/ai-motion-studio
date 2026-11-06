@@ -10,7 +10,7 @@ import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
 import { RegeneratePanel } from './RegeneratePanel.tsx';
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { onChatGoto, openAsset, providePageContext } from '../chat/context.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
@@ -55,16 +55,16 @@ import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/
 import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useMotion } from '../editor/useMotion.ts';
 import { clipMotion, motionSpans } from '../editor/motion.ts';
-import { loadMotionPlayback, playedMotionScene, useMotionPlayback } from '../mg/playback.ts';
+import { loadMotionPlayback, paintGraph, playedMotionScene, useMotionPlayback } from '../mg/playback.ts';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { changedSinceDrawn } from './staleness.ts';
-import { noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
+import { SceneCommentsButton, noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { api as devApi } from './dev-server.ts';
-import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
+import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 /** A dub's cut is never edited, so it never hands back a voice-over. */
@@ -72,9 +72,12 @@ const NO_VOICE = () => undefined;
 
 /** The 3D features, on unless turned off in Settings (which reloads the page). */
 const ON_3D = show3d();
-/** What the frame shows: the 2D animatic, the 3D shot, or both split by a wipe. */
-type View = 'sketch' | 'look' | '3d' | 'compare';
-/** What the 2D animatic's frame shows, on this computer: the 2D look unless the sketch, 3D or both were chosen. */
+/**
+ * What the frame shows: each scene as it plays in the video (the take it plays, whatever made it: drawn in a look, from
+ * its motion graph or rendered in Blender), its motion graph as boxes, or its stills.
+ */
+type View = 'render' | 'graph' | 'stills';
+/** What the 2D animatic's frame shows, on this computer: the render unless the graph or the stills were chosen. */
 const VIEW_KEY = 'cs-motion.storyboard.animatic-view';
 const PLAN_VIEWS = [
   { id: 'overview', label: tr('Storyboard overview') },
@@ -110,13 +113,11 @@ const TRACKS_KEY = 'cs-motion.storyboard.tracks';
 /** The audio tracks the preview can play, each on or off. */
 type AudioTrack = 'voice' | SoundKind;
 const AUDIO_TRACKS: { id: AudioTrack; label: string }[] = [{ id: 'voice', label: tr('Voice-over') }, { id: 'music', label: tr('Music') }, { id: 'effects', label: tr('Effects') }];
-const ALL_VIEWS: { id: View; label: string; title: string }[] = [
-  { id: 'look', label: '2D', title: 'The 2D in its look: the scene with its look rail, beats and comments' },
-  { id: 'sketch', label: tr('Stills'), title: 'The stills the chat drew, one per beat, or the scene as it is drawn' },
-  { id: '3d', label: '3D', title: 'The Blender render of the shot, where there is one' },
-  { id: 'compare', label: tr('Compare'), title: '2D on the left, 3D on the right: drag the divider' },
+const VIEWS: { id: View; label: string; title: string }[] = [
+  { id: 'render', label: tr('Render'), title: tr('Each scene as it plays in the video: the take it plays, drawn in its look, from its motion graph or rendered in Blender') },
+  { id: 'graph', label: tr('Graph'), title: tr('Each scene’s motion graph, every node as its box where it plays: through the camera, or a 3D world seen from above') },
+  { id: 'stills', label: tr('Stills'), title: tr('The stills the chat drew, one per beat; the scene as it plays where it has none') },
 ];
-const VIEWS = ALL_VIEWS.filter(v => ON_3D || (v.id !== '3d' && v.id !== 'compare'));
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /** Which audio tracks the preview plays: a dropdown of checkboxes, one to a track. */
@@ -242,7 +243,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [regenerateOpen, setRegenerateOpen] = useState(false);
   const [regenerate, setRegenerate] = useState({ waiting: 0, running: false });
   /** The 2D animatic's side panel open, one at a time: its look, building it whole or the scene, or Codex's review. */
-  const [animaticPanel, setAnimaticPanel] = useState<'' | 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review'>('');
+  const [animaticPanel, setAnimaticPanel] = useState<'' | 'language' | 'look' | 'build' | 'scene' | 'comments' | 'video-comments' | 'review'>('');
   /** A moment to show in the 2D scene player, asked from its comments (k makes the same moment asked again new). */
   const [playerSeek, setPlayerSeek] = useState<{ at: number; k: number } | null>(null);
   /** A beat clicked on the timeline, to open beside the player (n makes the same beat asked again new). */
@@ -251,7 +252,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [commentTab, setCommentTab] = useState<CommentTab>('agent');
   /** Which of the creator's comments it lists by how they stand: the open ones, unless asked for the closed or rejected. */
   const [commentStatus, setCommentStatus] = useState<CommentStatus>('open');
-  const toggleAnimaticPanel = (panel: 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review') => {
+  const toggleAnimaticPanel = (panel: 'language' | 'look' | 'build' | 'scene' | 'comments' | 'video-comments' | 'review') => {
     // The panels over the right of the page take turns with the Inspector.
     setInspectorOpen(false);
     setAnimaticPanel(open => open === panel ? '' : panel);
@@ -320,11 +321,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** The speed chosen for playing (the menu among the controls, < and >), which J, K and L shuttle from. */
   const [rate, setRate] = useUIState('', 'player.rate', 1, v => RATES.includes(v));
   const [view, setView] = useState<View>(() => {
-    let kept: View;
-    try { kept = (localStorage.getItem(VIEW_KEY) as View) || 'look'; } catch { kept = 'look'; }
-    return VIEWS.some(v => v.id === kept) ? kept : 'look';
+    let kept = '';
+    try { kept = localStorage.getItem(VIEW_KEY) ?? ''; } catch { /* the default */ }
+    // kept before the frame showed takes: the sketch was the stills, and 2D, 3D and Compare are the render now
+    return kept === 'graph' || kept === 'stills' ? kept : kept === 'sketch' ? 'stills' : 'render';
   });
-  const [wipe, setWipe] = useUIState(doc.id, 'wipe', 0.5, v => Number.isFinite(v) && v >= 0.02 && v <= 0.98);
   const [notes, setNotes] = useState(doc.look?.notes ?? '');
   const [notesFocused, setNotesFocused] = useState(false);
   const [tracksOn, setTracksOn] = useState<AudioTrack[]>(() => {
@@ -418,6 +419,17 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // A shot rendered in Blender plays as video.
   const takes = useMemo(() => doc.scenes.map(s => activeTake(s.shot)), [doc]);
   const names = useMemo(() => doc.scenes.map((_, i) => shotName(doc, i)), [doc]);
+  // The scenes drawn from their motion graphs (a take chosen to play), by scene id.
+  const graphs = useMotionPlayback(doc.id);
+  /** A video made as a motion graph (every new one is), or with scenes drawn from one: the Graph view has something to show. */
+  const graphBased = doc.plan === 'graph' || graphs.size > 0;
+  /** Scenes whose Blender take is chosen to play, or not, from the scene's take rail or the frame (by scene id). */
+  const [blenderPlays, setBlenderPlays] = useUIState<Record<string, boolean>>(doc.id, 'blender-takes', {}, v => !!v && typeof v === 'object' && !Array.isArray(v));
+  // A scene's Blender take is one of its takes: it plays where chosen, and where nothing else draws the scene (its look,
+  // a chapter draft or its motion graph) unless chosen not to.
+  const blender = useMemo(() => doc.scenes.map((x, i) => ON_3D && !!takes[i]
+    && (blenderPlays[x.id] ?? !(sceneLookOf(doc, x.id)?.scenes[x.id] || drafted.byScene[x.id] || graphs.has(x.id)))), [doc, takes, blenderPlays, drafted, graphs]);
+  const playBlender = (i: number, on: boolean) => setBlenderPlays(p => ({ ...p, [doc.scenes[i].id]: on }));
   const shotStatuses = useMemo(() => shotSceneStatuses(doc), [doc]);
   const voiceStatuses = useMemo(() => voiceSceneStatuses(doc, voice.status?.manifest, narrationJob(voice.status?.job)), [doc, voice.status]);
   const dubStatuses = useMemo(() => dubbed && dubSceneStatuses(dubbed, voice.status?.job?.kind === 'dub' && voice.status.job.dub === dub?.id), [dubbed, voice.status?.job, dub?.id]);
@@ -501,11 +513,19 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       setRemoving({ busy: false, said: `${tr('Took out')} ${r.removed} ${r.removed === 1 ? tr('sentence') : tr('sentences')}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}` });
     } catch (e) { setRemoving({ busy: false, error: (e as Error).message }); }
   };
+  /** The Graph view, on a video with a motion graph; else the render. */
+  const shownView: View = view === 'graph' && !graphBased ? 'render' : view;
+  // A board planned as a graph with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
+  const graphFrame = doc.plan === 'graph' && !produced;
+  // The render of a video in a look plays in the 2D animatic's scene player, with the scene's take rail, beats and
+  // comments, but for a scene playing its Blender take; the board's frame shows every other scene and view.
+  const scenePlayer = shownView === 'render' && !graphFrame && !blender[index];
+  const frameShown = workspace === 'animatic' && !scenePlayer;
   /**
    * The Inspector, opened only from its button: beside the 2D scene player, as tall as the video, in turn with the
-   * scene's Comments and Build (so opening it shifts nothing); over the page's right for the sketch, 3D and Compare.
+   * scene's Comments and Build (so opening it shifts nothing); over the page's right for the board's frame.
    */
-  const dockInspector = view === 'look';
+  const dockInspector = scenePlayer;
   const toggleInspector = () => {
     if (!inspectorOpen) setAnimaticPanel(p => dockInspector || p === 'scene' || p === 'comments' ? '' : p);
     setInspectorOpen(open => !open);
@@ -528,13 +548,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   }, [editing, cut.undo, cut.redo]);
 
   // The loop reads the latest of everything through this, so it never has to restart.
-  // The board's own frame shows the sketch, 3D and Compare views; the 2D look plays in the 2D animatic's scene player,
-  // on this same clock.
-  // A board planned as a graph with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
-  const graphFrame = doc.plan === 'graph' && !produced;
-  const frameShown = workspace === 'animatic' && (view !== 'look' || graphFrame);
-  const live = useRef({ doc: play, lookDoc, takes, names, playing, loop, speed, rate, guides, view, voiceOn, soundOn, selectArea, frameShown, treeKey: '', dirty: true });
-  live.current = { ...live.current, doc: play, lookDoc, takes, names, playing, loop, speed, rate, guides, view, voiceOn, soundOn, selectArea, frameShown };
+  // The board's own frame shows what the scene player does not; the scene player plays on this same clock.
+  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, treeKey: '', dirty: true });
+  live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
@@ -544,7 +560,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const assetGeneration = useAssetImages(doc);
   useEffect(() => { live.current.dirty = true; wake.current(); }, [assetGeneration]);
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
-  useEffect(invalidate, [play, lookDoc, takes, guides, view, frameShown, playing, voiceOn, soundOn, invalidate]);
+  useEffect(invalidate, [play, lookDoc, takes, blender, guides, shownView, frameShown, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
   useEffect(() => { try { localStorage.setItem(TRACKS_KEY, JSON.stringify(tracksOn)); } catch { /* a convenience */ } }, [tracksOn]);
 
@@ -603,9 +619,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       }
       audio.current!.sync(T.current, L.playing, speed);
       const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s);
-      // The Look view without a look chosen is the mock; 3D and Compare show the Blender render.
-      const view = L.view === 'look' && !L.lookDoc ? 'sketch' : L.view, wants3d = view === '3d' || view === 'compare';
-      const take = wants3d && L.frameShown ? L.takes[i] : null;
+      // The render plays a scene's Blender take where that is the take it plays; the rest is drawn.
+      const view = L.view, take = L.frameShown && view === 'render' && L.blender[i] ? L.takes[i] : null;
       const video = takeVideo.current!;
       if (take) {
         // The video keeps its own clock while it plays and is pulled back when it drifts; paused, it seeks. A take
@@ -628,9 +643,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       {
         // Inspect lists what the paused frame drew; the list changes only when the frame does.
         const inspecting = L.selectArea && !L.playing, tree: FrameNode[] | undefined = inspecting ? [] : undefined;
-        // A scene's transition in shows the scene before it, when that one is in 2D here too.
-        const joined = i > 0 && (!wants3d || view === 'compare' || !L.takes[i - 1]);
-        if (L.frameShown && (!take || view === 'compare')) drawSketch(sketch, (view === 'look' || view === 'compare') && L.lookDoc ? L.lookDoc : d, i, f, false, tree, joined);
+        // A scene's transition in shows the scene before it, when that one is drawn here too.
+        const joined = i > 0 && !(view === 'render' && L.blender[i - 1]);
+        if (L.frameShown && !take) {
+          if (view !== 'graph') drawSketch(sketch, L.lookDoc ?? d, i, f, false, tree, joined);
+          // the Graph view: the scene's nodes as boxes, or an empty frame where it plays no graph
+          else if (!paintGraph(sketch, d.id, s.id, local)) { sketch.setTransform(1, 0, 0, 1, 0, 0); sketch.fillStyle = '#0b0c0e'; sketch.fillRect(0, 0, sketch.canvas.width, sketch.canvas.height); }
+        }
         // a 3D scene played from its graph: its nodes where its renderer drew them, so an area names them
         if (tree && !tree.length) { const ms = playedMotionScene(d.id, s.id); for (const n of ms?.nodes?.() ?? []) tree.push({ type: n.type, label: n.id, bounds: [n.rect[0] / 1600, n.rect[1] / 900, n.rect[2] / 1600, n.rect[3] / 900] }); }
         const treeKey = inspecting ? `${i}:${f}:${view}:${L.lookDoc === null}` : '';
@@ -730,8 +749,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // What moves in the picture along the cut, for the timeline's Motion lane: the 2D as the video draws it (the mock
   // before there is a look), measured while the timeline shows and the video is paused.
   const motionDoc = useMemo(() => produced ? drawnInLook(cut.doc, produced, { video: true }) : cut.doc.animatic ? cut.doc : null, [cut.doc, produced]);
-  // A scene drawn from its motion graph is not measured: what moves in it is known from its clips.
-  const graphs = useMotionPlayback(doc.id);
+  // A scene drawn from its motion graph is not measured: what moves in it is known from its clips (graphs).
   // A board planned as a graph plays its drafts: fetched again whenever the plan changes, so an edit plays at once.
   const draftsKey = doc.plan === 'graph' ? `${doc.review?.revision ?? 0}|${doc.duration}|${doc.scenes.length}` : '';
   useEffect(() => { if (draftsKey) void loadMotionPlayback(doc.id, { fresh: true }); }, [doc.id, draftsKey]);
@@ -775,7 +793,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** A chapter's tools, on its name in the scene strip. */
   const chapterBuildTools = (chapter: string) => <>{drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
     onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /><ReviewLoopButton doc={doc} scope="chapter" chapter={chapter} scene={doc.scenes[index]?.chapter === chapter ? doc.scenes[index].id : undefined} /></>;
-  const dragWipe = (e: ReactPointerEvent) => { const r = frame.current!.getBoundingClientRect(); setWipe(clamp((e.clientX - r.left) / r.width, 0.02, 0.98)); };
   /** A moment watched: the 2D animatic opened on it, its player in view. */
   const seekTo = (t: number) => {
     openWorkspace('animatic');
@@ -783,8 +800,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     if (workspace !== 'animatic' || (workspaceTop.current?.getBoundingClientRect().top ?? 0) < 0) workspaceTop.current?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
   };
   const goTo = (i: number) => seekTo(doc.scenes[i].start);
-  /** A scene's Blender render watched: the 2D animatic on it, showing 3D. */
-  const watch3d = (i: number) => { setView('3d'); goTo(i); };
+  /** A scene's Blender render watched: the 2D animatic's render on it, the scene playing its Blender take. */
+  const watch3d = (i: number) => { if (takes[i]) playBlender(i, true); setView('render'); goTo(i); };
   /** Make a scene the selected one without leaving the workspace: what a workspace acts on, not what the player shows. */
   const pick = (i: number) => seek(play.scenes[i].start);
   // The chat is told where the creator is as a message is sent, and goes to a scene or moment a reference in it names
@@ -877,10 +894,17 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   };
 
   const s = doc.scenes[index];
-  // The sketch view shows the scene's still for the beat at the playhead; a scene without one plays as it is drawn.
-  const still = (view === 'sketch' || (view === 'look' && !lookDoc)) ? stillAt(doc, s, (dubbed ? sameMoment(T.current, dubbed, null) : T.current) - s.start) : undefined;
-  const shownView: View = view === 'look' && !lookDoc ? 'sketch' : view, wants3d = shownView === '3d' || shownView === 'compare', inLook = !!produced?.scenes[s.id];
-  const take = takes[index], show3d = wants3d && !!take;
+  // The stills show the scene's still for the beat at the playhead; a beat without one plays as the scene does.
+  const still = shownView === 'stills' ? stillAt(doc, s, (dubbed ? sameMoment(T.current, dubbed, null) : T.current) - s.start) : undefined;
+  const take = takes[index], show3d = frameShown && shownView === 'render' && blender[index];
+  // What the frame says it shows, and what it says is missing there.
+  const inLook = !!sceneLookOf(doc, s.id)?.scenes[s.id], hasGraph = graphs.has(s.id);
+  const frameSource = shownView === 'stills' ? still ? tr(' · STILL') : '' : shownView === 'graph' ? tr(' · GRAPH')
+    : show3d ? ` · BLENDER ${take!.quality.toUpperCase()}` : hasGraph ? tr(' · MOTION GRAPH') : inLook ? ' · 2D' : '';
+  const frameMissing = shownView === 'stills' ? still ? '' : tr('No still at this moment') : shownView === 'graph' ? hasGraph ? '' : tr('No motion graph for this scene')
+    : !show3d && !hasGraph && !inLook ? tr('Not rendered yet') : '';
+  /** A scene playing its Blender take that has another (its drawing, a chapter draft or its graph), to go back to. */
+  const otherTake = show3d && (inLook || !!drafted.byScene[s.id] || hasGraph);
   const builtCount = takes.filter(Boolean).length;
   // Progress in what the video is made in: its 2D look once one is chosen, 3D once a shot is built, else the sketch.
   const readyOf = (list?: { tone: string }[]) => list?.filter(x => x.tone === 'ready').length ?? 0;
@@ -893,21 +917,16 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const problems = doc.brief ? planProblems(doc) : [];
   const planWarning = !!problems.length && <p className="hint warn-text plan-warning">{tr('The plan has')} {problems.length} {tr(problems.length === 1 ? 'open problem' : 'open problems')}{tr(': what is produced now may have to follow later fixes. See the Plan tab.')}</p>;
   const openPlan = () => { setPlanView('overview'); openWorkspace('plan'); };
-  // The whole video's open comments, in the top row: all of them, and how many of those reviewers wrote. The icon opens
-  // the comments on the scene at the playhead when it has open ones, else on the first scene that does.
-  // your own comments and reviewers' comments are counted apart, one badge each
+  // The whole video's open comments, in the top row: its icon opens them all, every scene's (a scene's own open from
+  // its player). Your own comments and reviewers' comments are counted apart, one badge each.
   const reviewersOpen = reviewerComments(doc).filter(f => !f.resolved).length, commentsOpen = openNotes(doc).length;
-  const commentsTitle = `${tr('Your open comments')}: ${commentsOpen}${reviewersOpen ? ` · ${tr('from reviewers')}: ${reviewersOpen}` : ''}`;
-  const openComments = () => {
-    if (animaticPanel === 'comments') { setAnimaticPanel(''); return; }
-    const agentAt = (i: number) => sceneNotes(doc, i).some(n => !n.done), reviewersAt = (i: number) => reviewerComments(doc, doc.scenes[i].id).some(f => !f.resolved);
-    const at = agentAt(index) || reviewersAt(index) ? index : doc.scenes.findIndex((_, i) => agentAt(i) || reviewersAt(i));
-    if (at >= 0) {
-      setCommentTab(agentAt(at) ? 'agent' : 'reviewers');
-      setCommentStatus(sceneNotes(doc, at).some(n => noteState(n) === 'open') || !agentAt(at) ? 'open' : 'rejected');
-      if (at !== index) pick(at);
-    }
-    setView('look'); setInspectorOpen(false); setAnimaticPanel('comments');
+  const commentsTitle = `${tr('Comments on the whole video')} · ${tr('your open ones')}: ${commentsOpen}${reviewersOpen ? ` · ${tr('from reviewers')}: ${reviewersOpen}` : ''}`;
+  // The scene's open comments, on its comments button among the board frame's controls.
+  const sceneAgentOpen = sceneNotes(doc, index).filter(n => !n.done).length, sceneReviewersOpen = s ? reviewerComments(doc, s.id).filter(f => !f.resolved).length : 0;
+  /** A comment's moment shown in whichever player shows the scene, paused there. */
+  const showMoment = (t: number) => {
+    if (scenePlayer) setPlayerSeek(p => ({ at: onPlay(t), k: (p?.k ?? 0) + 1 }));
+    else { setPlaying(false); seek(onPlay(t)); }
   };
   return (
     <div className="wrap board-workspace">
@@ -919,7 +938,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         {/* The 2D animatic's panels, as icons in this row: one row for where the video stands and what to open. */}
         {workspace === 'animatic' && <div className="board-context-actions view-toolbar-actions">
         <span className="views head-views" role="radiogroup" aria-label={tr('Frame shows')}>
-          {VIEWS.map(v => <button key={v.id} type="button" role="radio" aria-checked={view === v.id} title={v.title} onClick={() => setView(v.id)}>{v.label}</button>)}
+          {VIEWS.map(v => {
+            // a video made before videos were motion graphs has no graph to show
+            const off = v.id === 'graph' && !graphBased;
+            return <button key={v.id} type="button" role="radio" aria-checked={shownView === v.id} disabled={off} title={off ? tr('This video has no motion graph: it was made before videos were planned as graphs') : v.title} onClick={() => setView(v.id)}>{v.label}</button>;
+          })}
         </span>
         <PanelToggle iconOnly panel="animatic-timeline" open={timelineOpen} onToggle={() => { revealTimeline.current = !timelineOpen; setTimelineOpen(!timelineOpen); }} label={tr('Timeline')} icon={<Scissors />} />
         {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
@@ -930,7 +953,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         {!!doc.look2d && <PanelToggle iconOnly panel="codex-review-panel" open={animaticPanel === 'review'} onToggle={() => toggleAnimaticPanel('review')} label={tr('Review')}
           icon={<SearchCheck />}
           busy={visualReview.running} busyTitle={tr('Reviewing…')} count={visualReview.issues} countTitle={tr('Issues in the latest reviews')} />}
-        <button type="button" className="panel-toggle head-icon" aria-expanded={animaticPanel === 'comments'} onClick={openComments}
+        <button type="button" className="panel-toggle head-icon" aria-expanded={animaticPanel === 'video-comments'} aria-controls="video-comments-panel" onClick={() => toggleAnimaticPanel('video-comments')}
           aria-label={commentsTitle} data-tooltip={commentsTitle}>
           <MessageSquare />
           {!!commentsOpen && <span className="panel-toggle-count" title={tr('Your open comments')}>{commentsOpen}</span>}
@@ -938,7 +961,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </button>
           <ReviewLoopButton doc={doc} scope="video" chapter={doc.scenes[index]?.chapter} scene={doc.scenes[index]?.id} className="panel-toggle head-icon" />
           <button type="button" className="panel-toggle head-icon" onClick={() => openPerspectives()} aria-label={tr('Perspectives')} data-tooltip={tr('Perspectives: every way a scene can be seen. Re-stage a scene in one from Build scene.')}><Aperture /></button>
-          <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic plays the whole video, scene after scene, with its voice, music and effects as the cut has them: the scene navigator, the scene at the playhead in its look with its visual direction around the player, and its beats under it. The frame shows the 2D, or the sketch, 3D or both. Timeline opens the cut under the player: View only plays and scrubs it, Edit changes it (drag sentences, pauses, music and effects; ⌘Z undoes), and the Inspector shows the levels and what is selected. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
+          <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic plays the whole video, scene after scene, with its voice, music and effects as the cut has them: the scene navigator, the scene at the playhead in its look with its visual direction around the player, and its beats under it. Render plays each scene’s take, whatever made it (its look, its motion graph or Blender: pick it on the scene’s take rail); Graph shows a motion graph video’s scenes as their nodes’ boxes; Stills shows the stills the chat drew. The comments icon up here opens the whole video’s comments; the one under the player, the scene’s. Timeline opens the cut under the player: View only plays and scrubs it, Edit changes it (drag sentences, pauses, music and effects; ⌘Z undoes), and the Inspector shows the levels and what is selected. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
         </div>}
       </header>
         <div id="storyboard-details" popover="auto" role="dialog" className="storyboard-details" aria-labelledby="brief-h" onToggle={e => setDetailsOpen(e.newState === 'open')}>
@@ -1005,7 +1028,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           chapterTools={chapterBuildTools}
           marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />}
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
-        {view === 'look' && !graphFrame && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} beatAsk={beatAsk} underTimeline={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
+        {scenePlayer && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock}
+          blender={ON_3D && take ? { src: takeFrameUrl(names[index], take, 1), quality: take.quality, onPlay: () => playBlender(index, true) } : undefined} sound={playerTools} beatAsk={beatAsk} underTimeline={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={(open, tab, status) => { if (tab) setCommentTab(tab); if (status) setCommentStatus(status); if (open) { setInspectorOpen(false); setAnimaticPanel('comments'); } else toggleAnimaticPanel('comments'); }}
           inspecting={editing && inspectorOpen && dockInspector}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
@@ -1022,7 +1046,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           </SidePanel>
           </>} />}
         </>}
-        {workspace === 'animatic' && graphFrame && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
+        {frameShown && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
           <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
             agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} onPatch={onPatch} onReplace={onReplace} onSeek={n => { setPlaying(false); seek(onPlay(n.start)); }} />}
             reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => { setPlaying(false); seek(onPlay(at)); }} />} />
@@ -1030,7 +1054,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <div className="review-workspace board-player" hidden={!frameShown}>
         <section className="stage">
           <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onPaste={selectArea ? e => void pasteAreaImage(e) : undefined} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
-            <div className="frame-fit"><div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
+            <div className="frame-fit"><div ref={frame} className={`frame${show3d ? ' show-3d' : ''}`} data-inspect={selectArea || undefined}
               onPointerDown={e => {
                 if (!selectArea) return;
                 e.preventDefault();
@@ -1060,14 +1084,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               <video ref={takeVideo} className="take" muted playsInline preload="auto" aria-label={tr('Blender render of the current scene')} onSeeked={invalidate} onLoadedData={invalidate} />
               {still && <img className="still" src={stillsApi.url(doc.id, still.file)} alt={`${tr('Still of scene')} ${pad2(index + 1)}`} />}
               <canvas ref={guideCanvas} className="guides" aria-hidden="true" />
-              <div className="wipe" role="slider" tabIndex={0} aria-label={tr('Compare divider')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(wipe * 100)}
-                onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); dragWipe(e); }}
-                onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) dragWipe(e); }}
-                onKeyDown={e => { if (e.key === 'ArrowLeft') setWipe(w => clamp(w - 0.05, 0.02, 0.98)); else if (e.key === 'ArrowRight') setWipe(w => clamp(w + 0.05, 0.02, 0.98)); }} />
-              <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{shownView === '3d' && show3d ? ` · BLENDER ${take!.quality.toUpperCase()}` : shownView === 'look' ? (inLook ? ' · 2D' : tr(' · SKETCH')) : shownView === 'sketch' || !show3d ? tr(' · SKETCH') : ''}</div>
-              {wants3d && !show3d && <div className="frame-tag right">{tr('No 3D shot yet')}</div>}
-              {shownView === 'look' && !inLook && <div className="frame-tag right">{tr('Not drawn in the look yet')}</div>}
-              {show3d && view === 'compare' && <><div className="frame-tag sides">2D</div><div className="frame-tag sides right">3D</div></>}
+              <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{frameSource}</div>
+              {frameMissing && <div className="frame-tag right">{frameMissing}</div>}
+              {otherTake && <button type="button" className="frame-take-switch" onClick={() => playBlender(index, false)} title={tr('Play the scene’s other take in the render instead of its Blender take')}>
+                {hasGraph ? tr('Play its motion graph') : tr('Play its drawing')}</button>}
 
               {selectArea && !marquee && <div className="frame-tag sides">{tr('Drag over the frame to select an area')}</div>}
               {notesOnVideo && !selectArea && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
@@ -1139,6 +1159,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   onChange={e => { setPlaying(false); seek(play.scenes[index].start + Number(e.target.value)); }} />
               </div> : <span className="spacer" />}
               {playerTools}
+              <SceneCommentsButton index={index} open={animaticPanel === 'comments'} count={sceneAgentOpen + sceneReviewersOpen} onToggle={() => toggleAnimaticPanel('comments')}
+                countTitle={[`${sceneAgentOpen} ${tr('for the agent')}`, sceneReviewersOpen ? `${sceneReviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ')} />
               <button className="icon" aria-pressed={notesOnVideo} onClick={() => setNotesOnVideo(!notesOnVideo)} aria-label={tr('Comments on the video')}
                 title={notesOnVideo ? tr('Hide comments from the video (settled ones are only ever in the panel)') : tr('Show open comments on the video: areas at their moment, comments on the whole scene as icons')}>
                 {notesOnVideo ? <MessageSquare /> : <MessageSquareOff />}
@@ -1201,11 +1223,16 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       {workspace === 'animatic' && <SidePanel id="look-panel" kicker={tr('2D animatic')} title={tr('Look')} open={animaticPanel === 'look'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the look panel')}>
         <LookPanel doc={doc} run={look2d} onChoose={() => { setAnimaticPanel(''); openWorkspace('look'); }} />
       </SidePanel>}
+      {workspace === 'animatic' && <SidePanel id="video-comments-panel" kicker={tr('2D animatic')} title={`${tr('Comments')} · ${tr('Whole video')}`} open={animaticPanel === 'video-comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
+        <CommentTabs agentCount={commentsOpen} reviewerCount={reviewersOpen}
+          agent={<SceneComments doc={doc} index={index} whole run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => showMoment(n.start)} />}
+          reviewers={<ReviewerComments doc={doc} index={index} whole onPatch={onPatch} onSeek={showMoment} />} />
+      </SidePanel>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="build-panel" kicker={tr('2D animatic')} title={tr('Build')} open={animaticPanel === 'build'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
         <BuildPanel doc={doc} run={look2d} onRefresh={onRefresh} />
       </SidePanel>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="codex-review-panel" kicker={tr('2D animatic')} title={tr('Specialist review')} open={animaticPanel === 'review'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the review')}>
-        <AnimaticReview doc={doc} index={index} onSeek={t => { setView('look'); seekTo(t); }} onOpenScene={openAnimaticScene} onStatus={setVisualReview} />
+        <AnimaticReview doc={doc} index={index} onSeek={t => { setView('render'); seekTo(t); }} onOpenScene={openAnimaticScene} onStatus={setVisualReview} />
       </SidePanel>}
       {editing && !dockInspector && <SidePanel id="editor-inspector" kicker={tr('Timeline')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>{inspectorBody}</SidePanel>}
       </div>
@@ -1220,7 +1247,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <ShotPanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={watch3d} />
       </div>
       <div id="sequence-view-panel-blender" role="tabpanel" aria-labelledby="sequence-view-tab-blender" hidden={sequenceView !== 'blender'}>
-        <SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={watch3d} onSeekTime={t => { setView('3d'); seekTo(t); }} selectedNote={selectedNote} onSelectNote={setSelectedNote} />
+        <SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={watch3d} onSeekTime={t => { setView('render'); seekTo(t); }} selectedNote={selectedNote} onSelectNote={setSelectedNote} />
       </div>
       </div>}
 
@@ -1295,7 +1322,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>
       {workspace === 'final' && <FinalReview doc={doc} manifest={voice.status?.manifest ?? null} look2d={look2d} voiceBusy={narrationJob(voice.status?.job)}
-        onPatch={onPatch} onRefresh={onRefresh} onVoiceRefresh={voice.refresh} onOpen={(w, i) => { if (i !== undefined) pick(i); openWorkspace(w); }} onWatch={t => { setView(produced ? 'look' : 'sketch'); audio.current!.unlock(); setVoiceOn(true); seekTo(t); setPlaying(true); }} />}
+        onPatch={onPatch} onRefresh={onRefresh} onVoiceRefresh={voice.refresh} onOpen={(w, i) => { if (i !== undefined) pick(i); openWorkspace(w); }} onWatch={t => { setView(produced || graphBased ? 'render' : 'stills'); audio.current!.unlock(); setVoiceOn(true); seekTo(t); setPlaying(true); }} />}
       </div>
 
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>

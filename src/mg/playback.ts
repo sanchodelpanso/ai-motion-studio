@@ -14,6 +14,7 @@ import { Renderer3D, compile3D } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
 import type { ComponentDef, MotionPart, Sequence } from './types.ts';
 import { paintPlaceholder } from './placeholder.ts';
+import { paintWireframe, paintWorld3d } from './wireframe.ts';
 
 /** A scene's chosen take as the server sends it: its graph, its windows on the voice, and its components' code. */
 export interface PlayedScene {
@@ -189,6 +190,21 @@ const EMPTY = new Map<string, MotionScene>();
 export function playedMotionScene(board: string, sceneId: string): MotionScene | null {
   const b = boards.get(board);
   return b && b !== 'loading' ? b.scenes.get(sceneId) ?? null : null;
+}
+
+/**
+ * The scene's graph at `s` seconds into it, as the players' Graph view shows it: every node as its box where it plays
+ * (src/mg/wireframe.ts), through the camera, or a 3D world seen from above. False, with nothing drawn, for a scene that
+ * plays no graph.
+ */
+export function paintGraph(c: CanvasRenderingContext2D, board: string, sceneId: string, s: number): boolean {
+  const ms = playedMotionScene(board, sceneId);
+  if (!ms) return false;
+  const { seq, timing } = ms.shown(), frame = evaluate(seq, s + (ms.played.span?.offset ?? 0), { timing, defs: ms.played.defs });
+  const k = c.canvas.width / 1600;
+  c.setTransform(k, 0, 0, k, 0, 0);
+  if (seq.dim === '3d') paintWorld3d(c, frame); else paintWireframe(c, frame, { mode: 'camera' });
+  return true;
 }
 
 const eio = (p: number) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;

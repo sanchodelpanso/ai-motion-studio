@@ -37,11 +37,11 @@ import { ExploreDialog, type ExploreAsk } from './Explore.tsx';
 import type { Exploration } from './explore.ts';
 import { callsHelper, helperOf, shownThings } from './look-helpers.ts';
 import { AddStateDialog } from './LookThings.tsx';
-import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteImages, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
+import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteImages, noteWork, openNotes, pad2, sceneAt, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import { noteRef } from '../chat/refs.ts';
 import { reviewerComments } from './ReviewerComments.tsx';
 import { StatusTabs, type CommentStatus, type CommentTab } from './ReviewerComments.tsx';
-import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes, type SceneClock } from './ScenePlayer.tsx';
+import ScenePlayer, { SceneCommentsButton, noteArea, noteImageUrl, noteState, noteWords, sceneNotes, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './dev-server.ts';
@@ -597,10 +597,12 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
  * A scene's comments: the edit notes on it (made on its player, or on the Review page's timeline), each applied in 2D on
  * its own or all together, edited, marked done or deleted. A comment the last run did not apply says why: the run's
  * own words, and what the scene must keep that a comment most often runs into. The open ones are listed; the closed
- * and the rejected are a tab away each.
+ * and the rejected are a tab away each. `whole` lists the whole video's, in its order, each with the scene it is on.
  */
-export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, status: asked, onStatus }: {
+export function SceneComments({ doc, index, whole = false, run, onPatch, onReplace, onSeek, status: asked, onStatus }: {
   doc: StoryboardDoc; index: number; run: Look2DRun; onPatch(patch: StoryboardPatch): unknown;
+  /** Every comment on the video (its comments panel from the top bar), else the scene at `index`'s. */
+  whole?: boolean;
   /** The storyboard after a plan edit made here (a must-keep line dropped for a comment). */
   onReplace?(doc: StoryboardDoc): void;
   /** Show a comment's moment in the scene's player. */
@@ -635,18 +637,21 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, sta
   // a board with no 2D look (one played from its motion graph) lists, edits and settles its comments here all the same;
   // only applying them in 2D and changing the look need a look
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  const [dropping, setDropping] = useState<number | null>(null);
-  const scene = doc.scenes[index], notes = sceneNotes(doc, index);
+  /** A must-keep line being dropped for a comment: the comment, and the line's place. */
+  const [dropping, setDropping] = useState<{ note: string; k: number } | null>(null);
+  const scene = doc.scenes[index], notes = whole ? [...doc.sequence?.notes ?? []].sort((a, b) => a.start - b.start) : sceneNotes(doc, index);
+  /** The scene a comment is about: the panel's, or in the whole video's list, the one it starts in. */
+  const homeOf = (n: EditNote) => whole ? sceneAt(doc, n.start) : index;
   const [own, setOwn] = useState<CommentStatus>('open');
   const status = asked ?? own, setStatus = (s: CommentStatus) => { setOwn(s); onStatus?.(s); };
   const statusOf = (n: EditNote): CommentStatus => n.done ? 'closed' : n.declined ? 'rejected' : 'open';
   const listed = notes.filter(n => statusOf(n) === status);
   // A must-keep line a comment collides with, dropped from the plan (a revision of it), so the comment can apply.
   const dropKeep = async (n: EditNote, k: number) => {
-    const line = scene.keep![k];
-    setDropping(k); setError('');
+    const home = doc.scenes[homeOf(n)], line = home.keep![k];
+    setDropping({ note: n.id, k }); setError('');
     try {
-      const result = await planApi.edit(doc.id, { revision: doc.review?.revision ?? 0, scene: scene.id, edit: { keep: scene.keep!.filter((_, i) => i !== k) }, author: 'creator',
+      const result = await planApi.edit(doc.id, { revision: doc.review?.revision ?? 0, scene: home.id, edit: { keep: home.keep!.filter((_, i) => i !== k) }, author: 'creator',
         note: `Dropped from what the scene must keep, for comment ${n.n}: ${line}`.slice(0, 2000) });
       onReplace?.(result.doc);
     } catch (e) { setError((e as Error).message); } finally { setDropping(null); }
@@ -660,9 +665,10 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, sta
     const work = items.map(n => noteWork(doc, n)), cuts = work.flatMap(w => w.cuts);
     return blockedBy(doc, run.jobs, { look: look.id, whole: false, scenes: withCutsBefore(doc, [...work.flatMap(w => w.revise.map(r => r.scene)), ...cuts], cuts) });
   };
-  const sceneHeld = look ? blockedBy(doc, run.jobs, { look: look.id, whole: false, scenes: [scene.id] }) : undefined;
+  /** Why a comment cannot be changed now: a run on its scene. */
+  const sceneHeld = (n: EditNote) => look ? blockedBy(doc, run.jobs, { look: look.id, whole: false, scenes: [doc.scenes[homeOf(n)].id] }) : undefined;
   const lookHeld = look ? blockedBy(doc, run.jobs, { look: look.id, whole: true, scenes: [] }) : undefined;
-  const at = (n: EditNote) => `${Math.max(0, n.start - scene.start).toFixed(1)} s`;
+  const at = (n: EditNote) => `${Math.max(0, n.start - doc.scenes[homeOf(n)].start).toFixed(1)} s`;
   const apply = async (items: EditNote[]) => {
     if (!look) return;
     setError('');
@@ -676,7 +682,7 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, sta
     const m = /draws\s+(.+?):\s*apply it to the look/i.exec(n.declined?.reason ?? ''), said = m?.[1].trim().toLowerCase();
     const e = said && doc.entities?.find(x => x.name.toLowerCase() === said || x.id === said || said.includes(x.name.toLowerCase()));
     if (!e) return null;
-    const from = scenesPointedTo(doc, index, n.text).map(i => doc.scenes[i].id).find(id => look?.scenes[id]);
+    const from = scenesPointedTo(doc, homeOf(n), n.text).map(i => doc.scenes[i].id).find(id => look?.scenes[id]);
     return { thing: e.id, change: noteWords(n.text), ...(from && { from }), ...(noteImages(n)[0] && { image: noteImages(n)[0] }) };
   };
   const save = (n: EditNote) => {
@@ -745,7 +751,7 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, sta
   return <div className="build-panel sections scene-comments-list">
     <p className="hint">{look ? tr('Comment on an area with the player’s comment tool. Applying a comment redraws only what it touches, in 2D.') : tr('Comment on an area with the player’s comment tool. This board plays from its motion graph: ask the chat to apply a comment.')}</p>
 
-    {!composerOpen ? (
+    {whole ? null : !composerOpen ? (
       <div className="actions" style={{ marginTop: 0 }}>
         <button type="button" className="quiet composer-toggle-btn" onClick={() => setComposerOpen(true)}>
           + {tr('Add comment')}
@@ -774,13 +780,15 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, sta
     {!!notes.length && <StatusTabs shown={status} onShow={setStatus}
       counts={{ open: notes.filter(n => statusOf(n) === 'open').length, closed: notes.filter(n => statusOf(n) === 'closed').length, rejected: notes.filter(n => statusOf(n) === 'rejected').length }}
       titles={{ open: 'Waiting to be applied', closed: 'Applied by a run, or marked done', rejected: 'The last run did not apply them, and said why' }} />}
-    {!notes.length && !composerOpen && <p className="brief-empty">{tr('No comments on this scene yet.')}</p>}
-    {!!notes.length && !listed.length && <p className="brief-empty">{status === 'open' ? tr('No open comments on this scene.') : status === 'closed' ? tr('No closed comments on this scene.') : tr('No rejected comments on this scene.')}</p>}
+    {!notes.length && !composerOpen && <p className="brief-empty">{whole ? tr('No comments on the video yet.') : tr('No comments on this scene yet.')}</p>}
+    {!!notes.length && !listed.length && <p className="brief-empty">{whole
+      ? status === 'open' ? tr('No open comments.') : status === 'closed' ? tr('No closed comments.') : tr('No rejected comments.')
+      : status === 'open' ? tr('No open comments on this scene.') : status === 'closed' ? tr('No closed comments on this scene.') : tr('No rejected comments on this scene.')}</p>}
     {listed.map(n => {
-      const state = noteState(n), area = noteArea(n.text);
+      const state = noteState(n), area = noteArea(n.text), home = doc.scenes[homeOf(n)], held = sceneHeld(n);
       return <article key={n.id} className={`note-card ${state}`}>
         <header>
-          <button type="button" className="link" onClick={() => onSeek?.(n)} title={tr('Show this moment in the player')}>{tr('Note')} {n.n} · {at(n)}{n.by ? ` · ${tr(n.by)}` : ''}</button>
+          <button type="button" className="link" onClick={() => onSeek?.(n)} title={tr('Show this moment in the player')}>{whole ? `${tr('SC')} ${pad2(homeOf(n) + 1)} · ` : ''}{tr('Note')} {n.n} · {at(n)}{n.by ? ` · ${tr(n.by)}` : ''}</button>
           <span className={`status-pill ${state === 'done' ? 'ready' : state === 'declined' ? 'warning' : 'rendering'}`}>{state === 'done' ? (n.done!.run !== undefined ? tr('Applied') : tr('Done')) : state === 'declined' ? tr('Not applied') : tr('Open')}</span>
         </header>
         {editing?.id === n.id ? (
@@ -809,10 +817,10 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, sta
             <button type="button" className="quiet" disabled={!!lookHeld} onClick={() => setAddState({ thing: lookChange(n)!.thing, means: n.text })} title={tr('Show it this way only where a scene asks for it: a new state, every other scene unchanged')}>{tr('Add as a new state…')}</button>
           </div>}
           <p className="scene-subtle">{tr('A comment is followed over what the scene must keep, but never changes its beats, their times or the words on screen. Reword it to work with them, or change the scene in the Plan tab first, then apply it again.')}</p>
-          {!!scene.keep?.length && <details open={!!onReplace}><summary>{tr('This scene must keep')} ({scene.keep.length})</summary><ul className="keep-lines">{scene.keep.map((k, i) => <li key={`${i}-${k}`}>
+          {!!home.keep?.length && <details open={!!onReplace}><summary>{tr('This scene must keep')} ({home.keep.length})</summary><ul className="keep-lines">{home.keep.map((k, i) => <li key={`${i}-${k}`}>
             <span><Colored text={k} /></span>
-            {onReplace && <button type="button" className="icon quiet" disabled={!!sceneHeld || dropping !== null} onClick={() => void dropKeep(n, i)}
-              title={tr('Remove this line from what the scene must keep (a plan edit), then apply the comment again')} aria-label={tr('Remove this must-keep line')}>{dropping === i ? <span className="scene-spinner" /> : <X className="glyph" />}</button>}
+            {onReplace && <button type="button" className="icon quiet" disabled={!!held || dropping !== null} onClick={() => void dropKeep(n, i)}
+              title={tr('Remove this line from what the scene must keep (a plan edit), then apply the comment again')} aria-label={tr('Remove this must-keep line')}>{dropping?.note === n.id && dropping.k === i ? <span className="scene-spinner" /> : <X className="glyph" />}</button>}
           </li>)}</ul></details>}
         </div>}
         {state === 'done' && n.done!.reply && <p className="note-reply"><b>{tr('What changed')}:</b> {n.done!.reply}</p>}
@@ -823,12 +831,12 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek, sta
             <button className="quiet" onClick={() => setEditing(null)}>{tr('Cancel')}</button>
           </> : state !== 'done' ? <>
             {look && <button className="go" disabled={!!notesHeld([n]) || !choice.ready} title={notesHeld([n]) || undefined} onClick={() => apply([n])}>{state === 'declined' ? tr('Apply again') : tr('Apply in 2D')}</button>}
-            <button className="quiet" disabled={!!sceneHeld} onClick={() => { setEditing({ id: n.id, text: noteWords(n.text), images: noteImages(n) }); setEditingError(''); }}>{tr('Edit')}</button>
-            <button className="quiet" disabled={!!sceneHeld} onClick={() => change(n.id, { done: { at: Date.now() } })}>{tr('Mark done')}</button>
+            <button className="quiet" disabled={!!held} onClick={() => { setEditing({ id: n.id, text: noteWords(n.text), images: noteImages(n) }); setEditingError(''); }}>{tr('Edit')}</button>
+            <button className="quiet" disabled={!!held} onClick={() => change(n.id, { done: { at: Date.now() } })}>{tr('Mark done')}</button>
           </> : <button className="quiet" onClick={() => change(n.id, { done: null })}>{tr('Reopen')}</button>}
           {editing?.id !== n.id && <button className="quiet" onClick={() => void copyRef(n)} title={`${tr('Copy its reference, to paste into a chat')}: ${noteRef(doc.id, n.n)}`}>
             {copiedRef === n.id ? <><Check className="glyph" /> {tr('Copied')}</> : <><Copy className="glyph" /> {tr('Copy reference')}</>}</button>}
-          {editing?.id !== n.id && <button className="quiet" disabled={!!sceneHeld} onClick={() => { if (confirm(`Delete note ${n.n}?`)) onPatch({ notes: { remove: [n.id] } }); }}>{tr('Delete')}</button>}
+          {editing?.id !== n.id && <button className="quiet" disabled={!!held} onClick={() => { if (confirm(`Delete note ${n.n}?`)) onPatch({ notes: { remove: [n.id] } }); }}>{tr('Delete')}</button>}
         </div>
       </article>;
     })}
@@ -879,6 +887,8 @@ interface SceneProps {
   /** The timeline is open under the player: the beats are on it, not again in a lane of their own, and the scene's head
    *  (its title and tools) is left out so the video gets the height. */
   underTimeline?: boolean;
+  /** The scene's Blender take, where it has one: a tile of it on the take rail, which plays it in the render (its first frame, quality). */
+  blender?: { src: string; quality: string; onPlay(): void };
 }
 
 /** The visual direction of a scene, a button each by its player; its content opens beside the video. */
@@ -1057,7 +1067,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft, beatAsk, underTimeline, inspecting }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft, beatAsk, underTimeline, inspecting, blender }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
@@ -1142,6 +1152,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
   };
   const notes = sceneNotes(doc, index), openCount = notes.filter(n => !n.done).length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
   const reviewersOpen = reviewerComments(doc, scene.id).filter(f => !f.resolved).length;
+  const commentsTitle = [`${openCount} ${tr('for the agent')}${declinedCount ? ` (${declinedCount} ${tr('not applied')})` : ''}`, reviewersOpen ? `${reviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ');
   const style = { '--cat': doc.categories[scene.category]?.color } as CSSProperties;
   const here = look?.scenes[scene.id], stale = !!here && changedSinceDrawn(scene, here.hash, here.code);
   // One click undoes the run that drew this drawing; a second puts that run's drawing back.
@@ -1236,9 +1247,9 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
             </button>
           </div>
         </details>}
-        <PanelToggle iconOnly panel="scene-comments-panel" open={commenting} onToggle={() => onComments()} label={tr('Comments')}
-          icon={<MessageSquare />}
-          count={openCount + reviewersOpen} countTitle={[`${openCount} ${tr('for the agent')}${declinedCount ? ` (${declinedCount} ${tr('not applied')})` : ''}`, reviewersOpen ? `${reviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ')} />
+        {/* the scene's comments open from the player's controls; the WebGL preview has none, so here */}
+        {webgl && <PanelToggle iconOnly panel="scene-comments-panel" open={commenting} onToggle={() => onComments()} label={tr('Comments')}
+          icon={<MessageSquare />} count={openCount + reviewersOpen} countTitle={commentsTitle} />}
         {undoTo && !take && <button type="button" className="toolbar-icon action" disabled={!!sceneHeld || puttingBack} onClick={putBack} aria-label={tr('Put back the previous drawing')}
           title={`${tr('Put back the previous drawing')}${undoTo.at ? ` · ${when(undoTo.at)}` : ''}. ${tr('The drawing now is kept with the earlier ones, to put back in turn')}`}>
           <Undo2 />
@@ -1249,14 +1260,15 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
     </div>}
 
     <div className={`scene-stage with-rail${(aside || docked) && webgl ? ' with-aside' : ''}`} style={{ '--aside-w': `${dragWidth ?? dockWidth}px` } as CSSProperties}>
-      {webgl && <LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile}
+      {webgl && <LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile} blender={blender}
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />}
       <div className="stage-main">
         {webgl && look ? <div className="stage-scroll"><WebglPreview doc={doc} look={look} scene={scene.id} busy={!!job} /></div>
-          : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch} onCommented={() => onComments(true, 'agent', 'open')} onOpenComments={(tab, status) => onComments(true, tab, status)} seekTo={seek}
+          : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch}
+            comments={<SceneCommentsButton index={index} open={commenting} count={openCount + reviewersOpen} countTitle={commentsTitle} onToggle={() => onComments()} />} onCommented={() => onComments(true, 'agent', 'open')} onOpenComments={(tab, status) => onComments(true, tab, status)} seekTo={seek}
             beats={underTimeline ? undefined : beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
-            rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile}
+            rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile} blender={blender}
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />} aside={<>{(aside || docked) && <div className="aside-resize" role="separator" aria-orientation="vertical" aria-label={tr('Resize the panel')} title={tr('Drag to resize')}
               tabIndex={0} aria-valuemin={260} aria-valuenow={dragWidth ?? dockWidth} onPointerDown={resize} onKeyDown={nudge} />}{asidePanel}{dock}</>}
@@ -1359,8 +1371,10 @@ type TakeTile = { take: ChapterTake; doc: StoryboardDoc; playing: boolean; onSwi
  * Beside the player: the looks this scene can be drawn in, as small tiles of it in each. Clicking one plays the scene in
  * that look at once; one that has not drawn it plays it as the video's look has it until it is drawn there (Build scene).
  */
-function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawBlocked, onRedraw, take }: {
+function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawBlocked, onRedraw, take, blender }: {
   doc: StoryboardDoc; index: number; onReplace(doc: StoryboardDoc): void;
+  /** The scene's Blender take, a take like the others: clicked, the render plays it. */
+  blender?: SceneProps['blender'];
   /**
    * The chapter's drawn take, where it has one: a tile of it first (drawn on `doc`, the storyboard as the animatic
    * plays it), on while this scene plays it. Clicked, it is switched on or off for the chapter; a look clicked while
@@ -1423,8 +1437,8 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
     try { await take.onDelete(); }
     catch (e) { setError((e as Error).message); } finally { setSaving(''); }
   };
-  return <nav className="look-rail" aria-label={`${tr('Look of scene')} ${pad2(index + 1)}`}>
-    <span className="field-label">{tr('Look')}</span>
+  return <nav className="look-rail" aria-label={`${tr('Takes of scene')} ${pad2(index + 1)}`}>
+    <span className="field-label">{tr('Takes')}</span>
     {take && <div className="look-rail-item"><button type="button" className={`look-rail-tile look-rail-take${take.playing ? ' on' : ''}`} aria-pressed={take.playing}
       disabled={!take.onSwitch || !!saving} onClick={() => take.onSwitch?.(!take.playing)}
       title={`${tr('Chapter draft')} “${take.take.take.title}” · ${take.take.draft.look.name} · ${take.playing
@@ -1437,6 +1451,11 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
     {take.onDelete && <button type="button" className="look-rail-delete" disabled={!!saving} onClick={removeDraft}
       title={`${tr('Delete the chapter draft')} “${take.take.take.title}”`} aria-label={`${tr('Delete the chapter draft')} “${take.take.take.title}”`}><Trash2 className="glyph" /></button>}
     </div>}
+    {blender && <div className="look-rail-item"><button type="button" className="look-rail-tile look-rail-blender" aria-pressed={false} disabled={!!saving} onClick={blender.onPlay}
+      title={`${tr('Blender take')} · ${blender.quality} · ${tr('click to play it in the render')}`}>
+      <img src={blender.src} alt="" />
+      <span className="look-rail-name">{tr('Blender')}</span>
+    </button></div>}
     {looks.map(l => {
       const drawn = !!l.scenes[scene.id], name = `${l.name}${l.library ? ` ${l.library.version}` : ''}`;
       return <div key={l.id} className="look-rail-item"><button type="button" className={`look-rail-tile${l.id === lit?.id ? ' on' : ''}${drawn ? '' : ' undrawn'}`} aria-pressed={l.id === lit?.id}

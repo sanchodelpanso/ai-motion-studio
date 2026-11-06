@@ -45,18 +45,17 @@ test('the storyboard plays scene by scene, with its notes and narration', async 
   expect(errors).toEqual([]);
 });
 
-test('a shot rendered in Blender plays in 3D and compares against the sketch', async ({ page }) => {
+test('a shot rendered in Blender is the scene\'s take in the render; a video with no motion graph has no Graph view', async ({ page }) => {
   await withTake(page);
   await page.goto('/storyboard.html?board=arrays');
   await page.getByRole('button', { name: '03 Direct access' }).click();
-  await page.getByRole('radio', { name: '3D' }).click();
+  await page.getByRole('radio', { name: 'Render' }).click();
+  // nothing else draws the scene, so its Blender take plays
   await expect(page.locator('.frame')).toHaveClass(/show-3d/);
   await expect(page.locator('.frame-tag').first()).toHaveText('SC 03 · DIRECT ACCESS · BLENDER DRAFT');
-  await page.getByRole('radio', { name: 'Compare' }).click();
-  await expect(page.locator('.frame')).toHaveClass(/compare/);
-  await expect(page.getByRole('slider', { name: 'Compare divider' })).toBeVisible();
-  await page.getByRole('slider', { name: 'Compare divider' }).press('ArrowLeft');
-  await expect(page.getByRole('slider', { name: 'Compare divider' })).toHaveAttribute('aria-valuenow', '45');
+  await expect(page.getByRole('radio', { name: 'Graph' })).toBeDisabled();
+  await page.getByRole('radio', { name: 'Stills' }).click();
+  await expect(page.locator('.frame')).not.toHaveClass(/show-3d/);
 });
 
 test('a Blender run on a shot sends every beat of the animatic, and its answer shows when it ends', async ({ page }) => {
