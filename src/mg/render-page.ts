@@ -97,7 +97,7 @@ export interface CompareResult {
    * The thing cut out of the area (what the area's edge colours do not flood): how much of its silhouette and the
    * part's overlap, fitted box to box (0–100), and its outline as points in the part's own units, to draw curves through.
    */
-  silhouette?: { overlap: number; points: [number, number][]; box: [number, number, number, number] };
+  silhouette?: { overlap: number; points: [number, number][]; box: [number, number, number, number]; partial?: boolean };
   error?: string;
 }
 interface MgPage {
@@ -357,7 +357,15 @@ window.__mg = {
     o.save(); o.globalAlpha = .55; o.drawImage(part.canvas, x0, y0, pw, ph, xc + (wC - ow) / 2, TOP + (hA - oh) / 2, ow, oh); o.restore();
     // the thing cut from the area, against the part fitted to it the same way: their overlap, and its outline
     let silhouette: CompareResult['silhouette'];
-    const thing = cutOut(cpx, wA, hA), size = thing.reduce((a, v) => a + v, 0);
+    // cut at the picture's own size, where its edges are sharp (enlarged, they blur into steps a flood walks over), then
+    // laid onto the panel's px
+    const nat = document.createElement('canvas');
+    nat.width = sw; nat.height = sh;
+    const nc = nat.getContext('2d', { willReadFrequently: true })!;
+    nc.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+    const small = cutOut(nc.getImageData(0, 0, sw, sh).data, sw, sh, 16), thing = new Uint8Array(wA * hA);
+    for (let v = 0; v < hA; v++) for (let u = 0; u < wA; u++) thing[v * wA + u] = small[Math.min(sh - 1, Math.floor(v * sh / hA)) * sw + Math.min(sw - 1, Math.floor(u * sw / wA))];
+    const size = thing.reduce((a, v) => a + v, 0);
     if (size > wA * hA * .03 && size < wA * hA * .97) {
       const fit = document.createElement('canvas');
       fit.width = wA; fit.height = hA;
@@ -374,7 +382,9 @@ window.__mg = {
       const tx = W / 2 - (bx + bw / 2) * kp, ty = H / 2 - (by + bh / 2) * kp;
       const own = (u: number, v: number): [number, number] => [Math.round((x0 + (u - ox) / k - tx) / kp), Math.round((y0 + (v - oy) / k - ty) / kp)];
       const points = pts.map(([u, v]) => own(u, v)), xs = points.map(q => q[0]), ys = points.map(q => q[1]);
-      silhouette = { overlap: Math.round(both / Math.max(1, either) * 100), points, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+      // the area is a tight box round the thing: a cut that spans much less of it caught only a piece (soft edges let the flood in)
+      const us = line.map(q => q[0]), vs = line.map(q => q[1]), partial = Math.max(...us) - Math.min(...us) < wA * .75 || Math.max(...vs) - Math.min(...vs) < hA * .75;
+      silhouette = { overlap: Math.round(both / Math.max(1, either) * 100), points, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], ...(partial && { partial: true }) };
       // its outline over the area and over the part laid on it
       for (const x of [xa, xc]) {
         o.save(); o.strokeStyle = '#3df2ff'; o.lineWidth = 2; o.setLineDash(x === xc ? [6, 4] : []); o.beginPath();
@@ -386,7 +396,7 @@ window.__mg = {
     const pct = (v: number) => Math.round(v * 100);
     o.fillText(`${label}: x ${pct(ax0)}–${pct(ax1)}%, y ${pct(ay0)}–${pct(ay1)}%`.slice(0, Math.max(12, Math.floor(wA / 8.6))), xa, TOP / 2);
     o.fillText(`${type} at rest`.slice(0, Math.max(6, Math.floor(wB / 8.6))), xb, TOP / 2);
-    o.fillText(silhouette ? `laid over: ${silhouette.overlap}% overlap` : 'laid over', xc, TOP / 2);
+    o.fillText(silhouette ? `laid over: ${silhouette.overlap}% overlap${silhouette.partial ? ' (cut caught a piece)' : ''}` : 'laid over', xc, TOP / 2);
     // the main colours under the area and under the part, with their hex
     const swatches = (cols: string[], x: number, w: number) => {
       const per = Math.max(1, Math.floor(w / 78)), y = TOP + hA + 8;
