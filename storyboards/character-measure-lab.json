@@ -7,7 +7,7 @@
  "kicker": "A 5-second character test",
  "lede": "Maya and Granibot drawn by hand as curves through regions measured in the creator's picture, then posed and moved.",
  "source": "A lab storyboard for measured hand drawing: tools/motion/measure.py and measures.ts.",
- "duration": 5,
+ "duration": 10,
  "legend": [],
  "categories": {
   "lab": {
@@ -48,8 +48,8 @@
  "scenes": [
   {
    "id": "ai-everywhere",
-   "title": "AI everywhere",
-   "short": "AI everywhere",
+   "title": "Drawn by hand",
+   "short": "By hand",
    "start": 0,
    "end": 5,
    "category": "lab",
@@ -117,6 +117,83 @@
      {
       "id": "bot",
       "type": "granibot",
+      "about": "Granibot sitting, waving"
+     }
+    ],
+    "clips": []
+   }
+  },
+  {
+   "id": "by-the-writer",
+   "title": "Drawn by the part writer",
+   "short": "By the writer",
+   "start": 5,
+   "end": 10,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Wide",
+    "angle": "Eye level",
+    "move": "Still",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "The same moment, both characters written by the part writer from the measures.",
+     "seconds": 5
+    }
+   ],
+   "visuals": [
+    "0.0s The picture's moment: Maya on the rug with her tablet, Granibot beside her",
+    "0.6s Granibot waves, his head tilting toward Maya",
+    "1.5s Maya laughs and talks, her head turning to him",
+    "3.6s Granibot blinks and nods"
+   ],
+   "beats": [
+    [
+     0,
+     "The picture's moment"
+    ],
+    [
+     0.6,
+     "Granibot waves"
+    ],
+    [
+     1.5,
+     "Maya laughs and talks"
+    ],
+    [
+     3.6,
+     "Granibot blinks and nods"
+    ]
+   ],
+   "motion": [],
+   "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
+   "onScreen": [],
+   "purpose": "The same characters, written by the in-app part writer from the same measures, to compare with the hand-drawn ones.",
+   "assumes": [],
+   "establishes": [],
+   "keep": [
+    "Both characters as in the picture"
+   ],
+   "link": "",
+   "thumb": 0.1,
+   "draft": {
+    "nodes": [
+     {
+      "id": "room",
+      "type": "playroom",
+      "about": "the playroom"
+     },
+     {
+      "id": "maya",
+      "type": "maya-agent",
+      "about": "Maya sitting with her tablet"
+     },
+     {
+      "id": "bot",
+      "type": "granibot-agent",
       "about": "Granibot sitting, waving"
      }
     ],

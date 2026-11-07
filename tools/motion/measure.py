@@ -2,9 +2,11 @@
 # into shapes nobody wrote, its regions of colour are found and their outlines given as points in the part's own units,
 # for the writer to draw curves through, part by part, whole shapes it names and moves. Then a drawing of it is held up
 # to the same regions: how much of each one it covers in that region's colour, and where it differs.
-#   measure.py '<json: {mode: "measure", image, area: [x0, y0, x1, y1] as fractions, out (a folder), box: [w, h], colours?, detail?, mask?}>'
+#   measure.py '<json: {mode: "measure", image, area: [x0, y0, x1, y1] as fractions, out (a folder), box: [w, h], colours?, detail?, mask?, points?}>'
 #     Writes out/{crop.png, labels.png, map.png, measure.json}; prints {regions, size, units}.
 #     The thing is lifted from its ground by macOS's subject mask (the largest piece of it; mask "all" keeps every piece),
+#     points {on: [[x, y], …], off?: [[x, y], …]} in fractions of the area cut it out instead with SAM 2.1 (sam_mask.py):
+#     points on the thing and off it, for when the subject mask leaves a piece out or takes in what is not the thing.
 #     its colours flattened and grouped into `colours` (k-means in Lab), each group split into its connected pieces,
 #     pieces smaller than a speck merged into their neighbours. A region's points are its outline simplified
 #     (Ramer–Douglas–Peucker) to at most 48, in the part's units: the thing's box fitted into the part's box [w, h],
@@ -17,6 +19,7 @@ import json, os, sys, tempfile
 import cv2
 import numpy as np
 from vector_trace import subject_mask
+import sam_mask
 
 DETAIL = {'fine': .0025, 'medium': .004, 'smooth': .007}
 MAX_POINTS = 48
@@ -42,11 +45,22 @@ def measure(req):
     out = req['out']
     os.makedirs(out, exist_ok=True)
     cv2.imwrite(os.path.join(out, 'crop.png'), cv2.cvtColor(crop, cv2.COLOR_RGB2BGR))
-    with tempfile.TemporaryDirectory() as tmp:
-        m = subject_mask(os.path.join(out, 'crop.png'), os.path.join(tmp, 'mask.png'))
-    if m is None:
-        return {'error': 'No subject was found in that area: give a box round the thing with a little margin.'}
-    mask = (np.array(m.resize((cw, ch))) > 127).astype(np.uint8)
+    pts = req.get('points')
+    if pts:
+        if not sam_mask.available():
+            return {'error': 'SAM 2.1 is not installed: its Core ML models go in ~/.local/vtracer/sam2 (huggingface.co/apple/coreml-sam2.1-tiny), coremltools in the vtracer venv.'}
+        at = lambda q: [(x * cw, y * ch) for x, y in q]
+        mask = sam_mask.sam_mask(crop, at(pts.get('on') or []), at(pts.get('off') or []))
+        # its speckles closed and its holes filled: the thing is one solid piece
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        mask = cv2.drawContours(np.zeros_like(mask), contours, -1, 1, -1)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            m = subject_mask(os.path.join(out, 'crop.png'), os.path.join(tmp, 'mask.png'))
+        if m is None:
+            return {'error': 'No subject was found in that area: give a box round the thing with a little margin, or points on it.'}
+        mask = (np.array(m.resize((cw, ch))) > 127).astype(np.uint8)
     if req.get('mask') != 'all':
         n, lab_, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
         if n > 2:

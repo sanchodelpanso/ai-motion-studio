@@ -37,7 +37,7 @@ export function regionLines(m: MeasureFile): string {
  * A thing in a picture (image: a file; area: [x0, y0, x1, y1] as fractions of it) measured and kept as the board's
  * measure `name`, for the part `type` (its box is the thing's box fitted into the type's size).
  */
-export async function measureThing(board: string, r: { name: string; type?: string; image: string; from: string; area?: [number, number, number, number]; box?: [number, number]; colours?: number; detail?: string; mask?: 'all' }) {
+export async function measureThing(board: string, r: { name: string; type?: string; image: string; from: string; area?: [number, number, number, number]; box?: [number, number]; colours?: number; detail?: string; mask?: 'all'; points?: { on: [number, number][]; off?: [number, number][] } }) {
   if (!NAME.test(r.name)) throw fail(400, 'A measure\'s name is lowercase letters, digits and dashes ("granibot", "maya-sit").');
   if (r.area && !(r.area.every(v => v >= 0 && v <= 1) && r.area[2] > r.area[0] && r.area[3] > r.area[1])) throw fail(400, 'area: [x0, y0, x1, y1] as fractions of the picture, x1 > x0, y1 > y0.');
   if (!existsSync(PYTHON)) throw fail(503, 'The measuring Python is not installed: uv venv --python 3.12 ~/.local/vtracer/.venv && uv pip install --python ~/.local/vtracer/.venv/bin/python vtracer pillow numpy opencv-python-headless.');
@@ -47,7 +47,7 @@ export async function measureThing(board: string, r: { name: string; type?: stri
   if (r.type && !def) throw fail(404, `The board has no component type "${r.type}".`);
   const box = r.box ?? def?.size ?? [400, 400], dir = `measures/${r.name}`, out = codePath(board, dir);
   await mkdir(out, { recursive: true });
-  const got = await py({ mode: 'measure', image: r.image, area: r.area, out, box, colours: r.colours, detail: r.detail, mask: r.mask }) as { regions: number; size: [number, number] };
+  const got = await py({ mode: 'measure', image: r.image, area: r.area, out, box, colours: r.colours, detail: r.detail, mask: r.mask, points: r.points }) as { regions: number; size: [number, number] };
   const m: MeasureDef = { dir, from: r.from, ...(r.area && { area: r.area }), ...(r.type && { type: r.type }), box, size: got.size, regions: got.regions, at: Date.now() };
   await updateMotion(board, () => undefined, cur => { if (cur) cur.measures = { ...cur.measures, [r.name]: m }; return cur; });
   const data = JSON.parse(await readFile(path.join(out, 'measure.json'), 'utf8')) as MeasureFile;
@@ -102,14 +102,17 @@ export async function removeMeasure(board: string, name: string) {
  * A request to measure (POST …/motion/measure): the picture as base64 or one of the board's plan pictures (from 1), the
  * area of it as fractions, the part it is for, how many colours, how fine.
  */
-export async function measureRequest(board: string, b: { name?: unknown; type?: unknown; picture?: { b64?: unknown; mime?: unknown; plan?: unknown }; area?: unknown; colours?: unknown; detail?: unknown; mask?: unknown }) {
-  const usage = '{name, type?, picture: {b64, mime?} | {plan: n}, area?: [x0, y0, x1, y1] as fractions, colours? (4–24, 14), detail?: fine | medium | smooth, mask?: "all"}.';
+export async function measureRequest(board: string, b: { name?: unknown; type?: unknown; picture?: { b64?: unknown; mime?: unknown; plan?: unknown }; area?: unknown; colours?: unknown; detail?: unknown; mask?: unknown; points?: { on?: unknown; off?: unknown } }) {
+  const usage = '{name, type?, picture: {b64, mime?} | {plan: n}, area?: [x0, y0, x1, y1] as fractions, colours? (4–24, 14), detail?: fine | medium | smooth, mask?: "all", points?: {on: [[x, y], …], off?: […]} as fractions of the area (cut out with SAM instead of the subject mask)}.';
   if (typeof b.name !== 'string') throw fail(400, usage);
   const area = Array.isArray(b.area) && b.area.length === 4 && b.area.every(v => typeof v === 'number') ? b.area as [number, number, number, number] : undefined;
+  const pts = (v: unknown) => Array.isArray(v) && v.every(q => Array.isArray(q) && q.length === 2 && q.every(n => typeof n === 'number' && n >= 0 && n <= 1)) ? v as [number, number][] : null;
+  const on = pts(b.points?.on), off = pts(b.points?.off ?? []);
+  if (b.points && (!on?.length || !off)) throw fail(400, `points: {on: [[x, y], …] at least one, off?: [[x, y], …]}, each as fractions of the area. ${usage}`);
   const opts = {
     name: b.name, ...(typeof b.type === 'string' && { type: b.type }), ...(area && { area }),
     ...(typeof b.colours === 'number' && { colours: Math.max(4, Math.min(24, Math.round(b.colours))) }),
-    ...(b.detail === 'fine' || b.detail === 'smooth' ? { detail: b.detail } : {}), ...(b.mask === 'all' && { mask: 'all' as const }),
+    ...(b.detail === 'fine' || b.detail === 'smooth' ? { detail: b.detail } : {}), ...(b.mask === 'all' && { mask: 'all' as const }), ...(on && { points: { on, off: off ?? [] } }),
   };
   if (typeof b.picture?.plan === 'number') {
     const ref = (await readStoryboard(board)).planRefs?.[b.picture.plan - 1];

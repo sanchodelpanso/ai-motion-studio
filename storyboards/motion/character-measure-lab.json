@@ -5,12 +5,12 @@
   "version": "v2"
  },
  "lookPatch": {
-  "code": "// the look's lineW, owned by the board\nfunction lineW(sc) { return clamp(2.8 / Math.max(Math.abs(sc), .01), .8, 14); }\n\n// the look's groundShadow, owned by the board\n// The outline as in the creator's picture: a deep warm brown, not navy (type keeps the plum-navy).\nObject.assign(P, { type: '#2e2547', ink: '#3a2318' });\n\nfunction groundShadow(c, x, y, rx, ry = rx * .16) {\n  // a soft oval contact shadow: darkest under the middle, fading out to its edge\n  c.save(); c.translate(x, y); c.scale(1, Math.max(ry, .01) / Math.max(rx, .01));\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, Math.max(rx, .01));\n  g.addColorStop(0, 'rgba(120,70,52,0.44)'); g.addColorStop(.55, 'rgba(120,70,52,0.28)'); g.addColorStop(1, 'rgba(120,70,52,0)');\n  c.fillStyle = g; c.beginPath(); c.arc(0, 0, Math.max(rx, .01), 0, Math.PI * 2); c.fill(); c.restore();\n}\n\n// the look's person, owned by the board\n// Maya as in the creator's picture: thin plum glasses, big eyes, a lap hold for the tablet\nObject.assign(MAYA, { glass: '#a8327e', bigEyes: true, lapEl: [40, -66], lapHa: [37, -52] });\nfunction person(c, x, y, sc, o, S) {\n  const inn = o.in ?? 1, pose = o.pose || 'stand';\n  const ht = pose === 'sit' ? S.sitH : pose === 'kneel' ? S.kneelH : S.standH;\n  const hipY = pose === 'sit' ? S.hipSit : pose === 'kneel' ? S.hipKneel : S.hipStand;\n  const sw = S.sw, hr = S.headR, sy = hipY - S.torso, hy = sy - hr - 10;\n  const y0 = y + ht / 2 * sc, L = lineW(sc), k = eio(clamp(o.k ?? 1));\n  const A = POSE_ARMS[o.arms] || POSE_ARMS.down, F = POSE_ARMS[o.from] || A;\n  const ang = A.map((v, i) => lerp(F[i], v, k));\n  if (o.arms === 'wave' && o.t != null) ang[3] += Math.sin(o.t * 9) * .35 * k;\n  const ua = S.torso * .55;\n  const arm = (side, i) => {\n    const sh = [side * (sw - 6), sy + 10];\n    const el = [sh[0] + side * Math.sin(ang[i]) * ua, sh[1] + Math.cos(ang[i]) * ua];\n    return [sh, el, [el[0] + side * Math.sin(ang[i + 1]) * ua, el[1] + Math.cos(ang[i + 1]) * ua]];\n  };\n  let arms = [arm(-1, 0), arm(1, 2)];\n  if (o.arms === 'lap' || o.from === 'lap') {\n    // holding something low in the lap: sleeves down each side, a hand on each side edge\n    const lapE = S.lapEl || [40, -66], lapH = S.lapHa || [37, -52];\n    const lapArm = side => [[side * (sw - 6), sy + 10], [side * lapE[0], lapE[1]], [side * lapH[0], lapH[1]]];\n    const other = o.arms === 'lap' ? o.from : o.arms;\n    const V = POSE_ARMS[other] || POSE_ARMS.down, keep = ang.slice();\n    for (let i = 0; i < 4; i++) ang[i] = V[i];\n    if (other === 'wave' && o.t != null) ang[3] += Math.sin(o.t * 9) * .35;\n    const oth = [arm(-1, 0), arm(1, 2)];\n    for (let i = 0; i < 4; i++) ang[i] = keep[i];\n    const w = o.arms === 'lap' ? (o.from === 'lap' || o.from == null ? 1 : k) : 1 - k;\n    arms = [-1, 1].map((sd, j) => lapArm(sd).map((pt, q) => [lerp(oth[j][q][0], pt[0], w), lerp(oth[j][q][1], pt[1], w)]));\n  }\n  const g = p => [x + p[0] * sc, y0 + p[1] * sc];\n  const out = { head: g([0, hy]), top: g([0, -ht]), hands: [g(arms[0][2]), g(arms[1][2])], base: [x, y0] };\n  if (inn <= 0) return out;\n  const face = o.face || (o.arms === 'laugh' && k > .5 ? 'laugh' : 'smile');\n  const lw = S.legW;\n  const shoe = (fx, fy, dir) => {\n    oval(c, fx + dir * 4, fy, lw * .85, lw * .48); inkFill(c, S.shoe, L);\n    c.beginPath(); c.moveTo(fx + dir * 4 - lw * .6, fy + lw * .28); c.lineTo(fx + dir * 4 + lw * .6, fy + lw * .28);\n    c.strokeStyle = P.sole; c.lineWidth = L * .9; c.stroke();\n  };\n  const legs = () => {\n    if (pose === 'sit') {\n      // cross-legged: two separate legs, each thigh out to a bent knee at its side and the shin tucked\n      // across in front; small trainers peek out under the opposite knee\n      // (in units of the lap: knees at about +-1.3 lap, the widest, outermost points)\n      const u = S.lap / 76;\n      const X = v => v * u;\n      const thigh = sd => {\n        // from the hip, widening out to a round knee at her side\n        c.beginPath();\n        // ref: img-mw5thylp-8b1f x 7\u201313%, y 22\u201330% (her crossed legs: knees just past her shoulders, her tee down to her waist)\n        c.moveTo(X(sd * 2), X(-36));\n        c.bezierCurveTo(X(sd * 18), X(-40), X(sd * 38), X(-41), X(sd * 48), X(-36));\n        c.bezierCurveTo(X(sd * 59), X(-31), X(sd * 59), X(-14), X(sd * 48), X(-10));\n        c.bezierCurveTo(X(sd * 32), X(-7), X(sd * 16), X(-12), X(sd * 2), X(-12));\n        __formSize = X(26);\n        c.closePath();\n        inkFill(c, S.legs, L);\n      };\n      const shin = (sd, dy) => {\n        // from under the knee, a narrower shin turning back inward across the front, to the ankle\n        c.beginPath();\n        // a round shin from under its knee, slanting down across the front to its ankle\n        _capsule([X(sd * 47), X(-25 + dy)], [X(-sd * 29), X(-13 + dy)], X(12), X(9.5))(c);\n        __formSize = X(20);\n        c.closePath();\n      };\n      const smallShoe = (fx, fy, dir) => {\n        // a small trainer tucked under the knee, its toe peeking out and down\n        c.beginPath();\n        // a red trainer at the side, its toe out, a white sole along its bottom\n        c.moveTo(X(fx - dir * 10), X(fy - 6));\n        c.bezierCurveTo(X(fx - dir * 2), X(fy - 12), X(fx + dir * 12), X(fy - 8), X(fx + dir * 15), X(fy + 1));\n        c.lineTo(X(fx + dir * 15), X(fy + 3));\n        c.lineTo(X(fx - dir * 10), X(fy + 3));\n        c.closePath();\n        __formSize = X(13);\n        inkFill(c, S.shoe, L);\n        c.beginPath();\n        c.moveTo(X(fx - dir * 11), X(fy + 1));\n        c.lineTo(X(fx + dir * 15.5), X(fy + 1));\n        c.quadraticCurveTo(X(fx + dir * 17.5), X(fy + 4.5), X(fx + dir * 14), X(fy + 6));\n        c.lineTo(X(fx - dir * 10), X(fy + 6));\n        c.quadraticCurveTo(X(fx - dir * 12.5), X(fy + 3.5), X(fx - dir * 11), X(fy + 1));\n        c.closePath();\n        __formSize = X(5);\n        inkFill(c, P.sole, L * .8);\n        c.beginPath(); c.moveTo(X(fx - dir * 2), X(fy - 8)); c.lineTo(X(fx + dir * 1), X(fy - 3.5)); c.moveTo(X(fx + dir * 3), X(fy - 8.5)); c.lineTo(X(fx + dir * 5.5), X(fy - 4));\n        c.strokeStyle = P.sole; c.lineWidth = L * .8; c.lineCap = 'round'; c.stroke();\n      };\n      // the thighs sit behind; the back shin (right knee to left) a little higher than the front one\n      thigh(-1); thigh(1);\n      shin(1, -6); inkFill(c, S.legs, L);\n      if (typeof Path2D !== 'undefined') {\n        // the back shin a tone deeper, and the shade the front shin casts where the legs cross\n        c.save(); shin(1, -6); c.fillStyle = 'rgba(18,40,72,.18)'; c.fill(); c.restore();\n        c.save(); c.translate(X(2), X(-4)); shin(-1, 0); c.fillStyle = 'rgba(18,40,72,.3)'; c.fill(); c.restore();\n      }\n      shin(-1, 0); inkFill(c, S.legs, L);\n      smallShoe(-40, -16, -1);\n      smallShoe(40, -9, 1);\n      // a fold at each knee and where each shin bends from it\n      c.save(); c.strokeStyle = P.ink; c.globalAlpha *= .5; c.lineWidth = L * .6; c.lineCap = 'round';\n      for (const sd of [-1, 1]) {\n        c.beginPath(); c.moveTo(X(sd * 44), X(-31)); c.quadraticCurveTo(X(sd * 51), X(-27), X(sd * 52), X(-21)); c.stroke();\n      }\n      c.restore();\n    } else if (pose === 'kneel') {\n      limb(c, [[-12, hipY], [S.torso * .5, -lw * .6], [-S.torso * .4, -lw * .6]], lw, S.legs, L); shoe(-S.torso * .4 - 6, -lw * .45, -1);\n      limb(c, [[12, hipY], [S.torso * .75, hipY * .55], [S.torso * .7, -lw * .6]], lw, S.legs, L); shoe(S.torso * .7 + 6, -lw * .45, 1);\n    } else {\n      for (const sd of [-1, 1]) { limb(c, [[sd * 12, hipY], [sd * 15, -lw * .6]], lw, S.legs, L); shoe(sd * 18, -lw * .45, sd); }\n    }\n  };\n  const torso = () => {\n    c.beginPath(); rr(c, -7, sy - 14, 14, 18, 4); inkFill(c, S.skin, L);\n    c.beginPath(); rr(c, -sw, sy, sw * 2, hipY - sy + 8, sw * .55);\n    c.fillStyle = S.shirt; c.fill();\n    if (S.stripe) { c.save(); c.clip(); c.fillStyle = S.stripe; for (let yy = sy + 9; yy < hipY + 8; yy += 16) c.fillRect(-sw, yy, sw * 2, 7); c.restore(); }\n    c.strokeStyle = OUTLINE; c.lineWidth = L * lineScale(c); c.lineJoin = 'round'; c.stroke();\n  };\n  const head = () => {\n    if (S.hair === 'curly') {\n      const puffs = [];\n      for (let i = 0; i < 13; i++) { const a = Math.PI * (.9 + i / 12 * 1.2); puffs.push([Math.cos(a) * (hr + 5), hy + Math.sin(a) * (hr + 3), 16 + hash(i, 7) * 6]); }\n      puffs.push([-hr - 8, hy + hr * .45, 15], [hr + 8, hy + hr * .45, 15], [-hr - 2, hy + hr * .85, 12], [hr + 2, hy + hr * .85, 12]);\n      c.strokeStyle = lineOf(P.hair); c.lineWidth = L * 2 * lineScale(c);\n      for (const [px, py, pr] of puffs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.stroke(); }\n      c.fillStyle = P.hair;\n      for (const [px, py, pr] of puffs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fill(); }\n    }\n    if (S.beard) for (const sd of [-1, 1]) { oval(c, sd * hr, hy + 4, 8, 11); inkFill(c, S.skin, L); }\n    oval(c, 0, hy, hr, hr * 1.04); inkFill(c, S.skin, L);\n    if (S.hair === 'curly') {\n      const bangs = [[-hr * .6, hy - hr * .78, 12], [-hr * .2, hy - hr * .92, 13], [hr * .25, hy - hr * .92, 13], [hr * .62, hy - hr * .74, 12]];\n      c.strokeStyle = lineOf(P.hair); c.lineWidth = L * 2 * lineScale(c);\n      for (const [px, py, pr] of bangs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.stroke(); }\n      c.fillStyle = P.hair;\n      for (const [px, py, pr] of bangs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fill(); }\n      c.save(); c.translate(-hr * .85, hy - hr * .9); c.rotate(-.5); c.beginPath(); rr(c, -10, -4, 20, 8, 4); inkFill(c, P.clip, L * .8); c.restore();\n    } else {\n      const R = hr + 3;\n      c.beginPath(); c.arc(0, hy, R, Math.PI * 1.04, Math.PI * 1.96);\n      c.quadraticCurveTo(0, hy - hr * .55, -R * .992, hy - R * .125); c.closePath(); inkFill(c, P.hair, L);\n    }\n    if (S.beard) {\n      c.beginPath(); c.moveTo(-hr * .97, hy - hr * .1); c.quadraticCurveTo(-hr * .95, hy + hr * 1.3, 0, hy + hr * 1.3);\n      c.quadraticCurveTo(hr * .95, hy + hr * 1.3, hr * .97, hy - hr * .1); c.lineTo(hr * .62, hy + hr * .25);\n      c.quadraticCurveTo(0, hy + hr * .12, -hr * .62, hy + hr * .25); c.closePath(); inkFill(c, P.hair, L);\n    }\n    const ex = hr * .4, ey = hy + 1, gr = hr * (S.bigEyes ? .34 : .3);\n    for (const sd of [-1, 1]) {\n      if (face === 'laugh') { c.beginPath(); c.arc(sd * ex, ey + 4, gr * .5, Math.PI * 1.15, Math.PI * 1.85); c.strokeStyle = P.ink; c.lineWidth = L * .9; c.lineCap = 'round'; c.stroke(); }\n      else {\n        const lift = face === 'think' ? -3 : 0, sh = face === 'think' ? 2 : 0;\n        if (S.bigEyes) {\n          // big eyes filling the glasses: white, a big dark-brown iris, a white catch-light\n          const er = gr * .8, ir = gr * (face === 'wow' ? .5 : .58), lx = sd * ex + sh * .5 + 1.2, ly = ey + lift + .8;\n          oval(c, sd * ex, ey + lift * .5, er, er * 1.04); inkFill(c, '#ffffff', L * .55);\n          oval(c, lx, ly, ir); c.fillStyle = '#6a3a1f'; c.fill();\n          oval(c, lx + .4, ly + .3, ir * .52); c.fillStyle = '#2a1710'; c.fill();\n          oval(c, lx - ir * .36, ly - ir * .4, ir * .36); c.fillStyle = '#ffffff'; c.fill();\n          oval(c, lx + ir * .42, ly + ir * .4, ir * .15); c.fillStyle = '#ffffff'; c.fill();\n        } else {\n          oval(c, sd * ex + sh, ey + lift, face === 'wow' ? 5 : 3.8); c.fillStyle = P.ink; c.fill();\n          oval(c, sd * ex + sh + 1.4, ey + lift - 1.5, 1.3); c.fillStyle = P.ind; c.fill();\n        }\n      }\n    }\n    if (!S.beard) { c.save(); c.globalAlpha *= .6; for (const sd of [-1, 1]) { oval(c, sd * hr * .64, hy + hr * .4, 7, 4); c.fillStyle = P.blush; c.fill(); } c.restore(); }\n    c.strokeStyle = S.glass; c.lineWidth = L * (S.bigEyes ? .78 : 1.05);\n    for (const sd of [-1, 1]) { c.beginPath(); c.arc(sd * ex, ey, gr, 0, Math.PI * 2); c.stroke(); }\n    c.beginPath(); c.moveTo(-ex + gr, ey); c.quadraticCurveTo(0, ey - 4, ex - gr, ey); c.stroke();\n    const my = hy + hr * .45;\n    if (face === 'laugh') { c.beginPath(); c.moveTo(-hr * .3, my - 3); c.quadraticCurveTo(0, my + hr * .55, hr * .3, my - 3); c.closePath(); inkFill(c, P.ink, L * .6); }\n    else if (face === 'wow') { oval(c, 0, my + 2, 5, 6); c.fillStyle = S.beard ? P.ind : P.ink; c.fill(); }\n    else if (face === 'think') { c.beginPath(); c.moveTo(-hr * .12, my); c.lineTo(hr * .14, my - 1); c.strokeStyle = S.beard ? P.ind : P.ink; c.lineWidth = L * .9; c.stroke(); }\n    else if (S.bigEyes) {\n      // a wide open smile showing a little white\n      const mw = hr * .32, mt = my - 3, mb = mt + hr * .42;\n      const mouth = () => { c.beginPath(); c.moveTo(-mw, mt); c.quadraticCurveTo(0, mt + 3, mw, mt); c.quadraticCurveTo(mw * .75, mb, 0, mb); c.quadraticCurveTo(-mw * .75, mb, -mw, mt); c.closePath(); };\n      mouth(); c.fillStyle = '#6b2333'; c.fill();\n      c.save(); c.clip();\n      c.fillStyle = '#ffffff'; c.fillRect(-mw, mt - 2, mw * 2, hr * .12 + 2);\n      oval(c, 0, mb, mw * .55, hr * .16); c.fillStyle = '#f07b8c'; c.fill();\n      c.restore();\n      mouth(); c.strokeStyle = P.ink; c.lineWidth = L * .7; c.lineJoin = 'round'; c.stroke();\n    }\n    else { c.beginPath(); c.arc(0, my - 6, hr * .26, Math.PI * .2, Math.PI * .8); c.strokeStyle = S.beard ? P.ind : P.ink; c.lineWidth = L * .9; c.lineCap = 'round'; c.stroke(); }\n  };\n  c.save(); c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y0); c.scale(sc, sc); grow(c, inn);\n  groundShadow(c, 0, -2, pose === 'stand' ? 60 : pose === 'kneel' ? 90 : 100);\n  if (pose === 'sit') { torso(); legs(); } else { legs(); torso(); }\n  head();\n  for (let i = 0; i < 2; i++) {\n    const [sh, el, ha] = arms[i];\n    if (S.longSleeve) limb(c, [sh, el, ha], 15, S.shirt, L);\n    else { limb(c, [sh, el, ha], 12, S.skin, L); limb(c, [sh, [lerp(sh[0], el[0], .5), lerp(sh[1], el[1], .5)]], 17, S.shirt, L); }\n    if (o.arms === 'thumbs' && i === 1 && k > .5) limb(c, [[ha[0], ha[1] - 4], [ha[0], ha[1] - 17]], 6, S.skin, L * .8);\n    oval(c, ha[0], ha[1], 8.5); inkFill(c, S.skin, L);\n  }\n  c.restore();\n  return out;\n}\n\n// the look's granibot, owned by the board\n// he waves with the hand on the viewer's left, toward Maya, as in the creator's picture\nObject.assign(BOT_ARMS, { wave: [2.3, 2.9, .35, .15] });\n/* RECIPE (limbs): a limb is drawn as closed, opaque curved forms, one per segment, back to front,\n   each filled with _formFill() (the look's inkFill: one solid fill, its inset shade and highlight, its lineOf outline,\n   __formSize set to the segment's thickness). Never limb()'s half-transparent stroked tubes: their shade strokes overlap into seams. */\nObject.assign(BOT_ARMS, { down: [.5, .3, .5, .3], wave: [2.3, 2.9, .5, .3], thumbs: [.5, .3, 1, 2.7] });\nMAYA.legs = '#3f8ea6'; // teal jeans, as in the creator's picture\nfunction _formFill(c, build, col, lw, size) { c.beginPath(); build(c); __formSize = size; inkFill(c, col, lw); }\nfunction _capsule(a, b, r0, r1) {\n  return p => {\n    const an = Math.atan2(b[1] - a[1], b[0] - a[0]);\n    p.arc(a[0], a[1], r0, an + Math.PI / 2, an - Math.PI / 2);\n    p.arc(b[0], b[1], r1, an - Math.PI / 2, an + Math.PI / 2);\n    p.closePath();\n  };\n}\n// ref: img-mw5thylp-8b1f x 16\u201325%, y 12\u201330% (Granibot's arms: orange shoulder ball, solid upper arm, grey elbow, solid forearm, dark grey mitten)\nfunction _botArm(c, arm, side, L, up) {\n  const sh = arm[0], el = arm[1], ha = arm[2];\n  const dx = ha[0] - el[0], dy = ha[1] - el[1], dl = Math.hypot(dx, dy) || 1, an = Math.atan2(dy, dx);\n  const wr = [ha[0] - dx / dl * 3, ha[1] - dy / dl * 3];\n  _formFill(c, _capsule(sh, el, 11, 9.5), P.robot, L, 19);\n  _formFill(c, _capsule(el, wr, 9, 11.5), P.robot, L, 20);\n  _formFill(c, p => p.arc(el[0], el[1], 8, 0, Math.PI * 2), P.metal, L, 16);\n  _formFill(c, p => p.arc(sh[0], sh[1], 14, 0, Math.PI * 2), P.robot, L, 28);\n  c.save(); c.translate(ha[0], ha[1]);\n  if (up) {\n    _formFill(c, p => p.ellipse(0, 1, 10, 9, 0, 0, Math.PI * 2), P.metal, L, 18);\n    _formFill(c, _capsule([1, -4], [1, -17], 4, 4), P.metal, L, 8);\n  } else {\n    c.rotate(an - Math.PI / 2); c.scale(1.3, 1.3);\n    const ts = (-side * Math.sin(an)) < 0 ? -1 : 1;\n    _formFill(c, p => p.ellipse(ts * 7, 4, 3.6, 6.5, -ts * .55, 0, Math.PI * 2), P.metal, L, 7);\n    _formFill(c, p => { p.moveTo(-6.5, -2); p.bezierCurveTo(-9, 5, -8.5, 14, -3, 16.5); p.bezierCurveTo(1, 18, 6.5, 16.5, 8, 11.5); p.bezierCurveTo(9, 6, 8, 1, 6.5, -2); p.closePath(); }, P.metal, L, 15);\n    c.beginPath(); c.moveTo(-2.4, 10); c.lineTo(-2.2, 16.2); c.moveTo(2.2, 10); c.lineTo(2.6, 16.4);\n    c.strokeStyle = lineOf(P.metal); c.lineWidth = L * .6 * lineScale(c); c.lineCap = 'round'; c.stroke();\n  }\n  c.restore();\n}\n// ref: img-mw5thylp-8b1f x 16\u201325%, y 22\u201330% (Granibot's short legs sticking forward: solid orange tubes, rounded dark grey feet)\n/* RECIPE (Granibot's legs): each leg starts at its own hip, with rug showing between the two; a short dark grey hip joint, then one opaque chunky orange leg seen foreshortened, pointing forward, down and out at the viewer, ending in a rounded dark grey foot, a toe cap wrapping the leg's end (never a flat disc or a wheel). Never thighs that meet in a peak, never sideways feet. */\nfunction _botLegs(c, L) {\n  // ref: img-mw5toc6n-2ce7 x 18\u201370%, y 74\u2013100%\n  // Sitting, his legs stick forward out of the bottom of his body, toward the viewer:\n  // a grey hip joint, a chunky orange leg going down and out, a big rounded orange foot\n  // with a dark grey sole, below his body and between his hands (rug between the feet).\n  for (const sd of [-1, 1]) {\n    const X = v => sd * v;\n    // a short dark grey hip joint at its own hip, at the bottom of the body\n    _formFill(c, p => { p.ellipse(X(24), -11, 11, 8, 0, 0, Math.PI * 2); }, P.metal, L, 18);\n    // a chunky orange leg, foreshortened: forward, down and out toward the viewer\n    _formFill(c, p => { p.moveTo(X(8), -13); p.bezierCurveTo(X(8), -3, X(12), 6, X(17), 13); p.lineTo(X(43), 10); p.bezierCurveTo(X(40), 0, X(33), -10, X(28), -15); p.bezierCurveTo(X(22), -20, X(11), -19, X(8), -13); p.closePath(); }, P.robot, L, 26);\n    // a big rounded orange foot, its toe toward the viewer\n    _formFill(c, p => { p.moveTo(X(11), 16); p.bezierCurveTo(X(11), 4, X(24), 0, X(35), 1); p.bezierCurveTo(X(48), 2, X(56), 9, X(55), 19); p.bezierCurveTo(X(54), 30, X(43), 36, X(33), 36); p.bezierCurveTo(X(20), 36, X(11), 28, X(11), 16); p.closePath(); }, P.robot, L, 40);\n    // its dark grey sole, a rounded band along the bottom of the foot\n    _formFill(c, p => { p.moveTo(X(12), 22); p.bezierCurveTo(X(16), 31, X(24), 36.5, X(33), 36.5); p.bezierCurveTo(X(44), 36.5, X(53), 31, X(55), 22); p.bezierCurveTo(X(49), 28, X(41), 30.5, X(33), 30.5); p.bezierCurveTo(X(24), 30.5, X(17), 28, X(12), 22); p.closePath(); }, P.metal, L * .8, 14);\n  }\n}\nfunction granibot(c, x, y, sc = 1, o = {}) {\n  const wh = o.mode === 'wheels', b = wh ? 95 : 12, ht = (wh ? 95 : 30) + 165;\n  const y0 = y + ht / 2 * sc, L = lineW(sc), inn = o.in ?? 1;\n  const ka = eio(clamp(o.ka ?? 1)), A = BOT_ARMS[o.arms] || BOT_ARMS.down, F = BOT_ARMS[o.armsFrom] || A;\n  const ang = A.map((v, i) => lerp(F[i], v, ka));\n  if (o.arms === 'wave' && o.t != null) ang[1] += Math.sin(o.t * 9) * .35 * ka;\n  const arm = (side, i) => {\n    const sh = [side * 40, -(b + 66)];\n    const el = [sh[0] + side * Math.sin(ang[i]) * 26, sh[1] + Math.cos(ang[i]) * 26];\n    return [sh, el, [el[0] + side * Math.sin(ang[i + 1]) * 24, el[1] + Math.cos(ang[i + 1]) * 24]];\n  };\n  const arms = [arm(-1, 0), arm(1, 2)];\n  const g = p => [x + p[0] * sc, y0 + p[1] * sc];\n  const top = -(b + 165);\n  const out = { head: g([0, top + 43]), top: g([0, top]), hands: [g(arms[0][2]), g(arms[1][2])], base: [x, y0] };\n  if (inn <= 0) return out;\n  c.save(); c.globalAlpha *= o.a ?? 1; c.translate(x, y0); c.scale(sc, sc); grow(c, inn);\n  groundShadow(c, 0, -2, wh ? 80 : 85);\n  if (wh) {\n    c.beginPath(); rr(c, -16, -(b + 2), 32, b - 46, 8); inkFill(c, P.metal, L);\n    for (const sd of [-1, 1]) { oval(c, sd * 36, -30, 30); inkFill(c, P.metal, L); oval(c, sd * 36, -30, 12); inkFill(c, P.robot, L * .8); }\n  } else {\n    /* sitting: his legs come forward over the bottom of his body (_botLegs, after the body) */\n  }\n  // a big wide rounded-square head on a small short body, a short neck gap between\n  const BT = -(b + 75);\n  c.beginPath(); rr(c, -13, top + 78, 26, 16, 4); inkFill(c, P.metal, L);\n  c.beginPath(); rr(c, -35, BT, 70, 77, 22); inkFill(c, P.robot, L);\n  c.beginPath(); rr(c, -23, BT + 14, 46, 34, 7); inkFill(c, P.robotDk, L * .8);\n  c.beginPath(); rr(c, -18, BT + 19, 22, 10, 3); c.fillStyle = P.screen; c.fill();\n  c.fillStyle = P.glow; c.fillRect(-15.5, BT + 22.5, 12, 3);\n  oval(c, 12, BT + 24, 4); c.fillStyle = P.glow; c.fill();\n  oval(c, -9, BT + 38, 4); c.fillStyle = P.rugTeal; c.fill();\n  oval(c, 11, BT + 38, 4); c.fillStyle = P.shoe; c.fill();\n  if (!wh) _botLegs(c, L);\n  // a small fin antenna on top\n  c.beginPath(); c.moveTo(9, top + 5); c.quadraticCurveTo(10, top - 14, 20, top - 17); c.quadraticCurveTo(26, top - 8, 24, top + 5); c.closePath(); inkFill(c, P.robot, L * .9);\n  for (const sd of [-1, 1]) { oval(c, sd * 55, top + 44, 13, 15); inkFill(c, P.robotDk, L); oval(c, sd * 57, top + 44, 6.5, 8.5); inkFill(c, P.robotHi, L * .6); }\n  c.beginPath(); rr(c, -52, top, 104, 84, 28); inkFill(c, P.robot, L);\n  c.beginPath(); rr(c, -38, top + 6, 32, 6, 3); c.fillStyle = P.robotHi; c.fill();\n  c.beginPath(); rr(c, -43, top + 12, 86, 62, 20); inkFill(c, P.screen, L);\n  c.save(); c.beginPath(); rr(c, -41, top + 14, 82, 58, 18); c.clip();\n  c.translate(0, top + 43); c.scale(.92, .92); c.translate(0, -(top + 43));\n  const f1 = o.face || 'happy', f0 = o.from || f1, k = clamp(o.k ?? 1);\n  if (f0 !== f1 && k < 1) { c.save(); c.globalAlpha *= 1 - k; botFace(c, f0, 0, top + 43, o.t); c.restore(); }\n  c.save(); c.globalAlpha *= f0 === f1 ? 1 : k; botFace(c, f1, 0, top + 43, o.t); c.restore();\n  c.restore();\n  for (let i = 0; i < 2; i++) _botArm(c, arms[i], i ? 1 : -1, L, o.arms === 'thumbs' && i === 1 && ka > .5);\n  c.restore();\n  return out;\n}\n\n// the look's overlay, owned by the board\n// brighter, sunnier palette: cream-peach wall, clean white rug, saturated pastels\nObject.assign(P, {\n  bg: '#ffe6c9', bg2: '#fff8ec',\n  wall: '#ffe6c9', wallHi: '#fff3e1', floor: '#f8b39a', floorHi: '#fcc9b2',\n  rugPink: '#ffa3ba', rugTeal: '#72d6c9', rugButter: '#ffd65f', rugLav: '#c2a8f6', rugCream: '#fffdf9',\n  lilac: '#b592f2', lilacHi: '#ecd4fa', sky: '#9cdcf7', grass: '#8ccf55'\n});\nfunction overlay(c, s) {\n  // warm sunlight from the upper left, then a barely-there grain\n  c.save();\n  c.globalCompositeOperation = 'screen';\n  const sun = c.createRadialGradient(140, -60, 0, 140, -60, 1300);\n  sun.addColorStop(0, 'rgba(255,236,200,0.22)');\n  sun.addColorStop(0.5, 'rgba(255,236,200,0.08)');\n  sun.addColorStop(1, 'rgba(255,236,200,0)');\n  c.fillStyle = sun; c.fillRect(0, 0, W, H);\n  c.restore();\n  grain(c, 0, { amount: .012, col: P.ink, size: 2, density: .15 });\n  vignette(c, .04);\n}\n\n// the look's inkFill, owned by the board\n/* FINISH: an outlined picture-book cartoon, as in the creator's picture. Every character and prop has one clear,\n   even dark-brown outline (OUTLINE, about 3-3.5 px at 1920 wide: lineW(sc)), a little thinner on inner details\n   (lw * .6-.8), over cel-like shading: one soft shade side away from the upper-left light and a soft highlight.\n   The wall, floor and sky stay flat and unlined (lw 0). The palette is P's; the line never takes a fill's colour. */\n/* RECIPE: build each solid shape as one closed path, then inkFill(c, col, lw) with lw = lineW(sc) for an outer\n   shape, lw * .6-.8 for an inner detail, 0 for a flat ground: it fills, shades and outlines it. A tube (an arm, a\n   leg) is limb(c, pts, w, col, lw): outlined the same way. A line drawn by hand round a shape uses OUTLINE and the\n   same lw. Never draw a filled shape with a bare c.fill(): it has no line. */\nconst OUTLINE = '#4a2a1f', OUTLINE_DEEP = '#1e110b';\n// the line is even across the frame: a part scaled up (a character at sc 2.5) keeps nearly the props' weight\nfunction lineScale(c) {\n  const m = c.getTransform(), dev = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1;\n  const fs = ((c.canvas && c.canvas.width) || 1600) / 1600, s = dev / (fs || 1);\n  return s > 1 ? Math.pow(s, .2) / s : 1;\n}\n// a dark fill (hair, a screen) takes a deeper line, so its edge still reads\nfunction lineOf(col) {\n  if (typeof col === 'string' && /^#[0-9a-f]{6}$/i.test(col)) {\n    const n = parseInt(col.slice(1), 16), l = (.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) / 255;\n    if (l < .3) return OUTLINE_DEEP;\n  }\n  return OUTLINE;\n}\nfunction outlineNow(c, lw, col) {\n  if (!(lw > 0)) return;\n  c.save(); c.strokeStyle = lineOf(col); c.lineWidth = lw * lineScale(c); c.lineJoin = 'round'; c.lineCap = 'round'; c.setLineDash([]); c.stroke(); c.restore();\n}\nfunction inkFill(c, col, lw) {\n  const s = __formSize > 0 ? __formSize : 44;\n  __formSize = 0;\n  c.fillStyle = col; c.fill();\n  if (LOOK.flat || typeof col !== 'string') { outlineNow(c, lw, col); c.beginPath(); return; }\n  const t = tonesOf(col), m = c.getTransform(), dev = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1;\n  const lt = LOOK.light, ln = Math.hypot(lt[0], lt[1]) || 1, lx = lt[0] / ln, ly = lt[1] / ln, k = LOOK.shade ?? 1;\n  c.save(); c.clip();\n  // everything outside the shape, one path with it (evenodd): its shadow thrown toward the light falls inside, far side\n  c.rect(-1e4, -1e4, 2e4, 2e4);\n  const inset = (tone, d, blur, a) => { c.save(); c.globalAlpha *= a; c.shadowColor = tone; c.shadowBlur = blur * dev; c.shadowOffsetX = lx * d * dev; c.shadowOffsetY = ly * d * dev; c.fillStyle = tone; c.fill('evenodd'); c.restore(); };\n  inset(t.shade, s * .22, s * .36, .85 * k);\n  inset(t.hi, -s * .14, s * .3, .5 * k);\n  c.restore();\n  // the shape's outline over its shading (the frame-wide rect added for the inset lies far off the frame)\n  outlineNow(c, lw, col);\n  c.beginPath();\n}\n\n// the look's limb, owned by the board\nfunction limb(c, pts, w, col, lw) {\n  const path = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); };\n  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';\n  if (lw > 0) { path(); c.strokeStyle = lineOf(col); c.lineWidth = w + lw * 2 * lineScale(c); c.stroke(); }\n  path(); c.strokeStyle = col; c.lineWidth = w; c.stroke();\n  if (!LOOK.flat && typeof col === 'string') {\n    // the light's way in the tube's own units: its far half deepens, its near edge lightens\n    const t = tonesOf(col), m = c.getTransform(), lt = LOOK.light, det = m.a * m.d - m.b * m.c || 1;\n    const iu = (m.d * lt[0] - m.c * lt[1]) / det, iv = (-m.b * lt[0] + m.a * lt[1]) / det, il = Math.hypot(iu, iv) || 1, ux = iu / il, uy = iv / il;\n    c.save(); c.translate(-ux * w * .25, -uy * w * .25); path(); c.globalAlpha *= .45; c.strokeStyle = t.shade; c.lineWidth = w * .5; c.stroke(); c.restore();\n    c.save(); c.translate(ux * w * .22, uy * w * .22); path(); c.globalAlpha *= .2; c.strokeStyle = t.hi; c.lineWidth = w * .18; c.stroke(); c.restore();\n  }\n  c.restore();\n}",
+  "code": "// the look's lineW, owned by the board\nfunction lineW(sc) { return clamp(2.8 / Math.max(Math.abs(sc), .01), .8, 14); }\n\n// the look's groundShadow, owned by the board\n// The outline as in the creator's picture: a deep warm brown, not navy (type keeps the plum-navy).\nObject.assign(P, { type: '#2e2547', ink: '#3a2318' });\n\nfunction groundShadow(c, x, y, rx, ry = rx * .16) {\n  // a soft oval contact shadow: darkest under the middle, fading out to its edge\n  c.save(); c.translate(x, y); c.scale(1, Math.max(ry, .01) / Math.max(rx, .01));\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, Math.max(rx, .01));\n  g.addColorStop(0, 'rgba(120,70,52,0.44)'); g.addColorStop(.55, 'rgba(120,70,52,0.28)'); g.addColorStop(1, 'rgba(120,70,52,0)');\n  c.fillStyle = g; c.beginPath(); c.arc(0, 0, Math.max(rx, .01), 0, Math.PI * 2); c.fill(); c.restore();\n}\n\n// the look's person, owned by the board\n// Maya as in the creator's picture: thin plum glasses, big eyes, a lap hold for the tablet\nObject.assign(MAYA, { glass: '#a8327e', bigEyes: true, lapEl: [40, -66], lapHa: [37, -52] });\nfunction person(c, x, y, sc, o, S) {\n  const inn = o.in ?? 1, pose = o.pose || 'stand';\n  const ht = pose === 'sit' ? S.sitH : pose === 'kneel' ? S.kneelH : S.standH;\n  const hipY = pose === 'sit' ? S.hipSit : pose === 'kneel' ? S.hipKneel : S.hipStand;\n  const sw = S.sw, hr = S.headR, sy = hipY - S.torso, hy = sy - hr - 10;\n  const y0 = y + ht / 2 * sc, L = lineW(sc), k = eio(clamp(o.k ?? 1));\n  const A = POSE_ARMS[o.arms] || POSE_ARMS.down, F = POSE_ARMS[o.from] || A;\n  const ang = A.map((v, i) => lerp(F[i], v, k));\n  if (o.arms === 'wave' && o.t != null) ang[3] += Math.sin(o.t * 9) * .35 * k;\n  const ua = S.torso * .55;\n  const arm = (side, i) => {\n    const sh = [side * (sw - 6), sy + 10];\n    const el = [sh[0] + side * Math.sin(ang[i]) * ua, sh[1] + Math.cos(ang[i]) * ua];\n    return [sh, el, [el[0] + side * Math.sin(ang[i + 1]) * ua, el[1] + Math.cos(ang[i + 1]) * ua]];\n  };\n  let arms = [arm(-1, 0), arm(1, 2)];\n  if (o.arms === 'lap' || o.from === 'lap') {\n    // holding something low in the lap: sleeves down each side, a hand on each side edge\n    const lapE = S.lapEl || [40, -66], lapH = S.lapHa || [37, -52];\n    const lapArm = side => [[side * (sw - 6), sy + 10], [side * lapE[0], lapE[1]], [side * lapH[0], lapH[1]]];\n    const other = o.arms === 'lap' ? o.from : o.arms;\n    const V = POSE_ARMS[other] || POSE_ARMS.down, keep = ang.slice();\n    for (let i = 0; i < 4; i++) ang[i] = V[i];\n    if (other === 'wave' && o.t != null) ang[3] += Math.sin(o.t * 9) * .35;\n    const oth = [arm(-1, 0), arm(1, 2)];\n    for (let i = 0; i < 4; i++) ang[i] = keep[i];\n    const w = o.arms === 'lap' ? (o.from === 'lap' || o.from == null ? 1 : k) : 1 - k;\n    arms = [-1, 1].map((sd, j) => lapArm(sd).map((pt, q) => [lerp(oth[j][q][0], pt[0], w), lerp(oth[j][q][1], pt[1], w)]));\n  }\n  const g = p => [x + p[0] * sc, y0 + p[1] * sc];\n  const out = { head: g([0, hy]), top: g([0, -ht]), hands: [g(arms[0][2]), g(arms[1][2])], base: [x, y0] };\n  if (inn <= 0) return out;\n  const face = o.face || (o.arms === 'laugh' && k > .5 ? 'laugh' : 'smile');\n  const lw = S.legW;\n  const shoe = (fx, fy, dir) => {\n    oval(c, fx + dir * 4, fy, lw * .85, lw * .48); inkFill(c, S.shoe, L);\n    c.beginPath(); c.moveTo(fx + dir * 4 - lw * .6, fy + lw * .28); c.lineTo(fx + dir * 4 + lw * .6, fy + lw * .28);\n    c.strokeStyle = P.sole; c.lineWidth = L * .9; c.stroke();\n  };\n  const legs = () => {\n    if (pose === 'sit') {\n      // cross-legged: two separate legs, each thigh out to a bent knee at its side and the shin tucked\n      // across in front; small trainers peek out under the opposite knee\n      // (in units of the lap: knees at about +-1.3 lap, the widest, outermost points)\n      const u = S.lap / 76;\n      const X = v => v * u;\n      const thigh = sd => {\n        // from the hip, widening out to a round knee at her side\n        c.beginPath();\n        // ref: img-mw5thylp-8b1f x 7–13%, y 22–30% (her crossed legs: knees just past her shoulders, her tee down to her waist)\n        c.moveTo(X(sd * 2), X(-36));\n        c.bezierCurveTo(X(sd * 18), X(-40), X(sd * 38), X(-41), X(sd * 48), X(-36));\n        c.bezierCurveTo(X(sd * 59), X(-31), X(sd * 59), X(-14), X(sd * 48), X(-10));\n        c.bezierCurveTo(X(sd * 32), X(-7), X(sd * 16), X(-12), X(sd * 2), X(-12));\n        __formSize = X(26);\n        c.closePath();\n        inkFill(c, S.legs, L);\n      };\n      const shin = (sd, dy) => {\n        // from under the knee, a narrower shin turning back inward across the front, to the ankle\n        c.beginPath();\n        // a round shin from under its knee, slanting down across the front to its ankle\n        _capsule([X(sd * 47), X(-25 + dy)], [X(-sd * 29), X(-13 + dy)], X(12), X(9.5))(c);\n        __formSize = X(20);\n        c.closePath();\n      };\n      const smallShoe = (fx, fy, dir) => {\n        // a small trainer tucked under the knee, its toe peeking out and down\n        c.beginPath();\n        // a red trainer at the side, its toe out, a white sole along its bottom\n        c.moveTo(X(fx - dir * 10), X(fy - 6));\n        c.bezierCurveTo(X(fx - dir * 2), X(fy - 12), X(fx + dir * 12), X(fy - 8), X(fx + dir * 15), X(fy + 1));\n        c.lineTo(X(fx + dir * 15), X(fy + 3));\n        c.lineTo(X(fx - dir * 10), X(fy + 3));\n        c.closePath();\n        __formSize = X(13);\n        inkFill(c, S.shoe, L);\n        c.beginPath();\n        c.moveTo(X(fx - dir * 11), X(fy + 1));\n        c.lineTo(X(fx + dir * 15.5), X(fy + 1));\n        c.quadraticCurveTo(X(fx + dir * 17.5), X(fy + 4.5), X(fx + dir * 14), X(fy + 6));\n        c.lineTo(X(fx - dir * 10), X(fy + 6));\n        c.quadraticCurveTo(X(fx - dir * 12.5), X(fy + 3.5), X(fx - dir * 11), X(fy + 1));\n        c.closePath();\n        __formSize = X(5);\n        inkFill(c, P.sole, L * .8);\n        c.beginPath(); c.moveTo(X(fx - dir * 2), X(fy - 8)); c.lineTo(X(fx + dir * 1), X(fy - 3.5)); c.moveTo(X(fx + dir * 3), X(fy - 8.5)); c.lineTo(X(fx + dir * 5.5), X(fy - 4));\n        c.strokeStyle = P.sole; c.lineWidth = L * .8; c.lineCap = 'round'; c.stroke();\n      };\n      // the thighs sit behind; the back shin (right knee to left) a little higher than the front one\n      thigh(-1); thigh(1);\n      shin(1, -6); inkFill(c, S.legs, L);\n      if (typeof Path2D !== 'undefined') {\n        // the back shin a tone deeper, and the shade the front shin casts where the legs cross\n        c.save(); shin(1, -6); c.fillStyle = 'rgba(18,40,72,.18)'; c.fill(); c.restore();\n        c.save(); c.translate(X(2), X(-4)); shin(-1, 0); c.fillStyle = 'rgba(18,40,72,.3)'; c.fill(); c.restore();\n      }\n      shin(-1, 0); inkFill(c, S.legs, L);\n      smallShoe(-40, -16, -1);\n      smallShoe(40, -9, 1);\n      // a fold at each knee and where each shin bends from it\n      c.save(); c.strokeStyle = P.ink; c.globalAlpha *= .5; c.lineWidth = L * .6; c.lineCap = 'round';\n      for (const sd of [-1, 1]) {\n        c.beginPath(); c.moveTo(X(sd * 44), X(-31)); c.quadraticCurveTo(X(sd * 51), X(-27), X(sd * 52), X(-21)); c.stroke();\n      }\n      c.restore();\n    } else if (pose === 'kneel') {\n      limb(c, [[-12, hipY], [S.torso * .5, -lw * .6], [-S.torso * .4, -lw * .6]], lw, S.legs, L); shoe(-S.torso * .4 - 6, -lw * .45, -1);\n      limb(c, [[12, hipY], [S.torso * .75, hipY * .55], [S.torso * .7, -lw * .6]], lw, S.legs, L); shoe(S.torso * .7 + 6, -lw * .45, 1);\n    } else {\n      for (const sd of [-1, 1]) { limb(c, [[sd * 12, hipY], [sd * 15, -lw * .6]], lw, S.legs, L); shoe(sd * 18, -lw * .45, sd); }\n    }\n  };\n  const torso = () => {\n    c.beginPath(); rr(c, -7, sy - 14, 14, 18, 4); inkFill(c, S.skin, L);\n    c.beginPath(); rr(c, -sw, sy, sw * 2, hipY - sy + 8, sw * .55);\n    c.fillStyle = S.shirt; c.fill();\n    if (S.stripe) { c.save(); c.clip(); c.fillStyle = S.stripe; for (let yy = sy + 9; yy < hipY + 8; yy += 16) c.fillRect(-sw, yy, sw * 2, 7); c.restore(); }\n    c.strokeStyle = OUTLINE; c.lineWidth = L * lineScale(c); c.lineJoin = 'round'; c.stroke();\n  };\n  const head = () => {\n    if (S.hair === 'curly') {\n      const puffs = [];\n      for (let i = 0; i < 13; i++) { const a = Math.PI * (.9 + i / 12 * 1.2); puffs.push([Math.cos(a) * (hr + 5), hy + Math.sin(a) * (hr + 3), 16 + hash(i, 7) * 6]); }\n      puffs.push([-hr - 8, hy + hr * .45, 15], [hr + 8, hy + hr * .45, 15], [-hr - 2, hy + hr * .85, 12], [hr + 2, hy + hr * .85, 12]);\n      c.strokeStyle = lineOf(P.hair); c.lineWidth = L * 2 * lineScale(c);\n      for (const [px, py, pr] of puffs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.stroke(); }\n      c.fillStyle = P.hair;\n      for (const [px, py, pr] of puffs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fill(); }\n    }\n    if (S.beard) for (const sd of [-1, 1]) { oval(c, sd * hr, hy + 4, 8, 11); inkFill(c, S.skin, L); }\n    oval(c, 0, hy, hr, hr * 1.04); inkFill(c, S.skin, L);\n    if (S.hair === 'curly') {\n      const bangs = [[-hr * .6, hy - hr * .78, 12], [-hr * .2, hy - hr * .92, 13], [hr * .25, hy - hr * .92, 13], [hr * .62, hy - hr * .74, 12]];\n      c.strokeStyle = lineOf(P.hair); c.lineWidth = L * 2 * lineScale(c);\n      for (const [px, py, pr] of bangs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.stroke(); }\n      c.fillStyle = P.hair;\n      for (const [px, py, pr] of bangs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fill(); }\n      c.save(); c.translate(-hr * .85, hy - hr * .9); c.rotate(-.5); c.beginPath(); rr(c, -10, -4, 20, 8, 4); inkFill(c, P.clip, L * .8); c.restore();\n    } else {\n      const R = hr + 3;\n      c.beginPath(); c.arc(0, hy, R, Math.PI * 1.04, Math.PI * 1.96);\n      c.quadraticCurveTo(0, hy - hr * .55, -R * .992, hy - R * .125); c.closePath(); inkFill(c, P.hair, L);\n    }\n    if (S.beard) {\n      c.beginPath(); c.moveTo(-hr * .97, hy - hr * .1); c.quadraticCurveTo(-hr * .95, hy + hr * 1.3, 0, hy + hr * 1.3);\n      c.quadraticCurveTo(hr * .95, hy + hr * 1.3, hr * .97, hy - hr * .1); c.lineTo(hr * .62, hy + hr * .25);\n      c.quadraticCurveTo(0, hy + hr * .12, -hr * .62, hy + hr * .25); c.closePath(); inkFill(c, P.hair, L);\n    }\n    const ex = hr * .4, ey = hy + 1, gr = hr * (S.bigEyes ? .34 : .3);\n    for (const sd of [-1, 1]) {\n      if (face === 'laugh') { c.beginPath(); c.arc(sd * ex, ey + 4, gr * .5, Math.PI * 1.15, Math.PI * 1.85); c.strokeStyle = P.ink; c.lineWidth = L * .9; c.lineCap = 'round'; c.stroke(); }\n      else {\n        const lift = face === 'think' ? -3 : 0, sh = face === 'think' ? 2 : 0;\n        if (S.bigEyes) {\n          // big eyes filling the glasses: white, a big dark-brown iris, a white catch-light\n          const er = gr * .8, ir = gr * (face === 'wow' ? .5 : .58), lx = sd * ex + sh * .5 + 1.2, ly = ey + lift + .8;\n          oval(c, sd * ex, ey + lift * .5, er, er * 1.04); inkFill(c, '#ffffff', L * .55);\n          oval(c, lx, ly, ir); c.fillStyle = '#6a3a1f'; c.fill();\n          oval(c, lx + .4, ly + .3, ir * .52); c.fillStyle = '#2a1710'; c.fill();\n          oval(c, lx - ir * .36, ly - ir * .4, ir * .36); c.fillStyle = '#ffffff'; c.fill();\n          oval(c, lx + ir * .42, ly + ir * .4, ir * .15); c.fillStyle = '#ffffff'; c.fill();\n        } else {\n          oval(c, sd * ex + sh, ey + lift, face === 'wow' ? 5 : 3.8); c.fillStyle = P.ink; c.fill();\n          oval(c, sd * ex + sh + 1.4, ey + lift - 1.5, 1.3); c.fillStyle = P.ind; c.fill();\n        }\n      }\n    }\n    if (!S.beard) { c.save(); c.globalAlpha *= .6; for (const sd of [-1, 1]) { oval(c, sd * hr * .64, hy + hr * .4, 7, 4); c.fillStyle = P.blush; c.fill(); } c.restore(); }\n    c.strokeStyle = S.glass; c.lineWidth = L * (S.bigEyes ? .78 : 1.05);\n    for (const sd of [-1, 1]) { c.beginPath(); c.arc(sd * ex, ey, gr, 0, Math.PI * 2); c.stroke(); }\n    c.beginPath(); c.moveTo(-ex + gr, ey); c.quadraticCurveTo(0, ey - 4, ex - gr, ey); c.stroke();\n    const my = hy + hr * .45;\n    if (face === 'laugh') { c.beginPath(); c.moveTo(-hr * .3, my - 3); c.quadraticCurveTo(0, my + hr * .55, hr * .3, my - 3); c.closePath(); inkFill(c, P.ink, L * .6); }\n    else if (face === 'wow') { oval(c, 0, my + 2, 5, 6); c.fillStyle = S.beard ? P.ind : P.ink; c.fill(); }\n    else if (face === 'think') { c.beginPath(); c.moveTo(-hr * .12, my); c.lineTo(hr * .14, my - 1); c.strokeStyle = S.beard ? P.ind : P.ink; c.lineWidth = L * .9; c.stroke(); }\n    else if (S.bigEyes) {\n      // a wide open smile showing a little white\n      const mw = hr * .32, mt = my - 3, mb = mt + hr * .42;\n      const mouth = () => { c.beginPath(); c.moveTo(-mw, mt); c.quadraticCurveTo(0, mt + 3, mw, mt); c.quadraticCurveTo(mw * .75, mb, 0, mb); c.quadraticCurveTo(-mw * .75, mb, -mw, mt); c.closePath(); };\n      mouth(); c.fillStyle = '#6b2333'; c.fill();\n      c.save(); c.clip();\n      c.fillStyle = '#ffffff'; c.fillRect(-mw, mt - 2, mw * 2, hr * .12 + 2);\n      oval(c, 0, mb, mw * .55, hr * .16); c.fillStyle = '#f07b8c'; c.fill();\n      c.restore();\n      mouth(); c.strokeStyle = P.ink; c.lineWidth = L * .7; c.lineJoin = 'round'; c.stroke();\n    }\n    else { c.beginPath(); c.arc(0, my - 6, hr * .26, Math.PI * .2, Math.PI * .8); c.strokeStyle = S.beard ? P.ind : P.ink; c.lineWidth = L * .9; c.lineCap = 'round'; c.stroke(); }\n  };\n  c.save(); c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y0); c.scale(sc, sc); grow(c, inn);\n  groundShadow(c, 0, -2, pose === 'stand' ? 60 : pose === 'kneel' ? 90 : 100);\n  if (pose === 'sit') { torso(); legs(); } else { legs(); torso(); }\n  head();\n  for (let i = 0; i < 2; i++) {\n    const [sh, el, ha] = arms[i];\n    if (S.longSleeve) limb(c, [sh, el, ha], 15, S.shirt, L);\n    else { limb(c, [sh, el, ha], 12, S.skin, L); limb(c, [sh, [lerp(sh[0], el[0], .5), lerp(sh[1], el[1], .5)]], 17, S.shirt, L); }\n    if (o.arms === 'thumbs' && i === 1 && k > .5) limb(c, [[ha[0], ha[1] - 4], [ha[0], ha[1] - 17]], 6, S.skin, L * .8);\n    oval(c, ha[0], ha[1], 8.5); inkFill(c, S.skin, L);\n  }\n  c.restore();\n  return out;\n}\n\n// the look's granibot, owned by the board\n// he waves with the hand on the viewer's left, toward Maya, as in the creator's picture\nObject.assign(BOT_ARMS, { wave: [2.3, 2.9, .35, .15] });\n/* RECIPE (limbs): a limb is drawn as closed, opaque curved forms, one per segment, back to front,\n   each filled with _formFill() (the look's inkFill: one solid fill, its inset shade and highlight, its lineOf outline,\n   __formSize set to the segment's thickness). Never limb()'s half-transparent stroked tubes: their shade strokes overlap into seams. */\nObject.assign(BOT_ARMS, { down: [.5, .3, .5, .3], wave: [2.3, 2.9, .5, .3], thumbs: [.5, .3, 1, 2.7] });\nMAYA.legs = '#3f8ea6'; // teal jeans, as in the creator's picture\nfunction _formFill(c, build, col, lw, size) { c.beginPath(); build(c); __formSize = size; inkFill(c, col, lw); }\nfunction _capsule(a, b, r0, r1) {\n  return p => {\n    const an = Math.atan2(b[1] - a[1], b[0] - a[0]);\n    p.arc(a[0], a[1], r0, an + Math.PI / 2, an - Math.PI / 2);\n    p.arc(b[0], b[1], r1, an - Math.PI / 2, an + Math.PI / 2);\n    p.closePath();\n  };\n}\n// ref: img-mw5thylp-8b1f x 16–25%, y 12–30% (Granibot's arms: orange shoulder ball, solid upper arm, grey elbow, solid forearm, dark grey mitten)\nfunction _botArm(c, arm, side, L, up) {\n  const sh = arm[0], el = arm[1], ha = arm[2];\n  const dx = ha[0] - el[0], dy = ha[1] - el[1], dl = Math.hypot(dx, dy) || 1, an = Math.atan2(dy, dx);\n  const wr = [ha[0] - dx / dl * 3, ha[1] - dy / dl * 3];\n  _formFill(c, _capsule(sh, el, 11, 9.5), P.robot, L, 19);\n  _formFill(c, _capsule(el, wr, 9, 11.5), P.robot, L, 20);\n  _formFill(c, p => p.arc(el[0], el[1], 8, 0, Math.PI * 2), P.metal, L, 16);\n  _formFill(c, p => p.arc(sh[0], sh[1], 14, 0, Math.PI * 2), P.robot, L, 28);\n  c.save(); c.translate(ha[0], ha[1]);\n  if (up) {\n    _formFill(c, p => p.ellipse(0, 1, 10, 9, 0, 0, Math.PI * 2), P.metal, L, 18);\n    _formFill(c, _capsule([1, -4], [1, -17], 4, 4), P.metal, L, 8);\n  } else {\n    c.rotate(an - Math.PI / 2); c.scale(1.3, 1.3);\n    const ts = (-side * Math.sin(an)) < 0 ? -1 : 1;\n    _formFill(c, p => p.ellipse(ts * 7, 4, 3.6, 6.5, -ts * .55, 0, Math.PI * 2), P.metal, L, 7);\n    _formFill(c, p => { p.moveTo(-6.5, -2); p.bezierCurveTo(-9, 5, -8.5, 14, -3, 16.5); p.bezierCurveTo(1, 18, 6.5, 16.5, 8, 11.5); p.bezierCurveTo(9, 6, 8, 1, 6.5, -2); p.closePath(); }, P.metal, L, 15);\n    c.beginPath(); c.moveTo(-2.4, 10); c.lineTo(-2.2, 16.2); c.moveTo(2.2, 10); c.lineTo(2.6, 16.4);\n    c.strokeStyle = lineOf(P.metal); c.lineWidth = L * .6 * lineScale(c); c.lineCap = 'round'; c.stroke();\n  }\n  c.restore();\n}\n// ref: img-mw5thylp-8b1f x 16–25%, y 22–30% (Granibot's short legs sticking forward: solid orange tubes, rounded dark grey feet)\n/* RECIPE (Granibot's legs): each leg starts at its own hip, with rug showing between the two; a short dark grey hip joint, then one opaque chunky orange leg seen foreshortened, pointing forward, down and out at the viewer, ending in a rounded dark grey foot, a toe cap wrapping the leg's end (never a flat disc or a wheel). Never thighs that meet in a peak, never sideways feet. */\nfunction _botLegs(c, L) {\n  // ref: img-mw5toc6n-2ce7 x 18–70%, y 74–100%\n  // Sitting, his legs stick forward out of the bottom of his body, toward the viewer:\n  // a grey hip joint, a chunky orange leg going down and out, a big rounded orange foot\n  // with a dark grey sole, below his body and between his hands (rug between the feet).\n  for (const sd of [-1, 1]) {\n    const X = v => sd * v;\n    // a short dark grey hip joint at its own hip, at the bottom of the body\n    _formFill(c, p => { p.ellipse(X(24), -11, 11, 8, 0, 0, Math.PI * 2); }, P.metal, L, 18);\n    // a chunky orange leg, foreshortened: forward, down and out toward the viewer\n    _formFill(c, p => { p.moveTo(X(8), -13); p.bezierCurveTo(X(8), -3, X(12), 6, X(17), 13); p.lineTo(X(43), 10); p.bezierCurveTo(X(40), 0, X(33), -10, X(28), -15); p.bezierCurveTo(X(22), -20, X(11), -19, X(8), -13); p.closePath(); }, P.robot, L, 26);\n    // a big rounded orange foot, its toe toward the viewer\n    _formFill(c, p => { p.moveTo(X(11), 16); p.bezierCurveTo(X(11), 4, X(24), 0, X(35), 1); p.bezierCurveTo(X(48), 2, X(56), 9, X(55), 19); p.bezierCurveTo(X(54), 30, X(43), 36, X(33), 36); p.bezierCurveTo(X(20), 36, X(11), 28, X(11), 16); p.closePath(); }, P.robot, L, 40);\n    // its dark grey sole, a rounded band along the bottom of the foot\n    _formFill(c, p => { p.moveTo(X(12), 22); p.bezierCurveTo(X(16), 31, X(24), 36.5, X(33), 36.5); p.bezierCurveTo(X(44), 36.5, X(53), 31, X(55), 22); p.bezierCurveTo(X(49), 28, X(41), 30.5, X(33), 30.5); p.bezierCurveTo(X(24), 30.5, X(17), 28, X(12), 22); p.closePath(); }, P.metal, L * .8, 14);\n  }\n}\nfunction granibot(c, x, y, sc = 1, o = {}) {\n  const wh = o.mode === 'wheels', b = wh ? 95 : 12, ht = (wh ? 95 : 30) + 165;\n  const y0 = y + ht / 2 * sc, L = lineW(sc), inn = o.in ?? 1;\n  const ka = eio(clamp(o.ka ?? 1)), A = BOT_ARMS[o.arms] || BOT_ARMS.down, F = BOT_ARMS[o.armsFrom] || A;\n  const ang = A.map((v, i) => lerp(F[i], v, ka));\n  if (o.arms === 'wave' && o.t != null) ang[1] += Math.sin(o.t * 9) * .35 * ka;\n  const arm = (side, i) => {\n    const sh = [side * 40, -(b + 66)];\n    const el = [sh[0] + side * Math.sin(ang[i]) * 26, sh[1] + Math.cos(ang[i]) * 26];\n    return [sh, el, [el[0] + side * Math.sin(ang[i + 1]) * 24, el[1] + Math.cos(ang[i + 1]) * 24]];\n  };\n  const arms = [arm(-1, 0), arm(1, 2)];\n  const g = p => [x + p[0] * sc, y0 + p[1] * sc];\n  const top = -(b + 165);\n  const out = { head: g([0, top + 43]), top: g([0, top]), hands: [g(arms[0][2]), g(arms[1][2])], base: [x, y0] };\n  if (inn <= 0) return out;\n  c.save(); c.globalAlpha *= o.a ?? 1; c.translate(x, y0); c.scale(sc, sc); grow(c, inn);\n  groundShadow(c, 0, -2, wh ? 80 : 85);\n  if (wh) {\n    c.beginPath(); rr(c, -16, -(b + 2), 32, b - 46, 8); inkFill(c, P.metal, L);\n    for (const sd of [-1, 1]) { oval(c, sd * 36, -30, 30); inkFill(c, P.metal, L); oval(c, sd * 36, -30, 12); inkFill(c, P.robot, L * .8); }\n  } else {\n    /* sitting: his legs come forward over the bottom of his body (_botLegs, after the body) */\n  }\n  // a big wide rounded-square head on a small short body, a short neck gap between\n  const BT = -(b + 75);\n  c.beginPath(); rr(c, -13, top + 78, 26, 16, 4); inkFill(c, P.metal, L);\n  c.beginPath(); rr(c, -35, BT, 70, 77, 22); inkFill(c, P.robot, L);\n  c.beginPath(); rr(c, -23, BT + 14, 46, 34, 7); inkFill(c, P.robotDk, L * .8);\n  c.beginPath(); rr(c, -18, BT + 19, 22, 10, 3); c.fillStyle = P.screen; c.fill();\n  c.fillStyle = P.glow; c.fillRect(-15.5, BT + 22.5, 12, 3);\n  oval(c, 12, BT + 24, 4); c.fillStyle = P.glow; c.fill();\n  oval(c, -9, BT + 38, 4); c.fillStyle = P.rugTeal; c.fill();\n  oval(c, 11, BT + 38, 4); c.fillStyle = P.shoe; c.fill();\n  if (!wh) _botLegs(c, L);\n  // a small fin antenna on top\n  c.beginPath(); c.moveTo(9, top + 5); c.quadraticCurveTo(10, top - 14, 20, top - 17); c.quadraticCurveTo(26, top - 8, 24, top + 5); c.closePath(); inkFill(c, P.robot, L * .9);\n  for (const sd of [-1, 1]) { oval(c, sd * 55, top + 44, 13, 15); inkFill(c, P.robotDk, L); oval(c, sd * 57, top + 44, 6.5, 8.5); inkFill(c, P.robotHi, L * .6); }\n  c.beginPath(); rr(c, -52, top, 104, 84, 28); inkFill(c, P.robot, L);\n  c.beginPath(); rr(c, -38, top + 6, 32, 6, 3); c.fillStyle = P.robotHi; c.fill();\n  c.beginPath(); rr(c, -43, top + 12, 86, 62, 20); inkFill(c, P.screen, L);\n  c.save(); c.beginPath(); rr(c, -41, top + 14, 82, 58, 18); c.clip();\n  c.translate(0, top + 43); c.scale(.92, .92); c.translate(0, -(top + 43));\n  const f1 = o.face || 'happy', f0 = o.from || f1, k = clamp(o.k ?? 1);\n  if (f0 !== f1 && k < 1) { c.save(); c.globalAlpha *= 1 - k; botFace(c, f0, 0, top + 43, o.t); c.restore(); }\n  c.save(); c.globalAlpha *= f0 === f1 ? 1 : k; botFace(c, f1, 0, top + 43, o.t); c.restore();\n  c.restore();\n  for (let i = 0; i < 2; i++) _botArm(c, arms[i], i ? 1 : -1, L, o.arms === 'thumbs' && i === 1 && ka > .5);\n  c.restore();\n  return out;\n}\n\n// the look's overlay, owned by the board\n// brighter, sunnier palette: cream-peach wall, clean white rug, saturated pastels\nObject.assign(P, {\n  bg: '#ffe6c9', bg2: '#fff8ec',\n  wall: '#ffe6c9', wallHi: '#fff3e1', floor: '#f8b39a', floorHi: '#fcc9b2',\n  rugPink: '#ffa3ba', rugTeal: '#72d6c9', rugButter: '#ffd65f', rugLav: '#c2a8f6', rugCream: '#fffdf9',\n  lilac: '#b592f2', lilacHi: '#ecd4fa', sky: '#9cdcf7', grass: '#8ccf55'\n});\nfunction overlay(c, s) {\n  // warm sunlight from the upper left, then a barely-there grain\n  c.save();\n  c.globalCompositeOperation = 'screen';\n  const sun = c.createRadialGradient(140, -60, 0, 140, -60, 1300);\n  sun.addColorStop(0, 'rgba(255,236,200,0.22)');\n  sun.addColorStop(0.5, 'rgba(255,236,200,0.08)');\n  sun.addColorStop(1, 'rgba(255,236,200,0)');\n  c.fillStyle = sun; c.fillRect(0, 0, W, H);\n  c.restore();\n  grain(c, 0, { amount: .012, col: P.ink, size: 2, density: .15 });\n  vignette(c, .04);\n}\n\n// the look's inkFill, owned by the board\n/* FINISH: an outlined picture-book cartoon, as in the creator's picture. Every character and prop has one clear,\n   even dark-brown outline (OUTLINE, about 3-3.5 px at 1920 wide: lineW(sc)), a little thinner on inner details\n   (lw * .6-.8), over cel-like shading: one soft shade side away from the upper-left light and a soft highlight.\n   The wall, floor and sky stay flat and unlined (lw 0). The palette is P's; the line never takes a fill's colour. */\n/* RECIPE: build each solid shape as one closed path, then inkFill(c, col, lw) with lw = lineW(sc) for an outer\n   shape, lw * .6-.8 for an inner detail, 0 for a flat ground: it fills, shades and outlines it. A tube (an arm, a\n   leg) is limb(c, pts, w, col, lw): outlined the same way. A line drawn by hand round a shape uses OUTLINE and the\n   same lw. Never draw a filled shape with a bare c.fill(): it has no line. */\nconst OUTLINE = '#4a2a1f', OUTLINE_DEEP = '#1e110b';\n// the line is even across the frame: a part scaled up (a character at sc 2.5) keeps nearly the props' weight\nfunction lineScale(c) {\n  const m = c.getTransform(), dev = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1;\n  const fs = ((c.canvas && c.canvas.width) || 1600) / 1600, s = dev / (fs || 1);\n  return s > 1 ? Math.pow(s, .2) / s : 1;\n}\n// a dark fill (hair, a screen) takes a deeper line, so its edge still reads\nfunction lineOf(col) {\n  if (typeof col === 'string' && /^#[0-9a-f]{6}$/i.test(col)) {\n    const n = parseInt(col.slice(1), 16), l = (.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) / 255;\n    if (l < .3) return OUTLINE_DEEP;\n  }\n  return OUTLINE;\n}\nfunction outlineNow(c, lw, col) {\n  if (!(lw > 0)) return;\n  c.save(); c.strokeStyle = lineOf(col); c.lineWidth = lw * lineScale(c); c.lineJoin = 'round'; c.lineCap = 'round'; c.setLineDash([]); c.stroke(); c.restore();\n}\nfunction inkFill(c, col, lw) {\n  const s = __formSize > 0 ? __formSize : 44;\n  __formSize = 0;\n  c.fillStyle = col; c.fill();\n  if (LOOK.flat || typeof col !== 'string') { outlineNow(c, lw, col); c.beginPath(); return; }\n  const t = tonesOf(col), m = c.getTransform(), dev = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1;\n  const lt = LOOK.light, ln = Math.hypot(lt[0], lt[1]) || 1, lx = lt[0] / ln, ly = lt[1] / ln, k = LOOK.shade ?? 1;\n  c.save(); c.clip();\n  // everything outside the shape, one path with it (evenodd): its shadow thrown toward the light falls inside, far side\n  c.rect(-1e4, -1e4, 2e4, 2e4);\n  const inset = (tone, d, blur, a) => { c.save(); c.globalAlpha *= a; c.shadowColor = tone; c.shadowBlur = blur * dev; c.shadowOffsetX = lx * d * dev; c.shadowOffsetY = ly * d * dev; c.fillStyle = tone; c.fill('evenodd'); c.restore(); };\n  inset(t.shade, s * .22, s * .36, .85 * k);\n  inset(t.hi, -s * .14, s * .3, .5 * k);\n  c.restore();\n  // the shape's outline over its shading (the frame-wide rect added for the inset lies far off the frame)\n  outlineNow(c, lw, col);\n  c.beginPath();\n}\n\n// the look's limb, owned by the board\nfunction limb(c, pts, w, col, lw) {\n  const path = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); };\n  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';\n  if (lw > 0) { path(); c.strokeStyle = lineOf(col); c.lineWidth = w + lw * 2 * lineScale(c); c.stroke(); }\n  path(); c.strokeStyle = col; c.lineWidth = w; c.stroke();\n  if (!LOOK.flat && typeof col === 'string') {\n    // the light's way in the tube's own units: its far half deepens, its near edge lightens\n    const t = tonesOf(col), m = c.getTransform(), lt = LOOK.light, det = m.a * m.d - m.b * m.c || 1;\n    const iu = (m.d * lt[0] - m.c * lt[1]) / det, iv = (-m.b * lt[0] + m.a * lt[1]) / det, il = Math.hypot(iu, iv) || 1, ux = iu / il, uy = iv / il;\n    c.save(); c.translate(-ux * w * .25, -uy * w * .25); path(); c.globalAlpha *= .45; c.strokeStyle = t.shade; c.lineWidth = w * .5; c.stroke(); c.restore();\n    c.save(); c.translate(ux * w * .22, uy * w * .22); path(); c.globalAlpha *= .2; c.strokeStyle = t.hi; c.lineWidth = w * .18; c.stroke(); c.restore();\n  }\n  c.restore();\n}",
   "at": 1794023186006
  },
  "components": {
   "playroom": {
-   "about": "Maya's playroom as in the creator's picture, filling the whole frame, packed and cosy and in full colour. A soft peach wall: at the left a tall cream cubby shelf (x 34\u2013324, floor to past the top) of coloured blocks, triangle toys, a ring stacker, a blue box and a yellow bin of balls; a small pink/teal print upper left (x 360\u2013556); a big pink/teal print in the upper right corner (x 1286\u20131566); at the right a low teal toy cabinet (x 1238\u20131588, top at y 430) with pink and yellow bins, a teddy bear and a toy truck on top. The wall meets a warm floor at y 620. A round cream rug patched with pastel triangles (pink, teal, butter, lavender) lies centred at x 820, y 720, spanning about x 360\u20131280, so both Maya and Granibot sit on it. Soft picture-book shading from a warm upper-left light: the shelf, cabinet, bins, teddy and toys each have a soft shade side and a soft highlight on top; the wall and floor stay flat. One thin dark-brown outline (the look's lineW and P.ink). It is static: nothing in it drifts.",
+   "about": "Maya's playroom as in the creator's picture, filling the whole frame, packed and cosy and in full colour. A soft peach wall: at the left a tall cream cubby shelf (x 34–324, floor to past the top) of coloured blocks, triangle toys, a ring stacker, a blue box and a yellow bin of balls; a small pink/teal print upper left (x 360–556); a big pink/teal print in the upper right corner (x 1286–1566); at the right a low teal toy cabinet (x 1238–1588, top at y 430) with pink and yellow bins, a teddy bear and a toy truck on top. The wall meets a warm floor at y 620. A round cream rug patched with pastel triangles (pink, teal, butter, lavender) lies centred at x 820, y 720, spanning about x 360–1280, so both Maya and Granibot sit on it. Soft picture-book shading from a warm upper-left light: the shelf, cabinet, bins, teddy and toys each have a soft shade side and a soft highlight on top; the wall and floor stay flat. One thin dark-brown outline (the look's lineW and P.ink). It is static: nothing in it drifts.",
    "size": [
     1600,
     900
@@ -36,7 +36,7 @@
     "talk": {
      "kind": "progress",
      "default": 0,
-     "about": "0 still; driven 0 \u2192 1 over a stretch she talks: her mouth opens and closes, about four syllables a second, her head bobbing a little"
+     "about": "0 still; driven 0 → 1 over a stretch she talks: her mouth opens and closes, about four syllables a second, her head bobbing a little"
     },
     "look": {
      "kind": "progress",
@@ -46,7 +46,7 @@
     "blink": {
      "kind": "progress",
      "default": 0,
-     "about": "0 open; 0 \u2192 1 one blink, closed at \u00bd"
+     "about": "0 open; 0 → 1 one blink, closed at ½"
     }
    },
    "code": {
@@ -64,7 +64,7 @@
     "wave": {
      "kind": "progress",
      "default": 0,
-     "about": "0 the hand still, as in the picture; driven 0 \u2192 1 over a wave: the forearm and hand swing side to side about the elbow three times, easing in and out"
+     "about": "0 the hand still, as in the picture; driven 0 → 1 over a wave: the forearm and hand swing side to side about the elbow three times, easing in and out"
     },
     "look": {
      "kind": "progress",
@@ -74,11 +74,97 @@
     "blink": {
      "kind": "progress",
      "default": 0,
-     "about": "0 eyes as in the picture; 0 \u2192 1 one blink, the eye arcs flattening to lines at \u00bd"
+     "about": "0 eyes as in the picture; 0 → 1 one blink, the eye arcs flattening to lines at ½"
     }
    },
    "code": {
     "file": "granibot.js"
+   }
+  },
+  "maya-agent": {
+   "about": "Maya as in the creator's picture (measure maya-agent): sitting cross-legged on the rug holding her tablet low in both hands, curly dark-brown hair with a pink clip, plum round glasses over big brown eyes, a wide open smile, a pink-and-cream striped tee, teal jeans, red trainers with white soles. Drawn by hand from the measure, each part a whole shape: her head (with hair and face) turns about her neck.",
+   "size": [
+    400,
+    590
+   ],
+   "params": {},
+   "channels": {
+    "talk": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0 still; driven 0 → 1 over a stretch she talks: her mouth opens and closes, about four syllables a second, her head bobbing a little"
+    },
+    "look": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0 as in the picture; 1 her head turned and tipped toward Granibot (to her left, the frame's right)"
+    },
+    "blink": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0 open; 0 → 1 one blink, closed at ½"
+    }
+   },
+   "code": {
+    "file": "maya-agent.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1794053612205,
+    "cost": 1.6489,
+    "spend": {
+     "tokens": 167685,
+     "cached": 0,
+     "output": 25622,
+     "calls": 4,
+     "session": 0.15,
+     "week": 0.55,
+     "sessionAtStart": 0.14
+    }
+   }
+  },
+  "granibot-agent": {
+   "about": "Granibot as in the creator's picture (measure granibot-agent): an orange robot sitting on the rug, a big rounded-square head with a black screen whose eyes (two arcs) and smile glow yellow, ear discs and two short antennas, a chest panel with a green display, short legs forward with orange boots; his right arm (the frame's left) raised in a wave with a dark grey hand, his left arm resting down. Drawn by hand from the measure, each part a whole shape: the head tilts about its neck, the raised forearm and hand swing about the elbow.",
+   "size": [
+    500,
+    520
+   ],
+   "params": {},
+   "channels": {
+    "wave": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0 the hand still, as in the picture; driven 0 → 1 over a wave: the forearm and hand swing side to side about the elbow three times, easing in and out"
+    },
+    "look": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0 as in the picture; 1 his head tilted toward Maya (the frame's left)"
+    },
+    "blink": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0 eyes as in the picture; 0 → 1 one blink, the eye arcs flattening to lines at ½"
+    }
+   },
+   "code": {
+    "file": "granibot-agent.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1794053360674,
+    "cost": 1.4583,
+    "spend": {
+     "tokens": 158837,
+     "cached": 0,
+     "output": 15636,
+     "calls": 4,
+     "session": 0.13,
+     "week": 0.55,
+     "sessionAtStart": 0.12
+    }
    }
   }
  },
@@ -255,7 +341,191 @@
      "from": 1,
      "to": 0.4,
      "start": {
-      "at": 4.0
+      "at": 4
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "by": "hand"
+    }
+   ],
+   "made": {
+    "by": "hand",
+    "at": 1794050000000
+   }
+  },
+  "by-the-writer@v1": {
+   "scene": "by-the-writer",
+   "length": 5,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Still, the whole frame as the picture.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1
+      ]
+     }
+    },
+    {
+     "id": "room",
+     "type": "playroom",
+     "about": "The playroom, static.",
+     "at": {
+      "x": 800,
+      "y": 450
+     },
+     "params": {}
+    },
+    {
+     "id": "maya",
+     "type": "maya-agent",
+     "about": "Maya on the rug, left of centre, where she is in the picture.",
+     "at": {
+      "x": 494,
+      "y": 531
+     },
+     "params": {}
+    },
+    {
+     "id": "bot",
+     "type": "granibot-agent",
+     "about": "Granibot on the rug, right of centre, where he is in the picture.",
+     "at": {
+      "x": 1095,
+      "y": 555
+     },
+     "params": {}
+    }
+   ],
+   "clips": [
+    {
+     "id": "bot-wave",
+     "target": "bot",
+     "verb": "drive",
+     "channel": "wave",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 0.6
+     },
+     "length": 2.6,
+     "ease": "linear",
+     "by": "hand"
+    },
+    {
+     "id": "maya-blink",
+     "target": "maya",
+     "verb": "drive",
+     "channel": "blink",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 1
+     },
+     "length": 0.22,
+     "ease": "linear",
+     "by": "hand"
+    },
+    {
+     "id": "maya-talk",
+     "target": "maya",
+     "verb": "drive",
+     "channel": "talk",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 1.6
+     },
+     "length": 2,
+     "ease": "linear",
+     "by": "hand"
+    },
+    {
+     "id": "bot-blink",
+     "target": "bot",
+     "verb": "drive",
+     "channel": "blink",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 3.6
+     },
+     "length": 0.24,
+     "ease": "linear",
+     "by": "hand"
+    },
+    {
+     "id": "maya-blink2",
+     "target": "maya",
+     "verb": "drive",
+     "channel": "blink",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 4.2
+     },
+     "length": 0.22,
+     "ease": "linear",
+     "by": "hand"
+    },
+    {
+     "id": "bot-look-in",
+     "target": "bot",
+     "verb": "drive",
+     "channel": "look",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 0.5
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "bot-look-back",
+     "target": "bot",
+     "verb": "drive",
+     "channel": "look",
+     "from": 1,
+     "to": 0.3,
+     "start": {
+      "at": 3.3
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "maya-look-in",
+     "target": "maya",
+     "verb": "drive",
+     "channel": "look",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 1.3
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "maya-look-back",
+     "target": "maya",
+     "verb": "drive",
+     "channel": "look",
+     "from": 1,
+     "to": 0.4,
+     "start": {
+      "at": 4
      },
      "length": 0.7,
      "ease": "eio",
@@ -269,7 +539,8 @@
   }
  },
  "play": {
-  "ai-everywhere": "ai-everywhere@v1"
+  "ai-everywhere": "ai-everywhere@v1",
+  "by-the-writer": "by-the-writer@v1"
  },
  "measures": {
   "granibot": {
@@ -309,10 +580,52 @@
    ],
    "size": [
     400,
+    588.9
+   ],
+   "regions": 58,
+   "at": 1794053706779
+  },
+  "granibot-agent": {
+   "dir": "measures/granibot-agent",
+   "from": "plan picture 1",
+   "area": [
+    0.525,
+    0.32,
+    0.855,
+    0.91
+   ],
+   "type": "granibot-agent",
+   "box": [
+    500,
+    520
+   ],
+   "size": [
+    496.5,
+    520
+   ],
+   "regions": 69,
+   "at": 1794053198905
+  },
+  "maya-agent": {
+   "dir": "measures/maya-agent",
+   "from": "plan picture 1",
+   "area": [
+    0.17,
+    0.24,
+    0.45,
+    0.94
+   ],
+   "type": "maya-agent",
+   "box": [
+    400,
+    590
+   ],
+   "size": [
+    400,
     587.4
    ],
    "regions": 50,
-   "at": 1794052262507
+   "at": 1794053199617
   }
  }
 }
