@@ -10,21 +10,46 @@
  },
  "components": {
   "maya": {
-   "about": "Maya as in the creator's picture (measure maya): sitting cross-legged on the rug holding her tablet low in both hands, curly dark-brown hair with a pink clip, plum round glasses over big brown eyes, a wide open smile, a pink-and-cream striped tee, teal jeans, red trainers with white soles. Drawn by hand from the measure, each part a whole shape: her head (with hair and face) turns about her neck, and her near arm is on bones (skel/skin) so it bends at the elbow as she waves.",
+   "about": "Maya, about ten: curly dark hair with a pink clip ending level with her chin, plum round glasses, a pink-and-cream striped tee, teal jeans, red trainers; drawn by hand from measures of the creator's picture and the reference video's frames, in four poses.",
    "size": [
-    400,
-    590
+    520,
+    600
    ],
    "params": {
     "pose": {
      "kind": "choice",
      "default": "sit",
-     "about": "which drawing: sit (sitting cross-legged on the rug, her tablet in her lap)"
+     "about": "which drawing: sit (sitting cross-legged on the rug, her tablet in her lap), stand (standing, three-quarters toward the frame's left, her hands where the hand channels put them, holding her tablet or magnifying glass by holdL/holdR), kneel (kneeling, arms held out to the sides in wonder), desk (at her desk writing in her notebook, her magnifying glass by her temple, her tablet on its stand)"
     },
     "idle": {
      "kind": "number",
      "default": 1,
-     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips (a replay)"
+     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
+    },
+    "flip": {
+     "kind": "number",
+     "default": 0,
+     "about": "1: mirrored, facing the other way"
+    },
+    "handL": {
+     "kind": "choice",
+     "default": "rest",
+     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
+    },
+    "handR": {
+     "kind": "choice",
+     "default": "rest",
+     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
+    },
+    "holdL": {
+     "kind": "choice",
+     "default": "none",
+     "about": "what the hand holds: none, tablet, magnifier"
+    },
+    "holdR": {
+     "kind": "choice",
+     "default": "none",
+     "about": "what the hand holds: none, tablet, magnifier"
     }
    },
    "channels": {
@@ -51,56 +76,92 @@
     "bodyTilt": {
      "kind": "number",
      "default": 0,
-     "about": "degrees the body tilts about its seat on the rug, + clockwise"
+     "about": "the body tilts about its seat or feet (deg)"
     },
     "bodyX": {
      "kind": "number",
      "default": 0,
-     "about": "% of its height the body moves, + right"
+     "about": "the body moves, + right (pct)"
     },
     "bodyBob": {
      "kind": "number",
      "default": 0,
-     "about": "% of its height the body moves, + down"
+     "about": "the body moves, + down (a bounce, a sink) (pct)"
     },
     "headTilt": {
      "kind": "number",
      "default": 0,
-     "about": "degrees the head tilts on its neck, + clockwise"
+     "about": "the head tilts on its neck (deg)"
     },
     "headX": {
      "kind": "number",
      "default": 0,
-     "about": "% of its height the head moves on the body, + right"
+     "about": "the head moves on the body, + right (a lean) (pct)"
     },
     "headBob": {
      "kind": "number",
      "default": 0,
-     "about": "% of its height the head moves on the body, + down (a nod, a dip)"
+     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
     },
     "eyesOpen": {
      "kind": "number",
      "default": 1,
-     "about": "how open the eyes are: 0 shut, 1 as drawn"
+     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
     },
     "mouthOpen": {
      "kind": "number",
      "default": 1,
-     "about": "how open her mouth is: 0 shut, 1 as drawn"
+     "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut (ratio)"
+    },
+    "handLX": {
+     "kind": "number",
+     "default": 0,
+     "about": "the hand on the frame's left moves from where it is drawn, + right; the arm reaches there on bones (skelPose reach) (pct)"
+    },
+    "handLY": {
+     "kind": "number",
+     "default": 0,
+     "about": "the same hand, + down (pct)"
+    },
+    "handRX": {
+     "kind": "number",
+     "default": 0,
+     "about": "the hand on the frame's right, + right (pct)"
+    },
+    "handRY": {
+     "kind": "number",
+     "default": 0,
+     "about": "the same hand, + down (pct)"
+    },
+    "write": {
+     "kind": "progress",
+     "default": 0,
+     "about": "one stroke of writing: the pencil hand moves along the line and back as it goes 0 \u2192 1 (loop it to keep writing)"
     }
-   },
-   "code": {
-    "file": "maya.js"
-   },
-   "made": {
-    "by": "hand",
-    "at": 1794069244771
    },
    "poses": {
     "sit": {
      "about": "sitting cross-legged on the rug, her tablet in her lap",
      "params": {
       "pose": "sit"
+     }
+    },
+    "stand": {
+     "about": "standing, three-quarters toward the frame's left, her hands where the hand channels put them, holding her tablet or magnifying glass by holdL/holdR",
+     "params": {
+      "pose": "stand"
+     }
+    },
+    "kneel": {
+     "about": "kneeling, arms held out to the sides in wonder",
+     "params": {
+      "pose": "kneel"
+     }
+    },
+    "desk": {
+     "about": "at her desk writing in her notebook, her magnifying glass by her temple, her tablet on its stand",
+     "params": {
+      "pose": "desk"
      }
     }
    },
@@ -2470,6 +2531,13 @@
      },
      "from": "gemini_generated_video.mp4, shot 6, frames 0-13"
     }
+   },
+   "code": {
+    "file": "maya.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794075779779
    }
   },
   "granibot": {
@@ -5501,544 +5569,6 @@
     "at": 1794060000000
    }
   },
-  "maya-stand": {
-   "about": "Maya standing, full body (reference shot 3, plan picture 3): three-quarters toward the frame's left, curly dark hair with a pink clip ending level with her chin, plum round glasses, a pink-and-cream striped tee, teal jeans, red trainers; her right arm (the frame's left) pointing, her left hand on her hip; both arms on bones reaching where the hand channels say.",
-   "size": [
-    340,
-    600
-   ],
-   "params": {
-    "idle": {
-     "kind": "number",
-     "default": 1,
-     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
-    },
-    "flip": {
-     "kind": "number",
-     "default": 0,
-     "about": "1: mirrored, facing the other way"
-    },
-    "handL": {
-     "kind": "choice",
-     "default": "rest",
-     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
-    },
-    "handR": {
-     "kind": "choice",
-     "default": "rest",
-     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
-    },
-    "holdL": {
-     "kind": "choice",
-     "default": "none",
-     "about": "what the hand holds: none, tablet, magnifier"
-    },
-    "holdR": {
-     "kind": "choice",
-     "default": "none",
-     "about": "what the hand holds: none, tablet, magnifier"
-    }
-   },
-   "channels": {
-    "bodyTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body tilts about its seat or feet (deg)"
-    },
-    "bodyX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + right (pct)"
-    },
-    "bodyBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + down (a bounce, a sink) (pct)"
-    },
-    "headTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head tilts on its neck (deg)"
-    },
-    "headX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + right (a lean) (pct)"
-    },
-    "headBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
-    },
-    "eyesOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
-    },
-    "mouthOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut (ratio)"
-    },
-    "handLX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's left moves from where it is drawn, + right; the arm reaches there on bones (skelPose reach) (pct)"
-    },
-    "handLY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    },
-    "handRX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's right, + right (pct)"
-    },
-    "handRY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    }
-   },
-   "code": {
-    "file": "maya-stand.js"
-   },
-   "made": {
-    "by": "hand",
-    "at": 1794071000000
-   }
-  },
-  "maya-kneel": {
-   "about": "Maya kneeling on a huge open book (reference shot 4, plan picture 4), arms held out to the sides in wonder.",
-   "size": [
-    400,
-    460
-   ],
-   "params": {
-    "idle": {
-     "kind": "number",
-     "default": 1,
-     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
-    }
-   },
-   "channels": {
-    "bodyTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body tilts about its seat or feet (deg)"
-    },
-    "bodyX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + right (pct)"
-    },
-    "bodyBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + down (a bounce, a sink) (pct)"
-    },
-    "headTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head tilts on its neck (deg)"
-    },
-    "headX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + right (a lean) (pct)"
-    },
-    "headBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
-    },
-    "eyesOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
-    },
-    "mouthOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut (ratio)"
-    },
-    "handLX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's left moves from where it is drawn, + right; the arm reaches there on bones (skelPose reach) (pct)"
-    },
-    "handLY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    },
-    "handRX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's right, + right (pct)"
-    },
-    "handRY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    }
-   },
-   "code": {
-    "file": "maya-kneel.js"
-   },
-   "made": {
-    "by": "hand",
-    "at": 1794071000000
-   }
-  },
-  "maya-desk": {
-   "about": "Maya at her desk (reference shot 8, plan picture 8): sitting on a wooden chair behind a wooden desk, writing in an open notebook with a pencil in her right hand (the frame's left), a magnifying glass held up by her temple in the other, her tablet on its stand on the desk; frowning in thought.",
-   "size": [
-    520,
-    510
-   ],
-   "params": {
-    "idle": {
-     "kind": "number",
-     "default": 1,
-     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
-    }
-   },
-   "channels": {
-    "bodyTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body tilts about its seat or feet (deg)"
-    },
-    "bodyX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + right (pct)"
-    },
-    "bodyBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + down (a bounce, a sink) (pct)"
-    },
-    "headTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head tilts on its neck (deg)"
-    },
-    "headX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + right (a lean) (pct)"
-    },
-    "headBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
-    },
-    "eyesOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
-    },
-    "mouthOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut (ratio)"
-    },
-    "write": {
-     "kind": "progress",
-     "default": 0,
-     "about": "one stroke of writing: the pencil hand moves along the line and back as it goes 0 \u2192 1 (loop it to keep writing)"
-    }
-   },
-   "code": {
-    "file": "maya-desk.js"
-   },
-   "made": {
-    "by": "hand",
-    "at": 1794071000000
-   }
-  },
-  "granibot-stand": {
-   "about": "Granibot standing on his feet, full body (reference shot 3, plan picture 3): the orange robot with a black screen face whose eyes and smile glow yellow, ear discs, short antennas, a chest panel with a green display (no name on the chest), grey jointed arms and legs, orange boots; holding a fan of picture cards; both arms on bones reaching where the hand channels say.",
-   "size": [
-    400,
-    600
-   ],
-   "params": {
-    "idle": {
-     "kind": "number",
-     "default": 1,
-     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
-    },
-    "flip": {
-     "kind": "number",
-     "default": 0,
-     "about": "1: mirrored, facing the other way"
-    },
-    "handL": {
-     "kind": "choice",
-     "default": "rest",
-     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
-    },
-    "handR": {
-     "kind": "choice",
-     "default": "rest",
-     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
-    },
-    "holdL": {
-     "kind": "choice",
-     "default": "none",
-     "about": "what the hand holds: none, cards, brush"
-    },
-    "holdR": {
-     "kind": "choice",
-     "default": "none",
-     "about": "what the hand holds: none, cards, brush"
-    }
-   },
-   "channels": {
-    "bodyTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body tilts about its seat or feet (deg)"
-    },
-    "bodyX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + right (pct)"
-    },
-    "bodyBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + down (a bounce, a sink) (pct)"
-    },
-    "headTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head tilts on its neck (deg)"
-    },
-    "headX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + right (a lean) (pct)"
-    },
-    "headBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
-    },
-    "eyesOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
-    },
-    "mouthRound": {
-     "kind": "number",
-     "default": 0,
-     "about": "for a mouth drawn as a line or a glow: 0 its smile as drawn, 1 a round O, below 0 a wider, flatter grin (its width over height going from the smile's to 1) (round)"
-    },
-    "handLX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's left moves from where it is drawn, + right; the arm reaches there on bones (skelPose reach) (pct)"
-    },
-    "handLY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    },
-    "handRX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's right, + right (pct)"
-    },
-    "handRY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    },
-    "dizzy": {
-     "kind": "progress",
-     "default": 0,
-     "about": "his eyes turn into spinning yellow spirals (reference shot 6): 0 his eyes as drawn, 1 spirals"
-    }
-   },
-   "code": {
-    "file": "granibot-stand.js"
-   },
-   "made": {
-    "by": "hand",
-    "at": 1794071000000
-   }
-  },
-  "dad-sit": {
-   "about": "Maya's dad sitting cross-legged on the rug (reference shot 9, plan picture 9): a tall man with short dark hair, a beard, round glasses and a warm smile, a green button shirt with rolled sleeves, dark brown trousers, dark shoes; holding a big open book in both hands on his lap.",
-   "size": [
-    560,
-    600
-   ],
-   "params": {
-    "idle": {
-     "kind": "number",
-     "default": 1,
-     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
-    }
-   },
-   "channels": {
-    "bodyTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body tilts about its seat or feet (deg)"
-    },
-    "bodyX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + right (pct)"
-    },
-    "bodyBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + down (a bounce, a sink) (pct)"
-    },
-    "headTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head tilts on its neck (deg)"
-    },
-    "headX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + right (a lean) (pct)"
-    },
-    "headBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
-    },
-    "eyesOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
-    },
-    "mouthOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut (ratio)"
-    },
-    "page": {
-     "kind": "progress",
-     "default": 0,
-     "about": "a page of the book turning over from right to left, 0 \u2192 1"
-    }
-   },
-   "code": {
-    "file": "dad-sit.js"
-   },
-   "made": {
-    "by": "hand",
-    "at": 1794071000000
-   }
-  },
-  "dad-stand": {
-   "about": "Maya's dad standing, full body (reference shot 10, plan picture 10): short dark hair, beard, round glasses, a green button shirt with rolled sleeves, dark brown trousers, dark shoes; arms down; both arms on bones reaching where the hand channels say.",
-   "size": [
-    300,
-    600
-   ],
-   "params": {
-    "idle": {
-     "kind": "number",
-     "default": 1,
-     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
-    },
-    "flip": {
-     "kind": "number",
-     "default": 0,
-     "about": "1: mirrored, facing the other way"
-    },
-    "handL": {
-     "kind": "choice",
-     "default": "rest",
-     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
-    },
-    "handR": {
-     "kind": "choice",
-     "default": "rest",
-     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
-    }
-   },
-   "channels": {
-    "bodyTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body tilts about its seat or feet (deg)"
-    },
-    "bodyX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + right (pct)"
-    },
-    "bodyBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the body moves, + down (a bounce, a sink) (pct)"
-    },
-    "headTilt": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head tilts on its neck (deg)"
-    },
-    "headX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + right (a lean) (pct)"
-    },
-    "headBob": {
-     "kind": "number",
-     "default": 0,
-     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
-    },
-    "eyesOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
-    },
-    "mouthOpen": {
-     "kind": "number",
-     "default": 1,
-     "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut (ratio)"
-    },
-    "handLX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's left moves from where it is drawn, + right; the arm reaches there on bones (skelPose reach) (pct)"
-    },
-    "handLY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    },
-    "handRX": {
-     "kind": "number",
-     "default": 0,
-     "about": "the hand on the frame's right, + right (pct)"
-    },
-    "handRY": {
-     "kind": "number",
-     "default": 0,
-     "about": "the same hand, + down (pct)"
-    }
-   },
-   "code": {
-    "file": "dad-stand.js"
-   },
-   "made": {
-    "by": "hand",
-    "at": 1794071000000
-   }
-  },
   "bedroom": {
    "about": "Maya's bedroom of reference shot 1: cream walls, a white shelf of coloured blocks at the left, a teddy bear on a pink-drawered cabinet at the right, a pink rug with a round pastel-triangle mat, traced from the frame with what moves taken out.",
    "size": [
@@ -6468,6 +5998,2158 @@
    "made": {
     "by": "hand",
     "at": 1794072627619
+   }
+  },
+  "dad": {
+   "about": "Maya's dad: short dark hair, a beard, round glasses, a green button shirt with rolled sleeves, dark brown trousers, dark shoes; drawn by hand from measures of the reference video's frames, sitting with a book or standing.",
+   "size": [
+    560,
+    600
+   ],
+   "params": {
+    "pose": {
+     "kind": "choice",
+     "default": "sit",
+     "about": "which drawing: sit (sitting cross-legged with a big open book on his lap), stand (standing, his hands where the hand channels put them)"
+    },
+    "idle": {
+     "kind": "number",
+     "default": 1,
+     "about": "1: its own idle motion (breathing, a slow bob); 0 when every move comes from clips"
+    },
+    "flip": {
+     "kind": "number",
+     "default": 0,
+     "about": "1: mirrored, facing the other way"
+    },
+    "handL": {
+     "kind": "choice",
+     "default": "rest",
+     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
+    },
+    "handR": {
+     "kind": "choice",
+     "default": "rest",
+     "about": "the hand's shape: rest (as drawn), open, point, fist or thumb (a thumbs-up)"
+    }
+   },
+   "channels": {
+    "bodyTilt": {
+     "kind": "number",
+     "default": 0,
+     "about": "the body tilts about its seat or feet (deg)"
+    },
+    "bodyX": {
+     "kind": "number",
+     "default": 0,
+     "about": "the body moves, + right (pct)"
+    },
+    "bodyBob": {
+     "kind": "number",
+     "default": 0,
+     "about": "the body moves, + down (a bounce, a sink) (pct)"
+    },
+    "headTilt": {
+     "kind": "number",
+     "default": 0,
+     "about": "the head tilts on its neck (deg)"
+    },
+    "headX": {
+     "kind": "number",
+     "default": 0,
+     "about": "the head moves on the body, + right (a lean) (pct)"
+    },
+    "headBob": {
+     "kind": "number",
+     "default": 0,
+     "about": "the head moves on the body, + down (a nod, a dip) (pct)"
+    },
+    "eyesOpen": {
+     "kind": "number",
+     "default": 1,
+     "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider (ratio)"
+    },
+    "mouthOpen": {
+     "kind": "number",
+     "default": 1,
+     "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut (ratio)"
+    },
+    "page": {
+     "kind": "progress",
+     "default": 0,
+     "about": "a page of the book turning over from right to left, 0 \u2192 1"
+    },
+    "handLX": {
+     "kind": "number",
+     "default": 0,
+     "about": "the hand on the frame's left moves from where it is drawn, + right; the arm reaches there on bones (skelPose reach) (pct)"
+    },
+    "handLY": {
+     "kind": "number",
+     "default": 0,
+     "about": "the same hand, + down (pct)"
+    },
+    "handRX": {
+     "kind": "number",
+     "default": 0,
+     "about": "the hand on the frame's right, + right (pct)"
+    },
+    "handRY": {
+     "kind": "number",
+     "default": 0,
+     "about": "the same hand, + down (pct)"
+    }
+   },
+   "poses": {
+    "sit": {
+     "about": "sitting cross-legged with a big open book on his lap",
+     "params": {
+      "pose": "sit"
+     }
+    },
+    "stand": {
+     "about": "standing, his hands where the hand channels put them",
+     "params": {
+      "pose": "stand"
+     }
+    }
+   },
+   "moves": {
+    "laugh": {
+     "about": "laughs with her eyes shut, her head tipping to one side",
+     "length": 0.5,
+     "keys": {
+      "bodyTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0833,
+        -0.07
+       ],
+       [
+        0.1667,
+        -0.328
+       ],
+       [
+        0.4167,
+        -1.42
+       ],
+       [
+        0.5,
+        -1.609
+       ],
+       [
+        0.5833,
+        -1.657
+       ],
+       [
+        0.6667,
+        -1.619
+       ],
+       [
+        0.75,
+        -1.38
+       ],
+       [
+        0.9167,
+        -0.449
+       ],
+       [
+        1,
+        -0.217
+       ]
+      ],
+      "bodyX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0833,
+        -0.017
+       ],
+       [
+        0.1667,
+        0.079
+       ],
+       [
+        0.4167,
+        0.809
+       ],
+       [
+        0.5,
+        0.88
+       ],
+       [
+        0.5833,
+        0.812
+       ],
+       [
+        0.75,
+        0.391
+       ],
+       [
+        0.9167,
+        -0.175
+       ],
+       [
+        1,
+        -0.341
+       ]
+      ],
+      "bodyBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.25,
+        0.201
+       ],
+       [
+        0.4167,
+        0.484
+       ],
+       [
+        0.5,
+        0.502
+       ],
+       [
+        0.8333,
+        -0.006
+       ],
+       [
+        1,
+        -0.042,
+        "eout"
+       ]
+      ],
+      "headTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0833,
+        0.195
+       ],
+       [
+        0.1667,
+        0.976
+       ],
+       [
+        0.4167,
+        4.949
+       ],
+       [
+        0.5,
+        5.017
+       ],
+       [
+        0.5833,
+        2.939
+       ],
+       [
+        0.75,
+        -3.412
+       ],
+       [
+        0.8333,
+        -5.937
+       ],
+       [
+        0.9167,
+        -7.872
+       ],
+       [
+        1,
+        -8.696
+       ]
+      ],
+      "headBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0833,
+        -0.004
+       ],
+       [
+        0.1667,
+        0.066
+       ],
+       [
+        0.4167,
+        0.39
+       ],
+       [
+        0.5,
+        0.456
+       ],
+       [
+        0.5833,
+        0.467
+       ],
+       [
+        0.6667,
+        0.352
+       ],
+       [
+        1,
+        0.192
+       ]
+      ],
+      "eyesOpen": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0833,
+        -0.006
+       ],
+       [
+        0.1667,
+        -0.099
+       ],
+       [
+        0.25,
+        -0.489
+       ],
+       [
+        0.3333,
+        -0.794
+       ],
+       [
+        0.4167,
+        -1.01
+       ],
+       [
+        0.5,
+        -1.136
+       ],
+       [
+        0.5833,
+        -1.033
+       ],
+       [
+        0.6667,
+        -0.717
+       ],
+       [
+        0.75,
+        -0.516
+       ],
+       [
+        0.8333,
+        -0.241
+       ],
+       [
+        1,
+        -0.21
+       ]
+      ],
+      "mouthOpen": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1667,
+        -0.05
+       ],
+       [
+        0.25,
+        -0.035
+       ],
+       [
+        0.4167,
+        -0.052
+       ],
+       [
+        0.5,
+        -0.036
+       ],
+       [
+        0.5833,
+        -0.058
+       ],
+       [
+        0.6667,
+        -0.036
+       ],
+       [
+        0.75,
+        -0.05
+       ],
+       [
+        0.8333,
+        -0.074
+       ],
+       [
+        0.9167,
+        -0.084
+       ],
+       [
+        1,
+        -0.078
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 1, frames 0-12"
+    },
+    "talk": {
+     "about": "talks: her mouth opens and closes, about eight syllables a second",
+     "length": 0.667,
+     "keys": {
+      "mouthOpen": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0625,
+        -0.688
+       ],
+       [
+        0.125,
+        -0.042
+       ],
+       [
+        0.1875,
+        -0.729
+       ],
+       [
+        0.375,
+        -0.792
+       ],
+       [
+        0.4375,
+        -0.48
+       ],
+       [
+        0.5,
+        -0.5
+       ],
+       [
+        0.5625,
+        -0.854
+       ],
+       [
+        0.625,
+        -0.875
+       ],
+       [
+        0.6875,
+        -0.229
+       ],
+       [
+        0.75,
+        -0.25
+       ],
+       [
+        0.8125,
+        -0.938
+       ],
+       [
+        0.875,
+        -0.291
+       ],
+       [
+        0.9375,
+        -0.646
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     "loop": true,
+     "from": "gemini_generated_video.mp4, shot 2, frames 7-23"
+    },
+    "nod": {
+     "about": "nods",
+     "length": 0.5,
+     "keys": {
+      "bodyBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1667,
+        0.484
+       ],
+       [
+        0.3333,
+        1.383
+       ],
+       [
+        0.4167,
+        1.409
+       ],
+       [
+        0.5833,
+        0.727
+       ],
+       [
+        0.6667,
+        -1.043
+       ],
+       [
+        0.75,
+        -3.278
+       ],
+       [
+        0.8333,
+        -4.957
+       ],
+       [
+        1,
+        -4.93,
+        "bout"
+       ]
+      ],
+      "headTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.25,
+        1.526
+       ],
+       [
+        0.3333,
+        1.489
+       ],
+       [
+        0.4167,
+        0.641
+       ],
+       [
+        0.5,
+        -1.024
+       ],
+       [
+        0.6667,
+        -5.12
+       ],
+       [
+        0.75,
+        -6.33
+       ],
+       [
+        0.8333,
+        -7.096
+       ],
+       [
+        1,
+        -7.881
+       ]
+      ],
+      "headBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.3333,
+        0.721
+       ],
+       [
+        0.4167,
+        0.813
+       ],
+       [
+        0.5,
+        0.647
+       ],
+       [
+        0.5833,
+        -0.071
+       ],
+       [
+        0.6667,
+        0.786
+       ],
+       [
+        0.75,
+        2.296
+       ],
+       [
+        0.8333,
+        3.35
+       ],
+       [
+        0.9167,
+        2.948
+       ],
+       [
+        1,
+        2.922
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 10, frames 1-13"
+    },
+    "blink": {
+     "about": "blinks",
+     "length": 0.375,
+     "keys": {
+      "eyesOpen": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1111,
+        -0.112
+       ],
+       [
+        0.3333,
+        -0.624
+       ],
+       [
+        0.4444,
+        -0.963
+       ],
+       [
+        0.5556,
+        -0.961
+       ],
+       [
+        0.6667,
+        -0.503
+       ],
+       [
+        0.7778,
+        -0.237
+       ],
+       [
+        0.8889,
+        -0.092
+       ],
+       [
+        1,
+        -0.057
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 3, frames 2-11"
+    },
+    "eyes-shut smile": {
+     "about": "smiles with her eyes shut, then opens them halfway",
+     "length": 0.5,
+     "keys": {
+      "eyesOpen": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0833,
+        -0.059
+       ],
+       [
+        0.1667,
+        -0.227
+       ],
+       [
+        0.25,
+        -0.509
+       ],
+       [
+        0.3333,
+        -0.927
+       ],
+       [
+        0.4167,
+        -1
+       ],
+       [
+        0.5833,
+        -1
+       ],
+       [
+        0.75,
+        -0.405
+       ],
+       [
+        0.8333,
+        -0.327
+       ],
+       [
+        1,
+        -0.309,
+        "bout"
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 10, frames 0-12"
+    },
+    "head tilt": {
+     "about": "tilts her head",
+     "length": 0.542,
+     "keys": {
+      "bodyTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1538,
+        0.448
+       ],
+       [
+        0.2308,
+        1.053
+       ],
+       [
+        0.3846,
+        3.215
+       ],
+       [
+        0.4615,
+        3.368
+       ],
+       [
+        0.6923,
+        0.911
+       ],
+       [
+        0.8462,
+        -1.106
+       ],
+       [
+        0.9231,
+        -1.625
+       ],
+       [
+        1,
+        -1.738
+       ]
+      ],
+      "bodyX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1538,
+        -0.452
+       ],
+       [
+        0.2308,
+        -0.926
+       ],
+       [
+        0.3846,
+        -2.6
+       ],
+       [
+        0.4615,
+        -2.71
+       ],
+       [
+        0.7692,
+        -0.051
+       ],
+       [
+        0.8462,
+        0.444
+       ],
+       [
+        1,
+        0.468,
+        "bout"
+       ]
+      ],
+      "bodyBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1538,
+        0.257,
+        "ein"
+       ],
+       [
+        0.3846,
+        1.463
+       ],
+       [
+        0.4615,
+        1.489
+       ],
+       [
+        0.6154,
+        0.807
+       ],
+       [
+        0.6923,
+        -0.963
+       ],
+       [
+        0.7692,
+        -3.198
+       ],
+       [
+        0.8462,
+        -4.877
+       ],
+       [
+        1,
+        -4.85,
+        "bout"
+       ]
+      ],
+      "headTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0769,
+        0.198
+       ],
+       [
+        0.3077,
+        1.724
+       ],
+       [
+        0.3846,
+        1.687
+       ],
+       [
+        0.4615,
+        0.839
+       ],
+       [
+        0.5385,
+        -0.826
+       ],
+       [
+        0.6923,
+        -4.922
+       ],
+       [
+        0.7692,
+        -6.132
+       ],
+       [
+        0.8462,
+        -6.898
+       ],
+       [
+        1,
+        -7.683
+       ]
+      ],
+      "headX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1538,
+        -0.163
+       ],
+       [
+        0.2308,
+        -0.299
+       ],
+       [
+        0.3846,
+        -0.674
+       ],
+       [
+        0.4615,
+        -0.714
+       ],
+       [
+        0.5385,
+        -0.681
+       ],
+       [
+        0.6923,
+        -0.823,
+        "ein"
+       ],
+       [
+        0.7692,
+        -0.8
+       ],
+       [
+        0.8462,
+        -0.649
+       ],
+       [
+        0.9231,
+        -0.399
+       ],
+       [
+        1,
+        -0.326
+       ]
+      ],
+      "headBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1538,
+        0.159,
+        "ein"
+       ],
+       [
+        0.3846,
+        0.751
+       ],
+       [
+        0.4615,
+        0.843
+       ],
+       [
+        0.5385,
+        0.677
+       ],
+       [
+        0.6154,
+        -0.041
+       ],
+       [
+        0.6923,
+        0.816
+       ],
+       [
+        0.7692,
+        2.326
+       ],
+       [
+        0.8462,
+        3.38
+       ],
+       [
+        0.9231,
+        2.978
+       ],
+       [
+        1,
+        2.952
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 10, frames 0-13"
+    },
+    "lean in": {
+     "about": "leans in to look closely",
+     "length": 0.375,
+     "keys": {
+      "bodyTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1111,
+        0.78
+       ],
+       [
+        0.2222,
+        1.957
+       ],
+       [
+        0.5556,
+        6.103
+       ],
+       [
+        0.7778,
+        7.667
+       ],
+       [
+        1,
+        8.444
+       ]
+      ],
+      "bodyX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2222,
+        -0.752
+       ],
+       [
+        0.5556,
+        -2.075
+       ],
+       [
+        0.8889,
+        -2.977
+       ],
+       [
+        1,
+        -3.12
+       ]
+      ],
+      "bodyBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1111,
+        0.104
+       ],
+       [
+        0.4444,
+        0.827
+       ],
+       [
+        0.6667,
+        1.165
+       ],
+       [
+        0.8889,
+        1.232,
+        "eout"
+       ],
+       [
+        1,
+        1.169
+       ]
+      ],
+      "headTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1111,
+        -0.175
+       ],
+       [
+        0.2222,
+        0.078
+       ],
+       [
+        0.7778,
+        2.893
+       ],
+       [
+        0.8889,
+        3.161
+       ],
+       [
+        1,
+        3.266
+       ]
+      ],
+      "headX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1111,
+        0.018
+       ],
+       [
+        0.2222,
+        -0.054
+       ],
+       [
+        0.7778,
+        -0.587
+       ],
+       [
+        1,
+        -0.594,
+        "bout"
+       ]
+      ],
+      "headBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1111,
+        0.063
+       ],
+       [
+        0.3333,
+        0.394
+       ],
+       [
+        0.5556,
+        0.602
+       ],
+       [
+        1,
+        0.743
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 7, frames 0-9"
+    },
+    "sway": {
+     "about": "sways side to side",
+     "length": 0.708,
+     "keys": {
+      "bodyTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1765,
+        -1.044
+       ],
+       [
+        0.2353,
+        -1.184
+       ],
+       [
+        0.2941,
+        -0.911
+       ],
+       [
+        0.3529,
+        -0.424
+       ],
+       [
+        0.4118,
+        -0.156
+       ],
+       [
+        0.4706,
+        0.6
+       ],
+       [
+        0.5294,
+        1.709
+       ],
+       [
+        0.6471,
+        3.317
+       ],
+       [
+        0.7059,
+        3.267
+       ],
+       [
+        0.7647,
+        2.781
+       ],
+       [
+        0.8235,
+        1.523
+       ],
+       [
+        0.9412,
+        0.568
+       ],
+       [
+        1,
+        0.475
+       ]
+      ],
+      "bodyX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2353,
+        0.716
+       ],
+       [
+        0.3529,
+        0.223
+       ],
+       [
+        0.4118,
+        0.125
+       ],
+       [
+        0.4706,
+        -0.374
+       ],
+       [
+        0.5294,
+        -1.297
+       ],
+       [
+        0.5882,
+        -1.784
+       ],
+       [
+        0.6471,
+        -3.154
+       ],
+       [
+        0.7059,
+        -3.357
+       ],
+       [
+        0.7647,
+        -2.783
+       ],
+       [
+        0.8235,
+        -0.985
+       ],
+       [
+        0.8824,
+        -0.842
+       ],
+       [
+        0.9412,
+        -0.362
+       ],
+       [
+        1,
+        -0.248
+       ]
+      ],
+      "bodyBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0588,
+        -0.069
+       ],
+       [
+        0.2353,
+        0.259
+       ],
+       [
+        0.3529,
+        -0.033
+       ],
+       [
+        0.4118,
+        0.011
+       ],
+       [
+        0.5294,
+        0.375
+       ],
+       [
+        0.5882,
+        0.445
+       ],
+       [
+        0.6471,
+        1.156
+       ],
+       [
+        0.7059,
+        1.231
+       ],
+       [
+        0.7647,
+        0.9
+       ],
+       [
+        0.8235,
+        0.177
+       ],
+       [
+        0.8824,
+        0.256
+       ],
+       [
+        1,
+        0.04
+       ]
+      ],
+      "headTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1176,
+        2.034
+       ],
+       [
+        0.1765,
+        3.424
+       ],
+       [
+        0.2353,
+        4.005
+       ],
+       [
+        0.2941,
+        3.456
+       ],
+       [
+        0.5294,
+        -1.936
+       ],
+       [
+        0.6471,
+        -3.519
+       ],
+       [
+        0.7059,
+        -3.622
+       ],
+       [
+        0.7647,
+        -3.1
+       ],
+       [
+        0.8235,
+        -2.181
+       ],
+       [
+        1,
+        -1.572
+       ]
+      ],
+      "headX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2353,
+        0.284
+       ],
+       [
+        0.2941,
+        0.312
+       ],
+       [
+        0.4118,
+        0.249
+       ],
+       [
+        0.5294,
+        0.289
+       ],
+       [
+        0.5882,
+        0.143
+       ],
+       [
+        0.6471,
+        1.013
+       ],
+       [
+        0.7059,
+        1.362
+       ],
+       [
+        0.7647,
+        1.1
+       ],
+       [
+        0.8235,
+        0.221
+       ],
+       [
+        0.8824,
+        0.388
+       ],
+       [
+        1,
+        0.461
+       ]
+      ],
+      "headBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1765,
+        0.9
+       ],
+       [
+        0.2353,
+        1.087
+       ],
+       [
+        0.2941,
+        0.894
+       ],
+       [
+        0.4118,
+        -0.042
+       ],
+       [
+        0.5294,
+        -0.386
+       ],
+       [
+        0.5882,
+        -0.365
+       ],
+       [
+        0.6471,
+        -1.183
+       ],
+       [
+        0.7059,
+        -1.239
+       ],
+       [
+        0.7647,
+        -0.883
+       ],
+       [
+        0.8235,
+        -0.139
+       ],
+       [
+        0.8824,
+        -0.294
+       ],
+       [
+        0.9412,
+        -0.135
+       ],
+       [
+        1,
+        -0.093
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 2, frames 0-17"
+    },
+    "bounce": {
+     "about": "bounces as she laughs",
+     "length": 0.917,
+     "keys": {
+      "bodyTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0455,
+        0.475
+       ],
+       [
+        0.0909,
+        0.51
+       ],
+       [
+        0.1364,
+        0.815
+       ],
+       [
+        0.1818,
+        1.647
+       ],
+       [
+        0.2727,
+        3.958
+       ],
+       [
+        0.3182,
+        3.734
+       ],
+       [
+        0.3636,
+        2.945
+       ],
+       [
+        0.4091,
+        2.525
+       ],
+       [
+        0.4545,
+        3.016
+       ],
+       [
+        0.5,
+        2.991
+       ],
+       [
+        0.5455,
+        3.421
+       ],
+       [
+        0.6364,
+        3.803
+       ],
+       [
+        0.6818,
+        3.379
+       ],
+       [
+        0.7273,
+        3.142
+       ],
+       [
+        0.8182,
+        1.641
+       ],
+       [
+        0.8636,
+        0.732
+       ],
+       [
+        0.9091,
+        0.161
+       ],
+       [
+        0.9545,
+        -0.19
+       ],
+       [
+        1,
+        -0.326
+       ]
+      ],
+      "bodyX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0455,
+        -0.332
+       ],
+       [
+        0.1364,
+        -0.241
+       ],
+       [
+        0.1818,
+        -0.48
+       ],
+       [
+        0.2727,
+        -1.276
+       ],
+       [
+        0.3182,
+        -0.759
+       ],
+       [
+        0.4091,
+        1.153
+       ],
+       [
+        0.4545,
+        0.808
+       ],
+       [
+        0.5,
+        0.993
+       ],
+       [
+        0.5455,
+        0.111
+       ],
+       [
+        0.5909,
+        -0.097
+       ],
+       [
+        0.6364,
+        -0.048
+       ],
+       [
+        0.6818,
+        0.734
+       ],
+       [
+        0.7273,
+        -0.179
+       ],
+       [
+        0.7727,
+        0.097
+       ],
+       [
+        0.8182,
+        0.224
+       ],
+       [
+        0.8636,
+        0.573
+       ],
+       [
+        1,
+        0.71,
+        "eio"
+       ]
+      ],
+      "bodyBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0455,
+        1.173
+       ],
+       [
+        0.0909,
+        1.856
+       ],
+       [
+        0.1818,
+        1.861,
+        "bout"
+       ],
+       [
+        0.2273,
+        1.375
+       ],
+       [
+        0.2727,
+        1.677
+       ],
+       [
+        0.3636,
+        -3.473
+       ],
+       [
+        0.4091,
+        -4.936
+       ],
+       [
+        0.4545,
+        -4.773
+       ],
+       [
+        0.5455,
+        -5.601
+       ],
+       [
+        0.5909,
+        0.699
+       ],
+       [
+        0.6364,
+        4.377
+       ],
+       [
+        0.6818,
+        3.957
+       ],
+       [
+        0.7273,
+        -0.432
+       ],
+       [
+        0.7727,
+        0.889
+       ],
+       [
+        0.8182,
+        1.437
+       ],
+       [
+        1,
+        1.172,
+        "eio"
+       ]
+      ],
+      "headTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0909,
+        -3.103
+       ],
+       [
+        0.1364,
+        -3.519
+       ],
+       [
+        0.1818,
+        -2.076
+       ],
+       [
+        0.2273,
+        0.261
+       ],
+       [
+        0.2727,
+        1.75
+       ],
+       [
+        0.3636,
+        6.104
+       ],
+       [
+        0.4091,
+        7.587
+       ],
+       [
+        0.5,
+        8.176
+       ],
+       [
+        0.6818,
+        7.061
+       ],
+       [
+        0.8636,
+        1.539
+       ],
+       [
+        0.9091,
+        0.637
+       ],
+       [
+        1,
+        -0.382
+       ]
+      ],
+      "headX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0455,
+        0.342
+       ],
+       [
+        0.0909,
+        0.894
+       ],
+       [
+        0.1364,
+        1.018
+       ],
+       [
+        0.1818,
+        0.743
+       ],
+       [
+        0.2273,
+        -0.166
+       ],
+       [
+        0.3182,
+        -1.279
+       ],
+       [
+        0.4091,
+        -3.072
+       ],
+       [
+        0.5,
+        -3.228,
+        "ein"
+       ],
+       [
+        0.5455,
+        -2.55
+       ],
+       [
+        0.6818,
+        -2.594,
+        "ein"
+       ],
+       [
+        0.7273,
+        -1.297
+       ],
+       [
+        0.7727,
+        -1.175
+       ],
+       [
+        0.9091,
+        -0.33
+       ],
+       [
+        1,
+        -0.101,
+        "eout"
+       ]
+      ],
+      "headBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0455,
+        -0.665
+       ],
+       [
+        0.1364,
+        -0.426
+       ],
+       [
+        0.1818,
+        -0.626
+       ],
+       [
+        0.2727,
+        -1.535
+       ],
+       [
+        0.3636,
+        -1.268,
+        "eout"
+       ],
+       [
+        0.4091,
+        -1.65
+       ],
+       [
+        0.5455,
+        -1.67,
+        "ein"
+       ],
+       [
+        0.5909,
+        -6.83
+       ],
+       [
+        0.6364,
+        -8.023
+       ],
+       [
+        0.6818,
+        -5.592
+       ],
+       [
+        0.7273,
+        -1.292
+       ],
+       [
+        0.7727,
+        -1.847
+       ],
+       [
+        0.8636,
+        -1.38
+       ],
+       [
+        1,
+        -1.38
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 6, frames 0-22"
+    },
+    "look across": {
+     "about": "turns her head across",
+     "length": 0.542,
+     "keys": {
+      "bodyTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0769,
+        0.475
+       ],
+       [
+        0.1538,
+        0.51
+       ],
+       [
+        0.2308,
+        0.815
+       ],
+       [
+        0.3077,
+        1.647
+       ],
+       [
+        0.4615,
+        3.958
+       ],
+       [
+        0.5385,
+        3.734
+       ],
+       [
+        0.6154,
+        2.945
+       ],
+       [
+        0.6923,
+        2.525
+       ],
+       [
+        0.7692,
+        3.016
+       ],
+       [
+        0.8462,
+        2.991
+       ],
+       [
+        0.9231,
+        3.421
+       ],
+       [
+        1,
+        3.639
+       ]
+      ],
+      "bodyX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0769,
+        -0.332
+       ],
+       [
+        0.2308,
+        -0.241
+       ],
+       [
+        0.3077,
+        -0.48
+       ],
+       [
+        0.4615,
+        -1.276
+       ],
+       [
+        0.5385,
+        -0.759
+       ],
+       [
+        0.6923,
+        1.153
+       ],
+       [
+        0.7692,
+        0.808
+       ],
+       [
+        0.8462,
+        0.993
+       ],
+       [
+        0.9231,
+        0.111
+       ],
+       [
+        1,
+        -0.097
+       ]
+      ],
+      "bodyBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0769,
+        1.173
+       ],
+       [
+        0.1538,
+        1.856
+       ],
+       [
+        0.3077,
+        1.861,
+        "bout"
+       ],
+       [
+        0.3846,
+        1.375
+       ],
+       [
+        0.4615,
+        1.677
+       ],
+       [
+        0.5385,
+        -0.728
+       ],
+       [
+        0.6154,
+        -3.473
+       ],
+       [
+        0.6923,
+        -4.936
+       ],
+       [
+        0.7692,
+        -4.773
+       ],
+       [
+        0.9231,
+        -5.601
+       ],
+       [
+        1,
+        0.699
+       ]
+      ],
+      "headTilt": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1538,
+        -3.103
+       ],
+       [
+        0.2308,
+        -3.519
+       ],
+       [
+        0.3077,
+        -2.076
+       ],
+       [
+        0.3846,
+        0.261
+       ],
+       [
+        0.4615,
+        1.75
+       ],
+       [
+        0.6154,
+        6.104
+       ],
+       [
+        0.6923,
+        7.587
+       ],
+       [
+        0.8462,
+        8.176
+       ],
+       [
+        1,
+        7.73,
+        "expo"
+       ]
+      ],
+      "headX": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0769,
+        0.342
+       ],
+       [
+        0.1538,
+        0.894
+       ],
+       [
+        0.2308,
+        1.018
+       ],
+       [
+        0.3077,
+        0.743
+       ],
+       [
+        0.3846,
+        -0.166
+       ],
+       [
+        0.5385,
+        -1.279
+       ],
+       [
+        0.6923,
+        -3.072
+       ],
+       [
+        0.8462,
+        -3.228,
+        "ein"
+       ],
+       [
+        0.9231,
+        -2.55
+       ],
+       [
+        1,
+        -2.585
+       ]
+      ],
+      "headBob": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0769,
+        -0.665
+       ],
+       [
+        0.2308,
+        -0.426
+       ],
+       [
+        0.3077,
+        -0.626
+       ],
+       [
+        0.4615,
+        -1.535
+       ],
+       [
+        0.6154,
+        -1.268,
+        "eout"
+       ],
+       [
+        0.6923,
+        -1.65
+       ],
+       [
+        0.8462,
+        -1.526,
+        "ein"
+       ],
+       [
+        0.9231,
+        -1.67
+       ],
+       [
+        1,
+        -6.83
+       ]
+      ]
+     },
+     "from": "gemini_generated_video.mp4, shot 6, frames 0-13"
+    }
+   },
+   "code": {
+    "file": "dad.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794075868410
    }
   }
  },
@@ -14001,7 +15683,7 @@
     },
     {
      "id": "maya",
-     "type": "maya-stand",
+     "type": "maya",
      "about": "Maya standing at the right, pointing at the cards as they fly.",
      "at": {
       "x": 1324.73,
@@ -14009,6 +15691,7 @@
       "sc": 1.14815
      },
      "params": {
+      "pose": "stand",
       "idle": 1
      }
     },
@@ -17990,7 +19673,7 @@
     },
     {
      "id": "maya",
-     "type": "maya-kneel",
+     "type": "maya",
      "about": "Maya kneeling on the huge open book, arms out in wonder.",
      "at": {
       "x": 674.82,
@@ -17998,6 +19681,7 @@
       "sc": 0.83194
      },
      "params": {
+      "pose": "kneel",
       "idle": 1
      }
     },
@@ -22773,7 +24457,7 @@
     },
     {
      "id": "mayaA",
-     "type": "maya-stand",
+     "type": "maya",
      "about": "Maya on the asteroid, asking for the cow that jumped over the moon.",
      "at": {
       "x": 585.5,
@@ -22781,6 +24465,7 @@
       "sc": 0.72343
      },
      "params": {
+      "pose": "stand",
       "idle": 1
      },
      "parent": "space"
@@ -22853,7 +24538,7 @@
     },
     {
      "id": "mayaB",
-     "type": "maya-stand",
+     "type": "maya",
      "about": "Maya laughing at the cow with wings.",
      "at": {
       "x": 1189.97,
@@ -22861,6 +24546,7 @@
       "sc": 1.63038
      },
      "params": {
+      "pose": "stand",
       "idle": 1
      },
      "parent": "jungle"
@@ -28361,7 +30047,7 @@
     },
     {
      "id": "maya",
-     "type": "maya-stand",
+     "type": "maya",
      "about": "Maya, a detective with her magnifying glass: real, or made up?",
      "at": {
       "x": 426.26,
@@ -28369,6 +30055,7 @@
       "sc": 1.66482
      },
      "params": {
+      "pose": "stand",
       "idle": 1,
       "flip": 1,
       "holdR": "magnifier"
@@ -31448,7 +33135,7 @@
     },
     {
      "id": "dad",
-     "type": "dad-sit",
+     "type": "dad",
      "about": "Dad sitting cross-legged with a big open book: check big answers with a real book.",
      "at": {
       "x": 463.43,
@@ -31456,6 +33143,7 @@
       "sc": 1.24574
      },
      "params": {
+      "pose": "sit",
       "idle": 1
      }
     },
@@ -34278,7 +35966,7 @@
     },
     {
      "id": "mayaA",
-     "type": "maya-desk",
+     "type": "maya",
      "about": "Maya at her desk, writing, then thinking it through.",
      "at": {
       "x": 539.55,
@@ -34286,6 +35974,7 @@
       "sc": 1.56379
      },
      "params": {
+      "pose": "desk",
       "idle": 1
      },
      "parent": "room"
@@ -34330,7 +36019,7 @@
     },
     {
      "id": "mayaB",
-     "type": "maya-stand",
+     "type": "maya",
      "about": "Maya with her tablet: your brain is the boss.",
      "at": {
       "x": 604.84,
@@ -34338,6 +36027,7 @@
       "sc": 0.81014
      },
      "params": {
+      "pose": "stand",
       "idle": 1,
       "flip": 1,
       "holdR": "tablet",
@@ -34347,7 +36037,7 @@
     },
     {
      "id": "dadB",
-     "type": "dad-stand",
+     "type": "dad",
      "about": "Dad beside her, thumbs up.",
      "at": {
       "x": 803.15,
@@ -34355,6 +36045,7 @@
       "sc": 0.94535
      },
      "params": {
+      "pose": "stand",
       "idle": 1,
       "handL": "thumb",
       "handR": "thumb"
@@ -38734,7 +40425,6 @@
     0.53,
     0.82
    ],
-   "type": "maya-kneel",
    "box": [
     400,
     460
@@ -38755,7 +40445,6 @@
     0.54,
     0.98
    ],
-   "type": "dad-sit",
    "box": [
     560,
     600
@@ -38776,7 +40465,6 @@
     0.96,
     0.93
    ],
-   "type": "maya-stand",
    "box": [
     340,
     600
@@ -38797,7 +40485,6 @@
     0.29,
     0.89
    ],
-   "type": "granibot-stand",
    "box": [
     400,
     600
@@ -38818,7 +40505,6 @@
     0.605,
     1
    ],
-   "type": "maya-desk",
    "box": [
     520,
     510
@@ -38839,7 +40525,6 @@
     0.6,
     0.935
    ],
-   "type": "dad-stand",
    "box": [
     300,
     600
