@@ -30,6 +30,8 @@ export interface ComponentPromptInput {
   refs?: string[];
   /** How many of the creator's pictures of the video's look are attached after them (its plan's references). */
   pictures?: number;
+  /** The board's traced things (vec()): each one's name, size and parts. */
+  vectors?: { name: string; size: [number, number]; parts: string[] }[];
   /** How the video is shown (library/approaches, MG-20): its fidelity rules. */
   approach?: { name: string; body: string };
 }
@@ -49,7 +51,7 @@ export const FIDELITY_RULES = `# Fidelity
 /** Styles longer than this are sent as their card (recipe and helper signatures), not whole. */
 const WHOLE_STYLE = 40_000;
 
-export function componentPrompt({ type, def, uses, look, base, siblings, refs, pictures, approach }: ComponentPromptInput): string {
+export function componentPrompt({ type, def, uses, look, base, siblings, refs, pictures, vectors, approach }: ComponentPromptInput): string {
   const params = Object.entries(def.params ?? {}).map(([k, p]) => `- ${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})${p.about ? `: ${p.about}` : ''}`).join('\n') || '- (none)';
   const channels = Object.entries(def.channels).map(([k, c]) => `- ${k} (${c.kind}, rests at ${c.default}): ${c.about}`).join('\n') || '- (none)';
   const style = look.style.length <= WHOLE_STYLE ? `Its code, the style every component runs in (call its helpers):\n\`\`\`js\n${look.style}\n\`\`\`` : `${styleCard(look.style)}`;
@@ -73,6 +75,10 @@ ${siblings.filter(k => k.code).map(k => `\nThe code of ${k.type}, for the family
 
 ` : ''}${refs?.length ? `# Reference pictures
 The pictures attached show the real thing (${refs.join(', ')}). Draw it from them: its shape, parts, proportions and details, in the look's hand and palette, so it is recognisable without a caption.
+
+` : ''}${vectors?.length ? `# The board's traced things
+Traced from the creator's picture, in its own shapes and colours: where this component is one of them, draw it with vec() and move its parts with pose, never by hand.
+${vectors.map(v => `- ${v.name} (${Math.round(v.size[0])} × ${Math.round(v.size[1])}${v.parts.length ? `, parts: ${v.parts.join(', ')}` : ', no parts named'})`).join('\n')}
 
 ` : ''}${pictures ? `${picturesSection(pictures)}
 

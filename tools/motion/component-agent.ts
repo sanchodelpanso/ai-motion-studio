@@ -235,7 +235,8 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
 
   // the creator's pictures of the look go after the real thing's, at most four pictures in all
   const shown = pictures.slice(0, Math.max(0, 4 - refs.length));
-  const extra = { refs: refs.map(x => x.name), ...(shown.length && { pictures: shown.length }), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
+  const vectors = Object.entries(motion.vectors ?? {}).map(([name, v]) => ({ name, size: v.size, parts: Object.keys(v.parts ?? {}) }));
+  const extra = { refs: refs.map(x => x.name), ...(shown.length && { pictures: shown.length }), ...(vectors.length && { vectors }), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
   // the creator's rules for the video (kept by its chats), which every part is built to as well
   const rules = (await readDecisions(r.board).catch(() => [])).map(d => `- ${d.text}`).join('\n');
   const messages: ChatMessage[] = [{

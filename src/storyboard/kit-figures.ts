@@ -222,6 +222,43 @@ function __rigExtra(pose) {
 }
 // poseMix(a, b, k): pose a turning into pose b as k goes 0→1
 function poseMix(a, b, k) { return !(k > 0) ? a : k >= 1 ? b : { __mix: [a, b, k] }; }
+// vec: one of the board's traced things (__VEC: tools/motion/vectors.ts): its shapes in their stacking order, each
+// moved by its part's matrix (the rig's, a bone at each part's joint), so a part turns about its joint in place.
+const __vecPaths = new Map(), __vecBones = new Map();
+function __vecRig(name, V) {
+  let b = __vecBones.get(name);
+  if (b) return b;
+  const cx = V.s[0] / 2, cy = V.s[1] / 2, bones = {};
+  V.j.forEach(([n, jx, jy, pi]) => { const up = pi >= 0 ? V.j[pi] : null; bones[n] = up ? { parent: up[0], at: [jx - up[1], jy - up[2]] } : { at: [jx - cx, jy - cy] }; });
+  b = { bones, cx, cy };
+  __vecBones.set(name, b);
+  return b;
+}
+// vec(c, name, x, y, h, o): the traced thing h px tall centred on x, y (o.anchor 'bottom': on its feet); its joints
+function vec(c, name, x, y, h, o = {}) {
+  const V = typeof __VEC !== 'undefined' ? __VEC[name] : null;
+  if (!V) { c.save(); c.strokeStyle = '#999'; c.setLineDash([6, 5]); c.strokeRect(x - h * .3, y - h / 2, h * .6, h); c.restore(); return null; }
+  const { bones, cx, cy } = __vecRig(name, V), k = o.w ? o.w / V.s[0] : h / V.s[1], f = o.flip ? -1 : 1;
+  const M = __rigWorld(bones, __rigSolve(bones, o.pose)), hide = o.hide ? new Set(o.hide) : null, only = o.only ? new Set(o.only) : null;
+  const T = V.j.map(([n, jx, jy]) => __mul(M[n], [1, 0, 0, 1, -jx, -jy])), root = [1, 0, 0, 1, -cx, -cy];
+  const ay = o.anchor === 'bottom' ? y - V.s[1] * k / 2 : y;
+  c.save(); c.translate(x, ay); c.scale(k * f, k);
+  if (o.a != null) c.globalAlpha *= clamp(o.a);
+  const base = c.getTransform();
+  for (let i = 0; i < V.p.length; i++) {
+    const q = V.p[i], pi = q[2], pn = pi >= 0 ? V.j[pi][0] : '';
+    if ((hide && hide.has(pn)) || (only && !only.has(pn))) continue;
+    let p = __vecPaths.get(name + ':' + i);
+    if (!p) { p = new Path2D(q[0]); __vecPaths.set(name + ':' + i, p); }
+    const m = pi >= 0 ? T[pi] : root;
+    c.setTransform(base); c.transform(m[0], m[1], m[2], m[3], m[4], m[5]);
+    c.fillStyle = q[1]; c.fill(p);
+  }
+  c.restore();
+  const parts = {};
+  V.j.forEach(([n]) => { const m = M[n]; parts[n] = { x: x + k * f * m[4], y: ay + k * m[5], a: f * Math.atan2(m[1], m[0]) }; });
+  return { w: V.s[0] * k, h: V.s[1] * k, parts };
+}
 // rig(c, x, y, sc, bones, pose, o): the figure drawn at x, y scaled by sc (o.flip mirrors it); where each bone is drawn
 function rig(c, x, y, sc, bones, pose, o = {}) {
   const S = __rigSolve(bones, pose), M = __rigWorld(bones, S), f = o.flip ? -1 : 1, extra = __rigExtra(pose);
@@ -247,4 +284,5 @@ export const FIGURE_KIT_DOCS = `Figures (solid parts shaded as rounded forms, an
 - shaded(c, path, col, {light = LOOK.light || [-.6, -.8], k = LOOK.shade || 1, hi = true, rim = false, line, lw = LOOK.line.lw, weight = .5, soft = 1, flat = false, a = 1}): a solid part filled in col (a P key or a colour) and shaded as a rounded form in the look's light: a soft shade on the side away from the light that follows its outline, a deeper core at its far edge, a soft highlight on the lit side (rim adds a bright edge there; hi: false or a number scales the highlight; soft widens the shade), and its outline in a dark tone of its own colour, heavier on the shade side (line: false for none, or a colour; lw in the part's own units). The light stays where it is on screen however the part turns. path is an SVG path string in the part's own units ('M0 -40 C22 -40 30 -18 30 0 …Z'), a Path2D, or a function building one: p => { p.ellipse(0, 0, 30, 40); } (moveTo, lineTo, bezierCurveTo, quadraticCurveTo, arc, arcTo, ellipse, rect, roundRect). Draw a body part by part with it, back to front, each its own curved path (a head, a mass of curls, a sleeve, a forearm, a hand with its thumb), never a stack of plain circles and boxes. LOOK.flat: true makes it draw fill and line only, for a flat look.
 - tonesOf(col, k): {base, shade, deep, hi, rim, line}, the colour's tones in the look's light (the shade deeper and cooler, the highlight lighter and warmer), for what you draw yourself: a crease or a fold in shade, a cheek, a far-side limb in shade.
 - rig(c, x, y, sc, bones, pose, {flip}): a jointed figure (a character, a creature, a lamp) drawn at x, y and scaled by sc; flip mirrors it. bones: {name: {parent, at: [x, y] (its joint, on its parent, in the parent's units), rot (its rest angle: 0 hangs straight down, + turns clockwise), len (its length down +y, to its tip), z (draw order: the far limbs low, the near ones high), far (a far-side limb), draw(c, k) (the part in its own units: its joint at 0, 0, hanging down +y; k = {name, far, len, pose, flip})}}. pose: {<bone>: an angle added to its rest, or {rot, x, y, sx, sy}; reach: {<bone>: [x, y, bend?] in the figure's units: the bone's tip goes there, it and its parent bending to it (bend -1 bends the other way)}; any other keys (face: 'laugh', blink: .6) for the parts to read from k.pose}. It returns where each bone is drawn, in c's units: j.handL = {x, y (its tip), jx, jy (its joint), a (its angle)}: put a prop in a hand with it. A character that comes back is one rig with a few named poses (sit, wave, point), so every scene poses the same figure instead of drawing it again; turn its head toward what it looks at.
+- vec(c, name, x, y, h, {pose, flip, anchor, hide, only, a, w}): one of the board's traced things (its vectors: a character or a prop traced from the creator's picture, in that picture's own shapes and colours), h px tall (or w px wide) centred on x, y (anchor 'bottom': standing on y). pose turns its parts about their joints, as rig's pose does ({head: .12, armR: -.5}; poseMix blends two); hide or only names parts to leave out or to draw alone. It returns {w, h, parts: {name: {x, y, a}}}, each joint where it is drawn. A thing the board has traced is drawn with vec(), never again by hand.
 - poseMix(a, b, k): pose a turning into pose b as k goes 0→1 (angles, places and reaches blend): drive a gesture with a channel, poseMix(POSES.sit, POSES.wave, ch.wave).`;

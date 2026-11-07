@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { refLine } from '../mg/component-prompt.ts';
+import { componentsSource } from '../mg/flat.ts';
 import { FIGURE_KIT } from './kit-figures.ts';
 
 // The kit's figures run in a page; here with a path that only takes calls, enough for the colours, bounds and joints.
@@ -61,4 +62,12 @@ test('refLine reads where a part says it is in the creator\'s pictures', () => {
   assert.deepEqual(refLine('  // ref: picture 2 x 10% - 40%, y 5% to 60%'), { picture: 1, area: [.1, .05, .4, .6] });
   assert.equal(refLine('// ref: 1 x 50–40, y 0–10'), null);
   assert.equal(refLine('function draw() {}'), null);
+});
+
+test('a scene\'s code carries only the traced vectors its parts name', () => {
+  const shared = { '__vec:maya': '__VEC["maya"] = 1;', '__vec:granibot-sit': '__VEC["granibot-sit"] = 2;' };
+  const src = componentsSource('const P = {}; const LOOK = {};', [{ type: 'a', code: "function draw(c, p, ch, x) { vec(c, 'maya', 0, 0, 100); }" }], shared, 'cut');
+  assert.ok(src.includes('__VEC["maya"] = 1;'));
+  assert.ok(!src.includes('granibot-sit'));
+  assert.ok(componentsSource('', [{ type: 'b', code: 'function draw(c, p, ch, x) { vec(c, "granibot-sit", 0, 0, 9); }' }], shared, 'cut').includes('__VEC["granibot-sit"] = 2;'));
 });

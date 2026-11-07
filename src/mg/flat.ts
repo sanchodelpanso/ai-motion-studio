@@ -36,7 +36,10 @@ export function componentsSource(style: string, codes: ComponentCode[], shared: 
   const byType = new Map(codes.map(k => [k.type, k])), ordered: ComponentCode[] = [], seen = new Set<string>();
   const visit = (k: ComponentCode) => { if (seen.has(k.type)) return; seen.add(k.type); const b = k.base && byType.get(k.base); if (b) visit(b); ordered.push(k); };
   codes.forEach(visit);
-  return `"use strict";\n${ANIMATIC_KIT}\n${style}\n;const __components = {};\n${ordered.map(one).join('')}`
+  // the board's traced vectors ("__vec:<name>") that a component's code names, for the kit's vec()
+  const named = (id: string) => codes.some(k => new RegExp(`['"\`]${id.replace(/[-]/g, '\\-')}['"\`]`).test(k.code));
+  const vectors = Object.entries(shared).filter(([id]) => id.startsWith('__vec:') && named(id.slice(6))).map(([, code]) => code).join('\n');
+  return `"use strict";\n${ANIMATIC_KIT}\n${style}\n;const __VEC = {};\n${vectors}\nconst __components = {};\n${ordered.map(one).join('')}`
     + `return { components: __components, frame: function (c, s, d, paint, prev) { __now = s; __frame(c, s, d, ${JSON.stringify(transition)}, paint, prev); },`
     + ` background: function (c, s) { __now = s; c.fillStyle = P.deep; c.fillRect(0, 0, W, H); c.save(); background(c, s); c.restore(); },`
     + ` finish: function (c, s) { __now = s; if (typeof overlay === 'function') { c.save(); overlay(c, s); c.restore(); } } };`;

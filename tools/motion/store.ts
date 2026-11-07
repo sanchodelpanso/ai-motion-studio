@@ -100,6 +100,29 @@ export function codeFile(type: string, key?: string) {
 }
 export const codePath = (board: string, file: string) => path.join(codeDir(board), file);
 
+/** A traced vector's file (tools/motion/vectors.ts): its size as traced, and its shapes in stacking order with the part each is on. */
+export interface VectorFile { size: [number, number]; scale: number; paths: { d: string; fill: string; box: [number, number, number, number]; area: number; part?: string }[] }
+const vectorCache = new Map<string, { at: number; code: string }>();
+/**
+ * The board's vectors as code for the kit's vec(), one shared entry each ("__vec:<name>": its size, its parts' joints,
+ * its shapes): componentsSource puts in only those a component's code names.
+ */
+export async function vectorData(board: string, motion: MotionDoc): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const [name, v] of Object.entries(motion.vectors ?? {})) {
+    const key = `${board}/${name}`, hit = vectorCache.get(key);
+    if (hit?.at === v.at) { out[`__vec:${name}`] = hit.code; continue; }
+    const data = await readFile(codePath(board, v.file), 'utf8').then(t => JSON.parse(t) as VectorFile, () => null);
+    if (!data) continue;
+    const parts = Object.entries(v.parts ?? {}), index = new Map(parts.map(([n], i) => [n, i])), [w, h] = data.size;
+    const compact = { s: data.size, j: parts.map(([n, p]) => [n, Math.round(p.joint[0] * w * 10) / 10, Math.round(p.joint[1] * h * 10) / 10, p.parent ? index.get(p.parent)! : -1]), p: data.paths.map(q => [q.d, q.fill, q.part ? index.get(q.part) ?? -1 : -1]) };
+    const code = `__VEC[${JSON.stringify(name)}] = ${JSON.stringify(compact)};`;
+    vectorCache.set(key, { at: v.at, code });
+    out[`__vec:${name}`] = code;
+  }
+  return out;
+}
+
 /** The look's code the components run in: its style with the board's turn of it, and the shared kits they may use (a library look has none). */
 export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc, dim?: '3d'): Promise<{ style: string; shared: Record<string, string>; labels?: string }> {
   // a 3D scene of a board that mixes 2D and 3D: the board's 3D look
@@ -107,13 +130,13 @@ export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc, dim?: '3
   if (typeof motion.look === 'string') {
     const look = doc.looks2d?.find(l => l.id === motion.look);
     if (!look) throw new Error(`"${doc.title}" has no look ${motion.look}.`);
-    return { style: withTurn(look.style, motion.lookPatch), shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
+    return { style: withTurn(look.style, motion.lookPatch), shared: { ...Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])), ...await vectorData(doc.id, motion) } };
   }
   if (motion.look.dim === '3d') { const l = await readLook3d(motion.look.library); return { style: l.style + lookPatchSource(motion.lookPatch), shared: {}, labels: l.labels }; }
   const { library, version } = motion.look, style = versionOf(await readLibraryLook(library), version).sketch?.style;
   if (!style) throw new Error(`The library look ${library} ${version} has no style drawn.`);
   // the board's turn of it: its palette, and its code, where the helpers the board owns are put anew
-  return { style: withTurn(style, motion.lookPatch), shared: {} };
+  return { style: withTurn(style, motion.lookPatch), shared: await vectorData(doc.id, motion) };
 }
 
 /**

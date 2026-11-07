@@ -102,6 +102,7 @@ export interface CompareResult {
 }
 interface MgPage {
   ready: boolean; parity(input: ParityInput): Promise<ParityFrame[]>; frames(input: FramesInput): Promise<Frame[]>; specimens(input: SpecimenInput): Promise<SpecimenResult>; compare(input: CompareInput): Promise<CompareResult>;
+  vectorSheet(input: { name: string; data: { size: [number, number]; paths: { d: string; fill: string; part?: string }[] }; parts: Record<string, { box: number[]; joint: number[]; parent?: string }> }): Promise<string>;
 }
 declare global { interface Window { __mg?: MgPage } }
 
@@ -408,6 +409,38 @@ window.__mg = {
     };
     swatches(palette.picture, xa, wA); swatches(palette.part, xb, Math.max(wB, wC + M + wB));
     return { image: out.toDataURL('image/jpeg', .9), palette, aspect: { picture: Math.round(sw / sh * 100) / 100, part: Math.round(pw / ph * 100) / 100 }, ...(silhouette && { silhouette }) };
+  },
+  async vectorSheet({ name, data, parts }) {
+    const [w, h] = data.size, PH = 560, k = PH / h, PW = Math.round(w * k), M = 34, TOP = 30, names = Object.keys(parts);
+    const hue = (n: string) => `hsl(${(names.indexOf(n) * 137 + 20) % 360} 90% 55%)`;
+    const out = document.createElement('canvas');
+    out.width = M + PW + M + PW + M; out.height = TOP + PH + M;
+    const o = out.getContext('2d')!, shapes = data.paths.map(p => ({ p: new Path2D(p.d), fill: p.fill, part: p.part }));
+    o.fillStyle = '#16181c'; o.fillRect(0, 0, out.width, out.height);
+    [M, M + PW + M].forEach((x, side) => {
+      o.save(); o.beginPath(); o.rect(x, TOP, PW, PH); o.clip();
+      for (let gy = 0; gy < PH; gy += 16) for (let gx = 0; gx < PW; gx += 16) { o.fillStyle = (gx + gy) / 16 % 2 ? '#c9c9c9' : '#e4e4e4'; o.fillRect(x + gx, TOP + gy, 16, 16); }
+      o.translate(x, TOP); o.scale(k, k);
+      for (const q of shapes) { o.fillStyle = q.fill; o.fill(q.p); }
+      if (side) for (const q of shapes) if (q.part) { o.globalAlpha = .5; o.fillStyle = hue(q.part); o.fill(q.p); o.globalAlpha = 1; }
+      o.restore();
+      tenths(o, x, TOP, PW, PH);
+      o.fillStyle = '#9aa2ad'; o.font = '500 11px "DM Mono", monospace'; o.textBaseline = 'middle';
+      for (let i = 0; i <= 10; i += 2) { o.textAlign = 'center'; o.fillText(`${i * 10}`, x + PW * i / 10, TOP + PH + 12); o.textAlign = 'right'; o.fillText(`${i * 10}`, x - 4, TOP + PH * i / 10); }
+    });
+    // the parts: their boxes and joints, over the tinted side
+    const x2 = M + PW + M;
+    for (const n of names) {
+      const b = parts[n].box, j = parts[n].joint, col = hue(n);
+      o.save(); o.strokeStyle = col; o.lineWidth = 2; o.setLineDash([5, 4]); o.strokeRect(x2 + b[0] * PW, TOP + b[1] * PH, (b[2] - b[0]) * PW, (b[3] - b[1]) * PH); o.restore();
+      o.fillStyle = col; o.beginPath(); o.arc(x2 + j[0] * PW, TOP + j[1] * PH, 6, 0, Math.PI * 2); o.fill();
+      o.strokeStyle = '#000'; o.lineWidth = 1.5; o.stroke();
+      o.font = '600 13px "DM Mono", monospace'; o.textAlign = 'left'; o.lineWidth = 3; o.strokeStyle = '#000'; o.strokeText(n, x2 + j[0] * PW + 9, TOP + j[1] * PH); o.fillStyle = '#fff'; o.fillText(n, x2 + j[0] * PW + 9, TOP + j[1] * PH);
+    }
+    o.fillStyle = '#e9eaec'; o.font = '600 14px "DM Mono", monospace'; o.textAlign = 'left';
+    o.fillText(`${name}: ${data.paths.length} shapes, ${Math.round(w)} × ${Math.round(h)}`, M, TOP / 2);
+    o.fillText(names.length ? `parts: ${names.join(', ')} (untinted: the thing itself)` : 'no parts yet: name them by box and joint, in percent', x2, TOP / 2);
+    return out.toDataURL('image/png');
   },
   async frames({ components, seq, defs, laid, solved, d, times, assets, width = W }) {
     await loadAssetImages({ assets });

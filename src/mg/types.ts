@@ -46,6 +46,10 @@ export interface Sequence {
  * grain, density…) and, past those, code run after the look's own. Kept per board (MotionDoc.lookPatch), per scene
  * (Sequence.look) and with a 3D still that tried it.
  */
+/** A part of a traced vector: its box and its joint as fractions of the vector, and the part it hangs from. */
+export interface VectorPart { box: [number, number, number, number]; joint: [number, number]; parent?: string }
+/** A thing traced from a picture into vector shapes, kept at <code>/<file>: where from, its size (px as traced), its parts. */
+export interface VectorDef { file: string; from: string; area?: [number, number, number, number]; size: [number, number]; paths: number; parts?: Record<string, VectorPart>; at: number }
 export interface LookPatch { palette?: Record<string, string>; tune?: Record<string, number | string>; code?: string }
 
 /** Who wrote something (an agent's take, a type's code), when, and what its model calls used: tokens, and the estimate at API prices. */
@@ -202,6 +206,8 @@ export interface MotionDoc {
    * A scene not named here plays its drawing as before.
    */
   play?: Record<string, string>;
+  /** Things traced from a picture (tools/motion/vectors.ts), by name: what the kit's vec() draws in a part's code. */
+  vectors?: Record<string, VectorDef>;
   /**
    * The 3D stills the chat built (tools/motion/still3d.ts), by the asset id of their picture: one frozen moment of a
    * scene as nodes and a camera, so a take written from it (motion/write {still}) starts from exactly that staging.

@@ -1,6 +1,7 @@
 // The motion graph (docs/motion-graph-plan.md): a board's scenes as graphs of nodes, for the Motion graph workspace.
 import { readBody, reply, type Routes } from '../http.ts';
 import { componentRunning, partCheck, writeComponent } from '../motion/component-agent.ts';
+import { listVectors, removeVector, setVectorParts, traceRequest } from '../motion/vectors.ts';
 import { sequenceRunning, writeSequence } from '../motion/sequence-agent.ts';
 import { shareTypes } from '../motion/share.ts';
 import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
@@ -64,6 +65,14 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         hand, checked (the contract, its specimen) and kept, the old one
  *                                                         under _history/: {file, local, specimen?, compare?: a 2D part held
  *                                                         up to the creator's picture where its "// ref:" line says it is}
+ *   GET   /api/storyboards/<name>/motion/vectors          the things traced from pictures: each one's name, size, shapes, parts
+ *   POST  /api/storyboards/<name>/motion/vector           {name, picture: {b64, mime?} | {plan: <its plan picture, from 1>},
+ *                                                         area?: [x0, y0, x1, y1] as fractions, detail?: fine|medium|smooth}:
+ *                                                         the thing in that area traced into vector shapes (vtracer, lifted
+ *                                                         from its ground), kept as the board's vector for vec(): {sheet}
+ *   POST  /api/storyboards/<name>/motion/vector/parts     {name, parts: {<part>: {box: [x0, y0, x1, y1], joint: [x, y],
+ *                                                         parent?}}} as fractions of it: its shapes laid on its parts
+ *   DELETE /api/storyboards/<name>/motion/vector?name=    a vector taken away
  *   POST  /api/storyboards/<name>/motion/compare          {type, key?, picture?: {b64, mime?, area?, name?}}: a part's sheet,
  *                                                         and the part at rest beside the area of a picture (given, else the
  *                                                         creator's its ref line names) at the same height and laid over it,
@@ -311,6 +320,22 @@ export const motionRoutes: Routes = async (req, res, url) => {
     // counted as the board's work while it goes on (the status bar, the dev page's jobs), its steps as it says them
     const scene = body.scene;
     return reply(res, 200, await during(board, 'Writing a take', say => writeSequence({ board, scene, fresh: body.fresh === true, take: str(body.take), still: str(body.still), engine: str(body.engine), model: str(body.model), effort: str(body.effort) }, say), { scenes: [scene], drawing: [scene] }));
+  }
+  const vc = /^\/api\/storyboards\/([^/]+)\/motion\/(vectors|vector|vector\/parts)(?:\?.*)?$/.exec(url);
+  if (vc) {
+    const board = decodeURIComponent(vc[1]), what = vc[2];
+    if (what === 'vectors') return req.method === 'GET' ? reply(res, 200, { vectors: await listVectors(board) }) : reply(res, 405, { error: 'Use GET.' });
+    if (what === 'vector' && req.method === 'DELETE') {
+      const name = new URL(req.url ?? url, 'http://localhost').searchParams.get('name');
+      return name ? reply(res, 200, await removeVector(board, name)) : reply(res, 400, { error: '?name=<vector>' });
+    }
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const b = JSON.parse((await readBody(req)) || '{}') as { name?: unknown; parts?: unknown };
+    return inTurn(board, async () => {
+      if (what === 'vector') return reply(res, 200, await traceRequest(board, b as never));
+      if (typeof b.name !== 'string' || !b.parts || typeof b.parts !== 'object') return reply(res, 400, { error: '{name, parts: {<part>: {box: [x0, y0, x1, y1], joint: [x, y], parent?}}}, as fractions of the vector.' });
+      return reply(res, 200, await setVectorParts(board, b.name, b.parts as never));
+    });
   }
   const wm = /^\/api\/storyboards\/([^/]+)\/motion\/write-many$/.exec(url);
   if (wm) {
