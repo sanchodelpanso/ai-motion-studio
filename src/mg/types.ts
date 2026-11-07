@@ -163,7 +163,20 @@ export interface ComponentDef {
   made?: Made;
   /** The video's pictures (asset ids) that show the real thing it depicts: the component agent draws it from them (MG-21). */
   refs?: string[];
+  /** Its poses, by name: the drawings its code switches between by its params (a character sitting, standing). */
+  poses?: Record<string, Pose>;
+  /** Its moves, by name: animations on its own channels, measured from a video (library/motions), placed by moves.ts. */
+  moves?: Record<string, Move>;
 }
+/** A drawing of a component its code switches to: what it shows, and the values of its params that draw it. */
+export interface Pose { about: string; params: Record<string, Value> }
+/**
+ * An animation of a component on its own channels: keys at fractions of its length, each value counted from where the
+ * channel is as the move starts (0: not moved), or for the `absolute` channels where the channel goes (a hand reaching
+ * a place). `loop`: it repeats seamlessly (talk), so a longer clip plays it again rather than slower. `from`: where in
+ * a video it was measured.
+ */
+export interface Move { about: string; length: number; keys: Record<string, [number, number, Ease?][]>; absolute?: string[]; loop?: boolean; from?: string }
 export interface ParamSpec { kind: 'text' | 'number' | 'choice' | 'asset' | 'list'; default?: Value; about?: string }
 /**
  * A part of a higher-level component: a node inside it. A param written "=name" takes the component's param `name`;

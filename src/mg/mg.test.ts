@@ -4,6 +4,7 @@ import { ANIMATIC_KIT } from '../storyboard/animatic.ts';
 import { evaluate, progress } from './evaluate.ts';
 import { KIT_DEFS } from './kit.ts';
 import { layout, solveTiming } from './time.ts';
+import { moveClips, moveFrames, peakOf } from './moves.ts';
 import { validate } from './validate.ts';
 import type { Clip, ComponentDef, Sequence } from './types.ts';
 
@@ -191,4 +192,42 @@ test('a 3D still started from a frozen take keeps its world: its nodes put in pl
   const framed = stillSequence({ scene: 'maze', title: 'wide', camera: { orbit: [0, 50, 0, 0, 52, 57, 28] }, nodes: [] }, base);
   assert.deepEqual(framed.instances.find(n => n.id === 'camera')!.params, { orbit: [0, 50, 0, 0, 52, 57, 28] });
   assert.throws(() => stillSequence({ scene: 'maze', title: 'bare', nodes: [{ id: 'x', type: 'text', at: { x: 0 } }] }), /camera/);
+});
+
+const bot: ComponentDef = {
+  type: 'bot', about: '', size: [100, 100],
+  channels: { in: { kind: 'progress', default: 1, about: '' }, headBob: { kind: 'number', default: 0, about: '' }, mouthRound: { kind: 'number', default: 0, about: '' } },
+  moves: {
+    nod: { about: 'a dip of the head', length: .5, keys: { headBob: [[0, 0], [.4, 2, 'eout'], [1, 0, 'eio']], gone: [[0, 0], [1, 1]] } },
+    talk: { about: 'mouth cycling', length: .25, loop: true, keys: { mouthRound: [[0, 0], [.5, 1], [1, 0]] } },
+    reach: { about: 'the hand to a place', length: .5, absolute: ['headBob'], keys: { headBob: [[0, 20], [1, 0, 'eout']] } },
+  },
+};
+
+test('a move is placed as keys clips of one moment, counted from where each channel is and scaled', () => {
+  const clips = moveClips('gb', bot, 'nod', { start: { at: 2 }, amount: 1.5, base: { headBob: 1 } });
+  // only the channels the component has
+  assert.equal(clips.length, 1);
+  assert.deepEqual(clips[0], { id: 'gb-nod-headBob', target: 'gb', verb: 'keys', channel: 'headBob', start: { at: 2 }, length: .5, moment: 'gb-nod', by: 'hand', keys: [[0, 1], [.4, 4, 'eout'], [1, 1, 'eio']] });
+  assert.throws(() => moveClips('gb', bot, 'wave', { start: { at: 0 } }), /no move "wave": it has nod, talk, reach/);
+  // an absolute channel goes where its keys say, wherever it was
+  assert.deepEqual(moveClips('gb', bot, 'reach', { start: { at: 0 }, base: { headBob: 5 } })[0].keys, [[0, 20], [1, 0, 'eout']]);
+});
+
+test('a looping move repeats whole cycles over a longer clip; any other plays slower', () => {
+  const [talk] = moveClips('gb', bot, 'talk', { start: { at: 0 }, length: .75 });
+  assert.deepEqual(talk.keys, [[0, 0], [.1667, 1], [.3333, 0], [.5, 1], [.6667, 0], [.8333, 1], [1, 0]]);
+  const [nod] = moveClips('gb', bot, 'nod', { start: { at: 0 }, length: 1 });
+  assert.deepEqual(nod.keys?.map(k => k[0]), [0, .4, 1]);
+});
+
+test('a move plays on its own from rest, frame by frame, and its still is where it is furthest out', () => {
+  const frames = moveFrames(bot, 'nod');
+  assert.equal(frames.length, 16);
+  assert.equal(frames[0].ch.headBob, 0);
+  assert.equal(frames[6].ch.headBob, 2);
+  assert.equal(frames[15].ch.headBob, 0);
+  assert.equal(frames[3].ch.in, 1);
+  assert.equal(peakOf(frames), 6);
+  assert.deepEqual(moveFrames(bot, 'wave'), []);
 });

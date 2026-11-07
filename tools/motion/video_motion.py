@@ -23,6 +23,12 @@
 #     the actions it moves with (the same character's, and the others' as reactions) and how many frames apart; then
 #     each kind's template: its typical length and amount and the keys of its most typical occurrence. Writes
 #     out/<name>.json.
+#   video_motion.py '<json: {mode: "moves", source, moves: [{name, about, track, character, frames: [a, b], only?, skip?,
+#    loop?, absolute?}…]}>'
+#     A character's moves (src/mg/types.ts Move) cut from its tracks: each a window of frames a..b of one track, every
+#     reliable channel that moves in it (or only those named) counted from the window's first frame and fitted into keys;
+#     absolute channels keep where they are (a hand on a track laid onto the rig's own picture); a loop ends where it
+#     starts, so it repeats seamlessly.
 #   video_motion.py '<json: {mode: "compare", a, b}>'
 #     Two tracks of one spec (the video's and a replay's), each channel taken relative to its first frame: how far apart
 #     they are, as a share of how far the video's moves (100 = the same). Rigid parts are steadied: a frame far off its
@@ -528,9 +534,26 @@ def library(req):
     return {'actions': len(actions), 'templates': [(t['name'] + (f" on {t['channel']}" if t['name'] == 'talk' else ''), t['count'], t['length'], t['amount'], t['unit']) for t in templates]}
 
 
+def moves(req):
+    out = {}
+    for m in req['moves']:
+        T = json.load(open(m['track'])); c = T['characters'][m['character']]; fps = T['fps']; a, b = m['frames']
+        absolute, keys = set(m.get('absolute', [])), {}
+        for k, v in c['channels'].items():
+            if v.get('unreliable') or k in m.get('skip', []) or (m.get('only') and k not in m['only']): continue
+            seg = np.array(v['values'][a:b + 1], float); u = v['unit']
+            if np.ptp(seg) < LEAST.get(u, 0) * .5: continue
+            rel = seg if k in absolute else seg - seg[0]
+            if m.get('loop'): rel = rel - (rel[-1] - rel[0]) * np.linspace(0, 1, len(rel))
+            keys[k] = fit_keys(list(rel), TOL[u])
+        out[m['name']] = {'about': m['about'], 'length': round((b - a) / fps, 3), 'keys': keys, **({'loop': True} if m.get('loop') else {}),
+                          **({'absolute': sorted(absolute & set(keys))} if absolute & set(keys) else {}), 'from': f"{req.get('source', 'a video')}, shot {T['shot']}, frames {a}-{b}"}
+    return {'moves': out}
+
+
 def main():
     req = json.loads(sys.argv[1])
-    got = {'shots': shots, 'track': track, 'clips': clips, 'compare': compare, 'library': library}[req.get('mode', 'shots')](req)
+    got = {'shots': shots, 'track': track, 'clips': clips, 'compare': compare, 'library': library, 'moves': moves}[req.get('mode', 'shots')](req)
     print(json.dumps(got))
 
 

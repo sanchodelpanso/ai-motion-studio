@@ -1,11 +1,13 @@
 // What a motion graph's component or nodes look like drawn on their own (Objects, docs/motion-graph-plan.md MG-07),
-// in the bottom drawer: a component through its states (at rest, then each channel from 0 to 1), or nodes where they
+// in the bottom drawer: a component through its states (at rest, then each channel from 0 to 1) or one of its moves,
+// in one of its poses, or nodes where they
 // are in their scene over its time, live; and measured on request, every frame drawn and timed, with a strip of what it
 // draws, and the same frames through the GPU compositor.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { benchComponent, benchGL, benchNodes, placeBox, sweep, W, H, type BenchResult, type GLBenchResult, type Stats } from '../mg/bench.ts';
 import { evaluate } from '../mg/evaluate.ts';
+import { moveFrames } from '../mg/moves.ts';
 import { Compositor, type View3D } from '../mg/compositor.ts';
 import { paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import { Renderer3D, type Compiled3D } from '../mg/render3d.ts';
@@ -18,7 +20,7 @@ export interface Use { key: string; node: Instance; params: Record<string, Value
 /** A component type as the board has it: the board's, or a take's own (`own` its key). */
 export interface Entry { type: string; own?: string; def: ComponentDef; coded: boolean; uses: Use[]; sheet?: string }
 export type Target =
-  | { kind: 'component'; entry: Entry; use: number }
+  | { kind: 'component'; entry: Entry; use: number; move?: string; pose?: string }
   | { kind: 'nodes'; key: string; ids: string[] };
 /** The look's components compiled for a scene: its 2D components (made), or a 3D world's (made3d, MG-19). */
 export type CompiledFor = (key: string) => Promise<{ made: CompiledComponents; made3d?: Compiled3D; ms: number }>;
@@ -70,8 +72,15 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
 
   const timing = useMemo(() => timingOf(sv), [sv]);
   const only = useMemo(() => target.kind === 'nodes' && target.ids.length ? new Set(target.ids) : undefined, [target]);
-  const use = target.kind === 'component' ? target.entry.uses[target.use] : null;
-  const frames = useMemo(() => target.kind === 'component' ? sweep(target.entry.def) : null, [target]);
+  const use = useMemo(() => {
+    if (target.kind !== 'component') return null;
+    const u = target.entry.uses[target.use], pose = target.pose ? target.entry.def.poses?.[target.pose] : undefined;
+    return pose ? { ...u, params: { ...u.params, ...pose.params } } : u;
+  }, [target]);
+  const frames = useMemo(() => target.kind !== 'component' ? null
+    // (a move from a breath at rest, so each loop is seen to start)
+    : target.move ? (f => [...Array.from({ length: 12 }, () => ({ ...f[0], label: tr('at rest') })), ...f])(moveFrames(target.entry.def, target.move, use?.params))
+      : sweep(target.entry.def), [target, use]);
   const draw = target.kind === 'component' && made ? made.made.components[target.entry.type] : undefined;
   const length = frames ? frames.length / 30 : sv.duration;
 
@@ -204,7 +213,7 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
     setMeasuring(null);
   };
   const what = target.kind === 'component'
-    ? `${tr('Its states')}: ${target.entry.type}${target.entry.own ? ` (${target.entry.own})` : ''}, ${tr('as')} ${use!.node.id} ${tr('has it')}`
+    ? `${target.move ? `${tr('Move')} ${target.move}` : tr('Its states')}: ${target.entry.type}${target.pose ? `, ${target.pose}` : ''}${target.entry.own ? ` (${target.entry.own})` : ''}, ${tr('as')} ${use!.node.id} ${tr('has it')}`
     : `${target.ids.length ? target.ids.join(', ') : tr('The whole scene')}, ${tr('live in')} ${sceneName(sv)}`;
   const row = (name: string, s: Stats) => <tr><th>{name}</th><td>{ms(s.median)}</td><td>{ms(s.p95)}</td><td>{ms(s.max)}</td><td>{ms(s.mean)}</td></tr>;
   return <div className="mgc-bench" aria-label={what}>
@@ -223,7 +232,9 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
       <button type="button" className="btn ghost" onClick={onClose}>{tr('Close')}</button>
     </div>
     {error && <p className="mg-note err">{error}</p>}
-    {target.kind === 'component' && <p className="hint mgc-bench-why">{tr('A test loop of what it can do, not its scene: a second at rest, then each channel from 0 to 1 in turn')} ({Object.keys(target.entry.def.channels).join(', ') || tr('none')}). {tr('The label under the picture says where it is.')}</p>}
+    {target.kind === 'component' && (target.move
+      ? <p className="hint mgc-bench-why">{target.entry.def.moves?.[target.move]?.about} ({tr('looping')}; {Object.keys(target.entry.def.moves?.[target.move]?.keys ?? {}).join(', ')})</p>
+      : <p className="hint mgc-bench-why">{tr('A test loop of what it can do, not its scene: a second at rest, then each channel from 0 to 1 in turn')} ({Object.keys(target.entry.def.channels).join(', ') || tr('none')}). {tr('The label under the picture says where it is.')}</p>)}
     <div className="mgc-bench-main">
       <div className="mgc-bench-stage">
         <div ref={stage} className={`mgc-bench-view${mode === '3d' ? ' in-3d' : ''}`} onPointerDown={dragView} onDoubleClick={resetView}

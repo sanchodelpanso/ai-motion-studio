@@ -1,491 +1,510 @@
 {
-  "version": 1,
-  "id": "character-measure-lab",
-  "plan": "graph",
-  "approach": "paper-2d",
-  "title": "Lab: Characters Drawn from a Picture",
-  "kicker": "A 5-second character test",
-  "lede": "Maya and Granibot drawn by hand as curves through regions measured in the creator's picture, then posed and moved.",
-  "source": "A lab storyboard for measured hand drawing: tools/motion/measure.py and measures.ts.",
-  "duration": 16,
-  "legend": [],
-  "categories": {
-    "lab": {
-      "label": "Lab",
-      "color": "#e8913a"
-    }
+ "version": 1,
+ "id": "character-measure-lab",
+ "plan": "graph",
+ "approach": "paper-2d",
+ "title": "Lab: Characters Drawn from a Picture",
+ "kicker": "A 5-second character test",
+ "lede": "Maya and Granibot drawn by hand as curves through regions measured in the creator's picture, then posed and moved.",
+ "source": "A lab storyboard for measured hand drawing: tools/motion/measure.py and measures.ts.",
+ "duration": 11,
+ "legend": [],
+ "categories": {
+  "lab": {
+   "label": "Lab",
+   "color": "#e8913a"
+  }
+ },
+ "chapters": [
+  {
+   "id": "lab",
+   "name": "Lab",
+   "title": "AI Everywhere"
+  }
+ ],
+ "planRefs": [
+  {
+   "src": "refs/ai-everywhere-1794050000000.png",
+   "note": "AI Everywhere: Maya and Granibot in the playroom"
+  }
+ ],
+ "entities": [
+  {
+   "id": "playroom",
+   "name": "Playroom",
+   "means": "Maya's playroom: peach wall, cubby shelf, teal cabinet, teddy, a round rug of pastel triangles"
   },
-  "chapters": [
+  {
+   "id": "maya",
+   "name": "Maya",
+   "means": "Maya, about ten: curly dark hair with a pink clip, plum round glasses, striped tee, teal jeans, red trainers; sitting cross-legged with a tablet"
+  },
+  {
+   "id": "granibot",
+   "name": "Granibot",
+   "means": "Granibot, an orange robot with a black screen face whose eyes and smile glow yellow, ear discs, two antennas, a chest panel; sitting, waving"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "ai-everywhere",
+   "title": "Drawn by hand",
+   "short": "By hand",
+   "start": 0,
+   "end": 5,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Wide",
+    "angle": "Eye level",
+    "move": "Still",
+    "transition": "Cut"
+   },
+   "narration": [
     {
-      "id": "lab",
-      "name": "Lab",
-      "title": "AI Everywhere"
+     "id": "p1",
+     "pause": "Maya and Granibot in the playroom, as in the creator's picture: he waves, she laughs and talks to him.",
+     "seconds": 5
     }
-  ],
-  "planRefs": [
-    {
-      "src": "refs/ai-everywhere-1794050000000.png",
-      "note": "AI Everywhere: Maya and Granibot in the playroom"
-    }
-  ],
-  "entities": [
-    {
-      "id": "playroom",
-      "name": "Playroom",
-      "means": "Maya's playroom: peach wall, cubby shelf, teal cabinet, teddy, a round rug of pastel triangles"
-    },
-    {
+   ],
+   "visuals": [
+    "0.0s The picture's moment: Maya on the rug with her tablet, Granibot beside her",
+    "0.6s Granibot waves, his head tilting toward Maya",
+    "1.5s Maya laughs and talks, her head turning to him",
+    "3.6s Granibot blinks and nods"
+   ],
+   "beats": [
+    [
+     0,
+     "The picture's moment"
+    ],
+    [
+     0.6,
+     "Granibot waves"
+    ],
+    [
+     1.5,
+     "Maya laughs and talks"
+    ],
+    [
+     3.6,
+     "Granibot blinks and nods"
+    ]
+   ],
+   "motion": [],
+   "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
+   "onScreen": [],
+   "purpose": "See characters drawn by hand from measurements of the picture, close to it and moving.",
+   "assumes": [],
+   "establishes": [],
+   "keep": [
+    "Both characters as in the picture"
+   ],
+   "link": "",
+   "thumb": 0.1,
+   "draft": {
+    "nodes": [
+     {
+      "id": "room",
+      "type": "playroom",
+      "about": "the playroom"
+     },
+     {
       "id": "maya",
-      "name": "Maya",
-      "means": "Maya, about ten: curly dark hair with a pink clip, plum round glasses, striped tee, teal jeans, red trainers; sitting cross-legged with a tablet"
-    },
-    {
-      "id": "granibot",
-      "name": "Granibot",
-      "means": "Granibot, an orange robot with a black screen face whose eyes and smile glow yellow, ear discs, two antennas, a chest panel; sitting, waving"
-    }
-  ],
-  "scenes": [
-    {
-      "id": "ai-everywhere",
-      "title": "Drawn by hand",
-      "short": "By hand",
-      "start": 0,
-      "end": 5,
-      "category": "lab",
-      "chapter": "lab",
-      "camera": {
-        "shot": "Wide",
-        "angle": "Eye level",
-        "move": "Still",
-        "transition": "Cut"
-      },
-      "narration": [
-        {
-          "id": "p1",
-          "pause": "Maya and Granibot in the playroom, as in the creator's picture: he waves, she laughs and talks to him.",
-          "seconds": 5
-        }
-      ],
-      "visuals": [
-        "0.0s The picture's moment: Maya on the rug with her tablet, Granibot beside her",
-        "0.6s Granibot waves, his head tilting toward Maya",
-        "1.5s Maya laughs and talks, her head turning to him",
-        "3.6s Granibot blinks and nods"
-      ],
-      "beats": [
-        [
-          0,
-          "The picture's moment"
-        ],
-        [
-          0.6,
-          "Granibot waves"
-        ],
-        [
-          1.5,
-          "Maya laughs and talks"
-        ],
-        [
-          3.6,
-          "Granibot blinks and nods"
-        ]
-      ],
-      "motion": [],
-      "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
-      "onScreen": [],
-      "purpose": "See characters drawn by hand from measurements of the picture, close to it and moving.",
-      "assumes": [],
-      "establishes": [],
-      "keep": [
-        "Both characters as in the picture"
-      ],
-      "link": "",
-      "thumb": 0.1,
-      "draft": {
-        "nodes": [
-          {
-            "id": "room",
-            "type": "playroom",
-            "about": "the playroom"
-          },
-          {
-            "id": "maya",
-            "type": "maya",
-            "about": "Maya sitting with her tablet"
-          },
-          {
-            "id": "bot",
-            "type": "granibot",
-            "about": "Granibot sitting, waving"
-          }
-        ],
-        "clips": []
-      }
-    },
-    {
-      "id": "by-the-writer",
-      "title": "Drawn by the part writer",
-      "short": "By the writer",
-      "start": 5,
-      "end": 10,
-      "category": "lab",
-      "chapter": "lab",
-      "camera": {
-        "shot": "Wide",
-        "angle": "Eye level",
-        "move": "Still",
-        "transition": "Cut"
-      },
-      "narration": [
-        {
-          "id": "p1",
-          "pause": "The same moment, both characters written by the part writer from the measures.",
-          "seconds": 5
-        }
-      ],
-      "visuals": [
-        "0.0s The picture's moment: Maya on the rug with her tablet, Granibot beside her",
-        "0.6s Granibot waves, his head tilting toward Maya",
-        "1.5s Maya laughs and talks, her head turning to him",
-        "3.6s Granibot blinks and nods"
-      ],
-      "beats": [
-        [
-          0,
-          "The picture's moment"
-        ],
-        [
-          0.6,
-          "Granibot waves"
-        ],
-        [
-          1.5,
-          "Maya laughs and talks"
-        ],
-        [
-          3.6,
-          "Granibot blinks and nods"
-        ]
-      ],
-      "motion": [],
-      "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
-      "onScreen": [],
-      "purpose": "The same characters, written by the in-app part writer from the same measures, to compare with the hand-drawn ones.",
-      "assumes": [],
-      "establishes": [],
-      "keep": [
-        "Both characters as in the picture"
-      ],
-      "link": "",
-      "thumb": 0.1,
-      "draft": {
-        "nodes": [
-          {
-            "id": "room",
-            "type": "playroom",
-            "about": "the playroom"
-          },
-          {
-            "id": "maya",
-            "type": "maya-agent",
-            "about": "Maya sitting with her tablet"
-          },
-          {
-            "id": "bot",
-            "type": "granibot-agent",
-            "about": "Granibot sitting, waving"
-          }
-        ],
-        "clips": []
-      }
-    },
-    {
-      "id": "video-shot1",
-      "title": "Shot 1 of the video, repeated",
-      "short": "Video shot 1",
-      "start": 10,
-      "end": 11,
-      "category": "lab",
-      "chapter": "lab",
-      "camera": {
-        "shot": "Wide",
-        "angle": "Eye level",
-        "move": "Still",
-        "transition": "Cut"
-      },
-      "narration": [
-        {
-          "id": "p1",
-          "pause": "The video's first second, replayed from its measured motion.",
-          "seconds": 1
-        }
-      ],
-      "visuals": [
-        "0.00s The picture's moment, the camera already pushing in",
-        "0.08s The card pops out of the tablet and flies up to its place",
-        "0.20s Granibot's arm rises from behind him into a wave, his head dipping then tilting, his mouth an O",
-        "0.25s Maya laughs, eyes shut, then turns her head"
-      ],
-      "beats": [
-        [
-          0,
-          "Push-in begins"
-        ],
-        [
-          0.08,
-          "Card pops out"
-        ],
-        [
-          0.2,
-          "Arm rises into a wave"
-        ],
-        [
-          0.25,
-          "Maya laughs"
-        ]
-      ],
-      "motion": [],
-      "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
-      "onScreen": [],
-      "purpose": "The first shot of the creator's video (gemini_generated_video.mp4, frames 0–23) played on the hand-drawn rigs from the motion measured in it: the camera's push-in, the card popping out of the tablet, Granibot's arm rising into a wave and his talking mouth, Maya's laugh.",
-      "assumes": [],
-      "establishes": [],
-      "keep": [
-        "Both characters as in the picture"
-      ],
-      "link": "",
-      "thumb": 0.1,
-      "draft": {
-        "nodes": [
-          {
-            "id": "room",
-            "type": "playroom",
-            "about": "the playroom"
-          },
-          {
-            "id": "maya",
-            "type": "maya",
-            "about": "Maya"
-          },
-          {
-            "id": "bot",
-            "type": "granibot",
-            "about": "Granibot"
-          },
-          {
-            "id": "card",
-            "type": "holo",
-            "about": "the hologram card"
-          }
-        ],
-        "clips": []
-      }
-    },
-    {
-      "id": "video-vs-replay",
-      "title": "The video and its replay, side by side",
-      "short": "Side by side",
-      "start": 11,
-      "end": 12,
-      "category": "lab",
-      "chapter": "lab",
-      "camera": {
-        "shot": "Wide",
-        "angle": "Eye level",
-        "move": "Still",
-        "transition": "Cut"
-      },
-      "narration": [
-        {
-          "id": "p1",
-          "pause": "The video's first second beside its replay.",
-          "seconds": 1
-        }
-      ],
-      "visuals": [
-        "0.00s Left: the video's shot 1, its own frames; right: the replay, framed as the video",
-        "0.08s The card pops out on both sides",
-        "0.20s Granibot's arm rises into a wave on both sides",
-        "0.25s Maya laughs on both sides"
-      ],
-      "beats": [
-        [
-          0,
-          "Both start"
-        ],
-        [
-          0.08,
-          "Card pops out"
-        ],
-        [
-          0.2,
-          "Arm rises into a wave"
-        ],
-        [
-          0.25,
-          "Maya laughs"
-        ]
-      ],
-      "motion": [],
-      "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
-      "onScreen": [],
-      "purpose": "Shot 1 of the creator's video (left, its own frames) beside the replay on the hand-drawn rigs (right), on one clock, so every move can be checked against the video.",
-      "assumes": [],
-      "establishes": [],
-      "keep": [
-        "Both characters as in the picture"
-      ],
-      "link": "",
-      "thumb": 0.1,
-      "draft": {
-        "nodes": [
-          {
-            "id": "video",
-            "type": "media",
-            "about": "the video's shot 1"
-          },
-          {
-            "id": "replay",
-            "type": "group",
-            "about": "the replay"
-          },
-          {
-            "id": "frame",
-            "type": "compare",
-            "about": "labels and frame count"
-          }
-        ],
-        "clips": []
-      }
-    },
-    {
-      "id": "video-vs-replay-slow",
-      "title": "The video and its replay at a quarter speed",
-      "short": "Side by side, ¼ speed",
-      "start": 12,
-      "end": 16,
-      "category": "lab",
-      "chapter": "lab",
-      "camera": {
-        "shot": "Wide",
-        "angle": "Eye level",
-        "move": "Still",
-        "transition": "Cut"
-      },
-      "narration": [
-        {
-          "id": "p1",
-          "pause": "The same second at a quarter speed.",
-          "seconds": 4
-        }
-      ],
-      "visuals": [
-        "0.0s Both start, frame 1 of 24",
-        "0.3s The card pops out on both sides",
-        "0.8s Granibot's arm rises into a wave on both sides",
-        "1.0s Maya laughs, eyes shut, on both sides",
-        "3.8s Frame 24 of 24"
-      ],
-      "beats": [
-        [
-          0,
-          "Both start"
-        ],
-        [
-          0.33,
-          "Card pops out"
-        ],
-        [
-          0.8,
-          "Arm rises into a wave"
-        ],
-        [
-          1,
-          "Maya laughs"
-        ],
-        [
-          3.83,
-          "Last frame"
-        ]
-      ],
-      "motion": [],
-      "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
-      "onScreen": [],
-      "purpose": "The same side by side at a quarter speed: each of the video's 24 frames held four times as long, the replay drawn in between, a frame count under both.",
-      "assumes": [],
-      "establishes": [],
-      "keep": [
-        "Both characters as in the picture"
-      ],
-      "link": "",
-      "thumb": 0.1,
-      "draft": {
-        "nodes": [
-          {
-            "id": "video",
-            "type": "media",
-            "about": "the video's shot 1"
-          },
-          {
-            "id": "replay",
-            "type": "group",
-            "about": "the replay"
-          },
-          {
-            "id": "frame",
-            "type": "compare",
-            "about": "labels and frame count"
-          }
-        ],
-        "clips": []
-      }
-    }
-  ],
-  "brief": {
-    "topic": "Characters drawn by hand from a picture",
-    "audience": {
-      "name": "The creator",
-      "knows": [],
-      "newTo": []
-    },
-    "minutes": 0.08,
-    "language": "English",
-    "objective": "Check measured hand drawing",
-    "facts": [],
-    "hook": {
-      "mode": "none"
-    }
+      "type": "maya",
+      "about": "Maya sitting with her tablet"
+     },
+     {
+      "id": "bot",
+      "type": "granibot",
+      "about": "Granibot sitting, waving"
+     }
+    ],
+    "clips": []
+   }
   },
-  "assets": [
+  {
+   "id": "video-shot1",
+   "title": "Shot 1 of the video, repeated",
+   "short": "Video shot 1",
+   "start": 5,
+   "end": 6,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Wide",
+    "angle": "Eye level",
+    "move": "Still",
+    "transition": "Cut"
+   },
+   "narration": [
     {
-      "id": "video-shot-1",
-      "name": "Video shot 1",
-      "kind": "other",
-      "description": "The first second of the creator's video (gemini_generated_video.mp4, frames 0–23 at 24 fps) as a clip, for the side by side with its replay.",
-      "scenes": [
-        "video-vs-replay",
-        "video-vs-replay-slow"
-      ],
-      "format": "jpg",
-      "query": "Video shot 1",
-      "status": "accepted",
-      "by": "creator",
-      "at": 1794068435666,
-      "file": {
-        "src": "scenes/assets/character-measure-lab/video-shot-1-mw6m10mm.jpg",
-        "mime": "image/jpeg",
-        "width": 800,
-        "height": 450,
-        "bytes": 1163567,
-        "how": "upload",
-        "at": 1794068440943,
-        "clip": {
-          "frames": 24,
-          "cols": 10,
-          "fps": 24
-        }
-      }
+     "id": "p1",
+     "pause": "The video's first second, replayed from its measured motion.",
+     "seconds": 1
     }
-  ]
+   ],
+   "visuals": [
+    "0.00s The picture's moment, the camera already pushing in",
+    "0.08s The card pops out of the tablet and flies up to its place",
+    "0.20s Granibot's arm rises from behind him into a wave, his head dipping then tilting, his mouth an O",
+    "0.25s Maya laughs, eyes shut, then turns her head"
+   ],
+   "beats": [
+    [
+     0,
+     "Push-in begins"
+    ],
+    [
+     0.08,
+     "Card pops out"
+    ],
+    [
+     0.2,
+     "Arm rises into a wave"
+    ],
+    [
+     0.25,
+     "Maya laughs"
+    ]
+   ],
+   "motion": [],
+   "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
+   "onScreen": [],
+   "purpose": "The first shot of the creator's video (gemini_generated_video.mp4, frames 0\u201323) played on the hand-drawn rigs from the motion measured in it: the camera's push-in, the card popping out of the tablet, Granibot's arm rising into a wave and his talking mouth, Maya's laugh.",
+   "assumes": [],
+   "establishes": [],
+   "keep": [
+    "Both characters as in the picture"
+   ],
+   "link": "",
+   "thumb": 0.1,
+   "draft": {
+    "nodes": [
+     {
+      "id": "room",
+      "type": "playroom",
+      "about": "the playroom"
+     },
+     {
+      "id": "maya",
+      "type": "maya",
+      "about": "Maya"
+     },
+     {
+      "id": "bot",
+      "type": "granibot",
+      "about": "Granibot"
+     },
+     {
+      "id": "card",
+      "type": "holo",
+      "about": "the hologram card"
+     }
+    ],
+    "clips": []
+   }
+  },
+  {
+   "id": "video-vs-replay",
+   "title": "The video and its replay, side by side",
+   "short": "Side by side",
+   "start": 6,
+   "end": 7,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Wide",
+    "angle": "Eye level",
+    "move": "Still",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "The video's first second beside its replay.",
+     "seconds": 1
+    }
+   ],
+   "visuals": [
+    "0.00s Left: the video's shot 1, its own frames; right: the replay, framed as the video",
+    "0.08s The card pops out on both sides",
+    "0.20s Granibot's arm rises into a wave on both sides",
+    "0.25s Maya laughs on both sides"
+   ],
+   "beats": [
+    [
+     0,
+     "Both start"
+    ],
+    [
+     0.08,
+     "Card pops out"
+    ],
+    [
+     0.2,
+     "Arm rises into a wave"
+    ],
+    [
+     0.25,
+     "Maya laughs"
+    ]
+   ],
+   "motion": [],
+   "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
+   "onScreen": [],
+   "purpose": "Shot 1 of the creator's video (left, its own frames) beside the replay on the hand-drawn rigs (right), on one clock, so every move can be checked against the video.",
+   "assumes": [],
+   "establishes": [],
+   "keep": [
+    "Both characters as in the picture"
+   ],
+   "link": "",
+   "thumb": 0.1,
+   "draft": {
+    "nodes": [
+     {
+      "id": "video",
+      "type": "media",
+      "about": "the video's shot 1"
+     },
+     {
+      "id": "replay",
+      "type": "group",
+      "about": "the replay"
+     },
+     {
+      "id": "frame",
+      "type": "compare",
+      "about": "labels and frame count"
+     }
+    ],
+    "clips": []
+   }
+  },
+  {
+   "id": "video-vs-replay-slow",
+   "title": "The video and its replay at a quarter speed",
+   "short": "Side by side, \u00bc speed",
+   "start": 7,
+   "end": 11,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Wide",
+    "angle": "Eye level",
+    "move": "Still",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "The same second at a quarter speed.",
+     "seconds": 4
+    }
+   ],
+   "visuals": [
+    "0.0s Both start, frame 1 of 24",
+    "0.3s The card pops out on both sides",
+    "0.8s Granibot's arm rises into a wave on both sides",
+    "1.0s Maya laughs, eyes shut, on both sides",
+    "3.8s Frame 24 of 24"
+   ],
+   "beats": [
+    [
+     0,
+     "Both start"
+    ],
+    [
+     0.33,
+     "Card pops out"
+    ],
+    [
+     0.8,
+     "Arm rises into a wave"
+    ],
+    [
+     1,
+     "Maya laughs"
+    ],
+    [
+     3.83,
+     "Last frame"
+    ]
+   ],
+   "motion": [],
+   "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
+   "onScreen": [],
+   "purpose": "The same side by side at a quarter speed: each of the video's 24 frames held four times as long, the replay drawn in between, a frame count under both.",
+   "assumes": [],
+   "establishes": [],
+   "keep": [
+    "Both characters as in the picture"
+   ],
+   "link": "",
+   "thumb": 0.1,
+   "draft": {
+    "nodes": [
+     {
+      "id": "video",
+      "type": "media",
+      "about": "the video's shot 1"
+     },
+     {
+      "id": "replay",
+      "type": "group",
+      "about": "the replay"
+     },
+     {
+      "id": "frame",
+      "type": "compare",
+      "about": "labels and frame count"
+     }
+    ],
+    "clips": []
+   }
+  }
+ ],
+ "brief": {
+  "topic": "Characters drawn by hand from a picture",
+  "audience": {
+   "name": "The creator",
+   "knows": [],
+   "newTo": []
+  },
+  "minutes": 0.08,
+  "language": "English",
+  "objective": "Check measured hand drawing",
+  "facts": [],
+  "hook": {
+   "mode": "none"
+  }
+ },
+ "assets": [
+  {
+   "id": "video-shot-1",
+   "name": "Video shot 1",
+   "kind": "other",
+   "description": "The first second of the creator's video (gemini_generated_video.mp4, frames 0\u201323 at 24 fps) as a clip, for the side by side with its replay.",
+   "scenes": [
+    "video-vs-replay",
+    "video-vs-replay-slow"
+   ],
+   "format": "jpg",
+   "query": "Video shot 1",
+   "status": "accepted",
+   "by": "creator",
+   "at": 1794068435666,
+   "file": {
+    "src": "scenes/assets/character-measure-lab/video-shot-1-mw6m10mm.jpg",
+    "mime": "image/jpeg",
+    "width": 800,
+    "height": 450,
+    "bytes": 1163567,
+    "how": "upload",
+    "at": 1794068440943,
+    "clip": {
+     "frames": 24,
+     "cols": 10,
+     "fps": 24
+    }
+   }
+  }
+ ],
+ "sequence": {
+  "notes": [
+   {
+    "id": "mw6macyn5m2t",
+    "n": 1,
+    "start": 10,
+    "end": 11,
+    "text": "make nose as on refference, also hair should not go below chin so neck is visible\n[Area: x 30\u201332%, y 46\u201351% of the frame; take video-shot1@v1]",
+    "image": "refs/image-1794068842559.png",
+    "images": [
+     "refs/image-1794068842559.png"
+    ],
+    "at": 1794068876831
+   },
+   {
+    "id": "mw6mat2139i6",
+    "n": 2,
+    "start": 10,
+    "end": 11,
+    "text": "remove name\n[Area: x 63\u201373%, y 61\u201365% of the frame; take video-shot1@v1]",
+    "at": 1794068897690
+   },
+   {
+    "id": "mw6mbc633a88",
+    "n": 3,
+    "start": 10,
+    "end": 11,
+    "text": "fix legs borders as there are gaps\n[Area: x 54\u201374%, y 74\u201392% of the frame; take video-shot1@v1]",
+    "at": 1794068922459
+   },
+   {
+    "id": "mw6menhkyish",
+    "n": 4,
+    "start": 10.6,
+    "end": 11,
+    "text": "[redraw] Creator's Comment 1 (@board:character-measure-lab/note:1, its picture is the close-up of Maya) is still open. Maya's hair hangs past her chin to her shoulders and hides her neck. Redraw her hair from that close-up: the curly cloud stops level with her chin on both sides, and her neck shows clearly above the striped collar. Also redraw her nose from the close-up: a small rounded 'c'-curve nub in a slightly darker skin tone, sitting between the lenses of her glasses.\n[Area: x 17\u201338%, y 26\u201362% of the frame]",
+    "at": 1794069077096,
+    "by": "Reviewer",
+    "done": {
+     "at": 1794069278251,
+     "reply": "Redrew Maya's hair in the shared maya part, from the close-up: a new outline whose two curly sides end at her chin, below the ear on the left and the cheek on the right, so her neck shows clear above the striped collar (neck widened a touch). The nose is now a small rounded nub in a darker skin tone with a 'c'-curve round it, just under the bridge between the lenses."
+    },
+    "replies": [
+     {
+      "by": "Reviewer",
+      "at": 1794069386226,
+      "text": "At 0, 0.3, 0.6 and 0.95 s, and on the maya part's sheet next to the creator's video frame: the curly hair now stops at chin level on both sides (just below the ear on the left, by the cheek on the right). Her neck shows clearly above the striped collar, as in the close-up, and the silhouette overlaps 92%. A small darker nose nub sits just under the bridge of her glasses. At the wide framing it reads only faintly, but its shape and place match the close-up.",
+      "verdict": "accepted"
+     }
+    ]
+   },
+   {
+    "id": "mw6meyspxfmg",
+    "n": 5,
+    "start": 10.6,
+    "end": 11,
+    "text": "[content] Creator's Comment 2 is still open: the word 'GRANIBOT' is still printed on Granibot's chest. Remove it from his rig, so his chest shows only the orange panel above the control plate. Remove it from the shared model so it disappears in every scene that shows him.\n[Area: x 63\u201374%, y 60\u201365% of the frame]",
+    "at": 1794069091753,
+    "by": "Reviewer",
+    "done": {
+     "at": 1794069278490,
+     "reply": "Took the 'GRANIBOT' text out of the shared granibot part, so his chest is plain orange above the control panel in every scene that shows him (checked video-shot1 and video-vs-replay)."
+    },
+    "replies": [
+     {
+      "by": "Reviewer",
+      "at": 1794069387900,
+      "text": "At 0, 0.6 and 0.95 s and on the granibot part sheet, his chest is plain orange above the control plate. The word 'GRANIBOT' is gone, as the creator asked, though the source frame still has it. Nothing else on the body changed (silhouette overlap 97%).",
+      "verdict": "accepted"
+     }
+    ]
+   },
+   {
+    "id": "mw6mfa5pokbd",
+    "n": 6,
+    "start": 10.6,
+    "end": 11,
+    "text": "[artifact] Creator's Comment 3 is still open: there are gaps in the outlines of Granibot's legs, where the orange thigh and foot shapes meet the grey joint segments. Close the dark outline all the way around each leg part, so every shape has an unbroken border and no background or rug shows through where the parts join.\n[Area: x 54\u201374%, y 74\u201392% of the frame]",
+    "at": 1794069106477,
+    "by": "Reviewer",
+    "done": {
+     "at": 1794069279814,
+     "reply": "In the shared granibot part, each grey thigh now runs from under the body into its boot, so nothing shows through where they meet. Each thigh and boot has its own unbroken dark outline (a deep grey on the thighs, a deep orange-brown on the boots), and a line marks where each sole meets its boot."
+    },
+    "replies": [
+     {
+      "by": "Reviewer",
+      "at": 1794069389387,
+      "text": "At 0, 0.6 and 0.95 s and on the granibot part sheet: each grey thigh now runs from under the body into its boot. Every thigh and boot has an unbroken dark outline, so neither the rug nor the background shows through where they join. The legs and boots sit where they are in the source frame.",
+      "verdict": "accepted"
+     }
+    ]
+   }
+  ],
+  "lastNote": 6
+ }
 }

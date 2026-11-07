@@ -18,6 +18,7 @@ import { loadAssetImages } from './asset-images.ts';
 import { Bench, sceneName, type CompiledFor, type Entry, type Target } from './MotionBench.tsx';
 import { compile3D } from '../mg/render3d.ts';
 import { MotionNodes } from './MotionNodes.tsx';
+import { MotionVariations, variationsOf } from './MotionVariations.tsx';
 import { Preview, forgetStills } from './MotionPreview.tsx';
 import { SidePanel } from './Navigation.tsx';
 import { useUIState } from './ui-state.tsx';
@@ -131,7 +132,7 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
       ? <div className="mgc-grid">{entries.map(e => <button type="button" key={idOf(e)} className={`mgc-tile${detail === idOf(e) ? ' on' : ''}`} onClick={() => setDetail(d => d === idOf(e) ? null : idOf(e))} aria-pressed={detail === idOf(e)}>
           <Preview compiledFor={compiledFor} entry={e} label={e.type} />
           <span className="mgc-tile-name"><b>{e.type}</b><span className={`mgc-state ${e.coded ? 'ok' : e.def.parts ? 'parts' : 'none'}`}>{e.coded ? tr('code') : e.def.parts ? tr('parts') : tr('no code')}</span></span>
-          <span className="mgc-tile-meta">{e.uses.length} {tr('nodes')}{e.own ? ` · ${tr('take')} ${e.own.split('@')[1]}` : ''}</span>
+          <span className="mgc-tile-meta">{e.uses.length} {tr('nodes')}{variationsOf(e) ? ` · ${variationsOf(e)}` : ''}{e.own ? ` · ${tr('take')} ${e.own.split('@')[1]}` : ''}</span>
         </button>)}</div>
       : <MotionNodes doc={doc} data={data} index={index} onPick={onPick} compiledFor={compiledFor} onOpen={setTarget} onComponent={showComponent} />}
 
@@ -139,6 +140,8 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
       {open && <div className="mgc-detail">
         <span className={`mgc-state ${open.coded ? 'ok' : open.def.parts ? 'parts' : 'none'}`}>{open.coded ? tr('code written') : open.def.parts ? tr('made of parts') : tr('no code yet')}</span>
         <p>{open.def.about}</p>
+        {open.coded && <MotionVariations entry={open} compiledFor={compiledFor} playing={target?.kind === 'component' && idOf(target.entry) === idOf(open) ? target : undefined}
+          onPlay={v => setTarget({ kind: 'component', entry: open, use: 0, ...v })} />}
         <p className="mg-kv"><span>{tr('placed')}</span> {open.uses.length ? `${open.uses.length} ${tr('nodes')}, ${tr('in')} ${new Set(open.uses.map(u => u.key)).size} ${tr('scenes')}` : tr('by no scene')} · {open.own ? `${tr('a type of')} ${open.own} ${tr('itself')}` : tr('the board\'s type')}{open.def.extends ? ` · ${tr('extends')} ${open.def.extends}` : ''}</p>
         <p className="mg-kv"><span>{tr('channels')}</span> {Object.entries(open.def.channels).map(([k, c]) => `${k}: ${c.about}`).join(' · ') || '—'}</p>
         {Object.keys(open.def.params ?? {}).length > 0 && <p className="mg-kv"><span>{tr('params')}</span> {Object.entries(open.def.params ?? {}).map(([k, p]) => `${k} (${p.kind})`).join(', ')}</p>}
@@ -160,7 +163,7 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
     </SidePanel>
 
     {target && <section className="mgc-dock" aria-label={tr('Drawn live')}>
-      <Bench key={target.kind === 'component' ? `c:${idOf(target.entry)}:${target.use}` : `n:${target.key}:${target.ids.join(',')}`}
+      <Bench key={target.kind === 'component' ? `c:${idOf(target.entry)}:${target.use}:${target.move ?? ''}:${target.pose ?? ''}` : `n:${target.key}:${target.ids.join(',')}`}
         target={target} data={data} compiledFor={compiledFor} onClose={() => setTarget(null)}
         onUse={use => target.kind === 'component' && setTarget({ ...target, use })}
         onScene={(key, node) => setTarget({ kind: 'nodes', key, ids: [node] })} />
