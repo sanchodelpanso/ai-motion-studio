@@ -11572,6 +11572,235 @@
           "at": 1793978370716
         }
       ]
+    },
+    {
+      "id": "light-version-fetch-5-1-s-as-it-is",
+      "name": "Light version, fetch 5.1 s, as it is",
+      "kind": "illustration",
+      "description": "Baseline of four-codes@light at fetch 5.1 s, to read its own turn of the look.",
+      "scenes": [
+        "fetch"
+      ],
+      "format": "jpg",
+      "query": "Light version, fetch 5.1 s, as it is",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794087324502,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/light-version-fetch-5-1-s-as-it-is-mw6x9ra4.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 351214,
+        "how": "upload",
+        "at": 1794087324509
+      }
+    },
+    {
+      "id": "lid-close-up-diagnose-speckle",
+      "name": "Lid close-up (diagnose speckle)",
+      "kind": "illustration",
+      "description": "Close look at Socket 1's lid at 10 s of same-pulses to find the faint ghost marks.",
+      "scenes": [
+        "same-pulses"
+      ],
+      "format": "jpg",
+      "query": "Lid close-up (diagnose speckle)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794087825770,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/lid-close-up-diagnose-speckle-mw6xkz5p.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 190522,
+        "how": "upload",
+        "at": 1794087847933
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/lid-close-up-diagnose-speckle-mw6xki2a.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 191138,
+          "how": "upload",
+          "at": 1794087825778
+        }
+      ]
+    },
+    {
+      "id": "top-down-between-socket-7-and-gpu-diagno",
+      "name": "Top-down between Socket 7 and GPU (diagnose crossings)",
+      "kind": "illustration",
+      "description": "Top view of the board between c6 and c7 at the-board 3.5 s, to find which bundles cross.",
+      "scenes": [
+        "the-board"
+      ],
+      "format": "jpg",
+      "query": "Top-down between Socket 7 and GPU (diagnose crossings)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794088116556,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/top-down-between-socket-7-and-gpu-diagno-mw6xsh94.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 214483,
+        "how": "upload",
+        "at": 1794088197979
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/top-down-between-socket-7-and-gpu-diagno-mw6xqqfl.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 222157,
+          "how": "upload",
+          "at": 1794088116561
+        }
+      ]
+    },
+    {
+      "id": "light-even-grey-screen-pixel-outline-try",
+      "name": "Light: even grey screen-pixel outline (try)",
+      "kind": "illustration",
+      "description": "the-maze 6.4 s in the light version with the edge pass rebuilt: a 1.5-frame-px, supersampled dark-grey (#4a4e52) line, no wobble or worn specks.",
+      "scenes": [
+        "the-maze"
+      ],
+      "format": "jpg",
+      "query": "Light: even grey screen-pixel outline (try)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794089353903,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/light-even-grey-screen-pixel-outline-try-mw6yiu70.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 394545,
+        "how": "upload",
+        "at": 1794089427805
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/light-even-grey-screen-pixel-outline-try-mw6yihib.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 401726,
+          "how": "upload",
+          "at": 1794089411363
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/light-even-grey-screen-pixel-outline-try-mw6yi4xw.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 433464,
+          "how": "upload",
+          "at": 1794089395076
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/light-even-grey-screen-pixel-outline-try-mw6yhsbh.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 424538,
+          "how": "upload",
+          "at": 1794089378717
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/light-even-grey-screen-pixel-outline-try-mw6yhnbt.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 9308,
+          "how": "upload",
+          "at": 1794089372249
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/light-even-grey-screen-pixel-outline-try-mw6yh96c.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 9308,
+          "how": "upload",
+          "at": 1794089353908
+        }
+      ]
+    },
+    {
+      "id": "light-turn-rebuilt-with-the-even-grey-ou",
+      "name": "Light turn rebuilt, with the even grey outline",
+      "kind": "illustration",
+      "description": "fetch 5.1 s: the light version's turn rebuilt (cream board, light-grey matte parts, tan traces, orange copper, soft even light, no vignette or lens) with the 1-1.5 px dark-grey outline.",
+      "scenes": [
+        "fetch"
+      ],
+      "format": "jpg",
+      "query": "Light turn rebuilt, with the even grey outline",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794089558552,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/light-turn-rebuilt-with-the-even-grey-ou-mw6ymcia.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 307652,
+        "how": "upload",
+        "at": 1794089591507
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/light-turn-rebuilt-with-the-even-grey-ou-mw6yln30.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 293234,
+          "how": "upload",
+          "at": 1794089558556
+        }
+      ]
+    },
+    {
+      "id": "close-look-bundle-ends-between-socket-7",
+      "name": "Close look: bundle ends between Socket 7 and the GPU",
+      "kind": "illustration",
+      "description": "Inspection close-up of the trace bundles between Socket 7 and the GPU, to see where they end.",
+      "scenes": [
+        "the-board"
+      ],
+      "format": "jpg",
+      "query": "Close look: bundle ends between Socket 7 and the GPU",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794090045725,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/close-look-bundle-ends-between-socket-7-mw6yx7pd.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 154326,
+        "how": "upload",
+        "at": 1794090098497
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/close-look-bundle-ends-between-socket-7-mw6yw2zm.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 151663,
+          "how": "upload",
+          "at": 1794090045730
+        }
+      ]
     }
   ],
   "voice": {
@@ -13313,9 +13542,594 @@
         "text": "[motion] With the new wider framing, the lifted lid can now be seen leaving. It is whole at 6.3 s (x 38–64%, y 12–28%), then shoots up out of the top of the frame in about 0.2 s: half cut off at 6.5 s and gone at 6.6 s. Its shadow slides across the board as a hard, flat black slab (x 14–33%, y 45–60% at 6.5 s, x 1–19%, y 41–59% at 6.6 s) that reads as a hole in the board. The lid should stay in place above the stack until the camera leaves it on the dive. If it has to lift further, it should ease up over 1.5–2 s, and its shadow should be soft and faint, never a hard black rectangle.\n[Area: x 10–70%, y 0–62% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", qfp \"c1\", qfp \"c2\", routes \"links\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", die \"die\", ram \"ram\"]",
         "at": 1793979601441,
         "by": "Reviewer"
+      },
+      {
+        "id": "mw6x1njbdets",
+        "n": 100,
+        "start": 0,
+        "end": 252.07,
+        "text": "[style] Outlines are the main thing that doesn't match the reference. In the wide shots (the-maze 6.4 s, fetch 5.1 s, spaghetti 16.4 s) the outlines on small parts are near-black and stair-stepped, so dense areas look like noisy pixel art. In the close-ups (same-pulses 14.6 s, the CPU lid) they thin out and almost disappear. The picture has one even, crisp, smooth dark-grey line (about #4a4e52, never black) round every part's silhouette and its top-face edge, the same weight on screen at any distance. Lock the line weight to screen pixels, antialias it, and lift its colour off black.\n[Reference: img-mw6x1nja-ae33, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw6x1nja-ae33.jpg",
+        "images": [
+          "refs/review-img-mw6x1nja-ae33.jpg"
+        ],
+        "at": 1794086946407,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089032191,
+            "text": "Still as it was, and it's the biggest mismatch left. In one-language 7 s and the-maze 6.4 s, the small parts' outlines are near-black and stair-stepped, so dense areas read as noisy pixel art. In same-pulses 14.6 s the CPU's outline thins to almost nothing. You don't need to read the turn first. Write the version's own turn with edit_motion scene_look on key four-codes@light: set P.edge to about #4a4e52, lower TUNE.edge so the line stays dark grey and never black, and give the edge pass a fixed screen-pixel width (about 1.5 px) with antialiasing. Smoothing the edge mask (for example a 3×3 or FXAA pass on the outline result) is enough. Check that the line weight looks the same at the-maze 6.4 s and same-pulses 14.6 s.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1794090206917,
+            "text": "Checked fetch 5.1, the-maze 6.4, one-language 7, same-pulses 14.6 and spaghetti 16.4. The outline is now one even, smooth mid-grey line at every distance. The CPU lid keeps it in the close-up, nothing reads as black, and parts, screens and lids sit inside crisp grey silhouettes like in the reference. The tiny parts in the very wide one-language frame are still busy, but that comes from how many there are, not from the line.",
+            "verdict": "accepted"
+          }
+        ],
+        "done": {
+          "at": 1794089855637,
+          "reply": "The version's own look turn (four-codes@light) now redraws the edge pass. The outline is one dark-grey #4a4e52 line about 1–1.5 px wide on screen at any distance, smoothed with 4 samples per pixel, with no wobble and no worn specks; light parts take the grey line instead of black. Checked the-maze 6.4, one-language 7, fetch 5.1, same-pulses 14.6 (the CPU lid keeps its outline), spaghetti 16.4 and "
+        }
+      },
+      {
+        "id": "mw6x1pvi0a1l",
+        "n": 101,
+        "start": 0,
+        "end": 252.07,
+        "text": "[content] The traces are too sparse. In the reference, tan-gold traces cover most of the board in wide parallel bundles (10–30 lines side by side) that bend at 45° between every chip, and they fill the gaps between parts. Here large stretches of plain cream show between parts (fetch 5.1 s on the left and centre, spaghetti 16.4 s on the left, the-maze 6.4 s in the foreground), with only thin runs of 3–8 traces. Keep the routing rules (pin/via to pin/via, no crossings, ending on resistors and buffers), but make the bundles much denser and wider so the board reads as finely wired everywhere. The trace colour itself is fine.\n[Reference: img-mw6x1pvi-ca23, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw6x1pvi-ca23.jpg",
+        "images": [
+          "refs/review-img-mw6x1pvi-ca23.jpg"
+        ],
+        "at": 1794086949439,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089035984,
+            "text": "Denser in a few places, but still far from the reference. In one-language 7 s, most of the cream and grey between the part clusters is still bare, with only a handful of thin runs. In fetch 5.1 s, the bundles round the CPU are 6–10 lines with wide cream gaps on the left and centre. In spaghetti 16.4 s, the left half shows almost no traces at all. The reference has wide tan bundles (15–30 lines) running between every pair of chips and filling the open board. Add a lot more board-level bundles in the version's routes/populate copies, so that open stretches wider than about two chip widths carry at least one wide bundle bending at 45°. Keep the no-crossing and real-endpoint rules.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1794090212628,
+            "text": "This is still unlike the reference. Treat it as a redraw of the board-level bundles. (1) In spaghetti (4 s and 16.4 s) the new bundles are short, straight rectangular patches between two resistor rows. At 15–20 lanes per cell the lines merge into an orange crosshatch, a moiré rug, with no visible individual traces. They are only one or two chip-widths long, never bend, and leave the grey and cream between them as empty as before. (2) Fetch 5.1 s is unchanged: the left and centre foreground, round INSTRUCTION POINTER and EXECUTE, is still plain cream with only a few thin runs. Right looks like the reference: long continuous bands of 10–30 distinct thin tan lines, each lane separated by a visible gap of about one line width (so fewer lanes per cell, but more cells side by side). They run across many cells, bend at 45° round chips and fan into pins, and fill most of the board between parts in every shot, near and far. In the-maze and one-language the routing is denser and reads closer to this, so keep that.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1794090503647,
+            "text": "Better, but it doesn't match the reference yet. 1) Coverage is still uneven. In fetch at 5.1 s the middle band between the INSTRUCTION POINTER card and the CPU (x 35–55%, y 40–60%) and the lower left (x 0–45%, y 75–100%) are still mostly plain cream. In four-codes at 0 s the board round Socket 1's screen is bare cream on both sides, with only the pin fan above it. 2) The new runs don't read like the reference's bundles. In spaghetti at 16.4 s (top left, x 0–40%, y 0–35%) and the-maze at 6.4 s (left, x 0–25%, y 15–45%) they are short, separate slanted stubs of a few lines. Each stub starts and stops on bare board, with no pin, via, resistor or buffer at either end, and gaps run between stubs, so the field looks like dashes. That breaks the routing rule. In the reference, a bundle is 10–30 lines that run unbroken from one chip's pins to the next chip. It bends at 45° as one band, and the bands fill the gaps between parts. What right looks like: fewer but longer bundles. Each one leaves a part's pin row, runs to the next part (or ends on a resistor or buffer row) and fills the open cream between parts. No floating stubs. Trace colour and width are fine as they are now.",
+            "verdict": "reopened"
+          }
+        ]
+      },
+      {
+        "id": "mw6x1smbqheo",
+        "n": 102,
+        "start": 0,
+        "end": 252.07,
+        "text": "[colour] The board's palette is too warm and too even. The reference splits the board roughly half and half: a pale neutral cream (about #ece8dc) and large cool blue-grey pour zones (about #b9bcc0) with angular 45° edges, which run under the chips and traces. Here the cream is a yellower beige (about #e6dcc6), and the pours are a few isolated warm-grey hexagons (spaghetti 16.4 s, the-maze 6.4 s), so whole frames read beige. Cool the pours and make them larger and connected, so they take up about 40% of the board under the parts. Shift the cream slightly toward neutral.\n[Reference: img-mw6x1sma-4d5f, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw6x1sma-4d5f.jpg",
+        "images": [
+          "refs/review-img-mw6x1sma-4d5f.jpg"
+        ],
+        "at": 1794086952995,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794087693302,
+          "reply": "Changed in the version's own copy of mobo: the board's cream is now a neutral #ece9df. The few warm hexagons are replaced by large connected cool blue-grey pour zones (#c4c8ce, which renders close to #b9bcc0) with 45° chamfers. They cover roughly 40–50% of the board and continue across the tile's edges. Checked at the-maze 6.4 s, fetch 5.1 s, spaghetti 16.4 s and one-language 7 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089037511,
+            "text": "Checked one-language 7 s, the-maze 6.4 s, fetch 5.1 s and spaghetti 16.4 s. The large connected grey pours with 45° edges now cover roughly half the board, and the cream is close to the reference's neutral. That matches the reference's half-and-half split.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x1vgrkiy9",
+        "n": 103,
+        "start": 0,
+        "end": 252.07,
+        "text": "[material] The CPU lids are still shaded like rendered metal, not flat illustration. In same-pulses (14.6 s) the lid has a soft gradient falloff, a rounded glossy bevel and a thin, faint rim. In fetch (5.1 s) the small engraved spec lines break up into speckled dots at mid distance. In the reference the lid is a flat light silver top with a flat, slightly darker bevel band (the side faces darker again), crisp outlines, and the big grey CPU letters as the main marking. Flatten the lid to two or three flat tones. Keep the engraved spec block only where it reads cleanly: fade it out with distance rather than letting it speckle.\n[Reference: img-mw6x1vgq-8742, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw6x1vgq-8742.jpg",
+        "images": [
+          "refs/review-img-mw6x1vgq-8742.jpg"
+        ],
+        "at": 1794086956684,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794087691150,
+          "reply": "Changed in the version's own copy of qfp: the lid now has three flat, unlit tones (a light silver face, a darker bevel band, darker sides), with no bump, sheen or rounded bevel. The rim is flat copper and CPU is set in big bold grey letters. The spec lines are pale and mipmapped, so they fade with distance. The lid is a little thicker so the working die under it no longer pokes through as dark spe"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089039169,
+            "text": "Checked same-pulses 14.6 s and fetch 5.1 s. The lid is now a flat light-silver face with darker flat sides and a copper rim. The large grey CPU letters are the main marking, and at mid distance the spec lines are pale and clean, with no speckle. It reads like the reference's lids.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x40g1k7r1",
+        "n": 104,
+        "start": 0,
+        "end": 252.07,
+        "text": "[material] The socket displays don't sit in the board like the reference ones do. Their bezel is a thick white/pale-silver slab with a glossy bevel (four-codes 0.2 s, the-board 0.5 s), and the dark sockets' glass is pure black (one-language 7 s, the-board 0.5 and 6.4 s), so they read as holes in the board. In the reference each display has a flat mid-grey bezel (about #6b6c6a) with a darker side face and a crisp dark-grey outline, set around a flat charcoal panel (about #2e2f2d, never #000), with amber text. Make the bezel flat mid-grey with a darker side, and lift every panel, lit or dark, to flat charcoal with no glass sheen.\n[Reference: img-mw6x40g0-b0dd, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw6x40g0-b0dd.jpg",
+        "images": [
+          "refs/review-img-mw6x40g0-b0dd.jpg"
+        ],
+        "at": 1794087056449,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794087688899,
+          "reply": "Changed in the version's own copy of screen: the bezel and its tail are now flat mid-grey (#6b6c6a) with a darker side (#4f504e), unlit, so there's no glossy slab. The panel is flat charcoal (#2e2f2d) and skips the glass sweep. Boot, standby, dark and output panels are lifted off #000 to charcoal. Checked at four-codes 0.2 s, the-board 0.5 s and one-language 7 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089040551,
+            "text": "Checked four-codes 0.2 s, one-language 7 s and fetch 5.1 s. The bezel is flat mid-grey with a darker side and no glossy slab. Lit and dark panels are flat charcoal with no glass sheen, so the dark sockets no longer read as holes in the board. This matches the reference's displays.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x4302warn",
+        "n": 105,
+        "start": 53.97,
+        "end": 54.66,
+        "text": "[text] The title \"Inside the processor\" and the \"NO WEBSITES · NO NUMBERS · NO VARIABLES\" line sit straight on the busy board with no plate behind them. Chips, a capacitor and lid edges run through the letters, so the words can't be read (10 s; at 0.8 s a part's edge also crosses the title and looks like a strike-through). Put them on the same opaque cream plate that \"The Doom fire\" title uses in bridge (crisp edges, dark ink), the full width of the longest line.\n[Take: four-codes@light]\n[Area: x 2–52%, y 3–21% of the frame; covers fanout \"fan\", die \"die\", bus \"mbus\"]",
+        "at": 1794087059762,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088016198,
+          "reply": "In the version's overlay, \"Inside the processor\" and its NO WEBSITES line now sit on an opaque cream plate (#ece9df) with crisp edges and a thin dark-grey outline. It's the same band as the Doom fire plate, as wide as the longest line, and it fades with the title. Checked at 0.8 and 10 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089095889,
+            "text": "At 0.8, 2–8 and 10 s the title and the NO WEBSITES line sit on an opaque cream plate with crisp edges and dark ink. Nothing on the board runs through the letters.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x45k79o9q",
+        "n": 106,
+        "start": 64.46,
+        "end": 65.46,
+        "text": "[text] The datapath's own labels are printed light-on-light and can't be read: \"REGISTERS\", \"ALU\", \"ADD\", \"MULTIPLY\", \"INSTRUCTION DECODER\" are pale grey on light-grey blocks, and \"CORE 1\" is pale amber on cream. ADD and MULTIPLY carry the story here (the path switches from one to the other at 14.5–17.8 s). Print them in dark-grey ink (about #4a4e52), as large as the block allows. Keep the black tags (A = 5, OP = ADD) as they are.\n[Take: four-codes@light]\n[Area: x 20–82%, y 13–41% of the frame; covers fanout \"fan\", die \"die\", bus \"mbus\"]",
+        "at": 1794087063079,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088014688,
+          "reply": "In the version's own copy of die, REGISTERS, A–D, ALU, ADD, MULTIPLY, + / ×, INSTRUCTION DECODER and CORE 1 are now printed in bold dark-grey ink (#4a4e52) and larger (ADD 1.0, MULTIPLY 0.7, ALU 1.25). The black tags are unchanged. Checked at 9.8 and 16 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089097136,
+            "text": "At 9.8 and 16 s REGISTERS, ALU, ADD, MULTIPLY, INSTRUCTION DECODER and CORE 1 are in dark-grey ink and read clearly. The black tags are unchanged.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x47xch1rn",
+        "n": 107,
+        "start": 117.4,
+        "end": 118.4,
+        "text": "[content] Routes cross here, which breaks the creator's rule (no two routes cross; each ends on a pin or via). Two vertical bundles (x ≈ 22–27% and 36–43%) run straight through the horizontal bundle at y 5–25%. On the left edge the horizontal lines run out to rows of loose dots. Route the vertical bundles around the horizontal one, or end them on vias or resistor rows before they meet it. End the horizontal bundle on a buffer or resistor row.\n[Take: four-codes@light]\n[Area: x 0–50%, y 0–100% of the frame; covers screen \"scr7\", qfp \"c6\", fanout \"f6\", fanout \"f7\", routes \"links\", estate \"estate\", populate \"pop\"]",
+        "at": 1794087066144,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089104022,
+            "text": "The bundles no longer cross at 3.5 s, but they still don't end on anything you can see. The two dense vertical bundles (x ≈ 21–28% and 39–46%) stop on a flat, straight cut at y ≈ 53–56%, with no visible vias. Their upper stubs (y 0–8%) also just stop. Each reads as a bundle sliced off, not ended. End each lane on a visible via, a ring clearly wider than the trace, staggered in two rows like the fan-out vias at x 53–64%, y 43–56%, or on a row of series resistors. There is also a brown smudge on the left bundle at about x 27%, y 83%: remove it or make it a proper part.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1794090239731,
+            "text": "Checked at 3.5 s: the two vertical bundles now stop short of the horizontal bundle and end on via rows. Nothing crosses any more, and the brown painted-via smudge is gone. The horizontal bundle runs off the frame's left edge instead of ending in loose dots. The traces are tan-gold on cream, in parallel bundles, as in the reference. Looked through 0.5–7 s and the fix broke nothing else.",
+            "verdict": "accepted"
+          }
+        ],
+        "done": {
+          "at": 1794090108075,
+          "reply": "The two vertical bundles (the \"wiring\" routes, stopped short of the horizontal bundle) now end every lane on a via ring about 2.5 times the trace width, every other lane a row further back. That makes two staggered rows, at the lower ends and on the upper stubs. The brown smudge was a via painted into the board print. Those painted vias are gone from this version's mobo print (only the real copper"
+        }
+      },
+      {
+        "id": "mw6x4bqmc1xa",
+        "n": 108,
+        "start": 123.4,
+        "end": 123.82,
+        "text": "[artifact] Three stray black dots sit on Socket 1's silver lid, left of the \"CPU\" letters (9.5 s). They read as dirt or a broken engraving. The lid should be clean flat silver, with only the CPU letters and the spec block on it.\n[Take: four-codes@light]\n[Area: x 40–54%, y 22–31% of the frame; covers fanout \"fan\", qfp \"cpu\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", die \"die\"]",
+        "at": 1794087071086,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088081087,
+          "reply": "The dots were the working die under the lid showing through. In the version's own copy of die, it isn't drawn while its processor is shut (new hideClosed param, set on die only). It still opens as before in the-maze and routes. At 9.5 s the lid is clean silver with only CPU and the spec block."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089100831,
+            "text": "At 9.5 s Socket 1's lid is clean silver, with only CPU and the spec block on it. The stray dots are gone.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x4eg328b3",
+        "n": 109,
+        "start": 114.4,
+        "end": 115.4,
+        "text": "[colour] Socket 2's engraved circuit plan is pale grey on pale silver and nearly vanishes, so the lid looks smudged rather than marked. In the reference that lid's circuit plan is drawn in solid orange copper lines and pads on the silver, crisp and clearly visible. Draw the plan in that flat copper orange with dark outlines, and keep \"SOCKET-2 PROCESSOR\" in dark-grey ink.\n[Reference: img-mw6x4eg2-edcb, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 28–58%, y 7–37% of the frame; covers screen \"scr2\", qfp \"c1\", fanout \"f1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"]",
+        "image": "refs/review-img-mw6x4eg2-edcb.jpg",
+        "images": [
+          "refs/review-img-mw6x4eg2-edcb.jpg"
+        ],
+        "at": 1794087074595,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088079416,
+          "reply": "In the version's own copy of qfp, Socket 2's lid plan is now as in the reference: a copper die pad with eight runs bending at 45° out to square pads, none crossing, in flat copper orange (#e39a45) with dark-grey outlines. \"SOCKET-2 PROCESSOR\" is in bold dark-grey ink. Checked at 0.5 and 9.5 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089099735,
+            "text": "At 0.5 and 9.5 s Socket 2's lid shows a crisp copper-orange circuit plan (die pad, 45° runs, square pads) on silver, like the reference's middle lid. SOCKET-2 PROCESSOR is in dark ink.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x4gerlpz3",
+        "n": 110,
+        "start": 25.21,
+        "end": 26.21,
+        "text": "[artifact] Above and behind the \"CPU\" letters on Socket 1's lid there's a ghost of faint broken marks, like half-erased text speckling through (10 s). Here it overlaps the CPU letters. Remove the ghost so the area around \"CPU\" is clean flat silver, and keep the spec block below as one clean set of lines.\n[Take: four-codes@light]\n[Area: x 37–65%, y 17–29% of the frame; covers fanout \"fan\", qfp \"cpu\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", bus \"mbus\"]",
+        "at": 1794087077139,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088082621,
+          "reply": "The ghost was the die's labels showing through the shut lid. The die is now hidden while Socket 1 is closed (version's own die copy, hideClosed on die). Checked up close at 10 s: the lid round CPU is clean flat silver and the spec block is one clean set of lines."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089093030,
+            "text": "At 10 s Socket 1's lid is clean flat silver round CPU, and the spec block is one clean set of lines. The die still shows when the lid opens in the-maze (checked 2–8 s).",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x4iige55j",
+        "n": 111,
+        "start": 21.21,
+        "end": 22.21,
+        "text": "[style] The signal points are big yellow cubes, each wrapped in a wide orange halo, and the halos merge into a blown-out glow over the pins. That goes against the creator's rule (signals are small points with little glow) and against the flat illustration. Make them small flat amber dots with a dark outline and at most a tight 1–2 px glow.\n[Take: four-codes@light]\n[Area: x 35–63%, y 22–37% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", routes \"links\", estate \"estate\", silk \"silk\", die \"die\"]",
+        "at": 1794087079864,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088012922,
+          "reply": "In the version's own copy of bus, the signal points are now small flat amber dots with a dark outline and a tight 1–2 px glow. The bright cubes near the pins are short flat amber bars, also outlined, and the wide halos and spill are gone. The pin flash is flat orange instead of an additive glow. Checked at 6 and 10 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089091801,
+            "text": "At 6 and 10 s the signals are small amber points and short bars with dark outlines. The wide halos and the blown-out glow over the pins are gone, which matches the creator's signal rule and the flat look.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x4l33kych",
+        "n": 112,
+        "start": 43.92,
+        "end": 43.97,
+        "text": "[artifact] From this distance Socket 1's lit display turns into a noisy speckle of red, white and black pixels (also at 2 and 7 s, and the-maze 0.8 s). It looks like static, not a screen. When it's this small, draw the four programs as simple amber bars on the charcoal panel, like the reference's small displays, with no fine glyphs.\n[Reference: img-mw6x4l32-7ee9, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 21–35%, y 47–59% of the frame; covers qfp \"cpu\", screen \"sAsm\", screen \"scr2\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\"]",
+        "image": "refs/review-img-mw6x4l32-7ee9.jpg",
+        "images": [
+          "refs/review-img-mw6x4l32-7ee9.jpg"
+        ],
+        "at": 1794087083199,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088273905,
+          "reply": "The version's own screen copy now has a far view: when a lit display is small on screen (under ~560 px wide, fully under ~400), it fades to a flat charcoal panel with each program as plain amber bars (title bar, indented code bars, two output bars), like the reference's small displays. Socket 1 now reads as a screen at 2, 7 and 12 s, and the same far view applies wherever it's seen small (the-maze"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089094482,
+            "text": "At 2, 7 and 12 s, and at 0.8 s in the-maze, Socket 1's display reads as a charcoal panel with amber code bars, like the small displays in the reference. The red/white static is gone.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x4mu3con1",
+        "n": 113,
+        "start": 94.22,
+        "end": 95.22,
+        "text": "[style] The cream title plate \"The Doom fire\" ends in a soft gradient smear over the C screen's title (x 68–77%), the one blurry edge in a flat, crisp-edged picture. End the plate with a hard edge just past the subtitle, with a thin dark-grey outline.\n[Take: four-codes@light]\n[Area: x 66–80%, y 3–21% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"]",
+        "at": 1794087085467,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088017598,
+          "reply": "In the version's overlay, the Doom fire plate's soft tail is cut away. The plate now ends on a hard edge just past the subtitle, with a thin dark-grey (#4a4e52) outline, so the C screen's title is clear. Checked at 20 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089098342,
+            "text": "At 20 s the Doom fire plate ends on a hard edge with a thin dark outline just past the subtitle, and the C screen's title is clear.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x6zh5y535",
+        "n": 114,
+        "start": 137.87,
+        "end": 138.87,
+        "text": "[text] The heartbeat's step labels on the board don't read. FETCH (lit amber, x 48–57%, y 17–21%) is hidden under the small parts north of the CPU just as it is said. DECODE (x 62–71%, y 64–70%) has a chip on top of its \"C\", and EXECUTE and DECODE are pale grey on cream (light-on-light). The same happens at 11.5 s and in decode-execute 0.1 and 19.7 s. Put each label on clear board beside its side of the CPU, nothing standing on it, in dark ink (#3a3d40), with the step being said in amber and a thin dark outline.\n[Take: four-codes@light]\n[Area: x 20–75%, y 15–75% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"]",
+        "at": 1794087195161,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088841451,
+          "reply": "In the version's own copy of beat, FETCH, DECODE and EXECUTE now sit on small flat cream plates with a crisp dark-grey border. The plates are moved in close beside their sides of the CPU and lifted clear of the small parts, so nothing stands on them. The ink is dark (#3a3d40), and the step being said is amber with a thin dark edge. Checked fetch at 1 and 11.5 s and decode-execute at 0.1 and 19.7 s"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089164802,
+            "text": "Checked fetch 1 and 11.5 s and decode-execute 0.6 and 19.7 s. FETCH, DECODE and EXECUTE now sit on flat cream plates with crisp dark borders, the step being said is amber, and nothing stands on the letters. They read like the reference's labels.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x73saiby5",
+        "n": 115,
+        "start": 152.87,
+        "end": 153.87,
+        "text": "[redraw] The die close-up is washed out and doesn't look like the reference's artist. Cores, register file, ALU chevron and decoder are cream-on-cream slabs with no outlines and hardly any darker sides. The silicon is a muddy beige checker, and the labels (REGISTERS, ALU, ADD, MULTIPLY, INSTRUCTION DECODER, and CORE 1 in pale yellow) are too faint to read. The other cores' bits are dark brown, which reads as muddy. Redraw the die the way the reference draws a chip. Make the silicon a flat cool light grey. Give each block a flat lighter top, a clearly darker side face and a crisp dark-grey outline (#4a4e52). Print the labels in dark ink, and turn the dim cores' lit bits a muted tan, not brown. Keep the layout, the amber highlights and the label chips as they are.\n[Reference: img-mw6x73s9-58d5, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 0–100%, y 15–85% of the frame; covers fanout \"fan\", qfp \"cpu\", beat \"beat\", sparks \"hb\", die \"die2\"]",
+        "image": "refs/review-img-mw6x73s9-58d5.jpg",
+        "images": [
+          "refs/review-img-mw6x73s9-58d5.jpg"
+        ],
+        "at": 1794087200746,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088844096,
+          "reply": "The die was recoloured in the version's own copy of die, with the same layout. The silicon and cache are now a flat cool light grey with barely-varying cells. Every block (core plates, register file, registers, ALU chevron, ADD and MULTIPLY units, RESULT, decoder) has a light flat top, a darker side (#9a9c9b) and a crisp #4a4e52 outline. Labels are in dark ink, the dim cores' lit bits are muted ta"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089166402,
+            "text": "At 3.3, 7.4 and 14.2 s the die is flat cool grey silicon. The blocks have light tops, darker sides and crisp dark-grey outlines, the labels are in dark ink and the dim cores' bits are tan. This matches the reference's flat light-grey chips.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x75zpjnpe",
+        "n": 116,
+        "start": 163.76,
+        "end": 164.77,
+        "text": "[artifact] The overlay's mask from comment 87 is now a pale cream fog. It whites out the bottom third and the left edge of the die close-up (also at 3.3, 7.4 and 17.3 s). At 17.3 s, white leg streaks and blurred pale circles still show through it at the top-left and bottom-left. In this light version it reads as a smeared haze over the picture. Frame the die so it fills the frame edge to edge, or keep the lid out of view, then drop the mask. If a mask stays, make it the board's flat cream with a hard edge, so no gradient fog shows and nothing behind it shows through.\n[Take: four-codes@light]\n[Area: x 0–100%, y 70–100% of the frame; covers fanout \"fan\", routes \"links\", die \"die2\"]",
+        "at": 1794087203605,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088846794,
+          "reply": "I dropped the comment-87 gradient fog from the overlay, so the die close-up shows edge to edge at 3.3, 7.4 and 14.2 s with no haze. One small mask is left: a flat, opaque, hard-edged band of the board's cream (#ece9df) along the bottom 12% of the frame. It shows only at 1.8–9 s and around 17.3 s (16.9–17.45 s), so it never cuts the die or the screen. Very faint lid legs are still at the far top-le"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089169416,
+            "text": "At 3.3, 7.4, 14.2 and 17.3 s the fog is gone. What is left is a hard-edged flat cream below the die with nothing showing through it. The lid legs at the top-left at 17.3 s are now crisp geometry, not smears through haze.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x780r1i5q",
+        "n": 117,
+        "start": 156.97,
+        "end": 157.97,
+        "text": "[light] A soft white-orange bloom blob hangs just right of register A (also at 14.2 s, x 52–58%, y 25–45%), like a stray light. On a light flat-shaded board it reads as a smudge. Keep register A's neon outline in amber, and drop this blob, or shrink it to the thin glow along the outline.\n[Take: four-codes@light]\n[Area: x 38–48%, y 25–45% of the frame; covers fanout \"fan\", qfp \"cpu\", routes \"links\", beat \"beat\", sparks \"hb\", die \"die2\"]",
+        "at": 1794087206235,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088848439,
+          "reply": "In the version's die, the small neon boxes (registers A and B, ADD, MULTIPLY, RESULT) no longer draw their additive halo, which was the white-orange blob. Only the thin amber ring along each outline is left. Checked at 7.4 and 14.2 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089167488,
+            "text": "At 7.4 and 14.2 s only the thin amber rings round registers A and B are left. The bloom blob is gone.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x7a1b784o",
+        "n": 118,
+        "start": 169.27,
+        "end": 169.8,
+        "text": "[text] Back on the board, the overlay's \"FETCH · DECODE · EXECUTE\" sits right over the dense chips at the top-left, in thin mid-grey (also at 0.1 s). Parts cut through its letters and it can't be read. Over the board, give it a quiet ground: a small flat cream plate with a crisp dark-grey outline, or fade it out as the camera pulls back. Keep the type in dark ink with the live step in amber.\n[Take: four-codes@light]\n[Area: x 3–35%, y 3–11% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", bus \"abus\", bus \"mbus\", bus \"mbus2\", bus \"mbus3\"]",
+        "at": 1794087208847,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088850282,
+          "reply": "In the overlay, \"FETCH · DECODE · EXECUTE\" now sits on a small flat cream plate (#f3efe4) with a crisp 2 px dark-grey outline (#4a4e52), so the board never cuts its letters. The type is dark ink, the live step is amber edged in dark, and the soft glow is gone. Checked at 0.1, 7.4 and 19.7 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089170700,
+            "text": "At 0.6, 3.3 and 19.7 s, \"FETCH · DECODE · EXECUTE\" sits on a flat cream plate with a crisp dark outline. The type is dark ink with the live step in amber, and it reads cleanly over the board.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x7ew4nqzy",
+        "n": 119,
+        "start": 200.73,
+        "end": 201.73,
+        "text": "[material] The ASSEMBLER block is a blown-out white slab. Its top is near white, its sides barely darker, and it has no outline, so it melts into the cream board and outshines the story's parts. Make it a light grey chip as in the reference: a flat light-grey top (about #d4d5d3), a clearly darker side face (about #9a9c9b), a crisp dark-grey outline and a faint soft shadow. Keep ASSEMBLER in dark ink.\n[Reference: img-mw6x7ew3-f92a, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 48–75%, y 55–82% of the frame; covers screen \"sAsm\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", assembler \"asmb\"]",
+        "image": "refs/review-img-mw6x7ew3-f92a.jpg",
+        "images": [
+          "refs/review-img-mw6x7ew3-f92a.jpg"
+        ],
+        "at": 1794087215140,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088895693,
+          "reply": "In the version's own copy of assembler, the box is now a flat, unlit light-grey chip: a #d4d5d3 top, darker sides (#9a9c9b at the front, #86888a at the ends) and a crisp #4a4e52 line round its edges. It has a faint soft shadow on the board, and ASSEMBLER is in dark ink (#3a3d40). The amber slots and seam still light while it runs. Checked at 15.3 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089172055,
+            "text": "At 15.3 s ASSEMBLER is a light-grey chip with a clearly darker side face, a crisp dark outline and a soft shadow, with the name in dark ink. It is like the reference's chips.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x7hlgx2pu",
+        "n": 120,
+        "start": 221.13,
+        "end": 222.13,
+        "text": "[colour] The Assembly listing is a pale cream strip on the cream board, light-on-light. Its addresses are a faint grey and the mnemonics mid-grey, so the lines don't read (also at 3.3 and 25.6 s, where the strip all but vanishes). The aim is dark charcoal screens with amber code. Make the listing a flat charcoal panel (about #2e2f2d) in a mid-grey bezel with a crisp dark outline, like the reference's ASSEMBLY display. Set the mnemonics in amber and the addresses in a dimmer amber-grey. Keep the JZ 4072 highlight in the bright signal amber.\n[Reference: img-mw6x7hlf-8f35, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 25–77%, y 18–100% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
+        "image": "refs/review-img-mw6x7hlf-8f35.jpg",
+        "images": [
+          "refs/review-img-mw6x7hlf-8f35.jpg"
+        ],
+        "at": 1794087218644,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088949805,
+          "reply": "In the version's own copy of listing, the strip is now a dark display: a flat charcoal panel in an unlit mid-grey bezel (#6b6c6a top, #4f504e sides) with a crisp dark outline. Mnemonics are amber (#d8963a), addresses a dimmer amber-grey (#8f8068), and the JZ 4092 row is bold bright signal amber with its frames. Checked at 3.3, 16.4 and 25.6 s. The panel still renders slightly lighter than #2e2f2d,"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089174025,
+            "text": "At 3.3, 16.4 and 25.6 s the listing is a charcoal panel in a grey bezel. The mnemonics are amber, the addresses a dimmer amber-grey and JZ 4092 is highlighted. It reads like the reference's ASSEMBLY display. A new problem the dark panel shows up (parts poking through it) is filed as its own comment.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x7jy0hgjy",
+        "n": 121,
+        "start": 230.33,
+        "end": 231.33,
+        "text": "[colour] On \"an unreadable tangle of teleports\", the jump arcs are hairlines in a pale blue-grey that vanish against the cream board and the light listing. Only one amber arc reads, so no tangle is seen. Draw the arcs as clear lines in the look's palette: dark grey (#4a4e52) at a weight readable at this distance, with the newest few in amber. They should pile up visibly over the listing.\n[Take: four-codes@light]\n[Area: x 30–65%, y 25–90% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
+        "at": 1794087221688,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088951695,
+          "reply": "In the version's listing, the jump arcs are now unlit dark-grey tubes (#4a4e52), thicker so they read at this distance (radius .5, up from .32). The six newest arcs are amber as they land, and the first JZ jump stays bright signal amber. At 25.6 s the tangle visibly piles up over and round the listing."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089175152,
+            "text": "At 25.6 s the dark-grey arcs and the amber newest arcs pile up visibly on both sides of the listing. The tangle reads.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6x7m4gh9uj",
+        "n": 122,
+        "start": 248.72,
+        "end": 249.72,
+        "text": "[light] On \"completely different things\", the phone fades to a pale, see-through haze. The ARM chip, its lid text and the keys wash out, the board's edge shows through, and the red cross is a weak pink. The moment that should land is the faintest thing in the frame. Keep the phone and its ARM chip solid and fully drawn, with crisp outlines, through to the cut. Draw the cross as a strong, flat mark with a dark outline, so it reads at a glance.\n[Take: four-codes@light]\n[Area: x 0–47%, y 5–100% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", phone \"phone\", qfp \"arm\"]",
+        "at": 1794087224512,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794088995234,
+          "reply": "I removed the phone's and ARM chip's fade-out on \"We\" (clips phone-a-1 and arm-a-1), so both stay solid and fully drawn, with their outlines, through to the cut. In the version's own copy of phone, the cross-out is now a strong flat mark: unlit solid red (#d8322f) frame and X bars, each on a wider dark-ink bar (#3a3d40) as its outline. The X is lifted clear over the ARM lid. Checked at 15.6, 16.9 "
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794089176403,
+            "text": "At 15.6 and 16.9 s the phone, its keys and the ARM chip stay solid and outlined. The cross is a strong flat red mark that reads at a glance.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6ydjd82wh4",
+        "n": 123,
+        "start": 230.33,
+        "end": 231.33,
+        "text": "[artifact] x\n[Take: four-codes@light]\n[Area: x 40–66%, y 55–95% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
+        "at": 1794089180492,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794090171201,
+          "reply": "Sent empty by mistake and replaced by comment 124. Carried out there: the listing is lifted onto a solid plinth, so no board parts poke through it."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794090253302,
+            "text": "Carried out under 124: at 25.6 s the listing area (x 40–66%, y 55–95%) is now a clean charcoal panel with nothing from the board drawing through it.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw6ydp1j0myy",
+        "n": 124,
+        "start": 230.33,
+        "end": 231.33,
+        "text": "[artifact] (This replaces comment 123, which was sent empty by mistake: treat 123 as this one.) Now that the listing is a dark panel, the board's parts can be seen poking up through it. At 25.6 s a large QFP (x 56–64%, y 63–80%) and a row of small chips along its left edge (x 42–50%, y 60–90%) stand on top of the code. At 3.3 s, chip outlines show over the bottom lines (x 44–75%, y 88–100%). Lift the listing panel above the tallest parts under it, or keep the parts out from under its footprint, so the panel stays one clean charcoal surface and only the jump arcs cross it.\n[Take: four-codes@light]\n[Area: x 40–66%, y 55–95% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
+        "at": 1794089187847,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794090170174,
+          "reply": "The listing (four-codes@light's own copy) now sits on a solid charcoal plinth 14 units high, above the tallest parts under it. The plinth is a lit body, so the look's edge pass treats it as solid, and no chip or QFP outline draws through it anymore. Its face, jump arcs and amber frames were raised the same amount. At 3.3 s and 25.6 s it reads as one clean charcoal surface, with only the arcs cross"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794090254945,
+            "text": "Checked at 3.3 s and 25.6 s. The listing stands on a solid charcoal plinth with darker side faces. No QFP or chip outlines show through it anymore, the amber code reads cleanly, and only the jump arcs and amber line frames cross it. That fits the reference's dark charcoal screens with amber code.",
+            "verdict": "accepted"
+          }
+        ]
       }
     ],
-    "lastNote": 99
+    "lastNote": 124
   },
   "stills": {
     "model": "chat",
