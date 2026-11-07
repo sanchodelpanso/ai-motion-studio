@@ -663,6 +663,16 @@ The video's look is chosen later. This animatic is the mock: it shows what is on
 export const STYLE_CONTRACT = ['appear', 'vanish', 'focus', 'tag', 'flow'] as const;
 
 /** Asks a style for the look's manner as helpers and a recipe, so scenes compose it rather than work it out again. */
+/**
+ * How a look made from pictures reads their finish before it is written, so its line and shading are the pictures'
+ * (a look that outlined every shape of a lineless, softly shaded picture led every part and fix after it astray).
+ */
+export const FINISH_READ = `Read their finish first, close up on the characters and things, and write it down before anything else as a /* FINISH … */ comment of 3 to 6 lines after the recipe:
+- Outlines: none (shapes meet as areas of colour), a contour round each figure only, or a line round every shape; its colour, and its width in px at 1600 × 900. A darker tone of a fill along one side is shading, not an outline.
+- Shading: flat, two-tone cel, or soft gradients; where the light comes from; how far the shade side darkens; highlights.
+- Edges, texture and grain; how characters are built (head to body, the view they are seen from, how a limb or a curl of hair is shaped).
+Then LOOK and every helper draw exactly that: when the pictures have no outlines, LOOK.line is null and no helper strokes round a shape; when they shade their forms, LOOK.light and LOOK.shade are set and solid parts are drawn with the kit's shaded() (curved paths, not stacks of circles and boxes); when they are flat, LOOK.flat is true.`;
+
 export const STYLE_SKILLS = `- The look's own way of composing and moving, as helpers every scene calls instead of working it out again (these names exactly):
   - appear(s, t, d) → {a, sc, p}: how a thing comes on in this look from t over d seconds (d defaults to the look's own pace): its opacity a, scale sc and draw-on progress p, each 0→1, eased the way this look moves (a line look draws on, a toon pops, a print fades in). Scenes pass them to the helpers.
   - vanish(s, t, d) → {a, sc, p}: how it goes, the same shape, falling 1→0 from t.
@@ -677,6 +687,7 @@ export const STYLE_SKILLS = `- The look's own way of composing and moving, as he
  */
 export function styleCard(style: string): string {
   const recipe = /\/\*\s*RECIPE\b([\s\S]*?)\*\//.exec(style)?.[1].trim();
+  const finish = /\/\*\s*FINISH\b([\s\S]*?)\*\//.exec(style)?.[1].trim();
   const lines = style.split('\n'), helpers: string[] = [];
   lines.forEach((line, i) => {
     const m = /^(?:function\s+([A-Za-z]\w*)\s*\(([^)]*)\)|const\s+([A-Za-z]\w*)\s*=\s*(?:function\s*)?\(([^)]*)\)\s*=>)/.exec(line);
@@ -687,6 +698,7 @@ export function styleCard(style: string): string {
     helpers.push(note?.startsWith(`${name}(`) ? `- ${note}` : `- ${name}(${(m![2] ?? m![4]).trim()})${note ? `: ${note}` : ''}`);
   });
   return [recipe ? `How a scene is composed in this look:\n${recipe.split('\n').map(l => l.replace(/^\s*\*?\s?/, '')).filter(Boolean).join('\n')}` : '',
+    finish ? `Its finish (draw every part in it):\n${finish.split('\n').map(l => l.replace(/^\s*\*?\s?/, '')).filter(Boolean).join('\n')}` : '',
     helpers.length ? `Its helpers:\n${helpers.join('\n')}` : ''].filter(Boolean).join('\n\n');
 }
 
@@ -779,7 +791,7 @@ export function stylePrompt({ doc, direction, current, pictures, restyle, refere
     doc.lede ?? '',
     `${timecode(doc.duration)} long, ${doc.scenes.length} scenes.`,
     !restyle ? MOCK_LOOK : `## Art direction\n${look || (spec ? '' : pictures ? 'None written: the look references below are the look.' : 'None written. Choose a look that suits the subject and its audience: flat, bold and warm rather than corporate.')}${spec ? `${look ? '\n\n' : ''}Its parts:\n${lookLines(spec, doc.legend).join('\n')}` : ''}`,
-    restyle && pictures ? `## Look references\nThe ${subjects?.count ? 'first ' : ''}${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the video's look references: take the palette, shapes, line, texture, type and mood from them.${restyle ? ' Match them: someone who knows these pictures should recognise the look in any frame.' : ''}` : '',
+    restyle && pictures ? `## Look references\nThe ${subjects?.count ? 'first ' : ''}${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the video's look references: take the palette, shapes, line, texture, type and mood from them.${restyle ? ` Match them: someone who knows these pictures should recognise the look in any frame.\n${FINISH_READ}` : ''}` : '',
     reference ? `## This look as the look library draws it\nIts style for its own showcase, which draws other subjects. Take its palette, LOOK, background, overlay and textures from it, and draw this video's things in the same hand. Take none of its objects: each of this video's things is drawn as itself, or as depicted below:\n\`\`\`js\n${reference}\n\`\`\`` : '',
     directed ? `## This video's things, and how this look depicts them
 The director decided, from the explanation, how this look shows each thing the video talks about:

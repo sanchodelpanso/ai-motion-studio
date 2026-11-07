@@ -93,6 +93,11 @@ export interface CompareResult {
   palette: { picture: string[]; part: string[] };
   /** Width over height of the area, and of what the part draws at rest. */
   aspect: { picture: number; part: number };
+  /**
+   * The thing cut out of the area (what the area's edge colours do not flood): how much of its silhouette and the
+   * part's overlap, fitted box to box (0–100), and its outline as points in the part's own units, to draw curves through.
+   */
+  silhouette?: { overlap: number; points: [number, number][]; box: [number, number, number, number] };
   error?: string;
 }
 interface MgPage {
@@ -141,6 +146,71 @@ function mainColours(px: Uint8ClampedArray, n = 8, apart = 30): string[] {
   }
   return picked.map(([r, g, b, count]) => `#${hex2(r)}${hex2(g)}${hex2(b)} ${Math.round(count / Math.max(1, total) * 100)}%`);
 }
+/**
+ * The thing in a picture's area, cut from its ground: what a flood from the area's edge does not reach, stepping only
+ * between neighbours of nearly one colour, then the largest piece of what is left (its holes filled). 1 is the thing.
+ */
+function cutOut(px: Uint8ClampedArray, w: number, h: number, near = 20): Uint8Array {
+  const ground = new Uint8Array(w * h), queue = new Int32Array(w * h);
+  let head = 0, tail = 0;
+  const seed = (i: number) => { if (!ground[i]) { ground[i] = 1; queue[tail++] = i; } };
+  for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+  while (head < tail) {
+    const i = queue[head++], x = i % w, y = (i - x) / w;
+    for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1]) {
+      if (j < 0 || ground[j]) continue;
+      const a = i * 4, b = j * 4;
+      if (Math.hypot(px[a] - px[b], px[a + 1] - px[b + 1], px[a + 2] - px[b + 2]) < near) { ground[j] = 1; queue[tail++] = j; }
+    }
+  }
+  // the largest piece of what the ground did not reach
+  const label = new Int32Array(w * h);
+  let best = 0, bestSize = 0, n = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (ground[i] || label[i]) continue;
+    n++; head = 0; tail = 0; queue[tail++] = i; label[i] = n;
+    while (head < tail) {
+      const k = queue[head++], x = k % w, y = (k - x) / w;
+      for (const j of [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, y > 0 ? k - w : -1, y < h - 1 ? k + w : -1]) if (j >= 0 && !ground[j] && !label[j]) { label[j] = n; queue[tail++] = j; }
+    }
+    if (tail > bestSize) { bestSize = tail; best = n; }
+  }
+  const mask = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) if (label[i] === best && best) mask[i] = 1;
+  return mask;
+}
+/** The outline of a mask's piece, traced round its edge clockwise from its top left (Moore neighbours). */
+function outlineOf(mask: Uint8Array, w: number, h: number): [number, number][] {
+  const start = mask.indexOf(1);
+  if (start < 0) return [];
+  const dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const on = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && mask[y * w + x] === 1;
+  const sx = start % w, sy = (start - sx) / w, out: [number, number][] = [[sx, sy]];
+  let x = sx, y = sy, d = 0;
+  for (let steps = 0; steps < w * h * 2; steps++) {
+    let moved = false;
+    for (let k = 0; k < 8; k++) {
+      const nd = (d + 6 + k) % 8, nx = x + dirs[nd][0], ny = y + dirs[nd][1];
+      if (on(nx, ny)) { x = nx; y = ny; d = nd; moved = true; break; }
+    }
+    if (!moved || (x === sx && y === sy)) break;
+    out.push([x, y]);
+  }
+  return out;
+}
+/** A line of points with those nearer than eps to the line through their neighbours left out (Ramer–Douglas–Peucker). */
+function simplified(pts: [number, number][], eps: number): [number, number][] {
+  if (pts.length < 3) return pts;
+  const [ax, ay] = pts[0], [bx, by] = pts[pts.length - 1], len = Math.hypot(bx - ax, by - ay) || 1;
+  let far = 0, at = 0;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const dd = len > 1 ? Math.abs((by - ay) * pts[i][0] - (bx - ax) * pts[i][1] + bx * ay - by * ax) / len : Math.hypot(pts[i][0] - ax, pts[i][1] - ay);
+    if (dd > far) { far = dd; at = i; }
+  }
+  return far > eps ? [...simplified(pts.slice(0, at + 1), eps).slice(0, -1), ...simplified(pts.slice(at), eps)] : [pts[0], pts[pts.length - 1]];
+}
+
 /** A grid of tenths over a panel, its middle lines stronger. */
 function tenths(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
   c.save();
@@ -285,12 +355,38 @@ window.__mg = {
     o.drawImage(crop, xc, TOP);
     const k = Math.min(wC / pw, hA / ph), ow = pw * k, oh = ph * k;
     o.save(); o.globalAlpha = .55; o.drawImage(part.canvas, x0, y0, pw, ph, xc + (wC - ow) / 2, TOP + (hA - oh) / 2, ow, oh); o.restore();
+    // the thing cut from the area, against the part fitted to it the same way: their overlap, and its outline
+    let silhouette: CompareResult['silhouette'];
+    const thing = cutOut(cpx, wA, hA), size = thing.reduce((a, v) => a + v, 0);
+    if (size > wA * hA * .03 && size < wA * hA * .97) {
+      const fit = document.createElement('canvas');
+      fit.width = wA; fit.height = hA;
+      const fc = fit.getContext('2d', { willReadFrequently: true })!, ox = (wC - ow) / 2, oy = (hA - oh) / 2;
+      fc.drawImage(part.canvas, x0, y0, pw, ph, ox, oy, ow, oh);
+      const fa = fc.getImageData(0, 0, wA, hA).data;
+      let both = 0, either = 0;
+      for (let i = 0; i < wA * hA; i++) { const a = thing[i] === 1, b = fa[i * 4 + 3] > 16; if (a && b) both++; if (a || b) either++; }
+      const line = outlineOf(thing, wA, hA);
+      let eps = Math.max(wA, hA) * .012, pts = simplified(line, eps);
+      while (pts.length > 48) { eps *= 1.4; pts = simplified(line, eps); }
+      // the panel's px back to the part's own units: through the fit, then the specimen's placing (place())
+      const [bx, by, bw, bh] = sample.box, kp = Math.min(2.5, (W * .8) / Math.max(1, bw), (H * .8) / Math.max(1, bh));
+      const tx = W / 2 - (bx + bw / 2) * kp, ty = H / 2 - (by + bh / 2) * kp;
+      const own = (u: number, v: number): [number, number] => [Math.round((x0 + (u - ox) / k - tx) / kp), Math.round((y0 + (v - oy) / k - ty) / kp)];
+      const points = pts.map(([u, v]) => own(u, v)), xs = points.map(q => q[0]), ys = points.map(q => q[1]);
+      silhouette = { overlap: Math.round(both / Math.max(1, either) * 100), points, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+      // its outline over the area and over the part laid on it
+      for (const x of [xa, xc]) {
+        o.save(); o.strokeStyle = '#3df2ff'; o.lineWidth = 2; o.setLineDash(x === xc ? [6, 4] : []); o.beginPath();
+        pts.forEach(([u, v], i) => (i ? o.lineTo(x + u, TOP + v) : o.moveTo(x + u, TOP + v))); o.closePath(); o.stroke(); o.restore();
+      }
+    }
     for (const [x, w] of [[xa, wA], [xb, wB], [xc, wC]]) tenths(o, x, TOP, w, hA);
     o.fillStyle = '#e9eaec'; o.font = '600 14px "DM Mono", monospace'; o.textBaseline = 'middle';
     const pct = (v: number) => Math.round(v * 100);
     o.fillText(`${label}: x ${pct(ax0)}–${pct(ax1)}%, y ${pct(ay0)}–${pct(ay1)}%`.slice(0, Math.max(12, Math.floor(wA / 8.6))), xa, TOP / 2);
     o.fillText(`${type} at rest`.slice(0, Math.max(6, Math.floor(wB / 8.6))), xb, TOP / 2);
-    o.fillText('laid over', xc, TOP / 2);
+    o.fillText(silhouette ? `laid over: ${silhouette.overlap}% overlap` : 'laid over', xc, TOP / 2);
     // the main colours under the area and under the part, with their hex
     const swatches = (cols: string[], x: number, w: number) => {
       const per = Math.max(1, Math.floor(w / 78)), y = TOP + hA + 8;
@@ -301,7 +397,7 @@ window.__mg = {
       });
     };
     swatches(palette.picture, xa, wA); swatches(palette.part, xb, Math.max(wB, wC + M + wB));
-    return { image: out.toDataURL('image/jpeg', .9), palette, aspect: { picture: Math.round(sw / sh * 100) / 100, part: Math.round(pw / ph * 100) / 100 } };
+    return { image: out.toDataURL('image/jpeg', .9), palette, aspect: { picture: Math.round(sw / sh * 100) / 100, part: Math.round(pw / ph * 100) / 100 }, ...(silhouette && { silhouette }) };
   },
   async frames({ components, seq, defs, laid, solved, d, times, assets, width = W }) {
     await loadAssetImages({ assets });

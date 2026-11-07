@@ -99,6 +99,13 @@ const inGroup = (doc: StoryboardDoc, g: LoopGroup, n: EditNote) => (g.all ? acro
 /** A whole video with an aim is looked at as a whole first, for what holds across it, before its chapters one by one. */
 export const surveys = (loop: ChatLoop, groups: LoopGroup[]) => loop.scope === 'video' && groups.length > 1 && !!(loop.brief || loop.refs?.length);
 
+/**
+ * The whole frame judged beside the creator's pictures before any area of it: comments that each ask for one feature
+ * end accepted while the frame stays unlike the picture (the finish, how a thing is built), so those come first, as
+ * redraws.
+ */
+const WHOLE_FIRST = `First judge each frame whole, beside the creator's picture: would someone who knows the picture take it for the same artist's work? Where it would not, say why before any detail, in a comment of kind "redraw": the finish (outlines or none, how forms are shaded, edges, palette) on the look, without a scene; a thing built unlike the picture (its proportions, silhouette, the view it is seen from, the shapes of its parts) on that thing, with ref on where the picture shows it. A redraw asks for the thing to be drawn again from the picture, not adjusted: leave out small fixes to anything a redraw covers.`;
+
 /** The creator's aim and pictures, in every task: what the frames are judged against, besides their own faults. */
 function aimOf(loop: ChatLoop): string[] {
   if (!loop.brief && !loop.refs?.length) return [];
@@ -120,7 +127,7 @@ export function surveyTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: C
   }));
   return [`Review the whole video of @board:${doc.id} against the creator's aim: round 1 of at most ${loop.max}, its first look. ${groups.reduce((k, g) => k + g.scenes.length, 0)} drawn scenes in ${groups.length} chapters; the chapters come one by one after this, each a turn of its own.`,
     ...aimOf(loop),
-    `First the look of the whole of it. Look at the creator's pictures, then at these frames (look_at, one scene at a time):`, ...picks,
+    `First the look of the whole of it. Look at the creator's pictures, then at these frames (look_at, one scene at a time):`, ...picks, WHOLE_FIRST,
     `Leave a comment without a scene (review_note add with no scene, at or area) for each way the video falls short of the aim across all of it: light (where it comes from, how soft, how bright against how dark, reflections), materials (what each kind of surface is and how it takes light), colour (palette, saturation, how black the blacks are), finish (grain, depth of field, edges, vignette), detail. Each with ref: the creator's picture and the area of it that shows how it should look. Nothing scene by scene yet: that is the chapters' turns. Then say what you found.`].join('\n');
 }
 
@@ -130,6 +137,7 @@ export function reviewTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: C
   return [`Review ${group.label} of @board:${doc.id}${at.n > 1 ? `, part ${at.k} of ${at.n} of ${scopeLabel(doc, loop)}` : ''}: round 1 of at most ${loop.max}. Its scenes, in order:`, ...group.scenes.map(s => sceneLine(doc, motion, s)),
     ...aim,
     ...(at.across.length ? [`Comments across every scene left already (don't repeat them; comment on what is particular to these scenes):`, ...at.across.map(n => `- Comment ${n.n}: "${clip(n.text.split('\n')[0], 300)}"`)] : []),
+    ...(aim.length ? [WHOLE_FIRST] : []),
     `Look at each scene at its important moments (look_at with those times, at most four at a time), through a stretch wherever things move, and at the cut into each scene (cut: true). Leave a comment on each area of a frame that is wrong (review_note add)${aim.length ? ', or that falls short of the aim: then with ref, the creator\'s picture and the area of it that shows how that area should look' : ''}.${at.n === 1 ? ' What holds across all of these scenes, say once, in a comment without a scene.' : ''} Then say, scene by scene, what you found.`].join('\n');
 }
 
@@ -139,6 +147,7 @@ export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[],
   return [`Check ${loop.round - 1} of ${loop.max}${group ? ` on ${group.label}` : ''}: the fixer has worked through your comments. Check ${judged.length === 1 ? 'it' : `each of the ${judged.length}`} against the scene as it is now (look_at at its moment${group?.all ? '; a comment across every scene, on several scenes, one of each chapter at least' : ''}), and judge ${judged.length === 1 ? 'it' : 'each'} with review_note (accept or reopen):`,
     ...judged.map(n => `- Comment ${n.n} on ${where(doc, n)}: "${clip(n.text, 700)}". ${stands(n)}.`),
     ...aimOf(loop),
+    ...(loop.brief || loop.refs?.length ? [`Accept a comment only when that area now looks like the creator's picture beside it, not because its words are met: for a part, look_at with part and ref (the picture's area) shows how much its silhouette overlaps the picture's. A thing still built unlike the picture is opened again as a redraw.`] : []),
     last ? `This is the last check: a comment you open again stays open for the creator. Say for each what is still wrong.` : `Then look over those scenes once for what the fixes broke, and comment on that only.`].join('\n');
 }
 
@@ -151,6 +160,7 @@ export function fixTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: Chat
     }),
     ...aimOf(loop),
     ...(group.all ? [`These hold across every scene the loop reviews (${group.scenes.length}): change them where every scene takes them from, once (the look's turn, the board's types and shared parts), never scene by scene, and look at several scenes, one of each chapter at least, before and after.`] : []),
+    ...(open.some(n => /^\[redraw\]/.test(n.text)) ? [`A [redraw] comment is not done with the cheapest edit. The finish: change it in the look's turn, in the helpers every part fills and strokes with (own them, then edits), and write the turn's own /* FINISH */ and /* RECIPE */ blocks so every part written after follows them. A thing: draw it again, whole, from the picture: its parts as curved paths with shaded() (a character as a rig() with its poses), the code beginning with a // ref: line on the area of the picture it is drawn from; look_at with part (and ref) before and after, drawing its outer shapes through the outline points it gives, until its silhouette overlaps the picture's.`] : []),
     `Answer each with answer_note once its change is made and looked at: done, or declined with why.`].join('\n');
 }
 

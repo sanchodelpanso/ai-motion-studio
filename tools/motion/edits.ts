@@ -98,7 +98,8 @@ export async function editTypeCode(board: string, r: { type: string; key?: strin
     type: r.type, ...(r.key && { key: r.key }), file: c.file, local: c.local,
     ...(shown && { specimen: shown.sheet, impure: shown.impure, readsTime: shown.readsTime }),
     ...(flat && { specimen: flat.sheet?.sheet, warnings: flat.problems.map(p => p.message) }),
-    ...(flat?.compare && { compare: flat.compare.image, palette: flat.compare.palette, aspect: flat.compare.aspect }),
+    ...(flat?.compare && { compare: flat.compare.image, palette: flat.compare.palette, aspect: flat.compare.aspect, ...(flat.compare.silhouette && { silhouette: flat.compare.silhouette }) }),
+    ...(flat && !flat.ref && flat.pictures && { ref: 'none: begin the code with a "// ref: <picture> x <left>–<right>, y <top>–<bottom>" line (percent of the creator\'s picture) and it comes back held up to that area' }),
   };
 }
 

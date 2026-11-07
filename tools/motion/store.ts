@@ -107,13 +107,23 @@ export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc, dim?: '3
   if (typeof motion.look === 'string') {
     const look = doc.looks2d?.find(l => l.id === motion.look);
     if (!look) throw new Error(`"${doc.title}" has no look ${motion.look}.`);
-    return { style: look.style + lookPatchSource(motion.lookPatch), shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
+    return { style: withTurn(look.style, motion.lookPatch), shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
   }
   if (motion.look.dim === '3d') { const l = await readLook3d(motion.look.library); return { style: l.style + lookPatchSource(motion.lookPatch), shared: {}, labels: l.labels }; }
   const { library, version } = motion.look, style = versionOf(await readLibraryLook(library), version).sketch?.style;
   if (!style) throw new Error(`The library look ${library} ${version} has no style drawn.`);
   // the board's turn of it: its palette, and its code, where the helpers the board owns are put anew
-  return { style: style + lookPatchSource(motion.lookPatch), shared: {} };
+  return { style: withTurn(style, motion.lookPatch), shared: {} };
+}
+
+/**
+ * A 2D look's code with the board's turn after it. A turn that writes its own /* RECIPE *\/ or /* FINISH *\/ says how the
+ * look is drawn now: the look's own block is left out, so whoever reads the code (a part's writer, the chat) follows the turn's.
+ */
+export function withTurn(style: string, patch?: LookPatch | null): string {
+  const code = patch?.code ?? '';
+  for (const block of ['RECIPE', 'FINISH']) if (new RegExp(`/\\*\\s*${block}\\b`).test(code)) style = style.replace(new RegExp(`/\\*\\s*${block}\\b[\\s\\S]*?\\*/\\n?`), '');
+  return style + lookPatchSource(patch);
 }
 
 /**

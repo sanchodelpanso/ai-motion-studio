@@ -201,7 +201,7 @@ export async function partCheck(r: { board: string; type: string; key?: string; 
   const check = s.look3d ? code3dProblems : codeProblems, rules = check(code);
   const sheet = rules.length ? null : await s.draw(code), problems = problemsOf(code, sheet, !!s.look3d);
   const compare = sheet && !problems.some(p => p.level === 'error') ? await s.compare(code, r.picture) : null;
-  return { code, sheet, problems, compare, ref: refLine(code) };
+  return { code, sheet, problems, compare, ref: refLine(code), pictures: s.pictures.length };
 }
 
 const problemsOf = (code: string, s: SpecimenResult | null, dim3 = false): Problem[] => [
@@ -265,7 +265,7 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   if (!r.noReview && sheet?.sheet && !problems.some(p => p.level === 'error')) {
     log('Looking at its specimen sheet…');
     const held = await compare(code);
-    const said = `Here is your component drawn: its specimen sheet, each node at rest, then every channel at 0, ½ and 1 (the dashed rectangle is its box).${held ? ` Then your part at rest beside the area of the creator's picture your ref line names, at the same height, and laid over it at half strength, each under a grid of tenths, with the main colours of each and their hex (width over height: the area ${held.aspect.picture}, your part ${held.aspect.part}). Match its silhouette, proportions, parts, pose, colours and shading to the picture; move the ref line if it misses the thing.` : ''} Compare it with the descriptions and the look. If anything is wrong (a part missing, a wrong colour, nothing at 1, a channel that changes nothing, drawing outside its box${held ? ', a shape or a colour unlike the picture' : ''}), fix it. ${CODE_EDITS}\nIf it is right, reply with the single word OK.`;
+    const said = `Here is your component drawn: its specimen sheet, each node at rest, then every channel at 0, ½ and 1 (the dashed rectangle is its box).${held ? ` Then your part at rest beside the area of the creator's picture your ref line names, at the same height, and laid over it at half strength, each under a grid of tenths, with the main colours of each and their hex (width over height: the area ${held.aspect.picture}, your part ${held.aspect.part}).${held.silhouette ? ` The cyan line is the thing cut out of the picture: its silhouette and yours overlap ${held.silhouette.overlap}%, and its outline in your part's own units is ${JSON.stringify(held.silhouette.points)}: draw the outer shapes as curves through those points.` : ''} Match its silhouette, proportions, parts, pose, colours and shading to the picture; move the ref line if it misses the thing.` : ''} Compare it with the descriptions and the look. If anything is wrong (a part missing, a wrong colour, nothing at 1, a channel that changes nothing, drawing outside its box${held ? ', a shape or a colour unlike the picture' : ''}), fix it. ${CODE_EDITS}\nIf it is right, reply with the single word OK.`;
     messages.push({ role: 'user', content: said, images: [sheet.sheet, ...(held ? [held.image] : [])].map(x => x.replace(/^data:image\/\w+;base64,/, '')) });
     const reply = await ask(messages);
     if (!/^\s*OK\.?\s*$/i.test(reply) && (/```/.test(reply) || /<{3,}\s*SEARCH/.test(reply))) {
