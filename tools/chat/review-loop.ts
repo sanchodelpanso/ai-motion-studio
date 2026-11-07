@@ -5,6 +5,7 @@
 // more round, at most LOOP_ROUNDS; after the last, it checks once more and what is still open waits for the creator.
 // A whole video goes chapter by chapter, each a turn of its own (one turn could not hold every frame), after a first
 // look at the whole of it against the aim; what holds across every scene is one comment, fixed first, once.
+// A loop on one version (ChatLoop.take) looks at that take and changes it alone, while the takes that play stay as they are.
 // Each answer is a turn of the chat (turn.ts), so the chat shows the whole exchange and every change can be taken back
 // from it. A process of its own, started by POST /api/chat/<board>/review-loop, so it carries on through the API's
 // restarts; stopping the chat's answer stops it.
@@ -40,9 +41,13 @@ export function afterReview(open: number, round: number, max: number): 'accepted
 /** The scene a note is on: the one its start is in. */
 const sceneOf = (doc: StoryboardDoc, n: EditNote) => doc.scenes.find(s => n.start >= s.start - 0.01 && n.start < s.end);
 
-/** The take that plays a scene in the video, and where the scene starts on its clock (inside a shot: past its start). */
-function takeOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: StoryScene) {
-  const key = motion?.play?.[scene.id], seq = key ? motion!.sequences[key] : undefined;
+/**
+ * The take a scene is reviewed in: the loop's own (`take`) where it plays the scene, else the one that plays it in the
+ * video; and where the scene starts on its clock (inside a shot: past its start).
+ */
+function takeOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: StoryScene, take?: string) {
+  const own = take ? motion?.sequences[take] : undefined;
+  const key = own && (own.span ?? [own.scene]).includes(scene.id) ? take : motion?.play?.[scene.id], seq = key ? motion!.sequences[key] : undefined;
   if (!key || !seq) return null;
   const off = (seq.span?.length ?? 0) > 1 ? spanOf(doc, seq).find(x => x.scene.id === scene.id)?.at ?? 0 : 0;
   return { key, seq, off };
@@ -52,8 +57,8 @@ function takeOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: StoryScene)
  * The moments of a scene worth a frame, in seconds into it: just after each of its take's moments settles (a scene
  * inside a shot, those in its stretch of the shot), else after each beat, else three through it.
  */
-export function momentsOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: StoryScene): number[] {
-  const d = durationOf(scene), take = takeOf(doc, motion, scene);
+export function momentsOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: StoryScene, version?: string): number[] {
+  const d = durationOf(scene), take = takeOf(doc, motion, scene, version);
   let all: number[] = [];
   if (take) {
     try { all = settledMoments(doc, take.seq, 48).filter(t => t >= take.off && t < take.off + d).map(t => r1(t - take.off)); } catch { all = []; }
@@ -113,20 +118,36 @@ function aimOf(loop: ChatLoop): string[] {
     ...(loop.refs?.length ? [`Their picture${loop.refs.length === 1 ? '' : 's'} of how it should look: ${loop.refs.map(r => `${r.id}${r.name ? ` (${r.name})` : ''}`).join(', ')}. Look at ${loop.refs.length === 1 ? 'it' : 'each'} with attachment before anything else.`] : [])];
 }
 
-const sceneLine = (doc: StoryboardDoc, motion: MotionDoc | null, s: StoryScene) => {
-  const take = takeOf(doc, motion, s);
-  return `- @board:${doc.id}/${s.id} "${s.title}" (${clock(s.start)}–${clock(s.end)}, ${r1(durationOf(s))} s)${take ? `, played by ${take.key}${take.off ? ` (one shot from ${take.seq.span![0]}, the scene ${take.off} s into it)` : ''}` : ''}. Important moments: ${momentsOf(doc, motion, s).join(', ')} s into it. It says: "${said(s)}"`;
+/** Which take draws a scene in this loop, in words: the one that plays it, or the loop's own version. */
+const drawnBy = (motion: MotionDoc | null, s: StoryScene, take: NonNullable<ReturnType<typeof takeOf>>) => `${motion?.play?.[s.id] === take.key ? 'played by' : 'drawn by the version'} ${take.key}`;
+
+const sceneLine = (doc: StoryboardDoc, motion: MotionDoc | null, s: StoryScene, version?: string) => {
+  const take = takeOf(doc, motion, s, version);
+  return `- @board:${doc.id}/${s.id} "${s.title}" (${clock(s.start)}–${clock(s.end)}, ${r1(durationOf(s))} s)${take ? `, ${drawnBy(motion, s, take)}${take.off ? ` (one shot from ${take.seq.span![0]}, the scene ${take.off} s into it)` : ''}` : ''}. Important moments: ${momentsOf(doc, motion, s, version).join(', ')} s into it. It says: "${said(s)}"`;
 };
+
+/**
+ * A loop on one version (ChatLoop.take), in every task: the reviewer looks at that take; the fixer changes it alone,
+ * since what the board shares (its types, its turn of the look, the plan) draws the version that plays too.
+ */
+export function versionOf(loop: Pick<ChatLoop, 'take'>, agent: LoopAgent, motion?: MotionDoc | null): string[] {
+  const key = loop.take;
+  if (!key) return [];
+  const seq = motion?.sequences[key], plays = !!seq && (seq.span ?? [seq.scene]).some(id => motion!.play?.[id] === key);
+  const which = `the take ${key}${!motion ? '' : plays ? ', the version that plays' : ', a version beside the one that plays'}`;
+  if (agent === 'reviewer') return [`This loop works on ${which}: look_at draws it here when key is left out. Judge it, not another take.`];
+  return [`This loop works on ${which}, and changes it alone (the tools refuse the rest): ops on its key; its own copy of a part (edit_motion code with key "${key}": a board type is copied into it first, by itself); what holds across every scene in its own turn of the look (edit_motion scene_look with key "${key}", on top of the board's); one-off parts and its overlay with that key. Never the board's types, the board's turn of the look, a still's parts, the plan or narration, or which take plays: ${plays ? 'the other takes' : 'the version that plays'} draw${plays ? '' : 's'} with those.`];
+}
 
 /** A whole video's first look: the creator's pictures, then a few frames of each chapter, for what holds across it. */
 export function surveyTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, groups: LoopGroup[]): string {
   const each = Math.min(3, Math.max(1, Math.floor(9 / groups.length)));
   const picks = groups.flatMap(g => Array.from(new Set(Array.from({ length: Math.min(each, g.scenes.length) }, (_, k) => g.scenes[Math.floor((k + 0.5) * g.scenes.length / Math.min(each, g.scenes.length))]))).map(s => {
-    const m = momentsOf(doc, motion, s);
+    const m = momentsOf(doc, motion, s, loop.take);
     return `- ${g.label}: @board:${doc.id}/${s.id} "${s.title}" at ${m[Math.floor(m.length / 2)]} s into it`;
   }));
   return [`Review the whole video of @board:${doc.id} against the creator's aim: round 1 of at most ${loop.max}, its first look. ${groups.reduce((k, g) => k + g.scenes.length, 0)} drawn scenes in ${groups.length} chapters; the chapters come one by one after this, each a turn of its own.`,
-    ...aimOf(loop),
+    ...aimOf(loop), ...versionOf(loop, 'reviewer', motion),
     `First the look of the whole of it. Look at the creator's pictures, then at these frames (look_at, one scene at a time):`, ...picks, WHOLE_FIRST,
     `Leave a comment without a scene (review_note add with no scene, at or area) for each way the video falls short of the aim across all of it: light (where it comes from, how soft, how bright against how dark, reflections), materials (what each kind of surface is and how it takes light), colour (palette, saturation, how black the blacks are), finish (grain, depth of field, edges, vignette), detail. Each with ref: the creator's picture and the area of it that shows how it should look. Nothing scene by scene yet: that is the chapters' turns. Then say what you found.`].join('\n');
 }
@@ -134,8 +155,8 @@ export function surveyTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: C
 /** A review of the loop's scenes, or of one chapter of them, at their important moments. */
 export function reviewTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, group = groupsOf(doc, loop)[0], at: { k: number; n: number; across: EditNote[] } = { k: 1, n: 1, across: [] }): string {
   const aim = aimOf(loop);
-  return [`Review ${group.label} of @board:${doc.id}${at.n > 1 ? `, part ${at.k} of ${at.n} of ${scopeLabel(doc, loop)}` : ''}: round 1 of at most ${loop.max}. Its scenes, in order:`, ...group.scenes.map(s => sceneLine(doc, motion, s)),
-    ...aim,
+  return [`Review ${group.label} of @board:${doc.id}${at.n > 1 ? `, part ${at.k} of ${at.n} of ${scopeLabel(doc, loop)}` : ''}: round 1 of at most ${loop.max}. Its scenes, in order:`, ...group.scenes.map(s => sceneLine(doc, motion, s, loop.take)),
+    ...aim, ...versionOf(loop, 'reviewer', motion),
     ...(at.across.length ? [`Comments across every scene left already (don't repeat them; comment on what is particular to these scenes):`, ...at.across.map(n => `- Comment ${n.n}: "${clip(n.text.split('\n')[0], 300)}"`)] : []),
     ...(aim.length ? [WHOLE_FIRST] : []),
     `Look at each scene at its important moments (look_at with those times, at most four at a time), through a stretch wherever things move, and at the cut into each scene (cut: true). Leave a comment on each area of a frame that is wrong (review_note add)${aim.length ? ', or that falls short of the aim: then with ref, the creator\'s picture and the area of it that shows how that area should look' : ''}.${at.n === 1 ? ' What holds across all of these scenes, say once, in a comment without a scene.' : ''} Then say, scene by scene, what you found.`].join('\n');
@@ -146,7 +167,7 @@ export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[],
   const judged = notes.filter(n => !accepted(n)), last = loop.round > loop.max;
   return [`Check ${loop.round - 1} of ${loop.max}${group ? ` on ${group.label}` : ''}: the fixer has worked through your comments. Check ${judged.length === 1 ? 'it' : `each of the ${judged.length}`} against the scene as it is now (look_at at its moment${group?.all ? '; a comment across every scene, on several scenes, one of each chapter at least' : ''}), and judge ${judged.length === 1 ? 'it' : 'each'} with review_note (accept or reopen):`,
     ...judged.map(n => `- Comment ${n.n} on ${where(doc, n)}: "${clip(n.text, 700)}". ${stands(n)}.`),
-    ...aimOf(loop),
+    ...aimOf(loop), ...versionOf(loop, 'reviewer'),
     ...(loop.brief || loop.refs?.length ? [`Accept a comment only when that area now looks like the creator's picture beside it, not because its words are met: for a part, look_at with part and ref (the picture's area) shows how much its silhouette overlaps the picture's. A thing still built unlike the picture is opened again as a redraw.`] : []),
     last ? `This is the last check: a comment you open again stays open for the creator. Say for each what is still wrong.` : `Then look over those scenes once for what the fixes broke, and comment on that only.`].join('\n');
 }
@@ -155,11 +176,11 @@ export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[],
 export function fixTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, open: EditNote[], group = groupsOf(doc, loop)[0]): string {
   return [`Round ${loop.round} of at most ${loop.max}: carry out the reviewer's ${open.length} open comment${open.length === 1 ? '' : 's'} on ${group.label} of @board:${doc.id}:`,
     ...open.map(n => {
-      const s = across(n) ? undefined : sceneOf(doc, n), take = s && takeOf(doc, motion, s), again = lastReopen(n), ref = refOf(n);
-      return `- Comment ${n.n} (id ${n.id}) on ${where(doc, n)}${take ? `, played by ${take.key}${take.off ? ` (${r1(n.start - s!.start + take.off)} s on the shot's clock)` : ''}` : ''}: "${clip(n.text, 900)}"${ref ? `\n  How it should look: ${ref} (attachment)` : ''}${again ? `\n  Opened again by the reviewer: "${clip(again.text, 600)}"` : ''}`;
+      const s = across(n) ? undefined : sceneOf(doc, n), take = s && takeOf(doc, motion, s, loop.take), again = lastReopen(n), ref = refOf(n);
+      return `- Comment ${n.n} (id ${n.id}) on ${where(doc, n)}${take ? `, ${drawnBy(motion, s!, take)}${take.off ? ` (${r1(n.start - s!.start + take.off)} s on the shot's clock)` : ''}` : ''}: "${clip(n.text, 900)}"${ref ? `\n  How it should look: ${ref} (attachment)` : ''}${again ? `\n  Opened again by the reviewer: "${clip(again.text, 600)}"` : ''}`;
     }),
-    ...aimOf(loop),
-    ...(group.all ? [`These hold across every scene the loop reviews (${group.scenes.length}): change them where every scene takes them from, once (the look's turn, the board's types and shared parts), never scene by scene, and look at several scenes, one of each chapter at least, before and after.`] : []),
+    ...aimOf(loop), ...versionOf(loop, 'fixer', motion),
+    ...(group.all ? [`These hold across every scene the loop reviews (${group.scenes.length}): change them where every scene takes them from, once (${loop.take ? `${loop.take}'s own turn of the look and its own copies of the parts` : 'the look\'s turn, the board\'s types and shared parts'}), never scene by scene, and look at several scenes, one of each chapter at least, before and after.`] : []),
     ...(open.some(n => /^\[redraw\]/.test(n.text)) ? [`A [redraw] comment is not done with the cheapest edit. The finish: change it in the look's turn, in the helpers every part fills and strokes with (own them, then edits), and write the turn's own /* FINISH */ and /* RECIPE */ blocks so every part written after follows them. A thing: draw it again, whole, from the picture: its parts as curved paths with shaded() (a character as a rig() with its poses), the code beginning with a // ref: line on the area of the picture it is drawn from; look_at with part (and ref) before and after, drawing its outer shapes through the outline points it gives, until its silhouette overlaps the picture's.`] : []),
     `Answer each with answer_note once its change is made and looked at: done, or declined with why.`].join('\n');
 }

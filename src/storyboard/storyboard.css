@@ -3188,7 +3188,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .review-loop-pics figure .comments-close { position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,.6); }
 .sb .review-loop-pick { display: grid; place-items: center; height: 72px; padding: 0 14px; border-radius: 6px; background: var(--panel-2, rgba(255,255,255,.04)); color: var(--muted); cursor: pointer; }
 .sb .review-loop-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.sb .review-loop-rounds { display: flex; align-items: center; gap: 10px; }
+.sb .review-loop-rounds, .sb .review-loop-take { display: flex; align-items: center; gap: 10px; }
+.sb .review-loop-take select { min-width: 0; flex: 1; }
 .sb .restyle-own { display: grid; gap: 4px; margin: 6px 0 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
 .sb .restyle-own .check { display: flex; align-items: center; gap: 8px; font-size: var(--text-ui); }
 .sb .earlier-styles { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }

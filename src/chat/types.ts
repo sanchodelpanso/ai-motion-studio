@@ -123,6 +123,12 @@ export interface ChatLoop {
   chapter?: string;
   /** Its scenes when it started, in order (a whole video's: those drawn by then). */
   scenes: string[];
+  /**
+   * The take it works on, when one version is reviewed rather than the takes that play: its scenes are those of the
+   * scope it plays, the reviewer looks at it, and the fixer changes it alone (its graph, its own copies of parts, its own
+   * turn of the look), never what the version that plays draws with too (the tools refuse it).
+   */
+  take?: string;
   /** The creator's aim for it, in their words: what the reviewer judges the frames against, besides their faults. */
   brief?: string;
   /** The pictures the creator gave as the target, kept in the chat's images. */
@@ -140,6 +146,18 @@ export interface ChatLoop {
   started: number;
   ended?: number;
   error?: string;
+}
+
+/**
+ * What a request of the chat's api reaches past the take a review loop on one version works on (ChatLoop.take), in
+ * words, or null when it stays inside it: a write to that take's graph, its own parts or its own look (with its key), or
+ * one that only adds (a still, a picture traced, frames drawn). Anything else the version that plays draws with too.
+ */
+export function pastTake(take: string, method: string, path: string, body: unknown): string | null {
+  if (method === 'GET') return null;
+  const bare = path.split('?')[0], what = /^\/api\/storyboards\/[^/]+\/motion\/(.+)$/.exec(bare)?.[1] ?? '', key = (body as { key?: unknown } | null | undefined)?.key;
+  if (/^(ops|type|component|code|fork|local|overlay|scene-look|history\/restore)$/.test(what)) return key === take ? null : `a change to ${typeof key === 'string' && key ? key : 'the board\'s own'}`;
+  return method === 'POST' && /^(still|compare|vector|vector\/parts|measure|[^/]+\/frames)$/.test(what) ? null : `${method} ${bare}`;
 }
 
 /** A request the chat may not make by itself: it runs when the creator approves it. */

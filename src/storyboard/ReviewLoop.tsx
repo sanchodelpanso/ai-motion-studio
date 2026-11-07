@@ -2,7 +2,8 @@
 // icon on a chapter's name in the scene strip, or the one in the 2D animatic's top row for the whole video, opens a
 // dialog for what it reviews, the creator's aim and pictures of how it should look; it starts in a chat of its own,
 // which opens in the drawer, so the reviewer's comments and the fixer's changes can be watched as they come (and taken
-// back there). The comments show on the frame as the creator's do, with the part of a picture each points at.
+// back there). The comments show on the frame as the creator's do, with the part of a picture each points at. On a
+// motion graph it can work on one version (a take beside the one that plays, a copy of a shot), changing it alone.
 import { ScanEye, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ClipboardEvent } from 'react';
 import { chatApi } from '../chat/api.ts';
@@ -10,6 +11,7 @@ import { openChat } from '../chat/context.ts';
 import { LOOP_REFS, LOOP_ROUNDS, MAX_IMAGE_BYTES, MAX_LOOP_BRIEF, type LoopScope } from '../chat/types.ts';
 import { tr } from '../i18n/index.ts';
 import { useMotionPlayback } from '../mg/playback.ts';
+import { motionApi } from './api.ts';
 import { useEngine } from './engine.tsx';
 import { pad2, sceneLookOf, type StoryboardDoc } from './types.ts';
 
@@ -43,6 +45,10 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
   const [brief, setBrief] = useState('');
   const [pictures, setPictures] = useState<Picture[]>([]);
   const [rounds, setRounds] = useState(LOOP_ROUNDS);
+  // the takes it can work on instead of those that play: one version, changed alone
+  const [takes, setTakes] = useState<Awaited<ReturnType<typeof motionApi.takes>>['takes']>([]);
+  useEffect(() => { let on = true; motionApi.takes(doc.id).then(r => { if (on) setTakes(r.takes); }, () => undefined); return () => { on = false; }; }, [doc.id]);
+  const [take, setTake] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -60,16 +66,19 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
     if (files.length) { e.preventDefault(); void add(files); }
   };
 
+  const inScope = scope === 'scene' ? [scene] : scope === 'chapter' ? doc.scenes.filter(s => s.chapter === chapter).map(s => s.id) : doc.scenes.map(s => s.id);
+  const versions = takes.filter(t => (t.span ?? [t.scene]).some(id => inScope.includes(id))), picked = versions.find(t => t.key === take);
+  const its = picked ? picked.span ?? [picked.scene] : [];
   // how many answers it may take at most: a whole video goes chapter by chapter, after a first look when it has an aim
-  const parts = scope === 'video' ? drawnChapters : 1, survey = scope === 'video' && (!!brief.trim() || !!pictures.length) ? 1 : 0;
+  const parts = scope === 'video' ? (picked ? new Set(doc.scenes.filter(s => its.includes(s.id)).map(s => s.chapter)).size : drawnChapters) : 1, survey = scope === 'video' && (!!brief.trim() || !!pictures.length) ? 1 : 0;
   const most = survey + parts + 2 * rounds * (parts + (scope === 'video' ? 1 : 0));
   const why = !choice.ready ? tr('Pick an engine that is connected first') : !choice.vision ? tr('The engine picked cannot look at pictures')
-    : scope === 'video' && !drawn.length ? tr('No scene of the video is drawn yet') : '';
+    : scope === 'video' && !drawn.length && !picked ? tr('No scene of the video is drawn yet') : '';
   const go = async () => {
     setBusy(true); setError('');
     try {
       const { chat } = await chatApi.reviewLoop(doc.id, {
-        scope, ...(scope === 'chapter' && { chapter }), ...(scope === 'scene' && { scene }), ...(brief.trim() && { brief: brief.trim() }),
+        scope, ...(scope === 'chapter' && { chapter }), ...(scope === 'scene' && { scene }), ...(picked && { take: picked.key }), ...(brief.trim() && { brief: brief.trim() }),
         ...(pictures.length && { images: pictures }), rounds, engine: { engine: choice.engine, model: choice.model || 'opus', ...(choice.effort && { effort: choice.effort }) },
       });
       openChat(chat.id);
@@ -93,6 +102,14 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
       <label className="check"><input type="radio" name="loop-scope" checked={scope === 'video'} disabled={busy} onChange={() => setScope('video')} /><span>{tr('The whole video')}</span>
         <span className="scene-subtle">{drawn.length < doc.scenes.length ? tr('The {n} scenes drawn so far, in {k} chapters, chapter by chapter', { n: drawn.length, k: drawnChapters }) : tr('Every scene, chapter by chapter')}</span></label>
     </fieldset>
+    {versions.length > 0 && <label className="review-loop-take">
+      <span className="field-label">{tr('Which version')}</span>
+      <select value={picked?.key ?? ''} disabled={busy} onChange={e => setTake(e.target.value)}>
+        <option value="">{tr('The takes that play')}</option>
+        {versions.map(t => <option key={t.key} value={t.key}>{t.key}{t.span ? ` · ${tr('one shot through {n} scenes', { n: t.span.length })}` : ''}{t.plays.length ? ` · ${tr('plays')}` : ''}</option>)}
+      </select>
+    </label>}
+    {picked && <p className="scene-subtle">{tr('The fixer changes {take} alone, never what other takes share (the board\'s parts and look, the plan).', { take: picked.key })}</p>}
     <label>
       <span className="field-label">{tr('What it aims for')} <span>{tr('Optional: without it, the reviewer looks for what is wrong')}</span></span>
       <textarea value={brief} rows={3} maxLength={MAX_LOOP_BRIEF} disabled={busy} onChange={e => setBrief(e.target.value)}

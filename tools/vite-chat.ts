@@ -9,9 +9,11 @@
 //   GET  /api/chat/<scope>/<chat>/files/<file>  a file the creator attached to a message
 //   GET  /api/chat/<scope>/<chat>              the chat, and the answer being written ({chat, turn, live})
 //   POST /api/chat/<scope>/review-loop         {scope?: scene | chapter (the default) | video, chapter?, scene?, brief?, images?,
-//                                              rounds?, engine?}: a scene, a chapter or the whole video (its drawn scenes)
+//                                              rounds?, engine?, take?}: a scene, a chapter or the whole video (its drawn scenes)
 //                                              reviewed and improved by two agents in turn, against the creator's aim and
-//                                              pictures when given, in a chat of its own (tools/chat/review-loop.ts): {chat}
+//                                              pictures when given, in a chat of its own (tools/chat/review-loop.ts): {chat};
+//                                              take: one version ("<scene>@<take>") in the scenes of the scope it plays, changed
+//                                              alone, rather than the takes that play
 //   POST /api/chat/<scope>/<chat>/stop         stop the answer being written, and a review loop with it (what it did stays)
 //   POST /api/chat/<scope>/<chat>/engine       {engine: {engine, model, effort?}}: who answers this chat from now on
 //   POST /api/chat/<scope>/<chat>/rename       {title}
@@ -603,7 +605,7 @@ export function chatApi(): Plugin {
           }
           if (m[2] === 'review-loop' && !m[3] && req.method === 'POST') {
             if (scope === LIBRARY_SCOPE) throw fail(400, 'A review loop is on a storyboard.');
-            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { scope?: unknown; chapter?: unknown; scene?: unknown; brief?: unknown; images?: unknown; rounds?: unknown; engine?: unknown };
+            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { scope?: unknown; chapter?: unknown; scene?: unknown; brief?: unknown; images?: unknown; rounds?: unknown; engine?: unknown; take?: unknown };
             const kind: LoopScope = b.scope === 'video' || b.scope === 'scene' ? b.scope : 'chapter';
             const doc = await readStoryboard(scope), motion = await readMotion(scope).catch(() => null);
             const brief = typeof b.brief === 'string' ? b.brief.trim() : '';
@@ -625,6 +627,15 @@ export function chatApi(): Plugin {
               scenes = doc.scenes.filter(x => motion?.play?.[x.id] || sceneLookOf(doc, x.id)?.scenes[x.id]).map(x => x.id); title = 'Whole video';
               if (!scenes.length) throw fail(400, 'No scene of the video is drawn yet: there is nothing to look at.');
             }
+            // one version: the scenes of the scope it plays (a whole video's: every scene it plays)
+            const take = typeof b.take === 'string' && b.take ? b.take : undefined, version = take ? motion?.sequences[take] : undefined;
+            if (take) {
+              if (!version) throw fail(400, `No take "${take}" on this storyboard.`);
+              const its = version.span ?? [version.scene];
+              scenes = kind === 'video' ? its : scenes.filter(id => its.includes(id));
+              if (!scenes.length) throw fail(400, `${take} plays ${its.join(', ')}, none of them in what the loop reviews.`);
+              title += ` · ${take}`;
+            }
             for (const c of await listChats(scope)) {
               const other = await readChat(scope, c.id).catch(() => null);
               if (loopRunning(other)) throw fail(409, `A review loop is working on this storyboard already ("${other!.title}"): stop it first.`);
@@ -632,7 +643,7 @@ export function chatApi(): Plugin {
             const engine = usable(engineOf(b.engine) ?? DEFAULT_ENGINE), now = Date.now(), id = newId(), refs = await savePictures(scope, id, b.images);
             const chat: Chat = {
               id, scope, title: `Review & improve · ${title}`, at: now, updated: now, engine, messages: [], approvals: [], changes: [], cost: 0, auto: true,
-              loop: { kind: 'review', scope: kind, ...(chapter && { chapter }), scenes, ...(brief && { brief }), ...(refs.length && { refs }), round: 1, max: rounds, step: 'review', status: 'running', started: now },
+              loop: { kind: 'review', scope: kind, ...(chapter && { chapter }), scenes, ...(take && { take }), ...(brief && { brief }), ...(refs.length && { refs }), round: 1, max: rounds, step: 'review', status: 'running', started: now },
             };
             await writeChat(chat);
             const pid = await startLoop(scope, chat.id);

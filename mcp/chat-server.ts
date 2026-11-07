@@ -20,7 +20,7 @@ import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, NOTE_RE
 import { currentVersion } from '../src/looks/library.ts';
 import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
-import { alwaysAsks, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
+import { alwaysAsks, pastTake, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
 import { READ_BUDGET, codePart, codeWindow } from '../tools/chat/code-read.ts';
@@ -35,12 +35,25 @@ import { stillsCode } from '../tools/stills-store.ts';
 import { changed, closeFrames, cropPicture, renderStill, sheet, shrinkPictures } from '../tools/sg/frames.ts';
 import { grepBoard } from '../tools/chat/grep.ts';
 import { codeFile, codePath, motionPath, readMotion, spanOf } from '../tools/motion/store.ts';
+import type { MotionDoc } from '../src/mg/types.ts';
 import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
 import { existsSync as fileThere } from 'node:fs';
 import { MAX_DECISION_CHARS, forgetDecision, readDecisions, rememberDecision } from '../tools/chat/decisions.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
 const HERE = SCOPE === '_library' ? undefined : SCOPE;
+/**
+ * The take a review loop on one version works on (ChatLoop.take), read once: every change this chat makes stays inside
+ * it, for the version that plays draws with what the board shares (its types, its turn of the look, the plan).
+ */
+let loopTake: Promise<string | undefined> | undefined;
+const takeOfLoop = () => (loopTake ??= CHAT ? readChat(SCOPE, CHAT).then(c => c.loop?.take, () => undefined) : Promise.resolve(undefined));
+const takeOnly = (take: string, what: string) => `This review loop works on ${take} alone, and ${what} would reach past it: the version that plays draws with what the board shares. Change ${take} itself: ops on its key, its own copy of a part (edit_motion code with key "${take}"), its own turn of the look (edit_motion scene_look with that key), one-off parts and its overlay with that key.`;
+/** The loop's take, when it plays this scene (in its own scene, or anywhere in its span). */
+const loopTakeOf = async (motion: MotionDoc | null, scene: string) => {
+  const take = await takeOfLoop(), seq = take ? motion?.sequences[take] : undefined;
+  return seq && (seq.span ?? [seq.scene]).includes(scene) ? take : undefined;
+};
 
 type Content = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
 const text = (t: string): Content => ({ type: 'text', text: t });
@@ -414,7 +427,7 @@ function createServer() {
       const doc = await board(b), index = doc.scenes.findIndex(x => x.id === scene), s = doc.scenes[index];
       if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
       // a scene played from its motion graph (2D or a 3D world): drawn by the API as the players draw it
-      const motion = await readMotion(b).catch(() => null), take = key ?? motion?.play?.[scene];
+      const motion = await readMotion(b).catch(() => null), take = key ?? await loopTakeOf(motion, scene) ?? motion?.play?.[scene];
       if (key && !motion?.sequences[key]) return fail(`No motion graph "${key}" in ${boardRef(b)}. Its takes of ${scene}: ${Object.keys(motion?.sequences ?? {}).filter(k => motion!.sequences[k].scene === scene).join(', ') || 'none'}.`);
       if (take && motion?.sequences[take]) {
         const d = durationOf(s), r1 = (t: number) => Math.min(d, Math.round(t * 100) / 100);
@@ -726,9 +739,9 @@ function createServer() {
 
   server.registerTool('edit_motion', {
     title: 'Change a motion graph by hand',
-    description: 'On a storyboard made as a motion graph, change what its data cannot: the code itself, as you changed canvas code. Done at once, each one undoable by the creator from the chat. action:\n- code: a type\'s code (key: a take\'s own copy of it; else the board\'s), by edits ([{find, replace}], each find exactly once) or whole; read it first with api GET /api/storyboards/<board>/motion/code?type=<type>&key=<take> (a long one comes as an outline of its functions, by line: then read the part you change with &find=<words in it> or &lines=<first>-<last>). It is checked (the contract; its specimen must build and draw) before it is kept, and its specimen sheet comes back; a 2D part whose code begins with a "// ref: <picture> x <left>–<right>, y <top>–<bottom>" line (percent of the creator\'s picture) also comes back beside that area of the picture and laid over it, with the main colours of each. A board type changes in every scene that places it.\n- fork: copy a board type into one take (key, type), so code edits with key change it there alone.\n- local: a one-off type of a take with free code (key, type, about, code, size?, params?, channels?) and a node of it (node: {id, at: {x, y?, z?}, params?}): anything no part does, built in the look\'s helpers.\n- overlay: a 3D take\'s canvas code drawn over its picture (key, code | edits | clear): function draw(c, s, d, x), c the frame in frame px (1600 × 900), s seconds into the scene (a span\'s: the whole shot), d its length, x.scenes[id] each scene\'s [start, end] and x.word(scene, text, nth) the time a word is spoken; the look\'s code is in scope (P, ease, eio). For what is drawn on the screen rather than in the world: hand-drawn arrows, callouts, a highlight, a sketch.\n- scene_look: a take\'s own turn of the 3D look, on top of the board\'s (key, look: {palette?, tune?, code?} | null).\n(A take may span several scenes, a shot with no cuts: "span": [its scene, the scenes after it] in its graph, one clock through all of them, its word refs naming their scene, a keys clip\'s first key null to move from wherever it is; it plays in every scene of it.)\n- apply_look: the board\'s turn of its look (2D or 3D), everywhere it plays: from a 3D still that tried one (from: <asset>), or look, or clear, or back (the turn before). own: [names of the look\'s helpers] copies them into the turn\'s code, so the board owns them (api GET /api/storyboards/<board>/motion/look/helpers lists what the look defines; ?name= reads one); then edits ([{find, replace}]) change them there, and every part drawn with them changes. A 2D turn is kept only if every part still draws, and the sheets of the parts an edited helper draws come back. This is how what the look draws for every part (a body, a face, the line, the shading) is changed: never by wrapping the canvas or swapping colours in a part.\n- apply_still: a 3D still\'s own code made the video\'s (from: <asset>): its reshaped parts replace the video\'s (every scene that places them changes), and its one-offs the video has no type of become its parts.\n- vector: a thing in a picture (a character, a prop) traced into vector shapes in that picture\'s own shapes and colours, lifted from its ground, kept as the board\'s vector name (lowercase): picture (one of this chat\'s, img-…, or "plan 1" for the storyboard\'s first plan picture), area {x, y, w, h} in percent of it, a box round the thing with a little margin, detail (fine, medium, smooth). Its sheet comes back with a grid in percent of it. A part\'s code draws it with the kit\'s vec(); never draw a traced thing by hand.\n- measure: the other way to draw a thing from a picture, for a character or a prop that has to be drawn by hand to be posed, reshaped and kept whole when it moves: the thing in that picture\'s area (picture, area as for vector) measured into its regions of colour, each outlined as points in the part\'s own units (type: the part it is for, its box the thing\'s box fitted into the part\'s size; name lowercase), colours (how many to group them into, 4–24, 14), mask "all" to keep every piece the subject mask finds; or points {on: [{x, y}, …], off?: [{x, y}, …]} in percent of the area, on the thing and off it, to cut it out with SAM instead (where the subject mask leaves a piece out or takes in something else: one point on each part of it, one on what is not it). Back come the regions as lines and a map of them numbered; write the part\'s code (action code) drawing each of its parts as whole shapes of curves through those points, each region in its own colour, each moving part about its joint; from then on every code edit of that part comes back held up to the regions (how much of each it covers in its colour, and a picture of where it differs): bring the most-off regions closer.\n- vector_parts: the vector\'s parts (name, parts: {<part>: {box: {x, y, w, h}, joint: {x, y}, parent?}} in percent of it, read off its sheet): each shape goes to the smallest box holding its middle, and vec()\'s pose turns a part about its joint (a head on its neck, an arm at its shoulder, a forearm at its elbow, hanging from the arm). Its sheet comes back with the parts tinted.\nThen look_at the scene to see it.',
+    description: 'On a storyboard made as a motion graph, change what its data cannot: the code itself, as you changed canvas code. Done at once, each one undoable by the creator from the chat. action:\n- code: a type\'s code (key: a take\'s own copy of it; else the board\'s), by edits ([{find, replace}], each find exactly once) or whole; read it first with api GET /api/storyboards/<board>/motion/code?type=<type>&key=<take> (a long one comes as an outline of its functions, by line: then read the part you change with &find=<words in it> or &lines=<first>-<last>). It is checked (the contract; its specimen must build and draw) before it is kept, and its specimen sheet comes back; a 2D part whose code begins with a "// ref: <picture> x <left>–<right>, y <top>–<bottom>" line (percent of the creator\'s picture) also comes back beside that area of the picture and laid over it, with the main colours of each. A board type changes in every scene that places it.\n- fork: copy a board type into one take (key, type), so code edits with key change it there alone.\n- copy: a take copied whole under a new name (key: the take; name: the copy\'s take name, "light"), its own types\' code and overlay with it, not played: a version beside the one that plays, to change on its own (a shot copies span and all). Then change the copy alone: ops on its key, scene_look, fork and code with its key, local, overlay; never the board\'s types or the board\'s turn of the look, which the version that plays draws with. It plays when the creator picks it (api POST …/motion/play {scene, key}; a shot\'s copy plays in all its scenes, and the other takes back its place the same way).\n- local: a one-off type of a take with free code (key, type, about, code, size?, params?, channels?) and a node of it (node: {id, at: {x, y?, z?}, params?}): anything no part does, built in the look\'s helpers.\n- overlay: a 3D take\'s canvas code drawn over its picture (key, code | edits | clear): function draw(c, s, d, x), c the frame in frame px (1600 × 900), s seconds into the scene (a span\'s: the whole shot), d its length, x.scenes[id] each scene\'s [start, end] and x.word(scene, text, nth) the time a word is spoken; the look\'s code is in scope (P, ease, eio). For what is drawn on the screen rather than in the world: hand-drawn arrows, callouts, a highlight, a sketch.\n- scene_look: a take\'s own turn of the 3D look, on top of the board\'s (key, look: {palette?, tune?, code?} | null).\n(A take may span several scenes, a shot with no cuts: "span": [its scene, the scenes after it] in its graph, one clock through all of them, its word refs naming their scene, a keys clip\'s first key null to move from wherever it is; it plays in every scene of it.)\n- apply_look: the board\'s turn of its look (2D or 3D), everywhere it plays: from a 3D still that tried one (from: <asset>), or look, or clear, or back (the turn before). own: [names of the look\'s helpers] copies them into the turn\'s code, so the board owns them (api GET /api/storyboards/<board>/motion/look/helpers lists what the look defines; ?name= reads one); then edits ([{find, replace}]) change them there, and every part drawn with them changes. A 2D turn is kept only if every part still draws, and the sheets of the parts an edited helper draws come back. This is how what the look draws for every part (a body, a face, the line, the shading) is changed: never by wrapping the canvas or swapping colours in a part.\n- apply_still: a 3D still\'s own code made the video\'s (from: <asset>): its reshaped parts replace the video\'s (every scene that places them changes), and its one-offs the video has no type of become its parts.\n- vector: a thing in a picture (a character, a prop) traced into vector shapes in that picture\'s own shapes and colours, lifted from its ground, kept as the board\'s vector name (lowercase): picture (one of this chat\'s, img-…, or "plan 1" for the storyboard\'s first plan picture), area {x, y, w, h} in percent of it, a box round the thing with a little margin, detail (fine, medium, smooth). Its sheet comes back with a grid in percent of it. A part\'s code draws it with the kit\'s vec(); never draw a traced thing by hand.\n- measure: the other way to draw a thing from a picture, for a character or a prop that has to be drawn by hand to be posed, reshaped and kept whole when it moves: the thing in that picture\'s area (picture, area as for vector) measured into its regions of colour, each outlined as points in the part\'s own units (type: the part it is for, its box the thing\'s box fitted into the part\'s size; name lowercase), colours (how many to group them into, 4–24, 14), mask "all" to keep every piece the subject mask finds; or points {on: [{x, y}, …], off?: [{x, y}, …]} in percent of the area, on the thing and off it, to cut it out with SAM instead (where the subject mask leaves a piece out or takes in something else: one point on each part of it, one on what is not it). Back come the regions as lines and a map of them numbered; write the part\'s code (action code) drawing each of its parts as whole shapes of curves through those points, each region in its own colour, each moving part about its joint; from then on every code edit of that part comes back held up to the regions (how much of each it covers in its colour, and a picture of where it differs): bring the most-off regions closer.\n- vector_parts: the vector\'s parts (name, parts: {<part>: {box: {x, y, w, h}, joint: {x, y}, parent?}} in percent of it, read off its sheet): each shape goes to the smallest box holding its middle, and vec()\'s pose turns a part about its joint (a head on its neck, an arm at its shoulder, a forearm at its elbow, hanging from the arm). Its sheet comes back with the parts tinted.\nThen look_at the scene to see it.',
     inputSchema: z.object({
-      board: boardArg, action: z.enum(['code', 'fork', 'local', 'overlay', 'scene_look', 'apply_look', 'apply_still', 'vector', 'vector_parts', 'measure']), why: z.string().min(1).max(300).describe('What it changes, in a line, as the creator will read it.'),
+      board: boardArg, action: z.enum(['code', 'fork', 'copy', 'local', 'overlay', 'scene_look', 'apply_look', 'apply_still', 'vector', 'vector_parts', 'measure']), why: z.string().min(1).max(300).describe('What it changes, in a line, as the creator will read it.'),
       type: z.string().max(80).optional(), key: z.string().max(120).optional(),
       edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).max(40).optional(), code: z.string().max(80_000).optional(),
       about: z.string().max(2000).optional(), size: z.tuple([z.number(), z.number()]).optional(), params: z.record(z.string(), z.any()).optional(), channels: z.record(z.string(), z.any()).optional(),
@@ -743,16 +756,28 @@ function createServer() {
       parts: z.record(z.string(), z.object({ box: z.object({ x: z.number(), y: z.number(), w: z.number(), h: z.number() }), joint: z.object({ x: z.number(), y: z.number() }), parent: z.string().max(30).optional() })).optional(),
       own: z.array(z.string().min(1).max(80)).max(20).optional().describe('apply_look: the look\'s helpers to copy into the board\'s turn, to change there with edits.'),
     }),
-  }, async (a) => {
+  }, async (given) => {
+    let a = given;
     const b = a.board;
     try {
       const motion = await readMotion(b);
       if (!motion) return fail(`${boardRef(b)} is not made as a motion graph.`);
+      // a review loop on one version changes that take alone: its own copy of a board type, copied into it first
+      const version = await takeOfLoop();
+      let fork = false;
+      if (version) {
+        if (a.action === 'apply_look' || a.action === 'apply_still' || a.action === 'copy') return fail(takeOnly(version, a.action === 'apply_look' ? 'the board\'s turn of the look' : a.action === 'apply_still' ? 'a still\'s parts made the video\'s' : 'another take'));
+        if (['code', 'fork', 'local', 'overlay', 'scene_look'].includes(a.action)) {
+          if (a.key && a.key !== version) return fail(takeOnly(version, `a change to ${a.key}`));
+          a = { ...a, key: version };
+          fork = a.action === 'code' && !!a.type && !motion.sequences[version]?.components?.[a.type] && !!motion.components[a.type]?.code;
+        }
+      }
       // the files this change may write, as they are now, to put back on undo
       const files = [motionPath(b)];
       const own = a.key ? motion.sequences[a.key]?.components?.[a.type ?? ''] : undefined;
       if (a.action === 'code' && a.type) files.push(codePath(b, own?.code?.file ?? motion.components[a.type]?.code?.file ?? codeFile(a.type)));
-      if ((a.action === 'fork' || a.action === 'local') && a.type && a.key) files.push(codePath(b, codeFile(a.type, a.key)));
+      if ((a.action === 'fork' || a.action === 'local' || fork) && a.type && a.key) files.push(codePath(b, codeFile(a.type, a.key)));
       if (a.action === 'overlay' && a.key) files.push(codePath(b, motion.sequences[a.key]?.overlay?.file ?? `${a.key}/overlay.js`));
       if ((a.action === 'vector' || a.action === 'vector_parts') && a.name) files.push(codePath(b, motion.vectors?.[a.name]?.file ?? `vectors/${a.name}.json`));
       if (a.action === 'measure' && a.name) files.push(codePath(b, `measures/${a.name}/measure.json`));
@@ -770,8 +795,10 @@ function createServer() {
       if (a.action === 'apply_still' && a.from) { for (const t of motion.stills?.[a.from]?.parts ?? []) if (motion.components[t]?.code) files.push(codePath(b, motion.components[t].code!.file)); for (const o of motion.stills?.[a.from]?.oneoffs ?? []) if (!motion.components[o.type]) files.push(codePath(b, codeFile(o.type))); }
       const read = async (f: string) => (fileThere(f) ? await readFile(f, 'utf8') : null);
       const was = await Promise.all(files.map(read));
+      if (fork) await api('POST', `${boardPath(b)}/motion/fork`, { key: a.key, type: a.type });
       const body: Record<string, unknown> = a.action === 'code' ? { type: a.type, key: a.key, ...(a.code !== undefined ? { code: a.code } : { edits: a.edits }) }
         : a.action === 'fork' ? { key: a.key, type: a.type }
+        : a.action === 'copy' ? { from: a.key, take: a.name }
         : a.action === 'local' ? { key: a.key, type: a.type, about: a.about, code: a.code, size: a.size, params: a.params, channels: a.channels, node: a.node }
         : a.action === 'overlay' ? { key: a.key, ...(a.clear ? { clear: true } : a.code !== undefined ? { code: a.code } : { edits: a.edits }) }
         : a.action === 'scene_look' ? { key: a.key, look: a.look ?? null }
@@ -780,17 +807,24 @@ function createServer() {
         : a.action === 'measure' ? { name: a.name, ...(a.type && { type: a.type }), picture, ...(a.area && { area: [a.area.x / 100, a.area.y / 100, Math.min(1, (a.area.x + a.area.w) / 100), Math.min(1, (a.area.y + a.area.h) / 100)] }), ...(a.detail && { detail: a.detail }), ...(a.colours && { colours: a.colours }), ...(a.mask && { mask: a.mask }), ...(a.points && { points: { on: a.points.on.map(q => [q.x / 100, q.y / 100]), off: (a.points.off ?? []).map(q => [q.x / 100, q.y / 100]) } }) }
         : a.action === 'vector_parts' ? { name: a.name, parts: Object.fromEntries(Object.entries(a.parts ?? {}).map(([n, p]) => [n, { box: [p.box.x / 100, p.box.y / 100, (p.box.x + p.box.w) / 100, (p.box.y + p.box.h) / 100], joint: [p.joint.x / 100, p.joint.y / 100], ...(p.parent && { parent: p.parent }) }])) }
         : { ...(a.from && { from: a.from }), ...(a.look && { look: a.look }), ...(a.clear && { clear: true }), ...(a.back && { back: true }), ...(a.name && { name: a.name }), ...(a.own?.length && { own: a.own }), ...(a.edits?.length && { edits: a.edits }) };
-      const route = { code: 'code', fork: 'fork', local: 'local', overlay: 'overlay', scene_look: 'scene-look', apply_look: 'look/apply', apply_still: 'still/apply-parts', vector: 'vector', vector_parts: 'vector/parts', measure: 'measure' }[a.action];
-      const r = await api<Record<string, unknown>>('POST', `${boardPath(b)}/motion/${route}`, body);
-      const after = await Promise.all(files.map(read));
-      // the texts kept in the chat's folder, the change naming them: a motion graph is megabytes, and the chat file is read every second
-      const keep = (t: string | null) => (CHAT ? keepText(SCOPE, CHAT, t) : t);
-      const touched = await Promise.all(files.flatMap((f, i) => was[i] === after[i] ? [] : [(async () => ({ path: path.relative(DATA_ROOT, f), was: await keep(was[i]), after: await keep(after[i]) }))()]));
-      if (touched.length) await change(b, a.why, { kind: 'motion-files', files: touched });
+      const route = { code: 'code', fork: 'fork', copy: 'copy', local: 'local', overlay: 'overlay', scene_look: 'scene-look', apply_look: 'look/apply', apply_still: 'still/apply-parts', vector: 'vector', vector_parts: 'vector/parts', measure: 'measure' }[a.action];
+      // the files it wrote as they were and as it left them, kept to put back on undo
+      const record = async (why: string) => {
+        const after = await Promise.all(files.map(read));
+        // the texts kept in the chat's folder, the change naming them: a motion graph is megabytes, and the chat file is read every second
+        const keep = (t: string | null) => (CHAT ? keepText(SCOPE, CHAT, t) : t);
+        const touched = await Promise.all(files.flatMap((f, i) => was[i] === after[i] ? [] : [(async () => ({ path: path.relative(DATA_ROOT, f), was: await keep(was[i]), after: await keep(after[i]) }))()]));
+        if (touched.length) await change(b, why, { kind: 'motion-files', files: touched });
+      };
+      // a fork made for a code edit that is not kept stays, to take back on its own
+      const r = await api<Record<string, unknown>>('POST', `${boardPath(b)}/motion/${route}`, body).catch(async (e: Error) => { if (fork) await record(`${a.type} copied into ${a.key}, for a change that was not kept`); throw e; });
+      // the files a copy made (none before it): taken away with it on undo
+      if (a.action === 'copy') for (const f of (r.files as string[] | undefined) ?? []) { files.push(codePath(b, f)); was.push(null); }
+      await record(a.why);
       const { specimen, compare, specimens, sheet: vsheet, measuredImage, map, ...said } = r as { specimen?: string; compare?: string; specimens?: { type: string; sheet: string }[]; sheet?: string; measuredImage?: string; map?: string };
       const pictures = [specimen, compare, measuredImage, map, vsheet, ...(specimens ?? []).map(x => x.sheet)].filter((x): x is string => typeof x === 'string' && x.startsWith('data:'));
       const shown = [...(compare ? ['its sheet, then the part beside the area of the creator\'s picture its ref line names and laid over it'] : []), ...(measuredImage ? ['the part held up to its measure: the area, the part at rest, where they differ'] : []), ...(map ? ['the measure\'s map: the area, then its regions numbered, under the part\'s units'] : []), ...(specimens?.length ? [`the sheets of ${specimens.map(x => x.type).join(' and ')}, drawn with the changed helpers`] : [])];
-      const out = text(`Done: ${a.why}. ${JSON.stringify(said)}.${shown.length ? ` Below: ${shown.join('; ')}.` : ''} Look at the scene with look_at to see it${a.action === 'code' && !a.key ? ' (a board type: every scene that places it)' : ''}.`);
+      const out = text(`Done: ${a.why}.${fork ? ` (${a.type} was copied into ${a.key} first: the board's stays as it is.)` : ''} ${JSON.stringify(said)}.${shown.length ? ` Below: ${shown.join('; ')}.` : ''} Look at the scene with look_at to see it${a.action === 'code' && !a.key ? ' (a board type: every scene that places it)' : ''}.`);
       return done(out, ...pictures.map(x => ({ type: 'image' as const, data: x.replace(/^data:image\/\w+;base64,/, ''), mimeType: x.slice(5, x.indexOf(';')) })));
     } catch (e) { return fail((e as Error).message); }
   });
@@ -801,6 +835,8 @@ function createServer() {
     inputSchema: z.object({ board: boardArg, scene: sceneArg, edit: z.record(z.string(), z.unknown()), why: z.string().min(1).max(400) }),
   }, async ({ board: b, scene, edit, why }) => {
     try {
+      const version = await takeOfLoop();
+      if (version) return fail(takeOnly(version, 'the scene\'s plan, which every take of it plays from,'));
       const doc = await api<StoryboardDoc>('GET', boardPath(b)), s = doc.scenes.find(x => x.id === scene);
       if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
       const before = Object.fromEntries(Object.keys(edit).map(k => [k, fieldOf(s, k)]));
@@ -939,7 +975,7 @@ function createServer() {
         box = inFrame(area);
         const { x, y, w, h } = box;
         // what the area covers, as the player names it: the nodes of a motion graph's frame at that moment
-        const motion = await readMotion(b).catch(() => null), take = motion?.play?.[s.id], seq = take ? motion?.sequences[take] : undefined;
+        const motion = await readMotion(b).catch(() => null), take = await loopTakeOf(motion, s.id) ?? motion?.play?.[s.id], seq = take ? motion?.sequences[take] : undefined;
         if (take && seq) {
           try {
             const off = (seq.span?.length ?? 0) > 1 ? spanOf(doc, seq).find(v => v.scene.id === s.id)?.at ?? 0 : 0;
@@ -971,8 +1007,10 @@ function createServer() {
         place += `, with ${picked} (${cut ? `x ${cut.x}–${cut.x + cut.w}%, y ${cut.y}–${cut.y + cut.h}% of ${ref.image}` : ref.image}) as how it should look`;
       }
       // (the area last: the player reads it off the end)
+      const version = await takeOfLoop();
       const lines = [`${kind ? `[${kind}] ` : ''}${words.trim()}`,
         ...(picked ? [`[Reference: ${picked}, ${ref!.area ? 'cut from' : 'the whole of'} ${ref!.image}]`] : []),
+        ...(version ? [`[Take: ${version}]`] : []),
         box ? `[Area: x ${box.x}–${box.x + box.w}%, y ${box.y}–${box.y + box.h}% of the frame${covers.length ? `; covers ${covers.join(', ')}` : ''}]` : '[Across every scene the loop reviews]'];
       const r2 = (v: number) => Math.round(v * 100) / 100, id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
       const after = await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { add: [{ id, start: r2(start), end: r2(end), text: lines.join('\n').slice(0, MAX_NOTE_CHARS), at: Date.now(), by: NOTE_REVIEWER, ...(picture && { images: [picture] }) }] } });
@@ -1089,6 +1127,9 @@ function createServer() {
       try { const r = await api('POST', p, body ?? {}); return done(text(`Done at once (stopping needs no OK): ${clip(typeof r === 'string' ? r : JSON.stringify(r), 2000)}`)); }
       catch (e) { return fail((e as Error).message); }
     }
+    // A review loop on one version changes that take alone: its graph, its own parts and look; stills and pictures traced add only.
+    const version = await takeOfLoop(), past = version && pastTake(version, method, bare, body);
+    if (past) return fail(takeOnly(version!, past));
     // A sketch made a scene's drawing spends nothing, and the drawing before it is kept: it happens at once, to take back.
     const fromSketch = method === 'POST' && /^\/api\/storyboards\/([^/]+)\/look2d\/from-sketch$/.exec(bare);
     if (fromSketch) {

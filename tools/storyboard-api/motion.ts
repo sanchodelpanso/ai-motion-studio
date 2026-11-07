@@ -15,7 +15,7 @@ import { listLibraryLooks } from '../look-library-store.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
 import { applyStillParts, makeStill, stillCode, type StillRequest } from '../motion/still3d.ts';
 import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
-import { addLocalType, applyLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, typeHistory } from '../motion/edits.ts';
+import { addLocalType, applyLook, copyTake, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
 import { during } from '../activity.ts';
 import { codePart } from '../chat/code-read.ts';
 import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
@@ -28,7 +28,7 @@ async function shotOf(board: string, scene: string): Promise<{ key: string; span
 }
 /** Why a scene inside a shot is not given a take of its own: it is restaged in the shot (or cut, when the creator asks). */
 const inShotError = (scene: string, shot: { key: string; span: string[] }, what: string) =>
-  `${scene} plays inside ${shot.key}, one shot with no cuts through ${shot.span.length} scenes (${shot.span[0]} … ${shot.span.at(-1)}): to ${what} would cut the shot at both ends, and the new take would start from nothing, without the shot's world or look. Restage it in ${shot.key} itself: the parts it needs by hand (edit_motion code on the board's types, so each thing stays one model wherever it appears), ops on ${shot.key}'s clips on the scene's words, its overlay; its stills start from the shot (still3d from: {key: "${shot.key}", at}). Send cut: true only when the creator asks for a cut there.`;
+  `${scene} plays inside ${shot.key}, one shot with no cuts through ${shot.span.length} scenes (${shot.span[0]} … ${shot.span.at(-1)}): to ${what} would cut the shot at both ends, and the new take would start from nothing, without the shot's world or look. Restage it in ${shot.key} itself: the parts it needs by hand (edit_motion code on the board's types, so each thing stays one model wherever it appears), ops on ${shot.key}'s clips on the scene's words, its overlay; its stills start from the shot (still3d from: {key: "${shot.key}", at}). To try a version of it while ${shot.key} plays on as it is, copy the shot (edit_motion copy) and change the copy alone. Send cut: true only when the creator asks for a cut there.`;
 
 /**
  *   POST  /api/storyboards/<name>/approach                {approach}: how the board is shown (library/approaches), until its
@@ -88,6 +88,11 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *   GET   /api/storyboards/<name>/motion/history?type=&key=  a type's earlier code, each version kept by a hand edit
  *   POST  /api/storyboards/<name>/motion/history/restore  {type, key?, at}: a kept version put back (the code now is kept)
  *   POST  /api/storyboards/<name>/motion/fork             {key, type}: a board type copied into the take, to change there alone
+ *   GET   /api/storyboards/<name>/motion/takes            the board's takes in short: each one's key, scene, span (one shot through
+ *                                                         several scenes) and the scenes it plays
+ *   POST  /api/storyboards/<name>/motion/copy             {from, take}: the take copied whole as "<scene>@<take>", its own types'
+ *                                                         code and overlay with it, not played: a version beside the one that
+ *                                                         plays, to change on its own (a shot copies span and all)
  *   POST  /api/storyboards/<name>/motion/local            {key, type, about, code, size?, params?, channels?, node?: {id, at,
  *                                                         params?}}: a one-off type of the take with free code, and its node
  *   POST  /api/storyboards/<name>/motion/overlay          {key, code? | edits? | clear: true}: a 3D take's canvas code over its
@@ -397,7 +402,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     return reply(res, 200, await startComponentsJob(board, body.key, { engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
   }
-  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|local|overlay|scene-look|look\/apply|look\/knobs|look\/helpers|compare|history|history\/restore)(?:\?.*)?$/.exec(url);
+  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|copy|takes|local|overlay|scene-look|look\/apply|look\/knobs|look\/helpers|compare|history|history\/restore)(?:\?.*)?$/.exec(url);
   if (ed) {
     const board = decodeURIComponent(ed[1]), what = ed[2];
     if (req.method === 'GET' && what === 'code') {
@@ -417,6 +422,11 @@ export const motionRoutes: Routes = async (req, res, url) => {
       return reply(res, 200, { ...c, ...read(c.code) });
     }
     if (req.method === 'GET' && what === 'look/knobs') return reply(res, 200, await lookKnobs(board));
+    if (what === 'takes') {
+      if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' });
+      const motion = await readMotion(board);
+      return reply(res, 200, { takes: motion ? takesOf(motion) : [] });
+    }
     if (req.method === 'GET' && what === 'look/helpers') {
       const q = new URL(req.url ?? url, 'http://localhost').searchParams, unknown = [...q.keys()].filter(k => !['name', 'from'].includes(k));
       if (unknown.length) return reply(res, 400, { error: `?name=<helper>: one of them as code (&from=<character> for the rest of a long one); none: what the look defines and what the board owns (not ${unknown.map(k => `?${k}=`).join(', ')}).` });
@@ -450,6 +460,10 @@ export const motionRoutes: Routes = async (req, res, url) => {
       if (what === 'fork') {
         if (!str(b.key) || !str(b.type)) return reply(res, 400, { error: '{key, type}: the take, and the board type to copy into it.' });
         return reply(res, 200, await forkType(board, b.key as string, b.type as string));
+      }
+      if (what === 'copy') {
+        if (!str(b.from) || !str(b.take)) return reply(res, 400, { error: '{from, take}: the take to copy ("<scene>@<take>"), and the copy\'s take name ("light", "v2").' });
+        return reply(res, 200, await copyTake(board, b.from as string, b.take as string));
       }
       if (what === 'local') {
         if (!str(b.key) || !str(b.type) || !str(b.about) || typeof b.code !== 'string') return reply(res, 400, { error: '{key, type, about, code, size?, params?, channels?, node?: {id, at: {x, y?, z?}, params?}}.' });

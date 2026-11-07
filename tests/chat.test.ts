@@ -771,6 +771,66 @@ test('a review loop on the whole video, with an aim and a picture: a first look,
   assert.match(after.messages.at(-1)!.text, /Review loop done: nothing is open \(2 comments in 1 round, every fix accepted\)/);
 });
 
+test('a version beside the take that plays: a shot copied whole with its own code, not played; a loop on it looks at it and changes it alone', async () => {
+  const { copyTake, takesOf } = await import('../tools/motion/edits.ts');
+  const { readMotion, writeMotion, codePath } = await import('../tools/motion/store.ts');
+  const { reviewTask, fixTask, groupsOf, versionOf, momentsOf } = await import('../tools/chat/review-loop.ts');
+  const { pastTake } = await import('../src/chat/types.ts');
+  // a shot through the first two scenes, with a part of its own and an overlay, playing both
+  const shot = 'two-questions@shot', span = ['two-questions', 'memory-layout'];
+  await mkdir(path.dirname(codePath('dst-board', `${shot}/chip.js`)), { recursive: true });
+  await writeFile(codePath('dst-board', `${shot}/chip.js`), 'export function build() {}');
+  await writeFile(codePath('dst-board', `${shot}/overlay.js`), 'function draw(c, s, d) {}');
+  await writeMotion('dst-board', { version: 1, look: { library: 'black-studio', dim: '3d' }, components: {}, play: { 'two-questions': shot, 'memory-layout': shot },
+    sequences: { [shot]: { scene: 'two-questions', span, length: 20, instances: [], clips: [], dim: '3d', look: { tune: { light: 1 } },
+      components: { chip: { about: 'a chip', size: [10, 10], params: {}, channels: {}, code: { file: `${shot}/chip.js` } } }, overlay: { file: `${shot}/overlay.js` } } } } as never);
+
+  const r = await copyTake('dst-board', shot, 'light');
+  assert.equal(r.key, 'two-questions@light');
+  assert.deepEqual(r.files, ['two-questions@light/chip.js', 'two-questions@light/overlay.js']);
+  const motion = (await readMotion('dst-board'))!, copy = motion.sequences['two-questions@light'];
+  assert.deepEqual(copy.span, span);
+  assert.deepEqual(copy.look, { tune: { light: 1 } });
+  assert.equal(copy.components!.chip.code!.file, 'two-questions@light/chip.js');
+  assert.equal(copy.overlay!.file, 'two-questions@light/overlay.js');
+  assert.match(copy.made!.notes!, /a copy of two-questions@shot/);
+  // its own files are its own: changing the copy's leaves the shot's as it was; the shot plays on
+  await writeFile(codePath('dst-board', copy.components!.chip.code!.file), 'export function build() { /* light */ }');
+  assert.equal(await readFile(codePath('dst-board', `${shot}/chip.js`), 'utf8'), 'export function build() {}');
+  assert.deepEqual(motion.play, { 'two-questions': shot, 'memory-layout': shot });
+  assert.deepEqual(takesOf(motion).map(t => [t.key, t.span?.length, t.plays]), [[shot, 2, span], ['two-questions@light', 2, []]]);
+  await assert.rejects(copyTake('dst-board', shot, 'light'), /exists already/);
+  await assert.rejects(copyTake('dst-board', shot, 'a b'), /letters, digits and dashes/);
+
+  // a loop on the version: each scene drawn by it, the reviewer told to judge it, the fixer to change it alone
+  const doc = await readStoryboard('dst-board');
+  const loop = { kind: 'review' as const, scope: 'chapter' as const, chapter: 'memory', scenes: ['memory-layout'], take: 'two-questions@light', round: 1, max: 3, step: 'review' as const, status: 'running' as const, started: 1 };
+  assert.ok(momentsOf(doc, motion, doc.scenes[1], loop.take).length > 0);
+  const review = reviewTask(doc, motion, loop);
+  assert.match(review, /memory-layout .*drawn by the version two-questions@light \(one shot from two-questions/);
+  assert.match(review, /This loop works on the take two-questions@light, a version beside the one that plays: look_at draws it here/);
+  assert.match(reviewTask(doc, motion, { ...loop, take: undefined }), /played by two-questions@shot/);
+  const all = { all: true as const, label: 'chapter 2, across every scene', scenes: groupsOf(doc, loop)[0].scenes };
+  const note = { id: 'rvt1', n: 1, start: doc.scenes[1].start, end: doc.scenes[1].end, text: '[light] Flat.\n[Across every scene the loop reviews]', at: 2, by: 'Reviewer' };
+  const fix = fixTask(doc, motion, loop, [note], all);
+  assert.match(fix, /changes it alone \(the tools refuse the rest\)[^]*the version that plays draws with those/);
+  assert.match(fix, /once \(two-questions@light's own turn of the look and its own copies of the parts\)/);
+  assert.deepEqual(versionOf({}, 'fixer', motion), []);
+
+  // what the chat's api may do in such a loop: the take's own graph, parts and look, and what only adds
+  const at = '/api/storyboards/dst-board/motion';
+  assert.equal(pastTake(loop.take, 'POST', `${at}/ops`, { key: loop.take, ops: [] }), null);
+  assert.equal(pastTake(loop.take, 'POST', `${at}/scene-look`, { key: loop.take, look: null }), null);
+  assert.equal(pastTake(loop.take, 'POST', `${at}/still`, { scene: 'two-questions' }), null);
+  assert.equal(pastTake(loop.take, 'POST', `${at}/${encodeURIComponent(loop.take)}/frames`, {}), null);
+  assert.equal(pastTake(loop.take, 'GET', `${at}/look/knobs`, undefined), null);
+  assert.equal(pastTake(loop.take, 'POST', `${at}/ops`, { key: shot, ops: [] }), `a change to ${shot}`);
+  assert.equal(pastTake(loop.take, 'POST', `${at}/code`, { type: 'chip', edits: [] }), 'a change to the board\'s own');
+  for (const p of [`${at}/look/apply`, `${at}/play`, `${at}/still/apply-parts`, `${at}/share`, '/api/storyboards/dst-board/regenerate'])
+    assert.equal(pastTake(loop.take, 'POST', p, {}), `POST ${p}`);
+  assert.equal(pastTake(loop.take, 'DELETE', `${at}/vector?name=x`, undefined), `DELETE ${at}/vector`);
+});
+
 test('a guide without some of its parts: the part under each heading runs to the next heading', async () => {
   const { withoutParts } = await import('../tools/chat/prompt.ts');
   const guide = 'Opening line.\n\nTHE STUDIO\nWhat it is.\n\nBUDGET\nFive dollars.\n\nHOW TO ANSWER\n- Short.';

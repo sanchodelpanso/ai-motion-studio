@@ -1,12 +1,13 @@
 // Edits to a motion graph past its data, made by hand (the chat's edit_motion, the routes under …/motion/): a type's code
-// read and changed in place (edits or whole), a board type copied into one take to change it there alone, a one-off
+// read and changed in place (edits or whole), a board type copied into one take to change it there alone, a take copied
+// whole under a new name (a version beside the one that plays), a one-off
 // type of a take with free code, a take's canvas overlay, a take's own turn of the 3D look and the board's turn of its
 // look (2D or 3D), where the helpers of the look the board owns are put anew. Every code change keeps the code it
 // replaced under the code folder's _history/, and is checked before it is kept: the contract's rules, and its specimen
 // drawn in the look (a type that does not build or draw is not kept; a 2D one also comes back held up to the creator's
 // picture, where its ref line says it is in them).
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { code3dProblems, codeProblems } from '../../src/mg/component-prompt.ts';
 import { topLevel } from '../../src/storyboard/canvas-objects.ts';
@@ -16,7 +17,7 @@ import { KIT_DEFS } from '../../src/mg/kit.ts';
 import type { ChannelSpec, ComponentDef, Instance, LookPatch, MotionDoc, ParamSpec, Value } from '../../src/mg/types.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { readLook3d, is3d } from './looks3d.ts';
-import { codeFile, codePath, componentsOf, lookCodeOf, readMotion, writeMotion } from './store.ts';
+import { codeFile, codePath, componentsOf, lookCodeOf, readMotion, sheetFile, writeMotion } from './store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
 import { partCheck } from './component-agent.ts';
 import { checkLines } from './measures.ts';
@@ -117,6 +118,46 @@ export async function forkType(board: string, key: string, type: string) {
   seq.components = { ...seq.components, [type]: { ...rest, code: { file }, made: { by: 'hand', at: Date.now() } as never } };
   await writeMotion(board, motion);
   return { key, type, file };
+}
+
+/** The board's takes in short: each one's scene, the scenes it spans when it is one shot through several, and which it plays. */
+export function takesOf(motion: MotionDoc) {
+  return Object.entries(motion.sequences).map(([key, s]) => ({
+    key, scene: s.scene, dim: s.dim ?? '2d' as const, ...(s.span && s.span.length > 1 && { span: s.span }),
+    plays: (s.span ?? [s.scene]).filter(id => motion.play?.[id] === key),
+  }));
+}
+
+/**
+ * A take copied under a new name, beside the one it is copied from and not played: a version to change on its own (its
+ * own turn of the look, its own copies of parts, its overlay) while the other plays on as it is. A shot (a take spanning
+ * several scenes) copies whole, span and all. Its own types' code and its overlay are copied into its own folder, so
+ * an edit of either never reaches the other.
+ */
+export async function copyTake(board: string, from: string, take: string) {
+  const motion = await motionOf(board), seq = seqOf(motion, from);
+  if (!/^[a-z0-9][\w-]{0,39}$/i.test(take)) throw fail(400, 'A take\'s name is letters, digits and dashes ("light", "v2").');
+  const key = `${seq.scene}@${take}`;
+  if (motion.sequences[key]) throw fail(409, `${key} exists already: name the copy otherwise.`);
+  const copy = structuredClone(seq), files: string[] = [];
+  const own = async (file: string) => {
+    const to = `${key}/${file.startsWith(`${from}/`) ? file.slice(from.length + 1) : path.basename(file)}`;
+    await mkdir(path.dirname(codePath(board, to)), { recursive: true });
+    await copyFile(codePath(board, file), codePath(board, to));
+    files.push(to);
+    return to;
+  };
+  for (const [type, d] of Object.entries(copy.components ?? {})) {
+    if (!d.code) continue;
+    d.code = { ...d.code, file: await own(d.code.file) };
+    // its specimen sheet with it, for the components page (drawn again on its next edit anyway)
+    await mkdir(path.dirname(sheetFile(board, type, key)), { recursive: true }).then(() => copyFile(sheetFile(board, type, from), sheetFile(board, type, key))).catch(() => undefined);
+  }
+  if (copy.overlay) copy.overlay = { file: await own(copy.overlay.file) };
+  copy.made = { by: 'hand', at: Date.now(), notes: `a copy of ${from}` };
+  motion.sequences[key] = copy;
+  await writeMotion(board, motion);
+  return { key, from, files, ...(copy.span && copy.span.length > 1 && { span: copy.span }), plays: false };
 }
 
 /** A one-off type of a take with free code (3D or 2D as the take is), and a node of it placed, if asked. */

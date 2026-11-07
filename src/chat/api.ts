@@ -24,9 +24,10 @@ export const chatApi = {
   reschedule: (scope: string, chat: string, scheduled: string, when: number) => post<{ scheduled: ChatScheduled[] }>(at(scope, chat, 'reschedule'), { scheduled, at: when }),
   /**
    * A scene, a chapter or the whole video reviewed and improved by two agents in turn, in a chat of its own
-   * (tools/chat/review-loop.ts), against the creator's aim and pictures (data: URLs) when given.
+   * (tools/chat/review-loop.ts), against the creator's aim and pictures (data: URLs) when given; take: one version of
+   * its scenes, changed alone, rather than the takes that play.
    */
-  reviewLoop: (scope: string, o: { scope: LoopScope; chapter?: string; scene?: string; brief?: string; images?: { data: string; name?: string }[]; rounds?: number; engine: ChatEngine }) =>
+  reviewLoop: (scope: string, o: { scope: LoopScope; chapter?: string; scene?: string; brief?: string; images?: { data: string; name?: string }[]; rounds?: number; engine: ChatEngine; take?: string }) =>
     post<{ chat: Chat }>(at(scope, 'review-loop'), o),
   stop: (scope: string, chat: string) => post(at(scope, chat, 'stop')),
   engine: (scope: string, chat: string, engine: ChatEngine) => post<Chat>(at(scope, chat, 'engine'), { engine }),
