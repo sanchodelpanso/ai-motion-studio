@@ -31,6 +31,7 @@ import MotionGraph from './MotionGraph.tsx';
 import MotionComponents from './MotionComponents.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
 import { ReviewLoopButton } from './ReviewLoop.tsx';
+import { TakePicker } from './TakePicker.tsx';
 import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from './chapter-draft.ts';
 import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
@@ -1160,6 +1161,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   onChange={e => { setPlaying(false); seek(play.scenes[index].start + Number(e.target.value)); }} />
               </div> : <span className="spacer" />}
               {playerTools}
+              {/* the take the scene plays, picked here as in the Motion graph: a shot in every scene it spans */}
+              {graphBased && s && <TakePicker doc={doc} scene={s.id} playing={graphs.get(s.id)?.played.key} />}
               <SceneCommentsButton index={index} open={animaticPanel === 'comments'} count={sceneAgentOpen + sceneReviewersOpen} onToggle={() => toggleAnimaticPanel('comments')}
                 countTitle={[`${sceneAgentOpen} ${tr('for the agent')}`, sceneReviewersOpen ? `${sceneReviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ')} />
               <button className="icon" aria-pressed={notesOnVideo} onClick={() => setNotesOnVideo(!notesOnVideo)} aria-label={tr('Comments on the video')}

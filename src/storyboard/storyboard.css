@@ -105,6 +105,15 @@ body.sb-body #root { height: auto; min-height: 100%; }
 /* The play triangle's weight sits left of its box: nudged toward its point so it looks centred. */
 :is(.sb .controls, .sb .review-controls) button.primary svg.lucide-play { translate: 1px 0; }
 .sb .controls button[aria-pressed="true"], .sb .controls button[aria-checked="true"] { border-color: var(--cyan); color: var(--cyan); }
+/* the take the scene plays, picked from the board's frame: a menu opening up over the player */
+.sb .take-pick { position: relative; }
+.sb .controls .take-pick > button b { font-weight: 600; }
+.sb .take-pick-menu { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 40; width: 260px; display: grid; gap: 4px; padding: 10px; border: 1px solid #3A4149; border-radius: 18px; background: var(--panel2, var(--panel)); box-shadow: 0 14px 40px #0009; }
+.sb .controls .take-pick-menu button { display: grid; gap: 2px; height: auto; padding: 8px 10px; text-align: left; background: var(--ground); border-radius: 7px; }
+.sb .controls .take-pick-menu button:hover, .sb .controls .take-pick-menu button:focus-visible { border-color: var(--cyan); }
+.sb .take-pick-menu button b { font-size: var(--text-caption); font-weight: 600; }
+.sb .take-pick-menu button span { font-size: var(--text-caption); line-height: 1.35; color: var(--soft); }
+.sb .take-pick-menu .hint { margin: 4px 0 0; font-size: var(--text-label); }
 .sb .controls button:disabled { opacity: .4; cursor: default; }
 .sb .controls button:focus-visible, .sb .controls select:focus-visible, .sb .card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .sb .controls .views { display: inline-flex; }

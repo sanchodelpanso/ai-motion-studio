@@ -191,8 +191,8 @@ export const motionApi = {
   /** Ops on a scene's graph, kept by hand (MG-12): the scene comes back solved, with the ops that undo them. */
   ops: (board: string, key: string, ops: Op[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/ops`, send('POST', { key, ops }))
     .then(r => json<{ view: MotionSceneView; inverse: Op[] }>(r)),
-  /** The take a scene plays in the video (null: its drawing again). */
-  play: (board: string, scene: string, key: string | null) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`, send('POST', { scene, key }))
+  /** The take a scene plays in the video (null: its drawing again); cut: a take inside a shot cuts the shot around it. */
+  play: (board: string, scene: string, key: string | null, cut?: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`, send('POST', { scene, key, ...(cut && { cut }) }))
     .then(r => json<{ play: Record<string, string> }>(r)),
   /** A take's own types (all of them, or those named) made the board's, for every scene to place. */
   share: (board: string, key: string, types?: string[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/share`, send('POST', { key, types }))
