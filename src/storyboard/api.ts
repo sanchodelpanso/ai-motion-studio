@@ -8,6 +8,7 @@ import type { Spend } from '../agents/spend.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
 import type { YoutubeGenerateRequest, YoutubeGeneration } from './youtube.ts';
+import type { ShortSegment, ShortsJob, ShortsReframeRequest, ShortsReviewRequest, ShortsSetup, ShortsState, ShortsStatus, ShortsSuggestRequest } from './shorts.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
@@ -246,6 +247,28 @@ export const tagExplorerApi = {
   score: (name: string, request: TagScoreRequest, signal?: AbortSignal) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/tags/score`, { ...send('POST', request), signal }).then(r => json<TagScore>(r)),
   /** Titles, description, chapter titles and hashtags for YouTube (src/storyboard/youtube.ts), not written to the storyboard. */
   youtube: (name: string, request: YoutubeGenerateRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/youtube/generate`, send('POST', request)).then(r => json<YoutubeGeneration>(r)),
+};
+
+/** Vertical Shorts cut from the board, picked from its YouTube retention (src/storyboard/shorts.ts, tools/shorts.ts). */
+export interface ShortsView extends ShortsState { status: ShortsStatus }
+const shortsUrl = (board: string, rest = '') => `/api/storyboards/${encodeURIComponent(board)}/shorts${rest}`;
+export const shortsApi = {
+  get: (board: string) => apiFetch(shortsUrl(board)).then(r => json<ShortsView>(r)),
+  status: (board: string) => apiFetch(shortsUrl(board, '/status')).then(r => json<ShortsStatus>(r)),
+  /** Where the upload starts on the board, and YouTube Studio's retention CSVs (they replace the curves kept). */
+  setup: (board: string, patch: Partial<Pick<ShortsSetup, 'offset'>> & { length?: number | null; views?: number | null; files?: { name: string; text: string }[] }) =>
+    apiFetch(shortsUrl(board, '/setup'), send('PUT', patch)).then(r => json<ShortsState>(r)),
+  suggest: (board: string, request: ShortsSuggestRequest) => apiFetch(shortsUrl(board, '/suggest'), send('POST', request)).then(r => json<ShortsJob>(r)),
+  /** A new camera for one Short by its open comments. */
+  reframe: (board: string, request: ShortsReframeRequest) => apiFetch(shortsUrl(board, '/reframe'), send('POST', request)).then(r => json<ShortsJob>(r)),
+  cancel: (board: string) => apiFetch(shortsUrl(board, '/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  /** Review passes on one Short: the reviewer watches it, the editor recuts it and moves its camera. */
+  review: (board: string, request: ShortsReviewRequest) => apiFetch(shortsUrl(board, '/review'), send('POST', request)).then(r => json<ShortsJob>(r)),
+  edit: (board: string, id: string, patch: { title?: string; segments?: ShortSegment[] }) => apiFetch(shortsUrl(board, `/${id}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
+  remove: (board: string, id: string) => apiFetch(shortsUrl(board, `/${id}`), { method: 'DELETE' }).then(r => json<ShortsState>(r)),
+  comment: (board: string, id: string, at: number, text: string) => apiFetch(shortsUrl(board, `/${id}/comments`), send('POST', { at, text })).then(r => json<ShortsState>(r)),
+  changeComment: (board: string, id: string, comment: string, patch: { done?: boolean; text?: string }) => apiFetch(shortsUrl(board, `/${id}/comments/${comment}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
+  removeComment: (board: string, id: string, comment: string) => apiFetch(shortsUrl(board, `/${id}/comments/${comment}`), { method: 'DELETE' }).then(r => json<ShortsState>(r)),
 };
 
 export const shotApi = {

@@ -81,7 +81,8 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   const [span, setSpan] = useState<[number, number]>([index, index]);
 
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* a convenience */ } }, [settings]);
-  const reload = () => videoApi.list(doc.id).then(setFiles).catch(() => undefined);
+  // A Short's exports are listed with it, in the Shorts workspace.
+  const reload = () => videoApi.list(doc.id).then(f => setFiles(f.filter(x => !x.name.startsWith(`${doc.id}-short-`)))).catch(() => undefined);
   useEffect(() => { reload(); }, [doc.id]);
   useEffect(() => () => controller.current?.abort(), []);
 

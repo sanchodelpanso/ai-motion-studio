@@ -224,6 +224,24 @@ export function matchingClips(doc: StoryboardDoc, manifest?: VoiceManifest | nul
   });
 }
 
+/**
+ * Whether the voice-over is usable inside `ranges` (board seconds) alone, as voiceTrackMatches is for the whole board:
+ * every sentence that plays there spoken as written and where it is placed, and every scene there laid out on its
+ * voice. A Short cut from the board needs only its own sentences current, not every other one.
+ */
+export function voiceTrackMatchesIn(doc: StoryboardDoc, manifest: VoiceManifest | null | undefined, ranges: { from: number; to: number }[]): boolean {
+  if (!manifest?.track) return false;
+  const touches = (a: number, b: number) => ranges.some(r => a < r.to && b > r.from);
+  try {
+    if (voiceSource(doc) === 'narration' && doc.scenes.some(s => touches(s.start, s.end) && (!s.voiceTiming || s.voiceTiming.signature !== timingSignature(s) || Math.abs(s.voiceTiming.duration - durationOf(s)) > 0.002))) return false;
+    return boardVoiceScript(doc).clips.every(c => {
+      const audio = manifest.clips.find(a => a.id === c.id);
+      if (!touches(c.start, c.start + (audio?.seconds ?? 0.01))) return true;
+      return !!audio && audio.text === speakable(c.text, { numbers: doc.voice?.numbers ?? true }) && Math.abs(audio.start - c.start) < 0.002 && Math.abs((audio.slot ?? 0) - (c.slot ?? 0)) < 0.002;
+    });
+  } catch { return false; }
+}
+
 /** A full track is usable only when every sentence and its placement still match this edit.
  *  With `settings: false` it may have been spoken before the voice or speed last changed: it still lines up with the video. */
 export function voiceTrackMatches(doc: StoryboardDoc, manifest?: VoiceManifest | null, { settings = true } = {}): boolean {

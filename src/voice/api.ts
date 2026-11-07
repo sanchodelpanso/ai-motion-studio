@@ -97,6 +97,11 @@ export interface VideoRequest {
   /** Seconds of the storyboard the video covers. */
   from: number;
   to: number;
+  /**
+   * A video cut together from these stretches of the storyboard, in order (a Short, src/storyboard/shorts.ts), each
+   * coming in from the one before on a cut or a crossfade of `fade` seconds; from–to then only spans them.
+   */
+  segments?: { from: number; to: number; fade?: number }[];
   /** Mix in the voice-over at this volume (0–2); none for a silent video. */
   volume?: number;
   /** Mix in the background score saved in the Sound workspace. */

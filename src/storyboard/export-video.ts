@@ -7,7 +7,9 @@ import { loadMotionPlayback } from '../mg/playback.ts';
 import { QUALITY } from '../mg/render3d.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
-import { activeTake, durationOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
+import { activeTake, durationOf, frameOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
+import { shortDuration, stageSize, windowAt, type CameraKey, type ShortSegment } from './shorts.ts';
+import { ShortFrames, drawShortFrame } from './shorts-render.ts';
 
 export type VideoQuality = 'low' | 'draft' | 'standard' | 'high';
 /** Bits per pixel per frame: flat animatic colours need little, 3D finish and grain more. 'low' is the least that keeps text readable. */
@@ -23,6 +25,12 @@ export interface ExportSettings extends Omit<VideoRequest, 'board'> {
   motionBlur?: boolean;
   /** A copy to review: the scene, its title and the time on every frame, and the narration burned in. */
   review?: boolean;
+  /**
+   * A vertical Short (shorts.ts): its stretches of the board one after another, drawn 16:9 at a size its window lands
+   * sharp at, and a window moving over them by its camera's keys, with the picture blurred behind where the window is
+   * taller than the frame. width × height is then the vertical frame, and from–to only spans the stretches.
+   */
+  short?: { segments: ShortSegment[]; camera: CameraKey[] };
 }
 
 /**
@@ -147,25 +155,29 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   await loadAssetImages(doc).catch(() => undefined);
   // scenes played from their motion graph: fetched before the first frame, so none is drawn the old way
   await loadMotionPlayback(doc.id, { fresh: true }).catch(() => undefined);
-  const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
+  const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label, ...(settings.short && { segments: settings.short.segments }),
     ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }), ...(settings.dub && { dub: settings.dub }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];
   const reviewCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const reviewPainter = reviewCanvas.getContext('2d')!;
 
-  const sketchCanvas = Object.assign(document.createElement('canvas'), { width, height });
+  // What each frame is drawn on: the frame itself, or for a Short the 16:9 stage its camera moves over.
+  const [FW, FH] = frameOf(doc), stage = settings.short ? stageSize(settings.short.camera, { width, height }, { width: FW, height: FH }) : { width, height };
+  const { width: sw, height: sh } = stage;
+  const shortCanvas = Object.assign(document.createElement('canvas'), { width, height }), shortPainter = shortCanvas.getContext('2d')!, shortScratch = document.createElement('canvas');
+  const sketchCanvas = Object.assign(document.createElement('canvas'), { width: sw, height: sh });
   const sketch = sketchCanvas.getContext('2d')!;
-  const takeCanvas = Object.assign(document.createElement('canvas'), { width, height });
+  const takeCanvas = Object.assign(document.createElement('canvas'), { width: sw, height: sh });
   const takePainter = takeCanvas.getContext('2d')!;
   const takeFrames = new TakeFrames();
   // 3D scenes drawn at the export's own size, not the players': a 4K export at 3840 × 2160, a 1080p one at twice its
   // size and laid in smaller (QUALITY); put back as it was when the export ends
   const quality3d = { ...QUALITY };
   Object.assign(QUALITY, { supersample: 2, max: 4096 });
-  const blurCanvas = Object.assign(document.createElement('canvas'), { width, height });
+  const blurCanvas = Object.assign(document.createElement('canvas'), { width: sw, height: sh });
   const blurPainter = blurCanvas.getContext('2d')!;
   // The last frame encoded of the scene before, which the transition into the next scene shows.
-  const heldCanvas = Object.assign(document.createElement('canvas'), { width, height });
+  const heldCanvas = Object.assign(document.createElement('canvas'), { width: sw, height: sh });
   const heldPainter = heldCanvas.getContext('2d')!;
   let held = -1, last: { scene: number; source: HTMLCanvasElement } | null = null;
 
@@ -175,7 +187,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
     if (take) {
       const image = await takeFrames.get(shotName(doc, i), take, takeFrame(take, local));
       takePainter.imageSmoothingQuality = 'high';
-      takePainter.drawImage(image, 0, 0, width, height);
+      takePainter.drawImage(image, 0, 0, sw, sh);
       return takeCanvas;
     }
     drawSketch(sketch, doc, i, local / durationOf(scene), false, undefined, held === i ? heldCanvas : false);
@@ -204,32 +216,40 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   });
   encoder.configure(config);
 
-  const frames = Math.max(1, Math.round((to - from) * fps));
+  const frames = Math.max(1, Math.round((settings.short ? shortDuration(settings.short.segments) : to - from) * fps));
+  // A Short is drawn as its preview draws it: its stretches, through its camera.
+  const shortFrames = settings.short && new ShortFrames(doc, settings.short.segments);
   const started = performance.now();
   try {
     for (let n = 0; n < frames; n++) {
       if (signal?.aborted) throw new DOMException('Export cancelled.', 'AbortError');
       if (failed) throw failed;
-      const t = Math.min(from + n / fps, doc.duration - 0.001);
-      const i = sceneAt(doc, t), scene = doc.scenes[i], local = t - scene.start;
-      if (last && last.scene !== i) { heldPainter.drawImage(last.source, 0, 0, width, height); held = i; }
       let source: HTMLCanvasElement;
-      if (settings.motionBlur && !(shots3d && activeTake(scene.shot))) {
-        // A running mean: each sample over the ones before at 1/(k+1). Samples stay inside the scene.
-        blurPainter.clearRect(0, 0, width, height);
-        for (let k = 0; k < BLUR_SAMPLES; k++) {
-          blurPainter.globalAlpha = 1 / (k + 1);
-          blurPainter.drawImage(await render(i, Math.max(0, local - SHUTTER / fps * k / BLUR_SAMPLES)), 0, 0, width, height);
+      if (shortFrames) {
+        shortFrames.draw(sketch, n / fps);
+        drawShortFrame(shortPainter, sketchCanvas, windowAt(settings.short!.camera, n / fps, stage), shortScratch);
+        source = shortCanvas;
+      } else {
+        const t = Math.min(from + n / fps, doc.duration - 0.001);
+        const i = sceneAt(doc, t), scene = doc.scenes[i], local = t - scene.start;
+        if (last && last.scene !== i) { heldPainter.drawImage(last.source, 0, 0, sw, sh); held = i; }
+        if (settings.motionBlur && !(shots3d && activeTake(scene.shot))) {
+          // A running mean: each sample over the ones before at 1/(k+1). Samples stay inside the scene.
+          blurPainter.clearRect(0, 0, sw, sh);
+          for (let k = 0; k < BLUR_SAMPLES; k++) {
+            blurPainter.globalAlpha = 1 / (k + 1);
+            blurPainter.drawImage(await render(i, Math.max(0, local - SHUTTER / fps * k / BLUR_SAMPLES)), 0, 0, sw, sh);
+          }
+          blurPainter.globalAlpha = 1;
+          source = blurCanvas;
+        } else source = await render(i, local);
+        // The transition into the next scene holds the picture, never the review marks drawn over it.
+        last = { scene: i, source };
+        if (settings.review) {
+          const at = n / fps;
+          drawReview(reviewPainter, source, doc, i, t, lines.find(l => at >= l.start && at < l.end)?.text);
+          source = reviewCanvas;
         }
-        blurPainter.globalAlpha = 1;
-        source = blurCanvas;
-      } else source = await render(i, local);
-      // The transition into the next scene holds the picture, never the review marks drawn over it.
-      last = { scene: i, source };
-      if (settings.review) {
-        const at = n / fps;
-        drawReview(reviewPainter, source, doc, i, t, lines.find(l => at >= l.start && at < l.end)?.text);
-        source = reviewCanvas;
       }
       const frame = new VideoFrame(source, { timestamp: Math.round(n * 1e6 / fps), duration: Math.round(1e6 / fps) });
       encoder.encode(frame, { keyFrame: n % (fps * (quality === 'low' ? 5 : 2)) === 0 });

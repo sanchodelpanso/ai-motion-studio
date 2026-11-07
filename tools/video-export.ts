@@ -9,13 +9,13 @@ import os from 'node:os';
 import path from 'node:path';
 import type { VideoFile, VideoRequest } from '../src/voice/api.ts';
 import { boardVoiceScript } from '../src/storyboard/narration.ts';
-import { voiceTrackMatches } from '../src/storyboard/voice-timing.ts';
+import { voiceTrackMatches, voiceTrackMatchesIn } from '../src/storyboard/voice-timing.ts';
 import { wordsOnTimeline } from '../src/editor/program.ts';
 import { subtitleCues, toSrt, type Cue } from '../src/voice/subtitles.ts';
 import { analyseBoard } from './audio-analysis.ts';
 import { currentProgram } from './cut-program.ts';
 import { dubSpokenWhole } from '../src/storyboard/dub.ts';
-import { mixProgram } from './mixdown.ts';
+import { MASTER_RATE, mixProgram, type MixOptions, type Stereo } from './mixdown.ts';
 import { RENDERS_DIR } from './paths.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { boardSoundDir } from './sound.ts';
@@ -76,8 +76,51 @@ export async function scriptCues(board: string, cut: Awaited<ReturnType<typeof c
   }), from, to);
 }
 
-/** Whether the cut's voice-over is whole: the board's track matches it, or every sentence of its dub is spoken. */
-const voiced = (cut: Awaited<ReturnType<typeof currentProgram>>) => cut.dub ? dubSpokenWhole(cut.play, cut.dub, cut.voice) : voiceTrackMatches(cut.doc, cut.voice, { settings: false });
+/**
+ * Whether the cut's voice-over is whole: the board's track matches it, or every sentence of its dub is spoken. A video
+ * cut from stretches of the board (a Short) needs only the sentences in them.
+ */
+const voiced = (cut: Awaited<ReturnType<typeof currentProgram>>, segments?: VideoRequest['segments']) => cut.dub ? dubSpokenWhole(cut.play, cut.dub, cut.voice)
+  : segments?.length ? voiceTrackMatchesIn(cut.doc, cut.voice, segments) : voiceTrackMatches(cut.doc, cut.voice, { settings: false });
+
+/** How long a video runs: its stretches end to end, or from–to. */
+const lengthOf = (r: VideoRequest) => r.segments?.length ? r.segments.reduce((n, g) => n + g.to - g.from, 0) : r.to - r.from;
+
+/**
+ * The cut's sound for a video made of stretches of it: each stretch mixed with a little of what plays past its ends,
+ * laid end to end, crossfading (equal power) where they meet: over its `fade`, or 20 ms at a cut so none clicks.
+ */
+async function mixSegments(program: Awaited<ReturnType<typeof currentProgram>>['program'], dirs: { voice: string; sound: string }, segments: NonNullable<VideoRequest['segments']>, opts: Omit<MixOptions, 'from' | 'to'>): Promise<Stereo> {
+  const R = MASTER_RATE, total = Math.round(segments.reduce((n, g) => n + g.to - g.from, 0) * R);
+  const left = new Float32Array(total), right = new Float32Array(total);
+  const fades = segments.map((g, i) => i ? Math.max(0.02, g.fade ?? 0) : 0);
+  let at = 0;
+  for (const [i, g] of segments.entries()) {
+    const after = i + 1 < segments.length ? fades[i + 1] / 2 : 0, from = Math.max(0, g.from - fades[i] / 2);
+    const part = await mixProgram(program, dirs, { ...opts, from, to: g.to + after });
+    const start = Math.round(at * R) - Math.round((g.from - from) * R), fin = Math.round(fades[i] * R), fout = Math.round(after * 2 * R);
+    for (let k = 0; k < part.left.length; k++) {
+      const o = start + k;
+      if (o < 0 || o >= total) continue;
+      const tail = part.left.length - k;
+      const w = (fin && k < fin ? Math.sin(k / fin * Math.PI / 2) : 1) * (fout && tail <= fout ? Math.sin(tail / fout * Math.PI / 2) : 1);
+      left[o] += part.left[k] * w; right[o] += part.right[k] * w;
+    }
+    at += g.to - g.from;
+  }
+  return { rate: R, left, right };
+}
+
+/** The subtitles of a video made of stretches: each stretch's own, moved to where it plays. */
+async function segmentCues(board: string, cut: Awaited<ReturnType<typeof currentProgram>>, segments: NonNullable<VideoRequest['segments']>): Promise<Cue[]> {
+  const cues: Cue[] = [];
+  let at = 0;
+  for (const g of segments) {
+    for (const c of await scriptCues(board, cut, g.from, g.to)) cues.push({ ...c, start: +(c.start + at).toFixed(3), end: +(c.end + at).toFixed(3) });
+    at += g.to - g.from;
+  }
+  return cues;
+}
 
 export async function startVideo(request: VideoRequest): Promise<{ id: string; cues?: Cue[] }> {
   for (const s of sessions.values()) if (Date.now() - s.touched > IDLE_MS) await drop(s);
@@ -96,7 +139,7 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string; c
   if (request.volume !== undefined && !(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
   if (request.volume !== undefined || request.subtitles || request.music || request.effects) {
     const cut = await currentProgram(request.board, doc, request.dub);
-    if ((request.volume !== undefined || request.subtitles) && !voiced(cut))
+    if ((request.volume !== undefined || request.subtitles) && !voiced(cut, request.segments))
       throw fail(400, cut.dub ? `Speak every sentence of the ${cut.dub.language} dub before exporting with its voice-over.` : 'Generate the current narration before exporting with voice-over.');
     if (request.music && !cut.program.music.length) throw fail(400, 'Add background music in the Sound workspace before exporting with it.');
     if (request.effects && !cut.program.effects.some(e => e.start >= from && e.start < to)) throw fail(400, 'Generate or upload sound effects in this export range before exporting with them.');
@@ -150,7 +193,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
   try {
     await new Promise<void>((resolve, reject) => s.stream.end((e?: Error | null) => e ? reject(e) : resolve()));
     if (!s.bytes) throw fail(400, 'No frames arrived.');
-    const duration = r.to - r.from;
+    const duration = lengthOf(r);
     const name = `${slug(r.label) || r.board}-${stamp()}`;
     await mkdir(VIDEO_DIR, { recursive: true });
     const out = path.join(VIDEO_DIR, `${name}.mp4`);
@@ -166,8 +209,9 @@ export async function finishVideo(id: string): Promise<VideoFile> {
       if (cut.key !== s.programKey || JSON.stringify(cut.doc) !== s.boardVersion) throw fail(409, 'The cut changed during export. Start the export again.');
       // One mix of the whole cut, every bus asked for at its level, which ffmpeg only encodes.
       if (r.volume !== undefined || r.music || r.effects) {
-        const mix = await mixProgram(cut.program, { voice: boardVoiceDir(r.board), sound: boardSoundDir(r.board) },
-          { from: r.from, to: r.to, on: { voice: r.volume !== undefined, music: !!r.music, effects: !!r.effects }, voiceLevel: r.volume ?? 1 });
+        const dirs = { voice: boardVoiceDir(r.board), sound: boardSoundDir(r.board) }, on = { voice: r.volume !== undefined, music: !!r.music, effects: !!r.effects };
+        const mix = r.segments?.length ? await mixSegments(cut.program, dirs, r.segments, { on, voiceLevel: r.volume ?? 1 })
+          : await mixProgram(cut.program, dirs, { from: r.from, to: r.to, on, voiceLevel: r.volume ?? 1 });
         const file = path.join(s.dir, 'mix.wav');
         await writeFile(file, encodeWavFloat(mix));
         inputs.push('-i', file);
@@ -176,7 +220,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
         inputIndex++;
       }
       if (r.subtitles && cut.program.clips.length) {
-        const cues = await scriptCues(r.board, cut, r.from, r.to);
+        const cues = r.segments?.length ? await segmentCues(r.board, cut, r.segments) : await scriptCues(r.board, cut, r.from, r.to);
         if (cues.length) {
           srt = `${name}.srt`;
           await writeFile(path.join(VIDEO_DIR, srt), toSrt(cues));

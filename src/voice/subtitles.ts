@@ -50,3 +50,14 @@ const srtTime = (s: number) => {
 };
 
 export const toSrt = (cues: Cue[]) => cues.map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.text}\n`).join('\n');
+
+/** The cues of an .srt, as toSrt writes them (and most tools do). */
+export function parseSrt(text: string): Cue[] {
+  const time = (s: string) => { const m = /(\d+):(\d+):(\d+)[,.](\d+)/.exec(s); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 10 ** m[4].length : NaN; };
+  return text.replace(/\r/g, '').split(/\n\s*\n/).flatMap(block => {
+    const lines = block.split('\n').map(l => l.trim()).filter(Boolean), at = lines.findIndex(l => l.includes('-->'));
+    if (at < 0) return [];
+    const [a, b] = lines[at].split('-->').map(time), text = lines.slice(at + 1).join(' ');
+    return Number.isFinite(a) && Number.isFinite(b) && text ? [{ start: a, end: b, text }] : [];
+  });
+}

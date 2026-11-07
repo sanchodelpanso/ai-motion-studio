@@ -26,6 +26,7 @@ import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild,
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import YouTubePanel from './YouTubePanel.tsx';
+import ShortsPanel from './ShortsPanel.tsx';
 import MotionGraph from './MotionGraph.tsx';
 import MotionComponents from './MotionComponents.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
@@ -1318,6 +1319,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <ViewToolbar helpLabel={tr('About the YouTube workspace')}
         help={tr('What the video goes up with: the model proposes titles, writes the description, words the chapters (their times are the board’s) and picks hashtags, all from the whole video. Below, tag ideas ranked with your channel’s TubeBuddy score.')} />
       {workspace === 'tags' && <YouTubePanel key={doc.id} doc={doc} />}
+      </div>
+
+      <div id="workspace-panel-shorts" role="tabpanel" aria-labelledby="workspace-tab-shorts" hidden={workspace !== 'shorts'}>
+      <ViewToolbar helpLabel={tr('About the Shorts workspace')}
+        help={tr('Vertical Shorts cut from this board for the video as it went up to YouTube. Give YouTube Studio\'s audience retention CSVs and where the upload starts on the board; the model picks the moments the audience held or went back to and writes a camera for each from the board\'s drawing. Each Short plays here as it will export: the board drawn as it is, a 9:16 window moving over it, the picture blurred above and below where the camera pulls back past the frame\'s height. Comment at a moment to have it framed again; export it at the size you need.')} />
+      {workspace === 'shorts' && <ShortsPanel key={doc.id} doc={doc} program={program} voice={voice.status} sound={sound.status} />}
       </div>
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>
