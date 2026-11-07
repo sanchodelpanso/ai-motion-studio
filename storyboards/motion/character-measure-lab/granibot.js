@@ -38,14 +38,12 @@ function _gbEarR(c) {
   c.fillStyle = '#f4953c'; c.beginPath(); c.ellipse(193, -129, 17, 40, 0, 0, Math.PI * 2); c.fill();
   c.strokeStyle = '#cf691e'; c.lineWidth = 4; c.beginPath(); c.ellipse(189, -129, 15, 38, 0, Math.PI * .6, Math.PI * 1.4); c.stroke();
 }
-// how an eye arc is drawn to show q of its glow as drawn (eyesOpen: the share of the eyes' glow showing): grown past 1;
-// below it flattened (a flat arc is still two radii long: 2/π of its glow), then shortened and thinned
+// how an eye arc is drawn to show q of its glow as drawn (eyesOpen: the share of the eyes' glow showing): the arch
+// grown or shrunk whole, as the video's squint does (its glow goes with its length); near shut it flattens into a line
 function _gbEyes(q) {
-  if (q >= 1) return { sx: q, sy: q, w: 1 };
-  const half = e => Math.PI * (3 * (1 + e) - Math.sqrt((3 + e) * (1 + 3 * e))) / 2, flat = half(0) / Math.PI;
-  if (q >= flat) { let lo = 0, hi = 1; for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (half(m) / Math.PI < q) lo = m; else hi = m; } return { sx: 1, sy: Math.max(.02, (lo + hi) / 2), w: 1 }; }
-  const k = Math.sqrt(q / flat);
-  return { sx: k, sy: .02, w: k };
+  if (q >= .3) return { sx: q, sy: q, w: 1 };
+  const k = q / .3;
+  return { sx: .3, sy: Math.max(.02, .3 * k), w: Math.max(.5, k) };
 }
 // mouthRound is measured as the glowing mouth's width over height going from the smile's (0) to 1 (round): the morph's
 // step that draws that width over height (its stroked arc's box), found by halving
