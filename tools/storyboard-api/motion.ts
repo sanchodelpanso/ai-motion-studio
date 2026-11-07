@@ -2,6 +2,7 @@
 import { readBody, reply, type Routes } from '../http.ts';
 import { componentRunning, partCheck, writeComponent } from '../motion/component-agent.ts';
 import { listVectors, removeVector, setVectorParts, traceRequest } from '../motion/vectors.ts';
+import { checkLines, listMeasures, measureRequest, removeMeasure } from '../motion/measures.ts';
 import { sequenceRunning, writeSequence } from '../motion/sequence-agent.ts';
 import { shareTypes } from '../motion/share.ts';
 import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
@@ -73,6 +74,13 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *   POST  /api/storyboards/<name>/motion/vector/parts     {name, parts: {<part>: {box: [x0, y0, x1, y1], joint: [x, y],
  *                                                         parent?}}} as fractions of it: its shapes laid on its parts
  *   DELETE /api/storyboards/<name>/motion/vector?name=    a vector taken away
+ *   GET   /api/storyboards/<name>/motion/measures         the things measured in pictures: each one's name, type, size, regions
+ *   POST  /api/storyboards/<name>/motion/measure          {name, type?, picture: {b64, mime?} | {plan: n}, area?: [x0, y0, x1, y1]
+ *                                                         as fractions, colours?, detail?, mask?: "all"}: the thing's regions of
+ *                                                         colour as outlines in the part's units (tools/motion/measures.ts), to
+ *                                                         draw it by hand from; the part `type` is held up to them when its code
+ *                                                         changes: {regions (lines), map}
+ *   DELETE /api/storyboards/<name>/motion/measure?name=   a measure taken away
  *   POST  /api/storyboards/<name>/motion/compare          {type, key?, picture?: {b64, mime?, area?, name?}}: a part's sheet,
  *                                                         and the part at rest beside the area of a picture (given, else the
  *                                                         creator's its ref line names) at the same height and laid over it,
@@ -337,6 +345,18 @@ export const motionRoutes: Routes = async (req, res, url) => {
       return reply(res, 200, await setVectorParts(board, b.name, b.parts as never));
     });
   }
+  const ms = /^\/api\/storyboards\/([^/]+)\/motion\/(measures|measure)(?:\?.*)?$/.exec(url);
+  if (ms) {
+    const board = decodeURIComponent(ms[1]);
+    if (ms[2] === 'measures') return req.method === 'GET' ? reply(res, 200, { measures: await listMeasures(board) }) : reply(res, 405, { error: 'Use GET.' });
+    if (req.method === 'DELETE') {
+      const name = new URL(req.url ?? url, 'http://localhost').searchParams.get('name');
+      return name ? reply(res, 200, await removeMeasure(board, name)) : reply(res, 400, { error: '?name=<measure>' });
+    }
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const b = JSON.parse((await readBody(req)) || '{}');
+    return inTurn(board, async () => reply(res, 200, await measureRequest(board, b)));
+  }
   const wm = /^\/api\/storyboards\/([^/]+)\/motion\/write-many$/.exec(url);
   if (wm) {
     const board = decodeURIComponent(wm[1]);
@@ -417,7 +437,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
         const area = Array.isArray(pic?.area) && pic.area.length === 4 && pic.area.every(v => typeof v === 'number') ? pic.area as [number, number, number, number] : undefined;
         if (!str(b.type) || (pic && typeof pic.b64 !== 'string')) return reply(res, 400, { error: '{type, key?, picture?: {b64, mime?, area?: [x0, y0, x1, y1] as fractions, name?}}.' });
         const got = await partCheck({ board, type: b.type as string, key: str(b.key), ...(pic && { picture: { b64: pic.b64 as string, mime: str(pic.mime) ?? 'image/jpeg', name: str(pic.name) ?? 'the picture', ...(area && { area }) } }) });
-        return reply(res, 200, { type: b.type, specimen: got.sheet?.sheet ?? null, problems: got.problems.map(p => `${p.level}: ${p.message}`), ref: got.ref, ...(got.compare && { compare: got.compare.image, palette: got.compare.palette, aspect: got.compare.aspect, ...(got.compare.silhouette && { silhouette: got.compare.silhouette }) }) });
+        return reply(res, 200, { type: b.type, specimen: got.sheet?.sheet ?? null, problems: got.problems.map(p => `${p.level}: ${p.message}`), ref: got.ref, ...(got.compare && { compare: got.compare.image, palette: got.compare.palette, aspect: got.compare.aspect, ...(got.compare.silhouette && { silhouette: got.compare.silhouette }) }), ...(got.measured && { measured: checkLines(got.measured), measuredImage: got.measured.image }) });
       }
       if (what === 'code') {
         if (!str(b.type) || (typeof b.code !== 'string' && !edits)) return reply(res, 400, { error: '{type, key?, edits: [{find, replace}] | code}.' });

@@ -50,6 +50,11 @@ export interface Sequence {
 export interface VectorPart { box: [number, number, number, number]; joint: [number, number]; parent?: string }
 /** A thing traced from a picture into vector shapes, kept at <code>/<file>: where from, its size (px as traced), its parts. */
 export interface VectorDef { file: string; from: string; area?: [number, number, number, number]; size: [number, number]; paths: number; parts?: Record<string, VectorPart>; at: number }
+/**
+ * A thing measured in a picture for a part to be drawn from by hand (tools/motion/measures.ts): its regions of colour as
+ * outlines in the part's own units, kept in dir; type: the part drawn from it, held up to the same regions when it changes.
+ */
+export interface MeasureDef { dir: string; from: string; area?: [number, number, number, number]; type?: string; box: [number, number]; size: [number, number]; regions: number; at: number }
 export interface LookPatch { palette?: Record<string, string>; tune?: Record<string, number | string>; code?: string }
 
 /** Who wrote something (an agent's take, a type's code), when, and what its model calls used: tokens, and the estimate at API prices. */
@@ -208,6 +213,8 @@ export interface MotionDoc {
   play?: Record<string, string>;
   /** Things traced from a picture (tools/motion/vectors.ts), by name: what the kit's vec() draws in a part's code. */
   vectors?: Record<string, VectorDef>;
+  /** Things measured in the creator's pictures for parts drawn from them by hand, by name. */
+  measures?: Record<string, MeasureDef>;
   /**
    * The 3D stills the chat built (tools/motion/still3d.ts), by the asset id of their picture: one frozen moment of a
    * scene as nodes and a camera, so a take written from it (motion/write {still}) starts from exactly that staging.

@@ -103,6 +103,17 @@ export interface CompareResult {
 interface MgPage {
   ready: boolean; parity(input: ParityInput): Promise<ParityFrame[]>; frames(input: FramesInput): Promise<Frame[]>; specimens(input: SpecimenInput): Promise<SpecimenResult>; compare(input: CompareInput): Promise<CompareResult>;
   vectorSheet(input: { name: string; data: { size: [number, number]; paths: { d: string; fill: string; part?: string }[] }; parts: Record<string, { box: number[]; joint: number[]; parent?: string }> }): Promise<string>;
+  atMeasure(input: AtMeasureInput): Promise<{ image: string; error?: string }>;
+}
+/**
+ * A part at rest drawn onto a measured area's px (tools/motion/measure.py): its own units become the crop's px through
+ * the measure's scale and centre, so the drawing lies exactly where the regions were measured.
+ */
+export interface AtMeasureInput {
+  components: string; type: string; def: ComponentDef;
+  sample: { label: string; params: Record<string, Value>; box: [number, number, number, number] };
+  assets: StoryAsset[];
+  units: { scale: number; centre: [number, number]; crop: [number, number] };
 }
 declare global { interface Window { __mg?: MgPage } }
 
@@ -409,6 +420,17 @@ window.__mg = {
     };
     swatches(palette.picture, xa, wA); swatches(palette.part, xb, Math.max(wB, wC + M + wB));
     return { image: out.toDataURL('image/jpeg', .9), palette, aspect: { picture: Math.round(sw / sh * 100) / 100, part: Math.round(pw / ph * 100) / 100 }, ...(silhouette && { silhouette }) };
+  },
+  async atMeasure({ components, type, def, sample, assets, units }) {
+    await loadAssetImages({ assets });
+    const draw = compileComponents(components).components[type];
+    if (!draw) return { image: '', error: `No function draw for ${type} in its code.` };
+    const cv = document.createElement('canvas');
+    [cv.width, cv.height] = units.crop;
+    const c = cv.getContext('2d')!, rest = Object.fromEntries(Object.entries(def.channels).map(([k, ch]) => [k, k === 'in' ? 1 : ch.default]));
+    c.translate(units.centre[0], units.centre[1]); c.scale(1 / units.scale, 1 / units.scale);
+    try { draw(c, sample.params, rest, { t: 0, box: sample.box }); } catch (e) { return { image: '', error: `${sample.label}: ${(e as Error).message}` }; }
+    return { image: cv.toDataURL('image/png') };
   },
   async vectorSheet({ name, data, parts }) {
     const [w, h] = data.size, PH = 560, k = PH / h, PW = Math.round(w * k), M = 34, TOP = 30, names = Object.keys(parts);

@@ -19,6 +19,7 @@ import { readLook3d, is3d } from './looks3d.ts';
 import { codeFile, codePath, componentsOf, lookCodeOf, readMotion, writeMotion } from './store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
 import { partCheck } from './component-agent.ts';
+import { checkLines } from './measures.ts';
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const world = (m: MotionDoc) => is3d(m) || !!m.look3d;
@@ -99,7 +100,8 @@ export async function editTypeCode(board: string, r: { type: string; key?: strin
     ...(shown && { specimen: shown.sheet, impure: shown.impure, readsTime: shown.readsTime }),
     ...(flat && { specimen: flat.sheet?.sheet, warnings: flat.problems.map(p => p.message) }),
     ...(flat?.compare && { compare: flat.compare.image, palette: flat.compare.palette, aspect: flat.compare.aspect, ...(flat.compare.silhouette && { silhouette: flat.compare.silhouette }) }),
-    ...(flat && !flat.ref && flat.pictures && { ref: 'none: begin the code with a "// ref: <picture> x <left>–<right>, y <top>–<bottom>" line (percent of the creator\'s picture) and it comes back held up to that area' }),
+    ...(flat?.measured && { measured: checkLines(flat.measured), measuredImage: flat.measured.image }),
+    ...(flat && !flat.ref && !flat.measured && flat.pictures && { ref: 'none: begin the code with a "// ref: <picture> x <left>–<right>, y <top>–<bottom>" line (percent of the creator\'s picture) and it comes back held up to that area' }),
   };
 }
 

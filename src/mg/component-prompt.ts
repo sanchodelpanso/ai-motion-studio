@@ -34,6 +34,16 @@ export interface ComponentPromptInput {
   vectors?: { name: string; size: [number, number]; parts: string[] }[];
   /** How the video is shown (library/approaches, MG-20): its fidelity rules. */
   approach?: { name: string; body: string };
+  /** The measure this part is drawn from (tools/motion/measures.ts): its name, size in the part's units and region lines; its map is the last picture attached. */
+  measured?: { name: string; size: [number, number]; regions: string };
+}
+
+/** A part drawn by hand from a thing measured in the creator's picture: its regions as points to draw curves through. */
+export function measuredSection(m: NonNullable<ComponentPromptInput['measured']>): string {
+  return `# Measured from the creator's picture
+This part is drawn from ${m.name}, measured in the creator's picture. The last picture attached is its map: the area as it is, then its regions of colour, numbered, both under your part's own units (lines every 50, labelled every 100; the thing's box fitted into the part's box, centred on (0, 0), ${Math.round(m.size[0])} × ${Math.round(m.size[1])}). Each line below is a region: its number, its colour, its share of the thing, then its outline as points in your units.
+${m.regions}
+Draw it by hand from them, instead of with the kit's figures: group the regions into the thing's parts (a head, a screen, an arm, a hand, a leg), and draw each part as a whole shape of smooth curves (quadraticCurveTo, bezierCurveTo) through the outline of the regions it is made of, carried on under whatever covers it, so a part that moves never leaves a hole. Biggest first, the smaller regions over them; each region in its own colour (its hex, even where P has none like it); soft shading as a shape or a gradient over its part. Each part that moves (a head, an arm, a forearm, a hand, a leg) is its own function drawn about its joint and turned by a channel or param, so the thing can be posed and its parts stay whole. What the measure missed (a piece its mask cut off, small marks, text) draw from the picture by eye.`;
 }
 
 /** How a component is drawn to hold up in the video (MG-21): what the creator's comments on the first video asked of drawings. */
@@ -51,7 +61,7 @@ export const FIDELITY_RULES = `# Fidelity
 /** Styles longer than this are sent as their card (recipe and helper signatures), not whole. */
 const WHOLE_STYLE = 40_000;
 
-export function componentPrompt({ type, def, uses, look, base, siblings, refs, pictures, vectors, approach }: ComponentPromptInput): string {
+export function componentPrompt({ type, def, uses, look, base, siblings, refs, pictures, vectors, approach, measured }: ComponentPromptInput): string {
   const params = Object.entries(def.params ?? {}).map(([k, p]) => `- ${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})${p.about ? `: ${p.about}` : ''}`).join('\n') || '- (none)';
   const channels = Object.entries(def.channels).map(([k, c]) => `- ${k} (${c.kind}, rests at ${c.default}): ${c.about}`).join('\n') || '- (none)';
   const style = look.style.length <= WHOLE_STYLE ? `Its code, the style every component runs in (call its helpers):\n\`\`\`js\n${look.style}\n\`\`\`` : `${styleCard(look.style)}`;
@@ -81,6 +91,8 @@ Traced from the creator's picture, in its own shapes and colours: where this com
 ${vectors.map(v => `- ${v.name} (${Math.round(v.size[0])} × ${Math.round(v.size[1])}${v.parts.length ? `, parts: ${v.parts.join(', ')}` : ', no parts named'})`).join('\n')}
 
 ` : ''}${pictures ? `${picturesSection(pictures)}
+
+` : ''}${measured ? `${measuredSection(measured)}
 
 ` : ''}${FIDELITY_RULES}
 ${approach?.body.trim() ? `\n# The approach: ${approach.name}\n${approach.body.trim()}\n` : ''}

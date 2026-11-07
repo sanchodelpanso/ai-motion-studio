@@ -10,7 +10,8 @@ const kit = new Function('Path2D', `"use strict";
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)); const lerp = (a, b, p) => a + (b - a) * p;
 const P = { robot: '#f7941d', shirt: '#fffaf3' }; const LOOK = { line: { col: '#2e2547', lw: 3 } }; const __look = () => LOOK;
 ${FIGURE_KIT}
-return { tonesOf, rig, poseMix, __svgBounds };`)(Path2D) as {
+return { tonesOf, rig, poseMix, __svgBounds, thru };`)(Path2D) as {
+  thru(c: unknown, pts: number[][], o?: { open?: boolean; k?: number }): unknown;
   tonesOf(col: string, k?: number): Record<'base' | 'shade' | 'deep' | 'hi' | 'rim' | 'line', string>;
   rig(c: unknown, x: number, y: number, sc: number, bones: unknown, pose: unknown, o?: { flip?: boolean }): Record<string, { x: number; y: number; jx: number; jy: number; a: number }>;
   poseMix(a: unknown, b: unknown, k: number): unknown;
@@ -70,4 +71,18 @@ test('a scene\'s code carries only the traced vectors its parts name', () => {
   assert.ok(src.includes('__VEC["maya"] = 1;'));
   assert.ok(!src.includes('granibot-sit'));
   assert.ok(componentsSource('', [{ type: 'b', code: 'function draw(c, p, ch, x) { vec(c, "granibot-sit", 0, 0, 9); }' }], shared, 'cut').includes('__VEC["granibot-sit"] = 2;'));
+});
+
+test('thru: one curve per side through every point, a corner point with its handles on it', () => {
+  const calls: number[][] = [];
+  const c = { beginPath() {}, moveTo() {}, closePath() {}, bezierCurveTo(...a: number[]) { calls.push(a); } };
+  kit.thru(c, [[0, 0], [10, 0], [10, 10, 1], [0, 10]]);
+  assert.equal(calls.length, 4);
+  assert.deepEqual(calls.map(a => a.slice(4)), [[10, 0], [10, 10], [0, 10], [0, 0]]);
+  // into the corner and out of it, the handle sits on the corner itself
+  assert.deepEqual(calls[1].slice(2, 4), [10, 10]);
+  assert.deepEqual(calls[2].slice(0, 2), [10, 10]);
+  calls.length = 0;
+  kit.thru(c, [[0, 0], [5, 5], [10, 0]], { open: true });
+  assert.equal(calls.length, 2);
 });

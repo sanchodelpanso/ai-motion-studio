@@ -259,6 +259,22 @@ function vec(c, name, x, y, h, o = {}) {
   V.j.forEach(([n]) => { const m = M[n]; parts[n] = { x: x + k * f * m[4], y: ay + k * m[5], a: f * Math.atan2(m[1], m[0]) }; });
   return { w: V.s[0] * k, h: V.s[1] * k, parts };
 }
+// thru(c, pts, o): a smooth path through points (Catmull-Rom laid as cubic Béziers), the way a part drawn from a measure
+// (tools/motion/measures.ts) turns a region's outline into curves; a point [x, y, 1] is a corner the curve turns sharply at.
+function thru(c, pts, o = {}) {
+  const n = pts.length, closed = o.open !== true, k = (o.k ?? 1) / 6;
+  if (o.begin !== false) c.beginPath();
+  if (n < 2) return c;
+  const at = i => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+  c.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    const s1 = p1[2] ? 0 : k, s2 = p2[2] ? 0 : k;
+    c.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * s1, p1[1] + (p2[1] - p0[1]) * s1, p2[0] - (p3[0] - p1[0]) * s2, p2[1] - (p3[1] - p1[1]) * s2, p2[0], p2[1]);
+  }
+  if (closed) c.closePath();
+  return c;
+}
 // rig(c, x, y, sc, bones, pose, o): the figure drawn at x, y scaled by sc (o.flip mirrors it); where each bone is drawn
 function rig(c, x, y, sc, bones, pose, o = {}) {
   const S = __rigSolve(bones, pose), M = __rigWorld(bones, S), f = o.flip ? -1 : 1, extra = __rigExtra(pose);
@@ -285,4 +301,5 @@ export const FIGURE_KIT_DOCS = `Figures (solid parts shaded as rounded forms, an
 - tonesOf(col, k): {base, shade, deep, hi, rim, line}, the colour's tones in the look's light (the shade deeper and cooler, the highlight lighter and warmer), for what you draw yourself: a crease or a fold in shade, a cheek, a far-side limb in shade.
 - rig(c, x, y, sc, bones, pose, {flip}): a jointed figure (a character, a creature, a lamp) drawn at x, y and scaled by sc; flip mirrors it. bones: {name: {parent, at: [x, y] (its joint, on its parent, in the parent's units), rot (its rest angle: 0 hangs straight down, + turns clockwise), len (its length down +y, to its tip), z (draw order: the far limbs low, the near ones high), far (a far-side limb), draw(c, k) (the part in its own units: its joint at 0, 0, hanging down +y; k = {name, far, len, pose, flip})}}. pose: {<bone>: an angle added to its rest, or {rot, x, y, sx, sy}; reach: {<bone>: [x, y, bend?] in the figure's units: the bone's tip goes there, it and its parent bending to it (bend -1 bends the other way)}; any other keys (face: 'laugh', blink: .6) for the parts to read from k.pose}. It returns where each bone is drawn, in c's units: j.handL = {x, y (its tip), jx, jy (its joint), a (its angle)}: put a prop in a hand with it. A character that comes back is one rig with a few named poses (sit, wave, point), so every scene poses the same figure instead of drawing it again; turn its head toward what it looks at.
 - vec(c, name, x, y, h, {pose, flip, anchor, hide, only, fill, a, w}): one of the board's traced things (its vectors: a character or a prop traced from the creator's picture, in that picture's own shapes and colours), h px tall (or w px wide) centred on x, y (anchor 'bottom': standing on y). pose turns its parts about their joints, as rig's pose does ({head: .12, armR: -.5}; poseMix blends two); hide or only names parts to leave out or to draw alone; fill draws its shapes in one colour (a silhouette, a shadow, a patch where a hidden part was). It returns {w, h, parts: {name: {x, y, a}}}, each joint where it is drawn. A thing the board has traced is drawn with vec(), never again by hand.
+- thru(c, pts, {open, k = 1, begin = true}): a smooth path of curves through points [[x, y], …] (closed unless open; k how round, 0 straight lines; a point [x, y, 1] is a sharp corner): then fill or stroke it. How a part drawn from a measure turns each region's points into its shape.
 - poseMix(a, b, k): pose a turning into pose b as k goes 0→1 (angles, places and reaches blend): drive a gesture with a channel, poseMix(POSES.sit, POSES.wave, ch.wave).`;

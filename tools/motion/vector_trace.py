@@ -107,4 +107,5 @@ def main():
     print(json.dumps({'size': [round(bw, 1), round(bh, 1)], 'paths': len(out), 'dropped': dropped, 'cut': 'subject mask' if mask is not None else 'edge colours'}))
 
 
-main()
+if __name__ == '__main__':
+    main()

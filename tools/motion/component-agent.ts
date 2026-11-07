@@ -9,7 +9,7 @@ import type { ChatMessage } from '../../src/agents/ollama.ts';
 import { CODE_EDITS, code3dProblems, codeProblems, component3dPrompt, componentPrompt, refLine, type ComponentUse } from '../../src/mg/component-prompt.ts';
 import { componentsSource } from '../../src/mg/flat.ts';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
-import type { CompareInput, CompareResult, SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
+import type { AtMeasureInput, CompareInput, CompareResult, SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
 import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
 import { examplesFor, is3d, readLook3d } from './looks3d.ts';
 import type { ComponentDef, LookPatch, MotionDoc, Sequence, Value } from '../../src/mg/types.ts';
@@ -28,9 +28,12 @@ import { isPause, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { readDecisions } from '../chat/decisions.ts';
 import { readApproach } from '../approaches.ts';
 import { DATA_ROOT } from '../paths.ts';
+import { checkLines, checkMeasure, measureFor, readMeasure, regionLines, type MeasureCheck } from './measures.ts';
 
 /** Sends back code that fails its checks, at most this many times. */
 const REPAIRS = 2;
+/** How many times a part drawn from a measure is held up to its regions and sent back while it comes closer. */
+const MEASURED_LOOKS = 3;
 
 export interface ComponentRequest {
   board: string; type: string;
@@ -186,7 +189,22 @@ async function setup(r: ComponentRequest & { patch?: LookPatch | null }) {
     try { const c = await page.evaluate(i => window.__mg!.compare(JSON.parse(i) as CompareInput), JSON.stringify(input)); return c.image ? c : null; }
     catch (e) { if (!await mgPageAlive(page)) throw new Error(`The render page stopped while holding ${r.type} up to the picture.`); return null; }
   };
-  return { doc, motion, def, uses, look, base, draw, look3d, siblings, refs, approach, pictures, compare };
+  // the thing measured in the creator's picture that it is drawn from by hand, and the part held up to its regions
+  const mfor = look3d ? null : measureFor(motion, r.type), measure = mfor && await readMeasure(r.board, mfor[1]);
+  const measured = async (code: string): Promise<MeasureCheck | null> => {
+    if (!mfor || !measure) return null;
+    const u = uses[0], sample = u ? { label: u.id, params: u.params, box: u.box } : { label: r.type, params: {}, box: [-def.size[0] / 2, -def.size[1] / 2, def.size[0], def.size[1]] as [number, number, number, number] };
+    const input: AtMeasureInput = {
+      components: componentsSource(lookCode.style, [...KIT_CODE, ...(base ? [base] : []), { type: r.type, base: def.extends, code }], lookCode.shared, 'cut'),
+      type: r.type, def, sample, assets: readyAssets(doc), units: measure.data.units,
+    };
+    const page = await readyMgPage();
+    const got = await page.evaluate(i => window.__mg!.atMeasure(JSON.parse(i) as AtMeasureInput), JSON.stringify(input))
+      .catch(async e => { if (!await mgPageAlive(page)) throw new Error(`The render page stopped while holding ${r.type} up to ${mfor[0]}.`); return { image: '', error: (e as Error).message }; });
+    return got.image ? checkMeasure(r.board, mfor[0], mfor[1], got.image) : null;
+  };
+  const measuredBrief = mfor && measure ? { name: mfor[0], size: measure.data.size, regions: regionLines(measure.data), map: measure.map } : null;
+  return { doc, motion, def, uses, look, base, draw, look3d, siblings, refs, approach, pictures, compare, measured, measuredBrief };
 }
 
 /**
@@ -200,8 +218,9 @@ export async function partCheck(r: { board: string; type: string; key?: string; 
   if (code === null) throw new Error(`"${r.type}" has no code yet.`);
   const check = s.look3d ? code3dProblems : codeProblems, rules = check(code);
   const sheet = rules.length ? null : await s.draw(code), problems = problemsOf(code, sheet, !!s.look3d);
-  const compare = sheet && !problems.some(p => p.level === 'error') ? await s.compare(code, r.picture) : null;
-  return { code, sheet, problems, compare, ref: refLine(code), pictures: s.pictures.length };
+  const fine = sheet && !problems.some(p => p.level === 'error');
+  const [compare, measured] = fine ? await Promise.all([s.compare(code, r.picture), s.measured(code)]) : [null, null];
+  return { code, sheet, problems, compare, measured, ref: refLine(code), pictures: s.pictures.length };
 }
 
 const problemsOf = (code: string, s: SpecimenResult | null, dim3 = false): Problem[] => [
@@ -227,7 +246,7 @@ export async function checkComponent(r: Pick<ComponentRequest, 'board' | 'type' 
 
 async function write(r: ComponentRequest, log: (line: string) => void) {
   const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
-  const { motion, def, uses, look, base, draw, look3d, siblings, refs, approach, pictures, compare } = await setup(r), check = look3d ? code3dProblems : codeProblems;
+  const { motion, def, uses, look, base, draw, look3d, siblings, refs, approach, pictures, compare, measured, measuredBrief } = await setup(r), check = look3d ? code3dProblems : codeProblems;
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0, spend: Spend | undefined;
   const job = `motion:component ${r.type}${r.key ? ` (${r.key})` : ''}`;
@@ -236,12 +255,12 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   // the creator's pictures of the look go after the real thing's, at most four pictures in all
   const shown = pictures.slice(0, Math.max(0, 4 - refs.length));
   const vectors = Object.entries(motion.vectors ?? {}).map(([name, v]) => ({ name, size: v.size, parts: Object.keys(v.parts ?? {}) }));
-  const extra = { refs: refs.map(x => x.name), ...(shown.length && { pictures: shown.length }), ...(vectors.length && { vectors }), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
+  const extra = { refs: refs.map(x => x.name), ...(shown.length && { pictures: shown.length }), ...(vectors.length && { vectors }), ...(approach && { approach: { name: approach.name, body: approach.body } }), ...(measuredBrief && { measured: measuredBrief }) };
   // the creator's rules for the video (kept by its chats), which every part is built to as well
   const rules = (await readDecisions(r.board).catch(() => [])).map(d => `- ${d.text}`).join('\n');
   const messages: ChatMessage[] = [{
     role: 'user', content: (rules ? `# The creator's rules for this video (keep every one)\n${rules}\n\n` : '') + (look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: examplesFor(look3d, r.type), ...extra }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code }, siblings, ...extra })),
-    ...(refs.length + shown.length && { images: [...refs.map(x => x.b64), ...shown.map(x => x.b64)] }),
+    ...(refs.length + shown.length + (measuredBrief ? 1 : 0) && { images: [...refs.map(x => x.b64), ...shown.map(x => x.b64), ...(measuredBrief ? [measuredBrief.map.replace(/^data:image\/\w+;base64,/, '')] : [])] }),
   }];
   // a reply is search and replace blocks on the code it answers, or the whole code
   const codeOf = (reply: string, before: string): { code: string; problems: string[] } => {
@@ -262,8 +281,21 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
     if (!errors.length) break;
     messages.push({ role: 'user', content: `The code does not pass its checks:\n${errors.map(p => `- ${p.where}: ${p.message}`).join('\n')}\n\n${CODE_EDITS}` });
   }
-  // It looks at its sheet once: what does not match the descriptions or the look, it fixes.
-  if (!r.noReview && sheet?.sheet && !problems.some(p => p.level === 'error')) {
+  // It looks at its sheet once: what does not match the descriptions or the look, it fixes. A part drawn from a measure
+  // looks again, held up to its regions, while each look brings it closer (at most MEASURED_LOOKS).
+  let held3 = !r.noReview && sheet?.sheet && !problems.some(p => p.level === 'error') ? await measured(code) : null;
+  for (let look = 0; held3 && look < MEASURED_LOOKS; look++) {
+    log(`Holding it up to ${held3.name}: ${held3.colour}% in place…`);
+    messages.push({ role: 'user', content: `Here is your component drawn: its specimen sheet, then your part at rest held up to the regions it was measured from. ${checkLines(held3)} Bring the shapes and colours closer to the regions' points, most off first. ${CODE_EDITS}\nIf it is as close as it can be, reply with the single word OK.`, images: [sheet!.sheet, held3.image].map(x => x.replace(/^data:image\/\w+;base64,/, '')) });
+    const reply = await ask(messages);
+    messages.push({ role: 'assistant', content: reply });
+    if (/^\s*OK\.?\s*$/i.test(reply) || !(/```/.test(reply) || /<{3,}\s*SEARCH/.test(reply))) { log('It found it as close as it can be.'); break; }
+    const got = codeOf(reply, code), s2 = got.problems.length || check(got.code).length ? null : await draw(got.code), p2 = problemsOf(got.code, s2, !!look3d);
+    const h2 = s2 && !got.problems.length && !p2.some(p => p.level === 'error') ? await measured(got.code) : null;
+    if (!h2 || h2.colour < held3.colour) { log(h2 ? `It came out further off (${h2.colour}%): the code before it is kept.` : 'Its fix did not pass the checks: the code before it is kept.'); break; }
+    code = got.code; sheet = s2; problems = p2; held3 = h2;
+  }
+  if (!r.noReview && !held3 && sheet?.sheet && !problems.some(p => p.level === 'error')) {
     log('Looking at its specimen sheet…');
     const held = await compare(code);
     const said = `Here is your component drawn: its specimen sheet, each node at rest, then every channel at 0, ½ and 1 (the dashed rectangle is its box).${held ? ` Then your part at rest beside the area of the creator's picture your ref line names, at the same height, and laid over it at half strength, each under a grid of tenths, with the main colours of each and their hex (width over height: the area ${held.aspect.picture}, your part ${held.aspect.part}).${held.silhouette ? ` The cyan line is the thing cut out of the picture: its silhouette and yours overlap ${held.silhouette.overlap}%, and its outline in your part's own units is ${JSON.stringify(held.silhouette.points)}: draw the outer shapes as curves through those points.${held.silhouette.partial ? ' The cyan cut caught only a piece of the thing (its soft edges let the flood in): judge the rest by eye; the overlap and outline count only that piece.' : ''}` : ''} Match its silhouette, proportions, parts, pose, colours and shading to the picture; move the ref line if it misses the thing.` : ''} Compare it with the descriptions and the look. If anything is wrong (a part missing, a wrong colour, nothing at 1, a channel that changes nothing, drawing outside its box${held ? ', a shape or a colour unlike the picture' : ''}), fix it. ${CODE_EDITS}\nIf it is right, reply with the single word OK.`;
