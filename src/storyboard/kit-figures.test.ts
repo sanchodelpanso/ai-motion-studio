@@ -10,7 +10,8 @@ const kit = new Function('Path2D', `"use strict";
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)); const lerp = (a, b, p) => a + (b - a) * p;
 const P = { robot: '#f7941d', shirt: '#fffaf3' }; const LOOK = { line: { col: '#2e2547', lw: 3 } }; const __look = () => LOOK;
 ${FIGURE_KIT}
-return { tonesOf, rig, poseMix, __svgBounds, thru };`)(Path2D) as {
+return { tonesOf, rig, poseMix, __svgBounds, thru, skel, skelPose, skin, skelAt };`)(Path2D) as {
+  skel(def: unknown): unknown; skelPose(K: unknown, a?: Record<string, number>, o?: unknown): { angles: Record<string, number> }; skin(S: unknown, pts: number[][], o?: unknown): number[][]; skelAt(S: unknown, n: string, p: number[]): number[];
   thru(c: unknown, pts: number[][], o?: { open?: boolean; k?: number }): unknown;
   tonesOf(col: string, k?: number): Record<'base' | 'shade' | 'deep' | 'hi' | 'rim' | 'line', string>;
   rig(c: unknown, x: number, y: number, sc: number, bones: unknown, pose: unknown, o?: { flip?: boolean }): Record<string, { x: number; y: number; jx: number; jy: number; a: number }>;
@@ -85,4 +86,27 @@ test('thru: one curve per side through every point, a corner point with its hand
   calls.length = 0;
   kit.thru(c, [[0, 0], [5, 5], [10, 0]], { open: true });
   assert.equal(calls.length, 2);
+});
+
+test('skel: a turned forearm carries its points about the elbow, the upper arm\'s stay, the joint blends', () => {
+  const K = kit.skel({ up: { from: [0, 0], to: [100, 0] }, fore: { parent: 'up', from: [100, 0], to: [200, 0] } });
+  const S = kit.skelPose(K, { fore: Math.PI / 2 });
+  const near = (a: number[], b: number[]) => b.every((v, i) => Math.abs(a[i] - v) < .5);
+  assert.ok(near(kit.skelAt(S, 'fore', [200, 0]), [100, 100]));
+  const [shoulder, mid, hand] = kit.skin(S, [[0, 10], [100, 0], [200, 10, 1]]);
+  assert.ok(near(shoulder, [0, 10]));
+  assert.ok(near(hand, [90, 100]) && hand[2] === 1);
+  // at the elbow itself the two bones share the point: it lands between where each would put it
+  assert.ok(mid[0] > 95 && mid[0] <= 100 && mid[1] >= 0 && mid[1] < 5);
+});
+
+test('skelPose reach: two-bone IK lands the end on the point, bending to the side asked', () => {
+  const K = kit.skel({ up: { from: [0, 0], to: [100, 0] }, fore: { parent: 'up', from: [100, 0], to: [200, 0] } });
+  for (const side of [1, -1]) {
+    const S = kit.skelPose(K, {}, { reach: { fore: [120, 60] }, bend: { fore: side } });
+    const end = kit.skelAt(S, 'fore', [200, 0]), elbow = kit.skelAt(S, 'up', [100, 0]);
+    assert.ok(Math.hypot(end[0] - 120, end[1] - 60) < .01);
+    assert.ok(Math.abs(Math.hypot(elbow[0], elbow[1]) - 100) < .01);
+    assert.ok(Math.sign(elbow[0] * 60 - elbow[1] * 120) === side);
+  }
 });

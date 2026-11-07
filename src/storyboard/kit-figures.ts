@@ -275,6 +275,53 @@ function thru(c, pts, o = {}) {
   if (closed) c.closePath();
   return c;
 }
+// skel / skelPose / skin / skelAt: bones under a part's own shapes, so a limb drawn as points (thru) bends at its joints
+// instead of breaking there: each point follows the bones near it, blended only where two bones meet.
+function skel(def) {
+  const K = {};
+  for (const n of __skelOrder(def)) { const b = def[n]; K[n] = { from: b.from, to: b.to, parent: b.parent, len: Math.hypot(b.to[0] - b.from[0], b.to[1] - b.from[1]), dir: Math.atan2(b.to[1] - b.from[1], b.to[0] - b.from[0]) }; }
+  return K;
+}
+function __skelOrder(def) {
+  const out = [], seen = new Set(), walk = n => { if (seen.has(n) || !def[n]) return; seen.add(n); if (def[n].parent) walk(def[n].parent); out.push(n); };
+  Object.keys(def).forEach(walk);
+  return out;
+}
+// skelPose(K, angles, {reach: {bone: [x, y]}, bend: {bone: 1 | -1}}): each bone turned by its angle about its joint, carrying
+// the bones hung from it; reach turns a bone and its parent so the bone's end lands on the point (two-bone IK, bending
+// to the side bend says), out of reach it points straight at it.
+function skelPose(K, angles = {}, o = {}) {
+  const a = { ...angles }, M = {}, R = (ang, x, y) => { const c = Math.cos(ang), s = Math.sin(ang); return [c, s, -s, c, x - c * x + s * y, y - s * x - c * y]; };
+  const solve = () => { for (const n in K) { const b = K[n]; M[n] = __mul(b.parent ? M[b.parent] : [1, 0, 0, 1, 0, 0], R(a[n] || 0, b.from[0], b.from[1])); } };
+  solve();
+  for (const [n, target] of Object.entries(o.reach || {})) {
+    const b = K[n], up = b && K[b.parent];
+    if (!up) continue;
+    const base = up.parent ? M[up.parent] : [1, 0, 0, 1, 0, 0], j = [base[0] * up.from[0] + base[2] * up.from[1] + base[4], base[1] * up.from[0] + base[3] * up.from[1] + base[5]];
+    const baseAng = Math.atan2(base[1], base[0]), dx = target[0] - j[0], dy = target[1] - j[1], d = Math.min(Math.hypot(dx, dy), up.len + b.len - 1e-3);
+    const side = (o.bend && o.bend[n]) || 1, cosA = clamp((up.len * up.len + d * d - b.len * b.len) / (2 * up.len * d), -1, 1);
+    const toT = Math.atan2(dy, dx), upAng = toT - side * Math.acos(cosA);
+    const elbow = [j[0] + Math.cos(upAng) * up.len, j[1] + Math.sin(upAng) * up.len], foreAng = Math.atan2(target[1] - elbow[1], target[0] - elbow[0]);
+    a[b.parent] = upAng - up.dir - baseAng;
+    a[n] = foreAng - b.dir - (upAng - up.dir);
+    solve();
+  }
+  return { K, M, angles: a };
+}
+// skin(S, pts, {soft = 14, only}): the points moved by the posed bones: each follows its nearest bone, blended with the
+// others within soft units of as near, so a shape round a joint bends smoothly; a point's third value (a corner) is kept.
+function skin(S, pts, o = {}) {
+  const names = o.only || Object.keys(S.K), soft = o.soft ?? 14;
+  return pts.map(p => {
+    const d = names.map(n => { const b = S.K[n], vx = b.to[0] - b.from[0], vy = b.to[1] - b.from[1], t = clamp(((p[0] - b.from[0]) * vx + (p[1] - b.from[1]) * vy) / (b.len * b.len || 1)); return Math.hypot(p[0] - b.from[0] - vx * t, p[1] - b.from[1] - vy * t); });
+    const near = Math.min(...d);
+    let wx = 0, wy = 0, ws = 0;
+    names.forEach((n, i) => { const w = Math.exp(-Math.pow((d[i] - near) / soft, 2)), m = S.M[n]; wx += w * (m[0] * p[0] + m[2] * p[1] + m[4]); wy += w * (m[1] * p[0] + m[3] * p[1] + m[5]); ws += w; });
+    return p.length > 2 ? [wx / ws, wy / ws, p[2]] : [wx / ws, wy / ws];
+  });
+}
+// skelAt(S, bone, [x, y]): where a point carried wholly by one bone is now (a hand, a cuff, a detail on the limb).
+function skelAt(S, n, p) { const m = S.M[n]; return [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]]; }
 // rig(c, x, y, sc, bones, pose, o): the figure drawn at x, y scaled by sc (o.flip mirrors it); where each bone is drawn
 function rig(c, x, y, sc, bones, pose, o = {}) {
   const S = __rigSolve(bones, pose), M = __rigWorld(bones, S), f = o.flip ? -1 : 1, extra = __rigExtra(pose);
@@ -302,4 +349,5 @@ export const FIGURE_KIT_DOCS = `Figures (solid parts shaded as rounded forms, an
 - rig(c, x, y, sc, bones, pose, {flip}): a jointed figure (a character, a creature, a lamp) drawn at x, y and scaled by sc; flip mirrors it. bones: {name: {parent, at: [x, y] (its joint, on its parent, in the parent's units), rot (its rest angle: 0 hangs straight down, + turns clockwise), len (its length down +y, to its tip), z (draw order: the far limbs low, the near ones high), far (a far-side limb), draw(c, k) (the part in its own units: its joint at 0, 0, hanging down +y; k = {name, far, len, pose, flip})}}. pose: {<bone>: an angle added to its rest, or {rot, x, y, sx, sy}; reach: {<bone>: [x, y, bend?] in the figure's units: the bone's tip goes there, it and its parent bending to it (bend -1 bends the other way)}; any other keys (face: 'laugh', blink: .6) for the parts to read from k.pose}. It returns where each bone is drawn, in c's units: j.handL = {x, y (its tip), jx, jy (its joint), a (its angle)}: put a prop in a hand with it. A character that comes back is one rig with a few named poses (sit, wave, point), so every scene poses the same figure instead of drawing it again; turn its head toward what it looks at.
 - vec(c, name, x, y, h, {pose, flip, anchor, hide, only, fill, a, w}): one of the board's traced things (its vectors: a character or a prop traced from the creator's picture, in that picture's own shapes and colours), h px tall (or w px wide) centred on x, y (anchor 'bottom': standing on y). pose turns its parts about their joints, as rig's pose does ({head: .12, armR: -.5}; poseMix blends two); hide or only names parts to leave out or to draw alone; fill draws its shapes in one colour (a silhouette, a shadow, a patch where a hidden part was). It returns {w, h, parts: {name: {x, y, a}}}, each joint where it is drawn. A thing the board has traced is drawn with vec(), never again by hand.
 - thru(c, pts, {open, k = 1, begin = true}): a smooth path of curves through points [[x, y], …] (closed unless open; k how round, 0 straight lines; a point [x, y, 1] is a sharp corner): then fill or stroke it. How a part drawn from a measure turns each region's points into its shape.
+- skel({bone: {from: [x, y], to: [x, y], parent?}}) → skelPose(K, {bone: angle}, {reach: {bone: [x, y]}, bend: {bone: ±1}}) → skin(S, pts, {soft = 14, only}) and skelAt(S, bone, [x, y]): bones under a part's own points, so a limb bends at its joints rather than breaking there. Angles turn each bone about its joint (carrying the bones hung from it); reach turns a bone and its parent so its end lands on the point (two-bone IK). skin moves points (each follows its nearest bone, blended where two meet): thru(c, skin(S, ARM)) draws the arm bent; skelAt places a hand or a cuff on a bone.
 - poseMix(a, b, k): pose a turning into pose b as k goes 0→1 (angles, places and reaches blend): drive a gesture with a channel, poseMix(POSES.sit, POSES.wave, ch.wave).`;

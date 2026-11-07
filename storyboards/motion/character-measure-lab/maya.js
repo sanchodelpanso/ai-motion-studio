@@ -120,10 +120,35 @@ function _myTee(c) {
   _mf(c, [[-42, -16], [14, -8], [16, 14], [4, 26], [-24, 26], [-44, 8]], MY.skin, .8);
   _mf(c, [[-42, -14], [-32, -1], [-13, 9], [6, 11], [14, 0], [-26, -6]], '#95502d', .8);
 }
-function _myTablet(c, t) {
+// her near arm on bones: the upper arm from the shoulder to the elbow, the forearm across her lap to the wrist; its
+// points bend smoothly at the elbow as the forearm lifts (skin), and the hand rides on the forearm (skelAt)
+const _MYARM = skel({ up: { from: [-95, 40], to: [-94, 140] }, fore: { parent: 'up', from: [-94, 140], to: [22, 128] } });
+const _ARM = [[-109, 91], [-109, 118], [-105, 142], [-95, 156], [-83, 160], [-49, 160], [-4, 150], [10, 140], [20, 112], [-10, 115], [-40, 116], [-62, 116], [-76, 120], [-82, 112], [-61, 98]];
+const _HAND = [[16, 107], [47, 112], [51, 125], [37, 146], [25, 152], [8, 152], [-2, 158], [-4, 150], [8, 138], [18, 96]];
+function _myArmPose(ch) {
+  // wave: the forearm rises off the tablet (the first fifth), waves about the elbow, and settles back (the last fifth)
+  const w = clamp(ch.wave ?? 0), up = eio(clamp(w * 5)) * eio(clamp((1 - w) * 5)), wig = Math.sin(w * Math.PI * 8) * .2 * up;
+  return Object.assign(skelPose(_MYARM, { up: -.06 * up, fore: -.78 * up + wig }), { open: up });
+}
+// her open hand as she waves, in the forearm's rest frame (the forearm runs to the right, so the fingers point on along it)
+function _myOpenHand(c, S) {
+  const at = q => skelAt(S, 'fore', q);
+  c.fillStyle = MY.skin;
+  thru(c, [[14, 112], [34, 108], [48, 114], [50, 132], [38, 142], [18, 140], [10, 128]].map(at), { k: .9 }); c.fill();
+  // four fingers spread a little, the thumb out to the side
+  for (const [y, len, spread] of [[110, 30, -.18], [119, 34, -.06], [128, 32, .06], [137, 26, .18]]) {
+    const pts = []; for (const [u, v] of [[0, -4.5], [len, -4], [len + 4, 0], [len, 4], [0, 4.5]]) pts.push([44 + u * Math.cos(spread) - v * Math.sin(spread), y + u * Math.sin(spread) + v * Math.cos(spread)]);
+    thru(c, pts.map(at), { k: .7 }); c.fill();
+  }
+  thru(c, [[22, 108], [30, 90], [36, 86], [40, 92], [34, 110]].map(at), { k: .7 }); c.fill();
+  c.strokeStyle = MY.skinShade; c.lineWidth = 2; c.lineCap = 'round';
+  const a = at([22, 126]), b = at([40, 128]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+}
+function _myTablet(c, t, ch) {
   // her forearm across her lap to the tablet, then the tablet, then her hands on its edges
-  _mf(c, [[-109, 91], [-106, 145], [-83, 160], [-49, 160], [-4, 150], [10, 140], [20, 112], [-10, 115], [-60, 116], [-61, 98]], MY.skin, .8);
-  c.strokeStyle = MY.skinShade; c.lineWidth = 3; thru(c, [[-104, 120], [-90, 150], [-55, 156], [-10, 146]], { open: true }); c.stroke();
+  const S = _myArmPose(ch);
+  _mf(c, skin(S, _ARM, { soft: 18 }), MY.skin, .8);
+  c.strokeStyle = MY.skinShade; c.lineWidth = 3; thru(c, skin(S, [[-104, 120], [-90, 150], [-55, 156], [-10, 146]], { soft: 18 }), { open: true }); c.stroke();
   const quad = [[34, 48, 1], [196, 36, 1], [164, 168, 1], [-2, 180, 1]];
   _mf(c, quad.map(([x, y]) => [x + (x > 90 ? 3 : -3), y + (y > 100 ? 4 : -3), 1]), MY.tabletEdge, 0);
   _mf(c, quad, MY.tabletRim, 0);
@@ -134,9 +159,12 @@ function _myTablet(c, t) {
   c.fillStyle = '#6c839d'; c.beginPath(); c.ellipse(107, 112, 26, 28, -.08, 0, Math.PI * 2); c.fill();
   c.save(); c.shadowColor = MY.glow; c.shadowBlur = 14 * pulse; c.fillStyle = MY.glow; c.beginPath(); c.ellipse(105, 112, 12, 14, -.1, 0, Math.PI * 2); c.fill(); c.restore();
   // her hands: the left gripping the near edge, fingers over the screen; the right round the far edge
-  _mf(c, [[16, 107], [47, 112], [51, 125], [37, 146], [25, 152], [8, 152], [-2, 158], [-4, 150], [8, 138], [18, 96]], MY.skin, .8);
-  c.strokeStyle = MY.skinShade; c.lineWidth = 2.5; c.lineCap = 'round';
-  for (const y of [118, 128, 138]) { c.beginPath(); c.moveTo(24, y); c.lineTo(46, y + 2); c.stroke(); }
+  if (S.open > .35) _myOpenHand(c, S);
+  else {
+    _mf(c, _HAND.map(q => skelAt(S, 'fore', q)), MY.skin, .8);
+    c.strokeStyle = MY.skinShade; c.lineWidth = 2.5; c.lineCap = 'round';
+    for (const y of [118, 128, 138]) { const a = skelAt(S, 'fore', [24, y]), b = skelAt(S, 'fore', [46, y + 2]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  }
   _mf(c, [[186, 91], [168, 98], [162, 109], [160, 130], [166, 139], [176, 135], [190, 104]], '#a76648', .8);
 }
 
@@ -155,7 +183,7 @@ function draw(c, p, ch, x) {
   _myLegs(c);
   c.save(); c.translate(0, -breath * .5);
   _myTee(c);
-  _myTablet(c, t);
+  _myTablet(c, t, ch);
   c.restore();
   // her head on its neck: turned and tipped toward Granibot, bobbing as she talks
   const env = Math.min(1, Math.sin(Math.PI * Math.max(0, Math.min(1, talk))) * 3);
