@@ -150,7 +150,11 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
     if (!d) continue;
     const ch = channelOf(clip);
     if (clip.verb === 'keys') {
-      if (!(ch?.startsWith('at.') && (seq.dim === '3d' ? TRANSFORM_3D : TRANSFORM).has(ch.slice(3)))) err(where, `keys "${ch}": keys go on at.x, at.y, ${seq.dim === '3d' ? 'at.z, at.rx, at.rz, ' : ''}at.sc, at.rot or at.a.`);
+      // keys go on a property of the node's place, or on one of its type's own channels (a curve: a head's tilt over a
+      // gesture, a mouth opening and closing), each value a number
+      const own = !!ch && !ch.startsWith('at.') && ch in d.channels;
+      if (!own && !(ch?.startsWith('at.') && (seq.dim === '3d' ? TRANSFORM_3D : TRANSFORM).has(ch.slice(3)))) err(where, `keys "${ch}": keys go on at.x, at.y, ${seq.dim === '3d' ? 'at.z, at.rx, at.rz, ' : ''}at.sc, at.rot or at.a, or on one of a ${n.type}'s channels (${Object.keys(d.channels).join(', ') || 'it has none'}).`);
+      else if (own && keys?.some((k, i) => !(i === 0 && k[1] === null) && typeof k[1] !== 'number')) err(where, `keys "${ch}" with a value that is not a number: a channel's keys are numbers.`);
       if (!keysBad && !keys?.length) err(where, 'has no keys.');
     } else if (!(ch in d.channels)) err(where, `drives "${ch}" on "${n.id}", which a ${n.type} does not have.`);
     if (!(clip.length >= 0)) err(where, 'has no length.');

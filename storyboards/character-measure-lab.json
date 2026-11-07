@@ -7,7 +7,7 @@
  "kicker": "A 5-second character test",
  "lede": "Maya and Granibot drawn by hand as curves through regions measured in the creator's picture, then posed and moved.",
  "source": "A lab storyboard for measured hand drawing: tools/motion/measure.py and measures.ts.",
- "duration": 10,
+ "duration": 11,
  "legend": [],
  "categories": {
   "lab": {
@@ -195,6 +195,88 @@
       "id": "bot",
       "type": "granibot-agent",
       "about": "Granibot sitting, waving"
+     }
+    ],
+    "clips": []
+   }
+  },
+  {
+   "id": "video-shot1",
+   "title": "Shot 1 of the video, repeated",
+   "short": "Video shot 1",
+   "start": 10,
+   "end": 11,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Wide",
+    "angle": "Eye level",
+    "move": "Still",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "The video's first second, replayed from its measured motion.",
+     "seconds": 1
+    }
+   ],
+   "visuals": [
+    "0.00s The picture's moment, the camera already pushing in",
+    "0.08s The card pops out of the tablet and flies up to its place",
+    "0.20s Granibot's arm rises from behind him into a wave, his head dipping then tilting, his mouth an O",
+    "0.25s Maya laughs, eyes shut, then turns her head"
+   ],
+   "beats": [
+    [
+     0,
+     "Push-in begins"
+    ],
+    [
+     0.08,
+     "Card pops out"
+    ],
+    [
+     0.2,
+     "Arm rises into a wave"
+    ],
+    [
+     0.25,
+     "Maya laughs"
+    ]
+   ],
+   "motion": [],
+   "composition": "As the creator's picture: Maya left of centre, Granibot right of centre, both on the rug.",
+   "onScreen": [],
+   "purpose": "The first shot of the creator's video (gemini_generated_video.mp4, frames 0\u201323) played on the hand-drawn rigs from the motion measured in it: the camera's push-in, the card popping out of the tablet, Granibot's arm rising into a wave and his talking mouth, Maya's laugh.",
+   "assumes": [],
+   "establishes": [],
+   "keep": [
+    "Both characters as in the picture"
+   ],
+   "link": "",
+   "thumb": 0.1,
+   "draft": {
+    "nodes": [
+     {
+      "id": "room",
+      "type": "playroom",
+      "about": "the playroom"
+     },
+     {
+      "id": "maya",
+      "type": "maya",
+      "about": "Maya"
+     },
+     {
+      "id": "bot",
+      "type": "granibot",
+      "about": "Granibot"
+     },
+     {
+      "id": "card",
+      "type": "holo",
+      "about": "the hologram card"
      }
     ],
     "clips": []

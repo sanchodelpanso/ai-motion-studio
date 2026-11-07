@@ -47,8 +47,10 @@ export interface ComponentRequest {
 const fmt = (v: unknown) => typeof v === 'number' ? String(Math.round(v * 1000) / 1000) : JSON.stringify(v);
 /** What a node's clips do to its channels, in words. */
 function drivenOf(seq: Sequence, id: string): string[] {
-  return seq.clips.filter(c => c.target === id && c.verb !== 'keys').map(c => {
+  return seq.clips.filter(c => c.target === id && !(c.verb === 'keys' && channelOf(c).startsWith('at.'))).map(c => {
     const ch = channelOf(c);
+    // keys on one of its own channels: a curve, given by the values it passes through
+    if (c.verb === 'keys') { const vs = (c.keys ?? []).map(k => k[1]).filter((v): v is number => typeof v === 'number'); return `${ch} keyed through ${fmt(Math.min(...vs))} … ${fmt(Math.max(...vs))}`; }
     return c.verb === 'enter' ? `${ch} 0 → 1 (enters)` : c.verb === 'exit' ? `${ch} → 0 (leaves)` : `${ch} ${c.from !== undefined ? fmt(c.from) : 'from where it is'} → ${fmt(c.to ?? 1)}`;
   });
 }

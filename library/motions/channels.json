@@ -1,0 +1,19 @@
+{
+ "about": "The channels a character's rig takes, so motion measured in one video plays on any character drawn from a picture. Every channel rests at its default, which is the character as drawn in its picture; lengths are % of the character's height; angles are degrees, + clockwise on screen. The head hangs from the body: its channels are its own move on the body. Hands are screen-side: L is the hand on the frame's left.",
+ "channels": {
+  "bodyTilt":  { "unit": "deg",   "rest": 0, "about": "the body tilts about its seat or feet" },
+  "bodyX":     { "unit": "pct",   "rest": 0, "about": "the body moves, + right" },
+  "bodyBob":   { "unit": "pct",   "rest": 0, "about": "the body moves, + down (a bounce, a sink)" },
+  "headTilt":  { "unit": "deg",   "rest": 0, "about": "the head tilts on its neck" },
+  "headX":     { "unit": "pct",   "rest": 0, "about": "the head moves on the body, + right (a lean)" },
+  "headBob":   { "unit": "pct",   "rest": 0, "about": "the head moves on the body, + down (a nod, a dip)" },
+  "eyesOpen":  { "unit": "ratio", "rest": 1, "about": "the share of the eyes' white (or a screen face's glow) showing compared with as drawn: 0 shut, over 1 wider" },
+  "mouthOpen": { "unit": "ratio", "rest": 1, "about": "the share of the mouth's open inside (dark and tongue) showing compared with as drawn: 0 shut" },
+  "mouthRound":{ "unit": "round", "rest": 0, "about": "for a mouth drawn as a line or a glow: 0 its smile as drawn, 1 a round O, below 0 a wider, flatter grin (its width over height going from the smile's to 1)" },
+  "handLX":    { "unit": "pct",   "rest": 0, "about": "the hand on the frame's left moves from where it is drawn, + right; the arm reaches there on bones (skelPose reach)" },
+  "handLY":    { "unit": "pct",   "rest": 0, "about": "the same hand, + down" },
+  "handRX":    { "unit": "pct",   "rest": 0, "about": "the hand on the frame's right, + right" },
+  "handRY":    { "unit": "pct",   "rest": 0, "about": "the same hand, + down" }
+ },
+ "rig": "A rig takes the channels it can show (a part with no hands takes no hand channels), turns each about the pivot the motion was measured about (its neck, its seat), and draws the face channels by their definition (the eyes' share showing, not a lid's travel), so a measured value means the same on every character. A param idle: 0 switches off its own breathing and bobbing when every move comes from clips."
+}

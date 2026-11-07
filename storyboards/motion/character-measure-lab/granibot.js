@@ -1,6 +1,9 @@
 // ref: picture 1 x 52.5–85.5, y 32–91
 // Granibot drawn by hand from the measure "granibot": each part a whole shape through its regions' points (thru),
-// back to front; the head tilts about its neck, the waving forearm and hand swing about the elbow.
+// back to front. He takes the character channels (library/motions/channels.json): the body tilts and moves on the
+// ground, the head on its neck, the eyes open and close, the mouth goes from a smile to a round "O", and the waving
+// hand goes where handLX/handLY put it, its arm reaching there on bones (skelPose's reach); his own wave, look and
+// blink still play. Lengths in channels are % of his height; at rest he is the picture.
 const GB = {
   shadow: '#b9a3c9',
   orange: '#f49b3d', light: '#f9a240', side: '#ef7d2f', deep: '#cf6427', rim: '#c9652a', belt: '#ca6020',
@@ -12,6 +15,8 @@ const GB = {
 };
 const _f = (c, pts, col, k = 1) => { thru(c, pts, { k }); c.fillStyle = col; c.fill(); };
 const _bump = v => v > 0 && v < 1 ? Math.sin(Math.PI * v) : 0;
+// % of his height in his units, and the pivots the motion was measured about (his neck, his seat on the rug)
+const GB_H = 5.2, GB_NECK = [41.7, -45.4], GB_SEAT = [41.7, 200.5];
 
 function _gbAntennaL(c) {
   _f(c, [[-94, -190], [-97, -238], [-91, -246, 1], [-83, -244, 1], [-79, -232], [-80, -192]], '#cb7436', .6);
@@ -33,6 +38,29 @@ function _gbEarR(c) {
   c.fillStyle = '#f4953c'; c.beginPath(); c.ellipse(193, -129, 17, 40, 0, 0, Math.PI * 2); c.fill();
   c.strokeStyle = '#cf691e'; c.lineWidth = 4; c.beginPath(); c.ellipse(189, -129, 15, 38, 0, Math.PI * .6, Math.PI * 1.4); c.stroke();
 }
+// how an eye arc is drawn to show q of its glow as drawn (eyesOpen: the share of the eyes' glow showing): grown past 1;
+// below it flattened (a flat arc is still two radii long: 2/π of its glow), then shortened and thinned
+function _gbEyes(q) {
+  if (q >= 1) return { sx: q, sy: q, w: 1 };
+  const half = e => Math.PI * (3 * (1 + e) - Math.sqrt((3 + e) * (1 + 3 * e))) / 2, flat = half(0) / Math.PI;
+  if (q >= flat) { let lo = 0, hi = 1; for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (half(m) / Math.PI < q) lo = m; else hi = m; } return { sx: 1, sy: Math.max(.02, (lo + hi) / 2), w: 1 }; }
+  const k = Math.sqrt(q / flat);
+  return { sx: k, sy: .02, w: k };
+}
+// mouthRound is measured as the glowing mouth's width over height going from the smile's (0) to 1 (round): the morph's
+// step that draws that width over height (its stroked arc's box), found by halving
+function _gbMouth(q) {
+  const aspect = s => {
+    const span = lerp(Math.PI * .6, Math.PI * 2, s), rx = lerp(15, 9, s), ry = lerp(15, 11, s), w = 8;
+    const W = span / 2 >= Math.PI / 2 ? 2 * rx : 2 * rx * Math.sin(span / 2), H = ry * (1 - Math.cos(Math.min(Math.PI, span / 2)));
+    return (W + w) / (H + w);
+  };
+  const a0 = aspect(0), want = a0 - q * (a0 - 1);
+  if (want <= aspect(1)) return 1;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (aspect(m) > want) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
 function _gbHead(c, ch, t) {
   _gbAntennaL(c); _gbEarL(c); _gbAntennaR(c, t);
   // the head: its darker right side, then its lit front
@@ -47,15 +75,19 @@ function _gbHead(c, ch, t) {
   _f(c, [[-63, -207], [-79, -168], [-83, -128], [-82, -92], [-70, -71], [-23, -57], [42, -51], [91, -55], [111, -67], [121, -96], [123, -168], [118, -192], [110, -204], [81, -216], [12, -223], [-46, -220]], '#b0673e', .9);
   _f(c, [[-66, -208], [-78, -179], [-85, -131], [-84, -91], [-74, -70], [-44, -58], [29, -49], [90, -52], [110, -63], [114, -75], [103, -60], [89, -56], [20, -52], [-40, -60], [-69, -71], [-79, -86], [-82, -103], [-78, -164], [-70, -195], [-48, -218]], '#cb6a28', .8);
   _f(c, [[-61, -203], [-73, -172], [-78, -132], [-78, -93], [-65, -73], [-38, -63], [28, -56], [89, -59], [106, -69], [114, -103], [117, -152], [113, -185], [104, -200], [68, -211], [15, -216], [-40, -214]], GB.screen, .9);
-  // the face glowing on it: happy eye arcs (flattening as he blinks) and a smile
-  const lid = 1 - _bump(ch.blink ?? 0) * .9;
+  // the face glowing on it: happy eye arcs and a mouth from a smile to an "O"
+  const E = _gbEyes(clamp((ch.eyesOpen ?? 1) * (1 - _bump(ch.blink ?? 0) * .9), 0, 1.6));
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-  // each eye a round arch (its middle line through the measured arc), squashed flat by the blink
-  const eye = (cx, cy, r) => { c.save(); c.translate(cx, cy); c.scale(1, Math.max(.08, lid)); c.moveTo(-r, 0); c.arc(0, 0, r, Math.PI, Math.PI * 2); c.restore(); };
+  // each eye a round arch (its middle line through the measured arc), flattened, shortened or grown by E
+  const eye = (cx, cy, r) => { c.save(); c.translate(cx, cy); c.scale(E.sx, E.sy); c.moveTo(-r, 0); c.arc(0, 0, r, Math.PI, Math.PI * 2); c.restore(); };
   for (const [col, w, blur] of [[GB.halo, 10, 12], [GB.glow, 6.5, 5]]) {
-    c.strokeStyle = col; c.lineWidth = w; c.shadowColor = '#f5d93a'; c.shadowBlur = blur;
+    c.strokeStyle = col; c.lineWidth = w * E.w; c.shadowColor = '#f5d93a'; c.shadowBlur = blur;
     c.beginPath(); eye(-34, -138, 16); eye(55, -132, 16.5); c.stroke();
-    c.beginPath(); c.arc(9, -116, 15, Math.PI * .2, Math.PI * .8); c.stroke();
+    // the smile is the lower part of a wide round; as it rounds it narrows and closes into an "O"
+    // (below 0 the smile goes wider and flatter than drawn, a grin)
+    const q = clamp(ch.mouthRound ?? 0, -1, 1), r = q < 0 ? 0 : _gbMouth(q), span = lerp(Math.PI * .6, Math.PI * 2, r), a0 = Math.PI / 2 - span / 2;
+    const rx = q < 0 ? 15 * (1 - .45 * q) : lerp(15, 9, r), ry = q < 0 ? 15 * (1 + .45 * q) : lerp(15, 11, r);
+    c.beginPath(); c.ellipse(9, lerp(-116, -106, r), rx, ry, 0, a0, a0 + span); c.stroke();
   }
   c.restore();
 }
@@ -103,19 +135,24 @@ function _gbBody(c) {
   c.fillStyle = '#9b3f1a'; rr(c, -12, 86, 24, 7, 3.5); c.fill(); rr(c, -12, 99, 24, 7, 3.5); c.fill();
   c.fillStyle = '#7f8db8'; rr(c, 29, 103, 9, 6, 2); c.fill(); rr(c, 29, 112, 9, 6, 2); c.fill();
 }
-function _gbArmL(c, wave) {
-  // the waving arm: a grey upper arm out of the body, then the forearm and hand turning about the elbow
-  _f(c, [[-96, 10], [-132, 19], [-146, 40], [-142, 53], [-98, 48], [-94, 30]], '#666170', .7);
-  c.strokeStyle = GB.groove; c.lineWidth = 3; c.beginPath(); c.moveTo(-118, 16); c.lineTo(-120, 49); c.stroke();
-  const swing = Math.sin(wave * Math.PI * 6) * .38 * Math.sin(Math.PI * Math.min(1, Math.max(0, wave)));
-  c.save(); c.translate(-142, 42); c.rotate(swing); c.translate(142, -42);
-  _f(c, [[-164, -34], [-139, 6], [-137, 40], [-142, 53], [-165, 57], [-191, 44], [-212, 24], [-226, -6], [-200, -14]], '#ea8236', .9);
-  _f(c, [[-164, -32], [-175, -12], [-194, -1], [-163, 37], [-150, 43], [-138, 41], [-139, 8]], '#f9a13e', .9);
-  c.strokeStyle = 'rgba(255,220,170,.8)'; c.lineWidth = 3; c.lineCap = 'round'; thru(c, [[-160, -28], [-142, 4], [-139, 36]], { open: true }); c.stroke();
+// the waving arm on bones: the grey upper arm from the shoulder, the forearm from the elbow to the palm; the hand rides
+// on the forearm. A robot's limbs stay rigid: each shape moves whole with its bone.
+const _GBARM = skel({ up: { from: [-100, 28], to: [-142, 44] }, fore: { parent: 'up', from: [-142, 44], to: [-205.5, -35.6] } });
+function _gbArmL(c, ch) {
+  const wave = ch.wave ?? 0, swing = Math.sin(wave * Math.PI * 6) * .38 * Math.sin(Math.PI * Math.min(1, Math.max(0, wave)));
+  const hx = ch.handLX ?? 0, hy = ch.handLY ?? 0;
+  // (the forearm bone ends at the mitten's middle as drawn, palm and fingers, which is where handLX/handLY move it from)
+  const S = hx || hy ? skelPose(_GBARM, {}, { reach: { fore: [-205.5 + hx * GB_H, -35.6 + hy * GB_H] }, bend: { fore: 1 } }) : skelPose(_GBARM, { fore: swing });
+  const on = (bone, pts) => pts.map(q => q.length > 2 ? [...skelAt(S, bone, q), q[2]] : skelAt(S, bone, q));
+  const line = (bone, a, b) => { const p = skelAt(S, bone, a), q = skelAt(S, bone, b); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); };
+  _f(c, on('up', [[-96, 10], [-132, 19], [-146, 40], [-142, 53], [-98, 48], [-94, 30]]), '#666170', .7);
+  c.strokeStyle = GB.groove; c.lineWidth = 3; line('up', [-118, 16], [-120, 49]);
+  _f(c, on('fore', [[-164, -34], [-139, 6], [-137, 40], [-142, 53], [-165, 57], [-191, 44], [-212, 24], [-226, -6], [-200, -14]]), '#ea8236', .9);
+  _f(c, on('fore', [[-164, -32], [-175, -12], [-194, -1], [-163, 37], [-150, 43], [-138, 41], [-139, 8]]), '#f9a13e', .9);
+  c.strokeStyle = 'rgba(255,220,170,.8)'; c.lineWidth = 3; c.lineCap = 'round'; thru(c, on('fore', [[-160, -28], [-142, 4], [-139, 36]]), { open: true }); c.stroke();
   // the mitten hand: palm, thumb and three fingers spread in the wave
-  _f(c, [[-180, -49], [-209, -50], [-223, -38], [-227, -8], [-200, 1], [-181, -11], [-175, -25], [-187, -28], [-188, -38]], GB.hand, .8);
-  for (const f of [[[-168, -60], [-178, -57], [-180, -46], [-188, -38], [-187, -29], [-181, -24], [-175, -24], [-166, -37], [-164, -53]], [[-208, -80], [-212, -68], [-207, -49], [-191, -49], [-197, -77]], [[-230, -70], [-236, -64], [-233, -54], [-224, -38], [-218, -38], [-210, -49], [-223, -67]], [[-246, -46], [-249, -34], [-227, -19], [-223, -38]]]) _f(c, f, GB.finger, .8);
-  c.restore();
+  _f(c, on('fore', [[-180, -49], [-209, -50], [-223, -38], [-227, -8], [-200, 1], [-181, -11], [-175, -25], [-187, -28], [-188, -38]]), GB.hand, .8);
+  for (const f of [[[-168, -60], [-178, -57], [-180, -46], [-188, -38], [-187, -29], [-181, -24], [-175, -24], [-166, -37], [-164, -53]], [[-208, -80], [-212, -68], [-207, -49], [-191, -49], [-197, -77]], [[-230, -70], [-236, -64], [-233, -54], [-224, -38], [-218, -38], [-210, -49], [-223, -67]], [[-246, -46], [-249, -34], [-227, -19], [-223, -38]]]) _f(c, on('fore', f), GB.finger, .8);
 }
 function _gbBoots(c) {
   // left boot: its body, then the sole facing the viewer
@@ -133,22 +170,26 @@ function _gbBoots(c) {
 function draw(c, p, ch, x) {
   const inn = ch.in ?? 1;
   if (inn <= 0) return;
-  const t = x.t ?? 0;
+  const t = x.t ?? 0, idle = p.idle ?? 1, rad = d => d * Math.PI / 180;
   c.save();
   c.globalAlpha *= clamp(inn * 1.4);
   // a soft lavender shadow under him on the rug
   const g = c.createRadialGradient(10, 238, 10, 10, 238, 250);
   g.addColorStop(0, 'rgba(150,120,190,.42)'); g.addColorStop(1, 'rgba(150,120,190,0)');
   c.save(); c.translate(10, 238); c.scale(1, .16); c.fillStyle = g; c.translate(-10, -238); c.beginPath(); c.arc(10, 238, 250, 0, Math.PI * 2); c.fill(); c.restore();
+  // the body on the rug: its tilt about his seat, its move
+  c.translate((ch.bodyX ?? 0) * GB_H, (ch.bodyBob ?? 0) * GB_H);
+  c.translate(GB_SEAT[0], GB_SEAT[1]); c.rotate(rad(ch.bodyTilt ?? 0)); c.translate(-GB_SEAT[0], -GB_SEAT[1]);
   _gbThighs(c);
-  _gbArmL(c, ch.wave ?? 0);
+  _gbArmL(c, ch);
   _gbBody(c);
   _gbArmR(c);
-  // the head on its neck: a tilt toward Maya, and a slow bob of its own
+  // the head on its neck: its own tilt and move, a tilt toward Maya (look), and a slow bob of its own (idle)
   c.save();
-  const tilt = -.13 * (ch.look ?? 0) + Math.sin(t * 1.7) * .012;
-  c.translate(20, -34 + Math.sin(t * 1.7 + 1) * 1.2); c.rotate(tilt); c.translate(-20, 34);
-  _gbHead(c, ch, t);
+  const tilt = rad(ch.headTilt ?? 0) - .13 * (ch.look ?? 0) + Math.sin(t * 1.7) * .012 * idle;
+  c.translate((ch.headX ?? 0) * GB_H, (ch.headBob ?? 0) * GB_H + Math.sin(t * 1.7 + 1) * 1.2 * idle);
+  c.translate(GB_NECK[0], GB_NECK[1]); c.rotate(tilt); c.translate(-GB_NECK[0], -GB_NECK[1]);
+  _gbHead(c, ch, t * idle);
   c.restore();
   _gbBoots(c);
   c.restore();

@@ -66,6 +66,18 @@ test('a channel holds its value between clips, an entrance starts from nothing, 
   assert.deepEqual(at(9).view, [900, 450, 2]);
 });
 
+test('keys on a channel of the component: a curve through its values, and only numbers', () => {
+  const s = seq([clip({ id: 'tilt', verb: 'keys', channel: 'k', keys: [[0, 0], [.5, 8, 'eout'], [1, 5, 'eio']], start: { at: 1 }, length: 2 })]);
+  const env = { timing: solveTiming(s), defs };
+  assert.equal(evaluate(s, .5, env).layers[0].ch.k, 0);
+  assert.equal(evaluate(s, 2, env).layers[0].ch.k, 8);
+  assert.equal(evaluate(s, 9, env).layers[0].ch.k, 5);
+  const bad = seq([clip({ id: 'tilt', verb: 'keys', channel: 'k', keys: [[0, 0], [1, [1, 2] as never]], start: { at: 1 }, length: 2 })]);
+  assert.throws(() => evaluate(bad, 1, { timing: solveTiming(bad), defs }), /not a number/);
+  const none = seq([clip({ id: 'spin', verb: 'keys', channel: 'spin', keys: [[0, 0], [1, 1]], start: { at: 1 }, length: 2 })]);
+  assert.throws(() => evaluate(none, 1, { timing: solveTiming(none), defs }), /channels \(in, k\)/);
+});
+
 test('a clip on a channel its component does not have is an error', () => {
   const s = seq([clip({ id: 'bad', channel: 'spin', start: { at: 0 }, length: 1 })]);
   assert.throws(() => evaluate(s, 0, { timing: solveTiming(s), defs }), /does not have/);

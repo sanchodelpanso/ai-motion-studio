@@ -1,7 +1,9 @@
 // ref: picture 1 x 17–45, y 24–94
 // Maya drawn by hand from the measure "maya": each part a whole shape through its regions' points (thru), back to
 // front; her head (hair, face, glasses) turns about her neck, her face's features slide toward the turn, her mouth
-// opens and closes as she talks, her lids close as she blinks. The right trainer, which the measure's mask cut off, is
+// opens and closes as she talks, her lids close as she blinks. She takes the character channels too (library/motions/
+// channels.json): her body tilts and moves on the rug, her head on her neck, her eyes and mouth open by eyesOpen and
+// mouthOpen (1 as drawn); lengths are % of her height, and at rest she is the picture. The right trainer, which the measure's mask cut off, is
 // drawn from the picture by eye.
 const MY = {
   shadow: 'rgba(150,120,190,.42)',
@@ -14,6 +16,8 @@ const MY = {
 };
 const _mf = (c, pts, col, k = 1) => { thru(c, pts, { k }); c.fillStyle = col; c.fill(); };
 const _mbump = v => v > 0 && v < 1 ? Math.sin(Math.PI * v) : 0;
+// % of her height in her units, and the pivots the motion was measured about (her neck, her seat on the rug)
+const MY_H = 5.89, MY_NECK = [-44.6, -8.8], MY_SEAT = [-19.4, 224.5];
 
 // the hair's outline, round from the top of her head: its curls are bumps laid along it
 const _HAIR = [[87, -264], [54, -270], [32, -290], [5, -294], [-20, -280], [-54, -285], [-79, -259], [-112, -257], [-140, -238], [-156, -188], [-187, -161], [-184, -121], [-200, -91], [-196, -68], [-169, -47], [-154, -7], [-116, -6], [-91, 14], [-48, -8], [10, -4], [56, 4], [80, -13], [101, -18], [126, -56], [140, -95], [141, -125], [131, -140], [134, -181], [118, -232]];
@@ -38,6 +42,15 @@ function _myHair(c) {
   }
   c.restore();
 }
+// how far down an eye's lid comes (a share of its height) to leave q of its round showing: the area under a chord
+function _myLid(q) {
+  if (q >= 1) return 0;
+  if (q <= 0) return 1;
+  const shown = h => { const H = 2 * h, r = 1; return 1 - (r * r * Math.acos(Math.max(-1, Math.min(1, (r - H) / r))) - (r - H) * Math.sqrt(Math.max(0, 2 * r * H - H * H))) / Math.PI; };
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (shown(m) > q) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
 function _myFace(c, ch, slide, x) {
   // the ear, then the face, its hairline shade and cheeks
   _mf(c, [[-80, -94], [-110, -100], [-124, -84], [-120, -62], [-110, -50], [-95, -46], [-80, -52]], MY.skin, .9);
@@ -54,22 +67,28 @@ function _myFace(c, ch, slide, x) {
   c.save(); c.translate(sx, 0);
   c.strokeStyle = MY.brow; c.lineWidth = 6; c.lineCap = 'round';
   c.beginPath(); c.moveTo(-38, -151); c.quadraticCurveTo(-24, -167, -6, -157); c.moveTo(54, -160); c.quadraticCurveTo(69, -170, 83, -155); c.stroke();
-  const shut = _mbump(ch.blink ?? 0);
+  // eyesOpen: the share of her eyes' white showing; under 1 the lids come down as far as that leaves showing, over 1
+  // the eyes are drawn that much bigger
+  const q = clamp(ch.eyesOpen ?? 1, 0, 1.6), shut = Math.max(_mbump(ch.blink ?? 0), _myLid(q)), big = Math.sqrt(Math.max(1, q));
   for (const [ex, ey, ix] of [[-18, -103, -9], [66, -107, 76]]) {
-    c.save(); c.beginPath(); c.arc(ex, ey, 21, 0, Math.PI * 2); c.clip();
+    c.save(); c.translate(ex, ey); c.scale(big, big); c.translate(-ex, -ey);
+    c.beginPath(); c.arc(ex, ey, 21, 0, Math.PI * 2); c.clip();
     c.fillStyle = MY.white; c.fillRect(ex - 22, ey - 22, 44, 44);
     c.fillStyle = MY.iris; c.beginPath(); c.arc(ix + sx * .3, ey + 1, 15, 0, Math.PI * 2); c.fill();
     c.fillStyle = MY.pupil; c.beginPath(); c.arc(ix + 1 + sx * .3, ey + 2, 8, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#fff'; c.beginPath(); c.arc(ix + 5 + sx * .3, ey - 5, 4, 0, Math.PI * 2); c.fill();
-    if (shut > 0) { c.fillStyle = MY.skin; c.fillRect(ex - 22, ey - 22, 44, 44 * shut); c.strokeStyle = MY.brow; c.lineWidth = 3; c.beginPath(); c.moveTo(ex - 21, ey - 22 + 44 * shut); c.lineTo(ex + 21, ey - 22 + 44 * shut); c.stroke(); }
+    // the lid comes down to its line; shut all the way, the line bows up into a happy closed eye
+    if (shut > 0) { const ly = ey - 22 + 44 * shut, bow = shut > .8 ? (shut - .8) * 5 * 9 : 0; c.fillStyle = MY.skin; c.fillRect(ex - 22, ey - 22, 44, 44 * shut + 1); c.strokeStyle = MY.brow; c.lineWidth = 3; c.beginPath(); c.moveTo(ex - 21, ly); c.quadraticCurveTo(ex, ly - bow, ex + 21, ly); c.stroke(); }
     c.restore();
   }
   // the nose
   c.strokeStyle = '#8a4a33'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(30, -92); c.quadraticCurveTo(38, -84, 29, -79); c.stroke();
   // the mouth: an open smile from its measured corners, opening and closing as she talks
   const talk = ch.talk ?? 0, env = _mbump(talk) > 0 ? Math.min(1, Math.sin(Math.PI * talk) * 3) : 0;
-  const open = 1 - env * .7 * Math.abs(Math.sin(talk * Math.PI * 8));
-  const L = [-3, -58], R = [53, -57], d = 30 * open;
+  // mouthOpen: the share of her mouth's open inside showing (as drawn 1); the teeth along its top hide a fixed band, so the
+  // depth is set from the open area (about 37 a unit of depth, less the teeth's 420), not the area from the depth
+  const open = 1 - env * .7 * Math.abs(Math.sin(talk * Math.PI * 8)), mo = clamp(ch.mouthOpen ?? 1, 0, 1.6);
+  const L = [-3, -58], R = [53, -57], d = 30 * open * (mo * 690 + 420) / 1110;
   c.beginPath(); c.moveTo(L[0], L[1]); c.quadraticCurveTo(25, -62, R[0], R[1]); c.bezierCurveTo(50, -57 + d * .8, 34, -57 + d * 1.05, 22, -57 + d); c.bezierCurveTo(8, -57 + d * .95, -1, -57 + d * .5, L[0], L[1]); c.closePath();
   c.fillStyle = MY.mouth; c.fill();
   c.save(); c.clip();
@@ -171,24 +190,27 @@ function _myTablet(c, t, ch) {
 function draw(c, p, ch, x) {
   const inn = ch.in ?? 1;
   if (inn <= 0) return;
-  const t = x.t ?? 0, look = ch.look ?? 0, talk = ch.talk ?? 0;
+  const t = x.t ?? 0, look = ch.look ?? 0, talk = ch.talk ?? 0, idle = p.idle ?? 1, rad = d => d * Math.PI / 180;
   c.save();
   c.globalAlpha *= clamp(inn * 1.4);
   // a soft lavender shadow under her on the rug
   c.save(); c.translate(15, 252); c.scale(1, .18);
   const g = c.createRadialGradient(0, 0, 10, 0, 0, 200); g.addColorStop(0, MY.shadow); g.addColorStop(1, 'rgba(150,120,190,0)');
   c.fillStyle = g; c.beginPath(); c.arc(0, 0, 200, 0, Math.PI * 2); c.fill(); c.restore();
-  // she breathes: her body rises a little, her head with it
-  const breath = Math.sin(t * 1.9) * 1.2;
+  // her body on the rug: its tilt about her seat, its move; she breathes (idle): her body rises a little, her head with it
+  c.translate((ch.bodyX ?? 0) * MY_H, (ch.bodyBob ?? 0) * MY_H);
+  c.translate(MY_SEAT[0], MY_SEAT[1]); c.rotate(rad(ch.bodyTilt ?? 0)); c.translate(-MY_SEAT[0], -MY_SEAT[1]);
+  const breath = Math.sin(t * 1.9) * 1.2 * idle;
   _myLegs(c);
   c.save(); c.translate(0, -breath * .5);
   _myTee(c);
-  _myTablet(c, t, ch);
+  _myTablet(c, t * idle, ch);
   c.restore();
   // her head on its neck: turned and tipped toward Granibot, bobbing as she talks
   const env = Math.min(1, Math.sin(Math.PI * Math.max(0, Math.min(1, talk))) * 3);
-  const tip = .07 * look + Math.sin(talk * Math.PI * 8) * .025 * env + Math.sin(t * 1.3) * .01;
-  c.save(); c.translate(-14, -8 - breath); c.rotate(tip); c.translate(14, 8);
+  const tip = rad(ch.headTilt ?? 0) + .07 * look + Math.sin(talk * Math.PI * 8) * .025 * env + Math.sin(t * 1.3) * .01 * idle;
+  c.save(); c.translate((ch.headX ?? 0) * MY_H, (ch.headBob ?? 0) * MY_H - breath);
+  c.translate(MY_NECK[0], MY_NECK[1]); c.rotate(tip); c.translate(-MY_NECK[0], -MY_NECK[1]);
   _myHair(c);
   _myFace(c, ch, 7 * look, x);
   c.restore();
