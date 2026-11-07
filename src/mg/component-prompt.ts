@@ -2,6 +2,7 @@
 // video's look, from the type's description and every node that places it. This file writes its brief and checks the
 // code it gets back before it is drawn; tools/motion/component-agent.ts runs it and draws the specimen sheet.
 import { styleCard } from '../storyboard/animatic.ts';
+import { FIGURE_KIT_DOCS } from '../storyboard/kit-figures.ts';
 import type { ComponentDef, Value } from './types.ts';
 
 /** A node that places the type: what the code has to draw, in every case it is used. */
@@ -27,6 +28,8 @@ export interface ComponentPromptInput {
   siblings?: { type: string; about: string; code?: string }[];
   /** The reference pictures attached, by name, in order. */
   refs?: string[];
+  /** How many of the creator's pictures of the video's look are attached after them (its plan's references). */
+  pictures?: number;
   /** How the video is shown (library/approaches, MG-20): its fidelity rules. */
   approach?: { name: string; body: string };
 }
@@ -46,7 +49,7 @@ export const FIDELITY_RULES = `# Fidelity
 /** Styles longer than this are sent as their card (recipe and helper signatures), not whole. */
 const WHOLE_STYLE = 40_000;
 
-export function componentPrompt({ type, def, uses, look, base, siblings, refs, approach }: ComponentPromptInput): string {
+export function componentPrompt({ type, def, uses, look, base, siblings, refs, pictures, approach }: ComponentPromptInput): string {
   const params = Object.entries(def.params ?? {}).map(([k, p]) => `- ${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})${p.about ? `: ${p.about}` : ''}`).join('\n') || '- (none)';
   const channels = Object.entries(def.channels).map(([k, c]) => `- ${k} (${c.kind}, rests at ${c.default}): ${c.about}`).join('\n') || '- (none)';
   const style = look.style.length <= WHOLE_STYLE ? `Its code, the style every component runs in (call its helpers):\n\`\`\`js\n${look.style}\n\`\`\`` : `${styleCard(look.style)}`;
@@ -71,6 +74,8 @@ ${siblings.filter(k => k.code).map(k => `\nThe code of ${k.type}, for the family
 ` : ''}${refs?.length ? `# Reference pictures
 The pictures attached show the real thing (${refs.join(', ')}). Draw it from them: its shape, parts, proportions and details, in the look's hand and palette, so it is recognisable without a caption.
 
+` : ''}${pictures ? `${picturesSection(pictures)}
+
 ` : ''}${FIDELITY_RULES}
 ${approach?.body.trim() ? `\n# The approach: ${approach.name}\n${approach.body.trim()}\n` : ''}
 # The contract
@@ -85,10 +90,38 @@ ${approach?.body.trim() ? `\n# The approach: ${approach.name}\n${approach.body.t
 # The look: ${look.name}
 ${look.notes ?? ''}
 ${style}
-The motion kit also gives every component: W, H, clamp(v, a, b), lerp(a, b, p), ein, eout, eio, expo, bout (eases on 0..1), hash(a, b), rr(c, x, y, w, h, r) (a rounded-rectangle path), dot(c, x, y, r, o), FM(size, weight) and FD(size, weight) (the look's mono and display fonts), pic(c, id, x, y, w, h, o) (one of the video's pictures).
+The motion kit also gives every component: W, H, clamp(v, a, b), lerp(a, b, p), ein, eout, eio, expo, bout (eases on 0..1), hash(a, b), rr(c, x, y, w, h, r) (a rounded-rectangle path), dot(c, x, y, r, o), FM(size, weight) and FD(size, weight) (the look's mono and display fonts), pic(c, id, x, y, w, h, o) (one of the video's pictures), and:
+${FIGURE_KIT_DOCS}
+A character or a creature is a rig: its parts drawn with shaded() as curved paths, its gestures as poses its channels blend between.
 
 Reply with the code in one \`\`\`js block and nothing else.`;
 }
+
+/** The creator's pictures of the video's look, attached to a component's brief: draw the thing as it is there, and say where. */
+function picturesSection(n: number): string {
+  const one = n === 1;
+  return `# The creator's picture${one ? '' : 's'}
+The last ${one ? 'picture' : `${n} pictures`} attached ${one ? 'is the creator\'s picture' : 'are the creator\'s pictures'} of how the video looks. Where this thing is in ${one ? 'it' : 'them'}, draw it as it is there: its silhouette, parts and proportions, its pose, its colours and how it is shaded, in the look's palette. Then begin the code with one line saying where it is: \`// ref: <picture> x <left>–<right>, y <top>–<bottom>\`, in percent of that picture (${one ? 'picture 1' : `picture 1 to ${n}, in the order attached`}), a tight box round it. Your drawing is laid beside that area of the picture and over it, to check it. Leave the line out when the thing is not in ${one ? 'it' : 'them'}.`;
+}
+
+/** Where a part says it is in the creator's pictures, by its \`// ref:\` line: the picture (from 0) and the area as fractions [x0, y0, x1, y1]. */
+export function refLine(code: string): { picture: number; area: [number, number, number, number] } | null {
+  const n = '(\\d+(?:\\.\\d+)?)\\s*%?', to = '\\s*(?:[–—-]|to)\\s*';
+  const m = new RegExp(`^[ \\t]*\\/\\/[ \\t]*ref:[ \\t]*(?:picture[ \\t]*)?(\\d+)?[ \\t]*,?[ \\t]*x[ \\t]*${n}${to}${n}[ \\t]*,?[ \\t]*y[ \\t]*${n}${to}${n}`, 'im').exec(code);
+  if (!m) return null;
+  const [x0, x1, y0, y1] = [m[2], m[3], m[4], m[5]].map(v => Math.min(100, Math.max(0, Number(v))) / 100);
+  if (!(x1 > x0) || !(y1 > y0)) return null;
+  return { picture: Math.max(0, Number(m[1] ?? 1) - 1), area: [x0, y0, x1, y1] };
+}
+
+/** How a component's fixes come back: only what changes, as search and replace blocks (the whole code when most of it changes). */
+export const CODE_EDITS = `Reply with only what changes, as search and replace blocks, one per change:
+<<<<<<< SEARCH
+lines copied exactly from your code, enough of them to match one place only
+=======
+the lines to put there instead (empty to remove them)
+>>>>>>> REPLACE
+Each SEARCH is matched against the code with the blocks before it applied. Only when most of the code changes, reply with the whole code in one \`\`\`js block instead.`;
 
 /** What is wrong with the code before it is drawn: no draw, or something the contract rules out. */
 export function codeProblems(code: string): string[] {

@@ -1,6 +1,6 @@
 // The motion graph (docs/motion-graph-plan.md): a board's scenes as graphs of nodes, for the Motion graph workspace.
 import { readBody, reply, type Routes } from '../http.ts';
-import { componentRunning, writeComponent } from '../motion/component-agent.ts';
+import { componentRunning, partCheck, writeComponent } from '../motion/component-agent.ts';
 import { sequenceRunning, writeSequence } from '../motion/sequence-agent.ts';
 import { shareTypes } from '../motion/share.ts';
 import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
@@ -13,7 +13,7 @@ import { listLibraryLooks } from '../look-library-store.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
 import { applyStillParts, makeStill, stillCode, type StillRequest } from '../motion/still3d.ts';
 import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
-import { addLocalType, applyLook, editTypeCode, forkType, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, typeHistory } from '../motion/edits.ts';
+import { addLocalType, applyLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, typeHistory } from '../motion/edits.ts';
 import { during } from '../activity.ts';
 import { codePart } from '../chat/code-read.ts';
 import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
@@ -61,8 +61,13 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *   GET   /api/storyboards/<name>/motion/code?type=&key=  a type's code (a take's own copy, with key, else the board's): whole
  *                                                         when short, else an outline; &find=, &lines=<a>-<b>, &from=: a part
  *   POST  /api/storyboards/<name>/motion/code             {type, key?, edits?: [{find, replace}] | code}: the code changed by
- *                                                         hand, checked (the contract, a 3D type's specimen) and kept, the old
- *                                                         one under _history/: {file, local, specimen?}
+ *                                                         hand, checked (the contract, its specimen) and kept, the old one
+ *                                                         under _history/: {file, local, specimen?, compare?: a 2D part held
+ *                                                         up to the creator's picture where its "// ref:" line says it is}
+ *   POST  /api/storyboards/<name>/motion/compare          {type, key?, picture?: {b64, mime?, area?, name?}}: a part's sheet,
+ *                                                         and the part at rest beside the area of a picture (given, else the
+ *                                                         creator's its ref line names) at the same height and laid over it,
+ *                                                         under a grid of tenths, with the main colours of each (no model)
  *   GET   /api/storyboards/<name>/motion/history?type=&key=  a type's earlier code, each version kept by a hand edit
  *   POST  /api/storyboards/<name>/motion/history/restore  {type, key?, at}: a kept version put back (the code now is kept)
  *   POST  /api/storyboards/<name>/motion/fork             {key, type}: a board type copied into the take, to change there alone
@@ -73,8 +78,13 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *   POST  /api/storyboards/<name>/motion/scene-look       {key, look: {palette?, tune?, code?} | null}: the take's own turn of
  *                                                         the 3D look, on top of the board's
  *   GET   /api/storyboards/<name>/motion/look/knobs       the 3D look's palette and knobs as its code has them, and the turn
- *   POST  /api/storyboards/<name>/motion/look/apply       {from: <still asset>} | {look, name?} | {clear: true} | {back: true}:
- *                                                         the board's turn of its 3D look, drawn everywhere
+ *   GET   /api/storyboards/<name>/motion/look/helpers     what the look's code defines (P, LOOK, its helpers) and what the board
+ *                                                         owns of it in its turn; ?name=<helper>: one as code (&from=)
+ *   POST  /api/storyboards/<name>/motion/look/apply       {from: <still asset>} | {look, name?} | {own: [helpers], edits?} |
+ *                                                         {edits: [{find, replace}]} | {clear: true} | {back: true}: the board's
+ *                                                         turn of its look (2D or 3D), drawn everywhere; own copies the look's
+ *                                                         helpers into the turn's code, so edits there change how every part
+ *                                                         drawn with them looks (a 2D turn is kept only if every part draws)
  *   POST  /api/storyboards/<name>/motion/type             {type, key?, about?, channels?}: a type's description, what its code
  *                                                         is written from (its code is not written again by this), and
  *                                                         channels added to it for clips to drive (key: a take's own copy)
@@ -342,7 +352,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     return reply(res, 200, await startComponentsJob(board, body.key, { engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
   }
-  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|local|overlay|scene-look|look\/apply|look\/knobs|history|history\/restore)(?:\?.*)?$/.exec(url);
+  const ed = /^\/api\/storyboards\/([^/]+)\/motion\/(code|fork|local|overlay|scene-look|look\/apply|look\/knobs|look\/helpers|compare|history|history\/restore)(?:\?.*)?$/.exec(url);
   if (ed) {
     const board = decodeURIComponent(ed[1]), what = ed[2];
     if (req.method === 'GET' && what === 'code') {
@@ -362,6 +372,11 @@ export const motionRoutes: Routes = async (req, res, url) => {
       return reply(res, 200, { ...c, ...read(c.code) });
     }
     if (req.method === 'GET' && what === 'look/knobs') return reply(res, 200, await lookKnobs(board));
+    if (req.method === 'GET' && what === 'look/helpers') {
+      const q = new URL(req.url ?? url, 'http://localhost').searchParams, unknown = [...q.keys()].filter(k => !['name', 'from'].includes(k));
+      if (unknown.length) return reply(res, 400, { error: `?name=<helper>: one of them as code (&from=<character> for the rest of a long one); none: what the look defines and what the board owns (not ${unknown.map(k => `?${k}=`).join(', ')}).` });
+      return reply(res, 200, await lookHelpers(board, q.get('name') || undefined, Math.max(0, Number(q.get('from')) || 0)));
+    }
     if (req.method === 'GET' && what === 'history') {
       const q = new URL(req.url ?? url, 'http://localhost').searchParams, type = q.get('type');
       if (!type) return reply(res, 400, { error: '?type=<type>&key=<take>: whose code history.' });
@@ -371,6 +386,14 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>, str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
     const edits = Array.isArray(b.edits) && b.edits.every(e => e && typeof (e as { find?: unknown }).find === 'string' && typeof (e as { replace?: unknown }).replace === 'string') ? b.edits as { find: string; replace: string }[] : undefined;
     return inTurn(board, async () => {
+      if (what === 'compare') {
+        // a part's sheet as kept, and the part held up to a picture: one given (its base64 and area), else the creator's its ref line names
+        const pic = b.picture as { b64?: unknown; mime?: unknown; area?: unknown; name?: unknown } | undefined;
+        const area = Array.isArray(pic?.area) && pic.area.length === 4 && pic.area.every(v => typeof v === 'number') ? pic.area as [number, number, number, number] : undefined;
+        if (!str(b.type) || (pic && typeof pic.b64 !== 'string')) return reply(res, 400, { error: '{type, key?, picture?: {b64, mime?, area?: [x0, y0, x1, y1] as fractions, name?}}.' });
+        const got = await partCheck({ board, type: b.type as string, key: str(b.key), ...(pic && { picture: { b64: pic.b64 as string, mime: str(pic.mime) ?? 'image/jpeg', name: str(pic.name) ?? 'the picture', ...(area && { area }) } }) });
+        return reply(res, 200, { type: b.type, specimen: got.sheet?.sheet ?? null, problems: got.problems.map(p => `${p.level}: ${p.message}`), ref: got.ref, ...(got.compare && { compare: got.compare.image, palette: got.compare.palette, aspect: got.compare.aspect }) });
+      }
       if (what === 'code') {
         if (!str(b.type) || (typeof b.code !== 'string' && !edits)) return reply(res, 400, { error: '{type, key?, edits: [{find, replace}] | code}.' });
         return reply(res, 200, await editTypeCode(board, { type: b.type as string, key: str(b.key), ...(typeof b.code === 'string' ? { code: b.code } : { edits }) }));

@@ -390,10 +390,27 @@ function createServer() {
       stretch: z.object({ from: z.number().min(0).max(600), to: z.number().min(0).max(600), count: z.number().int().min(2).max(MAX_LOOK).optional() }).optional(),
       cut: z.boolean().optional(), look: z.string().max(80).optional(),
       key: z.string().max(120).optional().describe('On a storyboard made as a motion graph: the take to look at ("<scene>@<take>"); left out, the take the scene plays in the video.'),
+      part: z.string().max(80).optional().describe('On a motion graph, instead of the scene: one of its parts (a type) on its specimen sheet, and held up to the creator\'s picture: beside the area of it the part\'s "// ref:" line names (or ref), at the same height, then laid over it, under a grid of tenths, with the main colours of each and their hex. key: a take\'s own copy of it.'),
+      ref: z.object({ image: z.string().regex(/^img-[a-z0-9-]{4,40}$/), area: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), w: z.number().min(0.5).max(100), h: z.number().min(0.5).max(100) }).optional() }).optional()
+        .describe('With part: the picture to hold it up to instead (one of this chat\'s, img-…, such as a comment\'s "How it should look"), and the area of it in percent (whole when left out).'),
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, scene, times, stretch, cut, look, key }) => {
+  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref }) => {
     try {
+      if (part) {
+        let picture: { b64: string; mime: string; name: string; area?: number[] } | undefined;
+        if (ref) {
+          if (!CHAT) return fail('This is not a chat: it has no pictures.');
+          const dir = imagesDir(SCOPE, CHAT), file = (await readdir(dir).catch(() => [] as string[])).find(f => f.startsWith(`${ref.image}.`));
+          if (!file) return fail(`This chat has no picture ${ref.image}.`);
+          const ext = file.split('.').pop()!, a = ref.area;
+          picture = { b64: (await readFile(path.join(dir, file))).toString('base64'), mime: ext === 'jpg' ? 'image/jpeg' : `image/${ext}`, name: ref.image, ...(a && { area: [a.x / 100, a.y / 100, Math.min(1, (a.x + a.w) / 100), Math.min(1, (a.y + a.h) / 100)] }) };
+        }
+        const got = await api<{ specimen: string | null; problems: string[]; ref: unknown; compare?: string; palette?: unknown; aspect?: unknown }>('POST', `${boardPath(b)}/motion/compare`, { type: part, ...(key && { key }), ...(picture && { picture }) });
+        const pics = [got.specimen, got.compare].filter((x): x is string => !!x && x.startsWith('data:'));
+        const said = `${part} of ${boardRef(b)}: its specimen sheet (each node at rest, then every channel at 0, ½ and 1)${got.compare ? `, then the part at rest beside ${ref ? ref.image : 'the area of the creator\'s picture its ref line names'} at the same height and laid over it, under a grid of tenths. Main colours: ${JSON.stringify(got.palette)}; width over height: ${JSON.stringify(got.aspect)}.` : `. ${ref ? 'It could not be held up to the picture.' : 'It names no area of the creator\'s picture (a "// ref: <picture> x <left>–<right>, y <top>–<bottom>" line, in percent, at the top of its code), so it is not held up to it.'}`}${got.problems.length ? ` Problems: ${got.problems.join('; ')}` : ''}`;
+        return done(text(said), ...pics.map(x => ({ type: 'image' as const, data: x.replace(/^data:image\/\w+;base64,/, ''), mimeType: x.slice(5, x.indexOf(';')) })));
+      }
       const doc = await board(b), index = doc.scenes.findIndex(x => x.id === scene), s = doc.scenes[index];
       if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
       // a scene played from its motion graph (2D or a 3D world): drawn by the API as the players draw it
@@ -709,7 +726,7 @@ function createServer() {
 
   server.registerTool('edit_motion', {
     title: 'Change a motion graph by hand',
-    description: 'On a storyboard made as a motion graph, change what its data cannot: the code itself, as you changed canvas code. Done at once, each one undoable by the creator from the chat. action:\n- code: a type\'s code (key: a take\'s own copy of it; else the board\'s), by edits ([{find, replace}], each find exactly once) or whole; read it first with api GET /api/storyboards/<board>/motion/code?type=<type>&key=<take> (a long one comes as an outline of its functions, by line: then read the part you change with &find=<words in it> or &lines=<first>-<last>). It is checked (the contract; a 3D type\'s specimen must build) before it is kept, and its specimen sheet comes back. A board type changes in every scene that places it.\n- fork: copy a board type into one take (key, type), so code edits with key change it there alone.\n- local: a one-off type of a take with free code (key, type, about, code, size?, params?, channels?) and a node of it (node: {id, at: {x, y?, z?}, params?}): anything no part does, built in the look\'s helpers.\n- overlay: a 3D take\'s canvas code drawn over its picture (key, code | edits | clear): function draw(c, s, d, x), c the frame in frame px (1600 × 900), s seconds into the scene (a span\'s: the whole shot), d its length, x.scenes[id] each scene\'s [start, end] and x.word(scene, text, nth) the time a word is spoken; the look\'s code is in scope (P, ease, eio). For what is drawn on the screen rather than in the world: hand-drawn arrows, callouts, a highlight, a sketch.\n- scene_look: a take\'s own turn of the 3D look, on top of the board\'s (key, look: {palette?, tune?, code?} | null).\n(A take may span several scenes, a shot with no cuts: "span": [its scene, the scenes after it] in its graph, one clock through all of them, its word refs naming their scene, a keys clip\'s first key null to move from wherever it is; it plays in every scene of it.)\n- apply_look: the board\'s turn of its 3D look, everywhere it plays: from a 3D still that tried one (from: <asset>), or look, or clear, or back (the turn before).\n- apply_still: a 3D still\'s own code made the video\'s (from: <asset>): its reshaped parts replace the video\'s (every scene that places them changes), and its one-offs the video has no type of become its parts.\nThen look_at the scene to see it.',
+    description: 'On a storyboard made as a motion graph, change what its data cannot: the code itself, as you changed canvas code. Done at once, each one undoable by the creator from the chat. action:\n- code: a type\'s code (key: a take\'s own copy of it; else the board\'s), by edits ([{find, replace}], each find exactly once) or whole; read it first with api GET /api/storyboards/<board>/motion/code?type=<type>&key=<take> (a long one comes as an outline of its functions, by line: then read the part you change with &find=<words in it> or &lines=<first>-<last>). It is checked (the contract; its specimen must build and draw) before it is kept, and its specimen sheet comes back; a 2D part whose code begins with a "// ref: <picture> x <left>–<right>, y <top>–<bottom>" line (percent of the creator\'s picture) also comes back beside that area of the picture and laid over it, with the main colours of each. A board type changes in every scene that places it.\n- fork: copy a board type into one take (key, type), so code edits with key change it there alone.\n- local: a one-off type of a take with free code (key, type, about, code, size?, params?, channels?) and a node of it (node: {id, at: {x, y?, z?}, params?}): anything no part does, built in the look\'s helpers.\n- overlay: a 3D take\'s canvas code drawn over its picture (key, code | edits | clear): function draw(c, s, d, x), c the frame in frame px (1600 × 900), s seconds into the scene (a span\'s: the whole shot), d its length, x.scenes[id] each scene\'s [start, end] and x.word(scene, text, nth) the time a word is spoken; the look\'s code is in scope (P, ease, eio). For what is drawn on the screen rather than in the world: hand-drawn arrows, callouts, a highlight, a sketch.\n- scene_look: a take\'s own turn of the 3D look, on top of the board\'s (key, look: {palette?, tune?, code?} | null).\n(A take may span several scenes, a shot with no cuts: "span": [its scene, the scenes after it] in its graph, one clock through all of them, its word refs naming their scene, a keys clip\'s first key null to move from wherever it is; it plays in every scene of it.)\n- apply_look: the board\'s turn of its look (2D or 3D), everywhere it plays: from a 3D still that tried one (from: <asset>), or look, or clear, or back (the turn before). own: [names of the look\'s helpers] copies them into the turn\'s code, so the board owns them (api GET /api/storyboards/<board>/motion/look/helpers lists what the look defines; ?name= reads one); then edits ([{find, replace}]) change them there, and every part drawn with them changes. A 2D turn is kept only if every part still draws, and the sheets of the parts an edited helper draws come back. This is how what the look draws for every part (a body, a face, the line, the shading) is changed: never by wrapping the canvas or swapping colours in a part.\n- apply_still: a 3D still\'s own code made the video\'s (from: <asset>): its reshaped parts replace the video\'s (every scene that places them changes), and its one-offs the video has no type of become its parts.\nThen look_at the scene to see it.',
     inputSchema: z.object({
       board: boardArg, action: z.enum(['code', 'fork', 'local', 'overlay', 'scene_look', 'apply_look', 'apply_still']), why: z.string().min(1).max(300).describe('What it changes, in a line, as the creator will read it.'),
       type: z.string().max(80).optional(), key: z.string().max(120).optional(),
@@ -718,6 +735,7 @@ function createServer() {
       node: z.object({ id: z.string().min(1).max(40), at: z.object({ x: z.number(), y: z.number().optional(), z: z.number().optional(), rot: z.number().optional(), sc: z.number().optional() }), params: z.record(z.string(), z.any()).optional(), about: z.string().max(300).optional() }).optional(),
       look: z.object({ palette: z.record(z.string(), z.string()).optional(), tune: z.record(z.string(), z.union([z.number(), z.string()])).optional(), code: z.string().max(20_000).optional() }).nullable().optional(),
       clear: z.boolean().optional(), from: z.string().max(48).optional(), back: z.boolean().optional(), name: z.string().max(80).optional(),
+      own: z.array(z.string().min(1).max(80)).max(20).optional().describe('apply_look: the look\'s helpers to copy into the board\'s turn, to change there with edits.'),
     }),
   }, async (a) => {
     const b = a.board;
@@ -739,7 +757,7 @@ function createServer() {
         : a.action === 'overlay' ? { key: a.key, ...(a.clear ? { clear: true } : a.code !== undefined ? { code: a.code } : { edits: a.edits }) }
         : a.action === 'scene_look' ? { key: a.key, look: a.look ?? null }
         : a.action === 'apply_still' ? { asset: a.from }
-        : { ...(a.from && { from: a.from }), ...(a.look && { look: a.look }), ...(a.clear && { clear: true }), ...(a.back && { back: true }), ...(a.name && { name: a.name }) };
+        : { ...(a.from && { from: a.from }), ...(a.look && { look: a.look }), ...(a.clear && { clear: true }), ...(a.back && { back: true }), ...(a.name && { name: a.name }), ...(a.own?.length && { own: a.own }), ...(a.edits?.length && { edits: a.edits }) };
       const route = { code: 'code', fork: 'fork', local: 'local', overlay: 'overlay', scene_look: 'scene-look', apply_look: 'look/apply', apply_still: 'still/apply-parts' }[a.action];
       const r = await api<Record<string, unknown>>('POST', `${boardPath(b)}/motion/${route}`, body);
       const after = await Promise.all(files.map(read));
@@ -747,9 +765,11 @@ function createServer() {
       const keep = (t: string | null) => (CHAT ? keepText(SCOPE, CHAT, t) : t);
       const touched = await Promise.all(files.flatMap((f, i) => was[i] === after[i] ? [] : [(async () => ({ path: path.relative(DATA_ROOT, f), was: await keep(was[i]), after: await keep(after[i]) }))()]));
       if (touched.length) await change(b, a.why, { kind: 'motion-files', files: touched });
-      const { specimen, ...said } = r as { specimen?: string };
-      const out = text(`Done: ${a.why}. ${JSON.stringify(said)}. Look at the scene with look_at to see it${a.action === 'code' && !a.key ? ' (a board type: every scene that places it)' : ''}.`);
-      return typeof specimen === 'string' && specimen.startsWith('data:') ? done(out, { type: 'image', data: specimen.replace(/^data:image\/\w+;base64,/, ''), mimeType: specimen.slice(5, specimen.indexOf(';')) }) : done(out);
+      const { specimen, compare, specimens, ...said } = r as { specimen?: string; compare?: string; specimens?: { type: string; sheet: string }[] };
+      const pictures = [specimen, compare, ...(specimens ?? []).map(x => x.sheet)].filter((x): x is string => typeof x === 'string' && x.startsWith('data:'));
+      const shown = [...(compare ? ['its sheet, then the part beside the area of the creator\'s picture its ref line names and laid over it'] : []), ...(specimens?.length ? [`the sheets of ${specimens.map(x => x.type).join(' and ')}, drawn with the changed helpers`] : [])];
+      const out = text(`Done: ${a.why}. ${JSON.stringify(said)}.${shown.length ? ` Below: ${shown.join('; ')}.` : ''} Look at the scene with look_at to see it${a.action === 'code' && !a.key ? ' (a board type: every scene that places it)' : ''}.`);
+      return done(out, ...pictures.map(x => ({ type: 'image' as const, data: x.replace(/^data:image\/\w+;base64,/, ''), mimeType: x.slice(5, x.indexOf(';')) })));
     } catch (e) { return fail((e as Error).message); }
   });
 

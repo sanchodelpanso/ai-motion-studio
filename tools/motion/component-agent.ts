@@ -6,18 +6,20 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ChatMessage } from '../../src/agents/ollama.ts';
-import { code3dProblems, codeProblems, component3dPrompt, componentPrompt, type ComponentUse } from '../../src/mg/component-prompt.ts';
+import { CODE_EDITS, code3dProblems, codeProblems, component3dPrompt, componentPrompt, refLine, type ComponentUse } from '../../src/mg/component-prompt.ts';
 import { componentsSource } from '../../src/mg/flat.ts';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
-import type { SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
+import type { CompareInput, CompareResult, SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
 import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
 import { examplesFor, is3d, readLook3d } from './looks3d.ts';
-import type { ComponentDef, MotionDoc, Sequence, Value } from '../../src/mg/types.ts';
+import type { ComponentDef, LookPatch, MotionDoc, Sequence, Value } from '../../src/mg/types.ts';
 import { channelOf, resolveDefs, sequenceDefs, type Problem } from '../../src/mg/validate.ts';
 import { addSpend, type Spend } from '../../src/agents/spend.ts';
 import { extractCode } from '../../src/storyboard/animatic.ts';
+import { applyEdits } from '../../src/storyboard/canvas-objects.ts';
 import { readyAssets } from '../../src/storyboard/assets.ts';
 import { engineClient } from '../engine-client.ts';
+import { readRef } from '../image-store.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
@@ -90,10 +92,29 @@ export async function writeComponent(r: ComponentRequest & { alongside?: boolean
   }
 }
 
-/** Everything a type's code is written and drawn from: its definition, the nodes that place it, the look, its base. */
-async function setup(r: ComponentRequest) {
-  const doc = await readStoryboard(r.board), motion = await readMotion(r.board);
-  if (!motion) throw new Error('This storyboard has no motion graph.');
+/** A picture to hold a part up to: its bytes in base64 and its type. */
+export interface Picture { name: string; b64: string; mime: string }
+/** The most of the creator's pictures a component's brief carries. */
+const PICTURES = 2;
+/** The creator's pictures of how the video looks: its plan's references, else its library look's. */
+async function lookPictures(doc: StoryboardDoc, motion: MotionDoc): Promise<Picture[]> {
+  let srcs = (doc.planRefs ?? []).map(r => ({ src: r.src, name: r.note || path.basename(r.src) }));
+  if (!srcs.length && typeof motion.look === 'object' && motion.look.dim !== '3d') {
+    const { library, version } = motion.look, lib = await readLibraryLook(library).catch(() => null);
+    srcs = (lib ? versionOf(lib, version).refs ?? [] : []).map(src => ({ src, name: path.basename(src) }));
+  }
+  const got = await Promise.all(srcs.slice(0, PICTURES).map(async x => { const r = await readRef(x.src); return r && { name: x.name, b64: r.bytes.toString('base64'), mime: r.ext === 'jpg' ? 'image/jpeg' : `image/${r.ext}` }; }));
+  return got.filter((x): x is Picture => !!x);
+}
+
+/**
+ * Everything a type's code is written and drawn from: its definition, the nodes that place it, the look, its base, the
+ * creator's pictures. patch: the board's turn of the look to draw with instead of the one it has (null: none).
+ */
+async function setup(r: ComponentRequest & { patch?: LookPatch | null }) {
+  const doc = await readStoryboard(r.board), saved = await readMotion(r.board);
+  if (!saved) throw new Error('This storyboard has no motion graph.');
+  const motion: MotionDoc = r.patch === undefined ? saved : { ...saved, lookPatch: r.patch ?? undefined };
   const seq = r.key ? motion.sequences[r.key] : undefined;
   if (r.key && !seq) throw new Error(`No motion graph "${r.key}".`);
   if (r.key && !(r.type in (seq!.components ?? {}))) throw new Error(`"${r.type}" is not a type of ${r.key} itself: write it as the board's.`);
@@ -150,7 +171,37 @@ async function setup(r: ComponentRequest) {
   const refAssets = (def.refs ?? []).flatMap(id => { const a = doc.assets?.find(x => x.id === id && x.file); return a ? [a] : []; }).slice(0, 4);
   const refs = (await Promise.all(refAssets.map(a => readFile(path.join(DATA_ROOT, a.file!.src)).then(b => ({ name: a.name, b64: b.toString('base64') }), () => null)))).filter((x): x is { name: string; b64: string } => !!x);
   const approach = doc.approach || doc.plan === 'graph' ? await readApproach(doc.approach).catch(() => undefined) : undefined;
-  return { doc, motion, def, uses, look, base, draw, look3d, siblings, refs, approach };
+  const pictures = look3d ? [] : await lookPictures(doc, motion);
+  // the part at rest held up to the area of a picture: the one its ref line names, or one given
+  const compare = async (code: string, given?: Picture & { area?: [number, number, number, number] }): Promise<CompareResult | null> => {
+    if (look3d) return null;
+    const at = given ? { picture: -1, area: given.area } : refLine(code), pic = given ?? (at ? pictures[at.picture] : undefined);
+    if (!at || !pic) return null;
+    const u = uses[0], sample = u ? { label: u.id, params: u.params, box: u.box } : { label: r.type, params: {}, box: [-def.size[0] / 2, -def.size[1] / 2, def.size[0], def.size[1]] as [number, number, number, number] };
+    const input: CompareInput = {
+      components: componentsSource(lookCode.style, [...KIT_CODE, ...(base ? [base] : []), { type: r.type, base: def.extends, code }], lookCode.shared, 'cut'),
+      type: r.type, def, sample, assets: readyAssets(doc), picture: `data:${pic.mime};base64,${pic.b64}`, area: at.area, label: given ? pic.name : `picture ${at.picture + 1}`,
+    };
+    const page = await readyMgPage();
+    try { const c = await page.evaluate(i => window.__mg!.compare(JSON.parse(i) as CompareInput), JSON.stringify(input)); return c.image ? c : null; }
+    catch (e) { if (!await mgPageAlive(page)) throw new Error(`The render page stopped while holding ${r.type} up to the picture.`); return null; }
+  };
+  return { doc, motion, def, uses, look, base, draw, look3d, siblings, refs, approach, pictures, compare };
+}
+
+/**
+ * A type's code drawn as it would be kept, with no model: its specimen sheet, and the part held up to the creator's
+ * picture (where its ref line says it is in them, or a picture given). code: the code to draw (its kept code when left
+ * out); patch: a turn of the look to draw it with instead of the board's.
+ */
+export async function partCheck(r: { board: string; type: string; key?: string; code?: string; patch?: LookPatch | null; picture?: Picture & { area?: [number, number, number, number] } }) {
+  const s = await setup(r), file = (r.key ? s.motion.sequences[r.key].components![r.type] : s.motion.components[r.type])?.code?.file;
+  const code = r.code ?? (file ? await readFile(codePath(r.board, file), 'utf8') : null);
+  if (code === null) throw new Error(`"${r.type}" has no code yet.`);
+  const check = s.look3d ? code3dProblems : codeProblems, rules = check(code);
+  const sheet = rules.length ? null : await s.draw(code), problems = problemsOf(code, sheet, !!s.look3d);
+  const compare = sheet && !problems.some(p => p.level === 'error') ? await s.compare(code, r.picture) : null;
+  return { code, sheet, problems, compare, ref: refLine(code) };
 }
 
 const problemsOf = (code: string, s: SpecimenResult | null, dim3 = false): Problem[] => [
@@ -167,50 +218,59 @@ async function saveSheet(r: ComponentRequest, sheet: SpecimenResult | null) {
 
 /** A type's code as it is kept, drawn again on its specimen sheet, with no model: the sheet is saved when it passes. */
 export async function checkComponent(r: Pick<ComponentRequest, 'board' | 'type' | 'key'>) {
-  const { motion, draw } = await setup(r), file = (r.key ? motion.sequences[r.key].components![r.type] : motion.components[r.type])?.code?.file;
+  const motion = await readMotion(r.board), file = (r.key ? motion?.sequences[r.key]?.components?.[r.type] : motion?.components[r.type])?.code?.file;
   if (!file) throw new Error(`"${r.type}" has no code yet.`);
-  const { look3d } = await setup(r), check = look3d ? code3dProblems : codeProblems;
-  const code = await readFile(codePath(r.board, file), 'utf8'), sheet = check(code).length ? null : await draw(code), problems = problemsOf(code, sheet, !!look3d);
+  const { sheet, problems } = await partCheck(r);
   if (!problems.some(p => p.level === 'error')) await saveSheet(r, sheet);
   return { file, problems, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null };
 }
 
 async function write(r: ComponentRequest, log: (line: string) => void) {
   const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
-  const { motion, def, uses, look, base, draw, look3d, siblings, refs, approach } = await setup(r), check = look3d ? code3dProblems : codeProblems;
+  const { motion, def, uses, look, base, draw, look3d, siblings, refs, approach, pictures, compare } = await setup(r), check = look3d ? code3dProblems : codeProblems;
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0, spend: Spend | undefined;
   const job = `motion:component ${r.type}${r.key ? ` (${r.key})` : ''}`;
   const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages, job }); cost += reply.cost ?? 0; spend = addSpend(spend, reply); return reply.content; };
 
-  const extra = { refs: refs.map(x => x.name), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
+  // the creator's pictures of the look go after the real thing's, at most four pictures in all
+  const shown = pictures.slice(0, Math.max(0, 4 - refs.length));
+  const extra = { refs: refs.map(x => x.name), ...(shown.length && { pictures: shown.length }), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
   // the creator's rules for the video (kept by its chats), which every part is built to as well
   const rules = (await readDecisions(r.board).catch(() => [])).map(d => `- ${d.text}`).join('\n');
   const messages: ChatMessage[] = [{
     role: 'user', content: (rules ? `# The creator's rules for this video (keep every one)\n${rules}\n\n` : '') + (look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: examplesFor(look3d, r.type), ...extra }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code }, siblings, ...extra })),
-    ...(refs.length && { images: refs.map(x => x.b64) }),
+    ...(refs.length + shown.length && { images: [...refs.map(x => x.b64), ...shown.map(x => x.b64)] }),
   }];
+  // a reply is search and replace blocks on the code it answers, or the whole code
+  const codeOf = (reply: string, before: string): { code: string; problems: string[] } => {
+    const edited = before ? applyEdits(before, reply) : null;
+    return edited ?? { code: extractCode(reply), problems: [] };
+  };
   let code = '', sheet: SpecimenResult | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${r.type}…`);
     const reply = await ask(messages);
     messages.push({ role: 'assistant', content: reply });
-    code = extractCode(reply);
+    const got = codeOf(reply, code);
+    code = got.code;
     sheet = check(code).length ? null : await draw(code);
-    problems = problemsOf(code, sheet, !!look3d);
+    problems = [...got.problems.map(m => ({ level: 'error' as const, where: 'edit', message: m })), ...problemsOf(code, sheet, !!look3d)];
     const errors = problems.filter(p => p.level === 'error');
     log(`${code.split('\n').length} lines; ${errors.length} errors, ${problems.length - errors.length} warnings.`);
     if (!errors.length) break;
-    messages.push({ role: 'user', content: `The code does not pass its checks. Fix it and reply with the whole code again, in one \`\`\`js block:\n${errors.map(p => `- ${p.where}: ${p.message}`).join('\n')}` });
+    messages.push({ role: 'user', content: `The code does not pass its checks:\n${errors.map(p => `- ${p.where}: ${p.message}`).join('\n')}\n\n${CODE_EDITS}` });
   }
   // It looks at its sheet once: what does not match the descriptions or the look, it fixes.
   if (!r.noReview && sheet?.sheet && !problems.some(p => p.level === 'error')) {
     log('Looking at its specimen sheet…');
-    messages.push({ role: 'user', content: 'Here is your component drawn: its specimen sheet, each node at rest, then every channel at 0, ½ and 1 (the dashed rectangle is its box). Compare it with the descriptions and the look. If anything is wrong (a part missing, a wrong colour, nothing at 1, a channel that changes nothing, drawing outside its box), reply with the corrected whole code in one ```js block. If it is right, reply with the single word OK.', images: [sheet.sheet.replace(/^data:image\/\w+;base64,/, '')] });
+    const held = await compare(code);
+    const said = `Here is your component drawn: its specimen sheet, each node at rest, then every channel at 0, ½ and 1 (the dashed rectangle is its box).${held ? ` Then your part at rest beside the area of the creator's picture your ref line names, at the same height, and laid over it at half strength, each under a grid of tenths, with the main colours of each and their hex (width over height: the area ${held.aspect.picture}, your part ${held.aspect.part}). Match its silhouette, proportions, parts, pose, colours and shading to the picture; move the ref line if it misses the thing.` : ''} Compare it with the descriptions and the look. If anything is wrong (a part missing, a wrong colour, nothing at 1, a channel that changes nothing, drawing outside its box${held ? ', a shape or a colour unlike the picture' : ''}), fix it. ${CODE_EDITS}\nIf it is right, reply with the single word OK.`;
+    messages.push({ role: 'user', content: said, images: [sheet.sheet, ...(held ? [held.image] : [])].map(x => x.replace(/^data:image\/\w+;base64,/, '')) });
     const reply = await ask(messages);
-    if (!/^\s*OK\.?\s*$/i.test(reply) && /```/.test(reply)) {
-      const fixed = extractCode(reply), s2 = check(fixed).length ? null : await draw(fixed), p2 = problemsOf(fixed, s2, !!look3d);
-      if (!p2.some(p => p.level === 'error')) { code = fixed; sheet = s2; problems = p2; log('It fixed what it saw.'); }
+    if (!/^\s*OK\.?\s*$/i.test(reply) && (/```/.test(reply) || /<{3,}\s*SEARCH/.test(reply))) {
+      const got = codeOf(reply, code), s2 = got.problems.length || check(got.code).length ? null : await draw(got.code), p2 = problemsOf(got.code, s2, !!look3d);
+      if (!got.problems.length && s2 && !p2.some(p => p.level === 'error')) { code = got.code; sheet = s2; problems = p2; log('It fixed what it saw.'); }
       else log('Its fix did not pass the checks: the code before it is kept.');
     } else log('It found the sheet right.');
   }

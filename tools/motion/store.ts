@@ -100,19 +100,20 @@ export function codeFile(type: string, key?: string) {
 }
 export const codePath = (board: string, file: string) => path.join(codeDir(board), file);
 
-/** The look's code the components run in: its style, and the shared kits they may use (a library look has none). */
+/** The look's code the components run in: its style with the board's turn of it, and the shared kits they may use (a library look has none). */
 export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc, dim?: '3d'): Promise<{ style: string; shared: Record<string, string>; labels?: string }> {
   // a 3D scene of a board that mixes 2D and 3D: the board's 3D look
   if (dim === '3d' && motion.look3d && !is3d(motion)) { const l = await readLook3d(motion.look3d.library); return { style: l.style + lookPatchSource(motion.lookPatch), shared: {}, labels: l.labels }; }
   if (typeof motion.look === 'string') {
     const look = doc.looks2d?.find(l => l.id === motion.look);
     if (!look) throw new Error(`"${doc.title}" has no look ${motion.look}.`);
-    return { style: look.style, shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
+    return { style: look.style + lookPatchSource(motion.lookPatch), shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
   }
   if (motion.look.dim === '3d') { const l = await readLook3d(motion.look.library); return { style: l.style + lookPatchSource(motion.lookPatch), shared: {}, labels: l.labels }; }
   const { library, version } = motion.look, style = versionOf(await readLibraryLook(library), version).sketch?.style;
   if (!style) throw new Error(`The library look ${library} ${version} has no style drawn.`);
-  return { style, shared: {} };
+  // the board's turn of it: its palette, and its code, where the helpers the board owns are put anew
+  return { style: style + lookPatchSource(motion.lookPatch), shared: {} };
 }
 
 /**

@@ -71,8 +71,32 @@ export interface SpecimenResult {
   /** Specimens that change with the ambient clock alone. */
   readsTime: string[];
 }
+/**
+ * A part held up to the creator's picture: the area of the picture it is drawn from, the part at rest at the same
+ * height, and the two laid over each other, each under a grid of tenths, with the main colours of each.
+ */
+export interface CompareInput {
+  /** The look's components compiled with this type's code in it (componentsSource). */
+  components: string;
+  type: string;
+  def: ComponentDef;
+  /** The node whose params and box it is drawn with. */
+  sample: { label: string; params: Record<string, Value>; box: [number, number, number, number] };
+  assets: StoryAsset[];
+  /** The picture as a data URL, the area of it to hold the part to ([x0, y0, x1, y1] as fractions; whole when left out), and its name. */
+  picture: string; area?: [number, number, number, number]; label: string;
+}
+export interface CompareResult {
+  /** The three panels and the colours, a JPEG data URL. */
+  image: string;
+  /** The main colours of each, as hex with their share of it, most first. */
+  palette: { picture: string[]; part: string[] };
+  /** Width over height of the area, and of what the part draws at rest. */
+  aspect: { picture: number; part: number };
+  error?: string;
+}
 interface MgPage {
-  ready: boolean; parity(input: ParityInput): Promise<ParityFrame[]>; frames(input: FramesInput): Promise<Frame[]>; specimens(input: SpecimenInput): Promise<SpecimenResult>;
+  ready: boolean; parity(input: ParityInput): Promise<ParityFrame[]>; frames(input: FramesInput): Promise<Frame[]>; specimens(input: SpecimenInput): Promise<SpecimenResult>; compare(input: CompareInput): Promise<CompareResult>;
 }
 declare global { interface Window { __mg?: MgPage } }
 
@@ -90,6 +114,45 @@ function compare(x: Uint8ClampedArray, y: Uint8ClampedArray) {
     if (m) { differ++; at.push(i); if (m > max) max = m; }
   }
   return { differ, max, at };
+}
+
+/** A box fitted into the middle 80% of the frame (at most 2.5 times), as the specimens draw a part. */
+function place(c: CanvasRenderingContext2D, box: [number, number, number, number]) {
+  const [bx, by, bw, bh] = box, k = Math.min(2.5, (W * .8) / Math.max(1, bw), (H * .8) / Math.max(1, bh));
+  c.translate(W / 2 - (bx + bw / 2) * k, H / 2 - (by + bh / 2) * k); c.scale(k, k);
+}
+const hex2 = (v: number) => Math.round(v).toString(16).padStart(2, '0');
+/** The main colours of some pixels (opaque ones), as hex with their share, most first, none nearer than `apart` to another. */
+function mainColours(px: Uint8ClampedArray, n = 8, apart = 30): string[] {
+  const bins = new Map<number, [number, number, number, number]>(), step = px.length > 4_000_000 ? 8 : 4;
+  let total = 0;
+  for (let i = 0; i < px.length; i += step) {
+    if (px[i + 3] < 200) continue;
+    const key = ((px[i] >> 3) << 10) | ((px[i + 1] >> 3) << 5) | (px[i + 2] >> 3), b = bins.get(key);
+    if (b) { b[0]++; b[1] += px[i]; b[2] += px[i + 1]; b[3] += px[i + 2]; } else bins.set(key, [1, px[i], px[i + 1], px[i + 2]]);
+    total++;
+  }
+  const picked: [number, number, number, number][] = [];
+  for (const [count, r, g, b] of [...bins.values()].sort((x, y) => y[0] - x[0])) {
+    if (picked.length >= n || count < total * .008) break;
+    const c: [number, number, number] = [r / count, g / count, b / count];
+    if (picked.some(q => Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]) < apart)) continue;
+    picked.push([...c, count]);
+  }
+  return picked.map(([r, g, b, count]) => `#${hex2(r)}${hex2(g)}${hex2(b)} ${Math.round(count / Math.max(1, total) * 100)}%`);
+}
+/** A grid of tenths over a panel, its middle lines stronger. */
+function tenths(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+  c.save();
+  for (let i = 1; i < 10; i++) {
+    for (const [col, off] of [['rgba(0,0,0,.28)', 1], [i === 5 ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.38)', 0]] as const) {
+      c.strokeStyle = col; c.lineWidth = 1; c.beginPath();
+      c.moveTo(Math.round(x + w * i / 10) + .5 + off, y); c.lineTo(Math.round(x + w * i / 10) + .5 + off, y + h);
+      c.moveTo(x, Math.round(y + h * i / 10) + .5 + off); c.lineTo(x + w, Math.round(y + h * i / 10) + .5 + off);
+      c.stroke();
+    }
+  }
+  c.restore();
 }
 
 window.__mg = {
@@ -143,10 +206,6 @@ window.__mg = {
     sc.fillStyle = '#16181c'; sc.fillRect(0, 0, sheet.width, sheet.height);
     const full = canvas(), a = canvas(), b = canvas();
     const errors: string[] = [], impure: string[] = [], readsTime: string[] = [];
-    const place = (c: CanvasRenderingContext2D, box: SpecimenInput['samples'][number]['box']) => {
-      const [bx, by, bw, bh] = box, k = Math.min(2.5, (W * .8) / Math.max(1, bw), (H * .8) / Math.max(1, bh));
-      c.translate(W / 2 - (bx + bw / 2) * k, H / 2 - (by + bh / 2) * k); c.scale(k, k);
-    };
     const alone = (c: CanvasRenderingContext2D, cell: typeof rows[number]['cells'][number], t: number) => {
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save(); place(c, cell.box); draw(c, cell.params, cell.ch, { t }); c.restore();
     };
@@ -178,6 +237,71 @@ window.__mg = {
       });
     });
     return { sheet: sheet.toDataURL('image/png'), errors, impure, readsTime };
+  },
+  async compare({ components, type, def, sample, assets, picture, area, label }) {
+    const none = (error: string): CompareResult => ({ image: '', palette: { picture: [], part: [] }, aspect: { picture: 0, part: 0 }, error });
+    await loadAssetImages({ assets });
+    const draw = compileComponents(components).components[type];
+    if (!draw) return none(`No function draw for ${type} in its code.`);
+    const img = new Image();
+    img.src = picture;
+    try { await img.decode(); } catch { return none('The picture could not be read.'); }
+    const [ax0, ay0, ax1, ay1] = area ?? [0, 0, 1, 1], iw = img.naturalWidth, ih = img.naturalHeight;
+    const sx = Math.round(ax0 * iw), sy = Math.round(ay0 * ih), sw = Math.max(1, Math.round((ax1 - ax0) * iw)), sh = Math.max(1, Math.round((ay1 - ay0) * ih));
+    // the part at rest alone on a clear frame, then cut to what it draws
+    const rest = Object.fromEntries(Object.entries(def.channels).map(([k, c]) => [k, k === 'in' ? 1 : c.default]));
+    const part = canvas();
+    part.setTransform(1, 0, 0, 1, 0, 0); part.clearRect(0, 0, W, H); part.save();
+    try { place(part, sample.box); draw(part, sample.params, rest, { t: 0, box: sample.box }); } catch (e) { part.restore(); return none(`${sample.label}: ${(e as Error).message}`); }
+    part.restore();
+    const px = pixels(part);
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return none(`${type} draws nothing at rest.`);
+    const pw = x1 - x0 + 1, ph = y1 - y0 + 1;
+    // the area at a common height (narrower when it is very wide), and the part at that height
+    const PH0 = 440, wA = Math.min(620, Math.round(PH0 * sw / sh)), hA = Math.round(wA * sh / sw), wB = Math.max(40, Math.round(hA * pw / ph));
+    const crop = document.createElement('canvas');
+    crop.width = wA; crop.height = hA;
+    const cc = crop.getContext('2d', { willReadFrequently: true })!;
+    cc.drawImage(img, sx, sy, sw, sh, 0, 0, wA, hA);
+    const cpx = cc.getImageData(0, 0, wA, hA).data;
+    // the part's backdrop: the colour round the edge of the area, so they are seen against the same ground
+    let br = 0, bg = 0, bb = 0, bn = 0;
+    for (let x = 0; x < wA; x += 2) for (const y of [0, hA - 1]) { const i = (y * wA + x) * 4; br += cpx[i]; bg += cpx[i + 1]; bb += cpx[i + 2]; bn++; }
+    for (let y = 0; y < hA; y += 2) for (const x of [0, wA - 1]) { const i = (y * wA + x) * 4; br += cpx[i]; bg += cpx[i + 1]; bb += cpx[i + 2]; bn++; }
+    const ground = `rgb(${Math.round(br / bn)},${Math.round(bg / bn)},${Math.round(bb / bn)})`;
+    const palette = { picture: mainColours(cpx), part: mainColours(px.subarray((y0 * W) * 4, ((y1 + 1) * W) * 4)) };
+    const M = 16, TOP = 30, SW = 26, ROWS = 2, PAL = ROWS * (SW + 22) + 8, wC = wA;
+    const out = document.createElement('canvas');
+    out.width = M + wA + M + wB + M + wC + M; out.height = TOP + hA + PAL + M;
+    const o = out.getContext('2d')!;
+    o.fillStyle = '#16181c'; o.fillRect(0, 0, out.width, out.height);
+    const xa = M, xb = xa + wA + M, xc = xb + wB + M;
+    o.drawImage(crop, xa, TOP);
+    o.fillStyle = ground; o.fillRect(xb, TOP, wB, hA);
+    o.drawImage(part.canvas, x0, y0, pw, ph, xb, TOP, wB, hA);
+    // laid over: the part fitted to the area, at half strength
+    o.drawImage(crop, xc, TOP);
+    const k = Math.min(wC / pw, hA / ph), ow = pw * k, oh = ph * k;
+    o.save(); o.globalAlpha = .55; o.drawImage(part.canvas, x0, y0, pw, ph, xc + (wC - ow) / 2, TOP + (hA - oh) / 2, ow, oh); o.restore();
+    for (const [x, w] of [[xa, wA], [xb, wB], [xc, wC]]) tenths(o, x, TOP, w, hA);
+    o.fillStyle = '#e9eaec'; o.font = '600 14px "DM Mono", monospace'; o.textBaseline = 'middle';
+    const pct = (v: number) => Math.round(v * 100);
+    o.fillText(`${label}: x ${pct(ax0)}–${pct(ax1)}%, y ${pct(ay0)}–${pct(ay1)}%`.slice(0, Math.max(12, Math.floor(wA / 8.6))), xa, TOP / 2);
+    o.fillText(`${type} at rest`.slice(0, Math.max(6, Math.floor(wB / 8.6))), xb, TOP / 2);
+    o.fillText('laid over', xc, TOP / 2);
+    // the main colours under the area and under the part, with their hex
+    const swatches = (cols: string[], x: number, w: number) => {
+      const per = Math.max(1, Math.floor(w / 78)), y = TOP + hA + 8;
+      cols.slice(0, per * ROWS).forEach((c, i) => {
+        const cx = x + (i % per) * 78, cy = y + Math.floor(i / per) * (SW + 22), [hex, share] = c.split(' ');
+        o.fillStyle = hex; o.fillRect(cx, cy, SW, SW); o.strokeStyle = '#ffffff40'; o.strokeRect(cx + .5, cy + .5, SW - 1, SW - 1);
+        o.fillStyle = '#c9ccd1'; o.font = '500 11px "DM Mono", monospace'; o.fillText(hex, cx, cy + SW + 9); o.fillText(share, cx + SW + 4, cy + SW / 2);
+      });
+    };
+    swatches(palette.picture, xa, wA); swatches(palette.part, xb, Math.max(wB, wC + M + wB));
+    return { image: out.toDataURL('image/jpeg', .9), palette, aspect: { picture: Math.round(sw / sh * 100) / 100, part: Math.round(pw / ph * 100) / 100 } };
   },
   async frames({ components, seq, defs, laid, solved, d, times, assets, width = W }) {
     await loadAssetImages({ assets });

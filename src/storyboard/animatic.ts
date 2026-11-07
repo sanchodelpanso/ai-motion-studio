@@ -6,6 +6,7 @@
 import { assetSection } from './assets.ts';
 import { objectsSection } from './canvas-objects.ts';
 import type { Direction } from './direction.ts';
+import { FIGURE_KIT, FIGURE_KIT_DOCS } from './kit-figures.ts';
 import { topFunctions } from './look-helpers.ts';
 import { beatsOf, durationOf, narrationLine, pad2, themeOf, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
@@ -416,7 +417,7 @@ function __frame(c, s, d, given, draw, prev) {
   // Through the deep colour: a fade, and a dissolve with no previous scene to mix with.
   if ((tr === 'fade' || tr === 'dissolve') && !join) { const a = 1 - p; if (a > 0) { c.save(); c.globalAlpha = a; c.fillStyle = P.deep; c.fillRect(0, 0, W, H); c.restore(); } }
   if (!join) fin();
-}`;
+}` + FIGURE_KIT;
 
 /** What compiling a scene gives: the scene with its background and transition, and its parts on their own. */
 export interface AnimaticScene {
@@ -515,10 +516,11 @@ Frame
 Texture
 - texture(kind, {col = P.ink, size = 2, gap = 10, density = .35, lw = 2, angle = 0}): a pattern to fill or stroke with (c.fillStyle = texture(...)): 'grain' specks size px across covering density of the area; 'halftone' a dot screen gap px apart whose dots cover density of it; 'hatch' diagonal lines gap px apart, lw thick. angle turns it. Fill a shape's path with it to shade that shape: the dark side in halftone, a cast shadow in hatch, a fill in grain.
 - grain(c, s, {amount = .12, col = P.ink, size = 2, density = .35, boil = 12, mode = 'multiply'}): grain over the whole frame that changes boil times a second: paper tooth, print grain, film
+${FIGURE_KIT_DOCS}
 
 THE STYLE
 Each video has style code, written once, that every scene shares: the palette P (P.bg, P.bg2, P.ink, P.ind, P.muted, P.dim, P.shadow, P.deep, P.accent, P.warn and a key per colour of the colour language), background(c, s), the look the kit draws in (LOOK), a finish over every frame (overlay), and helpers for the things that recur in the video. A colour of the colour language means the same thing in every scene.
-- const LOOK = {shadow, r, line, font, weight, mono}: how the kit's own shapes and type look, so they belong to the art direction. shadow: true (a soft drop shadow below in P.shadow, the default), false (none) or [dx, dy] (a hard offset in P.shadow, like a second ink printed out of register); r: the corner radius of boxes and pills (16; 0 for cut paper or print); line: null, or {col, lw} for an outline round every box, dot and pill (ink line work, toon); font and weight: FD's face and its usual weight; mono: FM's face.
+- const LOOK = {shadow, r, line, font, weight, mono, light, shade, flat}: how the kit's own shapes and type look, so they belong to the art direction. shadow: true (a soft drop shadow below in P.shadow, the default), false (none) or [dx, dy] (a hard offset in P.shadow, like a second ink printed out of register); r: the corner radius of boxes and pills (16; 0 for cut paper or print); line: null, or {col, lw} for an outline round every box, dot and pill (ink line work, toon); font and weight: FD's face and its usual weight; mono: FM's face. light: [x, y], the way the light comes from, which shaded() shades away from ([-.6, -.8], the upper left, by default); shade: how deep shaded() shades (0 to 1.5, 1 by default); flat: true for a look with no shading on its forms (shaded() then draws fill and line only).
 - function overlay(c, s): drawn over every finished frame, after the scene and its transition: grain, a halftone screen, paper tooth, a colour wash, a vignette. Leave it out when the look has no finish over everything.
 
 HOW A SCENE MOVES
@@ -631,6 +633,11 @@ export interface StylePromptInput {
   directed?: { vocabulary: string[]; views: Record<string, string> };
   /** Pictures of the subject attached after the look's: the source slides, and which slide each is from. */
   subjects?: { count: number; key: string };
+  /**
+   * The base of a motion graph look: the things are depicted in words only, each drawn once later as a component on top
+   * of the style, so the style holds what they share (palette, ground, light, line, faces) and no helper per thing.
+   */
+  base?: boolean;
 }
 
 /**
@@ -765,7 +772,7 @@ export const convergeChange = ({ thing, helper, functions }: { thing: string; he
   `This scene draws ${thing} with code of its own${functions.length ? ` (most likely in ${functions.slice(0, 6).map(f => `${f}()`).join(', ')})` : ''} instead of the style's ${helper}(), which the look draws ${thing} with in every scene. Draw ${thing} with ${helper}() instead: in the same place, at the same size, in the same state and at the same moments, passing the scene's time as \`t\` where ${helper}() takes it. Remove the scene's own drawing of ${thing}, and any function only it used. Keep everything else exactly as it is drawn.`;
 
 /** The style request: the video's subject, colour language, look and recurring things. */
-export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed, subjects }: StylePromptInput): string {
+export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed, subjects, base }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);
   return [
     `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
@@ -782,7 +789,7 @@ Begin the style with one comment line per thing, "// Depicts: <thing> as <depict
     !directed && depict?.length ? `## This video's things, and how this look depicts them
 The scenes will be staged anew in this look, not copied from the mock. These are the things the video shows, by what each stands for:
 ${depict.map(t => `- ${t}`).join('\n')}
-Decide here, once, how this look depicts each, so a viewer reads it at once: a thing with a real form (an organ, a cell, a device…) as itself, its true silhouette and parts simplified in the look's hand; an abstract thing as a picture from the subject's own world that shows what it stands for, or a plain shape. The look decides how things are drawn, not what they are. Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", and write a helper for each, so every scene draws a thing the same way.` : '',
+Decide here, once, how this look depicts each, so a viewer reads it at once: a thing with a real form (an organ, a cell, a device…) as itself, its true silhouette and parts simplified in the look's hand; an abstract thing as a picture from the subject's own world that shows what it stands for, or a plain shape. The look decides how things are drawn, not what they are. Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", ${base ? 'and draw none of them here: each is drawn once, later, as a component of its own on this style.' : 'and write a helper for each, so every scene draws a thing the same way.'}` : '',
     subjects?.count ? subjectSection(subjects, restyle ? pictures : 0) : '',
     doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}${own ? '\nThese are meanings, not the palette: give each its key of P in the look\'s own colours, as the art direction shows it.' : ''}` : '',
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
@@ -797,7 +804,7 @@ Reply with one \`\`\`js block, nothing else, that defines:
 - const P = { … }: the palette as hex strings. bg the backdrop; bg2 a raised surface; ink the main colour of shapes and type; ind the colour of type on an ink or coloured fill; muted and dim for secondary and inactive things; shadow for drop shadows (darker than bg); deep for plates and the frame behind transitions; accent the brightest highlight${restyle ? '' : ' (white or the lightest grey, unless the colour language names a highlight)'}; warn a wrong answer or a cost. Then one key per colour of the colour language, named by what it means (e.g. P.found, P.cost), with ${own ? 'the colour the look gives that meaning' : 'its colour'}.
 - const LOOK = { … }: the kit's shadow, corner radius, line and faces in this look.
 - function background(c, s): paints the whole W × H frame: the world every scene sits in, ${restyle ? 'in the look, with static texture, grain or a vignette; no drift or animation' : 'plain: a flat ground, at most faint static dots or a grid'}.
-${restyle ? '- function overlay(c, s), if the look has a finish over everything (static grain, a screen, paper tooth). It must stay still during holds; use a fixed time for grain and no animation.\n' : ''}${directed ? '- One helper per thing above, then any others the scenes share' : '- 4 to 10 helpers'} for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.
+${restyle ? '- function overlay(c, s), if the look has a finish over everything (static grain, a screen, paper tooth). It must stay still during holds; use a fixed time for grain and no animation.\n' : ''}${base ? `- LOOK.light and LOOK.shade (or LOOK.flat), so the kit's shaded() draws every solid part in this look's light, then a few small, general helpers for what the things share in this look (the eyes and mouth of a face, a hand, a soft ground shadow, a panel), each with a one-line comment giving its arguments. No helper draws a whole thing: the components do.` : `${directed ? '- One helper per thing above, then any others the scenes share' : '- 4 to 10 helpers'} for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.`}
 ${restyle ? `${STYLE_SKILLS}\n` : ''}Do not redefine the kit's names. No draw function here.`,
   ].filter(Boolean).join('\n\n');
 }

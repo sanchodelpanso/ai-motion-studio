@@ -1,12 +1,15 @@
 // Edits to a motion graph past its data, made by hand (the chat's edit_motion, the routes under …/motion/): a type's code
 // read and changed in place (edits or whole), a board type copied into one take to change it there alone, a one-off
-// type of a take with free code, a take's canvas overlay, a take's own turn of the 3D look and the board's. Every code
-// change keeps the code it replaced under the code folder's _history/, and is checked before it is kept: the contract's
-// rules, and for a 3D type its specimen drawn in the look (a type that does not build is not kept).
+// type of a take with free code, a take's canvas overlay, a take's own turn of the 3D look and the board's turn of its
+// look (2D or 3D), where the helpers of the look the board owns are put anew. Every code change keeps the code it
+// replaced under the code folder's _history/, and is checked before it is kept: the contract's rules, and its specimen
+// drawn in the look (a type that does not build or draw is not kept; a 2D one also comes back held up to the creator's
+// picture, where its ref line says it is in them).
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { code3dProblems, codeProblems } from '../../src/mg/component-prompt.ts';
+import { topLevel } from '../../src/storyboard/canvas-objects.ts';
 import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
 import { validate } from '../../src/mg/validate.ts';
 import { KIT_DEFS } from '../../src/mg/kit.ts';
@@ -15,6 +18,7 @@ import { readStoryboard } from '../storyboard-store.ts';
 import { readLook3d, is3d } from './looks3d.ts';
 import { codeFile, codePath, componentsOf, lookCodeOf, readMotion, writeMotion } from './store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
+import { partCheck } from './component-agent.ts';
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const world = (m: MotionDoc) => is3d(m) || !!m.look3d;
@@ -80,13 +84,22 @@ export async function editTypeCode(board: string, r: { type: string; key?: strin
   if (rules.length) throw fail(422, `Not kept: ${rules.join(' ')}`);
   const shown = world(motion) ? await specimen3d(board, motion, r.type, code, c.def) : null;
   if (shown?.errors.length) throw fail(422, `Not kept: it does not build: ${shown.errors.join('; ')}`);
+  // a 2D type drawn on its sheet before it is kept, and held up to the creator's picture where its ref line says
+  const flat = shown ? null : await partCheck({ board, type: r.type, ...(c.local && { key: r.key }), code });
+  const broke = flat?.problems.filter(p => p.level === 'error') ?? [];
+  if (broke.length) throw fail(422, `Not kept: it does not draw: ${broke.map(p => p.message).join('; ')}`);
   await keepHistory(board, c.file, old);
   await writeFile(file, code);
   const now = await motionOf(board), made = { by: 'hand', at: Date.now() } as never;
   if (c.local) { const q = seqOf(now, r.key!); q.components = { ...q.components, [r.type]: { ...q.components![r.type], made } }; }
   else now.components[r.type] = { ...now.components[r.type], made };
   await writeMotion(board, now);
-  return { type: r.type, ...(r.key && { key: r.key }), file: c.file, local: c.local, ...(shown && { specimen: shown.sheet, impure: shown.impure, readsTime: shown.readsTime }) };
+  return {
+    type: r.type, ...(r.key && { key: r.key }), file: c.file, local: c.local,
+    ...(shown && { specimen: shown.sheet, impure: shown.impure, readsTime: shown.readsTime }),
+    ...(flat && { specimen: flat.sheet?.sheet, warnings: flat.problems.map(p => p.message) }),
+    ...(flat?.compare && { compare: flat.compare.image, palette: flat.compare.palette, aspect: flat.compare.aspect }),
+  };
 }
 
 /** A board type copied into one take, code and all, so it can change there alone (the take's copy shadows the board's). */
@@ -159,27 +172,105 @@ export async function setSceneLook(board: string, key: string, look: LookPatch |
   return { key, look: seq.look ?? null };
 }
 
-/** The board's turn of its 3D look: a still's (from), one given (look), or none (clear); the turn it had is kept to go back to. */
-export async function applyLook(board: string, r: { from?: string; look?: LookPatch; name?: string; clear?: boolean; back?: boolean }) {
-  const motion = await motionOf(board);
-  if (!world(motion)) throw fail(400, 'This storyboard is not a 3D world.');
+/** The look's code as the look has it, without the board's turn. */
+async function baseLookCode(board: string, motion: MotionDoc) {
+  return (await lookCodeOf(await readStoryboard(board), { ...motion, lookPatch: undefined })).style;
+}
+
+/** The turn's code with the look's functions `names` copied into it, so the board owns them: edits there put them anew. */
+async function ownHelpers(board: string, motion: MotionDoc, code: string, names: string[]) {
+  const decls = topLevel(await baseLookCode(board, motion)), mine = new Set(topLevel(code).map(d => d.name)), out = [code.trim()];
+  for (const n of names) {
+    if (mine.has(n)) continue;
+    const d = decls.find(x => x.name === n);
+    if (!d) throw fail(404, `The look's code defines no "${n}". It defines: ${decls.map(x => x.name).join(', ')}.`);
+    if (!/^function\b/.test(d.text)) throw fail(400, `"${n}" is a ${d.text.split(/\s/)[0]} of the look, not a function: change it in the turn's code by assigning to it (Object.assign(${n}, {…}), ${n}.key = …) with edits.`);
+    out.push(`// the look's ${n}, owned by the board\n${d.text}`);
+  }
+  return out.filter(Boolean).join('\n\n');
+}
+
+/** The functions whose code differs between two versions of a turn's code (new ones included). */
+function changedFunctions(was: string, now: string): string[] {
+  const before = new Map(topLevel(was).map(d => [d.name, d.text]));
+  return topLevel(now).filter(d => before.get(d.name) !== d.text).map(d => d.name);
+}
+
+/** The board's types whose drawing goes through any of `names`: they call one, or a helper of the look that does. */
+async function typesCalling(board: string, motion: MotionDoc, style: string, names: string[]): Promise<string[]> {
+  const word = (n: string) => new RegExp(`(?<![\\w$.])${n.replace(/\$/g, '\\$')}\\s*\\(`);
+  const decls = topLevel(style).filter(d => /^function\b/.test(d.text)), hit = new Set(names);
+  for (let grew = true; grew;) { grew = false; for (const d of decls) if (!hit.has(d.name) && [...hit].some(n => word(n).test(d.text))) { hit.add(d.name); grew = true; } }
+  const { codes } = await componentsOf(board, motion), out: string[] = [];
+  for (const k of codes) if (motion.components[k.type]?.code && [...hit].some(n => word(n).test(k.code))) out.push(k.type);
+  return out;
+}
+
+/**
+ * The board's turn of its look, 2D or 3D: a 3D still's (from), one given (look), the look's helpers made the board's own
+ * (own: copied into the turn's code) and that code changed (edits), or none (clear); the turn it had is kept to go back
+ * to. In a 2D look every board type is drawn with the new turn before it is kept, and the sheets of the types an edited
+ * helper draws come back.
+ */
+export async function applyLook(board: string, r: { from?: string; look?: LookPatch; name?: string; clear?: boolean; back?: boolean; own?: string[]; edits?: { find: string; replace: string }[] }) {
+  const motion = await motionOf(board), threeD = world(motion);
   const had = motion.lookPatch, history = [...motion.lookHistory ?? []];
   let next: MotionDoc['lookPatch'] | undefined;
   if (r.back) { if (!history.length) throw fail(409, 'There is no earlier turn of the look to go back to.'); next = history.pop() ?? undefined; }
   else if (r.clear) next = undefined;
-  else if (r.from) {
+  else if (r.own?.length || r.edits?.length) {
+    let code = had?.code ?? '';
+    if (r.own?.length) code = await ownHelpers(board, motion, code, r.own);
+    if (r.edits?.length) code = applyEdits(code, r.edits);
+    if (code === (had?.code ?? '')) throw fail(400, 'Nothing changed: the board owns those helpers already.');
+    const { at: _at, from: _from, ...kept } = had ?? {};
+    void _at; void _from;
+    next = { ...kept, code, ...(r.name && { name: r.name }), at: Date.now() };
+  } else if (r.from) {
+    if (!threeD) throw fail(400, 'A turn from a still is for a 3D world: a 2D look turns by own and edits, or look.');
     const st = motion.stills?.[r.from];
     if (!st) throw fail(404, `No 3D still "${r.from}".`);
     if (!st.look) throw fail(400, `The still "${r.from}" tried no turn of the look: it shows the look as it is.`);
     next = { ...st.look, name: r.name ?? st.title, from: r.from, at: Date.now() };
   } else if (patchOk(r.look)) next = { ...r.look, ...(r.name && { name: r.name }), at: Date.now() };
-  else throw fail(400, '{from: <a 3D still\'s asset>} | {look: {palette?, tune?, code?}, name?} | {clear: true} | {back: true}.');
+  else throw fail(400, '{from: <a 3D still\'s asset>} | {look: {palette?, tune?, code?}, name?} | {own: [helper names], edits?} | {edits: [{find, replace}]} | {clear: true} | {back: true}.');
+  // a 2D look's turn runs before every part: each board type must still draw with it
+  const sheets: { type: string; sheet: string }[] = [];
+  let owned: { names: string[]; drawnBy: string[] } | undefined;
+  if (!threeD) {
+    const style = (await lookCodeOf(await readStoryboard(board), { ...motion, lookPatch: next })).style;
+    const types = Object.entries(motion.components).filter(([, d]) => d.code && !d.parts).map(([t]) => t), broken: string[] = [];
+    const edited = r.edits?.length ? await typesCalling(board, motion, style, changedFunctions(had?.code ?? '', next?.code ?? '')) : [];
+    for (const type of types) {
+      const got = await partCheck({ board, type, patch: next ?? null }).catch(e => ({ problems: [{ level: 'error' as const, message: (e as Error).message }], sheet: null }));
+      const err = got.problems.find(p => p.level === 'error');
+      if (err) broken.push(`${type}: ${err.message}`);
+      else if (edited.includes(type) && got.sheet?.sheet && sheets.length < 2) sheets.push({ type, sheet: got.sheet.sheet });
+    }
+    if (broken.length) throw fail(422, `Not kept: with that turn of the look these parts no longer draw: ${broken.slice(0, 6).join('; ')}`);
+    if (r.own?.length) owned = { names: r.own, drawnBy: await typesCalling(board, motion, style, r.own) };
+  }
   if (!r.back) history.push(had ?? null);
   if (next) motion.lookPatch = next; else delete motion.lookPatch;
   motion.lookHistory = history.slice(-12);
   if (!motion.lookHistory.length) delete motion.lookHistory;
   await writeMotion(board, motion);
-  return { look: motion.lookPatch ?? null, earlier: motion.lookHistory?.length ?? 0 };
+  const turn = motion.lookPatch ? { ...motion.lookPatch, ...(motion.lookPatch.code && { code: `${motion.lookPatch.code.length} characters (GET …/motion/look/helpers lists what it owns)` }) } : null;
+  return { look: turn, earlier: motion.lookHistory?.length ?? 0, ...(owned && { owned }), ...(sheets.length && { specimens: sheets }) };
+}
+
+/**
+ * What the look's code defines (its palette, LOOK and helpers) and which of them the board owns in its turn, or one
+ * of them as code (the board's copy when it owns it), from `from` characters on when it is long.
+ */
+export async function lookHelpers(board: string, name?: string, from = 0) {
+  const motion = await motionOf(board), base = await baseLookCode(board, motion);
+  const decls = topLevel(base), owned = topLevel(motion.lookPatch?.code ?? '');
+  if (!name) return { names: decls.map(d => d.name), owned: owned.map(d => d.name), chars: base.length };
+  const d = owned.find(x => x.name === name) ?? decls.find(x => x.name === name);
+  if (!d) throw fail(404, `The look defines no "${name}". It defines: ${decls.map(x => x.name).slice(0, 80).join(', ')}.`);
+  const WINDOW = 12_000, part = d.text.slice(from, from + WINDOW), next = from + part.length;
+  return { name, owned: owned.some(x => x.name === name), chars: d.text.length, code: part, ...(next < d.text.length && { next: `read on with from=${next}` }) };
 }
 
 /** The 3D look's knobs: its palette (P) and its tunable settings (TUNE) as its code has them, and the board's turn now. */
