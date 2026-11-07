@@ -19,15 +19,18 @@ const _mbump = v => v > 0 && v < 1 ? Math.sin(Math.PI * v) : 0;
 // % of her height in her units, and the pivots the motion was measured about (her neck, her seat on the rug)
 const MY_H = 5.89, MY_NECK = [-44.6, -8.8], MY_SEAT = [-19.4, 224.5];
 
-// the hair's outline, round from the top of her head: its curls are bumps laid along it
-const _HAIR = [[87, -264], [54, -270], [32, -290], [5, -294], [-20, -280], [-54, -285], [-79, -259], [-112, -257], [-140, -238], [-156, -188], [-187, -161], [-184, -121], [-200, -91], [-196, -68], [-169, -47], [-154, -7], [-116, -6], [-91, 14], [-48, -8], [10, -4], [56, 4], [80, -13], [101, -18], [126, -56], [140, -95], [141, -125], [131, -140], [134, -181], [118, -232]];
+// the hair's outline, round from the top of her head (as in the creator's close-up): a curly cloud whose two sides end
+// level with her chin, below her ear on the left and her cheek on the right, so her neck shows clear above the collar.
+// Points 17–22 run behind her face (hidden); its curls are bumps laid along the rest, its outer edge and the sides' bottoms.
+const _HAIR = [[87, -264], [54, -270], [32, -290], [5, -294], [-20, -280], [-54, -285], [-79, -259], [-112, -257], [-140, -238], [-156, -188], [-187, -161], [-184, -121], [-200, -91], [-194, -60], [-172, -36], [-142, -20], [-110, -18], [-84, -32], [-74, -70], [-30, -170], [60, -175], [90, -70], [88, -36], [104, -18], [126, -28], [140, -66], [141, -125], [131, -140], [134, -181], [118, -232]];
+const _HAIR_INNER = [17, 21];
 function _myHair(c) {
   _mf(c, _HAIR, MY.hair, .9);
-  // curls: a bump every ~28 units along the outer edge (not along the bottom, which the face and neck cover)
+  // curls: a bump every ~28 units along the outer edge and the sides' bottoms (not the inner edge behind the face)
   c.fillStyle = MY.hair;
-  const outer = _HAIR.slice(0, 18).concat(_HAIR.slice(21), [_HAIR[0]]);
-  for (let i = 0; i < outer.length - 1; i++) {
-    const [ax, ay] = outer[i], [bx, by] = outer[i + 1], len = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.round(len / 28));
+  for (let i = 0; i < _HAIR.length; i++) {
+    if (i >= _HAIR_INNER[0] && i <= _HAIR_INNER[1]) continue;
+    const [ax, ay] = _HAIR[i], [bx, by] = _HAIR[(i + 1) % _HAIR.length], len = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.round(len / 28));
     for (let j = 0; j < n; j++) {
       // each bump sits mostly inside the outline, bulging past it by a few units, as the picture's curls do
       const f = (j + .5) / n, x = ax + (bx - ax) * f, y = ay + (by - ay) * f, r = 14 + 4 * Math.abs(Math.sin(i * 2.3 + j));
@@ -37,7 +40,7 @@ function _myHair(c) {
   }
   // a few curls caught by the light
   c.save(); c.strokeStyle = MY.hairLit; c.globalAlpha *= .55; c.lineWidth = 2.5; c.lineCap = 'round';
-  for (const [x, y, r, a] of [[-120, -200, 16, .4], [-150, -120, 15, 1.2], [-60, -250, 15, .1], [10, -262, 14, -.2], [100, -220, 15, -.6], [118, -150, 13, -1], [-165, -70, 13, 1.6], [-130, -40, 12, 1.9], [70, -245, 13, -.4]]) {
+  for (const [x, y, r, a] of [[-120, -200, 16, .4], [-150, -120, 15, 1.2], [-60, -250, 15, .1], [10, -262, 14, -.2], [100, -220, 15, -.6], [118, -150, 13, -1], [-165, -70, 13, 1.6], [-132, -38, 12, 1.9], [112, -40, 11, -1.5], [70, -245, 13, -.4]]) {
     c.beginPath(); c.arc(x, y, r, a - 1.1, a + 1.1); c.stroke();
   }
   c.restore();
@@ -81,8 +84,13 @@ function _myFace(c, ch, slide, x) {
     if (shut > 0) { const ly = ey - 22 + 44 * shut, bow = shut > .8 ? (shut - .8) * 5 * 9 : 0; c.fillStyle = MY.skin; c.fillRect(ex - 22, ey - 22, 44, 44 * shut + 1); c.strokeStyle = MY.brow; c.lineWidth = 3; c.beginPath(); c.moveTo(ex - 21, ly); c.quadraticCurveTo(ex, ly - bow, ex + 21, ly); c.stroke(); }
     c.restore();
   }
-  // the nose
-  c.strokeStyle = '#8a4a33'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(30, -92); c.quadraticCurveTo(38, -84, 29, -79); c.stroke();
+  // the nose (from the close-up): a small rounded nub in a slightly darker skin, just under the bridge between the
+  // lenses, its 'c'-curve drawn round its lower right
+  c.save();
+  c.fillStyle = MY.skinShade; c.beginPath(); c.ellipse(30, -88, 7, 6.5, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#7a3f27'; c.lineWidth = 3; c.lineCap = 'round';
+  c.beginPath(); c.arc(29, -88, 7, -1.25, 1.85); c.stroke();
+  c.restore();
   // the mouth: an open smile from its measured corners, opening and closing as she talks
   const talk = ch.talk ?? 0, env = _mbump(talk) > 0 ? Math.min(1, Math.sin(Math.PI * talk) * 3) : 0;
   // mouthOpen: the share of her mouth's open inside showing (as drawn 1); the teeth along its top hide a fixed band, so the
@@ -135,8 +143,8 @@ function _myTee(c) {
   _mf(c, [[-112, 80], [-58, 90], [-60, 98], [-57, 103], [2, 105], [18, 92], [-52, 92], [-50, 76], [4, 77], [21, 74], [24, 67], [-49, 63], [-50, 53], [-102, 42], [-104, 53], [-54, 64], [-54, 77], [-111, 69]], MY.stripe, .25);
   _mf(c, [[-113, 176], [-73, 182], [-61, 171], [-110, 166]], MY.stripe, .4);
   c.restore();
-  // the neck under her chin, and its shade
-  _mf(c, [[-42, -16], [14, -8], [16, 14], [4, 26], [-24, 26], [-44, 8]], MY.skin, .8);
+  // the neck under her chin, clear between her chin and the collar, and its shade
+  _mf(c, [[-44, -18], [16, -10], [18, 14], [6, 26], [-26, 26], [-46, 8]], MY.skin, .8);
   _mf(c, [[-42, -14], [-32, -1], [-13, 9], [6, 11], [14, 0], [-26, -6]], '#95502d', .8);
 }
 // her near arm on bones: the upper arm from the shoulder to the elbow, the forearm across her lap to the wrist; its
