@@ -1,0 +1,287 @@
+// The WebGPU test's page: a 3D take built exactly as the players build it (its look, its parts' code, the board's
+// pictures) and its scene read back (probe: how big it is, what changes frame to frame) or drawn again by three's
+// WebGPU renderer (gpu: plain, or with screen-space GI). Served by the studio's dev server like mg-render.html; driven by
+// scripts/world/*.ts through Playwright.
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import * as WGPU from 'three/webgpu';
+import * as TSL from 'three/tsl';
+import { ssgi } from 'three/addons/tsl/display/SSGINode.js';
+import { traa } from 'three/addons/tsl/display/TRAANode.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { evaluate } from '../../src/mg/evaluate.ts';
+import { KIT_DEFS } from '../../src/mg/kit.ts';
+import { Renderer3D, compile3D, look3dSource, modelsLoading, modelsReady } from '../../src/mg/render3d.ts';
+import type { Frames3DInput } from '../../src/mg/render3d-page.ts';
+import { solveTiming } from '../../src/mg/time.ts';
+import { loadAssetImages } from '../../src/storyboard/asset-images.ts';
+
+let r: Renderer3D | null = null, input: Frames3DInput | null = null, timing: ReturnType<typeof solveTiming> | null = null;
+const all = () => ({ ...KIT_DEFS, ...input!.defs });
+
+async function load(i: Frames3DInput) {
+  r?.dispose();
+  input = i;
+  if (i.assets) await loadAssetImages({ assets: i.assets });
+  const canvas = document.createElement('canvas');
+  canvas.width = i.width ?? 480; canvas.height = i.height ?? 270;
+  timing = i.laid && i.solved ? { laid: new Map(i.laid), solved: new Map(i.solved), dropped: [] } : solveTiming(i.seq);
+  r = new Renderer3D(canvas, compile3D(look3dSource(i.style, i.codes, i.labels, i.overlay)), i.frame ?? [1600, 900]);
+  await document.fonts?.ready;
+}
+
+/** The world set at t (drawn too: some parts settle what they show as they draw), with its models loaded. */
+async function at(t: number) {
+  const state = evaluate(input!.seq, t, { timing: timing!, defs: all() });
+  r!.frame(state);
+  if (modelsLoading()) { await modelsReady(); r!.frame(state); }
+  return state;
+}
+
+type Stat = { t: number; objects: number; meshes: number; visibleMeshes: number; instanced: number; instances: number; triangles: number; canvasTextures: number; textures: number; lines: number; points: number; byType: Record<string, number> };
+
+function stats(t: number): Stat {
+  const s: Stat = { t, objects: 0, meshes: 0, visibleMeshes: 0, instanced: 0, instances: 0, triangles: 0, canvasTextures: 0, textures: 0, lines: 0, points: 0, byType: {} };
+  const tex = new Set<THREE.Texture>();
+  r!.scene.traverse(o => {
+    s.objects++;
+    let seen = o.visible; for (let a = o.parent; a && seen; a = a.parent) seen = a.visible;
+    if ((o as THREE.Line).isLine) s.lines++;
+    if ((o as THREE.Points).isPoints) s.points++;
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    s.meshes++; if (seen) s.visibleMeshes++;
+    const im = o as THREE.InstancedMesh, n = im.isInstancedMesh ? im.count : 1;
+    if (im.isInstancedMesh) { s.instanced++; s.instances += im.count; }
+    const g = m.geometry, tris = (g.index ? g.index.count : g.attributes.position?.count ?? 0) / 3;
+    if (seen) s.triangles += tris * n;
+    for (const mat of Array.isArray(m.material) ? m.material : [m.material]) for (const k of ['map', 'emissiveMap', 'alphaMap', 'roughnessMap', 'normalMap', 'bumpMap'] as const) {
+      const x = (mat as unknown as Record<string, THREE.Texture | null>)[k];
+      if (x) tex.add(x);
+    }
+    const kind = (o.userData?.kind as string | undefined) ?? (Array.isArray(m.material) ? m.material[0] : m.material)?.type ?? '?';
+    s.byType[kind] = (s.byType[kind] ?? 0) + 1;
+  });
+  s.textures = tex.size;
+  s.canvasTextures = [...tex].filter(x => (x as THREE.CanvasTexture).isCanvasTexture || x.image instanceof HTMLCanvasElement).length;
+  return s;
+}
+
+/** What changes from one frame to the next: per node (top level), how many objects moved, showed/hid, changed instances or repainted. */
+function snapshot() {
+  const snap = new Map<THREE.Object3D, string>();
+  r!.scene.traverse(o => {
+    let key = o.matrixWorld.elements.map(x => x.toFixed(3)).join(',') + (o.visible ? 'v' : 'h');
+    const im = o as THREE.InstancedMesh;
+    if (im.isInstancedMesh) { let h = im.count; const a = im.instanceMatrix.array; for (let i = 0; i < Math.min(a.length, im.count * 16); i += 7) h = (h * 31 + Math.round(a[i] * 1000)) | 0; key += `|i${h}`; }
+    const m = o as THREE.Mesh;
+    if (m.isMesh) for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+      const x = mat as THREE.MeshStandardMaterial;
+      key += `|${x.opacity?.toFixed(3)}|${x.emissive?.getHexString?.()}|${x.emissiveIntensity?.toFixed(3)}|${x.color?.getHexString?.()}|${x.map?.version ?? ''}`;
+    }
+    snap.set(o, key);
+  });
+  return snap;
+}
+function nodeOf(o: THREE.Object3D) { let a: THREE.Object3D | null = o; while (a && a.parent && a.parent !== r!.scene) a = a.parent; return a?.userData?.__node ?? a?.name ?? '?'; }
+
+async function changes(t: number, dt: number) {
+  await at(t); r!.scene.updateMatrixWorld(true); const a = snapshot();
+  await at(t + dt); r!.scene.updateMatrixWorld(true); const b = snapshot();
+  const by: Record<string, number> = {};
+  for (const [o, k] of b) if (a.get(o) !== k) { const n = String(nodeOf(o)); by[n] = (by[n] ?? 0) + 1; }
+  return by;
+}
+
+// --- WebGPU: the same world, drawn by three's WebGPU renderer, with screen-space bounce light, AO and TRAA ------
+// The world is built by the players' Renderer3D (WebGL) and its scene drawn again by a WebGPURenderer (three r186 shares
+// one core between 'three' and 'three/webgpu'). The look's environment is a WebGL PMREM, so the board turn's studio is
+// built again for WebGPU (a dark 100-unit room, one big softbox high on the far right, a faint strip on the near left).
+function studio() {
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(100, 100, 100), new THREE.MeshBasicMaterial({ color: new THREE.Color('#0b0c0e'), side: THREE.BackSide })));
+  const panel = (w: number, h: number, x: number, y: number, z: number, col: string, k: number) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m);
+  };
+  panel(80, 56, 22, 40, -28, '#ffffff', 1.6);
+  panel(36, 14, -40, 16, 30, '#cfd8e6', .35);
+  return env;
+}
+
+type GpuOpts = { env?: 'studio' | 'probe'; stage?: 'color' | 'gi' | 'composite' | 'traa'; width?: number; height?: number; frames?: number; gi?: boolean; slices?: number; steps?: number; giIntensity?: number; aoIntensity?: number; radius?: number; exposure?: number };
+async function gpuStill(o: GpuOpts) {
+  const W = o.width ?? 1920, H = o.height ?? 1080;
+  const scene = r!.scene, cam = (r!.camera as THREE.PerspectiveCamera).clone();
+  cam.aspect = W / H; cam.updateProjectionMatrix();
+  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+  const gpu = new WGPU.WebGPURenderer({ canvas, antialias: !o.gi, forceWebGL: false });
+  await gpu.init();
+  gpu.setPixelRatio(1); gpu.setSize(W, H, false);
+  gpu.shadowMap.enabled = true; gpu.shadowMap.type = THREE.PCFShadowMap;
+  // tone mapping and exposure as the take's look set them on the players' renderer (ACES, AgX…)
+  gpu.toneMapping = r!.renderer.toneMapping; gpu.toneMappingExposure = o.exposure ?? r!.renderer.toneMappingExposure;
+  gpu.outputColorSpace = THREE.SRGBColorSpace;
+  const env0 = scene.environment, envI = (scene as unknown as { environmentIntensity: number }).environmentIntensity;
+  const pm = new WGPU.PMREMGenerator(gpu);
+  // the environment again for WebGPU (the players' is a WebGL PMREM): the probe the take's shell asks for (an interior's
+  // empty-room HDR, at its envIntensity), else the Black Studio board turn's room
+  const probe = input!.seq.instances.find(n => typeof n.params?.probe === 'string')?.params;
+  if ((o.env ?? (probe ? 'probe' : 'studio')) === 'probe' && probe) {
+    const hdr = await new HDRLoader().loadAsync(probe.probe as string);
+    hdr.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment = pm.fromEquirectangular(hdr).texture;
+    (scene as unknown as { environmentIntensity: number }).environmentIntensity = Number(probe.envIntensity ?? 1);
+  } else scene.environment = pm.fromScene(studio(), .08).texture;
+  const started = performance.now();
+  let pipeline: WGPU.RenderPipeline | null = null;
+  try {
+    pipeline = new WGPU.RenderPipeline(gpu);
+    if (!o.gi) {
+      pipeline.outputNode = TSL.pass(scene, cam);
+    } else {
+      const sp = TSL.pass(scene, cam);
+      sp.setMRT(TSL.mrt({ output: TSL.output, diffuseColor: TSL.diffuseColor, normal: TSL.directionToColor(TSL.normalView), velocity: TSL.velocity }));
+      const color = sp.getTextureNode('output'), diffuse = sp.getTextureNode('diffuseColor'), depth = sp.getTextureNode('depth');
+      const normalTex = sp.getTextureNode('normal'), vel = sp.getTextureNode('velocity');
+      sp.getTexture('diffuseColor').type = THREE.UnsignedByteType; sp.getTexture('normal').type = THREE.UnsignedByteType;
+      const normal = TSL.sample((uv: unknown) => TSL.colorToDirection(normalTex.sample(uv as never)));
+      const gi = ssgi(color, depth, normal, cam);
+      gi.sliceCount.value = o.slices ?? 3; gi.stepCount.value = o.steps ?? 16;
+      if (o.giIntensity !== undefined) gi.giIntensity.value = o.giIntensity;
+      if (o.aoIntensity !== undefined) gi.aoIntensity.value = o.aoIntensity;
+      if (o.radius !== undefined) gi.radius.value = o.radius;
+      const composite = TSL.vec4(TSL.add(color.rgb.mul(gi.a), diffuse.rgb.mul(gi.rgb)), color.a);
+      const stage = o.stage ?? 'traa';
+      pipeline.outputNode = stage === 'color' ? color : stage === 'gi' ? TSL.vec4(gi.rgb, 1) : stage === 'composite' ? composite : traa(composite, depth, vel, cam);
+    }
+    const n = o.gi ? (o.frames ?? 48) : 1;
+    for (let k = 0; k < n; k++) await pipeline.renderAsync();
+    const png = canvas.toDataURL('image/png');
+    return { png, ms: performance.now() - started };
+  } finally {
+    scene.environment = env0; (scene as unknown as { environmentIntensity: number }).environmentIntensity = envI;
+    pm.dispose(); pipeline?.dispose(); gpu.dispose();
+  }
+}
+
+// --- the world for Blender: its meshes and materials as glTF, its instances as matrices, what glTF can't say beside -----
+// Every shown mesh goes in at its place with its material (each material named m<n>, so the Blender side can find it);
+// an instanced mesh goes in once, as a prototype inst<k> at the origin, and its instances' world matrices (three.js axes,
+// column-major, the mesh's own world matrix applied) go to a separate buffer: Blender's importer would make an object
+// per instance, and the board has some 218,000. glTF has no bump maps, additive blending or instance colours: those,
+// the camera and the lights go in the sidecar.
+type WorldExtras = {
+  t: number;
+  materials: { name: string; kind: string; additive: boolean; color: number[]; opacity: number; bump?: number; bumpScale?: number; instanceColor?: boolean; toneMapped: boolean; doubleSided: boolean }[];
+  textures: { w: number; h: number; flipY: boolean; repeat: [number, number]; offset: [number, number] }[];
+  instanced: { name: string; count: number; colors: boolean; node: string }[];
+  camera: { position: number[]; quaternion: number[]; fov: number; aspect: number; near: number; far: number };
+  lights: { type: string; color: number[]; intensity: number; direction: number[] | null; ground: number[] | null; castShadow: boolean }[];
+  background: number[] | null; environmentIntensity: number; exposure: number; toneMapping: number;
+};
+async function worldExport(t: number) {
+  await at(t);
+  const scene = r!.scene; scene.updateMatrixWorld(true);
+  const out = new THREE.Scene(), names = new Map<THREE.Material, THREE.Material>(), mats: WorldExtras['materials'] = [];
+  const texs = new Map<THREE.Texture, number>(), texList: WorldExtras['textures'] = [], pngs: string[] = [];
+  const instanced: WorldExtras['instanced'] = [], matrices: number[] = [], colors: number[] = [];
+  const lin = (c?: THREE.Color) => c ? [c.r, c.g, c.b] : [0, 0, 0];
+  const texOf = (x?: THREE.Texture | null) => {
+    if (!x?.image) return undefined;
+    let i = texs.get(x); if (i !== undefined) return i;
+    const img = x.image as HTMLCanvasElement, c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    if (!c.width || !c.height) return undefined;
+    // (flipped as three.js uploads a flipY texture, so Blender's UVs, which are glTF's flipped, land on the same texels)
+    const g = c.getContext('2d')!;
+    if (x.flipY) { g.translate(0, c.height); g.scale(1, -1); }
+    g.drawImage(img as CanvasImageSource, 0, 0);
+    i = texList.length; texs.set(x, i); pngs.push(c.toDataURL('image/png'));
+    texList.push({ w: c.width, h: c.height, flipY: x.flipY, repeat: [x.repeat.x, x.repeat.y], offset: [x.offset.x, x.offset.y] });
+    return i;
+  };
+  // a material named for the Blender side (a copy, so the players' own keep their names)
+  const named = (m: THREE.Material, instColor: boolean) => {
+    let c = names.get(m);
+    if (!c) {
+      const n = `m${mats.length}`;
+      c = m.clone(); c.name = n; names.set(m, c);
+      const s = m as THREE.MeshStandardMaterial & { bumpMap?: THREE.Texture; bumpScale?: number };
+      mats.push({ name: n, kind: (m as THREE.MeshBasicMaterial).isMeshBasicMaterial ? 'unlit' : (m as THREE.MeshLambertMaterial).isMeshLambertMaterial ? 'lambert' : 'lit',
+        additive: m.blending === THREE.AdditiveBlending, color: lin(s.color), opacity: m.opacity, bump: texOf(s.bumpMap), bumpScale: s.bumpScale, instanceColor: instColor, toneMapped: m.toneMapped, doubleSided: m.side === THREE.DoubleSide });
+    }
+    return c;   // (one copy per material, so the glTF has each once)
+  };
+  const shown = (o: THREE.Object3D) => { for (let a: THREE.Object3D | null = o; a; a = a.parent) if (!a.visible) return false; return true; };
+  const nodeOf2 = (o: THREE.Object3D) => { let n = '?'; for (let a: THREE.Object3D | null = o; a && a !== scene; a = a.parent) if (a.userData.__node) n = a.userData.__node; return n; };
+  let k = 0;
+  scene.traverse(o => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !shown(o)) return;
+    const list = Array.isArray(m.material) ? m.material : [m.material];
+    if (list.every(x => !x.visible || (x.transparent && x.opacity <= .003))) return;
+    if ((m.material as THREE.Material).type === 'ShadowMaterial') return;   // (a shadow catcher: Cycles' floor takes shadows itself)
+    const im = o as THREE.InstancedMesh;
+    if (im.isInstancedMesh && im.count === 0) return;
+    const mat = Array.isArray(m.material) ? m.material.map(x => named(x, !!im.instanceColor)) : named(m.material, !!im.instanceColor);
+    const e = new THREE.Mesh(m.geometry, mat);
+    if (im.isInstancedMesh) {
+      e.name = `inst${instanced.length}`;
+      const w = new THREE.Matrix4(), mi = new THREE.Matrix4();
+      for (let j = 0; j < im.count; j++) { im.getMatrixAt(j, mi); w.multiplyMatrices(m.matrixWorld, mi); matrices.push(...w.elements); }
+      if (im.instanceColor) { const c = im.instanceColor.array as Float32Array; for (let j = 0; j < im.count * 3; j++) colors.push(c[j]); }
+      instanced.push({ name: e.name, count: im.count, colors: !!im.instanceColor, node: nodeOf2(o) });
+    } else {
+      e.name = `${nodeOf2(o).replace(/[^\w:-]/g, '_')}#${k++}`;
+      m.matrixWorld.decompose(e.position, e.quaternion, e.scale);
+    }
+    out.add(e);
+  });
+  const glb = await new GLTFExporter().parseAsync(out, { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer;
+  const cam = r!.camera as THREE.PerspectiveCamera, lights: WorldExtras['lights'] = [];
+  scene.traverse(o => {
+    const l = o as THREE.Light; if (!l.isLight) return;
+    const dl = l as THREE.DirectionalLight;
+    lights.push({ type: l.type, color: lin(l.color), intensity: l.intensity, castShadow: l.castShadow, ground: (l as THREE.HemisphereLight).isHemisphereLight ? lin((l as THREE.HemisphereLight).groundColor) : null,
+      direction: dl.isDirectionalLight ? new THREE.Vector3().subVectors(dl.target.getWorldPosition(new THREE.Vector3()), dl.getWorldPosition(new THREE.Vector3())).normalize().toArray() : null });
+  });
+  const extras: WorldExtras = {
+    t, materials: mats, textures: texList, instanced,
+    camera: { position: cam.position.toArray(), quaternion: cam.quaternion.toArray(), fov: cam.fov, aspect: cam.aspect, near: cam.near, far: cam.far },
+    lights, background: scene.background instanceof THREE.Color ? lin(scene.background) : null,
+    environmentIntensity: (scene as unknown as { environmentIntensity?: number }).environmentIntensity ?? 1, exposure: r!.renderer.toneMappingExposure, toneMapping: r!.renderer.toneMapping,
+  };
+  const b64 = (u: Uint8Array) => { let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s2); };
+  return { extras, pngs, glb: b64(new Uint8Array(glb)), matrices: b64(new Uint8Array(new Float32Array(matrices).buffer)), colors: b64(new Uint8Array(new Float32Array(colors).buffer)) };
+}
+
+declare global { interface Window { __world?: { ready: boolean; probe(i: Frames3DInput, times: number[]): Promise<unknown>; gpu(i: Frames3DInput, t: number, runs: GpuOpts[]): Promise<unknown>; world(i: Frames3DInput, t: number): Promise<unknown> } } }
+window.__world = {
+  ready: true,
+  async probe(i, times) {
+    await load(i);
+    // name each top-level object after its node, so changes can say whose they are
+    const out: unknown[] = [];
+    for (const t of times) {
+      const state = await at(t);
+      for (const l of state.layers) { const o = r!.objectOf(l.id); if (o) o.userData.__node = `${l.type}:${l.id}`; }
+      out.push({ ...stats(t), changes: await changes(t, 1 / 30) });
+    }
+    return out;
+  },
+  async world(i, t) {
+    await load(i);
+    const state = await at(t);
+    for (const l of state.layers) { const o = r!.objectOf(l.id); if (o) o.userData.__node = `${l.type}:${l.id}`; }
+    return worldExport(t);
+  },
+  async gpu(i, t, runs) {
+    await load(i);
+    await at(t);
+    const out = [];
+    for (const o of runs) {
+      try { out.push({ ...o, ...(await gpuStill(o)) }); } catch (e) { out.push({ ...o, error: (e as Error).stack ?? String(e) }); }
+    }
+    return out;
+  },
+};

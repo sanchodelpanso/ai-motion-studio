@@ -42,6 +42,8 @@ const TUNE = {
   vignette: .78, glow: 2.2, fogNear: 2600, fogFar: 5200,
   density: 1,
   aperture: 0, focus: 0, focusRange: .3,
+  // ambient occlusion: how much it darkens where parts crowd and sit on the board, and how far it reaches (world units)
+  ao: .9, aoRadius: 10,
 };
 
 /** Seeded noise: the same seed, the same numbers (no Math.random anywhere in the look). */
@@ -436,7 +438,7 @@ let __pp = null;
 function __post(renderer) {
   const v = renderer.getDrawingBufferSize(new THREE.Vector2()), w = v.x, h = v.y;
   if (__pp && __pp.w === w && __pp.h === h) return __pp;
-  if (__pp) { __pp.color.dispose(); __pp.normal.dispose(); __pp.final?.dispose(); }
+  if (__pp) { __pp.color.dispose(); __pp.normal.dispose(); __pp.final?.dispose(); __pp.ao?.dispose(); __pp.aoB?.dispose(); }
   const color = new THREE.WebGLRenderTarget(w, h, { samples: 4, type: THREE.HalfFloatType });
   const normal = new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType });
   normal.depthTexture = new THREE.DepthTexture(w, h); normal.depthTexture.type = THREE.FloatType;
@@ -464,13 +466,14 @@ function __post(renderer) {
       texel: { value: new THREE.Vector2(1 / w, 1 / h) }, near: { value: 1 }, far: { value: 1000 }, ortho: { value: 0 },
       span: { value: 1 }, tanHalf: { value: .3 }, edge: { value: new THREE.Color(P.edge) }, crease: { value: new THREE.Color(P.crease) },
       ground: { value: new THREE.Color(P.paper) }, xray: { value: 0 }, tBloom: { value: blurB.texture }, glowAmount: { value: 1.6 },
-      tLit: { value: bloom.texture }, sunView: { value: new THREE.Vector3(0, 1, 0) }, print: { value: 1 },
+      tLit: { value: bloom.texture }, tAO: { value: null }, uAO: { value: 0 }, sunView: { value: new THREE.Vector3(0, 1, 0) }, print: { value: 1 },
       uEdge: { value: .92 }, uEdgeDark: { value: .08 }, uEdgeJump: { value: .2 }, uEdgeLight: { value: .18 }, uGrain: { value: .1 }, uSpeck: { value: .7 }, uHatch: { value: .22 }, uMottle: { value: .09 }, uWobble: { value: 1.1 }, uVignette: { value: .62 }, uFogNear: { value: 2600 }, uFogFar: { value: 5200 },
     },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `
       uniform sampler2D tColor, tNormal, tDepth, tBloom, tLit; uniform vec2 texel; uniform float near, far, ortho, span, tanHalf, xray, glowAmount, print, uEdge, uEdgeDark, uEdgeJump, uEdgeLight, uGrain, uSpeck, uHatch, uMottle, uWobble, uVignette, uFogNear, uFogFar;
       uniform vec3 edge, crease, ground, sunView; varying vec2 vUv;
+      uniform sampler2D tAO; uniform float uAO;
       // the frame's own pixels (1600 × 900) whatever size it is drawn at, so the print looks the same in every export
       const vec2 FRAME = vec2(1600.0, 900.0);
       // a pixel's distance from the camera, as the normals pass wrote it beside each normal (the far plane for the sky)
@@ -491,6 +494,7 @@ function __post(renderer) {
         vec2 wob = (vec2(vnoise(fp / 23.0), vnoise(fp / 23.0 + 17.0)) - .5) * uWobble * fx * print;
         vec2 uv = vUv + wob;
         vec4 col = texture2D(tColor, vUv);
+        col.rgb *= mix(1.0, texture2D(tAO, vUv).r, uAO);
         float d = lin(uv), raw = texture2D(tDepth, uv).x;
         // a frame pixel's size in world units where it is: the depth step that counts as a jump is a few of them
         float px = ortho > .5 ? span / FRAME.y : d * tanHalf * 2.0 / FRAME.y;
@@ -583,7 +587,48 @@ function __post(renderer) {
   const line = (depthTest) => wide ? new LINES.LineMaterial({ color: P.xline, linewidth: 1, transparent: true, depthTest, depthWrite: false, worldUnits: false })
     : new THREE.LineBasicMaterial({ color: P.xline, transparent: true, depthTest, depthWrite: false, fog: false });
   const lines = new THREE.Scene(), seen = line(true), hidden = line(false);
-  __pp = { w, h, color, normal, quad, q, final, lens, lq, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), normals, depthOnly, lines, seen, hidden, wide, edges: new Map(), pool: [], bloom, blurA, blurB, blur, bq, bw, bh, black: new THREE.MeshBasicMaterial({ color: 0x000000, fog: false }) };
+  // ambient occlusion from the normals pass (its view normal, and its distance in alpha): half size, sixteen samples in
+  // a spiral round each pixel within TUNE.aoRadius world units, then blurred keeping to its own surface. The sky and
+  // what the normals pass leaves out (glows, flat prints) are found by the depth texture and left unoccluded.
+  const hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1);
+  const ao = new THREE.WebGLRenderTarget(hw, hh, half), aoB = new THREE.WebGLRenderTarget(hw, hh, half);
+  const fsq = (uniforms, fs) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: fs }));
+    m.frustumCulled = false; const sc = new THREE.Scene(); sc.add(m); return { s: sc, u: m.material.uniforms };
+  };
+  const aoQ = fsq({ tNormal: { value: normal.texture }, tDepth: { value: normal.depthTexture }, tanHalf: { value: .4 }, aspect: { value: w / h }, radius: { value: 6 }, ortho: { value: 0 }, span: { value: 1 } }, `
+    uniform sampler2D tNormal, tDepth; uniform float tanHalf, aspect, radius, ortho, span; varying vec2 vUv;
+    vec3 viewPos(vec2 uv, float z) { vec2 n = uv * 2.0 - 1.0; return ortho > .5 ? vec3(n.x * span * .5 * aspect, n.y * span * .5, -z) : vec3(n.x * z * tanHalf * aspect, n.y * z * tanHalf, -z); }
+    float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+    void main() {
+      if (texture2D(tDepth, vUv).x >= 1.0) { gl_FragColor = vec4(1.0); return; }
+      vec4 c = texture2D(tNormal, vUv);
+      vec3 P = viewPos(vUv, c.a), N = normalize(c.rgb * 2.0 - 1.0);
+      float rs = min(.2, ortho > .5 ? radius / span : radius / (c.a * tanHalf * 2.0)), rot = ign(gl_FragCoord.xy) * 6.2831, occ = 0.0;
+      for (int i = 0; i < 16; i++) {
+        float f = (float(i) + .5) / 16.0, a = float(i) * 2.39996 + rot;
+        vec2 uv = vUv + vec2(cos(a) / aspect, sin(a)) * rs * sqrt(f);
+        if (texture2D(tDepth, uv).x >= 1.0) continue;
+        vec4 sm = texture2D(tNormal, uv);
+        vec3 d = viewPos(uv, sm.a) - P; float dd = dot(d, d);
+        occ += max(0.0, 1.0 - dd / (radius * radius)) * max(0.0, dot(d, N) * inversesqrt(dd + 1e-4) - .08);
+      }
+      gl_FragColor = vec4(vec3(clamp(1.0 - occ / 16.0 * 2.2, 0.0, 1.0)), 1.0);
+    }`);
+  const aoBlur = fsq({ tAO: { value: null }, tNormal: { value: normal.texture }, dir: { value: new THREE.Vector2() } }, `
+    uniform sampler2D tAO, tNormal; uniform vec2 dir; varying vec2 vUv;
+    void main() {
+      float d0 = texture2D(tNormal, vUv).a, sum = 0.0, ws = 0.0;
+      for (int i = -4; i <= 4; i++) {
+        vec2 uv = vUv + dir * float(i); float d = texture2D(tNormal, uv).a;
+        float wt = exp(-float(i * i) / 10.0) * exp(-abs(d - d0) / (d0 * .03 + .5));
+        sum += texture2D(tAO, uv).r * wt; ws += wt;
+      }
+      gl_FragColor = vec4(vec3(sum / max(ws, 1e-4)), 1.0);
+    }`);
+  quad.material.uniforms.tAO.value = aoB.texture;
+  __pp = { w, h, color, normal, quad, q, final, lens, lq, ao, aoB, aoQ, aoBlur, hw, hh, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), normals, depthOnly, lines, seen, hidden, wide, edges: new Map(), pool: [], bloom, blurA, blurB, blur, bq, bw, bh, black: new THREE.MeshBasicMaterial({ color: 0x000000, fog: false }) };
   return __pp;
 }
 // the meshes of the frame by kind: glows (unlit), flat prints and see-through parts, solid-marked ones, the rest
@@ -638,6 +683,17 @@ function render(renderer, scene, camera) {
     renderer.setRenderTarget(pp.normal); renderer.setClearColor(0x8080ff, 1); renderer.clear(); renderer.render(scene, camera);
     scene.overrideMaterial = null; scene.background = bg;
   });
+  // 1b. the ambient occlusion, from those normals and distances
+  if (TUNE.ao > 0) {
+    const A = pp.aoQ.u, o0 = !!camera.isOrthographicCamera;
+    A.tanHalf.value = o0 ? 0 : Math.tan(camera.fov * Math.PI / 360); A.ortho.value = o0 ? 1 : 0;
+    A.span.value = o0 ? (camera.top - camera.bottom) / camera.zoom : 1; A.radius.value = TUNE.aoRadius;
+    renderer.setRenderTarget(pp.ao); renderer.render(pp.aoQ.s, pp.cam);
+    for (const [src, dst, dx, dy] of [[pp.ao, pp.aoB, 1, 0], [pp.aoB, pp.ao, 0, 1], [pp.ao, pp.aoB, 1, 0]]) {
+      pp.aoBlur.u.tAO.value = src.texture; pp.aoBlur.u.dir.value.set(dx * 1.5 / pp.hw, dy * 1.5 / pp.hh);
+      renderer.setRenderTarget(dst); renderer.render(pp.aoBlur.s, pp.cam);
+    }
+  }
   // 2. the picture (its shadows drawn now)
   renderer.shadowMap.needsUpdate = true;
   renderer.setRenderTarget(pp.color); renderer.render(scene, camera);
@@ -661,6 +717,7 @@ function render(renderer, scene, camera) {
   // the knobs, as the look patch left them
   u.uEdge.value = TUNE.edge; u.uEdgeDark.value = TUNE.edgeDark; u.uEdgeJump.value = TUNE.edgeDarkJump; u.uEdgeLight.value = TUNE.edgeLight;
   u.uGrain.value = TUNE.grain; u.uSpeck.value = TUNE.speck; u.uHatch.value = TUNE.hatch; u.uMottle.value = TUNE.mottle; u.uWobble.value = TUNE.wobble;
+  u.uAO.value = TUNE.ao > 0 ? TUNE.ao : 0;
   u.uVignette.value = TUNE.vignette; u.glowAmount.value = TUNE.glow; u.uFogNear.value = TUNE.fogNear; u.uFogFar.value = TUNE.fogFar;
   u.span.value = ortho ? (camera.top - camera.bottom) / camera.zoom : 1;
   u.tanHalf.value = ortho ? 0 : Math.tan(camera.fov * Math.PI / 360);
