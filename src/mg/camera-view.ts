@@ -283,10 +283,10 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   const scene = r.scene, fog = scene.fog, sm = r.renderer.shadowMap, auto = sm.autoUpdate;
   const was = fog instanceof THREE.FogExp2 ? { density: fog.density } : fog instanceof THREE.Fog ? { near: fog.near, far: fog.far } : null;
   if (fog instanceof THREE.FogExp2) fog.density = 0; else if (fog instanceof THREE.Fog) { fog.near = 1e9; fog.far = 2e9; }
-  scene.add(h.still, h.cam, h.aim, h.target); sm.autoUpdate = false;
+  scene.add(h.still); sm.autoUpdate = false;
   r.renderer.setViewport(0, H - vh, vw, vh);
   try { r.renderer.render(scene, out); }
-  finally { r.renderer.setViewport(0, 0, W, H); scene.remove(h.still, h.cam, h.aim, h.target); if (fog && was) Object.assign(fog, was); sm.autoUpdate = auto; }
+  finally { r.renderer.setViewport(0, 0, W, H); scene.remove(h.still); if (fog && was) Object.assign(fog, was); sm.autoUpdate = auto; }
   c.fillStyle = '#0b0c0e'; c.fillRect(0, 0, CW, CH);
   c.imageSmoothingQuality = 'high';
   c.drawImage(r.canvas, 0, 0, vw, vh, 0, 0, CW, CH);
@@ -296,7 +296,30 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   c.scale(dpr, dpr);
   strokesOver(c, out, h.strokes, CW / dpr, CH / dpr);
   for (const d of h.dots) { const q = project(d.p); if (!seen(q)) continue; const [x, y] = screen(d.p); c.fillStyle = d.colour; c.strokeStyle = '#0b0c0e'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 3.5, 0, Math.PI * 2); c.fill(); c.stroke(); }
-  { const q = project(aimAt); if (seen(q)) { const [x, y] = screen(aimAt); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x, y, 2.5, 0, Math.PI * 2); c.fill(); } }
+  // where the camera looks: a dashed white line from its eye to what it looks at, 2 px in a dark edge
+  const W2 = CW / dpr, H2 = CH / dpr;
+  linesOver(c, out, [[eye, aimAt]], W2, H2, { colour: '#ffffff', width: 2, dash: [6, 4] });
+  { const q = project(aimAt); if (seen(q)) { const [x, y] = screen(aimAt); c.fillStyle = '#ffffff'; c.strokeStyle = '#0b0c0e'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 3.5, 0, Math.PI * 2); c.fill(); c.stroke(); } }
+  // the camera as Blender draws one: its lens's pyramid out to a frame of the picture's shape, a triangle on the frame's
+  // top for which way is up; sized to read the same on screen at any distance
+  {
+    const fwd = aimAt.clone().sub(eye).normalize(), upHint = new THREE.Vector3(...(frame.up3d ?? [0, 1, 0]));
+    const rgt = new THREE.Vector3().crossVectors(fwd, upHint);
+    if (rgt.lengthSq() < 1e-8) rgt.set(1, 0, 0);
+    rgt.normalize();
+    const camUp = new THREE.Vector3().crossVectors(rgt, fwd).normalize();
+    // world units a CSS px at the eye's depth, so the pyramid is about 90 px long however near or far it is
+    const depth = Math.max(1e-3, eye.clone().applyMatrix4(out.matrixWorldInverse).z * -1);
+    const perCss = (out as THREE.PerspectiveCamera).isPerspectiveCamera ? 2 * depth * Math.tan(THREE.MathUtils.degToRad((out as THREE.PerspectiveCamera).fov) / 2) / H2 : perPx * dpr;
+    const d = 90 * perCss, hh = Math.tan(THREE.MathUtils.degToRad(fov) / 2) * d, hw = hh * aspect;
+    const at = (x: number, y: number) => eye.clone().addScaledVector(fwd, d).addScaledVector(rgt, x).addScaledVector(camUp, y);
+    const cs = [at(-hw, -hh), at(hw, -hh), at(hw, hh), at(-hw, hh)];
+    const tri = [at(-hw * .4, hh * 1.12), at(hw * .4, hh * 1.12), at(0, hh * 1.6)];
+    const segs: [THREE.Vector3, THREE.Vector3][] = [...cs.map(p => [eye, p] as [THREE.Vector3, THREE.Vector3]), ...cs.map((p, i) => [p, cs[(i + 1) % 4]] as [THREE.Vector3, THREE.Vector3])];
+    polyOver(c, out, cs, W2, H2, 'rgba(52,210,232,.16)');
+    polyOver(c, out, tri, W2, H2, MARK);
+    linesOver(c, out, segs, W2, H2, { colour: MARK, width: 1.5 });
+  }
   c.font = '500 11px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
   const picked = range ? new Set(movesIn(moves, range).map(m => m.id)) : new Set<string>();
   for (const m of moves) {
@@ -305,9 +328,8 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
     label(c, m.id, x + 7, y - 4, picked.has(m.id) ? '#ff8a66' : m.colour);
   }
   if (seen(project(eye))) {
-    const [cx, cy] = screen(eye), ahead = screen(eye.clone().addScaledVector(aimAt.clone().sub(eye).normalize(), diag * .01));
-    glyph(c, cx, cy, Math.atan2(ahead[1] - cy, ahead[0] - cx));
-    label(c, `${s.toFixed(1)} s`, cx + 12, cy + 20, '#ffffff');
+    const [cx, cy] = screen(eye);
+    label(c, `${s.toFixed(1)} s`, cx + 10, cy + 20, '#ffffff');
   }
   const right = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 1);
   axes(c, CH / dpr, ([x, y, z]) => [x * right.x + y * right.y + z * right.z, -(x * up.x + y * up.y + z * up.z)], ['X', 'Y', 'Z']);
@@ -344,13 +366,32 @@ function strokesOver(c: CanvasRenderingContext2D, cam: THREE.Camera, strokes: St
   c.restore();
 }
 
-/** The camera's glyph at its eye, pointing the way it looks on screen: a small body and lens, cyan in a dark outline. */
-function glyph(c: CanvasRenderingContext2D, x: number, y: number, angle: number) {
-  c.save(); c.translate(x, y); c.rotate(angle);
-  c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#0b0c0e'; c.fillStyle = MARK;
-  c.beginPath(); c.roundRect(-13, -5, 10, 10, 2); c.moveTo(-3, -2.5); c.lineTo(5, -6); c.lineTo(5, 6); c.lineTo(-3, 2.5); c.closePath();
-  c.stroke(); c.fill();
+/** A segment in view space cut at a perspective camera's near plane, then on screen (CSS px); null when all behind. */
+function clipped(cam: THREE.Camera, a: THREE.Vector3, b: THREE.Vector3, W: number, H: number): [[number, number], [number, number]] | null {
+  const persp = (cam as THREE.PerspectiveCamera).isPerspectiveCamera, near = persp ? -(cam as THREE.PerspectiveCamera).near : Infinity;
+  let va = a.clone().applyMatrix4(cam.matrixWorldInverse), vb = b.clone().applyMatrix4(cam.matrixWorldInverse);
+  const ina = va.z <= near, inb = vb.z <= near;
+  if (!ina && !inb) return null;
+  if (!ina) va = va.clone().lerp(vb, (near - va.z) / (vb.z - va.z));
+  if (!inb) vb = vb.clone().lerp(va, (near - vb.z) / (va.z - vb.z));
+  const px = (v: THREE.Vector3): [number, number] => { const q = v.applyMatrix4(cam.projectionMatrix); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+  return [px(va), px(vb)];
+}
+/** World segments drawn over the picture at a fixed width, each in a dark edge so it reads on light and dark alike. */
+function linesOver(c: CanvasRenderingContext2D, cam: THREE.Camera, segs: [THREE.Vector3, THREE.Vector3][], W: number, H: number, o: { colour: string; width: number; dash?: number[] }) {
+  const parts = segs.map(([a, b]) => clipped(cam, a, b, W, H)).filter((x): x is NonNullable<typeof x> => !!x);
+  if (!parts.length) return;
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  const trace = () => { c.beginPath(); for (const [p, q] of parts) { c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); } };
+  c.setLineDash(o.dash ?? []); trace(); c.lineWidth = o.width + 2; c.strokeStyle = 'rgba(11,12,14,.75)'; c.stroke();
+  trace(); c.lineWidth = o.width; c.strokeStyle = o.colour; c.stroke();
   c.restore();
+}
+/** A world polygon filled over the picture, when every corner is in front of the camera. */
+function polyOver(c: CanvasRenderingContext2D, cam: THREE.Camera, pts: THREE.Vector3[], W: number, H: number, fill: string) {
+  const q = pts.map(p => clipped(cam, p, p, W, H));
+  if (q.some(x => !x)) return;
+  c.save(); c.fillStyle = fill; c.beginPath(); q.forEach((x, i) => (i ? c.lineTo(x![0][0], x![0][1]) : c.moveTo(x![0][0], x![0][1]))); c.closePath(); c.fill(); c.restore();
 }
 
 /** The short cone a camera sees, its tip at the origin looking down −z (a camera's front), set at the eye each frame. */
