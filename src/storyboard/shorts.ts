@@ -4,6 +4,7 @@
 // back to show something wide) the same picture, blurred, fills above and below. Nothing is drawn anew for a Short.
 import type { ShotEngine } from './api.ts';
 import type { Cue } from '../voice/subtitles.ts';
+import { boardNear, piecesOf, placed, toBoard, uploadLength, type ShortOnYoutube, type UploadPiece, type YoutubeStats, type YoutubeVideo } from './upload.ts';
 
 /** YouTube reports retention at 100 points of the video: 0% to 99%. */
 export const POSITIONS = 100;
@@ -24,19 +25,31 @@ export const MAX_FADE = 1;
 export const MAX_PASSES = 3;
 
 /** One audience's retention at each of the 100 points (percent), and how it compares with YouTube's other videos where given. */
-export interface RetentionCurve { name: string; values: number[]; compared?: number[] }
+export interface RetentionCurve {
+  name: string; values: number[];
+  /** Studio's CSV: the typical retention of videos like it, in percent. */
+  compared?: number[];
+  /** The Analytics API's relative retention: 0 to 1 against videos of a similar length, 0.5 typical. */
+  relative?: number[];
+}
 
 /** How the long video went up to YouTube, and how its audience watched it. Times are the board's seconds. */
 export interface ShortsSetup {
-  /** Where on the board the uploaded video starts: 47.5 when the first 47.5 s were cut before upload. */
+  /** Where on the board the uploaded video starts: 47.5 when the first 47.5 s were cut before upload (older setups; `pieces` when set). */
   offset: number;
   /** The uploaded video's length, when it also ends before the board does; left out, the board's from `offset`. */
   length?: number;
+  /** The upload as pieces played in order: stretches of the board and footage only on YouTube (upload.ts). Wins over offset and length. */
+  pieces?: UploadPiece[];
+  /** The video on YouTube it is linked to, and its numbers as last read. */
+  video?: YoutubeVideo;
+  stats?: YoutubeStats;
   /** The views the stats were read at, for the model to weigh them. */
   views?: number;
-  /** The CSV files the curves came from. */
+  /** The CSV files the curves came from; empty when they were read from the Analytics API (`curvesFrom`). */
   files: string[];
   curves: RetentionCurve[];
+  curvesFrom?: 'csv' | 'api';
   updated?: number;
 }
 
@@ -78,6 +91,8 @@ export interface ShortPlan {
   sheets?: string[];
   comments?: ShortComment[];
   passes?: ShortPass[];
+  /** The Short as uploaded: its video and how it does. */
+  youtube?: ShortOnYoutube;
   created: number;
   engine?: string;
   model?: string;
@@ -106,8 +121,8 @@ export interface ShortsReframeRequest { id: string; engine: ShotEngine; model: s
 export interface ShortsReviewRequest { id: string; engine: ShotEngine; model: string; effort?: string; passes: number; note?: string }
 
 export const EMPTY_SETUP: ShortsSetup = { offset: 0, files: [], curves: [] };
-/** The uploaded video's length on the board. */
-export const uploadedLength = (setup: ShortsSetup, duration: number) => setup.length ?? duration - setup.offset;
+/** The uploaded video's length: its pieces end to end. */
+export const uploadedLength = (setup: ShortsSetup, duration: number) => uploadLength(piecesOf(setup, duration));
 /** A Short's export file names start with this, so its exports are found among the board's. */
 export const shortLabel = (board: string, id: string) => `${board}-short-${id}`;
 
@@ -264,29 +279,46 @@ export function neverRising(values: number[]): number[] {
 /** One of the 100 points as board seconds, and what the audience did there. */
 export interface RetentionRow {
   p: number;
+  /** Where the point starts on YouTube's clock. */
+  yt: number;
+  /** Its span of the board (where the board picks up again, inside footage only on YouTube). */
   from: number;
   to: number;
+  /** The point plays footage only on YouTube: nothing of the board. */
+  off?: true;
   retention: number;
   /** Change from the point before: up means viewers came back to it or jumped to it. */
   rise: number;
   /** Above the never-rising curve. */
   extra: number;
   compared?: number;
+  /** The Analytics API's relative retention here, 0–1 (0.5 typical for videos of its length). */
+  relative?: number;
   /** Every other curve at this point, by audience. */
   segments: Record<string, number>;
 }
 
-/** Each point's span of the board: the uploaded video starts at `offset` and runs `length` seconds. */
-export function retentionRows(curves: RetentionCurve[], { offset, length }: { offset: number; length: number }): RetentionRow[] {
+/**
+ * Each point's span of the board: the upload's pieces (upload.ts) turn the point's seconds on YouTube into the board's.
+ * A point across a cut runs from where it starts to where the board picks up after it; one inside footage only on
+ * YouTube is marked `off`.
+ */
+export function retentionRows(curves: RetentionCurve[], pieces: UploadPiece[]): RetentionRow[] {
   const main = mainCurve(curves);
   if (!main) return [];
-  const fit = neverRising(main.values), step = length / POSITIONS;
+  const length = uploadLength(pieces), fit = neverRising(main.values), step = length / POSITIONS, ends = placed(pieces);
   const others = curves.filter(c => c.name !== main.name);
-  return main.values.map((v, p) => ({
-    p, from: offset + p * step, to: offset + (p + 1) * step, retention: v, rise: p ? v - main.values[p - 1] : 0, extra: v - fit[p],
-    ...(main.compared && { compared: main.compared[p] }),
-    segments: Object.fromEntries(others.map(c => [c.name, c.values[p]])),
-  }));
+  return main.values.map((v, p) => {
+    const yt = p * step, from = boardNear(pieces, yt), off = toBoard(pieces, yt + step / 2) === null && toBoard(pieces, yt) === null;
+    // The end: the board second at the point's end, within the piece the point starts in when a cut comes first.
+    const piece = ends.find(x => yt >= x.start && yt < x.end), end = yt + step;
+    const to = piece && 'from' in piece.piece && end > piece.end ? piece.piece.to : boardNear(pieces, Math.min(end, length));
+    return {
+      p, yt, from, to: Math.max(from, to), ...(off && { off: true as const }), retention: v, rise: p ? v - main.values[p - 1] : 0, extra: v - fit[p],
+      ...(main.compared && { compared: main.compared[p] }), ...(main.relative && { relative: main.relative[p] }),
+      segments: Object.fromEntries(others.map(c => [c.name, c.values[p]])),
+    };
+  });
 }
 
 /** A run of points that held or drew viewers back, best first; none overlap. */
@@ -296,7 +328,9 @@ export interface RetentionPeak { from: number; to: number; first: number; last: 
 export function retentionPeaks(rows: RetentionRow[], count = 8): RetentionPeak[] {
   const all: RetentionPeak[] = [];
   for (let n = 2; n <= 4; n++) for (let i = 1; i + n <= rows.length; i++) {
-    const run = rows.slice(i, i + n), score = run.reduce((s, r) => s + r.extra + Math.max(0, r.rise) / 2, 0) / n;
+    const run = rows.slice(i, i + n);
+    if (run.some(r => r.off)) continue;
+    const score = run.reduce((s, r) => s + r.extra + Math.max(0, r.rise) / 2, 0) / n;
     all.push({ from: run[0].from, to: run[n - 1].to, first: run[0].p, last: run[n - 1].p, score });
   }
   const picked: RetentionPeak[] = [];

@@ -13,11 +13,12 @@ import type { ChatMessage } from '../src/agents/ollama.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import {
   EMPTY_SETUP, MAX_FADE, MAX_PASSES, MAX_SEGMENTS, MAX_SHORTS, SHORT_AIM, SHORT_LIMITS, W_MIN, clockOf, cuesOnShort, fillWidth, mainCurve, measuredLines, measuredPath, normalizeCamera,
-  normalizePicks, normalizeSegments, retentionDrops, retentionPeaks, retentionRows, segmentStarts, shortDuration, uploadedLength, viewersOf,
+  normalizePicks, normalizeSegments, retentionDrops, retentionPeaks, retentionRows, segmentStarts, shortDuration, viewersOf,
   type CameraKey, type FrameSample, type ShortComment, type ShortPass, type ShortPlan, type ShortSegment, type ShortsDone, type ShortsJob, type ShortsReframeRequest,
   type ShortsReviewRequest, type ShortsState, type ShortsStatus, type ShortsSuggestRequest,
 } from '../src/storyboard/shorts.ts';
 import { durationOf, isPause, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { isBoardPiece, piecesOf, uploadLength, type UploadPiece } from '../src/storyboard/upload.ts';
 import { subtitleCues, type Cue } from '../src/voice/subtitles.ts';
 import { hold } from './busy.ts';
 import { currentProgram } from './cut-program.ts';
@@ -125,11 +126,29 @@ async function boardCues(doc: StoryboardDoc): Promise<Cue[]> {
   return subtitleCues(doc.scenes.map(s => ({ start: s.start, seconds: durationOf(s), text: s.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' ') })));
 }
 
-interface Upload { doc: StoryboardDoc; state: ShortsState; offset: number; length: number; cues: Cue[] }
+interface Upload { doc: StoryboardDoc; state: ShortsState; pieces: UploadPiece[]; length: number; cues: Cue[] }
 async function readUpload(board: string): Promise<Upload> {
-  const doc = await readStoryboard(board), state = await readShorts(board), length = uploadedLength(state.setup, doc.duration);
-  if (length <= SHORT_LIMITS[0] || state.setup.offset + length > doc.duration + 1) throw fail(409, `The uploaded video would run ${state.setup.offset}–${(state.setup.offset + length).toFixed(1)} s of a ${doc.duration.toFixed(1)} s board: check where it starts.`);
-  return { doc, state, offset: state.setup.offset, length, cues: await boardCues(doc) };
+  const doc = await readStoryboard(board), state = await readShorts(board), pieces = piecesOf(state.setup, doc.duration), length = uploadLength(pieces);
+  const outside = pieces.filter(isBoardPiece).find(p => p.from < 0 || p.to > doc.duration + 1);
+  if (length <= SHORT_LIMITS[0] || outside) throw fail(409, outside ? `The upload plays ${outside.from}–${outside.to} s of a ${doc.duration.toFixed(1)} s board: check its edits on the YouTube tab.` : 'The upload is too short: check its edits on the YouTube tab.');
+  return { doc, state, pieces, length, cues: await boardCues(doc) };
+}
+
+/** The upload's pieces in words, on both clocks. */
+function piecesText(up: Upload): string {
+  let at = 0;
+  return up.pieces.map(p => {
+    const start = at; at += isBoardPiece(p) ? p.to - p.from : p.extra;
+    return isBoardPiece(p) ? `YouTube ${clockOf(start)}–${clockOf(at)}: video ${p.from.toFixed(1)}–${p.to.toFixed(1)} s` : `YouTube ${clockOf(start)}–${clockOf(at)}: ${p.label || 'footage'} only on YouTube (not in this video)`;
+  }).join('\n');
+}
+
+/** The Shorts already uploaded and how they do, for the model to learn what this audience takes to. */
+function uploadedShorts(state: ShortsState): string {
+  return state.shorts.filter(p => p.youtube?.stats).map(p => {
+    const t = p.youtube!.stats!.totals, live = p.youtube!.stats!.live;
+    return `"${p.title}" (${p.segments.map(g => `${g.from.toFixed(0)}–${g.to.toFixed(0)}`).join(' + ')} s): ${live.views} views, ${live.likes} likes${t ? `, viewed ${t.averagePercent.toFixed(0)}% on average, ${t.shares} shares, +${t.subscribersGained} subscribers` : ''}`;
+  }).join('\n');
 }
 
 /** Something the render page draws, called as text so the page runs it as written (the TypeScript loader adds helpers a page does not have); once more if the page reloaded under it. */
@@ -193,24 +212,26 @@ The sheets: first the Short as it plays now (vertical, through its camera, 8 to 
 title: the Short's title (at most 60 characters), kept unless the edit changes what it is about. reply: one line per note, how you answered it.`;
 
 function pickPrompt(up: Upload, count: number, note: string) {
-  const { doc, state } = up, { setup } = state, main = mainCurve(setup.curves)!, rows = retentionRows(setup.curves, up), viewers = viewersOf(main.values);
+  const { doc, state } = up, { setup } = state, main = mainCurve(setup.curves)!, rows = retentionRows(setup.curves, up.pieces), viewers = viewersOf(main.values);
   const said = (from: number, to: number) => up.cues.filter(c => c.end > from && c.start < to).map(c => c.text).join(' ').replace(/\s+/g, ' ').slice(0, 340);
   const f1 = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1);
   const table = rows.map(r => {
     const segs = Object.entries(r.segments).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(', ');
-    return `${r.p}% | YouTube ${clockOf(r.from - up.offset)} | video ${clockOf(r.from)}–${clockOf(r.to)} (${r.from.toFixed(1)}–${r.to.toFixed(1)}) | ret ${r.retention.toFixed(1)} | rise ${f1(r.rise)} | extra ${f1(r.extra)}${r.compared !== undefined ? ` | vs others ${f1(r.compared)}` : ''}${segs ? ` | ${segs}` : ''}\n   said: ${said(r.from, r.to) || '(no words)'}`;
+    const where = r.off ? 'footage only on YouTube' : `video ${clockOf(r.from)}–${clockOf(r.to)} (${r.from.toFixed(1)}–${r.to.toFixed(1)})`;
+    return `${r.p}% | YouTube ${clockOf(r.yt)} | ${where} | ret ${r.retention.toFixed(1)} | rise ${f1(r.rise)} | extra ${f1(r.extra)}${r.compared !== undefined ? ` | vs others ${f1(r.compared)}` : ''}${r.relative !== undefined ? ` | vs similar ${r.relative.toFixed(2)}` : ''}${segs ? ` | ${segs}` : ''}\n   said: ${r.off ? '(not in this video)' : said(r.from, r.to) || '(no words)'}`;
   });
   return [
     `VIDEO: ${doc.title}`,
-    `The long video went up to YouTube from ${up.offset} s to ${(up.offset + up.length).toFixed(1)} s of this video (${clockOf(up.length)} long): YouTube's 0:00 is ${up.offset} s on the video's clock. Each retention point covers ${(up.length / 100).toFixed(1)} s.`,
-    `AUDIENCE: ${setup.views ? `${setup.views} views; ` : ''}${viewers ? `the curve counts about ${viewers} viewers, so each step of ${(100 / viewers).toFixed(2)}% is one viewer` : 'a large audience'}. Curves: ${setup.curves.map(c => c.name).join(', ')}.`,
+    `The long video went up to YouTube edited from this video, ${clockOf(up.length)} long, its pieces in order:\n${piecesText(up)}\nWhat is not listed was cut before upload: no retention for it. Each retention point covers ${(up.length / 100).toFixed(1)} s of YouTube's clock.`,
+    `AUDIENCE: ${setup.stats?.live.views ?? setup.views ? `${setup.stats?.live.views ?? setup.views} views; ` : ''}${viewers ? `the curve counts about ${viewers} viewers, so each step of ${(100 / viewers).toFixed(2)}% is one viewer` : 'a large audience'}. Curves: ${setup.curves.map(c => c.name).join(', ')}.`,
     `PICK ${count} SHORT${count === 1 ? '' : 'S'}.`,
     note && `THE CREATOR'S NOTE: ${note}`,
     state.shorts.length && `SHORTS ALREADY MADE (do not overlap them): ${state.shorts.map(p => `${p.segments.map(g => `${g.from.toFixed(1)}–${g.to.toFixed(1)}`).join(' + ')} "${p.title}"`).join('; ')}`,
+    uploadedShorts(state) && `SHORTS ALREADY ON YOUTUBE, HOW THEY DO:\n${uploadedShorts(state)}`,
     `SCENES (video clock):\n${scenesList(doc)}`,
     `BEST RUNS (most above the never-rising curve):\n${retentionPeaks(rows).map(p => `${p.first}–${p.last}%: video ${p.from.toFixed(1)}–${p.to.toFixed(1)} s, score ${p.score.toFixed(1)}`).join('\n') || '(none: the curve never rises)'}`,
     `STEEPEST DROPS: ${retentionDrops(rows).map(r => `${r.p}% (video ${r.from.toFixed(0)} s, ${r.rise.toFixed(1)})`).join('; ')}`,
-    `RETENTION, POINT BY POINT (ret: % of viewers still watching; rise: change from the point before; extra: above the never-rising curve${main.compared ? '; vs others: compared with YouTube videos of a similar length' : ''}):\n${table.join('\n')}`,
+    `RETENTION, POINT BY POINT (ret: % of viewers still watching; rise: change from the point before; extra: above the never-rising curve${main.compared ? '; vs others: compared with YouTube videos of a similar length' : ''}${main.relative ? '; vs similar: YouTube\'s relative retention, 0 to 1, 0.5 typical for videos of its length' : ''}):\n${table.join('\n')}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -307,7 +328,7 @@ async function reviewPass(ctx: RunContext, up: Upload, id: string, pass: number,
   const notes = [...creator.map(c => ({ at: c.at, text: c.text, who: 'the creator' })), ...reviewNotes.map(n => ({ at: n.at, text: n.note, who: 'the reviewer' }))];
   const timeline = await drawTimeline(board, plan.segments, `${id}:${pass}:t:${Date.now()}`);
   const fill = fillWidth(timeline.frame), soft = Math.max(W_MIN, fill * 0.85);
-  const rows = mainCurve(up.state.setup.curves) ? retentionRows(up.state.setup.curves, up) : [];
+  const rows = mainCurve(up.state.setup.curves) ? retentionRows(up.state.setup.curves, up.pieces) : [];
   const edited = await askJson(ctx, request, [{ role: 'system', content: editSystem(fill, soft) }, {
     role: 'user', images: [...views.sheets, ...timeline.sheets], content: [
       `NOTES TO ANSWER (seconds into the Short; the creator's first):\n${notesText(notes)}`,
@@ -353,7 +374,7 @@ export async function suggestShorts(board: string, request: ShortsSuggestRequest
   if (!mainCurve(up.state.setup.curves)) throw fail(409, 'Add the video\'s audience retention from YouTube Studio first.');
   const count = Math.min(MAX_SHORTS, Math.max(1, Math.round(request.count ?? 3))), note = (request.note ?? '').trim(), passes = Math.min(MAX_PASSES, Math.max(0, Math.round(request.passes ?? 0)));
   ctx.step('Choosing the moments…');
-  const bounds = { start: up.offset, end: up.offset + up.length, cues: up.cues };
+  const kept = up.pieces.filter(isBoardPiece), bounds = { start: Math.min(...kept.map(p => p.from)), end: Math.max(...kept.map(p => p.to)), cues: up.cues };
   const value = await askJson(ctx, request, [{ role: 'system', content: PICK_SYSTEM }, { role: 'user', content: pickPrompt(up, count, note) }],
     v => normalizePicks(v, bounds).length > 0, 'Shorts (each needs from and to inside the uploaded video)');
   const picks = normalizePicks(value, bounds).slice(0, count);

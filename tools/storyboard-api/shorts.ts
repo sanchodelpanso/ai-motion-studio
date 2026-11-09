@@ -4,7 +4,9 @@ import { MAX_NOTE, MAX_PASSES, MAX_SHORTS, mergeCurves, parseRetentionCsv, short
 import { readBody, reply, type Routes } from '../http.ts';
 import { serveFile } from '../serve-file.ts';
 import { addComment, cancelShorts, changeComment, deleteShort, editShort, readShorts, shortFile, shortsStatus, startReframe, startReview, startSuggest, updateShorts } from '../shorts.ts';
+import { linkShort, linkVideo, refreshYoutube } from '../shorts-youtube.ts';
 import { readStoryboard } from '../storyboard-store.ts';
+import { normalizePieces } from '../../src/storyboard/upload.ts';
 import { ENGINES } from './common.ts';
 
 const MAX_CSV = 2_000_000;
@@ -27,20 +29,24 @@ function engineErrors(body: Record<string, unknown>): string | null {
  *   GET    /api/storyboards/<name>/shorts            {setup, shorts, status}: the retention and the Shorts picked so far
  *          (their stretches, camera keys, comments and review passes); ?view=summary for a line a Short (its stretches,
  *          length, open comments, passes and the last verdict); ?short=<id> for one Short whole
- *   PUT    …/shorts/setup {offset?, length?, views?, files?: [{name, text}]}: where the upload starts on the board, and
- *          YouTube Studio's retention CSVs (they replace the curves kept)
+ *   PUT    …/shorts/setup {offset?, length?, pieces?, video?, views?, files?: [{name, text}]}: how the upload was cut from
+ *          the board, as pieces played in order ([{from, to}] board seconds, or {extra: seconds, label?} for footage only
+ *          on YouTube; null goes back to offset/length), the video on YouTube (a link or id, read at once; null unlinks),
+ *          and YouTube Studio's retention CSVs (they replace the curves kept)
+ *   POST   …/shorts/youtube {short?}: the linked videos' numbers read again from YouTube (the long video's retention
+ *          replaces the curves), or one Short's; {…state, errors}
  *   POST   …/shorts/suggest {engine, model, effort?, count?, note?, passes?}: pick and frame up to 5 Shorts, each then
  *          given up to 3 review passes (202, a run)
  *   POST   …/shorts/review {id, engine, model, effort?, passes, note?}: review passes on one Short: the reviewer watches it,
  *          the editor recuts it (its stretches, their transitions) and moves its camera, by the notes and open comments (202)
  *   POST   …/shorts/reframe {id, engine, model, effort?, note?}: a new camera for one Short by its open comments (202)
  *   GET    …/shorts/status, POST …/shorts/cancel
- *   PATCH  …/shorts/<id> {title?, segments?: [{from, to, fade?}]}; DELETE …/shorts/<id>
+ *   PATCH  …/shorts/<id> {title?, segments?: [{from, to, fade?}], youtube?: link or id (its upload, read at once) | null}; DELETE …/shorts/<id>
  *   POST   …/shorts/<id>/comments {at, text}; PATCH …/shorts/<id>/comments/<comment> {done?, text?}; DELETE the same
  *   GET    …/shorts/file/<id>/sheet-<n>.jpg: a sheet of frames the model framed it from
  */
 export const shortsRoutes: Routes = async (req, res, url, query) => {
-  const m = /^\/api\/storyboards\/([^/]+)\/shorts(?:\/(setup|suggest|review|reframe|status|cancel|file\/([a-z0-9]+)\/([^/]+)|([a-z0-9]{4,24})(?:\/comments(?:\/([a-z0-9]{4,24}))?)?))?$/.exec(url);
+  const m = /^\/api\/storyboards\/([^/]+)\/shorts(?:\/(setup|suggest|review|reframe|status|cancel|youtube|file\/([a-z0-9]+)\/([^/]+)|([a-z0-9]{4,24})(?:\/comments(?:\/([a-z0-9]{4,24}))?)?))?$/.exec(url);
   if (!m) return false;
   const board = decodeURIComponent(m[1]), action = m[2], short = m[5], comment = m[6], comments = !!short && url.includes('/comments');
   const params = new URLSearchParams(query ?? ''), asked = [...params.keys()];
@@ -61,10 +67,12 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
       return one ? reply(res, 200, { short: one, status }) : reply(res, 404, { error: `No Short "${params.get('short')}". Shorts: ${state.shorts.map(p => `${p.id} (${p.title})`).join(', ') || 'none'}.` });
     }
     if (params.get('view') === 'summary') {
-      const { curves: _, ...setup } = state.setup;
-      return reply(res, 200, { setup: { ...setup, curves: state.setup.curves.map(c => c.name) }, status, shorts: state.shorts.map(p => ({
+      const { curves: _, stats, ...setup } = state.setup;
+      const numbers = (st: typeof stats) => st && { live: st.live, ...(st.totals && { totals: st.totals }), ...(st.through && { through: st.through }) };
+      return reply(res, 200, { setup: { ...setup, ...(stats && { stats: numbers(stats) }), curves: state.setup.curves.map(c => c.name) }, status, shorts: state.shorts.map(p => ({
         id: p.id, title: p.title, hook: p.hook, seconds: Math.round(shortDuration(p.segments) * 10) / 10, segments: p.segments,
         openComments: (p.comments ?? []).filter(c => !c.done).length, passes: p.passes?.length ?? 0, verdict: p.passes?.at(-1)?.verdict ?? '',
+        ...(p.youtube && { youtube: { id: p.youtube.video.id, seconds: p.youtube.video.seconds, ...numbers(p.youtube.stats) } }),
       })) });
     }
     return reply(res, 200, { ...state, status });
@@ -77,6 +85,12 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
     return true;
   }
   if (action === 'cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelShorts(board) });
+  if (action === 'youtube' && req.method === 'POST') {
+    const b = await body(), wrong = unknown(b, ['short']);
+    if (wrong || (b.short !== undefined && typeof b.short !== 'string')) return reply(res, 400, { error: wrong ?? 'short is a Short\'s id.' });
+    await readStoryboard(board);
+    return reply(res, 200, await refreshYoutube(board, b.short as string | undefined));
+  }
 
   if (comments) {
     if (!comment && req.method === 'POST') {
@@ -94,8 +108,13 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
   }
   if (short && req.method === 'DELETE') return reply(res, 200, await deleteShort(board, short));
   if (short && req.method === 'PATCH') {
-    const b = await body(), wrong = unknown(b, ['title', 'segments']);
+    const b = await body(), wrong = unknown(b, ['title', 'segments', 'youtube']);
     const segments = b.segments as ShortSegment[] | undefined;
+    if (!wrong && b.youtube !== undefined) {
+      if (b.youtube !== null && typeof b.youtube !== 'string') return reply(res, 400, { error: 'youtube is the Short\'s link or id on YouTube, or null to unlink it.' });
+      if (b.title === undefined && segments === undefined) return reply(res, 200, await linkShort(board, short, b.youtube as string | null));
+      await linkShort(board, short, b.youtube as string | null);
+    }
     if (wrong || (b.title !== undefined && typeof b.title !== 'string') || (segments !== undefined && (!Array.isArray(segments) || segments.some(g => typeof g?.from !== 'number' || typeof g.to !== 'number' || (g.fade !== undefined && typeof g.fade !== 'number')))))
       return reply(res, 400, { error: wrong ?? 'title is text; segments is a list of {from, to, fade?} in board seconds.' });
     return reply(res, 200, await editShort(board, short, { ...(typeof b.title === 'string' && { title: b.title }), ...(segments && { segments: segments.map(g => ({ from: g.from, to: g.to, ...(g.fade && { fade: g.fade }) })) }) }));
@@ -103,9 +122,16 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
 
   if (action === 'setup' && req.method === 'PUT') {
     await readStoryboard(board);
-    const b = await body(), wrong = unknown(b, ['offset', 'length', 'views', 'files']);
+    const b = await body(), wrong = unknown(b, ['offset', 'length', 'pieces', 'video', 'views', 'files']);
     if (wrong) return reply(res, 400, { error: wrong });
     const patch: Partial<ShortsSetup> = {};
+    if (b.pieces !== undefined && b.pieces !== null) {
+      try { patch.pieces = normalizePieces(b.pieces, (await readStoryboard(board)).duration); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+    } else if (b.pieces === null) patch.pieces = undefined;
+    if (b.video !== undefined) {
+      if (b.video !== null && typeof b.video !== 'string') return reply(res, 400, { error: 'video is the link or id of the video on YouTube, or null to unlink it.' });
+      await linkVideo(board, b.video as string | null);
+    }
     if (b.offset !== undefined) {
       if (typeof b.offset !== 'number' || !(b.offset >= 0) || b.offset > 36_000) return reply(res, 400, { error: 'offset is the second of the board the upload starts at.' });
       patch.offset = Math.round(b.offset * 1000) / 1000;
@@ -123,11 +149,12 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
       try {
         patch.curves = mergeCurves(files.flatMap(x => parseRetentionCsv(x.text as string, x.name as string)));
         patch.files = files.map(x => (x.name as string).replace(/^.*[\\/]/, '').slice(0, 120));
+        patch.curvesFrom = 'csv';
       } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
     }
     const state = await updateShorts(board, s => {
       const setup = { ...s.setup, ...patch, updated: Date.now() };
-      for (const key of ['length', 'views'] as const) if (key in patch && patch[key] === undefined) delete setup[key];
+      for (const key of ['length', 'views', 'pieces'] as const) if (key in patch && patch[key] === undefined) delete setup[key];
       return { ...s, setup };
     });
     return reply(res, 200, state);

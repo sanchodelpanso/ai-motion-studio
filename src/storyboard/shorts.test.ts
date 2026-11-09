@@ -41,7 +41,7 @@ test('the never-rising curve pools every rise with what came before it', () => {
 });
 
 test('each point is a span of the source after the cut, and rises stand out as peaks', () => {
-  const rows = retentionRows(parseRetentionCsv(ALL, 'All.csv'), { offset: 47.5, length: 1000 });
+  const rows = retentionRows(parseRetentionCsv(ALL, 'All.csv'), [{ from: 47.5, to: 1047.5 }]);
   assert.equal(rows[0].from, 47.5);
   assert.equal(rows[1].from, 57.5);
   assert.ok(Math.abs(rows[11].rise - 5.17) < 0.01);

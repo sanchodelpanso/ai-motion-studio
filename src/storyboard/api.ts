@@ -9,6 +9,7 @@ import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
 import type { YoutubeGenerateRequest, YoutubeGeneration } from './youtube.ts';
 import type { ShortSegment, ShortsJob, ShortsReframeRequest, ShortsReviewRequest, ShortsSetup, ShortsState, ShortsStatus, ShortsSuggestRequest } from './shorts.ts';
+import type { UploadPiece, YoutubeVideo } from './upload.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
@@ -262,20 +263,36 @@ const shortsUrl = (board: string, rest = '') => `/api/storyboards/${encodeURICom
 export const shortsApi = {
   get: (board: string) => apiFetch(shortsUrl(board)).then(r => json<ShortsView>(r)),
   status: (board: string) => apiFetch(shortsUrl(board, '/status')).then(r => json<ShortsStatus>(r)),
-  /** Where the upload starts on the board, and YouTube Studio's retention CSVs (they replace the curves kept). */
-  setup: (board: string, patch: Partial<Pick<ShortsSetup, 'offset'>> & { length?: number | null; views?: number | null; files?: { name: string; text: string }[] }) =>
+  /**
+   * How the upload was cut from the board (pieces; null goes back to the offset), the video on YouTube (a link or id,
+   * read at once; null unlinks), and YouTube Studio's retention CSVs (they replace the curves kept).
+   */
+  setup: (board: string, patch: Partial<Pick<ShortsSetup, 'offset'>> & { length?: number | null; views?: number | null; pieces?: UploadPiece[] | null; video?: string | null; files?: { name: string; text: string }[] }) =>
     apiFetch(shortsUrl(board, '/setup'), send('PUT', patch)).then(r => json<ShortsState>(r)),
+  /** The linked videos' numbers read again from YouTube: the long one and every Short on it, or one Short. */
+  refreshYoutube: (board: string, short?: string) => apiFetch(shortsUrl(board, '/youtube'), send('POST', short ? { short } : {})).then(r => json<ShortsState & { errors: string[] }>(r)),
   suggest: (board: string, request: ShortsSuggestRequest) => apiFetch(shortsUrl(board, '/suggest'), send('POST', request)).then(r => json<ShortsJob>(r)),
   /** A new camera for one Short by its open comments. */
   reframe: (board: string, request: ShortsReframeRequest) => apiFetch(shortsUrl(board, '/reframe'), send('POST', request)).then(r => json<ShortsJob>(r)),
   cancel: (board: string) => apiFetch(shortsUrl(board, '/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
   /** Review passes on one Short: the reviewer watches it, the editor recuts it and moves its camera. */
   review: (board: string, request: ShortsReviewRequest) => apiFetch(shortsUrl(board, '/review'), send('POST', request)).then(r => json<ShortsJob>(r)),
-  edit: (board: string, id: string, patch: { title?: string; segments?: ShortSegment[] }) => apiFetch(shortsUrl(board, `/${id}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
+  edit: (board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; youtube?: string | null }) => apiFetch(shortsUrl(board, `/${id}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
   remove: (board: string, id: string) => apiFetch(shortsUrl(board, `/${id}`), { method: 'DELETE' }).then(r => json<ShortsState>(r)),
   comment: (board: string, id: string, at: number, text: string) => apiFetch(shortsUrl(board, `/${id}/comments`), send('POST', { at, text })).then(r => json<ShortsState>(r)),
   changeComment: (board: string, id: string, comment: string, patch: { done?: boolean; text?: string }) => apiFetch(shortsUrl(board, `/${id}/comments/${comment}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
   removeComment: (board: string, id: string, comment: string) => apiFetch(shortsUrl(board, `/${id}/comments/${comment}`), { method: 'DELETE' }).then(r => json<ShortsState>(r)),
+};
+
+/** The YouTube sign-in (tools/vite-youtube.ts): the OAuth client, the connection, and the channel's uploads. */
+export interface YoutubeConnection { client: { set: boolean; id?: string }; connected: boolean; channel?: { id: string; title: string; thumbnail?: string }; redirect: string }
+export const youtubeApi = {
+  status: () => apiFetch('/api/youtube/status').then(r => json<YoutubeConnection>(r)),
+  setClient: (body: { json: string } | { clientId: string; clientSecret: string }) => apiFetch('/api/youtube/client', send('PUT', body)).then(r => json<YoutubeConnection>(r)),
+  forgetClient: () => apiFetch('/api/youtube/client', { method: 'DELETE' }).then(r => json<YoutubeConnection>(r)),
+  connect: () => apiFetch('/api/youtube/connect', send('POST', {})).then(r => json<{ url: string }>(r)),
+  disconnect: () => apiFetch('/api/youtube/disconnect', send('POST', {})).then(r => json<YoutubeConnection>(r)),
+  videos: () => apiFetch('/api/youtube/videos').then(r => json<{ videos: YoutubeVideo[] }>(r)),
 };
 
 export const shotApi = {

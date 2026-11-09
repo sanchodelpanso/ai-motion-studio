@@ -2075,6 +2075,58 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .yt-tags span.shown { border-color: var(--accent); color: var(--text); }
 .yt-tags-h { margin-top: 6px; }
 
+/* The board on YouTube (YouTubeUpload.tsx): the channel, the linked video, the upload's edits, the numbers. */
+.yt-upload { display: grid; gap: 14px; min-width: 0; }
+.yt-upload h3, .yt-edits h3 { margin: 0; font-size: var(--text-ui); }
+.yt-conn { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: var(--text-ui); }
+.yt-conn img { border-radius: 50%; }
+.yt-conn .quiet { margin-left: 0; }
+.yt-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.yt-link input { flex: 1; min-width: 240px; }
+.yt-link select { max-width: 100%; }
+.yt-video { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px; align-items: start; }
+.yt-video img { display: block; width: 196px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.yt-video-main { display: grid; gap: 10px; min-width: 0; }
+.yt-video-main p { margin: 0; }
+.yt-video-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.yt-video-title { font-weight: 600; color: var(--text); }
+.yt-video-head .row-actions { display: inline-flex; gap: 6px; margin-left: auto; }
+.yt-numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; margin: 0; }
+.yt-numbers > div { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.yt-numbers dt { color: var(--muted); font-size: var(--text-micro); }
+.yt-numbers dd { margin: 2px 0 0; font: 600 var(--text-heading) var(--mono); font-variant-numeric: tabular-nums; }
+.yt-numbers dd span { margin-left: 6px; color: var(--muted); font: 400 var(--text-caption) var(--mono); }
+.yt-numbers.compact { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.yt-numbers.compact > div { padding: 5px 8px; }
+.yt-numbers.compact dd { font-size: var(--text-ui); }
+.yt-edits { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.yt-edits .yt-head .error { flex: 1; min-width: 0; margin: 0; font-size: var(--text-caption); }
+.yt-edits > p.hint { margin: 0; }
+.yt-pieces { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.yt-pieces li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 32px; }
+.yt-pieces .yt-time { min-width: 110px; text-align: left; }
+.yt-pieces input[type="number"] { width: 92px; }
+.yt-pieces .yt-piece-label { width: 200px; }
+.yt-pieces .yt-piece-what { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yt-pieces .row-actions { display: inline-flex; gap: 4px; margin-left: auto; }
+.yt-edit-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.yt-cut { display: inline-flex; align-items: center; gap: 6px; }
+.yt-cut input { width: 86px; }
+.yt-short-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.yt-short-list li { display: grid; gap: 6px; }
+.yt-client { width: min(620px, 100%); }
+.yt-client textarea { width: 100%; box-sizing: border-box; font: var(--text-caption) var(--mono); resize: vertical; }
+.yt-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: var(--text-ui); }
+.yt-client .hint, .yt-client .error { margin: 0; }
+.shorts-chart-plot .join { stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.shorts-youtube { display: grid; gap: 8px; }
+.shorts-youtube p { margin: 0; }
+.shorts-yt-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.shorts-yt-title .row-actions { display: inline-flex; gap: 6px; margin-left: auto; }
+.retention-spark { display: block; width: 100%; height: 60px; }
+.retention-spark path { fill: none; stroke: var(--cyan); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.retention-spark .full { stroke: var(--line); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+
 /* Shorts workspace (ShortsPanel.tsx): retention in, moments and their camera out, each Short played as it exports. */
 .shorts-panel { display: grid; gap: 14px; max-width: 1280px; }
 .shorts-panel h2.yt-head { margin-bottom: 10px; }

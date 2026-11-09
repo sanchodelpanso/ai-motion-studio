@@ -1,0 +1,74 @@
+// Audience retention over the uploaded video, on YouTube's clock: the curve, the never-rising curve under it (dashed),
+// where the upload's pieces join (an edit: the board jumps there), and bands for what the Shorts play. Hovering a
+// point says where it is on YouTube and what of the board plays there. Used by the YouTube tab and the Shorts tab.
+import { useMemo, useState } from 'react';
+import { tr } from '../i18n/index.ts';
+import { clockOf, neverRising, retentionDrops, retentionPeaks, type RetentionRow } from './shorts.ts';
+
+const signed = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
+
+export interface RetentionBand { id: string; label: string; title: string; spans: { start: number; end: number }[] }
+
+interface Props {
+  rows: RetentionRow[];
+  /** The upload's length on YouTube. */
+  length: number;
+  /** YouTube seconds where one piece of the upload gives way to the next. */
+  joins?: number[];
+  bands?: RetentionBand[];
+  onPick?(id: string): void;
+  heading?: string;
+}
+
+export default function RetentionChart({ rows, length, joins = [], bands = [], onPick, heading }: Props) {
+  const [hover, setHover] = useState<number | null>(null);
+  const fit = useMemo(() => neverRising(rows.map(r => r.retention)), [rows]);
+  const peaks = useMemo(() => retentionPeaks(rows, 5), [rows]), drops = useMemo(() => retentionDrops(rows, 4), [rows]);
+  const W = 1000, H = 220, L = 40, R = 10, T = 12, B = 26, top = Math.max(25, Math.ceil(Math.max(...rows.map(r => r.retention)) / 25) * 25);
+  const x = (p: number) => L + p / 99 * (W - L - R), y = (v: number) => T + (1 - v / top) * (H - T - B);
+  const xAt = (s: number) => L + Math.min(1, Math.max(0, s / length)) * (W - L - R);
+  const line = (vs: number[]) => vs.map((v, p) => `${p ? 'L' : 'M'}${x(p).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const minutes = Math.max(1, Math.round(length / 60 / 6));
+  const ticks = Array.from({ length: Math.floor(length / 60 / minutes) + 1 }, (_, i) => i * minutes * 60).filter(s => s < length);
+  const row = hover === null ? null : rows[hover];
+  const board = (r: RetentionRow) => r.off ? tr('only on YouTube') : `${tr('board')} ${clockOf(r.from)}–${clockOf(r.to)}`;
+  return <section className="tag-card shorts-chart" aria-labelledby="retention-chart-h">
+    <h2 id="retention-chart-h" className="yt-head">{heading ?? tr('Audience retention')}<span className="hint">{tr('% of viewers still watching, on YouTube\'s clock; dashed, the curve with no one going back; ticks, where the upload was edited')}{bands.length ? tr('; bands, what the Shorts play') : ''}</span></h2>
+    <div className="shorts-chart-plot" onPointerLeave={() => setHover(null)}
+      onPointerMove={e => { const box = e.currentTarget.getBoundingClientRect(), px = (e.clientX - box.left) / box.width * W; setHover(Math.min(99, Math.max(0, Math.round((px - L) / (W - L - R) * 99)))); }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr('Audience retention over the uploaded video')}>
+        {Array.from({ length: top / 25 + 1 }, (_, i) => i * 25).map(v => <g key={v} className="grid"><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={L - 6} y={y(v)} dy="0.35em" textAnchor="end">{v}%</text></g>)}
+        {ticks.map(s => <text key={s} className="tick" x={xAt(s)} y={H - 8} textAnchor="middle">{clockOf(s)}</text>)}
+        {joins.map(s => <line key={s} className="join" x1={xAt(s)} x2={xAt(s)} y1={T} y2={H - B}><title>{tr('Edit at {t} on YouTube', { t: clockOf(s) })}</title></line>)}
+        {bands.map(b => <g key={b.id} className="band" onClick={() => onPick?.(b.id)}>
+          {b.spans.map((g, k) => <rect key={k} x={xAt(g.start)} y={T} width={Math.max(3, xAt(g.end) - xAt(g.start))} height={H - T - B} rx={2}><title>{b.title}</title></rect>)}
+          {b.spans[0] && <text x={xAt(b.spans[0].start) + 4} y={T + 12}>{b.label}</text>}
+        </g>)}
+        <path className="fit" d={line(fit)} />
+        <path className="curve" d={line(rows.map(r => r.retention))} />
+        {row && <g className="cursor"><line x1={x(row.p)} x2={x(row.p)} y1={T} y2={H - B} /><circle cx={x(row.p)} cy={y(row.retention)} r={4} /></g>}
+      </svg>
+      {row && <div className={`shorts-tip${row.p > 70 ? ' left' : ''}`} style={{ left: `${x(row.p) / W * 100}%` }} role="status">
+        <strong>{row.p}% · {tr('YouTube')} {clockOf(row.yt)}</strong>
+        <span>{tr('retention')} {row.retention.toFixed(1)}% · {tr('rise')} {signed(row.rise)}</span>
+        <span>{tr('above the curve')} {signed(row.extra)}{row.compared !== undefined ? ` · ${tr('vs others')} ${signed(row.compared)}` : ''}{row.relative !== undefined ? ` · ${tr('vs similar')} ${row.relative.toFixed(2)}` : ''}</span>
+        <span className="hint">{board(row)}</span>
+      </div>}
+    </div>
+    <details className="shorts-runs">
+      <summary>{tr('Best runs and steepest drops')}</summary>
+      <ul>{peaks.map(p => <li key={p.first}>{tr('Held or rewatched')}: {p.first}–{p.last}% · {tr('YouTube')} {clockOf(rows[p.first].yt)}–{clockOf(rows[p.last].yt + length / 100)} · {tr('board')} {clockOf(p.from)}–{clockOf(p.to)}</li>)}
+        {drops.map(r => <li key={`d${r.p}`}>{tr('Viewers left')}: {r.p}% · {tr('YouTube')} {clockOf(r.yt)} · {signed(r.rise)}</li>)}</ul>
+    </details>
+  </section>;
+}
+
+/** A Short's retention as a small line over its own length, 0–100+ %. */
+export function RetentionSpark({ values, label }: { values: number[]; label: string }) {
+  const W = 300, H = 60, top = Math.max(100, ...values);
+  const d = values.map((v, i) => `${i ? 'L' : 'M'}${(i / 99 * W).toFixed(1)},${(H - v / top * H).toFixed(1)}`).join('');
+  return <svg className="retention-spark" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={label}>
+    <line x1={0} x2={W} y1={H - 100 / top * H} y2={H - 100 / top * H} className="full" />
+    <path d={d} />
+  </svg>;
+}

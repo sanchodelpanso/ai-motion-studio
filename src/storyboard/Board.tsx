@@ -1427,14 +1427,14 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-tags" role="tabpanel" aria-labelledby="workspace-tab-tags" hidden={workspace !== 'tags'}>
       <ViewToolbar helpLabel={tr('About the YouTube workspace')}
-        help={tr('What the video goes up with: the model proposes titles, writes the description, words the chapters (their times are the board’s) and picks hashtags, all from the whole video. Below, tag ideas ranked with your channel’s TubeBuddy score.')} />
+        help={tr('The board on YouTube: connect the channel once, link the board to its video, and say how the upload was cut from the board (chapters cut, footage added) so its retention and chapter times land on what the board shows there; its numbers are read from YouTube on Refresh. Then what the video goes up with: the model proposes titles, writes the description, words the chapters and picks hashtags, all from the whole video. Below, tag ideas ranked with your channel’s TubeBuddy score.')} />
       {workspace === 'tags' && <YouTubePanel key={doc.id} doc={doc} />}
       </div>
 
       <div id="workspace-panel-shorts" role="tabpanel" aria-labelledby="workspace-tab-shorts" hidden={workspace !== 'shorts'}>
       <ViewToolbar helpLabel={tr('About the Shorts workspace')}
-        help={tr('Vertical Shorts cut from this board for the video as it went up to YouTube. Give YouTube Studio\'s audience retention CSVs and where the upload starts on the board; the model picks the moments the audience held or went back to and writes a camera for each from the board\'s drawing. Each Short plays here as it will export: the board drawn as it is, a 9:16 window moving over it, the picture blurred above and below where the camera pulls back past the frame\'s height. Comment at a moment to have it framed again; export it at the size you need.')} />
-      {workspace === 'shorts' && <ShortsPanel key={doc.id} doc={doc} program={program} voice={voice.status} sound={sound.status} />}
+        help={tr('Vertical Shorts cut from this board for the video as it went up to YouTube. The video\'s retention comes from YouTube once the board is linked on the YouTube tab (or from Studio\'s CSVs), placed on the board through the upload\'s edits; the model picks the moments the audience held or went back to and writes a camera for each from the board\'s drawing. Each Short plays here as it will export: the board drawn as it is, a 9:16 window moving over it, the picture blurred above and below where the camera pulls back past the frame\'s height. Comment at a moment to have it framed again; export it at the size you need; once it is uploaded, link it to read how it does.')} />
+      {workspace === 'shorts' && <ShortsPanel key={doc.id} doc={doc} program={program} voice={voice.status} sound={sound.status} onOpenYoutube={() => openWorkspace('tags')} />}
       </div>
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>

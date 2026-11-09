@@ -1,9 +1,13 @@
-// The YouTube workspace: what the video goes up with. The model proposes titles, writes the description, words the
-// chapters and picks hashtags (tools/youtube-meta.ts); the chapters' times are the board's. Everything can be edited and
-// is kept on this device per board, like the tags below it (TagExplorer), not in the storyboard.
+// The YouTube workspace: the board linked to its video on YouTube, how the upload was cut from it, and its numbers
+// (YouTubeUpload); then what the video goes up with. The model proposes titles, writes the description, words the
+// chapters and picks hashtags (tools/youtube-meta.ts); the chapters' times are the board's, moved through the upload's
+// edits to where they play on YouTube. The wording is kept on this device per board, like the tags below it
+// (TagExplorer), not in the storyboard; the link and the edits are kept with the Shorts (renders/shorts/<board>/).
 import { useEffect, useMemo, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { tagExplorerApi } from './api.ts';
+import { shortsApi, tagExplorerApi, type ShortsView } from './api.ts';
+import { chaptersOnYoutube, piecesOf, uploadLength } from './upload.ts';
+import YouTubeUpload from './YouTubeUpload.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
 import TagExplorer from './TagExplorer.tsx';
 import type { StoryboardDoc } from './types.ts';
@@ -42,13 +46,17 @@ export default function YouTubePanel({ doc }: { doc: StoryboardDoc }) {
   /** Which part the message and error are about: shown beside it. */
   const [about, setAbout] = useState<'all' | 'chapters'>('all');
   const [hashtagText, setHashtagText] = useState(() => saved.hashtags.join(' '));
+  const [upload, setUpload] = useState<ShortsView | null>(null);
+  useEffect(() => { shortsApi.get(doc.id).then(setUpload, e => setError((e as Error).message)); }, [doc.id]);
+  const pieces = useMemo(() => upload ? piecesOf(upload.setup, doc.duration) : [{ from: 0, to: doc.duration }], [upload?.setup, doc.duration]);
+  const uploaded = uploadLength(pieces);
 
   // Mounted once per board (keyed by its id in Board), so what is saved is always this board's.
   useEffect(() => { try { localStorage.setItem(KEY(doc.id), JSON.stringify(saved)); } catch { /* local convenience */ } }, [doc.id, saved]);
   const edit = (patch: Partial<Saved>) => setSaved(s => ({ ...s, ...patch }));
 
-  const chapters = useMemo(() => youtubeChapters(doc, doc.chapters.map(c => saved.chapters[c.id] ?? '')), [doc, saved.chapters]);
-  const problems = useMemo(() => chapterProblems(chapters, doc.duration), [chapters, doc.duration]);
+  const chapters = useMemo(() => chaptersOnYoutube(youtubeChapters(doc, doc.chapters.map(c => saved.chapters[c.id] ?? '')), pieces, doc.duration), [doc, saved.chapters, pieces]);
+  const problems = useMemo(() => chapterProblems(chapters, uploaded), [chapters, uploaded]);
   const full = fullDescription(saved.description, problems.length ? [] : chapters, saved.hashtags);
 
   const generate = async () => {
@@ -85,6 +93,7 @@ export default function YouTubePanel({ doc }: { doc: StoryboardDoc }) {
   };
 
   return <div className="youtube-panel">
+    <YouTubeUpload doc={doc} view={upload} onView={setUpload} />
     <section className="tag-card yt-generate" aria-labelledby="yt-generate-h">
       <div className="field-label" id="yt-generate-h">{tr('Write with the model')}<span>{tr('titles, description, chapter titles and hashtags from the title, chapters, scenes and narration')}</span></div>
       <EngineNote choice={choice} />
@@ -116,7 +125,7 @@ export default function YouTubePanel({ doc }: { doc: StoryboardDoc }) {
     </section>
 
     <section className="tag-card yt-section" aria-labelledby="yt-chapters-h">
-      <div className="yt-head"><h2 id="yt-chapters-h">{tr('Chapters')}</h2><span className="hint">{tr('times from the board')}</span>
+      <div className="yt-head"><h2 id="yt-chapters-h">{tr('Chapters')}</h2><span className="hint">{tr('times on YouTube: the board\'s, moved through the edits above')}</span>
         <button className="quiet" onClick={regenerateChapters} disabled={!!busy || !choice.ready || !chapters.length}>{busy === 'chapters' ? tr('Writing…') : tr('Regenerate chapters')}</button>
         <button className="quiet" onClick={() => edit({ chapters: {} })} disabled={!!busy || !Object.keys(saved.chapters).length}>{tr('Board titles')}</button>
         <button className="quiet" onClick={() => copy(chapterLines(chapters), tr('the chapters'))} disabled={!chapters.length}>{tr('Copy')}</button></div>
