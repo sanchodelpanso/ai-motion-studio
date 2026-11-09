@@ -37,7 +37,7 @@ export interface PlayedScene {
  * A scene drawn from its graph: an AnimaticScene that says which take it is, with the graph and windows it was sent.
  * `preview` draws it from another state of its graph (solved here, at once) while a clip is dragged; null goes back.
  */
-export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; /** A 3D scene's nodes in the frame it drew last, where each shows (frame px). */ nodes?: () => { id: string; type: string; rect: [number, number, number, number] }[]; /** How long its transition in runs: the scene before shows through it that long. */ inFor: number; /** Its clips' windows in scene seconds (a span's, moved onto this scene). */ timing: Timing; /** The take as it draws, on the take's clock. */ shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void; /** Lets its 3D world go at once (when the takes are fetched again). */ release?(): void };
+export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; /** A 3D scene's nodes in the frame it drew last, where each shows (frame px). */ nodes?: () => { id: string; type: string; rect: [number, number, number, number] }[]; /** How long its transition in runs: the scene before shows through it that long. */ inFor: number; /** Its clips' windows in scene seconds (a span's, moved onto this scene). */ timing: Timing; /** The take as it draws, on the take's clock. */ shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void; /** Lets its 3D world go at once (when the takes are fetched again). */ release?(): void; /** A 3D scene's renderer, built if it is not (the Camera view draws its world from outside through it). */ world?(): Renderer3D };
 
 /** A take's windows in a scene's own seconds: a span's moved back by where the scene starts in it. */
 function sceneTiming(timing: Timing, off: number): Timing {
@@ -118,6 +118,7 @@ function motionScene3d(p: PlayedScene): MotionScene {
     frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground()),
     draw: (c, s) => paint(c, s),
     nodes: () => (last && r ? r.nodes(last) : []),
+    world,
     background: () => {},
     palette: {},
     release: () => { const i = LIVE_WORLDS.indexOf(live); if (i >= 0) LIVE_WORLDS.splice(i, 1); live.release(); },

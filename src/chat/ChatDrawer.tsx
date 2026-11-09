@@ -287,7 +287,7 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
 
   return <div className="chat-pane" hidden={!active}>
     <ModelPicker value={engine} choice={choice} onChange={setEngine} disabled={running} auto={auto} onAuto={on => void setAuto(on)} />
-    <Conversation scope={scope} active={active} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} onUnschedule={unschedule} onSendNow={sendNow} />
+    <Conversation scope={scope} active={active} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} onUnschedule={unschedule} onSendNow={sendNow} onAnswer={t => send(t, [], [])} />
     {error && <p className="chat-error" role="alert">{error}</p>}
     <Composer scope={scope} active={active} running={running} ready={choice.picker.connections[engine.engine]?.state !== 'down'}
       auto={auto} engine={engine}

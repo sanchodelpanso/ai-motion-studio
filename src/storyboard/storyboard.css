@@ -4058,3 +4058,25 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .mg-history summary { cursor: pointer; color: var(--soft); }
 .sb .mg-history ul { margin: 6px 0; padding-left: 16px; }
 .sb .mg-history li { margin: 3px 0; }
+
+/* The Camera view's moves under the player: a strip of the scene's seconds, the stretch picked, a comment on it. */
+.camera-comments { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin: 8px 0; }
+.camera-comments-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.camera-comments-head strong { font-size: var(--text-control); }
+.camera-strip { position: relative; height: 34px; border-radius: 6px; background: var(--ground); border: 1px solid var(--line); cursor: crosshair; touch-action: none; user-select: none; overflow: hidden; }
+.camera-move { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; background: color-mix(in oklab, #a58bd8 34%, var(--panel2)); border: 1px solid color-mix(in oklab, #a58bd8 60%, transparent); box-sizing: border-box; overflow: hidden; cursor: pointer; }
+.camera-move span { display: block; padding: 0 5px; font: 500 11px/24px "DM Mono", ui-monospace, monospace; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.camera-move.still { background: repeating-linear-gradient(135deg, var(--panel2) 0 4px, transparent 4px 8px); border-color: var(--line); }
+.camera-move.still span { color: var(--muted); }
+.camera-move.on { border-color: #e8603c; background: color-mix(in oklab, #e8603c 30%, var(--panel2)); }
+.camera-move.still.on { background: repeating-linear-gradient(135deg, color-mix(in oklab, #e8603c 30%, var(--panel2)) 0 4px, transparent 4px 8px); }
+.camera-range { position: absolute; top: 0; bottom: 0; background: rgb(232 96 60 / .16); border-left: 2px solid #e8603c; border-right: 2px solid #e8603c; pointer-events: none; }
+.camera-playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+.camera-scale { display: flex; justify-content: space-between; font: 500 11px "DM Mono", ui-monospace, monospace; color: var(--muted); margin-top: -4px; }
+.camera-pick { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: var(--text-ui); }
+.camera-pick input { width: 64px; margin-left: 4px; }
+.camera-covers { color: var(--soft); font-family: "DM Mono", ui-monospace, monospace; font-size: var(--text-caption); min-width: 0; overflow-wrap: anywhere; }
+.camera-say { display: flex; gap: 8px; align-items: flex-end; }
+.camera-say textarea { flex: 1; min-height: 44px; font-size: var(--text-ui); min-width: 0; }
+.camera-comments .error { color: var(--err, #e5484d); margin: 0; }
+.camera-comments p.hint { margin: 0; }
