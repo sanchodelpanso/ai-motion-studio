@@ -140,7 +140,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   const beatCount = doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0);
   const words = zoom >= WORDS && !!analysis;
   const graph = graphs?.get(doc.scenes[index]?.id ?? '');
-  const lanes = useMemo(() => laneLayout({ transitions: !graphs?.size, motion: !motion?.length && !motionPending, graph: !graph, beats: !beatCount, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words, graphHeight(graph?.played.seq)),
+  const lanes = useMemo(() => laneLayout({ transitions: !graphs?.size, motion: !motion?.length && !motionPending, graph: !graph, beats: !beatCount, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words, graphHeight(graph)),
     [!graphs?.size, !motion?.length && !motionPending, !beatCount, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words, graph]);
   const TOP = lanes.top, HEIGHT = lanes.height;
   /** Whether dragged edges snap to what is near them (N, or the toolbar's Snap). */

@@ -1,10 +1,12 @@
 // The Graph lane of the Editor's timeline (docs/motion-graph-plan.md, MG-12): when the scene at the playhead is drawn
-// from its motion graph (a take chosen to play), its nodes, a row each, with their clips where they play in the cut.
+// from its motion graph (a take chosen to play), its clips where they play in the cut, packed into as few rows as they
+// fit: the camera's on a row of its own at the top, every other node's in runs (its clips close together) that share
+// rows where they do not overlap, each clip named by its node inside it; hovering one outlines its node's others.
 // A clip dragged moves its moment, snapping to the voice's words (less the sync's lead), the other clips' edges and the
 // playhead (⌥: free seconds, Shift: no snapping); its end dragged stretches the moment. While dragging, the scene is
 // drawn from the graph solved at once; let go, the change is kept as ops (src/mg/ops.ts), a step of the Editor's own
 // history: ⌘Z undoes it as it does the cut's edits (useCut).
-import { useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useMemo, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { tr } from '../i18n/index.ts';
 import { moveOps, momentOf, spokenWords, stretchOps, type SpokenWord, type Tie } from '../mg/edit.ts';
 import { applyOps, refused, type Op } from '../mg/ops.ts';
@@ -16,14 +18,51 @@ import { motionApi } from '../storyboard/api.ts';
 import type { GraphStep } from './useCut.ts';
 import { SYNC } from '../storyboard/sync.ts';
 
-export const GRAPH_ROW = 14, GRAPH_HEAD = 16;
-/** The nodes the lane shows, in the graph's order: those with clips, the camera first. */
-export function graphRows(seq: Sequence): string[] {
-  const timed = new Set(seq.clips.map(c => c.target));
-  const ids = seq.instances.filter(n => timed.has(n.id)).sort((a, b) => Number(b.type === 'camera') - Number(a.type === 'camera')).map(n => n.id);
-  return ids;
+export const GRAPH_ROW = 16, GRAPH_HEAD = 16;
+/** Clips of one node further apart than this (seconds) start a new run, which may share a row with other nodes'. */
+const RUN_GAP = 3;
+/** Shorter than this (seconds), a clip only sets a state (a part's first state as the shot starts): a tick on a row of its own. */
+export const INSTANT = 0.05;
+/** The row each clip sits on, and how many rows there are: the camera's first, then runs packed greedily. */
+export interface GraphLayout { row: Map<string, number>; count: number }
+const layouts = new WeakMap<object, GraphLayout>();
+export function graphLayout(seq: Sequence, solved: ReadonlyMap<string, readonly [number, number]>): GraphLayout {
+  const had = layouts.get(solved);
+  if (had) return had;
+  const camera = new Set(seq.instances.filter(n => n.type === 'camera').map(n => n.id));
+  const row = new Map<string, number>(), ok = (c: Clip) => { const w = solved.get(c.id); return !!w && Number.isFinite(w[0]) && Number.isFinite(w[1]); };
+  const timed = seq.clips.filter(ok), cams = timed.filter(c => camera.has(c.target));
+  const instant = (c: Clip) => { const w = solved.get(c.id)!; return w[1] - w[0] < INSTANT; };
+  const sets = timed.filter(c => !camera.has(c.target) && instant(c));
+  for (const c of cams) row.set(c.id, 0);
+  for (const c of sets) row.set(c.id, cams.length ? 1 : 0);
+  const first = (cams.length ? 1 : 0) + (sets.length ? 1 : 0);
+  // each node's clips in runs, by start
+  const byNode = new Map<string, Clip[]>();
+  for (const c of timed) if (!camera.has(c.target) && !instant(c)) byNode.set(c.target, [...byNode.get(c.target) ?? [], c]);
+  const runs: { clips: Clip[]; from: number; to: number }[] = [];
+  for (const clips of byNode.values()) {
+    clips.sort((a, b) => solved.get(a.id)![0] - solved.get(b.id)![0]);
+    let run: { clips: Clip[]; from: number; to: number } | null = null;
+    for (const c of clips) {
+      const [a, b] = solved.get(c.id)!;
+      if (run && a - run.to <= RUN_GAP) { run.clips.push(c); run.to = Math.max(run.to, b); }
+      else { run = { clips: [c], from: a, to: b }; runs.push(run); }
+    }
+  }
+  // the runs packed: each on the first row it fits after, longest first among those starting together
+  runs.sort((x, y) => x.from - y.from || (y.to - y.from) - (x.to - x.from));
+  const ends: number[] = [];
+  for (const r of runs) {
+    let k = ends.findIndex(e => e + .1 <= r.from);
+    if (k < 0) { k = ends.length; ends.push(r.to); } else ends[k] = r.to;
+    for (const c of r.clips) row.set(c.id, first + k);
+  }
+  const out = { row, count: first + ends.length };
+  layouts.set(solved, out);
+  return out;
 }
-export const graphHeight = (seq: Sequence | undefined) => seq ? GRAPH_HEAD + graphRows(seq).length * GRAPH_ROW : 0;
+export const graphHeight = (graph: MotionScene | undefined) => graph ? GRAPH_HEAD + Math.max(1, graphLayout(graph.played.seq, graph.timing.solved).count) * GRAPH_ROW : 0;
 
 const verbText = (c: Clip) => c.verb === 'keys' ? `keys ${c.channel}` : c.verb === 'drive' ? `${c.channel} ${c.from ?? '·'} → ${c.to ?? 1}` : c.verb;
 
@@ -36,7 +75,9 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
   const [guide, setGuide] = useState<{ at: number; label: string } | null>(null);
   const [state, setState] = useState<{ busy?: boolean; note?: string; error?: boolean }>({});
   const p = graph.played, seq = draft?.seq ?? p.seq, solved = (draft?.timing ?? graph.timing).solved;
-  const rows = graphRows(p.seq);
+  // laid out from the timing as it is kept, so the rows stay put while a clip is dragged
+  const layout = useMemo(() => graphLayout(p.seq, graph.timing.solved), [p.seq, graph.timing.solved]);
+  const [kin, setKin] = useState<string | null>(null);
   const words = spokenWords(p.parts, p.numbers);
 
   // Kept: the scene comes back solved by the server, the players draw it as it is now, and ⌘Z can undo it.
@@ -98,20 +139,23 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
   };
 
   const x = (t: number) => (start + t) * zoom;
-  return <div className="editor-row graph-lane" style={{ top, height: GRAPH_HEAD + rows.length * GRAPH_ROW }}>
+  return <div className="editor-row graph-lane" style={{ top, height: GRAPH_HEAD + Math.max(1, layout.count) * GRAPH_ROW }}>
     <div className="graph-head" style={{ left: x(0) }} onPointerDown={e => e.stopPropagation()}>
       <span className="editor-label">{tr('Drawn from its graph')} · {p.key}</span>
       {state.note && <span className={`graph-note${state.error ? ' err' : ''}`} role="status">{state.note}</span>}
     </div>
-    {rows.map((id, r) => <span key={id} className="graph-name" style={{ left: x(0) + 2, top: GRAPH_HEAD + r * GRAPH_ROW }}>{id}</span>)}
     {seq.clips.map(c => {
-      const r = rows.indexOf(c.target), w = solved.get(c.id);
+      const r = layout.row.get(c.id), w = solved.get(c.id);
       // a clip the timing could not place (its window comes back null over JSON) has nowhere to show
-      if (r < 0 || !w || !Number.isFinite(w[0]) || !Number.isFinite(w[1])) return null;
+      if (r === undefined || !w || !Number.isFinite(w[0]) || !Number.isFinite(w[1])) return null;
       const node = p.seq.instances.find(n => n.id === c.target), left = x(w[0]), width = Math.max(3, (w[1] - w[0]) * zoom);
-      return <div key={c.id} className={`graph-clip${c.by === 'hand' ? ' hand' : ''}${readOnly ? '' : ' movable'}`} style={{ left, width, top: GRAPH_HEAD + r * GRAPH_ROW + 2, height: GRAPH_ROW - 4, background: node ? typeColour(node.type) : undefined }}
+      const name = node?.type === 'camera' ? c.id : c.target;
+      const tick = w[1] - w[0] < INSTANT && node?.type !== 'camera';
+      return <div key={c.id} className={`graph-clip${tick ? ' instant' : ''}${c.by === 'hand' ? ' hand' : ''}${readOnly ? '' : ' movable'}${kin === c.target ? ' kin' : ''}`} style={{ left, width, top: GRAPH_HEAD + r * GRAPH_ROW + 1, height: GRAPH_ROW - 2, background: node ? typeColour(node.type) : undefined }}
+        onPointerEnter={() => setKin(c.target)} onPointerLeave={() => setKin(k => (k === c.target ? null : k))}
         title={`${c.target} · ${c.id}: ${verbText(c)} · ${w[0].toFixed(2)}–${w[1].toFixed(2)} s${c.moment ? ` · ${tr('moment')} ${c.moment}` : ''}${c.by === 'hand' ? ` · ${tr('timed by hand')}` : ''}${readOnly ? '' : `\n${tr('Drag to move its moment onto a word; drag its end to stretch it (⌥ free seconds, Shift no snapping, Esc puts it back).')}`}`}
         onPointerDown={e => drag(e, c, false)}>
+        {width >= 22 && !tick && <span className="graph-clip-name">{name}</span>}
         {!readOnly && <i className="graph-clip-end" onPointerDown={e => drag(e, c, true)} />}
       </div>;
     })}
