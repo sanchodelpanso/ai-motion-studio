@@ -14,19 +14,14 @@ import { readUI, writeUI } from '../storyboard/ui-state.tsx';
 import { sectionSpan, wordsOnTimeline, type Program, type VoiceClipPlacement } from './program.ts';
 import { decodePeaks, levelFor, type AudioAnalysis, type BoardAnalysis, type PeakLevel } from './analysis.ts';
 import { clipParts, layoutSilences, type ClipGap, type LayoutSilence } from './cut.ts';
-import { LONG_STILL, cutStill, type MotionSpan } from './motion.ts';
-import { retimeMotion } from './retime.ts';
-import { GraphLanes, graphHeight } from './GraphLanes.tsx';
-import { TransitionsLane } from './TransitionsLane.tsx';
-import type { MotionScene } from '../mg/playback.ts';
-import { retimeKey, sceneRetime } from '../storyboard/voice-timing.ts';
+import { sceneRetime } from '../storyboard/voice-timing.ts';
 import type { EditCut } from './Inspector.tsx';
 import type { EditOp } from './ops.ts';
-import type { GraphStep, Selection } from './useCut.ts';
+import type { Selection } from './useCut.ts';
 import { EDIT_FPS, clampZoom, columnPeaks, fitZoom, frameTimecode, maxZoom, rulerStep, scrollFor, sliderFromZoom, zoomFromSlider } from './timeline-math.ts';
 
 /** The lanes, top to bottom. The ruler is drawn; the others hold items (the scenes outlined by chapter). */
-const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['transitions', 'Transitions'], ['motion', 'Motion'], ['graph', 'Graph'], ['beats', 'Cues'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
+const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['beats', 'Cues'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
 type Lane = typeof LANE_NAMES[number][0];
 const GAP = 2;
 /** How tall a lane with nothing in it is: folded, it only keeps its name. */
@@ -37,12 +32,9 @@ const WORDS = 60, WORD_GAPS = 400;
 const WORD_ROW = 14;
 const NAMES = 92;
 interface Lanes { list: { id: Lane; label: string; height: number; empty: boolean }[]; top: Record<Lane, number>; height: number; wave: number }
-/**
- * The lanes' heights: the voice's grows to show its words once they show, the graph's holds a row for each node of the
- * scene at the playhead when it is drawn from its motion graph, and an empty lane folds.
- */
-function laneLayout(empty: Partial<Record<Lane, boolean>>, words: boolean, graph = 0): Lanes {
-  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, transitions: 16, motion: 18, graph, beats: 18, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
+/** The lanes' heights: the voice's grows to show its words once they show, and an empty lane folds. */
+function laneLayout(empty: Partial<Record<Lane, boolean>>, words: boolean): Lanes {
+  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, beats: 18, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
   const list = LANE_NAMES.map(([id, label]) => ({ id, label, empty: !!empty[id], height: empty[id] ? FOLDED : heights[id] }));
   const top = {} as Record<Lane, number>;
   let y = 0;
@@ -70,14 +62,8 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false, graphs, onGraphStep, pickedNode, onPickNode }: {
+export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
-  /** The scenes drawn from their motion graphs, by scene id: the one at the playhead shows its nodes on the Graph lane. */
-  graphs?: Map<string, MotionScene>;
-  /** A change kept on the Graph lane: the step that undoes it, for the cut's history (⌘Z). */
-  onGraphStep?(step: GraphStep): void;
-  /** The graph node picked (highlighted in the picture), and picking one from its clip on the Graph lane. */
-  pickedNode?: string | null; onPickNode?(node: string, at: number): void;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
   /** A sentence taken out of the narration (⇧⌫ on a selected clip; it asks first); left out while it cannot be. */
@@ -94,8 +80,6 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   lead?: ReactNode; trail?: ReactNode;
   /** A beat clicked: the playhead is on it, and what it shows is opened. */
   onBeat?(scene: string, k: number): void;
-  /** The picture's still, moving and busy stretches, as measured so far, and how many scenes are left to measure. */
-  motion?: MotionSpan[]; motionPending?: number;
   onSeek(t: number): void;
   /** Only to watch: nothing is selected or dragged, and a click anywhere moves the playhead. */
   readOnly?: boolean;
@@ -141,9 +125,8 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
   const beatCount = doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0);
   const words = zoom >= WORDS && !!analysis;
-  const graph = graphs?.get(doc.scenes[index]?.id ?? '');
-  const lanes = useMemo(() => laneLayout({ transitions: !graphs?.size, motion: !motion?.length && !motionPending, graph: !graph, beats: !beatCount, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words, graphHeight(graph)),
-    [!graphs?.size, !motion?.length && !motionPending, !beatCount, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words, graph]);
+  const lanes = useMemo(() => laneLayout({ beats: !beatCount, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words),
+    [!beatCount, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words]);
   const TOP = lanes.top, HEIGHT = lanes.height;
   /** Whether dragged edges snap to what is near them (N, or the toolbar's Snap). */
   const [snap, setSnap] = useState(() => readUI<boolean>('', 'editor.snap', true, v => typeof v === 'boolean'));
@@ -505,101 +488,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
     drag(e, { kind: 'gap', clip: c.clip, anchor: g.anchor }, dt => [{ op: 'gap', clip: c.clip, anchor: g.anchor, keep: ms3(clamp(g.length + dt, 0, 30)) }], c.start + g.at + g.length);
   const dragSilence = (e: ReactPointerEvent, g: LayoutSilence) =>
     drag(e, { kind: 'silence', scene: g.scene, key: g.key }, dt => [{ op: 'sceneGap', scene: g.scene, key: g.key, seconds: ms3(clamp(g.end - g.start + dt, 0, 60)) }], g.end);
-  /** A still stretch picked on the Motion lane (a click, which also moves the playhead to it). While editing, its edges
-   *  are dragged in to mark what to cut from either end: only the silence under that goes, and only on Apply. */
-  const [still, setStill] = useState<{ scene: string; start: number; end: number; cutIn: number; cutOut: number } | null>(null);
-  // Measured again (a cut applied, a scene redrawn), the stretch it was is let go.
-  const picked = !readOnly && still && motion?.some(m => m.kind === 'still' && m.scene === still.scene && Math.abs(m.start - still.start) < 0.01 && Math.abs(m.end - still.end) < 0.01) ? still : null;
-  const pickMotion = (e: ReactPointerEvent, m: MotionSpan) => {
-    if (e.button !== 0) return;
-    e.stopPropagation();
-    onSeek(m.start);
-    setStill(s => readOnly || m.kind !== 'still' ? null : s && s.scene === m.scene && s.start === m.start ? s : { scene: m.scene, start: m.start, end: m.end, cutIn: 0, cutOut: 0 });
-    setGrow(g => {
-      if (readOnly || m.kind === 'still') return null;
-      if (g && g.scene === m.scene && g.start === m.start) return g;
-      // The still time either side of it in its scene: what it can be played longer over.
-      const beside = (at: number, edge: 'start' | 'end') => (motion ?? []).find(x => x.scene === m.scene && x.kind === 'still' && Math.abs(x[edge] - at) < 0.01);
-      const before = beside(m.start, 'end'), after = beside(m.end, 'start');
-      return { scene: m.scene, start: m.start, end: m.end, before: before ? before.end - before.start : 0, after: after ? after.end - after.start : 0, addIn: 0, addOut: 0 };
-    });
-  };
-  const dragStillEdge = (e: ReactPointerEvent, which: 'in' | 'out') => {
-    if (e.button !== 0 || !picked) return;
-    e.stopPropagation();
-    e.preventDefault();
-    const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, was = picked, room = was.end - was.start;
-    el.setPointerCapture(id);
-    const move = (ev: PointerEvent) => {
-      if (ev.pointerId !== id) return;
-      const dt = (ev.clientX - x0) / zoom;
-      setStill(s => s && (which === 'in' ? { ...s, cutIn: clamp(was.cutIn + dt, 0, room - s.cutOut) } : { ...s, cutOut: clamp(was.cutOut - dt, 0, room - s.cutIn) }));
-    };
-    const up = (ev: PointerEvent) => { if (ev.pointerId !== id) return; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-  };
-  const marked: [number, number][] = picked ? ([[picked.start, picked.start + picked.cutIn], [picked.end - picked.cutOut, picked.end]] as [number, number][]).filter(([a, b]) => b - a > 0.005) : [];
-  const plan = marked.length ? cutStill(doc, program, silences, motion ?? [], marked) : null;
-  const applyCut = () => { if (plan?.ops.length) onEdit(plan.ops); setStill(null); };
-  /** A moving stretch picked on the Motion lane. While editing, it is dragged (moved earlier or later), or its edges
-   *  dragged out, into the still time beside it in its scene, and on Apply what moved plays there (src/editor/retime.ts);
-   *  the voice stays. `addIn` and `addOut` are how far its start moves earlier and its end later (less than 0 the other
-   *  way); it never gets shorter than it was drawn. */
-  const [grow, setGrow] = useState<{ scene: string; start: number; end: number; before: number; after: number; addIn: number; addOut: number } | null>(null);
-  const growing = !readOnly && grow && motion?.some(m => m.kind !== 'still' && m.scene === grow.scene && Math.abs(m.start - grow.start) < 0.01 && Math.abs(m.end - grow.end) < 0.01) ? grow : null;
-  const dragGrowEdge = (e: ReactPointerEvent, which: 'in' | 'out') => {
-    if (e.button !== 0 || !growing) return;
-    e.stopPropagation();
-    e.preventDefault();
-    const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, was = growing;
-    el.setPointerCapture(id);
-    const move = (ev: PointerEvent) => {
-      if (ev.pointerId !== id) return;
-      const dt = (ev.clientX - x0) / zoom;
-      setGrow(g => g && (which === 'in' ? { ...g, addIn: clamp(was.addIn - dt, -g.addOut, g.before) } : { ...g, addOut: clamp(was.addOut + dt, -g.addIn, g.after) }));
-    };
-    const up = (ev: PointerEvent) => { if (ev.pointerId !== id) return; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-  };
-  /** The picked stretch dragged as a whole: earlier into the still before it, or later into the still after it. */
-  const dragGrowMove = (e: ReactPointerEvent) => {
-    if (e.button !== 0 || !growing) return;
-    e.stopPropagation();
-    e.preventDefault();
-    const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, was = growing;
-    el.setPointerCapture(id);
-    const move = (ev: PointerEvent) => {
-      if (ev.pointerId !== id) return;
-      const dt = clamp((ev.clientX - x0) / zoom, was.addIn - was.before, was.after - was.addOut);
-      setGrow(g => g && { ...g, addIn: was.addIn - dt, addOut: was.addOut + dt });
-    };
-    const up = (ev: PointerEvent) => { if (ev.pointerId !== id) return; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-  };
   const codeOf = (scene: string) => drawnCode?.(scene) || doc.animatic?.scenes[scene] || '';
-  const growScene = growing ? doc.scenes.find(s => s.id === growing.scene) : undefined, growCode = growScene ? codeOf(growScene.id) : '';
-  const retimed = growScene ? sceneRetime(doc, growScene, growCode) : undefined;
-  const added = growing ? growing.addIn + growing.addOut : 0, changed = !!growing && (Math.abs(growing.addIn) >= 0.01 || Math.abs(growing.addOut) >= 0.01);
-  const applyGrow = () => {
-    const at = growing && program.scenes.find(s => s.scene === growing.scene);
-    if (!growing || !at || !growScene || !changed) return;
-    const from = growing.start - at.start, to = growing.end - at.start;
-    const points = retimeMotion(retimed, at.end - at.start, from, to, from - growing.addIn, to + growing.addOut);
-    onEdit([{ op: 'scene', scene: growing.scene, set: { retime: points ? { points, ...retimeKey(growScene, growCode) } : null } }]);
-    setGrow(null);
-  };
-  // Enter applies the cut marked, or the stretch picked moved or played longer; Escape lets go of it.
-  useEffect(() => {
-    if (!picked && !growing) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
-      if (e.key === 'Escape') { e.preventDefault(); setStill(null); setGrow(null); }
-      else if (e.key === 'Enter' && plan?.ops.length) { e.preventDefault(); applyCut(); }
-      else if (e.key === 'Enter' && growing && changed) { e.preventDefault(); applyGrow(); }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  });
 
   // [ and ] shorten and lengthen the selected pause (by 50 ms, 10 ms with Shift); Delete puts it back as it was;
   // Escape lets go of the selection.
@@ -670,16 +559,12 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   const near = (start: number, end: number) => end >= view[0] && start <= view[1];
   const grabbable = (start: number, end: number) => (end - start) * zoom >= 2 && near(start, end);
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
-  const longStills = (motion ?? []).filter(m => m.kind === 'still' && m.end - m.start >= LONG_STILL).length;
-  const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length, transitions: graphs?.size || undefined, motion: motionPending ? '…' : longStills || undefined, graph: graph?.played.seq.instances.length,
+  const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length,
     beats: beatCount, voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length };
   /** Why a folded lane has nothing in it, on its name. */
-  const emptyWhy: Partial<Record<Lane, string>> = { transitions: tr('No scene is drawn from a motion graph yet: its transition in is set here.'), motion: tr('No scene drawn in 2D to measure yet.'), graph: tr('The scene at the playhead plays its drawing. A take chosen to play in the Motion graph workspace shows its nodes here, to retime.'), beats: tr('No beats or on-screen cues planned.'), voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
+  const emptyWhy: Partial<Record<Lane, string>> = { beats: tr('No beats or on-screen cues planned.'), voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
     music: tr('No music yet. Make or upload a track in Sound, then place it from the Inspector.'), effects: tr('No sound effects made yet.') };
   const laneHeight = (id: Lane) => lanes.list.find(l => l.id === id)!.height;
-  const percent = (level: number) => level < 0.01 ? tr('under 1%') : `${Math.round(level * 100)}%`;
-  const cutBarAt = picked && ((picked.start + picked.end) / 2 / d > 0.8 ? { right: `${(1 - picked.end / d) * 100}%` } : { left: pct(picked.start) });
-  const growBarAt = growing && ((growing.start + growing.end) / 2 / d > 0.8 ? { right: `${(1 - (growing.end + growing.addOut) / d) * 100}%` } : { left: pct(growing.start - growing.addIn) });
 
   return <section className={`editor-timeline${readOnly ? ' read-only' : ''}`} aria-label={tr('The cut\'s timeline')}>
     <div className="editor-tools">
@@ -724,40 +609,12 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
               return <div key={s.scene} className={`editor-item scene${scene.chapter ? ' in-chapter' : ''}${st ? ` tone-${st.tone}` : ''}${i === index ? ' on' : ''}${on ? ' selected' : ''}${asked !== undefined ? ' fitted' : ''}`} style={{ ...span(s.start, s.end), '--cat': doc.categories[scene.category]?.color } as CSSProperties}
                 title={`${chapter ? `${tr('Chapter')} ${chapter.n} · ${chapter.name}: ${chapter.title}\n` : ''}${pad2(i + 1)} ${scene.title} · ${timecodeTenths(s.start)}–${timecodeTenths(s.end)} · ${(s.end - s.start).toFixed(2)} s${asked !== undefined ? ` (${tr('length set')})` : ''}${st ? `\n${st.label}` : ''}\n${voiced && !readOnly ? tr('Drag its end to change its length; double-click to zoom to it.') : tr('Double-click to zoom to it.')}`}
                 onPointerDown={() => { if (!readOnly) onSelect({ kind: 'scene', scene: s.scene }); }} onDoubleClick={() => zoomToSpan(s.start, s.end)}>
-                <span className="editor-label"><span className="n">{pad2(i + 1)}</span> {scene.short || scene.title}{asked !== undefined && <span className="n"> ↔</span>}{sceneRetime(doc, scene, codeOf(s.scene)) && <span className="n" title={tr('An animation in it plays longer, set by hand on the Motion lane')}> ⏵ {tr('slower')}</span>}</span>
+                <span className="editor-label"><span className="n">{pad2(i + 1)}</span> {scene.short || scene.title}{asked !== undefined && <span className="n"> ↔</span>}{sceneRetime(doc, scene, codeOf(s.scene)) && <span className="n" title={tr('An animation in it plays longer, set by hand')}> ⏵ {tr('slower')}</span>}</span>
                 {voiced && !readOnly && <i className="editor-handle out" title={tr('Drag to change the scene\'s length')}
                   onPointerDown={e => drag(e, { kind: 'scene', scene: s.scene }, dt => [{ op: 'scene', scene: s.scene, set: { duration: ms3(Math.max(0.5, s.end - s.start + dt)) } }], s.end)} />}
               </div>;
             })}
           </div>
-          {!!graphs?.size && <TransitionsLane board={doc.id} doc={doc} program={program} graphs={graphs} zoom={zoom} top={TOP.transitions} height={laneHeight('transitions')} readOnly={readOnly} time={time} onSeek={onSeek} onStep={onGraphStep} />}
-          <div className="editor-row motion-lane" style={{ top: TOP.motion, height: laneHeight('motion') }}>
-            {(motion ?? []).filter(m => near(m.start, m.end)).map(m => {
-              const seconds = m.end - m.start, long = m.kind === 'still' && seconds >= LONG_STILL, when = `${timecodeTenths(m.start)}–${timecodeTenths(m.end)}`;
-              const on = !!picked && picked.scene === m.scene && picked.start === m.start;
-              const out = !!growing && growing.scene === m.scene && growing.start === m.start;
-              const title = m.kind === 'still' ? `${tr('Nothing moves')} · ${seconds.toFixed(1)} s · ${when}${how(tr('Click to pick it, then drag its edges in to mark what to cut and Apply (only the silence under it goes).'))}`
-                : `${m.kind === 'busy' ? tr('A lot changes at once') : tr('Moving')} · ${seconds.toFixed(1)} s · ${when}\n${tr('About {p} of the frame changes every quarter second', { p: percent(m.level) })}${how(tr('Click to pick it, then drag it earlier or later, or its edges out, into the still time beside it and Apply: the voice stays as it is.'))}`;
-              return <div key={`${m.scene}@${m.start}`} className={`editor-motion ${m.kind}${long ? ' long' : ''}${on || out ? ' selected' : ''}`} style={{ ...span(m.start, m.end), '--level': Math.min(1, 0.25 + m.level * 6) } as CSSProperties}
-                title={title} onPointerDown={e => pickMotion(e, m)}>
-                {long && <span className="editor-label">{seconds.toFixed(1)} s</span>}
-                {on && picked && <>
-                  {picked.cutIn > 0 && <i className="editor-cut-part in" style={{ width: `${picked.cutIn / seconds * 100}%` }} />}
-                  {picked.cutOut > 0 && <i className="editor-cut-part out" style={{ width: `${picked.cutOut / seconds * 100}%` }} />}
-                  <i className="editor-handle in" style={{ left: `${picked.cutIn / seconds * 100}%` }} title={tr('Drag in to cut from its start')} onPointerDown={e => dragStillEdge(e, 'in')} />
-                  <i className="editor-handle out" style={{ right: `${picked.cutOut / seconds * 100}%` }} title={tr('Drag in to cut from its end')} onPointerDown={e => dragStillEdge(e, 'out')} />
-                </>}
-                {out && growing && <>
-                  {growing.before + growing.after > 0.05 && <i className={`editor-grow-target${changed ? ' moved' : ''}`} style={{ left: `${-growing.addIn / seconds * 100}%`, width: `${(seconds + added) / seconds * 100}%` }}
-                    title={tr('Drag it earlier or later')} onPointerDown={dragGrowMove} />}
-                  {growing.before + growing.after > 0.05 && <i className="editor-handle in" style={{ left: `${-growing.addIn / seconds * 100}%` }} title={tr('Drag out to start it earlier, slower')} onPointerDown={e => dragGrowEdge(e, 'in')} />}
-                  {growing.before + growing.after > 0.05 && <i className="editor-handle out" style={{ right: `${-growing.addOut / seconds * 100}%` }} title={tr('Drag out to end it later, slower')} onPointerDown={e => dragGrowEdge(e, 'out')} />}
-                </>}
-              </div>;
-            })}
-            {!motion?.length && motionPending > 0 && <span className="editor-lane-empty">{tr('Measuring what moves in the picture…')}</span>}
-          </div>
-          {graph && program.scenes[index] && <GraphLanes board={doc.id} graph={graph} start={program.scenes[index].start} zoom={zoom} top={TOP.graph} readOnly={readOnly} snap={snap} time={time} onSeek={onSeek} onStep={onGraphStep} picked={pickedNode} onPick={onPickNode} />}
           <div className="editor-row" style={{ top: TOP.beats, height: laneHeight('beats') }}>
             {doc.scenes.flatMap(s => [
               ...beatsOf(s).map((c, k) => {
@@ -836,23 +693,6 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
                 onPointerDown={ev => { const offset = doc.edit?.effects?.[e.id]?.offset ?? 0; drag(ev, { kind: 'effect', id: e.id }, dt => [{ op: 'effect', id: e.id, set: { offset: ms3(clamp(offset + dt, -30, 30)) } }], e.start); }} />;
             }) : null}
           </div>
-          {picked && cutBarAt && <div className="editor-cut-bar" role="group" aria-label={tr('Cut the still stretch')} style={{ top: TOP.motion + laneHeight('motion') + 2, ...cutBarAt }} onPointerDown={e => e.stopPropagation()}>
-            <span>{!plan ? tr('Drag its edges in to mark what to cut') : plan.cut > 0 ? `${tr('Cut')} ${plan.cut.toFixed(2)} s${plan.still - plan.cut > 0.05 ? ` · ${tr('{s} s of it is speech or a breath, and stays', { s: (plan.still - plan.cut).toFixed(1) })}` : ''}` : tr('Speech plays here: nothing to cut')}</span>
-            <button type="button" className="quiet" onClick={() => setStill({ ...picked, cutIn: picked.end - picked.start, cutOut: 0 })}>{tr('Mark all of it')}</button>
-            <button type="button" className="go" disabled={!plan?.ops.length} onClick={applyCut} title={tr('Cut it (Enter); ⌘Z undoes')}>{tr('Apply')}</button>
-            <button type="button" className="quiet" onClick={() => setStill(null)} title={tr('Let go of it (Escape)')}>{tr('Cancel')}</button>
-          </div>}
-          {growing && growBarAt && <div className="editor-cut-bar" role="group" aria-label={tr('Move the animation, or play it longer')} style={{ top: TOP.motion + laneHeight('motion') + 2, ...growBarAt }} onPointerDown={e => e.stopPropagation()}>
-            <span>{growing.before + growing.after <= 0.05 ? tr('Nothing stands still beside it to move it into')
-              : !changed ? tr('Drag it earlier or later, or its edges out, into the still time beside it')
-              : [added >= 0.01 && tr('Plays over {s} s, was {w} s ({k}× slower)', { s: (growing.end - growing.start + added).toFixed(1), w: (growing.end - growing.start).toFixed(1), k: ((growing.end - growing.start + added) / (growing.end - growing.start)).toFixed(2) }),
-                Math.abs(growing.addIn) >= 0.01 && (growing.addIn < 0 ? tr('starts {s} s later', { s: (-growing.addIn).toFixed(1) }) : tr('starts {s} s earlier', { s: growing.addIn.toFixed(1) }))].filter(Boolean).join(' · ')}</span>
-            <button type="button" className="quiet" disabled={growing.after <= 0.05} onClick={() => setGrow({ ...growing, addOut: growing.after })}>{tr('Over all the still after it')}</button>
-            {retimed && <button type="button" className="quiet" onClick={() => { onEdit([{ op: 'scene', scene: growing.scene, set: { retime: null } }]); setGrow(null); }}
-              title={tr('Every animation of this scene moved or played longer by hand plays as drawn again')}>{tr('Play as drawn')}</button>}
-            <button type="button" className="go" disabled={!changed} onClick={applyGrow} title={tr('Apply it (Enter); ⌘Z undoes')}>{tr('Apply')}</button>
-            <button type="button" className="quiet" onClick={() => setGrow(null)} title={tr('Let go of it (Escape)')}>{tr('Cancel')}</button>
-          </div>}
           {guide !== null && <div className="editor-guide" style={{ left: pct(guide) }} aria-hidden="true" />}
           <div className="editor-playhead" ref={playhead} aria-hidden="true" />
         </div>
