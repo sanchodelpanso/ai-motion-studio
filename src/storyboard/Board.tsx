@@ -1187,7 +1187,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               {/* with the timeline closed, the scene at the playhead scrubs here, as a scene in a 2D look does in its own player */}
               {!timelineShown && play.scenes[index] ? <div className="scene-scrub">
                 <input ref={el => { scrub.current = el; const sc = play.scenes[index]; if (el && sc) { el.max = String(Math.max(0.01, sc.end - sc.start)); el.value = String(Math.max(0, T.current - sc.start)); } }} type="range" min={0} step={0.01} defaultValue={0} aria-label={tr('Time in this scene')}
-                  onChange={e => { setPlaying(false); seek(play.scenes[index].start + Number(e.target.value)); }} />
+                  onChange={e => {
+                    // Scrubbing stays in this scene: its far end is the next scene's start, which would take the playhead
+                    // (and the rest of the drag) into the next scene. Only playing goes on from one scene into the next.
+                    setPlaying(false);
+                    const sc = play.scenes[index];
+                    seek(sc.start + Math.min(Math.max(0, sc.end - sc.start - 0.01), Number(e.target.value)));
+                  }} />
               </div> : <span className="spacer" />}
               {playerTools}
               {/* the take the scene plays, picked here as in the Motion graph: a shot in every scene it spans */}
