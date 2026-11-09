@@ -100,6 +100,49 @@ export function cameraMoves(ms: MotionScene): CameraMove[] {
   return moves;
 }
 
+/** How a picked node is marked in the picture (frame px): a 3D node by its bounding box's edges as the camera sees
+ *  them, a 2D one by the box round its outline; `at` is where its name goes. */
+export type NodeMark = { edges: [[number, number], [number, number]][]; at: [number, number] } | { rect: [number, number, number, number]; at: [number, number] };
+let scratch: CanvasRenderingContext2D | null = null;
+export function nodeMark(ms: MotionScene, id: string, s: number): NodeMark | null {
+  const { seq, timing } = ms.shown();
+  if (seq.dim === '3d') {
+    const r = ms.world?.();
+    // the renderer's own record of what it built (private to it: read, never changed, here)
+    const obj = (r?.['built'] as Map<string, { obj: THREE.Object3D }> | undefined)?.get(id)?.obj;
+    if (!r || !obj || !obj.visible) return null;
+    // what shows of it: its visible meshes, not parts it keeps hidden (or faded out) for other moments
+    const b = new THREE.Box3(), part = new THREE.Box3();
+    obj.updateMatrixWorld(true);
+    obj.traverseVisible(o => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || !m.geometry) return;
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      if (mats.every(x => x.transparent && x.opacity < .05)) return;
+      m.geometry.boundingBox ?? m.geometry.computeBoundingBox();
+      if (m.geometry.boundingBox) b.union(part.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld));
+    });
+    if (b.isEmpty()) return null;
+    const [FW, FH] = r.framePx, cam = r.camera;
+    const corner = (i: number) => new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam);
+    const q = [0, 1, 2, 3, 4, 5, 6, 7].map(corner), px = (v: THREE.Vector3): [number, number] => [(v.x + 1) / 2 * FW, (1 - v.y) / 2 * FH];
+    const edges: [[number, number], [number, number]][] = [];
+    for (let a = 0; a < 8; a++) for (const bit of [1, 2, 4]) { const c = a | bit; if (c === a) continue; if (q[a].z < 1 && q[c].z < 1 && q[a].z > -1 && q[c].z > -1) edges.push([px(q[a]), px(q[c])]); }
+    if (!edges.length) return null;
+    const pts = edges.flat(), top = pts.reduce((m, p) => (p[1] < m[1] ? p : m));
+    return { edges, at: [Math.max(4, Math.min(FW - 80, top[0])), Math.max(18, top[1])] };
+  }
+  scratch ??= Object.assign(document.createElement('canvas'), { width: 1600, height: 900 }).getContext('2d');
+  if (!scratch) return null;
+  const frame = evaluate(seq, s + offset(ms), { timing, defs: ms.played.defs });
+  const hit = paintWireframe(scratch, frame, { mode: 'camera' }).find(h => h.id === id);
+  if (!hit?.pts.length) return null;
+  const [FW, FH] = ms.played.frame ?? [1600, 900];
+  const xs = hit.pts.map(p => p[0] * FW / 1600), ys = hit.pts.map(p => p[1] * FH / 900);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys);
+  return { rect: [x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0], at: [x0, Math.max(18, y0)] };
+}
+
 /** The moves a stretch of the scene covers (any part of them). */
 export const movesIn = (moves: CameraMove[], [a, b]: [number, number]) => moves.filter(m => m.to > a + .05 && m.from < b - .05);
 

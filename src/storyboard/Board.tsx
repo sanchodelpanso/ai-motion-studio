@@ -58,7 +58,7 @@ import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useMotion } from '../editor/useMotion.ts';
 import { clipMotion, motionSpans } from '../editor/motion.ts';
 import { loadMotionPlayback, paintGraph, playedMotionScene, useMotionPlayback } from '../mg/playback.ts';
-import { DEFAULT_ORBIT, orbitFrom, panBy, paintCameraView, type CameraNav, type CameraViewMode } from '../mg/camera-view.ts';
+import { DEFAULT_ORBIT, nodeMark, orbitFrom, panBy, paintCameraView, type CameraNav, type CameraViewMode } from '../mg/camera-view.ts';
 import { CameraComments } from './CameraComments.tsx';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
@@ -417,6 +417,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const orbitDrag = useRef<{ mode: 'pan' | 'turn' | 'around'; x: number; y: number; yaw: number; pitch: number; pan: [number, number, number]; nav: CameraNav | null } | null>(null);
   /** How the path pane looks (its buttons): round the world, behind the camera, or straight onto a plane. */
   const [camMode, setCamMode] = useState<CameraViewMode>('orbit');
+  /** The graph node picked on the timeline's Graph lane: outlined in the picture until another is picked or Esc. */
+  const [pickedNode, setPickedNode] = useState<string | null>(null);
   /** The Camera view's left pane: the camera's path over the scene, seen from outside (what it sees is the frame). */
   const outsideCanvas = useRef<HTMLCanvasElement>(null);
   const sketchCanvas = useRef<HTMLCanvasElement>(null);
@@ -572,7 +574,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
   // The loop reads the latest of everything through this, so it never has to restart.
   // The board's own frame shows what the scene player does not; the scene player plays on this same clock.
-  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, nav: null as CameraNav | null, areasShown: false, outsideSkip: false, treeKey: '', dirty: true });
+  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, nav: null as CameraNav | null, areasShown: false, outsideSkip: false, picked: null as string | null, treeKey: '', dirty: true });
+  live.current.picked = pickedNode;
   live.current.areasShown = notesOnVideo && !selectArea && openNotes(doc).some(n => !!noteArea(n.text));
   live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
@@ -584,6 +587,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const assetGeneration = useAssetImages(doc);
   useEffect(() => { live.current.dirty = true; wake.current(); }, [assetGeneration]);
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
+  // the node picked shows (or goes) at once
+  useEffect(() => { invalidate(); }, [pickedNode, invalidate]);
   // the stretch picked in the Camera view shows on its path at once
   useEffect(() => { invalidate(); }, [cameraRange, invalidate]);
   useEffect(invalidate, [play, lookDoc, takes, blender, guides, shownView, frameShown, playing, voiceOn, soundOn, invalidate]);
@@ -698,6 +703,22 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
         if (L.guides) drawGuides(overlay, s);
         else { overlay.setTransform(1, 0, 0, 1, 0, 0); overlay.clearRect(0, 0, overlay.canvas.width, overlay.canvas.height); }
+        // the graph node picked on the timeline, outlined where it shows in the picture (a 3D node's box as the camera
+        // sees it), with its name
+        const pickedMs = L.picked && L.frameShown ? playedMotionScene(d.id, s.id) : null;
+        const mark = pickedMs && L.picked ? nodeMark(pickedMs, L.picked, local) : null;
+        if (mark && L.picked) {
+          const [FW] = pickedMs!.played.frame ?? [1600, 900], k = overlay.canvas.width / FW;
+          overlay.save(); overlay.setTransform(k, 0, 0, k, 0, 0); overlay.lineJoin = 'round'; overlay.lineCap = 'round';
+          const trace = () => { overlay.beginPath(); if ('edges' in mark) for (const [a, b] of mark.edges) { overlay.moveTo(a[0], a[1]); overlay.lineTo(b[0], b[1]); } else overlay.roundRect(mark.rect[0] - 4, mark.rect[1] - 4, mark.rect[2] + 8, mark.rect[3] + 8, 4); };
+          trace(); overlay.lineWidth = 4; overlay.strokeStyle = 'rgba(11,12,14,.6)'; overlay.stroke();
+          trace(); overlay.lineWidth = 2; overlay.strokeStyle = '#34d2e8'; overlay.stroke();
+          overlay.font = '600 15px "DM Mono", ui-monospace, monospace'; overlay.textBaseline = 'bottom';
+          const tw = overlay.measureText(L.picked).width, [lx, ly] = mark.at;
+          overlay.fillStyle = '#34d2e8'; overlay.fillRect(lx, ly - 21, tw + 12, 20);
+          overlay.fillStyle = '#0b0c0e'; overlay.fillText(L.picked, lx + 6, ly - 3);
+          overlay.restore();
+        }
         if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
         if (editorClock.current) editorClock.current.textContent = `${frameTimecode(T.current, true)}${speed !== 1 ? ` · ${speed < 0 ? '−' : ''}${Math.abs(speed)}×` : ''}`;
         editorFollow.current?.(T.current, L.playing);
@@ -750,6 +771,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       // Space plays and pauses wherever the focus is, but where text is typed; the other keys only from the player.
       if (e.key === ' ') { if (!typing(e.target)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) togglePlay(); } return; }
       if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
+      if (e.key === 'Escape' && live.current.picked && !typing(e.target)) setPickedNode(null);
       // C comments on the camera in the Camera view (a move whole, or a piece of the scene, picked on its timeline); Esc stops
       if (live.current.view === 'camera' && live.current.frameShown && !typing(e.target)) {
         if ((e.key === 'c' || e.key === 'C') && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); setCameraCommenting(v => !v); return; }
@@ -1284,7 +1306,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </section>
         </div>
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
-      <EditorTimeline doc={cut.doc} graphs={graphs} onGraphStep={cut.pushGraph} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
+      <EditorTimeline doc={cut.doc} graphs={graphs} onGraphStep={cut.pushGraph} pickedNode={pickedNode} onPickNode={(id, t) => { setPickedNode(id); setPlaying(false); seek(t); }} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}

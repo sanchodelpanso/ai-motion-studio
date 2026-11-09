@@ -3916,6 +3916,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .graph-clip { position: absolute; border-radius: 3px; opacity: .85; overflow: hidden; box-sizing: border-box; }
 .graph-clip-name { display: block; padding: 0 4px; font: 500 10px/14px var(--mono); color: #0b0c0e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .graph-clip.kin { opacity: 1; box-shadow: inset 0 0 0 1.5px #fff; z-index: 2; }
+.graph-clip.picked { opacity: 1; box-shadow: inset 0 0 0 2px #34d2e8; z-index: 3; }
 .graph-clip.instant { width: 3px !important; margin-left: -1px; border-radius: 1px; }
 .graph-clip.instant::after { display: none; }
 .graph-clip.movable { cursor: grab; }

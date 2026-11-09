@@ -70,12 +70,14 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false, graphs, onGraphStep }: {
+export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false, graphs, onGraphStep, pickedNode, onPickNode }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   /** The scenes drawn from their motion graphs, by scene id: the one at the playhead shows its nodes on the Graph lane. */
   graphs?: Map<string, MotionScene>;
   /** A change kept on the Graph lane: the step that undoes it, for the cut's history (⌘Z). */
   onGraphStep?(step: GraphStep): void;
+  /** The graph node picked (highlighted in the picture), and picking one from its clip on the Graph lane. */
+  pickedNode?: string | null; onPickNode?(node: string, at: number): void;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
   /** A sentence taken out of the narration (⇧⌫ on a selected clip; it asks first); left out while it cannot be. */
@@ -755,7 +757,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
             })}
             {!motion?.length && motionPending > 0 && <span className="editor-lane-empty">{tr('Measuring what moves in the picture…')}</span>}
           </div>
-          {graph && program.scenes[index] && <GraphLanes board={doc.id} graph={graph} start={program.scenes[index].start} zoom={zoom} top={TOP.graph} readOnly={readOnly} snap={snap} time={time} onSeek={onSeek} onStep={onGraphStep} />}
+          {graph && program.scenes[index] && <GraphLanes board={doc.id} graph={graph} start={program.scenes[index].start} zoom={zoom} top={TOP.graph} readOnly={readOnly} snap={snap} time={time} onSeek={onSeek} onStep={onGraphStep} picked={pickedNode} onPick={onPickNode} />}
           <div className="editor-row" style={{ top: TOP.beats, height: laneHeight('beats') }}>
             {doc.scenes.flatMap(s => [
               ...beatsOf(s).map((c, k) => {

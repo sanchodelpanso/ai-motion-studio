@@ -1,7 +1,8 @@
 // The Graph lane of the Editor's timeline (docs/motion-graph-plan.md, MG-12): when the scene at the playhead is drawn
 // from its motion graph (a take chosen to play), its clips where they play in the cut, packed into as few rows as they
-// fit: the camera's on a row of its own at the top, every other node's in runs (its clips close together) that share
-// rows where they do not overlap, each clip named by its node inside it; hovering one outlines its node's others.
+// fit: each node's in runs (its clips close together) that share rows where they do not overlap, each clip named by its
+// node inside it; hovering one outlines its node's others, clicking one picks its node (highlighted in the picture).
+// The camera's clips are not here: the Camera view shows and comments on them.
 // A clip dragged moves its moment, snapping to the voice's words (less the sync's lead), the other clips' edges and the
 // playhead (⌥: free seconds, Shift: no snapping); its end dragged stretches the moment. While dragging, the scene is
 // drawn from the graph solved at once; let go, the change is kept as ops (src/mg/ops.ts), a step of the Editor's own
@@ -31,12 +32,11 @@ export function graphLayout(seq: Sequence, solved: ReadonlyMap<string, readonly 
   if (had) return had;
   const camera = new Set(seq.instances.filter(n => n.type === 'camera').map(n => n.id));
   const row = new Map<string, number>(), ok = (c: Clip) => { const w = solved.get(c.id); return !!w && Number.isFinite(w[0]) && Number.isFinite(w[1]); };
-  const timed = seq.clips.filter(ok), cams = timed.filter(c => camera.has(c.target));
+  const timed = seq.clips.filter(ok);
   const instant = (c: Clip) => { const w = solved.get(c.id)!; return w[1] - w[0] < INSTANT; };
   const sets = timed.filter(c => !camera.has(c.target) && instant(c));
-  for (const c of cams) row.set(c.id, 0);
-  for (const c of sets) row.set(c.id, cams.length ? 1 : 0);
-  const first = (cams.length ? 1 : 0) + (sets.length ? 1 : 0);
+  for (const c of sets) row.set(c.id, 0);
+  const first = sets.length ? 1 : 0;
   // each node's clips in runs, by start
   const byNode = new Map<string, Clip[]>();
   for (const c of timed) if (!camera.has(c.target) && !instant(c)) byNode.set(c.target, [...byNode.get(c.target) ?? [], c]);
@@ -66,8 +66,10 @@ export const graphHeight = (graph: MotionScene | undefined) => graph ? GRAPH_HEA
 
 const verbText = (c: Clip) => c.verb === 'keys' ? `keys ${c.channel}` : c.verb === 'drive' ? `${c.channel} ${c.from ?? '·'} → ${c.to ?? 1}` : c.verb;
 
-export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, time, onSeek, onStep }: {
+export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, time, onSeek, onStep, picked, onPick }: {
   board: string; graph: MotionScene; start: number; zoom: number; top: number; readOnly: boolean; snap: boolean; time(): number; onSeek(t: number): void;
+  /** The node picked (highlighted in the picture), and picking one by a click on its clip (seconds of the cut: its start). */
+  picked?: string | null; onPick?(node: string, at: number): void;
   /** A change kept: the step that undoes it, for the Editor's history. */
   onStep?(step: GraphStep): void;
 }) {
@@ -94,9 +96,12 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
 
   const drag = (e: ReactPointerEvent, c: Clip, end: boolean) => {
     e.stopPropagation();
-    if (readOnly || state.busy || e.button !== 0) return;
+    if (e.button !== 0) return;
     const base = graph.timing.solved.get(c.id);
     if (!base) return;
+    // a click (no drag) picks the clip's node, the playhead on the clip
+    const pick = () => onPick?.(c.target, start + base[0] + Math.min(.05, (base[1] - base[0]) / 2));
+    if (readOnly || state.busy) { pick(); return; }
     const own = new Set(momentOf(p.seq, c.id).map(x => x.id));
     const edges = [...graph.timing.solved].filter(([id]) => !own.has(id)).flatMap(([, w]) => w).filter(Number.isFinite);
     const x0 = e.clientX, head = time() - start;
@@ -131,7 +136,7 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('keydown', esc);
       setGuide(null);
       if (ok && last) void keep(last.ops, last.label);
-      else { graph.preview(null); setDraft(null); onSeek(time()); }
+      else { graph.preview(null); setDraft(null); if (ok) pick(); else onSeek(time()); }
     };
     const up = () => done(true);
     const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') done(false); };
@@ -149,13 +154,12 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
       // a clip the timing could not place (its window comes back null over JSON) has nowhere to show
       if (r === undefined || !w || !Number.isFinite(w[0]) || !Number.isFinite(w[1])) return null;
       const node = p.seq.instances.find(n => n.id === c.target), left = x(w[0]), width = Math.max(3, (w[1] - w[0]) * zoom);
-      const name = node?.type === 'camera' ? c.id : c.target;
       const tick = w[1] - w[0] < INSTANT && node?.type !== 'camera';
-      return <div key={c.id} className={`graph-clip${tick ? ' instant' : ''}${c.by === 'hand' ? ' hand' : ''}${readOnly ? '' : ' movable'}${kin === c.target ? ' kin' : ''}`} style={{ left, width, top: GRAPH_HEAD + r * GRAPH_ROW + 1, height: GRAPH_ROW - 2, background: node ? typeColour(node.type) : undefined }}
+      return <div key={c.id} className={`graph-clip${tick ? ' instant' : ''}${c.by === 'hand' ? ' hand' : ''}${readOnly ? '' : ' movable'}${kin === c.target ? ' kin' : ''}${picked === c.target ? ' picked' : ''}`} style={{ left, width, top: GRAPH_HEAD + r * GRAPH_ROW + 1, height: GRAPH_ROW - 2, background: node ? typeColour(node.type) : undefined }}
         onPointerEnter={() => setKin(c.target)} onPointerLeave={() => setKin(k => (k === c.target ? null : k))}
         title={`${c.target} · ${c.id}: ${verbText(c)} · ${w[0].toFixed(2)}–${w[1].toFixed(2)} s${c.moment ? ` · ${tr('moment')} ${c.moment}` : ''}${c.by === 'hand' ? ` · ${tr('timed by hand')}` : ''}${readOnly ? '' : `\n${tr('Drag to move its moment onto a word; drag its end to stretch it (⌥ free seconds, Shift no snapping, Esc puts it back).')}`}`}
         onPointerDown={e => drag(e, c, false)}>
-        {width >= 22 && !tick && <span className="graph-clip-name">{name}</span>}
+        {width >= 22 && !tick && <span className="graph-clip-name">{c.target}</span>}
         {!readOnly && <i className="graph-clip-end" onPointerDown={e => drag(e, c, true)} />}
       </div>;
     })}
