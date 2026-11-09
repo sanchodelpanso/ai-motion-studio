@@ -7,7 +7,7 @@ import { appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { AgentEvent, AgentProgress } from '../../src/agents/agent-events.ts';
-import type { ChatApproval, ChatChange, ChatPart, ChatTurn } from '../../src/chat/types.ts';
+import type { ChatApproval, ChatChange, ChatPart, ChatQuestion, ChatTurn } from '../../src/chat/types.ts';
 import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
 import { runToolAgent } from '../mcp-agent.ts';
 import { ROOT } from '../paths.ts';
@@ -16,7 +16,7 @@ import { readMotion } from '../motion/store.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
 import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 
-export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'routes', 'api'];
+export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'ask', 'routes', 'api'];
 /** A review loop's reviewer (tools/chat/review-loop.ts): it reads, looks and comments on areas of frames, and changes nothing else. */
 export const REVIEWER_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'review_note'];
 /**
@@ -63,6 +63,7 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
     case 'edit_chapter': return `${a.theme ? 'set the theme of' : 'take the theme off'} chapter ${str(a.chapter)} of @board:${str(a.board)}`;
     case 'comment': return `comment on ${scene(a.board, a.scene)}`;
     case 'review_note': return a.action === 'add' ? `comment on an area of ${scene(a.board, a.scene)} at ${String(a.at)} s` : `${a.action === 'accept' ? 'accept the fix of' : 'open again'} comment ${String(a.note)}`;
+    case 'ask': return `ask the creator ${Array.isArray(a.questions) ? a.questions.length : ''} question${Array.isArray(a.questions) && a.questions.length === 1 ? '' : 's'}`;
     case 'answer_note': return `${a.done ? 'mark done' : 'decline'} comment ${String(a.note)}`;
     case 'copy_assets': return `copy ${Array.isArray(a.assets) ? a.assets.length : ''} assets from @board:${str(a.from)} to @board:${str(a.to)}`;
     case 'routes': return `read the API${a.filter ? ` (${str(a.filter)})` : ''}`;
@@ -150,11 +151,13 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
   const images = effects.flatMap(x => (x.type === 'part' ? [x.part] : []));
   const approvals = effects.flatMap((x): ChatApproval[] => (x.type === 'approval' ? [x.approval] : []));
   const changes = effects.flatMap((x): ChatChange[] => (x.type === 'change' ? [x.change] : []));
+  // the questions it ends on: the last ones it put (a later ask replaces an earlier); none on an answer that failed
+  const questions = phase === 'done' ? effects.reduce<ChatQuestion[] | undefined>((q, x) => (x.type === 'questions' ? x.questions : q), undefined) : undefined;
   const parts = [...state.parts, ...images].sort((a, b) => a.at - b.at);
   const seconds = Math.round((Date.now() - started) / 100) / 10;
   await updateChat(o.scope, o.chat, c => ({
     ...c, updated: Date.now(), cost: Math.round((c.cost + (cost ?? 0)) * 10_000) / 10_000,
-    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: c.engine, ...(cost !== undefined && { cost }), seconds, ...(error && { error }), ...(message?.agent && { agent: message.agent }) }],
+    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: c.engine, ...(cost !== undefined && { cost }), seconds, ...(error && { error }), ...(message?.agent && { agent: message.agent }), ...(questions?.length && { questions }) }],
     approvals: [...c.approvals, ...approvals.filter(a => !c.approvals.some(x => x.id === a.id))],
     changes: [...c.changes, ...changes.filter(x => !c.changes.some(y => y.id === x.id))],
   }));

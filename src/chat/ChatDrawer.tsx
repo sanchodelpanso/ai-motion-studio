@@ -19,7 +19,7 @@ import { chatApi, type ChatState } from './api.ts';
 import { onChatInsert, onChatInsertAsked, onOpenChat, onOpenChatAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
-import { LIBRARY_SCOPE, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatScheduled, type ChatSummary, type ChatTurn, type ChatLoop, type LoopAgent, type PageContext } from './types.ts';
+import { LIBRARY_SCOPE, answersText, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatQuestion, type ChatScheduled, type ChatSummary, type ChatTurn, type ChatLoop, type LoopAgent, type PageContext } from './types.ts';
 import './chat.css';
 import { lang } from '../i18n/index.ts';
 
@@ -185,7 +185,7 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
 
   const dot = (key: string) => {
     const s = status[key];
-    return s?.running ? { cls: 'running', title: 'Answering…' } : s?.waiting ? { cls: 'waiting', title: `${s.waiting} to approve` }
+    return s?.running ? { cls: 'running', title: 'Answering…' } : s?.waiting ? { cls: 'waiting', title: 'Needs your input' }
       : unseen.includes(key) ? { cls: s?.failed ? 'failed' : 'unseen', title: s?.failed ? 'The answer failed' : 'Answered' }
       : s?.scheduled ? { cls: 'scheduled', title: `${s.scheduled} scheduled` } : null;
   };
@@ -237,7 +237,10 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
   };
   // A chat that is gone (deleted elsewhere) closes its tab.
   useEffect(() => { if (error === 'No such chat.') { setError(''); onGone(); } }, [error]);
-  const title = state?.chat.title ?? (id ? '…' : 'New chat'), waiting = state?.chat.approvals.filter(a => a.status === 'waiting').length ?? 0;
+  const title = state?.chat.title ?? (id ? '…' : 'New chat');
+  // waiting on the creator: requests to approve, and questions the last answer ended on
+  const last = state?.chat.messages.findLast(m => m.role !== 'note'), asking = !running && last?.role === 'assistant' && !!last.questions?.length;
+  const waiting = (state?.chat.approvals.filter(a => a.status === 'waiting').length ?? 0) + (asking ? 1 : 0);
   const failed = state?.turn?.phase === 'failed';
   const scheduledCount = state?.scheduled?.filter(s => !s.sent).length ?? 0;
   useEffect(() => { onStatus({ title, running, waiting, failed, scheduled: scheduledCount }); }, [title, running, waiting, failed, scheduledCount]);
@@ -356,9 +359,9 @@ function ago(at: number): string {
 
 // ---------------------------------------------------------------------------------------------------------------
 
-function Conversation({ scope, active, state, onChanged, onError, onUnschedule, onSendNow }: {
+function Conversation({ scope, active, state, onChanged, onError, onUnschedule, onSendNow, onAnswer }: {
   scope: string; active: boolean; state: ChatState | null; onChanged(c: ChatState['chat']): void; onError(e: string): void;
-  onUnschedule(id: string): void; onSendNow(id: string): void;
+  onUnschedule(id: string): void; onSendNow(id: string): void; onAnswer(text: string): Promise<void>;
 }) {
   const end = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null);
   const here = scope === LIBRARY_SCOPE ? undefined : scope;
@@ -377,7 +380,8 @@ function Conversation({ scope, active, state, onChanged, onError, onUnschedule, 
   const running = !!turn && ['starting', 'working'].includes(turn.phase);
   return <div className="chat-scroll" ref={box} onCopy={copyWithRefs}>
     {chat.loop && <LoopAim loop={chat.loop} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} />}
-    {chat.messages.map(m => <Message key={m.id} m={m} here={here} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} files={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/files/`}
+    {chat.messages.map((m, i) => <Message key={m.id} m={m} here={here}
+      asked={m.questions?.length ? { answer: chat.messages.slice(i + 1).find(x => x.role === 'user' && !x.agent)?.text, open: !running, onAnswer } : undefined} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} files={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/files/`}
       approvals={m.role === 'assistant' ? chat.approvals.filter(a => a.turn === m.turn) : []}
       changes={m.role === 'assistant' ? chat.changes.filter(c => c.turn === m.turn) : []}
       onApprove={(a, ok) => act(() => chatApi.approve(scope, chat.id, a.id, ok))}
@@ -448,8 +452,10 @@ function Welcome({ scope }: { scope: string }) {
   </div>;
 }
 
-function Message({ m, here, pictures, files, approvals, changes, onApprove, onUndo }: {
+function Message({ m, here, pictures, files, approvals, changes, asked, onApprove, onUndo }: {
   m: ChatMessage; here?: string; pictures: string; files: string; approvals: ChatApproval[]; changes: ChatChange[]; onApprove(a: ChatApproval, ok: boolean): void; onUndo(c: ChatChange): void;
+  /** Its questions: the creator's message after it that answered them (if any), whether they can answer now, and how. */
+  asked?: { answer?: string; open: boolean; onAnswer(text: string): Promise<void> };
 }) {
   if (m.role === 'note') return <p className="chat-note">{inline(m.text, here)}</p>;
   // a review loop's task for one of its agents: folded to its first line
@@ -473,7 +479,55 @@ function Message({ m, here, pictures, files, approvals, changes, onApprove, onUn
     {m.error && <p className="chat-error">{m.error}</p>}
     {approvals.map(a => <ApprovalCard key={a.id} a={a} onApprove={ok => onApprove(a, ok)} />)}
     {!!changes.length && <Changes changes={changes} here={here} onUndo={onUndo} />}
+    {m.questions && asked && <Questions questions={m.questions} here={here} {...asked} />}
     <p className="chat-meta">{m.engine ? `${ENGINE_LABEL[m.engine.engine]} ${m.engine.model}` : ''}{m.seconds ? ` · ${m.seconds} s` : ''}{m.engine?.engine === 'claude' && m.seconds ? <RunUse from={m.at - m.seconds * 1000} to={m.at} /> : null}{dollars && m.cost ? ` · ≈ ${usd(m.cost)}` : ''}</p>
+  </div>;
+}
+
+/**
+ * The choices an answer ends on, as options to pick, each question with a box for the creator's own words; sent
+ * together as their next message. Once answered (a message of theirs follows), folded to what they chose.
+ */
+function Questions({ questions, here, answer, open, onAnswer }: { questions: ChatQuestion[]; here?: string; answer?: string; open: boolean; onAnswer(text: string): Promise<void> }) {
+  const [picked, setPicked] = useState<Record<string, string[]>>({}), [own, setOwn] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const done = answer !== undefined;
+  // what they chose, read back from their answer: its line for each question
+  const said = (q: ChatQuestion) => done ? answer.split('\n').find(l => l.startsWith(`${q.header ?? q.question}: `))?.slice((q.header ?? q.question).length + 2) : undefined;
+  const choices = (q: ChatQuestion) => [...(picked[q.id] ?? []), ...(own[q.id]?.trim() ? [own[q.id].trim()] : [])];
+  const all = Object.fromEntries(questions.map(q => [q.id, choices(q)]));
+  const count = questions.filter(q => all[q.id].length).length;
+  const toggle = (q: ChatQuestion, label: string) => setPicked(p => {
+    const now = p[q.id] ?? [];
+    return { ...p, [q.id]: now.includes(label) ? now.filter(x => x !== label) : q.multi ? [...now, label] : [label] };
+  });
+  const send = async () => {
+    setBusy(true); setError('');
+    try { await onAnswer(answersText(questions, all)); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  };
+  return <div className={`chat-questions${done ? ' answered' : ''}`}>
+    <p className="chat-questions-head">{done ? 'Answered' : `Needs your input · ${questions.length} question${questions.length === 1 ? '' : 's'}`}</p>
+    {questions.map(q => {
+      const s = said(q);
+      return <fieldset key={q.id} className="chat-question" disabled={done || !open || busy}>
+        <legend>{q.header && <span className="chat-question-tag">{inline(q.header, here)}</span>}{inline(q.question, here)}{q.multi && <small> · pick any</small>}</legend>
+        <div className="chat-options">{q.options.map(o => {
+          const on = done ? !!s && s.split('; ').includes(o.label) : picked[q.id]?.includes(o.label);
+          return <button key={o.label} type="button" className={`chat-option${on ? ' on' : ''}`} aria-pressed={!!on} onClick={() => toggle(q, o.label)}>
+            <strong>{inline(o.label, here)}</strong>{o.description && <span>{inline(o.description, here)}</span>}
+          </button>;
+        })}</div>
+        {done ? s && !q.options.some(o => s.split('; ').includes(o.label)) && <p className="chat-question-own">{inline(s, here)}</p>
+          : <input className="chat-question-input" type="text" placeholder={q.multi ? 'And in your own words…' : 'Or in your own words…'} value={own[q.id] ?? ''}
+            onChange={e => { const v = e.target.value; setOwn(o => ({ ...o, [q.id]: v })); if (v && !q.multi) setPicked(p => ({ ...p, [q.id]: [] })); }}
+            onKeyDown={e => { if (e.key === 'Enter' && count && !busy) { e.preventDefault(); void send(); } }} />}
+      </fieldset>;
+    })}
+    {!done && <div className="chat-questions-actions">
+      <button type="button" className="go" disabled={!open || busy || !count} onClick={() => void send()}>{busy ? 'Sending…' : count < questions.length ? `Send ${count} of ${questions.length} answers` : 'Send answers'}</button>
+      {!open && <span className="chat-hint">Waiting for the answer being written</span>}
+      {error && <span className="chat-error">{error}</span>}
+    </div>}
   </div>;
 }
 

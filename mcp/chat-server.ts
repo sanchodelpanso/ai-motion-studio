@@ -20,7 +20,7 @@ import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, NOTE_RE
 import { currentVersion } from '../src/looks/library.ts';
 import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
-import { alwaysAsks, pastTake, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
+import { alwaysAsks, MAX_OPTIONS, MAX_QUESTIONS, pastTake, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
 import { READ_BUDGET, codePart, codeWindow } from '../tools/chat/code-read.ts';
@@ -329,6 +329,24 @@ function createServer() {
       const all = await readDecisions(SCOPE);
       return done(text(`Kept as ${decision.id}${was === null ? '' : `, in place of "${was}"`}. ${all.length} decision${all.length === 1 ? '' : 's'} kept for ${HERE ? boardRef(HERE) : 'the library'}.`));
     } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('ask', {
+    title: 'Put choices to the creator',
+    description: `When your answer ends waiting on the creator (a choice they have not made, a go-ahead for a restage or a layout change, which of two ways), put each question here instead of only in your words: the chat shows them under your answer as options to pick, each with a box for their own words, and their picks come back as their next message. One call with every question, at the end of the work you could do without them (call it again to replace them). Each: id (short, unique), header (a short label the creator knows it by: "#135 logo", "Layout"), the question in a sentence, and 2–${MAX_OPTIONS} options, each a short label with a line of what it does; the one you recommend first, its label ending " (recommended)". multi: true when several can be picked together. No "Other" option: the creator can always write their own. Still say in your answer what you did and what you ask, briefly.`,
+    inputSchema: z.object({
+      questions: z.array(z.object({
+        id: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,30}$/i),
+        header: z.string().min(1).max(40).optional(),
+        question: z.string().min(1).max(400),
+        options: z.array(z.object({ label: z.string().min(1).max(80), description: z.string().max(300).optional() })).min(2).max(MAX_OPTIONS),
+        multi: z.boolean().optional(),
+      })).min(1).max(MAX_QUESTIONS),
+    }),
+  }, async ({ questions }) => {
+    if (new Set(questions.map(q => q.id)).size !== questions.length) return fail('Give each question its own id.');
+    await effect({ type: 'questions', questions });
+    return done(text(`The creator sees ${questions.length} question${questions.length === 1 ? '' : 's'} under your answer, with options and a box for their own words; their picks come back as their next message. End your answer now.`));
   });
 
   server.registerTool('read', {

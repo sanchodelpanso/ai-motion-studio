@@ -97,6 +97,33 @@ export interface ChatMessage {
   error?: string;
   /** In a review loop's chat: the agent a message of the loop's is for (its task), or the agent that answered. */
   agent?: LoopAgent;
+  /** An answer that ends waiting on the creator: the choices it puts to them, shown as options to pick (or answer in their own words). */
+  questions?: ChatQuestion[];
+}
+
+/** The most questions one answer puts to the creator, and the most options each offers (besides their own words). */
+export const MAX_QUESTIONS = 6;
+export const MAX_OPTIONS = 5;
+
+/**
+ * A choice an answer leaves to the creator (the chat's ask tool): what it asks, a short label for it (a comment's
+ * number, "Layout"), and the options it offers, the one it recommends first; the creator picks one (several when
+ * multi) or writes their own, and their answers go back as their next message.
+ */
+export interface ChatQuestion {
+  id: string;
+  question: string;
+  header?: string;
+  options: { label: string; description?: string }[];
+  multi?: boolean;
+}
+
+/** The creator's picks as their next message: one line per question, its label and what they chose. */
+export function answersText(questions: ChatQuestion[], picked: Record<string, string[]>): string {
+  return questions.flatMap(q => {
+    const a = picked[q.id]?.map(x => x.trim()).filter(Boolean) ?? [];
+    return a.length ? [`${q.header ?? q.question}: ${a.join('; ')}`] : [];
+  }).join('\n');
 }
 
 /** The two agents of a review loop: one looks at the frames and comments on areas of them, the other carries the comments out. */
@@ -329,7 +356,9 @@ export interface ChatTurn {
 export type ChatEffect =
   | { type: 'part'; part: ChatPart }
   | { type: 'approval'; approval: ChatApproval }
-  | { type: 'change'; change: ChatChange };
+  | { type: 'change'; change: ChatChange }
+  /** The questions the answer ends on (ask): the last ones it put are the ones it shows. */
+  | { type: 'questions'; questions: ChatQuestion[] };
 
 export interface ChatSend { text: string; context?: PageContext; engine?: ChatEngine; auto?: boolean }
 
