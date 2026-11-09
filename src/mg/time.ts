@@ -21,7 +21,7 @@ export const isWord = (r: TimeRef): r is WordRef => 'part' in r;
 const ms = (v: number) => Math.round(v * 1000) / 1000;
 
 /** Each clip's window in the layout. A relation to a clip that does not exist, or a cycle, is an error. */
-export function layout(seq: Sequence): Map<string, Window> {
+export function layout(seq: Sequence, wordAt?: (ref: WordRef) => number | null): Map<string, Window> {
   const byId = new Map(seq.clips.map(c => [c.id, c]));
   const out = new Map<string, Window>(), open = new Set<string>();
   const place = (clip: Clip): Window => {
@@ -35,9 +35,12 @@ export function layout(seq: Sequence): Map<string, Window> {
       return place(c);
     };
     const r = clip.start;
-    // a word without its place in the drawing (a copy or an edit that left it out) starts at 0 here: the solver still
-    // lands it on its word, and a window of NaN would reach the players and the timeline as null
-    const start = isWord(r) || 'at' in r ? (Number.isFinite(r.at) ? r.at : 0) : 'after' in r ? other(r.after)[1] + (r.gap ?? 0) : other(r.with)[0] + (r.offset ?? 0);
+    // a word without its place in the drawing (a clip written whole by the chat or a copy that left it out) is laid
+    // where its word is spoken when the voice is known, else at 0. Never at 0 when it can be helped: the solver keeps a
+    // free moment laid at the very start there ("the scene opens on it") and lets go of its word, so a camera move
+    // written that way lost its narration (2026-11-09); and a window of NaN would reach the players as null.
+    const spoken = (w: WordRef) => { const t = wordAt?.(w); return t == null || !Number.isFinite(t) ? 0 : w.edge === 'end' ? Math.max(0, t - clip.length) : t; };
+    const start = isWord(r) ? (Number.isFinite(r.at) ? r.at : spoken(r)) : 'at' in r ? (Number.isFinite(r.at) ? r.at : 0) : 'after' in r ? other(r.after)[1] + (r.gap ?? 0) : other(r.with)[0] + (r.offset ?? 0);
     open.delete(clip.id);
     const w: Window = [ms(start), ms(start + clip.length)];
     out.set(clip.id, w);
@@ -61,7 +64,7 @@ export interface SolveEnv {
  * moments are fitted round it.
  */
 export function solveTiming(seq: Sequence, env?: SolveEnv): Timing {
-  const laid = layout(seq);
+  const laid = layout(seq, env?.wordAt);
   if (!env) return { laid, solved: new Map(laid), dropped: [] };
   const moments = new Map<string, Clip[]>();
   for (const c of seq.clips) {
