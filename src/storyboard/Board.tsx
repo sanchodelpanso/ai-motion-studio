@@ -1106,7 +1106,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onPaste={selectArea ? e => void pasteAreaImage(e) : undefined} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
             <div className={`frame-fit${shownView === 'camera' ? ' camera-split' : ''}`}>
               {/* the Camera view's left pane: the camera's path seen from outside; drag moves it, ⌘-drag turns it, scroll zooms, double-click resets */}
-              <div className="camera-outside" hidden={shownView !== 'camera'} title={tr('Drag to move · ⌘ + drag to turn · scroll to zoom · double-click to reset')}
+              <div className="camera-outside" hidden={shownView !== 'camera'}
                 onWheel={e => { const o = live.current.orbit; o.zoom = Math.max(.1, Math.min(20, o.zoom * Math.exp(-e.deltaY * .0015))); invalidate(); }}
                 onDoubleClick={() => { live.current.orbit = { ...DEFAULT_ORBIT, view: camMode }; invalidate(); }}
                 onPointerDown={e => {
@@ -1136,7 +1136,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   {([['orbit', tr('Free'), tr('Round the world: drag moves, ⌘ + drag turns')], ['follow', tr('Behind'), tr('Behind the camera, third person: drag turns round it, scroll moves closer')],
                     ['xy', 'XY', tr('Straight onto the XY plane (from the front)')], ['xz', 'XZ', tr('Straight onto the XZ plane (from above)')], ['yz', 'YZ', tr('Straight onto the YZ plane (from the side)')]] as [CameraViewMode, string, string][]).map(([m, label, title]) => {
                     const flat = !!s && graphs.get(s.id)?.shown().seq.dim !== '3d';
-                    return <button key={m} type="button" role="radio" aria-checked={camMode === m} disabled={flat && m !== 'orbit'} title={flat && m !== 'orbit' ? tr('For 3D scenes') : title}
+                    return <button key={m} type="button" role="radio" aria-checked={camMode === m} disabled={flat && m !== 'orbit'} aria-label={title}
                       onClick={() => { live.current.orbit = { ...DEFAULT_ORBIT, view: m }; setCamMode(m); invalidate(); }}>{label}</button>;
                   })}
                 </div>

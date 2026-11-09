@@ -141,7 +141,9 @@ const lineMat = (colour: string | number, opacity: number, dashed = 0) => {
   if (!m) { m = dashed ? new THREE.LineDashedMaterial({ color: colour, opacity, transparent: true, depthTest: false, dashSize: dashed, gapSize: dashed * .7 }) : new THREE.LineBasicMaterial({ color: colour, opacity, transparent: true, depthTest: false }); materials.set(key, m); }
   return m;
 };
-interface Helpers { key: string; still: THREE.Group; cam: THREE.Group; camFov: number; aim: THREE.Line; target: THREE.Mesh; size: number }
+/** A stretch of the path drawn over the picture at a fixed width on screen, however far it is. */
+interface Stroke { pts: THREE.Vector3[]; colour: string; width: number; alpha: number }
+interface Helpers { key: string; still: THREE.Group; cam: THREE.Group; camFov: number; aim: THREE.Line; target: THREE.Mesh; size: number; strokes: Stroke[]; dots: { p: THREE.Vector3; colour: string }[] }
 const helpersOf = new WeakMap<Renderer3D, Helpers>();
 const pathIds = new WeakMap<object, number>();
 let nextPath = 1;
@@ -176,31 +178,21 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   let h = helpersOf.get(r);
   if (!h || h.key !== key) {
     if (h) { disposeTree(h.still); disposeTree(h.cam); h.aim.geometry.dispose(); h.target.geometry.dispose(); }
-    const still = new THREE.Group();
-    const tube = (pts: THREE.Vector3[], radius: number, colour: string | number, opacity: number) => {
-      const p = dedupe(pts);
-      if (p.length < 2) return;
-      const curve = new THREE.CatmullRomCurve3(p, false, 'centripetal');
-      const m = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.min(400, p.length * 2), radius, 6, false), basic(colour, opacity));
-      m.renderOrder = 10; still.add(m);
-    };
-    const dot = (p: THREE.Vector3, radius: number, colour: string | number) => {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), basic(colour, .95));
-      m.position.copy(p); m.renderOrder = 11; still.add(m);
-    };
+    const still = new THREE.Group(), strokes: Stroke[] = [], dots: { p: THREE.Vector3; colour: string }[] = [];
     const span = (a: number, b: number) => eyes.filter((_, i) => path.t[i] >= a - 1e-6 && path.t[i] <= b + 1e-6);
-    // the path whole, faint and thin; each move over it in its colour; the stretch picked in orange
-    tube(eyes, thin * .6, HOLD_COLOUR, .55);
-    for (const m of moves) if (!m.still) { tube(span(m.from, m.to), thin, m.colour, .95); const v = eyeAt(m.from); if (v) dot(new THREE.Vector3(v[0], v[1], v[2]), thin * 2.4, m.colour); }
+    // the path whole, faint; each move over it in its colour; the stretch picked in orange: drawn over the picture at
+    // a width in pixels, so a near stretch is no fatter than a far one
+    strokes.push({ pts: dedupe(eyes), colour: HOLD_COLOUR, width: 1.5, alpha: .7 });
+    for (const m of moves) if (!m.still) { strokes.push({ pts: dedupe(span(m.from, m.to)), colour: m.colour, width: 2.5, alpha: 1 }); const v = eyeAt(m.from); if (v) dots.push({ p: new THREE.Vector3(v[0], v[1], v[2]), colour: m.colour }); }
     if (range) {
-      tube(span(range[0], range[1]), thin * 1.8, ORANGE, .95);
+      strokes.push({ pts: dedupe(span(range[0], range[1])), colour: '#e8603c', width: 3, alpha: 1 });
       for (const t of range) { const w = eyeAt(t); if (w) { const g = cameraIcon(w as View3D, diag * .014, aspect, ORANGE, .9, true); still.add(g); } }
     }
     const aim = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), lineMat(CAMERA, .7, diag * .006));
     aim.renderOrder = 11;
     const target = new THREE.Mesh(new THREE.SphereGeometry(thin * 1.6, 10, 8), basic(CAMERA, .8));
-    target.renderOrder = 11;
-    h = { key, still, cam: new THREE.Group(), camFov: NaN, aim, target, size: diag * .014 };
+    target.renderOrder = 11; target.visible = false;
+    h = { key, still, cam: new THREE.Group(), camFov: NaN, aim, target, size: diag * .014, strokes, dots };
     helpersOf.set(r, h);
   }
   // the camera at the playhead: the short cone it sees (in the world, moved each frame, built again only when its field
@@ -259,6 +251,9 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   const project = (p: THREE.Vector3) => p.clone().project(out), seen = (q: THREE.Vector3) => q.z > -1 && q.z < 1;
   const screen = (p: THREE.Vector3): [number, number] => { const q = project(p); return [(q.x + 1) / 2 * CW / dpr, (1 - q.y) / 2 * CH / dpr]; };
   c.scale(dpr, dpr);
+  strokesOver(c, out, h.strokes, CW / dpr, CH / dpr);
+  for (const d of h.dots) { const q = project(d.p); if (!seen(q)) continue; const [x, y] = screen(d.p); c.fillStyle = d.colour; c.strokeStyle = '#0b0c0e'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 3.5, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  { const q = project(aimAt); if (seen(q)) { const [x, y] = screen(aimAt); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x, y, 2.5, 0, Math.PI * 2); c.fill(); } }
   c.font = '500 11px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
   const picked = range ? new Set(movesIn(moves, range).map(m => m.id)) : new Set<string>();
   for (const m of moves) {
@@ -274,6 +269,36 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   const right = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 1);
   axes(c, CH / dpr, ([x, y, z]) => [x * right.x + y * right.y + z * right.z, -(x * up.x + y * up.y + z * up.z)], ['X', 'Y', 'Z']);
   return { right: right.toArray() as [number, number, number], up: up.toArray() as [number, number, number], perPx };
+}
+
+/**
+ * Lines through world points drawn over the picture at a fixed width in CSS px, as the camera `cam` sees them: each
+ * segment cut where it passes behind a perspective camera's near plane, so a path running past the eye stays whole.
+ */
+function strokesOver(c: CanvasRenderingContext2D, cam: THREE.Camera, strokes: Stroke[], W: number, H: number) {
+  const view = cam.matrixWorldInverse, proj = cam.projectionMatrix, persp = (cam as THREE.PerspectiveCamera).isPerspectiveCamera;
+  const near = persp ? -(cam as THREE.PerspectiveCamera).near : Infinity;
+  const toScreen = (v: THREE.Vector3): [number, number] => { const q = v.clone().applyMatrix4(proj); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const s of strokes) {
+    if (s.pts.length < 2) continue;
+    c.strokeStyle = s.colour; c.lineWidth = s.width; c.globalAlpha = s.alpha;
+    c.beginPath();
+    let pen = false;
+    const vs = s.pts.map(p => p.clone().applyMatrix4(view));
+    for (let i = 1; i < vs.length; i++) {
+      let a = vs[i - 1], b = vs[i];
+      const ina = a.z <= near, inb = b.z <= near;
+      if (!ina && !inb) { pen = false; continue; }
+      if (!ina || !inb) { const k = (near - a.z) / (b.z - a.z), cut = a.clone().lerp(b, k); if (!ina) a = cut; else b = cut; }
+      const [ax, ay] = toScreen(a), [bx, by] = toScreen(b);
+      if (!pen || !ina) c.moveTo(ax, ay);
+      c.lineTo(bx, by);
+      pen = inb;
+    }
+    c.stroke();
+  }
+  c.restore();
 }
 
 /** The camera's glyph at its eye, pointing the way it looks on screen: a small body and lens, cyan in a dark outline. */
