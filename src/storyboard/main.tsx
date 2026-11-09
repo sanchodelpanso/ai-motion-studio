@@ -17,6 +17,7 @@ import '@fontsource/dm-mono/500.css';
 import '@fontsource/roboto-condensed/700.css';
 import { loadFonts } from '../fonts.ts';
 import '../app.css';
+import '../no-tab-focus.ts';
 import './arrow-keys.ts';
 import './storyboard.css';
 import DevPage from './DevMonitor.tsx';

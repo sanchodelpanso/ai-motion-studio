@@ -15,6 +15,7 @@ import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/roboto-condensed/700.css';
 import '../app.css';
+import '../no-tab-focus.ts';
 import '../storyboard/storyboard.css';
 import './lab.css';
 import { animaticSource, type AnimaticScene } from '../storyboard/animatic.ts';

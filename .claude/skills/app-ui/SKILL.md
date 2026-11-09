@@ -26,10 +26,27 @@ viewer, a timeline), the viewport is what the page is for. Make it as big as pos
   under a viewport at most. No standing hint text: put it in tooltips.
 - **No extra scroll bars.** A timeline or strip zooms and pans in place, as the cut's timeline does
   (src/editor/EditorTimeline.tsx): ⌘/Ctrl + scroll or pinch zooms round the pointer, a plain scroll moves along it,
-  click or drag seeks, and a Fit button appears only when zoomed in. Draw a ruler with `rulerStep` from
+  click or drag seeks, and a Fit button is always there, disabled until zoomed in. Draw a ruler with `rulerStep` from
   src/editor/timeline-math.ts.
 - **Direct manipulation in viewports.** In a 3D or world view, drag pans parallel to the view, ⌘/Ctrl + drag orbits
   (turns), scroll zooms, double-click resets. Don't add buttons for these.
+
+## The layout never moves
+
+- **Nothing shifts as it is used.** A control that is sometimes unavailable stays where it is and is shown disabled
+  (the camera timeline's Fit button), never added or removed. Rows don't appear, grow or shrink when a mode turns on
+  or something is picked. Give rows a fixed height.
+- **No explanatory notes in the layout.** Lines like "Click a move to comment on all of it…" go in a tooltip, not in a
+  row that comes and goes.
+- **Input that's asked for floats.** A comment box or a quick form opens as a small modal in the middle of the screen
+  (or a popover by what it's about), over the viewport, not as a row that pushes the layout.
+
+## No keyboard focus rings (for now)
+
+Accessibility is a later, optional mode. Until then there are no focus outlines (`:focus-visible` has `outline: none`
+in src/app.css), and Tab doesn't walk the page's buttons (src/no-tab-focus.ts; Tab still moves between text fields).
+Don't add focus rings, `:focus-visible` styles or tab-order work to new UI. Keyboard *shortcuts* (Space, C, F, arrows)
+are wanted.
 
 ## Checking
 

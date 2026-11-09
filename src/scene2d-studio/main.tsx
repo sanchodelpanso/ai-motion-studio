@@ -16,6 +16,7 @@ import '@fontsource/roboto-condensed/700.css';
 import { loadFonts } from '../fonts.ts';
 import { loadLookFaces } from '../sg/fonts.ts';
 import '../app.css';
+import '../no-tab-focus.ts';
 import '../storyboard/storyboard.css';
 import './scene2d-studio.css';
 import Scene2DPage from './Scene2DPage.tsx';

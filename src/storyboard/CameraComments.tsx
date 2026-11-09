@@ -1,10 +1,11 @@
 // Under the split frame in the Camera view: the scene's camera moves on a timeline of its seconds, as the cut's timeline
 // works (click or drag to seek; ⌘/Ctrl + scroll or pinch zooms round the pointer, a plain scroll moves along it; no
-// scroll bar). Comments only while commenting (C, or the comment button): then a click picks a move whole and a drag any
-// piece of the scene, and one line takes the comment, saved as an edit note over that stretch naming the camera clips it
-// covers, so the agent changes exactly those rather than guessing from words.
+// scroll bar). Each move in its colour (the same as on the path in the view) with its easing drawn in it. Comments only
+// while commenting (C, or the comment button): a click picks a move whole and a drag any piece of the scene, and a small
+// box in the middle of the screen takes the comment, saved as an edit note over that stretch naming the camera clips it
+// covers. Nothing here changes size or appears in the row as it is used, so the layout never moves.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MessageSquarePlus, X } from 'lucide-react';
+import { MessageSquarePlus } from 'lucide-react';
 import { cameraMoves, cameraNoteText, movesIn, type CameraMove } from '../mg/camera-view.ts';
 import type { MotionScene } from '../mg/playback.ts';
 import { rulerStep } from '../editor/timeline-math.ts';
@@ -14,10 +15,14 @@ const round1 = (v: number) => Math.round(v * 10) / 10;
 /** The shortest stretch the timeline zooms to, in seconds. */
 const MIN_SPAN = 0.25;
 
-export function CameraComments({ ms, scene, now, range, onRange, onSeek, onSend, commenting, onCommenting }: {
+export function CameraComments({ ms, scene, start, onFrame, time, range, onRange, onSeek, onSend, commenting, onCommenting }: {
   ms: MotionScene | null; scene: string;
-  /** The playhead, in seconds of the scene. */
-  now: number;
+  /** Where the scene starts in the video, seconds. */
+  start: number;
+  /** Called with the video's time at every frame drawn (and at each seek); the playhead follows it without rendering. */
+  onFrame(draw: (t: number) => void): () => void;
+  /** The video's time now. */
+  time(): number;
   range: [number, number] | null; onRange(r: [number, number] | null): void;
   /** Moves the playhead to seconds of the scene. */
   onSeek(s: number): void;
@@ -28,18 +33,27 @@ export function CameraComments({ ms, scene, now, range, onRange, onSeek, onSend,
 }) {
   const moves = useMemo<CameraMove[]>(() => (ms ? cameraMoves(ms) : []), [ms, ms?.shown()]);
   const len = ms ? (ms.played.span?.length ?? ms.played.duration) : 0;
-  const [words, setWords] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [sent, setSent] = useState('');
+  const [words, setWords] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');
   /** The stretch of the scene the timeline shows, in seconds. */
   const [view, setView] = useState<[number, number]>([0, len]);
   const [width, setWidth] = useState(0);
-  const track = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
+  const track = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null), playhead = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; t: number; moved: boolean } | null>(null);
-  const live = useRef({ view, len, width });
-  live.current = { view, len, width };
+  const live = useRef({ view, len, width, start });
+  live.current = { view, len, width, start };
+  /** The playhead put where the video's time is, straight on the element. */
+  const place = (t: number) => {
+    const el = playhead.current, { view: [a, b], len, start } = live.current;
+    if (!el) return;
+    const s = Math.max(0, Math.min(len, t - start));
+    el.style.left = `${((s - a) / Math.max(1e-6, b - a)) * 100}%`;
+    el.hidden = s < a || s > b;
+  };
+  useEffect(() => onFrame(place), [onFrame]);
+  useEffect(() => place(time()), [view, start, len]);
   // a new scene starts whole, with nothing picked
-  useEffect(() => { onRange(null); setSent(''); setView([0, len]); }, [scene, len]);
-  useEffect(() => { if (!commenting) { setWords(''); setError(''); } }, [commenting]);
-  useEffect(() => { if (commenting && range) input.current?.focus({ preventScroll: true }); }, [commenting, range?.[0], range?.[1]]);
+  useEffect(() => { onRange(null); setView([0, len]); }, [scene, len]);
+  useEffect(() => { setWords(''); setError(''); if (commenting && range) requestAnimationFrame(() => input.current?.focus({ preventScroll: true })); }, [commenting, range?.[0], range?.[1]]);
   useEffect(() => {
     const el = track.current;
     if (!el) return;
@@ -78,7 +92,7 @@ export function CameraComments({ ms, scene, now, range, onRange, onSeek, onSend,
     setBusy(true); setError('');
     try {
       await onSend(cameraNoteText(words.trim(), { scene, range, moves: covered, take: ms.motion }), range);
-      setSent(`${tr('Saved as a comment over')} ${range[0].toFixed(1)}–${range[1].toFixed(1)} s`); setWords(''); onRange(null);
+      setWords(''); onRange(null);
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   };
   // the ruler: a labelled tick every step that leaves room for its label, minor ones between where they fit
@@ -91,59 +105,63 @@ export function CameraComments({ ms, scene, now, range, onRange, onSeek, onSend,
   const tickLabel = (t: number) => `${step < 1 ? t.toFixed(step < .1 ? 2 : 1) : Math.round(t)} s`;
 
   return <div className={`camera-timeline${commenting ? ' commenting' : ''}`}>
-    <div className="camera-timeline-row">
-      <button type="button" className="camera-comment-toggle" aria-pressed={commenting} onClick={() => onCommenting(!commenting)}
-        title={commenting ? tr('Stop commenting (C or Esc)') : tr('Comment on a camera move (C): then click a move, or drag over a piece of the scene')}
-        aria-label={tr('Comment on a camera move')}><MessageSquarePlus /></button>
-      <div ref={track} className="camera-track" role="group" aria-label={tr('Camera moves over the scene')}
-        title={commenting ? tr('Click a move to comment on all of it, or drag over a piece of the scene') : tr('Click or drag to seek · ⌘ + scroll to zoom · scroll to move along')}
-        onPointerDown={e => {
-          if (e.button) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          const t = tOf(e.clientX);
-          drag.current = { x: e.clientX, t, moved: false };
-          if (!commenting) onSeek(t);
-        }}
-        onPointerMove={e => {
-          const d = drag.current;
-          if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-          if (!d.moved && Math.abs(e.clientX - d.x) < 4) return;
-          d.moved = true;
-          const t = tOf(e.clientX);
-          if (commenting) onRange([round1(Math.min(d.t, t)), round1(Math.max(d.t, t))]);
-          else onSeek(t);
-        }}
-        onPointerUp={e => {
-          const d = drag.current; drag.current = null;
-          if (!d || !commenting) return;
-          if (d.moved) { onSeek(Math.min(d.t, tOf(e.clientX))); return; }
-          // a click: the move there whole (the shortest, when they overlap), or nothing picked and the playhead moved there
-          const there = moves.filter(m => d.t >= m.from && d.t <= m.to).sort((a, b) => (a.to - a.from) - (b.to - b.from))[0];
-          if (there) { onRange([there.from, there.to]); onSeek(there.from + Math.min(.05, (there.to - there.from) / 2)); }
-          else { onRange(null); onSeek(d.t); }
-        }}>
-        <div className="camera-ruler" aria-hidden="true">
-          {ticks.map(k => <span key={k.t.toFixed(4)} className={k.major ? 'major' : ''} style={{ left: pct(k.t) }}>{k.major && <i>{tickLabel(k.t)}</i>}</span>)}
-        </div>
-        <div className="camera-lane">
-          {moves.filter(m => m.to > v0 && m.from < v1).map(m => <div key={m.id} className={`camera-move${m.still ? ' still' : ''}${covered.includes(m) ? ' on' : ''}`} style={{ left: pct(m.from), width: `${((m.to - m.from) / span) * 100}%` }}
-            title={`${m.id} · ${m.from.toFixed(1)}–${m.to.toFixed(1)} s${m.still ? ` · ${tr('a hold')}` : ''}`}><span>{m.id}</span></div>)}
-        </div>
-        {range && <div className="camera-range" style={{ left: pct(range[0]), width: `${((range[1] - range[0]) / span) * 100}%` }} />}
-        <div className="camera-playhead" style={{ left: pct(Math.max(0, Math.min(len, now))) }} />
+    <button type="button" className="camera-comment-toggle" aria-pressed={commenting} onClick={() => onCommenting(!commenting)}
+      title={commenting ? tr('Stop commenting (C or Esc)') : tr('Comment on a camera move (C): then click a move, or drag over a piece of the scene')}
+      aria-label={tr('Comment on a camera move')}><MessageSquarePlus /></button>
+    <div ref={track} className="camera-track" role="group" aria-label={tr('Camera moves over the scene')}
+      onPointerDown={e => {
+        if (e.button) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const t = tOf(e.clientX);
+        drag.current = { x: e.clientX, t, moved: false };
+        if (!commenting) onSeek(t);
+      }}
+      onPointerMove={e => {
+        const d = drag.current;
+        if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+        if (!d.moved && Math.abs(e.clientX - d.x) < 4) return;
+        d.moved = true;
+        const t = tOf(e.clientX);
+        if (commenting) onRange([round1(Math.min(d.t, t)), round1(Math.max(d.t, t))]);
+        else onSeek(t);
+      }}
+      onPointerUp={e => {
+        const d = drag.current; drag.current = null;
+        if (!d || !commenting) return;
+        if (d.moved) { onSeek(Math.min(d.t, tOf(e.clientX))); return; }
+        // a click: the move there whole (the shortest, when they overlap), or nothing picked and the playhead moved there
+        const there = moves.filter(m => d.t >= m.from && d.t <= m.to).sort((a, b) => (a.to - a.from) - (b.to - b.from))[0];
+        if (there) { onRange([there.from, there.to]); onSeek(there.from + Math.min(.05, (there.to - there.from) / 2)); }
+        else { onRange(null); onSeek(d.t); }
+      }}>
+      <div className="camera-ruler" aria-hidden="true">
+        {ticks.map(k => <span key={k.t.toFixed(4)} className={k.major ? 'major' : ''} style={{ left: pct(k.t) }}>{k.major && <i>{tickLabel(k.t)}</i>}</span>)}
       </div>
-      {zoomed && <button type="button" className="quiet camera-fit" onClick={() => setView([0, len])} title={tr('Show the whole scene')}>{tr('Fit')}</button>}
+      <div className="camera-lane">
+        {moves.filter(m => m.to > v0 && m.from < v1).map(m => <div key={m.id} className={`camera-move${m.still ? ' still' : ''}${covered.includes(m) ? ' on' : ''}`}
+          style={{ left: pct(m.from), width: `${((m.to - m.from) / span) * 100}%`, ['--move' as string]: m.colour }}
+          title={`${m.id} · ${m.from.toFixed(1)}–${m.to.toFixed(1)} s${m.still ? ` · ${tr('a hold')}` : ` · ${m.ease}`}`}>
+          {/* its easing: how far along the move the camera is over its time */}
+          {m.curve.length > 1 && <svg viewBox="0 -0.15 1 1.3" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={m.curve.map((p, i) => `${i / (m.curve.length - 1)},${1 - p}`).join(' ')} vectorEffect="non-scaling-stroke" />
+          </svg>}
+          <span>{m.id}{!m.still && <em>{m.ease}</em>}</span>
+        </div>)}
+      </div>
+      {range && <div className="camera-range" style={{ left: pct(range[0]), width: `${((range[1] - range[0]) / span) * 100}%` }} />}
+      <div ref={playhead} className="camera-playhead" />
     </div>
-    {commenting && <div className="camera-say">
-      {range ? <>
-        <span className="camera-covers">{range[0].toFixed(1)}–{range[1].toFixed(1)} s · {covered.length ? covered.map(m => m.id).join(', ') : tr('no camera clip')}</span>
-        <input ref={input} value={words} placeholder={tr('e.g. this camera move is not needed, remove it')} aria-label={tr('Comment on the stretch picked')}
-          onChange={e => { setWords(e.target.value); setSent(''); }}
-          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void send(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onCommenting(false); } }} />
+    <button type="button" className="quiet camera-fit" disabled={!zoomed} onClick={() => setView([0, len])} title={tr('Show the whole scene (⌘ + scroll zooms)')}>{tr('Fit')}</button>
+    {commenting && range && <div className="camera-say" role="dialog" aria-label={tr('Comment on the camera')}>
+      <p className="camera-covers"><b>{range[0].toFixed(1)}–{range[1].toFixed(1)} s</b> · {covered.length ? covered.map(m => <span key={m.id} style={{ color: m.colour }}>{m.id} </span>) : tr('no camera clip')}</p>
+      <input ref={input} value={words} placeholder={tr('e.g. this camera move is not needed, remove it')} aria-label={tr('Comment on the stretch picked')}
+        onChange={e => setWords(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void send(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onRange(null); } }} />
+      {error && <p className="error">{error}</p>}
+      <div className="camera-say-actions">
+        <button type="button" className="quiet" onClick={() => onRange(null)}>{tr('Cancel')}</button>
         <button type="button" className="go" disabled={!words.trim() || busy} onClick={() => void send()}>{busy ? tr('Saving…') : tr('Comment')}</button>
-      </> : <span className="hint">{error || sent || tr('Click a move to comment on all of it, or drag over a piece of the scene')}</span>}
-      {range && (error || sent) && <span className={error ? 'error' : 'hint'}>{error || sent}</span>}
-      <button type="button" className="icon quiet" aria-label={tr('Stop commenting')} title={tr('Stop commenting (Esc)')} onClick={() => onCommenting(false)}><X /></button>
+      </div>
     </div>}
   </div>;
 }

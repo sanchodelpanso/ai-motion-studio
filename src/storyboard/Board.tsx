@@ -10,7 +10,7 @@ import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
 import { RegeneratePanel } from './RegeneratePanel.tsx';
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, memo, type ReactNode } from 'react';
 import { onChatGoto, openAsset, providePageContext } from '../chat/context.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
@@ -123,6 +123,9 @@ const VIEWS: { id: View; label: string; title: string }[] = [
   { id: 'stills', label: tr('Stills'), title: tr('The stills the chat drew, one per beat; the scene as it plays where it has none') },
 ];
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+/** A hidden workspace's panel kept mounted (its state kept) but not rendered again while hidden: the board renders every
+ *  second as the video plays, and a heavy panel out of sight cost a dropped frame each time. Shown, it renders as it is. */
+const Frozen = memo(({ children }: { frozen: boolean; children: ReactNode }) => <>{children}</>, (_, next) => next.frozen);
 
 /** Which audio tracks the preview plays: a dropdown of checkboxes, one to a track. */
 function TrackMenu({ tracks, on, onChange, languages, language, onLanguage }: { tracks: { id: AudioTrack; label: string; has: boolean; why: string }[]; on: AudioTrack[]; onChange(next: AudioTrack[]): void;
@@ -567,7 +570,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
   // The loop reads the latest of everything through this, so it never has to restart.
   // The board's own frame shows what the scene player does not; the scene player plays on this same clock.
-  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, nav: null as CameraNav | null, treeKey: '', dirty: true });
+  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, nav: null as CameraNav | null, areasShown: false, outsideSkip: false, treeKey: '', dirty: true });
+  live.current.areasShown = notesOnVideo && !selectArea && openNotes(doc).some(n => !!noteArea(n.text));
   live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
@@ -606,9 +610,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const currentTime = useCallback(() => T.current, []);
 
   useEffect(() => {
-      // the Camera view's path pane, beside the frame: any shape, as big as it is shown
-      const out = outsideCanvas.current, or = out?.parentElement?.getBoundingClientRect();
-      if (out && or && or.width) { const ow = Math.round(or.width * dpr), oh = Math.round(or.height * dpr); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; } }
     const sketch = sketchCanvas.current!.getContext('2d')!, overlay = guideCanvas.current!.getContext('2d')!;
     let raf = 0, last = 0, disposed = false;
     wake.current = () => { if (!raf && !disposed) raf = requestAnimationFrame(tick); };
@@ -618,6 +619,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       if (!r.width) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(w * 9 / 16);
       for (const canvas of [sketchCanvas.current!, guideCanvas.current!]) if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
+      // the Camera view's path pane, beside the frame: any shape, as big as it is shown
+      const out = outsideCanvas.current, or = out?.parentElement?.getBoundingClientRect();
+      if (out && or && or.width) { const ow = Math.round(or.width * dpr), oh = Math.round(or.height * dpr); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; } }
       live.current.dirty = true;
       wake.current();
     };
@@ -677,8 +681,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         // a 3D scene played from its graph: its nodes where its renderer drew them, so an area names them
         // the Camera view: what the camera sees in the frame (drawn above), and beside it the camera seen from outside,
         // its path and the stretch picked for a comment
+        // while it plays, every second frame: the camera's own picture keeps the full rate
         const out = outsideCanvas.current;
-        if (L.frameShown && view === 'camera' && out?.width) {
+        L.outsideSkip = L.playing && !L.outsideSkip;
+        if (L.frameShown && view === 'camera' && out?.width && !L.outsideSkip) {
           const oc = out.getContext('2d')!;
           L.nav = paintCameraView(oc, playedMotionScene(d.id, s.id), local, { range: L.cameraRange, orbit: L.orbit, dpr: Math.min(2, window.devicePixelRatio || 1) });
           if (!L.nav) { oc.setTransform(1, 0, 0, 1, 0, 0); oc.fillStyle = '#0b0c0e'; oc.fillRect(0, 0, out.width, out.height); }
@@ -704,7 +710,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           editorMeter.current.setAttribute('aria-valuenow', String(Number.isFinite(db) ? Math.max(-48, Math.round(db)) : -48));
         }
         if (scrub.current) { const sc = d.scenes[i]; scrub.current.max = String(Math.max(0.01, sc.end - sc.start)); scrub.current.value = String(Math.max(0, T.current - sc.start)); }
-        setIndex(i); setSecond(Math.floor(T.current)); setTenth(Math.round(T.current * 10) / 10);
+        // the tenth only while comments' areas show on the video: it renders the whole board ten times a second
+        setIndex(i); setSecond(Math.floor(T.current)); if (L.areasShown) setTenth(Math.round(T.current * 10) / 10);
         L.dirty = false;
       }
       if (L.playing) wake.current();
@@ -982,11 +989,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           })}
         </span>
         <PanelToggle iconOnly panel="animatic-timeline" open={timelineOpen} onToggle={() => { revealTimeline.current = !timelineOpen; setTimelineOpen(!timelineOpen); }} label={tr('Timeline')} icon={<Scissors />} />
-        {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
         <button type="button" className="panel-toggle head-icon" aria-pressed={shownView === 'camera'} disabled={!graphBased} onClick={toggleCamera}
           aria-label={tr('Camera')} data-tooltip={graphBased ? tr('Camera: the scene’s camera from outside, its path and moves, beside what it sees; its moves on a timeline to comment on (C)') : tr('This video has no motion graph: it was made before videos were planned as graphs')}>
           <CameraIcon />
         </button>
+        {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
           icon={<BookOpen />} />}
         <LookChip iconOnly doc={doc} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
         {!!doc.look2d && <PanelToggle iconOnly panel="build-panel" open={animaticPanel === 'build'} onToggle={() => toggleAnimaticPanel('build')} label={tr('Build')}
@@ -1212,7 +1219,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 </div>
               )}
             </div></div>
-            {shownView === 'camera' && s && <CameraComments ms={graphs.get(s.id) ?? null} scene={s.id} now={tenth - (play.scenes[index]?.start ?? 0)} range={cameraRange} onRange={setCameraRange}
+            {shownView === 'camera' && s && <CameraComments ms={graphs.get(s.id) ?? null} scene={s.id} start={play.scenes[index]?.start ?? 0} onFrame={onFrame} time={currentTime} range={cameraRange} onRange={setCameraRange}
               onSeek={t => { setPlaying(false); seek((play.scenes[index]?.start ?? 0) + t); }}
               commenting={cameraCommenting} onCommenting={setCameraCommenting}
               onSend={async (text, [a, b]) => {
@@ -1328,7 +1335,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <ShotPanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={watch3d} />
       </div>
       <div id="sequence-view-panel-blender" role="tabpanel" aria-labelledby="sequence-view-tab-blender" hidden={sequenceView !== 'blender'}>
-        <SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={watch3d} onSeekTime={t => { setView('render'); seekTo(t); }} selectedNote={selectedNote} onSelectNote={setSelectedNote} />
+        <Frozen frozen={workspace !== 'sequence' || sequenceView !== 'blender'}><SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={watch3d} onSeekTime={t => { setView('render'); seekTo(t); }} selectedNote={selectedNote} onSelectNote={setSelectedNote} /></Frozen>
       </div>
       </div>}
 
@@ -1344,8 +1351,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       {dub && dubbed
         ? <DubPanel doc={doc} dub={dub} dubbed={dubbed} status={voice.status} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} onRemoved={() => chooseDub('')} active={workspace === 'voice'} selectedIndex={index} />
         : <div id={`voice-view-panel-${voiceView}`} role="tabpanel" aria-labelledby={`voice-view-tab-${voiceView}`}>
-          <VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo}
-            studio={studioView && workspace === 'voice'} onStudio={open => setVoiceView(open ? 'studio' : 'voice')} />
+          <Frozen frozen={workspace !== 'voice'}><VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo}
+            studio={studioView && workspace === 'voice'} onStudio={open => setVoiceView(open ? 'studio' : 'voice')} /></Frozen>
         </div>}
       {workspace === 'voice' && !studioView && <SidePanel id="voice-timing-panel" kicker={`${tr('Voice-over')} · ${s.title}`} title={`${tr('Scene timing')} · ${tr('Scene')} ${pad2(index + 1)}`} open={timingOpen} onClose={() => setTimingOpen(false)} closeLabel={tr('Close scene timing')}>
             <div className="voice-timing" role="group" aria-label={tr('Voice timing')}>
