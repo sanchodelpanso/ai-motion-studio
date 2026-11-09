@@ -95,6 +95,11 @@ const VOICE_VIEWS = [
   { id: 'studio', label: tr('Recording studio') },
 ] as const;
 type VoiceView = typeof VOICE_VIEWS[number]['id'];
+const YOUTUBE_VIEWS = [
+  { id: 'channel', label: tr('On YouTube') },
+  { id: 'details', label: tr('Title, description & tags') },
+] as const;
+type YoutubeView = typeof YOUTUBE_VIEWS[number]['id'];
 const ALL_LOOK_VIEWS = [
   { id: '2d', label: tr('In 2D') },
   { id: '3d', label: tr('In 3D') },
@@ -238,6 +243,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** Voice-over's side panel: the selected scene's per-sentence speed and pauses. */
   const [timingOpen, setTimingOpen] = useState(false);
   const [voiceView, setVoiceView] = useUIState<VoiceView>(doc.id, 'voice-view', 'voice', v => VOICE_VIEWS.some(view => view.id === v));
+  const [youtubeView, setYoutubeView] = useUIState<YoutubeView>(doc.id, 'youtube-view', 'channel', v => YOUTUBE_VIEWS.some(view => view.id === v));
   /** The Recording studio, in place of the voice-over's view; a language's narration has none. */
   const studioView = !dub && voiceView === 'studio';
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -1426,9 +1432,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       </div>
 
       <div id="workspace-panel-tags" role="tabpanel" aria-labelledby="workspace-tab-tags" hidden={workspace !== 'tags'}>
-      <ViewToolbar helpLabel={tr('About the YouTube workspace')}
-        help={tr('The board on YouTube: connect the channel once, link the board to its video, and say how the upload was cut from the board (chapters cut, footage added) so its retention and chapter times land on what the board shows there; its numbers are read from YouTube on Refresh. Then what the video goes up with: the model proposes titles, writes the description, words the chapters and picks hashtags, all from the whole video. Below, tag ideas ranked with your channel’s TubeBuddy score.')} />
-      {workspace === 'tags' && <YouTubePanel key={doc.id} doc={doc} />}
+      <ViewToolbar<YoutubeView> tabs={{ id: 'youtube-view', label: tr('YouTube views'), items: YOUTUBE_VIEWS, value: youtubeView, onChange: setYoutubeView }} helpLabel={tr('About the YouTube workspace')}
+        help={youtubeView === 'channel'
+          ? tr('The board on YouTube: connect the channel once, link the board to its video, and say how the upload was cut from the board (chapters cut, footage added) so its retention and chapter times land on what the board shows there. Its numbers, its retention and its Shorts\' numbers are read from YouTube on Refresh.')
+          : tr('What the video goes up with: the model proposes titles, writes the description, words the chapters (at their times on YouTube, after the upload\'s edits) and picks hashtags, all from the whole video. Below, tag ideas ranked with your channel’s TubeBuddy score.')} />
+      {workspace === 'tags' && <YouTubePanel key={doc.id} doc={doc} view={youtubeView} />}
       </div>
 
       <div id="workspace-panel-shorts" role="tabpanel" aria-labelledby="workspace-tab-shorts" hidden={workspace !== 'shorts'}>

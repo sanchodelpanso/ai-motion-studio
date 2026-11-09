@@ -71,7 +71,7 @@ export default function YouTubeUpload({ doc, view, onView }: Props) {
   return <>
     <section className="tag-card yt-upload" aria-labelledby="yt-upload-h">
       <div className="yt-head">
-        <h2 id="yt-upload-h">{tr('On YouTube')}</h2>
+        <h2 id="yt-upload-h">{tr('The video')}</h2>
         <span className="hint">{video ? tr('the board\'s video, its edits and its numbers') : tr('link the board to its video to read its numbers and retention')}</span>
         <Connection conn={conn} busy={busy} onConnect={connect} onSetup={() => setSetupOpen(true)}
           onDisconnect={() => run('disconnect', async () => { setConn(await youtubeApi.disconnect()); setUploads(null); })} />

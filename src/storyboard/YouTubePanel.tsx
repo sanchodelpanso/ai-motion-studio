@@ -1,5 +1,5 @@
-// The YouTube workspace: the board linked to its video on YouTube, how the upload was cut from it, and its numbers
-// (YouTubeUpload); then what the video goes up with. The model proposes titles, writes the description, words the
+// The YouTube workspace, in two views: On YouTube, the board linked to its video, how the upload was cut from it, and
+// its numbers (YouTubeUpload); and what the video goes up with. The model proposes titles, writes the description, words the
 // chapters and picks hashtags (tools/youtube-meta.ts); the chapters' times are the board's, moved through the upload's
 // edits to where they play on YouTube. The wording is kept on this device per board, like the tags below it
 // (TagExplorer), not in the storyboard; the link and the edits are kept with the Shorts (renders/shorts/<board>/).
@@ -37,7 +37,8 @@ function Count({ n, shown, max }: { n: number; shown?: number; max: number }) {
   return <span className={`yt-count${n > max ? ' over' : shown && n > shown ? ' long' : ''}`}>{n}/{max}</span>;
 }
 
-export default function YouTubePanel({ doc }: { doc: StoryboardDoc }) {
+/** `view`: the board's video on YouTube and its numbers, or what the video goes up with (title, description, chapters, tags). */
+export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 'channel' | 'details' }) {
   const choice = useEngine({ tools: false });
   const [saved, setSaved] = useState<Saved>(() => read(doc.id));
   const [busy, setBusy] = useState<'all' | 'chapters' | null>(null);
@@ -92,8 +93,12 @@ export default function YouTubePanel({ doc }: { doc: StoryboardDoc }) {
     edit({ hashtags: text.split(/[\s,]+/).map(cleanHashtag).filter((t, i, all) => t && all.findIndex(o => o.toLowerCase() === t.toLowerCase()) === i).slice(0, HASHTAG_MAX) });
   };
 
-  return <div className="youtube-panel">
+  if (view === 'channel') return <div className="youtube-panel">
     <YouTubeUpload doc={doc} view={upload} onView={setUpload} />
+    {error && <p className="error" role="alert">{error}</p>}
+  </div>;
+
+  return <div className="youtube-panel">
     <section className="tag-card yt-generate" aria-labelledby="yt-generate-h">
       <div className="field-label" id="yt-generate-h">{tr('Write with the model')}<span>{tr('titles, description, chapter titles and hashtags from the title, chapters, scenes and narration')}</span></div>
       <EngineNote choice={choice} />
@@ -125,7 +130,7 @@ export default function YouTubePanel({ doc }: { doc: StoryboardDoc }) {
     </section>
 
     <section className="tag-card yt-section" aria-labelledby="yt-chapters-h">
-      <div className="yt-head"><h2 id="yt-chapters-h">{tr('Chapters')}</h2><span className="hint">{tr('times on YouTube: the board\'s, moved through the edits above')}</span>
+      <div className="yt-head"><h2 id="yt-chapters-h">{tr('Chapters')}</h2><span className="hint">{tr('times on YouTube: the board\'s, moved through the upload\'s edits in On YouTube')}</span>
         <button className="quiet" onClick={regenerateChapters} disabled={!!busy || !choice.ready || !chapters.length}>{busy === 'chapters' ? tr('Writing…') : tr('Regenerate chapters')}</button>
         <button className="quiet" onClick={() => edit({ chapters: {} })} disabled={!!busy || !Object.keys(saved.chapters).length}>{tr('Board titles')}</button>
         <button className="quiet" onClick={() => copy(chapterLines(chapters), tr('the chapters'))} disabled={!chapters.length}>{tr('Copy')}</button></div>
