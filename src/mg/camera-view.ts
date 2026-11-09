@@ -24,8 +24,24 @@ export const MOVE_COLOURS = ['#7c5cff', '#22b8a6', '#e2b33c', '#e0559a', '#4c9be
 const HOLD_COLOUR = '#8a919b';
 /** How the Camera view looks at the world: degrees round (0 from +z) and above the ground, how close, and how far its
  *  centre is moved from the middle of the camera's path (world units; x and y alone on a 2D stage). */
-export interface CameraOrbit { yaw: number; pitch: number; zoom: number; pan: [number, number, number] }
-export const DEFAULT_ORBIT: CameraOrbit = { yaw: 45, pitch: 35.26, zoom: 1, pan: [0, 0, 0] };
+export interface CameraOrbit {
+  yaw: number; pitch: number; zoom: number; pan: [number, number, number];
+  /** How it looks: round the world (orbit), from behind the scene's camera (follow, third person), or straight onto a
+   *  plane of the world (xy from +z, xz from above, yz from +x), orthographic. */
+  view?: CameraViewMode;
+  /** Following: degrees round the camera from straight behind it, and above it. */
+  fyaw?: number; fpitch?: number;
+}
+export type CameraViewMode = 'orbit' | 'follow' | 'xy' | 'xz' | 'yz';
+export const DEFAULT_ORBIT: CameraOrbit = { yaw: 45, pitch: 35.26, zoom: 1, pan: [0, 0, 0], view: 'orbit', fyaw: 0, fpitch: 14 };
+/** Where each straight-on view looks from, and its up. */
+const PLANES: Record<'xy' | 'xz' | 'yz', { dir: [number, number, number]; up: [number, number, number]; yaw: number; pitch: number }> = {
+  xy: { dir: [0, 0, 1], up: [0, 1, 0], yaw: 0, pitch: 2 },
+  xz: { dir: [0, 1, 0], up: [0, 0, -1], yaw: 0, pitch: 89 },
+  yz: { dir: [1, 0, 0], up: [0, 1, 0], yaw: 90, pitch: 2 },
+};
+/** The orbit that turns on from a straight-on view (a ⌘-drag starts from where it was looking). */
+export const orbitFrom = (o: CameraOrbit): CameraOrbit => o.view === 'xy' || o.view === 'xz' || o.view === 'yz' ? { ...o, view: 'orbit', yaw: PLANES[o.view].yaw, pitch: PLANES[o.view].pitch } : o;
 /** How a drag moves the view, from the last drawing: the world's directions right and up on screen, and world units
  *  per canvas pixel. A drag of dx, dy canvas px moves pan by −right·dx·perPx + up·dy·perPx. */
 export interface CameraNav { right: [number, number, number]; up: [number, number, number]; perPx: number }
@@ -108,7 +124,7 @@ export function paintCameraView(c: CanvasRenderingContext2D, ms: MotionScene | n
   } finally { c.restore(); }
 }
 
-const ORANGE = 0xe8603c, CAMERA = 0xffffff;
+const ORANGE = 0xe8603c, CAMERA = 0xffffff, MARK = '#34d2e8';
 
 // Materials shared by every drawing (one shader each, compiled once), and each world's helpers kept between frames: the
 // path, its moves and the picked stretch built again only when they change; the camera at the playhead only moved.
@@ -187,10 +203,11 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
     h = { key, still, cam: new THREE.Group(), camFov: NaN, aim, target, size: diag * .014 };
     helpersOf.set(r, h);
   }
-  // the camera at the playhead: a small marker, moved each frame, built again only when its field of view changes
+  // the camera at the playhead: the short cone it sees (in the world, moved each frame, built again only when its field
+  // of view changes) and a small glyph at its eye drawn over the picture, the same size at any zoom
   const v = frame.view3d ?? [0, 60, 80, 0, 0, 0, 35];
   const fov = v[7] && v[7] > 0 ? 40 : v[6];
-  if (Math.abs(fov - h.camFov) > .05) { disposeTree(h.cam); h.cam = cameraIcon([0, 0, 0, 0, 0, -1, fov] as View3D, h.size, aspect, CAMERA, 1); h.camFov = fov; }
+  if (Math.abs(fov - h.camFov) > .05) { disposeTree(h.cam); h.cam = frustum(fov, aspect, diag * .035, MARK); h.camFov = fov; }
   h.cam.position.set(v[0], v[1], v[2]); h.cam.lookAt(v[3], v[4], v[5]); h.cam.rotateY(Math.PI);
   const pos = h.aim.geometry.getAttribute('position') as THREE.BufferAttribute;
   pos.setXYZ(0, v[0], v[1], v[2]); pos.setXYZ(1, v[3], v[4], v[5]); pos.needsUpdate = true;
@@ -201,11 +218,30 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   // into the corner of the world's canvas that has that shape
   const W = r.canvas.width, H = r.canvas.height, CW = c.canvas.width, CH = c.canvas.height, k = CW / Math.max(1, CH);
   const [vw, vh] = k >= W / H ? [W, Math.max(1, Math.round(W / k))] : [Math.max(1, Math.round(H * k)), H];
-  const yaw = THREE.MathUtils.degToRad(orbit.yaw), pitch = THREE.MathUtils.degToRad(Math.min(89, Math.max(2, orbit.pitch)));
-  const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-  const tall = diag * .62 / Math.max(.05, orbit.zoom);
-  const out = new THREE.OrthographicCamera(-tall * k / 2, tall * k / 2, tall / 2, -tall / 2, -diag * 10, diag * 10);
-  out.position.copy(centre).addScaledVector(dir, diag * 2); out.up.set(0, 1, 0); out.lookAt(centre); out.updateProjectionMatrix(); out.updateMatrixWorld();
+  const mode = orbit.view ?? 'orbit', eye = new THREE.Vector3(v[0], v[1], v[2]), aimAt = new THREE.Vector3(v[3], v[4], v[5]);
+  let out: THREE.OrthographicCamera | THREE.PerspectiveCamera, perPx: number;
+  if (mode === 'follow') {
+    // third person: behind the camera and a little above it (turned round it by fyaw, fpitch), looking where it looks
+    const fwd = aimAt.clone().sub(eye).normalize(), Y = new THREE.Vector3(0, 1, 0);
+    const dist = THREE.MathUtils.clamp(eye.distanceTo(aimAt) * .35, diag * .03, diag * .3) / Math.max(.05, orbit.zoom);
+    const back = fwd.clone().negate().applyAxisAngle(Y, THREE.MathUtils.degToRad(orbit.fyaw ?? 0));
+    const side = new THREE.Vector3().crossVectors(back, Y);
+    if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+    back.applyAxisAngle(side.normalize(), THREE.MathUtils.degToRad(THREE.MathUtils.clamp(orbit.fpitch ?? 14, -80, 80)));
+    const lens = Math.min(75, (fov || 35) * 1.4), pc = new THREE.PerspectiveCamera(lens, k, dist * .02, diag * 20);
+    pc.position.copy(eye).addScaledVector(back, dist); pc.up.set(0, 1, 0); pc.lookAt(eye.clone().addScaledVector(fwd, dist * .8));
+    pc.updateProjectionMatrix(); pc.updateMatrixWorld();
+    out = pc; perPx = 2 * dist * Math.tan(THREE.MathUtils.degToRad(lens) / 2) / Math.max(1, CH);
+  } else {
+    // round the world's centre, or straight onto one of its planes: orthographic, fitted to the world and the path
+    const plane = mode === 'orbit' ? null : PLANES[mode];
+    const yaw = THREE.MathUtils.degToRad(orbit.yaw), pitch = THREE.MathUtils.degToRad(Math.min(89, Math.max(2, orbit.pitch)));
+    const dir = plane ? new THREE.Vector3(...plane.dir) : new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    const tall = diag * .62 / Math.max(.05, orbit.zoom);
+    const oc = new THREE.OrthographicCamera(-tall * k / 2, tall * k / 2, tall / 2, -tall / 2, -diag * 10, diag * 10);
+    oc.position.copy(centre).addScaledVector(dir, diag * 2); oc.up.set(...(plane?.up ?? [0, 1, 0])); oc.lookAt(centre); oc.updateProjectionMatrix(); oc.updateMatrixWorld();
+    out = oc; perPx = tall / Math.max(1, CH);
+  }
 
   // the shadows the camera's picture just worked out serve this view too (they do not depend on where it looks from);
   // the fog is thinned to nothing rather than taken away, which would switch every material's shader and back each frame
@@ -220,20 +256,44 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   c.imageSmoothingQuality = 'high';
   c.drawImage(r.canvas, 0, 0, vw, vh, 0, 0, CW, CH);
   // labels: each move's clip where it starts, in its colour, and the camera's own
-  const screen = (p: THREE.Vector3): [number, number] => { const q = p.clone().project(out); return [(q.x + 1) / 2 * CW / dpr, (1 - q.y) / 2 * CH / dpr]; };
+  const project = (p: THREE.Vector3) => p.clone().project(out), seen = (q: THREE.Vector3) => q.z > -1 && q.z < 1;
+  const screen = (p: THREE.Vector3): [number, number] => { const q = project(p); return [(q.x + 1) / 2 * CW / dpr, (1 - q.y) / 2 * CH / dpr]; };
   c.scale(dpr, dpr);
   c.font = '500 11px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
   const picked = range ? new Set(movesIn(moves, range).map(m => m.id)) : new Set<string>();
   for (const m of moves) {
-    const w = eyeAt(m.from); if (!w || m.still) continue;
+    const w = eyeAt(m.from); if (!w || m.still || !seen(project(new THREE.Vector3(w[0], w[1], w[2])))) continue;
     const [x, y] = screen(new THREE.Vector3(w[0], w[1], w[2]));
     label(c, m.id, x + 7, y - 4, picked.has(m.id) ? '#ff8a66' : m.colour);
   }
-  const [cx, cy] = screen(new THREE.Vector3(v[0], v[1], v[2]));
-  label(c, `${s.toFixed(1)} s`, cx + 10, cy + 18, '#ffffff');
+  if (seen(project(eye))) {
+    const [cx, cy] = screen(eye), ahead = screen(eye.clone().addScaledVector(aimAt.clone().sub(eye).normalize(), diag * .01));
+    glyph(c, cx, cy, Math.atan2(ahead[1] - cy, ahead[0] - cx));
+    label(c, `${s.toFixed(1)} s`, cx + 12, cy + 20, '#ffffff');
+  }
   const right = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 1);
   axes(c, CH / dpr, ([x, y, z]) => [x * right.x + y * right.y + z * right.z, -(x * up.x + y * up.y + z * up.z)], ['X', 'Y', 'Z']);
-  return { right: right.toArray() as [number, number, number], up: up.toArray() as [number, number, number], perPx: tall / Math.max(1, CH) };
+  return { right: right.toArray() as [number, number, number], up: up.toArray() as [number, number, number], perPx };
+}
+
+/** The camera's glyph at its eye, pointing the way it looks on screen: a small body and lens, cyan in a dark outline. */
+function glyph(c: CanvasRenderingContext2D, x: number, y: number, angle: number) {
+  c.save(); c.translate(x, y); c.rotate(angle);
+  c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#0b0c0e'; c.fillStyle = MARK;
+  c.beginPath(); c.roundRect(-13, -5, 10, 10, 2); c.moveTo(-3, -2.5); c.lineTo(5, -6); c.lineTo(5, 6); c.lineTo(-3, 2.5); c.closePath();
+  c.stroke(); c.fill();
+  c.restore();
+}
+
+/** The short cone a camera sees, its tip at the origin looking down −z (a camera's front), set at the eye each frame. */
+function frustum(fov: number, aspect: number, d: number, colour: string) {
+  const h = Math.tan(THREE.MathUtils.degToRad(fov) / 2) * d, w = h * aspect;
+  const corners = [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => new THREE.Vector3(x, y, -d)), o = new THREE.Vector3();
+  const pts: THREE.Vector3[] = [];
+  for (let i = 0; i < 4; i++) pts.push(o, corners[i], corners[i], corners[(i + 1) % 4]);
+  const g = new THREE.Group(), lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lineMat(colour, .95));
+  lines.renderOrder = 12; g.add(lines);
+  return g;
 }
 
 /** Which way the world's axes point, in the pane's bottom left: X red, Y green, Z blue (the far ones fainter). */

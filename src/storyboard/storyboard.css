@@ -4105,3 +4105,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .camera-say-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .camera-covers { color: var(--soft); font-family: "DM Mono", ui-monospace, monospace; font-size: var(--text-caption); }
 .camera-covers b { color: #ff8a66; font-weight: 500; }
+/* The Camera view's path pane: how it looks, a row of small buttons in its top left, over the picture. */
+.sb .camera-views { position: absolute; top: 8px; left: 8px; z-index: 2; display: flex; padding: 2px; gap: 2px; border-radius: 7px; background: rgb(11 12 14 / .72); backdrop-filter: blur(6px); cursor: default; }
+.sb .camera-views button { height: 24px; min-width: 30px; padding: 0 8px; border-radius: 5px; font: 500 11px "DM Mono", ui-monospace, monospace; color: #b8bec6; }
+.sb .camera-views button:hover:not(:disabled) { color: #fff; background: rgb(255 255 255 / .08); }
+.sb .camera-views button[aria-checked="true"], .sb .camera-views button[aria-checked="true"]:hover { color: #0b0c0e; background: #34d2e8; }

@@ -58,7 +58,7 @@ import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useMotion } from '../editor/useMotion.ts';
 import { clipMotion, motionSpans } from '../editor/motion.ts';
 import { loadMotionPlayback, paintGraph, playedMotionScene, useMotionPlayback } from '../mg/playback.ts';
-import { DEFAULT_ORBIT, panBy, paintCameraView, type CameraNav } from '../mg/camera-view.ts';
+import { DEFAULT_ORBIT, orbitFrom, panBy, paintCameraView, type CameraNav, type CameraViewMode } from '../mg/camera-view.ts';
 import { CameraComments } from './CameraComments.tsx';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
@@ -414,7 +414,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   /** A drag in the Camera view's path pane: moving the view (pan) or, with ⌘/Ctrl, turning it round the world (turn);
    *  where it started, and the orbit and how a drag moved the view then. */
-  const orbitDrag = useRef<{ mode: 'pan' | 'turn'; x: number; y: number; yaw: number; pitch: number; pan: [number, number, number]; nav: CameraNav | null } | null>(null);
+  const orbitDrag = useRef<{ mode: 'pan' | 'turn' | 'around'; x: number; y: number; yaw: number; pitch: number; pan: [number, number, number]; nav: CameraNav | null } | null>(null);
+  /** How the path pane looks (its buttons): round the world, behind the camera, or straight onto a plane. */
+  const [camMode, setCamMode] = useState<CameraViewMode>('orbit');
   /** The Camera view's left pane: the camera's path over the scene, seen from outside (what it sees is the frame). */
   const outsideCanvas = useRef<HTMLCanvasElement>(null);
   const sketchCanvas = useRef<HTMLCanvasElement>(null);
@@ -1106,24 +1108,38 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               {/* the Camera view's left pane: the camera's path seen from outside; drag moves it, ⌘-drag turns it, scroll zooms, double-click resets */}
               <div className="camera-outside" hidden={shownView !== 'camera'} title={tr('Drag to move · ⌘ + drag to turn · scroll to zoom · double-click to reset')}
                 onWheel={e => { const o = live.current.orbit; o.zoom = Math.max(.1, Math.min(20, o.zoom * Math.exp(-e.deltaY * .0015))); invalidate(); }}
-                onDoubleClick={() => { live.current.orbit = { ...DEFAULT_ORBIT }; invalidate(); }}
+                onDoubleClick={() => { live.current.orbit = { ...DEFAULT_ORBIT, view: camMode }; invalidate(); }}
                 onPointerDown={e => {
                   if (e.button !== 0) return;
                   e.preventDefault();
                   e.currentTarget.setPointerCapture(e.pointerId);
-                  const o = live.current.orbit;
-                  orbitDrag.current = { mode: e.metaKey || e.ctrlKey ? 'turn' : 'pan', x: e.clientX, y: e.clientY, yaw: o.yaw, pitch: o.pitch, pan: o.pan, nav: live.current.nav };
+                  // behind the camera any drag turns round it; a ⌘-drag on a straight-on view turns it into the orbit
+                  let o = live.current.orbit;
+                  const turn = e.metaKey || e.ctrlKey;
+                  if (turn && o.view !== 'orbit' && o.view !== 'follow') { o = live.current.orbit = orbitFrom(o); setCamMode('orbit'); }
+                  const mode = o.view === 'follow' ? 'around' : turn ? 'turn' : 'pan';
+                  orbitDrag.current = { mode, x: e.clientX, y: e.clientY, yaw: mode === 'around' ? o.fyaw ?? 0 : o.yaw, pitch: mode === 'around' ? o.fpitch ?? 14 : o.pitch, pan: o.pan, nav: live.current.nav };
                 }}
                 onPointerMove={e => {
                   const od = orbitDrag.current;
                   if (!od || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
                   const o = live.current.orbit, dx = e.clientX - od.x, dy = e.clientY - od.y;
-                  if (od.mode === 'turn') { o.yaw = od.yaw - dx * .4; o.pitch = Math.max(2, Math.min(89, od.pitch + dy * .3)); }
+                  if (od.mode === 'around') { o.fyaw = od.yaw - dx * .4; o.fpitch = Math.max(-80, Math.min(80, od.pitch + dy * .3)); }
+                  else if (od.mode === 'turn') { o.yaw = od.yaw - dx * .4; o.pitch = Math.max(2, Math.min(89, od.pitch + dy * .3)); }
                   else if (od.nav) { const dpr = Math.min(2, window.devicePixelRatio || 1); o.pan = panBy(od.pan, od.nav, dx * dpr, dy * dpr); }
                   invalidate();
                 }}
                 onPointerUp={e => { orbitDrag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}>
                 <canvas ref={outsideCanvas} aria-label={tr('The scene’s camera seen from outside, with its path')} />
+                {/* how the pane looks: round the world, from behind the camera, or straight onto a plane (3D scenes) */}
+                <div className="camera-views" role="radiogroup" aria-label={tr('Camera view')} onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
+                  {([['orbit', tr('Free'), tr('Round the world: drag moves, ⌘ + drag turns')], ['follow', tr('Behind'), tr('Behind the camera, third person: drag turns round it, scroll moves closer')],
+                    ['xy', 'XY', tr('Straight onto the XY plane (from the front)')], ['xz', 'XZ', tr('Straight onto the XZ plane (from above)')], ['yz', 'YZ', tr('Straight onto the YZ plane (from the side)')]] as [CameraViewMode, string, string][]).map(([m, label, title]) => {
+                    const flat = !!s && graphs.get(s.id)?.shown().seq.dim !== '3d';
+                    return <button key={m} type="button" role="radio" aria-checked={camMode === m} disabled={flat && m !== 'orbit'} title={flat && m !== 'orbit' ? tr('For 3D scenes') : title}
+                      onClick={() => { live.current.orbit = { ...DEFAULT_ORBIT, view: m }; setCamMode(m); invalidate(); }}>{label}</button>;
+                  })}
+                </div>
               </div>
               <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}`} data-inspect={selectArea || undefined}
               onPointerDown={e => {
