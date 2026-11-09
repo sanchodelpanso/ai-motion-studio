@@ -1,5 +1,5 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
+import { Aperture, BookOpen, Camera as CameraIcon, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { takeClock, visualTime } from './voice-timing.ts';
@@ -58,7 +58,7 @@ import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useMotion } from '../editor/useMotion.ts';
 import { clipMotion, motionSpans } from '../editor/motion.ts';
 import { loadMotionPlayback, paintGraph, playedMotionScene, useMotionPlayback } from '../mg/playback.ts';
-import { DEFAULT_ORBIT, paintCameraView } from '../mg/camera-view.ts';
+import { DEFAULT_ORBIT, panBy, paintCameraView, type CameraNav } from '../mg/camera-view.ts';
 import { CameraComments } from './CameraComments.tsx';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
@@ -120,7 +120,6 @@ const AUDIO_TRACKS: { id: AudioTrack; label: string }[] = [{ id: 'voice', label:
 const VIEWS: { id: View; label: string; title: string }[] = [
   { id: 'render', label: tr('Render'), title: tr('Each scene as it plays in the video: the take it plays, drawn in its look, from its motion graph or rendered in Blender') },
   { id: 'graph', label: tr('Graph'), title: tr('Each scene’s motion graph, every node as its box where it plays: through the camera, or a 3D world seen from above') },
-  { id: 'camera', label: tr('Camera'), title: tr('The scene’s camera seen from outside: its path over the scene, where it is at the playhead, and its moves to pick and comment on') },
   { id: 'stills', label: tr('Stills'), title: tr('The stills the chat drew, one per beat; the scene as it plays where it has none') },
 ];
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -410,8 +409,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const audio = useRef<ProgramPlayer | null>(null);
   audio.current ??= new ProgramPlayer();
   const frame = useRef<HTMLDivElement>(null);
-  /** A drag turning the Camera view round the world: where it started, and the orbit then. */
-  const orbitDrag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
+  /** A drag in the Camera view's path pane: moving the view (pan) or, with ⌘/Ctrl, turning it round the world (turn);
+   *  where it started, and the orbit and how a drag moved the view then. */
+  const orbitDrag = useRef<{ mode: 'pan' | 'turn'; x: number; y: number; yaw: number; pitch: number; pan: [number, number, number]; nav: CameraNav | null } | null>(null);
+  /** The Camera view's left pane: the camera's path over the scene, seen from outside (what it sees is the frame). */
+  const outsideCanvas = useRef<HTMLCanvasElement>(null);
   const sketchCanvas = useRef<HTMLCanvasElement>(null);
   const takeVideo = useRef<HTMLVideoElement>(null);
   const guideCanvas = useRef<HTMLCanvasElement>(null);
@@ -525,6 +527,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** The Camera view's stretch picked for a comment, in seconds of the scene at the playhead. */
   const [cameraRange, setCameraRange] = useState<[number, number] | null>(null);
   // A board planned as a graph with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
+  /** Commenting on the camera (C in the Camera view): a click on its timeline picks a move, a drag a piece of the scene. */
+  const [cameraCommenting, setCameraCommenting] = useState(false);
+  useEffect(() => { if (!cameraCommenting) setCameraRange(null); }, [cameraCommenting]);
+  useEffect(() => { if (shownView !== 'camera') setCameraCommenting(false); }, [shownView]);
+  /** The view the Camera button goes back to. */
+  const beforeCamera = useRef<View>('render');
+  const toggleCamera = () => { if (view === 'camera') setView(beforeCamera.current); else { beforeCamera.current = view; setView('camera'); } };
   const graphFrame = doc.plan === 'graph' && !produced;
   // The render of a video in a look plays in the 2D animatic's scene player, with the scene's take rail, beats and
   // comments, but for a scene playing its Blender take; the board's frame shows every other scene and view.
@@ -558,7 +567,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
   // The loop reads the latest of everything through this, so it never has to restart.
   // The board's own frame shows what the scene player does not; the scene player plays on this same clock.
-  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, treeKey: '', dirty: true });
+  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, nav: null as CameraNav | null, treeKey: '', dirty: true });
   live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
@@ -597,6 +606,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const currentTime = useCallback(() => T.current, []);
 
   useEffect(() => {
+      // the Camera view's path pane, beside the frame: any shape, as big as it is shown
+      const out = outsideCanvas.current, or = out?.parentElement?.getBoundingClientRect();
+      if (out && or && or.width) { const ow = Math.round(or.width * dpr), oh = Math.round(or.height * dpr); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; } }
     const sketch = sketchCanvas.current!.getContext('2d')!, overlay = guideCanvas.current!.getContext('2d')!;
     let raf = 0, last = 0, disposed = false;
     wake.current = () => { if (!raf && !disposed) raf = requestAnimationFrame(tick); };
@@ -612,6 +624,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     const ro = new ResizeObserver(fit);
     ro.observe(frame.current!);
     const tick = (now: number) => {
+    if (outsideCanvas.current?.parentElement) ro.observe(outsideCanvas.current.parentElement);
       raf = 0;
       const L = live.current, d = L.doc;
       // Time only runs between frames of one playback, never across an idle gap.
@@ -657,13 +670,19 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         // A scene's transition in shows the scene before it, when that one is drawn here too.
         const joined = i > 0 && !(view === 'render' && L.blender[i - 1]);
         if (L.frameShown && !take) {
-          // the Camera view: the scene's camera seen from outside, its path and the stretch picked for a comment
-          if (view === 'camera') { if (!paintCameraView(sketch, playedMotionScene(d.id, s.id), local, { range: L.cameraRange, orbit: L.orbit })) { sketch.setTransform(1, 0, 0, 1, 0, 0); sketch.fillStyle = '#0b0c0e'; sketch.fillRect(0, 0, sketch.canvas.width, sketch.canvas.height); } }
-          else if (view !== 'graph') drawSketch(sketch, L.lookDoc ?? d, i, f, false, tree, joined);
+          if (view !== 'graph') drawSketch(sketch, L.lookDoc ?? d, i, f, false, tree, joined);
           // the Graph view: the scene's nodes as boxes, or an empty frame where it plays no graph
           else if (!paintGraph(sketch, d.id, s.id, local)) { sketch.setTransform(1, 0, 0, 1, 0, 0); sketch.fillStyle = '#0b0c0e'; sketch.fillRect(0, 0, sketch.canvas.width, sketch.canvas.height); }
         }
         // a 3D scene played from its graph: its nodes where its renderer drew them, so an area names them
+        // the Camera view: what the camera sees in the frame (drawn above), and beside it the camera seen from outside,
+        // its path and the stretch picked for a comment
+        const out = outsideCanvas.current;
+        if (L.frameShown && view === 'camera' && out?.width) {
+          const oc = out.getContext('2d')!;
+          L.nav = paintCameraView(oc, playedMotionScene(d.id, s.id), local, { range: L.cameraRange, orbit: L.orbit, dpr: Math.min(2, window.devicePixelRatio || 1) });
+          if (!L.nav) { oc.setTransform(1, 0, 0, 1, 0, 0); oc.fillStyle = '#0b0c0e'; oc.fillRect(0, 0, out.width, out.height); }
+        }
         if (tree && !tree.length) { const ms = playedMotionScene(d.id, s.id); for (const n of ms?.nodes?.() ?? []) { const [fw, fh] = frameOf(d); tree.push({ type: n.type, label: n.id, bounds: [n.rect[0] / fw, n.rect[1] / fh, n.rect[2] / fw, n.rect[3] / fh] }); } }
         const treeKey = inspecting ? `${i}:${f}:${view}:${L.lookDoc === null}` : '';
         if (tree && treeKey !== L.treeKey) setFrameObjects(tree);
@@ -722,6 +741,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       // Space plays and pauses wherever the focus is, but where text is typed; the other keys only from the player.
       if (e.key === ' ') { if (!typing(e.target)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) togglePlay(); } return; }
       if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
+      // C comments on the camera in the Camera view (a move whole, or a piece of the scene, picked on its timeline); Esc stops
+      if (live.current.view === 'camera' && live.current.frameShown && !typing(e.target)) {
+        if ((e.key === 'c' || e.key === 'C') && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); setCameraCommenting(v => !v); return; }
+        if (e.key === 'Escape') setCameraCommenting(false);
+      }
       if (editing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
         // Editing steps by frames, or by seconds with Shift; viewing steps from scene to scene.
         e.preventDefault();
@@ -959,6 +983,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </span>
         <PanelToggle iconOnly panel="animatic-timeline" open={timelineOpen} onToggle={() => { revealTimeline.current = !timelineOpen; setTimelineOpen(!timelineOpen); }} label={tr('Timeline')} icon={<Scissors />} />
         {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
+        <button type="button" className="panel-toggle head-icon" aria-pressed={shownView === 'camera'} disabled={!graphBased} onClick={toggleCamera}
+          aria-label={tr('Camera')} data-tooltip={graphBased ? tr('Camera: the scene’s camera from outside, its path and moves, beside what it sees; its moves on a timeline to comment on (C)') : tr('This video has no motion graph: it was made before videos were planned as graphs')}>
+          <CameraIcon />
+        </button>
           icon={<BookOpen />} />}
         <LookChip iconOnly doc={doc} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
         {!!doc.look2d && <PanelToggle iconOnly panel="build-panel" open={animaticPanel === 'build'} onToggle={() => toggleAnimaticPanel('build')} label={tr('Build')}
@@ -1067,15 +1095,31 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <div className="review-workspace board-player" hidden={!frameShown}>
         <section className="stage">
           <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onPaste={selectArea ? e => void pasteAreaImage(e) : undefined} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
-            <div className="frame-fit"><div ref={frame} className={`frame${show3d ? ' show-3d' : ''}`} data-inspect={selectArea || undefined}
-              onWheel={shownView === 'camera' && !selectArea ? e => { const o = live.current.orbit; o.zoom = Math.max(.3, Math.min(8, o.zoom * Math.exp(-e.deltaY * .0015))); invalidate(); } : undefined}
-              onPointerDown={e => {
-                // the Camera view turns round the world as it is dragged
-                if (shownView === 'camera' && !selectArea && e.button === 0 && e.target instanceof HTMLCanvasElement) {
+            <div className={`frame-fit${shownView === 'camera' ? ' camera-split' : ''}`}>
+              {/* the Camera view's left pane: the camera's path seen from outside; drag moves it, ⌘-drag turns it, scroll zooms, double-click resets */}
+              <div className="camera-outside" hidden={shownView !== 'camera'} title={tr('Drag to move · ⌘ + drag to turn · scroll to zoom · double-click to reset')}
+                onWheel={e => { const o = live.current.orbit; o.zoom = Math.max(.1, Math.min(20, o.zoom * Math.exp(-e.deltaY * .0015))); invalidate(); }}
+                onDoubleClick={() => { live.current.orbit = { ...DEFAULT_ORBIT }; invalidate(); }}
+                onPointerDown={e => {
+                  if (e.button !== 0) return;
+                  e.preventDefault();
                   e.currentTarget.setPointerCapture(e.pointerId);
-                  orbitDrag.current = { x: e.clientX, y: e.clientY, yaw: live.current.orbit.yaw, pitch: live.current.orbit.pitch };
-                  return;
-                }
+                  const o = live.current.orbit;
+                  orbitDrag.current = { mode: e.metaKey || e.ctrlKey ? 'turn' : 'pan', x: e.clientX, y: e.clientY, yaw: o.yaw, pitch: o.pitch, pan: o.pan, nav: live.current.nav };
+                }}
+                onPointerMove={e => {
+                  const od = orbitDrag.current;
+                  if (!od || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                  const o = live.current.orbit, dx = e.clientX - od.x, dy = e.clientY - od.y;
+                  if (od.mode === 'turn') { o.yaw = od.yaw - dx * .4; o.pitch = Math.max(2, Math.min(89, od.pitch + dy * .3)); }
+                  else if (od.nav) { const dpr = Math.min(2, window.devicePixelRatio || 1); o.pan = panBy(od.pan, od.nav, dx * dpr, dy * dpr); }
+                  invalidate();
+                }}
+                onPointerUp={e => { orbitDrag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}>
+                <canvas ref={outsideCanvas} aria-label={tr('The scene’s camera seen from outside, with its path')} />
+              </div>
+              <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}`} data-inspect={selectArea || undefined}
+              onPointerDown={e => {
                 if (!selectArea) return;
                 e.preventDefault();
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -1085,15 +1129,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 setShowAreaDialog(false); setHoverObject(null);
               }}
               onPointerMove={e => {
-                const od = orbitDrag.current;
-                if (od && e.currentTarget.hasPointerCapture(e.pointerId)) { const o = live.current.orbit; o.yaw = od.yaw - (e.clientX - od.x) * .4; o.pitch = Math.max(2, Math.min(89, od.pitch + (e.clientY - od.y) * .3)); invalidate(); return; }
                 if (!selectArea || !e.currentTarget.hasPointerCapture(e.pointerId) || !marquee || showAreaDialog) return;
                 const rect = e.currentTarget.getBoundingClientRect();
                 const x = (e.clientX - rect.left) / rect.width, y = (e.clientY - rect.top) / rect.height;
                 setMarquee({ ...marquee, x1: Math.max(0, Math.min(1, x)), y1: Math.max(0, Math.min(1, y)) });
               }}
               onPointerUp={e => {
-                if (orbitDrag.current) { orbitDrag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); return; }
                 if (!selectArea || !e.currentTarget.hasPointerCapture(e.pointerId) || !marquee) return;
                 e.currentTarget.releasePointerCapture(e.pointerId);
                 if (Math.abs(marquee.x1 - marquee.x0) > 0.02 && Math.abs(marquee.y1 - marquee.y0) > 0.02) {
@@ -1173,6 +1214,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
             </div></div>
             {shownView === 'camera' && s && <CameraComments ms={graphs.get(s.id) ?? null} scene={s.id} now={tenth - (play.scenes[index]?.start ?? 0)} range={cameraRange} onRange={setCameraRange}
               onSeek={t => { setPlaying(false); seek((play.scenes[index]?.start ?? 0) + t); }}
+              commenting={cameraCommenting} onCommenting={setCameraCommenting}
               onSend={async (text, [a, b]) => {
                 const start = play.scenes[index]?.start ?? 0, at = (t: number) => Math.round((dubbed ? sameMoment(start + t, dubbed, null) : start + t) * 100) / 100;
                 const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;

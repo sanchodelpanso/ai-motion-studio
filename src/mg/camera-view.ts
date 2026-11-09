@@ -1,6 +1,7 @@
 // The Camera view of the players: a scene's camera seen from outside, so the creator can see what each move does and
-// comment on one by its clips rather than describe it in words. A 3D world is drawn through its own renderer from an
-// orbit round it (isometric by default; dragged to turn, wheeled to zoom), with the camera's path over the scene as a
+// comment on one by its clips rather than describe it in words. It is the left of a split frame (what the camera sees
+// is on the right) and takes any shape. A 3D world is drawn through its own renderer from an orbit round it (isometric
+// to start; dragged to move it, ⌘-dragged to turn, wheeled to zoom), with the camera's path over the scene as a
 // tube, the stretch picked for a comment in orange, a dot where each move starts, and the camera itself where it is at
 // the playhead: a body with its lens and the cone it sees. A 2D scene is its stage from the world with the camera's
 // frame moving over it and the path of its centre. The moves are the camera node's clips, in the scene's seconds.
@@ -8,14 +9,20 @@ import * as THREE from 'three';
 import { cameraOf, evaluate } from './evaluate.ts';
 import type { MotionScene } from './playback.ts';
 import type { Renderer3D } from './render3d.ts';
-import type { FrameState, Sequence, View, View3D } from './types.ts';
+import type { FrameState, View, View3D } from './types.ts';
 import { paintWireframe } from './wireframe.ts';
 
 /** One move of the camera: its clip and when it runs in the scene (seconds from the scene's start, inside it). */
 export interface CameraMove { id: string; from: number; to: number; /** It ends where it starts: a hold. */ still: boolean }
-/** How the Camera view looks at the world: degrees round (0 from +z) and above the ground, and how close. */
-export interface CameraOrbit { yaw: number; pitch: number; zoom: number }
-export const DEFAULT_ORBIT: CameraOrbit = { yaw: 45, pitch: 35.26, zoom: 1 };
+/** How the Camera view looks at the world: degrees round (0 from +z) and above the ground, how close, and how far its
+ *  centre is moved from the middle of the camera's path (world units; x and y alone on a 2D stage). */
+export interface CameraOrbit { yaw: number; pitch: number; zoom: number; pan: [number, number, number] }
+export const DEFAULT_ORBIT: CameraOrbit = { yaw: 45, pitch: 35.26, zoom: 1, pan: [0, 0, 0] };
+/** How a drag moves the view, from the last drawing: the world's directions right and up on screen, and world units
+ *  per canvas pixel. A drag of dx, dy canvas px moves pan by −right·dx·perPx + up·dy·perPx. */
+export interface CameraNav { right: [number, number, number]; up: [number, number, number]; perPx: number }
+export const panBy = (pan: [number, number, number], nav: CameraNav, dx: number, dy: number): [number, number, number] =>
+  [0, 1, 2].map(i => pan[i] - nav.right[i] * dx * nav.perPx + nav.up[i] * dy * nav.perPx) as [number, number, number];
 
 const sceneLength = (ms: MotionScene) => ms.played.span?.length ?? ms.played.duration;
 const offset = (ms: MotionScene) => ms.played.span?.offset ?? 0;
@@ -60,33 +67,34 @@ export function cameraNoteText(words: string, o: { scene: string; range: [number
 }
 
 /**
- * The Camera view of a scene at `s` seconds into it, drawn into c (its canvas in the board's frame shape). False when
- * the scene plays no graph.
+ * The Camera view of a scene at `s` seconds into it, drawn into c, a canvas of any shape (`dpr` canvas px a CSS px, for
+ * its labels). Null when the scene plays no graph; else how a drag moves the view.
  */
-export function paintCameraView(c: CanvasRenderingContext2D, ms: MotionScene | null, s: number, o: { range?: [number, number] | null; orbit?: CameraOrbit } = {}): boolean {
-  if (!ms) return false;
+export function paintCameraView(c: CanvasRenderingContext2D, ms: MotionScene | null, s: number, o: { range?: [number, number] | null; orbit?: CameraOrbit; dpr?: number } = {}): CameraNav | null {
+  if (!ms) return null;
   const { seq, timing } = ms.shown(), frame = evaluate(seq, s + offset(ms), { timing, defs: ms.played.defs });
-  const path = pathOf(ms), moves = cameraMoves(ms);
-  if (seq.dim === '3d' && ms.world) outside3d(c, ms.world(), frame, seq, path, moves, s, o.range ?? null, o.orbit ?? DEFAULT_ORBIT);
-  else outside2d(c, frame, path, moves, s, o.range ?? null, ms.played.frame ?? [1600, 900]);
-  return true;
+  const path = pathOf(ms), moves = cameraMoves(ms), orbit = o.orbit ?? DEFAULT_ORBIT, dpr = o.dpr ?? 1;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  try {
+    if (seq.dim === '3d' && ms.world) return outside3d(c, ms.world(), frame, path, moves, s, o.range ?? null, orbit, dpr);
+    return outside2d(c, frame, path, moves, s, o.range ?? null, ms.played.frame ?? [1600, 900], orbit, dpr);
+  } finally { c.restore(); }
 }
 
 const ORANGE = 0xe8603c, CAMERA = 0x7c5cff, PATH = 0x7c5cff;
 
 /** A 3D world from an orbit round it, with the camera's path and the camera drawn into it. */
-function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState, seq: Sequence, path: Path, moves: CameraMove[], s: number, range: [number, number] | null, orbit: CameraOrbit) {
-  // the frame as it plays first: every node built and placed (and the world's canvas sized), then seen from outside
-  c.save(); c.setTransform(c.canvas.width / r.framePx[0], 0, 0, c.canvas.height / r.framePx[1], 0, 0);
-  r.draw(c, frame);
-  c.restore();
+function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState, path: Path, moves: CameraMove[], s: number, range: [number, number] | null, orbit: CameraOrbit, dpr: number): CameraNav {
+  // the frame as it plays first: every node built and placed, then seen from outside (the world's canvas keeps the size
+  // the camera's own picture beside this one gave it, so the two never resize it back and forth)
+  r.frame(frame);
   const eyes = path.view.map(v => new THREE.Vector3(v[0], v[1], v[2]));
   // fitted to where the camera goes and what it looks at (a world's ground runs far past what the scene shows)
   const box = new THREE.Box3();
   for (const v of path.view) { box.expandByPoint(new THREE.Vector3(v[0], v[1], v[2])); box.expandByPoint(new THREE.Vector3(v[3], v[4], v[5])); }
   if (box.isEmpty()) box.set(new THREE.Vector3(-50, 0, -50), new THREE.Vector3(50, 40, 50));
   box.expandByScalar(Math.max(4, box.getSize(new THREE.Vector3()).length() * .12));
-  const centre = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()), diag = Math.max(1, size.length());
+  const centre = box.getCenter(new THREE.Vector3()).add(new THREE.Vector3(...orbit.pan)), size = box.getSize(new THREE.Vector3()), diag = Math.max(1, size.length());
 
   const helpers = new THREE.Group(), own: { dispose(): void }[] = [];
   const mat = <M extends THREE.Material>(m: M) => { m.depthTest = false; m.transparent = true; own.push(m); return m; };
@@ -120,8 +128,10 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   aim.computeLineDistances(); aim.renderOrder = 11; helpers.add(aim);
   dot(new THREE.Vector3(v[3], v[4], v[5]), thin * 2, CAMERA, .8);
 
-  // the orbit's camera: orthographic, round the world's centre, fitted to it and the path
-  const W = r.canvas.width, H = r.canvas.height, k = W / H;
+  // the orbit's camera: orthographic, round the world's centre, fitted to it and the path, in the pane's shape; drawn
+  // into the corner of the world's canvas that has that shape
+  const W = r.canvas.width, H = r.canvas.height, CW = c.canvas.width, CH = c.canvas.height, k = CW / Math.max(1, CH);
+  const [vw, vh] = k >= W / H ? [W, Math.max(1, Math.round(W / k))] : [Math.max(1, Math.round(H * k)), H];
   const yaw = THREE.MathUtils.degToRad(orbit.yaw), pitch = THREE.MathUtils.degToRad(Math.min(89, Math.max(2, orbit.pitch)));
   const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
   const tall = diag * .62 / Math.max(.2, orbit.zoom);
@@ -130,25 +140,27 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
 
   const scene = r.scene, fog = scene.fog;
   scene.fog = null; scene.add(helpers);
+  r.renderer.setViewport(0, H - vh, vw, vh);
   try { r.renderer.render(scene, out); }
-  finally { scene.remove(helpers); scene.fog = fog; for (const x of own) x.dispose(); }
-  const [FW, FH] = r.framePx;
-  c.save(); c.setTransform(c.canvas.width / FW, 0, 0, c.canvas.height / FH, 0, 0);
-  c.drawImage(r.canvas, 0, 0, FW, FH);
+  finally { r.renderer.setViewport(0, 0, W, H); scene.remove(helpers); scene.fog = fog; for (const x of own) x.dispose(); }
+  c.fillStyle = '#0b0c0e'; c.fillRect(0, 0, CW, CH);
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(r.canvas, 0, 0, vw, vh, 0, 0, CW, CH);
   // labels: each move's clip where it starts, and the camera's own
-  const screen = (p: THREE.Vector3): [number, number] => { const q = p.clone().project(out); return [(q.x + 1) / 2 * FW, (1 - q.y) / 2 * FH]; };
-  c.font = '500 14px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
+  const screen = (p: THREE.Vector3): [number, number] => { const q = p.clone().project(out); return [(q.x + 1) / 2 * CW, (1 - q.y) / 2 * CH]; };
+  c.scale(dpr, dpr);
+  const css = ([x, y]: [number, number]): [number, number] => [x / dpr, y / dpr];
+  c.font = '500 12px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
   const picked = range ? new Set(movesIn(moves, range).map(m => m.id)) : new Set<string>();
   for (const m of moves) {
     const w = eyeAt(m.from); if (!w || m.still) continue;
-    const [x, y] = screen(new THREE.Vector3(w[0], w[1], w[2]));
+    const [x, y] = css(screen(new THREE.Vector3(w[0], w[1], w[2])));
     label(c, m.id, x + 8, y - 6, picked.has(m.id) ? '#ff8a66' : '#c9b8ee');
   }
-  const [cx, cy] = screen(new THREE.Vector3(v[0], v[1], v[2]));
+  const [cx, cy] = css(screen(new THREE.Vector3(v[0], v[1], v[2])));
   label(c, `camera · ${s.toFixed(1)} s`, cx + 14, cy + 22, '#ffffff');
-  hint(c, FW, FH, 'Camera view · drag to turn, wheel to zoom');
-  c.restore();
-  void seq;
+  const right = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 1);
+  return { right: right.toArray() as [number, number, number], up: up.toArray() as [number, number, number], perPx: tall / Math.max(1, CH) };
 }
 
 /** A camera as a small body with its lens, and the cone it sees out to `size` × 2.4, set at the view's eye, aimed at its target. */
@@ -176,25 +188,27 @@ function cameraIcon(v: View3D, size: number, aspect: number, colour: number, opa
 }
 
 /** A 2D scene's stage from the world, the camera's frame on it, and the path of the frame's centre. */
-function outside2d(c: CanvasRenderingContext2D, frame: FrameState, path: Path, moves: CameraMove[], s: number, range: [number, number] | null, [FW, FH]: [number, number]) {
+function outside2d(c: CanvasRenderingContext2D, frame: FrameState, path: Path, moves: CameraMove[], s: number, range: [number, number] | null, [FW, FH]: [number, number], orbit: CameraOrbit, dpr: number): CameraNav {
   // the world seen so the camera's whole path (each frame's corners) fits, with a margin
   const xs: number[] = [], ys: number[] = [];
   for (const v of path.view as View[]) { const hw = FW / 2 / v[2], hh = FH / 2 / v[2]; xs.push(v[0] - hw, v[0] + hw); ys.push(v[1] - hh, v[1] + hh); }
   const x0 = Math.min(...xs, 0), x1 = Math.max(...xs, FW), y0 = Math.min(...ys, 0), y1 = Math.max(...ys, FH);
-  const zoom = Math.min(1600 * .86 / (x1 - x0), 900 * .86 / (y1 - y0)), world: View = [(x0 + x1) / 2, (y0 + y1) / 2, zoom];
-  const k = c.canvas.width / 1600;
-  c.save(); c.setTransform(k, 0, 0, k, 0, 0);
+  const zoom = Math.min(1600 * .86 / (x1 - x0), 900 * .86 / (y1 - y0)) * orbit.zoom, world: View = [(x0 + x1) / 2 + orbit.pan[0], (y0 + y1) / 2 + orbit.pan[1], zoom];
+  // the 1600 × 900 stage fitted into the pane, centred, the rest of the pane its ground
+  const CW = c.canvas.width, CH = c.canvas.height, k = Math.min(CW / 1600, CH / 900);
+  c.fillStyle = '#0b0c0e'; c.fillRect(0, 0, CW, CH);
+  c.setTransform(k, 0, 0, k, (CW - 1600 * k) / 2, (CH - 900 * k) / 2);
   paintWireframe(c, frame, { mode: 'world', world, selected: 'camera' });
   const S = ([x, y]: [number, number]): [number, number] => [800 + (x - world[0]) * zoom, 450 + (y - world[1]) * zoom];
   const line = (pts: [number, number][], colour: string, width: number) => { if (pts.length < 2) return; c.strokeStyle = colour; c.lineWidth = width; c.beginPath(); pts.map(S).forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke(); };
   const centres = (path.view as View[]).map(v => [v[0], v[1]] as [number, number]);
   line(centres, '#d9dde3aa', 2);
   if (range) line(centres.filter((_, i) => path.t[i] >= range[0] && path.t[i] <= range[1]), '#e8603c', 4);
-  c.font = '500 14px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
+  c.font = '500 14px "DM Mono", ui-monospace, monospace'; void dpr; c.textBaseline = 'bottom';
   const atT = (t: number) => { let i = 0; while (i < path.t.length - 1 && path.t[i + 1] <= t) i++; return centres[i]; };
   for (const m of moves) { if (m.still) continue; const p = atT(m.from); if (!p) continue; const [a, b] = S(p); c.fillStyle = '#a58bd8'; c.beginPath(); c.arc(a, b, 5, 0, Math.PI * 2); c.fill(); label(c, m.id, a + 8, b - 6, '#c9b8ee'); }
-  hint(c, 1600, 900, `Camera view · ${s.toFixed(1)} s`);
-  c.restore();
+  void s;
+  return { right: [1, 0, 0], up: [0, -1, 0], perPx: 1 / (zoom * k) };
 }
 
 function dedupe(pts: THREE.Vector3[]) { return pts.filter((p, i) => !i || p.distanceToSquared(pts[i - 1]) > 1e-6); }
@@ -202,9 +216,4 @@ function label(c: CanvasRenderingContext2D, text: string, x: number, y: number, 
   const w = c.measureText(text).width;
   c.fillStyle = '#0b0c0ecc'; c.fillRect(x - 4, y - 17, w + 8, 20);
   c.fillStyle = colour; c.fillText(text, x, y);
-}
-function hint(c: CanvasRenderingContext2D, W: number, H: number, text: string) {
-  c.font = '500 14px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
-  label(c, text, 16, H - 14, '#9aa2ad');
-  void W;
 }
