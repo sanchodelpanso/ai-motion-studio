@@ -57,7 +57,7 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
     const base = graph.timing.solved.get(c.id);
     if (!base) return;
     const own = new Set(momentOf(p.seq, c.id).map(x => x.id));
-    const edges = [...graph.timing.solved].filter(([id]) => !own.has(id)).flatMap(([, w]) => w);
+    const edges = [...graph.timing.solved].filter(([id]) => !own.has(id)).flatMap(([, w]) => w).filter(Number.isFinite);
     const x0 = e.clientX, head = time() - start;
     let last: { ops: Op[]; label: string } | null = null;
     const move = (ev: PointerEvent) => {
@@ -106,7 +106,8 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
     {rows.map((id, r) => <span key={id} className="graph-name" style={{ left: x(0) + 2, top: GRAPH_HEAD + r * GRAPH_ROW }}>{id}</span>)}
     {seq.clips.map(c => {
       const r = rows.indexOf(c.target), w = solved.get(c.id);
-      if (r < 0 || !w) return null;
+      // a clip the timing could not place (its window comes back null over JSON) has nowhere to show
+      if (r < 0 || !w || !Number.isFinite(w[0]) || !Number.isFinite(w[1])) return null;
       const node = p.seq.instances.find(n => n.id === c.target), left = x(w[0]), width = Math.max(3, (w[1] - w[0]) * zoom);
       return <div key={c.id} className={`graph-clip${c.by === 'hand' ? ' hand' : ''}${readOnly ? '' : ' movable'}`} style={{ left, width, top: GRAPH_HEAD + r * GRAPH_ROW + 2, height: GRAPH_ROW - 4, background: node ? typeColour(node.type) : undefined }}
         title={`${c.target} · ${c.id}: ${verbText(c)} · ${w[0].toFixed(2)}–${w[1].toFixed(2)} s${c.moment ? ` · ${tr('moment')} ${c.moment}` : ''}${c.by === 'hand' ? ` · ${tr('timed by hand')}` : ''}${readOnly ? '' : `\n${tr('Drag to move its moment onto a word; drag its end to stretch it (⌥ free seconds, Shift no snapping, Esc puts it back).')}`}`}

@@ -35,7 +35,9 @@ export function layout(seq: Sequence): Map<string, Window> {
       return place(c);
     };
     const r = clip.start;
-    const start = isWord(r) || 'at' in r ? r.at : 'after' in r ? other(r.after)[1] + (r.gap ?? 0) : other(r.with)[0] + (r.offset ?? 0);
+    // a word without its place in the drawing (a copy or an edit that left it out) starts at 0 here: the solver still
+    // lands it on its word, and a window of NaN would reach the players and the timeline as null
+    const start = isWord(r) || 'at' in r ? (Number.isFinite(r.at) ? r.at : 0) : 'after' in r ? other(r.after)[1] + (r.gap ?? 0) : other(r.with)[0] + (r.offset ?? 0);
     open.delete(clip.id);
     const w: Window = [ms(start), ms(start + clip.length)];
     out.set(clip.id, w);
