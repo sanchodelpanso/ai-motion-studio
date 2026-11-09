@@ -14,17 +14,15 @@ const idOf = (text: string) => {
   return id;
 };
 
-/** The long video's numbers and retention into the setup; the curves are replaced only when YouTube gave some. */
-const withLong = (s: ShortsState, m: VideoMetrics): ShortsState => ({
-  ...s, setup: {
-    ...s.setup, video: m.video, stats: m.stats, views: m.stats.live.views, updated: Date.now(),
-    ...(m.curves.length && { curves: m.curves, files: [], curvesFrom: 'api' as const }),
-  },
-});
+/** The long video's numbers and retention into the setup (fields of the older CSV setup dropped). */
+const withLong = (s: ShortsState, m: VideoMetrics): ShortsState => {
+  const { files: _, curvesFrom: __, views: ___, ...setup } = s.setup as ShortsState['setup'] & { files?: unknown; curvesFrom?: unknown; views?: unknown };
+  return { ...s, setup: { ...setup, video: m.video, stats: m.stats, curves: m.curves, updated: Date.now() } };
+};
 
 /** Links the board to its long video on YouTube (a link or an id) and reads its numbers; null unlinks it. */
 export async function linkVideo(board: string, text: string | null): Promise<ShortsState> {
-  if (text === null) return updateShorts(board, s => { const { video: _, stats: __, ...setup } = s.setup; return { ...s, setup: { ...setup, updated: Date.now() } }; });
+  if (text === null) return updateShorts(board, s => { const { video: _, stats: __, ...setup } = s.setup; return { ...s, setup: { ...setup, curves: [], updated: Date.now() } }; });
   const m = await videoMetrics(idOf(text));
   return updateShorts(board, s => withLong(s, m));
 }

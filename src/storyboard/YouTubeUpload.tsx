@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { lang, tr } from '../i18n/index.ts';
 import { shortsApi, youtubeApi, type ShortsView, type YoutubeConnection } from './api.ts';
 import RetentionChart from './RetentionChart.tsx';
+import VideoPicker from './VideoPicker.tsx';
 import { clockOf, mainCurve, retentionRows } from './shorts.ts';
 import type { StoryboardDoc } from './types.ts';
 import {
@@ -22,8 +23,7 @@ const seconds1 = (v: number) => Math.round(v * 10) / 10;
 
 export default function YouTubeUpload({ doc, view, onView }: Props) {
   const [conn, setConn] = useState<YoutubeConnection | null>(null);
-  const [uploads, setUploads] = useState<YoutubeVideo[] | null>(null);
-  const [link, setLink] = useState('');
+  const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [setupOpen, setSetupOpen] = useState(false);
@@ -36,7 +36,6 @@ export default function YouTubeUpload({ doc, view, onView }: Props) {
     window.addEventListener('focus', back);
     return () => window.removeEventListener('focus', back);
   }, []);
-  useEffect(() => { if (conn?.connected && !uploads) youtubeApi.videos().then(r => setUploads(r.videos), e => setError((e as Error).message)); }, [conn?.connected]);
 
   const run = async (what: string, call: () => Promise<unknown>) => {
     setBusy(what); setError('');
@@ -74,23 +73,18 @@ export default function YouTubeUpload({ doc, view, onView }: Props) {
         <h2 id="yt-upload-h">{tr('The video')}</h2>
         <span className="hint">{video ? tr('the board\'s video, its edits and its numbers') : tr('link the board to its video to read its numbers and retention')}</span>
         <Connection conn={conn} busy={busy} onConnect={connect} onSetup={() => setSetupOpen(true)}
-          onDisconnect={() => run('disconnect', async () => { setConn(await youtubeApi.disconnect()); setUploads(null); })} />
+          onDisconnect={() => run('disconnect', async () => { setConn(await youtubeApi.disconnect()); })} />
       </div>
 
       {video
         ? <LinkedVideo video={video} stats={stats} busy={busy} connected={!!conn?.connected}
           onRefresh={() => run('refresh', () => shortsApi.refreshYoutube(doc.id))}
           onUnlink={() => { if (confirm(tr('Unlink “{title}” from this board? Its numbers are forgotten; the retention stays until replaced.', { title: video.title }))) run('unlink', () => shortsApi.setup(doc.id, { video: null })); }} />
-        : <form className="yt-link" onSubmit={e => { e.preventDefault(); if (link.trim()) run('link', () => shortsApi.setup(doc.id, { video: link.trim() })).then(() => setLink('')); }}>
-          {uploads?.length
-            ? <select value="" disabled={!!busy} aria-label={tr('The channel\'s uploads')} onChange={e => e.target.value && run('link', () => shortsApi.setup(doc.id, { video: e.target.value }))}>
-              <option value="">{tr('Pick from the channel\'s uploads…')}</option>
-              {uploads.filter(u => u.seconds > 180).map(u => <option key={u.id} value={u.id}>{u.title} · {youtubeTime(u.seconds)} · {dateOf(u.publishedAt)}</option>)}
-            </select>
-            : null}
-          <input value={link} onChange={e => setLink(e.target.value)} placeholder={tr('or paste its link: youtube.com/watch?v=…')} aria-label={tr('The video\'s YouTube link')} disabled={!conn?.connected || !!busy} />
-          <button className="go" type="submit" disabled={!conn?.connected || !link.trim() || !!busy}>{busy === 'link' ? tr('Linking…') : tr('Link')}</button>
-        </form>}
+        : <p className="yt-video-head"><span className="hint">{conn?.connected ? tr('Not linked yet.') : tr('Connect YouTube first, then link the video.')}</span>
+          <span className="row-actions"><button className="go" onClick={() => setPicking(true)} disabled={!conn?.connected || !!busy}>{busy === 'link' ? tr('Linking…') : tr('Pick the video…')}</button></span></p>}
+      {picking && <VideoPicker kind="long" title={tr('Which upload is this board?')} seconds={length}
+        linked={Object.fromEntries(shorts.filter(p => p.youtube).map(p => [p.youtube!.video.id, p.title]))}
+        onClose={() => setPicking(false)} onPick={id => { setPicking(false); run('link', () => shortsApi.setup(doc.id, { video: id })); }} />}
 
       <Edits doc={doc} pieces={pieces} custom={!!setup.pieces?.length} youtubeSeconds={video?.seconds} busy={!!busy || !!view.status.job} onSave={savePieces} />
       {error && <p className="error" role="alert">{error}</p>}
@@ -100,7 +94,7 @@ export default function YouTubeUpload({ doc, view, onView }: Props) {
 
     {main && length > 0 && <RetentionChart rows={retentionRows(setup.curves, pieces)} length={length}
       joins={placed(pieces).slice(1).map(p => p.start)}
-      heading={setup.curvesFrom === 'api' && stats?.through ? tr('Audience retention · through {d}', { d: stats.through }) : tr('Audience retention')} />}
+      heading={stats?.through ? tr('Audience retention · through {d}', { d: stats.through }) : tr('Audience retention')} />}
     {shorts.some(p => p.youtube) && <ShortsOnYoutube view={view} />}
   </>;
 }

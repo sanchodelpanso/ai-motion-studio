@@ -186,8 +186,8 @@ export async function listUploads(): Promise<YoutubeVideo[]> {
   const list = await data<{ items?: { contentDetails: { videoId: string } }[] }>('playlistItems', { part: 'contentDetails', playlistId: uploads, maxResults: '50' });
   const ids = (list.items ?? []).map(i => i.contentDetails.videoId);
   if (!ids.length) return [];
-  const videos = await data<{ items?: VideoItem[] }>('videos', { part: 'snippet,contentDetails,status', id: ids.join(',') });
-  return (videos.items ?? []).map(videoOf).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const videos = await data<{ items?: VideoItem[] }>('videos', { part: 'snippet,contentDetails,status,statistics', id: ids.join(',') });
+  return (videos.items ?? []).map(v => ({ ...videoOf(v), views: Number(v.statistics?.viewCount ?? 0) || 0 })).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 /** One of the channel's own videos, with its live counts; refused for another channel's (YouTube gives no Analytics for it). */

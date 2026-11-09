@@ -142,7 +142,7 @@ export function youtubeId(text: string): string | null {
 // ---- What YouTube says about a video ----
 
 /** A video on the channel, as the Data API lists it. */
-export interface YoutubeVideo { id: string; title: string; publishedAt: string; seconds: number; thumbnail?: string; privacy?: string }
+export interface YoutubeVideo { id: string; title: string; publishedAt: string; seconds: number; thumbnail?: string; privacy?: string; /** In upload lists: its views then. */ views?: number }
 
 /** A video's numbers. `live` is the Data API's (minutes behind); `totals` and `days` are the Analytics API's, 2–3 days behind. */
 export interface YoutubeStats {

@@ -1,6 +1,6 @@
 // Vertical Shorts cut from the board, picked from its YouTube retention (tools/shorts.ts).
 import type { ShotEngine } from '../../src/storyboard/api.ts';
-import { MAX_NOTE, MAX_PASSES, MAX_SHORTS, mergeCurves, parseRetentionCsv, shortDuration, type ShortSegment, type ShortsSetup } from '../../src/storyboard/shorts.ts';
+import { MAX_NOTE, MAX_PASSES, MAX_SHORTS, shortDuration, type ShortSegment, type ShortsSetup } from '../../src/storyboard/shorts.ts';
 import { readBody, reply, type Routes } from '../http.ts';
 import { serveFile } from '../serve-file.ts';
 import { addComment, cancelShorts, changeComment, deleteShort, editShort, readShorts, shortFile, shortsStatus, startReframe, startReview, startSuggest, updateShorts } from '../shorts.ts';
@@ -9,7 +9,7 @@ import { readStoryboard } from '../storyboard-store.ts';
 import { normalizePieces } from '../../src/storyboard/upload.ts';
 import { ENGINES } from './common.ts';
 
-const MAX_CSV = 2_000_000;
+const MAX_BODY = 200_000;
 
 /** The fields a body may carry; anything else is refused, so a misspelt one is not silently ignored. */
 function unknown(body: Record<string, unknown>, allowed: string[]): string | null {
@@ -29,10 +29,9 @@ function engineErrors(body: Record<string, unknown>): string | null {
  *   GET    /api/storyboards/<name>/shorts            {setup, shorts, status}: the retention and the Shorts picked so far
  *          (their stretches, camera keys, comments and review passes); ?view=summary for a line a Short (its stretches,
  *          length, open comments, passes and the last verdict); ?short=<id> for one Short whole
- *   PUT    …/shorts/setup {offset?, length?, pieces?, video?, views?, files?: [{name, text}]}: how the upload was cut from
- *          the board, as pieces played in order ([{from, to}] board seconds, or {extra: seconds, label?} for footage only
- *          on YouTube; null goes back to offset/length), the video on YouTube (a link or id, read at once; null unlinks),
- *          and YouTube Studio's retention CSVs (they replace the curves kept)
+ *   PUT    …/shorts/setup {offset?, length?, pieces?, video?}: how the upload was cut from the board, as pieces played
+ *          in order ([{from, to}] board seconds, or {extra: seconds, label?} for footage only on YouTube; null goes back
+ *          to offset/length), and the video on YouTube (a link or id, read at once with its retention; null unlinks)
  *   POST   …/shorts/youtube {short?}: the linked videos' numbers read again from YouTube (the long video's retention
  *          replaces the curves), or one Short's; {…state, errors}
  *   POST   …/shorts/suggest {engine, model, effort?, count?, note?, passes?}: pick and frame up to 5 Shorts, each then
@@ -54,7 +53,7 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
   if (asked.some(k => !reading || (k !== 'view' && k !== 'short')) || (params.has('view') && params.get('view') !== 'summary'))
     return reply(res, 400, { error: `Only GET …/shorts takes a query: ?view=summary or ?short=<id> (got ${asked.join(', ')}).` });
   const body = async () => {
-    const b = JSON.parse(await readBody(req, MAX_CSV * 2) || '{}') as unknown;
+    const b = JSON.parse(await readBody(req, MAX_BODY) || '{}') as unknown;
     if (!b || typeof b !== 'object' || Array.isArray(b)) throw Object.assign(new Error('Send a JSON object.'), { status: 400 });
     return b as Record<string, unknown>;
   };
@@ -122,7 +121,7 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
 
   if (action === 'setup' && req.method === 'PUT') {
     await readStoryboard(board);
-    const b = await body(), wrong = unknown(b, ['offset', 'length', 'pieces', 'video', 'views', 'files']);
+    const b = await body(), wrong = unknown(b, ['offset', 'length', 'pieces', 'video']);
     if (wrong) return reply(res, 400, { error: wrong });
     const patch: Partial<ShortsSetup> = {};
     if (b.pieces !== undefined && b.pieces !== null) {
@@ -136,25 +135,13 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
       if (typeof b.offset !== 'number' || !(b.offset >= 0) || b.offset > 36_000) return reply(res, 400, { error: 'offset is the second of the board the upload starts at.' });
       patch.offset = Math.round(b.offset * 1000) / 1000;
     }
-    for (const key of ['length', 'views'] as const) {
-      const v = b[key];
-      if (v === undefined) continue;
-      if (v !== null && (typeof v !== 'number' || !(v > 0))) return reply(res, 400, { error: `${key} is a positive number, or null to leave it out.` });
-      patch[key] = v === null ? undefined : key === 'views' ? Math.round(v as number) : v as number;
-    }
-    if (b.files !== undefined) {
-      const files = b.files as { name?: unknown; text?: unknown }[];
-      if (!Array.isArray(files) || !files.length || files.length > 12 || files.some(x => typeof x?.name !== 'string' || typeof x.text !== 'string')) return reply(res, 400, { error: 'files is a list of {name, text}: YouTube Studio\'s retention CSVs.' });
-      if (files.reduce((n, x) => n + (x.text as string).length, 0) > MAX_CSV) return reply(res, 400, { error: 'Those files are too big for retention exports.' });
-      try {
-        patch.curves = mergeCurves(files.flatMap(x => parseRetentionCsv(x.text as string, x.name as string)));
-        patch.files = files.map(x => (x.name as string).replace(/^.*[\\/]/, '').slice(0, 120));
-        patch.curvesFrom = 'csv';
-      } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+    if (b.length !== undefined) {
+      if (b.length !== null && (typeof b.length !== 'number' || !(b.length > 0))) return reply(res, 400, { error: 'length is a positive number, or null to leave it out.' });
+      patch.length = b.length === null ? undefined : b.length as number;
     }
     const state = await updateShorts(board, s => {
       const setup = { ...s.setup, ...patch, updated: Date.now() };
-      for (const key of ['length', 'views', 'pieces'] as const) if (key in patch && patch[key] === undefined) delete setup[key];
+      for (const key of ['length', 'pieces'] as const) if (key in patch && patch[key] === undefined) delete setup[key];
       return { ...s, setup };
     });
     return reply(res, 200, state);

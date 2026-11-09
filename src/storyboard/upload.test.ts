@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseRetentionCsv, retentionRows } from './shorts.ts';
+import { retentionRows } from './shorts.ts';
 import {
   boardNear, chaptersOnYoutube, cutSpan, cutsOf, isoSeconds, lengthProblem, normalizePieces, piecesOf, spanOnYoutube, toBoard, toYoutube, uploadLength, youtubeId, type UploadPiece,
 } from './upload.ts';
@@ -34,8 +34,7 @@ test('cutting a span splits the piece that plays it', () => {
 });
 
 test('retention points land on the board after the edits', () => {
-  const csv = `Video position (%),Absolute audience retention (%)\n${Array.from({ length: 100 }, (_, i) => `${i},${100 - i / 2}`).join('\n')}\n`;
-  const rows = retentionRows(parseRetentionCsv(csv, 'All.csv'), PIECES);
+  const rows = retentionRows([{ name: 'All', values: Array.from({ length: 100 }, (_, i) => 100 - i / 2) }], PIECES);
   assert.equal(rows[0].yt, 0);
   assert.equal(rows[0].from, 47.5);
   const across = rows.find(r => r.yt < 252.5 && r.yt + 5.525 > 252.5)!;

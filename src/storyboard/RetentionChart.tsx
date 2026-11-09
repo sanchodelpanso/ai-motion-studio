@@ -51,7 +51,7 @@ export default function RetentionChart({ rows, length, joins = [], bands = [], o
       {row && <div className={`shorts-tip${row.p > 70 ? ' left' : ''}`} style={{ left: `${x(row.p) / W * 100}%` }} role="status">
         <strong>{row.p}% · {tr('YouTube')} {clockOf(row.yt)}</strong>
         <span>{tr('retention')} {row.retention.toFixed(1)}% · {tr('rise')} {signed(row.rise)}</span>
-        <span>{tr('above the curve')} {signed(row.extra)}{row.compared !== undefined ? ` · ${tr('vs others')} ${signed(row.compared)}` : ''}{row.relative !== undefined ? ` · ${tr('vs similar')} ${row.relative.toFixed(2)}` : ''}</span>
+        <span>{tr('above the curve')} {signed(row.extra)}{row.relative !== undefined ? ` · ${tr('vs similar')} ${row.relative.toFixed(2)}` : ''}</span>
         <span className="hint">{board(row)}</span>
       </div>}
     </div>

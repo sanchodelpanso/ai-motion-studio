@@ -4,7 +4,7 @@
 // player that draws the board live through its camera, its stretches one after another, with the voice-over and
 // music, as the export will (shorts-render.ts); comments on it at a moment are answered by the next pass; the export
 // encodes it at the size and quality picked.
-import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { lang, tr } from '../i18n/index.ts';
 import type { Program } from '../editor/program.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
@@ -20,6 +20,7 @@ import {
   viewersOf, windowAt, type CameraKey, type ShortPlan, type ShortSegment, type ShortsState,
 } from './shorts.ts';
 import { compact, cutsOf, isBoardPiece, lengthProblem, piecesOf, placed, spanOnYoutube, toYoutube, uploadLength, type UploadPiece } from './upload.ts';
+import VideoPicker from './VideoPicker.tsx';
 import { Numbers } from './YouTubeUpload.tsx';
 import { youtubeTime } from './youtube.ts';
 import { frameOf, type StoryboardDoc } from './types.ts';
@@ -47,9 +48,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
   const [passes, setPasses] = useState(MAX_PASSES);
   const [note, setNote] = useState('');
   const [open, setOpen] = useState<string | null>(null);
-  const [dragging, setDragging] = useState(false);
   const [files, setFiles] = useState<VideoFile[]>([]);
-  const fileInput = useRef<HTMLInputElement>(null);
   const running = view?.status.job ?? null;
 
   const load = () => shortsApi.get(doc.id).then(v => { setView(v); return v; });
@@ -82,12 +81,6 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
     }
     catch (e) { setError((e as Error).message); }
   };
-  const readFiles = async (list: FileList | null) => {
-    const csvs = [...(list ?? [])].filter(f => /\.csv$/i.test(f.name) || f.type === 'text/csv');
-    if (!csvs.length) return setError(tr('Drop the .csv files YouTube Studio exports from Analytics → Advanced mode → Audience retention.'));
-    await act(async () => shortsApi.setup(doc.id, { files: await Promise.all(csvs.map(async f => ({ name: f.name, text: await f.text() }))) }));
-  };
-  const drop = (e: DragEvent) => { e.preventDefault(); setDragging(false); readFiles(e.dataTransfer.files); };
   const engine = () => ({ engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
 
   if (!view) return <div className="shorts-panel">{error ? <p className="error" role="alert">{error}</p> : <p className="hint">{tr('Loading…')}</p>}</div>;
@@ -96,6 +89,8 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
   const pieces = piecesOf(setup, doc.duration), length = uploadLength(pieces), problem = lengthProblem(pieces, setup.video?.seconds), cuts = cutsOf(pieces, doc.duration);
   const main = mainCurve(setup.curves), viewers = main && viewersOf(main.values);
   const ready = !!main && length > SHORT_LIMITS[0];
+  /** What each upload on the board is linked to, for the picker to mark. */
+  const linked: Record<string, string> = Object.fromEntries([...(setup.video ? [[setup.video.id, tr('the long video')]] : []), ...shorts.filter(p => p.youtube).map(p => [p.youtube!.video.id, p.title])]);
   const last = status.last;
 
   return <div className="shorts-panel">
@@ -110,24 +105,9 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
         length: youtubeTime(length), extra: pieces.some(p => !isBoardPiece(p)) ? ` ${tr('with footage only on YouTube')}` : '',
         cut: cuts.length ? ` · ${tr('cut')}: ${cuts.map(c => `${clockOf(c.from)}–${clockOf(c.to)}`).join(', ')}` : '',
       })}{setup.stats ? ` · ${tr('{n} views', { n: compact(setup.stats.live.views) })}` : ''}</p>
-      {!setup.stats && <div className="shorts-fields">
-        <label className="shorts-field">
-          <span className="field-label">{tr('Views when exported')}</span>
-          <input type="number" min={1} step={1} defaultValue={setup.views ?? ''} key={setup.views ?? 'none'} disabled={!!running} placeholder={tr('optional')}
-            onBlur={e => { const v = e.target.value ? Math.round(Number(e.target.value)) : null; if (v !== (setup.views ?? null) && (v === null || v > 0)) act(() => shortsApi.setup(doc.id, { views: v })); }} />
-        </label>
-      </div>}
-
-      <div className={`shorts-drop${dragging ? ' over' : ''}`} onDragOver={e => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={drop}>
-        <div>
-          <strong>{main ? tr('Audience retention: {n} curves', { n: setup.curves.length }) : tr('Audience retention from YouTube Studio')}</strong>
-          <p className="hint">{main
-            ? `${setup.curvesFrom === 'api' ? tr('from YouTube Analytics{through}', { through: setup.stats?.through ? ` ${tr('through {d}', { d: setup.stats.through })}` : '' }) : setup.files.join(', ')}${viewers ? ` · ${tr('about {n} viewers counted: each step of {s}% is one viewer', { n: viewers, s: (100 / viewers).toFixed(2) })}` : ''}${setup.updated ? ` · ${new Date(setup.updated).toLocaleString(lang)}` : ''}`
-            : tr('Read from YouTube once the video is linked, or from Studio: Analytics → Advanced mode → Audience retention → Export, and drop every .csv here.')}</p>
-        </div>
-        <button className="quiet" onClick={() => fileInput.current?.click()} disabled={!!running}>{main ? tr('Replace CSVs') : tr('Choose CSVs')}</button>
-        <input ref={fileInput} type="file" accept=".csv,text/csv" multiple hidden onChange={e => { readFiles(e.target.files); e.target.value = ''; }} />
-      </div>
+      {setup.video && <p className="hint">{main
+        ? tr('Retention from YouTube Analytics{through}: {curves}', { through: setup.stats?.through ? ` ${tr('through {d}', { d: setup.stats.through })}` : '', curves: setup.curves.map(c => c.name).join(', ') })
+        : tr('YouTube has no retention for it yet: it comes a few days after upload.')}{viewers ? ` · ${tr('about {n} viewers counted: each step of {s}% is one viewer', { n: viewers, s: (100 / viewers).toFixed(2) })}` : ''}{setup.stats ? ` · ${tr('read {when}', { when: new Date(setup.stats.fetched).toLocaleString(lang) })}` : ''}. {tr('Suggesting reads it again first, with the Shorts on YouTube.')}</p>}
     </section>
 
     {main && length > 0 && <RetentionChart rows={retentionRows(setup.curves, pieces)} length={length} joins={placed(pieces).slice(1).map(p => p.start)} onPick={id => setOpen(id)}
@@ -160,7 +140,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
           ? <button className="go stop" onClick={() => act(() => shortsApi.cancel(doc.id))}>{tr('Stop')}</button>
           : <button className="go" onClick={() => act(() => shortsApi.suggest(doc.id, { ...engine(), count, passes, ...(note.trim() && { note: note.trim() }) }), true)}
             disabled={!ready || !choice.ready || !choice.vision}>{count === 1 ? tr('Suggest a Short') : tr('Suggest {n} Shorts', { n: count })}</button>}
-        {!ready && <span className="hint">{!main ? tr('Add the retention first: link the video on the YouTube tab, or drop Studio\'s CSVs.') : tr('Check the upload\'s edits on the YouTube tab.')}</span>}
+        {!ready && <span className="hint">{!main ? tr('Link the video on the YouTube tab first: its retention is read from YouTube.') : tr('Check the upload\'s edits on the YouTube tab.')}</span>}
       </div>
       {running && <p className="hint" role="status">{running.step}</p>}
       {!running && last && (last.ok
@@ -173,7 +153,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
     {shorts.length > 0 && <ol className="shorts-list">
       {shorts.map((plan, i) => <ShortCard key={plan.id} n={shorts.length - i} plan={plan} doc={doc} program={program} voice={voice} sound={sound} pieces={pieces}
         open={open === plan.id} onOpen={() => setOpen(open === plan.id ? null : plan.id)} choice={choice} running={!!running} working={running?.short === plan.id ? running.step : ''}
-        files={files.filter(f => f.name.startsWith(shortLabel(doc.id, plan.id)))} onFiles={loadFiles} act={act}
+        files={files.filter(f => f.name.startsWith(shortLabel(doc.id, plan.id)))} onFiles={loadFiles} act={act} linked={linked}
         onReview={n => act(() => shortsApi.review(doc.id, { ...engine(), id: plan.id, passes: n }), true)} />)}
     </ol>}
   </div>;
@@ -191,11 +171,11 @@ const whereText = (plan: ShortPlan, pieces: UploadPiece[]) => {
 
 interface CardProps {
   n: number; plan: ShortPlan; doc: StoryboardDoc; program: Program; voice: VoiceStatus | null; sound: SoundStatus | null; pieces: UploadPiece[];
-  open: boolean; choice: EngineChoice; running: boolean; working: string; files: VideoFile[];
+  open: boolean; choice: EngineChoice; running: boolean; working: string; files: VideoFile[]; linked: Record<string, string>;
   onOpen(): void; onFiles(): void; onReview(passes: number): void; act(call: () => Promise<unknown>, reload?: boolean): Promise<void>;
 }
 
-function ShortCard({ n, plan, doc, program, voice, sound, pieces, open, choice, running, working, files, onOpen, onFiles, onReview, act }: CardProps) {
+function ShortCard({ n, plan, doc, program, voice, sound, pieces, open, choice, running, working, files, linked, onOpen, onFiles, onReview, act }: CardProps) {
   const openComments = (plan.comments ?? []).filter(c => !c.done).length;
   return <li className={`tag-card shorts-card${open ? ' open' : ''}`}>
     <div className="yt-head">
@@ -206,7 +186,7 @@ function ShortCard({ n, plan, doc, program, voice, sound, pieces, open, choice, 
     {plan.hook && <p className="shorts-hook">“{plan.hook}”</p>}
     {!open && <p className="hint">{plan.why}{plan.passes?.length ? ` · ${tr('{n} review passes', { n: plan.passes.length })}` : ''}{openComments ? ` · ${tr('{n} open comments', { n: openComments })}` : ''}{files.length ? ` · ${tr('{n} exports', { n: files.length })}` : ''}{onYoutubeLine(plan)}</p>}
     {working && <p className="hint" role="status">{working}</p>}
-    {open && <ShortEditor plan={plan} doc={doc} program={program} voice={voice} sound={sound} choice={choice} running={running} files={files} onFiles={onFiles} onReview={onReview} act={act} />}
+    {open && <ShortEditor plan={plan} doc={doc} program={program} voice={voice} sound={sound} choice={choice} running={running} files={files} onFiles={onFiles} onReview={onReview} act={act} linked={linked} />}
   </li>;
 }
 
@@ -219,8 +199,8 @@ const onYoutubeLine = (plan: ShortPlan) => {
 };
 
 /** The Short's upload: linked by its link, its numbers and retention over its own length, and whether its length matches the cut. */
-function ShortYoutube({ plan, doc, running, act }: { plan: ShortPlan; doc: StoryboardDoc; running: boolean; act(call: () => Promise<unknown>, reload?: boolean): Promise<void> }) {
-  const [link, setLink] = useState(''), [busy, setBusy] = useState(false);
+function ShortYoutube({ plan, doc, running, act, linked }: { plan: ShortPlan; doc: StoryboardDoc; running: boolean; act(call: () => Promise<unknown>, reload?: boolean): Promise<void>; linked: Record<string, string> }) {
+  const [picking, setPicking] = useState(false), [busy, setBusy] = useState(false);
   const yt = plan.youtube, duration = shortDuration(plan.segments);
   const go = (call: () => Promise<unknown>) => { setBusy(true); return act(call).finally(() => setBusy(false)); };
   const off = yt && Math.abs(yt.video.seconds - duration) > 1.5;
@@ -238,10 +218,11 @@ function ShortYoutube({ plan, doc, running, act }: { plan: ShortPlan; doc: Story
         {yt.retention && <RetentionSpark values={yt.retention} label={tr('Retention over the Short')} />}
         {yt.stats?.note && <p className="hint">{yt.stats.note}</p>}
       </>
-      : <form className="yt-link" onSubmit={e => { e.preventDefault(); if (link.trim()) go(() => shortsApi.edit(doc.id, plan.id, { youtube: link.trim() })).then(() => setLink('')); }}>
-        <input value={link} onChange={e => setLink(e.target.value)} placeholder={tr('Its link once uploaded: youtube.com/shorts/…')} aria-label={tr('The Short\'s YouTube link')} disabled={busy || running} />
-        <button className="quiet" type="submit" disabled={busy || running || !link.trim()}>{busy ? tr('Linking…') : tr('Link')}</button>
-      </form>}
+      : <p className="shorts-yt-title"><span className="hint">{tr('Once it is uploaded, link it to read how it does.')}</span>
+        <span className="row-actions"><button type="button" className="quiet" disabled={busy || running} onClick={() => setPicking(true)}>{busy ? tr('Linking…') : tr('Link its upload…')}</button></span></p>}
+    {picking && <VideoPicker kind="short" title={tr('Which upload is “{title}”?', { title: plan.title })} seconds={duration} after={plan.created}
+      linked={Object.fromEntries(Object.entries(linked).filter(([, what]) => what !== plan.title))}
+      onClose={() => setPicking(false)} onPick={id => { setPicking(false); go(() => shortsApi.edit(doc.id, plan.id, { youtube: id })); }} />}
   </section>;
 }
 
@@ -254,10 +235,10 @@ const EXPORT_DEFAULTS: ExportChoice = { size: '1080p', fps: 30, quality: 'high',
 const EXPORT_KEY = 'cs-motion.shorts.export';
 const loadExport = (): ExportChoice => { try { return { ...EXPORT_DEFAULTS, ...JSON.parse(localStorage.getItem(EXPORT_KEY) ?? '{}') }; } catch { return EXPORT_DEFAULTS; } };
 
-type EditorProps = Pick<CardProps, 'plan' | 'doc' | 'program' | 'voice' | 'sound' | 'choice' | 'running' | 'files' | 'onFiles' | 'onReview' | 'act'>;
+type EditorProps = Pick<CardProps, 'plan' | 'doc' | 'program' | 'voice' | 'sound' | 'choice' | 'running' | 'files' | 'onFiles' | 'onReview' | 'act' | 'linked'>;
 
 /** One Short open: its player, its comments at moments of it, its review passes, its stretches and title, and its export. */
-function ShortEditor({ plan, doc, program, voice, sound, choice, running, files, onFiles, onReview, act }: EditorProps) {
+function ShortEditor({ plan, doc, program, voice, sound, choice, running, files, onFiles, onReview, act, linked }: EditorProps) {
   const [time, setTime] = useState(0);
   const [comment, setComment] = useState('');
   const [passes, setPasses] = useState(1);
@@ -342,7 +323,7 @@ function ShortEditor({ plan, doc, program, voice, sound, choice, running, files,
           </li>)}</ol>
         </details>}
 
-        <ShortYoutube plan={plan} doc={doc} running={running} act={act} />
+        <ShortYoutube plan={plan} doc={doc} running={running} act={act} linked={linked} />
 
         <section className="shorts-ends" aria-label={tr('Title and stretches')}>
           <label className="shorts-field"><span className="field-label">{tr('Title')}</span>

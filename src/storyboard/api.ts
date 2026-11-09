@@ -264,10 +264,10 @@ export const shortsApi = {
   get: (board: string) => apiFetch(shortsUrl(board)).then(r => json<ShortsView>(r)),
   status: (board: string) => apiFetch(shortsUrl(board, '/status')).then(r => json<ShortsStatus>(r)),
   /**
-   * How the upload was cut from the board (pieces; null goes back to the offset), the video on YouTube (a link or id,
-   * read at once; null unlinks), and YouTube Studio's retention CSVs (they replace the curves kept).
+   * How the upload was cut from the board (pieces; null goes back to the offset), and the video on YouTube (a link or
+   * id, read at once with its retention; null unlinks).
    */
-  setup: (board: string, patch: Partial<Pick<ShortsSetup, 'offset'>> & { length?: number | null; views?: number | null; pieces?: UploadPiece[] | null; video?: string | null; files?: { name: string; text: string }[] }) =>
+  setup: (board: string, patch: Partial<Pick<ShortsSetup, 'offset'>> & { length?: number | null; pieces?: UploadPiece[] | null; video?: string | null }) =>
     apiFetch(shortsUrl(board, '/setup'), send('PUT', patch)).then(r => json<ShortsState>(r)),
   /** The linked videos' numbers read again from YouTube: the long one and every Short on it, or one Short. */
   refreshYoutube: (board: string, short?: string) => apiFetch(shortsUrl(board, '/youtube'), send('POST', short ? { short } : {})).then(r => json<ShortsState & { errors: string[] }>(r)),

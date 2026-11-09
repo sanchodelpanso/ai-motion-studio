@@ -2,31 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseSrt } from '../voice/subtitles.ts';
 import {
-  cuesOnShort, fillWidth, keyWindow, mainCurve, measureFrame, measuredPath, mergeCurves, momentAt, neverRising, normalizeCamera, normalizePicks, normalizeSegments, parseRetentionCsv,
+  cuesOnShort, fillWidth, keyWindow, mainCurve, measureFrame, measuredPath, momentAt, neverRising, normalizeCamera, normalizePicks, normalizeSegments,
   retentionPeaks, retentionRows, shortDuration, snapToCues, stageSize, viewersOf, windowAt, type FrameSample,
 } from './shorts.ts';
 
-const ALL = `Video position (%),Absolute audience retention (%)\n${[72.41, 51.72, 43.1, 31.03, 32.76, 32.76, 31.03, 29.31, 24.14, 25.86, 18.97, 24.14].map((v, i) => `${i},${v}`).join('\n')}\n`;
-const ORGANIC = `Video position (%),Absolute audience retention (%),Compared to other videos (%)\n${[72.41, 51.72, 43.1, 31.03, 32.76, 32.76, 31.03, 29.31, 24.14, 25.86, 18.97, 24.14].map((v, i) => `${i},${v},${(40 - i * 5).toFixed(2)}`).join('\n')}\n`;
-const SUBS = 'Video position (%),Subscription status,Absolute audience retention (%)\n0,Subscribed,23.08\n0,Not subscribed,86.67\n1,Not subscribed,62.22\n';
+/** A curve as the Analytics API gives it: percent at each of the 100 points (0 past the first 12 here). */
+const curve = (name: string, head: number[]) => ({ name, values: Array.from({ length: 100 }, (_, i) => head[i] ?? 0) });
+const ALL = curve('All', [72.41, 51.72, 43.1, 31.03, 32.76, 32.76, 31.03, 29.31, 24.14, 25.86, 18.97, 24.14]);
 
-test('YouTube Studio retention exports read as curves, one per audience', () => {
-  const [all] = parseRetentionCsv(ALL, 'All.csv');
-  assert.equal(all.name, 'All');
-  assert.equal(all.values.length, 100);
-  assert.equal(all.values[0], 72.41);
-  assert.equal(all.values[50], 0);
-  const subs = parseRetentionCsv(SUBS, 'Subscribers and non-subscribers.csv');
-  assert.deepEqual(subs.map(c => c.name), ['Subscribed', 'Not subscribed']);
-  assert.equal(subs[0].values[1], 0, 'a point an audience has no row at is 0');
-  assert.throws(() => parseRetentionCsv('a,b\n1,2', 'x.csv'), /not an audience retention export/);
-});
-
-test('the main curve is All, with the comparison of an identical curve', () => {
-  const curves = mergeCurves([...parseRetentionCsv(ALL, 'All.csv'), ...parseRetentionCsv(ORGANIC, 'Organic.csv'), ...parseRetentionCsv(SUBS, 'Subs.csv')]);
-  const main = mainCurve(curves)!;
-  assert.equal(main.name, 'All');
-  assert.equal(main.compared?.[0], 40);
+test('the main curve is All, else the first', () => {
+  assert.equal(mainCurve([curve('Organic', [50]), ALL])!.name, 'All');
+  assert.equal(mainCurve([curve('Organic', [50])])!.name, 'Organic');
+  assert.equal(mainCurve([]), undefined);
 });
 
 test('the viewers a curve counts are read from its smallest step', () => {
@@ -41,7 +28,7 @@ test('the never-rising curve pools every rise with what came before it', () => {
 });
 
 test('each point is a span of the source after the cut, and rises stand out as peaks', () => {
-  const rows = retentionRows(parseRetentionCsv(ALL, 'All.csv'), [{ from: 47.5, to: 1047.5 }]);
+  const rows = retentionRows([ALL], [{ from: 47.5, to: 1047.5 }]);
   assert.equal(rows[0].from, 47.5);
   assert.equal(rows[1].from, 57.5);
   assert.ok(Math.abs(rows[11].rise - 5.17) < 0.01);

@@ -12,7 +12,7 @@ import path from 'node:path';
 import type { ChatMessage } from '../src/agents/ollama.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import {
-  EMPTY_SETUP, MAX_FADE, MAX_PASSES, MAX_SEGMENTS, MAX_SHORTS, SHORT_AIM, SHORT_LIMITS, W_MIN, clockOf, cuesOnShort, fillWidth, mainCurve, measuredLines, measuredPath, normalizeCamera,
+  EMPTY_SETUP, MAX_FADE, MAX_PASSES, MAX_SEGMENTS, MAX_SHORTS, SHORT_AIM, SHORT_LIMITS, W_MIN, clockOf, cuesOnShort, fillWidth, mainCurve, measuredLines, momentAt, measuredPath, normalizeCamera,
   normalizePicks, normalizeSegments, retentionDrops, retentionPeaks, retentionRows, segmentStarts, shortDuration, viewersOf,
   type CameraKey, type FrameSample, type ShortComment, type ShortPass, type ShortPlan, type ShortSegment, type ShortsDone, type ShortsJob, type ShortsReframeRequest,
   type ShortsReviewRequest, type ShortsState, type ShortsStatus, type ShortsSuggestRequest,
@@ -143,12 +143,29 @@ function piecesText(up: Upload): string {
   }).join('\n');
 }
 
-/** The Shorts already uploaded and how they do, for the model to learn what this audience takes to. */
-function uploadedShorts(state: ShortsState): string {
-  return state.shorts.filter(p => p.youtube?.stats).map(p => {
-    const t = p.youtube!.stats!.totals, live = p.youtube!.stats!.live;
-    return `"${p.title}" (${p.segments.map(g => `${g.from.toFixed(0)}–${g.to.toFixed(0)}`).join(' + ')} s): ${live.views} views, ${live.likes} likes${t ? `, viewed ${t.averagePercent.toFixed(0)}% on average, ${t.shares} shares, +${t.subscribersGained} subscribers` : ''}`;
+/**
+ * The Shorts already uploaded and how they do, for the model to learn what this audience takes to: their numbers, how
+ * many stayed to the end, and where most swiped away (on the Short's clock, the video's, and what is said there).
+ */
+function uploadedShorts(up: Upload): string {
+  const said = (at: number) => up.cues.find(c => c.start <= at + 0.5 && c.end >= at - 0.5)?.text.replace(/\s+/g, ' ').slice(0, 140) ?? '';
+  return up.state.shorts.filter(p => p.youtube?.stats).map(p => {
+    const yt = p.youtube!, t = yt.stats!.totals, live = yt.stats!.live, r = yt.retention, len = yt.video.seconds || shortDuration(p.segments);
+    let held = '';
+    if (r?.some(v => v > 0)) {
+      const drops = r.map((v, i) => ({ i, d: i ? v - r[i - 1] : 0 })).slice(1).sort((a, b) => a.d - b.d)[0];
+      const at = drops.i / 100 * len, board = momentAt(p.segments, Math.min(at, shortDuration(p.segments) - 0.01)).at;
+      held = `; ${r[0].toFixed(0)}% at its start, ${r[99].toFixed(0)}% at its end; most left at ${at.toFixed(1)} s of it (video ${board.toFixed(1)} s: "${said(board)}")`;
+    }
+    return `"${p.title}" (video ${p.segments.map(g => `${g.from.toFixed(0)}–${g.to.toFixed(0)}`).join(' + ')} s, ${len.toFixed(0)} s on YouTube): ${live.views} views, ${live.likes} likes${t ? `, viewed ${t.averagePercent.toFixed(0)}% on average, ${t.shares} shares, +${t.subscribersGained} subscribers` : ''}${held}`;
   }).join('\n');
+}
+
+/** The long video's numbers on YouTube in a line. */
+function videoNumbers(up: Upload): string {
+  const st = up.state.setup.stats, t = st?.totals;
+  if (!st) return '';
+  return `ON YOUTUBE: ${st.live.views} views, ${st.live.likes} likes, ${st.live.comments} comments${t ? `; ${(t.minutes / 60).toFixed(1)} h watched, average view ${clockOf(t.averageSeconds)} (${t.averagePercent.toFixed(0)}%), ${t.shares} shares, +${t.subscribersGained} subscribers` : ''}${st.through ? ` (Analytics through ${st.through})` : ''}.`;
 }
 
 /** Something the render page draws, called as text so the page runs it as written (the TypeScript loader adds helpers a page does not have); once more if the page reloaded under it. */
@@ -218,20 +235,22 @@ function pickPrompt(up: Upload, count: number, note: string) {
   const table = rows.map(r => {
     const segs = Object.entries(r.segments).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(', ');
     const where = r.off ? 'footage only on YouTube' : `video ${clockOf(r.from)}–${clockOf(r.to)} (${r.from.toFixed(1)}–${r.to.toFixed(1)})`;
-    return `${r.p}% | YouTube ${clockOf(r.yt)} | ${where} | ret ${r.retention.toFixed(1)} | rise ${f1(r.rise)} | extra ${f1(r.extra)}${r.compared !== undefined ? ` | vs others ${f1(r.compared)}` : ''}${r.relative !== undefined ? ` | vs similar ${r.relative.toFixed(2)}` : ''}${segs ? ` | ${segs}` : ''}\n   said: ${r.off ? '(not in this video)' : said(r.from, r.to) || '(no words)'}`;
+    return `${r.p}% | YouTube ${clockOf(r.yt)} | ${where} | ret ${r.retention.toFixed(1)} | rise ${f1(r.rise)} | extra ${f1(r.extra)}${r.relative !== undefined ? ` | vs similar ${r.relative.toFixed(2)}` : ''}${segs ? ` | ${segs}` : ''}\n   said: ${r.off ? '(not in this video)' : said(r.from, r.to) || '(no words)'}`;
   });
   return [
     `VIDEO: ${doc.title}`,
     `The long video went up to YouTube edited from this video, ${clockOf(up.length)} long, its pieces in order:\n${piecesText(up)}\nWhat is not listed was cut before upload: no retention for it. Each retention point covers ${(up.length / 100).toFixed(1)} s of YouTube's clock.`,
-    `AUDIENCE: ${setup.stats?.live.views ?? setup.views ? `${setup.stats?.live.views ?? setup.views} views; ` : ''}${viewers ? `the curve counts about ${viewers} viewers, so each step of ${(100 / viewers).toFixed(2)}% is one viewer` : 'a large audience'}. Curves: ${setup.curves.map(c => c.name).join(', ')}.`,
+    `AUDIENCE: ${setup.stats ? `${setup.stats.live.views} views; ` : ''}${viewers ? `the curve counts about ${viewers} viewers, so each step of ${(100 / viewers).toFixed(2)}% is one viewer` : 'a large audience'}. Curves: ${setup.curves.map(c => c.name).join(', ')}.`,
     `PICK ${count} SHORT${count === 1 ? '' : 'S'}.`,
     note && `THE CREATOR'S NOTE: ${note}`,
     state.shorts.length && `SHORTS ALREADY MADE (do not overlap them): ${state.shorts.map(p => `${p.segments.map(g => `${g.from.toFixed(1)}–${g.to.toFixed(1)}`).join(' + ')} "${p.title}"`).join('; ')}`,
-    uploadedShorts(state) && `SHORTS ALREADY ON YOUTUBE, HOW THEY DO:\n${uploadedShorts(state)}`,
+    videoNumbers(up),
+    setup.curves.some(c => c.name === 'Not subscribed') && 'Shorts reach mostly people who do not follow the channel: weigh where the Not subscribed curve holds or rises.',
+    uploadedShorts(up) && `SHORTS ALREADY ON YOUTUBE, HOW THEY DO (learn from them: what held, where viewers swiped away):\n${uploadedShorts(up)}`,
     `SCENES (video clock):\n${scenesList(doc)}`,
     `BEST RUNS (most above the never-rising curve):\n${retentionPeaks(rows).map(p => `${p.first}–${p.last}%: video ${p.from.toFixed(1)}–${p.to.toFixed(1)} s, score ${p.score.toFixed(1)}`).join('\n') || '(none: the curve never rises)'}`,
     `STEEPEST DROPS: ${retentionDrops(rows).map(r => `${r.p}% (video ${r.from.toFixed(0)} s, ${r.rise.toFixed(1)})`).join('; ')}`,
-    `RETENTION, POINT BY POINT (ret: % of viewers still watching; rise: change from the point before; extra: above the never-rising curve${main.compared ? '; vs others: compared with YouTube videos of a similar length' : ''}${main.relative ? '; vs similar: YouTube\'s relative retention, 0 to 1, 0.5 typical for videos of its length' : ''}):\n${table.join('\n')}`,
+    `RETENTION, POINT BY POINT (ret: % of viewers still watching; rise: change from the point before; extra: above the never-rising curve${main.relative ? '; vs similar: YouTube\'s relative retention, 0 to 1, 0.5 typical for videos of its length' : ''}):\n${table.join('\n')}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -370,8 +389,14 @@ async function reviewPass(ctx: RunContext, up: Upload, id: string, pass: number,
 
 /** Pick `count` Shorts from the retention, frame each one and give it its review passes; each is kept as soon as it is framed. */
 export async function suggestShorts(board: string, request: ShortsSuggestRequest, ctx: RunContext): Promise<number> {
+  // The numbers are read from YouTube again first, the Shorts on it too, so the picks go by how the audience watches now.
+  if ((await readShorts(board)).setup.video) {
+    ctx.step('Reading the video and its Shorts from YouTube…');
+    const { refreshYoutube } = await import('./shorts-youtube.ts');
+    await refreshYoutube(board).catch(e => ctx.step(`YouTube could not be read (${(e as Error).message}): going by its numbers as last read.`));
+  }
   const up = await readUpload(board);
-  if (!mainCurve(up.state.setup.curves)) throw fail(409, 'Add the video\'s audience retention from YouTube Studio first.');
+  if (!mainCurve(up.state.setup.curves)) throw fail(409, 'Link the video on the YouTube tab first: its retention is read from YouTube.');
   const count = Math.min(MAX_SHORTS, Math.max(1, Math.round(request.count ?? 3))), note = (request.note ?? '').trim(), passes = Math.min(MAX_PASSES, Math.max(0, Math.round(request.passes ?? 0)));
   ctx.step('Choosing the moments…');
   const kept = up.pieces.filter(isBoardPiece), bounds = { start: Math.min(...kept.map(p => p.from)), end: Math.max(...kept.map(p => p.to)), cues: up.cues };

@@ -1,4 +1,4 @@
-// Vertical Shorts cut from the long video: its audience retention on YouTube (YouTube Studio's CSV exports) read
+// Vertical Shorts cut from the long video: its audience retention on YouTube (read from the Analytics API) read
 // against the board's clock, the moments a model picks from it, and the camera that turns each 16:9 moment into 9:16.
 // The board is drawn as it always is; a window moves over the drawing, and where it is taller than the frame (pulled
 // back to show something wide) the same picture, blurred, fills above and below. Nothing is drawn anew for a Short.
@@ -27,8 +27,6 @@ export const MAX_PASSES = 3;
 /** One audience's retention at each of the 100 points (percent), and how it compares with YouTube's other videos where given. */
 export interface RetentionCurve {
   name: string; values: number[];
-  /** Studio's CSV: the typical retention of videos like it, in percent. */
-  compared?: number[];
   /** The Analytics API's relative retention: 0 to 1 against videos of a similar length, 0.5 typical. */
   relative?: number[];
 }
@@ -44,12 +42,8 @@ export interface ShortsSetup {
   /** The video on YouTube it is linked to, and its numbers as last read. */
   video?: YoutubeVideo;
   stats?: YoutubeStats;
-  /** The views the stats were read at, for the model to weigh them. */
-  views?: number;
-  /** The CSV files the curves came from; empty when they were read from the Analytics API (`curvesFrom`). */
-  files: string[];
+  /** Retention by audience (All, Organic, Subscribed, Not subscribed), read with `stats`. */
   curves: RetentionCurve[];
-  curvesFrom?: 'csv' | 'api';
   updated?: number;
 }
 
@@ -120,7 +114,7 @@ export interface ShortsReframeRequest { id: string; engine: ShotEngine; model: s
 /** Review passes on one Short: the reviewer watches it as a viewer would, the editor recuts it and moves its camera. */
 export interface ShortsReviewRequest { id: string; engine: ShotEngine; model: string; effort?: string; passes: number; note?: string }
 
-export const EMPTY_SETUP: ShortsSetup = { offset: 0, files: [], curves: [] };
+export const EMPTY_SETUP: ShortsSetup = { offset: 0, curves: [] };
 /** The uploaded video's length: its pieces end to end. */
 export const uploadedLength = (setup: ShortsSetup, duration: number) => uploadLength(piecesOf(setup, duration));
 /** A Short's export file names start with this, so its exports are found among the board's. */
@@ -179,74 +173,10 @@ export function normalizeSegments(raw: unknown, { duration, cues }: { duration: 
   return total >= SHORT_LIMITS[0] ? out : [];
 }
 
-// ---- YouTube Studio's retention exports ----
+// ---- Retention ----
 
-/** A CSV line's cells, quotes honoured. */
-function cells(line: string): string[] {
-  const out: string[] = [];
-  let cell = '', quoted = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (quoted) {
-      if (ch === '"' && line[i + 1] === '"') { cell += '"'; i++; }
-      else if (ch === '"') quoted = false;
-      else cell += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ',') { out.push(cell.trim()); cell = ''; }
-    else cell += ch;
-  }
-  out.push(cell.trim());
-  return out;
-}
-
-const stem = (file: string) => file.replace(/^.*[\\/]/, '').replace(/\.csv$/i, '').trim() || 'Retention';
-
-/**
- * The curves in one of YouTube Studio's audience retention exports: "Video position (%)", "Absolute audience retention (%)",
- * maybe "Compared to other videos (%)", and maybe a column naming the audience (subscribed or not, new or returning,
- * organic or paid), one curve per audience. A curve without that column is named after its file ("All", "Organic").
- * A point an audience has no row at is 0: no one of it was watching there.
- */
-export function parseRetentionCsv(text: string, file: string): RetentionCurve[] {
-  const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
-  if (lines.length < 2) throw new Error(`${file}: no rows.`);
-  const head = cells(lines[0]).map(h => h.toLowerCase());
-  const pos = head.findIndex(h => h.includes('position')), abs = head.findIndex(h => h.includes('absolute') || (h.includes('retention') && !h.includes('relative')));
-  const cmp = head.findIndex(h => h.includes('compared') || h.includes('relative'));
-  if (pos < 0 || abs < 0) throw new Error(`${file}: not an audience retention export (it needs "Video position (%)" and "Absolute audience retention (%)" columns).`);
-  const segment = head.findIndex((_, i) => i !== pos && i !== abs && i !== cmp);
-  const curves = new Map<string, RetentionCurve>();
-  for (const line of lines.slice(1)) {
-    const row = cells(line), p = Math.round(Number(row[pos])), v = Number(row[abs]);
-    if (!Number.isInteger(p) || p < 0 || p >= POSITIONS || !Number.isFinite(v)) continue;
-    const name = segment >= 0 ? row[segment] || stem(file) : stem(file);
-    const curve: RetentionCurve = curves.get(name) ?? { name, values: Array(POSITIONS).fill(0) };
-    curve.values[p] = v;
-    const c = cmp >= 0 ? Number(row[cmp]) : NaN;
-    if (Number.isFinite(c)) (curve.compared ??= Array(POSITIONS).fill(0))[p] = c;
-    curves.set(name, curve);
-  }
-  if (!curves.size) throw new Error(`${file}: no retention rows.`);
-  return [...curves.values()];
-}
-
-/** Curves from several files as one list: the same audience from two files is one curve, the one with comparisons kept. */
-export function mergeCurves(curves: RetentionCurve[]): RetentionCurve[] {
-  const byName = new Map<string, RetentionCurve>();
-  for (const c of curves) {
-    const had = byName.get(c.name);
-    byName.set(c.name, had ? { ...had, ...c, ...((c.compared ?? had.compared) && { compared: c.compared ?? had.compared }) } : c);
-  }
-  return [...byName.values()];
-}
-
-/** The curve the Shorts are read from: "All", else the first; with the comparison of an identical curve when it has none. */
-export function mainCurve(curves: RetentionCurve[]): RetentionCurve | undefined {
-  const main = curves.find(c => /^all\b/i.test(c.name)) ?? curves[0];
-  if (!main || main.compared) return main;
-  const twin = curves.find(c => c.compared && c.values.every((v, i) => Math.abs(v - main.values[i]) < 0.01));
-  return twin ? { ...main, compared: twin.compared } : main;
-}
+/** The curve the Shorts are read from: "All", else the first. */
+export const mainCurve = (curves: RetentionCurve[]): RetentionCurve | undefined => curves.find(c => /^all\b/i.test(c.name)) ?? curves[0];
 
 /**
  * About how many viewers the curve counts: each one is the same step of it (1.72% is one of 58). Undefined when the
@@ -291,7 +221,6 @@ export interface RetentionRow {
   rise: number;
   /** Above the never-rising curve. */
   extra: number;
-  compared?: number;
   /** The Analytics API's relative retention here, 0–1 (0.5 typical for videos of its length). */
   relative?: number;
   /** Every other curve at this point, by audience. */
@@ -315,7 +244,7 @@ export function retentionRows(curves: RetentionCurve[], pieces: UploadPiece[]): 
     const to = piece && 'from' in piece.piece && end > piece.end ? piece.piece.to : boardNear(pieces, Math.min(end, length));
     return {
       p, yt, from, to: Math.max(from, to), ...(off && { off: true as const }), retention: v, rise: p ? v - main.values[p - 1] : 0, extra: v - fit[p],
-      ...(main.compared && { compared: main.compared[p] }), ...(main.relative && { relative: main.relative[p] }),
+      ...(main.relative && { relative: main.relative[p] }),
       segments: Object.fromEntries(others.map(c => [c.name, c.values[p]])),
     };
   });

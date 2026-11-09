@@ -2126,6 +2126,21 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .retention-spark { display: block; width: 100%; height: 60px; }
 .retention-spark path { fill: none; stroke: var(--cyan); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .retention-spark .full { stroke: var(--line); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.video-picker { width: min(1080px, 100%); max-height: min(860px, 94vh); }
+.video-picker header .row-actions { display: inline-flex; align-items: center; gap: 10px; }
+.video-grid { list-style: none; margin: 0; padding: 2px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; overflow: auto; }
+.video-grid.shorts { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.video-grid button { display: grid; gap: 4px; width: 100%; padding: 6px; border: 1px solid transparent; border-radius: 10px; background: none; color: inherit; text-align: left; cursor: pointer; }
+.video-grid button:hover { border-color: var(--line); background: var(--panel2); }
+.video-grid button.likely { border-color: var(--cyan); }
+.video-grid .hint { margin: 0; font-size: var(--text-caption); }
+.video-thumb { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 7px; background: var(--panel2); }
+.video-grid.shorts .video-thumb { aspect-ratio: 9 / 16; }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.video-len { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: #000c; color: #fff; font: var(--text-micro) var(--mono); }
+.video-badge { position: absolute; left: 6px; top: 6px; padding: 1px 6px; border-radius: 4px; background: var(--cyan); color: #000; font-size: var(--text-micro); font-weight: 600; }
+.video-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-ui); font-weight: 550; }
+.video-linked { color: var(--warn) !important; }
 
 /* Shorts workspace (ShortsPanel.tsx): retention in, moments and their camera out, each Short played as it exports. */
 .shorts-panel { display: grid; gap: 14px; max-width: 1280px; }
@@ -2138,10 +2153,6 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .shorts-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .shorts-inline .hint { margin: 0; }
 .shorts-setup > .hint { margin: 0 0 12px; }
-.shorts-drop { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 8px; background: var(--panel2); }
-.shorts-drop.over { border-color: var(--cyan); }
-.shorts-drop .hint { margin: 4px 0 0; overflow-wrap: anywhere; }
-.shorts-drop .quiet { flex: none; }
 .shorts-suggest .hint, .shorts-suggest .error { margin: 8px 0 0; }
 .shorts-chart-plot { position: relative; }
 .shorts-chart-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
