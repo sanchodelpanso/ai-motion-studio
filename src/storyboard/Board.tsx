@@ -49,8 +49,6 @@ import AssetsPanel from './AssetsPanel.tsx';
 import { useAssetImages } from './asset-images.ts';
 import { dubSceneStatuses, shotSceneStatuses, slowedBy, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
 import { EditorTimeline } from '../editor/EditorTimeline.tsx';
-import { BeatMoveDialog } from '../editor/BeatMoveDialog.tsx';
-import type { BeatMove } from './edit.ts';
 import { CutSummary, SelectionInspector } from '../editor/Inspector.tsx';
 import { ProposalPanel } from '../editor/AssistPanel.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
@@ -234,7 +232,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** The cut's Inspector, on the right while editing. */
   const [inspectorOpen, setInspectorOpen] = useState(false);
   /** A beat let go on the cut's timeline somewhere else, waiting to be confirmed. */
-  const [beatMove, setBeatMove] = useState<BeatMove | null>(null);
   /** The chapter being drawn freestyle, from the icon on its name in the 2D animatic's scene strip. */
   const [freestyle, setFreestyle] = useState<string | null>(null);
   /** Voice-over's side panel: the selected scene's per-sentence speed and pauses. */
@@ -252,7 +249,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** A moment to show in the 2D scene player, asked from its comments (k makes the same moment asked again new). */
   const [playerSeek, setPlayerSeek] = useState<{ at: number; k: number } | null>(null);
   /** A beat clicked on the timeline, to open beside the player (n makes the same beat asked again new). */
-  const [beatAsk, setBeatAsk] = useState<{ scene: string; k: number; n: number } | null>(null);
   /** Which of the scene's comments its panel shows: the creator's for the agent, or the reviewers'. */
   const [commentTab, setCommentTab] = useState<CommentTab>('agent');
   /** Which of the creator's comments it lists by how they stand: the open ones, unless asked for the closed or rejected. */
@@ -1090,7 +1086,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />}
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
         {scenePlayer && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock}
-          blender={ON_3D && take ? { src: takeFrameUrl(names[index], take, 1), quality: take.quality, onPlay: () => playBlender(index, true) } : undefined} sound={playerTools} beatAsk={beatAsk} underTimeline={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
+          blender={ON_3D && take ? { src: takeFrameUrl(names[index], take, 1), quality: take.quality, onPlay: () => playBlender(index, true) } : undefined} sound={playerTools} underTimeline={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={(open, tab, status) => { if (tab) setCommentTab(tab); if (status) setCommentStatus(status); if (open) { setInspectorOpen(false); setAnimaticPanel('comments'); } else toggleAnimaticPanel('comments'); }}
           inspecting={editing && inspectorOpen && dockInspector}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
@@ -1296,7 +1292,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </div>
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
       <EditorTimeline doc={cut.doc} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
-        readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove}
+        readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}
         onCommentSentence={editing && !shortening.busy ? clip => {
@@ -1305,7 +1301,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           setCommentFocus(n => n + 1);
         } : undefined}
         onCancelAsks={editing && !shortening.busy ? clip => void cancelAsks(clip) : undefined} rewriting={shortening.busy}
-        statuses={animaticStatuses} onBeat={(scene, k) => setBeatAsk(a => ({ scene, k, n: (a?.n ?? 0) + 1 }))}
+        statuses={animaticStatuses}
         lead={dub && dubbed ? <>
           <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
           <span className="hint">{timecodeTenths(program.duration)} · {timecodeTenths(doc.duration)} {tr('in')} {doc.brief?.language ?? tr('English')}{(() => { const n = dubbed.scenes.filter(x => slowedBy(x)).length; return n ? ` · ${n} ${n === 1 ? tr('scene slows down') : tr('scenes slow down')} ${tr('for the voice')}` : ''; })()}</span>
@@ -1330,7 +1326,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           <PanelToggle iconOnly panel="editor-inspector" open={inspectorOpen} onToggle={toggleInspector} label={tr('Inspector')} icon={INSPECTOR_ICON} />
         </>} />
         </section>}
-        {beatMove && <BeatMoveDialog doc={doc} move={beatMove} run={look2d} onClose={() => setBeatMove(null)} onSaved={onReplace} onPatch={onPatch} />}
       </div>
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="visual-language-panel" kicker={tr('2D animatic')} title={tr('Visual language')} open={animaticPanel === 'language'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close')}>
         <VisualLanguagePanel doc={doc} index={index} run={look2d} onReplace={onReplace} />

@@ -882,8 +882,6 @@ interface SceneProps {
   onTake?(chapter: string, play: ChapterPlay): void;
   /** Delete a chapter's draft, with its takes, from a scene's look rail. */
   onDeleteDraft?(draft: string): Promise<void>;
-  /** A beat to open beside the player, asked from the timeline (n tells the same beat asked again). */
-  beatAsk?: { scene: string; k: number; n: number } | null;
   /** The timeline is open under the player: the beats are on it, not again in a lane of their own, and the scene's head
    *  (its title and tools) is left out so the video gets the height. */
   underTimeline?: boolean;
@@ -1067,7 +1065,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft, beatAsk, underTimeline, inspecting, blender }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft, underTimeline, inspecting, blender }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
@@ -1081,13 +1079,6 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
   const docked = commenting || building || !!inspecting;
   useEffect(() => { if (docked) setAside(null); }, [docked]);
   useEffect(() => { if (aside) onCloseDock?.(); }, [aside]);
-  // A beat clicked on the timeline opens here once the player is on its scene (the click moved the playhead there).
-  const beatAsked = useRef(0);
-  useEffect(() => {
-    if (!beatAsk || beatAsk.n === beatAsked.current || beatAsk.scene !== scene.id) return;
-    beatAsked.current = beatAsk.n;
-    setAside({ kind: 'beat', beat: beatAsk.k });
-  }, [beatAsk?.n, scene.id]);
   /** Every panel beside the player is as wide as the last one was dragged to. */
   const [dockWidth, setDockWidth] = useUIState(doc.id, 'stage-aside-width', 340, v => typeof v === 'number' && v >= 260);
   const [dragWidth, setDragWidth] = useState<number | null>(null);

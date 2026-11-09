@@ -6,9 +6,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from 'react';
 import { MessageSquare, Scissors, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
-import { beatsOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
+import { isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
 import type { SceneStatus } from '../storyboard/Navigation.tsx';
-import { beatSpots, landingWords, type BeatMove, type BeatSpot } from '../storyboard/edit.ts';
 import { narrationClipId, narrationScript, voiceSource } from '../storyboard/narration.ts';
 import { readUI, writeUI } from '../storyboard/ui-state.tsx';
 import { sectionSpan, wordsOnTimeline, type Program, type VoiceClipPlacement } from './program.ts';
@@ -21,7 +20,7 @@ import type { Selection } from './useCut.ts';
 import { EDIT_FPS, clampZoom, columnPeaks, fitZoom, frameTimecode, maxZoom, rulerStep, scrollFor, sliderFromZoom, zoomFromSlider } from './timeline-math.ts';
 
 /** The lanes, top to bottom. The ruler is drawn; the others hold items (the scenes outlined by chapter). */
-const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['beats', 'Cues'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
+const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
 type Lane = typeof LANE_NAMES[number][0];
 const GAP = 2;
 /** How tall a lane with nothing in it is: folded, it only keeps its name. */
@@ -34,7 +33,7 @@ const NAMES = 92;
 interface Lanes { list: { id: Lane; label: string; height: number; empty: boolean }[]; top: Record<Lane, number>; height: number; wave: number }
 /** The lanes' heights: the voice's grows to show its words once they show, and an empty lane folds. */
 function laneLayout(empty: Partial<Record<Lane, boolean>>, words: boolean): Lanes {
-  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, beats: 18, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
+  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
   const list = LANE_NAMES.map(([id, label]) => ({ id, label, empty: !!empty[id], height: empty[id] ? FOLDED : heights[id] }));
   const top = {} as Record<Lane, number>;
   let y = 0;
@@ -62,7 +61,7 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
+export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onShorten, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
@@ -78,8 +77,6 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   statuses?: (SceneStatus | undefined)[];
   /** The page's own controls in the timeline's one row of tools: first (viewing or editing), and last (history, Inspector). */
   lead?: ReactNode; trail?: ReactNode;
-  /** A beat clicked: the playhead is on it, and what it shows is opened. */
-  onBeat?(scene: string, k: number): void;
   onSeek(t: number): void;
   /** Only to watch: nothing is selected or dragged, and a click anywhere moves the playhead. */
   readOnly?: boolean;
@@ -88,8 +85,6 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   /** Edits from dragging a handle: previewed while it moves, saved when it is let go. */
   onEdit: EditCut;
   onCancelEdit(): void;
-  /** A beat dragged to land with another part of the narration, asked when it is let go: a change to the plan, not the cut. */
-  onMoveBeat?(move: BeatMove): void;
   /** A sentence's edge dragged in: the seconds it should run, asked of the agent as a comment (null lets the ask go). */
   onShorten?(clip: string, seconds: number | null): void;
   /** Moved by the player's loop, as are the clock readout and the scroll that follows the playhead. */
@@ -123,10 +118,9 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   }, [doc.review]);
   const [aim, setAim] = useState<{ clip: string; seconds: number } | null>(null);
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
-  const beatCount = doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0);
   const words = zoom >= WORDS && !!analysis;
-  const lanes = useMemo(() => laneLayout({ beats: !beatCount, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words),
-    [!beatCount, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words]);
+  const lanes = useMemo(() => laneLayout({ voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words),
+    [!program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words]);
   const TOP = lanes.top, HEIGHT = lanes.height;
   /** Whether dragged edges snap to what is near them (N, or the toolbar's Snap). */
   const [snap, setSnap] = useState(() => readUI<boolean>('', 'editor.snap', true, v => typeof v === 'boolean'));
@@ -361,7 +355,6 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const snapTargets = () => {
     const { program, analysis, zoom } = live.current, out = [0, d, time()];
     for (const s of program.scenes) out.push(s.start, s.end);
-    for (const s of doc.scenes) for (const c of [...beatsOf(s), ...(s.type ?? [])]) out.push(s.start + c[0]);
     for (const m of program.music) out.push(m.start, m.end);
     for (const e of program.effects) out.push(e.start);
     if (zoom >= WORDS && analysis) for (const c of program.clips) {
@@ -400,37 +393,6 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       const list = moved && ev.type === 'pointerup' && at(ev);
       setGuide(null);
       if (list) onEdit(list, false); else onCancelEdit();
-    };
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-  };
-
-  /** Dragging a beat: it snaps from one part's start or end to another's, between the beats either side of it, and
-   *  is only asked for when let go. A click alone moves the playhead to it and opens it. */
-  const [beatDrag, setBeatDrag] = useState<{ scene: string; k: number; spot: BeatSpot | null } | null>(null);
-  const dragBeat = (e: ReactPointerEvent, s: StoryScene, k: number) => {
-    if (e.button !== 0) return;
-    e.stopPropagation();
-    if (readOnly || !onMoveBeat) { onSeek(s.start + beatsOf(s)[k][0]); onBeat?.(s.id, k); return; }
-    e.preventDefault();
-    const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom;
-    const from = beatsOf(s)[k][0], spots = beatSpots(s, k);
-    el.setPointerCapture(id);
-    let moved = false, spot: BeatSpot | null = null;
-    const at = (ev: PointerEvent) => {
-      const t = from + (ev.clientX - x0) / zoom;
-      // Where it lands now is a spot too: dragged back there, nothing moves.
-      spot = spots.reduce<BeatSpot | null>((b, x) => Math.abs(x.at - t) < Math.abs((b?.at ?? from) - t) ? x : b, null);
-      setBeatDrag({ scene: s.id, k, spot });
-      setGuide(spot ? s.start + spot.at : null);
-    };
-    const move = (ev: PointerEvent) => { if (ev.pointerId !== id) return; if (Math.abs(ev.clientX - x0) > 3) moved = true; if (moved) at(ev); };
-    const up = (ev: PointerEvent) => {
-      if (ev.pointerId !== id) return;
-      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
-      setBeatDrag(null);
-      setGuide(null);
-      if (!moved) { onSeek(s.start + from); onBeat?.(s.id, k); }
-      else if (spot && ev.type === 'pointerup') onMoveBeat({ scene: s.id, k, spot });
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   };
@@ -560,9 +522,9 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const grabbable = (start: number, end: number) => (end - start) * zoom >= 2 && near(start, end);
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
   const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length,
-    beats: beatCount, voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length };
+    voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length };
   /** Why a folded lane has nothing in it, on its name. */
-  const emptyWhy: Partial<Record<Lane, string>> = { beats: tr('No beats or on-screen cues planned.'), voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
+  const emptyWhy: Partial<Record<Lane, string>> = { voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
     music: tr('No music yet. Make or upload a track in Sound, then place it from the Inspector.'), effects: tr('No sound effects made yet.') };
   const laneHeight = (id: Lane) => lanes.list.find(l => l.id === id)!.height;
 
@@ -579,7 +541,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       </span>
       <button type="button" className="quiet" onClick={fitAll} title={tr('Fit the whole video (Z)')}>{tr('Fit')}</button>
       <button type="button" className="quiet" onClick={() => { const s = program.scenes[index]; if (s) zoomToSpan(s.start, s.end); }} title={tr('Zoom to the scene at the playhead (⇧Z)')}>{tr('Scene')}</button>
-      {!readOnly && <button type="button" className="quiet" aria-pressed={snap} onClick={toggleSnap} title={tr('Snap edges to scenes, beats, words, cues and the playhead while dragging (N; hold Shift to drag freely)')}>{tr('Snap')}</button>}
+      {!readOnly && <button type="button" className="quiet" aria-pressed={snap} onClick={toggleSnap} title={tr('Snap edges to scenes, words, cues and the playhead while dragging (N; hold Shift to drag freely)')}>{tr('Snap')}</button>}
       <span className="hint editor-scale">{zoom >= 600 ? `${tr('1 frame')} = ${Math.round(zoom / 30)} px` : `${tr('1 s')} = ${zoom >= 10 ? Math.round(zoom) : zoom.toFixed(1)} px`}</span>
       {readOnly
         ? <span className="hint editor-keys" title={tr('Space play · J K L shuttle · < > speed · ← → the scene before or after · ↑ ↓ cuts and markers · I O range (X clears) · + − Z zoom · F full screen (T shows this timeline there)')}>{tr('⌘-scroll or pinch to zoom · ← → scenes · ↑ ↓ cuts · hover for every key')}</span>
@@ -614,20 +576,6 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
                   onPointerDown={e => drag(e, { kind: 'scene', scene: s.scene }, dt => [{ op: 'scene', scene: s.scene, set: { duration: ms3(Math.max(0.5, s.end - s.start + dt)) } }], s.end)} />}
               </div>;
             })}
-          </div>
-          <div className="editor-row" style={{ top: TOP.beats, height: laneHeight('beats') }}>
-            {doc.scenes.flatMap(s => [
-              ...beatsOf(s).map((c, k) => {
-                const held = beatDrag?.scene === s.id && beatDrag.k === k ? beatDrag : null, at = s.start + (held?.spot?.at ?? c[0]);
-                const movable = !readOnly && !!onMoveBeat;
-                return [<i key={`${s.id}-b${k}`} role="button" className={`editor-cue beat${c[2] ? ' anchored' : ''}${movable ? ' movable' : ''}${held ? ' held' : ''}`} style={{ left: pct(at) }}
-                  title={`${timecodeTenths(s.start + c[0])} · ${c[1]}${c[2] ? ` · ${tr('lands with its sentence')}` : ''}\n${tr('Click to go to it and open it.')}${movable ? ` ${tr('Drag to land it with another sentence.')}` : ''}`}
-                  onPointerDown={e => dragBeat(e, s, k)} />,
-                  held && <span key={`${s.id}-b${k}-tip`} className="editor-beat-tip" style={{ left: pct(at) }}>{held.spot ? `${landingWords(s, held.spot.anchor)} · ${timecodeTenths(at)}` : tr('Where it is now')}</span>];
-              }).flat().filter(Boolean),
-              ...(s.type ?? []).map((c, k) => <i key={`${s.id}-t${k}`} role="button" className="editor-cue type" style={{ left: pct(s.start + c[0]) }} title={`${timecodeTenths(s.start + c[0])} · ${tr('On screen')}: ${c[1]}\n${tr('Click to go to it.')}`}
-                onPointerDown={e => { if (e.button !== 0) return; e.stopPropagation(); onSeek(s.start + c[0]); }} />),
-            ])}
           </div>
           <div className="editor-row" style={{ top: TOP.voice, height: laneHeight('voice') }}>
             {program.clips.filter(c => near(c.start, c.start + c.length) || [selected, held].some(x => x?.kind === 'clip' && x.clip === c.clip)).map(c => {
