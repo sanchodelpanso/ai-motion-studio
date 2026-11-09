@@ -31,6 +31,13 @@ viewer, a timeline), the viewport is what the page is for. Make it as big as pos
 - **Direct manipulation in viewports.** In a 3D or world view, drag pans parallel to the view, ⌘/Ctrl + drag orbits
   (turns), scroll zooms, double-click resets. Don't add buttons for these.
 
+## Every tool earns its place
+
+Add a lane, panel or control only when the creator can do something with it or learns something they act on. Don't
+mirror data into timeline space just because it exists. The editor's Transitions, Motion and Graph lanes were removed
+on 2026-11-09 for this reason. Put object-level help where the object is: in the picture (the frame's Inspect outlines
+what is hovered in its list), not as rows on the timeline.
+
 ## The layout never moves
 
 - **Nothing shifts as it is used.** A control that is sometimes unavailable stays where it is and is shown disabled
