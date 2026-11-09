@@ -107,8 +107,9 @@ function neonBox(parent, w, d, hgt, col, o) {
     for (let i = 0; i < Math.min(passes, 2); i++) { c.beginPath(); c.roundRect(m, m, w + .5, d + .5, 1); c.stroke(); }
   }, ppu).material.map;
   const haloM = big ? additive(map) : new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, fog: false, toneMapped: false }), halo = new THREE.Mesh(new THREE.PlaneGeometry(w + 2 * m, d + 2 * m).rotateX(-Math.PI / 2), haloM); halo.position.y = big ? CP + 1.1 : .12; halo.userData.flat = true; grp.add(halo);
-  if (big) core.visible = false; else halo.visible = false;
-  return { grp, set(v) { grp.visible = v > .01; coreM.opacity = Math.min(1, v) * (big ? 0 : 1); haloM.opacity = Math.min(1, v) * dimH; } };
+  // flat vector take (comment 134): no glow halo anywhere, only the flat amber line round the block
+  halo.visible = false;
+  return { grp, set(v) { grp.visible = v > .01; coreM.opacity = Math.min(1, v); haloM.opacity = 0; } };
 }
 // a label lying flat, drawn four times larger and shrunk, so its type stays sharp this close
 function label(text, size, col, weight, bg) {

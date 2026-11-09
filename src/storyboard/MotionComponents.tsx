@@ -112,7 +112,7 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
     return p;
   }, [doc]);
 
-  if (!data || !data.scenes.length) return null;
+  if (!data || !data.scenes.length) return data && doc.plan === 'graph' && doc.entities?.length ? <PlanKinds doc={doc} index={index} onPick={onPick} /> : null;
   const missing = entries.filter(e => !e.coded && !e.def.parts && e.uses.length);
   const open = entries.find(e => idOf(e) === detail);
   const showComponent = (type: string, own?: string) => { setDetail(own ? `${type}@${own}` : type); setView('components'); };
@@ -169,5 +169,33 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
         onScene={(key, node) => setTarget({ kind: 'nodes', key, ids: [node] })} />
     </section>}
     {big && <div className="mgc-big" role="dialog" aria-label={tr('Specimen sheet')} onClick={() => setBig(null)}><img src={big} alt={tr('Specimen sheet')} /></div>}
+  </section>;
+}
+
+/**
+ * Before any scene is written as a graph: the kinds of thing the plan named, each with what it is and the scenes whose
+ * drafts place it. They become the graph's components when the sequence agent writes the scenes.
+ */
+function PlanKinds({ doc, index, onPick }: { doc: StoryboardDoc; index: number; onPick(i: number): void }) {
+  const kinds = (doc.entities ?? []).map(e => ({
+    ...e,
+    scenes: doc.scenes.flatMap((s, i) => { const n = s.draft?.nodes.filter(x => x.type === e.id).length ?? 0; return n ? [{ i, s, n }] : []; }),
+  }));
+  return <section className="mgc plan-kinds" aria-labelledby="plan-kinds-h">
+    <div className="mgc-head">
+      <h2 id="plan-kinds-h">{tr('Kinds of thing')} ({kinds.length})</h2>
+      <p className="hint">{tr('Named by the plan. Each becomes a component, drawn by code written once in the look, when the scenes are written as graphs.')}</p>
+    </div>
+    <ul className="plan-kinds-list">
+      {kinds.map(k => <li key={k.id}>
+        <div className="plan-kind-head"><b>{k.name}</b> <code>{k.id}</code></div>
+        <p>{k.means}</p>
+        <div className="plan-kind-scenes" role="group" aria-label={`${tr('Scenes with')} ${k.name}`}>
+          {k.scenes.length ? k.scenes.map(({ i, s, n }) => <button key={s.id} type="button" className={`chip${i === index ? ' here' : ''}`} onClick={() => onPick(i)} title={s.title}>
+            <span className="n">{String(i + 1).padStart(2, '0')}</span>{s.short}{n > 1 ? ` ×${n}` : ''}</button>)
+            : <span className="hint">{tr('In no scene\'s draft')}</span>}
+        </div>
+      </li>)}
+    </ul>
   </section>;
 }

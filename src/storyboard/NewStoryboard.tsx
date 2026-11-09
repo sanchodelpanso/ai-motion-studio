@@ -1,24 +1,26 @@
 // New storyboard, a page of its own (MG-20): what the video explains and its sources, how long, in which language,
-// how it is shown (an approach) and in which look, and any notes the planner must follow. One plan is written from
+// how it is shown (2D, 2D and 3D, or 3D) and in which look, reference pictures and any notes the planner must follow. One plan is written from
 // it as the draft of a motion graph: every scene's narration with its tags and the things on screen, playing at once
 // as placeholders. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
 // follows it and opens the storyboard when it is saved.
 import { isMarkdownFile, parseMarkdown } from './markdown-source.ts';
 import { show3d } from './features.ts';
-import { Check, Plus, Presentation, X } from 'lucide-react';
+import { Check, Presentation, X } from 'lucide-react';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { useModalFocus } from './LookPicker.tsx';
 import { andSpend } from '../agents/spend.ts';
 import { tr } from '../i18n/index.ts';
-import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import DeckLook from '../looks/DeckLook.tsx';
 import LookPreview from '../looks/LookPreview.tsx';
 import { newBoardApi, type ApproachMedium, type ApproachSummary, type BoardDone, type BoardJob, type PresentationAttachment } from './api.ts';
-import { ENGINE_LABEL, EngineNote, store, useEngine, type EngineChoice } from './engine.tsx';
+import { ENGINE_LABEL, EngineNote, store, useEngine } from './engine.tsx';
+import { api } from './dev-server.ts';
 import { BOARD_MINUTES, speechRate } from './generate.ts';
 import { took } from './run-state.tsx';
-import { MAX_LOOK_PICKS, MAX_SCRIPT_CHARS, MAX_TOPIC_CHARS, pad2, pointsOf, timecode, type ExplanationBrief } from './types.ts';
+import { FRAME, framePreset, MAX_LOOK_PICKS, MAX_PLAN_REFS, MAX_SCRIPT_CHARS, MAX_TOPIC_CHARS, pad2, pointsOf, timecode, type ExplanationBrief, type PlanRef } from './types.ts';
+import { FrameChoices } from './FramePicker.tsx';
 import { fitSlidePictures, pictureCount } from './slide-pictures.ts';
 
 const DRAFT = 'cs-motion.storyboard.new-brief.v2';
@@ -26,7 +28,6 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const kilo = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
 const clock = (s: number) => `${Math.floor(s / 60)}:${pad2(Math.floor(s % 60))}`;
 const MEDIUM_LABEL: Record<ApproachMedium, string> = { '2d': '2D', mixed: '2D + 3D', '3d': '3D' };
-const idOf = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'approach';
 
 /** The storyboard being written in the dev server, followed until it ends; `onSaved` hears the new one's name. */
 export function useBoardJob(onSaved: (name: string) => void) {
@@ -87,8 +88,12 @@ interface Draft {
   /** The 3D look (library/looks3d) the 3D scenes are made in. */
   world: string;
   presentation?: PresentationAttachment;
+  /** The frame it is made in (FRAMES); 16:9 when left out. */
+  frame?: [number, number];
+  /** Reference pictures the planner names, sizes and places the things from, each with what it shows. */
+  refs: PlanRef[];
 }
-const EMPTY: Draft = { topic: '', minutes: 3, language: 'English', notes: '', script: '', research: false, looks: [], approach: 'paper-2d', world: '', presentation: undefined };
+const EMPTY: Draft = { topic: '', minutes: 3, language: 'English', notes: '', script: '', research: false, looks: [], approach: 'paper-2d', world: '', presentation: undefined, refs: [] };
 
 /** The draft kept in this browser; the dialog's topic carries over to a first one. */
 function savedDraft(): Draft {
@@ -162,76 +167,78 @@ function LookPicks({ picked, disabled, fresh, onChange }: { picked: Draft['looks
 }
 
 
-/** The approaches as cards: how the video is shown. One is picked; a new one is made from a description. */
-function ApproachPicks({ approaches, picked, disabled, onPick, onNew }: { approaches: ApproachSummary[]; picked: string; disabled: boolean; onPick(id: string): void; onNew(): void }) {
+/** The three approaches as cards: how the video is shown, 2D, 2D and 3D, or 3D. Its style is the look; its viewport the frame. */
+function ApproachPicks({ approaches, picked, disabled, onPick }: { approaches: ApproachSummary[]; picked: string; disabled: boolean; onPick(id: string): void }) {
   return (
     <div className="approach-picks" role="radiogroup" aria-label={tr('Approach')}>
       {approaches.map(a => {
         const on = a.id === picked;
         return <button key={a.id} type="button" role="radio" aria-checked={on} aria-disabled={disabled} className={`approach-pick${on ? ' on' : ''}`} onClick={() => { if (!disabled) onPick(a.id); }}>
-          <span className="approach-pick-head"><b>{a.name}</b><span className="badge">{MEDIUM_LABEL[a.medium]}</span>{a.own && <span className="badge solid">{tr('yours')}</span>}{on && <Check className="glyph" aria-hidden="true" />}</span>
+          <span className="approach-pick-head"><b>{a.name}</b>{on && <Check className="glyph" aria-hidden="true" />}</span>
           <span className="hint">{a.description}</span>
         </button>;
       })}
-      <button type="button" className="approach-pick new" disabled={disabled} onClick={onNew}><Plus className="glyph" aria-hidden="true" /> {tr('New approach…')}</button>
     </div>
   );
 }
 
+/** Pictures a model can look at. */
+const PICTURE = /^image\/(png|jpeg|webp)$/;
+/** The long edge a vision model reads a picture at: a larger one is scaled down to it before it is uploaded. */
+const REF_EDGE = 1568;
+
+/** A picture as a JPEG no larger than a model reads, or the file as it is when it is small enough already. */
+async function fittedRef(file: File): Promise<File> {
+  const bitmap = await createImageBitmap(file);
+  const k = Math.min(1, REF_EDGE / Math.max(bitmap.width, bitmap.height));
+  if (k === 1 && file.size <= 1_500_000) { bitmap.close(); return file; }
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * k); canvas.height = Math.round(bitmap.height * k);
+  const c = canvas.getContext('2d')!;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, canvas.width, canvas.height);
+  c.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const jpeg = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error(tr('Could not read that picture.'))), 'image/jpeg', 0.88));
+  return new File([jpeg], `${file.name.replace(/\.[^.]+$/, '') || 'reference'}.jpg`, { type: 'image/jpeg' });
+}
+
 /**
- * Making an approach: a name, a description, reference videos; a model writes the draft, the creator edits it and
- * saves it to the library (library/approaches/<id>), where every storyboard can pick it.
+ * Reference pictures for the plan: the things the video shows as they really look, each with an optional note of what
+ * it is and how big. The planner names them as types and gives each its size against the others.
  */
-function ApproachMaker({ choice, onClose, onSaved }: { choice: EngineChoice; onClose(): void; onSaved(a: ApproachSummary): void }) {
-  const box = useRef<HTMLDivElement>(null);
-  useModalFocus(box);
-  const [name, setName] = useState(''), [description, setDescription] = useState(''), [references, setReferences] = useState('');
-  const [medium, setMedium] = useState<ApproachMedium>('2d'), [body, setBody] = useState(''), [busy, setBusy] = useState(''), [error, setError] = useState('');
-  const [started, setStarted] = useState(0), [now, setNow] = useState(Date.now());
-  useEffect(() => { if (!started) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [started]);
-  const write = async () => {
-    setBusy('draft'); setError(''); setStarted(Date.now());
+function PlanRefs({ refs, disabled, onChange }: { refs: PlanRef[]; disabled: boolean; onChange(change: (refs: PlanRef[]) => PlanRef[]): void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [adding, setAdding] = useState(false), [over, setOver] = useState(false), [error, setError] = useState('');
+  const add = async (files: File[]) => {
+    const pictures = files.filter(f => PICTURE.test(f.type)).slice(0, Math.max(0, MAX_PLAN_REFS - refs.length));
+    if (!pictures.length) { if (files.length) setError(refs.length >= MAX_PLAN_REFS ? `${tr('At most')} ${MAX_PLAN_REFS} ${tr('pictures')}.` : tr('Use PNG, JPEG or WebP pictures.')); return; }
+    setAdding(true); setError('');
     try {
-      const d = await newBoardApi.draftApproach({ name, description, references, medium, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
-      setBody(d.body);
-    } catch (e) { setError((e as Error).message); } finally { setBusy(''); setStarted(0); }
+      for (const file of pictures) {
+        const { path } = await api.uploadReference(await fittedRef(file));
+        onChange(all => all.length < MAX_PLAN_REFS ? [...all, { src: path }] : all);
+      }
+    } catch (e) { setError((e as Error).message); } finally { setAdding(false); }
   };
-  const save = async () => {
-    setBusy('save'); setError('');
-    try { const a = await newBoardApi.saveApproach({ id: idOf(name), name, description, medium, body }); onSaved(a); }
-    catch (e) { setError((e as Error).message); } finally { setBusy(''); }
-  };
+  const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); if (!disabled) void add([...e.dataTransfer.files]); };
+  const paste = (e: ClipboardEvent) => { const files = [...e.clipboardData.files]; if (files.length && !disabled) { e.preventDefault(); void add(files); } };
   return (
-    <div className="slides-modal-backdrop" onClick={onClose}>
-      <div className="slides-modal approach-maker" role="dialog" aria-modal="true" aria-labelledby="approach-maker-h" tabIndex={-1} ref={box}
-        onClick={e => e.stopPropagation()} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
-        <div className="slides-modal-head">
-          <h3 id="approach-maker-h">{tr('New approach')}</h3>
-          <button type="button" className="chip-icon" onClick={onClose} title={tr('Close')} aria-label={tr('Close')}><X className="glyph" /></button>
-        </div>
-        <div className="slides-modal-body">
-          <p className="hint">{tr('How a kind of video is shown: its medium, what a scene stages, how it is paced and how its things are drawn. The planner, the scene agent and the component agent all read it.')}</p>
-          <label className="vfield"><span className="field-label">{tr('Name')}</span>
-            <input value={name} disabled={!!busy} onChange={e => setName(e.target.value)} placeholder={tr('e.g. Geometric build-up, News overview')} /></label>
-          <div className="vfield"><span className="field-label">{tr('Medium')}</span>
-            <div className="seg-btns" role="radiogroup" aria-label={tr('Medium')}>
-              {(['2d', 'mixed', '3d'] as const).filter(m => show3d() || m === '2d').map(m => <button key={m} type="button" role="radio" aria-checked={medium === m} disabled={!!busy} onClick={() => setMedium(m)}>{MEDIUM_LABEL[m]}</button>)}
-            </div></div>
-          <label className="vfield"><span className="field-label">{tr('How its videos look and move')}</span>
-            <textarea rows={4} value={description} disabled={!!busy} onChange={e => setDescription(e.target.value)} placeholder={tr('e.g. Dark background, shapes that build up and transform into each other, one idea at a time, the camera still, almost no words on screen.')} /></label>
-          <label className="vfield"><span className="field-label">{tr('Reference videos')}<span>{tr('Optional · links and what to notice in each')}</span></span>
-            <textarea rows={3} value={references} disabled={!!busy} onChange={e => setReferences(e.target.value)} placeholder="https://… — how the graph draws on as the voice names each part" /></label>
-          <div className="actions">
-            <button type="button" className="go" disabled={!!busy || !name.trim() || !description.trim() || !choice.ready} onClick={write}>
-              {busy === 'draft' ? `${tr('Writing…')} ${clock((now - started) / 1000)}` : body ? tr('Write it again') : tr('Write a draft')}</button>
-            <span className="hint">{ENGINE_LABEL[choice.engine]} {choice.model}</span>
-          </div>
-          {body && <label className="vfield"><span className="field-label">{tr('The approach')}<span>{tr('Edit it before you save it')}</span></span>
-            <textarea className="approach-body" rows={18} value={body} disabled={!!busy} onChange={e => setBody(e.target.value)} spellCheck /></label>}
-          {body && <div className="actions"><button type="button" className="go" disabled={!!busy || !name.trim() || body.trim().length < 40} onClick={save}>{busy === 'save' ? tr('Saving…') : tr('Save to the library')}</button></div>}
-          {error && <p className="error" role="alert">{error}</p>}
-        </div>
-      </div>
+    <div className={`plan-refs${over ? ' drop' : ''}`} onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} onPaste={paste}>
+      {refs.map((r, i) => (
+        <figure className="plan-ref" key={r.src}>
+          <a href={`/scenes/${r.src}`} target="_blank" rel="noreferrer"><img src={`/scenes/${r.src}`} alt={r.note || `${tr('Reference')} ${i + 1}`} /></a>
+          <input value={r.note ?? ''} disabled={disabled} maxLength={300} aria-label={`${tr('What reference')} ${i + 1} ${tr('shows')}`} placeholder={tr('What it shows, how big')}
+            onChange={e => { const note = e.target.value; onChange(all => all.map(x => x.src === r.src ? { ...x, note } : x)); }} />
+          <button type="button" className="chip-icon" disabled={disabled} aria-label={`${tr('Remove reference')} ${i + 1}`} title={tr('Remove')} onClick={() => onChange(all => all.filter(x => x.src !== r.src))}><X className="glyph" /></button>
+        </figure>
+      ))}
+      {refs.length < MAX_PLAN_REFS && (
+        <button type="button" className="plan-ref-add" disabled={disabled || adding} onClick={() => input.current?.click()}>
+          {adding ? tr('Adding…') : tr('+ Add pictures')}<span className="hint">{tr('or drop or paste them here')}</span>
+        </button>
+      )}
+      <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onChange={e => { void add([...e.target.files ?? []]); e.target.value = ''; }} />
+      {error && <p className="error" role="alert">{error}</p>}
     </div>
   );
 }
@@ -241,7 +248,6 @@ export default function NewStoryboardPage() {
   const [examples, setExamples] = useState<{ id: string; brief: ExplanationBrief }[]>([]);
   const [approaches, setApproaches] = useState<ApproachSummary[]>([]);
   const [worlds, setWorlds] = useState<{ id: string; name: string; notes: string }[]>([]);
-  const [making, setMaking] = useState(false);
   const [error, setError] = useState('');
   const [said, setSaid] = useState('');
   const [now, setNow] = useState(Date.now());
@@ -258,8 +264,10 @@ export default function NewStoryboardPage() {
   const { job, last } = state;
 
   useEffect(() => { store.set(DRAFT, draft); }, [draft]);
-  const loadApproaches = () => newBoardApi.approaches().then(r => { setApproaches(r.approaches); setWorlds(r.worlds); }).catch(() => undefined);
-  useEffect(() => { newBoardApi.briefs().then(setExamples).catch(() => undefined); loadApproaches(); }, []);
+  useEffect(() => {
+    newBoardApi.briefs().then(setExamples).catch(() => undefined);
+    newBoardApi.approaches().then(r => { setApproaches(r.approaches); setWorlds(r.worlds); }).catch(() => undefined);
+  }, []);
   useEffect(() => {
     if (!job) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -267,6 +275,7 @@ export default function NewStoryboardPage() {
   }, [job?.id]);
 
   const set = (change: Partial<Draft>) => setDraft(d => ({ ...d, ...change }));
+  const setRefs = useCallback((change: (refs: PlanRef[]) => PlanRef[]) => setDraft(d => ({ ...d, refs: change(d.refs) })), []);
   const setLooks = useCallback((change: (picked: Draft['looks']) => Draft['looks']) => setDraft(d => { const looks = change(d.looks); return looks === d.looks ? d : { ...d, looks }; }), []);
   const approach = approaches.find(a => a.id === draft.approach) ?? approaches[0];
   const medium: ApproachMedium = approach?.medium ?? '2d';
@@ -316,6 +325,8 @@ export default function NewStoryboardPage() {
         ...(draft.presentation && { presentation: draft.presentation }),
         ...(medium !== '3d' && draft.looks.length && { looks: draft.looks }),
         approach: approach?.id ?? draft.approach, ...(medium !== '2d' && draft.world && { world: draft.world }),
+        ...(draft.frame && (draft.frame[0] !== FRAME[0] || draft.frame[1] !== FRAME[1]) && { frame: draft.frame }),
+        ...(draft.refs.length && { refs: draft.refs.map(r => ({ src: r.src, ...(r.note?.trim() && { note: r.note.trim() }) })) }),
         engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }),
       });
     } catch (e) { setError((e as Error).message); }
@@ -389,12 +400,21 @@ export default function NewStoryboardPage() {
                 )}
               </div>
               {said && <p className="hint" role="status">{said}</p>}
+              <div className="vfield">
+                <span className="field-label">{tr('Reference pictures')}<span>{`${tr('Optional · up to')} ${MAX_PLAN_REFS} · ${tr('the planner names the things in them and plans their sizes against each other')}`}</span></span>
+                <PlanRefs refs={draft.refs} disabled={busy} onChange={setRefs} />
+                {!!draft.refs.length && choice.engine === 'ollama' && <span className="hint">{tr('A local model does not see pictures: their notes are not sent either. Pick Claude, Codex or Gemini to plan from them.')}</span>}
+              </div>
               <div className="new-row">
                 <div className="vfield">
                   <span className="field-label">{tr('Length')}</span>
                   <div className="seg-btns" role="radiogroup" aria-label={tr('Length')}>
                     {BOARD_MINUTES.map(m => <button key={m} type="button" role="radio" aria-checked={draft.minutes === m} disabled={busy} onClick={() => set({ minutes: m })}>{m} {tr('min')}</button>)}
                   </div>
+                </div>
+                <div className="vfield">
+                  <span className="field-label">{tr('Frame')}</span>
+                  <FrameChoices value={draft.frame ?? [FRAME[0], FRAME[1]]} disabled={busy} onPick={frame => set({ frame })} />
                 </div>
                 <div className="vfield">
                   <span className="field-label">{tr('Language')}</span>
@@ -407,8 +427,8 @@ export default function NewStoryboardPage() {
             </section>
 
             <section className="new-sec" aria-labelledby="new-approach">
-              <div className="sec-head"><h2 className="sec" id="new-approach"><span className="new-n">2</span>{tr('How it is shown')}</h2><p>{tr('One approach per video')}</p></div>
-              <ApproachPicks approaches={approaches.filter(a => show3d() || a.medium === '2d')} picked={approach?.id ?? draft.approach} disabled={busy} onPick={id => set({ approach: id })} onNew={() => setMaking(true)} />
+              <div className="sec-head"><h2 className="sec" id="new-approach"><span className="new-n">2</span>{tr('How it is shown')}</h2><p>{tr('Its style is the look, its viewport the frame')}</p></div>
+              <ApproachPicks approaches={approaches.filter(a => show3d() || a.medium === '2d')} picked={approach?.id ?? draft.approach} disabled={busy} onPick={id => set({ approach: id })} />
               {medium !== '2d' && <label className="vfield"><span className="field-label">{tr('3D world')}<span>{tr('The 3D look its 3D scenes are made in')}</span></span>
                 <select value={draft.world} disabled={busy} onChange={e => set({ world: e.target.value })}>
                   {!worlds.length && <option value="">{tr('No 3D looks in the library yet')}</option>}
@@ -440,7 +460,9 @@ export default function NewStoryboardPage() {
             <dl className="new-summary">
               <div><dt>{tr('Video')}</dt><dd>{topicReady ? `${scriptWords ? `${tr('the script')} · ${timecode(scriptSeconds)}` : `${draft.minutes} min`} · ${draft.language || 'English'}` : tr('Not described yet')}</dd></div>
               <div><dt>{tr('Approach')}</dt><dd>{approach ? `${approach.name} · ${MEDIUM_LABEL[medium]}` : tr('Loading…')}</dd></div>
+              <div><dt>{tr('Frame')}</dt><dd>{tr(framePreset(draft.frame ?? [FRAME[0], FRAME[1]])?.name ?? 'Wide 16:9')}</dd></div>
               <div><dt>{tr('Look')}</dt><dd>{medium === '3d' ? worlds.find(w => w.id === draft.world)?.name ?? tr('Pick a 3D world') : draft.looks.length ? tr('Picked') : tr('Choose later')}</dd></div>
+              <div><dt>{tr('References')}</dt><dd>{draft.refs.length || tr('None')}</dd></div>
               <div><dt>{tr('Notes')}</dt><dd>{notes.length}</dd></div>
             </dl>
             <EngineNote choice={choice} />
@@ -461,7 +483,6 @@ export default function NewStoryboardPage() {
       </div>
 
       {showSlidesModal && draft.presentation && <SlidesModal presentation={draft.presentation} onClose={() => setShowSlidesModal(false)} />}
-      {making && <ApproachMaker choice={choice} onClose={() => setMaking(false)} onSaved={a => { setMaking(false); set({ approach: a.id }); void loadApproaches(); }} />}
     </div>
   );
 }

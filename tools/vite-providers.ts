@@ -5,6 +5,7 @@ import { PROVIDER_IDS, openLogin, providerStatuses } from './providers.ts';
 import { probeLimits } from './claude-cli.ts';
 import { readMeters } from './claude-meters.ts';
 import { readBody, reply, sameOrigin } from './http.ts';
+import { localModelsOn, setLocalModels } from './local-models.ts';
 import { forgetElevenVoices } from './voice-eleven.ts';
 
 const IDS = PROVIDER_IDS;
@@ -14,7 +15,8 @@ let probed = 0;
 
 /**
  * /api/providers/status and /api/providers/login: the picker's sign-in and allowance state for each CLI; /api/providers/keys: API keys set in Settings;
- * /api/providers/meters: Claude's plan meters as calls read them, the last eight days (src/agents/meters.ts).
+ * /api/providers/meters: Claude's plan meters as calls read them, the last eight days (src/agents/meters.ts);
+ * /api/providers/local: whether local models (Ollama, MLX) are on, and turning them on or off.
  */
 export function providersApi(): Plugin {
   return {
@@ -51,6 +53,18 @@ export function providersApi(): Plugin {
           try { status = saveApiKey(id, body.key); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
           if (id === 'elevenlabs') forgetElevenVoices();
           return reply(res, 200, status);
+        }
+
+        // Local models: off until turned on, and nothing of them runs while off (tools/local-models.ts).
+        if (pathname === '/api/providers/local' && req.method === 'GET') return reply(res, 200, { on: localModelsOn() });
+
+        if (pathname === '/api/providers/local' && req.method === 'POST') {
+          let body: { on?: unknown };
+          try { body = JSON.parse(await readBody(req)); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+          if (typeof body.on !== 'boolean') return reply(res, 400, { error: 'Send { on: true } or { on: false }.' });
+          const said = await setLocalModels(body.on);
+          console.log(`Local models ${body.on ? 'on' : 'off'}: ${said}`);
+          return reply(res, 200, { on: body.on, said });
         }
 
         if (pathname === '/api/providers/login' && req.method === 'POST') {

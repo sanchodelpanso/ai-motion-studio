@@ -12,7 +12,8 @@ Three read the whole text, each for its own part: the planner (what to stage in 
 the sequence agent (beside the look's recipe: composition, camera, pacing) and the component agent (fidelity). An
 approach says how a kind of video is shown, never what a particular video says.
 
-Three ship with the app: **paper-2d**, **mixed** and **full-3d**. The creator makes their own from a description and
-reference videos (New storyboard → New approach, or `POST /api/approaches/draft`): a model writes the draft, the
-creator edits it and saves it here. A channel's style is learned as moves, never as its words: an approach never
-quotes a channel's lines or names it in what the agents read.
+A new video picks one of three: **paper-2d** (2D: flat, the camera only pans, nothing travels on the z axis),
+**mixed** (2D and 3D: flat, isometric and perspective views) and **full-3d** (3D worlds). Nothing else is an
+approach: an art style (paper, collage, editorial) is the look, a viewport (a vertical reel) is the frame. The
+older approaches here (collage-explainer, collage-depth, editorial-data-film, reel) are no longer offered and stay
+only for the boards made in them.

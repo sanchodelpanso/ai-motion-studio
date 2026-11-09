@@ -10,7 +10,7 @@ import { onServerEvent } from '../storyboard/dev-server.ts';
 import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
-import { Renderer3D, compile3D } from './render3d.ts';
+import { Renderer3D, compile3D, onModelLanded } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
 import type { ComponentDef, MotionPart, Sequence } from './types.ts';
 import { paintPlaceholder } from './placeholder.ts';
@@ -32,6 +32,8 @@ export interface PlayedScene {
    * duration, parts and windows are then the whole shot's, on its clock.
    */
   span?: { offset: number; length: number };
+  /** The board's frame in frame px, [width, height], when it is not 1600 × 900 (StoryboardDoc.frame: a vertical video). */
+  frame?: [number, number];
 }
 /**
  * A scene drawn from its graph: an AnimaticScene that says which take it is, with the graph and windows it was sent.
@@ -51,6 +53,8 @@ const boards = new Map<string, { scenes: Map<string, MotionScene>; at: number; s
 /** The fetch under way for a board (one at a time), and the one asked for while it runs. */
 const fetching = new Map<string, { since: number; done: Promise<Map<string, MotionScene>>; again?: Promise<Map<string, MotionScene>> }>();
 let generation = 0;
+// a model landing in a world changes what its frames show: players and cached pictures draw again
+onModelLanded(() => { generation++; });
 const listeners = new Set<() => void>();
 /** Bumped whenever a board's chosen takes change, so what was drawn from the old ones is drawn again. */
 export const motionGeneration = () => generation;
@@ -63,7 +67,7 @@ export function motionScene(p: PlayedScene): MotionScene {
   let now = { seq: p.seq, timing };
   const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), made, {
     // a node whose component has no code yet (a draft's, or a take's before its code is written) is its placeholder
-    missing: paintPlaceholder,
+    missing: paintPlaceholder, ...(p.frame && { frame: p.frame }),
   });
   return {
     motion: p.key, played: p, timing: sceneTiming(timing, off), inFor: p.transition ? transitionLength(p.transition) : p.span?.offset ? 0 : .6,
@@ -89,14 +93,15 @@ const MAX_WORLDS = 6;
  */
 function motionScene3d(p: PlayedScene): MotionScene {
   const compiled = compile3D(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
+  const frame: [number, number] = p.frame ?? [1600, 900];
   // Its world is built when it is first drawn, and let go when other worlds have been drawn since: a browser keeps
   // only about 16 WebGL contexts, and a video of many 3D scenes would lose its first worlds to its last.
   let r: Renderer3D | null = null;
   const live = { release: () => { if (!r) return; r.dispose(); r.renderer.forceContextLoss(); r = null; } };
   const world = () => {
     if (!r) {
-      const glc = document.createElement('canvas'); glc.width = 1600; glc.height = 900;
-      r = new Renderer3D(glc, compiled);
+      const glc = document.createElement('canvas'); [glc.width, glc.height] = frame;
+      r = new Renderer3D(glc, compiled, frame);
     }
     const i = LIVE_WORLDS.indexOf(live);
     if (i !== LIVE_WORLDS.length - 1) {
@@ -115,7 +120,7 @@ function motionScene3d(p: PlayedScene): MotionScene {
     motion: p.key, played: p, timing: sceneTiming(timing, off), inFor: p.transition ? transitionLength(p.transition) : 0,
     shown: () => now,
     preview: seq => { now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing }; generation++; },
-    frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground()),
+    frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground(), frame),
     draw: (c, s) => paint(c, s),
     nodes: () => (last && r ? r.nodes(last) : []),
     world,
@@ -215,21 +220,21 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
  * point of the scene before (it grows about that point and fades as this scene grows out of it to fill the frame);
  * and every other kind as a dissolve from the scene before (from black without one).
  */
-export function opening(c: CanvasRenderingContext2D, t: SceneTransition | undefined, s: number, prev: CanvasImageSource | null, paint: (c: CanvasRenderingContext2D) => void, ground = '#000') {
+export function opening(c: CanvasRenderingContext2D, t: SceneTransition | undefined, s: number, prev: CanvasImageSource | null, paint: (c: CanvasRenderingContext2D) => void, ground = '#000', [W, H]: [number, number] = [1600, 900]) {
   const kind = !t ? 'cut' : typeof t === 'object' ? t.kind : t, len = t ? transitionLength(t) : 0, u = len > 0 ? clamp01(s / len) : 1;
   if (kind === 'cut' || u >= 1) { paint(c); return; }
   const e = eio(u);
   if (kind === 'zoom') {
-    const [px, py] = (typeof t === 'object' && t.at) || [800, 450], z = (typeof t === 'object' && t.scale) || 6;
-    const cx = px + (800 - px) * e, cy = py + (450 - py) * e;
-    c.save(); c.fillStyle = ground; c.fillRect(0, 0, 1600, 900); c.restore();
-    c.save(); const k = Math.pow(z, e - 1); c.translate(cx, cy); c.scale(k, k); c.translate(-800, -450); paint(c); c.restore();
-    if (prev) { c.save(); c.globalAlpha = 1 - clamp01((e - .3) / .55); const k = Math.pow(z, e); c.translate(cx, cy); c.scale(k, k); c.translate(-px, -py); c.drawImage(prev, 0, 0, 1600, 900); c.restore(); }
+    const [px, py] = (typeof t === 'object' && t.at) || [W / 2, H / 2], z = (typeof t === 'object' && t.scale) || 6;
+    const cx = px + (W / 2 - px) * e, cy = py + (H / 2 - py) * e;
+    c.save(); c.fillStyle = ground; c.fillRect(0, 0, W, H); c.restore();
+    c.save(); const k = Math.pow(z, e - 1); c.translate(cx, cy); c.scale(k, k); c.translate(-W / 2, -H / 2); paint(c); c.restore();
+    if (prev) { c.save(); c.globalAlpha = 1 - clamp01((e - .3) / .55); const k = Math.pow(z, e); c.translate(cx, cy); c.scale(k, k); c.translate(-px, -py); c.drawImage(prev, 0, 0, W, H); c.restore(); }
     return;
   }
   paint(c);
   c.save();
-  if (prev && kind !== 'fade') { c.globalAlpha = 1 - e; c.drawImage(prev, 0, 0, 1600, 900); }
-  else { c.globalAlpha = 1 - u; c.fillStyle = '#000'; c.fillRect(0, 0, 1600, 900); }
+  if (prev && kind !== 'fade') { c.globalAlpha = 1 - e; c.drawImage(prev, 0, 0, W, H); }
+  else { c.globalAlpha = 1 - u; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); }
   c.restore();
 }

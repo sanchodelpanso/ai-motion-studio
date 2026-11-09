@@ -210,6 +210,8 @@ function paintPane(c, u, show, t, burn, zoom, rule) {
   });
   if (u.fire !== 'only' && (show < 1 || Math.floor(t * 2.4) % 2 === 0)) { c.fillStyle = A; c.fillRect(cx + 2, cy - 14, cw * .8, 28); }
   // the output strip: the bus's own bits as a thin square wave, scrolling as they leave for the processor
+  // light take (comment 125): no output strip, the screens show only their code
+  if (false) {
   const sy = py + ph + 16, sh = H - 32 - sy;
   c.strokeStyle = C.line; c.strokeRect(px + .5, sy + .5, pw, sh);
   c.fillStyle = C.label; c.font = `400 15px ${MONO}`; c.fillText('OUTPUT  >  PINS', px + 18, sy + 18);
@@ -222,6 +224,7 @@ function paintPane(c, u, show, t, burn, zoom, rule) {
     if (first) { c.moveTo(x, y); first = false; } else { c.lineTo(x, y); }
   }
   c.stroke();
+  }
   // what the program draws: its output beside it (over everything when magnified), or the whole panel
   if (u.fire === 'yes') output(c, u, burn, zoom, rule, { x: 662, y: 224, w: 300, h: 225 });
   if (u.fire === 'only') output(c, u, burn, 0, 0, { x: px + 1, y: py + 45, w: pw - 2, h: (pw - 2) * FH / FW > ph - 46 ? ph - 46 : (pw - 2) * FH / FW });
@@ -279,14 +282,21 @@ function paint(c, u, st) {
     c.fillStyle = '#1f201e'; c.fillRect(510, 0, 4, 576); c.fillRect(0, 286, 1024, 4);
     if (st.pane >= 0 && st.pane < n) {
       const x = (st.pane % 2) * 512 + 7, y = Math.floor(st.pane / 2) * 288 + 7;
-      c.save(); const ga = Math.max(0, 1 - 1.5 * (st.zoom || 0)); c.strokeStyle = AMBER; c.shadowColor = AMBER; c.lineWidth = 1.2;
-      // soft neon: a wide halo falling off onto the glass round a faint, thin core line (never a flat outline)
-      c.shadowBlur = 0; c.lineJoin = 'round';
-      for (let i = 9; i >= 1; i--) { c.lineWidth = 1.4 + i * 3; c.globalAlpha = ga * .065; c.strokeRect(x, y, 498, 274); }
-      c.lineWidth = 1.4; c.globalAlpha = ga * .9; c.strokeRect(x, y, 498, 274);
+      c.save(); const ga = Math.max(0, 1 - 1.5 * (st.zoom || 0));
+      // light take (comments 126, 134): no outline and no glow; the pane being talked about stays bright, the others dim
+      c.fillStyle = '#1c1d1c'; c.globalAlpha = ga * .72;
+      for (let j = 0; j < n; j++) if (j !== st.pane) c.fillRect((j % 2) * 512, Math.floor(j / 2) * 288, j % 2 ? 512 : 510, j < 2 ? 286 : 286);
       c.restore();
     }
-    if (st.zoom > 0) output(c, u.panes[0], st.burn, st.zoom, st.rule, { x: 331, y: 112, w: 150, h: 112.5 });
+    // whole (comment 131): the code gives way and the first program's fire takes the display, unmagnified, a tag over it
+    const wh = smooth(st.whole || 0);
+    if (wh > 0) { c.globalAlpha = wh; c.fillStyle = C.bg; c.fillRect(0, 0, 1024, 576); c.globalAlpha = 1; }
+    if (st.zoom > 0 || wh > 0) {
+      const A0 = { x: 331, y: 112, w: 150, h: 112.5 }, A1 = { x: 160, y: 24, w: 704, h: 528 }, m = (a, b) => a + (b - a) * wh;
+      output(c, u.panes[0], st.burn, st.zoom, st.rule, { x: m(A0.x, A1.x), y: m(A0.y, A1.y), w: m(A0.w, A1.w), h: m(A0.h, A1.h) });
+      const ta = Math.max(0, (wh - .7) / .3) * Math.max(0, 1 - 3 * (st.zoom || 0));
+      if (ta > 0) { c.globalAlpha = ta; c.font = `500 15px ${MONO}`; const tag = 'OUTPUT  ·  64 × 48 PIXELS', wt = c.measureText(tag).width + 24; plate(c, A1.x + A1.w - wt - 12, A1.y + 12, wt, 28); c.fillStyle = C.text; c.textBaseline = 'middle'; c.fillText(tag, A1.x + A1.w - wt, A1.y + 26); c.globalAlpha = 1; c.textBaseline = 'alphabetic'; }
+    }
   }
   if (st.boot > 0 && st.boot < 1) bootPage(c, u, st.boot, st.t);
 }
@@ -327,7 +337,7 @@ function build(p) {
     for (let i = 0; i < 3; i++) { c.beginPath(); c.roundRect(gm - .5, gm - .5, mw + 1, md + 1, 2); c.stroke(); }
   }, gk).material.map;
   const haloM = new THREE.MeshBasicMaterial({ map: halo, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false });
-  const h = new THREE.Mesh(new THREE.PlaneGeometry(mw + 2 * gm, md + 2 * gm).rotateX(-Math.PI / 2), haloM); h.position.y = lift + 1.5; h.userData.flat = true; frame.add(h);
+  const h = new THREE.Mesh(new THREE.PlaneGeometry(mw + 2 * gm, md + 2 * gm).rotateX(-Math.PI / 2), haloM); h.position.y = lift + 1.5; h.userData.flat = true; h.visible = false; frame.add(h);
   // and its light on the board under the module: a wide soft wash, no edge of its own
   const sm = 22, sk = Math.min(4, 1024 / (mw + 2 * sm));
   const wash = surface(mw + 2 * sm, md + 2 * sm, `screen-wash-${mw.toFixed(1)}x${md.toFixed(1)}`, (c) => {
@@ -335,7 +345,7 @@ function build(p) {
     c.beginPath(); c.roundRect(sm, sm, mw, md, 3); c.fill();
   }, sk).material.map;
   const washM = new THREE.MeshBasicMaterial({ map: wash, transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false });
-  const wm = new THREE.Mesh(new THREE.PlaneGeometry(mw + 2 * sm, md + 2 * sm).rotateX(-Math.PI / 2), washM); wm.position.y = .3; wm.userData.flat = true; frame.add(wm);
+  const wm = new THREE.Mesh(new THREE.PlaneGeometry(mw + 2 * sm, md + 2 * sm).rotateX(-Math.PI / 2), washM); wm.position.y = .3; wm.userData.flat = true; wm.visible = false; frame.add(wm);
   const bits = (p.bytes || ['10110010']).join(''), speed = Number(p.speed) || 34, fire = String(p.fire || 'no'), seed = Number(p.seed) || 7;
   const specs = Array.isArray(p.panes) && p.panes.length ? p.panes.slice(0, 4) : [{ lines, lang, title, accent, info: p.info, file: p.file }];
   const panes = specs.map((q, i) => {
@@ -380,13 +390,13 @@ function update(g, p, ch, x) {
   for (const pu of g.userData.panes) pu.drain = g.userData.drain;
   const u = g.userData, on = (ch.on ?? 1) > .5, show = Math.max(0, Math.min(1, ch.show ?? 1)), t = u.t0 + x.t;
   const burn = Math.max(0, ch.burn ?? 0), burns = Math.max(0, ch.burns ?? 0), zoom = Math.max(0, Math.min(1, ch.zoom ?? 0)), rule = Math.max(0, Math.min(2, ch.rule ?? 0));
-  const boot = Math.max(0, Math.min(1, ch.boot ?? 0)), standby = (ch.standby ?? 0) > .5, solo = (ch.solo ?? 0) > .5, pane = Math.round(ch.pane ?? -1);
+  const boot = Math.max(0, Math.min(1, ch.boot ?? 0)), standby = (ch.standby ?? 0) > .5, solo = (ch.solo ?? 0) > .5, pane = Math.round(ch.pane ?? -1), whole = Math.max(0, Math.min(1, ch.whole ?? 0));
   u.dark.visible = !on; u.frame.visible = (ch.hl || 0) > .5;
-  u.far.userData.ok = on && !standby && !(boot > 0 && boot < 1) && zoom < .01 && show > .3; u.far.visible = u.far.userData.ok;
+  u.far.userData.ok = on && !standby && !solo && !(boot > 0 && boot < 1) && zoom < .01 && whole < .01 && show > .3; u.far.visible = u.far.userData.ok;
   if (!on) return;
   // painted again when what it shows has moved on (its output scrolls a step every frame or so, its fire a step a burn)
   const logo = typeof __asset === 'function' && __asset(u.logo) ? 1 : 0;
-  const key = [Math.round(u.drain * 60), Math.round(show * 400), Math.round(t * 30), burn > 0 ? Math.floor(burn) : -1, burns > 0 ? Math.floor(burns) : -1, zoom.toFixed(3), rule.toFixed(2), boot.toFixed(3), +standby, +solo, pane, logo].join('|');
+  const key = [Math.round(u.drain * 60), Math.round(show * 400), Math.round(t * 30), burn > 0 ? Math.floor(burn) : -1, burns > 0 ? Math.floor(burns) : -1, zoom.toFixed(3), rule.toFixed(2), boot.toFixed(3), +standby, +solo, pane, logo, whole.toFixed(3)].join('|');
   if (key === u.drawn) return;
-  u.drawn = key; paint(u.tex.image.getContext('2d'), u, { show, t, burn, burns, zoom, rule, boot, standby, solo, pane }); u.tex.needsUpdate = true;
+  u.drawn = key; paint(u.tex.image.getContext('2d'), u, { show, t, burn, burns, zoom, rule, boot, standby, solo, pane, whole }); u.tex.needsUpdate = true;
 }

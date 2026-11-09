@@ -29,7 +29,7 @@ import { componentRunning } from './component-agent.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
 import { KIT_DEFS } from '../../src/mg/kit.ts';
 import { extractJson } from '../../src/storyboard/generate.ts';
-import { durationOf } from '../../src/storyboard/types.ts';
+import { durationOf, frameOf } from '../../src/storyboard/types.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sayWords, spanOf, timingOf, updateMotion, wordAtIn } from './store.ts';
@@ -251,7 +251,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   // What the checks that need no model see (MG-21), sent back once: fixed, or kept with the agent's reason.
   const spokenAt = parts.filter(p => p.say).map(p => [p.words.find(w => w.t != null)?.t ?? p.start, p.end] as const);
   const speech: [number, number] | undefined = spokenAt.length ? [spokenAt[0][0], spokenAt.at(-1)![1]] : undefined;
-  const lintOf = (seq: Sequence) => { try { return [...(scene.draft ? draftKept(seq, scene.draft) : []), ...lint(seq, { timing: solveTiming(seq, { duration, wordAt }), defs, duration, speech, before: before?.state })]; } catch { return []; } };
+  const lintOf = (seq: Sequence) => { try { return [...(scene.draft ? draftKept(seq, scene.draft) : []), ...lint(seq, { timing: solveTiming(seq, { duration, wordAt }), defs, duration, speech, before: before?.state, frame: frameOf(doc) })]; } catch { return []; } };
 
   // A follow-up's changes as ops on the graph: kept when they apply and pass, else the graph before them stays, and why is said.
   const applyReply = (reply: string, what: string) => {

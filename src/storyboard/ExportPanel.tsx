@@ -6,7 +6,7 @@ import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
 import { drawnInLook } from './sketches/index.ts';
 import { show3d } from './features.ts';
-import { activeTake, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
+import { activeTake, frameOf, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
 
 const SIZES = [
   { id: '480p', width: 854, height: 480 },
@@ -15,6 +15,11 @@ const SIZES = [
   { id: '1440p', width: 2560, height: 1440 },
   { id: '4K', width: 3840, height: 2160 },
 ] as const;
+/** A size in the board's shape, its height the frame's shorter side: 1080p is 1920 × 1080 wide, 1080 × 1920 vertical, 1080 × 1080 square, 1080 × 1350 at 4:5. */
+const shaped = <S extends { width: number; height: number }>(s: S, doc: StoryboardDoc): S => {
+  const [w, h] = frameOf(doc), short = s.height, even = (v: number) => Math.round(v / 2) * 2;
+  return w >= h ? { ...s, width: even(short * w / h), height: short } : { ...s, width: short, height: even(short * h / w) };
+};
 const RATES = [24, 30, 60] as const;
 const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'low', label: tr('Smallest') }, { id: 'draft', label: tr('Draft') }, { id: 'standard', label: tr('Standard') }, { id: 'high', label: tr('High') }];
 const BPP: Record<VideoQuality, number> = { low: 0.035, draft: 0.05, standard: 0.1, high: 0.18 };
@@ -87,7 +92,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   useEffect(() => () => controller.current?.abort(), []);
 
   const set = (change: Partial<Settings>) => setSettings(s => ({ ...s, ...change }));
-  const size = SIZES.find(s => s.id === settings.size) ?? SIZES[2];
+  const size = shaped(SIZES.find(s => s.id === settings.size) ?? SIZES[2], doc);
   const scene = doc.scenes[index], produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const last = doc.scenes.length - 1;
   const first = Math.min(span[0], last), final = Math.min(Math.max(span[1], first), last);
@@ -211,7 +216,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
           <div className="vfield">
             <span className="field-label">{tr('Size')}</span>
             <div className="seg-btns" role="radiogroup" aria-label={tr('Size')}>
-              {SIZES.map(s => <button key={s.id} role="radio" aria-checked={settings.size === s.id} disabled={busy} onClick={() => set(s.id === '480p' ? { size: s.id, quality: 'low' } : { size: s.id })} title={`${s.width} × ${s.height}`}>{s.id}</button>)}
+              {SIZES.map(s => <button key={s.id} role="radio" aria-checked={settings.size === s.id} disabled={busy} onClick={() => set(s.id === '480p' ? { size: s.id, quality: 'low' } : { size: s.id })} title={`${shaped(s, doc).width} × ${shaped(s, doc).height}`}>{s.id}</button>)}
             </div>
           </div>
           <div className="vfield">

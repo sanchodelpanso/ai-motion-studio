@@ -3,9 +3,9 @@
 import type { BoardJobRequest, ShotEngine } from '../../src/storyboard/api.ts';
 import { BOARD_MINUTES } from '../../src/storyboard/generate.ts';
 import { boardJobStatus, cancelBoardJob, startBoardJob } from '../storyboard-job.ts';
-import { MAX_LOOK_PICKS, briefErrors, type LookPick } from '../../src/storyboard/types.ts';
+import { MAX_LOOK_PICKS, MAX_PLAN_REFS, briefErrors, frameProblem, type LookPick } from '../../src/storyboard/types.ts';
 import { listBriefs } from '../learning.ts';
-import { listApproaches, readApproach, saveApproach, writeApproachDraft, type Approach, type ApproachDraftRequest } from '../approaches.ts';
+import { BASE_APPROACHES, listApproaches, readApproach, saveApproach, writeApproachDraft, type Approach, type ApproachDraftRequest } from '../approaches.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
 import { listLibraryLooks } from '../look-library-store.ts';
 import { listStoryboards } from '../storyboard-store.ts';
@@ -42,13 +42,22 @@ export const newBoardRoutes: Routes = async (req, res, url, query) => {
     // How it is shown: an approach of the library, and the 3D world its 3D scenes are made in.
     const approach = await readApproach(typeof body.approach === 'string' && body.approach ? body.approach : undefined).catch(() => null);
     if (!approach) return reply(res, 400, { error: 'The approach picked is no longer in the library. Pick it again.' });
+    if (!(BASE_APPROACHES as readonly string[]).includes(approach.id)) return reply(res, 400, { error: 'A new video is 2D, 2D and 3D, or 3D: pick one of those. Its style is the look you pick.' });
     const worlds = await listLooks3d(), world = typeof body.world === 'string' && body.world ? body.world : undefined;
     if (world && !worlds.some(w => w.id === world)) return reply(res, 400, { error: 'The 3D world picked is no longer in the library. Pick it again.' });
     if (approach.medium !== '2d' && !world) return reply(res, 400, { error: `"${approach.name}" makes 3D worlds: pick the 3D look they are made in.` });
+    // The frame it is made in (16:9 unless another is picked)
+    const frame = body.frame === undefined || body.frame === null ? undefined : body.frame as [number, number], badFrame = frame && frameProblem(frame);
+    if (badFrame) return reply(res, 400, { error: badFrame });
     if (brief?.buildsOn?.length) {
       const boards = new Set((await listStoryboards()).map(b => b.name));
       if (!brief.buildsOn.every(id => boards.has(id))) return reply(res, 400, { error: 'Some of the earlier videos it builds on are gone. Pick them again.' });
     }
+    // Reference pictures: uploaded ones (refs/…), each with an optional note of what it shows.
+    const refs = body.refs ?? [];
+    if (!Array.isArray(refs) || refs.length > MAX_PLAN_REFS || !refs.every(r => r && typeof r.src === 'string' && /^refs\/[\w.-]+\.(?:png|jpe?g|webp)$/i.test(r.src) && (r.note === undefined || typeof r.note === 'string')))
+      return reply(res, 400, { error: `Attach at most ${MAX_PLAN_REFS} reference pictures (PNG, JPEG or WebP).` });
+    const planRefs = refs.map(r => ({ src: r.src, ...(r.note?.trim() && { note: r.note.trim().slice(0, 300) }) }));
     // The look to try it in first: one library look that still exists, kept with its name.
     const asked = body.looks ?? [];
     if (!Array.isArray(asked) || asked.length > MAX_LOOK_PICKS || !asked.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')
@@ -61,7 +70,8 @@ export const newBoardRoutes: Routes = async (req, res, url, query) => {
       ...(brief && { brief: { ...brief, minutes } }),
       ...(body.presentation && { presentation: body.presentation }),
       ...(lookPicks.length && { lookPicks }),
-      approach: approach.id, ...(world && approach.medium !== '2d' && { world }),
+      ...(planRefs.length && { refs: planRefs }),
+      approach: approach.id, ...(world && approach.medium !== '2d' && { world }), ...(frame && { frame }),
       ...(typeof body.look === 'string' && body.look.trim() && { look: body.look.slice(0, 4000) }),
       ...((body.target === 'canvas' || body.target === 'blender') && { target: body.target }),
       ...(typeof body.effort === 'string' && { effort: body.effort }),

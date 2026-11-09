@@ -1,0 +1,404 @@
+function _pc(keys, fb) {
+  if (typeof P !== 'undefined' && P) {
+    for (const k of keys) if (P[k]) return P[k];
+  }
+  return fb;
+}
+
+function _num(v, d) { return (typeof v === 'number' && isFinite(v)) ? v : d; }
+
+// toon overshoot (back-out)
+function _bo(t) {
+  t = clamp(t, 0, 1);
+  const s = 1.9;
+  t -= 1;
+  return 1 + t * t * ((s + 1) * t + s);
+}
+
+function _wrap(v, span) { return ((v % span) + span) % span; }
+
+function _rocket(c, x, y, ang, play, lw, C) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(ang);
+  // flame
+  const fl = 2.6 + Math.sin(play * 22) * 0.9 + Math.sin(play * 13.7) * 0.5;
+  c.beginPath();
+  c.moveTo(-4.4, -1.5);
+  c.quadraticCurveTo(-5.4 - fl * 0.6, -1.0, -5.0 - fl, 0);
+  c.quadraticCurveTo(-5.4 - fl * 0.6, 1.0, -4.4, 1.5);
+  c.closePath();
+  inkFill(c, C.ACC, lw * 0.4);
+  // fins
+  c.beginPath();
+  c.moveTo(-3.0, -2.2); c.lineTo(-5.6, -4.8); c.lineTo(-0.6, -2.4); c.closePath();
+  inkFill(c, C.ACC, lw * 0.4);
+  c.beginPath();
+  c.moveTo(-3.0, 2.2); c.lineTo(-5.6, 4.8); c.lineTo(-0.6, 2.4); c.closePath();
+  inkFill(c, C.ACC, lw * 0.4);
+  // body
+  c.beginPath();
+  c.moveTo(-4.5, -2.6);
+  c.lineTo(2, -2.6);
+  c.quadraticCurveTo(8, -2.2, 8.6, 0);
+  c.quadraticCurveTo(8, 2.2, 2, 2.6);
+  c.lineTo(-4.5, 2.6);
+  c.quadraticCurveTo(-5.6, 0, -4.5, -2.6);
+  c.closePath();
+  inkFill(c, C.CREAM, lw * 0.45);
+  // porthole
+  c.beginPath();
+  c.arc(1.6, 0, 1.35, 0, Math.PI * 2);
+  inkFill(c, C.SKYB, lw * 0.35);
+  c.restore();
+}
+
+function _ship(c, lw, play, C) {
+  // soft cyan glow
+  c.save();
+  const g = c.createRadialGradient(0, 0, 2, 0, 0, 24);
+  g.addColorStop(0, C.CLUE);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.globalAlpha *= 0.55;
+  c.fillStyle = g;
+  c.beginPath();
+  c.arc(0, 0, 24, 0, Math.PI * 2);
+  c.fill();
+  c.restore();
+
+  c.save();
+  c.rotate(0.42);
+  // flame
+  const fl = 4 + Math.sin(play * 20) * 1.2 + Math.sin(play * 11.3) * 0.6;
+  c.beginPath();
+  c.moveTo(-3.2, 9);
+  c.quadraticCurveTo(-1.6, 10 + fl, 0, 11 + fl);
+  c.quadraticCurveTo(1.6, 10 + fl, 3.2, 9);
+  c.closePath();
+  inkFill(c, C.ACC, lw * 0.55);
+  // fins
+  c.beginPath();
+  rr(c, -10, 2, 6, 9, 3);
+  inkFill(c, C.CLUE, lw * 0.6);
+  c.beginPath();
+  rr(c, 4, 2, 6, 9, 3);
+  inkFill(c, C.CLUE, lw * 0.6);
+  // chubby rounded body
+  c.beginPath();
+  c.moveTo(0, -13);
+  c.bezierCurveTo(5.5, -11, 7.6, -3, 7, 4);
+  c.quadraticCurveTo(6.6, 10, 0, 10);
+  c.quadraticCurveTo(-6.6, 10, -7, 4);
+  c.bezierCurveTo(-7.6, -3, -5.5, -11, 0, -13);
+  c.closePath();
+  inkFill(c, C.CREAM, lw * 0.7);
+  if (typeof clueGlow === 'function') clueGlow(c, 1, lw * 0.7);
+  // porthole
+  c.beginPath();
+  c.arc(0, -2, 3.6, 0, Math.PI * 2);
+  inkFill(c, C.CLUE, lw * 0.6);
+  c.beginPath();
+  c.arc(-1.2, -3.2, 1.0, 0, Math.PI * 2);
+  c.fillStyle = C.WHITE;
+  c.fill();
+  c.restore();
+}
+
+function _padlock(c, cx, cy, pr, lw, C) {
+  const a = clamp(pr / 0.5, 0, 1);
+  if (a <= 0) return;
+  const s = Math.max(0, _bo(a));
+  const shut = eio(clamp((pr - 0.5) / 0.35, 0, 1));
+  const lift = 3.2 * (1 - shut);
+  c.save();
+  c.translate(cx, cy);
+  c.scale(s, s);
+  c.globalAlpha *= clamp(a * 3, 0, 1);
+  // shackle
+  c.beginPath();
+  c.moveTo(-3, -0.5 - lift);
+  c.lineTo(-3, -3.6 - lift);
+  c.arc(0, -3.6 - lift, 3, Math.PI, 0, false);
+  c.lineTo(3, -0.5 - lift * 0.3);
+  c.strokeStyle = C.INK;
+  c.lineWidth = lw * 1.25;
+  c.stroke();
+  c.strokeStyle = C.METAL;
+  c.lineWidth = lw * 0.5;
+  c.stroke();
+  // body
+  c.beginPath();
+  rr(c, -5.2, -1.6, 10.4, 8.4, 2.2);
+  inkFill(c, C.ACC, lw * 0.6);
+  // keyhole
+  c.beginPath();
+  c.arc(0, 1.8, 1.1, 0, Math.PI * 2);
+  c.fillStyle = C.INK;
+  c.fill();
+  c.beginPath();
+  rr(c, -0.45, 1.8, 0.9, 2.6, 0.45);
+  c.fill();
+  c.restore();
+
+  // the click: a quick ring that fades before rest
+  const ck = clamp((pr - 0.85) / 0.15, 0, 1);
+  if (ck > 0 && ck < 1) {
+    c.save();
+    c.globalAlpha *= (1 - ck) * 0.8;
+    c.strokeStyle = C.ACC;
+    c.lineWidth = lw * 0.5;
+    c.beginPath();
+    c.arc(cx, cy + 1, 6 + ck * 6, 0, Math.PI * 2);
+    c.stroke();
+    c.restore();
+  }
+}
+
+function draw(c, p, ch, x) {
+  p = p || {};
+  ch = ch || {};
+  const vin = _num(ch.in, 1);
+  if (vin <= 0) return;
+
+  const nx = clamp(_num(ch.next, 0), 0, 1);
+  const pr = clamp(_num(ch.private, 0), 0, 1);
+  const play = _num(ch.play, 0);
+  const screen = p.screen === 'form' ? 'form' : 'video';
+  const rot = _num(p.rot, 0);
+
+  const C = {
+    INK: _pc(['ink', 'line', 'outline'], '#2f2a4a'),
+    LILAC: _pc(['lilac', 'tablet', 'case'], '#cdb9f0'),
+    SCREEN: _pc(['screen', 'dark', 'night'], '#26203f'),
+    PURPLE: _pc(['madeup', 'purple'], '#b79be6'),
+    CREAM: _pc(['cream', 'paper', 'tagFill'], '#fff3dc'),
+    WHITE: _pc(['white', 'paper', 'cream'], '#ffffff'),
+    ACC: _pc(['accent'], '#f39a4b'),
+    CLUE: _pc(['clue'], '#6fd6ee'),
+    SKYB: _pc(['sky', 'skyBlue'], '#bfe4f3'),
+    PINK: _pc(['pink', 'wall', 'peach'], '#f8cfb6'),
+    PIN: _pc(['warn', 'wrong', 'accent'], '#f06f5f'),
+    METAL: _pc(['metal', 'silver', 'cream'], '#d9dbe6')
+  };
+
+  const lw = lineW(1);
+
+  c.save();
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+  c.rotate(rot);
+
+  // toon pop up from the base
+  c.translate(0, 23);
+  grow(c, clamp(vin, 0, 1));
+  c.translate(0, -23);
+
+  // side button on the top edge
+  c.beginPath();
+  rr(c, 15, -25.4, 9, 4.4, 2);
+  inkFill(c, C.LILAC, lw * 0.7);
+
+  // the case
+  c.beginPath();
+  rr(c, -32.5, -23, 65, 46, 8);
+  inkFill(c, C.LILAC, lw);
+  // soft inner rim
+  c.save();
+  c.globalAlpha *= 0.35;
+  c.strokeStyle = C.WHITE;
+  c.lineWidth = lw * 0.5;
+  c.beginPath();
+  rr(c, -30.6, -21.1, 61.2, 42.2, 6.5);
+  c.stroke();
+  c.restore();
+  // front camera
+  c.beginPath();
+  c.arc(0, -21.3, 0.9, 0, Math.PI * 2);
+  c.fillStyle = C.INK;
+  c.fill();
+
+  // the screen
+  const SX = -28.5, SY = -19.5, SW = 57, SH = 39, SR = 3.5;
+  c.beginPath();
+  rr(c, SX, SY, SW, SH, SR);
+  inkFill(c, screen === 'form' ? C.CREAM : C.SCREEN, lw * 0.6);
+
+  c.save();
+  c.beginPath();
+  rr(c, SX, SY, SW, SH, SR);
+  c.clip();
+
+  if (screen === 'video') {
+    // purple sky
+    const g = c.createLinearGradient(0, SY, 0, SY + SH);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, C.PURPLE);
+    c.save();
+    c.globalAlpha *= 0.75;
+    c.fillStyle = g;
+    c.fillRect(SX, SY, SW, SH);
+    c.restore();
+
+    // a slow planet
+    const px = _wrap(48 - play * 1.6, 96) - 36;
+    c.beginPath();
+    c.arc(px, -9, 4.4, 0, Math.PI * 2);
+    inkFill(c, C.PINK, lw * 0.4);
+    c.save();
+    c.strokeStyle = C.CREAM;
+    c.lineWidth = lw * 0.4;
+    c.beginPath();
+    oval(c, px, -9, 7.2, 1.8, -0.3);
+    c.stroke();
+    c.restore();
+
+    // stars drifting past, twinkling
+    for (let i = 0; i < 12; i++) {
+      const bx = hash(i, 1) * 64;
+      const by = -16.5 + hash(i, 2) * 29;
+      const sp = 4 + hash(i, 3) * 6;
+      const sx = _wrap(bx - play * sp, 64) - 32;
+      const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(play * (2 + hash(i, 4) * 3) + i * 1.7));
+      const r = 0.55 + hash(i, 5) * 0.55;
+      c.save();
+      c.globalAlpha *= tw;
+      if (i % 3 === 0) {
+        sparkle(c, sx, by, r * 2.6, C.CREAM);
+      } else {
+        c.beginPath();
+        c.arc(sx, by, r, 0, Math.PI * 2);
+        c.fillStyle = C.CREAM;
+        c.fill();
+      }
+      c.restore();
+    }
+
+    // the rocket weaving
+    const ry = Math.sin(play * 1.9) * 6.5 - 2;
+    const rx = -6 + Math.sin(play * 0.7) * 6;
+    const ang = Math.cos(play * 1.9) * 0.38;
+    _rocket(c, rx, ry, ang, play, lw, C);
+
+    // play bar
+    const frac = 0.08 + 0.88 * _wrap(play / 40, 1);
+    const bx0 = -25, bx1 = 25, byy = 15.6;
+    c.save();
+    c.lineCap = 'round';
+    c.globalAlpha *= 0.45;
+    c.strokeStyle = C.WHITE;
+    c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(bx0, byy); c.lineTo(bx1, byy); c.stroke();
+    c.restore();
+    const bxe = lerp(bx0, bx1, frac);
+    c.save();
+    c.strokeStyle = C.ACC;
+    c.lineWidth = 1.6;
+    c.lineCap = 'round';
+    c.beginPath(); c.moveTo(bx0, byy); c.lineTo(bxe, byy); c.stroke();
+    c.beginPath();
+    c.arc(bxe, byy, 1.6, 0, Math.PI * 2);
+    c.fillStyle = C.CREAM;
+    c.fill();
+    c.restore();
+  } else {
+    // a form: header strip, a pin, one empty address box, a button
+    c.fillStyle = C.LILAC;
+    c.fillRect(SX, SY, SW, 7);
+    c.save();
+    c.globalAlpha *= 0.5;
+    c.fillStyle = C.INK;
+    c.beginPath(); rr(c, -22, -17.4, 14, 2.6, 1.3); c.fill();
+    c.restore();
+
+    // pin pictogram
+    const pcx = -19, pcy = 0.4;
+    c.beginPath();
+    c.moveTo(pcx, pcy + 4.4);
+    c.arc(pcx, pcy - 1.2, 3.3, Math.PI * 0.78, Math.PI * 2.22);
+    c.closePath();
+    inkFill(c, C.PIN, lw * 0.5);
+    c.beginPath();
+    c.arc(pcx, pcy - 1.3, 1.2, 0, Math.PI * 2);
+    c.fillStyle = C.CREAM;
+    c.fill();
+
+    // empty address box
+    c.beginPath();
+    rr(c, -12, -4.6, 34, 10, 3);
+    inkFill(c, C.WHITE, lw * 0.55);
+    if (pr > 0) {
+      c.save();
+      c.globalAlpha *= 0.12 * pr;
+      c.beginPath();
+      rr(c, -12, -4.6, 34, 10, 3);
+      c.fillStyle = C.INK;
+      c.fill();
+      c.restore();
+    }
+
+    // button
+    c.save();
+    c.globalAlpha *= 1 - 0.45 * pr;
+    c.beginPath();
+    rr(c, -12, 9, 16, 5.6, 2.8);
+    inkFill(c, C.ACC, lw * 0.5);
+    c.restore();
+
+    _padlock(c, 5, -1.2, pr, lw, C);
+  }
+
+  // glass glint
+  c.save();
+  c.globalAlpha *= 0.08;
+  c.fillStyle = C.WHITE;
+  c.beginPath();
+  c.moveTo(SX, SY + 10); c.lineTo(SX + 16, SY); c.lineTo(SX + 24, SY); c.lineTo(SX, SY + 18);
+  c.closePath();
+  c.fill();
+  c.restore();
+  c.restore(); // screen clip
+
+  // the suggested next video: the glowing spaceship pops out
+  if (nx > 0) {
+    const e = _bo(nx);
+    const x0 = 6, y0 = 0, x1 = 44, y1 = -66;
+    const bob = Math.sin(play * 2.2) * 1.8 * nx;
+    const sx = lerp(x0, x1, e);
+    const sy = lerp(y0, y1, e) + bob;
+    const s = Math.max(0, lerp(0.2, 1, e));
+
+    // trail out of the screen, fading as it settles
+    const tr = 1 - eout(nx);
+    if (tr > 0.01) {
+      c.save();
+      const a0 = c.globalAlpha;
+      for (let i = 1; i <= 5; i++) {
+        const f = i / 6;
+        c.globalAlpha = a0 * clamp(tr * (1 - f) * 0.9, 0, 1);
+        c.beginPath();
+        c.arc(lerp(x0, sx, f), lerp(y0, sy, f), 1.6 * (1 - f * 0.5), 0, Math.PI * 2);
+        c.fillStyle = C.CLUE;
+        c.fill();
+      }
+      c.restore();
+    }
+
+    c.save();
+    c.globalAlpha *= clamp(nx * 4, 0, 1);
+    c.translate(sx, sy);
+    c.rotate(Math.sin(play * 1.3) * 0.08 * nx);
+    c.scale(s, s);
+    _ship(c, lw, play, C);
+    c.restore();
+
+    // two small twinkles beside it
+    c.save();
+    c.globalAlpha *= clamp((nx - 0.6) / 0.4, 0, 1) * (0.55 + 0.45 * Math.sin(play * 3.1));
+    sparkle(c, sx + 15, sy - 10, 3, C.CLUE);
+    c.globalAlpha *= 0.9;
+    sparkle(c, sx - 14, sy + 8, 2.2, C.CLUE);
+    c.restore();
+  }
+
+  c.restore();
+}

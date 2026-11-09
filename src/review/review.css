@@ -16,7 +16,7 @@
 
 /* The player */
 .sb .review-player { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; margin: 0; }
-.sb .review-frame { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; cursor: pointer; }
+.sb .review-frame { container-type: inline-size; position: relative; width: min(100%, calc((100vh - 200px) * var(--frame-ratio, 1.7778))); margin-inline: auto; aspect-ratio: var(--frame-aspect, 16 / 9); background: #000; border-radius: 10px; overflow: hidden; cursor: pointer; }
 /* Out of the flow: its pixel size, set to the frame's, must never feed back into the frame's. */
 .sb .review-frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* Subtitles: sized with the frame, so they read the same in full screen. */

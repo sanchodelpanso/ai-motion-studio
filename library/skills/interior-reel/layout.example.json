@@ -1,0 +1,256 @@
+{
+ "note": "Metres. x right, y into the room, z up. rot: degrees about z; 0 = the object's front faces -y. Camera solved from the hero picture's vanishing points; objects placed from their floor contacts in it (floorpick.py).",
+ "room": {
+  "W": 9.0,
+  "D": 6.6,
+  "H": 2.8,
+  "T": 0.2,
+  "door_h": 2.4,
+  "back_door": [
+   2.8,
+   4.1
+  ],
+  "right_door": [
+   2.3,
+   2.9
+  ]
+ },
+ "kitchen": {
+  "x": [
+   -4.5,
+   0.6
+  ],
+  "depth": 0.62,
+  "counter": 0.91,
+  "plinth": 0.1,
+  "hood": {
+   "x": -0.85,
+   "w": 0.7,
+   "d": 0.45,
+   "z": [
+    1.72,
+    2.8
+   ]
+  },
+  "sink_x": -2.3,
+  "hob_x": -0.85,
+  "back_y": 4.3
+ },
+ "tall": {
+  "x": [
+   0.6,
+   1.5
+  ],
+  "y": [
+   2.75,
+   4.3
+  ],
+  "h": 2.79,
+  "oven_y": [
+   3.25,
+   3.6
+  ],
+  "doors_face": "left"
+ },
+ "sideboard": {
+  "at": [
+   4.27,
+   1.15
+  ],
+  "rot": -90,
+  "size": [
+   1.8,
+   0.45,
+   0.65
+  ]
+ },
+ "art": {
+  "at": [
+   4.485,
+   1.15,
+   1.4
+  ],
+  "rot": -90,
+  "size": [
+   1.0,
+   0.8
+  ],
+  "image": "art.png"
+ },
+ "wall_lamp": {
+  "at": [
+   2.08,
+   3.28,
+   1.45
+  ]
+ },
+ "sconces": [
+  [
+   -2.6,
+   4.28,
+   1.65
+  ],
+  [
+   -0.2,
+   4.28,
+   1.65
+  ]
+ ],
+ "pendant": {
+  "at": [
+   -0.5,
+   2.85
+  ],
+  "globe_z": 1.78,
+  "globe_r": 0.2
+ },
+ "dining_table": {
+  "at": [
+   -0.16,
+   2.85
+  ],
+  "size": [
+   2.0,
+   0.9,
+   0.75
+  ]
+ },
+ "dining_chairs": [
+  [
+   -0.7,
+   2.13,
+   180
+  ],
+  [
+   0.35,
+   2.1,
+   172
+  ],
+  [
+   -0.7,
+   3.55,
+   5
+  ],
+  [
+   0.35,
+   3.55,
+   -3
+  ]
+ ],
+ "coffee_table": {
+  "at": [
+   2.68,
+   1.42
+  ],
+  "r": 0.46,
+  "h": 0.35
+ },
+ "rug": {
+  "at": [
+   2.4,
+   1.6
+  ],
+  "size": [
+   2.7,
+   2.0
+  ],
+  "rot": -21
+ },
+ "generated": {
+  "lounge_chair": {
+   "at": [
+    1.4,
+    1.62
+   ],
+   "rot": 75,
+   "size": [
+    0.68,
+    0.77,
+    0.74
+   ],
+   "yaw0": 345
+  },
+  "fig_tree": {
+   "at": [
+    4.1,
+    2.95
+   ],
+   "rot": 0,
+   "size": [
+    0.8,
+    0.8,
+    1.9
+   ]
+  }
+ },
+ "camera": {
+  "eye": [
+   -0.173,
+   -0.198,
+   1.6
+  ],
+  "target": [
+   1.833,
+   3.263,
+   1.6
+  ],
+  "vfov": 66.16,
+  "shift": [
+   0,
+   -0.0697
+  ],
+  "w": 1952,
+  "h": 1510
+ },
+ "alcove": {
+  "x": [
+   -4.5,
+   1.5
+  ],
+  "back_y": 4.3
+ },
+ "curtains": {
+  "back": [
+   [
+    2.35,
+    2.95
+   ],
+   [
+    3.7,
+    4.45
+   ]
+  ],
+  "right": [
+   [
+    2.85,
+    3.25
+   ],
+   [
+    1.9,
+    2.35
+   ]
+  ]
+ },
+ "sofa": {
+  "at": [
+   2.35,
+   2.51
+  ],
+  "rot": -21,
+  "size": [
+   2.2,
+   0.95,
+   0.8
+  ],
+  "why": "built: TRELLIS modelled the notch the chair left in its cutout"
+ },
+ "pampas": {
+  "at": [
+   -0.2,
+   3.02
+  ],
+  "on": "table",
+  "h": 1.05,
+  "why": "built: TRELLIS made flat cards from the wispy plumes"
+ }
+}

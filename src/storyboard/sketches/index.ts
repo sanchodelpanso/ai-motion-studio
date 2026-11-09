@@ -6,7 +6,7 @@ import { graphScene, isGraphCode } from '../../sg/look.ts';
 import { assetGeneration } from '../asset-images.ts';
 import { motionGeneration, playedMotionScene, type MotionScene } from '../../mg/playback.ts';
 import { animaticSource, transitionOf, type AnimaticScene } from '../animatic.ts';
-import { beatAt, beatsOf, durationOf, sceneLookOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
+import { beatAt, beatsOf, durationOf, frameOf, sceneLookOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
 import * as arrays from './arrays.ts';
 import * as arraysMotion from './arrays-motion.ts';
 
@@ -167,7 +167,7 @@ function lastFrame(doc: StoryboardDoc, index: number, width: number): HTMLCanvas
   const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.styles?.[s.id]?.style ?? doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title, assetGeneration(), motionGeneration()].join('|');
   const hit = lastFrames.get(key);
   if (hit) return hit;
-  const height = Math.round(width * FRAME_H / FRAME_W);
+  const [FW, FH] = frameOf(doc), height = Math.round(width * FH / FW);
   const canvas = typeof document !== 'undefined' ? Object.assign(document.createElement('canvas'), { width, height }) : typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(width, height) : null;
   const c = canvas?.getContext('2d') as Ctx | null | undefined;
   if (!canvas || !c) return null;
@@ -189,10 +189,11 @@ function lastFrame(doc: StoryboardDoc, index: number, width: number): HTMLCanvas
  */
 export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number, strict = false, outTree?: FrameNode[], joined: boolean | CanvasImageSource = false) {
   const s = doc.scenes[index], sketch = doc.sketch ? SKETCHES[doc.sketch] : undefined, d = durationOf(s);
-  const scale = c.canvas.width / FRAME_W;
+  // in the board's frame: 1600 × 900 frame px, or a vertical video's 900 × 1600
+  const [FW, FH] = frameOf(doc), scale = c.canvas.width / FW;
   t = clamp(t);
   c.setTransform(scale, 0, 0, scale, 0, 0);
-  c.clearRect(0, 0, FRAME_W, FRAME_H);
+  c.clearRect(0, 0, FW, FH);
   c.save();
   const generated = animaticScene(doc, index);
   if (strict && !generated) { c.restore(); throw new Error(`Scene "${s.id}" could not compile for review.`); }
@@ -213,7 +214,7 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
       // It may have stopped inside its own save()s: unwind them all, then draw it the other way.
       for (let k = 0; k < 64; k++) c.restore();
       c.setTransform(scale, 0, 0, scale, 0, 0);
-      c.clearRect(0, 0, FRAME_W, FRAME_H);
+      c.clearRect(0, 0, FW, FH);
       c.save();
     }
     if (outTree) delete (globalThis as any).__TREE;
@@ -243,7 +244,8 @@ function mute(c: CanvasRenderingContext2D, width: number, height: number) {
  */
 export function blockingFrames(doc: StoryboardDoc, index: number, at: number[], width = 960, type: 'image/png' | 'image/jpeg' = 'image/png', muted = false, strict = false): string[] {
   const canvas = document.createElement('canvas');
-  canvas.width = width; canvas.height = Math.round(width * FRAME_H / FRAME_W);
+  const [FW, FH] = frameOf(doc);
+  canvas.width = width; canvas.height = Math.round(width * FH / FW);
   const c = canvas.getContext('2d', { willReadFrequently: muted })!;
   return at.map(t => {
     drawSketch(c, doc, index, t, strict);

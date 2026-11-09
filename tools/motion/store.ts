@@ -16,7 +16,7 @@ import type { PromptPart } from '../../src/mg/sequence-prompt.ts';
 import type { ComponentCode, ComponentDef, LookPatch, MotionDoc, MotionPart, MotionSceneView, MotionView, Sequence, WordRef } from '../../src/mg/types.ts';
 import { narrationClipId } from '../../src/storyboard/narration.ts';
 import { clipWord } from '../../src/storyboard/sync.ts';
-import { durationOf, isPause, narrationParts, type DraftClip, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { durationOf, frameOf, isPause, narrationParts, type DraftClip, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { DRAFT_STYLE, draftSequence } from '../../src/mg/draft.ts';
 import { lint } from '../../src/mg/lint.ts';
 import { alignmentWords } from '../../src/voice/alignment.ts';
@@ -274,7 +274,7 @@ async function playedTake(doc: StoryboardDoc, motion: MotionDoc, scene: string, 
   const first = !at || at.at === 0;
   return { scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key, scene)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true,
     transition: first ? view.seq.transition ?? transitionOf(doc.scenes.find(s => s.id === scene)!) : 'cut',
-    ...(at && { span: { offset: at.at, length: durationOf(at.scene) } }) };
+    ...(at && { span: { offset: at.at, length: durationOf(at.scene) } }), ...(doc.frame && { frame: frameOf(doc) }) };
 }
 
 /** The frame the storyboards list shows of a board the motion graph plays (src/storyboard/board-preview.ts), or null. */
@@ -301,13 +301,14 @@ export function draftPlayed(doc: StoryboardDoc, sceneId: string): PlayedScene {
     const said = item.say.split(/\s+/).filter(Boolean)[c.word] ?? '';
     return wordAt({ part: c.part, word: c.word, said, ...(c.end && { edge: 'end' as const }), by: 'model', at: 0 });
   };
-  const seq = draftSequence(scene, { entities: doc.entities, timeOf }), defs = resolveDefs(KIT_DEFS);
+  const seq = draftSequence(scene, { entities: doc.entities, timeOf, ...(doc.frame && { frame: frameOf(doc) }) }), defs = resolveDefs(KIT_DEFS);
   const problem = validate(seq, KIT_DEFS).find(p => p.level === 'error');
   if (problem) throw new Error(`${problem.where}: ${problem.message}`);
   const timing = solveTiming(seq);
   return {
     scene: sceneId, key: `${sceneId}@draft`, duration: durationOf(scene), seq, laid: [...timing.laid], solved: [...timing.solved], defs,
     source: componentsSource(DRAFT_STYLE, KIT_CODE, {}, transitionOf(scene)), parts: voice, numbers: doc.voice?.numbers ?? true, transition: transitionOf(scene),
+    ...(doc.frame && { frame: frameOf(doc) }),
   };
 }
 
@@ -328,7 +329,7 @@ export function sceneView(doc: StoryboardDoc, motion: MotionDoc, key: string, de
   // what the checks that need no model see (MG-21): off the frame, words over words, the voice over a still frame
   if (timing && !problems.some(p => p.level === 'error')) {
     const spoken = parts.filter(p => p.say), speech: [number, number] | undefined = spoken.length ? [spoken[0].words[0]?.start ?? spoken[0].start, spoken.at(-1)!.end] : undefined;
-    try { problems.push(...lint(seq, { timing, defs, duration, speech })); } catch { /* a frame that cannot be evaluated is validate's to say */ }
+    try { problems.push(...lint(seq, { timing, defs, duration, speech, frame: frameOf(doc) })); } catch { /* a frame that cannot be evaluated is validate's to say */ }
   }
   const own = seq.components ?? {};
   const coded = [...codes.map(k => k.type).filter(t => !(t in own)), ...Object.keys(own).filter(t => own[t].code)];

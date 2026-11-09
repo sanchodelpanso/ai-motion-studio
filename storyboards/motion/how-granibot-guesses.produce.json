@@ -1,0 +1,33 @@
+{
+  "engine": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rounds": 1,
+  "status": "stopped",
+  "step": "scenes",
+  "started": 1794009847120,
+  "written": {
+    "guess": "guess@v1",
+    "no-brain": "no-brain@v1",
+    "sorting": "sorting@v1"
+  },
+  "coded": [
+    "playroom",
+    "maya",
+    "tablet",
+    "granibot",
+    "thought",
+    "backyard"
+  ],
+  "failed": [],
+  "doing": "Stopped: what it wrote stays",
+  "pid": 97841,
+  "ended": 1794012815686,
+  "look": {
+    "library": "look-of-how-granibot-guesses",
+    "version": "v1",
+    "name": "Look of How Granibot Guesses",
+    "made": true
+  },
+  "scene": "sorting"
+}

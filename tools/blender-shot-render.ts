@@ -255,7 +255,7 @@ export async function renumber(dir: string, ext: string, first: number): Promise
 }
 
 /** Every take is kept in its scene's shot; a pick makes this one the take the storyboard plays. */
-const recordTake = (board: string, scene: string, take: BlenderTake, pick = false) => updateStoryboard(board, doc => {
+export const recordTake = (board: string, scene: string, take: BlenderTake, pick = false) => updateStoryboard(board, doc => {
   if (!doc) throw new Error(`The storyboard "${board}" is gone.`);
   return {
     ...doc, scenes: doc.scenes.map(s => s.id !== scene ? s : {

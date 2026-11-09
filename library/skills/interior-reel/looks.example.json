@@ -1,0 +1,347 @@
+{
+ "floor": {
+  "id": "chevron_oak",
+  "tint": "#bca487",
+  "contrast": 0.8,
+  "rough": [
+   0.28,
+   0.5
+  ],
+  "bump": [
+   0.4,
+   0.0015
+  ],
+  "tile_scale": 0.72
+ },
+ "plaster": {
+  "id": "white_stucco",
+  "tint": "#e7ded2",
+  "contrast": 0.6,
+  "rough": [
+   0.85,
+   0.95
+  ],
+  "bump": [
+   0.15,
+   0.002
+  ]
+ },
+ "ceiling": {
+  "id": "white_stucco",
+  "tint": "#eee8e0",
+  "contrast": 0.4,
+  "rough": [
+   0.9,
+   1.0
+  ],
+  "bump": [
+   0.08,
+   0.001
+  ]
+ },
+ "oak": {
+  "id": "oak_veneer_01",
+  "tint": "#caa982",
+  "rough": [
+   0.45,
+   0.62
+  ],
+  "bump": [
+   0.15,
+   0.0006
+  ],
+  "tile_scale": 0.7
+ },
+ "oak_dark": {
+  "id": "oak_veneer_01",
+  "tint": "#5e4630",
+  "rough": [
+   0.5,
+   0.7
+  ],
+  "bump": [
+   0.1,
+   0.0005
+  ]
+ },
+ "tile": {
+  "kind": "tiles",
+  "color": "#ddd1bd",
+  "color2": "#d3c6b0",
+  "grout_color": "#2b2521",
+  "tile_w": 0.02,
+  "tile_h": 0.145,
+  "grout": 0.0035,
+  "roughness": 0.2
+ },
+ "marble": {
+  "id": "Marble006",
+  "tint": "#252321",
+  "rough": [
+   0.12,
+   0.3
+  ],
+  "bump": [
+   0.05,
+   0.0005
+  ]
+ },
+ "steel": {
+  "kind": "steel",
+  "color": "#171717",
+  "metallic": 0.6,
+  "roughness": 0.36
+ },
+ "linen": {
+  "kind": "linen",
+  "id": "rough_linen",
+  "tint": "#eae0d1",
+  "tile_scale": 0.6,
+  "contrast": 0.5,
+  "rough": [
+   0.85,
+   1.0
+  ],
+  "bump": [
+   0.3,
+   0.0008
+  ],
+  "alpha": 0.6,
+  "transmission": 0.3
+ },
+ "boucle": {
+  "id": "curly_teddy_natural",
+  "tint": "#cdbfac",
+  "tile_scale": 0.35,
+  "contrast": 1.0,
+  "bump_id": "wool_boucle",
+  "bump_tile_scale": 2.0,
+  "bump": [
+   1.0,
+   0.003
+  ],
+  "cavity": [
+   0.5,
+   1.25
+  ],
+  "rough": [
+   0.8,
+   1.0
+  ],
+  "sheen": [
+   0.5,
+   0.5,
+   "#e2d8c8"
+  ]
+ },
+ "leather": {
+  "id": "curly_teddy_natural",
+  "tint": "#8e7a67",
+  "tile_scale": 0.2,
+  "contrast": 0.5,
+  "rough": [
+   0.8,
+   0.95
+  ],
+  "bump": [
+   0.2,
+   0.0008
+  ]
+ },
+ "walnut": {
+  "id": "walnut_veneer",
+  "tint": "#5b4232",
+  "tile_scale": 0.5,
+  "rough": [
+   0.32,
+   0.5
+  ],
+  "bump": [
+   0.12,
+   0.0006
+  ]
+ },
+ "walnut_dark": {
+  "id": "walnut_veneer",
+  "tint": "#3d302a",
+  "tile_scale": 0.5,
+  "rough": [
+   0.35,
+   0.55
+  ],
+  "bump": [
+   0.1,
+   0.0006
+  ]
+ },
+ "rug": {
+  "id": "Carpet016",
+  "tint": "#d6c9b3",
+  "tile_scale": 0.6,
+  "rough": [
+   0.85,
+   1.0
+  ],
+  "bump": [
+   1.0,
+   0.004
+  ],
+  "flecks": {
+   "scale": 160,
+   "threshold": 0.66,
+   "color": "#6b6157",
+   "stretch": 2.5
+  }
+ },
+ "hood": {
+  "id": "beige_wall_001",
+  "tint": "#e4d8c6",
+  "contrast": 0.3,
+  "rough": [
+   0.6,
+   0.8
+  ],
+  "bump": [
+   0.05,
+   0.0005
+  ]
+ },
+ "paper": {
+  "id": "white_stucco",
+  "tint": "#e4dbcc",
+  "contrast": 0.2,
+  "rough": [
+   0.7,
+   0.9
+  ],
+  "bump": [
+   0.02,
+   0.0002
+  ]
+ },
+ "canvas": {
+  "kind": "canvas",
+  "image": "art.png"
+ },
+ "glass_black": {
+  "id": "Marble006",
+  "tint": "#0e0e0e",
+  "contrast": 0.1,
+  "rough": [
+   0.05,
+   0.1
+  ],
+  "bump": [
+   0.0,
+   0.0001
+  ]
+ },
+ "opal": {
+  "kind": "opal",
+  "strength": 3.0
+ },
+ "generated": {
+  "lounge_chair": {
+   "split": [
+    "walnut_chair",
+    "boucle_chair"
+   ]
+  },
+  "fig_tree": {}
+ },
+ "velvet": {
+  "id": "rough_linen",
+  "tint": "#8c4a2e",
+  "tile_scale": 0.4,
+  "contrast": 0.4,
+  "rough": [
+   0.7,
+   0.9
+  ],
+  "bump": [
+   0.2,
+   0.0006
+  ],
+  "sheen": [
+   0.9,
+   0.35,
+   "#d9a07a"
+  ]
+ },
+ "boucle_pillow": {
+  "id": "curly_teddy_natural",
+  "tint": "#b8a58e",
+  "tile_scale": 0.35,
+  "contrast": 1.0,
+  "bump_id": "wool_boucle",
+  "bump_tile_scale": 2.0,
+  "bump": [
+   1.0,
+   0.003
+  ],
+  "cavity": [
+   0.5,
+   1.25
+  ],
+  "rough": [
+   0.8,
+   1.0
+  ],
+  "sheen": [
+   0.5,
+   0.5,
+   "#e2d8c8"
+  ]
+ },
+ "walnut_chair": {
+  "id": "walnut_veneer",
+  "tint": "#675442",
+  "tile_scale": 0.5,
+  "rough": [
+   0.3,
+   0.45
+  ],
+  "bump": [
+   0.15,
+   0.0008
+  ]
+ },
+ "boucle_chair": {
+  "id": "curly_teddy_natural",
+  "tint": "#7f6d59",
+  "tile_scale": 0.35,
+  "contrast": 1.0,
+  "bump_id": "wool_boucle",
+  "bump_tile_scale": 2.0,
+  "bump": [
+   1.0,
+   0.003
+  ],
+  "cavity": [
+   0.45,
+   1.3
+  ],
+  "rough": [
+   0.8,
+   1.0
+  ],
+  "sheen": [
+   0.5,
+   0.5,
+   "#c8bca8"
+  ]
+ },
+ "ceramic": {
+  "id": "white_stucco",
+  "tint": "#ece5da",
+  "contrast": 0.2,
+  "rough": [
+   0.35,
+   0.5
+  ],
+  "bump": [
+   0.05,
+   0.0004
+  ]
+ }
+}

@@ -1,17 +1,18 @@
 // The sequence agent (docs/motion-graph-plan.md, MG-13): a scene of the storyboard written as a motion graph, with no
-// code. Its nodes are described in words and placed on the 1600 × 900 frame, its clips land on the narration's words,
+// code. Its nodes are described in words and placed on the board's frame (1600 × 900, or 900 × 1600 for a vertical
+// video), its clips land on the narration's words (or on seconds, in a scene with music and no voice),
 // and the component types it needs are named with their params and channels, for the component job to draw later.
 // This file writes its brief and reads its reply; tools/motion/sequence-agent.ts runs it.
 import { KIT_DEFS, SCREEN_KIT } from './kit.ts';
 import { ANCHORS } from './validate.ts';
 import type { ComponentDef, Sequence } from './types.ts';
-import { isPause, type DraftClip, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
+import { frameOf, isPause, type DraftClip, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
 import { scriptOf } from '../storyboard/graph-plan.ts';
 
 /** A sentence of the scene's voice, its words numbered as anchors count them (on the text's spaces) with their voice times. */
 export interface PromptPart { id: string; start: number; end: number; say?: string; pause?: string; words: { i: number; text: string; t: number | null }[] }
 export interface SequencePromptInput {
-  doc: Pick<StoryboardDoc, 'title' | 'legend' | 'scenes'> & Partial<Pick<StoryboardDoc, 'entities' | 'assets'>>;
+  doc: Pick<StoryboardDoc, 'title' | 'legend' | 'scenes'> & Partial<Pick<StoryboardDoc, 'entities' | 'assets' | 'frame'>>;
   scene: StoryScene;
   parts: PromptPart[];
   look: { name: string; notes?: string; spec?: unknown; style: string; dim?: '3d' };
@@ -81,9 +82,9 @@ export function lookVocabulary(style: string): { recipe: string; helpers: string
   return { recipe, helpers };
 }
 
-/** The graph's form on a 1600 × 900 frame. */
-const GRAPH_2D = `# The graph
-The frame is 1600 × 900 px; (0, 0) is its top left. Everything is a node:
+/** The graph's form on the board's frame. */
+const graph2d = ([W, H]: [number, number]) => `# The graph
+The frame is ${W} × ${H} px; (0, 0) is its top left. Everything is a node:
 - id: short, unique in the scene ("cpu", "memory", "sum").
 - type: a component type (below).
 - about: what this node is and exactly how it looks here, in the look's language: shape, parts, colours by role, the text it shows, its states. Two or three full sentences. This is all the programmer drawing it will see of it.
@@ -93,7 +94,11 @@ The frame is 1600 × 900 px; (0, 0) is its top left. Everything is a node:
 - params: its values for its type's params ({ "text": "12" }).
 - parent: the id of a "group" node it sits inside, to move or fade several things as one (optional).
 - space: "screen" for something fixed to the frame whatever the camera does (rare); "world" by default.
-The camera is a node too: { "id": "camera", "type": "camera", "about": "...", "at": { "x": 0, "y": 0 }, "params": { "view": [x, y, zoom] } }, view being the frame's centre on the stage and the zoom when the scene starts ([800, 450, 1] shows the frame as laid out).`;
+The camera is a node too: { "id": "camera", "type": "camera", "about": "...", "at": { "x": 0, "y": 0 }, "params": { "view": [x, y, zoom] } }, view being the frame's centre on the stage and the zoom when the scene starts ([${W / 2}, ${H / 2}, 1] shows the frame as laid out).`;
+/** What a vertical frame asks of the composition. */
+const vertical = ([W, H]: [number, number]) => `# The frame is vertical
+The video is ${W} × ${H} (9:16), watched on a phone held upright. Compose for the tall frame: one subject at a time, things stacked up the frame rather than spread across it, height and depth used (a room's ceiling and floor, a tower's top and foot). In a 3D world the lens is wider than for a wide frame (about 50–65° vertical), so the frame holds a room's height, and the camera keeps its horizon level. Keep the top eighth and the bottom fifth of the frame free of anything that must be read: the app's buttons and captions sit there.
+`;
 /** The graph's form in a 3D world (MG-19). */
 const GRAPH_3D = `# The graph: a 3D world
 The scene is a world in 3D, in world units of about a metre: x runs across, y is up, z towards the camera's side; the ground is y = 0, and the scene spreads on x and z round the origin. Everything is a node:
@@ -122,7 +127,9 @@ export function sequencePrompt({ doc, scene, parts, look, components, before, st
   const own = Object.entries(components).filter(([t]) => !(t in KIT_DEFS));
   const types = new Map((doc.entities ?? []).map(e => [e.id, e.means]));
   const pictures = (doc.assets ?? []).filter(a => a.file && a.status !== 'rejected').slice(0, 60);
-  const drafted = !!scene.draft;
+  const drafted = !!scene.draft, frame = frameOf(doc), [W, H] = frame;
+  // a scene with no words in its voice (a lab, a reel to music): timed in seconds, not on words
+  const silent = !parts.some(p => !p.pause);
   return `You write one scene of an explainer video as a motion graph: data, not code. The graph says what is on screen and when it moves; programmers will later write each component's drawing code in the video's look, working only from what you write. So describe everything in words, place it on the frame, and time it on the narration.
 
 # The video and this scene
@@ -137,9 +144,10 @@ How the scene before ends in its graph (${before.key}): the camera at view ${JSO
 ${before.nodes.map(n => `- ${n}`).join('\n') || '- (nothing)'}
 When this scene opens on a cut, compose it afresh as the storyboard says. When it carries on the same picture (no cut, a match, or the storyboard keeps something on screen), start those things where they end above, as nodes of this scene with the same type, params and place, so nothing jumps across the join.
 ` : ''}
-The narration, every word numbered as anchors count them, with the time it is spoken (scene seconds):
-${voice}
-
+${silent ? `This scene has no voice: it plays to music alone. Time every clip in seconds ({ "at": seconds }, or with or after another clip), never on a word. What plays over it:
+${parts.map(p => `- ${p.start.toFixed(2)}–${p.end.toFixed(2)} s: ${p.pause}`).join('\n')}` : `The narration, every word numbered as anchors count them, with the time it is spoken (scene seconds):
+${voice}`}
+${H > W ? `\n${vertical(frame)}` : ''}
 ${stills?.length ? `The scene's stills, settled with the creator (their pictures are attached, in this order): the design of its key moments. Stage the graph so the picture at each of these moments looks like its still (what is on screen, where, how big), drawn in the look:
 ${stills.map((s, i) => `- picture ${i + 1}, from ${s.t} s: ${s.prompt}`).join('\n')}
 
@@ -156,9 +164,9 @@ ${approach?.body.trim() ? `# The approach: ${approach.name}\n${approach.body.tri
 ${look.notes ? `${look.notes}\n` : ''}${recipe ? `Its recipe:\n${recipe}\n` : ''}What its code can already draw (describe your nodes in these terms where they fit):
 ${helpers.map(h => `- ${h}`).join('\n')}
 
-${look.dim === '3d' ? GRAPH_3D : GRAPH_2D}
+${look.dim === '3d' ? GRAPH_3D : graph2d(frame)}
 Component types say what a kind of thing is in any scene, its params and its channels. ${look.dim === '3d' ? `In a 3D world the kit has "group" (a plain container whose children move, turn, scale and fade as one) and the camera; every other thing in the world is a type of your own, its "size" its footprint [w, d] in world units.
-Words on screen are the kit's 2D types, drawn over the picture by the engine in the look's type (no code to write): titles, labels, tags with a leader line to what they name, arrows from one thing to another, a focus round one. They are placed in frame px (1600 × 900, (0, 0) its top left: "at": { "x", "y" }), never in world units, and stand inside no group. To ride on a thing of the world, pin one to it ("pin": "<node id>" or "<id>.top" and the other anchors): its x, y are then px from where that node is in the picture, and it follows the node as it moves and as the camera turns. tag, flow and focus point at nodes of the world by id, found where the camera sees them.
+Words on screen are the kit's 2D types, drawn over the picture by the engine in the look's type (no code to write): titles, labels, tags with a leader line to what they name, arrows from one thing to another, a focus round one. They are placed in frame px (${W} × ${H}, (0, 0) its top left: "at": { "x", "y" }), never in world units, and stand inside no group. To ride on a thing of the world, pin one to it ("pin": "<node id>" or "<id>.top" and the other anchors): its x, y are then px from where that node is in the picture, and it follows the node as it moves and as the camera turns. tag, flow and focus point at nodes of the world by id, found where the camera sees them.
 ${Object.values(KIT_DEFS).filter(k => SCREEN_KIT.has(k.type)).map(k => defLine(k.type, k)).join('\n')}
 Use them for what the storyboard says is written on screen, and no more.` : `Kit types, always there, drawn in the look by the engine (no code to write): place them like any type.
 ${Object.values(KIT_DEFS).filter(k => k.type !== 'camera').map(k => defLine(k.type, { ...k, params: Object.fromEntries(Object.entries(k.params ?? {}).filter(([p]) => p !== 'pin')) })).join('\n')}
@@ -174,7 +182,7 @@ Clips make things happen. Each: { "id", "target" (a node id, "camera" for the ca
 - ease: linear (the default), ein, eout, eio, expo, bout.
 - start, one of: { "at": seconds } · { "with": "<clip id>", "offset"?: seconds } · { "after": "<clip id>", "gap"?: seconds } · a word: { "part": "<part id>", "word": <its number above>, "said": "<the word exactly as listed>", "by": "model", "at": <seconds> }.
 - A moment is clips that happen together and move together: give each the same "moment" name. The first clip of each moment starts on the word it should land on; the moment's other clips start with or after clips of the same moment. A word start's "at" is where you lay it out, about 0.15 s before the word's time above.
-- Every event the narration names lands on its word. Lay the whole scene out on the voice's times: nothing past ${d} s, nothing still for long while the voice talks about it, and things on screen before the narration names them only when the storyboard says so.
+${silent ? `- Lay the whole scene out over its ${d} s, in seconds: nothing past ${d} s, and something always moving (the camera at least), so no frame stands still.` : `- Every event the narration names lands on its word. Lay the whole scene out on the voice's times: nothing past ${d} s, nothing still for long while the voice talks about it, and things on screen before the narration names them only when the storyboard says so.`}
 - Timing like a good explainer: entrances 0.3–0.8 s, moves 0.6–1.2 s, a hold after each change so it reads.
 
 ${ON_SCREEN_RULES}

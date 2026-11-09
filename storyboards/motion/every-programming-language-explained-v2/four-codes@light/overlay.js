@@ -43,9 +43,9 @@ function draw(c, s, d, X) {
   const T = times(X);
   const out = Math.max(0, Math.min(1, (T[4] - s) / .6)), on = (t) => Math.max(0, Math.min(1, (s - t) / .5)) * out;
   c.save(); c.textBaseline = 'alphabetic';
-  c.globalAlpha = on(T[0]); c.fillStyle = '#2a2c30'; c.font = '300 52px "Archivo Variable", Archivo, sans-serif'; c.fillText('Inside the processor', 60, 112);
-  c.font = '600 28px "JetBrains Mono", monospace'; c.fillStyle = '#5a5d62'; let x = 62;
-  for (const [i, t] of [[1, 'NO WEBSITES'], [2, '  ·  NO NUMBERS'], [3, '  ·  NO VARIABLES']]) { c.globalAlpha = on(T[i]); c.fillText(t, x, 160); x += c.measureText(t).width; }
+  c.globalAlpha = on(T[0]); c.fillStyle = '#2a2c30'; c.font = '600 21px "JetBrains Mono", monospace'; if ('letterSpacing' in c) c.letterSpacing = '2px'; c.fillText('INSIDE THE PROCESSOR', 40, 68); if ('letterSpacing' in c) c.letterSpacing = '0px';
+  c.font = '500 16px "JetBrains Mono", monospace'; c.fillStyle = '#5a5d62'; let x = 40;
+  for (const [i, t] of [[1, 'NO WEBSITES'], [2, '  ·  NO NUMBERS'], [3, '  ·  NO VARIABLES']]) { c.globalAlpha = on(T[i]); c.fillText(t, x, 96); x += c.measureText(t).width; }
   c.restore();
 }
 ;return draw;
@@ -123,9 +123,9 @@ function draw(c, s, d, x) {
   o.save(); __draw0(o, s, d, x); o.restore();
   // the-maze: the title and its line on an opaque cream plate, as wide as the longest line, while they show
   if (__inScene(x, 'the-maze', s)) {
-    const px = o.getImageData(56, 60, 760, 112).data; let a = 0;
+    const px = o.getImageData(36, 46, 470, 58).data; let a = 0;
     for (let i = 3; i < px.length; i += 16) if (px[i] > a) a = px[i];
-    if (a > 8) __plate(c, -4, 42, 830, 192, Math.min(1, a / 200));
+    if (a > 8) __plate(c, -4, 38, 480, 112, Math.min(1, a / 200));
   }
   // bridge: the Doom fire plate ends on a hard edge just past its subtitle (its soft tail cut away)
   if (__inScene(x, 'bridge', s)) {

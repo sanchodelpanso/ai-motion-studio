@@ -187,7 +187,10 @@ function build(p) {
     const o = (i - (n - 1) / 2) * pitch, c = Math.cos(ang), s = Math.sin(ang), at = (x, z) => [x * c + z * s, -x * s + z * c];
     list.push([...at(o, S / 2 - 1.5), 1.6, ang, 7, .3], [...at(o, S / 2 + 2.15), .95, ang, .35, 1.5], [...at(o, S / 2 + 2.7), .2, ang, 1.3, .25]);
   }
-  const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), metal('#5d626a', .75, .32), list.length);
+  const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), metal('#ffffff', .75, .32), list.length);
+  // each leg's colour its own (grey, orange when a 1 reaches it): a bus asks for its leg through req (comments 127, 128)
+  { const grey = new THREE.Color('#5d626a'); for (let k = 0; k < list.length; k++) legs.setColorAt(k, grey); }
+  legs.userData.pinLegs = { n, S, pitch, req: new Float32Array(4 * n), shown: new Float32Array(4 * n) };
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), sc = new THREE.Vector3();
   list.forEach(([x, z, y, ang, len, hgt], k) => { q.setFromAxisAngle(up, ang); legs.setMatrixAt(k, m4.compose(v.set(x, y, z), q, sc.set(.55, hgt, len))); });
   legs.instanceMatrix.needsUpdate = true; base.add(legs);
@@ -269,6 +272,7 @@ function build(p) {
   const casters = [], collect = (o, list) => o.traverse(m => { if (m.isMesh && !m.userData.flat) list.push(m); });
   const topCast = [], interCast = []; collect(top, topCast); collect(inter, interCast);
   g.userData = { sheenM, base, inter, top, face, faceM, colorT, dataT, heatT, laser, spot, sparks, neon, coreM, haloM, floorG, floorM, topCast, interCast, casters,
+    legs, ioRate: Number(p.ioRate) || 9, ioDensity: Number(p.ioDensity) || .38, grey: new THREE.Color('#5d626a'), hot: new THREE.Color('#ff7a1c'), col: new THREE.Color(),
     W, F, R, gap, S, blank: p.blank === 'yes', drawn: -2, logo: null, logoId: String(p.logo || ''), m4, q, v, sc,
     art: { title: String(p.title ?? 'CPU'), logo: String(p.logo || ''), marks: (p.marks || ['SOCKET-1 PROCESSOR', '3221 007RZ  N6000', 'ABC 000', '000000123']).map(String), pattern: String(p.pattern || ''), seed: Number(p.seed) || 3 } };
   return g;
@@ -302,6 +306,17 @@ function drawFace(u, e) {
 function update(g, p, ch, x) {
   const u = g.userData, open = Math.max(0, Math.min(1, ch.open || 0)), cl = Math.max(0, Math.min(1, ch.clear || 0)), ce = cl * cl * (3 - 2 * cl);
   // the exploded view: the top over its share from 0, the interposer over its share from 0.4 (the silicon's is 0.2)
+  // the legs: each turns orange itself as a 1 reaches it, asked by a bus (req) or, while io is up, on its own, every
+  // leg on all four sides (comments 127, 128)
+  { const L = u.legs, pl = L.userData.pinLegs, io = Math.max(0, Math.min(1, ch.io || 0)), t = x.t;
+    for (let k = 0; k < 4 * pl.n; k++) {
+      let f = pl.req[k]; pl.req[k] = 0;
+      if (io > .01) { const r = t * u.ioRate + ((k * .6180339) % 1), tick = Math.floor(r), h = Math.sin(k * 127.1 + tick * 311.7) * 43758.5453; if (h - Math.floor(h) < u.ioDensity) f = Math.max(f, io * (1 - (r - tick) * .55)); }
+      if (Math.abs(f - pl.shown[k]) < .02) continue;
+      pl.shown[k] = f; u.col.copy(u.grey).lerp(u.hot, Math.min(1, f * 1.3));
+      for (let j = 0; j < 3; j++) L.setColorAt(k * 3 + j, u.col);
+      L.instanceColor.needsUpdate = true;
+    } }
   const sTop = share(open, 0), sInt = share(open, .4);
   const yTop = 3 * u.gap * eio3(sTop) + ce * 520, yInt = u.gap * eio3(sInt);
   u.top.position.y = yTop; u.top.rotation.z = Math.sin(sTop * Math.PI) * .05;
@@ -329,6 +344,7 @@ function update(g, p, ch, x) {
   // the neon round the lid
   const nv = Math.max(0, Math.min(1.4, Math.max(ch.neon || 0, ch.heat || 0)));
   u.neon.visible = u.floorG.visible = nv > .01;
-  u.coreM.opacity = Math.min(1, nv); if (u.sheenM) u.sheenM.opacity = 0; u.haloM.opacity = Math.min(1, nv) * .9; u.floorM.opacity = Math.min(1, nv) * .5;
-  u.floorG.visible = u.floorG.visible && yTop < 1;
+  u.coreM.opacity = Math.min(1, nv); if (u.sheenM) u.sheenM.opacity = 0; u.haloM.opacity = 0; u.floorM.opacity = 0;
+  // flat vector take (comment 134): no glow, the highlight is the flat amber line round the lid alone
+  u.floorG.visible = false;
 }

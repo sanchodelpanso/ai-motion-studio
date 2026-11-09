@@ -1,7 +1,7 @@
 // Approaches (docs/motion-graph-plan.md, MG-20): how a video is shown, one skill each in library/approaches/<id>/SKILL.md,
-// read by the planner, the sequence agent and the component agent. Three ship with the app; the creator makes more from
-// a description and reference videos: a model writes the draft (writeApproachDraft), the creator edits it and saves it.
-import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+// read by the planner, the sequence agent and the component agent. A new video picks one of three (BASE_APPROACHES):
+// 2D, 2D with 3D, or 3D; its art style is its look and its viewport its frame, set beside the approach.
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Medium } from '../src/storyboard/graph-plan.ts';
 import { slug } from '../src/storyboard/generate.ts';
@@ -32,15 +32,16 @@ async function readIn(dir: string, id: string, mine: boolean) {
   return readFile(path.join(dir, id, 'SKILL.md'), 'utf8').then(t => parse(id, t, mine), () => null);
 }
 
-/** Every approach, the shipped ones first in their order, then the creator's own by name. */
+/**
+ * The approaches a new video can pick: the three media, nothing else. Paper, collage, editorial or a reel's frame
+ * are a look or a frame, set apart from the approach; the older approaches stay readable for the boards made in them.
+ */
+export const BASE_APPROACHES = ['paper-2d', 'mixed', 'full-3d'] as const;
+
+/** The three base approaches in order, the creator's edit of one in place of the shipped one. */
 export async function listApproaches(): Promise<ApproachSummary[]> {
-  const ids = async (dir: string) => (await readdir(dir).catch(() => [] as string[])).filter(f => ID.test(f));
-  const order = ['paper-2d', 'mixed', 'full-3d'];
-  const found = new Map<string, Approach>();
-  for (const id of await ids(shipped)) { const a = await readIn(shipped, id, false); if (a) found.set(id, a); }
-  if (own !== shipped) for (const id of await ids(own)) { const a = await readIn(own, id, true); if (a) found.set(id, a); }
-  return [...found.values()].sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99) || a.name.localeCompare(b.name))
-    .map(({ body: _, ...a }) => a);
+  const found = await Promise.all(BASE_APPROACHES.map(id => readApproach(id).catch(() => null)));
+  return found.flatMap(a => a ? [(({ body: _, ...rest }) => rest)(a)] : []);
 }
 
 /** One approach whole; the default when none is named. */

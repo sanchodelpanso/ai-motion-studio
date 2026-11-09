@@ -1,0 +1,59 @@
+{
+ "looks": "looks.json",
+ "out": "renders/reel-cycles",
+ "samples": 32,
+ "scale": 0.5,
+ "device": "GPU",
+ "skip": [],
+ "hdri": {
+  "file": "../hdri/tiergarten_4k.hdr",
+  "strength": 6.0,
+  "rotate_deg": 0
+ },
+ "exposure": 1.25,
+ "lamps": [
+  {
+   "at": [
+    -0.6,
+    2.45,
+    1.78
+   ],
+   "watts": 60,
+   "radius": 0.15
+  },
+  {
+   "at": [
+    -2.6,
+    3.72,
+    1.64
+   ],
+   "watts": 15,
+   "radius": 0.06
+  },
+  {
+   "at": [
+    -0.2,
+    3.72,
+    1.64
+   ],
+   "watts": 15,
+   "radius": 0.06
+  }
+ ],
+ "window_fill": 100,
+ "models": {
+  "lounge_chair": "gen/lounge_chair/seed4.glb",
+  "fig_tree": "gen/fig_tree/seed3.glb"
+ },
+ "noise": 0.01,
+ "look": "AgX - Medium High Contrast",
+ "anim": {
+  "fps": 30,
+  "seconds": 15,
+  "w": 1080,
+  "h": 1920,
+  "scale": 0.5,
+  "vfov": 60
+ },
+ "blend": "renders/reel.blend"
+}

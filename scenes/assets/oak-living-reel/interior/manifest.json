@@ -1,0 +1,221 @@
+{
+ "url": "/scenes/assets/oak-living-reel/interior",
+ "models": [
+  {
+   "id": "rug",
+   "file": "rug.glb",
+   "at_cm": [
+    240.0,
+    0.0,
+    -160.0
+   ]
+  },
+  {
+   "id": "sofa",
+   "file": "sofa.glb",
+   "at_cm": [
+    235.0,
+    0.0,
+    -251.0
+   ]
+  },
+  {
+   "id": "lounge_chair",
+   "file": "lounge_chair.glb",
+   "at_cm": [
+    140.8,
+    0.1,
+    -159.8
+   ]
+  },
+  {
+   "id": "coffee_table",
+   "file": "coffee_table.glb",
+   "at_cm": [
+    268.0,
+    0.0,
+    -142.0
+   ]
+  },
+  {
+   "id": "sideboard",
+   "file": "sideboard.glb",
+   "at_cm": [
+    426.1,
+    0.0,
+    -115.0
+   ]
+  },
+  {
+   "id": "art",
+   "file": "art.glb",
+   "at_cm": [
+    448.3,
+    100.0,
+    -115.0
+   ]
+  },
+  {
+   "id": "fig_tree",
+   "file": "fig_tree.glb",
+   "at_cm": [
+    408.7,
+    0.0,
+    -296.8
+   ]
+  },
+  {
+   "id": "dining_table",
+   "file": "dining_table.glb",
+   "at_cm": [
+    -16.0,
+    -0.4,
+    -285.0
+   ]
+  },
+  {
+   "id": "dining_chair0",
+   "file": "dining_chair0.glb",
+   "at_cm": [
+    -70.0,
+    -0.1,
+    -209.8
+   ]
+  },
+  {
+   "id": "dining_chair1",
+   "file": "dining_chair1.glb",
+   "at_cm": [
+    35.0,
+    -0.1,
+    -206.9
+   ]
+  },
+  {
+   "id": "dining_chair2",
+   "file": "dining_chair2.glb",
+   "at_cm": [
+    -70.0,
+    -0.1,
+    -358.2
+   ]
+  },
+  {
+   "id": "dining_chair3",
+   "file": "dining_chair3.glb",
+   "at_cm": [
+    35.0,
+    -0.1,
+    -358.2
+   ]
+  },
+  {
+   "id": "pampas",
+   "file": "pampas.glb",
+   "at_cm": [
+    -21.1,
+    75.0,
+    -300.6
+   ]
+  },
+  {
+   "id": "pendant",
+   "file": "pendant.glb",
+   "at_cm": [
+    -37.1,
+    158.2,
+    -285.0
+   ]
+  },
+  {
+   "id": "sconce",
+   "file": "sconce.glb",
+   "at_cm": [
+    -140.0,
+    157.1,
+    -417.5
+   ]
+  },
+  {
+   "id": "wl",
+   "file": "wl.glb",
+   "at_cm": [
+    244.5,
+    -0.0,
+    -297.5
+   ]
+  },
+  {
+   "id": "shell",
+   "file": "shell.glb",
+   "at_cm": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "lightmap": {
+  "file": "lightmap.png",
+  "intensity": 55.51053
+ },
+ "probe": {
+  "file": "probe.hdr"
+ },
+ "background": {
+  "file": "background.hdr"
+ },
+ "lit": [
+  "alcove_back",
+  "alcove_side",
+  "back_l",
+  "back_lintel",
+  "back_r",
+  "ceiling",
+  "door_back_0",
+  "door_back_1",
+  "door_back_2",
+  "door_back_3",
+  "door_back_4",
+  "door_right_0",
+  "door_right_1",
+  "door_right_2",
+  "door_right_3",
+  "door_right_4",
+  "floor",
+  "front",
+  "k_body",
+  "k_door0",
+  "k_door1",
+  "k_door2",
+  "k_door3",
+  "k_door4",
+  "k_door5",
+  "k_door6",
+  "k_door7",
+  "k_hob",
+  "k_hood",
+  "k_kettle",
+  "k_plinth",
+  "k_sink",
+  "k_tap",
+  "k_tiles",
+  "k_top",
+  "left",
+  "right_b",
+  "right_f",
+  "right_lintel",
+  "sk_back_l",
+  "sk_back_r",
+  "sk_right",
+  "t_body",
+  "t_door0full",
+  "t_door1high",
+  "t_door1low",
+  "t_door2full",
+  "t_end",
+  "t_plinth",
+  "track_back",
+  "track_right"
+ ]
+}

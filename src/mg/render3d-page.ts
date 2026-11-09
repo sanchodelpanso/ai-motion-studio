@@ -5,7 +5,7 @@ import { evaluate } from './evaluate.ts';
 import { KIT_DEFS } from './kit.ts';
 import * as THREE from 'three';
 import type { SpecimenResult } from './render-page.ts';
-import { Renderer3D, compile3D, look3dSource } from './render3d.ts';
+import { Renderer3D, compile3D, look3dSource, modelsLoading, modelsReady } from './render3d.ts';
 import type { Overlay3D } from './source3d.ts';
 import { solveTiming } from './time.ts';
 import { loadAssetImages } from '../storyboard/asset-images.ts';
@@ -22,6 +22,8 @@ export interface Frames3DInput {
   overlay?: Overlay3D;
   /** Also say where each node shows in each frame (frame px). */
   rects?: boolean;
+  /** The frame in frame px, [width, height] (StoryboardDoc.frame): 1600 × 900 when left out. */
+  frame?: [number, number];
 }
 export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number] }[] }
 /** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
@@ -30,27 +32,30 @@ declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Fra
 
 window.__mg3d = {
   ready: true,
-  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects }) {
+  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, frame = [1600, 900] }) {
     if (assets) await loadAssetImages({ assets });
     const canvas = document.createElement('canvas'), out = document.createElement('canvas');
     canvas.width = out.width = width; canvas.height = out.height = height;
     const timing = laid && solved ? { laid: new Map(laid), solved: new Map(solved), dropped: [] } : solveTiming(seq);
-    const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes, labels, overlay))), all = { ...KIT_DEFS, ...defs };
+    const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes, labels, overlay)), frame), all = { ...KIT_DEFS, ...defs };
     const c = out.getContext('2d')!;
     await document.fonts?.ready;
     try {
-      return times.map(t => {
+      const shots: Frame3D[] = [];
+      for (const t of times) {
         const a = performance.now();
         try {
-          // the world, and the kit's labels over it
-          c.setTransform(width / 1600, 0, 0, height / 900, 0, 0);
+          // the world, and the kit's labels over it; drawn again once the models it asked for have loaded
+          c.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0);
           const state = evaluate(seq, t, { timing, defs: all });
           r.draw(c, state);
+          if (modelsLoading()) { await modelsReady(); c.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0); r.draw(c, state); }
           r.renderer.getContext().finish();
           const ms = performance.now() - a;
-          return { t, ms, jpeg: out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }) };
-        } catch (e) { return { t, ms: 0, jpeg: '', error: (e as Error).message }; }
-      });
+          shots.push({ t, ms, jpeg: out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }) });
+        } catch (e) { shots.push({ t, ms: 0, jpeg: '', error: (e as Error).message }); }
+      }
+      return shots;
     } finally { r.dispose(); }
   },
   async specimens({ style, codes, type, def, samples }) {

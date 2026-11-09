@@ -293,7 +293,7 @@ const KINDS = { dimm, sink, pipe, fan, m2, pcie, gpucard, radiator, power, sata,
 function build(p) {
   const g = new THREE.Group(), spin = [];
   for (const it of p.items || []) {
-    const make = KINDS[it.k]; if (!make) continue;
+    const make = KINDS[it.k]; if (!make || (Array.isArray(p.skip) && p.skip.includes(it.k))) continue;
     const o = make(it, spin);
     if (it.k !== 'pipe') { o.position.set(Number(it.x) || 0, Number(it.y) || 0, Number(it.z) || 0); o.rotation.y = Number(it.rot) || 0; }
     g.add(o);

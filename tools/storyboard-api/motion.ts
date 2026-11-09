@@ -1,5 +1,11 @@
 // The motion graph (docs/motion-graph-plan.md): a board's scenes as graphs of nodes, for the Motion graph workspace.
+import { spawn } from 'node:child_process';
+import { openSync } from 'node:fs';
+import path from 'node:path';
 import { readBody, reply, type Routes } from '../http.ts';
+import { ROOT } from '../paths.ts';
+import { LOOP_ROUNDS } from '../../src/chat/types.ts';
+import { produceAlive, produceFile, produceProblem, readProduce } from '../motion/produce.ts';
 import { componentRunning, partCheck, writeComponent } from '../motion/component-agent.ts';
 import { listVectors, removeVector, setVectorParts, traceRequest } from '../motion/vectors.ts';
 import { checkLines, listMeasures, measureRequest, removeMeasure } from '../motion/measures.ts';
@@ -114,6 +120,11 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         (a type made by hand is refused without force: true)
  *                                                         (key: the take whose own type it is), checked on its specimen
  *                                                         sheet; answers when it is saved. GET says which type it is writing
+ *   POST  /api/storyboards/<name>/motion/produce          {engine, model, effort?, rounds: 0–3}: the whole video produced from its
+ *                                                         reference pictures in a process of its own (tools/motion/produce.ts):
+ *                                                         the look's base, every scene's graph and its types' code, the
+ *                                                         repeated code lifted into the look, then the review loop for the
+ *                                                         rounds asked. GET its state (null: never run); DELETE stops it
  *   POST  /api/storyboards/<name>/motion/components       {key, engine?, model?, effort?}: the code of every type the take
  *                                                         places that has none, written one after another in the background
  *                                                         (each about a minute); GET says which it is on, and how the last ended
@@ -333,6 +344,31 @@ export const motionRoutes: Routes = async (req, res, url) => {
     // counted as the board's work while it goes on (the status bar, the dev page's jobs), its steps as it says them
     const scene = body.scene;
     return reply(res, 200, await during(board, 'Writing a take', say => writeSequence({ board, scene, fresh: body.fresh === true, take: str(body.take), still: str(body.still), engine: str(body.engine), model: str(body.model), effort: str(body.effort) }, say), { scenes: [scene], drawing: [scene] }));
+  }
+  const pr = /^\/api\/storyboards\/([^/]+)\/motion\/produce$/.exec(url);
+  if (pr) {
+    const board = decodeURIComponent(pr[1]), state = await readProduce(board), alive = produceAlive(state);
+    // a run whose process is gone (the machine slept, it was killed) reads as stopped
+    const shown = state && state.status === 'running' && !alive ? { ...state, status: 'stopped' as const, doing: 'Stopped: its process ended' } : state;
+    if (req.method === 'GET') return reply(res, 200, { state: shown });
+    if (req.method === 'DELETE') {
+      if (alive) process.kill(state!.pid!, 'SIGTERM');
+      return reply(res, 200, { stopping: alive });
+    }
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET, POST or DELETE.' });
+    if (alive) return reply(res, 409, { error: 'This video is being produced already: stop it first.' });
+    if (sequenceRunning(board) || componentRunning(board)) return reply(res, 409, { error: 'An agent is writing for this storyboard: wait for it to end.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { engine?: unknown; model?: unknown; effort?: unknown; rounds?: unknown };
+    if (typeof body.engine !== 'string' || typeof body.model !== 'string' || !body.engine || !body.model) return reply(res, 400, { error: '{engine, model}: what it is written with.' });
+    const rounds = typeof body.rounds === 'number' && Number.isInteger(body.rounds) ? Math.min(LOOP_ROUNDS, Math.max(0, body.rounds)) : NaN;
+    if (Number.isNaN(rounds)) return reply(res, 400, { error: `{rounds}: how many review rounds, 0 to ${LOOP_ROUNDS}.` });
+    const problem = produceProblem(await readStoryboard(board), await readMotion(board));
+    if (problem) return reply(res, 400, { error: problem });
+    const request = { engine: body.engine, model: body.model, ...(typeof body.effort === 'string' && body.effort && { effort: body.effort }), rounds };
+    const out = openSync(produceFile(board).replace(/\.json$/, '.log'), 'a');
+    const child = spawn(process.execPath, ['--import', 'tsx', path.join(ROOT, 'tools', 'motion', 'produce.ts'), board, JSON.stringify(request)], { cwd: ROOT, detached: true, stdio: ['ignore', out, out] });
+    child.unref();
+    return reply(res, 202, { started: true, pid: child.pid });
   }
   const vc = /^\/api\/storyboards\/([^/]+)\/motion\/(vectors|vector|vector\/parts)(?:\?.*)?$/.exec(url);
   if (vc) {

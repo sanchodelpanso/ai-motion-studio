@@ -28,9 +28,10 @@ export function estimatedTime(scene: StoryScene, c: Pick<DraftClip, 'part' | 'wo
 
 /**
  * The draft of `scene` as a sequence: its nodes placed, the types it names defined for it alone (with no code: the
- * players draw them as placeholders), its clips at the times their words land.
+ * players draw them as placeholders), its clips at the times their words land. Laid out in the board's `frame` (frame
+ * px; 1600 × 900 when left out): a tall frame takes fewer columns.
  */
-export function draftSequence(scene: StoryScene, o: { entities?: Entity[]; timeOf?: (c: DraftClip) => number | null } = {}): Sequence {
+export function draftSequence(scene: StoryScene, o: { entities?: Entity[]; timeOf?: (c: DraftClip) => number | null; frame?: [number, number] } = {}): Sequence {
   const draft = scene.draft;
   if (!draft) throw new Error(`Scene "${scene.id}" has no draft.`);
   const d = durationOf(scene), means = new Map((o.entities ?? []).map(e => [e.id, e.means]));
@@ -41,21 +42,23 @@ export function draftSequence(scene: StoryScene, o: { entities?: Entity[]; timeO
   const kit = (t: string) => t in KIT_DEFS;
   const things = draft.nodes.filter(n => !kit(n.type) || n.type === 'media').sort((a, b) => (firstIn.get(a.id) ?? -1) - (firstIn.get(b.id) ?? -1));
   const words = draft.nodes.filter(n => n.type === 'text');
-  const top = 110, bottom = words.length ? 900 - 90 - Math.min(3, words.length) * 64 : 810;
-  const cols = things.length <= 3 ? Math.max(1, things.length) : things.length <= 8 ? 4 : things.length <= 15 ? 5 : 6;
-  const rows = Math.max(1, Math.ceil(things.length / cols)), cw = 1360 / cols, rh = (bottom - top) / rows;
+  const [W, H] = o.frame ?? [1600, 900], side = Math.round(W * .075), across = W - 2 * side, tall = H > W * 1.1;
+  const top = 110, bottom = words.length ? H - 90 - Math.min(3, words.length) * 64 : H - 90;
+  const cols = tall ? (things.length <= 2 ? Math.max(1, things.length) : things.length <= 8 ? 2 : 3)
+    : things.length <= 3 ? Math.max(1, things.length) : things.length <= 8 ? 4 : things.length <= 15 ? 5 : 6;
+  const rows = Math.max(1, Math.ceil(things.length / cols)), cw = across / cols, rh = (bottom - top) / rows;
   const bw = Math.round(Math.min(cw - 40, 380)), bh = Math.round(Math.min(rh - 40, 240));
   const place = new Map<string, { x: number; y: number }>();
-  const instances: Instance[] = [{ id: 'camera', type: 'camera', about: 'the frame, at rest', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } }];
+  const instances: Instance[] = [{ id: 'camera', type: 'camera', about: 'the frame, at rest', at: { x: 0, y: 0 }, params: { view: [W / 2, H / 2, 1] } }];
   things.forEach((n, k) => {
     const row = Math.floor(k / cols), inRow = Math.min(cols, things.length - row * cols), col = k % cols;
-    const x = 120 + (1360 - inRow * cw) / 2 + col * cw + cw / 2, y = top + row * rh + rh / 2;
+    const x = side + (across - inRow * cw) / 2 + col * cw + cw / 2, y = top + row * rh + rh / 2;
     place.set(n.id, { x, y });
     instances.push({ id: n.id, type: n.type, about: n.about, at: { x: r3(x), y: r3(y) }, box: [-bw / 2, -bh / 2, bw, bh], ...(n.params && { params: n.params }) });
   });
   words.forEach((n, k) => {
     // the first three along the bottom, any more along the top
-    instances.push({ id: n.id, type: 'text', about: n.about, at: { x: 800, y: k < 3 ? 810 - k * 64 : 60 + (k - 3) * 56 }, box: [-620, -28, 1240, 56], params: { size: 40, role: k ? 'label' : 'title', ...n.params } });
+    instances.push({ id: n.id, type: 'text', about: n.about, at: { x: W / 2, y: k < 3 ? H - 90 - k * 64 : 60 + (k - 3) * 56 }, box: [-across * .46, -28, across * .92, 56], params: { size: 40, role: k ? 'label' : 'title', ...n.params } });
   });
   for (const n of draft.nodes.filter(n => POINTING.has(n.type))) {
     const to = place.get(String(n.params?.to ?? '').split('.')[0]);

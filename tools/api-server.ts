@@ -22,6 +22,7 @@ import { readModelHistory } from './model-history.ts';
 import { listJobHistory, noteFinished } from './job-history.ts';
 import { busy } from './busy.ts';
 import { ensureMlxServer } from './mlx-server.ts';
+import { localModelsOn } from './local-models.ts';
 import { DATA_ROOT, ROOT } from './paths.ts';
 import { blenderShotsApi } from './vite-blender-shots.ts';
 import { claudeApi } from './vite-claude.ts';
@@ -41,6 +42,7 @@ import { voiceApi } from './vite-voice.ts';
 import { webglApi } from './vite-webgl.ts';
 import { soundApi } from './vite-sound.ts';
 import { editApi } from './vite-edit.ts';
+import { interiorApi } from './vite-interior.ts';
 
 /** After a change to the code, this long for the rest of a burst of saves (a pull, a refactor) to land. */
 const SETTLE_MS = 1_000;
@@ -64,7 +66,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 }
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
-const routes = routesOf([shareApi(), storyboardApi(), looksApi(), machinesApi(), chatApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
+const routes = routesOf([shareApi(), storyboardApi(), looksApi(), machinesApi(), chatApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi(), interiorApi()]);
 enableModelMonitor();
 // @references to the look library in any prompt are resolved before the request reaches an engine.
 setRequestExpander(expandLookRefs);
@@ -125,7 +127,9 @@ server.on('error', e => {
 });
 server.listen(API_PORT, '127.0.0.1', () => {
   console.log(`API process ${process.pid} listening on 127.0.0.1:${API_PORT}.`);
-  ensureMlxServer().then(console.log, e => console.warn(`MLX server did not start: ${(e as Error).message}`));
+  // Only while local models are on: off, no model sits in memory (tools/local-models.ts).
+  if (!localModelsOn()) console.log('Local models are off: the MLX server is not started.');
+  else ensureMlxServer().then(console.log, e => console.warn(`MLX server did not start: ${(e as Error).message}`));
 });
 
 // Changed code restarts it straight away, even in the middle of a run.

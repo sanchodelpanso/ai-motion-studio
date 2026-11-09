@@ -245,6 +245,15 @@ export function themeOf(doc: Pick<StoryboardDoc, 'scenes' | 'chapters' | 'themes
   return theme && chapter ? { chapter, theme } : undefined;
 }
 
+/** At most this many reference pictures go with a plan. */
+export const MAX_PLAN_REFS = 8;
+
+/**
+ * A reference picture attached on New storyboard (scenes/refs/…), with what the creator says it shows. The planner
+ * looks at it to name the things in it, their real sizes against each other and where they stand.
+ */
+export interface PlanRef { src: string; note?: string }
+
 export interface StoryboardDoc {
   version: 1;
   /** Also the prefix of its shots' scene files. */
@@ -289,6 +298,13 @@ export interface StoryboardDoc {
   plan?: 'graph';
   /** How the video is shown: an approach of the library (library/approaches/<id>), read by the planner and both agents. */
   approach?: string;
+  /**
+   * The frame in frame px, [width, height]: [1600, 900] (16:9) when left out, [900, 1600] for a vertical video (9:16:
+   * reels, shorts). Its scenes are drawn, looked at and exported in it (frameOf).
+   */
+  frame?: [number, number];
+  /** The creator's reference pictures the plan was written from: the things' looks, sizes and placement. */
+  planRefs?: PlanRef[];
   /** The planning prompt and the guidance the plan was written with. */
   guidance?: GuidanceStamp;
   /** The plan's review: findings, the newest revision of the plan, and whether it is accepted. */
@@ -1594,6 +1610,39 @@ export const WORDS_PER_SECOND = 2.4;
 export const CYRILLIC_WORDS_PER_SECOND = 2;
 /** The rate a sentence is timed at, by the script it is written in. */
 export const wordsPerSecond = (text: string) => /[а-яіїєґ]/i.test(text) ? CYRILLIC_WORDS_PER_SECOND : WORDS_PER_SECOND;
+/** The frame a video is drawn in when its board names none (StoryboardDoc.frame): 1600 × 900 frame px, 16:9. */
+export const FRAME: readonly [number, number] = [1600, 900];
+/** A board's frame in frame px, [width, height] (an older board may name a preset instead, as "16:9"). */
+export const frameOf = (doc?: { frame?: [number, number] } | null): [number, number] => {
+  const f = doc?.frame as unknown;
+  if (Array.isArray(f) && f.length === 2 && f[0] > 0 && f[1] > 0) return [f[0], f[1]];
+  const named = typeof f === 'string' ? FRAMES.find(x => x.id === f) : undefined;
+  return named ? [named.frame[0], named.frame[1]] : [FRAME[0], FRAME[1]];
+};
+/** A picture `long` px along the frame's longer side, in the frame's shape: [width, height], each even. */
+export const frameSize = (frame: readonly [number, number], long: number): [number, number] => {
+  const k = long / Math.max(frame[0], frame[1]);
+  return [Math.round(frame[0] * k / 2) * 2, Math.round(frame[1] * k / 2) * 2];
+};
+/**
+ * The frames a board can be made in, its shorter side always 900 frame px so type and margins keep their size: wide
+ * for YouTube, vertical for reels and shorts, square and 4:5 for feeds.
+ */
+export const FRAMES = [
+  { id: '16:9', frame: [1600, 900] as [number, number], name: 'Wide 16:9' },
+  { id: '9:16', frame: [900, 1600] as [number, number], name: 'Vertical 9:16' },
+  { id: '1:1', frame: [900, 900] as [number, number], name: 'Square 1:1' },
+  { id: '4:5', frame: [900, 1125] as [number, number], name: 'Portrait 4:5' },
+] as const;
+/** The preset a frame is, or undefined for one of its own. */
+export const framePreset = (frame: readonly [number, number]) => FRAMES.find(f => f.frame[0] === frame[0] && f.frame[1] === frame[1]);
+/** Why a frame cannot be a board's ([width, height] in frame px, each 300–4000, at most 4:1 either way), or null. */
+export function frameProblem(frame: unknown): string | null {
+  if (!Array.isArray(frame) || frame.length !== 2 || !frame.every(v => Number.isInteger(v) && v >= 300 && v <= 4000)) return 'frame must be [width, height] in frame px, whole numbers from 300 to 4000.';
+  return Math.max(frame[0], frame[1]) / Math.min(frame[0], frame[1]) > 4 ? 'frame can be at most 4 times as long as it is wide.' : null;
+}
+/** The CSS a page lays a board's frames out with: their aspect ratio, and width over height as a number. */
+export const frameStyle = (doc?: { frame?: [number, number] } | null) => { const [w, h] = frameOf(doc); return { '--frame-aspect': `${w} / ${h}`, '--frame-ratio': String(w / h) } as Record<string, string>; };
 /** The lengths a new storyboard can be asked for, in minutes. */
 export const BOARD_MINUTES = [1, 2, 3, 5, 8, 10, 15, 20, 25, 30] as const;
 /** The longest a brief can ask for. */
@@ -1813,6 +1862,9 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!d.categories || typeof d.categories !== 'object') errors.push('categories must be an object.');
   if (!Array.isArray(d.chapters) || !d.chapters.every(c => c && text(c.id) && text(c.name) && text(c.title))) errors.push('chapters must be a list of {id, name, title}.');
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
+  // (an older board names its frame's preset, as "16:9")
+  const named = d.frame as unknown;
+  if (named !== undefined && !(typeof named === 'string' && FRAMES.some(f => f.id === named))) { const bad = frameProblem(named); if (bad) errors.push(bad); }
   if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !validVoice(d.voice.engine ?? 'kokoro', d.voice.voice)
     || (d.voice.engine !== undefined && !VOICE_ENGINES.includes(d.voice.engine))
     || (d.voice.model !== undefined && (typeof d.voice.model !== 'string' || !/^[a-z0-9_.-]{2,60}$/.test(d.voice.model)))
@@ -1954,6 +2006,8 @@ export interface StoryboardPatch {
   themes?: Record<string, ChapterTheme | null>;
   /** Dubs to add or change, by id; null removes one (its audio stays on disk). */
   dubs?: Record<string, DubPatch | null>;
+  /** The frame to make it in, [width, height] in frame px (FRAMES); null goes back to 16:9. */
+  frame?: [number, number] | null;
 }
 
 /** The dubs after a patch: a new one needs its language and voice; none left is none at all. */
@@ -1989,6 +2043,8 @@ export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): Sto
     const loose = (cues?: Cue[]) => cues?.map((c): Cue => c[2] && narration && !narration.some(n => n.id === c[2]!.part) ? [c[0], c[1]] : c);
     return { ...s, ...(narration && { narration, ...(s.beats && { beats: loose(s.beats) }), ...(s.type && { type: loose(s.type) }), ...(s.sfx && { sfx: loose(s.sfx) }) }), ...(change && { shot: { ...s.shot, ...change } }) };
   });
+  // a frame of null, or the 16:9 every board is made in unless it says otherwise, leaves the board without one
+  if (patch.frame !== undefined) { const { frame: _, ...rest } = doc; const f = patch.frame && (patch.frame[0] !== FRAME[0] || patch.frame[1] !== FRAME[1]) ? patch.frame : null; doc = f ? { ...rest, frame: [f[0], f[1]] } : rest; }
   return { ...doc, ...(patch.title?.trim() && { title: patch.title.trim() }), ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), ...(patch.themes && { themes: mergeThemes(doc.themes, patch.themes) }), ...(patch.dubs && { dubs: mergeDubs(doc.dubs, patch.dubs) }), scenes };
 }
 

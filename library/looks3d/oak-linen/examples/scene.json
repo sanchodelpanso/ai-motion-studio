@@ -1,0 +1,20 @@
+{
+  "seq": {
+    "scene": "test", "length": 6, "dim": "3d",
+    "instances": [
+      { "id": "camera", "type": "camera", "about": "A level, slightly low view across the living area toward the windows.", "at": { "x": 0, "y": 0 }, "params": { "orbit": [120, 105, -120, -28, 6, 470, 58] } },
+      { "id": "room", "type": "room", "about": "The room.", "at": { "x": 0, "y": 0, "z": 0 }, "params": { "w": 900, "d": 660, "h": 280, "windows": "back:150:300|right:-200:120" } },
+      { "id": "sofa", "type": "sofa", "about": "The oat bouclé sofa.", "at": { "x": 170, "y": 0, "z": -150 }, "params": { "w": 220, "colour": "oat" } },
+      { "id": "chair1", "type": "dining-chair", "about": "A chair.", "at": { "x": -200, "y": 0, "z": 40, "rot": 0.6 }, "params": {} },
+      { "id": "chair2", "type": "dining-chair", "about": "A chair.", "at": { "x": -110, "y": 0, "z": 120, "rot": 2.6 }, "params": {} }
+    ],
+    "clips": [
+      { "id": "c1", "target": "sofa", "verb": "enter", "start": { "at": 1 }, "length": 1.2, "by": "model" }
+    ]
+  },
+  "defs": {
+    "room": { "type": "room", "about": "room", "size": [900, 660], "params": {}, "channels": { "in": { "kind": "progress", "default": 1, "about": "" } } },
+    "sofa": { "type": "sofa", "about": "sofa", "size": [220, 95], "params": {}, "channels": { "in": { "kind": "progress", "default": 1, "about": "" } } },
+    "dining-chair": { "type": "dining-chair", "about": "chair", "size": [46, 50], "params": {}, "channels": { "in": { "kind": "progress", "default": 1, "about": "" } } }
+  }
+}

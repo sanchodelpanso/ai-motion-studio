@@ -1,0 +1,160 @@
+{
+ "canonical": "ref-living-wide.jpg",
+ "refs_dir": "scenes/assets/<board>  (the board's reference pictures)",
+ "note": "Sizes in cm (w = across, d = depth, h = height). Crops are [x0, y0, x1, y1] in the named picture. route: gen (TRELLIS), lib (Poly Haven), build (made in Blender).",
+ "objects": {
+  "sofa": {
+   "route": "build",
+   "ref": "ref-living-wide.jpg",
+   "crop": [
+    890,
+    930,
+    1640,
+    1270
+   ],
+   "size": [
+    220,
+    95,
+    80
+   ],
+   "seeds": [
+    7,
+    1,
+    2,
+    3
+   ],
+   "subtract": [
+    {
+     "mask": "inputs/lounge_chair-mask.png",
+     "at": [
+      985,
+      950
+     ]
+    }
+   ],
+   "note": "subtracting the chair left a notch TRELLIS modelled; the sofa was then built (route build)"
+  },
+  "lounge_chair": {
+   "route": "gen",
+   "ref": "ref-living-wide.jpg",
+   "crop": [
+    985,
+    950,
+    1415,
+    1420
+   ],
+   "size": [
+    68,
+    77,
+    74
+   ],
+   "seeds": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "cutout": "inputs/lounge_chair.png"
+  },
+  "fig_tree": {
+   "route": "gen",
+   "ref": "ref-window-corner.jpg",
+   "crop": [
+    270,
+    740,
+    640,
+    1235
+   ],
+   "size": [
+    80,
+    80,
+    185
+   ],
+   "seeds": [
+    7,
+    1,
+    2,
+    3
+   ],
+   "loose": true
+  },
+  "pampas_vase": {
+   "route": "build",
+   "ref": "ref-living-wide.jpg",
+   "crop": [
+    215,
+    535,
+    475,
+    1025
+   ],
+   "size": [
+    60,
+    40,
+    110
+   ],
+   "seeds": [
+    7,
+    1,
+    2,
+    3
+   ],
+   "loose": true,
+   "note": "TRELLIS made flat cards from the plumes; built (vase + curve strands)"
+  },
+  "dining_chair": {
+   "route": "build",
+   "ref": "ref-living-wide.jpg",
+   "crop": [
+    305,
+    985,
+    700,
+    1465
+   ],
+   "size": [
+    50,
+    52,
+    80
+   ],
+   "seeds": [
+    7,
+    1,
+    2
+   ],
+   "why": "no clean reference view (a second chair overlaps); geometric, so built directly"
+  },
+  "ceramics": {
+   "route": "lib",
+   "ids": [
+    "ceramic_vase_01",
+    "ceramic_vase_02",
+    "ceramic_vase_04"
+   ]
+  },
+  "architecture": {
+   "route": "build",
+   "items": [
+    "floor chevron oak",
+    "limewash walls",
+    "ceiling + downlights",
+    "2 black-framed glass doors",
+    "sheer curtains",
+    "garden backdrop",
+    "tall oak cabinets + oven",
+    "lower oak cabinets + black marble top",
+    "vertical stack tiles",
+    "cylindrical hood",
+    "sideboard",
+    "dining table",
+    "round coffee table",
+    "pendant globe",
+    "tile sconce",
+    "swing-arm wall lamp",
+    "framed art",
+    "rug",
+    "books",
+    "bowl",
+    "kettle"
+   ]
+  }
+ }
+}

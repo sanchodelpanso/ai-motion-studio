@@ -64,12 +64,13 @@ function scratchAt(depth: number, w: number, h: number) {
  * down at that opacity, so it fades as one, whatever alpha its component's code sets. A component made of parts is
  * drawn by them; one with no code yet is drawn by `missing` (the wireframe's box), or, without it, is an error.
  * `only` draws just those layers (and what is inside them), each where it is in the scene. `placed` leaves the camera
- * out: each layer is drawn where its own transform puts it, for a compositor that places it (compositor.ts).
+ * out: each layer is drawn where its own transform puts it, for a compositor that places it (compositor.ts). `frame` is
+ * the board's frame in frame px (1600 × 900 when left out): the camera's view is the point at its centre.
  */
 export function paintFlat(c: CanvasRenderingContext2D, frame: FrameState, compiled: CompiledComponents,
-  env: { start?: number; missing?: (c: CanvasRenderingContext2D, l: LayerState) => void; only?: Set<string>; placed?: boolean } = {}) {
+  env: { start?: number; missing?: (c: CanvasRenderingContext2D, l: LayerState) => void; only?: Set<string>; placed?: boolean; frame?: [number, number] } = {}) {
   const x: DrawExtras = { t: ambient(frame, env) };
-  const [vx, vy, zoom] = frame.view;
+  const [vx, vy, zoom] = frame.view, [cw, ch] = env.frame ?? [1600, 900];
   const shown = (l: LayerState): boolean => !env.only || env.only.has(l.id) || l.children.some(shown);
   const paint = (c: CanvasRenderingContext2D, l: LayerState, top: boolean, depth: number, inside = false) => {
     const draw = compiled.components[l.type] ?? (l.composite ? () => {} : env.missing ? (k: CanvasRenderingContext2D) => env.missing!(k, l) : undefined);
@@ -77,7 +78,7 @@ export function paintFlat(c: CanvasRenderingContext2D, frame: FrameState, compil
     if (!(l.at.a > 0) || !(inside || shown(l))) return;
     const whole = inside || !env.only || env.only.has(l.id);
     c.save();
-    if (top && l.space === 'world' && !env.placed) { c.translate(800, 450); c.scale(zoom, zoom); c.translate(-vx, -vy); }
+    if (top && l.space === 'world' && !env.placed) { c.translate(cw / 2, ch / 2); c.scale(zoom, zoom); c.translate(-vx, -vy); }
     c.translate(l.at.x, l.at.y);
     if (l.at.rot) c.rotate(l.at.rot);
     if (l.at.sc !== 1) c.scale(l.at.sc, l.at.sc);

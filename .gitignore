@@ -24,3 +24,6 @@ storyboards/sources/_drafts/
 
 # Boards kept only on this machine: over GitHub's 100 MB file limit (the app's revision log is their history)
 storyboards/every-ai-model-explained-2.json
+
+# interior toolkit data: CC0 material/HDRI cache, the TRELLIS engine, per-board work folders (tools/interior is code)
+/interior/

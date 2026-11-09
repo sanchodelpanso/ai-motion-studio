@@ -5,6 +5,7 @@ import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
 import { locked3d, setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
+import { localModels } from '../agents/local-models.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
 import { ChatDock } from '../chat/ChatDrawer.tsx';
 import { QuotaMeter } from './meters.tsx';
@@ -82,6 +83,26 @@ function ApiKeyRow({ name, status, failed, onSaved }: { name: string; status?: A
   );
 }
 
+/** Local models (Ollama, MLX), off by default: off, none is started or kept in memory, and turning them off frees what they hold. */
+function LocalModelsCheck() {
+  const [on, setOn] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => { const read = () => { void localModels.on().then(setOn); }; read(); return localModels.subscribe(read); }, []);
+  const toggle = async (next: boolean) => {
+    // Ticked at once; starting the MLX server takes a few seconds.
+    setOn(next); setBusy(true); setError('');
+    try { await localModels.set(next); } catch (e) { setOn(!next); setError((e as Error).message); } finally { setBusy(false); }
+  };
+  return <>
+    <label className="settings-check" title={tr('On: the MLX server starts and Ollama\'s models are offered in the engine pickers. Off: Ollama\'s loaded models are unloaded and the MLX server is stopped, freeing the memory they held.')}>
+      <input type="checkbox" checked={!!on} disabled={on === null || busy} onChange={e => void toggle(e.target.checked)} />
+      <span>{tr('Local models (Ollama, MLX)')}<small>{busy ? (on ? tr('Starting…') : tr('Unloading…')) : tr('Off: none is started or kept in memory. Choosing Ollama turns them on.')}</small></span>
+    </label>
+    {error && <small className="settings-key-error" role="alert">{error}</small>}
+  </>;
+}
+
 /** Settings that belong to this browser (or the desktop app): the interface language, AI providers and API keys. */
 export function SettingsMenu() {
   const [authModal, setAuthModal] = useState<ProviderStatus['id'] | null>(null);
@@ -154,6 +175,8 @@ export function SettingsMenu() {
             <input type="checkbox" checked={show3d()} onChange={e => { setShow3d(e.target.checked); location.reload(); }} />
             <span>{tr('3D features')}<small>{tr('Off: only the 2D workflow shows. Nothing is deleted.')}</small></span>
           </label>}
+
+          <LocalModelsCheck />
 
           <div className="settings-divider" />
 

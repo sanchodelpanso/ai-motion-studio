@@ -14,13 +14,14 @@ import type { ShortSegment, ShortsJob, ShortsReframeRequest, ShortsReviewRequest
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
 import type { SceneEdit } from './edit.ts';
 import type { RewriteOrigin } from './types.ts';
+import type { ProduceState } from '../../tools/motion/produce.ts';
 import type { Preparation } from './prepare.ts';
 import type { RegenerationStatus } from './regenerate.ts';
 import type { VersionsRun, VersionsStatus } from './versions.ts';
 import type { Look2DClaim } from './look-claims.ts';
 
 export interface RegenerateRequest { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string }
-import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, PresentationAttachment, PresentationSlide, ProductionTarget, RestyleLayer, RevisionLog, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
+import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, PlanRef, PresentationAttachment, PresentationSlide, ProductionTarget, RestyleLayer, RevisionLog, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 export type { PresentationAttachment, PresentationSlide };
 
 export type ShotEngine = import('../agents/engines.ts').EngineId;
@@ -170,6 +171,10 @@ export const boardApi = {
 
 /** The board's motion graph (docs/motion-graph-plan.md): its scenes as nodes and clips, and its components compiled to draw one. */
 export const motionApi = {
+  /** The whole video produced from its reference pictures (tools/motion/produce.ts): its state, started, or stopped. */
+  produce: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/produce`).then(r => json<{ state: ProduceState | null }>(r)),
+  startProduce: (board: string, r: { engine: string; model: string; effort?: string; rounds: number }) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/produce`, send('POST', r)).then(r => json<{ started: boolean }>(r)),
+  stopProduce: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/produce`, { method: 'DELETE' }).then(r => json<{ stopping: boolean }>(r)),
   view: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion`).then(r => json<MotionView>(r)),
   /** The board's takes in short: each one's scene, the scenes it spans when it is one shot, and those it plays. */
   takes: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/takes`).then(r => json<{ takes: { key: string; scene: string; dim: '2d' | '3d'; span?: string[]; plays: string[] }[] }>(r)),
@@ -532,6 +537,10 @@ export interface BoardJobRequest {
   approach?: string;
   /** Its 3D world look (library/looks3d), for an approach that is mixed or all 3D. */
   world?: string;
+  /** The frame it is made in, [width, height] in frame px (FRAMES); 16:9 when left out. */
+  frame?: [number, number];
+  /** Reference pictures (scenes/refs/…, at most MAX_PLAN_REFS) the planner sizes and places the things from. */
+  refs?: PlanRef[];
   engine: ShotEngine;
   model: string;
   effort?: string;

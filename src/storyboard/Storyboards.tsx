@@ -16,7 +16,7 @@ import { useBoardJob } from './NewStoryboard.tsx';
 import { forgetBoard, recentBoards } from './recent.ts';
 import { SKETCH_FONTS } from './sketches/index.ts';
 import { compileThumbnail } from './thumbnail.ts';
-import { checkStoryboard, type StoryboardDoc } from './types.ts';
+import { checkStoryboard, frameSize, type StoryboardDoc } from './types.ts';
 import { readUI } from './ui-state.tsx';
 import { upgradeStoryboard } from './upgrade.ts';
 
@@ -58,10 +58,12 @@ function drawPreview(b: StoryboardSummary): Promise<string | null> {
       try { scene = motionScene(p.motion); } catch { return null; }
     } else scene = compileThumbnail(p.style, p.code);
     if (!scene) return null;
+    // in the board's frame (a vertical board's card shows its tall picture whole)
+    const frame: [number, number] = ('motion' in p && p.motion.frame) || [1600, 900], [sw, sh] = frameSize(frame, 640);
     const full = document.createElement('canvas'), small = document.createElement('canvas');
-    full.width = 1600; full.height = 900; small.width = 640; small.height = 360;
+    [full.width, full.height] = frame; small.width = sw; small.height = sh;
     try { scene.frame(full.getContext('2d')!, p.s, p.d, null); } catch { return null; }
-    small.getContext('2d')!.drawImage(full, 0, 0, 640, 360);
+    small.getContext('2d')!.drawImage(full, 0, 0, sw, sh);
     const url = small.toDataURL('image/jpeg', 0.82);
     try { localStorage.setItem(PREVIEW_KEY(b.name), JSON.stringify({ key: b.preview, url })); } catch { /* storage full: drawn again next time */ }
     return url;

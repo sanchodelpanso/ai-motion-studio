@@ -13,10 +13,9 @@ import { hitAt, paintWireframe, typeColour, type Hit } from '../mg/wireframe.ts'
 import { sceneName, timingOf, type CompiledFor, type Target } from './MotionBench.tsx';
 import { Timeline } from './MotionGraph.tsx';
 import { SceneStrip, SidePanel, type SceneStatus } from './Navigation.tsx';
-import type { StoryboardDoc } from './types.ts';
+import { frameOf, type StoryboardDoc } from './types.ts';
 import { useScenePlay } from './useScenePlay.ts';
 
-const W = 1600, H = 900;
 const fmt = (v: unknown) => typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : JSON.stringify(v);
 function layersById(frame: FrameState | null) {
   const out = new Map<string, LayerState>();
@@ -29,6 +28,8 @@ export function MotionNodes({ doc, data, index, onPick, compiledFor, onOpen, onC
   doc: StoryboardDoc; data: MotionView; index: number; onPick(i: number): void; compiledFor: CompiledFor;
   onOpen(target: Target): void; onComponent(type: string, own?: string): void;
 }) {
+  // the stage in the board's frame
+  const [W, H] = frameOf(doc);
   const scene = doc.scenes[index];
   const takes = useMemo(() => data.scenes.filter(s => s.scene === scene?.id), [data, scene]);
   const [chosen, setChosen] = useState<Record<string, string>>({});
@@ -74,14 +75,14 @@ export function MotionNodes({ doc, data, index, onPick, compiledFor, onOpen, onC
     if (!frame || !sv || made?.key !== sv.key) return;
     if (made.made3d) {
       // a 3D world: its renderer draws on a canvas of its own, laid into the player (nodes are picked on the timeline)
-      if (r3.current?.c !== made.made3d) { r3.current?.r.dispose(); const g = document.createElement('canvas'); g.width = W; g.height = H; r3.current = { c: made.made3d, r: new Renderer3D(g, made.made3d) }; }
+      if (r3.current?.c !== made.made3d) { r3.current?.r.dispose(); const g = document.createElement('canvas'); g.width = W; g.height = H; r3.current = { c: made.made3d, r: new Renderer3D(g, made.made3d, [W, H]) }; }
       r3.current.r.draw(c, alone && selected ? { ...frame, layers: frame.layers.filter(l => l.id === selected) } : frame);
       hits.current = [];
       return;
     }
     const m = made.made, only = alone && selected ? new Set([selected]) : undefined;
     m.frame(c, t, sv.duration, k => paintFlat(k, frame, m, {
-      only, missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); },
+      only, frame: [W, H], missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); },
     }));
     const scratch = document.createElement('canvas').getContext('2d')!;
     scratch.canvas.width = W; scratch.canvas.height = H;

@@ -7,6 +7,8 @@ import * as THREE from 'three';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { anchorOf } from './evaluate.ts';
 import { paintFlat, type CompiledComponents } from './flat.ts';
 import { POINTING, SCREEN_KIT } from './kit.ts';
@@ -32,10 +34,66 @@ export interface Compiled3D {
 export { look3dSource } from './source3d.ts';
 /** Three.js's lines wider than a pixel (WebGL draws its own lines 1 px wide), for a look's code as LINES. */
 const LINES = { LineMaterial, LineSegments2, LineSegmentsGeometry };
-export const compile3D = (source: string) => new Function('THREE', 'LINES', source)(THREE, LINES) as Compiled3D;
+/**
+ * GLB models in a world (an interior's furniture, a mesh from the library), for a look's code as MODELS: load(url) is
+ * an empty group at once, filled with the model when its file has loaded (each file fetched once, its meshes shared
+ * between worlds). Drawing for a picture waits for them (modelsReady); players draw again when one lands.
+ */
+const gltf = new GLTFLoader(), images = new THREE.TextureLoader(), hdrs = new HDRLoader();
+const modelFiles = new Map<string, Promise<THREE.Object3D>>(), textureFiles = new Map<string, Promise<THREE.Texture>>();
+const loading = new Set<Promise<void>>();
+const landed = new Set<() => void>();
+/** Counted as loading until it settles: a picture's frame waits for it. */
+function track<T>(p: Promise<T>): Promise<T> {
+  const done = p.then(() => undefined, e => { console.warn('A 3D world\'s file did not load:', e); });
+  loading.add(done);
+  void done.finally(() => loading.delete(done));
+  return p;
+}
+const once = (files: Map<string, Promise<THREE.Texture>>, url: string, load: () => Promise<THREE.Texture>) => {
+  let f = files.get(url);
+  if (!f) { f = load(); files.set(url, f); }
+  return track(f);
+};
+export const MODELS = {
+  track,
+  /** An image texture, loaded once (a light map: its colour space and UV channel are the caller's to set). */
+  texture: (url: string) => once(textureFiles, url, () => images.loadAsync(url)),
+  /** An HDR picture (a probe of the room, the sky outside), loaded once, as an equirectangular environment. */
+  hdr: (url: string) => once(textureFiles, `hdr:${url}`, () => hdrs.loadAsync(url).then(t => { t.mapping = THREE.EquirectangularReflectionMapping; return t; })),
+  load(url: string, onLoaded?: (model: THREE.Object3D) => void): THREE.Group {
+    const holder = new THREE.Group();
+    let file = modelFiles.get(url);
+    if (!file) {
+      file = gltf.loadAsync(url).then(g => {
+        g.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry) m.geometry.userData.shared = true; });
+        return g.scene;
+      });
+      modelFiles.set(url, file);
+    }
+    const done = file.then(scene => {
+      const copy = scene.clone(true);
+      copy.traverse(o => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      holder.add(copy);
+      onLoaded?.(copy);
+      landed.forEach(l => l());
+    }, e => { console.warn(`The model ${url} did not load:`, e); });
+    loading.add(done);
+    void done.finally(() => loading.delete(done));
+    return holder;
+  },
+};
+/** Settles when every model and file asked for has loaded (or failed), those they started included. */
+export async function modelsReady() {
+  // what lands can start more (a model's light map loads once the model has), so wait until nothing is left
+  while (loading.size) await Promise.all([...loading]);
+}
+export const modelsLoading = () => loading.size > 0;
+/** Told each time a model lands in a world, so a still player draws again. */
+export const onModelLanded = (l: () => void) => { landed.add(l); return () => { landed.delete(l); }; };
+export const compile3D = (source: string) => new Function('THREE', 'LINES', 'MODELS', source)(THREE, LINES, MODELS) as Compiled3D;
 
 interface Built { obj: THREE.Object3D; key: string; alpha: number }
-const FW = 1600, FH = 900;
 /**
  * How sharp a world is drawn. Its canvas is the size of the canvas it is laid into (the player's pixels, an export's
  * frame), never wider than `max`; when `supersample` times that still fits in `max`, it is drawn that many times larger
@@ -57,7 +115,11 @@ export class Renderer3D {
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera = this.perspective;
   private built = new Map<string, Built>();
 
-  constructor(readonly canvas: HTMLCanvasElement, private compiled: Compiled3D) {
+  /** The frame in frame px, [width, height] (StoryboardDoc.frame): what draw lays the world into and rectOf measures in. */
+  readonly framePx: [number, number];
+
+  constructor(readonly canvas: HTMLCanvasElement, private compiled: Compiled3D, frame: [number, number] = [1600, 900]) {
+    this.framePx = frame;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
     this.renderer.setSize(canvas.width, canvas.height, false);
     this.renderer.shadowMap.enabled = true;
@@ -129,7 +191,7 @@ export class Renderer3D {
   }
 
   /**
-   * The frame drawn whole into a 2D canvas of the frame's size (1600 × 900): the world, then the kit's 2D types over
+   * The frame drawn whole into a 2D canvas of the frame's size (framePx): the world, then the kit's 2D types over
    * it, where the camera sees what they point at and ride on.
    */
   draw(c: CanvasRenderingContext2D, frame: FrameState) {
@@ -137,12 +199,13 @@ export class Renderer3D {
     this.frame(frame);
     const smooth = c.imageSmoothingQuality;
     c.imageSmoothingQuality = 'high';
+    const [FW, FH] = this.framePx;
     c.drawImage(this.canvas, 0, 0, FW, FH);
     c.imageSmoothingQuality = smooth;
     const over = this.compiled.overlay, flat = over && overlaid(frame);
     if (over && flat) {
       c.save();
-      paintFlat(c, { ...frame, view: [800, 450, 1], layers: this.screenLayers(flat) }, over, { placed: true });
+      paintFlat(c, { ...frame, view: [FW / 2, FH / 2, 1], layers: this.screenLayers(flat) }, over, { placed: true });
       c.restore();
     }
     if (this.compiled.drawOver) {
@@ -154,7 +217,7 @@ export class Renderer3D {
 
   /** Every node the last frame showed, with where it is in the picture (frame px), for picking by area or point. */
   nodes(frame: FrameState): { id: string; type: string; rect: [number, number, number, number] }[] {
-    const out: { id: string; type: string; rect: [number, number, number, number] }[] = [];
+    const out: { id: string; type: string; rect: [number, number, number, number] }[] = [], [FW, FH] = this.framePx;
     const walk = (l: LayerState) => {
       const b = this.built.get(l.id);
       if (b && b.obj.visible && l.type !== 'camera' && l.type !== 'group') { const r = this.rectOf(l.id); if (r) { const x0 = Math.max(0, r[0]), y0 = Math.max(0, r[1]), x1 = Math.min(FW, r[0] + r[2]), y1 = Math.min(FH, r[1] + r[3]); if (x1 > x0 && y1 > y0) out.push({ id: l.id, type: l.type, rect: [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)] }); } }
@@ -164,9 +227,13 @@ export class Renderer3D {
     return out;
   }
 
-  /** The world's canvas sized for a canvas `target` px wide that it is laid into (QUALITY), changed only when it must. */
+  /**
+   * The world's canvas sized for a canvas `target` px wide that it is laid into, in the frame's shape (QUALITY: `max`
+   * is its longer side), changed only when it must.
+   */
   private fit(target: number) {
-    const fits = Math.min(QUALITY.max, Math.max(320, target || FW)), ss = fits * QUALITY.supersample <= QUALITY.max ? QUALITY.supersample : 1;
+    const [FW, FH] = this.framePx, long = Math.max(FW, FH) / FW;
+    const fits = Math.min(QUALITY.max / long, Math.max(320, target || FW)), ss = fits * long * QUALITY.supersample <= QUALITY.max ? QUALITY.supersample : 1;
     const w = Math.round(fits * ss / 2) * 2, h = Math.round(w * FH / FW / 2) * 2;
     if (this.canvas.width === w && this.canvas.height === h) return;
     this.canvas.width = w; this.canvas.height = h;
@@ -180,6 +247,7 @@ export class Renderer3D {
     const b = new THREE.Box3().setFromObject(o);
     const corners = b.isEmpty() ? [o.getWorldPosition(new THREE.Vector3())]
       : [0, 1, 2, 3, 4, 5, 6, 7].map(i => new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+    const [FW, FH] = this.framePx;
     const pts = corners.map(p => p.project(this.camera)).filter(p => p.z <= 1).map(p => [(p.x + 1) / 2 * FW, (1 - p.y) / 2 * FH] as const);
     if (!pts.length) return null;
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys);
@@ -229,7 +297,7 @@ export class Renderer3D {
 
   /** Where a point of the picture (frame px) meets the level ground at height y, under the last frame's camera: [x, z], or null. */
   groundPoint(px: number, py: number, y = 0): [number, number] | null {
-    const ray = new THREE.Raycaster(), hit = new THREE.Vector3();
+    const ray = new THREE.Raycaster(), hit = new THREE.Vector3(), [FW, FH] = this.framePx;
     ray.setFromCamera(new THREE.Vector2(px / FW * 2 - 1, 1 - py / FH * 2), this.camera);
     return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), hit) ? [hit.x, hit.z] : null;
   }

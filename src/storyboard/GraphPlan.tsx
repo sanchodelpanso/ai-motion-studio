@@ -5,6 +5,8 @@
 import { useEffect, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
+import FramePicker from './FramePicker.tsx';
+import { motionLookName } from './MotionLook.tsx';
 import { motionApi, newBoardApi, planApi, type ApproachSummary, type MotionLooks } from './api.ts';
 import { draftLines, scriptOf } from './graph-plan.ts';
 import { CopyButton } from './SelectedScenePlan.tsx';
@@ -73,8 +75,7 @@ export default function GraphPlan({ doc, onRefresh, onSeek }: { doc: StoryboardD
     motionApi.looks(doc.id).then(setLooks).catch(() => undefined);
   }, [doc.id]);
   const approach = approaches.find(a => a.id === (doc.approach ?? 'paper-2d'));
-  const lookName = (l: MotionLooks['look'] | undefined | null) => !l || !looks ? tr('not picked yet') : typeof l === 'string' ? looks.board.find(x => x.look === l)?.name ?? l
-    : l.dim === '3d' ? looks.worlds.find(w => w.look.library === l.library)?.name ?? l.library : looks.library.find(x => x.look.library === l.library)?.name ?? `${l.library} ${l.version}`;
+  const lookName = (l: MotionLooks['look'] | undefined | null) => motionLookName(l, looks) ?? tr('not picked yet');
   const change = async (id: string) => {
     setError('');
     try { await motionApi.setApproach(doc.id, id); onRefresh(); } catch (e) { setError((e as Error).message); }
@@ -96,7 +97,13 @@ export default function GraphPlan({ doc, onRefresh, onSeek }: { doc: StoryboardD
           </select>
           {approach && <span className="hint"> {approach.description}</span>}
         </dd></div>
+        <div><dt>{tr('Frame')}</dt><dd><FramePicker doc={doc} onChanged={onRefresh} /></dd></div>
         <div><dt>{tr('Look')}</dt><dd>{lookName(looks?.look)}{looks?.look3d ? ` · ${tr('3D world')}: ${lookName(looks.look3d)}` : ''}</dd></div>
+        {!!doc.planRefs?.length && <div><dt>{tr('References')}</dt><dd className="gp-refs">
+          {doc.planRefs.map((r, i) => <a key={r.src} href={`/scenes/${r.src}`} target="_blank" rel="noreferrer" title={r.note || tr('Reference picture the plan was written from')}>
+            <img src={`/scenes/${r.src}`} alt={r.note || `${tr('Reference')} ${i + 1}`} />{r.note && <span className="hint">{r.note}</span>}
+          </a>)}
+        </dd></div>}
         {g && <div><dt>{tr('Planned')}</dt><dd>{g.engine} {g.model}{andSpend(g.cost)} · {tr('planning')} v{g.prompt}</dd></div>}
       </dl>
       {error && <p className="error" role="alert">{error}</p>}

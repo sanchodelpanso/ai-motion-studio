@@ -3,7 +3,7 @@
   "id": "every-programming-language-explained-v2",
   "title": "Every Programming Language Explained, v2: One Motherboard, Eight Sockets",
   "source": "Planned from a brief on the storyboard page",
-  "duration": 1046.701,
+  "duration": 1046.651,
   "legend": [],
   "categories": {
     "paradox": {
@@ -838,7 +838,7 @@
       "title": "One idea: the Doom fire",
       "short": "Gulf",
       "start": 74.219,
-      "end": 113.895,
+      "end": 113.845,
       "category": "paradox",
       "chapter": "paradox",
       "camera": {
@@ -929,7 +929,7 @@
       },
       "voiceTiming": {
         "signature": "[{\"id\":\"pifycw9\",\"say\":\"So every language ever invented answers one question: how do you get from an idea down to switches that only know on and off?\"},{\"id\":\"pnaxapj\",\"pause\":\"Hold\",\"seconds\":0.5},{\"id\":\"pfsxm0a\",\"say\":\"Let’s follow one idea all the way down: a fire.\"},{\"id\":\"pv0c86s\",\"say\":\"In the mid-nineties, the team porting Doom to the PlayStation found a few spare processor cycles, and spent them on flames.\"},{\"id\":\"pycwn39\",\"say\":\"There’s no physics in it.\"},{\"id\":\"pehek2c\",\"say\":\"The bottom row of pixels is white-hot, and every pixel above copies the heat of the one below it, minus a random flicker.\"},{\"id\":\"ppjonkq\",\"say\":\"And those four programs we started with? Every one of them draws this fire.\"}]",
-        "duration": 39.676,
+        "duration": 39.626,
         "parts": [
           {
             "id": "pifycw9",
@@ -939,32 +939,32 @@
           {
             "id": "pnaxapj",
             "start": 9.398,
-            "end": 9.898
+            "end": 9.848
           },
           {
             "id": "pfsxm0a",
-            "start": 9.898,
-            "end": 13.457
+            "start": 9.848,
+            "end": 13.407
           },
           {
             "id": "pv0c86s",
-            "start": 13.637,
-            "end": 22.695
+            "start": 13.587,
+            "end": 22.645
           },
           {
             "id": "pycwn39",
-            "start": 22.875,
-            "end": 24.558
+            "start": 22.825,
+            "end": 24.508
           },
           {
             "id": "pehek2c",
-            "start": 24.738,
-            "end": 33.982
+            "start": 24.688,
+            "end": 33.932
           },
           {
             "id": "ppjonkq",
-            "start": 34.162,
-            "end": 39.326
+            "start": 34.112,
+            "end": 39.276
           }
         ]
       },
@@ -974,8 +974,8 @@
       "id": "the-board",
       "title": "A socket per family",
       "short": "Board",
-      "start": 113.895,
-      "end": 123.824,
+      "start": 113.845,
+      "end": 123.774,
       "category": "paradox",
       "chapter": "paradox",
       "camera": {
@@ -1226,8 +1226,8 @@
       "id": "socket-one",
       "title": "Socket 1",
       "short": "Socket 1",
-      "start": 123.824,
-      "end": 136.873,
+      "start": 123.774,
+      "end": 136.823,
       "category": "socket1",
       "chapter": "socket1",
       "camera": {
@@ -1333,8 +1333,8 @@
       "id": "fetch",
       "title": "Fetch",
       "short": "Fetch",
-      "start": 136.873,
-      "end": 149.565,
+      "start": 136.823,
+      "end": 149.515,
       "category": "socket1",
       "chapter": "socket1",
       "camera": {
@@ -1467,8 +1467,8 @@
       "id": "decode-execute",
       "title": "Decode, execute",
       "short": "Execute",
-      "start": 149.565,
-      "end": 169.795,
+      "start": 149.515,
+      "end": 169.745,
       "category": "socket1",
       "chapter": "socket1",
       "camera": {
@@ -1666,8 +1666,8 @@
       "id": "by-hand",
       "title": "Ones and zeros by hand",
       "short": "By hand",
-      "start": 169.795,
-      "end": 185.431,
+      "start": 169.745,
+      "end": 185.381,
       "category": "socket1",
       "chapter": "socket1",
       "camera": {
@@ -1768,8 +1768,8 @@
       "id": "assembler",
       "title": "Nicknames for bits",
       "short": "Assembler",
-      "start": 185.431,
-      "end": 204.734,
+      "start": 185.381,
+      "end": 204.684,
       "category": "socket1",
       "chapter": "socket1",
       "camera": {
@@ -1860,8 +1860,8 @@
       "id": "spaghetti",
       "title": "A tangle of teleports",
       "short": "Jumps",
-      "start": 204.734,
-      "end": 231.821,
+      "start": 204.684,
+      "end": 231.771,
       "category": "socket1",
       "chapter": "socket1",
       "camera": {
@@ -2009,8 +2009,8 @@
       "id": "lock-in",
       "title": "Welded to one chip",
       "short": "Lock-in",
-      "start": 231.821,
-      "end": 252.066,
+      "start": 231.771,
+      "end": 252.016,
       "category": "socket1",
       "chapter": "socket1",
       "camera": {
@@ -2168,8 +2168,8 @@
       "id": "compiler",
       "title": "The compiler prism",
       "short": "Compiler",
-      "start": 252.066,
-      "end": 278.414,
+      "start": 252.016,
+      "end": 278.364,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -2315,8 +2315,8 @@
       "id": "syntax-tree",
       "title": "The abstract syntax tree",
       "short": "AST",
-      "start": 278.414,
-      "end": 298.426,
+      "start": 278.364,
+      "end": 298.376,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -2421,8 +2421,8 @@
       "id": "memory-map",
       "title": "A map of memory",
       "short": "Memory",
-      "start": 298.426,
-      "end": 312.432,
+      "start": 298.376,
+      "end": 312.382,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -2502,8 +2502,8 @@
       "id": "the-stack",
       "title": "The stack",
       "short": "Stack",
-      "start": 312.432,
-      "end": 324.28,
+      "start": 312.382,
+      "end": 324.23,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -2586,8 +2586,8 @@
       "id": "the-heap",
       "title": "The heap",
       "short": "Heap",
-      "start": 324.28,
-      "end": 336.552,
+      "start": 324.23,
+      "end": 336.502,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -2663,8 +2663,8 @@
       "id": "the-pointer",
       "title": "The pointer",
       "short": "Pointer",
-      "start": 336.552,
-      "end": 345.54,
+      "start": 336.502,
+      "end": 345.49,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -2778,8 +2778,8 @@
       "id": "sticky-note",
       "title": "A street number on a note",
       "short": "Note",
-      "start": 345.54,
-      "end": 366.545,
+      "start": 345.49,
+      "end": 366.495,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -2912,8 +2912,8 @@
       "id": "dangling",
       "title": "A dangling pointer",
       "short": "Dangling",
-      "start": 366.545,
-      "end": 378.364,
+      "start": 366.495,
+      "end": 378.314,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -3016,8 +3016,8 @@
       "id": "corruption",
       "title": "Corruption and overflow",
       "short": "Overflow",
-      "start": 378.364,
-      "end": 391.209,
+      "start": 378.314,
+      "end": 391.159,
       "category": "socket2",
       "chapter": "socket2",
       "camera": {
@@ -3155,8 +3155,8 @@
       "id": "human-concepts",
       "title": "Clean human concepts",
       "short": "Objects",
-      "start": 391.209,
-      "end": 409.526,
+      "start": 391.159,
+      "end": 409.476,
       "category": "socket3",
       "chapter": "socket3",
       "camera": {
@@ -3259,8 +3259,8 @@
       "id": "taller-prism",
       "title": "A taller prism",
       "short": "C++ prism",
-      "start": 409.526,
-      "end": 422.782,
+      "start": 409.476,
+      "end": 422.732,
       "category": "socket3",
       "chapter": "socket3",
       "camera": {
@@ -3377,8 +3377,8 @@
       "id": "objects-in",
       "title": "Objects go in",
       "short": "In",
-      "start": 422.782,
-      "end": 436.14,
+      "start": 422.732,
+      "end": 436.09,
       "category": "socket3",
       "chapter": "socket3",
       "camera": {
@@ -3482,8 +3482,8 @@
       "id": "flatten",
       "title": "Stripped and flattened",
       "short": "Flatten",
-      "start": 436.14,
-      "end": 449.062,
+      "start": 436.09,
+      "end": 449.012,
       "category": "socket3",
       "chapter": "socket3",
       "camera": {
@@ -3579,8 +3579,8 @@
       "id": "evaporated",
       "title": "Nothing left to pay",
       "short": "Zero cost",
-      "start": 449.062,
-      "end": 464.834,
+      "start": 449.012,
+      "end": 464.784,
       "category": "socket3",
       "chapter": "socket3",
       "camera": {
@@ -3727,8 +3727,8 @@
       "id": "data-race",
       "title": "The data race",
       "short": "Race",
-      "start": 464.834,
-      "end": 489.288,
+      "start": 464.784,
+      "end": 489.238,
       "category": "socket4",
       "chapter": "socket4",
       "camera": {
@@ -3944,8 +3944,8 @@
       "id": "two-choices",
       "title": "Two choices",
       "short": "Choices",
-      "start": 489.288,
-      "end": 506.027,
+      "start": 489.238,
+      "end": 505.977,
       "category": "socket4",
       "chapter": "socket4",
       "camera": {
@@ -4052,8 +4052,8 @@
       "id": "rust",
       "title": "Socket 4",
       "short": "Rust",
-      "start": 506.027,
-      "end": 513.217,
+      "start": 505.977,
+      "end": 513.167,
       "category": "socket4",
       "chapter": "socket4",
       "camera": {
@@ -4149,8 +4149,8 @@
       "id": "the-rule",
       "title": "Many readers or one writer",
       "short": "Rule",
-      "start": 513.217,
-      "end": 538.552,
+      "start": 513.167,
+      "end": 538.502,
       "category": "socket4",
       "chapter": "socket4",
       "camera": {
@@ -4343,8 +4343,8 @@
       "id": "owner",
       "title": "One owner",
       "short": "Owner",
-      "start": 538.552,
-      "end": 551.612,
+      "start": 538.502,
+      "end": 551.562,
       "category": "socket4",
       "chapter": "socket4",
       "camera": {
@@ -4453,8 +4453,8 @@
       "id": "the-gate",
       "title": "The gate",
       "short": "Gate",
-      "start": 551.612,
-      "end": 565.517,
+      "start": 551.562,
+      "end": 565.467,
       "category": "socket4",
       "chapter": "socket4",
       "camera": {
@@ -4610,8 +4610,8 @@
       "id": "look-back",
       "title": "Fast, at a cost",
       "short": "Look back",
-      "start": 565.517,
-      "end": 584.433,
+      "start": 565.467,
+      "end": 584.383,
       "category": "socket5",
       "chapter": "socket5",
       "camera": {
@@ -4773,8 +4773,8 @@
       "id": "virtual-machine",
       "title": "An imaginary processor",
       "short": "VM",
-      "start": 584.433,
-      "end": 603.844,
+      "start": 584.383,
+      "end": 603.794,
       "category": "socket5",
       "chapter": "socket5",
       "camera": {
@@ -4899,8 +4899,8 @@
       "id": "bytecode",
       "title": "Bytecode",
       "short": "Bytecode",
-      "start": 603.844,
-      "end": 616.947,
+      "start": 603.794,
+      "end": 616.897,
       "category": "socket5",
       "chapter": "socket5",
       "camera": {
@@ -5014,8 +5014,8 @@
       "id": "jit",
       "title": "The hot loop",
       "short": "JIT",
-      "start": 616.947,
-      "end": 638.299,
+      "start": 616.897,
+      "end": 638.249,
       "category": "socket5",
       "chapter": "socket5",
       "camera": {
@@ -5119,8 +5119,8 @@
       "id": "garbage",
       "title": "The garbage collector",
       "short": "GC",
-      "start": 638.299,
-      "end": 655.83,
+      "start": 638.249,
+      "end": 655.78,
       "category": "socket5",
       "chapter": "socket5",
       "camera": {
@@ -5263,8 +5263,8 @@
       "id": "go",
       "title": "Go next door",
       "short": "Go",
-      "start": 655.83,
-      "end": 683.079,
+      "start": 655.78,
+      "end": 683.029,
       "category": "socket5",
       "chapter": "socket5",
       "camera": {
@@ -5476,8 +5476,8 @@
       "id": "python",
       "title": "The interpreter",
       "short": "Python",
-      "start": 683.079,
-      "end": 695.946,
+      "start": 683.029,
+      "end": 695.896,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -5592,8 +5592,8 @@
       "id": "slow-question",
       "title": "A hundred times slower",
       "short": "Why slow",
-      "start": 695.946,
-      "end": 709.369,
+      "start": 695.896,
+      "end": 709.319,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -5697,8 +5697,8 @@
       "id": "c-strip",
       "title": "A number in C",
       "short": "C strip",
-      "start": 709.369,
-      "end": 725.575,
+      "start": 709.319,
+      "end": 725.525,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -5780,8 +5780,8 @@
       "id": "capsules",
       "title": "A number in Python",
       "short": "Capsules",
-      "start": 725.575,
-      "end": 745.001,
+      "start": 725.525,
+      "end": 744.951,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -5939,8 +5939,8 @@
       "id": "one-addition",
       "title": "One addition",
       "short": "Add",
-      "start": 745.001,
-      "end": 765.527,
+      "start": 744.951,
+      "end": 765.477,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -6084,8 +6084,8 @@
       "id": "numpy",
       "title": "How does it power AI?",
       "short": "NumPy",
-      "start": 765.527,
-      "end": 782.365,
+      "start": 765.477,
+      "end": 782.315,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -6192,8 +6192,8 @@
       "id": "bypass",
       "title": "The bypass cable",
       "short": "Bypass",
-      "start": 782.365,
-      "end": 805.077,
+      "start": 782.315,
+      "end": 805.027,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -6366,8 +6366,8 @@
       "id": "javascript",
       "title": "JavaScript",
       "short": "JS",
-      "start": 805.077,
-      "end": 812.093,
+      "start": 805.027,
+      "end": 812.043,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -6457,8 +6457,8 @@
       "id": "event-loop",
       "title": "The event loop",
       "short": "Event loop",
-      "start": 812.093,
-      "end": 838.389,
+      "start": 812.043,
+      "end": 838.339,
       "category": "socket6",
       "chapter": "socket6",
       "camera": {
@@ -6592,8 +6592,8 @@
       "id": "von-neumann",
       "title": "All the same machine",
       "short": "Von Neumann",
-      "start": 838.389,
-      "end": 864.676,
+      "start": 838.339,
+      "end": 864.626,
       "category": "socket7",
       "chapter": "socket7",
       "camera": {
@@ -6765,8 +6765,8 @@
       "id": "socket-seven",
       "title": "Socket 7",
       "short": "Socket 7",
-      "start": 864.676,
-      "end": 875.107,
+      "start": 864.626,
+      "end": 875.057,
       "category": "socket7",
       "chapter": "socket7",
       "camera": {
@@ -6862,8 +6862,8 @@
       "id": "frozen",
       "title": "Variables that cannot vary",
       "short": "Frozen",
-      "start": 875.107,
-      "end": 885.647,
+      "start": 875.057,
+      "end": 885.597,
       "category": "socket7",
       "chapter": "socket7",
       "camera": {
@@ -6948,8 +6948,8 @@
       "id": "pipeline",
       "title": "A pipeline of functions",
       "short": "Pipeline",
-      "start": 885.647,
-      "end": 899.139,
+      "start": 885.597,
+      "end": 899.089,
       "category": "socket7",
       "chapter": "socket7",
       "camera": {
@@ -7021,8 +7021,8 @@
       "id": "declarative",
       "title": "Declare the answer",
       "short": "SQL",
-      "start": 899.139,
-      "end": 917.364,
+      "start": 899.089,
+      "end": 917.314,
       "category": "socket7",
       "chapter": "socket7",
       "camera": {
@@ -7132,8 +7132,8 @@
       "id": "pcie",
       "title": "Across the bus",
       "short": "PCIe",
-      "start": 917.364,
-      "end": 925.96,
+      "start": 917.314,
+      "end": 925.91,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -7219,8 +7219,8 @@
       "id": "mathematician",
       "title": "One step after another",
       "short": "CPUs",
-      "start": 925.96,
-      "end": 943.196,
+      "start": 925.91,
+      "end": 943.146,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -7353,8 +7353,8 @@
       "id": "ten-million",
       "title": "Ten million stars",
       "short": "Scale",
-      "start": 943.196,
-      "end": 957.14,
+      "start": 943.146,
+      "end": 957.09,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -7459,8 +7459,8 @@
       "id": "army",
       "title": "An army of calculators",
       "short": "Army",
-      "start": 957.14,
-      "end": 966.422,
+      "start": 957.09,
+      "end": 966.372,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -7535,8 +7535,8 @@
       "id": "kernel",
       "title": "One kernel, every star",
       "short": "Kernel",
-      "start": 966.422,
-      "end": 987.975,
+      "start": 966.372,
+      "end": 987.925,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -7627,8 +7627,8 @@
       "id": "dissolves",
       "title": "The paradox dissolves",
       "short": "Zoom out",
-      "start": 987.975,
-      "end": 1004.306,
+      "start": 987.925,
+      "end": 1004.256,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -7819,8 +7819,8 @@
       "id": "the-curve",
       "title": "Control against expression",
       "short": "Curve",
-      "start": 1004.306,
-      "end": 1019.656,
+      "start": 1004.256,
+      "end": 1019.606,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -8005,8 +8005,8 @@
       "id": "many-sockets",
       "title": "Never just one socket",
       "short": "Together",
-      "start": 1019.656,
-      "end": 1026.031,
+      "start": 1019.606,
+      "end": 1025.981,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -8179,8 +8179,8 @@
       "id": "cascade",
       "title": "An idea becomes electricity",
       "short": "Cascade",
-      "start": 1026.031,
-      "end": 1046.701,
+      "start": 1025.981,
+      "end": 1046.651,
       "category": "socket8",
       "chapter": "socket8",
       "camera": {
@@ -11801,6 +11801,53 @@
           "at": 1794090045730
         }
       ]
+    },
+    {
+      "id": "top-view-socket-1-to-the-memory-stack",
+      "name": "Top view: Socket 1 to the memory stack",
+      "kind": "illustration",
+      "description": "Working view (top-down) of the board between Socket 1 and the memory stack, to route the new memory bus.",
+      "scenes": [
+        "fetch"
+      ],
+      "format": "jpg",
+      "query": "Top view: Socket 1 to the memory stack",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794221022357,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/top-view-socket-1-to-the-memory-stack-mw94vd7g.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 278515,
+        "how": "upload",
+        "at": 1794221022364
+      }
+    },
+    {
+      "id": "assembly-logo-mark",
+      "name": "Assembly logo mark",
+      "kind": "illustration",
+      "description": "A logo-like mark for Assembly, which has no official logo: a dark chip with pins on four sides and ASM in bold, and the word Assembly beside it. The display shows it on a white card when it boots.",
+      "scenes": [
+        "socket-one"
+      ],
+      "format": "png",
+      "query": "Assembly logo mark",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794221454786,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/assembly-logo-mark-mw954mve.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 87810,
+        "how": "upload",
+        "at": 1794221454794,
+        "transparent": true
+      }
     }
   ],
   "voice": {
@@ -12268,8 +12315,8 @@
       {
         "id": "mw3mgcnr531h",
         "n": 37,
-        "start": 79.32,
-        "end": 82.37,
+        "start": 79.31,
+        "end": 82.36,
         "text": "this layer shon not panetrate lower, all layers just stack on each other\n[Area: x 33–60%, y 31–66% of the frame; covers estate \"estate\", silk \"silk\", chipstack \"stack\", die \"die\", populate \"pop\"; take four-codes@shot]",
         "at": 1793887757848,
         "done": {
@@ -12280,8 +12327,8 @@
       {
         "id": "mw3mibyv8ewe",
         "n": 38,
-        "start": 81.67,
-        "end": 84.72,
+        "start": 81.66,
+        "end": 84.71,
         "text": "seems like pcb on this scene not the same as on previous scene and all lines would apear imidiatelly in next second when they should not have been disapearing in forst place\n[Area: x 9–75%, y 20–96% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", chipstack \"stack\", die \"die\", populate \"pop\"; take four-codes@shot]",
         "at": 1793887850263,
         "done": {
@@ -12304,8 +12351,8 @@
       {
         "id": "mw3mkyfk8hw0",
         "n": 40,
-        "start": 99.27,
-        "end": 102.32,
+        "start": 99.24,
+        "end": 102.28,
         "text": "now this screen with fire should be used on top embeded screen (cehck prev comment) so we would no need to show this weird light drops and just show connection of cpu with screen\n[Area: x 37–64%, y 1–58% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop2\", populate \"pop\", screen \"idea\"; take four-codes@shot]",
         "at": 1793887972688,
         "done": {
@@ -12316,8 +12363,8 @@
       {
         "id": "mw3mosdlp2qb",
         "n": 41,
-        "start": 114.64,
-        "end": 115.72,
+        "start": 114.59,
+        "end": 115.67,
         "text": "I think we should place all of the cpus from the beggining , should be copy of same component as main cpu in opening, just no engravings on metalic cover, and in this animation we instead move camera through row and shwo engravings made with like laser, use real logos of each programming language on each cpu\n\nmake sure processors all interconnected and lines from pins lead to somewhere or naturarraly stos at some point like they go on other side of pcb\n[Area: x 24–80%, y 19–81% of the frame; covers fanout \"fan\", qfp \"cpu\", sparks \"pour0\", sparks \"pour1\", sparks \"pour2\", sparks \"pour3\", sparks \"pour4\", sparks \"pour5\", sparks \"ride\", cpu \"c1\"; take four-codes@shot]",
         "at": 1793888151465,
         "done": {
@@ -12328,8 +12375,8 @@
       {
         "id": "mw3mrd1pqpbl",
         "n": 42,
-        "start": 119.33,
-        "end": 120.4,
+        "start": 119.28,
+        "end": 120.35,
         "text": "fix animation transition, we dont need to make cover in orange color rather as before use ambient ligth like neon to highlight\n[Area: x 1–11%, y 60–82% of the frame; covers fanout \"fan\", qfp \"cpu\", estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop2\", populate \"pop\", cpu \"asm\"; take four-codes@shot]",
         "at": 1793888271565,
         "done": {
@@ -12340,8 +12387,8 @@
       {
         "id": "mw3ms660yahx",
         "n": 43,
-        "start": 119.6,
-        "end": 120.67,
+        "start": 119.55,
+        "end": 120.62,
         "text": "pins disapeared at this point when pcb should not change over transitions casue thios is visible flickering back and forth\n[Area: x 1–13%, y 57–84% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop2\", populate \"pop\", cpu \"asm\"; take four-codes@shot]",
         "at": 1793888309304,
         "done": {
@@ -12352,8 +12399,8 @@
       {
         "id": "mw3mtl26f1h3",
         "n": 44,
-        "start": 119.41,
-        "end": 120.49,
+        "start": 119.36,
+        "end": 120.44,
         "text": "and chip itself should not change ., same cpu componnet model should be used, no need to simplify it to this primitive box\n[Area: x 1–12%, y 60–84% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop2\", populate \"pop\", cpu \"asm\"; take four-codes@shot]",
         "at": 1793888375262,
         "done": {
@@ -12619,8 +12666,8 @@
       {
         "id": "mw4rwv99mvcc",
         "n": 59,
-        "start": 99.27,
-        "end": 100.27,
+        "start": 99.24,
+        "end": 100.24,
         "text": "[motion] The magnified grid snaps from a full fire (24.9 s) to all zeros, with only the 36s left at the bottom, in a single frame. It reads as a glitch. Make the reset readable: let the heat drain row by row from the top over about 0.6 s (or fade the numbers down to 0), then start the rebuild from the white-hot bottom row.\n[Area: x 4–97%, y 9–95% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop\"]",
         "at": 1793957392701,
         "by": "Reviewer",
@@ -12640,8 +12687,8 @@
       {
         "id": "mw4rwxk8gzij",
         "n": 60,
-        "start": 98.82,
-        "end": 99.82,
+        "start": 98.79,
+        "end": 99.79,
         "text": "[artifact] Behind the magnified pixel grid, the Assembly panel's orange highlight still shows as a stray L: a line along the top to x ≈ 50% and down the left edge to y ≈ 48%. It pokes out past the grid all through the magnified section (24–34 s). Fade the Assembly highlight out as the grid grows in, or keep the grid fully covering it.\n[Area: x 3–51%, y 8–50% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop\"]",
         "at": 1793957395688,
         "by": "Reviewer",
@@ -12661,8 +12708,8 @@
       {
         "id": "mw4rwzdin0yo",
         "n": 61,
-        "start": 93.22,
-        "end": 94.22,
+        "start": 93.2,
+        "end": 94.19,
         "text": "[text] The title \"The Doom fire\" and its line \"PLAYSTATION · 1995 · SPARE CYCLES, SPENT ON FLAMES\" sit right on top of the Assembly panel's big dotted \"ASSEMBLY\" heading and its code, so both clash. The subtitle is also too small to read. Put the title on a dark backing plate (or move it clear of the screen), and set the subtitle at least half the title's size.\n[Area: x 2–38%, y 4–19% of the frame; covers qfp \"cpu\", screen \"sAsm\", routes \"links\"]",
         "at": 1793957398038,
         "by": "Reviewer",
@@ -12688,8 +12735,8 @@
       {
         "id": "mw4rx18ecxjb",
         "n": 62,
-        "start": 103.22,
-        "end": 104.22,
+        "start": 103.18,
+        "end": 104.18,
         "text": "[layout] The label \"BOTTOM ROW · ALWAYS 36 · WHITE-HOT\" covers the left half of the second row from the bottom, the very row being filled in from the row below, so its numbers are hidden while the rule is explained. Pin the label below the bottom row (or to its left, outside the grid), pointing at the row of 36s.\n[Area: x 3–46%, y 79–87% of the frame; covers screen \"sAsm\", estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop\"]",
         "at": 1793957400446,
         "by": "Reviewer",
@@ -12709,8 +12756,8 @@
       {
         "id": "mw4rx34ee8k9",
         "n": 63,
-        "start": 123.78,
-        "end": 123.82,
+        "start": 123.73,
+        "end": 123.77,
         "text": "[light] When Socket 1's neon glow comes on, its lid turns flat dark grey, losing the glossy silver it has a moment earlier (end of scene 6) and that Socket 2's lid beside it keeps. Keep the lid glossy silver with its engraved markings while the amber glow runs round its edge. The glow should add light, not darken the metal.\n[Area: x 33–64%, y 16–52% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", die \"die\"]",
         "at": 1793957402894,
         "by": "Reviewer",
@@ -12752,7 +12799,7 @@
         "id": "mw52i1dmakj3",
         "n": 67,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[light] The light is flat and even across the whole board: every frame (same-pulses 9.8 s, the-maze 6.3 s, fetch 5.1 s, spaghetti 16.4 s) has the same mid-grey everywhere, with no direction and almost no shadow under the parts. In the reference one large soft key light comes from the top/top-right. The board is brightest there and falls off smoothly to near-black in the bottom-left corner and along the near edge. Every part has a soft, dark contact shadow and ambient occlusion where it meets the board, so chips, lids and caps sit on the board instead of floating. Make the key one large soft directional/area light from upper right, drop the fill and ambient so the darks go about 3–4 stops below the lit side, and turn on soft contact shadows/AO for all parts.\n[Reference: img-mw52i1dl-1cb9, the whole of img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw52i1dl-1cb9.jpg",
         "images": [
@@ -12777,7 +12824,7 @@
         "id": "mw52i3r2uy7c",
         "n": 68,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[material] The processor lids read as mirror chrome, with hard white specular streaks, pure-white highlights and a bright orange copper band around each lid (same-pulses 9.8 s, the-maze 6.3 s). The reference lids are satin, finely brushed pale-grey metal: a broad, soft, low-contrast sheen that brightens gently toward the light, no blown highlights, a thin dark bevel at the edge and no copper ring. The engraving is shallow and shows as slightly darker grey (CPU, spec lines, circuit plan). Raise roughness to satin, lower the reflection contrast and clamp highlights below white. Replace the copper rim under the lid with the dark grey substrate edge. Keep the one qfp model and its engraving.\n[Reference: img-mw52i3r2-fb3b, cut from img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw52i3r2-fb3b.jpg",
         "images": [
@@ -12808,7 +12855,7 @@
         "id": "mw52i6yds50z",
         "n": 69,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[material] The traces are near-white, thick and high-contrast, like paint on the board. Their fan-out ends (round dots) look printed (same-pulses 9.8 s, fetch 5.1 s, spaghetti 16.4 s). In the reference the traces are thin, slightly raised copper lines under matte solder mask. They are a muted mid-grey, only a little lighter than the board, catch a faint satin edge highlight on the lit side and get dimmer with the light falloff. The board itself is matte charcoal solder mask with a very fine texture, not smooth satin plastic. Darken the traces to about 1.5× the board's value, thin them, make them low-sheen and lit by the scene light (not emissive or unlit), and give the board mask a matte, finely grained surface.\n[Reference: img-mw52i6yd-856d, cut from img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw52i6yd-856d.jpg",
         "images": [
@@ -12833,7 +12880,7 @@
         "id": "mw52ia3kh02n",
         "n": 70,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[material] The small parts look like soft toys. Black chips have big rounded bevels and a plastic sheen, the capacitors are glossy grey cylinders, and the parts are scattered with wide empty stretches of bare board between them (left half of spaghetti 16.4 s, foreground of the-maze 6.3 s). In the reference the small chips are crisp-edged, matte black epoxy with only a thin highlight along the top edge and fine, faint laser-marked text. The parts are packed densely: resistor and capacitor arrays, BGA dot grids, SOT parts, vias in rows, a few metal-topped chips. Give the parts sharp edges with a tiny bevel and matte epoxy tops, and fill the empty board areas with denser clusters of small parts and via rows, varied, never repeated.\n[Reference: img-mw52ia3i-ef36, cut from img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw52ia3i-ef36.jpg",
         "images": [
@@ -12858,7 +12905,7 @@
         "id": "mw52id3te2n9",
         "n": 71,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[colour] Outside the story's amber highlights, the palette is warmer and more saturated than the reference. Copper shows as bright orange (lid rims, the interposer's orange traces at the-maze 6.3 s, the heatsink fins at fetch 5.1 s), and stray orange/teal specks dot the board. The reference is almost monochrome: charcoal board, mid-grey traces, pale silver lids. Its only colour is a muted, dusty pinkish-brown copper on the heat pipes and heatsink blocks (low saturation, satin). Desaturate every copper part to that dusty copper, drop the orange tint from non-highlight geometry, and keep saturated amber only for signals, neon highlights and lit pins.\n[Reference: img-mw52id3s-dc69, cut from img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw52id3s-dc69.jpg",
         "images": [
@@ -12883,7 +12930,7 @@
         "id": "mw52ig2l5ynl",
         "n": 72,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[material] The socket displays are flat panels of pure #000 black with unlit, saturated text (Assembly screen at same-pulses 9.8 s and fetch 5.1 s, the listing at spaghetti 16.4 s, the magnified grid at bridge 25.2 s), so they look pasted onto the 3D board. The reference displays are dark charcoal glass set in a thin metal bezel. The glass blacks are lifted to a deep grey, a faint soft reflection of the key light sweeps across the glass, and the text is soft light grey with a slight bloom. Lift the screen blacks to deep charcoal, add a glossy glass layer with a soft, low-contrast reflection of the key, and a thin satin bezel. Keep each screen's content and the fire's colours.\n[Reference: img-mw52ig2k-5b65, cut from img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw52ig2k-5b65.jpg",
         "images": [
@@ -12908,7 +12955,7 @@
         "id": "mw52iioq485s",
         "n": 73,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[style] The finish is clean CG: every frame is razor-sharp from the nearest part to the farthest, with no vignette and no grain, which flattens the depth (the-maze 6.3 s, fetch 5.1 s, spaghetti 16.4 s). The reference is photographic. A shallow depth of field keeps the subject sharp and softens the near foreground (bottom-left) and the far top edge, the corners darken in a soft vignette, and a fine film grain lies over the darks. Add a gentle depth of field focused on the camera's subject, a soft vignette (corners about 1 stop down) and subtle grain, keeping on-screen labels and overlay text sharp.\n[Reference: img-mw52iiop-5d84, cut from img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw52iiop-5d84.jpg",
         "images": [
@@ -13082,8 +13129,8 @@
       {
         "id": "mw52lybk22vf",
         "n": 80,
-        "start": 107.22,
-        "end": 108.22,
+        "start": 107.18,
+        "end": 108.18,
         "text": "[text] The rule callout (\"34 · THE PIXEL BELOW, MINUS A RANDOM 0, 1 OR 2\"), at 30 s and 33 s, is a half-transparent grey box. The grid's numbers (32, 34, 31…) show through behind its text, so it reads as clutter. When it fades, around 34.4 s, a grey ghost of the box and the arrow lingers over the grid. Make the callout an opaque charcoal panel with a thin border that covers the cells under it, or place it below the grid over the dark band. Have it clear completely before 34.4 s, with no leftover tint.\n[Area: x 58–96%, y 55–73% of the frame; covers screen \"sAsm\", screen \"scr2\", estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop\"]",
         "at": 1793975359232,
         "by": "Reviewer",
@@ -13103,8 +13150,8 @@
       {
         "id": "mw52lys0qisc",
         "n": 81,
-        "start": 96.62,
-        "end": 97.62,
+        "start": 96.59,
+        "end": 97.59,
         "text": "[text] The title band \"The Doom fire · PLAYSTATION · 1995 · SPARE CYCLES, SPENT ON FLAMES\" is only half opaque. The screen's own type behind it (YEAR: 1949, LINES: 8, CHIP, fire.asm) shows through between and behind its words. Make the band nearly opaque (about 90% dark charcoal) or move it to a quiet area of the frame, so only the title reads there.\n[Area: x 0–72%, y 4–21% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"]",
         "at": 1793975359824,
         "by": "Reviewer",
@@ -13124,8 +13171,8 @@
       {
         "id": "mw52lzes3al7",
         "n": 82,
-        "start": 114.4,
-        "end": 115.4,
+        "start": 114.35,
+        "end": 115.35,
         "text": "[material] The circuit plan on Socket 2's lid is a few big blocky raised shapes: dotted slabs and a chunky chevron, embossed with bright bevels. It reads as a stamped logo, not an engraved circuit plan, and it's just as chunky at same-pulses 9.8 s and bridge 39.6 s. In the reference the plan is many fine, thin lines etched shallowly into satin metal, slightly darker than the lid, low in contrast, with no raised edges. Redo the engraving as a fine circuit plan: thin lines at 45° with small pads, cut into the lid as a shallow dark groove.\n[Reference: img-mw52lzes-1b32, cut from img-mw52h3r4-a47b]\n[Area: x 28–62%, y 4–46% of the frame; covers screen \"sAsm\", screen \"scr2\", qfp \"c1\", fanout \"f1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"]",
         "image": "refs/review-img-mw52lzes-1b32.jpg",
         "images": [
@@ -13149,8 +13196,8 @@
       {
         "id": "mw52pac882fd",
         "n": 83,
-        "start": 133.52,
-        "end": 134.52,
+        "start": 133.47,
+        "end": 134.47,
         "text": "[light] Socket 1's highlight is a double hard ring: a bright solid orange line along the lid's edge plus a second solid ring round the package at the pins, like a neon tube. It stays on through fetch, decode-execute, by-hand, assembler and lock-in. The creator's neon rule asks for one soft glow: the lid's border glowing softly in signal amber and fading out over a few millimetres onto the board, with no solid line on the lid edge and no second ring at the pins. The lid stays satin silver inside the glow.\n[Area: x 29–72%, y 27–63% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", screen \"scr2\", routes \"links\", estate \"estate\", silk \"silk\", die \"die\", bus \"mbus\"]",
         "at": 1793975514776,
         "by": "Reviewer",
@@ -13170,8 +13217,8 @@
       {
         "id": "mw52pd2mzoei",
         "n": 84,
-        "start": 141.97,
-        "end": 142.97,
+        "start": 141.92,
+        "end": 142.92,
         "text": "[style] The heartbeat ring reads as a string of fairy lights: big teardrop beads with bright glowing tails on a thick dark-grey hoop floating over the board (also at 1 s and through decode-execute 19.5 s and by-hand 0.1 s). The creator's rule: signals are small, high-frequency points of light with little glow. Make them many fine amber points streaming round the cycle with only a faint glow, and thin the hoop to a faint hairline (or drop it), so the eye goes from FETCH to DECODE to EXECUTE rather than to the beads.\n[Area: x 51–88%, y 36–73% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", qfp \"c1\", fanout \"f1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop\"]",
         "at": 1793975518318,
         "by": "Reviewer",
@@ -13191,8 +13238,8 @@
       {
         "id": "mw52pfbahndl",
         "n": 85,
-        "start": 147.07,
-        "end": 148.07,
+        "start": 147.02,
+        "end": 148.02,
         "text": "[content] On \"grabs the binary number sitting at that address\", row 0x0040 gets an outline, but nothing travels from RAM to Socket 1. The traces between them (the bus, x 33–62%) stay dark from 9 s to 12.6 s, and at 11 s only four faint dashes show. Send that byte's 1s as small amber points down the bus from the RAM module to Socket 1's pins, a stream with a broken front and end, starting on \"grabs\". Its pins should flash orange as the 1s arrive, so the fetch is seen.\n[Area: x 33–65%, y 20–83% of the frame; covers fanout \"fan\", qfp \"cpu\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", die \"die\", beat \"beat\", sparks \"hb\", ip \"ip\"]",
         "at": 1793975521222,
         "by": "Reviewer",
@@ -13212,8 +13259,8 @@
       {
         "id": "mw52phdepkkc",
         "n": 86,
-        "start": 165.67,
-        "end": 166.67,
+        "start": 165.62,
+        "end": 166.62,
         "text": "[light] At \"shoots through the math circuit\" the ADD block is blown out to a flat yellow-white square: its \"ADD +\" label disappears and it is the brightest thing in the frame. Keep it lit but readable. Give it a soft amber glow round its border with the interior warm amber below white, and keep \"ADD\" and \"+\" legible, as MULTIPLY is next to it.\n[Area: x 43–54%, y 41–54% of the frame; covers fanout \"fan\", qfp \"cpu\", beat \"beat\", sparks \"hb\", die \"die2\", sparks \"dex0\", sparks \"dex1\"]",
         "at": 1793975523890,
         "by": "Reviewer",
@@ -13233,8 +13280,8 @@
       {
         "id": "mw52pjwprhzc",
         "n": 87,
-        "start": 166.87,
-        "end": 167.87,
+        "start": 166.82,
+        "end": 167.82,
         "text": "[artifact] The processor's lid sits in the near foreground over the die, out of focus. A giant blurred \"000000123\" engraving fills the bottom-left (x 3–40%, y 82–100%), and a bright orange flare strip runs down the left edge (x 0–12%, y 0–55%). It is the same at 2.4 s and 8.1 s. It reads as a glitch over the die. Keep the lifted lid out of the frame while the camera is on the die (or frame the die so the lid's edge and engraving don't cross the foreground), so only the cores and the board below show.\n[Area: x 0–42%, y 0–100% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", routes \"links\", beat \"beat\", sparks \"hb\", bus \"abus\", bus \"mbus\", die \"die2\", bus \"mbus2\", bus \"mbus3\", caption \"cap2\"]",
         "at": 1793975527177,
         "by": "Reviewer",
@@ -13260,8 +13307,8 @@
       {
         "id": "mw52plos3z7s",
         "n": 88,
-        "start": 166.87,
-        "end": 167.87,
+        "start": 166.82,
+        "end": 167.82,
         "text": "[text] The scene's on-screen type \"Fetch · Decode · Execute\" (caption cap2) sits at x 0–5%, off the left edge of the frame, so it never reads. Place it inside the frame, top-left over a quiet dark part of the picture, flat light-grey type at a legible size, with the step being said lit in amber.\n[Area: x 0–6%, y 26–100% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", routes \"links\", beat \"beat\", sparks \"hb\", die \"die2\", caption \"cap2\"]",
         "at": 1793975529484,
         "by": "Reviewer",
@@ -13281,8 +13328,8 @@
       {
         "id": "mw52pnjcda22",
         "n": 89,
-        "start": 169.07,
-        "end": 169.8,
+        "start": 169.02,
+        "end": 169.75,
         "text": "[content] The narration says the Instruction Pointer \"ticks forward by one\", but it goes from 0x0040 (fetch) to 0x0043 here, and stays 0x0043 through by-hand, assembler and lock-in. Make it tick once, 0x0040 → 0x0041, on \"ticks forward by one\", and keep 0x0041 in the scenes after.\n[Area: x 0–31%, y 29–69% of the frame; covers screen \"sAsm\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", ip \"ip\", bus \"abus\", bus \"mbus\", bus \"mbus2\", bus \"mbus3\"]",
         "at": 1793975531880,
         "by": "Reviewer",
@@ -13302,8 +13349,8 @@
       {
         "id": "mw52pqsxzkvm",
         "n": 90,
-        "start": 176.4,
-        "end": 177.4,
+        "start": 176.35,
+        "end": 177.35,
         "text": "[material] The coding sheet is pure flat white with no shading or shadow: by far the brightest thing in the video, and it blows out against the charcoal board (also in assembler). In the reference the brightest surfaces are a soft pale grey that takes the key light. Make it matte off-white paper about the value of the lit lids, not white. It should brighten toward the top-right key and fall off toward the bottom-left, with a soft contact shadow where it lies on the board and a faint paper grain. The handwriting and the form's print stay as they are.\n[Reference: img-mw52pqsx-d4e7, cut from img-mw52h3r4-a47b]\n[Area: x 9–78%, y 7–100% of the frame; covers screen \"sAsm\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", sheet \"sheet\"]",
         "image": "refs/review-img-mw52pqsx-d4e7.jpg",
         "images": [
@@ -13327,8 +13374,8 @@
       {
         "id": "mw52psq5cyvt",
         "n": 91,
-        "start": 170.9,
-        "end": 171.9,
+        "start": 170.85,
+        "end": 171.85,
         "text": "[artifact] While the sheet comes in, its print shows on dark grey label boxes: a dark bar behind \"CODING FORM · PROGRAM 7\" and dark tiles behind 01, 02, 03 (also at 0.6 s, where \"GRAM 7\" sits in a dark bar). Then they snap to clean print by 1.6 s. The form's print should be on the paper from the first frame it is seen, with no box behind any text.\n[Area: x 0–58%, y 15–100% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", ip \"ip\", sheet \"sheet\"]",
         "at": 1793975538605,
         "by": "Reviewer",
@@ -13354,8 +13401,8 @@
       {
         "id": "mw52puoz3ziq",
         "n": 92,
-        "start": 170.9,
-        "end": 171.9,
+        "start": 170.85,
+        "end": 171.85,
         "text": "[motion] The camera whips from Socket 1 to straight down over the sheet in about one second (0.6 s on the processor, 1.6 s settled on the sheet). It is a jolt in a shot that otherwise glides. Ease the move over about 1.5–2 s, in and out, and let it settle before the first pattern is written (about 3 s).\n[Area: x 0–100%, y 0–100% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", ip \"ip\", bus \"mbus\"]",
         "at": 1793975541155,
         "by": "Reviewer",
@@ -13381,8 +13428,8 @@
       {
         "id": "mw52px97fn0g",
         "n": 93,
-        "start": 200.03,
-        "end": 201.03,
+        "start": 199.98,
+        "end": 200.98,
         "text": "[layout] The nicknames hang off the paper. MUL, JZ, JMP and CMP sit past the sheet's right edge on the board, and the ASSEMBLER block lands on top of MOV and ADD, which read \"MC\" and \"AD\" (same at 16.5 s and 18.8 s, and into spaghetti 0.2 s). Put each nickname on the sheet beside its pattern, and set the Assembler beside the sheet so it covers none of them. The patterns and nicknames should read as six clean pairs.\n[Area: x 30–63%, y 38–100% of the frame; covers screen \"sAsm\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", sheet \"sheet\", assembler \"asmb\"]",
         "at": 1793975544475,
         "by": "Reviewer",
@@ -13408,8 +13455,8 @@
       {
         "id": "mw52pz2rl6ii",
         "n": 94,
-        "start": 209.83,
-        "end": 210.83,
+        "start": 209.78,
+        "end": 210.78,
         "text": "[artifact] Board parts poke through the listing: two grey part boxes cover lines 4084–4092 and hide their text. At 26.4 s black chips sit on top of the listing's lower end (x 47–66%, y 85–100%). Lay the listing clearly above the parts under it (or on a clear stretch of board), so no part pierces or covers any of its lines.\n[Area: x 42–63%, y 78–91% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
         "at": 1793975546835,
         "by": "Reviewer",
@@ -13433,60 +13480,10 @@
         }
       },
       {
-        "id": "mw52q14hjj0a",
-        "n": 95,
-        "start": 233.62,
-        "end": 234.62,
-        "text": "[content] When the listing leaves, the parts around it go too. At 1 s that stretch is full of chips, caps and copper parts; by 1.8 s a large bare rectangle of empty board is left on the left half. This breaks the creator's rule that the motherboard never changes. Only the listing and its jump arcs should leave; every part that stood there at 1 s stays in place.\n[Area: x 0–56%, y 0–72% of the frame; covers fanout \"fan\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", ip \"ip\", bus \"mbus\"]",
-        "at": 1793975549489,
-        "by": "Reviewer",
-        "replies": [
-          {
-            "by": "Reviewer",
-            "at": 1793977927184,
-            "text": "Unchanged: at 1 s the left half is full of parts, and by 1.8 s a bare rectangle of board is left (x 0–55%, y 10–70%). Only the listing and its arcs should leave; the parts there stay.",
-            "verdict": "reopened"
-          },
-          {
-            "by": "Reviewer",
-            "at": 1793979666243,
-            "text": "Still wrong. At 1.0 s the left half of the board is full of chips, caps and small copper parts around the fading listing. By 1.8 s a large bare rectangle of empty board is left there (about x 0–55%, y 10–75%). The outer population (pop2) stops drawing together with the listing, which breaks the rule that the motherboard never changes. Only the listing and its jump arcs should leave. pop2 must keep drawing through lock-in and beyond, so look for whatever in the shot's graph ends pop2 with the listing (an exit or out clip on pop2, or pop2 tied to the listing's span) and remove it.",
-            "verdict": "reopened"
-          }
-        ]
-      },
-      {
-        "id": "mw52q3zw4xgj",
-        "n": 96,
-        "start": 245.62,
-        "end": 246.62,
-        "text": "[material] The phone reads as a featureless matte black slab with a white ring and four square keys, more like a remote than a phone, and it lies on top of the board's parts. It is cut off by the left edge at 11.7–12.5 s. Make it read as a phone. It needs a thin satin-metal frame with rounded corners and a camera bump, and a dark-glass back (or its back open on its own small dark board) with the ARM chip on it. It should take the key light like the reference's screen glass and bezel, sit with a soft shadow and be framed whole.\n[Reference: img-mw52q3zv-dd03, cut from img-mw52h3r4-a47b]\n[Area: x 6–52%, y 6–100% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", phone \"phone\", qfp \"arm\"]",
-        "image": "refs/review-img-mw52q3zv-dd03.jpg",
-        "images": [
-          "refs/review-img-mw52q3zv-dd03.jpg"
-        ],
-        "at": 1793975553212,
-        "by": "Reviewer",
-        "replies": [
-          {
-            "by": "Reviewer",
-            "at": 1793977929235,
-            "text": "Unchanged at 13.8 and 16.5 s: the phone is still a flat black slab with a white ring and four square keys, like a remote. It still lies over the board's parts and is cut by the left edge. It needs a thin satin-metal frame with rounded corners, a camera bump, and a dark-glass back or its own small dark board under the ARM chip. Give it a soft shadow and frame it whole.",
-            "verdict": "reopened"
-          },
-          {
-            "by": "Reviewer",
-            "at": 1793979668991,
-            "text": "Not changed. At 12 s the phone is still a featureless matte black slab cut off by the frame's left edge (x 0–25%). At 16.5 s it fills the left two-thirds as a black slab with a white ring and four square keys, lying over the board's parts, so it reads as a remote, not a phone. It needs a thin satin-metal frame with rounded corners, a camera bump, and a dark-glass back (or its own small board under the ARM chip), lit by the key like the reference's display glass, with a soft shadow. The camera around 243–247 s on the shot's clock needs reframing so the whole phone is in frame.",
-            "verdict": "reopened"
-          }
-        ]
-      },
-      {
         "id": "mw52q5ykxkz1",
         "n": 97,
-        "start": 248.32,
-        "end": 249.32,
+        "start": 248.27,
+        "end": 249.27,
         "text": "[text] The viewer never sees \"x86\" against \"ARM\". Socket 1's lid reads only \"CPU\", and \"ARM\" is a small faint engraving under the red cross. Following the rule \"say what a thing is\", put a short flat label \"x86\" beside Socket 1 on \"x86\" and \"ARM\" beside the phone's chip on \"ARM processor\". Both should be legible at a glance and held through \"completely different things\".\n[Area: x 16–44%, y 16–40% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", phone \"phone\", qfp \"arm\"]",
         "at": 1793975555756,
         "by": "Reviewer",
@@ -13513,7 +13510,7 @@
         "id": "mw5419h4x5dy",
         "n": 98,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[material] Since the board was packed more densely, dozens of small chips have pure-white flat tops. They read as blown-out white stickers dotted all over the board: many specks in the one-language wide shot at 7.9 s, three bright white plates on the right of spaghetti 16.4 s, and some in the-maze 6.3 s. They pull the eye away from the story. In the reference the few metal-topped chips are satin mid-grey metal, a little lighter than the epoxy chips, with a soft sheen toward the light and never white. Give these tops the same satin grey metal as the lids (or darker), clamped well below white.\n[Reference: img-mw5419h3-e68b, cut from img-mw52h3r4-a47b]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw5419h3-e68b.jpg",
         "images": [
@@ -13535,19 +13532,10 @@
         ]
       },
       {
-        "id": "mw554vmpleq1",
-        "n": 99,
-        "start": 50.47,
-        "end": 51.47,
-        "text": "[motion] With the new wider framing, the lifted lid can now be seen leaving. It is whole at 6.3 s (x 38–64%, y 12–28%), then shoots up out of the top of the frame in about 0.2 s: half cut off at 6.5 s and gone at 6.6 s. Its shadow slides across the board as a hard, flat black slab (x 14–33%, y 45–60% at 6.5 s, x 1–19%, y 41–59% at 6.6 s) that reads as a hole in the board. The lid should stay in place above the stack until the camera leaves it on the dive. If it has to lift further, it should ease up over 1.5–2 s, and its shadow should be soft and faint, never a hard black rectangle.\n[Area: x 10–70%, y 0–62% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", qfp \"c1\", qfp \"c2\", routes \"links\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", die \"die\", ram \"ram\"]",
-        "at": 1793979601441,
-        "by": "Reviewer"
-      },
-      {
         "id": "mw6x1njbdets",
         "n": 100,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[style] Outlines are the main thing that doesn't match the reference. In the wide shots (the-maze 6.4 s, fetch 5.1 s, spaghetti 16.4 s) the outlines on small parts are near-black and stair-stepped, so dense areas look like noisy pixel art. In the close-ups (same-pulses 14.6 s, the CPU lid) they thin out and almost disappear. The picture has one even, crisp, smooth dark-grey line (about #4a4e52, never black) round every part's silhouette and its top-face edge, the same weight on screen at any distance. Lock the line weight to screen pixels, antialias it, and lift its colour off black.\n[Reference: img-mw6x1nja-ae33, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw6x1nja-ae33.jpg",
         "images": [
@@ -13575,43 +13563,10 @@
         }
       },
       {
-        "id": "mw6x1pvi0a1l",
-        "n": 101,
-        "start": 0,
-        "end": 252.07,
-        "text": "[content] The traces are too sparse. In the reference, tan-gold traces cover most of the board in wide parallel bundles (10–30 lines side by side) that bend at 45° between every chip, and they fill the gaps between parts. Here large stretches of plain cream show between parts (fetch 5.1 s on the left and centre, spaghetti 16.4 s on the left, the-maze 6.4 s in the foreground), with only thin runs of 3–8 traces. Keep the routing rules (pin/via to pin/via, no crossings, ending on resistors and buffers), but make the bundles much denser and wider so the board reads as finely wired everywhere. The trace colour itself is fine.\n[Reference: img-mw6x1pvi-ca23, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
-        "image": "refs/review-img-mw6x1pvi-ca23.jpg",
-        "images": [
-          "refs/review-img-mw6x1pvi-ca23.jpg"
-        ],
-        "at": 1794086949439,
-        "by": "Reviewer",
-        "replies": [
-          {
-            "by": "Reviewer",
-            "at": 1794089035984,
-            "text": "Denser in a few places, but still far from the reference. In one-language 7 s, most of the cream and grey between the part clusters is still bare, with only a handful of thin runs. In fetch 5.1 s, the bundles round the CPU are 6–10 lines with wide cream gaps on the left and centre. In spaghetti 16.4 s, the left half shows almost no traces at all. The reference has wide tan bundles (15–30 lines) running between every pair of chips and filling the open board. Add a lot more board-level bundles in the version's routes/populate copies, so that open stretches wider than about two chip widths carry at least one wide bundle bending at 45°. Keep the no-crossing and real-endpoint rules.",
-            "verdict": "reopened"
-          },
-          {
-            "by": "Reviewer",
-            "at": 1794090212628,
-            "text": "This is still unlike the reference. Treat it as a redraw of the board-level bundles. (1) In spaghetti (4 s and 16.4 s) the new bundles are short, straight rectangular patches between two resistor rows. At 15–20 lanes per cell the lines merge into an orange crosshatch, a moiré rug, with no visible individual traces. They are only one or two chip-widths long, never bend, and leave the grey and cream between them as empty as before. (2) Fetch 5.1 s is unchanged: the left and centre foreground, round INSTRUCTION POINTER and EXECUTE, is still plain cream with only a few thin runs. Right looks like the reference: long continuous bands of 10–30 distinct thin tan lines, each lane separated by a visible gap of about one line width (so fewer lanes per cell, but more cells side by side). They run across many cells, bend at 45° round chips and fan into pins, and fill most of the board between parts in every shot, near and far. In the-maze and one-language the routing is denser and reads closer to this, so keep that.",
-            "verdict": "reopened"
-          },
-          {
-            "by": "Reviewer",
-            "at": 1794090503647,
-            "text": "Better, but it doesn't match the reference yet. 1) Coverage is still uneven. In fetch at 5.1 s the middle band between the INSTRUCTION POINTER card and the CPU (x 35–55%, y 40–60%) and the lower left (x 0–45%, y 75–100%) are still mostly plain cream. In four-codes at 0 s the board round Socket 1's screen is bare cream on both sides, with only the pin fan above it. 2) The new runs don't read like the reference's bundles. In spaghetti at 16.4 s (top left, x 0–40%, y 0–35%) and the-maze at 6.4 s (left, x 0–25%, y 15–45%) they are short, separate slanted stubs of a few lines. Each stub starts and stops on bare board, with no pin, via, resistor or buffer at either end, and gaps run between stubs, so the field looks like dashes. That breaks the routing rule. In the reference, a bundle is 10–30 lines that run unbroken from one chip's pins to the next chip. It bends at 45° as one band, and the bands fill the gaps between parts. What right looks like: fewer but longer bundles. Each one leaves a part's pin row, runs to the next part (or ends on a resistor or buffer row) and fills the open cream between parts. No floating stubs. Trace colour and width are fine as they are now.",
-            "verdict": "reopened"
-          }
-        ]
-      },
-      {
         "id": "mw6x1smbqheo",
         "n": 102,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[colour] The board's palette is too warm and too even. The reference splits the board roughly half and half: a pale neutral cream (about #ece8dc) and large cool blue-grey pour zones (about #b9bcc0) with angular 45° edges, which run under the chips and traces. Here the cream is a yellower beige (about #e6dcc6), and the pours are a few isolated warm-grey hexagons (spaghetti 16.4 s, the-maze 6.4 s), so whole frames read beige. Cool the pours and make them larger and connected, so they take up about 40% of the board under the parts. Shift the cream slightly toward neutral.\n[Reference: img-mw6x1sma-4d5f, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw6x1sma-4d5f.jpg",
         "images": [
@@ -13636,7 +13591,7 @@
         "id": "mw6x1vgrkiy9",
         "n": 103,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[material] The CPU lids are still shaded like rendered metal, not flat illustration. In same-pulses (14.6 s) the lid has a soft gradient falloff, a rounded glossy bevel and a thin, faint rim. In fetch (5.1 s) the small engraved spec lines break up into speckled dots at mid distance. In the reference the lid is a flat light silver top with a flat, slightly darker bevel band (the side faces darker again), crisp outlines, and the big grey CPU letters as the main marking. Flatten the lid to two or three flat tones. Keep the engraved spec block only where it reads cleanly: fade it out with distance rather than letting it speckle.\n[Reference: img-mw6x1vgq-8742, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw6x1vgq-8742.jpg",
         "images": [
@@ -13661,7 +13616,7 @@
         "id": "mw6x40g1k7r1",
         "n": 104,
         "start": 0,
-        "end": 252.07,
+        "end": 252.02,
         "text": "[material] The socket displays don't sit in the board like the reference ones do. Their bezel is a thick white/pale-silver slab with a glossy bevel (four-codes 0.2 s, the-board 0.5 s), and the dark sockets' glass is pure black (one-language 7 s, the-board 0.5 and 6.4 s), so they read as holes in the board. In the reference each display has a flat mid-grey bezel (about #6b6c6a) with a darker side face and a crisp dark-grey outline, set around a flat charcoal panel (about #2e2f2d, never #000), with amber text. Make the bezel flat mid-grey with a darker side, and lift every panel, lit or dark, to flat charcoal with no glass sheen.\n[Reference: img-mw6x40g0-b0dd, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Across every scene the loop reviews]",
         "image": "refs/review-img-mw6x40g0-b0dd.jpg",
         "images": [
@@ -13727,8 +13682,8 @@
       {
         "id": "mw6x47xch1rn",
         "n": 107,
-        "start": 117.4,
-        "end": 118.4,
+        "start": 117.35,
+        "end": 118.35,
         "text": "[content] Routes cross here, which breaks the creator's rule (no two routes cross; each ends on a pin or via). Two vertical bundles (x ≈ 22–27% and 36–43%) run straight through the horizontal bundle at y 5–25%. On the left edge the horizontal lines run out to rows of loose dots. Route the vertical bundles around the horizontal one, or end them on vias or resistor rows before they meet it. End the horizontal bundle on a buffer or resistor row.\n[Take: four-codes@light]\n[Area: x 0–50%, y 0–100% of the frame; covers screen \"scr7\", qfp \"c6\", fanout \"f6\", fanout \"f7\", routes \"links\", estate \"estate\", populate \"pop\"]",
         "at": 1794087066144,
         "by": "Reviewer",
@@ -13754,8 +13709,8 @@
       {
         "id": "mw6x4bqmc1xa",
         "n": 108,
-        "start": 123.4,
-        "end": 123.82,
+        "start": 123.35,
+        "end": 123.77,
         "text": "[artifact] Three stray black dots sit on Socket 1's silver lid, left of the \"CPU\" letters (9.5 s). They read as dirt or a broken engraving. The lid should be clean flat silver, with only the CPU letters and the spec block on it.\n[Take: four-codes@light]\n[Area: x 40–54%, y 22–31% of the frame; covers fanout \"fan\", qfp \"cpu\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", die \"die\"]",
         "at": 1794087071086,
         "by": "Reviewer",
@@ -13775,8 +13730,8 @@
       {
         "id": "mw6x4eg328b3",
         "n": 109,
-        "start": 114.4,
-        "end": 115.4,
+        "start": 114.35,
+        "end": 115.35,
         "text": "[colour] Socket 2's engraved circuit plan is pale grey on pale silver and nearly vanishes, so the lid looks smudged rather than marked. In the reference that lid's circuit plan is drawn in solid orange copper lines and pads on the silver, crisp and clearly visible. Draw the plan in that flat copper orange with dark outlines, and keep \"SOCKET-2 PROCESSOR\" in dark-grey ink.\n[Reference: img-mw6x4eg2-edcb, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 28–58%, y 7–37% of the frame; covers screen \"scr2\", qfp \"c1\", fanout \"f1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"]",
         "image": "refs/review-img-mw6x4eg2-edcb.jpg",
         "images": [
@@ -13867,8 +13822,8 @@
       {
         "id": "mw6x4mu3con1",
         "n": 113,
-        "start": 94.22,
-        "end": 95.22,
+        "start": 94.19,
+        "end": 95.19,
         "text": "[style] The cream title plate \"The Doom fire\" ends in a soft gradient smear over the C screen's title (x 68–77%), the one blurry edge in a flat, crisp-edged picture. End the plate with a hard edge just past the subtitle, with a thin dark-grey outline.\n[Take: four-codes@light]\n[Area: x 66–80%, y 3–21% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"]",
         "at": 1794087085467,
         "by": "Reviewer",
@@ -13888,8 +13843,8 @@
       {
         "id": "mw6x6zh5y535",
         "n": 114,
-        "start": 137.87,
-        "end": 138.87,
+        "start": 137.82,
+        "end": 138.82,
         "text": "[text] The heartbeat's step labels on the board don't read. FETCH (lit amber, x 48–57%, y 17–21%) is hidden under the small parts north of the CPU just as it is said. DECODE (x 62–71%, y 64–70%) has a chip on top of its \"C\", and EXECUTE and DECODE are pale grey on cream (light-on-light). The same happens at 11.5 s and in decode-execute 0.1 and 19.7 s. Put each label on clear board beside its side of the CPU, nothing standing on it, in dark ink (#3a3d40), with the step being said in amber and a thin dark outline.\n[Take: four-codes@light]\n[Area: x 20–75%, y 15–75% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"]",
         "at": 1794087195161,
         "by": "Reviewer",
@@ -13909,8 +13864,8 @@
       {
         "id": "mw6x73saiby5",
         "n": 115,
-        "start": 152.87,
-        "end": 153.87,
+        "start": 152.82,
+        "end": 153.82,
         "text": "[redraw] The die close-up is washed out and doesn't look like the reference's artist. Cores, register file, ALU chevron and decoder are cream-on-cream slabs with no outlines and hardly any darker sides. The silicon is a muddy beige checker, and the labels (REGISTERS, ALU, ADD, MULTIPLY, INSTRUCTION DECODER, and CORE 1 in pale yellow) are too faint to read. The other cores' bits are dark brown, which reads as muddy. Redraw the die the way the reference draws a chip. Make the silicon a flat cool light grey. Give each block a flat lighter top, a clearly darker side face and a crisp dark-grey outline (#4a4e52). Print the labels in dark ink, and turn the dim cores' lit bits a muted tan, not brown. Keep the layout, the amber highlights and the label chips as they are.\n[Reference: img-mw6x73s9-58d5, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 0–100%, y 15–85% of the frame; covers fanout \"fan\", qfp \"cpu\", beat \"beat\", sparks \"hb\", die \"die2\"]",
         "image": "refs/review-img-mw6x73s9-58d5.jpg",
         "images": [
@@ -13934,8 +13889,8 @@
       {
         "id": "mw6x75zpjnpe",
         "n": 116,
-        "start": 163.76,
-        "end": 164.77,
+        "start": 163.71,
+        "end": 164.72,
         "text": "[artifact] The overlay's mask from comment 87 is now a pale cream fog. It whites out the bottom third and the left edge of the die close-up (also at 3.3, 7.4 and 17.3 s). At 17.3 s, white leg streaks and blurred pale circles still show through it at the top-left and bottom-left. In this light version it reads as a smeared haze over the picture. Frame the die so it fills the frame edge to edge, or keep the lid out of view, then drop the mask. If a mask stays, make it the board's flat cream with a hard edge, so no gradient fog shows and nothing behind it shows through.\n[Take: four-codes@light]\n[Area: x 0–100%, y 70–100% of the frame; covers fanout \"fan\", routes \"links\", die \"die2\"]",
         "at": 1794087203605,
         "by": "Reviewer",
@@ -13955,8 +13910,8 @@
       {
         "id": "mw6x780r1i5q",
         "n": 117,
-        "start": 156.97,
-        "end": 157.97,
+        "start": 156.92,
+        "end": 157.92,
         "text": "[light] A soft white-orange bloom blob hangs just right of register A (also at 14.2 s, x 52–58%, y 25–45%), like a stray light. On a light flat-shaded board it reads as a smudge. Keep register A's neon outline in amber, and drop this blob, or shrink it to the thin glow along the outline.\n[Take: four-codes@light]\n[Area: x 38–48%, y 25–45% of the frame; covers fanout \"fan\", qfp \"cpu\", routes \"links\", beat \"beat\", sparks \"hb\", die \"die2\"]",
         "at": 1794087206235,
         "by": "Reviewer",
@@ -13976,8 +13931,8 @@
       {
         "id": "mw6x7a1b784o",
         "n": 118,
-        "start": 169.27,
-        "end": 169.8,
+        "start": 169.22,
+        "end": 169.75,
         "text": "[text] Back on the board, the overlay's \"FETCH · DECODE · EXECUTE\" sits right over the dense chips at the top-left, in thin mid-grey (also at 0.1 s). Parts cut through its letters and it can't be read. Over the board, give it a quiet ground: a small flat cream plate with a crisp dark-grey outline, or fade it out as the camera pulls back. Keep the type in dark ink with the live step in amber.\n[Take: four-codes@light]\n[Area: x 3–35%, y 3–11% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", bus \"abus\", bus \"mbus\", bus \"mbus2\", bus \"mbus3\"]",
         "at": 1794087208847,
         "by": "Reviewer",
@@ -13997,8 +13952,8 @@
       {
         "id": "mw6x7ew4nqzy",
         "n": 119,
-        "start": 200.73,
-        "end": 201.73,
+        "start": 200.68,
+        "end": 201.68,
         "text": "[material] The ASSEMBLER block is a blown-out white slab. Its top is near white, its sides barely darker, and it has no outline, so it melts into the cream board and outshines the story's parts. Make it a light grey chip as in the reference: a flat light-grey top (about #d4d5d3), a clearly darker side face (about #9a9c9b), a crisp dark-grey outline and a faint soft shadow. Keep ASSEMBLER in dark ink.\n[Reference: img-mw6x7ew3-f92a, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 48–75%, y 55–82% of the frame; covers screen \"sAsm\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", assembler \"asmb\"]",
         "image": "refs/review-img-mw6x7ew3-f92a.jpg",
         "images": [
@@ -14022,8 +13977,8 @@
       {
         "id": "mw6x7hlgx2pu",
         "n": 120,
-        "start": 221.13,
-        "end": 222.13,
+        "start": 221.08,
+        "end": 222.08,
         "text": "[colour] The Assembly listing is a pale cream strip on the cream board, light-on-light. Its addresses are a faint grey and the mnemonics mid-grey, so the lines don't read (also at 3.3 and 25.6 s, where the strip all but vanishes). The aim is dark charcoal screens with amber code. Make the listing a flat charcoal panel (about #2e2f2d) in a mid-grey bezel with a crisp dark outline, like the reference's ASSEMBLY display. Set the mnemonics in amber and the addresses in a dimmer amber-grey. Keep the JZ 4072 highlight in the bright signal amber.\n[Reference: img-mw6x7hlf-8f35, cut from img-mw6x0yn1-21ac]\n[Take: four-codes@light]\n[Area: x 25–77%, y 18–100% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
         "image": "refs/review-img-mw6x7hlf-8f35.jpg",
         "images": [
@@ -14047,8 +14002,8 @@
       {
         "id": "mw6x7jy0hgjy",
         "n": 121,
-        "start": 230.33,
-        "end": 231.33,
+        "start": 230.28,
+        "end": 231.28,
         "text": "[colour] On \"an unreadable tangle of teleports\", the jump arcs are hairlines in a pale blue-grey that vanish against the cream board and the light listing. Only one amber arc reads, so no tangle is seen. Draw the arcs as clear lines in the look's palette: dark grey (#4a4e52) at a weight readable at this distance, with the newest few in amber. They should pile up visibly over the listing.\n[Take: four-codes@light]\n[Area: x 30–65%, y 25–90% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
         "at": 1794087221688,
         "by": "Reviewer",
@@ -14068,8 +14023,8 @@
       {
         "id": "mw6x7m4gh9uj",
         "n": 122,
-        "start": 248.72,
-        "end": 249.72,
+        "start": 248.67,
+        "end": 249.67,
         "text": "[light] On \"completely different things\", the phone fades to a pale, see-through haze. The ARM chip, its lid text and the keys wash out, the board's edge shows through, and the red cross is a weak pink. The moment that should land is the faintest thing in the frame. Keep the phone and its ARM chip solid and fully drawn, with crisp outlines, through to the cut. Draw the cross as a strong, flat mark with a dark outline, so it reads at a glance.\n[Take: four-codes@light]\n[Area: x 0–47%, y 5–100% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", phone \"phone\", qfp \"arm\"]",
         "at": 1794087224512,
         "by": "Reviewer",
@@ -14089,8 +14044,8 @@
       {
         "id": "mw6ydjd82wh4",
         "n": 123,
-        "start": 230.33,
-        "end": 231.33,
+        "start": 230.28,
+        "end": 231.28,
         "text": "[artifact] x\n[Take: four-codes@light]\n[Area: x 40–66%, y 55–95% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
         "at": 1794089180492,
         "by": "Reviewer",
@@ -14110,8 +14065,8 @@
       {
         "id": "mw6ydp1j0myy",
         "n": 124,
-        "start": 230.33,
-        "end": 231.33,
+        "start": 230.28,
+        "end": 231.28,
         "text": "[artifact] (This replaces comment 123, which was sent empty by mistake: treat 123 as this one.) Now that the listing is a dark panel, the board's parts can be seen poking up through it. At 25.6 s a large QFP (x 56–64%, y 63–80%) and a row of small chips along its left edge (x 42–50%, y 60–90%) stand on top of the code. At 3.3 s, chip outlines show over the bottom lines (x 44–75%, y 88–100%). Lift the listing panel above the tallest parts under it, or keep the parts out from under its footprint, so the panel stays one clean charcoal surface and only the jump arcs cross it.\n[Take: four-codes@light]\n[Area: x 40–66%, y 55–95% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", listing \"lst\"]",
         "at": 1794089187847,
         "by": "Reviewer",
@@ -14127,9 +14082,241 @@
             "verdict": "accepted"
           }
         ]
+      },
+      {
+        "id": "mw93aspgjkra",
+        "n": 125,
+        "start": 0.66,
+        "end": 1.66,
+        "text": "lets make screen same size as the rest on the pcb, remove signal line of the bottom,, remove year and lang data on right top, at this scene we jsut want to shwo for pieces of code\n[Area: x 15–90%, y 19–87% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", qfp \"c1\", routes \"links\"; take four-codes@light]",
+        "at": 1794218383060,
+        "done": {
+          "at": 1794219723619,
+          "reply": "Socket 1's display is now the same size as the other displays (px .36) and sits at the same distance below its processor. The YEAR/LINES/LEVEL fields are gone from all four programs, and so is the scrolling signal strip at the bottom of each screen. I reframed the opening camera for the smaller display."
+        }
+      },
+      {
+        "id": "mw93bsb9j1yx",
+        "n": 126,
+        "start": 12.04,
+        "end": 13.04,
+        "text": "instead of outlining, better dim rest of codes and pul cammera closed to each of examples narration talk about\n[Area: x 12–52%, y 18–52% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"; take four-codes@light]",
+        "at": 1794218429205,
+        "done": {
+          "at": 1794219725032,
+          "reply": "The amber outline is gone. When a program is named, the other three panes dim, and the camera pushes in on Assembly (9.3–11.1 s), then moves across to Python (11.1–13.5 s), before pulling back into same-pulses."
+        }
+      },
+      {
+        "id": "mw93ceafj2ct",
+        "n": 127,
+        "start": 16.14,
+        "end": 17.14,
+        "text": "all pins should be animated not just 8 in midle\n[Area: x 29–71%, y 21–49% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"; take four-codes@light]",
+        "at": 1794218457688,
+        "done": {
+          "at": 1794221826748,
+          "reply": "While the bits stream in (from \"Yet\" until the stream ends, and again from \"down\"), every leg on all four sides of the processor flashes orange on its own. The 8 bus pins stay in step with the bits that reach them."
+        }
+      },
+      {
+        "id": "mw93d4heyqpx",
+        "n": 128,
+        "start": 16.61,
+        "end": 17.61,
+        "text": "remvoe this highligt object, and just change color of the pin itself at the moment of receiving signal\n[Area: x 60–63%, y 34–40% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\"; take four-codes@light]",
+        "at": 1794218491634,
+        "done": {
+          "at": 1794221825156,
+          "reply": "The orange block over the pins is gone: when a 1 arrives, the processor's own grey leg turns orange and then fades back. This applies to every bus that ends on a processor in the light take."
+        }
+      },
+      {
+        "id": "mw93gmn61jgo",
+        "n": 129,
+        "start": 37.42,
+        "end": 38.42,
+        "text": "lets make this ram as the one we have on top left, as we would use to pull camerato that one to show memory fetching from there, now its vertical that does not allow easy camera pull to show access of memmy from cpu\n\nthe one on the left now should sits just like a prom and not really needs to be animated or accesd by cpu in any scenes\n[Area: x 48–78%, y 30–41% of the frame; covers qfp \"c1\", fanout \"f1\", qfp \"c2\", fanout \"f2\", qfp \"c3\", qfp \"c4\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"; take four-codes@light]",
+        "at": 1794218655138,
+        "done": {
+          "at": 1794221503213,
+          "reply": "The standing memory stack is replaced by a RAM module lying flat, the same model as the top-left one, and it is the RAM that fetch reads. Its address and memory buses now run from Socket 1's north side to it. The top-left module is now labelled PROM and is never opened or accessed."
+        }
+      },
+      {
+        "id": "mw93hxxde6ll",
+        "n": 130,
+        "start": 45.83,
+        "end": 46.83,
+        "text": "this takes to much screen space, and overall we should revise hwo we put such label that jsut describes what is concept we narating and showing\n[Area: x 0–53%, y 4–26% of the frame; covers qfp \"cpu\", qfp \"c1\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\", ram \"ram\", bus \"mbus\"; take four-codes@light]",
+        "at": 1794218716417,
+        "done": {
+          "at": 1794222029907,
+          "reply": "The big title plate is now a small corner label: INSIDE THE PROCESSOR in small mono capitals, with NO WEBSITES · NO NUMBERS · NO VARIABLES in smaller type under it, on a compact plate in the top-left (about a third of the old width and half its height)."
+        }
+      },
+      {
+        "id": "mw93mcfbsj92",
+        "n": 131,
+        "start": 79.47,
+        "end": 80.47,
+        "text": "now we stop showing 4 languages in parallel and explain on the screen fire without code\n[Area: x 14–83%, y 25–98% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"; take four-codes@light]",
+        "at": 1794218921831,
+        "done": {
+          "at": 1794222176013,
+          "reply": "From \"idea\" the four programs fade out and the Assembly program's fire takes over the whole of Socket 1's display: no code, tagged OUTPUT · 64 × 48 PIXELS. It stays dark until \"a fire\", then burns. The camera now holds the whole display, and the magnified pixels and the rule zoom in from that view. On \"those four programs\" the fire shrinks back into its pane and all four burn, as your fire rule as"
+        }
+      },
+      {
+        "id": "mw93nwzmt7d5",
+        "n": 132,
+        "start": 114.41,
+        "end": 115.41,
+        "text": "make top cover of each socket without any specific drawings, jsut it should look more liek regualr cpu\n[Area: x 29–55%, y 6–40% of the frame; covers screen \"scr2\", qfp \"c1\", fanout \"f1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"; take four-codes@light]",
+        "at": 1794218995138,
+        "done": {
+          "at": 1794219726288,
+          "reply": "Every socket's lid is now a plain CPU lid: the big CPU letters and a few part-number lines. The circuit plan and the spec block are gone (Sockets 2–7)."
+        }
+      },
+      {
+        "id": "mw93orzoc8an",
+        "n": 133,
+        "start": 117.92,
+        "end": 118.92,
+        "text": "lets move GPU socket closer , its too far now\n[Area: x 43–81%, y 6–73% of the frame; covers screen \"scr8\", bus \"bus8\", qfp \"c7\", fanout \"f7\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"; take four-codes@light]",
+        "at": 1794219035316,
+        "done": {
+          "at": 1794222696727,
+          "reply": "Light take: the GPU socket (chip, fanout, display and bus) moved 60 units west, which halves the gap to Socket 7. Its links to Socket 7 are shorter, with their buffer chip and resistor rows moved into the new gap. The two long trace bundles that ran under its new spot now run down that gap. The small parts keep clear of the new spot and fill the old one. The camera pan in the-board ends on the GPU"
+        }
+      },
+      {
+        "id": "mw93q0oy8jvo",
+        "n": 134,
+        "start": 122.7,
+        "end": 123.7,
+        "text": "given that in this take we use like flat vector like style , remvoe any glowing effect across video, it does not match style\n[Area: x 28–59%, y 15–53% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", die \"die\"; take four-codes@light]",
+        "at": 1794219093250,
+        "done": {
+          "at": 1794219728126,
+          "reply": "Glow is removed throughout the light take. Processors keep only a flat amber line round the lid, with no halo or spill on the board. Die blocks (Core 1, registers, ADD, MULTIPLY, RESULT) get a flat amber line. Displays have no glow and no board wash. The bright bars before the pins are gone too."
+        }
+      },
+      {
+        "id": "mw93qja5sp34",
+        "n": 135,
+        "start": 126.4,
+        "end": 127.4,
+        "text": "lets show some recognizable assembly logo\n[Area: x 28–77%, y 62–94% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop\"; take four-codes@light]",
+        "at": 1794219117341,
+        "done": {
+          "at": 1794221494165,
+          "reply": "Socket 1's display now boots into a logo-like Assembly mark (a dark chip with ASM on it, plus the word Assembly) on its white card, instead of the dotted name. The saved logo rule now allows this one exception."
+        }
+      },
+      {
+        "id": "mw93r8bfzy4j",
+        "n": 136,
+        "start": 128.41,
+        "end": 129.41,
+        "text": "dont show right away same code with fire, we build up gradually through explanation to lead to fire\n[Area: x 24–79%, y 52–100% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", qfp \"c1\", routes \"links\", estate \"estate\", silk \"silk\", populate \"pop\"; take four-codes@light]",
+        "at": 1794219149787,
+        "done": {
+          "at": 1794221495917,
+          "reply": "The fire goes out when Socket 1's display reboots. After the logo the source panel is empty and the output panel is dark. On \"only one thing\" the first instruction is typed. After the assembler the program reaches about two thirds. In spaghetti, on \"Try to write our pixel fire\", the rest is typed and the fire lights again, burning to the end of the chapter."
+        }
+      },
+      {
+        "id": "mw93ta49p564",
+        "n": 137,
+        "start": 135.72,
+        "end": 136.72,
+        "text": "loop should not be shown in stis way where labels overlap pcd components, I think we should rather open up cpu again and show on schematics how this works, and camera shold also keep in frame screen so we could show that command in code corresponds to physical process in cpu\n[Area: x 20–74%, y 23–73% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", screen \"scr2\", qfp \"c1\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\"; take four-codes@light]",
+        "at": 1794219245433,
+        "done": {
+          "at": 1794221498027,
+          "reply": "The heartbeat loop (the arcs, labels and sparks round the socket) is gone from the light take. On \"processor\" Socket 1 opens again and clears to its die. The datapath reads its pins on \"three-step\", decodes on \"heartbeat\" and the adder fires. The camera rises to hold the open die and the display, with its typed instruction, in one frame. Everything closes on \"Fetch\"."
+        }
+      },
+      {
+        "id": "mw93ubtlu04h",
+        "n": 138,
+        "start": 142.14,
+        "end": 143.14,
+        "text": "we should travel camera to ram and show that there is space in program ram for instructions where we fetch it\n[Area: x 8–39%, y 46–79% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", populate \"pop\", ip \"ip\", bus \"mbus\"; take four-codes@light]",
+        "at": 1794219294297,
+        "done": {
+          "at": 1794221499666,
+          "reply": "On \"reaches out across the motherboard\" the camera travels along the memory bus to the RAM, which now lies flat behind the processor row. It opens into its memory: DATA blocks, a PROGRAM · INSTRUCTIONS block (addresses 0040–004D) and FREE space."
+        }
+      },
+      {
+        "id": "mw93vmu2ec74",
+        "n": 139,
+        "start": 144.62,
+        "end": 145.62,
+        "text": "as in prev comment we use close zoom in to ram to shwo in large grid of ram celss fetching, do not use perpendicular abstract label box, its not matching our travel through pcb style\n[Area: x 24–57%, y 4–49% of the frame; covers estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", ram \"ram\", bus \"abus\", bus \"mbus\"; take four-codes@light]",
+        "at": 1794219355226,
+        "done": {
+          "at": 1794221501546,
+          "reply": "The standing ADDRESS/BYTE panel is gone. The RAM opens into a large flat grid of cells on the module itself. On \"grabs\", the camera pushes in on the PROGRAM block and a flat amber line frames row 0040. Then it pulls back along the bus as that byte's 1s stream into Socket 1's pins."
+        }
+      },
+      {
+        "id": "mw93vzj79orp",
+        "n": 140,
+        "start": 149.52,
+        "end": 150.52,
+        "text": "fix overlap of pathes\n[Area: x 18–38%, y 50–94% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", beat \"beat\", sparks \"hb\", bus \"abus\", bus \"mbus\"; take four-codes@light]",
+        "at": 1794219371683,
+        "done": {
+          "at": 1794221525044,
+          "reply": "The overlapping paths were the heartbeat loop's sparks and arcs lying over the board's traces. The loop is gone from the light take (comment 137), so decode-execute now opens on the processors and the memory bus with nothing crossing them."
+        }
+      },
+      {
+        "id": "mw95yu10oxd0",
+        "n": 141,
+        "start": 3.53,
+        "end": 4.53,
+        "text": "remvoe this part, we introduce fire later\n[Area: x 32–50%, y 17–36% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"; take four-codes@light]",
+        "at": 1794222863749
+      },
+      {
+        "id": "mw95zggee1u9",
+        "n": 142,
+        "start": 6.16,
+        "end": 7.16,
+        "text": "should be same as rest of pathes\n[Area: x 40–58%, y 1–10% of the frame; covers qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"; take four-codes@light]",
+        "at": 1794222892814
+      },
+      {
+        "id": "mw9607wacwln",
+        "n": 143,
+        "start": 18.02,
+        "end": 19.02,
+        "text": "shot on pathes small cubes as signals as it was before\n[Area: x 19–35%, y 36–48% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", bus \"bAsm\", routes \"links\"; take four-codes@light]",
+        "at": 1794222928378
+      },
+      {
+        "id": "mw960tzjyul2",
+        "n": 144,
+        "start": 26.36,
+        "end": 27.36,
+        "text": "remove those boxes on top of code\n[Area: x 19–31%, y 70–90% of the frame; covers fanout \"fan\", qfp \"cpu\", screen \"sAsm\", screen \"scr2\", routes \"links\", estate \"estate\", routes \"wiring\", silk \"silk\", crowd \"crowd\", populate \"pop\", populate \"pop2\"; take four-codes@light]",
+        "at": 1794222957007
+      },
+      {
+        "id": "mw9i2q6oc4xe",
+        "n": 145,
+        "start": 56.06,
+        "end": 56.36,
+        "text": "do we need sequence of so many small moves ? could we have just one curve\n[Camera: 1.4–1.7 s of scene routes; camera clips cam-55 (1.4–1.5 s), cam-56 (1.5–1.5 s, a hold), cam-57 (1.5–1.5 s, a hold), cam-58 (1.5–1.5 s), cam-59 (1.5–1.5 s, a hold), cam-60 (1.5–1.6 s, a hold), cam-61 (1.6–1.6 s), cam-62 (1.6–1.6 s, a hold), cam-63 (1.6–1.6 s), cam-64 (1.6–1.6 s, a hold), cam-65 (1.6–1.6 s, a hold), cam-66 (1.6–1.7 s); take four-codes@light]",
+        "at": 1794243200784
       }
     ],
-    "lastNote": 124
+    "lastNote": 145
   },
   "stills": {
     "model": "chat",
@@ -14201,5 +14388,20 @@
         }
       }
     }
-  ]
+  ],
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -11,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "scenes": {
+      "bridge": {
+        "duration": 39.626
+      }
+    }
+  }
 }

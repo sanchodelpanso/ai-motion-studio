@@ -11,7 +11,7 @@ import { useMotionPlayback } from '../mg/playback.ts';
 import { useAssetImages } from '../storyboard/asset-images.ts';
 import type { ShareView } from '../storyboard/share.ts';
 import { drawSketch, drawnInLook, SKETCH_FONTS } from '../storyboard/sketches/index.ts';
-import { chapterEnd, chapterStart, durationOf, pad2, sceneAt, timecode, type FrameArea } from '../storyboard/types.ts';
+import { chapterEnd, chapterStart, durationOf, frameOf, pad2, sceneAt, timecode, type FrameArea } from '../storyboard/types.ts';
 
 /** A part of the picture to comment on: its scene, the seconds into it, and the part of the frame. */
 export interface FrameMark { scene: string; at: number; area: FrameArea }
@@ -97,8 +97,8 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
   useEffect(() => {
     let raf = 0, last = 0, disposed = false;
     const fit = () => {
-      const c = canvas.current!, dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(320, Math.round(frame.current!.clientWidth * dpr));
-      if (c.width !== w) { c.width = w; c.height = Math.round(w * 9 / 16); }
+      const c = canvas.current!, dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(320, Math.round(frame.current!.clientWidth * dpr)), [fw, fh] = frameOf(view.doc);
+      if (c.width !== w || c.height !== Math.round(w * fh / fw)) { c.width = w; c.height = Math.round(w * fh / fw); }
       invalidate();
     };
     const ro = new ResizeObserver(fit);

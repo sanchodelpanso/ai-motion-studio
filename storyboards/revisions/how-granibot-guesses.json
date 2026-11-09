@@ -1,0 +1,1016 @@
+{
+  "board": "how-granibot-guesses",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1794001838441,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "guess",
+          "title": "AI everywhere",
+          "short": "Guess",
+          "start": 0,
+          "end": 18,
+          "category": "question",
+          "chapter": "question",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "p3uupkm",
+              "say": "Maya's tablet guesses the next video she'll want, and it's usually right."
+            },
+            {
+              "id": "pog8nee",
+              "pause": "Hold",
+              "seconds": 0.5
+            },
+            {
+              "id": "ps1rp3i",
+              "say": "That guesser is AI, short for artificial intelligence, like Granibot."
+            },
+            {
+              "id": "pkod08y",
+              "say": "How can a machine with no brain guess so well, yet get things wildly wrong?"
+            },
+            {
+              "id": "pw57rh1",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "maya",
+                "type": "maya",
+                "about": "Maya sitting on her bedroom rug, holding her tablet"
+              },
+              {
+                "id": "tab",
+                "type": "tablet",
+                "about": "Maya's tablet playing a space game video, then offering the next one"
+              },
+              {
+                "id": "ailab",
+                "type": "tag",
+                "about": "the name for the guessing helper inside the tablet",
+                "params": {
+                  "text": "AI",
+                  "to": "tab"
+                }
+              },
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot sitting next to Maya, waving, then going dizzy"
+              }
+            ],
+            "clips": [
+              {
+                "target": "maya",
+                "verb": "enter",
+                "part": "p3uupkm",
+                "word": 0
+              },
+              {
+                "target": "tab",
+                "verb": "enter",
+                "part": "p3uupkm",
+                "word": 0
+              },
+              {
+                "target": "tab",
+                "verb": "drive",
+                "channel": "next",
+                "part": "p3uupkm",
+                "word": 4
+              },
+              {
+                "target": "ailab",
+                "verb": "enter",
+                "part": "ps1rp3i",
+                "word": 3
+              },
+              {
+                "target": "gb",
+                "verb": "enter",
+                "part": "ps1rp3i",
+                "word": 9
+              },
+              {
+                "target": "gb",
+                "verb": "drive",
+                "channel": "wave",
+                "part": "ps1rp3i",
+                "word": 9
+              },
+              {
+                "target": "gb",
+                "verb": "drive",
+                "channel": "dizzy",
+                "part": "pkod08y",
+                "word": 13
+              }
+            ]
+          }
+        },
+        {
+          "id": "no-brain",
+          "title": "How AI thinks",
+          "short": "No brain",
+          "start": 18,
+          "end": 29,
+          "category": "practice",
+          "chapter": "practice",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pq2vo5c",
+              "say": "You feel things and know what's real."
+            },
+            {
+              "id": "plefi44",
+              "say": "Granibot has no brain and no feelings, just a program that's great at spotting clues."
+            },
+            {
+              "id": "pkumeqx",
+              "pause": "Hold",
+              "seconds": 0.8
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "maya",
+                "type": "maya",
+                "about": "Maya on the rug, the same as before"
+              },
+              {
+                "id": "tab",
+                "type": "tablet",
+                "about": "Maya's tablet, no longer needed"
+              },
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot beside Maya, its face plain, then full of shapes and numbers"
+              },
+              {
+                "id": "mbub",
+                "type": "thought",
+                "about": "Maya's thought bubble: a heart, music notes and a smiley, what she feels and knows"
+              }
+            ],
+            "clips": [
+              {
+                "target": "tab",
+                "verb": "exit",
+                "part": "pq2vo5c",
+                "word": 0
+              },
+              {
+                "target": "mbub",
+                "verb": "enter",
+                "part": "pq2vo5c",
+                "word": 0
+              },
+              {
+                "target": "gb",
+                "verb": "drive",
+                "channel": "clues",
+                "part": "plefi44",
+                "word": 11
+              }
+            ]
+          }
+        },
+        {
+          "id": "sorting",
+          "title": "Practice makes perfect",
+          "short": "Practice",
+          "start": 29,
+          "end": 42,
+          "category": "practice",
+          "chapter": "practice",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p45ind9",
+              "say": "Granibot gets good at clues by practicing, like you on a bike."
+            },
+            {
+              "id": "pr6snl9",
+              "say": "Dogs usually have floppy ears, cars have wheels, and things in the sky have wings."
+            },
+            {
+              "id": "pg7ce10",
+              "pause": "Hold",
+              "seconds": 0.8
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot on its wheels in the backyard, sorting cards as they fly in"
+              },
+              {
+                "id": "bcats",
+                "type": "box",
+                "about": "the box for cat pictures, already holding a few",
+                "params": {
+                  "label": "Cats"
+                }
+              },
+              {
+                "id": "bdogs",
+                "type": "box",
+                "about": "the box for dog pictures",
+                "params": {
+                  "label": "Dogs"
+                }
+              },
+              {
+                "id": "bcars",
+                "type": "box",
+                "about": "the box for car pictures",
+                "params": {
+                  "label": "Cars"
+                }
+              },
+              {
+                "id": "bsky",
+                "type": "box",
+                "about": "the box for things in the sky",
+                "params": {
+                  "label": "Sky"
+                }
+              },
+              {
+                "id": "cdog",
+                "type": "picture",
+                "about": "a photo of a dog with floppy ears"
+              },
+              {
+                "id": "ccar",
+                "type": "picture",
+                "about": "a photo of a red car on its wheels"
+              },
+              {
+                "id": "cbird",
+                "type": "picture",
+                "about": "a photo of a bird flying, wings spread"
+              },
+              {
+                "id": "cplane",
+                "type": "picture",
+                "about": "a photo of a plane in the sky, wings out"
+              }
+            ],
+            "clips": [
+              {
+                "target": "bcats",
+                "verb": "enter",
+                "part": "p45ind9",
+                "word": 0
+              },
+              {
+                "target": "bdogs",
+                "verb": "enter",
+                "part": "p45ind9",
+                "word": 0
+              },
+              {
+                "target": "bcars",
+                "verb": "enter",
+                "part": "p45ind9",
+                "word": 0
+              },
+              {
+                "target": "bsky",
+                "verb": "enter",
+                "part": "p45ind9",
+                "word": 0
+              },
+              {
+                "target": "cdog",
+                "verb": "enter",
+                "part": "pr6snl9",
+                "word": 0
+              },
+              {
+                "target": "cdog",
+                "verb": "drive",
+                "channel": "clue",
+                "part": "pr6snl9",
+                "word": 3
+              },
+              {
+                "target": "cdog",
+                "verb": "drive",
+                "channel": "sort",
+                "part": "pr6snl9",
+                "word": 5
+              },
+              {
+                "target": "ccar",
+                "verb": "enter",
+                "part": "pr6snl9",
+                "word": 5
+              },
+              {
+                "target": "ccar",
+                "verb": "drive",
+                "channel": "clue",
+                "part": "pr6snl9",
+                "word": 7
+              },
+              {
+                "target": "ccar",
+                "verb": "drive",
+                "channel": "sort",
+                "part": "pr6snl9",
+                "word": 8
+              },
+              {
+                "target": "cbird",
+                "verb": "enter",
+                "part": "pr6snl9",
+                "word": 8
+              },
+              {
+                "target": "cplane",
+                "verb": "enter",
+                "part": "pr6snl9",
+                "word": 8
+              },
+              {
+                "target": "cbird",
+                "verb": "drive",
+                "channel": "clue",
+                "part": "pr6snl9",
+                "word": 13
+              },
+              {
+                "target": "cplane",
+                "verb": "drive",
+                "channel": "clue",
+                "part": "pr6snl9",
+                "word": 13
+              },
+              {
+                "target": "cbird",
+                "verb": "drive",
+                "channel": "sort",
+                "part": "pg7ce10",
+                "word": 0
+              },
+              {
+                "target": "cplane",
+                "verb": "drive",
+                "channel": "sort",
+                "part": "pg7ce10",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "library",
+          "title": "Learning from millions",
+          "short": "Millions",
+          "start": 42,
+          "end": 57.5,
+          "category": "practice",
+          "chapter": "practice",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pt3db9m",
+              "say": "Imagine millions of pictures, stories and songs made by people."
+            },
+            {
+              "id": "p9bhl6x",
+              "say": "Granibot remembers which pieces usually go together, like a giant puzzle."
+            },
+            {
+              "id": "pyijtke",
+              "say": "Ask it something, and it adds the piece that usually comes next."
+            },
+            {
+              "id": "ptw9ea1",
+              "pause": "Hold",
+              "seconds": 0.6
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot riding a flying book through the library, taking everything in"
+              },
+              {
+                "id": "lib",
+                "type": "library",
+                "about": "the giant library: first books, photos and songs made by people streaming past by the million, then all of it turning into puzzle pieces, then the pieces snapping together where they usually belong, then one new piece sliding in where a piece usually comes next",
+                "set": true
+              }
+            ],
+            "clips": [
+              {
+                "target": "lib",
+                "verb": "enter",
+                "part": "pt3db9m",
+                "word": 0
+              },
+              {
+                "target": "lib",
+                "verb": "drive",
+                "channel": "fly",
+                "part": "pt3db9m",
+                "word": 1
+              },
+              {
+                "target": "lib",
+                "verb": "drive",
+                "channel": "pieces",
+                "part": "p9bhl6x",
+                "word": 3
+              },
+              {
+                "target": "lib",
+                "verb": "drive",
+                "channel": "fit",
+                "part": "p9bhl6x",
+                "word": 5
+              },
+              {
+                "target": "lib",
+                "verb": "drive",
+                "channel": "next",
+                "part": "pyijtke",
+                "word": 9
+              }
+            ]
+          }
+        },
+        {
+          "id": "cow",
+          "title": "Oops! Mix-ups",
+          "short": "Mix-up",
+          "start": 57.5,
+          "end": 79,
+          "category": "mixups",
+          "chapter": "mixups",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p7tg1m4",
+              "say": "Maya wants the cow that jumped over the moon."
+            },
+            {
+              "id": "p4o7y1l",
+              "say": "What will Granibot draw?"
+            },
+            {
+              "id": "pcgldzf",
+              "pause": "Hold",
+              "seconds": 3
+            },
+            {
+              "id": "p2fz930",
+              "say": "A cow with wings!"
+            },
+            {
+              "id": "pkfri98",
+              "pause": "Hold",
+              "seconds": 0.8
+            },
+            {
+              "id": "pex92hz",
+              "say": "In practice, sky things had wings."
+            },
+            {
+              "id": "pi70njy",
+              "say": "Granibot knows what fits, not what's real."
+            },
+            {
+              "id": "pxujw0i",
+              "say": "In words, it invents facts that sound true."
+            },
+            {
+              "id": "p06dq0k",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "maya",
+                "type": "maya",
+                "about": "Maya in a purple jungle, asking, then laughing"
+              },
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot about to draw, then dizzy"
+              },
+              {
+                "id": "req",
+                "type": "bubble",
+                "about": "Maya's request as little pictures: a cow leaping over a crescent moon"
+              },
+              {
+                "id": "cow",
+                "type": "drawing",
+                "about": "Granibot's drawing: first a cow up in the sky by the moon, then wings sprouting from its back",
+                "set": true
+              },
+              {
+                "id": "cbird",
+                "type": "picture",
+                "about": "the bird photo from Granibot's practice, wings spread"
+              },
+              {
+                "id": "cplane",
+                "type": "picture",
+                "about": "the plane photo from Granibot's practice, wings out"
+              },
+              {
+                "id": "fake",
+                "type": "bubble",
+                "about": "Granibot's speech bubble saying a made-up fact as if it were true, marked in the made-up colour",
+                "params": {
+                  "text": "Cows fly south for winter"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "req",
+                "verb": "enter",
+                "part": "p7tg1m4",
+                "word": 0
+              },
+              {
+                "target": "cow",
+                "verb": "drive",
+                "channel": "draw",
+                "part": "p2fz930",
+                "word": 0
+              },
+              {
+                "target": "cow",
+                "verb": "drive",
+                "channel": "wings",
+                "part": "p2fz930",
+                "word": 3
+              },
+              {
+                "target": "cbird",
+                "verb": "enter",
+                "part": "pex92hz",
+                "word": 1
+              },
+              {
+                "target": "cplane",
+                "verb": "enter",
+                "part": "pex92hz",
+                "word": 1
+              },
+              {
+                "target": "cbird",
+                "verb": "drive",
+                "channel": "clue",
+                "part": "pex92hz",
+                "word": 5
+              },
+              {
+                "target": "cplane",
+                "verb": "drive",
+                "channel": "clue",
+                "part": "pex92hz",
+                "word": 5
+              },
+              {
+                "target": "gb",
+                "verb": "drive",
+                "channel": "dizzy",
+                "part": "pi70njy",
+                "word": 0
+              },
+              {
+                "target": "fake",
+                "verb": "enter",
+                "part": "pxujw0i",
+                "word": 3
+              },
+              {
+                "target": "maya",
+                "verb": "drive",
+                "channel": "laugh",
+                "part": "pxujw0i",
+                "word": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "detective",
+          "title": "Is this real?",
+          "short": "Real?",
+          "start": 79,
+          "end": 93.5,
+          "category": "mixups",
+          "chapter": "mixups",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pzm2g1m",
+              "say": "Your turn."
+            },
+            {
+              "id": "p0u15ak",
+              "say": "Here's Granibot as a cowboy on Mars."
+            },
+            {
+              "id": "pls461h",
+              "say": "Real, or made up?"
+            },
+            {
+              "id": "p6ohmfn",
+              "pause": "Hold",
+              "seconds": 2.5
+            },
+            {
+              "id": "php50yy",
+              "say": "Could a computer have made it?"
+            },
+            {
+              "id": "pzv9o0o",
+              "say": "Granibot has never been to Mars."
+            },
+            {
+              "id": "pai2bzg",
+              "pause": "Hold",
+              "seconds": 0.8
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "maya",
+                "type": "maya",
+                "about": "Maya in a dark forest, looking closely"
+              },
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot beside the table, question marks on its face screen"
+              },
+              {
+                "id": "holo",
+                "type": "hologram",
+                "about": "a glowing photo of Granibot dressed as a cowboy on red Mars ground, later stamped as made up"
+              },
+              {
+                "id": "glass",
+                "type": "magnifier",
+                "about": "Maya's magnifying glass held up to the photo"
+              }
+            ],
+            "clips": [
+              {
+                "target": "holo",
+                "verb": "enter",
+                "part": "pzm2g1m",
+                "word": 0
+              },
+              {
+                "target": "glass",
+                "verb": "enter",
+                "part": "php50yy",
+                "word": 0
+              },
+              {
+                "target": "holo",
+                "verb": "drive",
+                "channel": "flag",
+                "part": "pzv9o0o",
+                "word": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "check",
+          "title": "Check together",
+          "short": "Check",
+          "start": 93.5,
+          "end": 104.5,
+          "category": "boss",
+          "chapter": "boss",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p3ku424",
+              "say": "Check big answers with a grown-up and a real book."
+            },
+            {
+              "id": "pcg9uv2",
+              "pause": "Hold",
+              "seconds": 0.5
+            },
+            {
+              "id": "p6ejtab",
+              "say": "Grown-ups also help keep private things, like your address, away from machines."
+            },
+            {
+              "id": "plr0ucr",
+              "pause": "Hold",
+              "seconds": 0.6
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "maya",
+                "type": "maya",
+                "about": "Maya back on her bedroom rug, holding her tablet"
+              },
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot sitting beside Maya"
+              },
+              {
+                "id": "tab",
+                "type": "tablet",
+                "about": "Maya's tablet showing Granibot's answer to her question"
+              },
+              {
+                "id": "dad",
+                "type": "dad",
+                "about": "Maya's dad kneeling beside her, looking at the answer"
+              },
+              {
+                "id": "book",
+                "type": "book",
+                "about": "a real book open on the rug, the page that matches the answer found and ticked"
+              }
+            ],
+            "clips": [
+              {
+                "target": "dad",
+                "verb": "enter",
+                "part": "p3ku424",
+                "word": 0
+              },
+              {
+                "target": "book",
+                "verb": "enter",
+                "part": "p3ku424",
+                "word": 6
+              },
+              {
+                "target": "book",
+                "verb": "drive",
+                "channel": "check",
+                "part": "pcg9uv2",
+                "word": 0
+              },
+              {
+                "target": "tab",
+                "verb": "drive",
+                "channel": "private",
+                "part": "p6ejtab",
+                "word": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "boss",
+          "title": "Keep exploring",
+          "short": "Boss",
+          "start": 104.5,
+          "end": 119.5,
+          "category": "boss",
+          "chapter": "boss",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p8p4c7e",
+              "say": "How does a machine with no brain guess so well?"
+            },
+            {
+              "id": "p16f353",
+              "say": "Practice, then the piece that usually fits."
+            },
+            {
+              "id": "pqjayi3",
+              "pause": "Hold",
+              "seconds": 0.5
+            },
+            {
+              "id": "pzvq0lu",
+              "say": "It slips because it never knows what's real."
+            },
+            {
+              "id": "pqewvkj",
+              "say": "You do, so your brain is the boss."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "maya",
+                "type": "maya",
+                "about": "Maya standing on the sunny deck by the treehouse"
+              },
+              {
+                "id": "dad",
+                "type": "dad",
+                "about": "Maya's dad sitting on the deck"
+              },
+              {
+                "id": "gb",
+                "type": "granibot",
+                "about": "Granibot sitting on the deck"
+              },
+              {
+                "id": "cdog",
+                "type": "picture",
+                "about": "the dog photo from Granibot's practice"
+              },
+              {
+                "id": "cow",
+                "type": "drawing",
+                "about": "Granibot's finished drawing: the cow with wings by the moon"
+              },
+              {
+                "id": "mbub",
+                "type": "thought",
+                "about": "Maya's thought bubble: the heart, music notes and smiley, what she feels and knows"
+              }
+            ],
+            "clips": [
+              {
+                "target": "cdog",
+                "verb": "enter",
+                "part": "p16f353",
+                "word": 0
+              },
+              {
+                "target": "cdog",
+                "verb": "drive",
+                "channel": "clue",
+                "part": "p16f353",
+                "word": 5
+              },
+              {
+                "target": "cow",
+                "verb": "enter",
+                "part": "pzvq0lu",
+                "word": 6
+              },
+              {
+                "target": "mbub",
+                "verb": "enter",
+                "part": "pqewvkj",
+                "word": 0
+              },
+              {
+                "target": "maya",
+                "verb": "drive",
+                "channel": "thumbs",
+                "part": "pqewvkj",
+                "word": 7
+              },
+              {
+                "target": "dad",
+                "verb": "drive",
+                "channel": "thumbs",
+                "part": "pqewvkj",
+                "word": 7
+              },
+              {
+                "target": "gb",
+                "verb": "drive",
+                "channel": "thumbs",
+                "part": "pqewvkj",
+                "word": 7
+              }
+            ]
+          }
+        }
+      ],
+      "guidance": {
+        "prompt": 9,
+        "hash": "1d82c166c449",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1794001838440,
+        "cost": 1.0566292000000002
+      }
+    }
+  ]
+}

@@ -289,7 +289,7 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
     <ModelPicker value={engine} choice={choice} onChange={setEngine} disabled={running} auto={auto} onAuto={on => void setAuto(on)} />
     <Conversation scope={scope} active={active} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} onUnschedule={unschedule} onSendNow={sendNow} onAnswer={t => send(t, [], [])} />
     {error && <p className="chat-error" role="alert">{error}</p>}
-    <Composer scope={scope} active={active} running={running} ready={choice.picker.connections[engine.engine]?.state !== 'down'}
+    <Composer scope={scope} active={active} running={running} ready={!['down', 'off'].includes(choice.picker.connections[engine.engine]?.state ?? '')}
       auto={auto} engine={engine}
       onSend={send} onSchedule={schedule} onStop={() => { if (state) void chatApi.stop(scope, state.chat.id).then(load); }} />
   </div>;
@@ -306,6 +306,8 @@ function ModelPicker({ value, choice, onChange, disabled, auto, onAuto }: { valu
   const efforts: readonly string[] = value.engine === 'claude' ? CLAUDE_EFFORTS : value.engine === 'codex' ? CODEX_EFFORTS : [];
   const pick = (engine: EngineId) => {
     const first = engine === 'claude' ? 'opus' : engine === 'codex' ? p.codexModel : engine === 'gemini' ? p.geminiModel : p.ollamaModel;
+    // Choosing Ollama turns local models on (src/agents/local-models.ts).
+    if (engine === 'ollama' && p.connections.ollama.state === 'off') p.turnOnLocal();
     onChange({ engine, model: first, ...(engine === 'claude' && { effort: 'medium' }), ...(engine === 'codex' && { effort: p.codexEffort }) });
   };
   const state = p.connections[value.engine]?.state;

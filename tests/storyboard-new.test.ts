@@ -143,8 +143,8 @@ test('the job sends an unusable reply back once with what was wrong, then saves 
   assert.deepEqual(board.scenes[0].draft!.clips.map(c => `${c.verb} ${c.target}`), ['enter coats', 'enter t', 'enter how']);
   assert.deepEqual(board.entities!.map(e => e.id), ['coat', 'ticket']);
   // the planner is told the graph form, the approach and the planning procedure
-  assert.match(seen[0].messages[0].content, /THE NARRATION AND ITS TAGS[\s\S]*THE PLANNING PROCEDURE[\s\S]*THE APPROACH: Paper 2D/);
-  assert.match(seen[0].messages[1].content, /THE APPROACH: Paper 2D\. Every scene is 2D/);
+  assert.match(seen[0].messages[0].content, /THE NARRATION AND ITS TAGS[\s\S]*THE PLANNING PROCEDURE[\s\S]*THE APPROACH: 2D\n/);
+  assert.match(seen[0].messages[1].content, /THE APPROACH: 2D\. Every scene is 2D/);
 });
 
 // A plan in the graph planner's form, `words` spoken words a scene: three scenes of 48 run 63 s as a plan is timed.

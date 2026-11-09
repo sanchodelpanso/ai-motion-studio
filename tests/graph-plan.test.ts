@@ -171,6 +171,11 @@ test('the planner is told the tags, the procedure and the approach; the agents t
   assert.match(system, /THE PLANNING PROCEDURE\nPlan well\./);
   assert.match(system, /THE APPROACH: Paper 2D[\s\S]*Flat on paper\./);
   assert.match(graphBoardPrompt({ prompt: 'x', minutes: 2, brief: { topic: 'Round robin', minutes: 2, notes: ['Use three servers.'] } }), /THE CREATOR'S NOTES[\s\S]*- Use three servers\./);
+  // reference pictures are numbered after the slides' and their sizes go into "types"
+  const refs = graphBoardPrompt({ prompt: 'x', minutes: 2, slidePictures: { count: 2, key: 'pictures 1–2: slide 1' }, refPictures: { first: 3, notes: ['the living room, 4 m wide', ''] } });
+  assert.match(refs, /THE REFERENCE PICTURES: picture 3 \(the living room, 4 m wide\); picture 4 are the creator's references/);
+  assert.match(refs, /Sizes in "types" are the one exception/);
+  assert.doesNotMatch(graphBoardPrompt({ prompt: 'x', minutes: 2 }), /REFERENCE PICTURES/);
 
   const doc = plan('2d').doc!, scene = doc.scenes[0];
   const words = scene.narration.map(n => isPause(n) ? { id: n.id, start: 0, end: 1, pause: 'Hold', words: [] } : { id: n.id, start: 0, end: 1, say: n.say, words: n.say.split(' ').map((text, i) => ({ i, text, t: null })) });

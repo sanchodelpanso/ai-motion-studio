@@ -14,7 +14,7 @@ import type { ComponentDef, LayerState, Sequence, View } from './types.ts';
 import type { Problem } from './validate.ts';
 import type { SceneDraft } from '../storyboard/types.ts';
 
-const W = 1600, H = 900, MARGIN = 14;
+const MARGIN = 14;
 /** Seconds of the voice with nothing moving on screen before it is said. */
 export const STILL = 3;
 type Rect = [number, number, number, number];
@@ -30,6 +30,8 @@ export interface LintEnv {
   speech?: [number, number];
   /** How the scene before ends, when this one carries on from it (no cut). */
   before?: EndState;
+  /** The board's frame in frame px (StoryboardDoc.frame): 1600 × 900 when left out. */
+  frame?: [number, number];
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -52,7 +54,7 @@ const overlap = (a: Rect, b: Rect) => Math.max(0, Math.min(a[0] + a[2], b[0] + b
 
 /** Every layer on screen at a moment, with the rectangle its box takes on the frame. */
 function placed(seq: Sequence, t: number, env: LintEnv): { l: LayerState; r: Rect }[] {
-  const frame = evaluate(seq, t, { timing: env.timing, defs: env.defs }), [vx, vy, zoom] = frame.view, out: { l: LayerState; r: Rect }[] = [];
+  const frame = evaluate(seq, t, { timing: env.timing, defs: env.defs }), [vx, vy, zoom] = frame.view, out: { l: LayerState; r: Rect }[] = [], [W, H] = env.frame ?? [1600, 900];
   const walk = (l: LayerState, ox: number, oy: number, sc: number, a: number, top: boolean) => {
     const alpha = a * l.at.a * Math.min(1, Math.max(0, l.ch.in ?? 1));
     if (!(alpha > 0.05)) return;
@@ -75,11 +77,11 @@ export function lint(seq: Sequence, env: LintEnv): Problem[] {
   for (const t of times) {
     let frame: { l: LayerState; r: Rect }[];
     try { frame = placed(seq, t, env); } catch { return out; }
-    const words: { id: string; r: Rect }[] = [];
+    const words: { id: string; r: Rect }[] = [], [W, H] = env.frame ?? [1600, 900];
     for (const { l, r } of frame) {
       const huge = r[2] >= W * .9 || r[3] >= H * .9;
       if (!huge && (r[0] < -MARGIN || r[1] < -MARGIN || r[0] + r[2] > W + MARGIN || r[1] + r[3] > H + MARGIN))
-        warn(`off ${l.id}`, `node ${l.id}`, `runs off the frame at ${t} s (its box spans x ${Math.round(r[0])}–${Math.round(r[0] + r[2])}, y ${Math.round(r[1])}–${Math.round(r[1] + r[3])} of 1600 × 900): bring it inside, with room, unless it is meant to run off (then make it span the frame).`);
+        warn(`off ${l.id}`, `node ${l.id}`, `runs off the frame at ${t} s (its box spans x ${Math.round(r[0])}–${Math.round(r[0] + r[2])}, y ${Math.round(r[1])}–${Math.round(r[1] + r[3])} of ${W} × ${H}): bring it inside, with room, unless it is meant to run off (then make it span the frame).`);
       const wb = wordsBox(l, r);
       if (wb) {
         words.push({ id: l.id, r: wb });

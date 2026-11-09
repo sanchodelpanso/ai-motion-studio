@@ -1,6 +1,7 @@
 // A scene made in the motion graph, drawn: its clips solved on the voice, then its frames drawn by its components
 // in the look, saved to renders/mg-frames/<board>/<scene>/ with a contact sheet of them.
 //   npm run mg:frames -- <board> <scene> [--every 0.5] [--at 1,2.5] [--width 960]
+// --width is the longer side of the board's frame (a vertical board's frames are tall).
 import { existsSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -10,8 +11,8 @@ import { KIT_DEFS } from '../src/mg/kit.ts';
 import { componentsSource } from '../src/mg/flat.ts';
 import { transitionOf } from '../src/storyboard/animatic.ts';
 import { readyAssets } from '../src/storyboard/assets.ts';
-import { durationOf } from '../src/storyboard/types.ts';
-import { codesFor, componentsOf, lookCodeOf, readMotion, timingOf } from '../tools/motion/store.ts';
+import { durationOf, frameOf, frameSize } from '../src/storyboard/types.ts';
+import { codesFor, componentsOf, lookCodeOf, readMotion, scene3dLook, timingOf } from '../tools/motion/store.ts';
 import { RENDERS_DIR } from '../tools/paths.ts';
 import { readStoryboard } from '../tools/storyboard-store.ts';
 import { ensureStudio } from '../tools/studio-server.ts';
@@ -28,7 +29,8 @@ console.log(`Timing: ${seq.clips.length} clips${timing.dropped.length ? `; dropp
 for (const c of seq.clips) console.log(`  ${c.id.padEnd(14)} ${timing.laid.get(c.id)!.map(v => v.toFixed(3)).join('–').padEnd(14)} → ${timing.solved.get(c.id)!.map(v => v.toFixed(3)).join('–')}`);
 
 const times = at ? at.split(',').map(Number) : Array.from({ length: Math.floor(d / every) + 1 }, (_, i) => Math.round(i * every * 1000) / 1000).filter(t => t <= d);
-const { defs } = await componentsOf(board, motion), codes = await codesFor(board, motion, sceneId), look = await lookCodeOf(doc, motion, seq.dim);
+// a 3D take in its look as the players draw it: with the take's own turn of the look (and its overlay)
+const { defs } = await componentsOf(board, motion), codes = await codesFor(board, motion, sceneId), look = seq.dim === '3d' ? { ...await lookCodeOf(doc, motion, seq.dim), ...await scene3dLook(doc, motion, seq) } : await lookCodeOf(doc, motion, seq.dim);
 const input: FramesInput = {
   components: seq.dim === '3d' ? '' : componentsSource(look.style, codes, look.shared, transitionOf(scene)),
   seq, defs, laid: [...timing.laid], solved: [...timing.solved], d, times, assets: readyAssets(doc), width,
@@ -46,13 +48,13 @@ try {
   // (passed as plain JSON: Playwright's types for a value this deep do not resolve)
   // a 3D world (MG-19): built and drawn by Three.js in its 3D look, on its own clock as solved
   if (seq.dim === '3d') {
-    const input3d: Frames3DInput = { style: look.style, labels: look.labels, codes: codes.filter(k => !(k.type in KIT_DEFS)), seq, defs, times, width, height: Math.round(width * 9 / 16) };
+    const input3d: Frames3DInput = { style: look.style, labels: look.labels, codes: codes.filter(k => !(k.type in KIT_DEFS)), seq, defs, times, ...(([w, h]) => ({ width: w, height: h }))(frameSize(frameOf(doc), width)), frame: frameOf(doc) };
     const got = await page.evaluate(i => window.__mg3d!.frames(JSON.parse(i) as Frames3DInput), JSON.stringify(input3d));
     for (const f of got) if (!f.error) console.log(`  ${f.t.toFixed(2)} s drawn in ${f.ms.toFixed(1)} ms`);
     frames = got.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }) }));
   } else frames = await page.evaluate(i => window.__mg!.frames(JSON.parse(i) as FramesInput), JSON.stringify(input));
-  sheet = await page.evaluate(([fs, cols]) => new Promise<string>(done => {
-    const w = 400, h = 225, gap = 8, rows = Math.ceil(fs.length / cols), cv = document.createElement('canvas');
+  sheet = await page.evaluate(([fs, cols, tall]) => new Promise<string>(done => {
+    const w = tall ? 225 : 400, h = tall ? 400 : 225, gap = 8, rows = Math.ceil(fs.length / cols), cv = document.createElement('canvas');
     cv.width = cols * (w + gap) + gap; cv.height = rows * (h + 24 + gap) + gap;
     const c = cv.getContext('2d')!;
     c.fillStyle = '#1c1c1c'; c.fillRect(0, 0, cv.width, cv.height);
@@ -67,7 +69,7 @@ try {
       };
       im.src = f.jpeg;
     });
-  }), [frames.map(f => ({ t: f.t, jpeg: f.jpeg })), 6] as const);
+  }), [frames.map(f => ({ t: f.t, jpeg: f.jpeg })), 6, frameOf(doc)[1] > frameOf(doc)[0]] as const);
 } finally {
   await browser.close();
 }

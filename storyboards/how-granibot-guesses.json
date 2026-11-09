@@ -1,0 +1,1493 @@
+{
+  "version": 1,
+  "id": "how-granibot-guesses",
+  "title": "How Granibot Guesses",
+  "source": "Planned from a brief on the storyboard page",
+  "duration": 119.5,
+  "legend": [],
+  "categories": {
+    "question": {
+      "label": "Question",
+      "color": "#8E9AA6"
+    },
+    "practice": {
+      "label": "Practice",
+      "color": "#AFA77C"
+    },
+    "mixups": {
+      "label": "Mix-ups",
+      "color": "#C49A86"
+    },
+    "boss": {
+      "label": "Boss",
+      "color": "#B98A9A"
+    }
+  },
+  "chapters": [
+    {
+      "id": "question",
+      "name": "Question",
+      "title": "A machine that guesses"
+    },
+    {
+      "id": "practice",
+      "name": "Practice",
+      "title": "Clues, practice and puzzle pieces"
+    },
+    {
+      "id": "mixups",
+      "name": "Mix-ups",
+      "title": "When the guess goes wrong"
+    },
+    {
+      "id": "boss",
+      "name": "Boss",
+      "title": "Your brain is the boss"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "guess",
+      "title": "AI everywhere",
+      "short": "Guess",
+      "start": 0,
+      "end": 18,
+      "category": "question",
+      "chapter": "question",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Fade up from black"
+      },
+      "narration": [
+        {
+          "id": "p3uupkm",
+          "say": "Maya's tablet guesses the next video she'll want, and it's usually right."
+        },
+        {
+          "id": "pog8nee",
+          "pause": "Hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "ps1rp3i",
+          "say": "That guesser is AI, short for artificial intelligence, like Granibot."
+        },
+        {
+          "id": "pkod08y",
+          "say": "How can a machine with no brain guess so well, yet get things wildly wrong?"
+        },
+        {
+          "id": "pw57rh1",
+          "pause": "Hold",
+          "seconds": 1
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "maya",
+            "type": "maya",
+            "about": "Maya sitting on her bedroom rug, holding her tablet"
+          },
+          {
+            "id": "tab",
+            "type": "tablet",
+            "about": "Maya's tablet playing a space game video, then offering the next one"
+          },
+          {
+            "id": "ailab",
+            "type": "tag",
+            "about": "the name for the guessing helper inside the tablet",
+            "params": {
+              "text": "AI",
+              "to": "tab"
+            }
+          },
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot sitting next to Maya, waving, then going dizzy"
+          }
+        ],
+        "clips": [
+          {
+            "target": "maya",
+            "verb": "enter",
+            "part": "p3uupkm",
+            "word": 0
+          },
+          {
+            "target": "tab",
+            "verb": "enter",
+            "part": "p3uupkm",
+            "word": 0
+          },
+          {
+            "target": "tab",
+            "verb": "drive",
+            "channel": "next",
+            "part": "p3uupkm",
+            "word": 4
+          },
+          {
+            "target": "ailab",
+            "verb": "enter",
+            "part": "ps1rp3i",
+            "word": 3
+          },
+          {
+            "target": "gb",
+            "verb": "enter",
+            "part": "ps1rp3i",
+            "word": 9
+          },
+          {
+            "target": "gb",
+            "verb": "drive",
+            "channel": "wave",
+            "part": "ps1rp3i",
+            "word": 9
+          },
+          {
+            "target": "gb",
+            "verb": "drive",
+            "channel": "dizzy",
+            "part": "pkod08y",
+            "word": 13
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-brain",
+      "title": "How AI thinks",
+      "short": "No brain",
+      "start": 18,
+      "end": 29,
+      "category": "practice",
+      "chapter": "practice",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pq2vo5c",
+          "say": "You feel things and know what's real."
+        },
+        {
+          "id": "plefi44",
+          "say": "Granibot has no brain and no feelings, just a program that's great at spotting clues."
+        },
+        {
+          "id": "pkumeqx",
+          "pause": "Hold",
+          "seconds": 0.8
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "maya",
+            "type": "maya",
+            "about": "Maya on the rug, the same as before"
+          },
+          {
+            "id": "tab",
+            "type": "tablet",
+            "about": "Maya's tablet, no longer needed"
+          },
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot beside Maya, its face plain, then full of shapes and numbers"
+          },
+          {
+            "id": "mbub",
+            "type": "thought",
+            "about": "Maya's thought bubble: a heart, music notes and a smiley, what she feels and knows"
+          }
+        ],
+        "clips": [
+          {
+            "target": "tab",
+            "verb": "exit",
+            "part": "pq2vo5c",
+            "word": 0
+          },
+          {
+            "target": "mbub",
+            "verb": "enter",
+            "part": "pq2vo5c",
+            "word": 0
+          },
+          {
+            "target": "gb",
+            "verb": "drive",
+            "channel": "clues",
+            "part": "plefi44",
+            "word": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "sorting",
+      "title": "Practice makes perfect",
+      "short": "Practice",
+      "start": 29,
+      "end": 42,
+      "category": "practice",
+      "chapter": "practice",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p45ind9",
+          "say": "Granibot gets good at clues by practicing, like you on a bike."
+        },
+        {
+          "id": "pr6snl9",
+          "say": "Dogs usually have floppy ears, cars have wheels, and things in the sky have wings."
+        },
+        {
+          "id": "pg7ce10",
+          "pause": "Hold",
+          "seconds": 0.8
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot on its wheels in the backyard, sorting cards as they fly in"
+          },
+          {
+            "id": "bcats",
+            "type": "box",
+            "about": "the box for cat pictures, already holding a few",
+            "params": {
+              "label": "Cats"
+            }
+          },
+          {
+            "id": "bdogs",
+            "type": "box",
+            "about": "the box for dog pictures",
+            "params": {
+              "label": "Dogs"
+            }
+          },
+          {
+            "id": "bcars",
+            "type": "box",
+            "about": "the box for car pictures",
+            "params": {
+              "label": "Cars"
+            }
+          },
+          {
+            "id": "bsky",
+            "type": "box",
+            "about": "the box for things in the sky",
+            "params": {
+              "label": "Sky"
+            }
+          },
+          {
+            "id": "cdog",
+            "type": "picture",
+            "about": "a photo of a dog with floppy ears"
+          },
+          {
+            "id": "ccar",
+            "type": "picture",
+            "about": "a photo of a red car on its wheels"
+          },
+          {
+            "id": "cbird",
+            "type": "picture",
+            "about": "a photo of a bird flying, wings spread"
+          },
+          {
+            "id": "cplane",
+            "type": "picture",
+            "about": "a photo of a plane in the sky, wings out"
+          }
+        ],
+        "clips": [
+          {
+            "target": "bcats",
+            "verb": "enter",
+            "part": "p45ind9",
+            "word": 0
+          },
+          {
+            "target": "bdogs",
+            "verb": "enter",
+            "part": "p45ind9",
+            "word": 0
+          },
+          {
+            "target": "bcars",
+            "verb": "enter",
+            "part": "p45ind9",
+            "word": 0
+          },
+          {
+            "target": "bsky",
+            "verb": "enter",
+            "part": "p45ind9",
+            "word": 0
+          },
+          {
+            "target": "cdog",
+            "verb": "enter",
+            "part": "pr6snl9",
+            "word": 0
+          },
+          {
+            "target": "cdog",
+            "verb": "drive",
+            "channel": "clue",
+            "part": "pr6snl9",
+            "word": 3
+          },
+          {
+            "target": "cdog",
+            "verb": "drive",
+            "channel": "sort",
+            "part": "pr6snl9",
+            "word": 5
+          },
+          {
+            "target": "ccar",
+            "verb": "enter",
+            "part": "pr6snl9",
+            "word": 5
+          },
+          {
+            "target": "ccar",
+            "verb": "drive",
+            "channel": "clue",
+            "part": "pr6snl9",
+            "word": 7
+          },
+          {
+            "target": "ccar",
+            "verb": "drive",
+            "channel": "sort",
+            "part": "pr6snl9",
+            "word": 8
+          },
+          {
+            "target": "cbird",
+            "verb": "enter",
+            "part": "pr6snl9",
+            "word": 8
+          },
+          {
+            "target": "cplane",
+            "verb": "enter",
+            "part": "pr6snl9",
+            "word": 8
+          },
+          {
+            "target": "cbird",
+            "verb": "drive",
+            "channel": "clue",
+            "part": "pr6snl9",
+            "word": 13
+          },
+          {
+            "target": "cplane",
+            "verb": "drive",
+            "channel": "clue",
+            "part": "pr6snl9",
+            "word": 13
+          },
+          {
+            "target": "cbird",
+            "verb": "drive",
+            "channel": "sort",
+            "part": "pg7ce10",
+            "word": 0
+          },
+          {
+            "target": "cplane",
+            "verb": "drive",
+            "channel": "sort",
+            "part": "pg7ce10",
+            "word": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "library",
+      "title": "Learning from millions",
+      "short": "Millions",
+      "start": 42,
+      "end": 57.5,
+      "category": "practice",
+      "chapter": "practice",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pt3db9m",
+          "say": "Imagine millions of pictures, stories and songs made by people."
+        },
+        {
+          "id": "p9bhl6x",
+          "say": "Granibot remembers which pieces usually go together, like a giant puzzle."
+        },
+        {
+          "id": "pyijtke",
+          "say": "Ask it something, and it adds the piece that usually comes next."
+        },
+        {
+          "id": "ptw9ea1",
+          "pause": "Hold",
+          "seconds": 0.6
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot riding a flying book through the library, taking everything in"
+          },
+          {
+            "id": "lib",
+            "type": "library",
+            "about": "the giant library: first books, photos and songs made by people streaming past by the million, then all of it turning into puzzle pieces, then the pieces snapping together where they usually belong, then one new piece sliding in where a piece usually comes next",
+            "set": true
+          }
+        ],
+        "clips": [
+          {
+            "target": "lib",
+            "verb": "enter",
+            "part": "pt3db9m",
+            "word": 0
+          },
+          {
+            "target": "lib",
+            "verb": "drive",
+            "channel": "fly",
+            "part": "pt3db9m",
+            "word": 1
+          },
+          {
+            "target": "lib",
+            "verb": "drive",
+            "channel": "pieces",
+            "part": "p9bhl6x",
+            "word": 3
+          },
+          {
+            "target": "lib",
+            "verb": "drive",
+            "channel": "fit",
+            "part": "p9bhl6x",
+            "word": 5
+          },
+          {
+            "target": "lib",
+            "verb": "drive",
+            "channel": "next",
+            "part": "pyijtke",
+            "word": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "cow",
+      "title": "Oops! Mix-ups",
+      "short": "Mix-up",
+      "start": 57.5,
+      "end": 79,
+      "category": "mixups",
+      "chapter": "mixups",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p7tg1m4",
+          "say": "Maya wants the cow that jumped over the moon."
+        },
+        {
+          "id": "p4o7y1l",
+          "say": "What will Granibot draw?"
+        },
+        {
+          "id": "pcgldzf",
+          "pause": "Hold",
+          "seconds": 3
+        },
+        {
+          "id": "p2fz930",
+          "say": "A cow with wings!"
+        },
+        {
+          "id": "pkfri98",
+          "pause": "Hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "pex92hz",
+          "say": "In practice, sky things had wings."
+        },
+        {
+          "id": "pi70njy",
+          "say": "Granibot knows what fits, not what's real."
+        },
+        {
+          "id": "pxujw0i",
+          "say": "In words, it invents facts that sound true."
+        },
+        {
+          "id": "p06dq0k",
+          "pause": "Hold",
+          "seconds": 1
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "maya",
+            "type": "maya",
+            "about": "Maya in a purple jungle, asking, then laughing"
+          },
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot about to draw, then dizzy"
+          },
+          {
+            "id": "req",
+            "type": "bubble",
+            "about": "Maya's request as little pictures: a cow leaping over a crescent moon"
+          },
+          {
+            "id": "cow",
+            "type": "drawing",
+            "about": "Granibot's drawing: first a cow up in the sky by the moon, then wings sprouting from its back",
+            "set": true
+          },
+          {
+            "id": "cbird",
+            "type": "picture",
+            "about": "the bird photo from Granibot's practice, wings spread"
+          },
+          {
+            "id": "cplane",
+            "type": "picture",
+            "about": "the plane photo from Granibot's practice, wings out"
+          },
+          {
+            "id": "fake",
+            "type": "bubble",
+            "about": "Granibot's speech bubble saying a made-up fact as if it were true, marked in the made-up colour",
+            "params": {
+              "text": "Cows fly south for winter"
+            }
+          }
+        ],
+        "clips": [
+          {
+            "target": "req",
+            "verb": "enter",
+            "part": "p7tg1m4",
+            "word": 0
+          },
+          {
+            "target": "cow",
+            "verb": "drive",
+            "channel": "draw",
+            "part": "p2fz930",
+            "word": 0
+          },
+          {
+            "target": "cow",
+            "verb": "drive",
+            "channel": "wings",
+            "part": "p2fz930",
+            "word": 3
+          },
+          {
+            "target": "cbird",
+            "verb": "enter",
+            "part": "pex92hz",
+            "word": 1
+          },
+          {
+            "target": "cplane",
+            "verb": "enter",
+            "part": "pex92hz",
+            "word": 1
+          },
+          {
+            "target": "cbird",
+            "verb": "drive",
+            "channel": "clue",
+            "part": "pex92hz",
+            "word": 5
+          },
+          {
+            "target": "cplane",
+            "verb": "drive",
+            "channel": "clue",
+            "part": "pex92hz",
+            "word": 5
+          },
+          {
+            "target": "gb",
+            "verb": "drive",
+            "channel": "dizzy",
+            "part": "pi70njy",
+            "word": 0
+          },
+          {
+            "target": "fake",
+            "verb": "enter",
+            "part": "pxujw0i",
+            "word": 3
+          },
+          {
+            "target": "maya",
+            "verb": "drive",
+            "channel": "laugh",
+            "part": "pxujw0i",
+            "word": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "detective",
+      "title": "Is this real?",
+      "short": "Real?",
+      "start": 79,
+      "end": 93.5,
+      "category": "mixups",
+      "chapter": "mixups",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pzm2g1m",
+          "say": "Your turn."
+        },
+        {
+          "id": "p0u15ak",
+          "say": "Here's Granibot as a cowboy on Mars."
+        },
+        {
+          "id": "pls461h",
+          "say": "Real, or made up?"
+        },
+        {
+          "id": "p6ohmfn",
+          "pause": "Hold",
+          "seconds": 2.5
+        },
+        {
+          "id": "php50yy",
+          "say": "Could a computer have made it?"
+        },
+        {
+          "id": "pzv9o0o",
+          "say": "Granibot has never been to Mars."
+        },
+        {
+          "id": "pai2bzg",
+          "pause": "Hold",
+          "seconds": 0.8
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "maya",
+            "type": "maya",
+            "about": "Maya in a dark forest, looking closely"
+          },
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot beside the table, question marks on its face screen"
+          },
+          {
+            "id": "holo",
+            "type": "hologram",
+            "about": "a glowing photo of Granibot dressed as a cowboy on red Mars ground, later stamped as made up"
+          },
+          {
+            "id": "glass",
+            "type": "magnifier",
+            "about": "Maya's magnifying glass held up to the photo"
+          }
+        ],
+        "clips": [
+          {
+            "target": "holo",
+            "verb": "enter",
+            "part": "pzm2g1m",
+            "word": 0
+          },
+          {
+            "target": "glass",
+            "verb": "enter",
+            "part": "php50yy",
+            "word": 0
+          },
+          {
+            "target": "holo",
+            "verb": "drive",
+            "channel": "flag",
+            "part": "pzv9o0o",
+            "word": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "title": "Check together",
+      "short": "Check",
+      "start": 93.5,
+      "end": 104.5,
+      "category": "boss",
+      "chapter": "boss",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p3ku424",
+          "say": "Check big answers with a grown-up and a real book."
+        },
+        {
+          "id": "pcg9uv2",
+          "pause": "Hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "p6ejtab",
+          "say": "Grown-ups also help keep private things, like your address, away from machines."
+        },
+        {
+          "id": "plr0ucr",
+          "pause": "Hold",
+          "seconds": 0.6
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "maya",
+            "type": "maya",
+            "about": "Maya back on her bedroom rug, holding her tablet"
+          },
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot sitting beside Maya"
+          },
+          {
+            "id": "tab",
+            "type": "tablet",
+            "about": "Maya's tablet showing Granibot's answer to her question"
+          },
+          {
+            "id": "dad",
+            "type": "dad",
+            "about": "Maya's dad kneeling beside her, looking at the answer"
+          },
+          {
+            "id": "book",
+            "type": "book",
+            "about": "a real book open on the rug, the page that matches the answer found and ticked"
+          }
+        ],
+        "clips": [
+          {
+            "target": "dad",
+            "verb": "enter",
+            "part": "p3ku424",
+            "word": 0
+          },
+          {
+            "target": "book",
+            "verb": "enter",
+            "part": "p3ku424",
+            "word": 6
+          },
+          {
+            "target": "book",
+            "verb": "drive",
+            "channel": "check",
+            "part": "pcg9uv2",
+            "word": 0
+          },
+          {
+            "target": "tab",
+            "verb": "drive",
+            "channel": "private",
+            "part": "p6ejtab",
+            "word": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss",
+      "title": "Keep exploring",
+      "short": "Boss",
+      "start": 104.5,
+      "end": 119.5,
+      "category": "boss",
+      "chapter": "boss",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p8p4c7e",
+          "say": "How does a machine with no brain guess so well?"
+        },
+        {
+          "id": "p16f353",
+          "say": "Practice, then the piece that usually fits."
+        },
+        {
+          "id": "pqjayi3",
+          "pause": "Hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "pzvq0lu",
+          "say": "It slips because it never knows what's real."
+        },
+        {
+          "id": "pqewvkj",
+          "say": "You do, so your brain is the boss."
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.5,
+      "draft": {
+        "nodes": [
+          {
+            "id": "maya",
+            "type": "maya",
+            "about": "Maya standing on the sunny deck by the treehouse"
+          },
+          {
+            "id": "dad",
+            "type": "dad",
+            "about": "Maya's dad sitting on the deck"
+          },
+          {
+            "id": "gb",
+            "type": "granibot",
+            "about": "Granibot sitting on the deck"
+          },
+          {
+            "id": "cdog",
+            "type": "picture",
+            "about": "the dog photo from Granibot's practice"
+          },
+          {
+            "id": "cow",
+            "type": "drawing",
+            "about": "Granibot's finished drawing: the cow with wings by the moon"
+          },
+          {
+            "id": "mbub",
+            "type": "thought",
+            "about": "Maya's thought bubble: the heart, music notes and smiley, what she feels and knows"
+          }
+        ],
+        "clips": [
+          {
+            "target": "cdog",
+            "verb": "enter",
+            "part": "p16f353",
+            "word": 0
+          },
+          {
+            "target": "cdog",
+            "verb": "drive",
+            "channel": "clue",
+            "part": "p16f353",
+            "word": 5
+          },
+          {
+            "target": "cow",
+            "verb": "enter",
+            "part": "pzvq0lu",
+            "word": 6
+          },
+          {
+            "target": "mbub",
+            "verb": "enter",
+            "part": "pqewvkj",
+            "word": 0
+          },
+          {
+            "target": "maya",
+            "verb": "drive",
+            "channel": "thumbs",
+            "part": "pqewvkj",
+            "word": 7
+          },
+          {
+            "target": "dad",
+            "verb": "drive",
+            "channel": "thumbs",
+            "part": "pqewvkj",
+            "word": 7
+          },
+          {
+            "target": "gb",
+            "verb": "drive",
+            "channel": "thumbs",
+            "part": "pqewvkj",
+            "word": 7
+          }
+        ]
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "means": "Maya, the girl the video follows: about ten, curly hair with a clip, round glasses, a striped T-shirt, jeans and red trainers; about 1.4 m tall standing and about 75 cm sitting cross-legged, the same height as Granibot sitting. Channels: laugh (she laughs, hands to her face), thumbs (a big thumbs-up)"
+    },
+    {
+      "id": "granibot",
+      "name": "Granibot",
+      "means": "Granibot, the AI helper: an orange robot with a black screen for a face where its eyes and mouth glow, round side pods like ears and a small control panel on its chest; about 75 cm tall sitting, level with Maya sitting; on its wheels about 1 m, up to Maya's chest. Channels: wave, dizzy (eyes spin into swirls), clues (its face screen fills with shapes and numbers), thumbs"
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "means": "Maya's tablet: a thin tablet about 25 cm wide, about as long as Maya's forearm, held in both her hands. Channels: next (the suggested next video pops out of the screen as a glowing spaceship), private (a box asking for an address stays empty and locks)"
+    },
+    {
+      "id": "dad",
+      "name": "Dad",
+      "means": "Maya's dad: a bearded man with glasses, a green sweater and dark trousers; about 1.8 m tall, about a third taller than Maya; kneeling he is about as tall as Maya standing. Channel: thumbs"
+    },
+    {
+      "id": "thought",
+      "name": "Thought",
+      "means": "a thought bubble over Maya's head holding a heart, music notes and a smiley: what a person feels and knows; about as wide as Maya's head and shoulders"
+    },
+    {
+      "id": "picture",
+      "name": "Picture",
+      "means": "one practice picture: a small photo card with a white border showing one thing; about 10 cm, the size of Maya's hand. Channels: clue (the telling part lights up: floppy ears, wheels, wings), sort (the card flies into its box)"
+    },
+    {
+      "id": "box",
+      "name": "Box",
+      "means": "a cardboard sorting box, open at the top, with a written label on its front and a pile of picture cards inside; about 50 cm tall, up to Maya's knee; in the reference three stand side by side in the order Cats, Dogs, Cars"
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "means": "the giant library Granibot practises in: curved shelves of books many times taller than Maya, about ten times her height. Channels in order: fly (books, photos and songs stream past Granibot by the million), pieces (everything streaming turns into puzzle pieces), fit (the pieces snap together where they usually belong), next (one new piece slides in where a piece usually goes next)"
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "means": "a speech bubble coming from Maya or Granibot, holding a short line or little pictures; about as wide as Maya's head"
+    },
+    {
+      "id": "drawing",
+      "name": "Drawing",
+      "means": "Granibot's drawing come to life: a black-and-white cow in the sky beside a crescent moon, the cow about as long as Maya is tall. Channels in order: draw (the cow appears in the sky by the moon), wings (feathered wings sprout from its back)"
+    },
+    {
+      "id": "hologram",
+      "name": "Hologram",
+      "means": "a small round projector on a wooden table, about the size of a dinner plate, casting a glowing photo above it about as wide as Maya's shoulders. Channel: flag (a stamp marks the photo as made up, in the made-up colour)"
+    },
+    {
+      "id": "magnifier",
+      "name": "Magnifier",
+      "means": "a magnifying glass with a round lens and a handle, about 25 cm long, held in Maya's hand"
+    },
+    {
+      "id": "book",
+      "name": "Book",
+      "means": "a real printed book opened flat, about 30 cm wide, a little wider than the tablet. Channel: check (the matching page is found and ticked in the checked colour)"
+    }
+  ],
+  "plan": "graph",
+  "approach": "paper-2d",
+  "planRefs": [
+    {
+      "src": "refs/gemini_generated_image_p6ch9jp6ch9jp6ch-1794001472519.jpg"
+    }
+  ],
+  "brief": {
+    "topic": "This updated 2-minute script removes technical jargon (\"data,\" \"patterns,\" \"binary,\" \"hallucinations\") and replaces it with concrete, everyday concepts—like puzzle pieces, clues, and mix-ups—tailored for 9-to-12-year-olds across the 10-scene visual timeline.\n\nScene 1: AI Everywhere! [0:00 - 0:12]\n\nVisual: Maya sits on her bedroom rug with her tablet as a glowing spaceship pops out. Granibot waves next to her.\n\nNarration (VO): \"Ever wonder how your favorite app guesses the exact video or space game you want next? Or how video game characters react to your moves? That’s not magic—it’s AI, short for Artificial Intelligence! Meet Granibot, your guide to how smart machines work.\"\n\nScene 2: How AI Thinks [0:12 - 0:24]\n\nVisual: In the bedroom, Maya’s thought bubble shows a heart and music notes, while Granibot’s screen shows shapes and numbers.\n\nNarration (VO): \"Think of AI like a super-fast digital helper. Unlike you, Granibot doesn't have a real brain, feelings, or a heart. It doesn't 'think' the way humans do. Instead, AI is a computer program built to be a champion at spotting clues!\"\n\nScene 3: Practice Makes Perfect! [0:24 - 0:36]\n\nVisual: Outdoors in the backyard, Granibot quickly sorts flying pictures into boxes labeled \"Cats,\" \"Dogs,\" and \"Cars\" while Maya cheers.\n\nNarration (VO): \"How does it get so good at spotting clues? By practicing! Just like you practiced riding a bike or beating a game level, AI practices by sorting through millions of pictures—noticing that dogs have floppy ears and cars have wheels.\"\n\nScene 4: Learning from Millions [0:36 - 0:48]\n\nVisual: Maya and Granibot ride a flying book through a giant, glowing magical library with books soaring around them.\n\nNarration (VO): \"Imagine reading a million books or looking at a million drawings in just one second! AI zooms through giant libraries of stories, songs, and photos created by humans, remembering how words and pictures fit together like a giant puzzle.\"\n\nScene 5: Helpful Partner! [0:48 - 1:00]\n\nVisual: Floating on an asteroid in outer space, Granibot helps Maya paint a glowing galaxy on an easel.\n\nNarration (VO): \"Once it finishes practicing, AI can be an awesome creative partner! It can help you brainstorm a story, paint a galaxy, learn a new language, or solve tricky science mysteries. It’s a tool that works with you, not instead of you.\"\n\nScene 6: Oops! Mistakes! [1:00 - 1:12]\n\nVisual: In a silly, upside-down purple jungle, a dizzy Granibot accidentally creates a flying cow and a fish with bird wings while Maya laughs.\n\nNarration (VO): \"Here’s the catch: because AI is just guessing which puzzle piece goes next, it doesn't actually know what is real! Sometimes it gets totally confused and mixes things up—making up fake facts that sound true, or drawing a cow with wings!\"\n\nScene 7: Is This Real? [1:12 - 1:24]\n\nVisual: Inside a mysterious forest, Maya uses a magnifying glass to inspect a hologram of Granibot dressed as a cowboy on Mars.\n\nNarration (VO): \"That means you can’t believe everything you see online. Whenever an app gives you an answer or shows you a wild photo, switch on your detective brain! Ask yourself: 'Does this make sense? Could a computer have faked this?'\"\n\nScene 8: Stay Smart! [1:24 - 1:36]\n\nVisual: Back in the room, Maya checks a glowing tablet screen and points out a question to her dad.\n\nNarration (VO): \"Being a smart detective means never letting AI do your thinking for you. If you use it to skip your homework, your own brain misses out on the workout! Use AI to spark ideas, but always check the facts.\"\n\nScene 9: Check Together! [1:36 - 1:48]\n\nVisual: Maya’s dad kneels on the rug next to Maya and Granibot, comparing the tablet screen to a real open book.\n\nNarration (VO): \"And remember the number one rule: team up with a parent, teacher, or trusted adult when using AI. Grown-ups can help you double-check answers in real books and make sure you never share private info with a machine.\"\n\nScene 10: Keep Exploring! [1:48 - 2:00]\n\nVisual: Out on the sunny wooden deck by the treehouse, Maya, her dad, and Granibot all give a big thumbs-up.\n\nNarration (VO): \"AI is an amazing invention, but your curious, creative human brain is still the boss. Team up, ask big questions, and keep exploring safely!\"",
+    "minutes": 2,
+    "language": "English"
+  },
+  "review": {
+    "revision": 0,
+    "findings": []
+  },
+  "guidance": {
+    "prompt": 9,
+    "hash": "1d82c166c449",
+    "cards": [
+      "p01@1",
+      "p02@1",
+      "p03@1",
+      "p05@1",
+      "p06@1",
+      "p07@1",
+      "p08@1",
+      "p09@1"
+    ],
+    "engine": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "at": 1794001838440,
+    "cost": 1.0566292000000002
+  },
+  "sequence": {
+    "notes": [
+      {
+        "id": "mw5p0oan9xya",
+        "n": 2,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[content] The playroom is nearly empty. The top half of the frame is bare wall, and there's only one small faded shelf at the left. The creator's room is packed and cosy: a tall cubby shelf of coloured blocks and triangle toys behind Maya, a low toy cabinet with pink and yellow bins, a teddy bear and a toy truck, and pastel pink/teal wall art in the upper corners. Fill the wall behind and between the characters with those props, at full colour rather than faded.\n[Reference: img-mw5p0oal-cdd3, cut from img-mw5ozno9-31c1]\n[Area: x 0–60%, y 0–66% of the frame]",
+        "image": "refs/review-img-mw5p0oal-cdd3.jpg",
+        "images": [
+          "refs/review-img-mw5p0oal-cdd3.jpg"
+        ],
+        "at": 1794012997631,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794014337259,
+          "reply": "I filled the playroom in full colour, in its board type. At the left is a tall cream cubby shelf of coloured blocks, triangle toys, a ring stacker, a blue box and a yellow bin of balls. There are pink/teal prints in the upper-left and upper-right corners. At the right is a low teal cabinet with pink and yellow bins, with a teddy bear and a toy truck on top. The window gave way to the corner art, a"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794014423651,
+            "text": "At 11.5 s the room is full and in full colour. It has a cream cubby shelf with triangles, blocks, a ring stacker and bins, pink/teal prints in both upper corners, and a teal cabinet with pink/yellow bins, a teddy and a truck. It reads as the creator's playroom.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5p0qqdo9iq",
+        "n": 3,
+        "start": 7.1,
+        "end": 8.1,
+        "text": "[content] The glowing blue rocket sits stuck beside Maya's right ear for the whole scene. It reads as an earring or a glitch, not as the tablet's guess. In the creator's picture the tablet projects a soft cyan light beam up to a floating hologram card (a rounded, glowing frame showing a spaceship video) beside her head. Have the rocket rise out of the tablet on \"guesses the next video\" and settle as a floating hologram card with a light beam joining it to the screen.\n[Reference: img-mw5p0qqd-1cd0, cut from img-mw5ozno9-31c1]\n[Area: x 53–61%, y 35–47% of the frame]",
+        "image": "refs/review-img-mw5p0qqd-1cd0.jpg",
+        "images": [
+          "refs/review-img-mw5p0qqd-1cd0.jpg"
+        ],
+        "at": 1794013000789,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794014334897,
+          "reply": "The rocket by her ear is gone. On \"next\" (guesses the next video) the suggestion now rises out of the tablet and settles as a floating hologram card: a rounded, glowing cyan frame with a pink flying saucer among stars. A soft cyan beam of light joins it to the top of the screen. It sits beside Maya's head and, once Granibot is there, between the two of them. This is in the tablet type; the card's "
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794014423071,
+            "text": "I checked 1–14 s. The rocket by her ear is gone. By ~1.8 s a rounded, glowing cyan hologram card with a pink saucer floats beside Maya's head, and a soft cyan beam joins it to the tablet. It matches panel 1 of the picture.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5p0vqjxwa9",
+        "n": 5,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[content] Maya's outfit isn't the creator's. She wears a plain white shirt, and her legs are one blue blob. In the picture she wears a pink-and-white horizontally striped tee, teal-blue jeans with crossed legs you can read as two legs, and red sneakers with white soles. Hold the tablet tilted toward her, as in the picture. Change it in her component code so she's the same in every scene.\n[Reference: img-mw5p0vqi-7a03, cut from img-mw5ozno9-31c1]\n[Area: x 22–52%, y 54–83% of the frame]",
+        "image": "refs/review-img-mw5p0vqi-7a03.jpg",
+        "images": [
+          "refs/review-img-mw5p0vqi-7a03.jpg"
+        ],
+        "at": 1794013007275,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794014341347,
+          "reply": "I changed Maya in her board type, so it shows in every scene. Her tee now has pink-and-white stripes, sleeves included. Her jeans are teal-blue, and sitting cross-legged each shin crosses in front to the opposite red trainer (white soles), so they read as two legs. In guess@v1 the tablet is tilted toward her (rot -0.16, plus a new 'tilt' param that leans the screen back)."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794014425187,
+            "text": "At 11.5 s Maya's sleeves and shoulders have pink-and-white stripes. Her teal jeans read as two crossed shins, her red trainers have white soles, and the tablet tilts toward her. Close enough to the picture.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5rjtaja964",
+        "n": 7,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[content] Granibot's build is off from the creator's. Here he's a tall upright block about 1.3× Maya's height, with head and body the same width stacked like a fridge. He fills the right half and his waving hand covers the teddy bear. In the picture he's about Maya's size and sits low on the rug. His big rounded-square head is clearly wider than his small body, with round ear discs at the sides and a small fin/antenna on top. His short legs stick forward with dark grey feet. Change his component so the head is wide and the body small and short with a short neck gap, and give him the antenna fin. In this scene, scale him so his head top is level with the top of Maya's hair (about y 25%). Leave the teddy bear and truck clear.\n[Reference: img-mw5rjtai-34a8, cut from img-mw5rigpr-d4ab]\n[Area: x 53–83%, y 22–83% of the frame]",
+        "image": "refs/review-img-mw5rjtai-34a8.jpg",
+        "images": [
+          "refs/review-img-mw5rjtai-34a8.jpg"
+        ],
+        "at": 1794017249803,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794017916848,
+          "reply": "Reshaped Granibot in the look's granibot() (the board's turn), so the change holds in every scene. He has a big wide rounded-square head (about 1.5× his body's width), a small short body, a short neck gap, a fin antenna on top, round ear discs, and short legs sticking forward on dark grey feet. Here he's at sc 2.5 with his head top level with Maya's hair (about y 25%). He now waves with the hand t"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794017981964,
+            "text": "At 11.5 s Granibot's wide rounded-square head is clearly wider than his small body. He has the fin antenna, ear discs and dark grey feet, his head top is about level with Maya's hair, and the teddy bear is clear. This now reads as the creator's robot.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5rjw32kbhq",
+        "n": 8,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[content] Maya's arms read wrong. Two thick brown forearms cross in an X under the tablet, with a brown ball where they meet, so the tablet seems to float at her chest strapped on by a pretzel. In the picture she holds the tablet low in her lap in both hands. Her striped sleeves come down each side and her small hands grip its left and right edges. Nothing crosses under it. In her component, put one hand on each side edge of the tablet, drop it to just above her crossed legs, and remove the crossing forearms and the ball.\n[Reference: img-mw5rjw32-7d7a, cut from img-mw5rigpr-d4ab]\n[Area: x 27–43%, y 52–76% of the frame]",
+        "image": "refs/review-img-mw5rjw32-7d7a.jpg",
+        "images": [
+          "refs/review-img-mw5rjw32-7d7a.jpg"
+        ],
+        "at": 1794017253422,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794017918274,
+          "reply": "Added a 'lap' arm pose to person(): her striped sleeves come down each side and a small hand sits on each side edge of the tablet. Maya uses it in this scene, so the crossed forearms and the ball are gone. The tablet drops to just above her crossed legs (y 590), and the AI tag's leader and the focus ring follow it."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794017983211,
+            "text": "At 11.5 s the crossed forearms and the ball are gone. Her striped sleeves come down each side and a hand holds each side edge of the tablet, which sits low, just above her crossed legs.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5rjypc7e88",
+        "n": 9,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[content] Maya's face doesn't match the creator's character. Her eyes are tiny black dots lost inside the red glasses, and her mouth is a thin line. In the picture her eyes are large, with white whites and big dark-brown irises, each with a white catch-light, filling most of the round glasses. The frames are thinner and plum/magenta. She has a wide open smile showing a little white. Change it in her component so she's the same in every scene.\n[Reference: img-mw5rjypc-3bc8, cut from img-mw5rigpr-d4ab]\n[Area: x 29–42%, y 30–48% of the frame]",
+        "image": "refs/review-img-mw5rjypc-3bc8.jpg",
+        "images": [
+          "refs/review-img-mw5rjypc-3bc8.jpg"
+        ],
+        "at": 1794017256816,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794017919601,
+          "reply": "Changed in person() (the board's turn) for Maya, so she looks the same in every scene. She has big eyes that fill the glasses: white whites, big dark-brown irises and a white catch-light in each. The frames are thinner and plum-magenta, and her smile is wide and open with a little white showing."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794017984754,
+            "text": "At 11.5 s her eyes are big, with whites, dark-brown irises and catch-lights, and they fill the thinner plum frames. Her smile is wide and open with a little white. This matches the reference face.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5rk1je3z67",
+        "n": 10,
+        "start": 9.4,
+        "end": 10.4,
+        "text": "[layout] The hologram card collides with Granibot. As he comes in (9.4 s) his head covers the card, and from 9.6 s on the card's right edge touches his left ear disc (about x 54–56%). In the picture the card floats free in open wall between the two heads. Move the card's settled spot up and left, over Maya's right shoulder (centre about x 42%, y 22%), before Granibot appears. Keep a clear gap of wall between the card and his head the whole time, with the beam still running down to the tablet.\n[Reference: img-mw5rk1jd-39b1, cut from img-mw5rigpr-d4ab]\n[Area: x 44–60%, y 24–44% of the frame]",
+        "image": "refs/review-img-mw5rk1jd-39b1.jpg",
+        "images": [
+          "refs/review-img-mw5rk1jd-39b1.jpg"
+        ],
+        "at": 1794017260490,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794017914614,
+          "reply": "Moved the card's settled spot up and left over Maya's right shoulder (tab cardX 46, cardY −132: it now settles at about x 42%, y 27%), with the beam still running down to the tablet. Granibot is narrower now, he sits a little further right (x 1095), and he waves with the arm toward Maya. Together that leaves a clear gap of wall between the card and his head and hand from 9.3 s to the end. I left t"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794017980445,
+            "text": "Checked 9.2–10.4 s and 11.5 s. The card settles over Maya's right shoulder at about x 43%, y 27%. There's clear wall between it and Granibot's head and waving hand the whole time he's in, and the beam still reaches the tablet.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5rk4d2tr0a",
+        "n": 11,
+        "start": 0,
+        "end": 18,
+        "text": "[style] Across the board, the finish is still flatter and heavier than the creator's picture. Every shape has the same thick navy outline. Maya's skin, hair and clothes are single flat fills, and the furniture and props have no form shading. In the picture the outlines are thinner and dark brown, and get thinner on inner details. Every rounded surface has a soft shade side away from a warm upper-left light, plus a soft highlight on top. That means Maya's cheeks, curls and sleeves, Granibot's head and limbs (bright orange to burnt orange), and the shelf, cabinet and teddy too. Soft oval contact shadows sit under the characters on the rug. Thin the shared outline in the look and add the shade side and highlight in each component's code.\n[Reference: img-mw5rk4d2-a254, cut from img-mw5rigpr-d4ab]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw5rk4d2-a254.jpg",
+        "images": [
+          "refs/review-img-mw5rk4d2-a254.jpg"
+        ],
+        "at": 1794017264150,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794017450851,
+          "reply": "In the look's turn, the shared outline is now a thin deep brown (P.ink #3a2318, lineW 3.6→2.3; inner details keep their smaller share), and groundShadow is a soft oval that fades out at the edge. In the part code, Granibot's redrawn limbs follow lineW, and the shading in maya, granibot, tablet and playroom has a fuller shade side away from the upper-left light (bright orange to burnt orange on Gra"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794017954133,
+            "text": "Checked guess at 3 s and 12 s, no-brain at 5 s, and sorting at 2, 7 and 11 s. The outlines are now thin and deep brown in every scene, and inner details are finer. Granibot shades from bright orange on its lit upper-left to burnt orange on the shade side, with highlights on its head and limbs. Maya's curls, sleeves and cheeks have a soft shade side. The shelf, cabinet, teddy and rug have form shading, and soft oval contact shadows sit under both characters. All of this is close to the creator's picture, and nothing in the redrawn limbs or shading broke.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5rzns0nrlu",
+        "n": 12,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[layout] Since the card moved left, the cyan beam from the tablet up to the card runs straight across Maya's face. It tints her right eye, glasses and mouth cyan from about 8.6 s to the end. In the picture the beam rises from the tablet past her face, up and to the right of her cheek, and never covers her eyes. Start the beam at the tablet's top-right corner and angle it up to the card's bottom-left corner. Or narrow it, or nudge the card a little right (centre about x 46%) while keeping the gap to Granibot, so the beam passes right of her face (x ≥ 44% at eye height, y 37%).\n[Reference: img-mw5rznrz-4faf, cut from img-mw5rigpr-d4ab]\n[Area: x 30–45%, y 30–60% of the frame]",
+        "image": "refs/review-img-mw5rznrz-4faf.jpg",
+        "images": [
+          "refs/review-img-mw5rznrz-4faf.jpg"
+        ],
+        "at": 1794017989152,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794018075188,
+          "reply": "Narrowed the beam: it now runs from the tablet's top-right corner to the card's bottom-left corner (this scene's own copy of the tablet). The card moved right (cardX 46 → 82), and there is still a clear gap to Granibot. From 8.6 s to the end the beam rises past the right edge of her hair, clear of her eyes, glasses and mouth."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794018094901,
+            "text": "Checked at 7, 8.6, 9, 9.5, 10, 11.5 and 13 s. The beam now runs narrow from the tablet's top-right corner to the card's bottom-left corner. While Maya is centred, and after she slides left, it rises past the right edge of her hair (about x 41–45% at eye height) and never covers her eyes, glasses or mouth. The card still sits clear of Granibot. It matches the reference: the beam goes up beside her face, not across it. The fix broke nothing else that I could see.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5s41rrawjs",
+        "n": 13,
+        "start": 9.45,
+        "end": 10.45,
+        "text": "[motion] Granibot pops in. At 9.3 s he isn't there, and at 9.45 s he's at full size. In those same ~0.15 s Maya, the tablet, the card and the AI tag all jump left. Give his entrance about 0.6–0.8 s on \"like Granibot\", with ease-out: he rolls in from the right edge, or pops up with a small squash-and-settle. Have Maya and the card slide left over the same stretch, so nothing jumps in a single frame.\n[Area: x 55–81%, y 18–82% of the frame]",
+        "at": 1794018193911,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794018583376,
+          "reply": "Granibot now rolls in from the right edge over 0.75 s from 9.05 s (at.x 1780 → 1095, ease-out) while he grows in. Maya, the tablet with its card, and the AI tag slide left over the same 0.75 s with the same ease-out. The clips are now set to fixed times, because the unmatched word refs were squeezing them into one frame. His wave starts once he has landed."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794018642586,
+            "text": "I checked 9.05–9.85 s. Granibot now slides in from the right edge with an ease-out. He is cut by the edge at 9.1 s, part-way in at 9.15–9.25 s and settled by 9.85 s. Maya, the tablet, the card and the AI tag slide left over the same stretch, so nothing jumps in one frame. The wave starts after he lands.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5s4akqxj9d",
+        "n": 16,
+        "start": 0,
+        "end": 18,
+        "text": "[colour] The whole frame is duller and dustier than the creator's picture. A grey paper grain lies over everything. The wall is a muted pinkish beige and the rug's white is greyish, so the playroom looks faded. The creator's picture is bright and sunny: a warm cream-peach wall lit from the upper left, a clean white rug, and saturated pastel props (pink, teal, yellow, lilac) plus a vivid orange robot. Lift the brightness and saturation in the look's palette, warm the wall toward cream-peach, and make the rug base clean white. Cut the grain right down, to barely visible.\n[Reference: img-mw5s4akp-cbb8, cut from img-mw5s325t-99d1]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw5s4akp-cbb8.jpg",
+        "images": [
+          "refs/review-img-mw5s4akp-cbb8.jpg"
+        ],
+        "at": 1794018205322,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794018298196,
+          "reply": "In the look's turn, used by every scene: the palette is brighter and more saturated (cream-peach wall #ffe6c9, coral-peach floor, clean white rug base #fffdf9, stronger pink/teal/butter/lilac pastels, bluer sky, greener grass). The overlay adds soft warm sunlight from the upper left, the grain is cut from .06 to .012 so it barely shows, and the vignette from .14 to .04. In the playroom type, the r"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794018617164,
+            "text": "Checked @board:how-granibot-guesses/guess at 1, 6, 11 and 16 s against the creator's picture. The wall is now a warm cream-peach and the rug base is clean white. The floor is coral-peach and the props are clear, saturated pastels: lilac and teal triangles, pink and butter drawers, a teal cabinet. The robot is a vivid orange. The grain barely shows and the vignette is light, so the room reads bright and sunny like the reference, not faded.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5toc6o8r7t",
+        "n": 17,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[redraw] Granibot's arms and legs aren't built like the creator's robot. Each arm is a long hose of half-transparent orange sausages, and you can see darker seams where they overlap. The arms hang down past his hips to grey claw hands. His legs are orange knee lumps sitting on two flat grey discs, which read as a grey platform under him. In the picture his arms are short and chunky and opaque: a solid orange upper arm, a grey elbow joint, a solid forearm, and a dark grey mitten hand at about chest-to-hip height. His short legs stick forward, each an opaque orange tube ending in a rounded dark-grey foot. Redraw the limbs in his component from the picture, fully opaque with no overlapping alpha, and remove the grey discs.\n[Reference: img-mw5toc6n-2ce7, cut from img-mw5thylp-8b1f]\n[Area: x 56–81%, y 52–86% of the frame]",
+        "image": "refs/review-img-mw5toc6n-2ce7.jpg",
+        "images": [
+          "refs/review-img-mw5toc6n-2ce7.jpg"
+        ],
+        "at": 1794020820144,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794022320186,
+            "text": "The arms are fixed: an opaque orange upper arm, a grey elbow, a forearm and a dark mitten at hip height, with no seams. That part is right. The legs are still built unlike the picture. Both thighs rise from the middle of his crotch and meet in a peak, like an upside-down V or a tent. The shins then run down and out to grey feet that lie sideways at the far left and right, shaped like the hands. In the picture (x 16–26%, y 12–31%) each leg starts at its own hip, with a gap of rug between the two legs. Each is a short, chunky orange tube that points forward and down toward the viewer, splayed into a slight V. Each ends in a big rounded dark-grey foot seen from the front: a rounded boot toe or sole facing us, at the bottom left and right of the body. Redraw the legs in granibot() so they look like that. They must not meet in the middle, and the feet should not look like copies of the hands.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1794022926061,
+            "text": "The arms are right now: solid orange upper arm, grey elbow, solid forearm and grey mitten hand, with no see-through seams. The legs still don't read like the picture. At 11.5 s (and 15 and 17.5 s), his lower half is a pile of lumps squeezed inside his body's width. On the left is one bright orange ball, on the right an orange knob, both with grey caps underneath. His grey mitten hands rest right on top of them, so you can't tell hand from leg. The part held over the picture shows the same thing: two short orange stubs pointing straight down between the hands.\n\nIn the creator's picture (panel 1, the robot's lower half), the legs splay out wide, wider than his body. Each has a short dark grey thigh joint coming out of the bottom of the body. Then comes a big opaque orange boot-shaped lower leg, angled about 30–40° out to its side and toward the viewer, with a rounded sole facing us. The two boots sit well apart, with rug showing between them, and the outer boot reaches past the hand on that side. The hands hang beside the legs, at the sides of the hips, not on top of them.\n\nRedraw _botLegs that way: splay the legs out past the hips, make each boot about as big as his hand or bigger, and move the resting hands out and up a little so they stop covering the legs.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1794023375393,
+            "text": "Better: the limbs are opaque now, the seams are gone, and the arms read as orange upper arm, grey elbow, orange forearm and a dark grey mitten at hip height. But the legs still aren't built like the creator's robot. His silhouette overlaps the picture only about 23% (width over height 0.66 against 0.95). In the picture he sits with his legs splayed wide in a V. From under his body each leg runs out to the side past his hips, with a dark grey knee joint partway along. It ends in a chunky orange boot that points outward, resting flat on the rug well outside his body's width, beside his hands. Here both legs drop straight down inside his body's width to two big orange ovals stacked under him. They read as balls or a platform he stands on, not legs sitting forward on the floor. The arms are also thinner than the picture's chunky ones. Redraw _botLegs from the picture: legs splayed out to the sides with a grey knee joint, and boots on the rug outside his hip line, so he gets the picture's wide, low, seated silhouette.",
+            "verdict": "reopened"
+          }
+        ]
+      },
+      {
+        "id": "mw5tonqjdcuw",
+        "n": 18,
+        "start": 11.5,
+        "end": 12.5,
+        "text": "[redraw] Maya's lower body isn't built like the creator's. Her crossed legs are one big blue pillow, wider than her shoulders. It swallows her torso, so only a sliver of striped tee shows above the tablet, and just the red sneaker tips poke out from underneath. In the picture her striped tee shows down to her waist. Below it her crossed legs read as two teal-jean shins, one crossing in front of the other, about as wide as her shoulders plus a little. Each red sneaker with its white sole sits clearly at the side, in front of the opposite knee. Redraw her seated legs in her component from the picture, so it holds in every scene.\n[Reference: img-mw5tonqi-319f, cut from img-mw5thylp-8b1f]\n[Area: x 21–50%, y 54–83% of the frame]",
+        "image": "refs/review-img-mw5tonqi-319f.jpg",
+        "images": [
+          "refs/review-img-mw5tonqi-319f.jpg"
+        ],
+        "at": 1794020835115,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794022147021,
+          "reply": "Redrew Maya's seated legs in the board's person(), so the change holds in every scene. Her knees now reach only a little past her shoulders, where the old pillow reached about 1.5 times as far. The legs sit lower, so her striped tee shows down to her waist. They are two round teal-jean shins slanting across each other, the front one over the back. Each red trainer, with a white sole and laces, now"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794022315909,
+            "text": "Checked at 11.5 s and on maya's specimen sheet next to the picture (x 6–14%, y 11–31%). Her striped tee now shows down to her waist. Below it, two teal-jean shins cross, one over the other, about as wide as her shoulders plus a little. A red trainer with a white sole sits clearly at each side, as in the picture. The pillow is gone. Her legs read right in no-brain too.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5tonrylxx2",
+        "n": 19,
+        "start": 0,
+        "end": 18,
+        "text": "[redraw] Across the look, the outlines are almost gone, so the frame reads as soft-gradient vector art rather than the creator's outlined cartoon. The shelf, cabinet, rug, picture frames, teddy, Maya's hair and Granibot's head have no visible line. In the picture every character and prop has a clear, even dark-brown outline (about 3–4 px at 1920 wide), a little thinner on inner details, over cel-like shading: one soft shade side and a highlight. Bring a visible dark-brown outline back to every shape in the look's shared drawing, keeping the current palette and shading.\n[Reference: img-mw5tonry-262d, cut from img-mw5thylp-8b1f]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw5tonry-262d.jpg",
+        "images": [
+          "refs/review-img-mw5tonry-262d.jpg"
+        ],
+        "at": 1794020835166,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794021392044,
+          "reply": "Outlines are back across the look. In the board's turn I took ownership of inkFill and limb, which every part fills with, and they now draw an even dark-brown line (#4a2a1f) over the current shading. It is about 3.4 px at 1920 wide (lineW raised from 2.3 to 2.8), thinner on inner details, and deeper on dark fills like hair and the screen. A character scaled up 2.5× keeps nearly the props' weight. "
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794022241952,
+            "text": "Checked guess at 3 s and 12 s, no-brain at 6 s, sorting at 1–12.5 s, and the granibot part against the picture's Granibot (x 17–26 %, y 12–30 %). Every shape now has an even dark-brown outline (#4a2a1f) over the soft shade and highlight: the shelf and its toys, the cabinet, rug, frames, teddy, truck, Maya's hair, glasses and clothes, Granibot's head, ears, body and limbs, and the fence, bushes and bunting in the garden. The weight is close to the picture's, thinner on inner details such as the chest panel and face, and the palette is unchanged. The frames now read as the outlined cartoon in the picture.",
+            "verdict": "accepted"
+          }
+        ]
+      }
+    ],
+    "lastNote": 19
+  }
+}

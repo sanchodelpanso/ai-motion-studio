@@ -13,7 +13,7 @@ import { APP_NAME } from './nav.ts';
 import { rememberOpened } from './recent.ts';
 import ShareButton from './SharePanel.tsx';
 import StoryboardsPage from './Storyboards.tsx';
-import type { StoryboardDoc, StoryboardPatch } from './types.ts';
+import { frameStyle, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { writeUI } from './ui-state.tsx';
 
 export default function StoryboardPage() {
@@ -59,7 +59,8 @@ function BoardPage({ name }: { name: string }) {
   const refresh = useCallback(() => { if (name) loadDoc(name); }, [name, loadDoc]);
 
   return (
-    <div className="sb">
+    // (the board's frame shape, which every player and still on the page is laid out in)
+    <div className="sb" style={frameStyle(doc)}>
       <TopBar section="storyboards" engine>
         <nav className="crumbs" aria-label={tr('Where you are')}>
           <a href="/storyboard.html">{tr('Storyboards')}</a>

@@ -1,0 +1,1033 @@
+{
+  "version": 1,
+  "id": "oak-living-reel",
+  "plan": "graph",
+  "approach": "reel",
+  "title": "Reel: Oak & Linen",
+  "kicker": "A 15-second vertical reel",
+  "lede": "A warm Japandi open-plan room furnishes itself to music, built in 3D from four reference renders.",
+  "source": "A reel: one 3D scene from the creator's reference pictures, reviewed and fixed by the review loop.",
+  "duration": 15,
+  "legend": [],
+  "categories": {
+    "reel": {
+      "label": "Reel",
+      "color": "#c39a6d"
+    }
+  },
+  "chapters": [
+    {
+      "id": "reel",
+      "name": "Reel",
+      "title": "Oak & Linen"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "room",
+      "title": "The room comes together",
+      "short": "Room",
+      "start": 0,
+      "end": 15,
+      "category": "reel",
+      "chapter": "reel",
+      "dim": "3d",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p1",
+          "pause": "The hook: late-morning sun pours through the tall black-framed glass doors at the back right, sheer linen curtains breathing; the room is bare (the kitchen and its oak column are built in, nothing else); the camera is already gliding low across the sunlit chevron floor toward the light.",
+          "seconds": 1.5
+        },
+        {
+          "id": "p2",
+          "pause": "The living area furnishes itself on the bars as the camera arcs round it: the rug unrolls, the sofa settles onto it, then the lounge chair and the coffee table.",
+          "seconds": 4
+        },
+        {
+          "id": "p3",
+          "pause": "The camera turns toward the kitchen wall: the dining table settles, its four chairs land on the beats, the pendant comes down on its rod above the table.",
+          "seconds": 3
+        },
+        {
+          "id": "p4",
+          "pause": "The details complete it: the fig grows up in the window corner, the sideboard settles with its ceramics, the art slides onto the wall, the swing-arm lamp swings out.",
+          "seconds": 2.5
+        },
+        {
+          "id": "p5",
+          "pause": "On the bar the lamps come on together (pendant, sconces, wall lamp) and the camera settles into the hero view of the whole room, like the main reference cropped tall, drifting slowly to the end.",
+          "seconds": 4
+        }
+      ],
+      "visuals": [],
+      "motion": [],
+      "composition": "",
+      "onScreen": [],
+      "thumb": 0.9,
+      "draft": {
+        "nodes": [
+          {
+            "id": "room",
+            "type": "room",
+            "about": "the open-plan room: chevron oak floor, limewashed walls, a soft ceiling with downlights; tall black-framed glass doors on the back wall's right half and one on the right wall near the back, the garden outside"
+          },
+          {
+            "id": "curtains",
+            "type": "curtains",
+            "about": "sheer linen curtains hanging floor to ceiling from the bulkhead at both glass doors, gathered to the sides, glowing with the light, always breathing"
+          },
+          {
+            "id": "kitchen",
+            "type": "kitchen",
+            "about": "the kitchen along the back wall's left half: oak base cabinets with a dark stone worktop, the wall of tall narrow ribbed tiles to the ceiling, the rounded cream hood, a black tap and a black kettle"
+          },
+          {
+            "id": "tall-cabinets",
+            "type": "tall-cabinets",
+            "about": "the tall oak cabinet column between the kitchen and the glass doors, floor to ceiling, two black built-in ovens in it"
+          },
+          {
+            "id": "sconce-left",
+            "type": "sconce",
+            "about": "an opal globe sconce on a short black arm on the tile wall, left of the hood"
+          },
+          {
+            "id": "sconce-right",
+            "type": "sconce",
+            "about": "the same sconce right of the hood"
+          },
+          {
+            "id": "rug",
+            "type": "rug",
+            "about": "the flecked cream woven rug under the living area"
+          },
+          {
+            "id": "sofa",
+            "type": "sofa",
+            "about": "the oat boucle sofa with its back to the glass doors, a rust pillow and a taupe one"
+          },
+          {
+            "id": "lounge-chair",
+            "type": "lounge-chair",
+            "about": "the cocoa boucle lounge chair on its sculpted walnut frame, angled toward the sofa"
+          },
+          {
+            "id": "coffee-table",
+            "type": "coffee-table",
+            "about": "the round dark wood coffee table on three cylinder legs, two stacks of books and a stoneware bowl on it"
+          },
+          {
+            "id": "dining-table",
+            "type": "dining-table",
+            "about": "the pale oak dining table on splayed legs in front of the kitchen, pampas in a white fluted vase and a glass carafe on it"
+          },
+          {
+            "id": "chair-1",
+            "type": "dining-chair",
+            "about": "a chair at the table: curved walnut back, taupe seat, black steel frame"
+          },
+          {
+            "id": "chair-2",
+            "type": "dining-chair",
+            "about": "a chair at the table"
+          },
+          {
+            "id": "chair-3",
+            "type": "dining-chair",
+            "about": "a chair at the table, across"
+          },
+          {
+            "id": "chair-4",
+            "type": "dining-chair",
+            "about": "a chair at the table, across"
+          },
+          {
+            "id": "pendant",
+            "type": "pendant",
+            "about": "the opal globe pendant on an angled black rod from the ceiling above the table"
+          },
+          {
+            "id": "fig",
+            "type": "fig-tree",
+            "about": "a fiddle-leaf fig in the corner by the glass doors, as tall as the doors"
+          },
+          {
+            "id": "sideboard",
+            "type": "sideboard",
+            "about": "the low oak sideboard against the right wall, three drawers and an open shelf, ceramics and books on top"
+          },
+          {
+            "id": "art",
+            "type": "wall-art",
+            "about": "the abstract earth-toned canvas in a thin oak frame above the sideboard"
+          },
+          {
+            "id": "wall-lamp",
+            "type": "wall-lamp",
+            "about": "the black swing-arm wall lamp beside the glass doors, its cord running down to the floor"
+          }
+        ],
+        "clips": [
+          {
+            "target": "rug",
+            "verb": "enter",
+            "part": "p2",
+            "word": 0
+          },
+          {
+            "target": "sofa",
+            "verb": "enter",
+            "part": "p2",
+            "word": 0
+          },
+          {
+            "target": "lounge-chair",
+            "verb": "enter",
+            "part": "p2",
+            "word": 0
+          },
+          {
+            "target": "coffee-table",
+            "verb": "enter",
+            "part": "p2",
+            "word": 0
+          },
+          {
+            "target": "dining-table",
+            "verb": "enter",
+            "part": "p3",
+            "word": 0
+          },
+          {
+            "target": "chair-1",
+            "verb": "enter",
+            "part": "p3",
+            "word": 0
+          },
+          {
+            "target": "chair-2",
+            "verb": "enter",
+            "part": "p3",
+            "word": 0
+          },
+          {
+            "target": "chair-3",
+            "verb": "enter",
+            "part": "p3",
+            "word": 0
+          },
+          {
+            "target": "chair-4",
+            "verb": "enter",
+            "part": "p3",
+            "word": 0
+          },
+          {
+            "target": "pendant",
+            "verb": "enter",
+            "part": "p3",
+            "word": 0
+          },
+          {
+            "target": "fig",
+            "verb": "enter",
+            "part": "p4",
+            "word": 0
+          },
+          {
+            "target": "sideboard",
+            "verb": "enter",
+            "part": "p4",
+            "word": 0
+          },
+          {
+            "target": "art",
+            "verb": "enter",
+            "part": "p4",
+            "word": 0
+          },
+          {
+            "target": "wall-lamp",
+            "verb": "enter",
+            "part": "p4",
+            "word": 0
+          },
+          {
+            "target": "pendant",
+            "verb": "drive",
+            "part": "p5",
+            "word": 0,
+            "channel": "lit",
+            "to": 1
+          },
+          {
+            "target": "sconce-left",
+            "verb": "drive",
+            "part": "p5",
+            "word": 0,
+            "channel": "lit",
+            "to": 1
+          },
+          {
+            "target": "sconce-right",
+            "verb": "drive",
+            "part": "p5",
+            "word": 0,
+            "channel": "lit",
+            "to": 1
+          },
+          {
+            "target": "wall-lamp",
+            "verb": "drive",
+            "part": "p5",
+            "word": 0,
+            "channel": "lit",
+            "to": 1
+          }
+        ],
+        "dim": "3d"
+      },
+      "shot": {}
+    }
+  ],
+  "entities": [
+    {
+      "id": "room",
+      "name": "Room",
+      "means": "the room's shell: floor, walls, ceiling, the glass doors and the garden outside"
+    },
+    {
+      "id": "curtains",
+      "name": "Curtains",
+      "means": "sheer linen curtains at a glass door, breathing"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "means": "the built-in kitchen run with its ribbed tile wall and rounded hood"
+    },
+    {
+      "id": "tall-cabinets",
+      "name": "Tall cabinets",
+      "means": "the tall oak cabinet column with built-in ovens"
+    },
+    {
+      "id": "sconce",
+      "name": "Sconce",
+      "means": "an opal globe wall light on a black arm; channel lit turns it on"
+    },
+    {
+      "id": "rug",
+      "name": "Rug",
+      "means": "a woven wool rug; it unrolls as it comes in"
+    },
+    {
+      "id": "sofa",
+      "name": "Sofa",
+      "means": "the boucle sofa"
+    },
+    {
+      "id": "lounge-chair",
+      "name": "Lounge chair",
+      "means": "the cocoa boucle lounge chair on a walnut frame"
+    },
+    {
+      "id": "coffee-table",
+      "name": "Coffee table",
+      "means": "the round dark coffee table with what stands on it"
+    },
+    {
+      "id": "dining-table",
+      "name": "Dining table",
+      "means": "the oak dining table with what stands on it"
+    },
+    {
+      "id": "dining-chair",
+      "name": "Dining chair",
+      "means": "a walnut-backed dining chair"
+    },
+    {
+      "id": "pendant",
+      "name": "Pendant",
+      "means": "the opal globe pendant on its angled rod; it comes down from the ceiling; channel lit turns it on"
+    },
+    {
+      "id": "fig-tree",
+      "name": "Fig tree",
+      "means": "a fiddle-leaf fig in a pot; it grows up as it comes in"
+    },
+    {
+      "id": "sideboard",
+      "name": "Sideboard",
+      "means": "the low oak sideboard with ceramics and books on it"
+    },
+    {
+      "id": "wall-art",
+      "name": "Wall art",
+      "means": "a framed abstract canvas"
+    },
+    {
+      "id": "wall-lamp",
+      "name": "Wall lamp",
+      "means": "a black swing-arm wall lamp with its cord; channel lit turns it on"
+    }
+  ],
+  "brief": {
+    "topic": "A 15-second vertical reel of a warm Japandi open-plan kitchen and living room furnishing itself, built in 3D from four reference renders, to music at 120 bpm with no voice and no words on screen.",
+    "minutes": 0.25,
+    "language": "English",
+    "notes": [
+      "Music only, 120 bpm: a beat every 0.5 s, a bar every 2 s.",
+      "Vertical 9:16.",
+      "Match the reference pictures: the room, its furniture, materials and light."
+    ]
+  },
+  "assets": [
+    {
+      "id": "ref-living-wide",
+      "name": "Reference: the whole open-plan room",
+      "kind": "photo",
+      "description": "The main reference and the hero view: the kitchen wall of tall narrow ribbed tiles with a rounded cream hood and an opal globe sconce, a tall oak cabinet column with two built-in black ovens, the oak dining table on splayed legs with walnut chairs, the opal globe pendant on an angled black rod, pampas in a white fluted vase, the oat boucle sofa with a rust pillow, the cocoa boucle lounge chair on a walnut frame, the round dark coffee table on cylinder legs with books and a bowl, a woven cream rug, a fig tree before sheer linen curtains at tall black-framed glass doors, an oak sideboard with ceramics, a black swing-arm wall lamp, chevron oak floor.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793992158388,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/ref-living-wide.jpg",
+        "mime": "image/jpeg",
+        "width": 1952,
+        "height": 1510,
+        "bytes": 643422,
+        "how": "upload",
+        "at": 1793992158388
+      },
+      "query": "the whole open-plan room"
+    },
+    {
+      "id": "ref-living-sofa",
+      "name": "Reference: the living area",
+      "kind": "photo",
+      "description": "The living area from the dining side: the oat boucle sofa (low, rounded arms, rust and taupe pillows), the cocoa boucle lounge chair on its sculpted walnut frame, the round dark wood coffee table on three cylinder legs, the flecked cream rug, the oak sideboard with three drawers and an open shelf, ceramics and books on it, the abstract earth-toned art above it in a thin oak frame, the black swing-arm wall lamp with its cord, the fig tree at the black-framed glass door.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793992158388,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/ref-living-sofa.jpg",
+        "mime": "image/jpeg",
+        "width": 1856,
+        "height": 1670,
+        "bytes": 553884,
+        "how": "upload",
+        "at": 1793992158388
+      },
+      "query": "the living area"
+    },
+    {
+      "id": "ref-window-corner",
+      "name": "Reference: the window corner",
+      "kind": "photo",
+      "description": "The window corner: floor-to-ceiling sheer linen curtains hanging from a ceiling recess, tall black-framed glass doors onto a garden with a timber fence, a fig tree, a black floor lamp, an oat boucle easy chair on oak legs, floating oak shelves with books and ceramics, an oak bench, the dining table with a glass carafe, a ribbed tile kitchen wall with a globe sconce.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793992158388,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/ref-window-corner.jpg",
+        "mime": "image/jpeg",
+        "width": 1856,
+        "height": 1690,
+        "bytes": 740280,
+        "how": "upload",
+        "at": 1793992158388
+      },
+      "query": "the window corner"
+    },
+    {
+      "id": "ref-kitchen-dining",
+      "name": "Reference: the kitchen and dining table",
+      "kind": "photo",
+      "description": "The kitchen and dining seen straight on: the wall of tall narrow ribbed tiles with dark grout, the rounded cream hood, two opal globe sconces on black arms, the opal globe pendant on an angled black rod, oak base cabinets with a dark stone worktop, a black tap and a black kettle, the oak table on splayed legs, four chairs with curved walnut backs and taupe seats on black steel frames, pampas in a white fluted vase, the tall oak column with built-in ovens on the right.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793992158388,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/ref-kitchen-dining.jpg",
+        "mime": "image/jpeg",
+        "width": 1067,
+        "height": 825,
+        "bytes": 135999,
+        "how": "upload",
+        "at": 1793992158388
+      },
+      "query": "the kitchen and dining table"
+    },
+    {
+      "id": "ref-living-wide-2",
+      "name": "ref-living-wide",
+      "kind": "illustration",
+      "description": "Creator's main reference: the hero living view (picture 1)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "ref-living-wide",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793993697275,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/ref-living-wide-2-mw5dj01u.jpg",
+        "mime": "image/jpeg",
+        "width": 1400,
+        "height": 1083,
+        "bytes": 335589,
+        "how": "upload",
+        "at": 1793993697282
+      }
+    },
+    {
+      "id": "grade-fix-airy-daylight-honey-oak",
+      "name": "Grade fix: airy daylight, honey oak",
+      "kind": "illustration",
+      "description": "Hero view at 14.5 s with the look's grade fixed (contrast in display space), brighter fill and bounce, plaster ceiling, finer oak grain, warm walnut, soft overexposed garden.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "query": "Grade fix: airy daylight, honey oak",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793993716917,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/grade-fix-airy-daylight-honey-oak-mw5dkff1.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 1600,
+        "bytes": 151233,
+        "how": "upload",
+        "at": 1793993763854
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/oak-living-reel/grade-fix-airy-daylight-honey-oak-mw5djwtq.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 153088,
+          "how": "upload",
+          "at": 1793993739758
+        },
+        {
+          "src": "scenes/assets/oak-living-reel/grade-fix-airy-daylight-honey-oak-mw5djf7a.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 145354,
+          "how": "upload",
+          "at": 1793993716918
+        }
+      ]
+    },
+    {
+      "id": "ref-kitchen-dining-2",
+      "name": "ref-kitchen-dining",
+      "kind": "illustration",
+      "description": "Creator's kitchen reference (picture 4), the view at 7.5 s",
+      "scenes": [],
+      "format": "jpg",
+      "query": "ref-kitchen-dining",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793993781770,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/ref-kitchen-dining-2-mw5dkt8u.jpg",
+        "mime": "image/jpeg",
+        "width": 1400,
+        "height": 1082,
+        "bytes": 247875,
+        "how": "upload",
+        "at": 1793993781775
+      }
+    },
+    {
+      "id": "kitchen-paler-oak-browner-walnut",
+      "name": "Kitchen: paler oak, browner walnut",
+      "kind": "illustration",
+      "description": "Kitchen view at 7.5 s with the oak a paler, less orange honey and the walnut chair backs a browner, less red walnut.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "query": "Kitchen: paler oak, browner walnut",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793993787375,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/kitchen-paler-oak-browner-walnut-mw5dljav.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 1600,
+        "bytes": 181751,
+        "how": "upload",
+        "at": 1793993815543
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/oak-living-reel/kitchen-paler-oak-browner-walnut-mw5dkxkg.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 182018,
+          "how": "upload",
+          "at": 1793993787376
+        }
+      ]
+    },
+    {
+      "id": "hero-framing-try-a",
+      "name": "Hero framing try A",
+      "kind": "illustration",
+      "description": "Hero view at 13.7 s, looking across the room to the back-right corner like picture 1's right two-thirds.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "query": "Hero framing try A",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793993942680,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/hero-framing-try-a-mw5dr2rm.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 1600,
+        "bytes": 156160,
+        "how": "upload",
+        "at": 1793994074050
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/oak-living-reel/hero-framing-try-a-mw5dqx47.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 149626,
+          "how": "upload",
+          "at": 1793994066728
+        },
+        {
+          "src": "scenes/assets/oak-living-reel/hero-framing-try-a-mw5dq6im.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 164134,
+          "how": "upload",
+          "at": 1793994032255
+        },
+        {
+          "src": "scenes/assets/oak-living-reel/hero-framing-try-a-mw5dpzl6.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 156206,
+          "how": "upload",
+          "at": 1793994023275
+        },
+        {
+          "src": "scenes/assets/oak-living-reel/hero-framing-try-a-mw5dptjz.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 163793,
+          "how": "upload",
+          "at": 1793994015456
+        },
+        {
+          "src": "scenes/assets/oak-living-reel/hero-framing-try-a-mw5dpee0.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 160092,
+          "how": "upload",
+          "at": 1793993995800
+        }
+      ]
+    },
+    {
+      "id": "test-ao-off-ceiling-clouds-source",
+      "name": "Test: AO off (ceiling clouds source)",
+      "kind": "illustration",
+      "description": "Diagnostic: the 1 s frame with ambient occlusion off, to see whether the grey ceiling clouds come from the AO pass.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "query": "Test: AO off (ceiling clouds source)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793994219557,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/test-ao-off-ceiling-clouds-source-mw5du71h.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 1600,
+        "bytes": 138306,
+        "how": "upload",
+        "at": 1793994219557
+      }
+    },
+    {
+      "id": "test-plain-ceiling-material",
+      "name": "Test: plain ceiling material",
+      "kind": "illustration",
+      "description": "Diagnostic: ceiling with a plain colour material (no mottled texture), to see whether the clouds come from the texture or the lighting.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "query": "Test: plain ceiling material",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793994233717,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/test-plain-ceiling-material-mw5duhyu.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 1600,
+        "bytes": 134239,
+        "how": "upload",
+        "at": 1793994233718
+      }
+    },
+    {
+      "id": "even-off-white-ceiling-honey-oak-floor",
+      "name": "Even off-white ceiling, honey oak floor",
+      "kind": "illustration",
+      "description": "1 s: ceiling and walls with only a faint warm 2–4% limewash variation, no grey patches; parquet deepened to mid honey oak with soft plank-to-plank variation.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "query": "Even off-white ceiling, honey oak floor",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793994288593,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/even-off-white-ceiling-honey-oak-floor-mw5dvob6.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 1600,
+        "bytes": 106231,
+        "how": "upload",
+        "at": 1793994288594
+      }
+    },
+    {
+      "id": "floor-deeper-honey-oak",
+      "name": "Floor deeper honey oak",
+      "kind": "illustration",
+      "description": "The room at 10 s with the parquet tinted a step deeper toward warm honey brown, below the cabinets' value.",
+      "scenes": [
+        "room"
+      ],
+      "format": "jpg",
+      "query": "Floor deeper honey oak",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793994557761,
+      "file": {
+        "src": "scenes/assets/oak-living-reel/floor-deeper-honey-oak-mw5e1k8c.jpg",
+        "mime": "image/jpeg",
+        "width": 900,
+        "height": 1600,
+        "bytes": 133556,
+        "how": "upload",
+        "at": 1793994563245
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/oak-living-reel/floor-deeper-honey-oak-mw5e1g02.jpg",
+          "mime": "image/jpeg",
+          "width": 900,
+          "height": 1600,
+          "bytes": 133311,
+          "how": "upload",
+          "at": 1793994557763
+        }
+      ]
+    }
+  ],
+  "stills": {
+    "model": "creator",
+    "at": 1793992158388,
+    "scenes": {
+      "room": {
+        "frames": [
+          {
+            "t": 7.5,
+            "file": "room-07.5.jpg",
+            "prompt": "Looking straight at the kitchen wall over the dining table and its four chairs, the pendant above it (the reference picture of the kitchen and dining, cropped tall)."
+          },
+          {
+            "t": 13.5,
+            "file": "room-13.5.jpg",
+            "prompt": "The hero view: the whole room from the dining side toward the living area and the glass doors, lamps on (the main reference picture, cropped tall)."
+          }
+        ],
+        "hash": "",
+        "at": 1793992158388,
+        "model": "creator"
+      }
+    }
+  },
+  "sequence": {
+    "notes": [
+      {
+        "id": "mw5dgnbwnoqx",
+        "n": 1,
+        "start": 11.2,
+        "end": 12.2,
+        "text": "[artifact] Big solid black rectangles with stair-stepped edges float just under the ceiling in front of the glass doors and curtains, in nearly every frame (0–15 s; at 1.7, 5.7, 11.2, 13.7). They look like broken curtain-head/track geometry or a part with no material. Remove them. The curtains should hang from a thin black track (or a ceiling recess) flush with the ceiling, as in picture 3, and nothing dark should sit between the ceiling and the top of the doors.\n[Reference: img-mw5dgnbw-035a, cut from img-mw5dfloy-0b72]\n[Area: x 0–98%, y 22–42% of the frame; covers room \"room\"]",
+        "image": "refs/review-img-mw5dgnbw-035a.jpg",
+        "images": [
+          "refs/review-img-mw5dgnbw-035a.jpg"
+        ],
+        "at": 1793993587484,
+        "by": "Reviewer",
+        "done": {
+          "at": 1793994098396,
+          "reply": "Took out the ceiling bulkhead boxes over both doors in the room's code. Now only a thin black track sits flush under the ceiling, and the curtains hang straight from it. Nothing dark is left between the ceiling and the door heads."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994177583,
+            "text": "Checked at 1, 3, 5.7, 11.2 and 13.7 s: the black boxes are gone. There is only a thin black track flush under the ceiling, and the curtains hang from it.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5dgq5kgtsp",
+        "n": 2,
+        "start": 13.7,
+        "end": 14.7,
+        "text": "[layout] The hero view it ends on doesn't read as picture 1 cropped tall. The top quarter is empty taupe ceiling, the bottom third is bare floor, and the furniture is a small band across the middle. The oak column, the kitchen and the swing-arm lamp on the left are missing, and the camera looks straight at the doors rather than across the room. Frame it like picture 1's right two-thirds: oak column at the left edge, swing lamp and doors with curtains, the fig in the corner, sofa, lounge chair, coffee table on the rug in the lower half, sideboard and art at the right. Use a slightly lower, closer camera so the furniture fills the frame from about 35% to 90% of its height.\n[Reference: img-mw5dgq5j-d0f5, cut from img-mw5dfloy-4ddb]\n[Area: x 0–100%, y 0–100% of the frame; covers room \"room\", sofa \"sofa\", fig-tree \"fig\", sideboard \"sideboard\", wall-art \"art\", wall-lamp \"wall-lamp\"]",
+        "image": "refs/review-img-mw5dgq5j-d0f5.jpg",
+        "images": [
+          "refs/review-img-mw5dgq5j-d0f5.jpg"
+        ],
+        "at": 1793993591144,
+        "by": "Reviewer",
+        "done": {
+          "at": 1793994104184,
+          "reply": "Partly done. I reshaped the final camera moves (cam-hero, cam-drift) into a lower, closer view across the room at the back-right corner. Lamp at left, doors with curtains, fig in the corner, sofa, lounge chair and coffee table on the rug, and the sideboard at right now fill about 30–80% of the frame height. Still off: in a 9:16 frame the oak column and the art won't fit at this distance (a wider v"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994180987,
+            "text": "At 13.7 and 14.8 s the hero view is lower and closer and looks across the room into the window corner. Lamp, doors with curtains, fig, sofa with the rust pillow, chair, coffee table on the rug and the sideboard edge fill about 30–80% of the height. The fixer's reason holds: a 9:16 crop of picture 1 is narrow, so the oak column and the art can stay out. The heavy ceiling at the top is left to comment 7.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5dgssnhtn7",
+        "n": 3,
+        "start": 13.7,
+        "end": 14.7,
+        "text": "[content] The lounge chair isn't the one in the pictures. Here it's a boxy dark-red/mahogany armchair with a slatted frame and a loop cut-out. The reference is a low, rounded chair: a soft brown bouclé seat and a curved back pad, held between two sculpted dark-walnut side panels shaped like thick bent paddles. It is chocolate-brown, with no red in it.\n[Reference: img-mw5dgssm-8927, cut from img-mw5dfloy-ce90]\n[Area: x 52–88%, y 60–77% of the frame; covers room \"room\", wall-art \"art\"]",
+        "image": "refs/review-img-mw5dgssm-8927.jpg",
+        "images": [
+          "refs/review-img-mw5dgssm-8927.jpg"
+        ],
+        "at": 1793993594567,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994184176,
+            "text": "The colour is right now: chocolate brown and dark walnut, no red. The shape still reads as a boxy armchair, though. At 13.7 s the side panels are straight, upright dark slabs of even width, and the back pad is a squared cushion facing the camera. Each panel should be a thick organic paddle: narrow at the floor, swelling into a rounded lobe at arm height, and curving back. The back should be a soft rounded pad that leans back, over a low, plump, rounded seat, as in picture 2. Turn the chair so its front faces the camera at about 3/4, as in the references, not its back.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1793994486385,
+            "text": "Checked at 13.7 and 14.5 s. It now reads as the reference chair: a low brown bouclé seat and a rounded back pad between two thick dark-walnut paddle panels, with no red. It is turned toward the coffee table.",
+            "verdict": "accepted"
+          }
+        ],
+        "done": {
+          "at": 1793994449410,
+          "reply": "The chair is reshaped. Each side panel is now a thick walnut paddle, narrow at the floor toe and swelling into a rounded lobe at arm height that rolls back. The low rear heel stays under the seat. The seat is lower and plumper, and the back is a soft rounded pillow that leans back. The chair is turned so its front faces the hero camera at about 3/4 (rot −0.08), toward the coffee table."
+        }
+      },
+      {
+        "id": "mw5dgvk4rfr7",
+        "n": 4,
+        "start": 11.2,
+        "end": 12.2,
+        "text": "[content] The fig is a thin bare stick with a few small leaves, and it stands half-hidden behind the floating black boxes. The fiddle-leaf fig in the pictures is a full, lush crown of large glossy dark-green leaves on a slim trunk, as wide as the sofa arm to back cushion. It is the one strong green in the room and should read clearly against the bright curtain, in a pot on the floor in the window corner.\n[Reference: img-mw5dgvk3-3975, cut from img-mw5dfloy-4ddb]\n[Area: x 42–70%, y 39–57% of the frame; covers room \"room\"]",
+        "image": "refs/review-img-mw5dgvk3-3975.jpg",
+        "images": [
+          "refs/review-img-mw5dgvk3-3975.jpg"
+        ],
+        "at": 1793993598148,
+        "by": "Reviewer",
+        "done": {
+          "at": 1793994100018,
+          "reply": "Gave the fig a full crown of about 95 more large leaves (30–44 cm), packed round the top of a bare slim trunk and roughly as wide as it is tall. It stays in its clay pot in the window corner. With the boxes gone, it now reads clearly against the bright curtain."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994178886,
+            "text": "At 11.2 and 13.7 s the fig has a full crown of large dark-green leaves on a slim trunk in the window corner, and it reads clearly against the bright curtains. It is close enough to the reference.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5dgxs0t2pc",
+        "n": 5,
+        "start": 0,
+        "end": 15,
+        "text": "[colour] The wood and upholstery colours are off the warm-neutral palette throughout. The oak (kitchen fronts, tall column, sideboard) is a saturated orange with heavy streaky grain; it should be pale honey/light oak with fine grain (picture 4's cabinets). The mahogany-red tint on the lounge chair, the coffee table and the dining chair backs (which render as black-red stripes) should become warm walnut brown for the chair backs, and dark grey-brown matte wood for the coffee table. The pillow is a saturated crimson; it should be a muted rust/terracotta.\n[Reference: img-mw5dgxrx-abab, cut from img-mw5dfloy-624c]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw5dgxrx-abab.jpg",
+        "images": [
+          "refs/review-img-mw5dgxrx-abab.jpg"
+        ],
+        "at": 1793993601024,
+        "by": "Reviewer",
+        "done": {
+          "at": 1793993840535,
+          "reply": "Fixed once in the board's look turn. The grade's contrast now runs in display space; before, it ran in linear light, which over-saturated every mid-tone. The oak is now pale honey (oak #d8c09e) with a finer, fainter grain. Walnut is warm brown (#735a48) and the coffee table a dark grey-brown. The pillow is a muted rust (#9a6448) with a soft sheen. Checked at 1, 7.5, 10 and 14.5 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994129658,
+            "text": "Checked at 7.5, 10 and 14.5 s. The kitchen fronts and tall column are now pale honey oak with fine grain. The dining chair backs are warm walnut, the coffee table is dark grey-brown, the lounge chair is brown and the pillow reads rust, not crimson. The floor has gone too pale, so I've raised that separately.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5dh085cn7t",
+        "n": 6,
+        "start": 0,
+        "end": 15,
+        "text": "[light] The room reads dim and muddy, not airy late-morning daylight. The ceiling and walls are a flat dark taupe-brown, darker than the floor, and the garden through the doors is a blurry saturated green blob. They should be warm off-white limewash with soft plaster mottling, bright near the doors and falling off gently into the room (picture 1: ceiling and walls almost white, soft shadows). The glass should show a soft, slightly overexposed garden and fence behind the sheer curtains, not flat green. Raise the bounce/fill so the shadow side of the furniture stays readable.\n[Reference: img-mw5dh084-8c13, cut from img-mw5dfloy-4ddb]\n[Across every scene the loop reviews]",
+        "image": "refs/review-img-mw5dh084-8c13.jpg",
+        "images": [
+          "refs/review-img-mw5dh084-8c13.jpg"
+        ],
+        "at": 1793993604197,
+        "by": "Reviewer",
+        "done": {
+          "at": 1793993842420,
+          "reply": "Fixed in the same look turn. With the grade fixed and fill, hemi and env bounce raised, the walls and ceiling read warm off-white. The ceiling is a lightly self-lit limewash with soft mottling. The garden is now a pale, overexposed blur with a fence behind the sheers instead of a flat green blob, and the shadow side of the furniture stays readable. This also got rid of the black blocks at the tops"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994131206,
+            "text": "Checked at 1, 10 and 14.5 s. The walls and ceiling are warm off-white now and the glass reads as soft, overexposed daylight behind the sheers. The shadow sides of the sofa, chair and cabinets stay readable and the black blocks at the top are gone. The mottling has gone too heavy, so I've raised that separately.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mw5dsf2d2lv1",
+        "n": 7,
+        "start": 1,
+        "end": 2,
+        "text": "[material] The new limewash mottling on the ceiling (and upper walls) reads as dirty grey cloud stains: big dark blotches across the whole ceiling at 1, 10 and 14.5 s. Make it much subtler, with small soft variations of only a few percent in value, warm not grey. The ceiling should read almost evenly off-white as in picture 1, brightest towards the glass.\n[Reference: img-mw5dsf2c-fa08, cut from img-mw5dfloy-4ddb]\n[Area: x 0–100%, y 0–24% of the frame; covers room \"room\"]",
+        "image": "refs/review-img-mw5dsf2c-fa08.jpg",
+        "images": [
+          "refs/review-img-mw5dsf2c-fa08.jpg"
+        ],
+        "at": 1793994136645,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994174265,
+            "text": "Unchanged. At 1, 3, 7.5, 11.2 and 13.7 s the ceiling still carries large grey cloud blotches across its whole width, darkest at the top of the frame. Turn the mottling down to a faint warm variation of 2–4% in value with no grey patches, so the ceiling reads evenly off-white and gets brighter towards the glass doors, as in picture 1.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1793994482794,
+            "text": "Checked at 1, 7.5, 10 and 13.7 s. The ceiling is now an even warm off-white with no grey blotches, and it is brightest towards the glass. The walls are clean too.",
+            "verdict": "accepted"
+          }
+        ],
+        "done": {
+          "at": 1793994446088,
+          "reply": "The grey clouds came from the ceiling's texture. I replaced it in this take's own turn of the look, along with the wall limewash: now only faint warm blobs of about 2–4%, with no grey and no fade to black. The ceiling's own glow is up a little, so it reads evenly off-white at 1, 7.5 and 13.7 s, brightest towards the doors."
+        }
+      },
+      {
+        "id": "mw5dsh073uwz",
+        "n": 8,
+        "start": 1,
+        "end": 2,
+        "text": "[colour] Since the grade change the herringbone floor reads bleached: almost cream-white, with planks alternating hard between light and dark. In picture 1 it is a mid-tone warm honey oak, a little deeper than the cabinets, with soft, low-contrast variation from plank to plank. Deepen the floor's tone and soften the plank-to-plank contrast so it no longer looks washed out under the sun patches.\n[Reference: img-mw5dsh06-9c59, cut from img-mw5dfloy-4ddb]\n[Area: x 0–100%, y 62–100% of the frame; covers room \"room\", curtains \"curtains\", tall-cabinets \"tall-cabinets\", sofa \"sofa\", lounge-chair \"lounge-chair\", fig-tree \"fig\"]",
+        "image": "refs/review-img-mw5dsh06-9c59.jpg",
+        "images": [
+          "refs/review-img-mw5dsh06-9c59.jpg"
+        ],
+        "at": 1793994139159,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1793994176381,
+            "text": "Unchanged. At 1, 7.5 and 13.7 s the herringbone still reads bleached cream, and its planks still jump between near-white and tan. Deepen the whole floor to a mid-tone honey oak, a step darker than the cabinet oak, and reduce the plank-to-plank difference to a soft ±5–8%, as in picture 1.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1793994485091,
+            "text": "The plank contrast is fixed: it's soft now, good. But the floor is still too light. At 1 s and 10 s it reads pale sand, and at 10 s it is about the same value as the tall cabinets, or lighter, where it should be a step deeper. Picture 1's floor is a mid-tone honey oak, clearly darker and a little more saturated than the cabinet fronts. Deepen the floor's base colour by about 15–20% in value, toward a warm honey brown. Keep the sun patches as the only bright areas.",
+            "verdict": "reopened"
+          },
+          {
+            "by": "Reviewer",
+            "at": 1793994668052,
+            "text": "Checked at 1, 7.5 and 14.5 s. The herringbone now reads as mid-tone warm honey oak, a step deeper than the cabinet fronts and the dining table, as in picture 1. The variation between planks is soft and low-contrast, and the sun patches are the only bright areas. It no longer looks bleached.",
+            "verdict": "accepted"
+          }
+        ],
+        "done": {
+          "at": 1793994655041,
+          "reply": "Gave the parquet a warm honey-brown tint (#d2c3a2 multiplied over the chevron texture) in the take's room part, which makes the floor about 15–20% darker. At 1, 7.5, 10 and 14.5 s it now reads as mid-tone honey oak, a clear step deeper and a little more saturated than the cabinet fronts and dining table. The soft plank contrast is kept, and the sun patches are the only bright areas."
+        }
+      }
+    ],
+    "lastNote": 8
+  },
+  "frame": [
+    900,
+    1600
+  ]
+}

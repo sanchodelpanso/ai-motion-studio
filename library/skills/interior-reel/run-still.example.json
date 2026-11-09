@@ -1,0 +1,50 @@
+{
+ "looks": "looks.json",
+ "out": "renders/hero-still.png",
+ "samples": 384,
+ "scale": 1.0,
+ "device": "GPU",
+ "skip": [],
+ "hdri": {
+  "file": "../hdri/tiergarten_4k.hdr",
+  "strength": 6.0,
+  "rotate_deg": 0
+ },
+ "exposure": 1.5,
+ "lamps": [
+  {
+   "at": [
+    -0.6,
+    2.45,
+    1.78
+   ],
+   "watts": 60,
+   "radius": 0.15
+  },
+  {
+   "at": [
+    -2.6,
+    3.72,
+    1.64
+   ],
+   "watts": 15,
+   "radius": 0.06
+  },
+  {
+   "at": [
+    -0.2,
+    3.72,
+    1.64
+   ],
+   "watts": 15,
+   "radius": 0.06
+  }
+ ],
+ "window_fill": 120,
+ "models": {
+  "lounge_chair": "gen/lounge_chair/seed4.glb",
+  "fig_tree": "gen/fig_tree/seed3.glb"
+ },
+ "blend": "renders/hero-still.blend",
+ "noise": 0.01
+}

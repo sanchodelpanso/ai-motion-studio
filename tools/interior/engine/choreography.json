@@ -1,0 +1,30 @@
+{
+ "note": "The reel's motion, shared by the app's take (tools/interior-take.ts) and Blender's final (anim.py, through the take). A board's own choreography.json in its interior folder replaces this. Seconds; camera eye and target in Blender metres (x right, y into the room, z up).",
+ "seconds": 15,
+ "vfov": 60,
+ "lamps_on": 12,
+ "arrivals": [
+  ["rug", "unroll", 2.0, 1.0, {"depth": 200}],
+  ["sofa", "settle", 4.0, 1.0],
+  ["lounge_chair", "settle", 5.0, 0.8],
+  ["coffee_table", "settle", 6.0, 0.8],
+  ["sideboard", "slide", 6.5, 0.9, {"dx": -50}],
+  ["fig_tree", "rise", 7.0, 1.2],
+  ["art", "settle", 7.5, 0.8, {"lift": 10}],
+  ["dining_table", "settle", 8.0, 1.0],
+  ["dining_chair0", "settle", 8.5, 0.7],
+  ["dining_chair1", "settle", 9.0, 0.7],
+  ["dining_chair2", "settle", 9.5, 0.7],
+  ["dining_chair3", "settle", 10.0, 0.7],
+  ["pendant", "lower", 10.0, 1.2, {"lift": 60}],
+  ["pampas", "settle", 10.5, 0.9]
+ ],
+ "glow": {"pendant": {"glow": 4, "light": 1, "lightAt": 20}, "sconce": {"glow": 4}},
+ "camera": [
+  [0, [2.2, 0.6, 1.35], [4.15, 3.35, 1.4]],
+  [4, [1.2, -0.25, 1.35], [2.75, 2.3, 0.7]],
+  [8, [0.15, 0.55, 1.4], [-0.6, 3.4, 1.05]],
+  [11, [-0.17, -0.2, 1.6], [2.3, 2.45, 1.0]],
+  [15, [-0.1, -0.36, 1.58], [2.3, 2.45, 1.0]]
+ ]
+}

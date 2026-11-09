@@ -132,6 +132,8 @@ function build(p) {
   const white = new THREE.Color('#000000'); for (let i = 0; i < lanes * 3; i++) legs.setColorAt(i, white);
   for (const m of [dots, hi, spill, legs, pulses]) { m.count = 0; m.frustumCulled = false; m.userData.flat = true; g.add(m); }
   spill.renderOrder = 2; dots.renderOrder = 3;
+  // light take (comment 128): no bright bar or spill before the pins; a 1 arriving only turns its own pin orange
+  hi.visible = false; spill.visible = false;
   const bytes = (p.bytes || ['10110010']).map(String);
   g.userData = { solid: true, paths, dots, hi, spill, legs, pulses, bytes, gap, ref: Number(p.ref) || 0, packet: String(p.packet || '10111000'), bitLen, amp, wave, w, y, speed, t0: Number(p.t0) || 0,
     legsOn: p.pins === 'no', hot: new THREE.Color('#ff7a1c'), col: new THREE.Color(), m4: new THREE.Matrix4(), q: new THREE.Quaternion(), up: new THREE.Vector3(0, 1, 0), v: new THREE.Vector3(), s: new THREE.Vector3() };
@@ -142,6 +144,29 @@ function along(path, s) {
   let i = 1; while (i < path.at.length - 1 && path.at[i] < s) i++;
   const [ax, az] = path.q[i - 1], [bx, bz] = path.q[i], f = (s - path.at[i - 1]) / ((path.at[i] - path.at[i - 1]) || 1);
   return [ax + (bx - ax) * f, az + (bz - az) * f, -Math.atan2(bz - az, bx - ax), i];
+}
+// the processor's leg a lane ends on: found once in the scene by where the lane ends (the leg's side and number)
+function legOf(g, u, path, lane) {
+  u.legAt = u.legAt || []; u.legTry = u.legTry || 0;
+  if (u.legAt[lane] !== undefined) return u.legAt[lane];
+  let root = g; while (root.parent) root = root.parent;
+  const n = path.q.length, [ax, az] = path.q[n - 2], [bx, bz] = path.q[n - 1], l = Math.hypot(bx - ax, bz - az) || 1;
+  g.updateWorldMatrix(true, false);
+  const wp = g.localToWorld(new THREE.Vector3(bx - (bx - ax) / l * 1.2, u.y, bz - (bz - az) / l * 1.2));
+  let best = null;
+  root.traverse(o => {
+    const pl = o.userData && o.userData.pinLegs; if (!pl || best) return;
+    o.updateWorldMatrix(true, false); const v = o.worldToLocal(wp.clone());
+    [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((ang, s) => {
+      if (best) return;
+      const c = Math.cos(ang), sn = Math.sin(ang), X = v.x * c - v.z * sn, Z = v.x * sn + v.z * c;
+      if (Math.abs(Z - (pl.S / 2 + 2.2)) > 3.5) return;
+      const i = Math.round(X / pl.pitch + (pl.n - 1) / 2);
+      if (i >= 0 && i < pl.n && Math.abs(X - (i - (pl.n - 1) / 2) * pl.pitch) < pl.pitch * .5) best = { o, k: s * pl.n + i };
+    });
+  });
+  if (best || ++u.legTry > 6) u.legAt[lane] = best;
+  return best;
 }
 function put(u, m, n, x, y, z, rot, sx, sy, sz) { u.q.setFromAxisAngle(u.up, rot); m.setMatrixAt(n, u.m4.compose(u.v.set(x, y, z), u.q, u.s.set(sx, sy, sz))); }
 const smooth = (a, b, v) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
@@ -176,12 +201,15 @@ function update(g, p, ch, x) {
       // the processor's leg under this lane's end lights orange as its 1 arrives (the gull wing: its upper run, its
       // drop, its foot, the path ending just past the foot's tip)
       if (u.legsOn && flash > .05) {
-        const [ex, ez, rot] = along(path, L), dx = Math.cos(-rot), dz = Math.sin(-rot);
-        u.col.set('#9a9fa6').lerp(u.hot, Math.min(1, flash * 1.3));
-        for (const [d, hy, len, hgt] of [[.9, .2, 1.3, .25], [1.45, .95, .35, 1.5], [2.1, 1.6, 1.0, .3]]) {
-          if (nl < u.legs.instanceMatrix.count) { u.legs.setColorAt(nl, u.col); put(u, u.legs, nl++, ex - dx * d, hy, ez - dz * d, rot, len + .06, hgt + .06, .62); }
+        // light take (comment 128): no block over the pin; the processor's own leg under the lane turns orange
+        const hit = legOf(g, u, path, lane);
+        if (hit) {
+          const pl = hit.o.userData.pinLegs, f = Math.min(1, flash);
+          pl.req[hit.k] = Math.max(pl.req[hit.k], f); pl.shown[hit.k] = f;
+          u.col.set('#5d626a').lerp(u.hot, Math.min(1, f * 1.3));
+          for (let j = 0; j < 3; j++) hit.o.setColorAt(hit.k * 3 + j, u.col);
+          hit.o.instanceColor.needsUpdate = true;
         }
-        
       }
     }
     if (go >= 0 && go <= 1 && u.packet[lane % u.packet.length] === '1') {

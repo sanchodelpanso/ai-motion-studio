@@ -1,5 +1,5 @@
 ---
-name: Full 3D
+name: 3D
 description: Every scene a 3D world the camera moves through, words pinned to its things.
 medium: 3d
 ---

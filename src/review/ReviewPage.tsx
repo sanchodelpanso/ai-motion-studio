@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { onServerEvent } from '../storyboard/dev-server.ts';
 import { GUEST_NAME_KEY, MAX_GUEST_NAME, authorOf, commentsOf, shareApi, type ShareComments, type ShareMe, type ShareView, type ShareWritten } from '../storyboard/share.ts';
-import type { Finding } from '../storyboard/types.ts';
+import { frameStyle, type Finding } from '../storyboard/types.ts';
 import ReviewPlayer, { type CommentMark, type FrameMark } from './ReviewPlayer.tsx';
 import CommentsPanel, { type Target } from './CommentsPanel.tsx';
 
@@ -105,7 +105,7 @@ export default function ReviewPage() {
   if (!me || !view) return <div className="sb review-page"><p className="review-loading" role="status">{tr('Opening the storyboard…')}</p></div>;
   const doc = view.doc, scene = Math.min(index, doc.scenes.length - 1);
 
-  return <div className="sb review-page">
+  return <div className="sb review-page" style={frameStyle(doc)}>
     <header className="topbar review-top">
       <div className="review-title"><strong>{doc.title}</strong><span className="hint">{me.role === 'owner' ? tr('Your preview of what reviewers see') : tr('Shared with you to watch and comment on')}{me.label ? ` · ${me.label}` : ''}</span></div>
       <span className="spacer" />

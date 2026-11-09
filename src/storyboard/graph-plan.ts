@@ -379,7 +379,12 @@ RULES
 export interface GraphBoardRequest extends BoardRequest {
   /** The approach the video is shown in: its medium decides which scenes may be 3D worlds. */
   approach?: { name: string; medium: Medium };
+  /** The creator's reference pictures attached after the slides' pictures: the first one's number, and each one's note. */
+  refPictures?: { first: number; notes: string[] };
 }
+
+/** "picture 3 (the living room, 4 m wide); picture 4": the reference pictures by number, with the creator's notes. */
+const refKey = (r: { first: number; notes: string[] }) => r.notes.map((n, i) => `picture ${r.first + i}${n.trim() ? ` (${n.trim()})` : ''}`).join('; ');
 
 const listOf = (items: string[] = []) => items.map(x => `- ${x}`).join('\n');
 
@@ -445,6 +450,7 @@ export function graphBoardPrompt(r: GraphBoardRequest, stage: 'plan' | 'revise' 
     notes.length && `THE CREATOR'S NOTES (follow every one)\n${listOf(notes)}`,
     b?.audience && `FOR: ${b.audience.name}${b.audience.knows.length ? `, who know: ${b.audience.knows.join('; ')}` : ''}`,
     r.approach && `THE APPROACH: ${r.approach.name}. ${medium === '3d' ? 'Every scene is a 3D world: things stand in a space the camera moves through, so stage what scale, place and how parts fit together show. Its ground has no edges: the camera travels over it from thing to thing. When the words go inside a thing (what it is made of, what happens in it), it comes apart as an exploded view, its layers lifting into an even stack (its open channel on that word), then closing or dived into.' : medium === 'mixed' ? 'Scenes are 2D, except those a 3D world explains better (scale, place, how parts fit in space, going inside a thing): give those "dim": "3d". Words, interfaces and charts stay 2D.' : 'Every scene is 2D: no "dim".'}`,
+    r.refPictures?.notes.length && `THE REFERENCE PICTURES: ${refKey(r.refPictures)} ${r.refPictures.notes.length === 1 ? 'is the creator\'s reference' : 'are the creator\'s references'} for the things this video shows: how they look, how big they are and where they stand. Name every thing they show that the video needs as a type, and in each such type's description say, besides what it is, its real size and its size against the others as the pictures show (e.g. "the lounge chair: a boucle armchair on oak legs, about 80 cm tall, as wide as the side table is tall"); where the pictures show things together, keep them together and in that order in the scenes that show them. Sizes in "types" are the one exception to never saying how big a thing is; a node's "about" still never says it. Their colours and drawing style are the look's, not the plan's.`,
     b?.research && 'RESEARCH: you can search the web and read pages. Before you rely on a fact that could have changed or that a viewer could dispute (who makes or runs what, dates, prices, records, "the biggest", "the first"), check it against a primary source or a reputable report, and leave out what you cannot confirm.',
     script
       ? `LENGTH: the script's. Its ${scriptWords} words run about ${timecode(scriptSeconds)} at ${rate} words a second with its pauses, so plan about ${Math.max(3, Math.round(scriptSeconds / 20))} to ${Math.max(4, Math.round(scriptSeconds / 13))} scenes. Nothing is cut or added to meet the ${r.minutes} minutes the form asked for.`

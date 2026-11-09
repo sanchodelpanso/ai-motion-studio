@@ -10,7 +10,8 @@ import { extractJson, freeBoardId, lengthRepair, planTokens, repairPrompt } from
 import { GRAPH_PLANNING_VERSION, graphBoardPrompt, normalizeGraphBoard } from '../src/storyboard/graph-plan.ts';
 import type { MotionDoc } from '../src/mg/types.ts';
 import { readMotion, writeMotion } from './motion/store.ts';
-import type { LookPick, StoryboardDoc } from '../src/storyboard/types.ts';
+import { FRAME, MAX_PLAN_REFS, type LookPick, type PlanRef, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { readRef } from './image-store.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { earlierVideos, loadGraphGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
@@ -20,6 +21,18 @@ import { hold } from './busy.ts';
 import { slidePictureKey, slidePictures } from './slide-pictures.ts';
 import { adoptSources, keepSource } from './board-sources.ts';
 import { engineClient } from './engine-client.ts';
+
+/** Larger than this, a reference picture is more than a request should carry, and is left out. */
+const MAX_REF_BYTES = 4_500_000;
+
+/** The reference pictures a model can read, in order, each with its note; one that is gone or too big is left out. */
+async function planRefPictures(refs: PlanRef[] = []): Promise<(PlanRef & { b64: string })[]> {
+  const read = await Promise.all(refs.slice(0, MAX_PLAN_REFS).map(async r => {
+    const got = await readRef(r.src);
+    return got?.ext && got.bytes.length <= MAX_REF_BYTES ? { ...r, b64: got.bytes.toString('base64') } : null;
+  }));
+  return read.filter(r => r !== null);
+}
 
 /** Replies sent back with what was wrong before the run gives up. */
 const REPAIRS = 2;
@@ -66,9 +79,16 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
     const earlier = await earlierVideos(input.brief?.buildsOn);
     // The deck's pictures go with the request: on many decks they are the content. A local model may not read pictures.
     const pictures = input.engine === 'ollama' ? { images: [], slides: [] } : await slidePictures(input.presentation ?? input.brief?.presentation);
+    // The creator's reference pictures follow the slides', numbered after them: what the things look like and how big.
+    const refs = input.engine === 'ollama' ? [] : await planRefPictures(input.refs);
+    const images = [...pictures.images, ...refs.map(r => r.b64)];
     const messages: ChatMessage[] = [{ role: 'system', content: system }, {
-      role: 'user', content: graphBoardPrompt({ ...input, earlier, approach: { name: approach.name, medium: approach.medium }, ...(pictures.images.length && { slidePictures: { count: pictures.images.length, key: slidePictureKey(pictures.slides) } }) }),
-      ...(pictures.images.length && { images: pictures.images }),
+      role: 'user', content: graphBoardPrompt({
+        ...input, earlier, approach: { name: approach.name, medium: approach.medium },
+        ...(pictures.images.length && { slidePictures: { count: pictures.images.length, key: slidePictureKey(pictures.slides) } }),
+        ...(refs.length && { refPictures: { first: pictures.images.length + 1, notes: refs.map(r => r.note ?? '') } }),
+      }),
+      ...(images.length && { images }),
     }];
     let cost = 0;
     // The usable plan closest to the length asked for: what is saved if none comes in within it.
@@ -82,6 +102,8 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       const doc: StoryboardDoc = {
         ...planned,
         approach: approach.id,
+        ...(input.refs?.length && { planRefs: input.refs }),
+        ...(input.frame && (input.frame[0] !== FRAME[0] || input.frame[1] !== FRAME[1]) && { frame: input.frame }),
         ...(brief && { source: 'Planned from a brief on the storyboard page', brief }),
         review: { revision: 0, findings: [] },
         ...(input.lookPicks?.length && { lookPicks: input.lookPicks }),

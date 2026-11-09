@@ -10,12 +10,14 @@ import { providersApi, type ProviderLimits, type ProviderStatus } from '../agent
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codexModelsOf, type CodexModel } from '../agents/codex.ts';
 import { GEMINI_DEFAULT_MODEL, GEMINI_MODELS, GeminiCliClient } from '../agents/gemini.ts';
 import { OllamaClient, pickDefaultModel, type OllamaModel } from '../agents/ollama.ts';
+import { localModels } from '../agents/local-models.ts';
 import type { ShotEngine } from './api.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
 import { QuotaMeter } from './meters.tsx';
 
 interface Connection {
-  state: 'checking' | 'ok' | 'down' | 'login' | 'limited' | 'missing';
+  /** off: local models (Ollama, MLX) are not turned on, so nothing of them runs (src/agents/local-models.ts). */
+  state: 'checking' | 'ok' | 'down' | 'login' | 'limited' | 'missing' | 'off';
   version?: string; error?: string; account?: string; command?: string; canOpenTerminal?: boolean; limits?: ProviderLimits;
   /** A sign-in window was opened and the app is waiting for it to finish. */
   waiting?: boolean;
@@ -95,6 +97,8 @@ interface PickerState {
   signIn(id: ShotEngine): void;
   /** Check every provider again now. */
   refresh(): void;
+  /** Turn local models on: the MLX server starts and Ollama's models are listed. */
+  turnOnLocal(): void;
   claudeTooOld: boolean;
   /** Only tool-calling Ollama models are offered. */
   tools: boolean;
@@ -137,19 +141,33 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
     }
   }, [setCodexModel]);
 
-  useEffect(() => {
-    void loadProviders();
-    (async () => {
-      try {
-        const client = new OllamaClient(), models = (await client.models()).filter(m => !tools || m.capabilities.includes('tools'));
-        setOllamaModels(models);
-        setOllamaModel(current => models.some(m => m.name === current) ? current : pickDefaultModel(models));
-        // MLX models run without Ollama; its version is only shown when it is up.
-        const version = await client.version().catch(() => 'MLX only');
-        setConn(all => ({ ...all, ollama: { state: 'ok', version } }));
-      } catch (e) { setConn(all => ({ ...all, ollama: { state: 'down', error: `Ollama is not running. Start it with "ollama serve". (${(e as Error).message})` } })); }
-    })();
-  }, [tools, loadProviders, setOllamaModel]);
+  // Off, Ollama and the MLX server are not asked anything: listing them is what would start them.
+  const loadLocal = useCallback(async () => {
+    if (!await localModels.on()) {
+      setOllamaModels([]);
+      setConn(all => ({ ...all, ollama: { state: 'off', error: tr('Local models are off, so none is kept in memory. Choose Ollama, or turn them on in Settings.') } }));
+      return;
+    }
+    try {
+      const client = new OllamaClient(), models = (await client.models()).filter(m => !tools || m.capabilities.includes('tools'));
+      setOllamaModels(models);
+      setOllamaModel(current => models.some(m => m.name === current) ? current : pickDefaultModel(models));
+      // MLX models run without Ollama; its version is only shown when it is up.
+      const version = await client.version().catch(() => 'MLX only');
+      setConn(all => ({ ...all, ollama: { state: 'ok', version } }));
+    } catch (e) { setConn(all => ({ ...all, ollama: { state: 'down', error: `Ollama is not running. Start it with "ollama serve". (${(e as Error).message})` } })); }
+  }, [tools, setOllamaModel]);
+
+  useEffect(() => { void loadProviders(); }, [loadProviders]);
+  useEffect(() => { void loadLocal(); return localModels.subscribe(() => { void loadLocal(); }); }, [loadLocal]);
+
+  const turnOnLocal = useCallback(() => {
+    setConn(all => ({ ...all, ollama: { state: 'checking' } }));
+    localModels.set(true).catch(e => setConn(all => ({ ...all, ollama: { state: 'down', error: (e as Error).message } })));
+  }, []);
+  // Choosing Ollama is what turns local models on.
+  const offLocal = conn.ollama.state === 'off';
+  const chooseEngine = useCallback((e: ShotEngine) => { setEngine(e); if (e === 'ollama' && offLocal) turnOnLocal(); }, [setEngine, offLocal, turnOnLocal]);
 
   // After a sign-in window is opened, look again every few seconds until the provider is usable (or give up).
   const waitFor = useRef<{ id: ShotEngine; until: number } | null>(null);
@@ -183,14 +201,14 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
     vision: engine !== 'ollama' || !!ollamaModels.find(m => m.name === model)?.capabilities.includes('vision'),
     ready: connection.state === 'ok' && !!model && !claudeTooOld,
     picker: {
-      engine, setEngine, claudeModel, setClaudeModel, claudeEffort, setClaudeEffort, codexModel, setCodexModel, codexEffort, setCodexEffort,
+      engine, setEngine: chooseEngine, claudeModel, setClaudeModel, claudeEffort, setClaudeEffort, codexModel, setCodexModel, codexEffort, setCodexEffort,
       codexModels, geminiModel, setGeminiModel, ollamaModel, setOllamaModel, ollamaModels, connection, connections: conn, signIn,
-      refresh: () => { void loadProviders(true); }, claudeTooOld, tools,
+      refresh: () => { void loadProviders(true); void loadLocal(); }, turnOnLocal, claudeTooOld, tools,
     },
   };
 }
 
-const BADGE: Partial<Record<Connection['state'], string>> = { login: 'sign in', limited: 'limit', missing: 'set up', down: 'off' };
+const BADGE: Partial<Record<Connection['state'], string>> = { login: 'sign in', limited: 'limit', missing: 'set up', down: 'off', off: 'off' };
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 /** The engine, model and effort pickers, and why the chosen engine cannot be used when it cannot. */
@@ -259,6 +277,7 @@ export function EnginePicker({ choice, disabled, engines = ENGINE_IDS }: { choic
             {connection.state === 'ok'
               ? `${connection.version ?? ''}${connection.account ? ` · ${connection.account}` : ''}`
               : connection.state === 'checking' ? tr('Checking…')
+              : connection.state === 'off' ? tr('Off')
               : connection.state === 'limited' ? tr('Out of allowance')
               : connection.state === 'login' ? tr('Signed out') : tr('Unavailable')}
           </span>
@@ -310,6 +329,9 @@ export function EnginePicker({ choice, disabled, engines = ENGINE_IDS }: { choic
       )}
 
       {connection.state === 'down' && p.engine === 'ollama' && connection.error && <p className="hint">{connection.error}</p>}
+      {connection.state === 'off' && p.engine === 'ollama' && (
+        <p className="hint">{tr('Local models are off, so none is kept in memory.')} <button type="button" className="eng-auth-trigger" disabled={disabled} onClick={p.turnOnLocal}>{tr('Turn on local models')}</button></p>
+      )}
 
       {authModal && (
         <ProviderAuthModal
@@ -348,6 +370,7 @@ export function EngineNote({ choice, engines, quiet }: { choice: EngineChoice; e
       {!allowed && <p className="error">{tr('This run can\'t use')} {ENGINE_LABEL[choice.engine]}{tr('. Pick')} {engines!.map(e => ENGINE_LABEL[e]).join(' or ')} {tr('in the top bar.')}</p>}
       {choice.picker.claudeTooOld && <p className="error">{tr('This Claude Code is too old for')} {choice.model}{tr('. Update it, or pick another model in the top bar.')}</p>}
       {['down', 'missing', 'login', 'limited'].includes(connection.state) && <p className="error">{ENGINE_LABEL[choice.engine]} {connection.state === 'login' ? tr('is signed out') : connection.state === 'limited' ? tr('is out of allowance') : tr('is unavailable')}{connection.error ? `: ${connection.error}` : ''}</p>}
+      {connection.state === 'off' && <p className="error">{tr('Local models are off: turn them on in the top bar\'s engine picker, or in Settings.')}</p>}
     </>
   );
 }

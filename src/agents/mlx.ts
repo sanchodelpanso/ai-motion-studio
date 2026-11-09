@@ -1,6 +1,7 @@
 // Local models run directly on the GPU with MLX (mlx-vlm's OpenAI-compatible server), without Ollama. They are listed
 // beside Ollama's as "mlx:<hugging face repo>" and OllamaClient hands their chats here, so every job that takes an
-// Ollama model takes one of these too. The server loads a model on its first request; tools/mlx-server.ts starts it.
+// Ollama model takes one of these too. The server loads a model on its first request; tools/mlx-server.ts starts it
+// while local models are on (tools/local-models.ts).
 import type { ChatRequest, ChatResult, OllamaModel, ToolCall } from './ollama.ts';
 
 export const MLX_PREFIX = 'mlx:';
@@ -75,7 +76,7 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
     });
   } catch (e) {
     if (req.signal?.aborted) throw e;
-    throw new Error(`The MLX server is not running at ${base}: the API process starts it (tools/mlx-server.ts), or run "npm run mlx".`);
+    throw new Error(`The MLX server is not running at ${base}: turn on Local models in Settings (or choose Ollama in an engine picker), or run "npm run mlx".`);
   }
   if (!res.ok || !res.body) throw new Error(`MLX chat failed: ${res.status} ${await res.text().catch(() => '')}`.trim());
 

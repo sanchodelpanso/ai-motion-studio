@@ -39,6 +39,7 @@ import PlanPanel from './PlanPanel.tsx';
 import GraphPlan from './GraphPlan.tsx';
 import NarrationHistory from './NarrationHistory.tsx';
 import SelectedScenePlan from './SelectedScenePlan.tsx';
+import MotionLook from './MotionLook.tsx';
 import RefStrip from './RefStrip.tsx';
 import SequencePanel from './SequencePanel.tsx';
 import ShotPanel from './ShotPanel.tsx';
@@ -64,7 +65,7 @@ import { changedSinceDrawn } from './staleness.ts';
 import { SceneCommentsButton, noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { api as devApi } from './dev-server.ts';
-import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
+import { activeTake, chapterStart, durationOf, frameOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 /** A dub's cut is never edited, so it never hands back a voice-over. */
@@ -525,7 +526,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const shownView: View = (view === 'graph' || view === 'camera') && !graphBased ? 'render' : view;
   /** The Camera view's stretch picked for a comment, in seconds of the scene at the playhead. */
   const [cameraRange, setCameraRange] = useState<[number, number] | null>(null);
-  // A board planned as a graph with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
   /** Commenting on the camera (C in the Camera view): a click on its timeline picks a move, a drag a piece of the scene. */
   const [cameraCommenting, setCameraCommenting] = useState(false);
   useEffect(() => { if (!cameraCommenting) setCameraRange(null); }, [cameraCommenting]);
@@ -533,6 +533,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** The view the Camera button goes back to. */
   const beforeCamera = useRef<View>('render');
   const toggleCamera = () => { if (view === 'camera') setView(beforeCamera.current); else { beforeCamera.current = view; setView('camera'); } };
+  // A board planned as a graph with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
   const graphFrame = doc.plan === 'graph' && !produced;
   // The render of a video in a look plays in the 2D animatic's scene player, with the scene's take rail, beats and
   // comments, but for a scene playing its Blender take; the board's frame shows every other scene and view.
@@ -617,8 +618,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       if (disposed || !frame.current) return;
       const r = frame.current.getBoundingClientRect();
       if (!r.width) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(w * 9 / 16);
-      for (const canvas of [sketchCanvas.current!, guideCanvas.current!]) if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
+      const [fw, fh] = frameOf(live.current.doc), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(w * fh / fw);
+      for (const canvas of [sketchCanvas.current!, guideCanvas.current!]) if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       // the Camera view's path pane, beside the frame: any shape, as big as it is shown
       const out = outsideCanvas.current, or = out?.parentElement?.getBoundingClientRect();
       if (out && or && or.width) { const ow = Math.round(or.width * dpr), oh = Math.round(or.height * dpr); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; } }
@@ -627,8 +628,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     };
     const ro = new ResizeObserver(fit);
     ro.observe(frame.current!);
-    const tick = (now: number) => {
     if (outsideCanvas.current?.parentElement) ro.observe(outsideCanvas.current.parentElement);
+    const tick = (now: number) => {
       raf = 0;
       const L = live.current, d = L.doc;
       // Time only runs between frames of one playback, never across an idle gap.
@@ -678,7 +679,6 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           // the Graph view: the scene's nodes as boxes, or an empty frame where it plays no graph
           else if (!paintGraph(sketch, d.id, s.id, local)) { sketch.setTransform(1, 0, 0, 1, 0, 0); sketch.fillStyle = '#0b0c0e'; sketch.fillRect(0, 0, sketch.canvas.width, sketch.canvas.height); }
         }
-        // a 3D scene played from its graph: its nodes where its renderer drew them, so an area names them
         // the Camera view: what the camera sees in the frame (drawn above), and beside it the camera seen from outside,
         // its path and the stretch picked for a comment
         // while it plays, every second frame: the camera's own picture keeps the full rate
@@ -689,6 +689,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           L.nav = paintCameraView(oc, playedMotionScene(d.id, s.id), local, { range: L.cameraRange, orbit: L.orbit, dpr: Math.min(2, window.devicePixelRatio || 1) });
           if (!L.nav) { oc.setTransform(1, 0, 0, 1, 0, 0); oc.fillStyle = '#0b0c0e'; oc.fillRect(0, 0, out.width, out.height); }
         }
+        // a 3D scene played from its graph: its nodes where its renderer drew them, so an area names them
         if (tree && !tree.length) { const ms = playedMotionScene(d.id, s.id); for (const n of ms?.nodes?.() ?? []) { const [fw, fh] = frameOf(d); tree.push({ type: n.type, label: n.id, bounds: [n.rect[0] / fw, n.rect[1] / fh, n.rect[2] / fw, n.rect[3] / fh] }); } }
         const treeKey = inspecting ? `${i}:${f}:${view}:${L.lookDoc === null}` : '';
         if (tree && treeKey !== L.treeKey) setFrameObjects(tree);
@@ -762,12 +763,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       if (workspace !== 'animatic' || e.metaKey || e.ctrlKey || e.altKey) return;
       // Space plays and pauses wherever the focus is, but where text is typed; the other keys only from the player.
       if (e.key === ' ') { if (!typing(e.target)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) togglePlay(); } return; }
-      if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
       // C comments on the camera in the Camera view (a move whole, or a piece of the scene, picked on its timeline); Esc stops
       if (live.current.view === 'camera' && live.current.frameShown && !typing(e.target)) {
         if ((e.key === 'c' || e.key === 'C') && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); setCameraCommenting(v => !v); return; }
         if (e.key === 'Escape') setCameraCommenting(false);
       }
+      if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
       if (editing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
         // Editing steps by frames, or by seconds with Shift; viewing steps from scene to scene.
         e.preventDefault();
@@ -1243,8 +1244,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               )}
             </div></div>
             {shownView === 'camera' && s && <CameraComments ms={graphs.get(s.id) ?? null} scene={s.id} start={play.scenes[index]?.start ?? 0} onFrame={onFrame} time={currentTime} range={cameraRange} onRange={setCameraRange}
-              onSeek={t => { setPlaying(false); seek((play.scenes[index]?.start ?? 0) + t); }}
               commenting={cameraCommenting} onCommenting={setCameraCommenting}
+              onSeek={t => { setPlaying(false); seek((play.scenes[index]?.start ?? 0) + t); }}
               onSend={async (text, [a, b]) => {
                 const start = play.scenes[index]?.start ?? 0, at = (t: number) => Math.round((dubbed ? sameMoment(start + t, dubbed, null) : start + t) * 100) / 100;
                 const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -1267,9 +1268,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                     seek(sc.start + Math.min(Math.max(0, sc.end - sc.start - 0.01), Number(e.target.value)));
                   }} />
               </div> : <span className="spacer" />}
-              {playerTools}
               {/* the take the scene plays, picked here as in the Motion graph: a shot in every scene it spans */}
               {graphBased && s && <TakePicker doc={doc} scene={s.id} playing={graphs.get(s.id)?.played.key} />}
+              {playerTools}
               <SceneCommentsButton index={index} open={animaticPanel === 'comments'} count={sceneAgentOpen + sceneReviewersOpen} onToggle={() => toggleAnimaticPanel('comments')}
                 countTitle={[`${sceneAgentOpen} ${tr('for the agent')}`, sceneReviewersOpen ? `${sceneReviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ')} />
               <button className="icon" aria-pressed={notesOnVideo} onClick={() => setNotesOnVideo(!notesOnVideo)} aria-label={tr('Comments on the video')}
@@ -1421,7 +1422,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <div id="workspace-panel-motion" role="tabpanel" aria-labelledby="workspace-tab-motion" hidden={workspace !== 'motion'}>
       <ViewToolbar helpLabel={tr('About the Motion graph workspace')}
         help={tr('A scene as its graph: nodes, each described in words, and the clips that move them on the voice. Graph shows the nodes; Wireframe plays them as boxes before any code exists; Render draws the nodes whose components have code in the look.')} />
-      {workspace === 'motion' && <MotionGraph doc={doc} index={index} onPick={pick} />}
+      {workspace === 'motion' && <MotionGraph doc={doc} index={index} onPick={pick} onOpenLook={() => openWorkspace('look')} />}
       </div>
 
       <div id="workspace-panel-tags" role="tabpanel" aria-labelledby="workspace-tab-tags" hidden={workspace !== 'tags'}>
@@ -1470,6 +1471,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           : tr('The look the video is produced in. Choose or write one, try it in 2D on this video\'s scenes, then produce it in the 2D animatic tab. The mock stays as it is: it is the blocking.')} />
       {planWarning}
       <section id="look-view-panel-2d" role="tabpanel" aria-labelledby="look-view-tab-2d" hidden={lookView !== '2d'}>
+        {doc.plan === 'graph' && workspace === 'look' && <MotionLook doc={doc} onChanged={onRefresh} />}
         <Look2DTries doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onUseForVideo={useForVideo} />
       </section>
       {ON_3D && <section id="look-view-panel-3d" role="tabpanel" aria-labelledby="look-view-tab-3d" hidden={lookView !== '3d'}>

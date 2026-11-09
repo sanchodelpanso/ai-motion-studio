@@ -1442,5 +1442,18 @@
     "minutes": 2,
     "language": "English"
   },
-  "assets": []
+  "assets": [],
+  "sequence": {
+    "notes": [
+      {
+        "id": "mw80ow4flpmf",
+        "n": 1,
+        "start": 9.25,
+        "end": 10.25,
+        "text": "Lets make neck not disconnected\n[Area: x 17–39%, y 43–72% of the frame; take guess@v1]",
+        "at": 1794153535647
+      }
+    ],
+    "lastNote": 1
+  }
 }

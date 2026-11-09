@@ -3,7 +3,7 @@
 // the voice. What the chat's look_at, a 3D still and a writing agent's look at its own scene all draw with.
 import { readyAssets } from '../../src/storyboard/assets.ts';
 import { transitionOf } from '../../src/storyboard/animatic.ts';
-import type { StoryboardDoc } from '../../src/storyboard/types.ts';
+import { frameOf, frameSize, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { componentsSource } from '../../src/mg/flat.ts';
 import { KIT_DEFS } from '../../src/mg/kit.ts';
 import { solveTiming } from '../../src/mg/time.ts';
@@ -14,10 +14,14 @@ import type { Timing } from '../../src/mg/time.ts';
 import { codesFor, lookCodeOf, overlayOf, scene3dLook, spanOf, takeVoice } from './store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
 
+/** A picture `long` px along the frame's longer side: its size, and the frame it is drawn in. */
+const sized = (frame: [number, number], long: number) => { const [width, height] = frameSize(frame, long); return { width, height, frame }; };
+
 export interface DrawnFrame { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number] }[] }
 
 /**
- * The sequence's frames at `times` (seconds into the scene), `width` px wide (16:9), as JPEG data URLs. A sequence not
+ * The sequence's frames at `times` (seconds into the scene), `width` px along the longer side of the board's frame
+ * (16:9 unless the board is vertical), as JPEG data URLs. A sequence not
  * in the board's motion graph (a still, a take being written) draws with the board's code for the types it shares.
  */
 export async function drawSequenceFrames(doc: StoryboardDoc, motion: MotionDoc, seq: Sequence, defs: Record<string, ComponentDef>, times: number[], { width = 960, timing, look: extra, rects, codes: own, overlay: ownOverlay }: { width?: number; timing?: Timing; look?: LookPatch | null; rects?: boolean; codes?: { type: string; code: string }[]; overlay?: string | null } = {}): Promise<DrawnFrame[]> {
@@ -36,7 +40,7 @@ export async function drawSequenceFrames(doc: StoryboardDoc, motion: MotionDoc, 
       const look = await scene3dLook(doc, motion, seq, extra, inScene);
       if (ownOverlay?.trim()) look.overlay = overlayOf(doc, seq, ownOverlay);
       const input: Frames3DInput = {
-        style: look.style, labels: look.labels, codes: codes.filter(k => !(k.type in KIT_DEFS)), seq, defs, times, width, height: Math.round(width * 9 / 16 / 2) * 2,
+        style: look.style, labels: look.labels, codes: codes.filter(k => !(k.type in KIT_DEFS)), seq, defs, times, ...sized(frameOf(doc), width),
         assets: readyAssets(doc), laid: [...solved.laid], solved: [...solved.solved], ...(look.overlay && { overlay: look.overlay }), ...(rects && { rects: true }),
       };
       const got = await page.evaluate(i => window.__mg3d!.frames(JSON.parse(i) as Frames3DInput), JSON.stringify(input));
