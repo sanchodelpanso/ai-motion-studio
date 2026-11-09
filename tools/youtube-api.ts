@@ -245,7 +245,8 @@ export async function videoMetrics(id: string, { audiences = true } = {}): Promi
   const perDay = days ? rowsOf(days).map(r => ({ day: String(r.day), views: n(r.views), minutes: n(r.estimatedMinutesWatched) })) : [];
   const stats: YoutubeStats = {
     fetched: Date.now(), live,
-    ...(t && { totals: {
+    // Analytics has a video only a day or more after upload: until then its totals come back as zeros, left out here.
+    ...(t && n(t.views) > 0 && { totals: {
       views: n(t.views), minutes: n(t.estimatedMinutesWatched), averageSeconds: n(t.averageViewDuration), averagePercent: n(t.averageViewPercentage),
       likes: n(t.likes), comments: n(t.comments), shares: n(t.shares), subscribersGained: n(t.subscribersGained), subscribersLost: n(t.subscribersLost),
       ...(imp && imp.videoThumbnailImpressions !== undefined && { impressions: n(imp.videoThumbnailImpressions), ctr: n(imp.videoThumbnailImpressionsClickRate) / (n(imp.videoThumbnailImpressionsClickRate) > 1 ? 100 : 1) }),
