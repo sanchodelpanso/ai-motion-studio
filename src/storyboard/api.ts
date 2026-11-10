@@ -106,7 +106,7 @@ export interface ShotDone {
 export interface ShotStatus { job: ShotJob | null; last: ShotDone | null }
 
 /** The kinds of work the API process does for a storyboard. */
-export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'stills' | 'look2d' | 'render' | 'voice' | 'assets' | 'request' | 'rewrite' | 'components';
+export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'stills' | 'look2d' | 'render' | 'voice' | 'assets' | 'request' | 'rewrite' | 'components' | 'shorts';
 
 /** One piece of work going on in the API process, or how it last ended: what the page's status bar lists. */
 export interface Activity {

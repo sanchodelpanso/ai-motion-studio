@@ -11,6 +11,7 @@ import { shotJobStatus } from './shot-job.ts';
 import { boardJobStatus } from './storyboard-job.ts';
 import { componentsJobStatus } from './motion/components-job.ts';
 import { voiceJobStatus } from './voice.ts';
+import { shortsStatus } from './shorts.ts';
 
 const requests = new Map<string, Activity>();
 /** How each kind of request on each board last ended, by board and title. */
@@ -133,6 +134,14 @@ export function activityOf(board: string): ActivityStatus {
   if (vo.job) add({ id: vo.job.id, kind: 'voice', board: vo.job.board, title: 'Speaking the voice-over', started: vo.job.started,
     progress: { done: vo.job.done.length, of: vo.job.total, unit: 'clips' }, ...(vo.job.phase && { phase: vo.job.phase }), stop: { path: '/api/voice/cancel' } });
   if (vo.last) add({ id: vo.last.id, kind: 'voice', board: vo.last.board, title: 'Speaking the voice-over', finished: vo.last.finished, ok: !vo.last.error, ...(vo.last.error && { error: vo.last.error }) });
+
+  // Shorts: a suggestion, or a review or reframe of one Short (tools/shorts.ts).
+  const sh = shortsStatus(board);
+  if (sh.job) add({ id: sh.job.id, kind: 'shorts', board, title: sh.job.title, started: sh.job.started, phase: sh.job.step,
+    ...(sh.job.progress && { progress: sh.job.progress }), ...(sh.job.cost && { cost: sh.job.cost }), stop: { path: `${here}/shorts/cancel` } });
+  if (sh.last) add({ id: sh.last.id, kind: 'shorts', board, title: sh.last.kind === 'suggest' ? 'Suggesting Shorts' : sh.last.kind === 'review' ? 'Reviewing a Short' : 'Framing a Short again',
+    finished: sh.last.finished, ok: sh.last.ok, seconds: sh.last.seconds, ...(sh.last.cost && { cost: sh.last.cost }), ...(sh.last.error && { error: sh.last.error }),
+    ...(sh.last.ok && { summary: sh.last.kind === 'suggest' ? `${sh.last.made ?? 0} Short${sh.last.made === 1 ? '' : 's'} made.` : `${sh.last.made ?? 0} pass${sh.last.made === 1 ? '' : 'es'} made.` }) });
 
   for (const r of requests.values()) add(r);
   for (const r of requestLasts.values()) add(r);

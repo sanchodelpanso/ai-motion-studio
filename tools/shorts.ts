@@ -262,7 +262,12 @@ const structure = (segments: ShortSegment[]) => {
 const saidOnShort = (cues: Cue[], segments: ShortSegment[]) => cuesOnShort(cues, segments).map(c => `${c.start.toFixed(1)}–${c.end.toFixed(1)} ${c.text}`).join('\n') || '(no words)';
 
 /** What a run does with the model: its client, the job's signal and what it has spent. */
-export interface RunContext { signal: AbortSignal; spend(cost: number): void; step(text: string): void; spent(): number }
+export interface RunContext {
+  signal: AbortSignal; spend(cost: number): void; step(text: string): void; spent(): number;
+  /** How far the run is (passes or Shorts), and the Short it works on now: for the page to show where it is. */
+  progress?(done: number, of: number, unit: string): void;
+  on?(short: string): void;
+}
 interface ModelChoice { engine: string; model: string; effort?: string }
 
 async function askJson(ctx: RunContext, request: ModelChoice, messages: ChatMessage[], usable: (v: unknown) => boolean, what: string): Promise<unknown> {
@@ -405,8 +410,10 @@ export async function suggestShorts(board: string, request: ShortsSuggestRequest
   const picks = normalizePicks(value, bounds).slice(0, count);
   let made = 0;
   for (const [i, pick] of picks.entries()) {
+    ctx.progress?.(i, picks.length, 'Shorts');
     ctx.step(`Framing ${i + 1} of ${picks.length}: ${pick.title}`);
     const id = newId(), spent = ctx.spent(), segments = [{ from: pick.from, to: pick.to }];
+    ctx.on?.(id);
     const framed = await writeCamera(ctx, up, id, { ...pick, segments }, request, [], note);
     const plan: ShortPlan = { id, title: pick.title, hook: pick.hook, why: pick.why, segments, camera: framed.camera, cameraWhy: framed.cameraWhy, measured: framed.measured, sheets: framed.sheets,
       created: Date.now(), engine: request.engine, model: request.model, cost: ctx.spent() - spent };
@@ -424,6 +431,7 @@ export async function reviewShort(board: string, request: ShortsReviewRequest, c
   const first = (plan.passes?.at(-1)?.pass ?? 0) + 1, passes = Math.min(MAX_PASSES, Math.max(1, Math.round(request.passes)));
   let made = 0;
   for (let pass = first; pass < first + passes; pass++) {
+    ctx.progress?.(made, passes, passes === 1 ? 'pass' : 'passes');
     if (!await reviewPass(ctx, { ...up, state: await readShorts(board) }, plan.id, pass, request, (request.note ?? '').trim())) break;
     made++;
   }
@@ -448,7 +456,7 @@ export async function reframeShort(board: string, request: ShortsReframeRequest,
 interface Live extends ShortsJob { controller: AbortController; cost: number }
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, ShortsDone>();
-const publicJob = ({ controller: _, cost: __, ...j }: Live): ShortsJob => j;
+const publicJob = ({ controller: _, cost, ...j }: Live): ShortsJob => ({ ...j, ...(cost && { cost: Math.round(cost * 100) / 100 }) });
 
 export const shortsStatus = (board: string): ShortsStatus => {
   const job = jobs.get(board);
@@ -463,12 +471,15 @@ export function cancelShorts(board: string) {
 }
 
 /** A run in the API process, one per board, followed by the page through …/shorts/status. */
-function begin(board: string, kind: ShortsJob['kind'], work: (ctx: RunContext) => Promise<number>, short?: string): ShortsJob {
+function begin(board: string, kind: ShortsJob['kind'], title: string, work: (ctx: RunContext) => Promise<number>, short?: string): ShortsJob {
   if (jobs.has(board)) throw fail(409, 'A Shorts run is already going for this storyboard. Wait for it or stop it.');
-  const job: Live = { id: newId(), kind, step: 'Starting…', started: Date.now(), ...(short && { short }), controller: new AbortController(), cost: 0 };
+  const job: Live = { id: newId(), kind, title, step: 'Starting…', started: Date.now(), ...(short && { short }), controller: new AbortController(), cost: 0 };
   jobs.set(board, job);
   lasts.delete(board);
-  const ctx: RunContext = { signal: job.controller.signal, spend: c => { job.cost += c; }, step: s => { job.step = s; }, spent: () => job.cost };
+  const ctx: RunContext = {
+    signal: job.controller.signal, spend: c => { job.cost += c; }, step: s => { job.step = s; }, spent: () => job.cost,
+    progress: (done, of, unit) => { job.progress = { done, of, unit }; }, on: id => { job.short = id; },
+  };
   const finish = (ok: boolean, made: number, error?: string) => {
     lasts.set(board, { id: job.id, kind, ok, ...(error && { error }), finished: Date.now(), seconds: (Date.now() - job.started) / 1000, ...(job.cost && { cost: job.cost }), ...(made && { made }) });
     jobs.delete(board);
@@ -477,6 +488,11 @@ function begin(board: string, kind: ShortsJob['kind'], work: (ctx: RunContext) =
   return publicJob(job);
 }
 
-export const startSuggest = async (board: string, request: ShortsSuggestRequest) => { await readStoryboard(board); return begin(board, 'suggest', ctx => suggestShorts(board, request, ctx)); };
-export const startReview = async (board: string, request: ShortsReviewRequest) => { await readStoryboard(board); return begin(board, 'review', ctx => reviewShort(board, request, ctx), request.id); };
-export const startReframe = async (board: string, request: ShortsReframeRequest) => { await readStoryboard(board); return begin(board, 'reframe', ctx => reframeShort(board, request, ctx), request.id); };
+const titleOf = async (board: string, id: string) => (await readShorts(board)).shorts.find(p => p.id === id)?.title ?? 'a Short';
+export const startSuggest = async (board: string, request: ShortsSuggestRequest) => {
+  await readStoryboard(board);
+  const n = Math.min(MAX_SHORTS, Math.max(1, Math.round(request.count ?? 3)));
+  return begin(board, 'suggest', `Suggesting ${n} Short${n === 1 ? '' : 's'}`, ctx => suggestShorts(board, request, ctx));
+};
+export const startReview = async (board: string, request: ShortsReviewRequest) => { await readStoryboard(board); return begin(board, 'review', `Reviewing and editing “${await titleOf(board, request.id)}”`, ctx => reviewShort(board, request, ctx), request.id); };
+export const startReframe = async (board: string, request: ShortsReframeRequest) => { await readStoryboard(board); return begin(board, 'reframe', `Framing “${await titleOf(board, request.id)}” again`, ctx => reframeShort(board, request, ctx), request.id); };

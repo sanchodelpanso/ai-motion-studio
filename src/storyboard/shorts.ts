@@ -98,11 +98,17 @@ export interface ShortsState { setup: ShortsSetup; shorts: ShortPlan[] }
 export interface ShortsJob {
   id: string;
   kind: 'suggest' | 'reframe' | 'review';
+  /** What the run is, in a few words: "Reviewing “…”", "Suggesting 3 Shorts". */
+  title: string;
   /** What it is doing now, in words. */
   step: string;
   started: number;
-  /** The Short a reframe or a review works on. */
+  /** The Short it works on now: a reframe's or a review's, or the one a suggestion is framing or reviewing. */
   short?: string;
+  /** How far it is: review passes made of those asked, or Shorts made of those picked. */
+  progress?: { done: number; of: number; unit: string };
+  /** Spent on model calls so far, in dollars. */
+  cost?: number;
 }
 export interface ShortsDone { id: string; kind: ShortsJob['kind']; ok: boolean; error?: string; finished: number; seconds: number; cost?: number; made?: number }
 export interface ShortsStatus { job: ShortsJob | null; last: ShortsDone | null }

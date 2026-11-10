@@ -22,7 +22,7 @@ import { BoardThumb } from './short-frames.tsx';
 import { ShortFrames, drawShortFrame, prepareBoard } from './shorts-render.ts';
 import {
   MAX_PASSES, MAX_SHORTS, SHORT_LIMITS, clockOf, fillWidth, mainCurve, momentAt, retentionRows, segmentStarts, shortDuration, shortLabel, shortSpan, viewersOf, windowAt,
-  type CameraKey, type RetentionRow, type ShortPlan, type ShortsSetup, type ShortsState,
+  type CameraKey, type RetentionRow, type ShortPlan, type ShortsJob, type ShortsSetup, type ShortsState,
 } from './shorts.ts';
 import StretchTimeline from './StretchTimeline.tsx';
 import { chaptersOnYoutube, compact, lengthProblem, piecesOf, placed, spanOnYoutube, uploadLength, type UploadPiece } from './upload.ts';
@@ -47,6 +47,29 @@ function useDismiss(ref: { current: HTMLElement | null }, open: boolean, close: 
     window.addEventListener('keydown', esc);
     return () => { document.removeEventListener('pointerdown', down); window.removeEventListener('keydown', esc); };
   }, [open]);
+}
+
+/** Draws again every second while `on`: for a running time. */
+function useTick(on: boolean) {
+  const [, set] = useState(0);
+  useEffect(() => { if (!on) return; const t = setInterval(() => set(n => n + 1), 1000); return () => clearInterval(t); }, [on]);
+}
+const sinceText = (from: number) => { const s = Math.max(0, Math.round((Date.now() - from) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+/** A run going, unmistakably: a spinner, what it is and does now, how far, how long and what it has spent, a moving bar, and Stop. */
+function RunBanner({ job, onStop }: { job: ShortsJob; onStop(): void }) {
+  useTick(true);
+  const pr = job.progress;
+  return <div className="run-banner" role="status" aria-live="polite">
+    <span className="run-spinner" aria-hidden="true" />
+    <span className="run-main">
+      <strong>{job.title}{pr && pr.of > 1 ? ` · ${tr('{n} of {of} {unit}', { n: Math.min(pr.of, pr.done + 1), of: pr.of, unit: pr.unit })}` : ''}</strong>
+      <span className="run-step">{job.step}</span>
+    </span>
+    <span className="run-time mono">{sinceText(job.started)}{job.cost ? ` · $${job.cost.toFixed(2)}` : ''}</span>
+    <button className="quiet" onClick={onStop}>{tr('Stop')}</button>
+    <span className="run-bar" aria-hidden="true">{pr && pr.of > 1 && <b style={{ width: `${pr.done / pr.of * 100}%` }} />}<i /></span>
+  </div>;
 }
 
 interface Props {
@@ -130,7 +153,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
   const last = status.last;
 
   return <div className="shorts-panel">
-    <VideoBar setup={setup} conn={conn} problem={problem} viewers={viewers} busy={refreshing || !!running} shorts={shorts} numberOf={numberOf}
+    <VideoBar setup={setup} conn={conn} problem={problem} viewers={viewers} busy={refreshing} running={!!running} shorts={shorts} numberOf={numberOf}
       onRefresh={() => { setRefreshing(true); act(() => shortsApi.refreshYoutube(doc.id)).finally(() => setRefreshing(false)); }}
       onOpenYoutube={onOpenYoutube} onLink={setLinking} onUnlink={id => act(() => shortsApi.edit(doc.id, id, { youtube: null }))} />
     {error && <p className="error shorts-error" role="alert">{error}</p>}
@@ -153,14 +176,14 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
           <div className="actions">
             <input className="shorts-note" value={note} maxLength={1000} onChange={e => setNote(e.target.value)} disabled={!!running}
               placeholder={tr('Note (optional): a chapter to favour, a length, a kind of moment')} aria-label={tr('Note for the model')} />
-            {running
-              ? <button className="go stop" onClick={() => act(() => shortsApi.cancel(doc.id))}>{tr('Stop')}</button>
-              : <button className="go" onClick={() => act(() => shortsApi.suggest(doc.id, { ...engine(), count, passes, ...(note.trim() && { note: note.trim() }) }), true)}
-                disabled={!ready || !choice.ready || !choice.vision}>{count === 1 ? tr('Suggest a Short') : tr('Suggest {n} Shorts', { n: count })}</button>}
+            <button className="go" onClick={() => act(() => shortsApi.suggest(doc.id, { ...engine(), count, passes, ...(note.trim() && { note: note.trim() }) }), true)}
+              disabled={!!running || !ready || !choice.ready || !choice.vision}>{count === 1 ? tr('Suggest a Short') : tr('Suggest {n} Shorts', { n: count })}</button>
           </div>
+          {running?.kind === 'suggest' && <RunBanner job={running} onStop={() => act(() => shortsApi.cancel(doc.id))} />}
+          {running && running.kind !== 'suggest' && <p className="hint run-elsewhere"><span className="run-dot" aria-hidden="true" />{running.title}: {tr('suggesting waits until it ends.')}
+            {running.short && running.short !== plan?.id && <button className="quiet" onClick={() => setPicked(running.short!)}>{tr('Show it')}</button>}</p>}
           <EngineNote choice={choice} />
           {!ready && <p className="hint">{!main ? tr('Link the video on the YouTube tab first: its retention is read from YouTube.') : tr('Check the upload\'s edits on the YouTube tab.')}</p>}
-          {running && <p className="hint" role="status">{running.step}</p>}
           {!running && last && (last.ok
             ? <p className="hint" role="status">{last.kind === 'suggest' ? tr('{n} made in {s} s{cost}.', { n: last.made ?? 0, s: Math.round(last.seconds), cost: last.cost ? ` · $${last.cost.toFixed(2)}` : '' })
               : tr('Done in {s} s{cost}.', { s: Math.round(last.seconds), cost: last.cost ? ` · $${last.cost.toFixed(2)}` : '' })}</p>
@@ -176,7 +199,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
       <div className="shorts-right">
         {plan
           ? <ShortInspector key={plan.id} n={numberOf(plan.id)} plan={plan} doc={doc} board={board} program={program} analysis={analysis} voice={voice} sound={sound} choice={choice}
-            running={!!running} working={running?.short === plan.id ? running.step : ''} files={filesOf(plan.id)} onFiles={loadFiles} act={act}
+            running={!!running} job={running} onStop={() => act(() => shortsApi.cancel(doc.id))} files={filesOf(plan.id)} onFiles={loadFiles} act={act}
             onReview={n => act(() => shortsApi.review(doc.id, { ...engine(), id: plan.id, passes: n }), true)} onClose={() => setPicked(null)} onLink={() => setLinking(plan.id)} />
           : <section className="tag-card short-inspector empty"><p className="hint">{shorts.length ? tr('Pick a Short on the left to open it here.') : tr('The Shorts suggested open here.')}</p></section>}
       </div>
@@ -200,8 +223,8 @@ function Slider({ label, min, max, value, onChange, disabled }: { label: string;
 }
 
 /** The long video as linked: its title, numbers and picture, a refresh, and the uploads linked to the board. */
-function VideoBar({ setup, conn, problem, viewers, busy, shorts, numberOf, onRefresh, onOpenYoutube, onLink, onUnlink }: {
-  setup: ShortsSetup; conn: YoutubeConnection | null; problem: string; viewers?: number; busy: boolean; shorts: ShortPlan[]; numberOf(id: string): number;
+function VideoBar({ setup, conn, problem, viewers, busy, running, shorts, numberOf, onRefresh, onOpenYoutube, onLink, onUnlink }: {
+  setup: ShortsSetup; conn: YoutubeConnection | null; problem: string; viewers?: number; busy: boolean; running: boolean; shorts: ShortPlan[]; numberOf(id: string): number;
   onRefresh(): void; onOpenYoutube?(): void; onLink(id: string): void; onUnlink(id: string): void;
 }) {
   const v = setup.video, st = setup.stats, t = st?.totals;
@@ -232,7 +255,7 @@ function VideoBar({ setup, conn, problem, viewers, busy, shorts, numberOf, onRef
     </div>
     {v?.thumbnail && <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer"><img className="shorts-bar-thumb" src={v.thumbnail} alt="" /></a>}
     <div className="shorts-bar-actions">
-      <button className="quiet" onClick={onRefresh} disabled={busy || !v}>{busy ? tr('Reading…') : tr('Refresh YouTube data')} ↻</button>
+      <button className="quiet" onClick={onRefresh} disabled={busy || running || !v} data-tooltip={running && !busy ? tr('A Shorts run is going: it reads YouTube itself when it needs to.') : undefined}>{busy ? tr('Reading…') : tr('Refresh YouTube data')} ↻</button>
       <div className="menu-anchor" ref={anchor}>
         <button className="quiet" onClick={() => setMenu(m => !m)} aria-expanded={menu}>{tr('Manage linked uploads')} ▾</button>
         {menu && <div className="link-menu" role="menu">
@@ -269,19 +292,19 @@ function ShortRow({ n, plan, board, rows, pieces, exported, working, picked, onP
   const d = shortDuration(plan.segments), st = plan.youtube?.stats;
   let sub: ReactNode;
   if (working) sub = working;
-  else if (st) sub = `${tr('{n} views', { n: compact(st.live.views) })} · ${tr('{n} likes', { n: compact(st.live.likes) })}${st.totals ? ` · ${tr('{p}% viewed', { p: st.totals.averagePercent.toFixed(0) })}` : ''} · ${d.toFixed(1)} s`;
+  else if (st) sub = `${tr('{n} views', { n: compact(st.live.views) })} · ${tr('{n} likes', { n: compact(st.live.likes) })}${st.totals?.views ? ` · ${tr('{p}% viewed', { p: st.totals.averagePercent.toFixed(0) })}` : ''} · ${d.toFixed(1)} s`;
   else if (exported) sub = `${tr('Exported · pending upload')} · ${d.toFixed(1)} s`;
   else {
     const spike = spikeOf(plan, rows, pieces);
     sub = spike ? <><span className="spike">▲ {signed(spike.extra)}% {tr('spike')}</span> ({clockOf(spike.yt)}) · {d.toFixed(1)} s</> : `${d.toFixed(1)} s`;
   }
   return <li>
-    <button type="button" className={`short-row${picked ? ' on' : ''}`} onClick={onPick} aria-pressed={picked}>
+    <button type="button" className={`short-row${picked ? ' on' : ''}${working ? ' busy' : ''}`} onClick={onPick} aria-pressed={picked}>
       <span className="short-row-n">{n}</span>
       <BoardThumb board={board} t={plan.segments[0].from + Math.min(1, (plan.segments[0].to - plan.segments[0].from) / 2)} className="short-row-thumb" />
       <span className="short-row-main"><span className="short-row-title">{plan.title}</span><span className="hint">{sub}</span></span>
       {plan.youtube && <span className="pick-chip connected">{tr('Linked to YouTube')}</span>}
-      <span className={`status-chip ${state}`}>{label}</span>
+      <span className={`status-chip ${state}`}>{working && <span className="run-dot" aria-hidden="true" />}{label}</span>
     </button>
   </li>;
 }
@@ -297,12 +320,14 @@ const loadExport = (): ExportChoice => { try { return { ...EXPORT_DEFAULTS, ...J
 
 interface InspectorProps {
   n: number; plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; program: Program; analysis: BoardAnalysis | null;
-  voice: VoiceStatus | null; sound: SoundStatus | null; choice: EngineChoice; running: boolean; working: string; files: VideoFile[];
+  voice: VoiceStatus | null; sound: SoundStatus | null; choice: EngineChoice; running: boolean; files: VideoFile[];
+  /** The Shorts run going, if any: this Short's own shows here in full, another's only as why Review waits. */
+  job: ShortsJob | null; onStop(): void;
   onFiles(): void; act: Act; onReview(passes: number): void; onClose(): void; onLink(): void;
 }
 
 /** One Short open: its title, link and export; its player beside the review and comments; its stretches as a timeline. */
-function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, choice, running, working, files, onFiles, act, onReview, onClose, onLink }: InspectorProps) {
+function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, choice, running, job, onStop, files, onFiles, act, onReview, onClose, onLink }: InspectorProps) {
   const [time, setTime] = useState(0);
   const [comment, setComment] = useState('');
   const [passes, setPasses] = useState(1);
@@ -324,6 +349,9 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
     return saved;
   };
   const review = async () => { if (await sendComment()) onReview(passes); };
+  /** This Short's own run, and the last pass it got (what it changed). */
+  const mine = job && job.short === plan.id ? job : null, lastPass = plan.passes?.at(-1);
+  useTick(!!mine);
   const saveTitle = () => { const t = title.trim(); if (t && t !== plan.title) act(() => shortsApi.edit(doc.id, plan.id, { title: t })); else setTitle(plan.title); };
   const commentRow = (c: (typeof comments)[number]) => <li key={c.id} className={c.done ? 'done' : undefined}>
     <button type="button" className="shorts-at mono" onClick={() => seekTo.current(c.at)}>{c.at.toFixed(1)} s</button>
@@ -350,11 +378,12 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
         <div className="export-pop" hidden={!exportOpen}><ShortExport plan={plan} doc={doc} board={board} voice={voice} sound={sound} running={running} files={files} onFiles={onFiles} /></div>
       </div>
     </header>
-    {working && <p className="hint" role="status">{working}</p>}
+    {mine && <RunBanner job={mine} onStop={onStop} />}
 
     <div className="short-insp-body">
-      <div className="short-preview">
+      <div className={`short-preview${mine ? ' busy' : ''}`}>
         <h3>{tr('Visual preview')}</h3>
+        {mine && <span className="preview-busy"><span className="run-dot" aria-hidden="true" />{tr('Being edited: the cut and camera update when the pass ends')}</span>}
         <ShortPlayer plan={plan} doc={doc} board={board} program={program} onTime={setTime} seek={seekTo} />
       </div>
       <div className="short-review">
@@ -363,9 +392,15 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
           <select value={passes} onChange={e => setPasses(Number(e.target.value))} aria-label={tr('Review passes')} disabled={running}>
             {Array.from({ length: MAX_PASSES }, (_, i) => <option key={i} value={i + 1}>{i + 1} {i ? tr('passes') : tr('pass')}</option>)}
           </select>
-          <button className="go" onClick={review} disabled={running || !choice.ready || !choice.vision}
-            data-tooltip={typed ? tr('Saves the comment in the box at {t} s first', { t: time.toFixed(1) }) : undefined}>{asked ? (asked === 1 ? tr('Review & edit, with your comment') : tr('Review & edit, with your {n} comments', { n: asked })) : tr('Review & edit')}</button>
+          {mine
+            ? <button className="go busy" disabled><span className="run-spinner" aria-hidden="true" />{mine.kind === 'review' ? tr('Reviewing & editing…') : tr('Working…')} <span className="mono">{sinceText(mine.started)}</span></button>
+            : <button className="go" onClick={review} disabled={running || !choice.ready || !choice.vision}
+              data-tooltip={job ? tr('{what} is going: Review waits until it ends.', { what: job.title }) : typed ? tr('Saves the comment in the box at {t} s first', { t: time.toFixed(1) }) : undefined}>{asked ? (asked === 1 ? tr('Review & edit, with your comment') : tr('Review & edit, with your {n} comments', { n: asked })) : tr('Review & edit')}</button>}
         </div>
+        {!mine && lastPass && <p className={`hint last-pass${lastPass.changed.length ? ' changed' : ''}`}>{tr('Last pass ({n}) {when}: {what}', {
+          n: lastPass.pass, when: new Date(lastPass.at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          what: lastPass.changed.length ? tr('changed the {parts}', { parts: lastPass.changed.join(', ') }) : tr('nothing changed'),
+        })}</p>}
         <h4>{tr('Comments')}<span className="hint">{open.length ? tr('{n} open', { n: open.length }) : tr('none open')}</span></h4>
         <form className="shorts-comment-new" onSubmit={e => { e.preventDefault(); sendComment(); }}>
           <textarea rows={3} value={comment} onChange={e => setComment(e.target.value)} maxLength={2000}
