@@ -8,7 +8,7 @@ import type { Spend } from '../agents/spend.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
 import type { YoutubeGenerateRequest, YoutubeGeneration } from './youtube.ts';
-import type { ShortSegment, ShortsJob, ShortsReframeRequest, ShortsReviewRequest, ShortsSetup, ShortsState, ShortsStatus, ShortsSuggestRequest } from './shorts.ts';
+import type { Privacy, ShortPublish, ShortSegment, ShortsJob, ShortsReframeRequest, ShortsReviewRequest, ShortsSetup, ShortsState, ShortsStatus, ShortsSuggestRequest, UploadJob } from './shorts.ts';
 import type { UploadPiece, YoutubeVideo } from './upload.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
@@ -277,7 +277,15 @@ export const shortsApi = {
   cancel: (board: string) => apiFetch(shortsUrl(board, '/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
   /** Review passes on one Short: the reviewer watches it, the editor recuts it and moves its camera. */
   review: (board: string, request: ShortsReviewRequest) => apiFetch(shortsUrl(board, '/review'), send('POST', request)).then(r => json<ShortsJob>(r)),
-  edit: (board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; youtube?: string | null }) => apiFetch(shortsUrl(board, `/${id}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
+  /** The model's titles, description, tags and hashtags for a Short's upload (not saved: the draft is, through edit). */
+  writePublish: (board: string, id: string, request: { engine: string; model: string; effort?: string }) =>
+    apiFetch(shortsUrl(board, `/${id}/publish/write`), send('POST', request)).then(r => json<{ titles: string[]; description: string; tags: string[]; hashtags: string[]; engine: string; model: string; cost?: number; seconds: number }>(r)),
+  /** Sends an export of the Short to YouTube as a new video: a job in the API process, followed through uploadStatus. */
+  upload: (board: string, id: string, request: { file: string; title: string; description: string; tags: string[]; privacy: Privacy }) =>
+    apiFetch(shortsUrl(board, `/${id}/upload`), send('POST', request)).then(r => json<UploadJob>(r)),
+  uploadStatus: (board: string) => apiFetch(shortsUrl(board, '/upload')).then(r => json<{ job: UploadJob | null; last: UploadJob | null }>(r)),
+  cancelUpload: (board: string) => apiFetch(shortsUrl(board, '/upload/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  edit: (board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; youtube?: string | null; publish?: ShortPublish }) => apiFetch(shortsUrl(board, `/${id}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
   remove: (board: string, id: string) => apiFetch(shortsUrl(board, `/${id}`), { method: 'DELETE' }).then(r => json<ShortsState>(r)),
   comment: (board: string, id: string, at: number, text: string) => apiFetch(shortsUrl(board, `/${id}/comments`), send('POST', { at, text })).then(r => json<ShortsState>(r)),
   changeComment: (board: string, id: string, comment: string, patch: { done?: boolean; text?: string }) => apiFetch(shortsUrl(board, `/${id}/comments/${comment}`), send('PATCH', patch)).then(r => json<ShortsState>(r)),
@@ -285,7 +293,7 @@ export const shortsApi = {
 };
 
 /** The YouTube sign-in (tools/vite-youtube.ts): the OAuth client, the connection, and the channel's uploads. */
-export interface YoutubeConnection { client: { set: boolean; id?: string }; connected: boolean; channel?: { id: string; title: string; thumbnail?: string }; redirect: string }
+export interface YoutubeConnection { client: { set: boolean; id?: string }; connected: boolean; canUpload: boolean; channel?: { id: string; title: string; thumbnail?: string }; redirect: string }
 export const youtubeApi = {
   status: () => apiFetch('/api/youtube/status').then(r => json<YoutubeConnection>(r)),
   setClient: (body: { json: string } | { clientId: string; clientSecret: string }) => apiFetch('/api/youtube/client', send('PUT', body)).then(r => json<YoutubeConnection>(r)),

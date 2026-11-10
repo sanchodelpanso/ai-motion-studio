@@ -67,6 +67,32 @@ export interface ShortComment { id: string; at: number; text: string; created: n
 /** One review pass: what the reviewer saw wrong, and what the editor changed for it. */
 export interface ShortPass { pass: number; at: number; verdict: string; notes: { at: number; note: string }[]; reply: string; changed: string[]; cost?: number }
 
+/** Who can see a video on YouTube. */
+export type Privacy = 'private' | 'unlisted' | 'public';
+/** A tag for the upload, whether it goes in, and what TubeBuddy says of it (its weighted score, 0–100, and rating). */
+export interface PublishTag { tag: string; on: boolean; weighted?: number | null; rating?: string; volume?: number | null; competition?: number | null; error?: string }
+/** What a Short goes up to YouTube with, kept as it is written; and its last upload. */
+export interface ShortPublish {
+  title: string; description: string; tags: PublishTag[];
+  /** The model's title choices. */
+  titles?: string[];
+  privacy: Privacy;
+  /** The export it goes up as. */
+  file?: string;
+  updated: number;
+  uploaded?: { videoId: string; at: number; requested: Privacy; privacy: string };
+}
+/** A step of an upload: sending the file, YouTube's processing, linking the Short to its new video. */
+export interface UploadStep { id: 'upload' | 'process' | 'link'; state: 'pending' | 'active' | 'done' | 'failed'; detail?: string; started?: number; ended?: number }
+/** An upload going on in the API process, or how the last one ended. */
+export interface UploadJob {
+  id: string; short: string; title: string; file: string; bytes: number; sent: number; started: number; steps: UploadStep[];
+  requested: Privacy;
+  /** The new video, and the privacy YouTube gave it (an unverified API project's uploads are kept private). */
+  videoId?: string; privacy?: string;
+  finished?: number; ok?: boolean; error?: string;
+}
+
 export interface ShortPlan {
   id: string;
   title: string;
@@ -87,6 +113,10 @@ export interface ShortPlan {
   passes?: ShortPass[];
   /** The Short as uploaded: its video and how it does. */
   youtube?: ShortOnYoutube;
+  /** What it goes up to YouTube with (the publish dialog's draft). */
+  publish?: ShortPublish;
+  /** When its cut or camera last changed: an export older than this is out of date. */
+  edited?: number;
   created: number;
   engine?: string;
   model?: string;

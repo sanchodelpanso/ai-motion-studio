@@ -77,3 +77,7 @@ export function tagsWithinLimit(tags: string[], limit = 500): string[] {
   }
   return out;
 }
+
+/** Where the TubeBuddy channel ID (this device) and channel token (this session only) are kept in the browser. */
+export const TUBEBUDDY_CHANNEL_KEY = 'cs-motion.tubebuddy.channel';
+export const TUBEBUDDY_TOKEN_KEY = 'cs-motion.tubebuddy.token';

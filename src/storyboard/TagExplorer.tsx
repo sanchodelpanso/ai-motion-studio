@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { tagExplorerApi } from './api.ts';
 import { EngineNote, useEngine } from './engine.tsx';
-import { TAG_COUNT, TAG_SCORE_INTERVAL_MS, tagsWithinLimit, type TagScore } from './tag-explorer.ts';
+import { TAG_COUNT, TAG_SCORE_INTERVAL_MS, TUBEBUDDY_CHANNEL_KEY, TUBEBUDDY_TOKEN_KEY, tagsWithinLimit, type TagScore } from './tag-explorer.ts';
 import type { StoryboardDoc } from './types.ts';
 import { lang } from '../i18n/index.ts';
 
@@ -9,8 +9,8 @@ interface Row { tag: string; score?: TagScore; error?: string }
 type Metric = 'weighted' | 'score' | 'volume';
 
 const RESULTS_KEY = (board: string) => `cs-motion.tags.${board}`;
-const CHANNEL_KEY = 'cs-motion.tubebuddy.channel';
-const TOKEN_KEY = 'cs-motion.tubebuddy.token';
+const CHANNEL_KEY = TUBEBUDDY_CHANNEL_KEY;
+const TOKEN_KEY = TUBEBUDDY_TOKEN_KEY;
 
 const stored = (storage: Storage, key: string) => { try { return storage.getItem(key) ?? ''; } catch { return ''; } };
 const readRows = (board: string): Row[] => {

@@ -64,9 +64,14 @@ export function updateShorts(board: string, change: (s: ShortsState) => ShortsSt
   return next;
 }
 
+/** One Short changed; when its cut or camera changes, `edited` says when (an export older than that is out of date). */
 const changeShort = (board: string, id: string, change: (p: ShortPlan) => ShortPlan) => updateShorts(board, s => {
   if (!s.shorts.some(p => p.id === id)) throw fail(404, 'That Short is gone. Reload the page.');
-  return { ...s, shorts: s.shorts.map(p => p.id === id ? change(p) : p) };
+  return { ...s, shorts: s.shorts.map(p => {
+    if (p.id !== id) return p;
+    const next = change(p);
+    return JSON.stringify([next.segments, next.camera]) !== JSON.stringify([p.segments, p.camera]) ? { ...next, edited: Date.now() } : next;
+  }) };
 });
 
 export async function deleteShort(board: string, id: string): Promise<ShortsState> {
@@ -77,7 +82,7 @@ export async function deleteShort(board: string, id: string): Promise<ShortsStat
 }
 
 /** The creator's hand on a Short: its title, and its stretches (board seconds, each with the fade it comes in on). The camera keeps its keys, held to the new length. */
-export async function editShort(board: string, id: string, patch: { title?: string; segments?: ShortSegment[] }): Promise<ShortsState> {
+export async function editShort(board: string, id: string, patch: { title?: string; segments?: ShortSegment[]; publish?: ShortPlan['publish'] }): Promise<ShortsState> {
   const doc = await readStoryboard(board);
   return changeShort(board, id, p => {
     let segments = p.segments;
@@ -87,7 +92,8 @@ export async function editShort(board: string, id: string, patch: { title?: stri
       if (!segments.length || segments.length > MAX_SEGMENTS || segments.some(g => !(g.from >= 0) || !(g.to > g.from) || g.to > doc.duration + 0.01) || total < SHORT_LIMITS[0] || total > SHORT_LIMITS[1])
         throw fail(400, `A Short is 1 to ${MAX_SEGMENTS} stretches inside the video, ${SHORT_LIMITS[0]}–${SHORT_LIMITS[1]} s in all.`);
     }
-    return { ...p, ...(patch.title !== undefined && { title: patch.title.trim().slice(0, 100) || p.title }), segments, camera: normalizeCamera(p.camera, shortDuration(segments)) };
+    return { ...p, ...(patch.title !== undefined && { title: patch.title.trim().slice(0, 100) || p.title }), ...(patch.publish && { publish: { ...patch.publish, ...(p.publish?.uploaded && { uploaded: p.publish.uploaded }) } }),
+      segments, camera: patch.segments ? normalizeCamera(p.camera, shortDuration(segments)) : p.camera };
   });
 }
 
@@ -166,6 +172,13 @@ function videoNumbers(up: Upload): string {
   const st = up.state.setup.stats, t = st?.totals;
   if (!st) return '';
   return `ON YOUTUBE: ${st.live.views} views, ${st.live.likes} likes, ${st.live.comments} comments${t ? `; ${(t.minutes / 60).toFixed(1)} h watched, average view ${clockOf(t.averageSeconds)} (${t.averagePercent.toFixed(0)}%), ${t.shares} shares, +${t.subscribersGained} subscribers` : ''}${st.through ? ` (Analytics through ${st.through})` : ''}.`;
+}
+
+/** A Short with what is said in it, and the long video it is from: what its upload is written from. */
+export async function shortScript(board: string, id: string) {
+  const up = await readUpload(board), plan = up.state.shorts.find(p => p.id === id);
+  if (!plan) throw fail(404, 'That Short is gone. Reload the page.');
+  return { doc: up.doc, plan, video: up.state.setup.video, said: cuesOnShort(up.cues, plan.segments).map(c => c.text).join(' ').replace(/\s+/g, ' ').trim() };
 }
 
 /** Something the render page draws, called as text so the page runs it as written (the TypeScript loader adds helpers a page does not have); once more if the page reloaded under it. */

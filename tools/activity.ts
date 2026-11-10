@@ -12,6 +12,7 @@ import { boardJobStatus } from './storyboard-job.ts';
 import { componentsJobStatus } from './motion/components-job.ts';
 import { voiceJobStatus } from './voice.ts';
 import { shortsStatus } from './shorts.ts';
+import { uploadStatus } from './shorts-publish.ts';
 
 const requests = new Map<string, Activity>();
 /** How each kind of request on each board last ended, by board and title. */
@@ -142,6 +143,14 @@ export function activityOf(board: string): ActivityStatus {
   if (sh.last) add({ id: sh.last.id, kind: 'shorts', board, title: sh.last.kind === 'suggest' ? 'Suggesting Shorts' : sh.last.kind === 'review' ? 'Reviewing a Short' : 'Framing a Short again',
     finished: sh.last.finished, ok: sh.last.ok, seconds: sh.last.seconds, ...(sh.last.cost && { cost: sh.last.cost }), ...(sh.last.error && { error: sh.last.error }),
     ...(sh.last.ok && { summary: sh.last.kind === 'suggest' ? `${sh.last.made ?? 0} Short${sh.last.made === 1 ? '' : 's'} made.` : `${sh.last.made ?? 0} pass${sh.last.made === 1 ? '' : 'es'} made.` }) });
+
+  const up = uploadStatus(board);
+  if (up.job) add({ id: `upload-${up.job.id}`, kind: 'shorts', board, title: `Uploading “${up.job.title}” to YouTube`, started: up.job.started,
+    phase: up.job.steps.find(s => s.state === 'active')?.detail ?? 'Starting…', progress: { done: Math.round(up.job.sent / 1e6), of: Math.max(1, Math.round(up.job.bytes / 1e6)), unit: 'MB' },
+    stop: { path: `${here}/shorts/upload/cancel` } });
+  if (up.last) add({ id: `upload-${up.last.id}`, kind: 'shorts', board, title: `Uploading “${up.last.title}” to YouTube`, finished: up.last.finished, ok: up.last.ok,
+    seconds: ((up.last.finished ?? up.last.started) - up.last.started) / 1000, ...(up.last.error && { error: up.last.error }),
+    ...(up.last.ok && { summary: `On YouTube as ${up.last.privacy ?? up.last.requested}: youtube.com/shorts/${up.last.videoId}` }) });
 
   for (const r of requests.values()) add(r);
   for (const r of requestLasts.values()) add(r);

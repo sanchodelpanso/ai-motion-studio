@@ -5,6 +5,7 @@ import { readBody, reply, type Routes } from '../http.ts';
 import { serveFile } from '../serve-file.ts';
 import { addComment, cancelShorts, changeComment, deleteShort, editShort, readShorts, shortFile, shortsStatus, startReframe, startReview, startSuggest, updateShorts } from '../shorts.ts';
 import { linkShort, linkVideo, refreshYoutube } from '../shorts-youtube.ts';
+import { cancelUpload, cleanPublish, startUpload, uploadStatus, writePublish, PRIVACIES } from '../shorts-publish.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { normalizePieces } from '../../src/storyboard/upload.ts';
 import { ENGINES } from './common.ts';
@@ -40,14 +41,18 @@ function engineErrors(body: Record<string, unknown>): string | null {
  *          the editor recuts it (its stretches, their transitions) and moves its camera, by the notes and open comments (202)
  *   POST   …/shorts/reframe {id, engine, model, effort?, note?}: a new camera for one Short by its open comments (202)
  *   GET    …/shorts/status, POST …/shorts/cancel
- *   PATCH  …/shorts/<id> {title?, segments?: [{from, to, fade?}], youtube?: link or id (its upload, read at once) | null}; DELETE …/shorts/<id>
+ *   PATCH  …/shorts/<id> {title?, segments?: [{from, to, fade?}], youtube?: link or id (its upload, read at once) | null, publish?: the upload draft}; DELETE …/shorts/<id>
+ *   POST   …/shorts/<id>/publish/write {engine, model, effort?}: the model's titles, description, tags and hashtags for its upload
+ *   POST   …/shorts/<id>/upload {file, title, description, tags, privacy}: send an export of it to YouTube as a new video (202, a job)
+ *   GET    …/shorts/upload {job, last}: the upload going (its steps: upload, process, link) and how the last ended; POST …/shorts/upload/cancel
  *   POST   …/shorts/<id>/comments {at, text}; PATCH …/shorts/<id>/comments/<comment> {done?, text?}; DELETE the same
  *   GET    …/shorts/file/<id>/sheet-<n>.jpg: a sheet of frames the model framed it from
  */
 export const shortsRoutes: Routes = async (req, res, url, query) => {
-  const m = /^\/api\/storyboards\/([^/]+)\/shorts(?:\/(setup|suggest|review|reframe|status|cancel|youtube|file\/([a-z0-9]+)\/([^/]+)|([a-z0-9]{4,24})(?:\/comments(?:\/([a-z0-9]{4,24}))?)?))?$/.exec(url);
+  const m = /^\/api\/storyboards\/([^/]+)\/shorts(?:\/(setup|suggest|review|reframe|status|cancel|youtube|upload\/cancel|upload|file\/([a-z0-9]+)\/([^/]+)|([a-z0-9]{4,24})(?:\/comments(?:\/([a-z0-9]{4,24}))?|\/(publish\/write|upload))?))?$/.exec(url);
   if (!m) return false;
-  const board = decodeURIComponent(m[1]), action = m[2], short = m[5], comment = m[6], comments = !!short && url.includes('/comments');
+  const board = decodeURIComponent(m[1]), short = m[5], comment = m[6], comments = !!short && url.includes('/comments'), sub = m[7];
+  const action = short ? undefined : m[2];
   const params = new URLSearchParams(query ?? ''), asked = [...params.keys()];
   const reading = !action && !short && req.method === 'GET';
   if (asked.some(k => !reading || (k !== 'view' && k !== 'short')) || (params.has('view') && params.get('view') !== 'summary'))
@@ -84,6 +89,19 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
     return true;
   }
   if (action === 'cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelShorts(board) });
+  if (action === 'upload' && req.method === 'GET') return reply(res, 200, uploadStatus(board));
+  if (action === 'upload/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelUpload(board) });
+  if (sub === 'publish/write' && req.method === 'POST') {
+    const b = await body(), wrong = unknown(b, ['engine', 'model', 'effort']) ?? engineErrors(b);
+    if (wrong) return reply(res, 400, { error: wrong });
+    return reply(res, 200, await writePublish(board, short, { engine: b.engine as string, model: b.model as string, ...(typeof b.effort === 'string' && { effort: b.effort }) }));
+  }
+  if (sub === 'upload' && req.method === 'POST') {
+    const b = await body(), wrong = unknown(b, ['file', 'title', 'description', 'tags', 'privacy']);
+    if (wrong || typeof b.file !== 'string' || typeof b.title !== 'string' || typeof b.description !== 'string' || !Array.isArray(b.tags) || b.tags.some(t => typeof t !== 'string') || !PRIVACIES.includes(b.privacy as never))
+      return reply(res, 400, { error: wrong ?? 'An upload is {file (one of the Short\'s exports), title, description, tags: [..], privacy: private | unlisted | public}.' });
+    return reply(res, 202, await startUpload(board, short, { file: b.file, title: b.title, description: b.description, tags: b.tags as string[], privacy: b.privacy as never }));
+  }
   if (action === 'youtube' && req.method === 'POST') {
     const b = await body(), wrong = unknown(b, ['short']);
     if (wrong || (b.short !== undefined && typeof b.short !== 'string')) return reply(res, 400, { error: wrong ?? 'short is a Short\'s id.' });
@@ -107,7 +125,7 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
   }
   if (short && req.method === 'DELETE') return reply(res, 200, await deleteShort(board, short));
   if (short && req.method === 'PATCH') {
-    const b = await body(), wrong = unknown(b, ['title', 'segments', 'youtube']);
+    const b = await body(), wrong = unknown(b, ['title', 'segments', 'youtube', 'publish']);
     const segments = b.segments as ShortSegment[] | undefined;
     if (!wrong && b.youtube !== undefined) {
       if (b.youtube !== null && typeof b.youtube !== 'string') return reply(res, 400, { error: 'youtube is the Short\'s link or id on YouTube, or null to unlink it.' });
@@ -116,7 +134,7 @@ export const shortsRoutes: Routes = async (req, res, url, query) => {
     }
     if (wrong || (b.title !== undefined && typeof b.title !== 'string') || (segments !== undefined && (!Array.isArray(segments) || segments.some(g => typeof g?.from !== 'number' || typeof g.to !== 'number' || (g.fade !== undefined && typeof g.fade !== 'number')))))
       return reply(res, 400, { error: wrong ?? 'title is text; segments is a list of {from, to, fade?} in board seconds.' });
-    return reply(res, 200, await editShort(board, short, { ...(typeof b.title === 'string' && { title: b.title }), ...(segments && { segments: segments.map(g => ({ from: g.from, to: g.to, ...(g.fade && { fade: g.fade }) })) }) }));
+    return reply(res, 200, await editShort(board, short, { ...(typeof b.title === 'string' && { title: b.title }), ...(segments && { segments: segments.map(g => ({ from: g.from, to: g.to, ...(g.fade && { fade: g.fade }) })) }), ...(b.publish !== undefined && { publish: cleanPublish(b.publish) }) }));
   }
 
   if (action === 'setup' && req.method === 'PUT') {

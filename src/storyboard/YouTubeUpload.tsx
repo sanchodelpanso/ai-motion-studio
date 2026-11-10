@@ -137,7 +137,8 @@ function LinkedVideo({ video, stats, busy, connected, onRefresh, onUnlink }: { v
 
 /** The video's numbers as tiles: the live counts, then the Analytics ones. */
 export function Numbers({ stats, compactView }: { stats: YoutubeStats; compactView?: boolean }) {
-  const t = stats.totals;
+  // Totals of all zeros are a video Analytics has not processed yet: shown as not there.
+  const t = stats.totals?.views ? stats.totals : undefined;
   const tiles: [string, string, string?][] = [
     [tr('Views'), compact(stats.live.views)],
     ...(t ? [

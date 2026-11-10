@@ -16,18 +16,20 @@ import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { shortsApi, youtubeApi, type ShortsView, type YoutubeConnection } from './api.ts';
 import { EngineNote, useEngine, type EngineChoice } from './engine.tsx';
-import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
+import type { ExportProgress } from './export-video.ts';
+import { QUALITIES, RATES, SIZES, useShortRender } from './short-export.ts';
 import RetentionChart, { RetentionSpark } from './RetentionChart.tsx';
 import { BoardThumb } from './short-frames.tsx';
 import { ShortFrames, drawShortFrame, prepareBoard } from './shorts-render.ts';
 import {
   MAX_PASSES, MAX_SHORTS, SHORT_LIMITS, clockOf, fillWidth, mainCurve, momentAt, retentionRows, segmentStarts, shortDuration, shortLabel, shortSpan, viewersOf, windowAt,
-  type CameraKey, type RetentionRow, type ShortPlan, type ShortsJob, type ShortsSetup, type ShortsState,
+  type CameraKey, type RetentionRow, type ShortPlan, type ShortsJob, type ShortsSetup, type ShortsState, type UploadJob,
 } from './shorts.ts';
 import StretchTimeline from './StretchTimeline.tsx';
 import { chaptersOnYoutube, compact, lengthProblem, piecesOf, placed, spanOnYoutube, uploadLength, type UploadPiece } from './upload.ts';
 import VideoPicker from './VideoPicker.tsx';
 import { Numbers } from './YouTubeUpload.tsx';
+import PublishDialog from './PublishDialog.tsx';
 import { youtubeChapters, youtubeTime } from './youtube.ts';
 import { frameOf, type StoryboardDoc } from './types.ts';
 import { voiceTrackMatchesIn } from './voice-timing.ts';
@@ -72,6 +74,23 @@ function RunBanner({ job, onStop }: { job: ShortsJob; onStop(): void }) {
   </div>;
 }
 
+/** An upload going, on its Short: which step it is at, how much is in, Stop, and the steps in full. */
+function UploadBanner({ job, onStop, onOpen }: { job: UploadJob; onStop(): void; onOpen(): void }) {
+  useTick(true);
+  const active = job.steps.find(st => st.state === 'active'), k = job.steps.findIndex(st => st === active) + 1;
+  const pct = job.sent / Math.max(1, job.bytes) * 100;
+  return <div className="run-banner upload" role="status" aria-live="polite">
+    <span className="run-spinner" aria-hidden="true" />
+    <span className="run-main">
+      <strong>{tr('Uploading to YouTube')} · {tr('step {n} of 3', { n: Math.max(1, k) })}</strong>
+      <span className="run-step">{active?.detail ?? tr('Starting…')}</span>
+    </span>
+    <span className="run-time mono">{sinceText(job.started)}{active?.id === 'upload' ? ` · ${Math.round(pct)}%` : ''}</span>
+    <span className="row-actions"><button className="quiet" onClick={onOpen}>{tr('Steps')}</button><button className="quiet" onClick={onStop}>{tr('Stop')}</button></span>
+    <span className="run-bar" aria-hidden="true">{active?.id === 'upload' && <b style={{ width: `${pct}%` }} />}<i /></span>
+  </div>;
+}
+
 interface Props {
   doc: StoryboardDoc;
   /** The cut as it plays: what the player hears. */
@@ -98,6 +117,10 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
   /** The Short whose upload is being picked. */
   const [linking, setLinking] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  /** The upload going (and the last one), and the Short whose publish dialog is open. */
+  const [upload, setUpload] = useState<{ job: UploadJob | null; last: UploadJob | null }>({ job: null, last: null });
+  const [publishing, setPublishing] = useState<string | null>(null);
+  const readUpload = () => shortsApi.uploadStatus(doc.id).then(u => { setUpload(u); return u; }, () => null);
   const running = view?.status.job ?? null;
 
   const load = () => shortsApi.get(doc.id).then(v => { setView(v); return v; });
@@ -107,6 +130,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
     loadFiles();
     youtubeApi.status().then(setConn, () => undefined);
     editApi.analysis(doc.id).then(setAnalysis, () => undefined);
+    readUpload();
     // A run started from the command line (npm run shorts) keeps what it makes as it goes: it shows when the window is back.
     const refresh = () => { load().catch(() => undefined); loadFiles(); };
     window.addEventListener('focus', refresh);
@@ -114,6 +138,13 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
   }, [doc.id]);
   // The board as the export draws it, once for the player, the thumbnails and the filmstrips.
   useEffect(() => { let live = true; prepareBoard(doc).then(b => live && setBoard(b)); return () => { live = false; }; }, [doc]);
+
+  // An upload is followed every second and a half while it goes; when it ends, the Short (now linked) is read again.
+  useEffect(() => {
+    if (!upload.job) return;
+    const timer = setInterval(() => readUpload().then(u => { if (u && !u.job) load().catch(() => undefined); }), 1500);
+    return () => clearInterval(timer);
+  }, [upload.job?.id, doc.id]);
 
   // While a run goes, its step and what it has kept so far are followed; when it ends, everything is read again.
   useEffect(() => {
@@ -192,7 +223,7 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
 
         {shorts.length > 0 && <ol className="short-rows" aria-label={tr('Shorts')}>
           {shorts.map(p => <ShortRow key={p.id} n={numberOf(p.id)} plan={p} board={board} rows={rows} pieces={pieces} exported={filesOf(p.id).length > 0}
-            working={running?.short === p.id ? running.step : ''} picked={plan?.id === p.id} onPick={() => setPicked(p.id)} />)}
+            working={running?.short === p.id ? running.step : ''} uploading={upload.job?.short === p.id ? upload.job : null} picked={plan?.id === p.id} onPick={() => setPicked(p.id)} />)}
         </ol>}
       </div>
 
@@ -200,11 +231,17 @@ export default function ShortsPanel({ doc, program, voice, sound, onOpenYoutube 
         {plan
           ? <ShortInspector key={plan.id} n={numberOf(plan.id)} plan={plan} doc={doc} board={board} program={program} analysis={analysis} voice={voice} sound={sound} choice={choice}
             running={!!running} job={running} onStop={() => act(() => shortsApi.cancel(doc.id))} files={filesOf(plan.id)} onFiles={loadFiles} act={act}
-            onReview={n => act(() => shortsApi.review(doc.id, { ...engine(), id: plan.id, passes: n }), true)} onClose={() => setPicked(null)} onLink={() => setLinking(plan.id)} />
+            onReview={n => act(() => shortsApi.review(doc.id, { ...engine(), id: plan.id, passes: n }), true)} onClose={() => setPicked(null)} onLink={() => setLinking(plan.id)}
+            upload={upload.job?.short === plan.id ? upload.job : null} onPublish={() => setPublishing(plan.id)} onStopUpload={() => act(() => shortsApi.cancelUpload(doc.id)).then(readUpload)} />
           : <section className="tag-card short-inspector empty"><p className="hint">{shorts.length ? tr('Pick a Short on the left to open it here.') : tr('The Shorts suggested open here.')}</p></section>}
       </div>
     </div>
 
+    {publishing && (() => {
+      const p = shorts.find(x => x.id === publishing);
+      return p && <PublishDialog n={numberOf(p.id)} plan={p} doc={doc} board={board} voice={voice} sound={sound} files={filesOf(p.id)} onFiles={loadFiles} video={setup.video}
+        choice={choice} upload={upload} onUploading={readUpload} onState={apply} onClose={() => setPublishing(null)} />;
+    })()}
     {linkingPlan && <VideoPicker kind="short" title={tr('Which upload is “{title}”?', { title: linkingPlan.title })}
       subtitle={`${shortDuration(linkingPlan.segments).toFixed(1)} s · ${linkingPlan.youtube ? tr('linked to “{t}”', { t: linkingPlan.youtube.video.title }) : tr('not linked yet')}`}
       seconds={shortDuration(linkingPlan.segments)} after={linkingPlan.created}
@@ -284,11 +321,11 @@ function spikeOf(plan: ShortPlan, rows: RetentionRow[], pieces: UploadPiece[]): 
 }
 
 /** A Short in the list: its first frame, title, how it stands, and on YouTube or not. */
-function ShortRow({ n, plan, board, rows, pieces, exported, working, picked, onPick }: {
-  n: number; plan: ShortPlan; board: StoryboardDoc | null; rows: RetentionRow[]; pieces: UploadPiece[]; exported: boolean; working: string; picked: boolean; onPick(): void;
+function ShortRow({ n, plan, board, rows, pieces, exported, working, uploading, picked, onPick }: {
+  n: number; plan: ShortPlan; board: StoryboardDoc | null; rows: RetentionRow[]; pieces: UploadPiece[]; exported: boolean; working: string; uploading: UploadJob | null; picked: boolean; onPick(): void;
 }) {
-  const state = working ? 'reviewing' : plan.youtube ? 'published' : exported ? 'exported' : 'draft';
-  const label = { reviewing: tr('Reviewing'), published: tr('Published'), exported: tr('Exported'), draft: tr('Draft') }[state];
+  const state = uploading ? 'uploading' : working ? 'reviewing' : plan.youtube ? 'published' : exported ? 'exported' : 'draft';
+  const label = { uploading: tr('Uploading {p}%', { p: Math.round(uploading ? uploading.sent / Math.max(1, uploading.bytes) * 100 : 0) }), reviewing: tr('Reviewing'), published: tr('Published'), exported: tr('Exported'), draft: tr('Draft') }[state];
   const d = shortDuration(plan.segments), st = plan.youtube?.stats;
   let sub: ReactNode;
   if (working) sub = working;
@@ -299,35 +336,29 @@ function ShortRow({ n, plan, board, rows, pieces, exported, working, picked, onP
     sub = spike ? <><span className="spike">▲ {signed(spike.extra)}% {tr('spike')}</span> ({clockOf(spike.yt)}) · {d.toFixed(1)} s</> : `${d.toFixed(1)} s`;
   }
   return <li>
-    <button type="button" className={`short-row${picked ? ' on' : ''}${working ? ' busy' : ''}`} onClick={onPick} aria-pressed={picked}>
+    <button type="button" className={`short-row${picked ? ' on' : ''}${working || uploading ? ' busy' : ''}`} onClick={onPick} aria-pressed={picked}>
       <span className="short-row-n">{n}</span>
       <BoardThumb board={board} t={plan.segments[0].from + Math.min(1, (plan.segments[0].to - plan.segments[0].from) / 2)} className="short-row-thumb" />
       <span className="short-row-main"><span className="short-row-title">{plan.title}</span><span className="hint">{sub}</span></span>
       {plan.youtube && <span className="pick-chip connected">{tr('Linked to YouTube')}</span>}
-      <span className={`status-chip ${state}`}>{working && <span className="run-dot" aria-hidden="true" />}{label}</span>
+      <span className={`status-chip ${state === 'uploading' ? 'reviewing' : state}`}>{(working || uploading) && <span className="run-dot" aria-hidden="true" />}{label}</span>
     </button>
   </li>;
 }
 
-type Size = '720p' | '1080p' | '1440p' | '4K';
-const SIZES: { id: Size; width: number; height: number }[] = [{ id: '720p', width: 720, height: 1280 }, { id: '1080p', width: 1080, height: 1920 }, { id: '1440p', width: 1440, height: 2560 }, { id: '4K', width: 2160, height: 3840 }];
-const RATES = [24, 30, 60] as const;
-const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'low', label: tr('Smallest') }, { id: 'draft', label: tr('Draft') }, { id: 'standard', label: tr('Standard') }, { id: 'high', label: tr('High') }];
-interface ExportChoice { size: Size; fps: (typeof RATES)[number]; quality: VideoQuality; voice: boolean; music: boolean; effects: boolean; subtitles: boolean }
-const EXPORT_DEFAULTS: ExportChoice = { size: '1080p', fps: 30, quality: 'high', voice: true, music: true, effects: true, subtitles: true };
-const EXPORT_KEY = 'cs-motion.shorts.export';
-const loadExport = (): ExportChoice => { try { return { ...EXPORT_DEFAULTS, ...JSON.parse(localStorage.getItem(EXPORT_KEY) ?? '{}') }; } catch { return EXPORT_DEFAULTS; } };
 
 interface InspectorProps {
   n: number; plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; program: Program; analysis: BoardAnalysis | null;
   voice: VoiceStatus | null; sound: SoundStatus | null; choice: EngineChoice; running: boolean; files: VideoFile[];
   /** The Shorts run going, if any: this Short's own shows here in full, another's only as why Review waits. */
   job: ShortsJob | null; onStop(): void;
+  /** This Short's upload going, if any; opening the publish dialog; stopping the upload. */
+  upload: UploadJob | null; onPublish(): void; onStopUpload(): void;
   onFiles(): void; act: Act; onReview(passes: number): void; onClose(): void; onLink(): void;
 }
 
 /** One Short open: its title, link and export; its player beside the review and comments; its stretches as a timeline. */
-function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, choice, running, job, onStop, files, onFiles, act, onReview, onClose, onLink }: InspectorProps) {
+function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, choice, running, job, onStop, files, onFiles, act, onReview, onClose, onLink, upload, onPublish, onStopUpload }: InspectorProps) {
   const [time, setTime] = useState(0);
   const [comment, setComment] = useState('');
   const [passes, setPasses] = useState(1);
@@ -371,14 +402,16 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
       {plan.youtube
         ? <a className="pick-chip connected" href={`https://www.youtube.com/shorts/${plan.youtube.video.id}`} target="_blank" rel="noreferrer">{tr('On YouTube')} ↗</a>
         : <button className="quiet" onClick={onLink} disabled={running}>{tr('Link upload…')}</button>}
-      <button className="quiet" onClick={onClose}>{tr('Close')}</button>
+      <button className="quiet icon-close" onClick={onClose} aria-label={tr('Close the Short')} data-tooltip={tr('Close the Short')}>×</button>
+      <button className={`go${upload ? ' busy' : ''}`} onClick={onPublish}>{upload ? <><span className="run-spinner" aria-hidden="true" />{tr('Uploading {p}%', { p: Math.round(upload.sent / Math.max(1, upload.bytes) * 100) })}</> : tr('Publish to YouTube')}</button>
       <div className="menu-anchor" ref={exportAnchor}>
-        <button className="go" onClick={() => setExportOpen(o => !o)} aria-expanded={exportOpen}>{tr('Export Short')} ▾</button>
+        <button className="quiet" onClick={() => setExportOpen(o => !o)} aria-expanded={exportOpen}>{tr('Export')} ▾</button>
         {/* Kept mounted while closed: an export carries on, and its progress shows when it is opened again. */}
         <div className="export-pop" hidden={!exportOpen}><ShortExport plan={plan} doc={doc} board={board} voice={voice} sound={sound} running={running} files={files} onFiles={onFiles} /></div>
       </div>
     </header>
     {mine && <RunBanner job={mine} onStop={onStop} />}
+    {upload && <UploadBanner job={upload} onStop={onStopUpload} onOpen={onPublish} />}
 
     <div className="short-insp-body">
       <div className={`short-preview${mine ? ' busy' : ''}`}>
@@ -453,15 +486,11 @@ function ShortOnYoutube({ plan, doc, running, act }: { plan: ShortPlan; doc: Sto
 function ShortExport({ plan, doc, board, voice, sound, running, files, onFiles }: { plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; voice: VoiceStatus | null; sound: SoundStatus | null; running: boolean; files: VideoFile[]; onFiles(): void }) {
   const [exporting, setExporting] = useState<ExportProgress | null>(null);
   const [exportError, setExportError] = useState('');
-  const [settings, setSettings] = useState<ExportChoice>(loadExport);
   const [shown, setShown] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
-  useEffect(() => { try { localStorage.setItem(EXPORT_KEY, JSON.stringify(settings)); } catch { /* a convenience */ } }, [settings]);
   useEffect(() => () => abort.current?.abort(), []);
   const duration = shortDuration(plan.segments);
-  const hasTrack = voiceTrackMatchesIn(doc, voice?.manifest, plan.segments), hasMusic = !!sound?.manifest?.music;
-  const effects = currentSoundEffects(doc, sound?.manifest).filter(e => plan.segments.some(g => e.at >= g.from && e.at < g.to)).length;
-  const size = SIZES.find(s => s.id === settings.size) ?? SIZES[1];
+  const { settings, setSettings, hasTrack, hasMusic, effects, size, render } = useShortRender(plan, doc, board, voice, sound);
   const latest = files.find(f => f.name === shown) ?? files[0];
 
   const runExport = async () => {
@@ -470,12 +499,7 @@ function ShortExport({ plan, doc, board, voice, sound, running, files, onFiles }
     abort.current = controller;
     setExporting({ frame: 0, frames: 1, fps: 0, phase: 'rendering' });
     try {
-      const flat = board ?? await prepareBoard(doc), withVoice = settings.voice && hasTrack, span = shortSpan(plan.segments);
-      const file = await exportVideo(flat, {
-        width: size.width, height: size.height, fps: settings.fps, from: span.from, to: span.to, quality: settings.quality, shots3d: false,
-        subtitles: withVoice && settings.subtitles, ...(withVoice && { volume: 1 }), music: settings.music && hasMusic, effects: settings.effects && effects > 0,
-        label: `${shortLabel(doc.id, plan.id)}-${slug(plan.title)}`, short: { segments: plan.segments, camera: plan.camera },
-      }, { signal: controller.signal, onProgress: setExporting });
+      const file = await render(setExporting, controller.signal);
       setShown(file.name);
       onFiles();
     } catch (e) { if ((e as Error).name !== 'AbortError') setExportError((e as Error).message); }
