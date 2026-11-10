@@ -312,7 +312,7 @@ function tubebuddySignIn(opener: BrowserWindow, url: string) {
     webPreferences: { partition: 'persist:tubebuddy', contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   const userAgent = auth.webContents.getUserAgent().replace(/\s(Electron|ai-motion-studio|AI Motion Studio)\/\S+/gi, '');
-  let done = false;
+  let done = false, authorised = false;
   // The way through, for when no token turns up: each address's host, path and parameter names (never their values).
   const trail = path.join(paths?.data ?? paths?.code ?? app.getPath('userData'), 'renders', 'tubebuddy-signin.log');
   const note = (kind: string, target: string) => {
@@ -335,7 +335,16 @@ function tubebuddySignIn(opener: BrowserWindow, url: string) {
     try { u = new URL(target); } catch { return; }
     note(kind, target);
     const { token, channel } = handed(u);
-    if (!token || token === 'remove' || !channel) return;
+    if (!token || token === 'remove' || !channel) {
+      // AuthRedirectLogin only signs in to TubeBuddy's site and lands on Studio with no token: the channel token comes
+      // from its channel authorisation (/oauth/AuthRedirect, the extension's "re-authorise" link), run next, once.
+      if (u.hostname === 'studio.youtube.com' && kind === 'did-navigate' && !authorised) {
+        authorised = true;
+        const start = new URL(url);
+        void auth.loadURL(`https://www.tubebuddy.com/oauth/AuthRedirect?channelid=${encodeURIComponent(start.searchParams.get('channelid') ?? '')}&redirectUrl=${encodeURIComponent('https://studio.youtube.com/')}&timeZoneOffset=${start.searchParams.get('timeZoneOffset') ?? '0'}`, { userAgent });
+      }
+      return;
+    }
     done = true;
     event?.preventDefault();
     const detail = JSON.stringify({ token, channel });
