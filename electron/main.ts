@@ -313,12 +313,28 @@ function tubebuddySignIn(opener: BrowserWindow, url: string) {
   });
   const userAgent = auth.webContents.getUserAgent().replace(/\s(Electron|ai-motion-studio|AI Motion Studio)\/\S+/gi, '');
   let done = false;
-  const look = (event: { preventDefault(): void } | null, target: string) => {
+  // The way through, for when no token turns up: each address's host, path and parameter names (never their values).
+  const trail = path.join(paths?.data ?? paths?.code ?? app.getPath('userData'), 'renders', 'tubebuddy-signin.log');
+  const note = (kind: string, target: string) => {
+    try { const u = new URL(target); appendFileSync(trail, `${new Date().toISOString()} ${kind} ${u.host}${u.pathname} ?${[...u.searchParams.keys()].join(',')}${u.hash ? ' #' : ''}\n`); } catch { /* not an address */ }
+  };
+  /** t and c as TubeBuddy hands them over: in the query of tubebuddy.com/redirect, or (as its extension also reads) in
+   * studio.youtube.com's address before the #, as studio.youtube.com/?t=…&c=… or studio.youtube.com/t=…&c=…#…. */
+  const handed = (u: URL): { token: string | null; channel: string | null } => {
+    if (u.hostname === 'www.tubebuddy.com' && u.pathname.toLowerCase().startsWith('/redirect')) return { token: u.searchParams.get('t'), channel: u.searchParams.get('c') };
+    if (u.hostname === 'studio.youtube.com') {
+      if (u.searchParams.get('t')) return { token: u.searchParams.get('t'), channel: u.searchParams.get('c') };
+      const q = new URLSearchParams(u.pathname.replace(/^\//, ''));
+      return { token: q.get('t'), channel: q.get('c') };
+    }
+    return { token: null, channel: null };
+  };
+  const look = (event: { preventDefault(): void } | null, target: string, kind = 'navigate') => {
     if (done) return;
     let u: URL;
     try { u = new URL(target); } catch { return; }
-    if (u.hostname !== 'www.tubebuddy.com' || !u.pathname.toLowerCase().startsWith('/redirect')) return;
-    const token = u.searchParams.get('t'), channel = u.searchParams.get('c');
+    note(kind, target);
+    const { token, channel } = handed(u);
     if (!token || token === 'remove' || !channel) return;
     done = true;
     event?.preventDefault();
@@ -326,9 +342,10 @@ function tubebuddySignIn(opener: BrowserWindow, url: string) {
     if (!opener.isDestroyed()) void opener.webContents.executeJavaScript(`window.dispatchEvent(new CustomEvent('tubebuddy-token', { detail: ${detail} }))`);
     auth.close();
   };
-  auth.webContents.on('will-redirect', (e, target) => look(e, target));
-  auth.webContents.on('will-navigate', (e, target) => look(e, target));
-  auth.webContents.on('did-navigate', (_e, target) => look(null, target));
+  auth.webContents.on('will-redirect', (e, target) => look(e, target, 'redirect'));
+  auth.webContents.on('will-navigate', (e, target) => look(e, target, 'will-navigate'));
+  auth.webContents.on('did-navigate', (_e, target) => look(null, target, 'did-navigate'));
+  auth.webContents.on('did-navigate-in-page', (_e, target) => look(null, target, 'in-page'));
   auth.webContents.setWindowOpenHandler(({ url: inner }) => { void auth.loadURL(inner, { userAgent }); return { action: 'deny' }; });
   auth.on('closed', () => {
     if (!done && !opener.isDestroyed()) void opener.webContents.executeJavaScript(`window.dispatchEvent(new CustomEvent('tubebuddy-token', { detail: null }))`);
