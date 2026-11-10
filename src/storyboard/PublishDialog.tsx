@@ -159,7 +159,8 @@ function Details({ doc, plan, draft, edit, setDraft, choice, onError }: {
     return tags.map(t => ({ ...t, on: fit.has(t.tag) }));
   };
 
-  const write = async () => {
+  /** The model's draft into the dialog; the tags it added, for scoring next. */
+  const write = async (): Promise<string[]> => {
     setWriting(true); setWrote(''); onError('');
     try {
       const r = await shortsApi.writePublish(doc.id, plan.id, { engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
@@ -170,14 +171,15 @@ function Details({ doc, plan, draft, edit, setDraft, choice, onError }: {
         return { ...d, titles: r.titles, title: untouched ? r.titles[0] : d.title, description: `${r.description}${r.hashtags.length ? `\n\n${r.hashtags.join(' ')}` : ''}`, tags };
       });
       setWrote(tr('Drafted by {engine} {model} in {s} s{cost}.', { engine: r.engine, model: r.model, s: Math.round(r.seconds), cost: r.cost ? ` · $${r.cost.toFixed(2)}` : '' }));
-    } catch (e) { onError((e as Error).message); }
+      return r.tags;
+    } catch (e) { onError((e as Error).message); return []; }
     finally { setWriting(false); }
   };
 
-  const score = async () => {
-    if (!channelId.trim() || !token.trim()) return onError(tr('Enter your TubeBuddy channel ID and token to score the tags.'));
+  const score = async (only?: string[]) => {
+    if (!channelId.trim() || !token.trim()) return onError(tr('Sign in to TubeBuddy to score the tags.'));
     onError('');
-    const queue = unscored.map(t => t.tag), controller = new AbortController();
+    const queue = only ?? unscored.map(t => t.tag), controller = new AbortController();
     stop.current = controller;
     for (let i = 0; i < queue.length && !controller.signal.aborted; i++) {
       setScoring({ done: i, of: queue.length, tag: queue[i] });
@@ -193,8 +195,27 @@ function Details({ doc, plan, draft, edit, setDraft, choice, onError }: {
     }
     setScoring(null);
     stop.current = null;
-    if (!controller.signal.aborted) setDraft(d => ({ ...d, tags: pickBest(d.tags) }));
+    if (!controller.signal.aborted) setDraft(d => ({ ...d, tags: pickBest(d.tags), title: bestTitle(d) }));
   };
+
+  /** Of the model's titles, the one carrying the most of the tags' weighted score; the title as it is if it was edited by hand. */
+  const bestTitle = (d: ShortPublish) => {
+    if (!d.titles?.length || !d.titles.includes(d.title)) return d.title;
+    const worth = (title: string) => d.tags.reduce((n, t) => n + (t.weighted != null && titleHas(title, t.tag) ? t.weighted : 0), 0);
+    return [...d.titles].sort((a, b) => worth(b) - worth(a))[0];
+  };
+
+  // A Short opened with no draft is filled in by itself: the model drafts, TubeBuddy scores its tags, the best that fit
+  // are picked and the title that carries them is chosen. Each stage shows as it goes; anything can be changed after.
+  const [auto, setAuto] = useState(false);
+  useEffect(() => {
+    if (draft.tags.length || !choice.ready || auto) return;
+    setAuto(true);
+    (async () => {
+      const tags = await write();
+      if (tags.length && channelId.trim() && token.trim()) await score(tags);
+    })();
+  }, [choice.ready]);
 
   const addTag = () => {
     const tag = newTag.replace(/[<>,#]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -214,8 +235,8 @@ function Details({ doc, plan, draft, edit, setDraft, choice, onError }: {
   return <div className="pub-cols">
     <div className="pub-col">
       <div className="pub-write">
-        <button className="go" onClick={write} disabled={writing || !choice.ready}>{writing ? <><span className="run-spinner" /> {tr('Drafting…')}</> : draft.tags.length ? tr('Draft again with the model') : tr('Draft with the model')}</button>
-        <span className="hint">{writing ? tr('Reading what is said in the Short…') : wrote || tr('titles, description, tags and hashtags from what is said in it')}</span>
+        <button className="go" onClick={async () => { const t = await write(); if (t.length && channelId.trim() && token.trim()) await score(t); }} disabled={writing || !!scoring || !choice.ready}>{writing ? <><span className="run-spinner" /> {tr('Drafting…')}</> : draft.tags.length ? tr('Draft again with the model') : tr('Draft with the model')}</button>
+        <span className="hint">{writing ? tr('Step 1 of 2: the model reads what is said in the Short…') : scoring && auto ? tr('Step 2 of 2: TubeBuddy scores the tags, then the best are picked') : wrote || tr('titles, description, tags and hashtags from what is said in it')}</span>
       </div>
       <EngineNote choice={choice} />
       <label className="pub-field">
@@ -244,7 +265,7 @@ function Details({ doc, plan, draft, edit, setDraft, choice, onError }: {
       <div className="pub-tag-actions">
         {scoring
           ? <button className="quiet" onClick={() => stop.current?.abort()}>{tr('Stop scoring')}</button>
-          : <button className="quiet" onClick={score} disabled={!unscored.length}>{unscored.length ? tr('Score {n} with TubeBuddy · ~{t}', { n: unscored.length, t: clock(unscored.length * TAG_SCORE_INTERVAL_MS / 1000) }) : scored ? tr('All scored') : tr('Score with TubeBuddy')}</button>}
+          : <button className="quiet" onClick={() => score()} disabled={!unscored.length}>{unscored.length ? tr('Score {n} with TubeBuddy · ~{t}', { n: unscored.length, t: clock(unscored.length * TAG_SCORE_INTERVAL_MS / 1000) }) : scored ? tr('All scored') : tr('Score with TubeBuddy')}</button>}
         <button className="quiet" onClick={() => edit({ tags: pickBest(draft.tags) })} disabled={!draft.tags.length || !!scoring} data-tooltip={tr('The best-scored tags that fit the 500 characters')}>{tr('Pick the best that fit')}</button>
       </div>
       {scoring && <div className="pub-progress" role="status">
