@@ -313,6 +313,17 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
   useEffect(() => setTitle(plan.title), [plan.title]);
   const seekTo = useRef<(t: number) => void>(() => undefined);
   const duration = shortDuration(plan.segments), comments = plan.comments ?? [], open = comments.filter(c => !c.done), answered = comments.filter(c => c.done);
+  // What is typed in the comment box is the creator's note even before it is saved: Review & edit sends it first, so a
+  // run never starts without it (a comment typed and then Review & edit pressed used to stay in the box, unread).
+  const typed = comment.trim(), asked = open.filter(c => !c.by).length + (typed ? 1 : 0);
+  const sendComment = async () => {
+    if (!typed) return true;
+    let saved = false;
+    await act(async () => { const r = await shortsApi.comment(doc.id, plan.id, time, typed); saved = true; return r; });
+    if (saved) setComment('');
+    return saved;
+  };
+  const review = async () => { if (await sendComment()) onReview(passes); };
   const saveTitle = () => { const t = title.trim(); if (t && t !== plan.title) act(() => shortsApi.edit(doc.id, plan.id, { title: t })); else setTitle(plan.title); };
   const commentRow = (c: (typeof comments)[number]) => <li key={c.id} className={c.done ? 'done' : undefined}>
     <button type="button" className="shorts-at mono" onClick={() => seekTo.current(c.at)}>{c.at.toFixed(1)} s</button>
@@ -352,11 +363,13 @@ function ShortInspector({ n, plan, doc, board, program, analysis, voice, sound, 
           <select value={passes} onChange={e => setPasses(Number(e.target.value))} aria-label={tr('Review passes')} disabled={running}>
             {Array.from({ length: MAX_PASSES }, (_, i) => <option key={i} value={i + 1}>{i + 1} {i ? tr('passes') : tr('pass')}</option>)}
           </select>
-          <button className="go" onClick={() => onReview(passes)} disabled={running || !choice.ready || !choice.vision}>{open.length ? tr('Review & edit, with {n} comments', { n: open.length }) : tr('Review & edit')}</button>
+          <button className="go" onClick={review} disabled={running || !choice.ready || !choice.vision}
+            data-tooltip={typed ? tr('Saves the comment in the box at {t} s first', { t: time.toFixed(1) }) : undefined}>{asked ? (asked === 1 ? tr('Review & edit, with your comment') : tr('Review & edit, with your {n} comments', { n: asked })) : tr('Review & edit')}</button>
         </div>
         <h4>{tr('Comments')}<span className="hint">{open.length ? tr('{n} open', { n: open.length }) : tr('none open')}</span></h4>
-        <form className="shorts-comment-new" onSubmit={e => { e.preventDefault(); if (comment.trim()) act(() => shortsApi.comment(doc.id, plan.id, time, comment)).then(() => setComment('')); }}>
+        <form className="shorts-comment-new" onSubmit={e => { e.preventDefault(); sendComment(); }}>
           <textarea rows={3} value={comment} onChange={e => setComment(e.target.value)} maxLength={2000}
+            onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); sendComment(); } }}
             placeholder={tr('At {t} s: “pull back to show both cards”, “cut to the chip line from 3:10”, “start on the question”…', { t: time.toFixed(1) })} aria-label={tr('Comment at {t} s', { t: time.toFixed(1) })} />
           <button className="quiet" type="submit" disabled={!comment.trim()}>{tr('Comment at {t} s', { t: time.toFixed(1) })}</button>
         </form>
