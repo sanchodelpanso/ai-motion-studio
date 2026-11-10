@@ -4464,3 +4464,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .publish-dialog > header .hint { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 .pub-upload:disabled { opacity: .45; }
 .icon-close { min-width: 32px; font-size: 18px; line-height: 1; }
+
+/* TubeBuddy sign-in (tubebuddy-auth.tsx): who is signed in, Sign in, and a paste box outside the desktop app. */
+.tb-connect { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tb-connect .error { flex-basis: 100%; margin: 0; font-size: var(--text-caption); }
+.tb-paste { display: flex; flex: 1 1 100%; gap: 6px; }
+.tb-paste input { flex: 1; min-width: 0; }

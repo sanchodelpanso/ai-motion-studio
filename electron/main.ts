@@ -289,6 +289,7 @@ function openWindow() {
   // Pages of the studio open in windows of their own; anything else goes to the browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (studioUrl && url.startsWith(studioUrl)) return { action: 'allow' };
+    if (/^https:\/\/www\.tubebuddy\.com\/oauth\/AuthRedirectLogin/i.test(url)) { tubebuddySignIn(win, url); return { action: 'deny' }; }
     if (/^https?:|^mailto:/.test(url)) void shell.openExternal(url);
     return { action: 'deny' };
   });
@@ -297,6 +298,42 @@ function openWindow() {
   });
   void win.loadURL(studioUrl ? `${studioUrl}${FIRST_PAGE}` : LOADING);
   return win;
+}
+
+/**
+ * TubeBuddy's sign-in, run in a window of the app's own (its own session, a plain Chrome user agent so Google lets the
+ * sign-in through). TubeBuddy ends it on tubebuddy.com/redirect?t=<channel token>&c=<channel id>, the address its
+ * extension reads the token from; the window watches for that address, closes, and hands the two to the page that
+ * asked as a `tubebuddy-token` event. Nothing of the browser's own data is read.
+ */
+function tubebuddySignIn(opener: BrowserWindow, url: string) {
+  const auth = new BrowserWindow({
+    width: 520, height: 720, parent: opener, title: 'Sign in to TubeBuddy', backgroundColor: '#ffffff',
+    webPreferences: { partition: 'persist:tubebuddy', contextIsolation: true, sandbox: true, nodeIntegration: false },
+  });
+  const userAgent = auth.webContents.getUserAgent().replace(/\s(Electron|ai-motion-studio|AI Motion Studio)\/\S+/gi, '');
+  let done = false;
+  const look = (event: { preventDefault(): void } | null, target: string) => {
+    if (done) return;
+    let u: URL;
+    try { u = new URL(target); } catch { return; }
+    if (u.hostname !== 'www.tubebuddy.com' || !u.pathname.toLowerCase().startsWith('/redirect')) return;
+    const token = u.searchParams.get('t'), channel = u.searchParams.get('c');
+    if (!token || token === 'remove' || !channel) return;
+    done = true;
+    event?.preventDefault();
+    const detail = JSON.stringify({ token, channel });
+    if (!opener.isDestroyed()) void opener.webContents.executeJavaScript(`window.dispatchEvent(new CustomEvent('tubebuddy-token', { detail: ${detail} }))`);
+    auth.close();
+  };
+  auth.webContents.on('will-redirect', (e, target) => look(e, target));
+  auth.webContents.on('will-navigate', (e, target) => look(e, target));
+  auth.webContents.on('did-navigate', (_e, target) => look(null, target));
+  auth.webContents.setWindowOpenHandler(({ url: inner }) => { void auth.loadURL(inner, { userAgent }); return { action: 'deny' }; });
+  auth.on('closed', () => {
+    if (!done && !opener.isDestroyed()) void opener.webContents.executeJavaScript(`window.dispatchEvent(new CustomEvent('tubebuddy-token', { detail: null }))`);
+  });
+  void auth.loadURL(url, { userAgent });
 }
 
 /** Packaged: move to another data folder (an existing one, or an empty one the look library is copied into). */

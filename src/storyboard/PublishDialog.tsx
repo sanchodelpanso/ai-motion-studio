@@ -19,6 +19,7 @@ import { shortDuration, type Privacy, type PublishTag, type ShortPlan, type Shor
 import { TAG_SCORE_INTERVAL_MS, TUBEBUDDY_CHANNEL_KEY, TUBEBUDDY_TOKEN_KEY, tagsWithinLimit } from './tag-explorer.ts';
 import type { StoryboardDoc } from './types.ts';
 import type { YoutubeVideo } from './upload.ts';
+import { TubeBuddyConnect, readTubeBuddy } from './tubebuddy-auth.tsx';
 
 type Step = 'details' | 'video' | 'publish';
 const STEPS: { id: Step; label: string }[] = [{ id: 'details', label: tr('Details & SEO') }, { id: 'video', label: tr('Video & privacy') }, { id: 'publish', label: tr('Publish') }];
@@ -137,8 +138,8 @@ function Details({ doc, plan, draft, edit, setDraft, choice, onError }: {
   doc: StoryboardDoc; plan: ShortPlan; draft: ShortPublish; edit(p: Partial<ShortPublish>): void; setDraft(f: (d: ShortPublish) => ShortPublish): void; choice: EngineChoice; onError(e: string): void;
 }) {
   const [writing, setWriting] = useState(false), [wrote, setWrote] = useState('');
-  const [channelId, setChannelId] = useState(() => stored(localStorage, TUBEBUDDY_CHANNEL_KEY));
-  const [token, setToken] = useState(() => stored(sessionStorage, TUBEBUDDY_TOKEN_KEY));
+  const [channelId, setChannelId] = useState(() => readTubeBuddy().channelId);
+  const [token, setToken] = useState(() => readTubeBuddy().token);
   const [scoring, setScoring] = useState<{ done: number; of: number; tag: string } | null>(null);
   const [newTag, setNewTag] = useState('');
   const stop = useRef<AbortController | null>(null);
@@ -239,11 +240,7 @@ function Details({ doc, plan, draft, edit, setDraft, choice, onError }: {
         <span className={`pub-count${used > TAG_FIELD ? ' over' : ''}`}>{used}/500</span>
       </div>
       <div className="pub-meter" aria-hidden="true"><i style={{ width: `${Math.min(100, used / TAG_FIELD * 100)}%` }} /></div>
-      {(!channelId.trim() || !token.trim()) && <div className="pub-tb">
-        <input value={channelId} onChange={e => setChannelId(e.target.value)} placeholder={tr('TubeBuddy channel ID')} aria-label={tr('TubeBuddy channel ID')} />
-        <input type="password" value={token} onChange={e => setToken(e.target.value)} placeholder={tr('TubeBuddy channel token')} aria-label={tr('TubeBuddy channel token')} />
-        <span className="hint">{tr('The same as on the Tags tab; the token is kept for this session only.')}</span>
-      </div>}
+      <TubeBuddyConnect onChange={c => { setChannelId(c.channelId); setToken(c.token); }} />
       <div className="pub-tag-actions">
         {scoring
           ? <button className="quiet" onClick={() => stop.current?.abort()}>{tr('Stop scoring')}</button>

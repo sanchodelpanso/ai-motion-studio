@@ -4,6 +4,7 @@ import { EngineNote, useEngine } from './engine.tsx';
 import { TAG_COUNT, TAG_SCORE_INTERVAL_MS, TUBEBUDDY_CHANNEL_KEY, TUBEBUDDY_TOKEN_KEY, tagsWithinLimit, type TagScore } from './tag-explorer.ts';
 import type { StoryboardDoc } from './types.ts';
 import { lang } from '../i18n/index.ts';
+import { TubeBuddyConnect, readTubeBuddy } from './tubebuddy-auth.tsx';
 
 interface Row { tag: string; score?: TagScore; error?: string }
 type Metric = 'weighted' | 'score' | 'volume';
@@ -26,7 +27,7 @@ export default function TagExplorer({ doc }: { doc: StoryboardDoc }) {
   const choice = useEngine({ tools: false });
   const [rows, setRows] = useState<Row[]>(() => readRows(doc.id));
   const [channelId, setChannelId] = useState(() => stored(localStorage, CHANNEL_KEY));
-  const [channelToken, setChannelToken] = useState(() => stored(sessionStorage, TOKEN_KEY));
+  const [channelToken, setChannelToken] = useState(() => readTubeBuddy().token || stored(sessionStorage, TOKEN_KEY));
   const [showToken, setShowToken] = useState(false);
   const [region, setRegion] = useState('us');
   const [language, setLanguage] = useState('en');
@@ -109,7 +110,8 @@ export default function TagExplorer({ doc }: { doc: StoryboardDoc }) {
       </div>
 
       <div className="tag-card tag-auth">
-        <div className="field-label">TubeBuddy connection<span>cookies are not required</span></div>
+        <div className="field-label">TubeBuddy connection<span>sign in, or paste the ID and token</span></div>
+        <TubeBuddyConnect onChange={c => { setChannelId(c.channelId); setChannelToken(c.token); }} />
         <label><span>Channel ID</span><input value={channelId} onChange={e => setChannelId(e.target.value)} placeholder="UC…" autoComplete="off" /></label>
         <label><span>Channel token</span><span className="tag-token"><input type={showToken ? 'text' : 'password'} value={channelToken} onChange={e => setChannelToken(e.target.value)} placeholder="Paste currentchanneltoken" autoComplete="off" /><button className="quiet" type="button" onClick={() => setShowToken(v => !v)}>{showToken ? 'Hide' : 'Show'}</button></span></label>
         <div className="tag-locale">
