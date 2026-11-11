@@ -730,6 +730,50 @@ test('a review loop: the reviewer comments on areas, the fixer answers, the revi
   assert.match(after.messages.at(-1)!.text, /Review loop done: nothing is open \(1 comment in 2 rounds, every fix accepted\)/);
 });
 
+test('a review loop with its own reviewer engine: the frames are drawn up front and go with its tasks, at the moments and at its comments', async () => {
+  const { mergeStoryboard, NOTE_REVIEWER } = await import('../src/storyboard/types.ts');
+  const { updateStoryboard } = await import('../tools/storyboard-store.ts');
+  const { runLoop } = await import('../tools/chat/review-loop.ts');
+  const { engineFor } = await import('../tools/chat/turn.ts');
+  const s = (await readStoryboard('dst-board')).scenes.find(x => x.id === 'memory-layout')!;
+  const reviewer = { engine: 'claude' as const, model: 'fable', effort: 'high' };
+  const loop = { kind: 'review' as const, chapter: 'memory', scenes: ['memory-layout'], round: 1, max: 1, step: 'review' as const, status: 'running' as const, started: Date.now(), reviewer };
+  const chat = { id: 'test-loop-frames', scope: 'dst-board', title: 'Review & improve · frames', at: Date.now(), updated: Date.now(), engine: { engine: 'claude' as const, model: 'opus' }, messages: [], approvals: [], changes: [], cost: 0, auto: true, loop };
+  await writeChat(chat);
+  assert.deepEqual(engineFor(chat, 'reviewer'), reviewer);
+  assert.deepEqual(engineFor(chat, 'fixer'), chat.engine);
+  assert.deepEqual(engineFor({ ...chat, loop: { ...loop, reviewer: undefined } }, 'reviewer'), chat.engine);
+
+  const looked: { scene: string; times: number[] }[] = [], prompts: string[] = [];
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xd9]).toString('base64');
+  const status = await runLoop('dst-board', 'test-loop-frames', new AbortController().signal, () => undefined, async ({ prompt }) => {
+    prompts.push(prompt);
+    const agent = /The review loop asks you, the (\w+), now/.exec(prompt)?.[1];
+    if (agent === 'reviewer' && prompts.length === 1) await updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { add: [{ id: 'rv3abc', start: s.start + 1.5, end: s.start + 2.5, text: '[layout] Crowded.\n[Area: x 0–50%, y 0–50% of the frame]', at: Date.now(), by: NOTE_REVIEWER }] } }));
+    else if (agent === 'fixer') await updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { change: { rv3abc: { done: { at: Date.now(), reply: 'Spaced out.' }, declined: null } } } }));
+    else if (agent === 'reviewer') await updateStoryboard('dst-board', x => mergeStoryboard(x!, { notes: { change: { rv3abc: { reply: { by: NOTE_REVIEWER, at: Date.now(), text: 'Fine now.', verdict: 'accepted' } } } } }));
+    return { text: `${agent} answered.` };
+  }, async a => { looked.push({ scene: a.scene, times: a.times }); return { text: `@board:dst-board/${a.scene} at ${a.times.join(', ')} s into the scene.\nA change to it: ops on its graph.`, images: [{ data: jpeg, mime: 'image/jpeg' }] }; });
+
+  assert.equal(status, 'accepted');
+  // the review drew the scene at its moments; the check, at its comment's moment
+  assert.equal(looked.length, 2);
+  assert.ok(looked[0].times.length >= 1);
+  assert.deepEqual(looked[1], { scene: 'memory-layout', times: [1.5] });
+  // the reviewer's tasks name the frames with them and leave look_at for what they do not show; the fixer's has none
+  assert.match(prompts[0], /THE FRAMES WITH THIS MESSAGE[^]*- frame picture 1: @board:dst-board\/memory-layout at [^]*look_at only for what these do not show/);
+  assert.doesNotMatch(prompts[0], /A change to it:/);
+  assert.doesNotMatch(prompts[1], /THE FRAMES WITH THIS MESSAGE/);
+  assert.match(prompts[2], /Check 1 of 1[^]*the frames with this message, at its moment[^]*frame picture 1: @board:dst-board\/memory-layout at 1\.5 s/);
+  // the frames are kept in the chat, on the tasks they went with, and its answers name the engine they ran on
+  const after = await readChat('dst-board', 'test-loop-frames');
+  const tasks = after.messages.filter(m => m.role === 'user' && m.agent === 'reviewer');
+  assert.equal(tasks.length, 2);
+  assert.ok(tasks.every(m => m.frames?.length === 1 && /^img-/.test(m.frames[0].id)));
+  assert.equal(after.messages.find(m => m.role === 'user' && m.agent === 'fixer')?.frames, undefined);
+  assert.deepEqual(after.messages.filter(m => m.role === 'assistant').map(m => m.engine?.model), ['fable', 'opus', 'fable']);
+});
+
 test('a review loop on the whole video, with an aim and a picture: a first look, then chapter by chapter; what holds across every scene fixed first', async () => {
   const { mergeStoryboard, NOTE_REVIEWER } = await import('../src/storyboard/types.ts');
   const { updateStoryboard } = await import('../tools/storyboard-store.ts');

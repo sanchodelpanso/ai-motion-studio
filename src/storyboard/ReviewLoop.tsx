@@ -6,6 +6,7 @@
 // motion graph it can work on one version (a take beside the one that plays, a copy of a shot), changing it alone.
 import { ScanEye, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ClipboardEvent } from 'react';
+import { CLAUDE_MODELS } from '../agents/claude.ts';
 import { chatApi } from '../chat/api.ts';
 import { openChat } from '../chat/context.ts';
 import { LOOP_REFS, LOOP_ROUNDS, MAX_IMAGE_BYTES, MAX_LOOP_BRIEF, type LoopScope } from '../chat/types.ts';
@@ -45,6 +46,8 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
   const [brief, setBrief] = useState('');
   const [pictures, setPictures] = useState<Picture[]>([]);
   const [rounds, setRounds] = useState(LOOP_ROUNDS);
+  // the reviewer's own Claude model: it looks and judges, so a stronger one than the fixer's can pay for itself in rounds
+  const [reviewerModel, setReviewerModel] = useState('fable');
   // the takes it can work on instead of those that play: one version, changed alone
   const [takes, setTakes] = useState<Awaited<ReturnType<typeof motionApi.takes>>['takes']>([]);
   useEffect(() => { let on = true; motionApi.takes(doc.id).then(r => { if (on) setTakes(r.takes); }, () => undefined); return () => { on = false; }; }, [doc.id]);
@@ -80,6 +83,7 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
       const { chat } = await chatApi.reviewLoop(doc.id, {
         scope, ...(scope === 'chapter' && { chapter }), ...(scope === 'scene' && { scene }), ...(picked && { take: picked.key }), ...(brief.trim() && { brief: brief.trim() }),
         ...(pictures.length && { images: pictures }), rounds, engine: { engine: choice.engine, model: choice.model || 'opus', ...(choice.effort && { effort: choice.effort }) },
+        ...(choice.engine === 'claude' && reviewerModel && { reviewer: { engine: 'claude', model: reviewerModel, ...(choice.effort && { effort: choice.effort }) } }),
       });
       openChat(chat.id);
       dialog.current?.close();
@@ -129,6 +133,13 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
     <label className="review-loop-rounds">
       <span className="field-label">{tr('Rounds of fixes')}</span>
       <select value={rounds} disabled={busy} onChange={e => setRounds(Number(e.target.value))}>{Array.from({ length: LOOP_ROUNDS }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select>
+    </label>
+    <label className="review-loop-rounds" title={tr('The reviewer sees each scene\'s important frames with its task, then judges them; the fixer works on the engine picked above.')}>
+      <span className="field-label">{tr('Reviewer')}</span>
+      <select value={choice.engine === 'claude' ? reviewerModel : ''} disabled={busy || choice.engine !== 'claude'} onChange={e => setReviewerModel(e.target.value)}>
+        <option value="">{tr('Same as the fixer')}</option>
+        {CLAUDE_MODELS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
+      </select>
     </label>
     <p className="scene-subtle">{tr('At most {n} answers, each a model call with the engine picked; it stops as soon as nothing is open.', { n: most })}</p>
     {why && <p className="scene-subtle">{why}</p>}

@@ -9,11 +9,11 @@
 //   GET  /api/chat/<scope>/<chat>/files/<file>  a file the creator attached to a message
 //   GET  /api/chat/<scope>/<chat>              the chat, and the answer being written ({chat, turn, live})
 //   POST /api/chat/<scope>/review-loop         {scope?: scene | chapter (the default) | video, chapter?, scene?, brief?, images?,
-//                                              rounds?, engine?, take?}: a scene, a chapter or the whole video (its drawn scenes)
+//                                              rounds?, engine?, reviewer?, take?}: a scene, a chapter or the whole video (its drawn scenes)
 //                                              reviewed and improved by two agents in turn, against the creator's aim and
 //                                              pictures when given, in a chat of its own (tools/chat/review-loop.ts): {chat};
 //                                              take: one version ("<scene>@<take>") in the scenes of the scope it plays, changed
-//                                              alone, rather than the takes that play
+//                                              alone, rather than the takes that play; reviewer: the reviewer's own engine (else engine's)
 //   POST /api/chat/<scope>/<chat>/stop         stop the answer being written, and a review loop with it (what it did stays)
 //   POST /api/chat/<scope>/<chat>/engine       {engine: {engine, model, effort?}}: who answers this chat from now on
 //   POST /api/chat/<scope>/<chat>/rename       {title}
@@ -605,7 +605,7 @@ export function chatApi(): Plugin {
           }
           if (m[2] === 'review-loop' && !m[3] && req.method === 'POST') {
             if (scope === LIBRARY_SCOPE) throw fail(400, 'A review loop is on a storyboard.');
-            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { scope?: unknown; chapter?: unknown; scene?: unknown; brief?: unknown; images?: unknown; rounds?: unknown; engine?: unknown; take?: unknown };
+            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { scope?: unknown; chapter?: unknown; scene?: unknown; brief?: unknown; images?: unknown; rounds?: unknown; engine?: unknown; reviewer?: unknown; take?: unknown };
             const kind: LoopScope = b.scope === 'video' || b.scope === 'scene' ? b.scope : 'chapter';
             const doc = await readStoryboard(scope), motion = await readMotion(scope).catch(() => null);
             const brief = typeof b.brief === 'string' ? b.brief.trim() : '';
@@ -641,9 +641,13 @@ export function chatApi(): Plugin {
               if (loopRunning(other)) throw fail(409, `A review loop is working on this storyboard already ("${other!.title}"): stop it first.`);
             }
             const engine = usable(engineOf(b.engine) ?? DEFAULT_ENGINE), now = Date.now(), id = newId(), refs = await savePictures(scope, id, b.images);
+            // the reviewer may run on an engine of its own (a stronger model looking, the chat's fixing)
+            const reviewer = b.reviewer === undefined ? undefined : engineOf(b.reviewer);
+            if (b.reviewer !== undefined && !reviewer) throw fail(400, 'reviewer is an engine: {engine, model, effort?}.');
+            if (reviewer) usable(reviewer);
             const chat: Chat = {
               id, scope, title: `Review & improve · ${title}`, at: now, updated: now, engine, messages: [], approvals: [], changes: [], cost: 0, auto: true,
-              loop: { kind: 'review', scope: kind, ...(chapter && { chapter }), scenes, ...(take && { take }), ...(brief && { brief }), ...(refs.length && { refs }), round: 1, max: rounds, step: 'review', status: 'running', started: now },
+              loop: { kind: 'review', scope: kind, ...(chapter && { chapter }), scenes, ...(take && { take }), ...(brief && { brief }), ...(refs.length && { refs }), ...(reviewer && { reviewer }), round: 1, max: rounds, step: 'review', status: 'running', started: now },
             };
             await writeChat(chat);
             const pid = await startLoop(scope, chat.id);

@@ -97,6 +97,11 @@ export interface ChatMessage {
   error?: string;
   /** In a review loop's chat: the agent a message of the loop's is for (its task), or the agent that answered. */
   agent?: LoopAgent;
+  /**
+   * A reviewer's task: the frames the loop drew for it (kept in the chat's images, in order), which go with the task
+   * itself so it sees them without a call; what each shows is in the task's words.
+   */
+  frames?: ChatImage[];
   /** An answer that ends waiting on the creator: the choices it puts to them, shown as options to pick (or answer in their own words). */
   questions?: ChatQuestion[];
 }
@@ -160,6 +165,8 @@ export interface ChatLoop {
   brief?: string;
   /** The pictures the creator gave as the target, kept in the chat's images. */
   refs?: ChatImage[];
+  /** The reviewer's own engine (it looks and judges, so it may be a stronger model than the fixer's); left out, the chat's. */
+  reviewer?: ChatEngine;
   /** What it works on now, for the line under the chat: "chapter 2 of 9, Machine code and assembly". */
   on?: string;
   /** The round it is in, from 1: a round is a review (or a check of the fixes) and the fixes after it. */

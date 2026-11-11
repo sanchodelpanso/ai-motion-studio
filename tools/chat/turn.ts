@@ -3,18 +3,18 @@
 // as it goes, and the answer, with the pictures it drew, the changes it made and the requests it put to the
 // creator, added to the chat as it ends.
 //   node --import tsx tools/chat/turn.ts <scope> <chat> <turn>
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { AgentEvent, AgentProgress } from '../../src/agents/agent-events.ts';
-import type { ChatApproval, ChatChange, ChatPart, ChatQuestion, ChatTurn } from '../../src/chat/types.ts';
+import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatImage, ChatPart, ChatQuestion, ChatTurn, LoopAgent } from '../../src/chat/types.ts';
 import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
 import { runToolAgent } from '../mcp-agent.ts';
 import { ROOT } from '../paths.ts';
 import { promptFor, systemFor } from './prompt.ts';
 import { readMotion } from '../motion/store.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
-import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
+import { imagesDir, newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 
 export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'ask', 'routes', 'api'];
 /** A review loop's reviewer (tools/chat/review-loop.ts): it reads, looks and comments on areas of frames, and changes nothing else. */
@@ -33,6 +33,15 @@ export function fixerTools(motion: MotionDoc | null): string[] {
 const TURN_BUDGET = 5;
 /** A review loop's answer goes through a whole chapter, so it has more room. */
 const LOOP_BUDGET = 12;
+
+/** The engine an answer runs on: a review loop's reviewer its own when it has one, else the chat's. */
+export const engineFor = (chat: Pick<Chat, 'engine' | 'loop'>, agent?: LoopAgent): ChatEngine => (agent === 'reviewer' && chat.loop?.reviewer) || chat.engine;
+
+/** A chat's pictures, read from its images, to go with a prompt; one that is gone is left out. */
+async function picturesOf(scope: string, chat: string, images: ChatImage[]): Promise<{ data: string; mime: string }[]> {
+  const read = await Promise.all(images.map(i => readFile(path.join(imagesDir(scope, chat), i.file)).then(b => ({ data: b.toString('base64'), mime: i.mime }), () => null)));
+  return read.filter((x): x is { data: string; mime: string } => !!x);
+}
 
 export const chatServer = (scope: string, chat: string, turn: string, tools = CHAT_TOOLS): McpServerSpec =>
   ({ name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${scope}/${chat}/${turn}`, ...(tools !== CHAT_TOOLS && { CS_MOTION_TOOLS: tools.join(',') }) }), tools });
@@ -117,8 +126,10 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     // a review loop's message is for one of its agents: the reviewer has only the tools that look and comment, the
     // fixer those that change what its board is made of
     const agent = message.agent, tools = agent === 'reviewer' ? REVIEWER_TOOLS : agent === 'fixer' ? fixerTools(await readMotion(o.scope).catch(() => null)) : CHAT_TOOLS;
-    const [system, prompt] = await Promise.all([systemFor(chat, agent), promptFor(chat, message)]);
-    const e = chat.engine;
+    const e = engineFor(chat, agent);
+    // a loop's task on Claude carries its pictures (the creator's, then the frames the loop drew) with its words
+    const inline = !!agent && e.engine === 'claude' && !o.run ? await picturesOf(o.scope, o.chat, [...(message.images ?? []), ...(message.frames ?? [])]) : [];
+    const [system, prompt] = await Promise.all([systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
     const run = o.run ?? (async ({ system, prompt, onEvent, onProgress }) => {
       if (e.engine === 'ollama') {
         const { Client } = await import('@modelcontextprotocol/client');
@@ -133,7 +144,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
         });
         return { text: r.text };
       }
-      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), budget: agent ? LOOP_BUDGET : TURN_BUDGET, research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress });
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), budget: agent ? LOOP_BUDGET : TURN_BUDGET, research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }) });
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });
@@ -157,7 +168,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
   const seconds = Math.round((Date.now() - started) / 100) / 10;
   await updateChat(o.scope, o.chat, c => ({
     ...c, updated: Date.now(), cost: Math.round((c.cost + (cost ?? 0)) * 10_000) / 10_000,
-    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: c.engine, ...(cost !== undefined && { cost }), seconds, ...(error && { error }), ...(message?.agent && { agent: message.agent }), ...(questions?.length && { questions }) }],
+    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: engineFor(c, message?.agent),...(cost !== undefined && { cost }), seconds, ...(error && { error }), ...(message?.agent && { agent: message.agent }), ...(questions?.length && { questions }) }],
     approvals: [...c.approvals, ...approvals.filter(a => !c.approvals.some(x => x.id === a.id))],
     changes: [...c.changes, ...changes.filter(x => !c.changes.some(y => y.id === x.id))],
   }));

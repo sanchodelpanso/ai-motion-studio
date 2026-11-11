@@ -271,7 +271,8 @@ export function whereText(c?: PageContext): string {
  * read. Woken by a run's end (answers or notes after `message`), it is the conversation up to its last answer, what
  * happened since, and `message` again as what the creator asked.
  */
-export async function promptFor(chat: Chat, message: ChatMessage): Promise<string> {
+/** `inline`: the message's pictures (and a loop task's frames) go with the prompt itself, ahead of its words. */
+export async function promptFor(chat: Chat, message: ChatMessage, inline = false): Promise<string> {
   const at = chat.messages.findIndex(m => m.id === message.id), after = chat.messages.slice(at + 1);
   if (after.length) return wokenPrompt(chat, message, after);
   // a review loop's task holds all its turn needs (the comments, their answers, each scene's words and moments): no
@@ -287,7 +288,9 @@ export async function promptFor(chat: Chat, message: ChatMessage): Promise<strin
     waiting.length ? `## Waiting for the creator's OK\n${waiting.map(a => `- "${a.title}" (${a.method} ${a.path})`).join('\n')}` : '',
     message.context ? `## Where the creator is\nThey wrote this ${whereText(message.context)}.` : '',
     `## ${message.agent ? `The review loop asks you, the ${message.agent}, now` : 'The creator says now'}\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}`,
-    message.images?.length ? `## The pictures with it\nThey pasted ${pictureList(message)}. Look at each with attachment before you answer: it is what their words are about.` : '',
+    inline && (message.images?.length || message.frames?.length)
+      ? `## The pictures with it\nThey come with this message, ahead of its words, in order: ${[message.images?.length ? `first the creator's ${pictureList(message)} (attachment names them by those ids)` : '', message.frames?.length ? `${message.images?.length ? 'then ' : ''}the ${message.frames.length} frame picture${message.frames.length === 1 ? '' : 's'} its words list, one after another` : ''].filter(Boolean).join(', ')}. You have them already: never look at them again with a tool.`
+      : message.images?.length ? `## The pictures with it\nThey pasted ${pictureList(message)}. Look at each with attachment before you answer: it is what their words are about.` : '',
     message.files?.length ? `## The files with it\nThey attached ${fileList(message)}. Read each with attachment before you answer (a long one a window at a time, as far as what they ask needs): it is what their words are about.` : '',
     read.length ? `## What their references point to\n\n${read.join('\n\n')}` : '',
   ].filter(Boolean).join('\n\n');

@@ -103,6 +103,8 @@ export interface CliAgentOptions {
   trace?: TraceTarget;
   /** It may also search the web and read pages, approved ahead (Claude only). */
   research?: boolean;
+  /** Pictures that come with the prompt, ahead of its words, so it sees them without a tool call (Claude only). */
+  images?: { data: string; mime: string }[];
 }
 
 /** Tokens a session used: input not read from the cache, read from it, written to it (Claude), and output. */
@@ -242,9 +244,14 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
 
   try {
     const budget = o.budget != null ? String(o.budget) : maxBudget();
+    // with pictures the prompt goes as one stream-json user message: the pictures first, then its words
+    const pictures = o.images?.length ? o.images : null;
+    const stdin = pictures
+      ? `${JSON.stringify({ type: 'user', message: { role: 'user', content: [...pictures.map(p => ({ type: 'image', source: { type: 'base64', media_type: p.mime, data: p.data } })), { type: 'text', text: o.prompt }] } })}\n`
+      : o.prompt;
     return await drive(bin, dir, o, started, childEnv(), (finish, resolve, reject) => ({
       args: [
-        ...prefix, '-p', '--output-format', 'stream-json', '--verbose',
+        ...prefix, '-p', ...(pictures ? ['--input-format', 'stream-json'] : []), '--output-format', 'stream-json', '--verbose',
         '--model', o.model, '--effort', effort,
         '--system-prompt', `${o.system}${toolNames(o.server)}`,
         '--mcp-config', config, '--strict-mcp-config',
@@ -255,7 +262,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         ...(budget ? ['--max-budget-usd', budget] : []),
         '--include-partial-messages', ...THINKING_SHOWN,
       ],
-      stdin: o.prompt,
+      stdin,
       handle(line) {
         let e: {
           type?: string; subtype?: string; is_error?: boolean; result?: string; total_cost_usd?: number;
