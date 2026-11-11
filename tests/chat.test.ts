@@ -170,6 +170,18 @@ test('a turn ends in the chat as one answer, with its steps, pictures, changes a
   const after = await readChat('dst-board', 'test-chat-1');
   assert.equal(after.messages.at(-1)!.error, 'Out of allowance.');
   assert.ok(!existsSync(path.join(tmp, 'storyboards', 'test-chat-1.json')));
+
+  // An answer written in several blocks (a review, then the questions, then a line under them) is all of them, in
+  // order: the engine's final text is only its last block, and the end's again
+  await writeChat({ ...after, id: 'test-chat-blocks', messages: [{ id: 'b1', role: 'user', at: Date.now(), text: 'Review the style.' }] });
+  await runTurn({ scope: 'dst-board', chat: 'test-chat-blocks', turn: 'turn-b', run: async ({ onEvent }) => {
+    onEvent({ type: 'text', text: 'My view: hold the next chapters.' });
+    onEvent({ type: 'tool', name: 'ask', arguments: { questions: [] } });
+    onEvent({ type: 'text', text: 'The two questions are under this answer.' });
+    onEvent({ type: 'done', reason: 'answered', text: 'The two questions are under this answer.' });
+    return { text: 'The two questions are under this answer.' };
+  } });
+  assert.equal((await readChat('dst-board', 'test-chat-blocks')).messages.at(-1)!.text, 'My view: hold the next chapters.\n\nThe two questions are under this answer.');
 });
 
 test('taking back a scene edit puts the scene back exactly, cue times and the scenes after it included', async () => {

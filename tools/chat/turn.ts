@@ -102,6 +102,10 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
   };
   await save(true);
   const calls = new Map<string, number>();
+  // every block of text it writes in the turn, in order: the answer is all of them, not the last (a review written
+  // before an ask, then "the questions are below", is one answer)
+  const said: string[] = [];
+  const say = (t: string) => { const x = t.trim(); if (x && said.at(-1) !== x) { said.push(x); state.text = said.join('\n\n'); } };
   const onEvent = (e: AgentEvent) => {
     if (e.type === 'tool') { const label = labelOf(e.name, e.arguments); state.parts.push({ type: 'tool', at: Date.now(), name: e.name, label }); state.doing = label; if (e.id) calls.set(e.id, state.parts.length - 1); }
     if (e.type === 'result') {
@@ -111,8 +115,9 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
       const p = mine?.type === 'tool' ? mine : state.parts.find((x): x is Extract<ChatPart, { type: 'tool' }> => x.type === 'tool' && x.name === e.name && x.ok === undefined);
       if (p) { p.ok = e.ok; p.summary = e.summary.slice(0, 200); }
     }
-    if (e.type === 'text' && e.text.trim()) state.text = e.text.trim();
-    if (e.type === 'done' && e.text.trim()) state.text = e.text.trim();
+    // the end's text is the last block again (Claude's result): only one not written yet is added
+    if (e.type === 'text') say(e.text);
+    if (e.type === 'done' && e.text.trim() && !said.includes(e.text.trim())) say(e.text);
     void save();
   };
   const onProgress = (p: AgentProgress) => {
@@ -148,7 +153,8 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });
-    state.text = r.text.trim() || state.text;
+    // the engine's final text is its last block: what it wrote on the way stays ahead of it
+    if (!said.includes(r.text.trim())) say(r.text);
     cost = r.cost;
   } catch (e) {
     const err = e as Error;
