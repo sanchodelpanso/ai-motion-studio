@@ -40,7 +40,9 @@ const MEM_SETS = {
     [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41'], [1, '01011000', 'old'], [11, '01110100', 'tmp']],
     [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41'], [1, '00000000', ''], [11, '00000000', '']],
     [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41'], [0, '01000111', 'Gr'], [1, '01100101', 'ea']],
-    [[L, '00000000', ''], [L + 1, '00000000', ''], [L + 2, '00000000', ''], [L + 3, '00000000', ''], [0, '01000111', 'Gr'], [1, '01100101', 'ea']]],
+    [[L, '00000000', ''], [L + 1, '00000000', ''], [L + 2, '00000000', ''], [L + 3, '00000000', ''], [0, '01000111', 'Gr'], [1, '01100101', 'ea']],
+    // 9: the likes row at 43 (two likes, one writer at a time)
+    [[L, '00000000', ''], [L + 1, '00000000', ''], [L + 2, '00000000', ''], [L + 3, '00000000', ''], [0, '01000111', 'Gr'], [1, '01100101', 'ea'], [ROW.likes, '00101011', '43']]],
   blockSets: [[[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', '']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, 'YOUR LIKE', 'signal']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, "A STRANGER'S MESSAGE", 'blue']],
     [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, 'YOUR LIKE', 'signal'], [0, 2, 'STRANGER', 'blue']],
     [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [0, 2, 'STRANGER', 'blue']]],
@@ -60,7 +62,7 @@ function afterHook(k) {
 const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
 const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
 export const PLACES = {
-  ccard: { x: -205, z: 255 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
+  ccard: { x: -205, z: 255 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
   kernel: { x: -110, z: -150 },
 };
 function persist(k, chapter) {
@@ -97,6 +99,14 @@ function persist(k, chapter) {
   if (!after('managed')) return;
   managedNodes(k);
   k.set('runtime', 'walk', 0, 1); k.set('runners', 'go', 0, 1.3); k.set('memory', 'state', 0, 8); k.set('memory', 'blk', 0, 5); k.set('note', 'harm', 0, 0); k.set('ccard', 'strike', 0, 1); k.set('dc-go', 'grey', 0, 0);
+  if (!after('rust')) return;
+  rustNodes(k);
+  k.set('compiler', 'gate', 0, 1); k.set('compiler', 'pass', 0, 1); k.set('memory', 'state', 0, 9); k.set('rustcard', 'ver', 0, 3); k.set('rustcard', 'fixes', 0, 3); k.set('runtime', 'off', 0, 0);
+}
+function rustNodes(k) {
+  k.add({ id: 'rustcard', type: 'codecard', about: 'The program with two writers, in Rust; its corrections as versions.', params: { logo: 'rust-logo', tag: 'Rust', lines: ['let a = &mut likes;', 'let b = &mut likes;', '*a += 1;  *b += 1;'], versions: [['let a = &mut likes;', '// one writer only', '*a += 1;  *b += 1;'], ['let a = &mut likes;', '// one writer only', '*a += 1;'], ['let a = &mut likes;', '*a += 1;', 'drop(a);  // done']], size: 9.5 }, at: PLACES.rustcard });
+  k.add({ id: 'life', type: 'lifetime', about: 'The note outliving its block.', at: PLACES.life });
+  k.add({ id: 'bars', type: 'bars', about: 'Android memory-safety bugs, 2019 → 2024.', at: PLACES.bars });
 }
 function managedNodes(k) {
   k.add({ id: 'runtime', type: 'runtime', about: 'The runtime: a rail on the memory table with its collector.', params: { keep: [L, L + 1, L + 2, L + 3], drop: [1, 11] }, at: PLACES.runtime });
@@ -267,7 +277,8 @@ CHAPTERS.machine = (k) => {
   k.add({ id: 'lines', type: 'numeral', params: { text: '2,000,000', size: 34, font: 'cond', w: 180, sub: 'LINES IN A REAL APP' }, at: { x: 240, z: 240 } });
   k.add({ id: 'two', type: 'chipcompare', about: 'Two chip families, a drawing.', at: { x: 205, z: -178 } });
   k.keys('memory', 'at.a', 0, .02, [[0, 0], [1, 0]]);
-  for (const id of ['counter', 'inset', 'sheet', 'rows', 'listing', 'asm', 'lines', 'two', 'apps']) k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
+  for (const id of ['counter', 'inset', 'sheet', 'listing', 'asm', 'two', 'apps']) k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
+  k.set('rows', 'on', 0, 0); k.set('lines', 'on', 0, 0);
   k.set('bus', 'draw', 0, 0); k.set('feed', 'draw', 0, 0); k.set('scroll', 'grow', 0, 0); k.set('apps', 'on', 0, 0);
   k.set('stack', 'filled', 0, 0); k.set('stack', 'named', 0, 1); k.set('sheet', 'filled', 0, 0); k.set('inset', 'count', 0, 42);
 
@@ -311,7 +322,7 @@ CHAPTERS.machine = (k) => {
   k.camTo([H, 'first'], O([505, 0, 160], -8, 58, 760), 1.8);
   k.drive('sheet', 'filled', [H, 'hand,'], 0, 8, 3, 'linear');
   k.drive('sheet', 'strip', [H, 'few'], 0, 1, 2.2);
-  k.keys('rows', 'at.a', [H, 'take'], .3, [[0, 0], [1, 1]]); k.drive('rows', 'value', [H, 'take'], 0, 3000, 1.2, 'eout');
+  k.drive('rows', 'on', [H, 'take'], 0, 1, .3); k.drive('rows', 'value', [H, 'take'], 0, 3000, 1.2, 'eout');
   // one cell wrong: held close as it flips red; then to the phone inset: the like lands on another video; the phone crashes
   k.set('sheet', 'bad', [H, 'cell'], 3);
   k.set('silicon', 'op', [H, 'cell'], 1); k.set('silicon', 'dash', [H, 'cell'], 1);
@@ -321,7 +332,7 @@ CHAPTERS.machine = (k) => {
 
   // assembly: listing, assembler and the whole coding sheet in a row; a nickname inked beside each row, one by one
   for (const [id, ch, v] of [['sheet', 'bad', -1], ['silicon', 'dash', 0], ['inset', 'other', 0], ['inset', 'dead', 0], ['silicon', 'op', 0]]) k.set(id, ch, [A, 'first'], v);
-  k.keys('rows', 'at.a', [A, 'first'], .3, [[0, 1], [1, 0]]);
+  k.drive('rows', 'on', [A, 'first'], 1, 0, .3);
   const ROWV = O([355, 0, 170], -4, 64, 1080);
   k.camTo([A, 'first'], ROWV, 1.8);
   k.drive('sheet', 'strip', [A, 'first'], 1, 0, 1.4);
@@ -349,7 +360,7 @@ CHAPTERS.machine = (k) => {
   // two walls: one tiny step per line (the listing pours down to grey texture, 2,000,000 by "millions")
   k.camTo([T, 'But'], O([300, 0, 270], -6, 56, 1100), 1.6);
   k.keys('scroll', 'at.a', [T, 'still'], .05, [[0, 1], [1, 1]]); k.drive('scroll', 'grow', [T, 'still'], 0, 1, 3.4, 'ein');
-  k.keys('lines', 'at.a', [T, 'step'], .3, [[0, 0], [1, 1]]); k.drive('lines', 'value', [T, 'step'], 0, 2000000, 2.4, 'eout');
+  k.drive('lines', 'on', [T, 'step'], 0, 1, .3); k.drive('lines', 'value', [T, 'step'], 0, 2000000, 2.4, 'eout');
   // one family of chips: the two-column card beside the silicon; the phone's rows slide across; noise; RESULT a dash
   k.camTo([T, 'belong'], O([200, 0, -110], -8, 54, 900), 1.6);
   k.keys('two', 'at.a', [T, 'family'], .4, [[0, 0], [1, 1]]);
@@ -373,7 +384,8 @@ CHAPTERS.c = (k) => {
   k.add({ id: 'camera', type: 'camera', about: 'One camera through C.', at: { x: 0, y: 0 }, params: { orbit: O([DESK.stack.x + 10, 0, DESK.stack.z + 90], -8, 58, 760) } });
   persist(k, 'c'); cNodes(k);
   k.add({ id: 'num', type: 'numeral', about: 'Seventy percent.', params: { text: '70%', sub: 'SERIOUS SECURITY BUGS', logos: ['microsoft-logo', 'google-chrome-logo'], size: 56, tone: 'wrong', w: 170 }, at: { x: DESK.numeral.x, z: DESK.numeral.z } });
-  for (const id of ['ccard', 'compiler', 'note', 'num']) hidden(k, id);
+  for (const id of ['ccard', 'compiler', 'note']) hidden(k, id);
+  k.set('num', 'on', 0, 0);
   for (const id of ['bell', 'kernel', 'os0', 'os1', 'os2', 'os3']) k.set(id, 'on', 0, 0);
   k.set('exitA', 'draw', 0, 0); k.set('exitB', 'draw', 0, 0); k.set('compiler', 'run', 0, 0);
   k.set('memory', 'blk', 0, 1); k.set('memory', 'state', 0, 0);
@@ -433,7 +445,7 @@ CHAPTERS.c = (k) => {
   k.camTo([S, 'This'], O([470, 0, -60], 0, 56, 1750), 1.6);
   k.set('inset', 'broken', [S, 'lands'], 1);
   // seventy percent; then the stack's third card: C
-  k.keys('num', 'at.a', [S, 'seventy'], .5, [[0, 0], [1, 1]]);
+  k.drive('num', 'on', [S, 'seventy'], 0, 1, .5);
   k.camTo([S, 'large'], O([DESK.stack.x - 5, 0, DESK.stack.z + 82], -4, 62, 520), 1.2);
   k.drive('stack', 'filled', [S, 'C'], 2, 3, .5);
 
@@ -453,7 +465,8 @@ CHAPTERS.cpp = (k) => {
   k.add({ id: 'unreal', type: 'callout', about: 'Unreal Engine: C++.', params: { logo: 'unreal-engine-logo', word: 'Unreal Engine', w: 130, d: 32, to: [86, 0, 0] }, at: { x: layerAt(3)[0] - 128, y: layerAt(3)[1] - 40, z: layerAt(3)[2] + 10 } });
   k.add({ id: 'google', type: 'callout', about: 'Google\'s data centres: C++.', params: { logo: 'google-logo', word: '', w: 70, d: 30 }, at: { x: DESK.datacentre.x, z: DESK.datacentre.z - 62 } });
   k.add({ id: 'num', type: 'numeral', about: 'Seventy percent, small.', params: { text: '70%', sub: 'SERIOUS SECURITY BUGS', logos: ['microsoft-logo', 'google-chrome-logo'], size: 40, tone: 'wrong', w: 130 }, at: { x: DESK.numeral.x, z: DESK.numeral.z } });
-  for (const id of ['spec', 'match', 'num']) hidden(k, id);
+  for (const id of ['spec', 'match']) hidden(k, id);
+  k.set('num', 'on', 0, 0);
   for (const id of ['chrome', 'unreal', 'google']) k.set(id, 'on', 0, 0);
   k.set('spec', 'loose', 0, 0); k.set('spec', 'snap', 0, 0); k.set('match', 'slide', 0, 0);
   k.set('compiler', 'run', 0, 5); k.set('compiler', 'ok', 0, 0);
@@ -496,7 +509,7 @@ CHAPTERS.cpp = (k) => {
   k.camTo([G, 'But'], O([DESK.note.x - 110, 0, DESK.note.z + 25], 0, 60, 920), 1.4);
   k.set('t-cpp', 'grey', [G, 'But'], 1);
   k.set('note', 'harm', [G, 'stale'], 1);
-  k.keys('num', 'at.a', [G, 'stale'], .4, [[0, 0], [1, 1]]);
+  k.drive('num', 'on', [G, 'stale'], 0, 1, .4);
 
   k.panel({ on: [T, 'belongs'], off: [T, 'C++'], x: 1060, y: 640, w: 480, n: '', title: 'A like belongs to a thing', lines: ['a video, with a title, a channel, a count'] });
   k.panel({ on: [T, 'describe'], off: [V, 'The'], x: 1160, y: 700, w: 400, n: '', title: 'Describe a kind of thing once', lines: ['its fields, and what it can do'] });
@@ -517,7 +530,8 @@ CHAPTERS.managed = (k) => {
   k.add({ id: 'swiftTag', type: 'callout', about: 'Swift.', params: { logo: 'swift-logo', word: 'Swift', w: 70, d: 26 }, at: { x: DESK.note.x + 30, z: DESK.note.z - 98 } });
   k.add({ id: 'googleTag', type: 'callout', about: 'Go was built at Google.', params: { logo: 'google-logo', word: '', w: 60, d: 26 }, at: { x: PLACES.runners.x - 40, z: PLACES.runners.z - 56 } });
   k.add({ id: 'ytTag', type: 'callout', about: 'YouTube\'s databases.', params: { logo: 'youtube-logo', word: '', w: 64, d: 26 }, at: { x: DESK.datacentre.x, z: DESK.datacentre.z - 60 } });
-  for (const id of ['runtime', 'tabs', 'strip', 'gauge', 'runners', 'note2', 'count']) hidden(k, id);
+  for (const id of ['runtime', 'tabs', 'strip', 'gauge', 'runners', 'note2']) hidden(k, id);
+  k.set('count', 'on', 0, 0);
   for (const id of ['swiftTag', 'googleTag', 'ytTag']) k.set(id, 'on', 0, 0);
   k.set('tabs', 'n', 0, 0); k.set('runtime', 'walk', 0, 0); k.set('strip', 'shown', 0, 0); k.set('gauge', 'grow', 0, 0);
   k.set('stack', 'filled', 0, 3); k.set('note', 'harm', 0, 1); k.set('bell', 'grey', 0, 1);
@@ -571,7 +585,7 @@ CHAPTERS.managed = (k) => {
   const SWV = O([DESK.note.x - 30, 0, DESK.note.z - 10], 0, 60, 760);
   k.camTo([W, 'Swift,'], SWV, 1.2);
   k.drive('swiftTag', 'on', [W, 'Swift,'], 0, 1, .4, 'eout');
-  k.keys('note2', 'at.a', [W, 'language'], .3, [[0, 0], [1, 1]]); k.keys('count', 'at.a', [W, 'language'], .3, [[0, 0], [1, 1]]);
+  k.keys('note2', 'at.a', [W, 'language'], .3, [[0, 0], [1, 1]]); k.drive('count', 'on', [W, 'language'], 0, 1, .3);
   k.keys('note2', 'at.a', [W, 'same'], .4, [[0, 1], [1, 0]]); k.set('count', 'value', [W, 'same'], 1);
   k.keys('note', 'at.a', [W, 'way:'], .4, [[0, 1], [1, 0]]); k.set('count', 'value', [W, 'way:'], 0);
   k.set('memory', 'state', [W, 'way:', 0, .3], 8); k.set('memory', 'blk', [W, 'way:', 0, .3], 5);
@@ -587,5 +601,112 @@ CHAPTERS.managed = (k) => {
   k.panel({ on: [W, 'counts'], off: [W, 'it'], x: 60, y: 640, w: 480, n: '', title: 'Swift counts the notes', lines: ['freed the moment none is left'], lead: lead(SWV, [DESK.note.x + 50, 0, DESK.note.z - 50]) });
 };
 CHAPTERS.managed.moments = (k) => [.9, k.at(['a-second-program', 'Go.']).t + .4, k.at(['a-second-program', 'runtime,']).t + 1, k.at(['the-collector', 'stays.']).t, k.at(['the-collector', 'back.']).t + .4, k.at(['the-collector', 'yours.']).t, k.at(['the-pause', 'frame:']).t + .5, k.at(['the-pause', 'alone.']).t, k.at(['where-they-run', 'C#.']).t + .3, k.at(['where-they-run', 'step.']).t, k.at(['where-they-run', 'same']).t + .5, k.at(['where-they-run', 'sweeping.']).t + .7];
+
+CHAPTERS.rust = (k) => {
+  const T = 'two-at-once', R = 'the-rule', F = 'refused', P3 = 'the-price';
+  const STACK5 = O([DESK.stack.x - 5, 0, DESK.stack.z + 5], -4, 62, 520);
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through Rust.', at: { x: 0, y: 0 }, params: { orbit: STACK5 } });
+  persist(k, 'rust'); rustNodes(k);
+  const rz = memRowZ(ROW.likes), left = MEMT.left;
+  ['signal', 'blue'].forEach((col, i) => { const x = i ? C2W.x : C1W.x, dz = i ? 56 : 64; k.add({ id: `read${i + 1}`, type: 'route', about: `Core ${i + 1}'s line to the likes row.`, params: { points: [[0, 0], [-14, 0], [-14, dz + 40 - rz + DESK.silicon.z + 20], [x - left, dz + 40 - rz + DESK.silicon.z + 20], [x - left, DESK.silicon.z + 82 - rz]], col, r: .9, dotR: 3 }, at: { x: left, z: rz } }); });
+  k.add({ id: 'counter2', type: 'numeral', about: 'Two taps, one like.', params: { text: 'TAPS 2 · LIKES +1', size: 20, font: 'cond', tone: 'wrong', w: 180 }, at: { x: MEMT.x - 80, z: MEMT.z - 122 } });
+  k.add({ id: 'lost', type: 'like', about: 'The lost like.', params: { r: 3 }, at: { x: MEMT.x + 66, z: rz - 12 } });
+  k.add({ id: 'kept', type: 'like', about: 'The like that counted.', params: { r: 3 }, at: { x: MEMT.x + 48, z: rz - 12 } });
+  k.add({ id: 'borrow', type: 'borrow', about: 'Readers and the writer on the likes row.', at: { x: left - 2, z: rz } });
+  k.add({ id: 'rustTag', type: 'callout', about: 'Rust.', params: { logo: 'rust-logo', word: 'Rust', w: 84, d: 30 }, at: { x: PLACES.compiler.x + 40, z: PLACES.compiler.z - 76 } });
+  k.add({ id: 'err', type: 'codecard', about: 'The compiler\'s own words.', params: { tag: 'error', lines: ['cannot borrow `likes`', 'as mutable more than once'], size: 7.5, tone: 'wrong' }, at: PLACES.err });
+  k.add({ id: 'rustTag2', type: 'callout', about: 'Rust, where it is spreading.', params: { logo: 'rust-logo', word: 'Rust', w: 70, d: 30, to: [225, 0, 0] }, at: { x: PLACES.uses.x - 60, z: PLACES.uses.z } });
+  ['android-logo', 'linux-logo', 'windows-logo', 'firefox-logo', 'cloudflare-logo'].forEach((lg, i) => k.add({ id: `use${i}`, type: 'callout', about: 'Where Rust is spreading.', params: { logo: lg, word: '', w: 36, d: 36 }, at: { x: PLACES.uses.x + i * 42, z: PLACES.uses.z - 26 } }));
+  for (const id of ['rustcard', 'life', 'bars', 'err']) hidden(k, id);
+  k.set('counter2', 'on', 0, 0);
+  for (const id of ['rustTag', 'use0', 'use1', 'use2', 'use3', 'use4', 'lost', 'kept', 'rustTag2']) k.set(id, 'on', 0, 0);
+  for (const id of ['read1', 'read2']) k.set(id, 'draw', 0, 0);
+  k.set('memory', 'edit', 0, 0); k.set('compiler', 'gate', 0, 0); k.set('life', 'grow', 0, 0); k.set('bars', 'grow', 0, 0);
+  k.set('stack', 'filled', 0, 4); k.drive('stack', 'filled', .4, 4, 5, .6);
+
+  // two at once: pull back on the silicon (six cores), Core 1 orange, Core 2 blue; the likes row large at the right
+  const TWO = O([335, 0, -10], 0, 54, 1250);
+  k.camTo([T, 'There\'s'], TWO, 1.8);
+  k.set('silicon', 'labels', [T, 'several'], 0);
+  // several cores at work: both datapaths' cells ticking through patterns; then on "two of them" Core 1 orange, Core 2 blue
+  for (const sfx of ['', '2']) { k.set('silicon', 'cells' + sfx, [T, 'several'], 1); k.keys('silicon', 'pat' + sfx, [T, 'several'], 2.6, [[0, 0], [.2, 0], [.21, 1], [.45, 1], [.46, 0], [.7, 0], [.71, 1], [1, 1]]); }
+  k.drive('silicon', 'tint1', [T, 'two'], 0, 1, .5); k.drive('silicon', 'tint2', [T, 'two'], 0, 1, .5);
+  k.set('memory', 'hot', [T, 'Suppose'], ROW.likes);
+  // both read forty-one: two lines to one row, a like dot along each
+  for (const id of ['read1', 'read2']) k.drive(id, 'draw', [T, 'likes'], 0, 1, .8, 'eout');
+  for (const [i, id] of [[1, 'read1'], [2, 'read2']]) { k.set(id, 'dot', [T, 'read'], 1); k.drive(id, 'k', [T, 'read'], 0, .96, .8, 'eio'); }
+  for (const sfx of ['', '2']) { k.set('silicon', 'cells' + sfx, [T, 'read'], 1); k.set('silicon', 'a' + sfx, [T, 'forty-one.'], 41); k.set('silicon', 'b' + sfx, [T, 'forty-one.'], 1); k.drive('silicon', 'path' + sfx, [T, 'read'], 0, 1, .5, 'linear'); }
+  // both add one: each core shows 42; both write forty-two: one on top of the other, the row reads 42
+  for (const sfx of ['', '2']) { k.drive('silicon', 'path' + sfx, [T, 'add'], 1, 3, .5, 'linear'); k.set('silicon', 'res' + sfx, [T, 'add'], 42); }
+  k.drive('read1', 'k', [T, 'write'], .96, 0, .8, 'eio'); k.drive('read2', 'k', [T, 'write', 0, .6], .96, 0, .8, 'eio');
+  k.set('memory', 'edit', [T, 'forty-two.'], 1); k.set('memory', 'bad', [T, 'forty-two.', 0, .4], ROW.likes);
+  // one like is gone: TAPS 2 · LIKES +1, one dot drops off the row and goes grey
+  k.drive('counter2', 'on', [T, 'people'], 0, 1, .3);
+  for (const id of ['read1', 'read2']) k.set(id, 'dot', [T, 'people'], 0);
+  k.drive('kept', 'on', [T, 'people'], 0, 1, .3); k.drive('lost', 'on', [T, 'people'], 0, 1, .3); k.set('lost', 'lost', [T, 'gone.'], 1);
+
+  // the rule: the Rust logo; a gate added at the compiler: the checker
+  for (const id of ['read1', 'read2']) { k.set(id, 'dot', [R, 'Rust,'], 0); k.set(id, 'quiet', [R, 'Rust,'], 1); }
+  k.drive('counter2', 'on', [R, 'Rust,'], 1, 0, .3); k.drive('lost', 'on', [R, 'Rust,'], 1, 0, .3); k.drive('kept', 'on', [R, 'Rust,'], 1, 0, .3);
+  const GATE = O([PLACES.compiler.x + 60, 0, PLACES.compiler.z - 20], -4, 60, 620);
+  k.camTo([R, 'Rust,'], GATE, 1.6);
+  k.drive('rustTag', 'on', [R, 'Rust,'], 0, 1, .4, 'eout');
+  k.set('compiler', 'gate', [R, 'rule,'], 1);
+  // one owner; many readers at once; exactly one writer; never both
+  const ROWV = O([left + 70, 0, rz - 6], 0, 58, 660);
+  k.camTo([R, 'compiler.'], ROWV, 1.2);
+  for (const sfx of ['', '2']) for (const [ch, v] of [['path', 0], ['a', -1], ['b', -1], ['res', -1]]) k.set('silicon', ch + sfx, [R, 'Every'], v);
+  k.set('memory', 'edit', [R, 'Every'], 0); k.set('memory', 'bad', [R, 'Every'], -1);
+  k.set('borrow', 'owner', [R, 'owner.'], 1);
+  k.drive('borrow', 'readers', [R, 'many'], 0, 1, .6);
+  k.set('borrow', 'readers', [R, 'exactly'], 0); k.drive('borrow', 'writer', [R, 'exactly'], 0, 1, .5);
+  k.set('borrow', 'blocked', [R, 'Never'], 1);
+
+  // refused: the two-writer card goes into the compiler; the gate shuts; it comes back with a line in red, the compiler's words
+  const REF = O([10, 0, 345], -4, 60, 900);
+  k.camTo([F, 'Give'], REF, 1.4);
+  k.set('borrow', 'blocked', [F, 'Give'], 0); k.set('borrow', 'writer', [F, 'Give'], 0);
+  k.keys('rustcard', 'at.a', [F, 'Give'], .3, [[0, 0], [1, 1]]);
+  k.keys('rustcard', 'at.z', [F, 'writers,'], 1, [[0, PLACES.rustcard.z], [1, PLACES.compiler.z + 6, 'eio']]);
+  k.keys('rustcard', 'at.x', [F, 'writers,'], 1, [[0, PLACES.rustcard.x], [1, PLACES.compiler.x - 130, 'eio']]);
+  k.set('compiler', 'src', [F, 'writers,'], 0); k.drive('compiler', 'run', [F, 'writers,', 0, .8], 0, 4.2, 1.4, 'linear');
+  k.set('compiler', 'refuse', [F, 'refuses,'], 1);
+  k.keys('rustcard', 'at.z', [F, 'refuses,', 0, .3], .8, [[0, null], [1, PLACES.rustcard.z, 'eio']]);
+  k.keys('rustcard', 'at.x', [F, 'refuses,', 0, .3], .8, [[0, null], [1, PLACES.rustcard.x, 'eio']]);
+  k.set('rustcard', 'mark', [F, 'points'], 1); k.keys('err', 'at.a', [F, 'points'], .3, [[0, 0], [1, 1]]);
+  // the stale note: its line runs past the end of its block: refused, in the compiler's words
+  k.keys('life', 'at.a', [F, 'stale'], .3, [[0, 0], [1, 1]]); k.camTo([F, 'stale'], O([PLACES.life.x, 0, PLACES.life.z - 10], -4, 60, 520), 1.2);
+  k.drive('life', 'grow', [F, 'fails'], 0, 1, 1.2); k.set('life', 'refuse', [F, 'outlive'], 1);
+  // no collector and no pauses: the frame strip runs again, every tick; one writer at a time: 41 → 42 → 43
+  const RUN = O([500, 0, -60], 0, 58, 900);
+  k.camTo([F, 'No'], RUN, 1.6);
+  k.set('compiler', 'refuse', [F, 'No'], 0); k.set('runtime', 'off', [F, 'collector'], 1);
+  k.set('strip', 'drops', [F, 'No'], 0); k.set('strip', 'bar', [F, 'No'], 0); k.drive('strip', 'shown', [F, 'collector'], 0, 24, 2.4, 'linear'); k.set('strip', 'ok', [F, 'pauses.'], 1);
+  k.set('memory', 'hot', [F, 'bugs'], ROW.likes); k.set('memory', 'edit', [F, 'stopped'], 1); k.set('memory', 'state', [F, 'code'], 9);
+  // the price: the card sent back three times, a correction inked each time; the fourth passes
+  k.camTo([P3, 'The'], REF, 1.4);
+  k.set('strip', 'ok', [P3, 'The'], 0); k.keys('err', 'at.a', [P3, 'The'], .3, [[0, 1], [1, 0]]); k.set('rustcard', 'mark', [P3, 'The'], -1);
+  const trip = (w, n, pass) => {
+    k.keys('rustcard', 'at.x', [P3, w], 1, [[0, PLACES.rustcard.x], [.4, PLACES.compiler.x - 130, 'eio'], [1, PLACES.rustcard.x, 'eio']]);
+    k.keys('rustcard', 'at.z', [P3, w], 1, [[0, PLACES.rustcard.z], [.4, PLACES.compiler.z + 6, 'eio'], [1, PLACES.rustcard.z, 'eio']]);
+    if (pass) { k.set('compiler', 'pass', [P3, w, 0, .4], 1); k.set('rustcard', 'fixes', [P3, w, 0, .4], 3); }
+    else { k.set('compiler', 'refuse', [P3, w, 0, .4], 1); k.set('compiler', 'refuse', [P3, w, 0, .9], 0); k.set('rustcard', 'ver', [P3, w, 0, .9], n); }
+  };
+  trip('prove', 1); trip('strict', 2); trip('longer', 3); trip('write.', 0, true);
+  // spreading: real logos along one leader line; then the bars: 76% → 24%
+  const USE = O([PLACES.uses.x + 60, 0, PLACES.uses.z + 40], -4, 60, 640);
+  k.camTo([P3, 'But'], USE, 1.6);
+  k.drive('rustTag2', 'on', [P3, 'But'], 0, 1, .4, 'eout');
+  [['spreading', 0], ['through', 1], ['software', 2], ['mistakes', 3], ['most.', 4]].forEach(([w, i]) => k.drive(`use${i}`, 'on', [P3, w], 0, 1, .4, 'eout'));
+  k.keys('bars', 'at.a', [P3, 'Since'], .3, [[0, 0], [1, 1]]);
+  k.drive('bars', 'grow', [P3, 'fallen'], 0, 1, 3.6);
+
+  const lead = (o, p) => k.proj(o, p);
+  k.panel({ on: [T, 'people'], off: [R, 'Rust,'], x: 60, y: 640, w: 480, n: '', tone: 'wrong', title: 'A data race', lines: ['two taps, one like counted'], lead: lead(TWO, [MEMT.x, 0, rz]) });
+  k.panel({ on: [R, 'owner.'], off: [F, 'Give'], x: 1080, y: 640, w: 440, n: '', title: 'One owner', lines: ['many readers, or one writer', 'never both'], lead: lead(ROWV, [left + 20, 0, rz]) });
+  k.panel({ on: [F, 'refuses,'], off: [F, 'stale'], x: 680, y: 380, w: 420, n: '', tone: 'wrong', title: 'Refused', lines: ['it never becomes a program'], lead: lead(REF, [PLACES.compiler.x + 120, 0, PLACES.compiler.z]) });
+  k.panel({ on: [P3, 'examiner.'], off: [P3, 'But'], x: 1060, y: 640, w: 480, n: '', title: 'A strict examiner', lines: ['longer to learn, longer to write'], lead: lead(REF, [PLACES.rustcard.x, 0, PLACES.rustcard.z]) });
+};
+CHAPTERS.rust.moments = (k) => [k.at(['two-at-once', 'instant.']).t, k.at(['two-at-once', 'one.']).t, k.at(['two-at-once', 'gone.']).t + .4, k.at(['the-rule', 'compiler.']).t, k.at(['the-rule', 'once,']).t, k.at(['the-rule', 'both.']).t + .3, k.at(['refused', 'line.']).t, k.at(['refused', 'block.']).t, k.at(['refused', 'runs.']).t, k.at(['the-price', 'examiner.']).t, k.at(['the-price', 'most.']).t + .4, k.at(['the-price', 'quarter.']).t + .2];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

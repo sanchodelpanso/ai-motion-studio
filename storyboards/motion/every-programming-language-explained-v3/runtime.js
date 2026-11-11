@@ -16,11 +16,14 @@ function build(p) {
     for (const r of p.drop || []) if (s.walk * (D - 12) > z(r) - 6) { c.strokeStyle = P.inkSoft; c.lineWidth = 1.2; c.beginPath(); c.moveTo(w / 2 - 4, z(r) - 4); c.lineTo(w / 2 + 4, z(r) + 4); c.moveTo(w / 2 + 4, z(r) - 4); c.lineTo(w / 2 - 4, z(r) + 4); c.stroke(); }
   }, { ppu: 16, state: { walk: 0 } });
   marks.position.set(0, 3.2, 0); g.add(marks);
-  g.userData = { insp, marks, D, rows0, span: n * RH };
+  // off: the runtime switched off (no collector): a pale rail with one dark strike across it
+  const strike = rbox(4, 1, n * RH * .8, P.ink, { r: .6 }); strike.position.set(0, 3.2, rows0 + n * RH / 2); strike.rotation.y = .5; g.add(strike);
+  g.userData = { insp, marks, D, rows0, span: n * RH, strike, rail };
   return g;
 }
 function update(g, p, ch) {
   const u = g.userData, w = Math.max(0, Math.min(1, ch.walk ?? 0));
   u.insp.position.set(0, 3, u.rows0 + 6 + w * (u.span - 12));
   reink(u.marks, { walk: Math.round(w * 40) / 40 });
+  const off = (ch.off ?? 0) > .5; u.strike.visible = off; u.insp.visible = !off; u.marks.visible = !off;
 }

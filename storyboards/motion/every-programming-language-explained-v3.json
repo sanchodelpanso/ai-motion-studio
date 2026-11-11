@@ -759,6 +759,16 @@
     50
    ],
    "params": {
+    "versions": {
+     "kind": "list",
+     "default": [],
+     "about": "corrected versions of the lines, chosen by ver"
+    },
+    "tone": {
+     "kind": "text",
+     "default": "",
+     "about": "every line in this colour (wrong, right)"
+    },
     "lines": {
      "kind": "list",
      "default": []
@@ -786,6 +796,16 @@
     }
    },
    "channels": {
+    "ver": {
+     "kind": "number",
+     "default": 0,
+     "about": "which version of the lines (0 lines, n versions[n − 1])"
+    },
+    "fixes": {
+     "kind": "number",
+     "default": 0,
+     "about": "the first n lines in green (corrections inked)"
+    },
     "strike": {
      "kind": "number",
      "default": -1,
@@ -1369,6 +1389,11 @@
      "kind": "number",
      "default": 0,
      "about": "the inspector down the rail, 0 → 1"
+    },
+    "off": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 switched off: a dark strike across the rail"
     }
    }
   },
@@ -1465,6 +1490,118 @@
      "kind": "number",
      "default": 0,
      "about": "the wave of dots, 0 → 1.3"
+    }
+   }
+  },
+  "borrow": {
+   "code": {
+    "file": "borrow.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794440860891
+   },
+   "about": "Rust's rule on the memory row: three thin blue reader lines, or one thick orange writer, a reader stopped short with a red cross, an OWNER tag.",
+   "size": [
+    130,
+    70
+   ],
+   "params": {
+    "len": {
+     "kind": "number",
+     "default": 90
+    }
+   },
+   "channels": {
+    "readers": {
+     "kind": "number",
+     "default": 0,
+     "about": "three blue reader lines, 0 → 1"
+    },
+    "writer": {
+     "kind": "number",
+     "default": 0,
+     "about": "one orange writer line, 0 → 1"
+    },
+    "blocked": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 a reader stopped short, red cross"
+    },
+    "owner": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the OWNER tag"
+    }
+   }
+  },
+  "lifetime": {
+   "code": {
+    "file": "lifetime.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794440860891
+   },
+   "about": "Why a stale note is refused: the block's life and the note's as two bars, the note running past its block, the compiler's words.",
+   "size": [
+    200,
+    62
+   ],
+   "params": {},
+   "channels": {
+    "grow": {
+     "kind": "number",
+     "default": 1,
+     "about": "the bars draw, 0 → 1"
+    },
+    "refuse": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the overrun red and the message"
+    }
+   }
+  },
+  "bars": {
+   "code": {
+    "file": "bars.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794440860891
+   },
+   "about": "Two bars with large numerals, before and after, and one small line under them.",
+   "size": [
+    140,
+    120
+   ],
+   "params": {
+    "a": {
+     "kind": "number",
+     "default": 76
+    },
+    "b": {
+     "kind": "number",
+     "default": 24
+    },
+    "from": {
+     "kind": "text",
+     "default": "2019"
+    },
+    "to": {
+     "kind": "text",
+     "default": "2024"
+    },
+    "sub": {
+     "kind": "text",
+     "default": "ANDROID MEMORY-SAFETY BUGS"
+    }
+   },
+   "channels": {
+    "grow": {
+     "kind": "number",
+     "default": 1,
+     "about": "the second bar falls to its value, 0 → 1"
     }
    }
   }
@@ -5384,6 +5521,171 @@
          "01100001",
          "a"
         ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "01011000",
+         "old"
+        ],
+        [
+         11,
+         "01110100",
+         "tmp"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "00000000",
+         ""
+        ],
+        [
+         11,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ],
+        [
+         6,
+         "00101011",
+         "43"
+        ]
        ]
       ],
       "blockSets": [
@@ -5440,6 +5742,52 @@
          "A STRANGER'S MESSAGE",
          "blue"
         ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
        ]
       ]
      },
@@ -5480,11 +5828,11 @@
         141
        ],
        [
-        -219,
+        -209,
         141
        ],
        [
-        -219,
+        -209,
         93
        ]
       ],
@@ -5496,7 +5844,7 @@
      "at": {
       "y": 0,
       "z": -46,
-      "x": 355
+      "x": 345
      }
     },
     {
@@ -6070,8 +6418,8 @@
      "by": "hand",
      "moment": "at-0",
      "verb": "drive",
-     "from": 1,
-     "to": 1,
+     "from": 0,
+     "to": 0,
      "ease": "linear"
     },
     {
@@ -6085,8 +6433,8 @@
      "by": "hand",
      "moment": "at-0",
      "verb": "drive",
-     "from": 1,
-     "to": 1,
+     "from": 0,
+     "to": 0,
      "ease": "linear"
     },
     {
@@ -6100,8 +6448,8 @@
      "by": "hand",
      "moment": "at-0",
      "verb": "drive",
-     "from": 1,
-     "to": 1,
+     "from": 0,
+     "to": 0,
      "ease": "linear"
     },
     {
@@ -6115,8 +6463,8 @@
      "by": "hand",
      "moment": "at-0",
      "verb": "drive",
-     "from": 42,
-     "to": 42,
+     "from": -1,
+     "to": -1,
      "ease": "linear"
     },
     {
@@ -6130,8 +6478,8 @@
      "by": "hand",
      "moment": "at-0",
      "verb": "drive",
-     "from": 1,
-     "to": 1,
+     "from": -1,
+     "to": -1,
      "ease": "linear"
     },
     {
@@ -6145,8 +6493,8 @@
      "by": "hand",
      "moment": "at-0",
      "verb": "drive",
-     "from": 41,
-     "to": 41,
+     "from": -1,
+     "to": -1,
      "ease": "linear"
     },
     {
@@ -6160,8 +6508,8 @@
      "by": "hand",
      "moment": "at-0",
      "verb": "drive",
-     "from": 3,
-     "to": 3,
+     "from": 0,
+     "to": 0,
      "ease": "linear"
     },
     {
@@ -6268,29 +6616,7 @@
      ]
     },
     {
-     "id": "rows-ata-19",
-     "target": "rows",
-     "channel": "at.a",
-     "start": {
-      "at": 0
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "at-0",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       0
-      ]
-     ]
-    },
-    {
-     "id": "listing-ata-20",
+     "id": "listing-ata-19",
      "target": "listing",
      "channel": "at.a",
      "start": {
@@ -6312,7 +6638,7 @@
      ]
     },
     {
-     "id": "asm-ata-21",
+     "id": "asm-ata-20",
      "target": "asm",
      "channel": "at.a",
      "start": {
@@ -6334,29 +6660,7 @@
      ]
     },
     {
-     "id": "lines-ata-22",
-     "target": "lines",
-     "channel": "at.a",
-     "start": {
-      "at": 0
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "at-0",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       0
-      ]
-     ]
-    },
-    {
-     "id": "two-ata-23",
+     "id": "two-ata-21",
      "target": "two",
      "channel": "at.a",
      "start": {
@@ -6378,7 +6682,7 @@
      ]
     },
     {
-     "id": "apps-ata-24",
+     "id": "apps-ata-22",
      "target": "apps",
      "channel": "at.a",
      "start": {
@@ -6398,6 +6702,36 @@
        0
       ]
      ]
+    },
+    {
+     "id": "rows-on-23",
+     "target": "rows",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "lines-on-24",
+     "target": "lines",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
     },
     {
      "id": "bus-draw-25",
@@ -6625,7 +6959,7 @@
      "keys": [
       [
        0,
-       0.08333333333333333
+       0.075
       ],
       [
        1,
@@ -7636,9 +7970,9 @@
      "ease": "eio"
     },
     {
-     "id": "rows-ata-80",
+     "id": "rows-on-80",
      "target": "rows",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "part": "p0602",
       "scene": "by-hand",
@@ -7651,17 +7985,10 @@
      "length": 0.3,
      "by": "hand",
      "moment": "by-hand/p0602/7",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
     },
     {
      "id": "rows-value-81",
@@ -7960,9 +8287,9 @@
      "ease": "linear"
     },
     {
-     "id": "rows-ata-94",
+     "id": "rows-on-94",
      "target": "rows",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "part": "p0701",
       "scene": "assembly",
@@ -7975,17 +8302,10 @@
      "length": 0.3,
      "by": "hand",
      "moment": "assembly/p0701/1",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       1
-      ],
-      [
-       1,
-       0
-      ]
-     ]
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
     },
     {
      "id": "camera-orbit-95",
@@ -8866,9 +9186,9 @@
      "ease": "ein"
     },
     {
-     "id": "lines-ata-132",
+     "id": "lines-on-132",
      "target": "lines",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "part": "p0802",
       "scene": "two-walls",
@@ -8881,17 +9201,10 @@
      "length": 0.3,
      "by": "hand",
      "moment": "two-walls/p0802/4",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
     },
     {
      "id": "lines-value-133",
@@ -9110,7 +9423,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794439119310,
+    "at": 1794441399904,
     "notes": "Chapter machine as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -9330,7 +9643,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 584
      },
      "about": "dc-go"
@@ -9346,7 +9659,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 645
      },
      "about": "dc-sql"
@@ -9363,7 +9676,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 718
      },
      "about": "dc-py"
@@ -9572,6 +9885,171 @@
          "01100001",
          "a"
         ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "01011000",
+         "old"
+        ],
+        [
+         11,
+         "01110100",
+         "tmp"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "00000000",
+         ""
+        ],
+        [
+         11,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ],
+        [
+         6,
+         "00101011",
+         "43"
+        ]
        ]
       ],
       "blockSets": [
@@ -9626,6 +10104,52 @@
          7,
          4,
          "A STRANGER'S MESSAGE",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
          "blue"
         ]
        ]
@@ -9809,13 +10333,14 @@
       "logo": "c-logo-2",
       "tag": "C",
       "lines": [
-       "likes = likes + 1;"
+       "likes = likes + 1;",
+       "free(like);"
       ],
       "size": 11
      },
      "at": {
       "y": 0,
-      "z": 250,
+      "z": 255,
       "x": -205
      }
     },
@@ -9828,6 +10353,7 @@
       "logo": "bell-labs-logo",
       "lw": 3.2,
       "word": "1972",
+      "word2": "1985",
       "w": 130,
       "d": 34
      },
@@ -10736,26 +11262,19 @@
      ]
     },
     {
-     "id": "num-ata-35",
+     "id": "num-on-35",
      "target": "num",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "at": 0
      },
      "length": 0.02,
      "by": "hand",
      "moment": "at-0",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       0
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
     },
     {
      "id": "bell-on-36",
@@ -10949,7 +11468,7 @@
        [
         -180,
         0,
-        270,
+        275,
         -6,
         60,
         640,
@@ -12463,9 +12982,9 @@
      "ease": "linear"
     },
     {
-     "id": "num-ata-114",
+     "id": "num-on-114",
      "target": "num",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "part": "p1203",
       "scene": "the-stranger",
@@ -12478,17 +12997,10 @@
      "length": 0.5,
      "by": "hand",
      "moment": "the-stranger/p1203/9",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
     },
     {
      "id": "camera-orbit-115",
@@ -12551,7 +13063,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794439563009,
+    "at": 1794441399939,
     "notes": "Chapter c as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -12770,7 +13282,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 584
      },
      "about": "dc-go"
@@ -12786,7 +13298,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 645
      },
      "about": "dc-sql"
@@ -12803,7 +13315,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 718
      },
      "about": "dc-py"
@@ -13012,6 +13524,171 @@
          "01100001",
          "a"
         ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "01011000",
+         "old"
+        ],
+        [
+         11,
+         "01110100",
+         "tmp"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "00000000",
+         ""
+        ],
+        [
+         11,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ],
+        [
+         6,
+         "00101011",
+         "43"
+        ]
        ]
       ],
       "blockSets": [
@@ -13066,6 +13743,52 @@
          7,
          4,
          "A STRANGER'S MESSAGE",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
          "blue"
         ]
        ]
@@ -13249,13 +13972,14 @@
       "logo": "c-logo-2",
       "tag": "C",
       "lines": [
-       "likes = likes + 1;"
+       "likes = likes + 1;",
+       "free(like);"
       ],
       "size": 11
      },
      "at": {
       "y": 0,
-      "z": 250,
+      "z": 255,
       "x": -205
      }
     },
@@ -14418,26 +15142,19 @@
      ]
     },
     {
-     "id": "num-ata-47",
+     "id": "num-on-47",
      "target": "num",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "at": 0
      },
      "length": 0.02,
      "by": "hand",
      "moment": "at-0",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       0
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
     },
     {
      "id": "chrome-on-48",
@@ -14586,7 +15303,7 @@
        [
         -180,
         0,
-        270,
+        275,
         -6,
         60,
         640,
@@ -15542,9 +16259,9 @@
      "ease": "linear"
     },
     {
-     "id": "num-ata-96",
+     "id": "num-on-96",
      "target": "num",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "part": "p1502",
       "scene": "engines",
@@ -15557,22 +16274,15 @@
      "length": 0.4,
      "by": "hand",
      "moment": "engines/p1502/13",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
     }
    ],
    "made": {
     "by": "hand",
-    "at": 1794440064142,
+    "at": 1794441399955,
     "notes": "Chapter cpp as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -16161,6 +16871,43 @@
          1,
          "01100101",
          "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ],
+        [
+         6,
+         "00101011",
+         "43"
         ]
        ]
       ],
@@ -17918,26 +18665,19 @@
      ]
     },
     {
-     "id": "count-ata-60",
+     "id": "count-on-60",
      "target": "count",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "at": 0
      },
      "length": 0.02,
      "by": "hand",
      "moment": "at-0",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       0
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
     },
     {
      "id": "swiftTag-on-61",
@@ -19342,9 +20082,9 @@
      ]
     },
     {
-     "id": "count-ata-123",
+     "id": "count-on-123",
      "target": "count",
-     "channel": "at.a",
+     "channel": "on",
      "start": {
       "part": "p1902",
       "scene": "where-they-run",
@@ -19357,17 +20097,10 @@
      "length": 0.3,
      "by": "hand",
      "moment": "where-they-run/p1902/9",
-     "verb": "keys",
-     "keys": [
-      [
-       0,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
     },
     {
      "id": "note2-ata-124",
@@ -19570,11 +20303,6093 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794440727329,
+    "at": 1794441399973,
     "notes": "Chapter managed as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
     "file": "a-second-program@ch/overlay.js"
+   }
+  },
+  "two-at-once@ch": {
+   "scene": "two-at-once",
+   "span": [
+    "two-at-once",
+    "the-rule",
+    "refused",
+    "the-price"
+   ],
+   "length": 79.824,
+   "dim": "3d",
+   "transition": {
+    "kind": "cut",
+    "length": 0
+   },
+   "instances": [
+    {
+     "y": 0,
+     "id": "camera",
+     "type": "camera",
+     "about": "One camera through Rust.",
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": 0
+     },
+     "params": {
+      "orbit": [
+       -255,
+       0,
+       5,
+       -4,
+       62,
+       520,
+       14
+      ]
+     }
+    },
+    {
+     "y": 0,
+     "id": "phone",
+     "type": "phone",
+     "about": "The phone, apart.",
+     "params": {
+      "explode": [
+       -8,
+       58,
+       -26
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": 0
+     }
+    },
+    {
+     "y": 0,
+     "id": "silicon",
+     "type": "silicon",
+     "about": "The silicon, drawn out on the paper.",
+     "params": {
+      "from": [
+       -208,
+       61.8,
+       -40
+      ],
+      "home": [
+       210,
+       0,
+       -30
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -30,
+      "x": 210
+     }
+    },
+    {
+     "y": 0,
+     "id": "stack",
+     "type": "stack",
+     "about": "The stack: the map.",
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": -250
+     }
+    },
+    {
+     "y": 0,
+     "id": "dot",
+     "type": "like",
+     "about": "The like.",
+     "params": {
+      "r": 1.8
+     },
+     "at": {
+      "y": 61.6,
+      "z": -56,
+      "x": 1
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-swift",
+     "type": "callout",
+     "about": "Swift at the display.",
+     "params": {
+      "logo": "swift-logo",
+      "word": "Swift",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 183.5,
+      "z": -78,
+      "x": -140
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-cpp",
+     "type": "callout",
+     "about": "C++ at the frame.",
+     "params": {
+      "logo": "c-logo",
+      "word": "C++",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 124.8,
+      "z": -42,
+      "x": -132
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-c",
+     "type": "callout",
+     "about": "C at the logic board.",
+     "params": {
+      "logo": "c-logo-2",
+      "word": "C",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 60.4,
+      "z": -52,
+      "x": -124
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-asm",
+     "type": "callout",
+     "about": "ASM at the logic board.",
+     "params": {
+      "word": "ASM",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 60.4,
+      "z": 4,
+      "x": -124
+     }
+    },
+    {
+     "y": 0,
+     "id": "dc",
+     "type": "datacentre",
+     "about": "The data centre, far away.",
+     "at": {
+      "y": 0,
+      "z": -150,
+      "x": 640
+     }
+    },
+    {
+     "y": 0,
+     "id": "dc-go",
+     "type": "callout",
+     "params": {
+      "logo": "go-logo",
+      "word": "Go",
+      "w": 62,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 584
+     },
+     "about": "dc-go"
+    },
+    {
+     "y": 0,
+     "id": "dc-sql",
+     "type": "callout",
+     "params": {
+      "word": "SQL",
+      "w": 50,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 645
+     },
+     "about": "dc-sql"
+    },
+    {
+     "y": 0,
+     "id": "dc-py",
+     "type": "callout",
+     "params": {
+      "logo": "python-logo",
+      "word": "Python",
+      "w": 84,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 718
+     },
+     "about": "dc-py"
+    },
+    {
+     "y": 0,
+     "id": "road",
+     "type": "route",
+     "about": "The like's road from the antenna to the data centre.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        -56
+       ],
+       [
+        546,
+        -56
+       ]
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -66,
+      "x": 34
+     }
+    },
+    {
+     "y": 0,
+     "id": "memory",
+     "type": "memtable",
+     "about": "The memory table: the memory package unfolded.",
+     "params": {
+      "rows": [
+       [
+        "38",
+        "00000000",
+        ""
+       ],
+       [
+        "39",
+        "01011000",
+        ""
+       ],
+       [
+        "40",
+        "11100101",
+        ""
+       ],
+       [
+        "41",
+        "10001011",
+        ""
+       ],
+       [
+        "42",
+        "11100100",
+        ""
+       ],
+       [
+        "43",
+        "00000000",
+        ""
+       ],
+       [
+        "44",
+        "00101001",
+        "41"
+       ],
+       [
+        "45",
+        "00101010",
+        "42"
+       ],
+       [
+        "46",
+        "01111001",
+        "you"
+       ],
+       [
+        "47",
+        "01110110",
+        "vid"
+       ],
+       [
+        "48",
+        "00001001",
+        "9:41"
+       ],
+       [
+        "49",
+        "00000000",
+        ""
+       ]
+      ],
+      "blocks": [
+       [
+        2,
+        3,
+        "MACHINE CODE",
+        "grey"
+       ],
+       [
+        6,
+        1,
+        "LIKES",
+        ""
+       ]
+      ],
+      "edits": [
+       [
+        6,
+        "00101010",
+        "42"
+       ]
+      ],
+      "states": [
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ]
+       ],
+       [
+        [
+         7,
+         "01000111",
+         "G"
+        ],
+        [
+         8,
+         "01110010",
+         "r"
+        ],
+        [
+         9,
+         "01100101",
+         "e"
+        ],
+        [
+         10,
+         "01100001",
+         "a"
+        ]
+       ],
+       [
+        [
+         7,
+         "01000111",
+         "G"
+        ],
+        [
+         8,
+         "01110010",
+         "r"
+        ],
+        [
+         9,
+         "01100110",
+         "f"
+        ],
+        [
+         10,
+         "01100001",
+         "a"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "01011000",
+         "old"
+        ],
+        [
+         11,
+         "01110100",
+         "tmp"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "00000000",
+         ""
+        ],
+        [
+         11,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ],
+        [
+         6,
+         "00101011",
+         "43"
+        ]
+       ]
+      ],
+      "blockSets": [
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "A STRANGER'S MESSAGE",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ]
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 445
+     }
+    },
+    {
+     "y": 0,
+     "id": "counter",
+     "type": "counter",
+     "about": "The counter plate.",
+     "at": {
+      "y": 0,
+      "z": 72,
+      "x": 300
+     }
+    },
+    {
+     "y": 0,
+     "id": "bus",
+     "type": "route",
+     "about": "The bus from memory into Core 1.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -22,
+        0
+       ],
+       [
+        -22,
+        141
+       ],
+       [
+        -209,
+        141
+       ],
+       [
+        -209,
+        93
+       ]
+      ],
+      "col": "signal",
+      "r": 0.9,
+      "gap": 2.8,
+      "dotR": 2
+     },
+     "at": {
+      "y": 0,
+      "z": -46,
+      "x": 345
+     }
+    },
+    {
+     "y": 0,
+     "id": "inset",
+     "type": "inset",
+     "about": "The phone inset.",
+     "at": {
+      "y": 0,
+      "z": -212,
+      "x": 360
+     }
+    },
+    {
+     "y": 0,
+     "id": "sheet",
+     "type": "sheet",
+     "about": "The coding sheet.",
+     "params": {
+      "rows": [
+       "11100101",
+       "10001011",
+       "11100100",
+       "01011000",
+       "11010010",
+       "00101001",
+       "10110000",
+       "01100001"
+      ],
+      "first": 40
+     },
+     "at": {
+      "y": 0,
+      "z": 155,
+      "x": 475
+     }
+    },
+    {
+     "y": 0,
+     "id": "listing",
+     "type": "codecard",
+     "about": "The ARM listing.",
+     "params": {
+      "tag": "ARM assembly",
+      "lines": [
+       "LDR w1, [x0]",
+       "ADD w1, w1, #1",
+       "STR w1, [x0]"
+      ],
+      "size": 8
+     },
+     "at": {
+      "y": 0,
+      "z": 165,
+      "x": 185
+     }
+    },
+    {
+     "y": 0,
+     "id": "asm",
+     "type": "assembler",
+     "about": "The assembler.",
+     "params": {
+      "words": [
+       "ADD",
+       "LDR",
+       "STR"
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 160,
+      "x": 322
+     }
+    },
+    {
+     "y": 0,
+     "id": "feed",
+     "type": "route",
+     "about": "The assembler's cells to memory.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        -194
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 160,
+      "x": 380
+     }
+    },
+    {
+     "y": 0,
+     "id": "two",
+     "type": "chipcompare",
+     "about": "Two chip families, a drawing.",
+     "at": {
+      "y": 0,
+      "z": -178,
+      "x": 205
+     }
+    },
+    {
+     "y": 0,
+     "id": "ccard",
+     "type": "codecard",
+     "about": "The line of C.",
+     "params": {
+      "logo": "c-logo-2",
+      "tag": "C",
+      "lines": [
+       "likes = likes + 1;",
+       "free(like);"
+      ],
+      "size": 11
+     },
+     "at": {
+      "y": 0,
+      "z": 255,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "bell",
+     "type": "callout",
+     "about": "When and where C was made.",
+     "params": {
+      "logo": "bell-labs-logo",
+      "lw": 3.2,
+      "word": "1972",
+      "word2": "1985",
+      "w": 130,
+      "d": 34
+     },
+     "at": {
+      "y": 0,
+      "z": 312,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "compiler",
+     "type": "compiler",
+     "about": "The compiler: the chapter's machine, on the paper for the rest of the video.",
+     "at": {
+      "y": 0,
+      "z": 252,
+      "x": 40
+     }
+    },
+    {
+     "y": 0,
+     "id": "exitA",
+     "type": "route",
+     "about": "The compiler's first exit, to the phone's chip.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        -114
+       ],
+       [
+        -80,
+        -114
+       ],
+       [
+        -80,
+        -150
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 204,
+      "x": 100
+     }
+    },
+    {
+     "y": 0,
+     "id": "exitB",
+     "type": "route",
+     "about": "The compiler's second exit, to the Intel column.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        400,
+        0
+       ],
+       [
+        400,
+        -382
+       ],
+       [
+        155,
+        -382
+       ],
+       [
+        155,
+        -398
+       ],
+       [
+        55,
+        -398
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 266,
+      "x": 190
+     }
+    },
+    {
+     "y": 0,
+     "id": "note",
+     "type": "note",
+     "about": "The note: a pointer, a locker number on a slip of paper.",
+     "params": {
+      "address": "47",
+      "to": [
+       -65,
+       18
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 20,
+      "x": 610
+     }
+    },
+    {
+     "y": 0,
+     "id": "kernel",
+     "type": "callout",
+     "about": "The kernel: written in C.",
+     "params": {
+      "logo": "c-logo-2",
+      "word": "Kernel · written in C",
+      "w": 150,
+      "d": 34,
+      "to": [
+       100,
+       -9,
+       4
+      ]
+     },
+     "at": {
+      "y": 69.4,
+      "z": -78,
+      "x": -113
+     }
+    },
+    {
+     "y": 0,
+     "id": "os0",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "linux-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -170
+     }
+    },
+    {
+     "y": 0,
+     "id": "os1",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "android-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -132
+     }
+    },
+    {
+     "y": 0,
+     "id": "os2",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "apple-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -94
+     }
+    },
+    {
+     "y": 0,
+     "id": "os3",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "windows-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -56
+     }
+    },
+    {
+     "y": 0,
+     "id": "spec",
+     "type": "spec",
+     "about": "The Video spec card: a thing, not numbers.",
+     "at": {
+      "y": 0,
+      "z": 400,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "match",
+     "type": "match",
+     "about": "FROM C and FROM C++: the same cells.",
+     "at": {
+      "y": 0,
+      "z": 340,
+      "x": 300
+     }
+    },
+    {
+     "y": 0,
+     "id": "runtime",
+     "type": "runtime",
+     "about": "The runtime: a rail on the memory table with its collector.",
+     "params": {
+      "keep": [
+       7,
+       8,
+       9,
+       10
+      ],
+      "drop": [
+       1,
+       11
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 553
+     }
+    },
+    {
+     "y": 0,
+     "id": "tabs",
+     "type": "tabs",
+     "about": "Java, C#, Kotlin, Go.",
+     "at": {
+      "y": 0,
+      "z": 520,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "strip",
+     "type": "strip",
+     "about": "The frame strip: time.",
+     "params": {
+      "drop": [
+       10,
+       11
+      ],
+      "barAt": 10
+     },
+     "at": {
+      "y": 0,
+      "z": -140,
+      "x": 470
+     }
+    },
+    {
+     "y": 0,
+     "id": "gauge",
+     "type": "gauge",
+     "about": "Memory: program and runtime.",
+     "at": {
+      "y": 0,
+      "z": 20,
+      "x": 690
+     }
+    },
+    {
+     "y": 0,
+     "id": "runners",
+     "type": "runners",
+     "about": "Go's runners at the data centre.",
+     "at": {
+      "y": 0,
+      "z": -150,
+      "x": 790
+     }
+    },
+    {
+     "y": 0,
+     "id": "rustcard",
+     "type": "codecard",
+     "about": "The program with two writers, in Rust; its corrections as versions.",
+     "params": {
+      "logo": "rust-logo",
+      "tag": "Rust",
+      "lines": [
+       "let a = &mut likes;",
+       "let b = &mut likes;",
+       "*a += 1;  *b += 1;"
+      ],
+      "versions": [
+       [
+        "let a = &mut likes;",
+        "// one writer only",
+        "*a += 1;  *b += 1;"
+       ],
+       [
+        "let a = &mut likes;",
+        "// one writer only",
+        "*a += 1;"
+       ],
+       [
+        "let a = &mut likes;",
+        "*a += 1;",
+        "drop(a);  // done"
+       ]
+      ],
+      "size": 9.5
+     },
+     "at": {
+      "y": 0,
+      "z": 395,
+      "x": -20
+     }
+    },
+    {
+     "y": 0,
+     "id": "life",
+     "type": "lifetime",
+     "about": "The note outliving its block.",
+     "at": {
+      "y": 0,
+      "z": 490,
+      "x": 120
+     }
+    },
+    {
+     "y": 0,
+     "id": "bars",
+     "type": "bars",
+     "about": "Android memory-safety bugs, 2019 → 2024.",
+     "at": {
+      "y": 0,
+      "z": 270,
+      "x": 700
+     }
+    },
+    {
+     "y": 0,
+     "id": "read1",
+     "type": "route",
+     "about": "Core 1's line to the likes row.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -14,
+        0
+       ],
+       [
+        -14,
+        92
+       ],
+       [
+        -209,
+        92
+       ],
+       [
+        -209,
+        50
+       ]
+      ],
+      "col": "signal",
+      "r": 0.9,
+      "dotR": 3
+     },
+     "at": {
+      "y": 0,
+      "z": 2,
+      "x": 345
+     }
+    },
+    {
+     "y": 0,
+     "id": "read2",
+     "type": "route",
+     "about": "Core 2's line to the likes row.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -14,
+        0
+       ],
+       [
+        -14,
+        84
+       ],
+       [
+        -139,
+        84
+       ],
+       [
+        -139,
+        50
+       ]
+      ],
+      "col": "blue",
+      "r": 0.9,
+      "dotR": 3
+     },
+     "at": {
+      "y": 0,
+      "z": 2,
+      "x": 345
+     }
+    },
+    {
+     "y": 0,
+     "id": "counter2",
+     "type": "numeral",
+     "about": "Two taps, one like.",
+     "params": {
+      "text": "TAPS 2 · LIKES +1",
+      "size": 20,
+      "font": "cond",
+      "tone": "wrong",
+      "w": 180
+     },
+     "at": {
+      "y": 0,
+      "z": -132,
+      "x": 365
+     }
+    },
+    {
+     "y": 0,
+     "id": "lost",
+     "type": "like",
+     "about": "The lost like.",
+     "params": {
+      "r": 3
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 511
+     }
+    },
+    {
+     "y": 0,
+     "id": "kept",
+     "type": "like",
+     "about": "The like that counted.",
+     "params": {
+      "r": 3
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 493
+     }
+    },
+    {
+     "y": 0,
+     "id": "borrow",
+     "type": "borrow",
+     "about": "Readers and the writer on the likes row.",
+     "at": {
+      "y": 0,
+      "z": 2,
+      "x": 343
+     }
+    },
+    {
+     "y": 0,
+     "id": "rustTag",
+     "type": "callout",
+     "about": "Rust.",
+     "params": {
+      "logo": "rust-logo",
+      "word": "Rust",
+      "w": 84,
+      "d": 30
+     },
+     "at": {
+      "y": 0,
+      "z": 176,
+      "x": 80
+     }
+    },
+    {
+     "y": 0,
+     "id": "err",
+     "type": "codecard",
+     "about": "The compiler's own words.",
+     "params": {
+      "tag": "error",
+      "lines": [
+       "cannot borrow `likes`",
+       "as mutable more than once"
+      ],
+      "size": 7.5,
+      "tone": "wrong"
+     },
+     "at": {
+      "y": 0,
+      "z": 395,
+      "x": 175
+     }
+    },
+    {
+     "y": 0,
+     "id": "rustTag2",
+     "type": "callout",
+     "about": "Rust, where it is spreading.",
+     "params": {
+      "logo": "rust-logo",
+      "word": "Rust",
+      "w": 70,
+      "d": 30,
+      "to": [
+       225,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 170,
+      "x": 560
+     }
+    },
+    {
+     "y": 0,
+     "id": "use0",
+     "type": "callout",
+     "about": "Where Rust is spreading.",
+     "params": {
+      "logo": "android-logo",
+      "word": "",
+      "w": 36,
+      "d": 36
+     },
+     "at": {
+      "y": 0,
+      "z": 144,
+      "x": 620
+     }
+    },
+    {
+     "y": 0,
+     "id": "use1",
+     "type": "callout",
+     "about": "Where Rust is spreading.",
+     "params": {
+      "logo": "linux-logo",
+      "word": "",
+      "w": 36,
+      "d": 36
+     },
+     "at": {
+      "y": 0,
+      "z": 144,
+      "x": 662
+     }
+    },
+    {
+     "y": 0,
+     "id": "use2",
+     "type": "callout",
+     "about": "Where Rust is spreading.",
+     "params": {
+      "logo": "windows-logo",
+      "word": "",
+      "w": 36,
+      "d": 36
+     },
+     "at": {
+      "y": 0,
+      "z": 144,
+      "x": 704
+     }
+    },
+    {
+     "y": 0,
+     "id": "use3",
+     "type": "callout",
+     "about": "Where Rust is spreading.",
+     "params": {
+      "logo": "firefox-logo",
+      "word": "",
+      "w": 36,
+      "d": 36
+     },
+     "at": {
+      "y": 0,
+      "z": 144,
+      "x": 746
+     }
+    },
+    {
+     "y": 0,
+     "id": "use4",
+     "type": "callout",
+     "about": "Where Rust is spreading.",
+     "params": {
+      "logo": "cloudflare-logo",
+      "word": "",
+      "w": 36,
+      "d": 36
+     },
+     "at": {
+      "y": 0,
+      "z": 144,
+      "x": 788
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "rustcard-fixes-rest",
+     "target": "rustcard",
+     "verb": "drive",
+     "channel": "fixes",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "compiler-pass-rest",
+     "target": "compiler",
+     "verb": "drive",
+     "channel": "pass",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "rustcard-ver-rest",
+     "target": "rustcard",
+     "verb": "drive",
+     "channel": "ver",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "strip-ok-rest",
+     "target": "strip",
+     "verb": "drive",
+     "channel": "ok",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "strip-shown-rest",
+     "target": "strip",
+     "verb": "drive",
+     "channel": "shown",
+     "from": 24,
+     "to": 24,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "runtime-off-rest",
+     "target": "runtime",
+     "verb": "drive",
+     "channel": "off",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "life-refuse-rest",
+     "target": "life",
+     "verb": "drive",
+     "channel": "refuse",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "rustcard-mark-rest",
+     "target": "rustcard",
+     "verb": "drive",
+     "channel": "mark",
+     "from": -1,
+     "to": -1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "compiler-refuse-rest",
+     "target": "compiler",
+     "verb": "drive",
+     "channel": "refuse",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "borrow-blocked-rest",
+     "target": "borrow",
+     "verb": "drive",
+     "channel": "blocked",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "borrow-owner-rest",
+     "target": "borrow",
+     "verb": "drive",
+     "channel": "owner",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "read2-quiet-rest",
+     "target": "read2",
+     "verb": "drive",
+     "channel": "quiet",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "read1-quiet-rest",
+     "target": "read1",
+     "verb": "drive",
+     "channel": "quiet",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "lost-lost-rest",
+     "target": "lost",
+     "verb": "drive",
+     "channel": "lost",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "memory-bad-rest",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "bad",
+     "from": -1,
+     "to": -1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "silicon-res2-rest",
+     "target": "silicon",
+     "verb": "drive",
+     "channel": "res2",
+     "from": -1,
+     "to": -1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "silicon-b2-rest",
+     "target": "silicon",
+     "verb": "drive",
+     "channel": "b2",
+     "from": -1,
+     "to": -1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "silicon-a2-rest",
+     "target": "silicon",
+     "verb": "drive",
+     "channel": "a2",
+     "from": -1,
+     "to": -1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "read2-dot-rest",
+     "target": "read2",
+     "verb": "drive",
+     "channel": "dot",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "read1-dot-rest",
+     "target": "read1",
+     "verb": "drive",
+     "channel": "dot",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "memory-hot-rest",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "hot",
+     "from": -1,
+     "to": -1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "silicon-cells2-rest",
+     "target": "silicon",
+     "verb": "drive",
+     "channel": "cells2",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "phone-open-1",
+     "target": "phone",
+     "channel": "open",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-clear-2",
+     "target": "phone",
+     "channel": "clear",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-chip-3",
+     "target": "phone",
+     "channel": "chip",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-dieOut-4",
+     "target": "phone",
+     "channel": "dieOut",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-liked-5",
+     "target": "phone",
+     "channel": "liked",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-count-6",
+     "target": "phone",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-cells-7",
+     "target": "silicon",
+     "channel": "cells",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-pat-8",
+     "target": "silicon",
+     "channel": "pat",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-op-9",
+     "target": "silicon",
+     "channel": "op",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-a-10",
+     "target": "silicon",
+     "channel": "a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-b-11",
+     "target": "silicon",
+     "channel": "b",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-res-12",
+     "target": "silicon",
+     "channel": "res",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path-13",
+     "target": "silicon",
+     "channel": "path",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-labels-14",
+     "target": "silicon",
+     "channel": "labels",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dot-on-15",
+     "target": "dot",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "t-swift-grey-16",
+     "target": "t-swift",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-cpp-grey-17",
+     "target": "t-cpp",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-c-grey-18",
+     "target": "t-c",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-asm-grey-19",
+     "target": "t-asm",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-go-grey-20",
+     "target": "dc-go",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-sql-grey-21",
+     "target": "dc-sql",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-py-grey-22",
+     "target": "dc-py",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-named-23",
+     "target": "stack",
+     "channel": "named",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-filled-24",
+     "target": "stack",
+     "channel": "filled",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-memOut-25",
+     "target": "phone",
+     "channel": "memOut",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-edit-26",
+     "target": "memory",
+     "channel": "edit",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "counter-row-27",
+     "target": "counter",
+     "channel": "row",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "inset-count-28",
+     "target": "inset",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "sheet-words-29",
+     "target": "sheet",
+     "channel": "words",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "bus-quiet-30",
+     "target": "bus",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "feed-quiet-31",
+     "target": "feed",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-run-32",
+     "target": "compiler",
+     "channel": "run",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-ok-33",
+     "target": "compiler",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "two-ok-34",
+     "target": "two",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-blk-35",
+     "target": "memory",
+     "channel": "blk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-36",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "note-stale-37",
+     "target": "note",
+     "channel": "stale",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "exitA-quiet-38",
+     "target": "exitA",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "exitB-quiet-39",
+     "target": "exitB",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "kernel-grey-40",
+     "target": "kernel",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os0-grey-41",
+     "target": "os0",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os1-grey-42",
+     "target": "os1",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os2-grey-43",
+     "target": "os2",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os3-grey-44",
+     "target": "os3",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "bell-alt-45",
+     "target": "bell",
+     "channel": "alt",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-extra-46",
+     "target": "compiler",
+     "channel": "extra",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "note-harm-47",
+     "target": "note",
+     "channel": "harm",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-src-48",
+     "target": "compiler",
+     "channel": "src",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-dissolve-49",
+     "target": "compiler",
+     "channel": "dissolve",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-slide-50",
+     "target": "match",
+     "channel": "slide",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-ok-51",
+     "target": "match",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-obj-52",
+     "target": "match",
+     "channel": "obj",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-ghost-53",
+     "target": "match",
+     "channel": "ghost",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "runtime-walk-54",
+     "target": "runtime",
+     "channel": "walk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "runners-go-55",
+     "target": "runners",
+     "channel": "go",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1.3,
+     "to": 1.3,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-56",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 8,
+     "to": 8,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-blk-57",
+     "target": "memory",
+     "channel": "blk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "note-harm-58",
+     "target": "note",
+     "channel": "harm",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "ccard-strike-59",
+     "target": "ccard",
+     "channel": "strike",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-go-grey-60",
+     "target": "dc-go",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-ata-61",
+     "target": "rustcard",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "life-ata-62",
+     "target": "life",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "bars-ata-63",
+     "target": "bars",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "err-ata-64",
+     "target": "err",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "counter2-on-65",
+     "target": "counter2",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "rustTag-on-66",
+     "target": "rustTag",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "use0-on-67",
+     "target": "use0",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "use1-on-68",
+     "target": "use1",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "use2-on-69",
+     "target": "use2",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "use3-on-70",
+     "target": "use3",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "use4-on-71",
+     "target": "use4",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "lost-on-72",
+     "target": "lost",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "kept-on-73",
+     "target": "kept",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "rustTag2-on-74",
+     "target": "rustTag2",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "read1-draw-75",
+     "target": "read1",
+     "channel": "draw",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "read2-draw-76",
+     "target": "read2",
+     "channel": "draw",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-edit-77",
+     "target": "memory",
+     "channel": "edit",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-gate-78",
+     "target": "compiler",
+     "channel": "gate",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "life-grow-79",
+     "target": "life",
+     "channel": "grow",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "bars-grow-80",
+     "target": "bars",
+     "channel": "grow",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-filled-81",
+     "target": "stack",
+     "channel": "filled",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 4,
+     "to": 4,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-filled-82",
+     "target": "stack",
+     "channel": "filled",
+     "start": {
+      "at": 0.4
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "at-0.4",
+     "verb": "drive",
+     "from": 4,
+     "to": 5,
+     "ease": "eio"
+    },
+    {
+     "id": "camera-orbit-83",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2001",
+      "scene": "two-at-once",
+      "word": 0,
+      "said": "There's",
+      "lead": 0,
+      "by": "hand",
+      "at": 0.081
+     },
+     "length": 1.8,
+     "by": "hand",
+     "moment": "two-at-once/p2001/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        335,
+        0,
+        -10,
+        0,
+        54,
+        1250,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "silicon-labels-84",
+     "target": "silicon",
+     "channel": "labels",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "several",
+      "lead": 0,
+      "by": "hand",
+      "at": 5.425
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2002/4",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-cells-85",
+     "target": "silicon",
+     "channel": "cells",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "several",
+      "lead": 0,
+      "by": "hand",
+      "at": 5.425
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2002/4",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-pat-86",
+     "target": "silicon",
+     "channel": "pat",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "several",
+      "lead": 0,
+      "by": "hand",
+      "at": 5.425
+     },
+     "length": 2.6,
+     "by": "hand",
+     "moment": "two-at-once/p2002/4",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.21,
+       1
+      ],
+      [
+       0.45,
+       1
+      ],
+      [
+       0.46,
+       0
+      ],
+      [
+       0.7,
+       0
+      ],
+      [
+       0.71,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "silicon-cells2-87",
+     "target": "silicon",
+     "channel": "cells2",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "several",
+      "lead": 0,
+      "by": "hand",
+      "at": 5.425
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2002/4",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-pat2-88",
+     "target": "silicon",
+     "channel": "pat2",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "several",
+      "lead": 0,
+      "by": "hand",
+      "at": 5.425
+     },
+     "length": 2.6,
+     "by": "hand",
+     "moment": "two-at-once/p2002/4",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.21,
+       1
+      ],
+      [
+       0.45,
+       1
+      ],
+      [
+       0.46,
+       0
+      ],
+      [
+       0.7,
+       0
+      ],
+      [
+       0.71,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "silicon-tint1-89",
+     "target": "silicon",
+     "channel": "tint1",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 12,
+      "said": "two",
+      "lead": 0,
+      "by": "hand",
+      "at": 8.849
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "two-at-once/p2002/12",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "silicon-tint2-90",
+     "target": "silicon",
+     "channel": "tint2",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 12,
+      "said": "two",
+      "lead": 0,
+      "by": "hand",
+      "at": 8.849
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "two-at-once/p2002/12",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "memory-hot-91",
+     "target": "memory",
+     "channel": "hot",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 11,
+      "said": "Suppose",
+      "lead": 0,
+      "by": "hand",
+      "at": 8.328
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2002/11",
+     "verb": "drive",
+     "from": 6,
+     "to": 6,
+     "ease": "linear"
+    },
+    {
+     "id": "read1-draw-92",
+     "target": "read1",
+     "channel": "draw",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 17,
+      "said": "likes",
+      "lead": 0,
+      "by": "hand",
+      "at": 10.07
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "two-at-once/p2002/17",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "read2-draw-93",
+     "target": "read2",
+     "channel": "draw",
+     "start": {
+      "part": "p2002",
+      "scene": "two-at-once",
+      "word": 17,
+      "said": "likes",
+      "lead": 0,
+      "by": "hand",
+      "at": 10.07
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "two-at-once/p2002/17",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "read1-dot-94",
+     "target": "read1",
+     "channel": "dot",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "read1-k-95",
+     "target": "read1",
+     "channel": "k",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 0,
+     "to": 0.96,
+     "ease": "eio"
+    },
+    {
+     "id": "read2-dot-96",
+     "target": "read2",
+     "channel": "dot",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "read2-k-97",
+     "target": "read2",
+     "channel": "k",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 0,
+     "to": 0.96,
+     "ease": "eio"
+    },
+    {
+     "id": "silicon-cells-98",
+     "target": "silicon",
+     "channel": "cells",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-a-99",
+     "target": "silicon",
+     "channel": "a",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 2,
+      "said": "forty-one.",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.594
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/2",
+     "verb": "drive",
+     "from": 41,
+     "to": 41,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-b-100",
+     "target": "silicon",
+     "channel": "b",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 2,
+      "said": "forty-one.",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.594
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/2",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path-101",
+     "target": "silicon",
+     "channel": "path",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-cells2-102",
+     "target": "silicon",
+     "channel": "cells2",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-a2-103",
+     "target": "silicon",
+     "channel": "a2",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 2,
+      "said": "forty-one.",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.594
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/2",
+     "verb": "drive",
+     "from": 41,
+     "to": 41,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-b2-104",
+     "target": "silicon",
+     "channel": "b2",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 2,
+      "said": "forty-one.",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.594
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/2",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path2-105",
+     "target": "silicon",
+     "channel": "path2",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 1,
+      "said": "read",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.354
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "two-at-once/p2003/1",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path-106",
+     "target": "silicon",
+     "channel": "path",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "add",
+      "lead": 0,
+      "by": "hand",
+      "at": 14.099
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "two-at-once/p2003/4",
+     "verb": "drive",
+     "from": 1,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-res-107",
+     "target": "silicon",
+     "channel": "res",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "add",
+      "lead": 0,
+      "by": "hand",
+      "at": 14.099
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/4",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path2-108",
+     "target": "silicon",
+     "channel": "path2",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "add",
+      "lead": 0,
+      "by": "hand",
+      "at": 14.099
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "two-at-once/p2003/4",
+     "verb": "drive",
+     "from": 1,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-res2-109",
+     "target": "silicon",
+     "channel": "res2",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 4,
+      "said": "add",
+      "lead": 0,
+      "by": "hand",
+      "at": 14.099
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/4",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "read1-k-110",
+     "target": "read1",
+     "channel": "k",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 7,
+      "said": "write",
+      "lead": 0,
+      "by": "hand",
+      "at": 15.283
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "two-at-once/p2003/7",
+     "verb": "drive",
+     "from": 0.96,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "read2-k-111",
+     "target": "read2",
+     "channel": "k",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 7,
+      "said": "write",
+      "lead": 0,
+      "by": "hand",
+      "at": 15.283
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "two-at-once/p2003/7",
+     "verb": "drive",
+     "from": 0.96,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "memory-edit-112",
+     "target": "memory",
+     "channel": "edit",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 8,
+      "said": "forty-two.",
+      "lead": 0,
+      "by": "hand",
+      "at": 15.564
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/8",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-bad-113",
+     "target": "memory",
+     "channel": "bad",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 8,
+      "said": "forty-two.",
+      "lead": 0,
+      "by": "hand",
+      "at": 15.564
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/8",
+     "verb": "drive",
+     "from": 6,
+     "to": 6,
+     "ease": "linear"
+    },
+    {
+     "id": "counter2-on-114",
+     "target": "counter2",
+     "channel": "on",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 10,
+      "said": "people",
+      "lead": 0,
+      "by": "hand",
+      "at": 16.848
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "two-at-once/p2003/10",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "read1-dot-115",
+     "target": "read1",
+     "channel": "dot",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 10,
+      "said": "people",
+      "lead": 0,
+      "by": "hand",
+      "at": 16.848
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/10",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "read2-dot-116",
+     "target": "read2",
+     "channel": "dot",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 10,
+      "said": "people",
+      "lead": 0,
+      "by": "hand",
+      "at": 16.848
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/10",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "kept-on-117",
+     "target": "kept",
+     "channel": "on",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 10,
+      "said": "people",
+      "lead": 0,
+      "by": "hand",
+      "at": 16.848
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "two-at-once/p2003/10",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "lost-on-118",
+     "target": "lost",
+     "channel": "on",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 10,
+      "said": "people",
+      "lead": 0,
+      "by": "hand",
+      "at": 16.848
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "two-at-once/p2003/10",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "lost-lost-119",
+     "target": "lost",
+     "channel": "lost",
+     "start": {
+      "part": "p2003",
+      "scene": "two-at-once",
+      "word": 16,
+      "said": "gone.",
+      "lead": 0,
+      "by": "hand",
+      "at": 18.352
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "two-at-once/p2003/16",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "read1-dot-120",
+     "target": "read1",
+     "channel": "dot",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "read1-quiet-121",
+     "target": "read1",
+     "channel": "quiet",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "read2-dot-122",
+     "target": "read2",
+     "channel": "dot",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "read2-quiet-123",
+     "target": "read2",
+     "channel": "quiet",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "counter2-on-124",
+     "target": "counter2",
+     "channel": "on",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "lost-on-125",
+     "target": "lost",
+     "channel": "on",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "kept-on-126",
+     "target": "kept",
+     "channel": "on",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "camera-orbit-127",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 1.6,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        100,
+        0,
+        232,
+        -4,
+        60,
+        620,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustTag-on-128",
+     "target": "rustTag",
+     "channel": "on",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Rust,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.404
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-rule/p2101/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "compiler-gate-129",
+     "target": "compiler",
+     "channel": "gate",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 11,
+      "said": "rule,",
+      "lead": 0,
+      "by": "hand",
+      "at": 23.833
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2101/11",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-130",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2101",
+      "scene": "the-rule",
+      "word": 15,
+      "said": "compiler.",
+      "lead": 0,
+      "by": "hand",
+      "at": 25.576
+     },
+     "length": 1.2,
+     "by": "hand",
+     "moment": "the-rule/p2101/15",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        415,
+        0,
+        -4,
+        0,
+        58,
+        660,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "silicon-path-131",
+     "target": "silicon",
+     "channel": "path",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-a-132",
+     "target": "silicon",
+     "channel": "a",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-b-133",
+     "target": "silicon",
+     "channel": "b",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-res-134",
+     "target": "silicon",
+     "channel": "res",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path2-135",
+     "target": "silicon",
+     "channel": "path2",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-a2-136",
+     "target": "silicon",
+     "channel": "a2",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-b2-137",
+     "target": "silicon",
+     "channel": "b2",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-res2-138",
+     "target": "silicon",
+     "channel": "res2",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-edit-139",
+     "target": "memory",
+     "channel": "edit",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-bad-140",
+     "target": "memory",
+     "channel": "bad",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 0,
+      "said": "Every",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.618
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "borrow-owner-141",
+     "target": "borrow",
+     "channel": "owner",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 6,
+      "said": "owner.",
+      "lead": 0,
+      "by": "hand",
+      "at": 28.259
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/6",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "borrow-readers-142",
+     "target": "borrow",
+     "channel": "readers",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 11,
+      "said": "many",
+      "lead": 0,
+      "by": "hand",
+      "at": 30.702
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "the-rule/p2102/11",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "borrow-readers-143",
+     "target": "borrow",
+     "channel": "readers",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 16,
+      "said": "exactly",
+      "lead": 0,
+      "by": "hand",
+      "at": 32.163
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/16",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "borrow-writer-144",
+     "target": "borrow",
+     "channel": "writer",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 16,
+      "said": "exactly",
+      "lead": 0,
+      "by": "hand",
+      "at": 32.163
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "the-rule/p2102/16",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "borrow-blocked-145",
+     "target": "borrow",
+     "channel": "blocked",
+     "start": {
+      "part": "p2102",
+      "scene": "the-rule",
+      "word": 19,
+      "said": "Never",
+      "lead": 0,
+      "by": "hand",
+      "at": 33.924
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-rule/p2102/19",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-146",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 0,
+      "said": "Give",
+      "lead": 0,
+      "by": "hand",
+      "at": 35.195
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "refused/p2201/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        10,
+        0,
+        345,
+        -4,
+        60,
+        900,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "borrow-blocked-147",
+     "target": "borrow",
+     "channel": "blocked",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 0,
+      "said": "Give",
+      "lead": 0,
+      "by": "hand",
+      "at": 35.195
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2201/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "borrow-writer-148",
+     "target": "borrow",
+     "channel": "writer",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 0,
+      "said": "Give",
+      "lead": 0,
+      "by": "hand",
+      "at": 35.195
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2201/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-ata-149",
+     "target": "rustcard",
+     "channel": "at.a",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 0,
+      "said": "Give",
+      "lead": 0,
+      "by": "hand",
+      "at": 35.195
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "refused/p2201/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-atz-150",
+     "target": "rustcard",
+     "channel": "at.z",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 6,
+      "said": "writers,",
+      "lead": 0,
+      "by": "hand",
+      "at": 36.598
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "refused/p2201/6",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       395
+      ],
+      [
+       1,
+       258,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-atx-151",
+     "target": "rustcard",
+     "channel": "at.x",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 6,
+      "said": "writers,",
+      "lead": 0,
+      "by": "hand",
+      "at": 36.598
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "refused/p2201/6",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       -20
+      ],
+      [
+       1,
+       -90,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "compiler-src-152",
+     "target": "compiler",
+     "channel": "src",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 6,
+      "said": "writers,",
+      "lead": 0,
+      "by": "hand",
+      "at": 36.598
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2201/6",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-run-153",
+     "target": "compiler",
+     "channel": "run",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 6,
+      "said": "writers,",
+      "lead": 0,
+      "by": "hand",
+      "at": 36.598
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "refused/p2201/6",
+     "verb": "drive",
+     "from": 0,
+     "to": 4.2,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-refuse-154",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 15,
+      "said": "refuses,",
+      "lead": 0,
+      "by": "hand",
+      "at": 40.485
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2201/15",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-atz-155",
+     "target": "rustcard",
+     "channel": "at.z",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 15,
+      "said": "refuses,",
+      "lead": 0,
+      "by": "hand",
+      "at": 40.485
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "refused/p2201/15",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       395,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-atx-156",
+     "target": "rustcard",
+     "channel": "at.x",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 15,
+      "said": "refuses,",
+      "lead": 0,
+      "by": "hand",
+      "at": 40.485
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "refused/p2201/15",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       -20,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-mark-157",
+     "target": "rustcard",
+     "channel": "mark",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 17,
+      "said": "points",
+      "lead": 0,
+      "by": "hand",
+      "at": 41.707
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2201/17",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "err-ata-158",
+     "target": "err",
+     "channel": "at.a",
+     "start": {
+      "part": "p2201",
+      "scene": "refused",
+      "word": 17,
+      "said": "points",
+      "lead": 0,
+      "by": "hand",
+      "at": 41.707
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "refused/p2201/17",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "life-ata-159",
+     "target": "life",
+     "channel": "at.a",
+     "start": {
+      "part": "p2202",
+      "scene": "refused",
+      "word": 1,
+      "said": "stale",
+      "lead": 0,
+      "by": "hand",
+      "at": 43.27
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "refused/p2202/1",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "camera-orbit-160",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2202",
+      "scene": "refused",
+      "word": 1,
+      "said": "stale",
+      "lead": 0,
+      "by": "hand",
+      "at": 43.27
+     },
+     "length": 1.2,
+     "by": "hand",
+     "moment": "refused/p2202/1",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        120,
+        0,
+        480,
+        -4,
+        60,
+        520,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "life-grow-161",
+     "target": "life",
+     "channel": "grow",
+     "start": {
+      "part": "p2202",
+      "scene": "refused",
+      "word": 3,
+      "said": "fails",
+      "lead": 0,
+      "by": "hand",
+      "at": 44.114
+     },
+     "length": 1.2,
+     "by": "hand",
+     "moment": "refused/p2202/3",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "life-refuse-162",
+     "target": "life",
+     "channel": "refuse",
+     "start": {
+      "part": "p2202",
+      "scene": "refused",
+      "word": 12,
+      "said": "outlive",
+      "lead": 0,
+      "by": "hand",
+      "at": 47.208
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2202/12",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-163",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 0,
+      "said": "No",
+      "lead": 0,
+      "by": "hand",
+      "at": 48.614
+     },
+     "length": 1.6,
+     "by": "hand",
+     "moment": "refused/p2203/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        500,
+        0,
+        -60,
+        0,
+        58,
+        900,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "compiler-refuse-164",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 0,
+      "said": "No",
+      "lead": 0,
+      "by": "hand",
+      "at": 48.614
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "runtime-off-165",
+     "target": "runtime",
+     "channel": "off",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 1,
+      "said": "collector",
+      "lead": 0,
+      "by": "hand",
+      "at": 48.855
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/1",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "strip-drops-166",
+     "target": "strip",
+     "channel": "drops",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 0,
+      "said": "No",
+      "lead": 0,
+      "by": "hand",
+      "at": 48.614
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "strip-bar-167",
+     "target": "strip",
+     "channel": "bar",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 0,
+      "said": "No",
+      "lead": 0,
+      "by": "hand",
+      "at": 48.614
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "strip-shown-168",
+     "target": "strip",
+     "channel": "shown",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 1,
+      "said": "collector",
+      "lead": 0,
+      "by": "hand",
+      "at": 48.855
+     },
+     "length": 2.4,
+     "by": "hand",
+     "moment": "refused/p2203/1",
+     "verb": "drive",
+     "from": 0,
+     "to": 24,
+     "ease": "linear"
+    },
+    {
+     "id": "strip-ok-169",
+     "target": "strip",
+     "channel": "ok",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 4,
+      "said": "pauses.",
+      "lead": 0,
+      "by": "hand",
+      "at": 49.959
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/4",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-hot-170",
+     "target": "memory",
+     "channel": "hot",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 6,
+      "said": "bugs",
+      "lead": 0,
+      "by": "hand",
+      "at": 51.284
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/6",
+     "verb": "drive",
+     "from": 6,
+     "to": 6,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-edit-171",
+     "target": "memory",
+     "channel": "edit",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 8,
+      "said": "stopped",
+      "lead": 0,
+      "by": "hand",
+      "at": 51.786
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/8",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-172",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "part": "p2203",
+      "scene": "refused",
+      "word": 11,
+      "said": "code",
+      "lead": 0,
+      "by": "hand",
+      "at": 52.629
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "refused/p2203/11",
+     "verb": "drive",
+     "from": 9,
+     "to": 9,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-173",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 0,
+      "said": "The",
+      "lead": 0,
+      "by": "hand",
+      "at": 54.284
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "the-price/p2301/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        10,
+        0,
+        345,
+        -4,
+        60,
+        900,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "strip-ok-174",
+     "target": "strip",
+     "channel": "ok",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 0,
+      "said": "The",
+      "lead": 0,
+      "by": "hand",
+      "at": 54.284
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "err-ata-175",
+     "target": "err",
+     "channel": "at.a",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 0,
+      "said": "The",
+      "lead": 0,
+      "by": "hand",
+      "at": 54.284
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "the-price/p2301/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-mark-176",
+     "target": "rustcard",
+     "channel": "mark",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 0,
+      "said": "The",
+      "lead": 0,
+      "by": "hand",
+      "at": 54.284
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-atx-177",
+     "target": "rustcard",
+     "channel": "at.x",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 10,
+      "said": "prove",
+      "lead": 0,
+      "by": "hand",
+      "at": 58.01
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/10",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       -20
+      ],
+      [
+       0.4,
+       -90,
+       "eio"
+      ],
+      [
+       1,
+       -20,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-atz-178",
+     "target": "rustcard",
+     "channel": "at.z",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 10,
+      "said": "prove",
+      "lead": 0,
+      "by": "hand",
+      "at": 58.01
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/10",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       395
+      ],
+      [
+       0.4,
+       258,
+       "eio"
+      ],
+      [
+       1,
+       395,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "compiler-refuse-179",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 10,
+      "said": "prove",
+      "lead": 0,
+      "by": "hand",
+      "at": 58.01
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/10",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-refuse-180",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 10,
+      "said": "prove",
+      "lead": 0,
+      "by": "hand",
+      "at": 58.01
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/10",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-ver-181",
+     "target": "rustcard",
+     "channel": "ver",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 10,
+      "said": "prove",
+      "lead": 0,
+      "by": "hand",
+      "at": 58.01
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/10",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-atx-182",
+     "target": "rustcard",
+     "channel": "at.x",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 20,
+      "said": "strict",
+      "lead": 0,
+      "by": "hand",
+      "at": 61.195
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/20",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       -20
+      ],
+      [
+       0.4,
+       -90,
+       "eio"
+      ],
+      [
+       1,
+       -20,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-atz-183",
+     "target": "rustcard",
+     "channel": "at.z",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 20,
+      "said": "strict",
+      "lead": 0,
+      "by": "hand",
+      "at": 61.195
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/20",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       395
+      ],
+      [
+       0.4,
+       258,
+       "eio"
+      ],
+      [
+       1,
+       395,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "compiler-refuse-184",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 20,
+      "said": "strict",
+      "lead": 0,
+      "by": "hand",
+      "at": 61.195
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/20",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-refuse-185",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 20,
+      "said": "strict",
+      "lead": 0,
+      "by": "hand",
+      "at": 61.195
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/20",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-ver-186",
+     "target": "rustcard",
+     "channel": "ver",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 20,
+      "said": "strict",
+      "lead": 0,
+      "by": "hand",
+      "at": 61.195
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/20",
+     "verb": "drive",
+     "from": 2,
+     "to": 2,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-atx-187",
+     "target": "rustcard",
+     "channel": "at.x",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 24,
+      "said": "longer",
+      "lead": 0,
+      "by": "hand",
+      "at": 63.378
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/24",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       -20
+      ],
+      [
+       0.4,
+       -90,
+       "eio"
+      ],
+      [
+       1,
+       -20,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-atz-188",
+     "target": "rustcard",
+     "channel": "at.z",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 24,
+      "said": "longer",
+      "lead": 0,
+      "by": "hand",
+      "at": 63.378
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/24",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       395
+      ],
+      [
+       0.4,
+       258,
+       "eio"
+      ],
+      [
+       1,
+       395,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "compiler-refuse-189",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 24,
+      "said": "longer",
+      "lead": 0,
+      "by": "hand",
+      "at": 63.378
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/24",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-refuse-190",
+     "target": "compiler",
+     "channel": "refuse",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 24,
+      "said": "longer",
+      "lead": 0,
+      "by": "hand",
+      "at": 63.378
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/24",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-ver-191",
+     "target": "rustcard",
+     "channel": "ver",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 24,
+      "said": "longer",
+      "lead": 0,
+      "by": "hand",
+      "at": 63.378
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/24",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-atx-192",
+     "target": "rustcard",
+     "channel": "at.x",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 30,
+      "said": "write.",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.261
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/30",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       -20
+      ],
+      [
+       0.4,
+       -90,
+       "eio"
+      ],
+      [
+       1,
+       -20,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustcard-atz-193",
+     "target": "rustcard",
+     "channel": "at.z",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 30,
+      "said": "write.",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.261
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "the-price/p2301/30",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       395
+      ],
+      [
+       0.4,
+       258,
+       "eio"
+      ],
+      [
+       1,
+       395,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "compiler-pass-194",
+     "target": "compiler",
+     "channel": "pass",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 30,
+      "said": "write.",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.261
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/30",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-fixes-195",
+     "target": "rustcard",
+     "channel": "fixes",
+     "start": {
+      "part": "p2301",
+      "scene": "the-price",
+      "word": 30,
+      "said": "write.",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.261
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-price/p2301/30",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-196",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 0,
+      "said": "But",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.922
+     },
+     "length": 1.6,
+     "by": "hand",
+     "moment": "the-price/p2302/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        680,
+        0,
+        210,
+        -4,
+        60,
+        640,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "rustTag2-on-197",
+     "target": "rustTag2",
+     "channel": "on",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 0,
+      "said": "But",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.922
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-price/p2302/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "use0-on-198",
+     "target": "use0",
+     "channel": "on",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 2,
+      "said": "spreading",
+      "lead": 0,
+      "by": "hand",
+      "at": 66.182
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-price/p2302/2",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "use1-on-199",
+     "target": "use1",
+     "channel": "on",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 3,
+      "said": "through",
+      "lead": 0,
+      "by": "hand",
+      "at": 66.643
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-price/p2302/3",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "use2-on-200",
+     "target": "use2",
+     "channel": "on",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 5,
+      "said": "software",
+      "lead": 0,
+      "by": "hand",
+      "at": 67.043
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-price/p2302/5",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "use3-on-201",
+     "target": "use3",
+     "channel": "on",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 7,
+      "said": "mistakes",
+      "lead": 0,
+      "by": "hand",
+      "at": 67.944
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-price/p2302/7",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "use4-on-202",
+     "target": "use4",
+     "channel": "on",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 10,
+      "said": "most.",
+      "lead": 0,
+      "by": "hand",
+      "at": 69.165
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-price/p2302/10",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "bars-ata-203",
+     "target": "bars",
+     "channel": "at.a",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 11,
+      "said": "Since",
+      "lead": 0,
+      "by": "hand",
+      "at": 70.366
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "the-price/p2302/11",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "bars-grow-204",
+     "target": "bars",
+     "channel": "grow",
+     "start": {
+      "part": "p2302",
+      "scene": "the-price",
+      "word": 22,
+      "said": "fallen",
+      "lead": 0,
+      "by": "hand",
+      "at": 74.93
+     },
+     "length": 3.6,
+     "by": "hand",
+     "moment": "the-price/p2302/22",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    }
+   ],
+   "made": {
+    "by": "hand",
+    "at": 1794441399991,
+    "notes": "Chapter rust as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
+   },
+   "overlay": {
+    "file": "two-at-once@ch/overlay.js"
    }
   }
  },
@@ -22826,6 +29641,10 @@
   "a-second-program": "a-second-program@ch",
   "the-collector": "a-second-program@ch",
   "the-pause": "a-second-program@ch",
-  "where-they-run": "a-second-program@ch"
+  "where-they-run": "a-second-program@ch",
+  "two-at-once": "two-at-once@ch",
+  "the-rule": "two-at-once@ch",
+  "refused": "two-at-once@ch",
+  "the-price": "two-at-once@ch"
  }
 }

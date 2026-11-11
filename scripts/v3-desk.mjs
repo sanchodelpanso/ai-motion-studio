@@ -127,8 +127,8 @@ export const TYPES = {
   },
   codecard: {
     about: 'A code card: a white paper card with at most six lines of code in large mono, an optional tag (logo and word), lines marked red or green.',
-    size: [90, 50], params: { lines: { kind: 'list', default: [] }, tag: { kind: 'text', default: '' }, logo: { kind: 'asset', default: '' }, size: { kind: 'number', default: 7 }, w: { kind: 'number', default: 0 }, result: { kind: 'text', default: '', about: "'' none; wrong / right / ink: the last line is the answer, shown when out" } },
-    channels: { strike: num(-1, 'a line struck through in red'), mark: num(-1, 'a line underlined red'), fix: num(-1, 'a line underlined green'), glow: num(-1, 'a line lit orange (running now)'), out: num(1, 'over 0.5 the answer line shows') },
+    size: [90, 50], params: { versions: { kind: 'list', default: [], about: 'corrected versions of the lines, chosen by ver' }, tone: { kind: 'text', default: '', about: 'every line in this colour (wrong, right)' }, lines: { kind: 'list', default: [] }, tag: { kind: 'text', default: '' }, logo: { kind: 'asset', default: '' }, size: { kind: 'number', default: 7 }, w: { kind: 'number', default: 0 }, result: { kind: 'text', default: '', about: "'' none; wrong / right / ink: the last line is the answer, shown when out" } },
+    channels: { ver: num(0, 'which version of the lines (0 lines, n versions[n − 1])'), fixes: num(0, 'the first n lines in green (corrections inked)'), strike: num(-1, 'a line struck through in red'), mark: num(-1, 'a line underlined red'), fix: num(-1, 'a line underlined green'), glow: num(-1, 'a line lit orange (running now)'), out: num(1, 'over 0.5 the answer line shows') },
   },
   pixels: {
     about: 'The display\'s pixel grid as a flat detail: the like\'s thumb in square pixels, filling from the bottom, or every pixel set in one frame.',
@@ -185,7 +185,7 @@ export const TYPES = {
   runtime: {
     about: 'The runtime docked onto the memory table: a rail its whole height with an inspector (the garbage collector) that walks it, ticking rows a note still reaches and crossing out rows nobody reaches.',
     size: [20, 168], params: { rows: { kind: 'number', default: 12 }, rowH: { kind: 'number', default: 12 }, head: { kind: 'number', default: 18 }, keep: { kind: 'list', default: [] }, drop: { kind: 'list', default: [] } },
-    channels: { walk: num(0, 'the inspector down the rail, 0 → 1') },
+    channels: { walk: num(0, 'the inspector down the rail, 0 → 1'), off: num(0, 'over 0.5 switched off: a dark strike across the rail') },
   },
   tabs: {
     about: 'The managed family\'s card: Java, C#, Kotlin and Go as logo tabs along its top; below, where they run (Android, a bank, a shopping cart).',
@@ -197,6 +197,20 @@ export const TYPES = {
   },
   runners: {
     about: 'Go at the data centre: like dots arriving at a field of tiny runners, each picked up by its own, hundreds at once.', size: [140, 78], params: {}, channels: { go: num(0, 'the wave of dots, 0 → 1.3') },
+  },
+  borrow: {
+    about: 'Rust\'s rule on the memory row: three thin blue reader lines, or one thick orange writer, a reader stopped short with a red cross, an OWNER tag.',
+    size: [130, 70], params: { len: { kind: 'number', default: 90 } },
+    channels: { readers: num(0, 'three blue reader lines, 0 → 1'), writer: num(0, 'one orange writer line, 0 → 1'), blocked: num(0, 'over 0.5 a reader stopped short, red cross'), owner: num(0, 'over 0.5 the OWNER tag') },
+  },
+  lifetime: {
+    about: 'Why a stale note is refused: the block\'s life and the note\'s as two bars, the note running past its block, the compiler\'s words.', size: [200, 62], params: {},
+    channels: { grow: num(1, 'the bars draw, 0 → 1'), refuse: num(0, 'over 0.5 the overrun red and the message') },
+  },
+  bars: {
+    about: 'Two bars with large numerals, before and after, and one small line under them.', size: [140, 120],
+    params: { a: { kind: 'number', default: 76 }, b: { kind: 'number', default: 24 }, from: { kind: 'text', default: '2019' }, to: { kind: 'text', default: '2024' }, sub: { kind: 'text', default: 'ANDROID MEMORY-SAFETY BUGS' } },
+    channels: { grow: num(1, 'the second bar falls to its value, 0 → 1') },
   },
 };
 

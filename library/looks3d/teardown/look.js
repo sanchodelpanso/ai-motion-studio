@@ -464,7 +464,7 @@ function reink(m, state) {
 // card(w, d, draw, {t, col, side, r, ppu, state}): a paper card lying on the desk, t thick (0.5), its top printed by draw
 // as ink does; returns its group, the print as group.userData.print (reink it in update)
 function card(w, d, draw, o) {
-  const opt = o || {}, t = opt.t ?? .5, g = new THREE.Group();
+  const opt = o || {}, t = opt.t ?? .28, g = new THREE.Group();
   g.add(rbox(w, t, d, opt.col || P.card, { r: opt.r ?? 1.2, side: opt.side || P.cardSide }));
   const top = ink(w - .3, d - .3, draw, opt); top.position.y = t + .02; g.add(top);
   g.userData.print = top;
