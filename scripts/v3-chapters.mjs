@@ -35,8 +35,15 @@ const L = ROW.like, BLANK = [[L, '00000000', ''], [L + 1, '00000000', ''], [L + 
 const MEM_SETS = {
   edits: [[ROW.likes, '00101010', '42']],
   // the rows your like's block holds: empty and waiting (1), your like (2), a stranger's message (3), overwritten by the +1 (4)
-  states: [BLANK, [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41']], [[L, '01000111', 'G'], [L + 1, '01110010', 'r'], [L + 2, '01100101', 'e'], [L + 3, '01100001', 'a']], [[L, '01000111', 'G'], [L + 1, '01110010', 'r'], [L + 2, '01100110', 'f'], [L + 3, '01100001', 'a']]],
-  blockSets: [[[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', '']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, 'YOUR LIKE', 'signal']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, "A STRANGER'S MESSAGE", 'blue']]],
+  states: [BLANK, [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41']], [[L, '01000111', 'G'], [L + 1, '01110010', 'r'], [L + 2, '01100101', 'e'], [L + 3, '01100001', 'a']], [[L, '01000111', 'G'], [L + 1, '01110010', 'r'], [L + 2, '01100110', 'f'], [L + 3, '01100001', 'a']],
+    // 5: your like, and two blocks nobody's note reaches; 6: those taken back; 7: the stranger given other rows (38–39)
+    [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41'], [1, '01011000', 'old'], [11, '01110100', 'tmp']],
+    [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41'], [1, '00000000', ''], [11, '00000000', '']],
+    [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41'], [0, '01000111', 'Gr'], [1, '01100101', 'ea']],
+    [[L, '00000000', ''], [L + 1, '00000000', ''], [L + 2, '00000000', ''], [L + 3, '00000000', ''], [0, '01000111', 'Gr'], [1, '01100101', 'ea']]],
+  blockSets: [[[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', '']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, 'YOUR LIKE', 'signal']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, "A STRANGER'S MESSAGE", 'blue']],
+    [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, 'YOUR LIKE', 'signal'], [0, 2, 'STRANGER', 'blue']],
+    [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [0, 2, 'STRANGER', 'blue']]],
 };
 const memNode = (k, ch = {}, params = {}) => k.add({ id: 'memory', type: 'memtable', about: 'The memory table: the memory package unfolded.', params: { rows: MEM_ROWS, blocks: [[ROW.program, 3, 'PROGRAM', 'grey'], [ROW.likes, 1, 'LIKES', '']], ...MEM_SETS, ...params }, at: { x: MEMT.x, z: MEMT.z } });
 // the bus from a memory row into Core 1's input cells, along the front of the silicon
@@ -53,7 +60,7 @@ function afterHook(k) {
 const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
 const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
 export const PLACES = {
-  ccard: { x: -205, z: 250 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
+  ccard: { x: -205, z: 255 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
   kernel: { x: -110, z: -150 },
 };
 function persist(k, chapter) {
@@ -86,7 +93,17 @@ function persist(k, chapter) {
   for (const id of ['kernel', 'os0', 'os1', 'os2', 'os3']) k.set(id, 'grey', 0, 1);
   if (!after('cpp')) return;
   cppNodes(k);
-  k.set('bell', 'alt', 0, 1); k.set('compiler', 'extra', 0, 1); k.set('compiler', 'src', 0, 1); k.set('compiler', 'dissolve', 0, 1); k.set('match', 'slide', 0, 1); k.set('match', 'ok', 0, 1);
+  k.set('bell', 'alt', 0, 1); k.set('compiler', 'extra', 0, 1); k.set('note', 'harm', 0, 1); k.set('compiler', 'src', 0, 1); k.set('compiler', 'dissolve', 0, 1); k.set('match', 'slide', 0, 1); k.set('match', 'ok', 0, 1); k.set('match', 'obj', 0, 1); k.set('match', 'ghost', 0, 1);
+  if (!after('managed')) return;
+  managedNodes(k);
+  k.set('runtime', 'walk', 0, 1); k.set('runners', 'go', 0, 1.3); k.set('memory', 'state', 0, 8); k.set('memory', 'blk', 0, 5); k.set('note', 'harm', 0, 0); k.set('ccard', 'strike', 0, 1); k.set('dc-go', 'grey', 0, 0);
+}
+function managedNodes(k) {
+  k.add({ id: 'runtime', type: 'runtime', about: 'The runtime: a rail on the memory table with its collector.', params: { keep: [L, L + 1, L + 2, L + 3], drop: [1, 11] }, at: PLACES.runtime });
+  k.add({ id: 'tabs', type: 'tabs', about: 'Java, C#, Kotlin, Go.', at: PLACES.tabs });
+  k.add({ id: 'strip', type: 'strip', about: 'The frame strip: time.', params: { drop: [10, 11], barAt: 10 }, at: PLACES.strip });
+  k.add({ id: 'gauge', type: 'gauge', about: 'Memory: program and runtime.', at: PLACES.gauge });
+  k.add({ id: 'runners', type: 'runners', about: 'Go\'s runners at the data centre.', at: PLACES.runners });
 }
 function cppNodes(k) {
   k.add({ id: 'spec', type: 'spec', about: 'The Video spec card: a thing, not numbers.', at: PLACES.spec });
@@ -94,7 +111,7 @@ function cppNodes(k) {
 }
 // C's things on the desk: the C card and its 1972 callout, the compiler and its two exits, the note, the kernel callout
 function cNodes(k) {
-  k.add({ id: 'ccard', type: 'codecard', about: 'The line of C.', params: { logo: 'c-logo-2', tag: 'C', lines: ['likes = likes + 1;'], size: 11 }, at: PLACES.ccard });
+  k.add({ id: 'ccard', type: 'codecard', about: 'The line of C.', params: { logo: 'c-logo-2', tag: 'C', lines: ['likes = likes + 1;', 'free(like);'], size: 11 }, at: PLACES.ccard });
   k.add({ id: 'bell', type: 'callout', about: 'When and where C was made.', params: { logo: 'bell-labs-logo', lw: 3.2, word: '1972', word2: '1985', w: 130, d: 34 }, at: PLACES.bell });
   k.add({ id: 'compiler', type: 'compiler', about: 'The compiler: the chapter\'s machine, on the paper for the rest of the video.', at: PLACES.compiler });
   k.add({ id: 'exitA', type: 'route', about: 'The compiler\'s first exit, to the phone\'s chip.', params: { points: EXIT_A, col: 'signal', r: .8 }, at: EXIT_AT.a });
@@ -488,5 +505,87 @@ CHAPTERS.cpp = (k) => {
   k.panel({ on: [G, 'deal.'], off: null, x: 1060, y: 80, w: 480, n: '', tone: 'wrong', title: 'Still C\'s deal', lines: ['memory by hand', 'the stale note still works'] });
 };
 CHAPTERS.cpp.moments = (k) => [k.at(['things-not-numbers', 'number.']).t + .4, k.at(['things-not-numbers', 'count.']).t + .5, k.at(['things-not-numbers', 'numbers.']).t, k.at(['things-not-numbers', 'do.']).t, k.at(['it-evaporates', 'checked,']).t + .4, k.at(['it-evaporates', 'away.']).t + .3, k.at(['it-evaporates', 'produced.']).t + .3, k.at(['it-evaporates', 'out.']).t, k.at(['engines', 'engines,']).t + .6, k.at(['engines', 'video.']).t, k.at(['engines', 'works.']).t + .3];
+
+CHAPTERS.managed = (k) => {
+  const A = 'a-second-program', C = 'the-collector', P2 = 'the-pause', W = 'where-they-run';
+  const STACK = O([DESK.stack.x - 5, 0, DESK.stack.z + 50], -4, 62, 560), STACK5 = O([DESK.stack.x - 5, 0, DESK.stack.z + 5], -4, 62, 520);
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through the managed languages.', at: { x: 0, y: 0 }, params: { orbit: STACK } });
+  persist(k, 'managed'); managedNodes(k);
+  const N2 = { x: DESK.note.x + 4, z: DESK.note.z + 48 };
+  k.add({ id: 'note2', type: 'note', about: 'A second note to the same block (Swift counts them).', params: { address: '47', to: [MEMT.x + MEM.w / 2 - N2.x, memRowZ(L + 2) - N2.z], turn: -.05 }, at: N2 });
+  k.add({ id: 'count', type: 'numeral', about: 'Swift\'s count of notes to the block.', params: { text: '2', size: 34, font: 'cond', tone: 'signal', w: 40, sub: 'NOTES' }, at: { x: DESK.note.x + 50, z: DESK.note.z - 60 } });
+  k.add({ id: 'swiftTag', type: 'callout', about: 'Swift.', params: { logo: 'swift-logo', word: 'Swift', w: 70, d: 26 }, at: { x: DESK.note.x + 30, z: DESK.note.z - 98 } });
+  k.add({ id: 'googleTag', type: 'callout', about: 'Go was built at Google.', params: { logo: 'google-logo', word: '', w: 60, d: 26 }, at: { x: PLACES.runners.x - 40, z: PLACES.runners.z - 56 } });
+  k.add({ id: 'ytTag', type: 'callout', about: 'YouTube\'s databases.', params: { logo: 'youtube-logo', word: '', w: 64, d: 26 }, at: { x: DESK.datacentre.x, z: DESK.datacentre.z - 60 } });
+  for (const id of ['runtime', 'tabs', 'strip', 'gauge', 'runners', 'note2', 'count']) hidden(k, id);
+  for (const id of ['swiftTag', 'googleTag', 'ytTag']) k.set(id, 'on', 0, 0);
+  k.set('tabs', 'n', 0, 0); k.set('runtime', 'walk', 0, 0); k.set('strip', 'shown', 0, 0); k.set('gauge', 'grow', 0, 0);
+  k.set('stack', 'filled', 0, 3); k.set('note', 'harm', 0, 1); k.set('bell', 'grey', 0, 1);
+  k.set('memory', 'state', 0, 4); k.set('memory', 'blk', 0, 3);
+  k.drive('stack', 'filled', .4, 3, 4, .6);
+  // a radical fix: the line that hands memory back, struck through; four languages as tabs on a new card
+  const CARDV = O([PLACES.ccard.x + 20, 0, PLACES.ccard.z + 10], -4, 60, 620), TABV = O([PLACES.tabs.x + 10, 0, PLACES.tabs.z], -4, 62, 560);
+  k.camTo([A, 'family'], CARDV, 1.6);
+  k.set('ccard', 'glow', [A, 'radical'], 1); k.set('ccard', 'strike', [A, 'never'], 1); k.set('ccard', 'glow', [A, 'never'], -1);
+  k.camTo([A, 'Java,'], TABV, 1.2);
+  k.keys('tabs', 'at.a', [A, 'Java,'], .05, [[0, 1], [1, 1]]);
+  [['Java,', 1], ['C#,', 2], ['Kotlin', 3], ['Go.', 4]].forEach(([w, n]) => k.drive('tabs', 'n', [A, w], n - 1, n, .3));
+  // a second program: the table first, the like's block back and its note solid; on "runtime" the rail slides in and docks
+  const MEM2 = O([MEMT.x + 40, 0, MEMT.z], 0, 60, 900);
+  k.camTo([A, 'alongside'], MEM2, 1.4);
+  k.set('memory', 'state', [A, 'alongside'], 5); k.set('memory', 'blk', [A, 'alongside'], 2); k.set('note', 'harm', [A, 'alongside'], 0); k.set('note', 'stale', [A, 'alongside'], 0);
+  k.keys('runtime', 'at.a', [A, 'runtime,'], .05, [[0, 1], [1, 1]]);
+  k.keys('runtime', 'at.x', [A, 'runtime,'], .8, [[0, PLACES.runtime.x + 120], [1, PLACES.runtime.x, 'eout']]);
+  // the collector walks: blocks a note reaches get a green tick, the note's line turns green; the two nobody reaches go
+  k.drive('runtime', 'walk', [C, 'walks'], 0, 1, 6, 'linear');
+  k.set('note', 'kept', [C, 'points'], 1);
+  k.set('memory', 'state', [C, 'taken'], 6);
+  k.set('memory', 'state', [C, 'happen.'], 7); k.set('memory', 'blk', [C, 'happen.'], 4);
+  // the pause: pushed in on the frame strip; the collector's bar over two ticks; they go missing, ringed red
+  k.keys('strip', 'at.a', [P2, 'The'], .05, [[0, 1], [1, 1]]);
+  const STRIPV = O([PLACES.strip.x - 20, 0, PLACES.strip.z - 20], 0, 60, 430);
+  k.camTo([P2, 'The'], STRIPV, 1.6);
+  k.set('note', 'kept', [P2, 'The'], 0);
+  k.drive('strip', 'shown', [P2, 'time.'], 0, 24, 3, 'linear');
+  k.drive('strip', 'bar', [P2, 'walks,'], 0, 1, .6);
+  k.set('strip', 'drops', [P2, 'dropped'], 1);
+  // twice the memory: the gauge, large
+  k.keys('gauge', 'at.a', [P2, 'And'], .05, [[0, 1], [1, 1]]);
+  const GAUGEV = O([PLACES.gauge.x - 20, 0, PLACES.gauge.z], 0, 62, 380);
+  k.camTo([P2, 'And'], GAUGEV, 1.4);
+  k.drive('gauge', 'grow', [P2, 'memory'], 0, 1, 1.4);
+  // where they run: Android (Kotlin, Java); business software (Java, C#)
+  k.camTo([W, 'For'], TABV, 1.6);
+  k.set('tabs', 'place', [W, 'Android'], 1); k.set('tabs', 'lit2', [W, 'Kotlin'], 1); k.set('tabs', 'lit0', [W, 'Java,'], 1);
+  k.set('tabs', 'lit2', [W, 'business'], 0); k.set('tabs', 'place', [W, 'business'], 2); k.set('tabs', 'lit1', [W, 'C#.'], 1);
+  // Go at the data centre: the GO tag lights; Google by the runners; a stream of likes, a runner each; YouTube's databases
+  k.keys('runners', 'at.a', [W, 'Go'], .05, [[0, 1], [1, 1]]);
+  const GOV = O([PLACES.runners.x - 70, 0, PLACES.runners.z + 5], -6, 56, 640);
+  k.camTo([W, 'Go'], GOV, 1.6);
+  for (const t of ['lit0', 'lit1']) k.set('tabs', t, [W, 'Go'], 0);
+  k.set('dc-go', 'grey', [W, 'Go'], 0);
+  k.drive('googleTag', 'on', [W, 'Google'], 0, 1, .4, 'eout');
+  k.drive('runners', 'go', [W, 'servers.'], 0, 1.3, 4, 'linear');
+  k.drive('ytTag', 'on', [W, 'databases'], 0, 1, .4, 'eout');
+  // Swift: by the note, its bird; a second note to the same block; the count 2; a note dropped: 1; the other: 0, the rows clear
+  const SWV = O([DESK.note.x - 30, 0, DESK.note.z - 10], 0, 60, 760);
+  k.camTo([W, 'Swift,'], SWV, 1.2);
+  k.drive('swiftTag', 'on', [W, 'Swift,'], 0, 1, .4, 'eout');
+  k.keys('note2', 'at.a', [W, 'language'], .3, [[0, 0], [1, 1]]); k.keys('count', 'at.a', [W, 'language'], .3, [[0, 0], [1, 1]]);
+  k.keys('note2', 'at.a', [W, 'same'], .4, [[0, 1], [1, 0]]); k.set('count', 'value', [W, 'same'], 1);
+  k.keys('note', 'at.a', [W, 'way:'], .4, [[0, 1], [1, 0]]); k.set('count', 'value', [W, 'way:'], 0);
+  k.set('memory', 'state', [W, 'way:', 0, .3], 8); k.set('memory', 'blk', [W, 'way:', 0, .3], 5);
+  // the stack: the fifth card fills, whole near the centre
+  k.camTo([W, 'it'], STACK5, 1);
+  k.drive('stack', 'filled', [W, 'sweeping.'], 4, 5, .6);
+
+  const lead = (o, p) => k.proj(o, p);
+  k.panel({ on: [A, 'never'], off: [A, 'Java,'], x: 1100, y: 640, w: 440, n: '', tone: 'wrong', title: 'A radical fix', lines: ['never hand memory back at all'], lead: lead(CARDV, [PLACES.ccard.x + 10, 1, PLACES.ccard.z + 18]) });
+  k.panel({ on: [A, 'runtime,'], off: [C, 'Every'], x: 1190, y: 740, w: 380, n: '', title: 'A second program', lines: ['the runtime, beside your memory'], lead: lead(MEM2, [PLACES.runtime.x, 3, PLACES.runtime.z + 40]) });
+  k.panel({ on: [C, 'garbage'], off: [P2, 'The'], x: 1190, y: 740, w: 380, n: '', title: 'Garbage collector', lines: ['keeps what a note can reach'], lead: lead(MEM2, [PLACES.runtime.x, 3, PLACES.runtime.z + 40]) });
+  k.panel({ on: [P2, 'waits.'], off: [P2, 'And'], x: 1060, y: 80, w: 480, n: '', tone: 'wrong', title: 'The price is time', lines: ['the program waits while it walks'], lead: lead(STRIPV, [PLACES.strip.x + 20, 0, PLACES.strip.z]) });
+  k.panel({ on: [W, 'counts'], off: [W, 'it'], x: 60, y: 640, w: 480, n: '', title: 'Swift counts the notes', lines: ['freed the moment none is left'], lead: lead(SWV, [DESK.note.x + 50, 0, DESK.note.z - 50]) });
+};
+CHAPTERS.managed.moments = (k) => [.9, k.at(['a-second-program', 'Go.']).t + .4, k.at(['a-second-program', 'runtime,']).t + 1, k.at(['the-collector', 'stays.']).t, k.at(['the-collector', 'back.']).t + .4, k.at(['the-collector', 'yours.']).t, k.at(['the-pause', 'frame:']).t + .5, k.at(['the-pause', 'alone.']).t, k.at(['where-they-run', 'C#.']).t + .3, k.at(['where-they-run', 'step.']).t, k.at(['where-they-run', 'same']).t + .5, k.at(['where-they-run', 'sweeping.']).t + .7];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

@@ -85,7 +85,17 @@ export function takeKit(chapter) {
   const camTo = (cue, orbit, length = 1.6, ease = 'eio') => keys('camera', 'orbit', cue, length, [[0, null], [1, orbit, ease]]);
   /** A panel of the magazine layer, in frame px, from one cue to another. */
   const panel = (p) => panels.push(p);
-  return { chapter, scenes, t0, length: end - t0, word, at, sceneAt, add, drive, set, keys, camTo, panel, instances, clips, panels, W };
+  /** Where a desk point [x, y, z] lands in the 1600 × 900 frame under an orbit camera (as the players set it). */
+  const proj = (o, P) => {
+    const [tx, ty, tz, yaw, pitch, dist, lens] = o, y = yaw * Math.PI / 180, p = pitch * Math.PI / 180;
+    const d = [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], E = [tx + d[0] * dist, ty + d[1] * dist, tz + d[2] * dist];
+    const u = [-Math.sin(y) * Math.sin(p), Math.cos(p), -Math.cos(y) * Math.sin(p)], f = d.map(v => -v);
+    const r = [f[1] * u[2] - f[2] * u[1], f[2] * u[0] - f[0] * u[2], f[0] * u[1] - f[1] * u[0]];
+    const v = [P[0] - E[0], P[1] - E[1], P[2] - E[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const z = dot(v, f), th = Math.tan(lens * Math.PI / 360);
+    return [Math.round((dot(v, r) / (z * th * 16 / 9) + 1) * 800), Math.round((1 - dot(v, u) / (z * th)) * 450)];
+  };
+  return { chapter, scenes, t0, length: end - t0, word, at, sceneAt, add, drive, set, keys, camTo, panel, proj, instances, clips, panels, W };
 }
 
 // ── The magazine layer: numbered panels in the frame's empty space, as the teardown references set their notes ──

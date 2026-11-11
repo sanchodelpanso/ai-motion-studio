@@ -113,7 +113,7 @@ export const TYPES = {
   note: {
     about: 'The note: a pointer, a slip of paper with an address and a line to the block it points at; dashed when stale, red when it does harm; a +1 chip can travel along it.',
     size: [44, 22], params: { address: { kind: 'text', default: '45' }, to: { kind: 'list', default: [80, 0], about: '[x, z] from its middle where its line ends' }, w: { kind: 'number', default: 72 }, d: { kind: 'number', default: 36 }, turn: { kind: 'number', default: .06, about: 'how far the slip is turned (radians)' } },
-    channels: { stale: num(0, 'over 0.5 its line dashed'), harm: num(0, 'over 0.5 its line solid red'), send: num(0, 'a +1 chip along the line, 0 → 1') },
+    channels: { kept: num(0, 'over 0.5 its line green: the collector found the block reachable'), count: num(-1, 'Swift\'s count of the notes reaching the block, a badge (-1 none)'), stale: num(0, 'over 0.5 its line dashed'), harm: num(0, 'over 0.5 its line solid red'), send: num(0, 'a +1 chip along the line, 0 → 1') },
   },
   numeral: {
     about: 'A big numeral printed on the paper (light serif), one small line of capitals under it; the node is its top left corner.',
@@ -128,7 +128,7 @@ export const TYPES = {
   codecard: {
     about: 'A code card: a white paper card with at most six lines of code in large mono, an optional tag (logo and word), lines marked red or green.',
     size: [90, 50], params: { lines: { kind: 'list', default: [] }, tag: { kind: 'text', default: '' }, logo: { kind: 'asset', default: '' }, size: { kind: 'number', default: 7 }, w: { kind: 'number', default: 0 }, result: { kind: 'text', default: '', about: "'' none; wrong / right / ink: the last line is the answer, shown when out" } },
-    channels: { mark: num(-1, 'a line underlined red'), fix: num(-1, 'a line underlined green'), glow: num(-1, 'a line lit orange (running now)'), out: num(1, 'over 0.5 the answer line shows') },
+    channels: { strike: num(-1, 'a line struck through in red'), mark: num(-1, 'a line underlined red'), fix: num(-1, 'a line underlined green'), glow: num(-1, 'a line lit orange (running now)'), out: num(1, 'over 0.5 the answer line shows') },
   },
   pixels: {
     about: 'The display\'s pixel grid as a flat detail: the like\'s thumb in square pixels, filling from the bottom, or every pixel set in one frame.',
@@ -137,8 +137,8 @@ export const TYPES = {
   },
   strip: {
     about: 'The frame strip: time as evenly spaced ticks, one per picture drawn; a missing tick is a dropped frame.',
-    size: [140, 16], params: { n: { kind: 'number', default: 24 }, w: { kind: 'number', default: 140 }, drop: { kind: 'list', default: [], about: 'indices of dropped ticks' } },
-    channels: { shown: num(24, 'ticks drawn so far'), drops: num(0, 'over 0.5 the dropped ticks show as red gaps'), ok: num(0, 'over 0.5 every tick green') },
+    size: [140, 16], params: { n: { kind: 'number', default: 24 }, w: { kind: 'number', default: 140 }, drop: { kind: 'list', default: [], about: 'indices of dropped ticks' }, barAt: { kind: 'number', default: 10 } },
+    channels: { bar: num(0, 'the collector\'s walk as a grey bar over two ticks, 0 → 1'), shown: num(24, 'ticks drawn so far'), drops: num(0, 'over 0.5 the dropped ticks show as red gaps'), ok: num(0, 'over 0.5 every tick green') },
   },
   stack: {
     about: 'The stack: the map, a column of trade cards (machine code, assembly, C, C++ | Rust, managed, JS/TS, Python, SQL at the top) and the GPU\'s tall card beside it; empty outlines fill in chapter by chapter.',
@@ -182,6 +182,22 @@ export const TYPES = {
     about: 'Two rows of eight cells, FROM C and FROM C++, that slide together and match cell for cell.',
     size: [170, 70], params: { bits: { kind: 'text', default: '10001011' } }, channels: { slide: num(0, 'the rows slide together, 0 → 1'), ok: num(0, 'over 0.5 green, matched'), obj: num(0, 'a small VIDEO card beside them, 0 → 1'), ghost: num(0, 'over 0.5 that card a dashed outline (the chip never finds out)') },
   },
+  runtime: {
+    about: 'The runtime docked onto the memory table: a rail its whole height with an inspector (the garbage collector) that walks it, ticking rows a note still reaches and crossing out rows nobody reaches.',
+    size: [20, 168], params: { rows: { kind: 'number', default: 12 }, rowH: { kind: 'number', default: 12 }, head: { kind: 'number', default: 18 }, keep: { kind: 'list', default: [] }, drop: { kind: 'list', default: [] } },
+    channels: { walk: num(0, 'the inspector down the rail, 0 → 1') },
+  },
+  tabs: {
+    about: 'The managed family\'s card: Java, C#, Kotlin and Go as logo tabs along its top; below, where they run (Android, a bank, a shopping cart).',
+    size: [170, 84], params: { logos: { kind: 'list', default: [] } },
+    channels: { n: num(4, 'tabs shown, 0 → 4'), lit0: num(0, 'tab 1 in orange'), lit1: num(0, 'tab 2 in orange'), lit2: num(0, 'tab 3 in orange'), lit3: num(0, 'tab 4 in orange'), place: num(0, '1: the Android logo; 2: and a bank and a cart') },
+  },
+  gauge: {
+    about: 'A two-bar gauge: PROGRAM, and PROGRAM + RUNTIME at about twice its height.', size: [70, 110], params: {}, channels: { grow: num(1, 'the bars rise, 0 → 1') },
+  },
+  runners: {
+    about: 'Go at the data centre: like dots arriving at a field of tiny runners, each picked up by its own, hundreds at once.', size: [140, 78], params: {}, channels: { go: num(0, 'the wave of dots, 0 → 1.3') },
+  },
 };
 
 // ── The key frames: production.heroShots, each a still request built from the desk ──
@@ -198,9 +214,9 @@ export const mem = (ch = {}, extra = {}, more = {}) => ({ id: 'memory', type: 'm
 export const inset = (ch = {}) => ({ id: 'inset', type: 'inset', about: 'The phone inset.', at: { x: DESK.inset.x, y: 0, z: DESK.inset.z }, ch });
 export const dataCentre = () => [
   { id: 'dc', type: 'datacentre', about: 'The data centre, far away.', at: { x: DESK.datacentre.x, y: 0, z: DESK.datacentre.z } },
-  { id: 'dc-go', type: 'callout', params: { logo: 'go-logo', word: 'Go', w: 62, d: 28 }, at: { x: DESK.datacentre.x - 56, y: 0, z: DESK.datacentre.z + 64 } },
-  { id: 'dc-sql', type: 'callout', params: { word: 'SQL', w: 50, d: 28 }, at: { x: DESK.datacentre.x + 5, y: 0, z: DESK.datacentre.z + 64 } },
-  { id: 'dc-py', type: 'callout', params: { logo: 'python-logo', word: 'Python', w: 84, d: 28 }, at: { x: DESK.datacentre.x + 78, y: 0, z: DESK.datacentre.z + 64 } }];
+  { id: 'dc-go', type: 'callout', params: { logo: 'go-logo', word: 'Go', w: 62, d: 28 }, at: { x: DESK.datacentre.x - 56, y: 0, z: DESK.datacentre.z + 50 } },
+  { id: 'dc-sql', type: 'callout', params: { word: 'SQL', w: 50, d: 28 }, at: { x: DESK.datacentre.x + 5, y: 0, z: DESK.datacentre.z + 50 } },
+  { id: 'dc-py', type: 'callout', params: { logo: 'python-logo', word: 'Python', w: 84, d: 28 }, at: { x: DESK.datacentre.x + 78, y: 0, z: DESK.datacentre.z + 50 } }];
 // the processor on the logic board (phone closed)
 export const CHIPW = { x: DESK.phone.x + 10, z: DESK.phone.z - 44 };
 export const C1W = { x: DESK.silicon.x - 74, z: DESK.silicon.z + 41 }, C2W = { x: DESK.silicon.x - 4, z: DESK.silicon.z + 41 };
