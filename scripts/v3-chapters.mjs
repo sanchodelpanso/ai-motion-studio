@@ -31,14 +31,74 @@ function hookDesk(k, { silicon = true } = {}) {
 // the memory table: where it lies, its left edge, and the package it unfolds from (lifted off the open chip)
 const MEMT = { x: DESK.memory.x, z: DESK.memory.z, left: DESK.memory.x - MEM.w / 2, d: MEM.head + MEM_ROWS.length * MEM.rh + 6 };
 const MEM_PKG = [CHIP_APART[0], CHIP_APART[1] + 23.3, CHIP_APART[2]];
-const memNode = (k, ch = {}, params = {}) => k.add({ id: 'memory', type: 'memtable', about: 'The memory table: the memory package unfolded.', params: { rows: MEM_ROWS, blocks: [[ROW.program, 3, 'PROGRAM', 'grey'], [ROW.likes, 1, 'LIKES', '']], ...params }, at: { x: MEMT.x, z: MEMT.z } });
+const L = ROW.like, BLANK = [[L, '00000000', ''], [L + 1, '00000000', ''], [L + 2, '00000000', ''], [L + 3, '00000000', '']];
+const MEM_SETS = {
+  edits: [[ROW.likes, '00101010', '42']],
+  // the rows your like's block holds: empty and waiting (1), your like (2), a stranger's message (3), overwritten by the +1 (4)
+  states: [BLANK, [[L, '00101010', '42'], [L + 1, '01111001', 'you'], [L + 2, '01110110', 'vid'], [L + 3, '00001001', '9:41']], [[L, '01000111', 'G'], [L + 1, '01110010', 'r'], [L + 2, '01100101', 'e'], [L + 3, '01100001', 'a']], [[L, '01000111', 'G'], [L + 1, '01110010', 'r'], [L + 2, '01100110', 'f'], [L + 3, '01100001', 'a']]],
+  blockSets: [[[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', '']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, 'YOUR LIKE', 'signal']], [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', ''], [L, 4, "A STRANGER'S MESSAGE", 'blue']]],
+};
+const memNode = (k, ch = {}, params = {}) => k.add({ id: 'memory', type: 'memtable', about: 'The memory table: the memory package unfolded.', params: { rows: MEM_ROWS, blocks: [[ROW.program, 3, 'PROGRAM', 'grey'], [ROW.likes, 1, 'LIKES', '']], ...MEM_SETS, ...params }, at: { x: MEMT.x, z: MEMT.z } });
 // the bus from a memory row into Core 1's input cells, along the front of the silicon
 const busPoints = (row) => { const rz = memRowZ(row); return [[0, 0], [-22, 0], [-22, 95 - rz], [C1W.x - MEMT.left, 95 - rz], [C1W.x - MEMT.left, C1W.z + 36 - rz]]; };
 // the end state of the hook: phone apart, the layers above the board cleared, its chip open, the silicon out (SUBTRACT, 42 − 1)
 function afterHook(k) {
   for (const [ch, v] of [['open', 1], ['clear', 0], ['chip', 1], ['dieOut', 1], ['liked', 1], ['count', 42]]) k.set('phone', ch, 0, v);
-  for (const [ch, v] of [['cells', 1], ['pat', 1], ['op', 1], ['a', 42], ['b', 1], ['res', 41], ['path', 3], ['labels', 1]]) k.set('silicon', ch, 0, v);
+  // the silicon at rest between its uses (no orange unless it is what the story is on)
+  for (const [ch, v] of [['cells', 0], ['pat', 0], ['op', 0], ['a', -1], ['b', -1], ['res', -1], ['path', 0], ['labels', 1]]) k.set('silicon', ch, 0, v);
 }
+
+// ── The desk through the video: every thing on it from the chapter it first appears, in the state that chapter left
+// it in (each chapter's take starts from this, then changes state on its words) ──
+const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
+const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
+export const PLACES = {
+  ccard: { x: -205, z: 250 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 },
+  kernel: { x: -110, z: -150 },
+};
+function persist(k, chapter) {
+  const n = ORDER.indexOf(chapter), after = (c) => ORDER.indexOf(c) < n;
+  // the hook: the phone apart (its chip open), the silicon out, the stack, the teardown's tags (grey), the data centre and its road
+  hookDesk(k); afterHook(k);
+  k.add({ id: 'dot', type: 'like', about: 'The like.', params: { r: 1.8 }, at: { x: CHIP_APART[0] - 1, y: CHIP_APART[1] + 1.2, z: CHIP_APART[2] + 14 } }); k.set('dot', 'on', 0, 0);
+  for (const [id, logo, word, layer, side, dz] of TEARDOWN_TAGS) { k.add(layerTag(id, logo, word, layer, side, dz)); k.set(id, 'grey', 0, 1); }
+  for (const nd of dataCentre()) { k.add(nd); if (nd.type === 'callout') k.set(nd.id, 'grey', 0, 1); }
+  k.add({ id: 'road', type: 'route', about: 'The like\'s road from the antenna to the data centre.', params: { points: ROAD }, at: { x: ANTENNA.x, z: ANTENNA.z } });
+  k.set('stack', 'named', 0, 1); k.set('stack', 'filled', 0, Math.max(0, [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10][n - 1] ?? 0));
+  if (!after('hook')) return;
+  // machine code and assembly: the memory table, the counter, its bus, the coding sheet, listing, assembler, the two-chip card, the inset
+  memNode(k, {}, { blocks: [[ROW.program, 3, 'MACHINE CODE', 'grey'], [ROW.likes, 1, 'LIKES', '']] });
+  k.set('phone', 'memOut', 0, 1); k.set('memory', 'edit', 0, 1);
+  k.add({ id: 'counter', type: 'counter', about: 'The counter plate.', at: { x: 300, z: 72 } }); k.set('counter', 'row', 0, 42);
+  k.add({ id: 'bus', type: 'route', about: 'The bus from memory into Core 1.', params: { points: busPoints(ROW.program), col: 'signal', r: .9, gap: 2.8, dotR: 2 }, at: { x: MEMT.left, z: memRowZ(ROW.program) } });
+  k.add({ id: 'inset', type: 'inset', about: 'The phone inset.', at: { x: DESK.inset.x, z: DESK.inset.z } }); k.set('inset', 'count', 0, 42);
+  k.add({ id: 'sheet', type: 'sheet', about: 'The coding sheet.', params: { rows: ['11100101', '10001011', '11100100', '01011000', '11010010', '00101001', '10110000', '01100001'], first: 40 }, at: { x: 475, z: 155 } }); k.set('sheet', 'words', 0, 1);
+  k.add({ id: 'listing', type: 'codecard', about: 'The ARM listing.', params: { tag: 'ARM assembly', lines: ['LDR w1, [x0]', 'ADD w1, w1, #1', 'STR w1, [x0]'], size: 8 }, at: { x: 185, z: 165 } });
+  k.add({ id: 'asm', type: 'assembler', about: 'The assembler.', params: { words: ['ADD', 'LDR', 'STR'] }, at: { x: 322, z: 160 } });
+  k.add({ id: 'feed', type: 'route', about: 'The assembler\'s cells to memory.', params: { points: [[0, 0], [10, 0], [10, memRowZ(ROW.program + 1) - 160]], col: 'signal', r: .8 }, at: { x: 380, z: 160 } });
+  k.add({ id: 'two', type: 'chipcompare', about: 'Two chip families, a drawing.', at: { x: 205, z: -178 } });
+  for (const id of ['bus', 'feed']) k.set(id, 'quiet', 0, 1);
+  if (!after('c')) return;
+  cNodes(k);
+  k.set('compiler', 'run', 0, 5); k.set('compiler', 'ok', 0, 1); k.set('two', 'ok', 0, 1);
+  k.set('memory', 'blk', 0, 3); k.set('memory', 'state', 0, 3); k.set('note', 'stale', 0, 1);
+  for (const id of ['exitA', 'exitB']) k.set(id, 'quiet', 0, 1);
+}
+// C's things on the desk: the C card and its 1972 callout, the compiler and its two exits, the note, the kernel callout
+function cNodes(k) {
+  k.add({ id: 'ccard', type: 'codecard', about: 'The line of C.', params: { logo: 'c-logo-2', tag: 'C', lines: ['likes = likes + 1;'], size: 11 }, at: PLACES.ccard });
+  k.add({ id: 'bell', type: 'callout', about: 'When and where C was made.', params: { logo: 'bell-labs-logo', lw: 3.2, word: '1972', w: 130, d: 34 }, at: PLACES.bell });
+  k.add({ id: 'compiler', type: 'compiler', about: 'The compiler: the chapter\'s machine, on the paper for the rest of the video.', at: PLACES.compiler });
+  k.add({ id: 'exitA', type: 'route', about: 'The compiler\'s first exit, to the phone\'s chip.', params: { points: EXIT_A, col: 'signal', r: .8 }, at: EXIT_AT.a });
+  k.add({ id: 'exitB', type: 'route', about: 'The compiler\'s second exit, to the Intel column.', params: { points: EXIT_B, col: 'signal', r: .8 }, at: EXIT_AT.b });
+  k.add({ id: 'note', type: 'note', about: 'The note: a pointer, a locker number on a slip of paper.', params: { address: '47', to: [MEMT.x + MEM.w / 2 - DESK.note.x, memRowZ(ROW.like + 2) - DESK.note.z] }, at: { x: DESK.note.x, z: DESK.note.z } });
+  k.add({ id: 'kernel', type: 'callout', about: 'The kernel: written in C.', params: { logo: 'c-logo-2', word: 'Kernel · written in C', w: 150, d: 34, to: [100, -9, 4] }, at: { x: CHIP_APART[0] - 115, y: CHIP_APART[1] + 9, z: CHIP_APART[2] - 8 } });
+  ['linux-logo', 'android-logo', 'apple-logo', 'windows-logo'].forEach((lg, i) => k.add({ id: `os${i}`, type: 'callout', about: 'An operating system whose core is C.', params: { logo: lg, word: '', w: 34, d: 34 }, at: { x: CHIP_APART[0] - 172 + i * 38, y: CHIP_APART[1] + 9, z: CHIP_APART[2] + 30 } }));
+}
+// the compiler's exits: one up to the phone's chip (on the paper under it), one along the desk to the two-chip card's Intel column
+const EXIT_AT = { a: { x: 100, z: PLACES.compiler.z - 48 }, b: { x: PLACES.compiler.x + 150, z: PLACES.compiler.z + 14 } };
+const EXIT_A = [[0, 0], [0, -114], [-80, -114], [-80, -150]];
+const EXIT_B = [[0, 0], [400, 0], [400, -382], [155, -382], [155, -398], [55, -398]];
 
 export const CHAPTERS = {
   // ── 1 · One like: the tap, the teardown, the chip that reads none of it, a pattern opens a path, why so many ──
@@ -212,7 +272,7 @@ CHAPTERS.machine = (k) => {
   k.drive('silicon', 'path', [S, 'next.'], 0, 3, .6, 'linear');
   k.set('counter', 'row', [S, 'next.', 1], 42); k.set('memory', 'hot', [S, 'next.', 1], ROW.program + 2);
   k.drive('bus', 'k', [S, 'next.', 1], 0, 1, .4, 'eio');
-  k.set('bus', 'dot', [S, 'This'], 0);
+  k.set('bus', 'dot', [S, 'This'], 0); k.set('bus', 'quiet', [H, 'first'], 1);
   // this is machine code: the program rows take the orange and the heading MACHINE CODE
   k.set('memory', 'hot', [S, 'machine'], -1); k.set('memory', 'swap', [S, 'machine'], 1);
   // every app: pull back to the board, the silicon and the table; the storage chip lights, tagged by the YouTube logo
@@ -247,7 +307,7 @@ CHAPTERS.machine = (k) => {
   k.keys('asm', 'at.a', [A, 'small'], .4, [[0, 0], [1, 1]]);
   k.camTo([A, 'assembler,'], O([322, 0, 162], -4, 62, 560), 1.2);
   k.drive('asm', 'run', [A, 'looks'], 0, 1, 1.6, 'linear');
-  k.drive('feed', 'draw', [A, 'writes'], 0, 1, .6, 'eout');
+  k.drive('feed', 'draw', [A, 'writes'], 0, 1, .6, 'eout'); k.set('feed', 'quiet', [T, 'But'], 1);
   k.set('memory', 'hot', [A, 'writes'], ROW.program + 1);
   k.drive('asm', 'run', [A, 'you.'], 1, 3, 1.6, 'linear');
   k.set('listing', 'glow', [A, 'you.'], 0); k.set('sheet', 'hot', [A, 'you.'], 0);
@@ -282,5 +342,82 @@ CHAPTERS.machine = (k) => {
   k.panel({ on: [T, 'family'], off: null, x: 60, y: 70, w: 480, n: 2, title: 'One family of chips', lines: ['Arm patterns are noise to Intel', 'every program written twice'] });
 };
 CHAPTERS.machine.moments = (k) => [k.at(['in-memory', 'chip']).t + 1.2, k.at(['in-memory', 'does']).t + 1.2, k.at(['in-memory', 'like']).t, k.at(['by-hand', 'few']).t + 1.2, k.at(['by-hand', 'cell']).t + .4, k.at(['by-hand', 'crashes']).t + .6, k.at(['assembly', 'add.']).t + .3, k.at(['assembly', 'writes']).t + .3, k.at(['assembly', 'steps,']).t, k.at(['assembly', 'read']).t + .5, k.at(['two-walls', 'millions']).t + .8, k.at(['two-walls', 'noise']).t + 1];
+
+CHAPTERS.c = (k) => {
+  const O1 = 'one-line', U = 'under-your-thumb', B = 'borrowed-memory', S = 'the-stranger';
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through C.', at: { x: 0, y: 0 }, params: { orbit: O([DESK.stack.x + 10, 0, DESK.stack.z + 90], -8, 58, 760) } });
+  persist(k, 'c'); cNodes(k);
+  k.add({ id: 'num', type: 'numeral', about: 'Seventy percent.', params: { text: '70%', sub: 'SERIOUS SECURITY BUGS', logos: ['microsoft-logo', 'google-chrome-logo'], size: 56, tone: 'wrong', w: 170 }, at: { x: DESK.numeral.x, z: DESK.numeral.z } });
+  for (const id of ['ccard', 'compiler', 'note', 'num']) hidden(k, id);
+  for (const id of ['bell', 'kernel', 'os0', 'os1', 'os2', 'os3']) k.set(id, 'on', 0, 0);
+  k.set('exitA', 'draw', 0, 0); k.set('exitB', 'draw', 0, 0); k.set('compiler', 'run', 0, 0);
+  k.set('memory', 'blk', 0, 1); k.set('memory', 'state', 0, 0);
+
+  // a language called C: its card, one line, the subject; 1972 · Bell Labs beside it
+  k.camTo([O1, 'In'], O([PLACES.ccard.x + 25, 0, PLACES.ccard.z + 20], -6, 60, 640), 1.6);
+  k.keys('ccard', 'at.a', [O1, 'nineteen'], .4, [[0, 0], [1, 1]]);
+  k.drive('bell', 'on', [O1, 'Bell'], 0, 1, .5, 'eout');
+  k.set('ccard', 'glow', [O1, 'Write'], 0);
+  // a compiler: the camera carries the line to it and comes in close; cut into pieces, a tree, steps
+  k.keys('compiler', 'at.a', [O1, 'close'], .4, [[0, 0], [1, 1]]);
+  k.camTo([O1, 'maths.'], O([PLACES.compiler.x, 0, PLACES.compiler.z], -4, 62, 740), 1.4);
+  k.drive('compiler', 'run', [O1, 'translator'], 0, 1, .7, 'linear');
+  k.drive('compiler', 'run', [O1, 'compiler'], 1, 4, 1.8, 'linear');
+  k.set('ccard', 'glow', [O1, 'turns'], -1);
+  // whatever chip you have: two exits, two different rows of cells, a dot out along each; both run, green
+  k.drive('compiler', 'run', [O1, 'whatever'], 4, 5, .4, 'linear');
+  for (const id of ['exitA', 'exitB']) { k.drive(id, 'draw', [O1, 'whatever'], 0, 1, .8, 'eout'); k.set(id, 'dot', [O1, 'whatever'], 1); k.drive(id, 'k', [O1, 'whatever'], 0, .35, 1.2, 'eio'); k.set(id, 'dot', [U, 'C'], 0); }
+  k.set('two', 'ok', [O1, 'have.'], 1); k.set('compiler', 'ok', [O1, 'have.'], 1);
+  for (const id of ['exitA', 'exitB']) k.set(id, 'quiet', [U, 'C'], 1);
+
+  // under your thumb: the board fills the frame (the layers above lifted); the tap replays from the display's connector to the processor
+  k.drive('phone', 'clear', [U, 'C'], 0, 1, 1.4);
+  for (const [id] of TEARDOWN_TAGS) k.drive(id, 'on', [U, 'C'], 1, 0, .4);
+  k.camTo([U, 'C'], O([CHIP_APART[0] - 45, CHIP_APART[1], CHIP_APART[2] + 12], -12, 52, 430), 1.8);
+  const CONN = [-26 + E[0], CHIP_APART[1] + 1.2, -16 + E[2]];
+  k.drive('dot', 'on', [U, 'felt'], 0, 1, .3, 'eout');
+  k.keys('dot', 'at.sc', [U, 'felt'], .3, [[0, 2], [1, 2]]);
+  k.keys('dot', 'at.x', [U, 'felt'], 1.6, [[0, CONN[0]], [.5, CONN[0] + 20], [1, CHIP_APART[0] - 1, 'eio']]);
+  k.keys('dot', 'at.z', [U, 'felt'], 1.6, [[0, CONN[2]], [.5, CONN[2] - 4], [1, CHIP_APART[2] + 12, 'eio']]);
+  k.keys('dot', 'at.y', [U, 'felt'], 1.6, [[0, CONN[1]], [1, CONN[1]]]);
+  k.drive('phone', 'lit', [U, 'written'], 0, 1, .4);
+  k.drive('kernel', 'on', [U, 'written'], 0, 1, .5, 'eout');
+  [['nearly'], ['every'], ['operating'], ['system.', 1]].forEach(([w, nth], i) => k.drive(`os${i}`, 'on', [U, w, nth ?? 0], 0, 1, .4, 'eout'));
+  // including memory: the layers come back down; the camera returns to the memory table, its block empty and waiting
+  k.drive('phone', 'lit', [U, 'Including'], 1, 0, .4);
+  for (const id of ['kernel', 'os0', 'os1', 'os2', 'os3']) k.drive(id, 'on', [U, 'Including'], 1, 0, .4);
+  k.drive('phone', 'clear', [U, 'Including'], 1, 0, 1.6);
+  for (const [id] of TEARDOWN_TAGS) k.drive(id, 'on', [U, 'memory.'], 0, 1, .5);
+  const MEMV = O([MEMT.x + 50, 0, MEMT.z + 4], 0, 62, 800);
+  k.camTo([U, 'Including'], MEMV, 1.6);
+  k.set('memory', 'state', [U, 'memory.'], 1);
+
+  // memory by hand: ask for a block: four rows take a tint, YOUR LIKE; a note with its locker number, its line to the block
+  k.set('memory', 'state', [B, 'ask'], 2); k.set('memory', 'blk', [B, 'ask'], 2);
+  k.keys('note', 'at.a', [B, 'address:'], .4, [[0, 0], [1, 1]]); k.set('note', 'stale', 0, 0);
+  // hand the block back: the tint drains, the rows are blank; nothing takes away the note: its line, now dashed
+  k.set('memory', 'state', [B, 'hand'], 1); k.set('memory', 'blk', [B, 'hand'], 1);
+  k.set('note', 'stale', [B, 'nothing'], 1);
+
+  // the stranger: the same block given to someone else: a new tint, a new label
+  // the stranger: held close on the table through the hand-over and the write; back only for the number
+  k.set('memory', 'state', [S, 'someone'], 3); k.set('memory', 'blk', [S, 'someone'], 3);
+  // writes your like: the note's line turns solid red, a +1 travels it and overwrites a row; the inset's message breaks
+  k.set('note', 'harm', [S, 'writes'], 1); k.drive('note', 'send', [S, 'writes'], 0, 1, 1.8, 'eio');
+  k.set('memory', 'state', [S, 'lands'], 4); k.set('memory', 'bad', [S, 'lands'], ROW.like + 2);
+  k.camTo([S, 'This'], O([470, 0, -60], 0, 56, 1750), 1.6);
+  k.set('inset', 'broken', [S, 'lands'], 1);
+  // seventy percent; then the stack's third card: C
+  k.keys('num', 'at.a', [S, 'seventy'], .5, [[0, 0], [1, 1]]);
+  k.camTo([S, 'large'], O([DESK.stack.x - 5, 0, DESK.stack.z + 82], -4, 62, 520), 1.2);
+  k.drive('stack', 'filled', [S, 'C'], 2, 3, .5);
+
+  k.panel({ on: [O1, 'Write'], off: [O1, 'whatever'], x: 1060, y: 650, w: 480, n: '', title: 'The deal', lines: ['write the idea once', 'a compiler writes the patterns for each chip'] });
+  k.panel({ on: [U, 'small,'], off: [U, 'Including'], x: 60, y: 70, w: 520, n: '', title: 'Small · fast · hides nothing', lines: ['the core of nearly every operating system'] });
+  k.panel({ on: [S, 'lands'], off: [S, 'large'], x: 1240, y: 50, w: 330, n: '', tone: 'wrong', title: 'On the phone', lines: ['@mara_k: "Grfat video!"', 'one letter of a stranger\'s message, overwritten'] });
+  k.panel({ on: [B, 'ask'], off: [S, 'A'], x: 1060, y: 620, w: 500, n: 1, title: 'Ask for a block', lines: ['you get its address: a note'] });
+  k.panel({ on: [B, 'hand'], off: [S, 'A'], x: 1060, y: 750, w: 500, n: 2, title: 'Hand it back', lines: ['the note is still yours'] });
+};
+CHAPTERS.c.moments = (k) => [k.at(['one-line', 'Bell']).t + .8, k.at(['one-line', 'turns']).t + 1.6, k.at(['one-line', 'have.']).t + .4, k.at(['under-your-thumb', 'thumb,']).t, k.at(['under-your-thumb', 'system.']).t + .4, k.at(['under-your-thumb', 'memory.']).t + .6, k.at(['borrowed-memory', 'it.']).t, k.at(['borrowed-memory', 'note.']).t + .3, k.at(['the-stranger', 'else.']).t + .3, k.at(['the-stranger', 'data.']).t, k.at(['the-stranger', 'percent']).t + .8, k.at(['the-stranger', 'programs.']).t + .3];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

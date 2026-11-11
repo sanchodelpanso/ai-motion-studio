@@ -9,7 +9,7 @@
 const CARDS = [
   { id: 'mc', floor: 0, name: 'MACHINE CODE', logos: [], plus: 'every switch yours', minus: 'unreadable' },
   { id: 'asm', floor: 1, name: 'ASSEMBLY', logos: [], plus: 'words for patterns', minus: 'one chip only' },
-  { id: 'c', floor: 2, name: 'C', logos: ['c-logo-2'], plus: 'fast, near the metal', minus: 'memory by hand' },
+  { id: 'c', floor: 2, name: 'C', logos: ['c-logo-2'], plus: 'any chip, full speed', minus: 'memory by hand' },
   { id: 'cpp', floor: 3, half: 0, name: 'C++', logos: ['c-logo'], plus: 'things, not numbers', minus: 'huge and sharp' },
   { id: 'managed', floor: 4, name: 'JAVA · C# · KOTLIN · GO · SWIFT', logos: ['java-logo', 'c-logo-3', 'kotlin-logo', 'go-logo', 'swift-logo'], plus: 'memory handled', minus: 'pauses' },
   { id: 'rust', floor: 3, half: 1, name: 'RUST', logos: ['rust-logo'], plus: 'checked before it runs', minus: 'a strict checker' },
@@ -57,8 +57,8 @@ function build(p) {
         for (const id of ls) { logo(c, id, x, 3, lsz, lsz, s.dim ? '#c9c6be' : undefined); x += lsz + 1.6; }
         const nameSize = k.name.length > 14 ? 5.2 : half ? 7.4 : 8.6;
         txt(c, k.name, ls.length ? x + 1 : 4, 3 + Math.max(lsz, 9) * .78, nameSize, { font: 'cond', weight: 800, col: ink2, max: cw - x - 4 });
-        txt(c, '+ ' + k.plus, 4, cd - 9.4, half ? 4.4 : 5, { font: 'cond', weight: 700, col: s.dim ? soft : P.right, max: cw - 8 });
-        txt(c, '− ' + k.minus, 4, cd - 3.2, half ? 4.4 : 5, { font: 'cond', weight: 700, col: s.dim ? soft : P.wrong, max: cw - 8 });
+        txt(c, '+ ' + k.plus, 4, cd - 10.4, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.right, max: cw - 8 });
+        txt(c, '− ' + k.minus, 4, cd - 3.2, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.wrong, max: cw - 8 });
       }
       if (s.lit) { c.strokeStyle = P.signal; c.lineWidth = 1.4; rr(c, .7, .7, cw - 1.4, cd - 1.4, 1.5); c.stroke(); }
     };

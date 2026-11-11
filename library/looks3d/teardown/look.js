@@ -969,10 +969,10 @@ function videoPage(c, w, h, s) {
   if (cm.broken) {
     // a character overwritten: the text breaks where the stray write landed
     const [a, b] = [cm.text.slice(0, cm.broken), cm.text.slice(cm.broken + 1)];
-    const wa = txt(c, a, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: white });
-    c.fillStyle = '#ff5a5f'; c.fillRect(tx + wa + .4 * u, ty - 3 * u, 2.4 * u, 3.4 * u);
-    txt(c, '?', tx + wa + 1.6 * u, ty - .3 * u, 2.6 * u, { font: 'sans', weight: 800, col: '#0f0f0f', align: 'center' });
-    txt(c, b, tx + wa + 3.2 * u, ty, 3.4 * u, { font: 'sans', weight: 500, col: white });
+    // the stray write changed one letter: it shows in red
+    const wa = txt(c, a, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });
+    const wb = txt(c, cm.with || 'f', tx + wa, ty, 3.4 * u, { font: 'sans', weight: 800, col: '#ff4d55' });
+    txt(c, b, tx + wa + wb, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });
   } else txt(c, cm.text, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: white });
   y += 18 * u;
   const nx = Math.max(0, Math.min(1, S.next ?? 0));

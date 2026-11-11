@@ -25,7 +25,7 @@ export const DESK = {
   explode: [-8, 58, -26],                      // one layer's step when the phone is apart (up, a little back and left)
   silicon: { x: 210, z: -30 },                 // the detail view of the die (220 × 160), right of the phone
   memory: { x: 445, z: -10 },                  // the memory table (180 × 144), right of the silicon
-  note: { x: 395, z: 105 },                    // the note, in front of the memory table
+  note: { x: 610, z: 20 },                     // the note, on clear paper right of the memory table
   cards: { x: -10, z: 190 },                   // code cards and the compiler, in front of the phone
   jsCard: { x: 330, z: -330 },                 // the JavaScript card, behind the phone inset
   ruleCard: { x: 40, z: -175 },                // the GPU's rule card, behind the phone
@@ -34,7 +34,7 @@ export const DESK = {
   stack: { x: -250, z: 0 },                    // the stack of trade cards, left
   inset: { x: 360, z: -212 },                  // the phone inset (72 × 150), upper right
   datacentre: { x: 640, z: -150 },             // the data-centre inset (120 × 80), far right
-  numeral: { x: 555, z: -60 },                 // where a chapter's big numeral is printed, right of the memory table
+  numeral: { x: 570, z: 80 },                 // where a chapter's big numeral is printed, right of the memory table
 };
 // the like's road from the antenna (the phone's top right) along a clear lane at z −122 (between the silicon and the
 // cards, inset and strip behind it) to the data centre
@@ -44,7 +44,7 @@ export const ROAD = [[0, 0], [0, -56], [DESK.datacentre.x - 60 - ANTENNA.x, -56]
 export const MEM_ROWS = [['38', '00000000', ''], ['39', '01011000', ''], ['40', '11100101', ''], ['41', '10001011', ''], ['42', '11100100', ''], ['43', '00000000', ''], ['44', '00101001', '41'], ['45', '00101010', '42'], ['46', '01111001', 'you'], ['47', '01110110', 'vid'], ['48', '00001001', '9:41'], ['49', '00000000', '']];
 // the rows by what they hold: the program (LDR, ADD, STR), the like count, and your like's record (later a stranger's message)
 export const ROW = { first: 38, program: 2, likes: 6, like: 7 };
-export const MEM = { w: 180, rh: 12, head: 18 }, memRowZ = (i) => DESK.memory.z - (MEM.head + MEM_ROWS.length * MEM.rh + 6) / 2 + MEM.head + i * MEM.rh + MEM.rh / 2;
+export const MEM = { w: 200, rh: 12, head: 18 }, memRowZ = (i) => DESK.memory.z - (MEM.head + MEM_ROWS.length * MEM.rh + 6) / 2 + MEM.head + i * MEM.rh + MEM.rh / 2;
 
 // ── The parts' types (what a take and the chat read of each; their code is <type>.js beside the graph) ──
 const num = (d, about) => ({ kind: 'number', default: d, about });
@@ -78,14 +78,14 @@ export const TYPES = {
   callout: {
     about: 'A callout tag: a small paper card with a real logo and one word, and a thin leader line to the point it names.',
     size: [60, 24],
-    params: { logo: { kind: 'asset', default: '', about: 'the logo\'s asset id' }, word: { kind: 'text', default: '' }, w: { kind: 'number', default: 60 }, d: { kind: 'number', default: 24 }, to: { kind: 'list', default: [], about: 'where its leader line ends, [x, y, z] from its middle' } },
+    params: { logo: { kind: 'asset', default: '', about: 'the logo\'s asset id' }, lw: { kind: 'number', default: 1, about: 'the logo\'s width, in heights (a wide lockup)' }, word: { kind: 'text', default: '' }, w: { kind: 'number', default: 60 }, d: { kind: 'number', default: 24 }, to: { kind: 'list', default: [], about: 'where its leader line ends, [x, y, z] from its middle' } },
     channels: { on: num(1, 'switched on, 0 → 1'), grey: num(0, 'over 0.5 its logo and word grey') },
   },
   route: {
     about: 'A dotted ink line on the paper along points (the like\'s road from the antenna to an inset), the like\'s dot riding it.',
     size: [100, 10],
     params: { points: { kind: 'list', default: [[0, 0], [100, 0]], about: '[[x, z], …] from its place' }, col: { kind: 'text', default: '', about: "'' ink, 'signal' orange" }, r: { kind: 'number', default: .7 }, gap: { kind: 'number', default: 3.2 }, dotR: { kind: 'number', default: 2.4 } },
-    channels: { draw: num(1, 'how much of the line is drawn, 0 → 1'), dot: num(0, 'over 0 the like\'s dot rides it'), k: num(0, 'where the dot is along it, 0 → 1') },
+    channels: { quiet: num(0, 'over 0.5 its dots in soft ink (its moment has passed)'), draw: num(1, 'how much of the line is drawn, 0 → 1'), dot: num(0, 'over 0 the like\'s dot rides it'), k: num(0, 'where the dot is along it, 0 → 1') },
   },
   datacentre: {
     about: 'The data centre as a flat ink inset on the paper: a framed panel headed DATA CENTRE with a row of server racks.',
@@ -107,17 +107,17 @@ export const TYPES = {
   memtable: {
     about: 'The memory table: the memory package unfolded on the paper; one row per address (address, eight cells lit or dark, the value), rows grouped into tinted, labelled blocks.',
     size: [180, 144],
-    params: { rows: { kind: 'list', default: [], about: '[[address, bits, value], …]' }, blocks: { kind: 'list', default: [], about: '[[first row, count, label, tone, label after, tone after], …]' }, edits: { kind: 'list', default: [], about: '[[row, bits, value], …] shown when edit is on' }, w: { kind: 'number', default: 180 }, rowH: { kind: 'number', default: 12 } },
-    channels: { swap: num(0, 'over 0.5 the blocks show their after label and tone'), hot: num(-1, 'a row framed orange'), bad: num(-1, 'a row framed red'), edit: num(0, 'over 0.5 the edits show (in red)') },
+    params: { rows: { kind: 'list', default: [], about: '[[address, bits, value], …]' }, blocks: { kind: 'list', default: [], about: '[[first row, count, label, tone, label after, tone after], …]' }, edits: { kind: 'list', default: [], about: '[[row, bits, value], …] shown when edit is on' }, states: { kind: 'list', default: [], about: 'lists of [[row, bits, value], …], one per state' }, blockSets: { kind: 'list', default: [], about: 'lists of blocks, one per blk' }, w: { kind: 'number', default: 180 }, rowH: { kind: 'number', default: 12 } },
+    channels: { swap: num(0, 'over 0.5 the blocks show their after label and tone'), hot: num(-1, 'a row framed orange'), bad: num(-1, 'a row framed red'), edit: num(0, 'over 0.5 the edits show (in red)'), state: num(0, 'n > 0: the rows of states[n − 1] put in'), blk: num(0, 'n > 0: the blocks of blockSets[n − 1]') },
   },
   note: {
     about: 'The note: a pointer, a slip of paper with an address and a line to the block it points at; dashed when stale, red when it does harm; a +1 chip can travel along it.',
-    size: [44, 22], params: { address: { kind: 'text', default: '0x7F40' }, to: { kind: 'list', default: [80, 0], about: '[x, z] from its middle where its line ends' }, w: { kind: 'number', default: 44 }, d: { kind: 'number', default: 22 } },
+    size: [44, 22], params: { address: { kind: 'text', default: '45' }, to: { kind: 'list', default: [80, 0], about: '[x, z] from its middle where its line ends' }, w: { kind: 'number', default: 72 }, d: { kind: 'number', default: 36 }, turn: { kind: 'number', default: .06, about: 'how far the slip is turned (radians)' } },
     channels: { stale: num(0, 'over 0.5 its line dashed'), harm: num(0, 'over 0.5 its line solid red'), send: num(0, 'a +1 chip along the line, 0 → 1') },
   },
   numeral: {
     about: 'A big numeral printed on the paper (light serif), one small line of capitals under it; the node is its top left corner.',
-    size: [80, 50], params: { text: { kind: 'text', default: '42' }, suffix: { kind: 'text', default: '' }, sub: { kind: 'text', default: '' }, tone: { kind: 'text', default: '' }, size: { kind: 'number', default: 40 }, font: { kind: 'text', default: 'serif' }, w: { kind: 'number', default: 0 } },
+    size: [80, 50], params: { logos: { kind: 'list', default: [], about: 'logos after the sub line' }, text: { kind: 'text', default: '42' }, suffix: { kind: 'text', default: '' }, sub: { kind: 'text', default: '' }, tone: { kind: 'text', default: '' }, size: { kind: 'number', default: 40 }, font: { kind: 'text', default: 'serif' }, w: { kind: 'number', default: 0 } },
     channels: { on: num(1, 'printed in, 0 → 1'), value: num(-1, 'a number shown counting in place of text (with suffix); -1 the text') },
   },
   inset: {
@@ -167,7 +167,12 @@ export const TYPES = {
   chipcompare: {
     about: 'Two chip families side by side as a flat comparison table: two logos and captions, one word, two rows of cells that do not match; the phone\'s rows slide across and read as noise.',
     size: [150, 86], params: { left: { kind: 'list', default: [] }, right: { kind: 'list', default: [] }, word: { kind: 'text', default: 'ADD' } },
-    channels: { slide: num(0, 'the phone\'s rows slide into the second column, 0 → 1'), noise: num(0, 'over 0.5 they read as noise there (red)') },
+    channels: { slide: num(0, 'the phone\'s rows slide into the second column, 0 → 1'), noise: num(0, 'over 0.5 they read as noise there (red)'), ok: num(0, 'over 0.5 each column\'s own cells green, 42 under both') },
+  },
+  compiler: {
+    about: 'The compiler, the C chapter\'s machine printed on the paper (it stays for the rest of the video): a line in at the left, cut into pieces, hung as a tree, flattened into steps, cells out by two exits; later an EXPAND stage (C++) and a CHECK gate (Rust).',
+    size: [300, 96], params: { line: { kind: 'text', default: 'likes = likes + 1;' }, tokens: { kind: 'list', default: [] }, steps: { kind: 'list', default: [] }, exits: { kind: 'list', default: [] }, w: { kind: 'number', default: 300 } },
+    channels: { run: num(0, '0 → 5: the line in, cut, tree, steps, cells out (the stage at work framed orange)'), extra: num(0, 'over 0.5 the EXPAND stage (C++)'), gate: num(0, 'over 0.5 the CHECK gate (Rust)'), refuse: num(0, 'over 0.5 the gate shut, red: nothing leaves'), pass: num(0, 'over 0.5 the gate open, green'), ok: num(0, 'over 0.5 the exits\' cells green') },
   },
 };
 

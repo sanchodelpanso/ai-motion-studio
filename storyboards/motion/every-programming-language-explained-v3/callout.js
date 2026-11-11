@@ -8,7 +8,7 @@ function build(p) {
   const draw = (c, cw, cd, s) => {
     const grey = s && s.grey;
     c.fillStyle = P.card; rr(c, 0, 0, cw, cd, 2); c.fill();
-    const lw = id ? cd * .82 : 0;
+    const lw = id ? cd * .82 * (Number(p.lw) || 1) : 0;
     if (id) logo(c, id, cd * .1, cd * .09, lw, cd * .82, grey ? '#b3b1aa' : undefined);
     if (word) txt(c, word.toUpperCase(), lw + cd * .26, cd * .5, cd * .46, { font: 'cond', weight: 700, col: grey ? '#b3b1aa' : P.ink, base: 'middle', max: cw - lw - cd * .4 });
   };
