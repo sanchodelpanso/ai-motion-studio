@@ -740,10 +740,13 @@ function createServer() {
       overlay: z.object({ code: z.string().max(60_000).optional(), edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).max(40).optional() }).nullable().optional()
         .describe('A canvas layer drawn over the still: function draw(c, s, d) in frame px (1600 × 900), the look\'s code in scope; null takes it away.'),
       ref: z.string().max(48).optional().describe('A picture the creator gave (its asset) to compare with: the still comes back beside it. It is never drawn into the still or the scene.'),
+      probe: z.string().max(4000).optional().describe('A dry run, to read what a picture cannot show: a JavaScript expression run in the render page after the still draws (with look code that stashed values on globalThis while drawing, read them here), its value coming back as text. Nothing is saved or shown to the creator. Never paint values onto a still to read them off the picture: probe them.'),
     }),
-  }, async ({ board: b, scene, title, about, at, from, camera, nodes, replace, look, parts, oneoffs, overlay, ref }) => {
+  }, async ({ board: b, scene, title, about, at, from, camera, nodes, replace, look, parts, oneoffs, overlay, ref, probe }) => {
     try {
-      const r = await api<{ asset: string; src: string; jpeg: string; compare?: string; parts?: string[]; oneoffs?: string[]; shot?: { key: string; scenes: number } }>('POST', `${boardPath(b)}/motion/still`, { scene, title, about, ...(at !== undefined && { at }), ...(from && { from }), ...(camera && { camera }), nodes, ...(replace && { replace }), ...(look && { look }), ...(parts && { parts }), ...(oneoffs && { oneoffs }), ...(overlay !== undefined && { overlay }), ...(ref && { ref }) });
+      const r = await api<{ probe?: string; asset: string; src: string; jpeg: string; compare?: string; parts?: string[]; oneoffs?: string[]; shot?: { key: string; scenes: number } }>('POST', `${boardPath(b)}/motion/still`, { scene, title, about, ...(at !== undefined && { at }), ...(from && { from }), ...(camera && { camera }), nodes, ...(replace && { replace }), ...(look && { look }), ...(parts && { parts }), ...(oneoffs && { oneoffs }), ...(overlay !== undefined && { overlay }), ...(ref && { ref }), ...(probe && { probe }) });
+      // a probe: its value, nothing saved (no asset, nothing for the creator to see)
+      if (r.probe !== undefined) return done(text(`Probed (nothing saved, nothing shown to the creator):\n${r.probe}`));
       if (!replace) await change(b, `3D still "${title}" added as asset ${r.asset}`, { kind: 'assets', remove: [r.asset] });
       if (r.src) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: `/${r.src}`, caption: title, board: b, asset: r.asset } });
       const own = [...(r.parts ?? []).map(t => `its own ${t}`), ...(r.oneoffs ?? []).map(t => `one-off ${t}`)];

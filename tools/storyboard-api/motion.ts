@@ -50,10 +50,12 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         those clips whole (keys and all), with where each plays
  *   POST  /api/storyboards/<name>/motion/still/apply-parts {asset}: a still's part copies made the video's (each kept old)
  *   POST  /api/storyboards/<name>/motion/still            StillRequest {scene, title, about?, at?, camera, nodes, replace?, look?,
- *                                                         parts?: {<type>: {edits | code}}, oneoffs?, overlay?, ref?}: a
+ *                                                         parts?: {<type>: {edits | code}}, oneoffs?, overlay?, ref?, probe?}: a
  *                                                         3D still, one frozen moment built from the video's own parts and
  *                                                         drawn in its 3D look, kept as a picture asset and in motion.stills
  *                                                         (no model): {asset, src, jpeg}
+ *                                                         probe: a JS expression run in the render page after it draws,
+ *                                                         returned as {probe: <its value as text>}, nothing saved
  *   POST  /api/storyboards/<name>/motion/<key>/frames     {times?, width?}: a take drawn as the players draw it, at those
  *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}]}
  *   POST  /api/storyboards/<name>/motion/write-many       {scene, stills: [asset…], engine?, model?, effort?}: a take written
@@ -553,6 +555,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const from = body.from && typeof body.from === 'object' && typeof body.from.key === 'string' && typeof body.from.at === 'number';
     if (body.from !== undefined && !from) return reply(res, 400, { error: 'from: {key: <a take>, at: <seconds on its clock>}.' });
     body.nodes ??= [];
+    if (body.probe !== undefined && (typeof body.probe !== 'string' || !body.probe.trim() || body.probe.length > 4000)) return reply(res, 400, { error: 'probe: a JavaScript expression (at most 4000 characters), run in the render page after the still draws.' });
     if (typeof body.scene !== 'string' || typeof body.title !== 'string' || !body.title.trim() || (!from && (!body.camera || typeof body.camera !== 'object' || !body.nodes.length)) || !Array.isArray(body.nodes)
       || !body.nodes.every(n => n && typeof n.id === 'string' && typeof n.type === 'string' && n.at && typeof n.at.x === 'number'))
       return reply(res, 400, { error: 'A 3D still is {scene, title, about?, at?, camera: {orbit: [target x, y, z, yaw°, pitch°, distance, lens°, ortho span]}, nodes: [{id, type, about?, params?, at: {x, y?, z?, rot?, sc?}, ch?: {<channel>: value}}], replace?: <asset>}, or from: {key, at} (a take frozen at that moment) with camera and nodes optional.' });

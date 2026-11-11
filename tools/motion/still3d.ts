@@ -51,8 +51,14 @@ export interface StillRequest {
   overlay?: CodeChange | null;
   /** A picture the creator gave (an asset) to compare the still with, side by side: never drawn into it. */
   ref?: string;
+  /**
+   * A dry run to read values the picture cannot show (materials, the finish shader as composed, what a turn's code
+   * stashed on globalThis while drawing): a JavaScript expression run in the render page after the still draws, its
+   * value returned as text. Nothing is saved: no asset, no still, the board untouched.
+   */
+  probe?: string;
 }
-export interface StillResult { asset: string; src: string; jpeg: string; nodes: number; compare?: string; compareError?: string; parts?: string[]; oneoffs?: string[]; /** The take that plays the scene when it spans several scenes (one shot): restage the scene in it. */ shot?: { key: string; scenes: number } }
+export interface StillResult { /** A probe's value, as text: then nothing was saved (asset and src empty). */ probe?: string; asset: string; src: string; jpeg: string; nodes: number; compare?: string; compareError?: string; parts?: string[]; oneoffs?: string[]; /** The take that plays the scene when it spans several scenes (one shot): restage the scene in it. */ shot?: { key: string; scenes: number } }
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const stillDir = (board: string, asset: string) => codePath(board, path.join('_stills', asset));
@@ -134,6 +140,18 @@ async function compareSheet(refSrc: string, still: string): Promise<string> {
   return page.evaluate(script) as Promise<string>;
 }
 
+/** The most a probe's value says, in characters. */
+const PROBE_TEXT = 12_000;
+
+/** A probe run in the render page the still was just drawn in: its value as text (JSON for anything not a string), or why it failed. */
+async function probeValue(expr: string): Promise<string> {
+  const page = await readyMgPage();
+  // (plain browser code as text: the expression is the model's, run where the look's code ran)
+  const script = `(async () => { try { const v = await (${expr}\n); return typeof v === 'string' ? v : JSON.stringify(v, (k, x) => typeof x === 'bigint' ? String(x) : x, 1) ?? String(v); } catch (e) { return 'The probe failed: ' + (e && e.message || e); } })()`;
+  const text = await (page.evaluate(script) as Promise<string>).catch(e => `The probe failed: ${(e as Error).message.split('\n')[0]}`);
+  return text.length > PROBE_TEXT ? `${text.slice(0, PROBE_TEXT)}… (${text.length - PROBE_TEXT} more characters: probe a narrower value)` : text;
+}
+
 /** Stills of one board are drawn one at a time: each adds an asset and rewrites the graph's stills, so two at once
  *  would take the same new asset and drop each other's entry. */
 const queues = new Map<string, Promise<unknown>>();
@@ -186,6 +204,7 @@ async function drawStill(board: string, r: StillRequest): Promise<StillResult> {
   const ownCodes = [...Object.entries(parts).map(([type, code]) => ({ type, code })), ...[...oneoffs.values()].map(o => ({ type: o.type, code: o.code }))];
   const [frame] = await drawSequenceFrames(doc, motion, seq, all as never, [.5], { width: 1600, timing: solveTiming(seq), look: r.look, codes: ownCodes, overlay });
   if (!frame || frame.error || !frame.jpeg) throw fail(422, `It did not draw: ${frame?.error ?? 'no picture came back'}.`);
+  if (r.probe) return { probe: await probeValue(r.probe), asset: '', src: '', jpeg: frame.jpeg, nodes: r.nodes.length };
   let id = r.replace;
   if (!id) {
     const known = new Set((doc.assets ?? []).map(a => a.id));
