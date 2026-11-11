@@ -53,7 +53,7 @@ function afterHook(k) {
 const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
 const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
 export const PLACES = {
-  ccard: { x: -205, z: 250 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 },
+  ccard: { x: -205, z: 250 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
   kernel: { x: -110, z: -150 },
 };
 function persist(k, chapter) {
@@ -83,11 +83,19 @@ function persist(k, chapter) {
   k.set('compiler', 'run', 0, 5); k.set('compiler', 'ok', 0, 1); k.set('two', 'ok', 0, 1);
   k.set('memory', 'blk', 0, 3); k.set('memory', 'state', 0, 3); k.set('note', 'stale', 0, 1);
   for (const id of ['exitA', 'exitB']) k.set(id, 'quiet', 0, 1);
+  for (const id of ['kernel', 'os0', 'os1', 'os2', 'os3']) k.set(id, 'grey', 0, 1);
+  if (!after('cpp')) return;
+  cppNodes(k);
+  k.set('bell', 'alt', 0, 1); k.set('compiler', 'extra', 0, 1); k.set('compiler', 'src', 0, 1); k.set('compiler', 'dissolve', 0, 1); k.set('match', 'slide', 0, 1); k.set('match', 'ok', 0, 1);
+}
+function cppNodes(k) {
+  k.add({ id: 'spec', type: 'spec', about: 'The Video spec card: a thing, not numbers.', at: PLACES.spec });
+  k.add({ id: 'match', type: 'match', about: 'FROM C and FROM C++: the same cells.', at: PLACES.match });
 }
 // C's things on the desk: the C card and its 1972 callout, the compiler and its two exits, the note, the kernel callout
 function cNodes(k) {
   k.add({ id: 'ccard', type: 'codecard', about: 'The line of C.', params: { logo: 'c-logo-2', tag: 'C', lines: ['likes = likes + 1;'], size: 11 }, at: PLACES.ccard });
-  k.add({ id: 'bell', type: 'callout', about: 'When and where C was made.', params: { logo: 'bell-labs-logo', lw: 3.2, word: '1972', w: 130, d: 34 }, at: PLACES.bell });
+  k.add({ id: 'bell', type: 'callout', about: 'When and where C was made.', params: { logo: 'bell-labs-logo', lw: 3.2, word: '1972', word2: '1985', w: 130, d: 34 }, at: PLACES.bell });
   k.add({ id: 'compiler', type: 'compiler', about: 'The compiler: the chapter\'s machine, on the paper for the rest of the video.', at: PLACES.compiler });
   k.add({ id: 'exitA', type: 'route', about: 'The compiler\'s first exit, to the phone\'s chip.', params: { points: EXIT_A, col: 'signal', r: .8 }, at: EXIT_AT.a });
   k.add({ id: 'exitB', type: 'route', about: 'The compiler\'s second exit, to the Intel column.', params: { points: EXIT_B, col: 'signal', r: .8 }, at: EXIT_AT.b });
@@ -419,5 +427,66 @@ CHAPTERS.c = (k) => {
   k.panel({ on: [B, 'hand'], off: [S, 'A'], x: 1060, y: 750, w: 500, n: 2, title: 'Hand it back', lines: ['the note is still yours'] });
 };
 CHAPTERS.c.moments = (k) => [k.at(['one-line', 'Bell']).t + .8, k.at(['one-line', 'turns']).t + 1.6, k.at(['one-line', 'have.']).t + .4, k.at(['under-your-thumb', 'thumb,']).t, k.at(['under-your-thumb', 'system.']).t + .4, k.at(['under-your-thumb', 'memory.']).t + .6, k.at(['borrowed-memory', 'it.']).t, k.at(['borrowed-memory', 'note.']).t + .3, k.at(['the-stranger', 'else.']).t + .3, k.at(['the-stranger', 'data.']).t, k.at(['the-stranger', 'percent']).t + .8, k.at(['the-stranger', 'programs.']).t + .3];
+
+CHAPTERS.cpp = (k) => {
+  const T = 'things-not-numbers', V = 'it-evaporates', G = 'engines';
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through C++.', at: { x: 0, y: 0 }, params: { orbit: O([DESK.stack.x - 5, 0, DESK.stack.z + 82], -4, 62, 520) } });
+  persist(k, 'cpp'); cppNodes(k);
+  k.add({ id: 'chrome', type: 'callout', about: 'Chrome: C++.', params: { logo: 'google-chrome-logo', word: 'Chrome', w: 96, d: 32, to: [70, 0, 0] }, at: { x: layerAt(3)[0] - 110, y: layerAt(3)[1], z: layerAt(3)[2] - 30 } });
+  k.add({ id: 'unreal', type: 'callout', about: 'Unreal Engine: C++.', params: { logo: 'unreal-engine-logo', word: 'Unreal Engine', w: 130, d: 32, to: [86, 0, 0] }, at: { x: layerAt(3)[0] - 128, y: layerAt(3)[1] - 40, z: layerAt(3)[2] + 10 } });
+  k.add({ id: 'google', type: 'callout', about: 'Google\'s data centres: C++.', params: { logo: 'google-logo', word: '', w: 70, d: 30 }, at: { x: DESK.datacentre.x, z: DESK.datacentre.z - 62 } });
+  k.add({ id: 'num', type: 'numeral', about: 'Seventy percent, small.', params: { text: '70%', sub: 'SERIOUS SECURITY BUGS', logos: ['microsoft-logo', 'google-chrome-logo'], size: 40, tone: 'wrong', w: 130 }, at: { x: DESK.numeral.x, z: DESK.numeral.z } });
+  for (const id of ['spec', 'match', 'num']) hidden(k, id);
+  for (const id of ['chrome', 'unreal', 'google']) k.set(id, 'on', 0, 0);
+  k.set('spec', 'loose', 0, 0); k.set('spec', 'snap', 0, 0); k.set('match', 'slide', 0, 0);
+  k.set('compiler', 'run', 0, 5); k.set('compiler', 'ok', 0, 0);
+
+  // things, not numbers: on the C card's likes; then below it a lonely likes, joined by its neighbours one by one, tangled
+  k.camTo([T, 'As'], O([PLACES.ccard.x + 25, 0, PLACES.ccard.z + 20], -6, 60, 640), 1.2);
+  k.set('ccard', 'glow', [T, 'problem'], 0);
+  k.keys('spec', 'at.a', [T, 'A'], .05, [[0, 1], [1, 1]]);
+  k.camTo([T, 'A'], O([PLACES.spec.x + 5, 0, PLACES.spec.z - 10], -4, 62, 640), 1.4);
+  k.set('ccard', 'glow', [T, 'lonely'], -1);
+  k.drive('spec', 'loose', [T, 'lonely'], 0, 1, .5);
+  [['title,', 2], ['channel,', 3], ['count.', 4]].forEach(([w, n]) => k.drive('spec', 'loose', [T, w], n - 1, n, .4));
+  k.set('spec', 'tight', [T, 'loose'], 1);
+  // C++ added that: they snap into one card; the year on the tag above becomes C++'s
+  k.set('spec', 'tight', [T, 'added'], 0); k.drive('spec', 'snap', [T, 'added'], 0, 1, 1.2);
+  k.set('bell', 'alt', [T, 'added'], 1);
+  k.set('spec', 'hot', [T, 'do.'], 1);
+  // it evaporates: video.like(); enters the compiler, now with one more stage; then the camera comes in on its later stages
+  k.set('spec', 'hot', [V, 'The'], 0);
+  k.camTo([V, 'The'], O([PLACES.compiler.x, 0, PLACES.compiler.z], -4, 62, 740), 1.4);
+  k.set('compiler', 'extra', [V, 'clever'], 1); k.set('compiler', 'src', [V, 'clever'], 1); k.set('compiler', 'run', [V, 'clever'], 0); k.set('compiler', 'dissolve', [V, 'clever'], -1);
+  k.drive('compiler', 'run', [V, 'inside'], 0, 3.1, 1.6, 'linear');
+  k.camTo([V, 'All'], O([PLACES.compiler.x + 70, 0, PLACES.compiler.z], -4, 62, 440), 1.2);
+  k.set('compiler', 'dissolve', [V, 'checked,'], 0);
+  k.drive('compiler', 'dissolve', [V, 'then'], 0, 1, 1.4, 'linear');
+  k.drive('compiler', 'run', [V, 'What'], 3.1, 5, 1, 'linear');
+  // the same single add: two rows, FROM C and FROM C++, slide together and match cell for cell
+  k.keys('match', 'at.a', [V, 'reaches'], .4, [[0, 0], [1, 1]]);
+  k.camTo([V, 'chip'], O([PLACES.match.x, 0, PLACES.match.z - 10], -4, 62, 520), 1.2);
+  k.drive('match', 'slide', [V, 'single'], 0, 1, 1); k.set('match', 'ok', [V, 'produced.'], 1);
+  // you think in objects: a small VIDEO card beside them; the chip never finds out: it goes to a dashed outline
+  k.drive('match', 'obj', [V, 'think'], 0, 1, .5); k.set('match', 'ghost', [V, 'never'], 1);
+  // the heavy machinery: the C++ tag lights; logos come out beside it; Google at the data centre
+  k.camTo([G, 'Big'], O([-70, 130, -90], -24, 26, 950), 1.8);
+  k.set('t-cpp', 'grey', [G, 'C++'], 0);
+  k.drive('chrome', 'on', [G, 'browsers,'], 0, 1, .5, 'eout'); k.drive('unreal', 'on', [G, 'engines,'], 0, 1, .5, 'eout');
+  k.camTo([G, 'large'], VIEW.datacentre, 1.4);
+  k.drive('google', 'on', [G, 'data'], 0, 1, .5, 'eout');
+  // but underneath, still C's deal: the stale note still works (red), the 70% small under it; the chapter holds on it
+  k.camTo([G, 'But'], O([DESK.note.x - 110, 0, DESK.note.z + 25], 0, 60, 920), 1.4);
+  k.set('t-cpp', 'grey', [G, 'But'], 1);
+  k.set('note', 'harm', [G, 'stale'], 1);
+  k.keys('num', 'at.a', [G, 'stale'], .4, [[0, 0], [1, 1]]);
+
+  k.panel({ on: [T, 'belongs'], off: [T, 'C++'], x: 1060, y: 640, w: 480, n: '', title: 'A like belongs to a thing', lines: ['a video, with a title, a channel, a count'] });
+  k.panel({ on: [T, 'describe'], off: [V, 'The'], x: 1160, y: 700, w: 400, n: '', title: 'Describe a kind of thing once', lines: ['its fields, and what it can do'] });
+  k.panel({ on: [V, 'checked,'], off: [V, 'reaches'], x: 1060, y: 720, w: 480, n: '', title: 'Checked, then thrown away', lines: ['the chip gets the same single add'] });
+  k.panel({ on: [G, 'machinery.'], off: [G, 'large'], x: 60, y: 60, w: 520, n: '', title: 'The heavy machinery', lines: ['browsers · game engines · data centres'] });
+  k.panel({ on: [G, 'deal.'], off: null, x: 1060, y: 80, w: 480, n: '', tone: 'wrong', title: 'Still C\'s deal', lines: ['memory by hand', 'the stale note still works'] });
+};
+CHAPTERS.cpp.moments = (k) => [k.at(['things-not-numbers', 'number.']).t + .4, k.at(['things-not-numbers', 'count.']).t + .5, k.at(['things-not-numbers', 'numbers.']).t, k.at(['things-not-numbers', 'do.']).t, k.at(['it-evaporates', 'checked,']).t + .4, k.at(['it-evaporates', 'away.']).t + .3, k.at(['it-evaporates', 'produced.']).t + .3, k.at(['it-evaporates', 'out.']).t, k.at(['engines', 'engines,']).t + .6, k.at(['engines', 'video.']).t, k.at(['engines', 'works.']).t + .3];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

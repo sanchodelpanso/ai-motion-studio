@@ -78,8 +78,8 @@ export const TYPES = {
   callout: {
     about: 'A callout tag: a small paper card with a real logo and one word, and a thin leader line to the point it names.',
     size: [60, 24],
-    params: { logo: { kind: 'asset', default: '', about: 'the logo\'s asset id' }, lw: { kind: 'number', default: 1, about: 'the logo\'s width, in heights (a wide lockup)' }, word: { kind: 'text', default: '' }, w: { kind: 'number', default: 60 }, d: { kind: 'number', default: 24 }, to: { kind: 'list', default: [], about: 'where its leader line ends, [x, y, z] from its middle' } },
-    channels: { on: num(1, 'switched on, 0 → 1'), grey: num(0, 'over 0.5 its logo and word grey') },
+    params: { logo: { kind: 'asset', default: '', about: 'the logo\'s asset id' }, lw: { kind: 'number', default: 1, about: 'the logo\'s width, in heights (a wide lockup)' }, word: { kind: 'text', default: '' }, word2: { kind: 'text', default: '', about: 'what it says when alt is on' }, w: { kind: 'number', default: 60 }, d: { kind: 'number', default: 24 }, to: { kind: 'list', default: [], about: 'where its leader line ends, [x, y, z] from its middle' } },
+    channels: { on: num(1, 'switched on, 0 → 1'), grey: num(0, 'over 0.5 its logo and word grey'), alt: num(0, 'over 0.5 it says word2') },
   },
   route: {
     about: 'A dotted ink line on the paper along points (the like\'s road from the antenna to an inset), the like\'s dot riding it.',
@@ -107,7 +107,7 @@ export const TYPES = {
   memtable: {
     about: 'The memory table: the memory package unfolded on the paper; one row per address (address, eight cells lit or dark, the value), rows grouped into tinted, labelled blocks.',
     size: [180, 144],
-    params: { rows: { kind: 'list', default: [], about: '[[address, bits, value], …]' }, blocks: { kind: 'list', default: [], about: '[[first row, count, label, tone, label after, tone after], …]' }, edits: { kind: 'list', default: [], about: '[[row, bits, value], …] shown when edit is on' }, states: { kind: 'list', default: [], about: 'lists of [[row, bits, value], …], one per state' }, blockSets: { kind: 'list', default: [], about: 'lists of blocks, one per blk' }, w: { kind: 'number', default: 180 }, rowH: { kind: 'number', default: 12 } },
+    params: { rows: { kind: 'list', default: [], about: '[[address, bits, value], …]' }, blocks: { kind: 'list', default: [], about: '[[first row, count, label, tone, label after, tone after], …]' }, edits: { kind: 'list', default: [], about: '[[row, bits, value], …] shown when edit is on' }, states: { kind: 'list', default: [], about: 'lists of [[row, bits, value], …], one per state' }, blockSets: { kind: 'list', default: [], about: 'lists of blocks, one per blk' }, w: { kind: 'number', default: 200 }, rowH: { kind: 'number', default: 12 } },
     channels: { swap: num(0, 'over 0.5 the blocks show their after label and tone'), hot: num(-1, 'a row framed orange'), bad: num(-1, 'a row framed red'), edit: num(0, 'over 0.5 the edits show (in red)'), state: num(0, 'n > 0: the rows of states[n − 1] put in'), blk: num(0, 'n > 0: the blocks of blockSets[n − 1]') },
   },
   note: {
@@ -172,7 +172,15 @@ export const TYPES = {
   compiler: {
     about: 'The compiler, the C chapter\'s machine printed on the paper (it stays for the rest of the video): a line in at the left, cut into pieces, hung as a tree, flattened into steps, cells out by two exits; later an EXPAND stage (C++) and a CHECK gate (Rust).',
     size: [300, 96], params: { line: { kind: 'text', default: 'likes = likes + 1;' }, tokens: { kind: 'list', default: [] }, steps: { kind: 'list', default: [] }, exits: { kind: 'list', default: [] }, w: { kind: 'number', default: 300 } },
-    channels: { run: num(0, '0 → 5: the line in, cut, tree, steps, cells out (the stage at work framed orange)'), extra: num(0, 'over 0.5 the EXPAND stage (C++)'), gate: num(0, 'over 0.5 the CHECK gate (Rust)'), refuse: num(0, 'over 0.5 the gate shut, red: nothing leaves'), pass: num(0, 'over 0.5 the gate open, green'), ok: num(0, 'over 0.5 the exits\' cells green') },
+    channels: { src: num(0, 'over 0.5 C++\'s video.like(); in place of the line'), dissolve: num(-1, 'in EXPAND: -1 nothing; 0 the ticks; → 1 the thing dissolved to ADD'), run: num(0, '0 → 5: the line in, cut, tree, steps, cells out (the stage at work framed orange)'), extra: num(0, 'over 0.5 the EXPAND stage (C++)'), gate: num(0, 'over 0.5 the CHECK gate (Rust)'), refuse: num(0, 'over 0.5 the gate shut, red: nothing leaves'), pass: num(0, 'over 0.5 the gate open, green'), ok: num(0, 'over 0.5 the exits\' cells green') },
+  },
+  spec: {
+    about: 'A thing, not numbers: a like\'s loose neighbours (title, channel, likes, views) tangled on the paper, snapping into one VIDEO spec card with its action like(), and video.like(); under it with the C++ logo.',
+    size: [150, 120], params: {}, channels: { loose: num(4, 'the pieces appear one by one, 0 → 4 (likes first)'), tight: num(0, 'over 0.5 the tangle tightens, red'), snap: num(1, 'they gather into the card, 0 → 1'), hot: num(0, 'over 0.5 like() in orange') },
+  },
+  match: {
+    about: 'Two rows of eight cells, FROM C and FROM C++, that slide together and match cell for cell.',
+    size: [170, 70], params: { bits: { kind: 'text', default: '10001011' } }, channels: { slide: num(0, 'the rows slide together, 0 → 1'), ok: num(0, 'over 0.5 green, matched'), obj: num(0, 'a small VIDEO card beside them, 0 → 1'), ghost: num(0, 'over 0.5 that card a dashed outline (the chip never finds out)') },
   },
 };
 

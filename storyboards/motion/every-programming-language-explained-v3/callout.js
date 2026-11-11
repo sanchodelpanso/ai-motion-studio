@@ -10,7 +10,8 @@ function build(p) {
     c.fillStyle = P.card; rr(c, 0, 0, cw, cd, 2); c.fill();
     const lw = id ? cd * .82 * (Number(p.lw) || 1) : 0;
     if (id) logo(c, id, cd * .1, cd * .09, lw, cd * .82, grey ? '#b3b1aa' : undefined);
-    if (word) txt(c, word.toUpperCase(), lw + cd * .26, cd * .5, cd * .46, { font: 'cond', weight: 700, col: grey ? '#b3b1aa' : P.ink, base: 'middle', max: cw - lw - cd * .4 });
+    const wd = s && s.alt && p.word2 ? String(p.word2) : word;
+    if (wd) txt(c, wd.toUpperCase(), lw + cd * .26, cd * .5, cd * .46, { font: 'cond', weight: 700, col: grey ? '#b3b1aa' : P.ink, base: 'middle', max: cw - lw - cd * .4 });
   };
   const body = card(w, d, draw, { ppu: 24, state: { grey: false }, t: .6 });
   g.add(body);
@@ -30,5 +31,5 @@ function update(g, p, ch) {
   if (!u.quiet) { u.quiet = true; g.traverse(o => { if (o.isMesh) o.castShadow = false; }); }
   u.body.scale.setScalar(Math.max(.001, k)); u.body.visible = k > .01;
   if (u.lead) { u.lead.visible = k > .01; u.lead.scale.x = u.lead.scale.z = 1; u.end.visible = k > .95; }
-  reink(u.print, { grey: (ch.grey ?? 0) > .5 });
+  reink(u.print, { grey: (ch.grey ?? 0) > .5, alt: (ch.alt ?? 0) > .5 });
 }
