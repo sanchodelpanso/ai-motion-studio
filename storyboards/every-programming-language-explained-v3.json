@@ -3867,6 +3867,224 @@
         "how": "upload",
         "at": 1794434288448
       }
+    },
+    {
+      "id": "key-frame-1-the-tap",
+      "name": "Key frame 1 · The tap",
+      "kind": "illustration",
+      "description": "The phone on graph paper with this video's page; the like pressed (no finger): the thumb fills, a ripple, 41 → 42, the like's dot under the glass.",
+      "scenes": [
+        "the-tap"
+      ],
+      "format": "jpg",
+      "query": "Key frame 1 · The tap",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436413400,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-1-the-tap-mwcp42gx.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 115333,
+        "how": "upload",
+        "at": 1794436419201
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/key-frame-1-the-tap-mwcp3xzu.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 115333,
+          "how": "upload",
+          "at": 1794436413402
+        }
+      ]
+    },
+    {
+      "id": "key-frame-2-the-teardown",
+      "name": "Key frame 2 · The teardown",
+      "kind": "illustration",
+      "description": "The phone apart in five layers along one line, logo tags at their layers, the dotted line from the antenna to the data-centre inset; the chip that did the work lit.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Key frame 2 · The teardown",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436419315,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-2-the-teardown-mwcp42k5.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 114522,
+        "how": "upload",
+        "at": 1794436419317
+      }
+    },
+    {
+      "id": "key-frame-2b-the-dive-through-the-glass",
+      "name": "Key frame 2b · The dive through the glass (other opening)",
+      "kind": "illustration",
+      "description": "The other opening: the camera dives through the glass at the like button; the screen gives way to the logic board inside the frame, the like's dot falling to its chip.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Key frame 2b · The dive through the glass (other opening)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436419423,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-2b-the-dive-through-the-glass-mwcp42n5.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 174879,
+        "how": "upload",
+        "at": 1794436419425
+      }
+    },
+    {
+      "id": "key-frame-3-pattern-path",
+      "name": "Key frame 3 · Pattern → path",
+      "kind": "illustration",
+      "description": "Core 1 at reading size: eight input cells set, the lit path through A and B into ADD, 41 + 1, RESULT 42.",
+      "scenes": [
+        "what-it-reads"
+      ],
+      "format": "jpg",
+      "query": "Key frame 3 · Pattern → path",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436419535,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-3-pattern-path-mwcp42q9.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 125430,
+        "how": "upload",
+        "at": 1794436419537
+      }
+    },
+    {
+      "id": "key-frame-4-the-stranger",
+      "name": "Key frame 4 · The stranger",
+      "kind": "illustration",
+      "description": "The memory table: the four rows that held your like now A STRANGER'S MESSAGE; the stale note's line solid red, its +1 overwriting a row; the phone inset's comment broken; 70%.",
+      "scenes": [
+        "the-stranger"
+      ],
+      "format": "jpg",
+      "query": "Key frame 4 · The stranger",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436419631,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-4-the-stranger-mwcp42sx.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 110820,
+        "how": "upload",
+        "at": 1794436419633
+      }
+    },
+    {
+      "id": "key-frame-5-the-lost-like",
+      "name": "Key frame 5 · The lost like",
+      "kind": "illustration",
+      "description": "Two cores (Core 1 orange, Core 2 blue) both read 41 from one memory row, both write 42: TAPS 2 · LIKES +1, one like dot grey.",
+      "scenes": [
+        "two-at-once"
+      ],
+      "format": "jpg",
+      "query": "Key frame 5 · The lost like",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436419749,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-5-the-lost-like-mwcp42w6.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 152037,
+        "how": "upload",
+        "at": 1794436419751
+      }
+    },
+    {
+      "id": "key-frame-6-411",
+      "name": "Key frame 6 · 411",
+      "kind": "illustration",
+      "description": "The JavaScript card works it out, \"41\" + 1, and on the phone inset the like count jumps to 411. Red.",
+      "scenes": [
+        "four-eleven"
+      ],
+      "format": "jpg",
+      "query": "Key frame 6 · 411",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436419840,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-6-411-mwcp42yq.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 93252,
+        "how": "upload",
+        "at": 1794436419842
+      }
+    },
+    {
+      "id": "key-frame-7-all-at-once",
+      "name": "Key frame 7 · All at once",
+      "kind": "illustration",
+      "description": "The rule for one pixel (a SHADER card) stamped onto every tiny core of the GPU at once; the display's pixel grid filled in one frame; every tick in the frame strip. Green.",
+      "scenes": [
+        "all-at-once"
+      ],
+      "format": "jpg",
+      "query": "Key frame 7 · All at once",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436419949,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-7-all-at-once-mwcp431r.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 159128,
+        "how": "upload",
+        "at": 1794436419951
+      }
+    },
+    {
+      "id": "key-frame-8-the-full-desk",
+      "name": "Key frame 8 · The full desk",
+      "kind": "illustration",
+      "description": "Everything built over the video on the desk at once: the phone (closed, 42), the full stack, the silicon, the memory, the cards, the insets, the data centre, the like's dot running through all of it.",
+      "scenes": [
+        "the-tap-again"
+      ],
+      "format": "jpg",
+      "query": "Key frame 8 · The full desk",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794436420115,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/key-frame-8-the-full-desk-mwcp436c.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 142832,
+        "how": "upload",
+        "at": 1794436420116
+      }
     }
   ]
 }

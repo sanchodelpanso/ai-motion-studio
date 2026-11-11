@@ -112,6 +112,11 @@ The decisions file is the rule book; these are the ones that failed in v2.
 1. **Look and key frames.** The look, then the eight frames in `production.heroShots` as stills (`still3d`), each
    beside a reference. Include the opening both ways (the phone coming apart, and a dive through the glass): the
    creator was unsure. Nothing is animated until the creator has picked.
+   *Done 2026-11-11, waiting for the creator's pick:* look `library/looks3d/teardown`; 14 parts made by hand beside the
+   graph (phone, silicon, memtable, note, codecard, numeral, inset, stack, pixels, strip, callout, route, like,
+   datacentre); the desk and the nine stills (`Key frame 1 … 8`, plus `2b`, the dive) in `scripts/v3-desk.mjs`
+   (`node scripts/v3-desk.mjs probe|save <shot|all>`). The tap is shown on the screen alone (thumb fills, ripple,
+   41 → 42, the dot): no finger, by the creator's call.
 2. **The opening as a pilot.** One take for the `hook` chapter (4 scenes, about a minute), with the voice (Kokoro
    `af_heart` at 0.8). Watch it with the sound off, then on. The creator decides here whether the direction holds.
 3. **One take per chapter**, in order. Parts as stills first, then the take, then a review loop held to that take

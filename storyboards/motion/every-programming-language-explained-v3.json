@@ -1,0 +1,4059 @@
+{
+ "version": 1,
+ "components": {
+  "phone": {
+   "about": "The one phone, lying on the paper screen up, in five layers (back shell, logic board, frame with battery, display, glass) that come apart along one line and close again; its processor opens on the logic board; its display draws this video's page.",
+   "size": [
+    72,
+    150
+   ],
+   "params": {
+    "explode": {
+     "kind": "list",
+     "default": [
+      -8,
+      58,
+      -26
+     ],
+     "about": "one layer's step when apart [x, y, z]"
+    },
+    "title": {
+     "kind": "text",
+     "default": ""
+    },
+    "channel": {
+     "kind": "text",
+     "default": ""
+    }
+   },
+   "channels": {
+    "open": {
+     "kind": "number",
+     "default": 0,
+     "about": "0 whole, 1 apart: the layers lift along explode, the glass first and furthest; closing, the last lifted lands first"
+    },
+    "chip": {
+     "kind": "number",
+     "default": 0,
+     "about": "the processor opens in order: shield, memory package, lid (0 closed, 1 open, the silicon bare)"
+    },
+    "dieOut": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the silicon is gone from the package (drawn out as the silicon part)"
+    },
+    "memOut": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the memory package is gone (drawn out as the memory part)"
+    },
+    "lit": {
+     "kind": "number",
+     "default": 0,
+     "about": "the processor's shield takes the accent colour, 0 → 1"
+    },
+    "focus": {
+     "kind": "number",
+     "default": 0,
+     "about": "everything but the processor dimmed toward the paper, 0 → 1"
+    },
+    "liked": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the page's thumb is filled (the like)"
+    },
+    "count": {
+     "kind": "number",
+     "default": 41,
+     "about": "the like count on the page"
+    },
+    "tone": {
+     "kind": "number",
+     "default": 0,
+     "about": "the count's colour: 0 white, 1 red (wrong), 2 green (right)"
+    },
+    "next": {
+     "kind": "number",
+     "default": 0,
+     "about": "the next video sliding in on the page, 0 → 1"
+    },
+    "ripple": {
+     "kind": "number",
+     "default": 0,
+     "about": "the press: two orange rings spreading from the thumb icon, 0 → 1"
+    },
+    "cut": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 seen through the glass: glass, display and the frame's inside gone (a dive)"
+    }
+   },
+   "code": {
+    "file": "phone.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413433
+   }
+  },
+  "like": {
+   "about": "The like: one small orange dot of light with a paper-white ring; grey when the like is lost.",
+   "size": [
+    6,
+    6
+   ],
+   "params": {
+    "r": {
+     "kind": "number",
+     "default": 2.4,
+     "about": "its radius"
+    }
+   },
+   "channels": {
+    "on": {
+     "kind": "number",
+     "default": 1,
+     "about": "grown in, 0 → 1"
+    },
+    "lost": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 grey: a lost like"
+    }
+   },
+   "code": {
+    "file": "like.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "callout": {
+   "about": "A callout tag: a small paper card with a real logo and one word, and a thin leader line to the point it names.",
+   "size": [
+    60,
+    24
+   ],
+   "params": {
+    "logo": {
+     "kind": "asset",
+     "default": "",
+     "about": "the logo's asset id"
+    },
+    "word": {
+     "kind": "text",
+     "default": ""
+    },
+    "w": {
+     "kind": "number",
+     "default": 60
+    },
+    "d": {
+     "kind": "number",
+     "default": 24
+    },
+    "to": {
+     "kind": "list",
+     "default": [],
+     "about": "where its leader line ends, [x, y, z] from its middle"
+    }
+   },
+   "channels": {
+    "on": {
+     "kind": "number",
+     "default": 1,
+     "about": "switched on, 0 → 1"
+    },
+    "grey": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 its logo and word grey"
+    }
+   },
+   "code": {
+    "file": "callout.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "route": {
+   "about": "A dotted ink line on the paper along points (the like's road from the antenna to an inset), the like's dot riding it.",
+   "size": [
+    100,
+    10
+   ],
+   "params": {
+    "points": {
+     "kind": "list",
+     "default": [
+      [
+       0,
+       0
+      ],
+      [
+       100,
+       0
+      ]
+     ],
+     "about": "[[x, z], …] from its place"
+    },
+    "col": {
+     "kind": "text",
+     "default": "",
+     "about": "'' ink, 'signal' orange"
+    },
+    "r": {
+     "kind": "number",
+     "default": 0.7
+    },
+    "gap": {
+     "kind": "number",
+     "default": 3.2
+    },
+    "dotR": {
+     "kind": "number",
+     "default": 2.4
+    }
+   },
+   "channels": {
+    "draw": {
+     "kind": "number",
+     "default": 1,
+     "about": "how much of the line is drawn, 0 → 1"
+    },
+    "dot": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0 the like's dot rides it"
+    },
+    "k": {
+     "kind": "number",
+     "default": 0,
+     "about": "where the dot is along it, 0 → 1"
+    }
+   },
+   "code": {
+    "file": "route.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "datacentre": {
+   "about": "The data centre as a flat ink inset on the paper: a framed panel headed DATA CENTRE with a row of server racks.",
+   "size": [
+    120,
+    80
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 120
+    },
+    "d": {
+     "kind": "number",
+     "default": 80
+    }
+   },
+   "channels": {
+    "lit": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the like's light is on in its racks"
+    }
+   },
+   "code": {
+    "file": "datacentre.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "silicon": {
+   "about": "The processor's silicon as a detail view on the paper: six CPU cores (Core 1 and Core 2 readable datapaths: eight INPUT cells, slots A and B, ADD, SUBTRACT, RESULT), a cache band, and the GPU, a block of tiny identical cores.",
+   "size": [
+    220,
+    160
+   ],
+   "params": {
+    "patterns": {
+     "kind": "list",
+     "default": [
+      "10110010",
+      "10011010"
+     ],
+     "about": "Core 1's input patterns, one per pat value"
+    },
+    "from": {
+     "kind": "list",
+     "default": [],
+     "about": "the small die in the chip, [x, y, z] from the silicon's middle (for the projection lines)"
+    }
+   },
+   "channels": {
+    "pat": {
+     "kind": "number",
+     "default": 0,
+     "about": "which pattern Core 1's cells show"
+    },
+    "cells": {
+     "kind": "number",
+     "default": 1,
+     "about": "Core 1's cells set (over 0.5)"
+    },
+    "path": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 1's lit path, 0 → 3 sections: cells → slots → the op → RESULT"
+    },
+    "op": {
+     "kind": "number",
+     "default": 0,
+     "about": "0 ADD, 1 SUBTRACT"
+    },
+    "a": {
+     "kind": "number",
+     "default": -1,
+     "about": "the number in slot A (-1 none)"
+    },
+    "b": {
+     "kind": "number",
+     "default": -1,
+     "about": "the number in slot B"
+    },
+    "res": {
+     "kind": "number",
+     "default": -1,
+     "about": "the number in RESULT"
+    },
+    "pat2": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 2's pattern"
+    },
+    "cells2": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 2's cells set"
+    },
+    "path2": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 2's lit path"
+    },
+    "op2": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 2's op"
+    },
+    "a2": {
+     "kind": "number",
+     "default": -1,
+     "about": "Core 2's A"
+    },
+    "b2": {
+     "kind": "number",
+     "default": -1,
+     "about": "Core 2's B"
+    },
+    "res2": {
+     "kind": "number",
+     "default": -1,
+     "about": "Core 2's RESULT"
+    },
+    "tint1": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 1 tinted orange"
+    },
+    "tint2": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 2 tinted blue"
+    },
+    "focus": {
+     "kind": "number",
+     "default": 0,
+     "about": "all but Core 1 dimmed"
+    },
+    "names": {
+     "kind": "number",
+     "default": 0,
+     "about": "CORE 1 / CORE 2 printed (over 0.5)"
+    },
+    "labels": {
+     "kind": "number",
+     "default": 1,
+     "about": "Core 1's five labels (over 0.5)"
+    },
+    "labels2": {
+     "kind": "number",
+     "default": 0,
+     "about": "Core 2's labels"
+    },
+    "gpu": {
+     "kind": "number",
+     "default": 0,
+     "about": "the GPU's tiny cores light in a wave from the left, 0 → 1"
+    },
+    "stamp": {
+     "kind": "number",
+     "default": 0,
+     "about": "all the tiny cores lit at once (over 0.5)"
+    },
+    "ok": {
+     "kind": "number",
+     "default": 0,
+     "about": "lit tiny cores green (over 0.5)"
+    },
+    "gpuName": {
+     "kind": "number",
+     "default": 0,
+     "about": "the GPU callout (over 0.5)"
+    },
+    "proj": {
+     "kind": "number",
+     "default": 0,
+     "about": "the projection lines from the chip, 0 → 1"
+    }
+   },
+   "code": {
+    "file": "silicon.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "memtable": {
+   "about": "The memory table: the memory package unfolded on the paper; one row per address (address, eight cells lit or dark, the value), rows grouped into tinted, labelled blocks.",
+   "size": [
+    180,
+    144
+   ],
+   "params": {
+    "rows": {
+     "kind": "list",
+     "default": [],
+     "about": "[[address, bits, value], …]"
+    },
+    "blocks": {
+     "kind": "list",
+     "default": [],
+     "about": "[[first row, count, label, tone, label after, tone after], …]"
+    },
+    "edits": {
+     "kind": "list",
+     "default": [],
+     "about": "[[row, bits, value], …] shown when edit is on"
+    },
+    "w": {
+     "kind": "number",
+     "default": 180
+    },
+    "rowH": {
+     "kind": "number",
+     "default": 12
+    }
+   },
+   "channels": {
+    "swap": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the blocks show their after label and tone"
+    },
+    "hot": {
+     "kind": "number",
+     "default": -1,
+     "about": "a row framed orange"
+    },
+    "bad": {
+     "kind": "number",
+     "default": -1,
+     "about": "a row framed red"
+    },
+    "edit": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the edits show (in red)"
+    }
+   },
+   "code": {
+    "file": "memtable.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "note": {
+   "about": "The note: a pointer, a slip of paper with an address and a line to the block it points at; dashed when stale, red when it does harm; a +1 chip can travel along it.",
+   "size": [
+    44,
+    22
+   ],
+   "params": {
+    "address": {
+     "kind": "text",
+     "default": "0x7F40"
+    },
+    "to": {
+     "kind": "list",
+     "default": [
+      80,
+      0
+     ],
+     "about": "[x, z] from its middle where its line ends"
+    },
+    "w": {
+     "kind": "number",
+     "default": 44
+    },
+    "d": {
+     "kind": "number",
+     "default": 22
+    }
+   },
+   "channels": {
+    "stale": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 its line dashed"
+    },
+    "harm": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 its line solid red"
+    },
+    "send": {
+     "kind": "number",
+     "default": 0,
+     "about": "a +1 chip along the line, 0 → 1"
+    }
+   },
+   "code": {
+    "file": "note.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "numeral": {
+   "about": "A big numeral printed on the paper (light serif), one small line of capitals under it; the node is its top left corner.",
+   "size": [
+    80,
+    50
+   ],
+   "params": {
+    "text": {
+     "kind": "text",
+     "default": "42"
+    },
+    "sub": {
+     "kind": "text",
+     "default": ""
+    },
+    "tone": {
+     "kind": "text",
+     "default": ""
+    },
+    "size": {
+     "kind": "number",
+     "default": 40
+    },
+    "font": {
+     "kind": "text",
+     "default": "serif"
+    },
+    "w": {
+     "kind": "number",
+     "default": 0
+    }
+   },
+   "channels": {
+    "on": {
+     "kind": "number",
+     "default": 1,
+     "about": "printed in, 0 → 1"
+    }
+   },
+   "code": {
+    "file": "numeral.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "inset": {
+   "about": "The phone inset: a flat ink drawing of the phone showing the same page as its display (videoPage); it can close in on the like row.",
+   "size": [
+    72,
+    150
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 72
+    }
+   },
+   "channels": {
+    "zoom": {
+     "kind": "number",
+     "default": 0,
+     "about": "closing in on the like row, 0 → 1"
+    },
+    "count": {
+     "kind": "number",
+     "default": 41,
+     "about": "the like count"
+    },
+    "liked": {
+     "kind": "number",
+     "default": 1,
+     "about": "over 0.5 the thumb filled"
+    },
+    "tone": {
+     "kind": "number",
+     "default": 0,
+     "about": "0 white, 1 red, 2 green"
+    },
+    "broken": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the comment shows a broken character"
+    },
+    "next": {
+     "kind": "number",
+     "default": 0,
+     "about": "the next video sliding in"
+    }
+   },
+   "code": {
+    "file": "inset.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "codecard": {
+   "about": "A code card: a white paper card with at most six lines of code in large mono, an optional tag (logo and word), lines marked red or green.",
+   "size": [
+    90,
+    50
+   ],
+   "params": {
+    "lines": {
+     "kind": "list",
+     "default": []
+    },
+    "tag": {
+     "kind": "text",
+     "default": ""
+    },
+    "logo": {
+     "kind": "asset",
+     "default": ""
+    },
+    "size": {
+     "kind": "number",
+     "default": 7
+    },
+    "w": {
+     "kind": "number",
+     "default": 0
+    },
+    "result": {
+     "kind": "text",
+     "default": "",
+     "about": "'' none; wrong / right / ink: the last line is the answer, shown when out"
+    }
+   },
+   "channels": {
+    "mark": {
+     "kind": "number",
+     "default": -1,
+     "about": "a line underlined red"
+    },
+    "fix": {
+     "kind": "number",
+     "default": -1,
+     "about": "a line underlined green"
+    },
+    "glow": {
+     "kind": "number",
+     "default": -1,
+     "about": "a line lit orange (running now)"
+    },
+    "out": {
+     "kind": "number",
+     "default": 1,
+     "about": "over 0.5 the answer line shows"
+    }
+   },
+   "code": {
+    "file": "codecard.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "pixels": {
+   "about": "The display's pixel grid as a flat detail: the like's thumb in square pixels, filling from the bottom, or every pixel set in one frame.",
+   "size": [
+    88,
+    88
+   ],
+   "params": {
+    "n": {
+     "kind": "number",
+     "default": 20
+    },
+    "cell": {
+     "kind": "number",
+     "default": 4
+    }
+   },
+   "channels": {
+    "fill": {
+     "kind": "number",
+     "default": 0,
+     "about": "the thumb filled from the bottom, 0 → 1"
+    },
+    "stamp": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 every pixel set at once"
+    },
+    "ok": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 a green frame"
+    }
+   },
+   "code": {
+    "file": "pixels.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "strip": {
+   "about": "The frame strip: time as evenly spaced ticks, one per picture drawn; a missing tick is a dropped frame.",
+   "size": [
+    140,
+    16
+   ],
+   "params": {
+    "n": {
+     "kind": "number",
+     "default": 24
+    },
+    "w": {
+     "kind": "number",
+     "default": 140
+    },
+    "drop": {
+     "kind": "list",
+     "default": [],
+     "about": "indices of dropped ticks"
+    }
+   },
+   "channels": {
+    "shown": {
+     "kind": "number",
+     "default": 24,
+     "about": "ticks drawn so far"
+    },
+    "drops": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the dropped ticks show as red gaps"
+    },
+    "ok": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 every tick green"
+    }
+   },
+   "code": {
+    "file": "strip.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413434
+   }
+  },
+  "stack": {
+   "about": "The stack: the map, a column of trade cards (machine code, assembly, C, C++ | Rust, managed, JS/TS, Python, SQL at the top) and the GPU's tall card beside it; empty outlines fill in chapter by chapter.",
+   "size": [
+    126,
+    270
+   ],
+   "params": {},
+   "channels": {
+    "filled": {
+     "kind": "number",
+     "default": 0,
+     "about": "cards filled, 0 → 10, in chapter order: machine code, assembly, C, C++, managed, Rust, JS/TS, SQL, Python, GPU"
+    },
+    "lit": {
+     "kind": "number",
+     "default": -1,
+     "about": "the card at that place in the order framed orange"
+    },
+    "dimOthers": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 all but the lit card greyed"
+    }
+   },
+   "code": {
+    "file": "stack.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794436413435
+   }
+  }
+ },
+ "sequences": {},
+ "look": {
+  "library": "teardown",
+  "version": "v1",
+  "dim": "3d"
+ },
+ "stills": {
+  "key-frame-1-the-tap": {
+   "scene": "the-tap",
+   "title": "Key frame 1 · The tap",
+   "at": 2.4,
+   "seq": {
+    "scene": "the-tap",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        2,
+        0,
+        4,
+        -28,
+        52,
+        900,
+        14
+       ]
+      }
+     },
+     {
+      "id": "phone",
+      "type": "phone",
+      "about": "The phone.",
+      "params": {
+       "explode": [
+        -8,
+        58,
+        -26
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "dot",
+      "type": "like",
+      "about": "The like, under the glass.",
+      "params": {
+       "r": 1.6
+      },
+      "at": {
+       "y": 9.7,
+       "z": 21.4,
+       "x": -11
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "phone-liked",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "liked",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-count",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "count",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-ripple",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "ripple",
+      "from": 0.45,
+      "to": 0.45,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419205,
+   "oneoffs": [
+    {
+     "type": "phone",
+     "about": "The one phone, lying on the paper screen up, in five layers (back shell, logic board, frame with battery, display, glass) that come apart along one line and close again; its processor opens on the logic board; its display draws this video's page.",
+     "size": [
+      72,
+      150
+     ],
+     "params": {
+      "explode": {
+       "kind": "list",
+       "default": [
+        -8,
+        58,
+        -26
+       ],
+       "about": "one layer's step when apart [x, y, z]"
+      },
+      "title": {
+       "kind": "text",
+       "default": ""
+      },
+      "channel": {
+       "kind": "text",
+       "default": ""
+      }
+     },
+     "channels": {
+      "open": {
+       "kind": "number",
+       "default": 0,
+       "about": "0 whole, 1 apart: the layers lift along explode, the glass first and furthest; closing, the last lifted lands first"
+      },
+      "chip": {
+       "kind": "number",
+       "default": 0,
+       "about": "the processor opens in order: shield, memory package, lid (0 closed, 1 open, the silicon bare)"
+      },
+      "dieOut": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the silicon is gone from the package (drawn out as the silicon part)"
+      },
+      "memOut": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the memory package is gone (drawn out as the memory part)"
+      },
+      "lit": {
+       "kind": "number",
+       "default": 0,
+       "about": "the processor's shield takes the accent colour, 0 → 1"
+      },
+      "focus": {
+       "kind": "number",
+       "default": 0,
+       "about": "everything but the processor dimmed toward the paper, 0 → 1"
+      },
+      "liked": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the page's thumb is filled (the like)"
+      },
+      "count": {
+       "kind": "number",
+       "default": 41,
+       "about": "the like count on the page"
+      },
+      "tone": {
+       "kind": "number",
+       "default": 0,
+       "about": "the count's colour: 0 white, 1 red (wrong), 2 green (right)"
+      },
+      "next": {
+       "kind": "number",
+       "default": 0,
+       "about": "the next video sliding in on the page, 0 → 1"
+      },
+      "ripple": {
+       "kind": "number",
+       "default": 0,
+       "about": "the press: two orange rings spreading from the thumb icon, 0 → 1"
+      },
+      "cut": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 seen through the glass: glass, display and the frame's inside gone (a dive)"
+      }
+     }
+    },
+    {
+     "type": "like",
+     "about": "The like: one small orange dot of light with a paper-white ring; grey when the like is lost.",
+     "size": [
+      6,
+      6
+     ],
+     "params": {
+      "r": {
+       "kind": "number",
+       "default": 2.4,
+       "about": "its radius"
+      }
+     },
+     "channels": {
+      "on": {
+       "kind": "number",
+       "default": 1,
+       "about": "grown in, 0 → 1"
+      },
+      "lost": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 grey: a lost like"
+      }
+     }
+    },
+    {
+     "type": "callout",
+     "about": "A callout tag: a small paper card with a real logo and one word, and a thin leader line to the point it names.",
+     "size": [
+      60,
+      24
+     ],
+     "params": {
+      "logo": {
+       "kind": "asset",
+       "default": "",
+       "about": "the logo's asset id"
+      },
+      "word": {
+       "kind": "text",
+       "default": ""
+      },
+      "w": {
+       "kind": "number",
+       "default": 60
+      },
+      "d": {
+       "kind": "number",
+       "default": 24
+      },
+      "to": {
+       "kind": "list",
+       "default": [],
+       "about": "where its leader line ends, [x, y, z] from its middle"
+      }
+     },
+     "channels": {
+      "on": {
+       "kind": "number",
+       "default": 1,
+       "about": "switched on, 0 → 1"
+      },
+      "grey": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 its logo and word grey"
+      }
+     }
+    },
+    {
+     "type": "route",
+     "about": "A dotted ink line on the paper along points (the like's road from the antenna to an inset), the like's dot riding it.",
+     "size": [
+      100,
+      10
+     ],
+     "params": {
+      "points": {
+       "kind": "list",
+       "default": [
+        [
+         0,
+         0
+        ],
+        [
+         100,
+         0
+        ]
+       ],
+       "about": "[[x, z], …] from its place"
+      },
+      "col": {
+       "kind": "text",
+       "default": "",
+       "about": "'' ink, 'signal' orange"
+      },
+      "r": {
+       "kind": "number",
+       "default": 0.7
+      },
+      "gap": {
+       "kind": "number",
+       "default": 3.2
+      },
+      "dotR": {
+       "kind": "number",
+       "default": 2.4
+      }
+     },
+     "channels": {
+      "draw": {
+       "kind": "number",
+       "default": 1,
+       "about": "how much of the line is drawn, 0 → 1"
+      },
+      "dot": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0 the like's dot rides it"
+      },
+      "k": {
+       "kind": "number",
+       "default": 0,
+       "about": "where the dot is along it, 0 → 1"
+      }
+     }
+    },
+    {
+     "type": "datacentre",
+     "about": "The data centre as a flat ink inset on the paper: a framed panel headed DATA CENTRE with a row of server racks.",
+     "size": [
+      120,
+      80
+     ],
+     "params": {
+      "w": {
+       "kind": "number",
+       "default": 120
+      },
+      "d": {
+       "kind": "number",
+       "default": 80
+      }
+     },
+     "channels": {
+      "lit": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the like's light is on in its racks"
+      }
+     }
+    },
+    {
+     "type": "silicon",
+     "about": "The processor's silicon as a detail view on the paper: six CPU cores (Core 1 and Core 2 readable datapaths: eight INPUT cells, slots A and B, ADD, SUBTRACT, RESULT), a cache band, and the GPU, a block of tiny identical cores.",
+     "size": [
+      220,
+      160
+     ],
+     "params": {
+      "patterns": {
+       "kind": "list",
+       "default": [
+        "10110010",
+        "10011010"
+       ],
+       "about": "Core 1's input patterns, one per pat value"
+      },
+      "from": {
+       "kind": "list",
+       "default": [],
+       "about": "the small die in the chip, [x, y, z] from the silicon's middle (for the projection lines)"
+      }
+     },
+     "channels": {
+      "pat": {
+       "kind": "number",
+       "default": 0,
+       "about": "which pattern Core 1's cells show"
+      },
+      "cells": {
+       "kind": "number",
+       "default": 1,
+       "about": "Core 1's cells set (over 0.5)"
+      },
+      "path": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 1's lit path, 0 → 3 sections: cells → slots → the op → RESULT"
+      },
+      "op": {
+       "kind": "number",
+       "default": 0,
+       "about": "0 ADD, 1 SUBTRACT"
+      },
+      "a": {
+       "kind": "number",
+       "default": -1,
+       "about": "the number in slot A (-1 none)"
+      },
+      "b": {
+       "kind": "number",
+       "default": -1,
+       "about": "the number in slot B"
+      },
+      "res": {
+       "kind": "number",
+       "default": -1,
+       "about": "the number in RESULT"
+      },
+      "pat2": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 2's pattern"
+      },
+      "cells2": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 2's cells set"
+      },
+      "path2": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 2's lit path"
+      },
+      "op2": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 2's op"
+      },
+      "a2": {
+       "kind": "number",
+       "default": -1,
+       "about": "Core 2's A"
+      },
+      "b2": {
+       "kind": "number",
+       "default": -1,
+       "about": "Core 2's B"
+      },
+      "res2": {
+       "kind": "number",
+       "default": -1,
+       "about": "Core 2's RESULT"
+      },
+      "tint1": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 1 tinted orange"
+      },
+      "tint2": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 2 tinted blue"
+      },
+      "focus": {
+       "kind": "number",
+       "default": 0,
+       "about": "all but Core 1 dimmed"
+      },
+      "names": {
+       "kind": "number",
+       "default": 0,
+       "about": "CORE 1 / CORE 2 printed (over 0.5)"
+      },
+      "labels": {
+       "kind": "number",
+       "default": 1,
+       "about": "Core 1's five labels (over 0.5)"
+      },
+      "labels2": {
+       "kind": "number",
+       "default": 0,
+       "about": "Core 2's labels"
+      },
+      "gpu": {
+       "kind": "number",
+       "default": 0,
+       "about": "the GPU's tiny cores light in a wave from the left, 0 → 1"
+      },
+      "stamp": {
+       "kind": "number",
+       "default": 0,
+       "about": "all the tiny cores lit at once (over 0.5)"
+      },
+      "ok": {
+       "kind": "number",
+       "default": 0,
+       "about": "lit tiny cores green (over 0.5)"
+      },
+      "gpuName": {
+       "kind": "number",
+       "default": 0,
+       "about": "the GPU callout (over 0.5)"
+      },
+      "proj": {
+       "kind": "number",
+       "default": 0,
+       "about": "the projection lines from the chip, 0 → 1"
+      }
+     }
+    },
+    {
+     "type": "memtable",
+     "about": "The memory table: the memory package unfolded on the paper; one row per address (address, eight cells lit or dark, the value), rows grouped into tinted, labelled blocks.",
+     "size": [
+      180,
+      144
+     ],
+     "params": {
+      "rows": {
+       "kind": "list",
+       "default": [],
+       "about": "[[address, bits, value], …]"
+      },
+      "blocks": {
+       "kind": "list",
+       "default": [],
+       "about": "[[first row, count, label, tone, label after, tone after], …]"
+      },
+      "edits": {
+       "kind": "list",
+       "default": [],
+       "about": "[[row, bits, value], …] shown when edit is on"
+      },
+      "w": {
+       "kind": "number",
+       "default": 180
+      },
+      "rowH": {
+       "kind": "number",
+       "default": 12
+      }
+     },
+     "channels": {
+      "swap": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the blocks show their after label and tone"
+      },
+      "hot": {
+       "kind": "number",
+       "default": -1,
+       "about": "a row framed orange"
+      },
+      "bad": {
+       "kind": "number",
+       "default": -1,
+       "about": "a row framed red"
+      },
+      "edit": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the edits show (in red)"
+      }
+     }
+    },
+    {
+     "type": "note",
+     "about": "The note: a pointer, a slip of paper with an address and a line to the block it points at; dashed when stale, red when it does harm; a +1 chip can travel along it.",
+     "size": [
+      44,
+      22
+     ],
+     "params": {
+      "address": {
+       "kind": "text",
+       "default": "0x7F40"
+      },
+      "to": {
+       "kind": "list",
+       "default": [
+        80,
+        0
+       ],
+       "about": "[x, z] from its middle where its line ends"
+      },
+      "w": {
+       "kind": "number",
+       "default": 44
+      },
+      "d": {
+       "kind": "number",
+       "default": 22
+      }
+     },
+     "channels": {
+      "stale": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 its line dashed"
+      },
+      "harm": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 its line solid red"
+      },
+      "send": {
+       "kind": "number",
+       "default": 0,
+       "about": "a +1 chip along the line, 0 → 1"
+      }
+     }
+    },
+    {
+     "type": "numeral",
+     "about": "A big numeral printed on the paper (light serif), one small line of capitals under it; the node is its top left corner.",
+     "size": [
+      80,
+      50
+     ],
+     "params": {
+      "text": {
+       "kind": "text",
+       "default": "42"
+      },
+      "sub": {
+       "kind": "text",
+       "default": ""
+      },
+      "tone": {
+       "kind": "text",
+       "default": ""
+      },
+      "size": {
+       "kind": "number",
+       "default": 40
+      },
+      "font": {
+       "kind": "text",
+       "default": "serif"
+      },
+      "w": {
+       "kind": "number",
+       "default": 0
+      }
+     },
+     "channels": {
+      "on": {
+       "kind": "number",
+       "default": 1,
+       "about": "printed in, 0 → 1"
+      }
+     }
+    },
+    {
+     "type": "inset",
+     "about": "The phone inset: a flat ink drawing of the phone showing the same page as its display (videoPage); it can close in on the like row.",
+     "size": [
+      72,
+      150
+     ],
+     "params": {
+      "w": {
+       "kind": "number",
+       "default": 72
+      }
+     },
+     "channels": {
+      "zoom": {
+       "kind": "number",
+       "default": 0,
+       "about": "closing in on the like row, 0 → 1"
+      },
+      "count": {
+       "kind": "number",
+       "default": 41,
+       "about": "the like count"
+      },
+      "liked": {
+       "kind": "number",
+       "default": 1,
+       "about": "over 0.5 the thumb filled"
+      },
+      "tone": {
+       "kind": "number",
+       "default": 0,
+       "about": "0 white, 1 red, 2 green"
+      },
+      "broken": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the comment shows a broken character"
+      },
+      "next": {
+       "kind": "number",
+       "default": 0,
+       "about": "the next video sliding in"
+      }
+     }
+    },
+    {
+     "type": "codecard",
+     "about": "A code card: a white paper card with at most six lines of code in large mono, an optional tag (logo and word), lines marked red or green.",
+     "size": [
+      90,
+      50
+     ],
+     "params": {
+      "lines": {
+       "kind": "list",
+       "default": []
+      },
+      "tag": {
+       "kind": "text",
+       "default": ""
+      },
+      "logo": {
+       "kind": "asset",
+       "default": ""
+      },
+      "size": {
+       "kind": "number",
+       "default": 7
+      },
+      "w": {
+       "kind": "number",
+       "default": 0
+      },
+      "result": {
+       "kind": "text",
+       "default": "",
+       "about": "'' none; wrong / right / ink: the last line is the answer, shown when out"
+      }
+     },
+     "channels": {
+      "mark": {
+       "kind": "number",
+       "default": -1,
+       "about": "a line underlined red"
+      },
+      "fix": {
+       "kind": "number",
+       "default": -1,
+       "about": "a line underlined green"
+      },
+      "glow": {
+       "kind": "number",
+       "default": -1,
+       "about": "a line lit orange (running now)"
+      },
+      "out": {
+       "kind": "number",
+       "default": 1,
+       "about": "over 0.5 the answer line shows"
+      }
+     }
+    },
+    {
+     "type": "pixels",
+     "about": "The display's pixel grid as a flat detail: the like's thumb in square pixels, filling from the bottom, or every pixel set in one frame.",
+     "size": [
+      88,
+      88
+     ],
+     "params": {
+      "n": {
+       "kind": "number",
+       "default": 20
+      },
+      "cell": {
+       "kind": "number",
+       "default": 4
+      }
+     },
+     "channels": {
+      "fill": {
+       "kind": "number",
+       "default": 0,
+       "about": "the thumb filled from the bottom, 0 → 1"
+      },
+      "stamp": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 every pixel set at once"
+      },
+      "ok": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 a green frame"
+      }
+     }
+    },
+    {
+     "type": "strip",
+     "about": "The frame strip: time as evenly spaced ticks, one per picture drawn; a missing tick is a dropped frame.",
+     "size": [
+      140,
+      16
+     ],
+     "params": {
+      "n": {
+       "kind": "number",
+       "default": 24
+      },
+      "w": {
+       "kind": "number",
+       "default": 140
+      },
+      "drop": {
+       "kind": "list",
+       "default": [],
+       "about": "indices of dropped ticks"
+      }
+     },
+     "channels": {
+      "shown": {
+       "kind": "number",
+       "default": 24,
+       "about": "ticks drawn so far"
+      },
+      "drops": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 the dropped ticks show as red gaps"
+      },
+      "ok": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 every tick green"
+      }
+     }
+    },
+    {
+     "type": "stack",
+     "about": "The stack: the map, a column of trade cards (machine code, assembly, C, C++ | Rust, managed, JS/TS, Python, SQL at the top) and the GPU's tall card beside it; empty outlines fill in chapter by chapter.",
+     "size": [
+      126,
+      270
+     ],
+     "params": {},
+     "channels": {
+      "filled": {
+       "kind": "number",
+       "default": 0,
+       "about": "cards filled, 0 → 10, in chapter order: machine code, assembly, C, C++, managed, Rust, JS/TS, SQL, Python, GPU"
+      },
+      "lit": {
+       "kind": "number",
+       "default": -1,
+       "about": "the card at that place in the order framed orange"
+      },
+      "dimOthers": {
+       "kind": "number",
+       "default": 0,
+       "about": "over 0.5 all but the lit card greyed"
+      }
+     }
+    }
+   ],
+   "ref": "ref-teardown-infographic-switch"
+  },
+  "key-frame-2-the-teardown": {
+   "scene": "seven-languages",
+   "title": "Key frame 2 · The teardown",
+   "at": 11,
+   "seq": {
+    "scene": "seven-languages",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        250,
+        90,
+        -120,
+        -30,
+        24,
+        1850,
+        14
+       ]
+      }
+     },
+     {
+      "id": "phone",
+      "type": "phone",
+      "about": "The phone.",
+      "params": {
+       "explode": [
+        -8,
+        58,
+        -26
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "t-swift",
+      "type": "callout",
+      "about": "Swift at the display.",
+      "params": {
+       "logo": "swift-logo",
+       "word": "Swift",
+       "to": [
+        62,
+        0,
+        0
+       ]
+      },
+      "at": {
+       "y": 183.5,
+       "z": -78,
+       "x": -124
+      }
+     },
+     {
+      "id": "t-cpp",
+      "type": "callout",
+      "about": "C++ at the frame.",
+      "params": {
+       "logo": "c-logo",
+       "word": "C++",
+       "to": [
+        62,
+        0,
+        0
+       ]
+      },
+      "at": {
+       "y": 124.8,
+       "z": -42,
+       "x": -116
+      }
+     },
+     {
+      "id": "t-c",
+      "type": "callout",
+      "about": "C at the logic board.",
+      "params": {
+       "logo": "c-logo-2",
+       "word": "C",
+       "to": [
+        62,
+        0,
+        0
+       ]
+      },
+      "at": {
+       "y": 60.4,
+       "z": -48,
+       "x": -108
+      }
+     },
+     {
+      "id": "t-asm",
+      "type": "callout",
+      "about": "ASM at the logic board.",
+      "params": {
+       "word": "ASM",
+       "to": [
+        62,
+        0,
+        0
+       ]
+      },
+      "at": {
+       "y": 60.4,
+       "z": 4,
+       "x": -108
+      }
+     },
+     {
+      "id": "dc",
+      "type": "datacentre",
+      "about": "The data centre, far away.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -150,
+       "x": 640
+      }
+     },
+     {
+      "id": "dc-go",
+      "type": "callout",
+      "about": "dc-go",
+      "params": {
+       "logo": "go-logo",
+       "word": "Go",
+       "w": 48
+      },
+      "at": {
+       "y": 0,
+       "z": -90,
+       "x": 596
+      }
+     },
+     {
+      "id": "dc-sql",
+      "type": "callout",
+      "about": "dc-sql",
+      "params": {
+       "word": "SQL",
+       "w": 40
+      },
+      "at": {
+       "y": 0,
+       "z": -90,
+       "x": 644
+      }
+     },
+     {
+      "id": "dc-py",
+      "type": "callout",
+      "about": "dc-py",
+      "params": {
+       "logo": "python-logo",
+       "word": "Python",
+       "w": 66
+      },
+      "at": {
+       "y": 0,
+       "z": -90,
+       "x": 704
+      }
+     },
+     {
+      "id": "road",
+      "type": "route",
+      "about": "The like's road from the antenna to the data centre.",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         -56
+        ],
+        [
+         546,
+         -56
+        ]
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": -66,
+       "x": 34
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "phone-open",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "open",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-count",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "count",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-liked",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "liked",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-lit",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "lit",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419318,
+   "ref": "ref-teardown-infographic-switch"
+  },
+  "key-frame-2b-the-dive-through-the-glass": {
+   "scene": "seven-languages",
+   "title": "Key frame 2b · The dive through the glass (other opening)",
+   "at": 4,
+   "seq": {
+    "scene": "seven-languages",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        4,
+        4,
+        -30,
+        -28,
+        64,
+        520,
+        14
+       ]
+      }
+     },
+     {
+      "id": "phone",
+      "type": "phone",
+      "about": "The phone.",
+      "params": {
+       "explode": [
+        -8,
+        58,
+        -26
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "dot",
+      "type": "like",
+      "about": "dot",
+      "params": {
+       "r": 2
+      },
+      "at": {
+       "y": 7.6,
+       "z": -30,
+       "x": 9
+      }
+     },
+     {
+      "id": "fall",
+      "type": "route",
+      "about": "The dot's way from the button to the chip.",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         -6
+        ],
+        [
+         28,
+         -34
+        ],
+        [
+         28,
+         -20.4
+        ]
+       ],
+       "col": "signal",
+       "r": 0.85,
+       "gap": 2.4
+      },
+      "at": {
+       "y": 2.5,
+       "z": -11.6,
+       "x": -18
+      }
+     },
+     {
+      "id": "t-swift",
+      "type": "callout",
+      "about": "t-swift",
+      "params": {
+       "logo": "swift-logo",
+       "word": "Swift",
+       "w": 44,
+       "d": 17,
+       "to": [
+        34,
+        0,
+        4
+       ]
+      },
+      "at": {
+       "y": 10,
+       "z": -50,
+       "x": -66
+      }
+     },
+     {
+      "id": "t-c",
+      "type": "callout",
+      "about": "t-c",
+      "params": {
+       "logo": "c-logo-2",
+       "word": "C",
+       "w": 32,
+       "d": 17,
+       "to": [
+        44,
+        0,
+        0
+       ]
+      },
+      "at": {
+       "y": 4,
+       "z": -14,
+       "x": -56
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "phone-cut",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "cut",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-count",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "count",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-liked",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "liked",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-lit",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "lit",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419427,
+   "ref": "ref-teardown-infographic-switch"
+  },
+  "key-frame-3-pattern-path": {
+   "scene": "what-it-reads",
+   "title": "Key frame 3 · Pattern → path",
+   "at": 15.5,
+   "seq": {
+    "scene": "what-it-reads",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        142,
+        4,
+        9,
+        -18,
+        58,
+        430,
+        14
+       ]
+      }
+     },
+     {
+      "id": "silicon",
+      "type": "silicon",
+      "about": "The silicon, drawn out as a detail view.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -30,
+       "x": 210
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "silicon-pat",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "pat",
+      "from": 0,
+      "to": 0,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-cells",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "cells",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-path",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "path",
+      "from": 3,
+      "to": 3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-op",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "op",
+      "from": 0,
+      "to": 0,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-a",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "a",
+      "from": 41,
+      "to": 41,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-b",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "b",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-res",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "res",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-focus",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "focus",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-labels",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "labels",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419539,
+   "ref": "ref-teardown-infographic-switch"
+  },
+  "key-frame-4-the-stranger": {
+   "scene": "the-stranger",
+   "title": "Key frame 4 · The stranger",
+   "at": 18,
+   "seq": {
+    "scene": "the-stranger",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        495,
+        0,
+        -60,
+        0,
+        56,
+        1480,
+        14
+       ]
+      }
+     },
+     {
+      "id": "memory",
+      "type": "memtable",
+      "about": "The memory table.",
+      "params": {
+       "rows": [
+        [
+         "0x7F34",
+         "00011000",
+         "24"
+        ],
+        [
+         "0x7F38",
+         "01010001",
+         "81"
+        ],
+        [
+         "0x7F3C",
+         "00000000",
+         "0"
+        ],
+        [
+         "0x7F40",
+         "01000111",
+         "G"
+        ],
+        [
+         "0x7F44",
+         "01110010",
+         "r"
+        ],
+        [
+         "0x7F48",
+         "01100101",
+         "e"
+        ],
+        [
+         "0x7F4C",
+         "01100001",
+         "a"
+        ],
+        [
+         "0x7F50",
+         "00000111",
+         "7"
+        ],
+        [
+         "0x7F54",
+         "00101001",
+         "41"
+        ],
+        [
+         "0x7F58",
+         "00000000",
+         "0"
+        ]
+       ],
+       "blocks": [
+        [
+         3,
+         4,
+         "YOUR LIKE",
+         "signal",
+         "A STRANGER'S MESSAGE",
+         "blue"
+        ]
+       ],
+       "edits": [
+        [
+         5,
+         "01100110",
+         "f"
+        ]
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": -10,
+       "x": 445
+      }
+     },
+     {
+      "id": "inset",
+      "type": "inset",
+      "about": "The phone inset.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -212,
+       "x": 360
+      }
+     },
+     {
+      "id": "note",
+      "type": "note",
+      "about": "The note, stale, now harmful.",
+      "params": {
+       "address": "0x7F48",
+       "to": [
+        7,
+        -103
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": 105,
+       "x": 395
+      }
+     },
+     {
+      "id": "num",
+      "type": "numeral",
+      "about": "num",
+      "params": {
+       "text": "70%",
+       "sub": "SERIOUS SECURITY BUGS · MICROSOFT, CHROMIUM",
+       "size": 56,
+       "tone": "wrong",
+       "w": 150
+      },
+      "at": {
+       "y": 0,
+       "z": -60,
+       "x": 555
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "memory-swap",
+      "target": "memory",
+      "verb": "drive",
+      "channel": "swap",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "memory-bad",
+      "target": "memory",
+      "verb": "drive",
+      "channel": "bad",
+      "from": 5,
+      "to": 5,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "memory-edit",
+      "target": "memory",
+      "verb": "drive",
+      "channel": "edit",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "inset-count",
+      "target": "inset",
+      "verb": "drive",
+      "channel": "count",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "inset-broken",
+      "target": "inset",
+      "verb": "drive",
+      "channel": "broken",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "note-harm",
+      "target": "note",
+      "verb": "drive",
+      "channel": "harm",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "note-send",
+      "target": "note",
+      "verb": "drive",
+      "channel": "send",
+      "from": 0.82,
+      "to": 0.82,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419634,
+   "ref": "ref-teardown-infographic-game-boy"
+  },
+  "key-frame-5-the-lost-like": {
+   "scene": "two-at-once",
+   "title": "Key frame 5 · The lost like",
+   "at": 19.5,
+   "seq": {
+    "scene": "two-at-once",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        335,
+        0,
+        -10,
+        0,
+        54,
+        1250,
+        14
+       ]
+      }
+     },
+     {
+      "id": "silicon",
+      "type": "silicon",
+      "about": "The silicon, drawn out as a detail view.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -30,
+       "x": 210
+      }
+     },
+     {
+      "id": "memory",
+      "type": "memtable",
+      "about": "The memory table.",
+      "params": {
+       "rows": [
+        [
+         "0x7F34",
+         "00011000",
+         "24"
+        ],
+        [
+         "0x7F38",
+         "01010001",
+         "81"
+        ],
+        [
+         "0x7F3C",
+         "00000000",
+         "0"
+        ],
+        [
+         "0x7F40",
+         "01000111",
+         "G"
+        ],
+        [
+         "0x7F44",
+         "01110010",
+         "r"
+        ],
+        [
+         "0x7F48",
+         "01100101",
+         "e"
+        ],
+        [
+         "0x7F4C",
+         "01100001",
+         "a"
+        ],
+        [
+         "0x7F50",
+         "00000111",
+         "7"
+        ],
+        [
+         "0x7F54",
+         "00101001",
+         "41"
+        ],
+        [
+         "0x7F58",
+         "00000000",
+         "0"
+        ]
+       ],
+       "blocks": [],
+       "edits": [
+        [
+         8,
+         "00101010",
+         "42"
+        ]
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": -10,
+       "x": 445
+      }
+     },
+     {
+      "id": "read1",
+      "type": "route",
+      "about": "Core 1's line to the row.",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         -14,
+         0
+        ],
+        [
+         -14,
+         56
+        ],
+        [
+         -219,
+         56
+        ],
+        [
+         -219,
+         14
+        ]
+       ],
+       "col": "signal",
+       "r": 0.9
+      },
+      "at": {
+       "y": 0,
+       "z": 38,
+       "x": 355
+      }
+     },
+     {
+      "id": "read2",
+      "type": "route",
+      "about": "Core 2's line to the row.",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         -14,
+         0
+        ],
+        [
+         -14,
+         48
+        ],
+        [
+         -149,
+         48
+        ],
+        [
+         -149,
+         14
+        ]
+       ],
+       "col": "blue",
+       "r": 0.9
+      },
+      "at": {
+       "y": 0,
+       "z": 38,
+       "x": 355
+      }
+     },
+     {
+      "id": "like1",
+      "type": "like",
+      "about": "like1",
+      "params": {
+       "r": 3
+      },
+      "at": {
+       "y": 0,
+       "z": 38,
+       "x": 545
+      }
+     },
+     {
+      "id": "like2",
+      "type": "like",
+      "about": "like2",
+      "params": {
+       "r": 3
+      },
+      "at": {
+       "y": 0,
+       "z": 54,
+       "x": 557
+      }
+     },
+     {
+      "id": "counter",
+      "type": "numeral",
+      "about": "counter",
+      "params": {
+       "text": "TAPS 2 · LIKES +1",
+       "size": 22,
+       "font": "cond",
+       "tone": "wrong",
+       "w": 190
+      },
+      "at": {
+       "y": 0,
+       "z": -138,
+       "x": 365
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "silicon-names",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "names",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-labels",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "labels",
+      "from": 0,
+      "to": 0,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-tint1",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "tint1",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-tint2",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "tint2",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-cells",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "cells",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-path",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "path",
+      "from": 3,
+      "to": 3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-a",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "a",
+      "from": 41,
+      "to": 41,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-b",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "b",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-res",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "res",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-cells2",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "cells2",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-path2",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "path2",
+      "from": 3,
+      "to": 3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-a2",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "a2",
+      "from": 41,
+      "to": 41,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-b2",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "b2",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-res2",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "res2",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "memory-bad",
+      "target": "memory",
+      "verb": "drive",
+      "channel": "bad",
+      "from": 8,
+      "to": 8,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "memory-edit",
+      "target": "memory",
+      "verb": "drive",
+      "channel": "edit",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "like2-lost",
+      "target": "like2",
+      "verb": "drive",
+      "channel": "lost",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419752,
+   "ref": "ref-teardown-infographic-game-boy"
+  },
+  "key-frame-6-411": {
+   "scene": "four-eleven",
+   "title": "Key frame 6 · 411",
+   "at": 15,
+   "seq": {
+    "scene": "four-eleven",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        355,
+        0,
+        -274,
+        0,
+        58,
+        1060,
+        14
+       ]
+      }
+     },
+     {
+      "id": "inset",
+      "type": "inset",
+      "about": "The phone inset.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -212,
+       "x": 360
+      }
+     },
+     {
+      "id": "js",
+      "type": "codecard",
+      "about": "The JavaScript card.",
+      "params": {
+       "logo": "javascript-logo",
+       "tag": "JavaScript",
+       "lines": [
+        "likes = \"41\"",
+        "likes = likes + 1",
+        "→ \"411\""
+       ],
+       "result": "wrong",
+       "size": 10
+      },
+      "at": {
+       "y": 0,
+       "z": -330,
+       "x": 330
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "inset-count",
+      "target": "inset",
+      "verb": "drive",
+      "channel": "count",
+      "from": 411,
+      "to": 411,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "inset-tone",
+      "target": "inset",
+      "verb": "drive",
+      "channel": "tone",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "inset-zoom",
+      "target": "inset",
+      "verb": "drive",
+      "channel": "zoom",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "js-mark",
+      "target": "js",
+      "verb": "drive",
+      "channel": "mark",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419844,
+   "ref": "ref-teardown-infographic-game-boy"
+  },
+  "key-frame-7-all-at-once": {
+   "scene": "all-at-once",
+   "title": "Key frame 7 · All at once",
+   "at": 17,
+   "seq": {
+    "scene": "all-at-once",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        290,
+        0,
+        -150,
+        -14,
+        56,
+        1500,
+        14
+       ]
+      }
+     },
+     {
+      "id": "silicon",
+      "type": "silicon",
+      "about": "The silicon, drawn out as a detail view.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -30,
+       "x": 210
+      }
+     },
+     {
+      "id": "rule",
+      "type": "codecard",
+      "about": "The rule for one pixel.",
+      "params": {
+       "tag": "Shader",
+       "lines": [
+        "fill = thumb.filled",
+        "y = pixel.y",
+        "colour = y < fill ? ORANGE : GREY"
+       ],
+       "size": 7.4
+      },
+      "at": {
+       "y": 0,
+       "z": -175,
+       "x": 40
+      }
+     },
+     {
+      "id": "px",
+      "type": "pixels",
+      "about": "px",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -205,
+       "x": 470
+      }
+     },
+     {
+      "id": "frames",
+      "type": "strip",
+      "about": "frames",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -140,
+       "x": 470
+      }
+     },
+     {
+      "id": "to-gpu",
+      "type": "route",
+      "about": "The rule to the GPU.",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         34,
+         0
+        ],
+        [
+         34,
+         75
+        ]
+       ],
+       "col": "signal",
+       "r": 0.9
+      },
+      "at": {
+       "y": 0,
+       "z": -175,
+       "x": 100
+      }
+     },
+     {
+      "id": "to-px",
+      "type": "route",
+      "about": "The GPU to the pixels.",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         60,
+         0
+        ],
+        [
+         60,
+         -130
+        ],
+        [
+         176,
+         -130
+        ]
+       ],
+       "col": "signal",
+       "r": 0.9
+      },
+      "at": {
+       "y": 0,
+       "z": -75,
+       "x": 246
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "silicon-gpu",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "gpu",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-stamp",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "stamp",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-ok",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "ok",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-gpuName",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "gpuName",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-labels",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "labels",
+      "from": 0,
+      "to": 0,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "px-stamp",
+      "target": "px",
+      "verb": "drive",
+      "channel": "stamp",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "px-ok",
+      "target": "px",
+      "verb": "drive",
+      "channel": "ok",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "frames-ok",
+      "target": "frames",
+      "verb": "drive",
+      "channel": "ok",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436419952,
+   "ref": "ref-teardown-infographic-switch"
+  },
+  "key-frame-8-the-full-desk": {
+   "scene": "the-tap-again",
+   "title": "Key frame 8 · The full desk",
+   "at": 21,
+   "seq": {
+    "scene": "the-tap-again",
+    "length": 1,
+    "dim": "3d",
+    "instances": [
+     {
+      "id": "camera",
+      "type": "camera",
+      "about": "The still's camera.",
+      "at": {
+       "x": 0,
+       "y": 0
+      },
+      "params": {
+       "orbit": [
+        195,
+        0,
+        -40,
+        -6,
+        52,
+        2650,
+        14
+       ]
+      }
+     },
+     {
+      "id": "phone",
+      "type": "phone",
+      "about": "The phone.",
+      "params": {
+       "explode": [
+        -8,
+        58,
+        -26
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": 0
+      }
+     },
+     {
+      "id": "stack",
+      "type": "stack",
+      "about": "The stack, full.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": 0,
+       "x": -250
+      }
+     },
+     {
+      "id": "silicon",
+      "type": "silicon",
+      "about": "The silicon, drawn out as a detail view.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -30,
+       "x": 210
+      }
+     },
+     {
+      "id": "memory",
+      "type": "memtable",
+      "about": "The memory table.",
+      "params": {
+       "rows": [
+        [
+         "0x7F34",
+         "00011000",
+         "24"
+        ],
+        [
+         "0x7F38",
+         "01010001",
+         "81"
+        ],
+        [
+         "0x7F3C",
+         "00000000",
+         "0"
+        ],
+        [
+         "0x7F40",
+         "01000111",
+         "G"
+        ],
+        [
+         "0x7F44",
+         "01110010",
+         "r"
+        ],
+        [
+         "0x7F48",
+         "01100101",
+         "e"
+        ],
+        [
+         "0x7F4C",
+         "01100001",
+         "a"
+        ],
+        [
+         "0x7F50",
+         "00000111",
+         "7"
+        ],
+        [
+         "0x7F54",
+         "00101001",
+         "41"
+        ],
+        [
+         "0x7F58",
+         "00000000",
+         "0"
+        ]
+       ],
+       "blocks": [
+        [
+         3,
+         4,
+         "YOUR LIKE",
+         "signal",
+         "A STRANGER'S MESSAGE",
+         "blue"
+        ]
+       ],
+       "edits": [
+        [
+         8,
+         "00101010",
+         "42"
+        ]
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": -10,
+       "x": 445
+      }
+     },
+     {
+      "id": "inset",
+      "type": "inset",
+      "about": "The phone inset.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -212,
+       "x": 360
+      }
+     },
+     {
+      "id": "dc",
+      "type": "datacentre",
+      "about": "The data centre, far away.",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -150,
+       "x": 640
+      }
+     },
+     {
+      "id": "dc-go",
+      "type": "callout",
+      "about": "dc-go",
+      "params": {
+       "logo": "go-logo",
+       "word": "Go",
+       "w": 48
+      },
+      "at": {
+       "y": 0,
+       "z": -90,
+       "x": 596
+      }
+     },
+     {
+      "id": "dc-sql",
+      "type": "callout",
+      "about": "dc-sql",
+      "params": {
+       "word": "SQL",
+       "w": 40
+      },
+      "at": {
+       "y": 0,
+       "z": -90,
+       "x": 644
+      }
+     },
+     {
+      "id": "dc-py",
+      "type": "callout",
+      "about": "dc-py",
+      "params": {
+       "logo": "python-logo",
+       "word": "Python",
+       "w": 66
+      },
+      "at": {
+       "y": 0,
+       "z": -90,
+       "x": 704
+      }
+     },
+     {
+      "id": "road",
+      "type": "route",
+      "about": "road",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         -56
+        ],
+        [
+         546,
+         -56
+        ]
+       ],
+       "col": "signal",
+       "dotR": 4.5,
+       "r": 0.9
+      },
+      "at": {
+       "y": 0,
+       "z": -66,
+       "x": 34
+      }
+     },
+     {
+      "id": "note",
+      "type": "note",
+      "about": "note",
+      "params": {
+       "address": "0x7F54",
+       "to": [
+        7,
+        -67
+       ]
+      },
+      "at": {
+       "y": 0,
+       "z": 105,
+       "x": 395
+      }
+     },
+     {
+      "id": "c",
+      "type": "codecard",
+      "about": "c",
+      "params": {
+       "logo": "c-logo-2",
+       "tag": "C",
+       "lines": [
+        "int *likes = &row;",
+        "*likes = *likes + 1;"
+       ],
+       "size": 7
+      },
+      "at": {
+       "y": 0,
+       "z": 190,
+       "x": -10
+      }
+     },
+     {
+      "id": "rule",
+      "type": "codecard",
+      "about": "rule",
+      "params": {
+       "tag": "Shader",
+       "lines": [
+        "fill = thumb.filled",
+        "y = pixel.y",
+        "colour = y < fill ? ORANGE : GREY"
+       ],
+       "size": 7.4
+      },
+      "at": {
+       "y": 0,
+       "z": -175,
+       "x": 40
+      }
+     },
+     {
+      "id": "px",
+      "type": "pixels",
+      "about": "px",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -205,
+       "x": 470
+      }
+     },
+     {
+      "id": "frames",
+      "type": "strip",
+      "about": "frames",
+      "params": {},
+      "at": {
+       "y": 0,
+       "z": -140,
+       "x": 470
+      }
+     },
+     {
+      "id": "dot",
+      "type": "like",
+      "about": "dot",
+      "params": {
+       "r": 2.4
+      },
+      "at": {
+       "y": 10.4,
+       "z": 12.4,
+       "x": -20
+      }
+     }
+    ],
+    "clips": [
+     {
+      "id": "phone-liked",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "liked",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "phone-count",
+      "target": "phone",
+      "verb": "drive",
+      "channel": "count",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "stack-filled",
+      "target": "stack",
+      "verb": "drive",
+      "channel": "filled",
+      "from": 10,
+      "to": 10,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "stack-lit",
+      "target": "stack",
+      "verb": "drive",
+      "channel": "lit",
+      "from": 8,
+      "to": 8,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-names",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "names",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-labels",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "labels",
+      "from": 0,
+      "to": 0,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-path",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "path",
+      "from": 3,
+      "to": 3,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-cells",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "cells",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-a",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "a",
+      "from": 41,
+      "to": 41,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-b",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "b",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-res",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "res",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-gpu",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "gpu",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "silicon-stamp",
+      "target": "silicon",
+      "verb": "drive",
+      "channel": "stamp",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "memory-hot",
+      "target": "memory",
+      "verb": "drive",
+      "channel": "hot",
+      "from": 8,
+      "to": 8,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "memory-edit",
+      "target": "memory",
+      "verb": "drive",
+      "channel": "edit",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "inset-count",
+      "target": "inset",
+      "verb": "drive",
+      "channel": "count",
+      "from": 42,
+      "to": 42,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "inset-next",
+      "target": "inset",
+      "verb": "drive",
+      "channel": "next",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "road-dot",
+      "target": "road",
+      "verb": "drive",
+      "channel": "dot",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "road-k",
+      "target": "road",
+      "verb": "drive",
+      "channel": "k",
+      "from": 0.55,
+      "to": 0.55,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     },
+     {
+      "id": "px-stamp",
+      "target": "px",
+      "verb": "drive",
+      "channel": "stamp",
+      "from": 1,
+      "to": 1,
+      "start": {
+       "at": 0
+      },
+      "length": 0.05,
+      "ease": "linear",
+      "by": "model"
+     }
+    ]
+   },
+   "made": 1794436420118,
+   "ref": "ref-teardown-infographic-game-boy"
+  }
+ }
+}
