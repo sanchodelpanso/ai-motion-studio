@@ -1,0 +1,3872 @@
+{
+  "version": 1,
+  "id": "every-programming-language-explained-v3",
+  "plan": "graph",
+  "approach": "full-3d",
+  "title": "Every Programming Language Explained, v3: One Like",
+  "kicker": "Teardown edition · one phone, one like, every family of languages",
+  "lede": "You like this video. That one tap runs code in at least seven languages on a chip that can read none of them. Follow the like down to the patterns the chip does understand, and back up through every family of languages: what each one gives, and what it costs.",
+  "source": "Planned by hand on 2026-11-11 from the creator's direction: the review chat on v2 (mwcjq5jl-d35e), the like as the thread, and two teardown infographics as the style.",
+  "duration": 819.47,
+  "legend": [
+    {
+      "color": "#ff8a1f",
+      "label": "Orange: the like, and what is happening now"
+    },
+    {
+      "color": "#e0343f",
+      "label": "Red: something going wrong, or a cost"
+    },
+    {
+      "color": "#2fbf71",
+      "label": "Green: fixed, right, done"
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "One like",
+      "color": "#E0703A"
+    },
+    "machine": {
+      "label": "Machine code and assembly",
+      "color": "#B7A26A"
+    },
+    "c": {
+      "label": "C",
+      "color": "#6F8FAF"
+    },
+    "cpp": {
+      "label": "C++",
+      "color": "#5B79B8"
+    },
+    "managed": {
+      "label": "Java, C#, Kotlin, Go, Swift",
+      "color": "#C4775E"
+    },
+    "rust": {
+      "label": "Rust",
+      "color": "#B5603C"
+    },
+    "js": {
+      "label": "JavaScript and TypeScript",
+      "color": "#C9A93A"
+    },
+    "sql": {
+      "label": "SQL",
+      "color": "#5E9C8F"
+    },
+    "python": {
+      "label": "Python",
+      "color": "#4F8EC2"
+    },
+    "gpu": {
+      "label": "GPU languages",
+      "color": "#7B6FB5"
+    },
+    "finale": {
+      "label": "The tap again",
+      "color": "#E0703A"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "One like",
+      "title": "One like"
+    },
+    {
+      "id": "machine",
+      "name": "Machine code and assembly",
+      "title": "Machine code and assembly"
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "title": "C"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "title": "C++"
+    },
+    {
+      "id": "managed",
+      "name": "Java, C#, Kotlin, Go, Swift",
+      "title": "Managed languages"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "title": "Rust"
+    },
+    {
+      "id": "js",
+      "name": "JavaScript and TypeScript",
+      "title": "JavaScript and TypeScript"
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "title": "SQL"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "title": "Python"
+    },
+    {
+      "id": "gpu",
+      "name": "GPU languages",
+      "title": "GPU languages"
+    },
+    {
+      "id": "finale",
+      "name": "The tap again",
+      "title": "The tap again"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "the-tap",
+      "title": "One tap",
+      "short": "The tap",
+      "start": 0,
+      "end": 4.82,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "Close on the phone",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "A slow push of about 8% toward the like button, settled by \"One tap\"",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Imagine you like this video."
+        },
+        {
+          "id": "p0102",
+          "say": "One tap."
+        },
+        {
+          "id": "p0103",
+          "pause": "The count ticks from 41 to 42.",
+          "seconds": 1
+        }
+      ],
+      "visuals": [
+        "0.0s Light graph paper. A phone lies on it, screen on: this very video on its YouTube page (the player showing this same shot, the title \"Every Programming Language Explained\", the channel, and a like button reading 41). Nothing else on the paper yet.",
+        "0.8s On \"like this video\": A thumb comes in from the lower right and presses the like button.",
+        "2.1s On \"One tap\": The thumb icon fills, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass where the thumb touched. The thumb leaves."
+      ],
+      "beats": [
+        [
+          0,
+          "Light graph paper."
+        ],
+        [
+          0.8,
+          "A thumb comes in from the lower right and presses the like button.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          2.1,
+          "The thumb icon fills, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass where the thumb touched.",
+          {
+            "part": "p0102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "41 → 42"
+      ],
+      "composition": "The phone fills about 55% of the frame's height, lying at the isometric angle. Its page is simplified to three things: the video, its title, the like row. The like button sits in the middle third and is large enough to read on a phone.",
+      "purpose": "Puts the viewer's own action on screen: the one example the whole video follows.",
+      "assumes": [],
+      "establishes": [
+        "The like: one tap, the count going from 41 to 42"
+      ],
+      "link": "What that tap set off.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "seven-languages",
+      "title": "Seven languages, one chip",
+      "short": "Seven languages",
+      "start": 4.82,
+      "end": 21.55,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "Wide on the phone coming apart",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Pulls back about 15% as the phone opens, then follows the dot down to the board",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "That tap just ran code written in at least seven programming languages, some on your phone, the rest in a data centre far away."
+        },
+        {
+          "id": "p0202",
+          "say": "And the chip that did the work can't read a single one of them."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"That tap\": The phone comes apart along one line, outer layer first: glass, display, frame with the battery, logic board, back shell, evenly spaced, thin guide lines up the corners. The like's dot drops from the glass through each layer.",
+        "3.8s On \"seven programming languages\": As the dot passes, logo tags switch on beside the layers on short leader lines: Swift at the display, C++ under it, C and ASM at the logic board.",
+        "7.9s On \"a data centre far away\": A dotted line runs from the phone's antenna band across the paper to a small flat inset near the frame's edge, DATA CENTRE, where three more tags switch on: Go, SQL, Python.",
+        "10.4s On \"the chip that did the work\": The dot lands on the logic board and runs along a trace to its largest chip, which takes the accent colour.",
+        "12.9s On \"can't read\": All seven tags go grey at once. Only the chip stays lit."
+      ],
+      "beats": [
+        [
+          0,
+          "The phone comes apart along one line, outer layer first:",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          3.8,
+          "As the dot passes, logo tags switch on beside the layers on short leader lines:",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          7.9,
+          "A dotted line runs from the phone's antenna band across the paper to a small flat inset near the frame's edge, DATA CENTRE, where three more",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          10.4,
+          "The dot lands on the logic board and runs along a trace to its largest chip, which takes the accent colour.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          12.9,
+          "All seven tags go grey at once.",
+          {
+            "part": "p0202"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "SWIFT",
+        "C++",
+        "C",
+        "ASM",
+        "GO",
+        "SQL",
+        "PYTHON",
+        "DATA CENTRE"
+      ],
+      "composition": "The exploded phone runs diagonally across the frame as in the teardown references, the logic board lowest and nearest. Tags are logos with one word each, never more than four lit on one side. The data-centre inset is a flat drawing on the paper, small, upper right.",
+      "purpose": "The hook, by about 0:14: many languages, and a chip that reads none of them.",
+      "assumes": [],
+      "establishes": [
+        "The phone as layers; the logic board and its main chip",
+        "The like as a dot that travels",
+        "Some of the work happens far away"
+      ],
+      "link": "So what does the chip read?",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "what-it-reads",
+      "title": "A pattern opens a path",
+      "short": "Pattern → path",
+      "start": 21.55,
+      "end": 43.88,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "Dive into the chip, then locked on one core",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "One dive in three steps (chip, silicon, core), then no move at all",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "So what did it actually run?"
+        },
+        {
+          "id": "p0302",
+          "say": "Open the chip, and this is all there is: a pattern of on and off comes in, and the pattern opens a path."
+        },
+        {
+          "id": "p0303",
+          "say": "This one sends forty-one and one into an adder. Forty-two."
+        },
+        {
+          "id": "p0304",
+          "pause": "RESULT holds 42.",
+          "seconds": 0.6
+        },
+        {
+          "id": "p0305",
+          "say": "Flip two switches, and the same wires subtract. That's an unlike."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"So what\": The camera drops to the chip on the logic board. It opens in order: its metal shield lifts, then the memory package that sits on top of it, then the lid. The bare silicon is drawn out along two thin projection lines and set down on the paper beside the phone, enlarged: a detail view, as a technical drawing shows one.",
+        "6.3s On \"a pattern of on and off\": Push onto one core of the silicon in its detail view. Eight input cells at its edge set, some lit, some dark. No digits.",
+        "10.8s On \"opens a path\": From the cells one route through the core lights, section by section, like points switching on a railway: two storage slots, then the adder.",
+        "13.3s On \"forty-one and one\": The slots show 41 and 1. Both travel the lit path into ADD. RESULT shows 42 as a large numeral.",
+        "16.9s On \"Flip two switches\": Two of the eight cells flip. The lit path swings from ADD over to SUBTRACT; 42 and 1 go in; RESULT shows 41."
+      ],
+      "beats": [
+        [
+          0,
+          "The camera drops to the chip on the logic board.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          6.3,
+          "Push onto one core of the silicon in its detail view.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          10.8,
+          "From the cells one route through the core lights, section by section, like points switching on a railway:",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          13.3,
+          "The slots show 41 and 1.",
+          {
+            "part": "p0303"
+          }
+        ],
+        [
+          16.9,
+          "Two of the eight cells flip.",
+          {
+            "part": "p0305"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "INPUT",
+        "A 41",
+        "B 1",
+        "ADD",
+        "SUBTRACT",
+        "RESULT 42"
+      ],
+      "composition": "Core 1 fills about 70% of the frame, square enough to the camera to read. Five labels at most, large: INPUT, A, B, ADD / SUBTRACT, RESULT. The other cores sit dim at the edges.",
+      "purpose": "The mechanism everything else stands on: a processor only follows patterns that open paths.",
+      "assumes": [
+        "The chip from the scene before"
+      ],
+      "establishes": [
+        "A pattern of on and off opens a path in the chip",
+        "41 + 1 = 42 is one such path; another pattern subtracts"
+      ],
+      "link": "If that is all it understands, who writes the patterns?",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-question",
+      "title": "Why so many languages?",
+      "short": "The question",
+      "start": 43.88,
+      "end": 64.36,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "Rise from the core to the board and the empty stack",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Pull back to the whole silicon, rise to the board, then one tilt up the stack and back",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "That's all a processor understands: patterns, a few billion of them every second."
+        },
+        {
+          "id": "p0402",
+          "say": "Nobody wants to write those by hand. So every programming language is a way to avoid it, and each one pays a different price."
+        },
+        {
+          "id": "p0403",
+          "say": "Follow your like back up, and you'll meet them all."
+        }
+      ],
+      "visuals": [
+        "2.5s On \"a few billion\": The core's input cells run through patterns faster and faster, the lit path switching each time. Pull back: every core of the silicon busy the same way.",
+        "5.4s On \"Nobody wants\": The camera rises from the silicon to take in the desk: the open phone, the silicon's detail view beside it and, at the left, printed on the paper, the stack: a column of empty card outlines, eight floors (the fourth two cards wide) and one tall outline beside it. The bottom card fills in: MACHINE CODE.",
+        "15.4s On \"Follow your like back up\": The like's dot pulses on the chip. The camera tilts up the empty floors, then comes back to rest on the second one."
+      ],
+      "beats": [
+        [
+          2.5,
+          "The core's input cells run through patterns faster and faster, the lit path switching each time.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          5.4,
+          "The camera rises from the silicon to take in the desk:",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          15.4,
+          "The like's dot pulses on the chip.",
+          {
+            "part": "p0403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "MACHINE CODE"
+      ],
+      "composition": "The stack stands at the left of the desk, each card the size of a playing card at this distance, its outline in thin ink. It is the video's map: one card fills per language family.",
+      "purpose": "The promise and the map: every language avoids writing patterns by hand, each at a price; the empty stack shows how many are to come.",
+      "assumes": [],
+      "establishes": [
+        "Every language is a way to avoid writing patterns by hand, at a price",
+        "The stack: a card per family"
+      ],
+      "link": "First floor up: where the patterns are kept.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "in-memory",
+      "title": "The patterns wait in memory",
+      "short": "In memory",
+      "start": 64.36,
+      "end": 84.84,
+      "category": "machine",
+      "chapter": "machine",
+      "camera": {
+        "shot": "The silicon and the memory table beside it",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Settles with the core left, the table right; holds through both beats",
+        "transition": "Cut from the stack"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "The patterns wait in memory, a chip that sits right on top of the processor."
+        },
+        {
+          "id": "p0502",
+          "say": "The processor fetches one, does what it says, and reaches for the next. Fetch, do, next."
+        },
+        {
+          "id": "p0503",
+          "say": "This is machine code. Every app on your phone ends up as a list like this."
+        }
+      ],
+      "visuals": [
+        "1.3s On \"in memory\": The memory package that lifted off the processor is drawn out the same way and unfolds on the paper beside the silicon into a tall table: rows of eight cells, an address at the left of each. A leader line ties the table to the package.",
+        "7.1s On \"fetches one\": A counter plate by the core reads row 40. Row 40 lights, its pattern travels a short bus into the core's input cells, and the ADD path opens.",
+        "10.0s On \"reaches for the next\": The counter ticks to 41. The next row lights: another pattern, another path (the result is stored). Two full beats, the second faster.",
+        "14.6s On \"Every app\": Pull back: the table scrolls, thousands of rows streaming by. On the logic board the storage chip lights, tagged YOUTUBE APP · 300 MB OF PATTERNS."
+      ],
+      "beats": [
+        [
+          1.3,
+          "The memory package that lifted off the processor is drawn out the same way and unfolds on the paper beside the silicon into a tall table:",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          7.1,
+          "A counter plate by the core reads row 40.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          10,
+          "The counter ticks to 41.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          14.6,
+          "Pull back:",
+          {
+            "part": "p0503"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "MEMORY",
+        "ROW 40",
+        "ROW 41",
+        "YOUTUBE APP · 300 MB OF PATTERNS"
+      ],
+      "composition": "Core on the left, memory table on the right, the bus between them short and straight. The counter plate sits between, large. Bits are cells, lit or dark, never digits.",
+      "purpose": "Where patterns come from: a list in memory, taken one at a time. Machine code is named after it is seen.",
+      "assumes": [],
+      "establishes": [
+        "Patterns are stored in memory in order",
+        "The processor repeats: fetch, do, next",
+        "An app is a long list of patterns: machine code"
+      ],
+      "link": "Somebody had to write that list.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "by-hand",
+      "title": "Written by hand",
+      "short": "By hand",
+      "start": 84.84,
+      "end": 101.57,
+      "category": "machine",
+      "chapter": "machine",
+      "camera": {
+        "shot": "The coding sheet beside the table",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "A slow track along the sheet as it lengthens",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "The first programmers wrote these patterns by hand, row after row."
+        },
+        {
+          "id": "p0602",
+          "say": "Written that way, your one like would take a few thousand rows. Get a single cell wrong, and it likes the wrong video, or crashes the phone."
+        }
+      ],
+      "visuals": [
+        "2.5s On \"by hand\": A paper coding sheet lies on the desk beside the memory table. A pen fills in rows of cells, inking some squares and leaving others empty.",
+        "7.9s On \"a few thousand rows\": The sheet runs on into a long strip that leaves the frame. A large numeral counts up beside it: 3,000.",
+        "10.0s On \"a single cell wrong\": One inked cell flips and turns red. In the core the path swings to the wrong place. On the phone, shown small in the corner of the paper, the like lands on a different video. Red."
+      ],
+      "beats": [
+        [
+          2.5,
+          "A paper coding sheet lies on the desk beside the memory table.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          7.9,
+          "The sheet runs on into a long strip that leaves the frame.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          10,
+          "One inked cell flips and turns red.",
+          {
+            "part": "p0602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "3,000 ROWS"
+      ],
+      "composition": "The sheet is the hero, white on the graph paper, its cells large. The phone appears only as a small inset drawing at the upper right, where each chapter shows what the viewer would see.",
+      "purpose": "The pain every language answers: patterns by hand are endless and one slip breaks everything.",
+      "assumes": [],
+      "establishes": [
+        "Writing patterns by hand is slow and fragile"
+      ],
+      "link": "The first fix.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "assembly",
+      "title": "Nicknames for patterns",
+      "short": "Assembly",
+      "start": 101.57,
+      "end": 124.55,
+      "category": "machine",
+      "chapter": "machine",
+      "camera": {
+        "shot": "Listing, assembler, memory table in a row",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds; a short push onto the assembler while it works",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "The first fix was simple: give each pattern a nickname."
+        },
+        {
+          "id": "p0702",
+          "say": "Instead of eight cells, you write a short word, like add. A small program, the assembler, looks the word up and writes the cells for you."
+        },
+        {
+          "id": "p0703",
+          "say": "That's assembly, the first step up. The same tiny steps, but now a person can read them."
+        }
+      ],
+      "visuals": [
+        "3.3s On \"a nickname\": On the coding sheet a short inked word appears beside each row. The rows lift off as a three-line listing in large type, real ARM assembly: LDR, ADD, STR.",
+        "6.7s On \"a short word\": The ADD line takes the accent colour.",
+        "10.0s On \"the assembler\": Between the listing and the memory table, a small mechanism printed on the paper: a word slides in at one side, a lookup table inside flips to its row, eight cells come out lit and dark and drop into the memory table. It runs three times, once per line.",
+        "17.5s On \"The same tiny steps\": The core runs the three rows: 41 → 42. In the stack, the second card fills in: ASSEMBLY."
+      ],
+      "beats": [
+        [
+          3.3,
+          "On the coding sheet a short inked word appears beside each row.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          6.7,
+          "The ADD line takes the accent colour.",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          10,
+          "Between the listing and the memory table, a small mechanism printed on the paper:",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          17.5,
+          "The core runs the three rows:",
+          {
+            "part": "p0703"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "LDR",
+        "ADD",
+        "STR",
+        "ASSEMBLER",
+        "ASSEMBLY · readable steps · one chip family"
+      ],
+      "composition": "Left to right: listing, assembler, memory table. The assembler is drawn as a working thing (word in, lookup, cells out), about a quarter of the frame wide while it runs.",
+      "purpose": "Assembly is names for patterns, one for one. The assembler is shown doing its job.",
+      "assumes": [],
+      "establishes": [
+        "Assembly: each pattern gets a readable name",
+        "An assembler turns names back into patterns"
+      ],
+      "link": "It helps, and it is not enough.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "two-walls",
+      "title": "Two walls",
+      "short": "Two walls",
+      "start": 124.55,
+      "end": 149.62,
+      "category": "machine",
+      "chapter": "machine",
+      "camera": {
+        "shot": "The listing, then the two-chip card",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Follows the listing down as it grows, then a move right to the card",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "But assembly runs into two walls."
+        },
+        {
+          "id": "p0802",
+          "say": "It's still one tiny step per line, and a real app needs millions of them."
+        },
+        {
+          "id": "p0803",
+          "say": "And the nicknames belong to one family of chips. Your phone's chip and the chips in most data centres use different patterns for the same idea, so a program written for one is noise to the other."
+        }
+      ],
+      "visuals": [
+        "3.3s On \"one tiny step per line\": The listing grows downward, lines pouring in and shrinking until they are grey texture. A numeral: 2,000,000 LINES.",
+        "10.8s On \"one family of chips\": Beside the silicon, a flat card with two columns under two real logos: Arm (YOUR PHONE) and Intel (MOST SERVERS). The word ADD above both; under it, two rows of eight cells that do not match.",
+        "22.5s On \"noise to the other\": The phone's three rows slide across to the Intel column. Its path lights at random; RESULT shows a dash. Red."
+      ],
+      "beats": [
+        [
+          3.3,
+          "The listing grows downward, lines pouring in and shrinking until they are grey texture.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          10.8,
+          "Beside the silicon, a flat card with two columns under two real logos:",
+          {
+            "part": "p0803"
+          }
+        ],
+        [
+          22.5,
+          "The phone's three rows slide across to the Intel column.",
+          {
+            "part": "p0803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2,000,000 LINES",
+        "ADD",
+        "YOUR PHONE",
+        "MOST SERVERS"
+      ],
+      "composition": "The two-chip card is a comparison table in the infographic manner: two columns, one word, two different rows of cells. The second processor is never built as an object: it stays a drawing.",
+      "purpose": "Assembly's two limits, which the next language answers: size, and being tied to one chip.",
+      "assumes": [],
+      "establishes": [
+        "Assembly is one step per line",
+        "Different chip families use different patterns"
+      ],
+      "link": "One language fixed both.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "one-line",
+      "title": "Write the idea once",
+      "short": "The compiler",
+      "start": 149.62,
+      "end": 166.35,
+      "category": "c",
+      "chapter": "c",
+      "camera": {
+        "shot": "The C line and the compiler",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Follows the line through the compiler's three stages, then widens to both exits",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "In nineteen seventy-two, at Bell Labs, a language called C offered a deal."
+        },
+        {
+          "id": "p0902",
+          "say": "Write the idea once, in something close to maths. A translator called a compiler turns it into the right patterns for whatever chip you have."
+        }
+      ],
+      "visuals": [
+        "2.5s On \"a language called C\": A card with one line of C in large type: likes = likes + 1; the C logo at its corner, and a small dated callout, 1972 · BELL LABS, with the Bell Labs logo.",
+        "10.4s On \"a compiler\": The line slides into a mechanism printed on the paper with three stages in view. It is cut into pieces (likes, =, likes, +, 1); the pieces hang as a small tree; the tree is flattened into three steps: LOAD, ADD, STORE.",
+        "14.2s On \"whatever chip you have\": The steps leave by two exits as two different rows of cells: one to the phone's chip, one along the dotted line to the Intel column of the two-chip card. Both run. 42 on both. Green."
+      ],
+      "beats": [
+        [
+          2.5,
+          "A card with one line of C in large type:",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          10.4,
+          "The line slides into a mechanism printed on the paper with three stages in view.",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          14.2,
+          "The steps leave by two exits as two different rows of cells:",
+          {
+            "part": "p0902"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "likes = likes + 1;",
+        "1972 · BELL LABS",
+        "COMPILER",
+        "LOAD · ADD · STORE"
+      ],
+      "composition": "The compiler is the chapter's machine: one printed mechanism with an entrance on the left and two exits on the right. It stays on the paper where it is for the rest of the video.",
+      "purpose": "A compiler turns one written idea into patterns for any chip: both walls answered at once.",
+      "assumes": [],
+      "establishes": [
+        "C: write the idea once",
+        "A compiler translates it into each chip's patterns"
+      ],
+      "link": "Where C ended up.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "under-your-thumb",
+      "title": "Under your thumb",
+      "short": "The kernel",
+      "start": 166.35,
+      "end": 183.92,
+      "category": "c",
+      "chapter": "c",
+      "camera": {
+        "shot": "The logic board, the touch replayed",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Rises to the board; follows the dot once; settles on chip and memory table",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "C spread everywhere. The core of your phone's system, the part that felt your thumb, is written in C. So is the core of nearly every operating system."
+        },
+        {
+          "id": "p1002",
+          "say": "It's small, it's fast, and it hides nothing from you. Including memory."
+        }
+      ],
+      "visuals": [
+        "5.0s On \"felt your thumb\": The tap replays in slow motion on the logic board: the dot leaves the display connector and reaches the processor. A callout on the chip: KERNEL · WRITTEN IN C.",
+        "10.0s On \"nearly every operating system\": Four real logos line up on the callout: Linux, Android, Apple, Windows.",
+        "15.8s On \"Including memory\": The camera returns to the detail view: the memory table beside the silicon, its rows empty and waiting."
+      ],
+      "beats": [
+        [
+          5,
+          "The tap replays in slow motion on the logic board:",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          10,
+          "Four real logos line up on the callout:",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          15.8,
+          "The camera returns to the detail view:",
+          {
+            "part": "p1002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "KERNEL · WRITTEN IN C"
+      ],
+      "composition": "The board fills the frame, its chips real phone parts (processor under its shield, storage, radio, power). One callout at a time.",
+      "purpose": "C is under everything the viewer uses; turns the eye to memory.",
+      "assumes": [],
+      "establishes": [
+        "Operating-system cores are written in C"
+      ],
+      "link": "What \"hides nothing\" costs.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "borrowed-memory",
+      "title": "Memory by hand",
+      "short": "The note",
+      "start": 183.92,
+      "end": 203.15,
+      "category": "c",
+      "chapter": "c",
+      "camera": {
+        "shot": "The memory table, code card beside it",
+        "angle": "Nearly square to the table",
+        "move": "Holds",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "In C, you manage memory yourself. Need room to record a like? You ask for a block, and you get its address: a note with a locker number on it."
+        },
+        {
+          "id": "p1102",
+          "say": "When you're done, you hand the block back. But nothing takes away your note."
+        }
+      ],
+      "visuals": [
+        "5.0s On \"You ask for a block\": In the memory table, four rows take a soft tint and a label: YOUR LIKE. Beside the code card a small paper note appears with the block's address on it, 0x40, and a thin line from the note to the block.",
+        "14.2s On \"hand the block back\": The tint drains out of the four rows; they are blank again.",
+        "16.3s On \"nothing takes away your note\": The note is still there. Its line, now dashed, still points at the blank rows."
+      ],
+      "beats": [
+        [
+          5,
+          "In the memory table, four rows take a soft tint and a label:",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          14.2,
+          "The tint drains out of the four rows; they are blank again.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          16.3,
+          "The note is still there.",
+          {
+            "part": "p1102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "YOUR LIKE",
+        "0x40"
+      ],
+      "composition": "The table square-on so its rows read; the note is a real slip of paper, slightly turned, the one picture for a pointer from here to the end of the video.",
+      "purpose": "Allocation, a pointer (the note) and freeing, shown as three states of one picture.",
+      "assumes": [],
+      "establishes": [
+        "A program asks for memory and gets an address",
+        "The note: a pointer",
+        "Handing memory back does not remove the note"
+      ],
+      "link": "What the leftover note can do.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-stranger",
+      "title": "The stranger",
+      "short": "The stranger",
+      "start": 203.15,
+      "end": 226.97,
+      "category": "c",
+      "chapter": "c",
+      "camera": {
+        "shot": "The same table",
+        "angle": "Nearly square to the table",
+        "move": "Holds; pulls back for the number",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "A moment later, the system gives that same block to someone else."
+        },
+        {
+          "id": "p1202",
+          "say": "Your program still has the old note. It writes your like to that address, and it lands in a stranger's data."
+        },
+        {
+          "id": "p1203",
+          "say": "This mistake and its close relatives are behind about seventy percent of the serious security holes in large C and C++ programs."
+        }
+      ],
+      "visuals": [
+        "4.2s On \"someone else\": The same four rows take a different tint and a new label: A STRANGER'S MESSAGE.",
+        "8.3s On \"writes your like\": The note's dashed line turns solid red. A +1 travels along it and overwrites a row of the stranger's block. On the phone inset, a stranger's message shows a broken character. Red.",
+        "17.5s On \"seventy percent\": A large numeral, 70%, with one small line under it: SERIOUS SECURITY BUGS · MICROSOFT, CHROMIUM. In the stack, the third card fills in: C."
+      ],
+      "beats": [
+        [
+          4.2,
+          "The same four rows take a different tint and a new label:",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          8.3,
+          "The note's dashed line turns solid red.",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          17.5,
+          "A large numeral, 70%, with one small line under it:",
+          {
+            "part": "p1203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "A STRANGER'S MESSAGE",
+        "70%",
+        "C · any chip, full speed · memory by hand"
+      ],
+      "composition": "One picture, one change: the same rows, a new owner, the old note. The numeral takes the right third of the frame.",
+      "purpose": "Use after free as an event the viewer watches happen, and what it costs in the real world.",
+      "assumes": [
+        "The note"
+      ],
+      "establishes": [
+        "A stale note writes into someone else's memory",
+        "Most serious security bugs in C and C++ are of this kind"
+      ],
+      "link": "The bug stays open while programs get bigger.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "things-not-numbers",
+      "title": "Things, not numbers",
+      "short": "Objects",
+      "start": 226.97,
+      "end": 250.37,
+      "category": "cpp",
+      "chapter": "cpp",
+      "camera": {
+        "shot": "The code card",
+        "angle": "Nearly square to the card",
+        "move": "Holds",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "As programs grew, a new problem appeared. A like isn't a lonely number. It belongs to a video, which has a title, a channel, a count. Programmers wanted to write about things, not loose numbers."
+        },
+        {
+          "id": "p1302",
+          "say": "C++ added that. You describe a kind of thing once, say a video, along with what it can do."
+        }
+      ],
+      "visuals": [
+        "4.2s On \"a lonely number\": On the C code card, likes is joined by loose neighbours scattered over the card: title, channel, views. Thin lines between them tangle.",
+        "14.6s On \"C++ added that\": The loose pieces snap together into one spec card in the infographic manner, headed VIDEO: its fields (title, channel, likes 41) and one action, like(). Under it, one line in large type: video.like(); the C++ logo at the corner."
+      ],
+      "beats": [
+        [
+          4.2,
+          "On the C code card, likes is joined by loose neighbours scattered over the card:",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          14.6,
+          "The loose pieces snap together into one spec card in the infographic manner, headed VIDEO:",
+          {
+            "part": "p1302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "VIDEO",
+        "title",
+        "channel",
+        "likes 41",
+        "like()",
+        "video.like();"
+      ],
+      "composition": "The Video card looks like a spec box from a magazine teardown: a heading, three fields, one action. It is the picture for an object.",
+      "purpose": "What an abstraction is for: writing about things.",
+      "assumes": [],
+      "establishes": [
+        "C++ lets you describe kinds of things and what they do"
+      ],
+      "link": "What that costs at the chip: nothing.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "it-evaporates",
+      "title": "It evaporates",
+      "short": "Zero cost",
+      "start": 250.37,
+      "end": 267.52,
+      "category": "cpp",
+      "chapter": "cpp",
+      "camera": {
+        "shot": "The compiler, a stage taller",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Follows the Video card through; ends on the two rows of cells",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "The clever part happens inside the compiler. All that structure is checked, and then thrown away."
+        },
+        {
+          "id": "p1402",
+          "say": "What reaches the chip is the same single add that C would have produced. You think in objects. The chip never finds out."
+        }
+      ],
+      "visuals": [
+        "1.7s On \"inside the compiler\": video.like(); enters the same compiler, now with one more stage on top. Inside, the Video card is checked, a tick against each field, and then its outline dissolves stage by stage until only the bare step ADD is left.",
+        "8.8s On \"the same single add\": Two rows of eight cells come out side by side, tagged FROM C and FROM C++. They slide together and match cell for cell. The core: 41 → 42."
+      ],
+      "beats": [
+        [
+          1.7,
+          "video.like(); enters the same compiler, now with one more stage on top.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          8.8,
+          "Two rows of eight cells come out side by side, tagged FROM C and FROM C++.",
+          {
+            "part": "p1402"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "FROM C",
+        "FROM C++"
+      ],
+      "composition": "The match is the point: two rows of cells meeting in the middle of the frame, large.",
+      "purpose": "A zero-cost abstraction, proved by two outputs matching.",
+      "assumes": [
+        "The compiler"
+      ],
+      "establishes": [
+        "The compiler removes the structure; the chip gets the same pattern"
+      ],
+      "link": "Where that bargain is used.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "engines",
+      "title": "The heavy machinery",
+      "short": "Engines",
+      "start": 267.52,
+      "end": 288,
+      "category": "cpp",
+      "chapter": "cpp",
+      "camera": {
+        "shot": "The exploded phone and the stack",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Rises to the phone's display layer, then down to the note",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1501",
+          "say": "Big ideas at full speed: that's why C++ runs the heavy machinery. Web browsers, game engines, and a large part of the software in the data centres behind this video."
+        },
+        {
+          "id": "p1502",
+          "say": "But underneath, it's still C's deal. Memory is yours to manage, and the stale note still works."
+        }
+      ],
+      "visuals": [
+        "3.8s On \"the heavy machinery\": Three real logos come out along one leader line from the phone's display layer: Chrome, Unreal Engine, and at the data-centre inset, Google.",
+        "17.5s On \"the stale note\": Beside the C++ card the red dashed note from before is still there, still pointing into the memory table; the 70% returns, small. In the stack the fourth floor's left card fills in: C++. The card beside it stays empty."
+      ],
+      "beats": [
+        [
+          3.8,
+          "Three real logos come out along one leader line from the phone's display layer:",
+          {
+            "part": "p1501"
+          }
+        ],
+        [
+          17.5,
+          "Beside the C++ card the red dashed note from before is still there, still pointing into the memory table; the 70% returns, small.",
+          {
+            "part": "p1502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "C++ · big ideas at C speed · C's dangers"
+      ],
+      "composition": "Ends on the stack with one empty outline beside C++ on the same floor: a gap the viewer will see filled later.",
+      "purpose": "Where C++ is used, and the open problem carried forward.",
+      "assumes": [],
+      "establishes": [
+        "C++ is used where speed and size both matter",
+        "It keeps C's memory dangers"
+      ],
+      "link": "Two ways out of the stale note. The first is to never hand memory back.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "a-second-program",
+      "title": "A second program",
+      "short": "The runtime",
+      "start": 288,
+      "end": 307.23,
+      "category": "managed",
+      "chapter": "managed",
+      "camera": {
+        "shot": "Code card and memory table",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p1601",
+          "say": "In the nineties, a new family of languages tried a radical fix: never let the programmer hand memory back at all."
+        },
+        {
+          "id": "p1602",
+          "say": "Java, then C#, Kotlin and Go. With these, your program runs alongside a second program, a runtime, that looks after memory for you."
+        }
+      ],
+      "visuals": [
+        "3.8s On \"a radical fix\": On the code card the line that hands memory back, free(like);, is struck through and lifted off the card.",
+        "8.8s On \"Java, then C#\": Four real logos appear as tabs along the top of a new card: Java, C#, Kotlin, Go.",
+        "13.8s On \"a second program\": A second mechanism docks onto the side of the memory table: a rail running its whole height with a small inspector on it. A label: RUNTIME."
+      ],
+      "beats": [
+        [
+          3.8,
+          "On the code card the line that hands memory back, free(like);, is struck through and lifted off the card.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          8.8,
+          "Four real logos appear as tabs along the top of a new card:",
+          {
+            "part": "p1602"
+          }
+        ],
+        [
+          13.8,
+          "A second mechanism docks onto the side of the memory table:",
+          {
+            "part": "p1602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "free(like);",
+        "RUNTIME"
+      ],
+      "composition": "The runtime is drawn attached to the memory table, so it reads as something that lives beside the program's memory.",
+      "purpose": "The managed idea: a second program takes over memory.",
+      "assumes": [
+        "The note and the stranger"
+      ],
+      "establishes": [
+        "A runtime runs beside the program and manages memory"
+      ],
+      "link": "How it knows what to take back.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-collector",
+      "title": "The collector",
+      "short": "The collector",
+      "start": 307.23,
+      "end": 325.63,
+      "category": "managed",
+      "chapter": "managed",
+      "camera": {
+        "shot": "The memory table",
+        "angle": "Nearly square to the table",
+        "move": "Follows the inspector down once",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1701",
+          "say": "Every so often, its garbage collector walks through memory. Any block that a note still points to stays. Any block nobody can reach is taken back."
+        },
+        {
+          "id": "p1702",
+          "say": "The stale note can't happen. As long as you hold a note, the block is yours."
+        }
+      ],
+      "visuals": [
+        "2.5s On \"walks through memory\": The inspector travels down its rail. From each note a line is traced to its block; each block that is reached gets a green tick.",
+        "8.3s On \"nobody can reach\": Two blocks with no note fade back to blank rows as the inspector passes.",
+        "12.1s On \"can't happen\": The stranger comes again: the system reaches for the block your note points to. The tick holds it. The stranger is given other rows. Green."
+      ],
+      "beats": [
+        [
+          2.5,
+          "The inspector travels down its rail.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          8.3,
+          "Two blocks with no note fade back to blank rows as the inspector passes.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          12.1,
+          "The stranger comes again:",
+          {
+            "part": "p1702"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "GARBAGE COLLECTOR"
+      ],
+      "composition": "Same table, same notes as chapter C, so the fix is seen on the very picture that broke.",
+      "purpose": "Garbage collection as reachability, and the earlier bug replayed and prevented.",
+      "assumes": [],
+      "establishes": [
+        "A garbage collector frees only what no note can reach"
+      ],
+      "link": "What the walk costs.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-pause",
+      "title": "The pause",
+      "short": "The pause",
+      "start": 325.63,
+      "end": 347.36,
+      "category": "managed",
+      "chapter": "managed",
+      "camera": {
+        "shot": "The phone inset and a frame strip under it",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Push onto the strip for the gap",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1801",
+          "say": "The price is time. While the collector walks, your program waits."
+        },
+        {
+          "id": "p1802",
+          "say": "Usually that's a blink. But at sixty pictures a second, a blink is a dropped frame: that small stutter in a scroll."
+        },
+        {
+          "id": "p1803",
+          "say": "And the runtime needs memory of its own, often about twice what the program would use alone."
+        }
+      ],
+      "visuals": [
+        "3.3s On \"your program waits\": Under the phone inset, a strip of evenly spaced ticks: the frames of the like animation, the thumb filling a little more in each. The inspector's walk is drawn as a bar that overlaps two of them.",
+        "10.0s On \"a dropped frame\": Those two ticks go missing: a red gap in the strip. On the inset the thumb animation visibly jumps.",
+        "17.5s On \"about twice\": A two-bar gauge beside the memory table: PROGRAM, and PROGRAM + RUNTIME at twice the height."
+      ],
+      "beats": [
+        [
+          3.3,
+          "Under the phone inset, a strip of evenly spaced ticks:",
+          {
+            "part": "p1801"
+          }
+        ],
+        [
+          10,
+          "Those two ticks go missing:",
+          {
+            "part": "p1802"
+          }
+        ],
+        [
+          17.5,
+          "A two-bar gauge beside the memory table:",
+          {
+            "part": "p1803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "60 FRAMES A SECOND",
+        "PROGRAM",
+        "PROGRAM + RUNTIME · 2×"
+      ],
+      "composition": "The frame strip is the instrument for \"time\" from here on: it comes back for Rust and for the GPU.",
+      "purpose": "The cost of a collector, seen as a stutter.",
+      "assumes": [],
+      "establishes": [
+        "A collector pauses the program and needs extra memory"
+      ],
+      "link": "Whether that is worth it.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "where-they-run",
+      "title": "Where they run",
+      "short": "Where they run",
+      "start": 347.36,
+      "end": 376.59,
+      "category": "managed",
+      "chapter": "managed",
+      "camera": {
+        "shot": "Phone, dotted line, data-centre inset",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Travels along the dotted line and back",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p1901",
+          "say": "For most software, that's a great trade. Android apps are written in Kotlin and Java, and a huge share of the world's business software runs on Java and C#."
+        },
+        {
+          "id": "p1902",
+          "say": "Go was built at Google for servers. It's the language of the system that keeps YouTube's databases in step."
+        },
+        {
+          "id": "p1903",
+          "say": "And Swift, the language of iPhone apps, keeps the same promise another way: it counts the notes instead of sweeping."
+        }
+      ],
+      "visuals": [
+        "2.9s On \"Android apps\": On the tabs card, Kotlin and Java light beside the Android logo; then Java and C# beside two small icons, a bank and a shopping cart.",
+        "12.1s On \"Go was built at Google\": The camera follows the dotted line to the data-centre inset. The Go logo; a stream of like dots arrives and each is picked up by its own tiny runner, hundreds at once.",
+        "20.4s On \"Swift\": Back at the phone: the Swift logo on the like button's layer. Beside the memory table each note shows a small count (2, 1, 0); the block is freed the moment its count reaches 0.",
+        "25.8s On \"counts the notes\": In the stack the fifth card fills in: JAVA · C# · KOTLIN · GO · SWIFT."
+      ],
+      "beats": [
+        [
+          2.9,
+          "On the tabs card, Kotlin and Java light beside the Android logo; then Java and C# beside two small icons, a bank and a shopping cart.",
+          {
+            "part": "p1901"
+          }
+        ],
+        [
+          12.1,
+          "The camera follows the dotted line to the data-centre inset.",
+          {
+            "part": "p1902"
+          }
+        ],
+        [
+          20.4,
+          "Back at the phone:",
+          {
+            "part": "p1903"
+          }
+        ],
+        [
+          25.8,
+          "In the stack the fifth card fills in:",
+          {
+            "part": "p1903"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "JAVA · C# · KOTLIN · GO · SWIFT · memory handled for you · pauses, more memory"
+      ],
+      "composition": "Three places, one move: the tabs card, the data centre, the phone. Each holds for its sentence.",
+      "purpose": "Where the family is used, with the like's own path through Go, and Swift's variant in one image.",
+      "assumes": [],
+      "establishes": [
+        "Most apps and servers accept the trade",
+        "Swift counts references instead of collecting"
+      ],
+      "link": "The second way out: no runtime at all.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "two-at-once",
+      "title": "Two at once",
+      "short": "The lost like",
+      "start": 376.59,
+      "end": 398.32,
+      "category": "rust",
+      "chapter": "rust",
+      "hero": true,
+      "camera": {
+        "shot": "The silicon, two cores and one memory row",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Pulls back to all the cores, then pushes onto the two and the row",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p2001",
+          "say": "There's a second classic bug, and a collector doesn't stop it."
+        },
+        {
+          "id": "p2002",
+          "say": "Your phone's chip has several cores working at the same time. Suppose two of them handle two likes in the same instant."
+        },
+        {
+          "id": "p2003",
+          "say": "Both read forty-one. Both add one. Both write forty-two. Two people tapped, and one like is gone."
+        }
+      ],
+      "visuals": [
+        "6.3s On \"several cores\": Pull back on the silicon: six cores. Core 1 takes an orange tint, Core 2 a blue one. Two like dots arrive, one for each.",
+        "13.8s On \"Both read forty-one\": Both cores copy 41 from the same memory row: two lines to one row.",
+        "15.0s On \"Both add one\": Each core shows 42 in its RESULT.",
+        "16.3s On \"Both write forty-two\": Both write to the row, one on top of the other. The row reads 42.",
+        "19.2s On \"one like is gone\": A counter above the row: TAPS 2 · LIKES +1. One like dot drops off the row and goes grey. Red."
+      ],
+      "beats": [
+        [
+          6.3,
+          "Pull back on the silicon:",
+          {
+            "part": "p2002"
+          }
+        ],
+        [
+          13.8,
+          "Both cores copy 41 from the same memory row:",
+          {
+            "part": "p2003"
+          }
+        ],
+        [
+          15,
+          "Each core shows 42 in its RESULT.",
+          {
+            "part": "p2003"
+          }
+        ],
+        [
+          16.3,
+          "Both write to the row, one on top of the other.",
+          {
+            "part": "p2003"
+          }
+        ],
+        [
+          19.2,
+          "A counter above the row:",
+          {
+            "part": "p2003"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "TAPS 2 · LIKES +1"
+      ],
+      "composition": "Two cores at the left, the one memory row at the right, large. The beats land exactly on \"read\", \"add\", \"write\".",
+      "purpose": "A data race, watched step by step on the like itself.",
+      "assumes": [],
+      "establishes": [
+        "Two cores writing the same memory can lose an update"
+      ],
+      "link": "One rule that stops this and the stale note.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-rule",
+      "title": "One owner",
+      "short": "The rule",
+      "start": 398.32,
+      "end": 414.64,
+      "category": "rust",
+      "chapter": "rust",
+      "camera": {
+        "shot": "The memory row and what attaches to it",
+        "angle": "Nearly square to the row",
+        "move": "Holds",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p2101",
+          "say": "Rust, released in twenty fifteen, goes after both bugs with one rule, enforced by the compiler."
+        },
+        {
+          "id": "p2102",
+          "say": "Every piece of data has one owner. Others can borrow it: many readers at once, or exactly one writer. Never both."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Rust\": The Rust logo. At the compiler's entrance a gate is added: the checker.",
+        "8.8s On \"one owner\": The memory row holding 41 gets one owner tag in Core 1's colour.",
+        "11.3s On \"many readers at once\": Three thin blue lines attach to the row. A green tick.",
+        "13.3s On \"exactly one writer\": They let go. One thick orange line attaches. A green tick.",
+        "14.6s On \"Never both\": While the writer holds the row, a reader reaches for it. Its line stops short. A red cross."
+      ],
+      "beats": [
+        [
+          0,
+          "The Rust logo.",
+          {
+            "part": "p2101"
+          }
+        ],
+        [
+          8.8,
+          "The memory row holding 41 gets one owner tag in Core 1's colour.",
+          {
+            "part": "p2102"
+          }
+        ],
+        [
+          11.3,
+          "Three thin blue lines attach to the row.",
+          {
+            "part": "p2102"
+          }
+        ],
+        [
+          13.3,
+          "They let go.",
+          {
+            "part": "p2102"
+          }
+        ],
+        [
+          14.6,
+          "While the writer holds the row, a reader reaches for it.",
+          {
+            "part": "p2102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "OWNER",
+        "READERS",
+        "ONE WRITER"
+      ],
+      "composition": "The same row as the scene before. Readers are thin and blue, the writer thick and orange: the only two kinds of line.",
+      "purpose": "The borrowing rule as three attempts to attach to one row.",
+      "assumes": [
+        "The lost like"
+      ],
+      "establishes": [
+        "Rust: one owner; many readers or one writer, never both"
+      ],
+      "link": "What the compiler does with a program that breaks the rule.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "refused",
+      "title": "Refused",
+      "short": "Refused",
+      "start": 414.64,
+      "end": 436.37,
+      "category": "rust",
+      "chapter": "rust",
+      "camera": {
+        "shot": "The compiler's gate",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds on the gate; pulls back for the frame strip",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p2201",
+          "say": "Give it the program with two writers, and it never becomes a program. The compiler refuses, and points at the line."
+        },
+        {
+          "id": "p2202",
+          "say": "The stale note fails the same way: a note isn't allowed to outlive its block."
+        },
+        {
+          "id": "p2203",
+          "say": "No collector and no pauses. The bugs are stopped before the code ever runs."
+        }
+      ],
+      "visuals": [
+        "2.1s On \"two writers\": The two-writer code card enters the compiler. The gate closes. The card comes back out with one line underlined in red and the compiler's own words in large type: cannot borrow `likes` as mutable more than once.",
+        "8.8s On \"The stale note\": The note-and-block picture from chapter C goes in. On a small bar, the note's line runs past the end of its block. Refused: borrowed value does not live long enough.",
+        "15.0s On \"No collector and no pauses\": The frame strip runs again: every tick evenly spaced, no gap. The corrected program runs on two cores, one writer at a time: 41 → 42 → 43. Green."
+      ],
+      "beats": [
+        [
+          2.1,
+          "The two-writer code card enters the compiler.",
+          {
+            "part": "p2201"
+          }
+        ],
+        [
+          8.8,
+          "The note-and-block picture from chapter C goes in.",
+          {
+            "part": "p2202"
+          }
+        ],
+        [
+          15,
+          "The frame strip runs again:",
+          {
+            "part": "p2203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "cannot borrow `likes` as mutable more than once",
+        "borrowed value does not live long enough",
+        "41 → 42 → 43"
+      ],
+      "composition": "The refusal is an event: a card going in and coming straight back. The compiler messages are the real ones, shortened, at reading size.",
+      "purpose": "Both earlier bugs refused before the program exists, with no runtime cost.",
+      "assumes": [
+        "The note",
+        "The frame strip"
+      ],
+      "establishes": [
+        "Rust's compiler rejects data races and stale notes",
+        "No collector, so no pauses"
+      ],
+      "link": "Who pays for that.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-price",
+      "title": "The strict examiner",
+      "short": "The price",
+      "start": 436.37,
+      "end": 464.77,
+      "category": "rust",
+      "chapter": "rust",
+      "camera": {
+        "shot": "The gate, then the stack",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds on the gate; moves to the logos and the number; ends on the stack",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p2301",
+          "say": "The price is paid by the programmer. Rust makes you prove your code is safe, and its compiler is a strict examiner. It takes longer to learn, and longer to write."
+        },
+        {
+          "id": "p2302",
+          "say": "But it's spreading through the software where mistakes cost the most. Since Android began writing new code in Rust, memory bugs have fallen from about three quarters of its security holes to about a quarter."
+        }
+      ],
+      "visuals": [
+        "7.9s On \"a strict examiner\": A code card is sent back from the gate three times, each time with one more correction inked on it. On the fourth it passes.",
+        "13.8s On \"spreading\": Real logos along one leader line: Android, Linux, Windows, Firefox, Cloudflare.",
+        "23.3s On \"three quarters\": Two bars with large numerals: 76% → 24%, and one small line: ANDROID MEMORY-SAFETY BUGS, 2019 → 2024.",
+        "26.3s On \"about a quarter\": In the stack, the empty card beside C++ fills in: RUST."
+      ],
+      "beats": [
+        [
+          7.9,
+          "A code card is sent back from the gate three times, each time with one more correction inked on it.",
+          {
+            "part": "p2301"
+          }
+        ],
+        [
+          13.8,
+          "Real logos along one leader line:",
+          {
+            "part": "p2302"
+          }
+        ],
+        [
+          23.3,
+          "Two bars with large numerals:",
+          {
+            "part": "p2302"
+          }
+        ],
+        [
+          26.3,
+          "In the stack, the empty card beside C++ fills in:",
+          {
+            "part": "p2302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "76% → 24%",
+        "RUST · C speed, bugs refused · a strict compiler"
+      ],
+      "composition": "Ends on the fourth floor of the stack, now complete: C++ and Rust side by side at the same height.",
+      "purpose": "Rust's cost and where it is winning.",
+      "assumes": [],
+      "establishes": [
+        "Rust is harder to write and safer to run"
+      ],
+      "link": "Up again, to a language that skips the compiler.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "ships-as-text",
+      "title": "Shipped as text",
+      "short": "Shipped as text",
+      "start": 464.77,
+      "end": 484.84,
+      "category": "js",
+      "chapter": "js",
+      "camera": {
+        "shot": "The data-centre inset, the dotted line, a browser card",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Follows the strip of text along the line into the browser",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p2401",
+          "say": "Everything so far was translated before it reached you. The next family skips that step."
+        },
+        {
+          "id": "p2402",
+          "say": "Open YouTube in a browser, and the like button arrives as JavaScript: plain text, the source code itself. An engine inside the browser reads it and runs it on the spot."
+        }
+      ],
+      "visuals": [
+        "5.0s On \"skips that step\": The compiler on the paper goes dim. It stays where it is.",
+        "7.1s On \"in a browser\": A browser card lies beside the phone, showing the same YouTube page. From the data-centre inset a strip of readable text travels along the dotted line into it, two lines in large type: button.onclick = () => { likes = likes + 1 }. The JavaScript logo.",
+        "13.8s On \"An engine inside the browser\": Inside the browser card, a small mechanism with a reading head walks along the text one word at a time. Each word it reads sends a short burst of patterns down to the chip."
+      ],
+      "beats": [
+        [
+          5,
+          "The compiler on the paper goes dim.",
+          {
+            "part": "p2401"
+          }
+        ],
+        [
+          7.1,
+          "A browser card lies beside the phone, showing the same YouTube page.",
+          {
+            "part": "p2402"
+          }
+        ],
+        [
+          13.8,
+          "Inside the browser card, a small mechanism with a reading head walks along the text one word at a time.",
+          {
+            "part": "p2402"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "button.onclick = () => { likes = likes + 1 }",
+        "ENGINE"
+      ],
+      "composition": "The text strip must be readable as it travels: two lines, large. The engine sits inside the browser card as a part of it.",
+      "purpose": "Source code travels as text and is run where it lands.",
+      "assumes": [],
+      "establishes": [
+        "JavaScript is shipped as text and run by an engine in the browser"
+      ],
+      "link": "How that can possibly be fast.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "learns-while-running",
+      "title": "It learns while it runs",
+      "short": "The hot loop",
+      "start": 484.84,
+      "end": 505.32,
+      "category": "js",
+      "chapter": "js",
+      "camera": {
+        "shot": "The engine and a speed gauge",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p2501",
+          "say": "Reading text step by step is slow. So the engine watches. When a piece of code runs again and again, it compiles that piece into real machine patterns, right there, while the page is live."
+        },
+        {
+          "id": "p2502",
+          "say": "That's how a language shipped as text gets close to compiled speed."
+        }
+      ],
+      "visuals": [
+        "2.1s On \"is slow\": A speed gauge beside the engine sits low. The reading head plods round a short loop; a small count beside each line climbs: 1, 2, 3.",
+        "7.1s On \"again and again\": The loop's count passes a mark and the loop turns the accent colour. The engine stamps it into a row of cells. On the next pass the reading head is skipped: the cells go straight to the chip.",
+        "17.9s On \"close to compiled speed\": The gauge needle jumps most of the way up, not all the way."
+      ],
+      "beats": [
+        [
+          2.1,
+          "A speed gauge beside the engine sits low.",
+          {
+            "part": "p2501"
+          }
+        ],
+        [
+          7.1,
+          "The loop's count passes a mark and the loop turns the accent colour.",
+          {
+            "part": "p2501"
+          }
+        ],
+        [
+          17.9,
+          "The gauge needle jumps most of the way up, not all the way.",
+          {
+            "part": "p2502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "SPEED"
+      ],
+      "composition": "One loop, one gauge. The change of state (read → stamped → skipped) is the scene.",
+      "purpose": "Just-in-time compilation as something that happens in front of the viewer.",
+      "assumes": [],
+      "establishes": [
+        "The engine compiles code that runs often, while it runs"
+      ],
+      "link": "What the freedom costs.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "four-eleven",
+      "title": "Four hundred and eleven",
+      "short": "411",
+      "start": 505.32,
+      "end": 532.44,
+      "category": "js",
+      "chapter": "js",
+      "hero": true,
+      "camera": {
+        "shot": "The code card and the phone inset",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Push onto the count for 411; back for TypeScript",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p2601",
+          "say": "The freedom has a price. JavaScript doesn't check what kind of thing a value is until the moment it's used."
+        },
+        {
+          "id": "p2602",
+          "say": "If the count arrives as text instead of a number, forty-one plus one is four hundred and eleven."
+        },
+        {
+          "id": "p2603",
+          "pause": "The count reads 411.",
+          "seconds": 0.8
+        },
+        {
+          "id": "p2604",
+          "say": "TypeScript adds labels for the kinds of things, checked before the code ships. Then the labels are erased, and plain JavaScript goes out."
+        }
+      ],
+      "visuals": [
+        "3.3s On \"what kind of thing\": On the code card likes carries no label. Two possible tags hover over it: NUMBER? TEXT?",
+        "14.2s On \"four hundred and eleven\": The card works it out: \"41\" + 1. The 1 is glued onto the end. On the phone inset the like count jumps from 41 to 411. Red.",
+        "16.6s On \"TypeScript adds labels\": The TypeScript logo. The same line, now with likes: number. The bad value is underlined in red before it leaves the data centre, and corrected.",
+        "22.5s On \"the labels are erased\": The label fades out of the line as it ships. The count: 42. Green. In the stack the sixth card fills in: JAVASCRIPT · TYPESCRIPT."
+      ],
+      "beats": [
+        [
+          3.3,
+          "On the code card likes carries no label.",
+          {
+            "part": "p2601"
+          }
+        ],
+        [
+          14.2,
+          "The card works it out:",
+          {
+            "part": "p2602"
+          }
+        ],
+        [
+          16.6,
+          "The TypeScript logo.",
+          {
+            "part": "p2604"
+          }
+        ],
+        [
+          22.5,
+          "The label fades out of the line as it ships.",
+          {
+            "part": "p2604"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "\"41\" + 1",
+        "411",
+        "likes: number",
+        "JAVASCRIPT · TYPESCRIPT · runs anywhere, at once · speed, surprises"
+      ],
+      "composition": "The 411 is the chapter's picture: the phone inset's count large, the \"41\" + 1 above it.",
+      "purpose": "The cost of unchecked kinds of value, as a real and funny bug on the like count; TypeScript in one image.",
+      "assumes": [],
+      "establishes": [
+        "JavaScript finds type mistakes only when the code runs",
+        "TypeScript checks kinds before shipping, then is erased"
+      ],
+      "link": "One more thing it does differently.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "never-waits",
+      "title": "It never waits",
+      "short": "Never waits",
+      "start": 532.44,
+      "end": 548.34,
+      "category": "js",
+      "chapter": "js",
+      "camera": {
+        "shot": "The browser card and a loop track",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p2701",
+          "say": "One more habit worth knowing. JavaScript does one thing at a time, but it never stands around waiting. It sends your like, goes back to scrolling the page, and picks up the answer when it arrives."
+        }
+      ],
+      "visuals": [
+        "2.9s On \"one thing at a time\": Beside the browser card, a single runner on a small loop track with a short queue of task cards: SCROLL, SCROLL, TAP.",
+        "7.9s On \"sends your like\": The TAP card leaves as a dot along the dotted line. The runner takes the next SCROLL at once; the page in the browser card keeps moving.",
+        "12.1s On \"picks up the answer\": The dot comes back as a DONE card and joins the queue. The runner takes it; the thumb fills."
+      ],
+      "beats": [
+        [
+          2.9,
+          "Beside the browser card, a single runner on a small loop track with a short queue of task cards:",
+          {
+            "part": "p2701"
+          }
+        ],
+        [
+          7.9,
+          "The TAP card leaves as a dot along the dotted line.",
+          {
+            "part": "p2701"
+          }
+        ],
+        [
+          12.1,
+          "The dot comes back as a DONE card and joins the queue.",
+          {
+            "part": "p2701"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "SCROLL",
+        "TAP",
+        "DONE"
+      ],
+      "composition": "One runner, one queue. The page never stops moving: that is the claim.",
+      "purpose": "The event loop: one claim, one picture.",
+      "assumes": [],
+      "establishes": [
+        "JavaScript does one thing at a time and does not wait for answers"
+      ],
+      "link": "The like has reached the data centre.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "where-it-lives",
+      "title": "Where the like lives",
+      "short": "The database",
+      "start": 548.34,
+      "end": 569.66,
+      "category": "sql",
+      "chapter": "sql",
+      "camera": {
+        "shot": "Across the paper to the data-centre inset",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Travels the dotted line; the inset unfolds; settles square to the table",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p2801",
+          "say": "By now your like has crossed the internet. It needs a permanent home: a database that holds every video and every count."
+        },
+        {
+          "id": "p2802",
+          "say": "And the language for talking to a database works like none of the others. You don't say how to do the job. You say what you want."
+        }
+      ],
+      "visuals": [
+        "2.1s On \"crossed the internet\": The camera travels the dotted line across the paper to the data-centre inset, which unfolds into a flat table: a row per video (a thumbnail, a title, a count). This video's row is among them, reading 41.",
+        "19.2s On \"what you want\": A code card, one statement over two lines in large type: UPDATE videos SET likes = likes + 1 WHERE id = 'this video'. The MySQL logo on the table's corner."
+      ],
+      "beats": [
+        [
+          2.1,
+          "The camera travels the dotted line across the paper to the data-centre inset, which unfolds into a flat table:",
+          {
+            "part": "p2801"
+          }
+        ],
+        [
+          19.2,
+          "A code card, one statement over two lines in large type:",
+          {
+            "part": "p2802"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "UPDATE videos SET likes = likes + 1",
+        "WHERE id = 'this video'"
+      ],
+      "composition": "The database is a flat table on the paper, not a machine: rows with real-looking thumbnails. This video's row uses the opening frame as its thumbnail.",
+      "purpose": "Sets up a language that states a result.",
+      "assumes": [],
+      "establishes": [
+        "The like is stored in a database",
+        "SQL says what you want, not how"
+      ],
+      "link": "Who works out the how.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "it-decides-how",
+      "title": "It decides how",
+      "short": "The planner",
+      "start": 569.66,
+      "end": 596.39,
+      "category": "sql",
+      "chapter": "sql",
+      "camera": {
+        "shot": "The table and the planner above it",
+        "angle": "Nearly square to the table",
+        "move": "Holds",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p2901",
+          "say": "The database engine, itself written in C++, works out the how. It could check every row of every video. Or it can use its index and reach yours in three hops."
+        },
+        {
+          "id": "p2902",
+          "say": "It also holds the row for an instant, so two likes can never collide. The lost like from before can't happen here."
+        },
+        {
+          "id": "p2903",
+          "say": "You described the result. Something else wrote the steps."
+        }
+      ],
+      "visuals": [
+        "5.4s On \"check every row\": The statement enters a small planner printed above the table. Route A sweeps down the table row by row while a counter races toward 800,000,000. It is dropped, and goes grey.",
+        "12.1s On \"three hops\": Route B: the index, drawn as a small tree. Three hops down it land exactly on this video's row.",
+        "13.8s On \"holds the row\": A bracket closes on the row. Two like dots arrive together and are taken one after the other: 41 → 42 → 43. The counter from the lost like returns, now right: TAPS 2 · LIKES +2. Green.",
+        "23.8s On \"Something else wrote the steps\": In the stack the top card fills in: SQL."
+      ],
+      "beats": [
+        [
+          5.4,
+          "The statement enters a small planner printed above the table.",
+          {
+            "part": "p2901"
+          }
+        ],
+        [
+          12.1,
+          "Route B:",
+          {
+            "part": "p2901"
+          }
+        ],
+        [
+          13.8,
+          "A bracket closes on the row.",
+          {
+            "part": "p2902"
+          }
+        ],
+        [
+          23.8,
+          "In the stack the top card fills in:",
+          {
+            "part": "p2903"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "800,000,000 ROWS",
+        "3 HOPS",
+        "TAPS 2 · LIKES +2",
+        "SQL · say what, not how · only for data"
+      ],
+      "composition": "Two routes compared on one table; the abandoned one stays visible, grey.",
+      "purpose": "The engine chooses the steps; the lost like called back and solved.",
+      "assumes": [
+        "The lost like"
+      ],
+      "establishes": [
+        "A database engine plans how to carry out a statement",
+        "It keeps two updates from colliding"
+      ],
+      "link": "One floor is still empty.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-slow-one",
+      "title": "The slow one",
+      "short": "The slow one",
+      "start": 596.39,
+      "end": 610.62,
+      "category": "python",
+      "chapter": "python",
+      "camera": {
+        "shot": "Two lanes on the paper",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p3001",
+          "say": "Now the strangest language in the stack. On a simple loop, Python can be fifty times slower than C."
+        },
+        {
+          "id": "p3002",
+          "say": "It's also, by most counts, the most popular programming language in the world."
+        }
+      ],
+      "visuals": [
+        "5.8s On \"fifty times slower\": Two lanes printed on the paper, each counting to a million. C's bar is across at once. Python's creeps: 2%. A large numeral: 50×.",
+        "10.0s On \"the most popular\": A podium card: Python on the first step, with one small line: TIOBE INDEX, NOVEMBER 2026."
+      ],
+      "beats": [
+        [
+          5.8,
+          "Two lanes printed on the paper, each counting to a million.",
+          {
+            "part": "p3001"
+          }
+        ],
+        [
+          10,
+          "A podium card:",
+          {
+            "part": "p3002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "50×",
+        "TIOBE INDEX, NOVEMBER 2026"
+      ],
+      "composition": "The race and the podium side by side: the slowest bar and the highest step are the same logo.",
+      "purpose": "Opens the chapter on a contradiction.",
+      "assumes": [],
+      "establishes": [
+        "Python is far slower than C and the most popular language"
+      ],
+      "link": "Why it is slow.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "boxes",
+      "title": "Everything is a box",
+      "short": "Boxes",
+      "start": 610.62,
+      "end": 642.35,
+      "category": "python",
+      "chapter": "python",
+      "hero": true,
+      "camera": {
+        "shot": "The memory table and the core",
+        "angle": "Nearly square to the table",
+        "move": "Holds; the step counter in view the whole time",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p3101",
+          "say": "Here's why it's slow. In C, the number forty-one is four bytes, sitting right there in memory."
+        },
+        {
+          "id": "p3102",
+          "say": "In Python, forty-one is a box: the value, plus paperwork saying what kind of thing it is and who's using it."
+        },
+        {
+          "id": "p3103",
+          "say": "To add one, Python opens the box, reads the paperwork, looks up how adding works for this kind of thing, does it, and packs the answer into a new box. Dozens of steps for one add."
+        }
+      ],
+      "visuals": [
+        "4.2s On \"four bytes\": In the memory table four cells in a row take a tint, labelled 41 · C.",
+        "8.3s On \"is a box\": Beside them, a block of twenty-eight cells drawn as a labelled crate: KIND: number · USED BY: 1 · VALUE: 41.",
+        "17.5s On \"opens the box\": A step counter runs beside the core while the picture acts out each clause on its words: the lid opens; the label is read; an arrow looks up \"number: add\" in a small table; the core adds 41 and 1; a new crate is packed with 42.",
+        "28.3s On \"Dozens of steps\": The counter stops: C 1 STEP · PYTHON 30 STEPS."
+      ],
+      "beats": [
+        [
+          4.2,
+          "In the memory table four cells in a row take a tint, labelled 41 · C.",
+          {
+            "part": "p3101"
+          }
+        ],
+        [
+          8.3,
+          "Beside them, a block of twenty-eight cells drawn as a labelled crate:",
+          {
+            "part": "p3102"
+          }
+        ],
+        [
+          17.5,
+          "A step counter runs beside the core while the picture acts out each clause on its words:",
+          {
+            "part": "p3103"
+          }
+        ],
+        [
+          28.3,
+          "The counter stops:",
+          {
+            "part": "p3103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "41 · C",
+        "KIND: number",
+        "USED BY: 1",
+        "VALUE: 41",
+        "C 1 STEP · PYTHON 30 STEPS"
+      ],
+      "composition": "Four cells against a crate of twenty-eight, same table, same scale. Each clause of the long sentence has its own small action.",
+      "purpose": "Why a dynamic language is slow, acted out on one addition.",
+      "assumes": [],
+      "establishes": [
+        "In Python every value is a box with paperwork",
+        "One addition takes dozens of steps"
+      ],
+      "link": "Why people use it anyway.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-steering-wheel",
+      "title": "The steering wheel",
+      "short": "The bypass",
+      "start": 642.35,
+      "end": 667.83,
+      "category": "python",
+      "chapter": "python",
+      "camera": {
+        "shot": "The Python card and what lies under it",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Tilts down from the card to the slab under it; back up for the lanes",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p3201",
+          "say": "So why does everyone use it? Because Python rarely does the heavy lifting itself."
+        },
+        {
+          "id": "p3202",
+          "say": "A few short lines of Python hand the real work to libraries written in C and C++, running at full speed."
+        },
+        {
+          "id": "p3203",
+          "say": "Python is the steering wheel, not the engine. Quick to write, easy to read, and sitting on top of the fastest code there is."
+        }
+      ],
+      "visuals": [
+        "5.8s On \"A few short lines\": A Python code card, three lines in large type: likes = load(\"likes\") / model.train(likes) / feed = model.rank(videos). The Python logo.",
+        "8.3s On \"hand the real work\": From model.train(likes) a thick line dives under the card into a slab carrying two real logos, NumPy and PyTorch, and the words WRITTEN IN C++. The core's step counter spins at full speed while the Python line simply waits.",
+        "15.4s On \"the steering wheel\": The two lanes come back. Python's bar now rides on top of C's, and they finish almost together."
+      ],
+      "beats": [
+        [
+          5.8,
+          "A Python code card, three lines in large type:",
+          {
+            "part": "p3202"
+          }
+        ],
+        [
+          8.3,
+          "From model.train(likes) a thick line dives under the card into a slab carrying two real logos, NumPy and PyTorch, and the words WRITTEN IN C",
+          {
+            "part": "p3202"
+          }
+        ],
+        [
+          15.4,
+          "The two lanes come back.",
+          {
+            "part": "p3203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "model.train(likes)",
+        "WRITTEN IN C++"
+      ],
+      "composition": "The card on top, the slab beneath, one thick line between: the picture of a thin language over fast code.",
+      "purpose": "Resolves the contradiction: Python directs compiled code.",
+      "assumes": [],
+      "establishes": [
+        "Python hands heavy work to libraries written in C and C++"
+      ],
+      "link": "What that has to do with your like.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "what-your-like-teaches",
+      "title": "What your like teaches",
+      "short": "The lesson",
+      "start": 667.83,
+      "end": 694.98,
+      "category": "python",
+      "chapter": "python",
+      "camera": {
+        "shot": "The table, the model, then back to the silicon",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Follows the like from the table into the model; then flies back along the dotted line and down to the silicon",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p3301",
+          "say": "And this is where your like goes next. Together with billions of others, it becomes a lesson for a model that learns what people like you watch."
+        },
+        {
+          "id": "p3302",
+          "say": "YouTube's first version was written almost entirely in Python. Today, the models that choose your next video are trained with it."
+        },
+        {
+          "id": "p3303",
+          "say": "But the heavy lifting for those models goes to a very different kind of chip."
+        }
+      ],
+      "visuals": [
+        "5.8s On \"becomes a lesson\": At the database table, this video's 42 leaves as a dot and joins a stream of dots flowing into a model drawn as a grid of small weights. A few weights shift tint as the dots pass.",
+        "11.3s On \"YouTube's first version\": A small dated callout with the YouTube logo: 2005 · WRITTEN IN PYTHON. In the stack the seventh card fills in: PYTHON. The column is full; the tall outline beside it is still empty.",
+        "23.8s On \"a very different kind of chip\": The camera flies back along the dotted line to the silicon's detail view. Beside the six cores, a large block of hundreds of tiny identical cells, dark until now, takes a faint light."
+      ],
+      "beats": [
+        [
+          5.8,
+          "At the database table, this video's 42 leaves as a dot and joins a stream of dots flowing into a model drawn as a grid of small weights.",
+          {
+            "part": "p3301"
+          }
+        ],
+        [
+          11.3,
+          "A small dated callout with the YouTube logo:",
+          {
+            "part": "p3302"
+          }
+        ],
+        [
+          23.8,
+          "The camera flies back along the dotted line to the silicon's detail view.",
+          {
+            "part": "p3303"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2005 · WRITTEN IN PYTHON",
+        "PYTHON · fastest to write · slowest to run"
+      ],
+      "composition": "Ends on the silicon with the big block of tiny cells in the middle of the frame, unnamed.",
+      "purpose": "The like becomes training data; hands over to the last chapter.",
+      "assumes": [],
+      "establishes": [
+        "Likes train the model that recommends videos",
+        "That work runs on a different kind of processor"
+      ],
+      "link": "The block of tiny cells.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "one-pixel-at-a-time",
+      "title": "One pixel at a time",
+      "short": "One at a time",
+      "start": 694.98,
+      "end": 716.71,
+      "category": "gpu",
+      "chapter": "gpu",
+      "camera": {
+        "shot": "One core, then the display's pixels",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Rises from the core to the display layer hanging above; push onto its pixels",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p3401",
+          "say": "Every language so far tells one core what to do, one step after another. For some jobs, that's hopeless."
+        },
+        {
+          "id": "p3402",
+          "say": "Take the little animation when you tapped like. Your screen has about three million pixels, redrawn sixty times a second. Give that to one core, pixel by pixel, and it crawls."
+        }
+      ],
+      "visuals": [
+        "4.2s On \"one step after another\": On the silicon, Core 1 alone is lit.",
+        "12.9s On \"three million pixels\": The camera rises to the phone's display layer, still hanging in the exploded stack, and pushes in until it is a grid of pixels. A large numeral: 3,000,000 × 60.",
+        "20.0s On \"it crawls\": A single dot paints the like animation along the first rows of pixels, far behind. The frame strip ticks past it, tick after tick missed. Red."
+      ],
+      "beats": [
+        [
+          4.2,
+          "On the silicon, Core 1 alone is lit.",
+          {
+            "part": "p3401"
+          }
+        ],
+        [
+          12.9,
+          "The camera rises to the phone's display layer, still hanging in the exploded stack, and pushes in until it is a grid of pixels.",
+          {
+            "part": "p3402"
+          }
+        ],
+        [
+          20,
+          "A single dot paints the like animation along the first rows of pixels, far behind.",
+          {
+            "part": "p3402"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "3,000,000 × 60"
+      ],
+      "composition": "The display layer is the same one that lifted off in the opening. Its pixels are large squares; the painting dot is plainly alone.",
+      "purpose": "A job no single core can do, shown on the like animation.",
+      "assumes": [
+        "The frame strip"
+      ],
+      "establishes": [
+        "Some work is too much for one core at a time"
+      ],
+      "link": "The other kind of processor.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "all-at-once",
+      "title": "All at once",
+      "short": "The GPU",
+      "start": 716.71,
+      "end": 735.94,
+      "category": "gpu",
+      "chapter": "gpu",
+      "hero": true,
+      "camera": {
+        "shot": "The block of tiny cores, a code card, the pixels",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Down to the block as it lights; widens to hold block, card and pixels",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p3501",
+          "say": "So chips grew a second kind of processor: thousands of tiny cores that all run the same small program at once. That's a GPU."
+        },
+        {
+          "id": "p3502",
+          "say": "You write the rule for one pixel. No loop. The GPU runs it for every pixel in the same instant."
+        }
+      ],
+      "visuals": [
+        "3.3s On \"thousands of tiny cores\": On the silicon the big block lights in a wave, cell by cell: a grid of tiny identical cores. A callout: GPU.",
+        "10.8s On \"the rule for one pixel\": A code card, three lines in large type, tagged SHADER: the colour of one pixel from how far the thumb has filled.",
+        "16.7s On \"in the same instant\": The rule is stamped onto every tiny core at once. The display's pixel grid fills in a single frame, the like animation plays smoothly, and the frame strip shows every tick. Green."
+      ],
+      "beats": [
+        [
+          3.3,
+          "On the silicon the big block lights in a wave, cell by cell:",
+          {
+            "part": "p3501"
+          }
+        ],
+        [
+          10.8,
+          "A code card, three lines in large type, tagged SHADER:",
+          {
+            "part": "p3502"
+          }
+        ],
+        [
+          16.7,
+          "The rule is stamped onto every tiny core at once.",
+          {
+            "part": "p3502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "GPU",
+        "SHADER"
+      ],
+      "composition": "The frame holds three things joined by two lines: the rule, the block of cores, the pixels. The stamping happens everywhere in one frame.",
+      "purpose": "A GPU: one small program on thousands of cores at once.",
+      "assumes": [],
+      "establishes": [
+        "A GPU runs the same small program on thousands of cores together",
+        "You write the rule for one item, with no loop"
+      ],
+      "link": "Why not use it for everything.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-condition",
+      "title": "The condition",
+      "short": "The condition",
+      "start": 735.94,
+      "end": 768.51,
+      "category": "gpu",
+      "chapter": "gpu",
+      "camera": {
+        "shot": "The block, the model, the data centre, the phone inset",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Holds on the block; then one rise and travel to the data-centre inset",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p3601",
+          "say": "The condition is strict: every core does the same simple thing, and none of them can wait for another. Most problems don't fit."
+        },
+        {
+          "id": "p3602",
+          "say": "Pixels do. So does the arithmetic inside an AI model: millions of small multiplications that don't depend on each other."
+        },
+        {
+          "id": "p3603",
+          "say": "Which is why the data centre choosing your next video is full of chips like this one, each running thousands of copies of one tiny program, started by a few lines of Python."
+        }
+      ],
+      "visuals": [
+        "5.0s On \"none of them can wait\": Two tiny cores try to pass a value between them. Blocked; they go grey while the wave of identical work goes on round them.",
+        "11.3s On \"the arithmetic inside an AI model\": The model's grid of weights lies over the block: each tiny core takes one multiplication, and all of them fire together.",
+        "22.5s On \"full of chips like this one\": The camera rises and travels to the data-centre inset, where the block is repeated as a tiled field in flat ink, tagged × 10,000. The Python card's line feed = model.rank(videos) is joined to it by one line.",
+        "28.8s On \"started by a few lines of Python\": On the phone inset the next video's thumbnail slides in under this one. In the stack the tall outline beside the column fills in: GPU LANGUAGES."
+      ],
+      "beats": [
+        [
+          5,
+          "Two tiny cores try to pass a value between them.",
+          {
+            "part": "p3601"
+          }
+        ],
+        [
+          11.3,
+          "The model's grid of weights lies over the block:",
+          {
+            "part": "p3602"
+          }
+        ],
+        [
+          22.5,
+          "The camera rises and travels to the data-centre inset, where the block is repeated as a tiled field in flat ink, tagged × 10,000.",
+          {
+            "part": "p3603"
+          }
+        ],
+        [
+          28.8,
+          "On the phone inset the next video's thumbnail slides in under this one.",
+          {
+            "part": "p3603"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "× 10,000",
+        "feed = model.rank(videos)",
+        "GPU LANGUAGES · thousands at once · only identical small jobs"
+      ],
+      "composition": "The GPU card stands beside the stack, as tall as the column: wider, not higher.",
+      "purpose": "The GPU's limit, why AI fits it, and the like's last stop.",
+      "assumes": [
+        "The model",
+        "Python hands work down"
+      ],
+      "establishes": [
+        "A GPU only suits many identical, independent small jobs",
+        "AI models are such jobs, started from Python"
+      ],
+      "link": "Every card is filled.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-tap-again",
+      "title": "The tap again",
+      "short": "The replay",
+      "start": 768.51,
+      "end": 792.49,
+      "category": "finale",
+      "chapter": "finale",
+      "hero": true,
+      "camera": {
+        "shot": "The whole desk: phone, stack, data centre",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "Wide and still for the replay; follows nothing",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p3701",
+          "say": "Now watch that tap again."
+        },
+        {
+          "id": "p3702",
+          "say": "Swift draws the button. C feels your thumb. Machine code opens the paths. The like leaves your phone. Go routes it, and SQL stores it. Later, Python learns from it, and a GPU picks what you see next."
+        },
+        {
+          "id": "p3703",
+          "say": "The tap itself took about a tenth of a second."
+        },
+        {
+          "id": "p3704",
+          "pause": "The run replays once at real speed.",
+          "seconds": 1
+        }
+      ],
+      "visuals": [
+        "0.4s On \"watch that tap again\": The phone closes: back shell, logic board, frame, display, glass settle in order, the last lifted first to land. The full stack stands beside it.",
+        "2.1s On \"Swift draws the button\": The tap replays at half speed. As each language is named, its card in the stack lights with its logo, and the like's dot is seen at that stage: the button, the board, the core, the antenna.",
+        "9.6s On \"Go routes it\": The dot runs the dotted line to the data centre; the row reads 41 → 42.",
+        "12.9s On \"Python learns from it\": The dot enters the model; the field of GPU blocks fires; on the phone the next video slides in.",
+        "20.0s On \"a tenth of a second\": The whole run plays once more at real speed: one flash down the phone, across the paper and back, every card in the stack blinking in order."
+      ],
+      "beats": [
+        [
+          0.4,
+          "The phone closes:",
+          {
+            "part": "p3701"
+          }
+        ],
+        [
+          2.1,
+          "The tap replays at half speed.",
+          {
+            "part": "p3702"
+          }
+        ],
+        [
+          9.6,
+          "The dot runs the dotted line to the data centre; the row reads 41 → 42.",
+          {
+            "part": "p3702"
+          }
+        ],
+        [
+          12.9,
+          "The dot enters the model; the field of GPU blocks fires; on the phone the next video slides in.",
+          {
+            "part": "p3702"
+          }
+        ],
+        [
+          20,
+          "The whole run plays once more at real speed:",
+          {
+            "part": "p3703"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "0.1 s"
+      ],
+      "composition": "The widest frame of the video: everything built over fifteen minutes is on the desk at once, and one dot runs through all of it.",
+      "purpose": "The payoff: the viewer can name every stage of the tap they saw at the start.",
+      "assumes": [
+        "Every chapter"
+      ],
+      "establishes": [
+        "The whole path of the like, stage by stage"
+      ],
+      "link": "What it all comes to.",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-same-promise",
+      "title": "The same promise",
+      "short": "The promise",
+      "start": 792.49,
+      "end": 819.47,
+      "category": "finale",
+      "chapter": "finale",
+      "camera": {
+        "shot": "Up the stack, then the opening frame",
+        "angle": "Isometric three-quarter, long lens",
+        "move": "One slow rise up the stack; then back to the opening's framing of the phone",
+        "transition": "Continuous"
+      },
+      "narration": [
+        {
+          "id": "p3801",
+          "say": "Every one of these languages makes the same promise from a different height: say what you mean, and something else will write the patterns."
+        },
+        {
+          "id": "p3802",
+          "say": "Stand low, and you control every switch. Stand high, and you barely have to say a thing. That's the whole trade."
+        },
+        {
+          "id": "p3803",
+          "say": "There's a real like button under this video. Now you know what it does."
+        },
+        {
+          "id": "p3804",
+          "pause": "The like button pulses once.",
+          "seconds": 1.5
+        }
+      ],
+      "visuals": [
+        "3.8s On \"from a different height\": The camera rises slowly up the stack, machine code at the bottom to SQL at the top, each card showing its two lines: what it gives, what it costs.",
+        "10.0s On \"Stand low\": A marker slides up the side of the stack from CONTROL at the bottom to EASE at the top.",
+        "19.2s On \"a real like button\": The opening frame again: the whole phone on the paper, this video's page, the count at 42. No thumb. The like button pulses once."
+      ],
+      "beats": [
+        [
+          3.8,
+          "The camera rises slowly up the stack, machine code at the bottom to SQL at the top, each card showing its two lines:",
+          {
+            "part": "p3801"
+          }
+        ],
+        [
+          10,
+          "A marker slides up the side of the stack from CONTROL at the bottom to EASE at the top.",
+          {
+            "part": "p3802"
+          }
+        ],
+        [
+          19.2,
+          "The opening frame again:",
+          {
+            "part": "p3803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "CONTROL",
+        "EASE",
+        "42"
+      ],
+      "composition": "Ends exactly on the first frame of the video, one number changed.",
+      "purpose": "The idea in a form the viewer can repeat, and a close on the opening frame.",
+      "assumes": [],
+      "establishes": [
+        "Languages differ in height: control at the bottom, ease at the top"
+      ],
+      "link": "Closes on the opening frame, with the count at 42.",
+      "keep": [],
+      "thumb": 0.5
+    }
+  ],
+  "entities": [
+    {
+      "id": "paper",
+      "name": "Paper",
+      "means": "the desk: light graph paper with a faint grid, darker every fifth line; everything stands or is printed on it"
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "means": "the one phone, lying on the paper, showing this video on YouTube; it comes apart in order into glass, display, frame with battery, logic board and back shell, and closes again",
+      "states": [
+        "whole",
+        "apart"
+      ]
+    },
+    {
+      "id": "like",
+      "name": "The like",
+      "means": "the viewer's like as a small orange dot that travels: glass → logic board → chip → antenna → data centre → model; the count goes 41 → 42"
+    },
+    {
+      "id": "board",
+      "name": "Logic board",
+      "means": "the phone's logic board with its real parts: the processor under a shield with memory on top, storage, radio, power"
+    },
+    {
+      "id": "chip",
+      "name": "Chip",
+      "means": "the phone's processor package on the logic board; opens in order: shield, memory package, lid, silicon",
+      "states": [
+        "closed",
+        "open"
+      ]
+    },
+    {
+      "id": "silicon",
+      "name": "Silicon",
+      "means": "the die, drawn out of the open chip along two projection lines and set on the paper enlarged as a detail view, where every chip-level explanation happens: six CPU cores, a cache band, and one large block of tiny identical cores (the GPU), dark until the last chapter"
+    },
+    {
+      "id": "core",
+      "name": "Core 1",
+      "means": "one CPU core as a readable datapath: eight input cells, storage slots A and B, ADD and SUBTRACT, RESULT"
+    },
+    {
+      "id": "memory",
+      "name": "Memory table",
+      "means": "the memory package drawn out beside the silicon and unfolded on the paper: rows of eight cells with addresses; blocks take a tint and a label"
+    },
+    {
+      "id": "note",
+      "name": "Note",
+      "means": "a pointer: a slip of paper with an address on it and a line to its block; dashed when stale, red when it does harm",
+      "states": [
+        "good",
+        "stale",
+        "harmful"
+      ]
+    },
+    {
+      "id": "inset",
+      "name": "Phone inset",
+      "means": "a small drawing of the phone's screen at the upper right of the paper, showing what the viewer would see: the count, the thumb animation, the next video"
+    },
+    {
+      "id": "stack",
+      "name": "The stack",
+      "means": "the map: a column of trade cards printed on the paper, eight floors (the fourth two cards wide) and a tall card beside it; a card fills in as each family is explained, with its logos, what it gives and what it costs"
+    },
+    {
+      "id": "datacentre",
+      "name": "Data centre",
+      "means": "a flat inset drawn on the paper, joined to the phone's antenna by a dotted line; it unfolds into the database table, the model and the field of GPU blocks"
+    },
+    {
+      "id": "compiler",
+      "name": "Compiler",
+      "means": "a mechanism printed on the paper: text in, cut into pieces, a tree, steps, then cells out by two exits; gains a stage for C++ and a gate for Rust"
+    },
+    {
+      "id": "assembler",
+      "name": "Assembler",
+      "means": "a small printed mechanism: a word in, a lookup, eight cells out"
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime",
+      "means": "a rail docked to the memory table with an inspector on it: the garbage collector"
+    },
+    {
+      "id": "strip",
+      "name": "Frame strip",
+      "means": "evenly spaced ticks, one per picture drawn: a missing tick is a dropped frame"
+    },
+    {
+      "id": "engine",
+      "name": "Engine",
+      "means": "the JavaScript engine inside the browser card: a reading head on the text, and a stamp for code that runs often"
+    },
+    {
+      "id": "table",
+      "name": "Database table",
+      "means": "a flat table of videos (thumbnail, title, count) with an index tree and a planner above it"
+    },
+    {
+      "id": "box",
+      "name": "Box",
+      "means": "a Python value: a crate of twenty-eight cells with its kind, its use count and its value"
+    },
+    {
+      "id": "model",
+      "name": "Model",
+      "means": "the recommendation model as a grid of small weights that shift as likes pass through"
+    },
+    {
+      "id": "gpu",
+      "name": "GPU block",
+      "means": "the block of tiny identical cores on the silicon; all take the same rule at once"
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "The tap",
+        "text": "the-tap: the phone on graph paper with this video's page, the thumb on the like button, 41 → 42."
+      },
+      {
+        "title": "The teardown",
+        "text": "seven-languages: the phone apart in five layers with the logo tags, the dotted line to the data-centre inset."
+      },
+      {
+        "title": "Pattern → path",
+        "text": "what-it-reads: Core 1 at reading size: eight input cells, 41 and 1 into ADD, RESULT 42."
+      },
+      {
+        "title": "The stranger",
+        "text": "the-stranger: the memory table, the stale note's red line into a stranger's block, the 70%."
+      },
+      {
+        "title": "The lost like",
+        "text": "two-at-once: two cores, one row, TAPS 2 · LIKES +1."
+      },
+      {
+        "title": "411",
+        "text": "four-eleven: \"41\" + 1 on the card, the phone inset's count at 411."
+      },
+      {
+        "title": "All at once",
+        "text": "all-at-once: the rule stamped on every tiny core, the pixel grid filled in one frame."
+      },
+      {
+        "title": "The full desk",
+        "text": "the-tap-again: phone, full stack and data centre on the paper, the like's dot running through all of it."
+      }
+    ],
+    "continuity": [
+      "The count is 41 before the tap and 42 after it, everywhere, until the finale ends on 42.",
+      "The note, the frame strip, the memory table, the compiler and the stack keep one look and one place on the paper all video.",
+      "The lost like (TAPS 2 · LIKES +1) returns in Rust (refused) and in SQL (TAPS 2 · LIKES +2).",
+      "The GPU block is on the silicon, dark and unnamed, from the first time the silicon is seen."
+    ],
+    "openQuestions": [
+      "Opening: the phone coming apart (planned) or a dive through the glass? Compare two stills before animating.",
+      "The data centre is a flat drawing. If the last chapter wants a second physical object, it would be one GPU card taken apart the same way.",
+      "never-waits (the event loop) is the one scene that could go if the JavaScript chapter runs long.",
+      "Functional languages (Haskell, Lisp) and the web's older scripting languages (PHP, Ruby) are not narrated; they can appear as small sibling logos on the SQL and Python cards.",
+      "Check the facts in the brief before recording the final voice."
+    ]
+  },
+  "brief": {
+    "topic": "Every programming language explained through one like: the viewer likes this video, and the like is followed down through a taken-apart phone to the patterns its chip understands, then back up through every family of languages (machine code, assembly, C, C++, the managed languages, Rust, JavaScript and TypeScript, SQL, Python, GPU languages), each shown by what it gives and what it costs.",
+    "notes": [
+      "THE THREAD: one like. The viewer likes this very video (41 → 42) and every chapter explains its language on that like: where the like meets the language, the language's one idea shown working, what it costs shown breaking, then its card in the stack. No other running example (no fire, no stars, no four programs).",
+      "THE WORLD: one phone taken apart on a sheet of graph paper, as in a magazine teardown infographic (the creator's two reference pictures: the Game Boy and Switch teardowns). One processor only, the phone's; the GPU is the block of tiny cores on that same silicon and is kept for the last chapter. A second processor family and the data centre appear only as flat drawings on the paper. No row of sockets, no motherboard that runs past the frame: the desk is the stage and the phone is an object on show.",
+      "THE STYLE MIX: 3D for what is physical (the phone's layers, the logic board, the chip, the silicon, memory) and flat ink for what is abstract (code cards, the compiler, the collector, the database table, the model), printed on the same paper and tied to the part they explain by a thin leader line. Callouts as in the references: a number or a logo, one or two words, one small line at most; big numerals for the numbers that matter (42, 70%, 50×, 411).",
+      "EXPLANATION MECHANICS, which matter more than polish: every scene has an event, something that changes state or goes wrong on screen, landing on the word that names it; a gliding camera over a still picture is not a scene. Show the thing working before naming it. An abstract thing is a mechanism that visibly does its job (words in, cells out), never a labelled box. One picture per idea, kept all video: the note is a pointer, the frame strip is time, the box is a Python value, the gate is Rust's checker.",
+      "THE STACK is the map and the promise of \"every language\": a column of trade cards with its outlines visible from 0:50, one filling per family (logos, what it gives, what it costs, three words each). Height in the stack is how far the language stands from the chip. Rust fills the empty card beside C++; SQL takes the top; the GPU card stands beside the column, as tall as it: wider, not higher.",
+      "READABILITY: the video is watched on phones. Anything that must be read is read at 400 px frame width: at most six lines of code on a card, at most three labels lit at once, numerals large. The camera is square enough to a card or table when it has to be read.",
+      "COLOUR, one meaning each: orange is the like and whatever is happening now; red only for something going wrong; green for fixed or right; real logos keep their own colours. Hardware is neutral (paper, greys, one board colour that separates clearly from the paper), so the accent always carries the eye.",
+      "CAMERA: isometric three-quarter with a long lens, as the references. One move per idea, then hold; dives go level by level (desk, phone, board, chip, silicon, core). Hard cuts are allowed between chapters, on the stack; inside a chapter the camera is continuous.",
+      "STANDING RULES kept from v2: the world never changes behind the story (parts only change state); one model per thing, opened in place; exploded layers lift and land in order and never pass through each other; signals are small dots of light; bits are cells lit or dark, never digits and never read aloud; every company, product and language by its real logo; no chapter headers or wordmark on screen.",
+      "OPENING: the tap, the teardown, the chip that reads none of it, the pattern that opens a path, the question: about 55 seconds, half the old intro. The creator was unsure between the phone coming apart and a dive through the glass: the plan uses the teardown (it is the references' own picture and it shows the layers the video then climbs); the dive can be tried as a second still before anything is animated.",
+      "NUMBERS on screen are illustrative (3,000 rows, 2,000,000 lines, 50×, 30 steps, 800,000,000 rows, × 10,000): plausible and consistent, never measured. The facts listed in this brief are the ones to check before the voice is recorded.",
+      "REUSE: v2's 3D parts are the starting stock (the processor that opens in layers, the silicon with its readable core, the memory table, bit cells and buses, the coding sheet, assembler and listing, captions, the light take's cream look). v2's flow, sockets, fire and one-shot staging are not carried over.",
+      "VOICE: Kokoro af_heart at 0.8 while it is being built; the creator records the final. Length: about 15 minutes is the first target only."
+    ],
+    "objective": "The viewer can explain that a processor only follows patterns of on and off, that every language is a way to have those patterns written for you, and what each family gives and costs.",
+    "facts": [
+      {
+        "statement": "C was created by Dennis Ritchie at Bell Labs in 1972.",
+        "source": "Bell Labs history",
+        "status": "supplied"
+      },
+      {
+        "statement": "The kernels of iOS (XNU), Android and Linux, and most of the Windows kernel, are written mainly in C.",
+        "status": "supplied"
+      },
+      {
+        "statement": "About 70% of serious security bugs in large C and C++ code bases are memory-safety bugs.",
+        "source": "Microsoft Security Response Center (2019); Chromium project",
+        "status": "supplied"
+      },
+      {
+        "statement": "Java appeared in 1995, C# in 2000, Go in 2009 (at Google), Kotlin in 2011; Android apps are written in Kotlin and Java.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Vitess, built at YouTube to scale its MySQL databases, is written in Go; YouTube stores its core data in MySQL.",
+        "source": "vitess.io history",
+        "status": "supplied"
+      },
+      {
+        "statement": "Swift manages memory by automatic reference counting, not a tracing garbage collector.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Rust 1.0 was released in 2015. Its compiler errors read \"cannot borrow `x` as mutable more than once at a time\" (E0499) and \"borrowed value does not live long enough\" (E0597).",
+        "status": "supplied"
+      },
+      {
+        "statement": "Memory-safety bugs fell from 76% of Android's vulnerabilities in 2019 to 24% in 2024 as new code moved to Rust.",
+        "source": "Google Security Blog, September 2024",
+        "status": "supplied"
+      },
+      {
+        "statement": "Rust is used in Android, the Linux kernel, Windows, Firefox and at Cloudflare.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Browser JavaScript engines compile frequently run code to machine code while the page runs (just-in-time compilation).",
+        "status": "supplied"
+      },
+      {
+        "statement": "In JavaScript, \"41\" + 1 gives the text \"411\". TypeScript types are checked at build time and erased from the shipped JavaScript.",
+        "status": "supplied"
+      },
+      {
+        "statement": "A small integer in CPython takes 28 bytes; a simple Python loop can run around 50 times slower than the same loop in C (the figure on screen is illustrative).",
+        "status": "supplied"
+      },
+      {
+        "statement": "Python was first in the TIOBE index in November 2026.",
+        "source": "TechRepublic and Blog du Modérateur reports of the November 2026 index (from the planning chat)",
+        "status": "supplied"
+      },
+      {
+        "statement": "YouTube's first versions were written mostly in Python.",
+        "status": "supplied"
+      },
+      {
+        "statement": "A current iPhone screen has about three million pixels (2556 × 1179) and refreshes at 60 to 120 times a second.",
+        "status": "supplied"
+      },
+      {
+        "statement": "In many phones the memory package is stacked directly on top of the processor (package on package), and the GPU is part of the same silicon as the CPU cores.",
+        "status": "supplied"
+      },
+      {
+        "statement": "\"At least seven languages\" for one like (Swift, C++, C, assembly, Go, SQL, Python) is an illustration of an app like this, not a statement about YouTube's exact code.",
+        "status": "supplied"
+      },
+      {
+        "statement": "MySQL, the database engine named on screen, is written in C++ (and C).",
+        "status": "supplied"
+      }
+    ],
+    "hook": {
+      "mode": "supplied",
+      "text": "Imagine you like this video. One tap. That tap just ran code written in at least seven programming languages, some on your phone, the rest in a data centre far away. And the chip that did the work can't read a single one of them."
+    },
+    "minutes": 15,
+    "language": "English"
+  },
+  "voice": {
+    "engine": "kokoro",
+    "source": "narration",
+    "script": "",
+    "voice": "af_heart",
+    "speed": 0.8
+  },
+  "assets": [
+    {
+      "id": "youtube-logo",
+      "name": "YouTube logo",
+      "kind": "logo",
+      "description": "YouTube's red play button beside the dark YouTube wordmark (YouTube's own logo file)",
+      "scenes": [],
+      "format": "svg",
+      "query": "YouTube logo",
+      "subject": "YouTube",
+      "website": "youtube.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/youtube-logo-mw2pf7uf.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 114.47,
+        "bytes": 3234,
+        "how": "upload",
+        "at": 1794434276044
+      }
+    },
+    {
+      "id": "swift-logo",
+      "name": "Swift logo",
+      "kind": "logo",
+      "description": "Swift's bird from swift.org: the orange swift in flight on its own, without the rounded square or the wordmark.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Swift programming language logo",
+      "subject": "Swift (programming language)",
+      "website": "swift.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/swift-logo-mw2pf7kr.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 946,
+        "how": "upload",
+        "at": 1794434276044
+      }
+    },
+    {
+      "id": "c-logo",
+      "name": "C++ logo",
+      "kind": "logo",
+      "description": "The Standard C++ Foundation's logo (isocpp.org): a faceted blue hexagon with a white C and ++.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Standard C++ Foundation C++ logo",
+      "subject": "C++",
+      "website": "isocpp.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/c-logo-mw2pf7h5.svg",
+        "mime": "image/svg+xml",
+        "width": 306,
+        "height": 344.35,
+        "bytes": 1677,
+        "how": "upload",
+        "at": 1794434276045
+      }
+    },
+    {
+      "id": "c-logo-2",
+      "name": "C logo",
+      "kind": "logo",
+      "description": "The blue hexagon C mark: a white C on a faceted blue hexagon, drawn after the C++ logo. C has no official logo; this public-domain community mark is the one in general use.",
+      "scenes": [],
+      "format": "svg",
+      "query": "C programming language hexagon logo",
+      "subject": "C (programming language)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/c-logo-2-mw2pf7hj.svg",
+        "mime": "image/svg+xml",
+        "width": 380,
+        "height": 420,
+        "bytes": 3305,
+        "how": "upload",
+        "at": 1794434276045
+      }
+    },
+    {
+      "id": "c-logo-3",
+      "name": "C# logo",
+      "kind": "logo",
+      "description": "Microsoft's C# logo (2023): a purple hexagon with a white C#.",
+      "scenes": [],
+      "format": "svg",
+      "query": "C# logo 2023",
+      "subject": "C Sharp (programming language)",
+      "website": "dotnet.microsoft.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/c-logo-3-mw2pf7i4.svg",
+        "mime": "image/svg+xml",
+        "width": 204.8,
+        "height": 204.8,
+        "bytes": 5429,
+        "how": "upload",
+        "at": 1794434276045
+      }
+    },
+    {
+      "id": "go-logo",
+      "name": "Go logo",
+      "kind": "logo",
+      "description": "Go's logo from go.dev: the italic GO wordmark with speed lines, in Gopher Blue (cyan).",
+      "scenes": [],
+      "format": "svg",
+      "query": "Go programming language logo",
+      "subject": "Go (programming language)",
+      "website": "go.dev",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/go-logo-mw2pf7id.svg",
+        "mime": "image/svg+xml",
+        "width": 207,
+        "height": 78,
+        "bytes": 1472,
+        "how": "upload",
+        "at": 1794434276046
+      }
+    },
+    {
+      "id": "javascript-logo",
+      "name": "JavaScript logo",
+      "kind": "logo",
+      "description": "The yellow square with a black JS in its lower right corner. JavaScript has no official logo; this community mark (Chris Williams, public domain) is the one in general use.",
+      "scenes": [],
+      "format": "svg",
+      "query": "JavaScript JS logo yellow square",
+      "subject": "JavaScript",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/javascript-logo-mw2pf7in.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 712,
+        "how": "upload",
+        "at": 1794434276046
+      }
+    },
+    {
+      "id": "typescript-logo",
+      "name": "TypeScript logo",
+      "kind": "logo",
+      "description": "TypeScript's logo (2020): a blue square with a white TS in its lower right corner.",
+      "scenes": [],
+      "format": "svg",
+      "query": "TypeScript logo",
+      "subject": "TypeScript",
+      "website": "typescriptlang.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/typescript-logo-mw2pf7j5.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 1729,
+        "how": "upload",
+        "at": 1794434276046
+      }
+    },
+    {
+      "id": "python-logo",
+      "name": "Python logo",
+      "kind": "logo",
+      "description": "Python's logo without its wordmark: the two interlocked snakes, one blue, one yellow.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Python logo",
+      "subject": "Python (programming language)",
+      "website": "python.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/python-logo-mw2pf7iw.svg",
+        "mime": "image/svg+xml",
+        "width": 110,
+        "height": 110,
+        "bytes": 2107,
+        "how": "upload",
+        "at": 1794434276047
+      }
+    },
+    {
+      "id": "kotlin-logo",
+      "name": "Kotlin logo",
+      "kind": "logo",
+      "description": "Kotlin's logo (since 2021): the K-shaped mark in a purple to pink to orange gradient.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Kotlin logo",
+      "subject": "Kotlin (programming language)",
+      "website": "kotlinlang.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/kotlin-logo-mw2pf7jg.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 511.73,
+        "bytes": 501,
+        "how": "upload",
+        "at": 1794434276047
+      }
+    },
+    {
+      "id": "rust-logo",
+      "name": "Rust logo",
+      "kind": "logo",
+      "description": "The Rust logo from the Rust project's artwork: a cog ring with an R at its centre, all in black. One colour and black: on a dark ground print it in white.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Rust programming language logo",
+      "subject": "Rust (programming language)",
+      "website": "rust-lang.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/rust-logo-mw2pf7jp.svg",
+        "mime": "image/svg+xml",
+        "width": 106,
+        "height": 106,
+        "bytes": 3318,
+        "how": "upload",
+        "at": 1794434276047
+      }
+    },
+    {
+      "id": "java-logo",
+      "name": "Java logo",
+      "kind": "logo",
+      "description": "Oracle's Java logo: the blue coffee cup with red-orange steam rising from it, the blue Java wordmark below.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Java programming language logo",
+      "subject": "Java (programming language)",
+      "website": "dev.java",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/java-logo-mw2pf7ki.svg",
+        "mime": "image/svg+xml",
+        "width": 233.55,
+        "height": 428.17,
+        "bytes": 3882,
+        "how": "upload",
+        "at": 1794434276048
+      }
+    },
+    {
+      "id": "net-logo",
+      "name": ".NET logo",
+      "kind": "logo",
+      "description": "The .NET logo: white .NET on a purple square",
+      "scenes": [],
+      "format": "svg",
+      "query": ".NET logo",
+      "subject": ".NET",
+      "website": "dotnet.microsoft.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/net-logo-mw2pf7ql.svg",
+        "mime": "image/svg+xml",
+        "width": 456,
+        "height": 456,
+        "bytes": 1146,
+        "how": "upload",
+        "at": 1794434276048
+      }
+    },
+    {
+      "id": "php-logo",
+      "name": "PHP logo",
+      "kind": "logo",
+      "description": "PHP's logo from php.net: the black php lettering on a lavender oval.",
+      "scenes": [],
+      "format": "svg",
+      "query": "PHP logo",
+      "subject": "PHP",
+      "website": "php.net",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/php-logo-mw2pf7jx.svg",
+        "mime": "image/svg+xml",
+        "width": 711.2,
+        "height": 383.6,
+        "bytes": 10254,
+        "how": "upload",
+        "at": 1794434276048
+      }
+    },
+    {
+      "id": "apple-logo",
+      "name": "Apple logo",
+      "kind": "logo",
+      "description": "Apple's black bitten-apple logo, for the Mac device",
+      "scenes": [],
+      "format": "svg",
+      "query": "Apple logo",
+      "subject": "Apple Inc.",
+      "website": "apple.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/apple-logo-mw2pf7lk.svg",
+        "mime": "image/svg+xml",
+        "width": 814,
+        "height": 1000,
+        "bytes": 683,
+        "how": "upload",
+        "at": 1794434276048
+      }
+    },
+    {
+      "id": "android-logo",
+      "name": "Android logo",
+      "kind": "logo",
+      "description": "Android's green 3D robot head, the bugdroid (Android's own brand file); the earlier file is the 2023 lockup with the Android wordmark",
+      "scenes": [],
+      "format": "svg",
+      "query": "Android logo",
+      "subject": "Android (operating system)",
+      "website": "android.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/android-logo-mw2pf7q1.svg",
+        "mime": "image/svg+xml",
+        "width": 430,
+        "height": 252,
+        "bytes": 22401,
+        "how": "upload",
+        "at": 1794434276049
+      }
+    },
+    {
+      "id": "linux-logo",
+      "name": "Linux logo",
+      "kind": "logo",
+      "description": "Tux, the Linux penguin, the mascot used as Linux's logo; also for the Linux server device",
+      "scenes": [],
+      "format": "svg",
+      "query": "Tux Linux logo",
+      "subject": "Linux",
+      "website": "kernel.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/linux-logo-mw2pf7lu.svg",
+        "mime": "image/svg+xml",
+        "width": 432,
+        "height": 512,
+        "bytes": 49968,
+        "how": "upload",
+        "at": 1794434276049
+      }
+    },
+    {
+      "id": "windows-logo",
+      "name": "Windows logo",
+      "kind": "logo",
+      "description": "The current Windows logo (2021): four blue panes beside the blue Windows wordmark; also for the Windows PC device",
+      "scenes": [],
+      "format": "svg",
+      "query": "Windows logo 2021",
+      "subject": "Microsoft Windows",
+      "website": "microsoft.com/windows",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/windows-logo-mw2pf7la.svg",
+        "mime": "image/svg+xml",
+        "width": 871.82,
+        "height": 184.24,
+        "bytes": 4463,
+        "how": "upload",
+        "at": 1794434276050
+      }
+    },
+    {
+      "id": "microsoft-logo",
+      "name": "Microsoft logo",
+      "kind": "logo",
+      "description": "Microsoft's four-colour square beside the grey Microsoft wordmark (2012)",
+      "scenes": [],
+      "format": "svg",
+      "query": "Microsoft logo",
+      "subject": "Microsoft",
+      "website": "microsoft.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/microsoft-logo-mw2pf7o3.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 109.19,
+        "bytes": 3151,
+        "how": "upload",
+        "at": 1794434276050
+      }
+    },
+    {
+      "id": "google-logo",
+      "name": "Google logo",
+      "kind": "logo",
+      "description": "Google's current multicoloured wordmark (2026 colours), as google.com shows it",
+      "scenes": [],
+      "format": "svg",
+      "query": "Google logo",
+      "subject": "Google",
+      "website": "google.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/google-logo-mw2pf7on.svg",
+        "mime": "image/svg+xml",
+        "width": 272,
+        "height": 92,
+        "bytes": 1863,
+        "how": "upload",
+        "at": 1794434276050
+      }
+    },
+    {
+      "id": "google-chrome-logo",
+      "name": "Google Chrome logo",
+      "kind": "logo",
+      "description": "Google Chrome's icon (2022): a red, yellow and green ring round a blue centre",
+      "scenes": [],
+      "format": "svg",
+      "query": "Google Chrome icon 2022",
+      "subject": "Google Chrome",
+      "website": "google.com/chrome",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/google-chrome-logo-mw2pf7n5.svg",
+        "mime": "image/svg+xml",
+        "width": 48,
+        "height": 48,
+        "bytes": 1429,
+        "how": "upload",
+        "at": 1794434276050
+      }
+    },
+    {
+      "id": "cloudflare-logo",
+      "name": "Cloudflare logo",
+      "kind": "logo",
+      "description": "Cloudflare's orange cloud above the dark CLOUDFLARE wordmark",
+      "scenes": [],
+      "format": "svg",
+      "query": "Cloudflare logo",
+      "subject": "Cloudflare",
+      "website": "cloudflare.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/cloudflare-logo-mw2pf7nh.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 169.15,
+        "bytes": 2487,
+        "how": "upload",
+        "at": 1794434276051
+      }
+    },
+    {
+      "id": "pytorch-logo",
+      "name": "PyTorch logo",
+      "kind": "logo",
+      "description": "PyTorch's orange-red flame beside the dark PyTorch wordmark (from the PyTorch repository); for the library module's front",
+      "scenes": [],
+      "format": "svg",
+      "query": "PyTorch logo",
+      "subject": "PyTorch",
+      "website": "pytorch.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/pytorch-logo-mw2pf7sq.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 103.07,
+        "bytes": 1973,
+        "how": "upload",
+        "at": 1794434276051
+      }
+    },
+    {
+      "id": "numpy-logo",
+      "name": "NumPy logo",
+      "kind": "logo",
+      "description": "NumPy's blue cube of blocks forming an N beside the blue NumPy wordmark (from NumPy's branding folder); for the library module's front",
+      "scenes": [],
+      "format": "svg",
+      "query": "NumPy logo",
+      "subject": "NumPy",
+      "website": "numpy.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/numpy-logo-mw2pf7t0.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 230.33,
+        "bytes": 3410,
+        "how": "upload",
+        "at": 1794434276051
+      }
+    },
+    {
+      "id": "bell-labs-logo",
+      "name": "Bell Labs logo",
+      "kind": "logo",
+      "description": "Bell Laboratories' logo of the C and C++ years: Saul Bass's 1969 Bell System bell in a circle beside the words Bell Laboratories",
+      "scenes": [],
+      "format": "svg",
+      "query": "Bell Laboratories logo 1969",
+      "subject": "Bell Labs",
+      "website": "bell-labs.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/bell-labs-logo-mw2pf7md.svg",
+        "mime": "image/svg+xml",
+        "width": 220,
+        "height": 42,
+        "bytes": 33294,
+        "how": "upload",
+        "at": 1794434276052
+      }
+    },
+    {
+      "id": "unreal-engine-logo",
+      "name": "Unreal Engine logo",
+      "kind": "logo",
+      "description": "Unreal Engine's black U in a circle above the UNREAL ENGINE wordmark",
+      "scenes": [],
+      "format": "svg",
+      "query": "Unreal Engine logo",
+      "subject": "Unreal Engine",
+      "website": "unrealengine.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434276052,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/unreal-engine-logo-mw2pf7mw.svg",
+        "mime": "image/svg+xml",
+        "width": 421.6,
+        "height": 512,
+        "bytes": 3484,
+        "how": "upload",
+        "at": 1794434276052
+      }
+    },
+    {
+      "id": "ref-teardown-infographic-game-boy",
+      "name": "Ref · teardown infographic (Game Boy)",
+      "kind": "illustration",
+      "description": "Ref · teardown infographic (Game Boy): the creator's style reference for v3, to compare stills with (never drawn into the video). An exploded isometric device on light grid paper, callouts on thin leader lines, a side column of cards, big numerals, a small family tree, measured line drawings.",
+      "scenes": [],
+      "format": "png",
+      "query": "Ref · teardown infographic (Game Boy)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434288382,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ref-teardown-infographic-game-boy-mwcnuebm.png",
+        "mime": "image/png",
+        "width": 736,
+        "height": 1176,
+        "bytes": 1239624,
+        "how": "upload",
+        "at": 1794434288387
+      }
+    },
+    {
+      "id": "ref-teardown-infographic-switch",
+      "name": "Ref · teardown infographic (Switch)",
+      "kind": "illustration",
+      "description": "Ref · teardown infographic (Switch): the creator's style reference for v3, to compare stills with (never drawn into the video). A tablet apart in layers on a warm ground, numbered callouts with short headings, the logic board named part by part, two bright accent colours.",
+      "scenes": [],
+      "format": "png",
+      "query": "Ref · teardown infographic (Switch)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794434288444,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ref-teardown-infographic-switch-mwcnuedc.png",
+        "mime": "image/png",
+        "width": 736,
+        "height": 649,
+        "bytes": 504534,
+        "how": "upload",
+        "at": 1794434288448
+      }
+    }
+  ]
+}
