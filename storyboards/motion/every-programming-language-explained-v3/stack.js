@@ -4,7 +4,8 @@
 // top; the GPU's tall card stands beside the column, as tall as it. Each card is an empty dashed outline until it
 // fills in: its logos, its name, what it gives (+) and what it costs (−). filled 0 → 10: how many cards have filled, in
 // the order the chapters fill them (machine code, assembly, C, C++, the managed ones, Rust, JavaScript, SQL, Python,
-// GPU); lit: the card at that place in the order framed orange (-1 none); dimOthers over 0.5 greys all but lit.
+// GPU); drawn 0 → 10: the empty outlines drawn in card by card, bottom up; named: how many of them show their name
+// (the lowest first); lit: the card at that place in the order framed orange (-1 none); dimOthers over 0.5 greys all but lit.
 const CARDS = [
   { id: 'mc', floor: 0, name: 'MACHINE CODE', logos: [], plus: 'every switch yours', minus: 'unreadable' },
   { id: 'asm', floor: 1, name: 'ASSEMBLY', logos: [], plus: 'words for patterns', minus: 'one chip only' },
@@ -28,10 +29,16 @@ function build(p) {
   };
   // the empty outlines: one dashed print under the whole column
   const W = CW + GAP + GW + 4, D = colD + 4;
-  const outlines = ink(W, D, (c, cw, cd) => {
-    c.strokeStyle = P.inkFaint; c.lineWidth = .5; c.setLineDash([2, 1.6]);
-    for (const k of CARDS) { const q = place(k); rr(c, q.x - q.w / 2 + cw / 2 - (GAP + GW) / 2, q.z - q.d / 2 + cd / 2, q.w, q.d, 1.5); c.stroke(); }
-  }, { ppu: 10 });
+  const outlines = ink(W, D, (c, cw, cd, st) => {
+    c.strokeStyle = P.inkSoft; c.lineWidth = 1.3; c.setLineDash([3, 1.8]);
+    // drawn in card by card from the bottom up (the column first, the pair's second and the tall card last)
+    const order = [0, 1, 2, 3, 4, 6, 8, 7, 5, 9];
+    order.slice(0, Math.ceil(st.n)).forEach((ci, j) => {
+      const q = place(CARDS[ci]), x = q.x - q.w / 2 + cw / 2 - (GAP + GW) / 2, y = q.z - q.d / 2 + cd / 2;
+      rr(c, x, y, q.w, q.d, 1.5); c.stroke();
+      if (j < st.named) { c.setLineDash([]); txt(c, CARDS[ci].name, x + 4, y + q.d / 2 + 3, 7.4, { font: 'cond', weight: 800, col: P.inkSoft }); c.setLineDash([3, 1.8]); }
+    });
+  }, { ppu: 10, state: { n: 10, named: 0 } });
   outlines.position.set((GAP + GW) / 2, .04, 0); g.add(outlines);
   const cards = CARDS.map((k, i) => {
     const q = place(k), tall = k.floor < 0, half = k.half !== undefined;
@@ -59,10 +66,11 @@ function build(p) {
     body.position.set(q.x, 0, q.z); g.add(body);
     return { body, print: body.userData.print, i };
   });
-  g.userData = { cards };
+  g.userData = { cards, outlines };
   return g;
 }
 function update(g, p, ch) {
+  reink(g.userData.outlines, { n: Math.round(Math.max(0, Math.min(10, ch.drawn ?? 10)) * 4) / 4, named: Math.round(ch.named ?? 0) });
   const n = ch.filled ?? 0, lit = Math.round(ch.lit ?? -1), dim = (ch.dimOthers ?? 0) > .5;
   for (const c of g.userData.cards) {
     const k = Math.max(0, Math.min(1, n - c.i));

@@ -9,7 +9,7 @@
 // set, path 0 → 3 the lit path's sections (cells → slots, slots → the op, op → RESULT), op 0 ADD / 1 SUBTRACT, a, b,
 // res (numbers in the slots and RESULT; res shows from path ≥ 3), the same for Core 2 (pat2, cells2, path2, op2, a2,
 // b2, res2), tint1 / tint2 (Core 1 orange, Core 2 blue), focus (all but Core 1 dimmed), names (core names over 0.5),
-// labels (Core 1's five labels over 0.5), gpu 0 → 1 (its tiny cores light in a wave from the left), stamp (all lit at
+// labels (Core 1's five labels over 0.5), dash (RESULT shows a red dash: nothing it can use), gpu 0 → 1 (its tiny cores light in a wave from the left), stamp (all lit at
 // once), ok (lit ones green), gpuName (the GPU callout), proj 0 → 1 (the two projection lines from `from`, the small
 // die in the chip, to this one's corners). Units: the die's mm as drawn on the desk (220 across); its middle at the origin.
 const DW = 220, DD = 160, DT = 4;
@@ -58,9 +58,11 @@ function build(p) {
   const tint = (cx, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(CW, CDp).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(col), transparent: true, opacity: .28, depthWrite: false })); m.position.set(cx, DT + .05, C1.z); m.userData.flat = true; g.add(m); return m; };
   const t1 = tint(C1.x, P.signal), t2 = tint(C2.x, P.blue);
   // the projection lines from the small die in the chip
+  // the projection lines: from the small die in the chip (from, the chip's place from this die's final middle) to the
+  // two corners of this die that face it, drawn at its foot so they pass behind its face; held to both ends while it moves
   const from = Array.isArray(p.from) && p.from.length === 3 ? p.from.map(Number) : null, proj = [];
-  if (from) for (const [sx, sz, bx, bz] of [[-5, -5, -DW / 2, -DD / 2], [5, 5, DW / 2, DD / 2], [-5, 5, -DW / 2, DD / 2]]) { const r = rod([from[0] + sx, from[1], from[2] + sz], [bx, DT, bz], .3, P.inkSoft); g.add(r); proj.push({ r, a: [from[0] + sx, from[1], from[2] + sz], b: [bx, DT, bz] }); }
-  g.userData = { tiny, cells, n, gpuName, dp1, dp2, names, t1, t2, proj, mm: new THREE.Matrix4(), col: new THREE.Color() };
+  if (from) for (const [sx, sz, bx, bz] of [[-5, -5, -DW / 2, -DD / 2], [-5, 5, -DW / 2, DD / 2]]) { const r = rod([0, 0, 0], [0, 1, 0], .45, P.inkSoft); g.add(r); proj.push({ r, w: [from[0] + sx, from[1], from[2] + sz], b: new THREE.Vector3(bx, .2, bz) }); }
+  g.userData = { home: Array.isArray(p.home) && p.home.length === 3 ? p.home.map(Number) : [0, 0, 0], tiny, cells, n, gpuName, dp1, dp2, names, t1, t2, proj, mm: new THREE.Matrix4(), col: new THREE.Color() };
   return g;
 }
 // one big core's datapath, laid on its floor around (cx, cz): cells, slots A and B, ADD, SUBTRACT, RESULT and routes
@@ -99,8 +101,8 @@ function datapath(g, at, p, which) {
   };
   const slot = (name) => (c, w, d, s) => {
     c.fillStyle = s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : '#f3f4f6'; c.fillRect(0, 0, w, d);
-    if (s.labels) txt(c, name, 1.4, 4.4, 3.8, { font: 'cond', weight: 800, col: P.inkSoft });
-    if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2, d - 2.4, 8.6, { font: 'sans', weight: 800, col: P.ink, align: 'right' });
+    if (s.labels) txt(c, name, 1.4, 5.4, 5.2, { font: 'cond', weight: 800, col: P.ink });
+    if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2, d - 2.2, 8.6, { font: 'sans', weight: 800, col: P.ink, align: 'right' });
   };
   const unit = (name) => (c, w, d, s) => {
     c.fillStyle = s.hot ? (which === 2 ? P.blue : P.signal) : s.dim ? '#e3e6ea' : '#f3f4f6'; c.fillRect(0, 0, w, d);
@@ -110,15 +112,17 @@ function datapath(g, at, p, which) {
     A: block(20, 13, 3, -14, 6, slot('A'), {}), B: block(20, 13, 3, 14, 6, slot('B'), {}),
     ADD: block(22, 10, 2.4, -14, -12, unit('ADD'), {}), SUB: block(22, 10, 2.4, 14, -12, unit('SUBTRACT'), {}),
     RES: block(36, 13, 3, 0, -29, (c, w, d, s) => {
-      c.fillStyle = s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : '#f3f4f6'; c.fillRect(0, 0, w, d);
-      if (s.labels) txt(c, 'RESULT', 1.6, 4.4, 3.8, { font: 'cond', weight: 800, col: P.inkSoft });
-      if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2.4, d - 2, 10, { font: 'sans', weight: 800, col: P.ink, align: 'right' });
+      c.fillStyle = s.bad ? P.wrongSoft : s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : '#f3f4f6'; c.fillRect(0, 0, w, d);
+      if (s.labels) txt(c, 'RESULT', 1.6, 5.4, 5.2, { font: 'cond', weight: 800, col: P.ink });
+      if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2.4, d - 2, 10, { font: 'sans', weight: 800, col: s.bad ? P.wrong : P.ink, align: 'right' });
     }, {}),
   };
   const input = printed(22, 5, 'INPUT', { color: P.ink, size: 4.2, weight: 800, font: FONT }); input.position.set(0, .4, 32.6); grp.add(input);
   return { grp, cells, on, off, side: mat('#3a3e45'), routes, blocks, input, which };
 }
-function setPath(dp, p, ch, sfx) {
+function setPath(dp, p, raw, sfx) {
+  // a channel with no value yet (or NaN) is its rest
+  const ch = new Proxy(raw, { get: (o, k) => (Number.isFinite(o[k]) ? o[k] : undefined) });
   const pats = (Array.isArray(p.patterns) && p.patterns.length ? p.patterns : ['10110010', '10011010']).map(String);
   const pv = Math.max(0, Math.min(pats.length - 1, ch['pat' + sfx] ?? 0)), lo = Math.floor(pv), hi = Math.min(pats.length - 1, lo + 1), f = pv - lo;
   const cellsOn = (ch['cells' + sfx] ?? (sfx ? 0 : 1)) > .5;
@@ -134,7 +138,8 @@ function setPath(dp, p, ch, sfx) {
   reink(B.B.top, { v: path > .6 ? v('b') : null, labels: lab, hot: path > .9 });
   reink(B.ADD.top, { labels: lab, hot: !sub && path > 1.9, dim: sub && path > 1.2 });
   reink(B.SUB.top, { labels: lab, hot: sub && path > 1.9, dim: !sub && path > 1.2 });
-  reink(B.RES.top, { v: path > 2.9 ? v('res') : null, labels: lab, hot: path > 2.9 });
+  const dash = (ch['dash' + sfx] ?? 0) > .5;
+  reink(B.RES.top, { v: dash ? '—' : path > 2.9 ? v('res') : null, labels: lab, hot: path > 2.9 && !dash, bad: dash });
   dp.input.visible = lab;
 }
 function update(g, p, ch) {
@@ -152,11 +157,15 @@ function update(g, p, ch) {
   });
   if (u.tiny.instanceColor) u.tiny.instanceColor.needsUpdate = true;
   u.gpuName.visible = (ch.gpuName ?? 0) > .5;
-  const pk = Math.max(0, Math.min(1, ch.proj ?? 0));
+  const pk = Math.max(0, Math.min(1, ch.proj ?? 0)), sc = Math.max(1e-3, g.scale.x);
   for (const q of u.proj) {
     q.r.visible = pk > .01;
-    const a = new THREE.Vector3(...q.a), b = new THREE.Vector3(...q.b);
-    q.r.scale.y = Math.max(1e-4, a.distanceTo(b) * pk);
+    if (!q.r.visible) continue;
+    // the chip's corner, a fixed point on the desk, in this die's own units as it stands now
+        const w = new THREE.Vector3(q.w[0] + u.home[0] - g.position.x, q.w[1] - g.position.y, q.w[2] + u.home[2] - g.position.z).divideScalar(sc);
+    const end = w.clone().lerp(q.b, pk);
+    q.r.position.copy(w); q.r.scale.set(1 / sc, Math.max(1e-4, w.distanceTo(end)), 1 / sc);
+    q.r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(w).normalize());
   }
   accent(u.dp1.grp, true);
   if ((ch.focus ?? 0) > 0) dimRest(ch.focus);

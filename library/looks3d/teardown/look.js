@@ -36,7 +36,7 @@ const P = {
 // own) without writing the look again. Light: the sky's fill, the sun, the light behind and their colours. Satin: every
 // part's roughness and metalness. Ink: edge is how strong the line is, inkWidth its width in frame px, inkDark the
 // brightness under which a part gets a light rim instead (0: every part dark ink). Print effects (grain, speck, hatch,
-// mottle, wobble) are off in this look. The frame: vignette, glow (0: no bloom), fog. Lens: aperture is the depth of
+// mottle, wobble) are off in this look. shadow: how dark the cast shadows are (a soft contact shadow, as the references). The frame: vignette, glow (0: no bloom), fog. Lens: aperture is the depth of
 // field (0 off), focus the distance in focus (0: the frame's centre), focusRange how deep the sharp zone is.
 const TUNE = {
   sky: 1.9, sun: 1.7, back: .3, skyColor: '#f6f4ee', groundColor: '#cfcabe', sunColor: '#fffaf2', backColor: '#eef2ff',
@@ -46,7 +46,7 @@ const TUNE = {
   vignette: 0, glow: 0, fogNear: 4000, fogFar: 9000,
   density: 1,
   aperture: 0, focus: 0, focusRange: .3,
-  ao: .35, aoRadius: 8, shadowSoft: 7,
+  ao: .35, aoRadius: 8, shadowSoft: 9, shadow: .2,
 };
 
 /** Seeded noise: the same seed, the same numbers (no Math.random anywhere in the look). */
@@ -485,7 +485,7 @@ function dotted(points, o) {
   pts.forEach(([x, z], i) => im.setMatrixAt(i, mm.makeTranslation(x, y, z)));
   im.userData.flat = true;
   const g = new THREE.Group(); g.add(im);
-  const draw = (k) => { const reach = Math.max(0, Math.min(1, k)) * L; let n = 0; while (n < pts.length && pts[n][2] <= reach + 1e-6) n++; im.count = n; im.visible = n > 0; };
+  const draw = (k) => { const reach = Math.max(0, Math.min(1, k)) * L; let n = 0; if (k > 0) while (n < pts.length && pts[n][2] <= reach + 1e-6) n++; im.count = n; im.visible = n > 0; };
   draw(1);
   return { group: g, length: L, draw, at: (k) => { const reach = Math.max(0, Math.min(1, k)) * L; let a = 0; for (let i = 0; i < points.length - 1; i++) { const [x0, z0] = points[i], [x1, z1] = points[i + 1], len = Math.hypot(x1 - x0, z1 - z0); if (a + len >= reach || i === points.length - 2) { const f = len ? Math.max(0, Math.min(1, (reach - a) / len)) : 0; return [x0 + (x1 - x0) * f, z0 + (z1 - z0) * f]; } a += len; } return points[0]; } };
 }
@@ -511,11 +511,11 @@ function setup(scene, renderer) {
   scene.add(new THREE.HemisphereLight(TUNE.skyColor, TUNE.groundColor, TUNE.sky));
   const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(420, 260, -520); scene.add(back);
   const sun = new THREE.DirectionalLight(TUNE.sunColor, TUNE.sun);
-  sun.position.set(-330, 360, 240);
+  sun.position.set(-200, 520, 160);
   sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096);
   const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;
-  sun.shadow.bias = -.0005; sun.shadow.normalBias = .4; sun.shadow.radius = TUNE.shadowSoft;
+  sun.shadow.bias = -.0005; sun.shadow.normalBias = .4; sun.shadow.radius = TUNE.shadowSoft; sun.shadow.intensity = TUNE.shadow;
   scene.add(sun); scene.add(sun.target);
   __fx.sun = sun;
   // the paper: a faint warm line every 10 units, a darker one every 50
@@ -779,7 +779,7 @@ function __only(list, keep, fn) {
 }
 // the sun's shadows fitted to what the camera sees, so a close-up gets as sharp a shadow as a wide shot: the shadow
 // camera centred where the view meets the board and sized to the view, the sun kept in the same direction
-const __SUN = new THREE.Vector3(-330, 360, 240).normalize(), __dir = new THREE.Vector3(), __mid = new THREE.Vector3();
+const __SUN = new THREE.Vector3(-200, 520, 160).normalize(), __dir = new THREE.Vector3(), __mid = new THREE.Vector3();
 function __fitShadow(camera) {
   const sun = __fx.sun;
   if (!sun) return;
@@ -842,7 +842,7 @@ function render(renderer, scene, camera) {
   // 3. the two together, to the canvas
   const u = pp.quad.material.uniforms, ortho = !!camera.isOrthographicCamera;
   u.near.value = camera.near; u.far.value = camera.far; u.ortho.value = ortho ? 1 : 0; u.xray.value = k;
-  u.sunView.value.set(-330, 360, 240).normalize().transformDirection(camera.matrixWorldInverse);
+  u.sunView.value.set(-200, 520, 160).normalize().transformDirection(camera.matrixWorldInverse);
   // the knobs, as the look patch left them
   u.uEdge.value = TUNE.edge; u.uEdgeDark.value = TUNE.edgeDark; u.uEdgeJump.value = TUNE.edgeDarkJump; u.uEdgeLight.value = TUNE.edgeLight;
   u.uGrain.value = TUNE.grain; u.uSpeck.value = TUNE.speck; u.uHatch.value = TUNE.hatch; u.uMottle.value = TUNE.mottle; u.uWobble.value = TUNE.wobble;

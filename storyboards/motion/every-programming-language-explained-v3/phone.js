@@ -54,7 +54,8 @@ function build(p) {
   // its parts, real ones: storage, radio can, power, connectors, the camera module in its notch
   const part = (w, h, d, col, x, z, side) => { const m = rbox(w, h, d, col, { r: .5, side: side || P.partSide }); m.position.set(x, 1, z); brd.add(m); return m; };
   const mark = (w, d, text, x, z, y, col) => { const t = printed(w, d, text, { color: col || '#8d939b', size: d * .5, weight: 600, font: MONO }); t.position.set(x, y, z); brd.add(t); };
-  part(15, 1.4, 12, P.part, 24, -44); mark(12, 3, 'NAND 256G', 24, -45.5, 2.43);
+  const nandMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(P.part), flatShading: true, roughness: TUNE.roughness, metalness: TUNE.metalness });
+  const nand = part(15, 1.4, 12, P.part, 24, -44); nand.material = [nandMat, mat(P.partSide)]; mark(12, 3, 'NAND 256G', 24, -45.5, 2.43);
   part(15, 1.4, 12, P.part, 24, -28); mark(12, 3, 'PMIC', 24, -28, 2.43);
   part(17, 1.8, 11, P.shield, -12, -16, P.shieldSide); mark(13, 3, 'RF', -12, -16, 2.83, '#6f757d');
   part(10, 1.3, 9, P.part, 8, -16); part(8, 1.1, 6, P.part, 24, -14);
@@ -123,7 +124,7 @@ function build(p) {
   const guides = new THREE.Group(); g.add(guides);
   const corners = [[-W / 2 + 3, -L / 2 + 3], [W / 2 - 3, -L / 2 + 3], [-W / 2 + 3, L / 2 - 3], [W / 2 - 3, L / 2 - 3]];
   const gr = corners.map(() => { const r = rod([0, 0, 0], [0, 1, 0], .16, P.inkFaint); guides.add(r); return r; });
-  g.userData = { inner, backPlate: back, lay, chip, shield, mem, lid, die, sub, shieldMat, page, guides, gr, corners };
+  g.userData = { nandMat, inner, backPlate: back, lay, chip, shield, mem, lid, die, sub, shieldMat, page, guides, gr, corners };
   return g;
 }
 function pageState(p, ch) {
@@ -133,17 +134,20 @@ function update(g, p, ch) {
   const u = g.userData, ex = Array.isArray(p.explode) && p.explode.length === 3 ? p.explode : [0, 34, -42];
   const open = Math.max(0, Math.min(1, ch.open ?? 0));
   // each layer's own share of open: the glass first, then down the stack; even steps when fully open
+  // clear 0 → 1: the layers above the logic board carried on up out of the frame, so the board can be looked at from above
+  const clear = eio(ch.clear ?? 0);
   LAYERS.forEach((k, i) => {
     const s = eio((open * 1.6 - (4 - i) * .15) / 1);
-    u.lay[k].position.set(ex[0] * i * s, ex[1] * i * s, ex[2] * i * s);
+    u.lay[k].position.set(ex[0] * i * s, ex[1] * i * s + (i >= 2 ? clear * (420 + i * 60) : 0), ex[2] * i * s);
   });
-  // apart, the layers cast their shadows on the paper but not on each other (as the references draw it)
+  // apart, the layers lifted off cast no shadow (the references float them on the page) and none falls on another (as the references draw it)
   const apart = open > .02;
-  if (u.apart !== apart) { u.apart = apart; g.traverse(o => { if (o.isMesh && !o.userData.flat) o.receiveShadow = !apart || o === u.backPlate; }); }
+  if (u.apart !== apart) { u.apart = apart; g.traverse(o => { if (o.isMesh && !o.userData.flat) o.receiveShadow = !apart || o === u.backPlate; }); for (const k of ['board', 'frame', 'display', 'glass']) u.lay[k].traverse(o => { if (o.isMesh) o.castShadow = !apart; }); }
   u.lay.glass.userData.glare.visible = open > .3;
   u.guides.visible = open > .02;
   if (u.guides.visible) {
     const top = u.lay.glass.position;
+    u.guides.visible = clear < .05;
     u.corners.forEach(([x, z], i) => {
       const a = new THREE.Vector3(x, 1.1, z), b = new THREE.Vector3(x + top.x, 9.6 + top.y, z + top.z), r = u.gr[i];
       r.position.copy(a); r.scale.set(1, Math.max(1e-4, a.distanceTo(b)), 1);
@@ -159,6 +163,7 @@ function update(g, p, ch) {
   u.mem.visible = (ch.memOut ?? 0) < .5;
   const lit = Math.max(0, Math.min(1, ch.lit ?? 0));
   u.shieldMat.color.set(P.shield).lerp(new THREE.Color(P.signal), lit);
+  u.nandMat.color.set(P.part).lerp(new THREE.Color(P.signal), Math.max(0, Math.min(1, ch.storage ?? 0)));
   accent(u.chip, lit > .5 || (ch.focus ?? 0) > 0);
   if ((ch.focus ?? 0) > 0) dimRest(ch.focus);
   // cut over 0.5: a look through the glass, as a dive sees it: the glass, the display and the frame's inside gone,

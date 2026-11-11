@@ -11,6 +11,7 @@
 // Units are mm on the desk; y is up; the phone lies at the middle, its top toward -z.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const BOARD = 'every-programming-language-explained-v3';
 const API = process.env.API ?? 'http://localhost:5173';
@@ -37,11 +38,13 @@ export const DESK = {
 };
 // the like's road from the antenna (the phone's top right) along a clear lane at z −122 (between the silicon and the
 // cards, inset and strip behind it) to the data centre
-const ANTENNA = { x: 34, z: -66 };
-const ROAD = [[0, 0], [0, -56], [DESK.datacentre.x - 60 - ANTENNA.x, -56]];
+export const ANTENNA = { x: 34, z: -66 };
+export const ROAD = [[0, 0], [0, -56], [DESK.datacentre.x - 60 - ANTENNA.x, -56]];
 // the memory: ten rows from 0x7F34, four bytes apart; rows 3–6 a block (your like's, then a stranger's message)
-const MEM_ROWS = [['0x7F34', '00011000', '24'], ['0x7F38', '01010001', '81'], ['0x7F3C', '00000000', '0'], ['0x7F40', '01000111', 'G'], ['0x7F44', '01110010', 'r'], ['0x7F48', '01100101', 'e'], ['0x7F4C', '01100001', 'a'], ['0x7F50', '00000111', '7'], ['0x7F54', '00101001', '41'], ['0x7F58', '00000000', '0']];
-const MEM = { w: 180, rh: 12, head: 18 }, memRowZ = (i) => DESK.memory.z - (MEM.head + MEM_ROWS.length * MEM.rh + 6) / 2 + MEM.head + i * MEM.rh + MEM.rh / 2;
+export const MEM_ROWS = [['38', '00000000', ''], ['39', '01011000', ''], ['40', '11100101', ''], ['41', '10001011', ''], ['42', '11100100', ''], ['43', '00000000', ''], ['44', '00101001', '41'], ['45', '00101010', '42'], ['46', '01111001', 'you'], ['47', '01110110', 'vid'], ['48', '00001001', '9:41'], ['49', '00000000', '']];
+// the rows by what they hold: the program (LDR, ADD, STR), the like count, and your like's record (later a stranger's message)
+export const ROW = { first: 38, program: 2, likes: 6, like: 7 };
+export const MEM = { w: 180, rh: 12, head: 18 }, memRowZ = (i) => DESK.memory.z - (MEM.head + MEM_ROWS.length * MEM.rh + 6) / 2 + MEM.head + i * MEM.rh + MEM.rh / 2;
 
 // ── The parts' types (what a take and the chat read of each; their code is <type>.js beside the graph) ──
 const num = (d, about) => ({ kind: 'number', default: d, about });
@@ -62,13 +65,15 @@ export const TYPES = {
       tone: num(0, 'the count\'s colour: 0 white, 1 red (wrong), 2 green (right)'),
       next: num(0, 'the next video sliding in on the page, 0 → 1'),
       ripple: num(0, 'the press: two orange rings spreading from the thumb icon, 0 → 1'),
+      storage: num(0, 'the storage chip (where apps are kept) takes the accent colour, 0 → 1'),
+      clear: num(0, 'the layers above the logic board lifted out of the frame (0 → 1), to look at the board from above'),
       cut: num(0, 'over 0.5 seen through the glass: glass, display and the frame\'s inside gone (a dive)'),
     },
   },
   like: {
     about: 'The like: one small orange dot of light with a paper-white ring; grey when the like is lost.',
     size: [6, 6], params: { r: { kind: 'number', default: 2.4, about: 'its radius' } },
-    channels: { on: num(1, 'grown in, 0 → 1'), lost: num(0, 'over 0.5 grey: a lost like') },
+    channels: { on: num(1, 'grown in, 0 → 1'), lost: num(0, 'over 0.5 grey: a lost like'), ring: num(0, 'a pulse: an orange ring opening and fading, once per whole number') },
   },
   callout: {
     about: 'A callout tag: a small paper card with a real logo and one word, and a thin leader line to the point it names.',
@@ -90,12 +95,12 @@ export const TYPES = {
   silicon: {
     about: 'The processor\'s silicon as a detail view on the paper: six CPU cores (Core 1 and Core 2 readable datapaths: eight INPUT cells, slots A and B, ADD, SUBTRACT, RESULT), a cache band, and the GPU, a block of tiny identical cores.',
     size: [220, 160],
-    params: { patterns: { kind: 'list', default: ['10110010', '10011010'], about: 'Core 1\'s input patterns, one per pat value' }, from: { kind: 'list', default: [], about: 'the small die in the chip, [x, y, z] from the silicon\'s middle (for the projection lines)' } },
+    params: { patterns: { kind: 'list', default: ['10110010', '10011010'], about: 'Core 1\'s input patterns, one per pat value' }, from: { kind: 'list', default: [], about: 'the small die in the chip, [x, y, z] from the silicon\'s middle (for the projection lines)' }, home: { kind: 'list', default: [], about: 'where the silicon lies when drawn out [x, y, z] (from is measured from there)' } },
     channels: Object.fromEntries([
       ['pat', 0, 'which pattern Core 1\'s cells show'], ['cells', 1, 'Core 1\'s cells set (over 0.5)'], ['path', 0, 'Core 1\'s lit path, 0 → 3 sections: cells → slots → the op → RESULT'], ['op', 0, '0 ADD, 1 SUBTRACT'],
       ['a', -1, 'the number in slot A (-1 none)'], ['b', -1, 'the number in slot B'], ['res', -1, 'the number in RESULT'],
       ['pat2', 0, 'Core 2\'s pattern'], ['cells2', 0, 'Core 2\'s cells set'], ['path2', 0, 'Core 2\'s lit path'], ['op2', 0, 'Core 2\'s op'], ['a2', -1, 'Core 2\'s A'], ['b2', -1, 'Core 2\'s B'], ['res2', -1, 'Core 2\'s RESULT'],
-      ['tint1', 0, 'Core 1 tinted orange'], ['tint2', 0, 'Core 2 tinted blue'], ['focus', 0, 'all but Core 1 dimmed'], ['names', 0, 'CORE 1 / CORE 2 printed (over 0.5)'], ['labels', 1, 'Core 1\'s five labels (over 0.5)'], ['labels2', 0, 'Core 2\'s labels'],
+      ['tint1', 0, 'Core 1 tinted orange'], ['tint2', 0, 'Core 2 tinted blue'], ['focus', 0, 'all but Core 1 dimmed'], ['names', 0, 'CORE 1 / CORE 2 printed (over 0.5)'], ['labels', 1, 'Core 1\'s five labels (over 0.5)'], ['labels2', 0, 'Core 2\'s labels'], ['dash', 0, 'Core 1\'s RESULT a red dash (over 0.5)'], ['dash2', 0, 'Core 2\'s RESULT a red dash'],
       ['gpu', 0, 'the GPU\'s tiny cores light in a wave from the left, 0 → 1'], ['stamp', 0, 'all the tiny cores lit at once (over 0.5)'], ['ok', 0, 'lit tiny cores green (over 0.5)'], ['gpuName', 0, 'the GPU callout (over 0.5)'], ['proj', 0, 'the projection lines from the chip, 0 → 1'],
     ].map(([k, d, a]) => [k, num(d, a)])),
   },
@@ -112,13 +117,13 @@ export const TYPES = {
   },
   numeral: {
     about: 'A big numeral printed on the paper (light serif), one small line of capitals under it; the node is its top left corner.',
-    size: [80, 50], params: { text: { kind: 'text', default: '42' }, sub: { kind: 'text', default: '' }, tone: { kind: 'text', default: '' }, size: { kind: 'number', default: 40 }, font: { kind: 'text', default: 'serif' }, w: { kind: 'number', default: 0 } },
-    channels: { on: num(1, 'printed in, 0 → 1') },
+    size: [80, 50], params: { text: { kind: 'text', default: '42' }, suffix: { kind: 'text', default: '' }, sub: { kind: 'text', default: '' }, tone: { kind: 'text', default: '' }, size: { kind: 'number', default: 40 }, font: { kind: 'text', default: 'serif' }, w: { kind: 'number', default: 0 } },
+    channels: { on: num(1, 'printed in, 0 → 1'), value: num(-1, 'a number shown counting in place of text (with suffix); -1 the text') },
   },
   inset: {
     about: 'The phone inset: a flat ink drawing of the phone showing the same page as its display (videoPage); it can close in on the like row.',
     size: [72, 150], params: { w: { kind: 'number', default: 72 } },
-    channels: { zoom: num(0, 'closing in on the like row, 0 → 1'), count: num(41, 'the like count'), liked: num(1, 'over 0.5 the thumb filled'), tone: num(0, '0 white, 1 red, 2 green'), broken: num(0, 'over 0.5 the comment shows a broken character'), next: num(0, 'the next video sliding in') },
+    channels: { zoom: num(0, 'closing in on the like row, 0 → 1'), count: num(41, 'the like count'), liked: num(1, 'over 0.5 the thumb filled'), tone: num(0, '0 white, 1 red, 2 green'), broken: num(0, 'over 0.5 the comment shows a broken character'), other: num(0, 'over 0.5 the like landed on a different video (its title, red)'), dead: num(0, 'over 0.5 the phone crashed: a black screen, a red cross'), next: num(0, 'the next video sliding in') },
   },
   codecard: {
     about: 'A code card: a white paper card with at most six lines of code in large mono, an optional tag (logo and word), lines marked red or green.',
@@ -138,31 +143,55 @@ export const TYPES = {
   stack: {
     about: 'The stack: the map, a column of trade cards (machine code, assembly, C, C++ | Rust, managed, JS/TS, Python, SQL at the top) and the GPU\'s tall card beside it; empty outlines fill in chapter by chapter.',
     size: [126, 270], params: {},
-    channels: { filled: num(0, 'cards filled, 0 → 10, in chapter order: machine code, assembly, C, C++, managed, Rust, JS/TS, SQL, Python, GPU'), lit: num(-1, 'the card at that place in the order framed orange'), dimOthers: num(0, 'over 0.5 all but the lit card greyed') },
+    channels: { drawn: num(10, 'the empty outlines drawn in card by card, bottom up, 0 → 10'), named: num(0, 'how many outlines show their name (the lowest first)'), filled: num(0, 'cards filled, 0 → 10, in chapter order: machine code, assembly, C, C++, managed, Rust, JS/TS, SQL, Python, GPU'), lit: num(-1, 'the card at that place in the order framed orange'), dimOthers: num(0, 'over 0.5 all but the lit card greyed') },
+  },
+  counter: {
+    about: 'The counter plate by the core: which row of memory the processor fetches next (ROW and the number, large).',
+    size: [40, 22], params: { label: { kind: 'text', default: 'ROW' }, w: { kind: 'number', default: 40 }, d: { kind: 'number', default: 22 } },
+    channels: { row: num(40, 'the row number'), tick: num(0, 'over 0.5 the plate flashes orange (it just ticked)') },
+  },
+  sheet: {
+    about: 'A paper coding sheet: rows of eight hand-inked cells with row numbers; runs on into a long strip; nicknames can be written beside its rows.',
+    size: [120, 110], params: { rows: { kind: 'list', default: [] }, names: { kind: 'list', default: ['LDR', 'ADD', 'STR'] }, n: { kind: 'number', default: 8 }, first: { kind: 'number', default: 40 }, badCell: { kind: 'number', default: 3 } },
+    channels: { filled: num(8, 'rows inked from the top (the last cell by cell)'), strip: num(0, 'the long strip running on toward the viewer and out of the frame, 0 → 1'), bad: num(-1, 'a row whose one cell flipped red'), words: num(0, 'the nicknames beside the rows, 0 → 1'), hot: num(-1, 'a row in orange') },
+  },
+  assembler: {
+    about: 'The assembler as a working thing printed on the paper: a word slides in, its row in a lookup table lights, eight cells come out.',
+    size: [112, 62], params: { table: { kind: 'list', default: [] }, words: { kind: 'list', default: ['LDR', 'ADD', 'STR'] } },
+    channels: { run: num(0, '0 → n: line i runs over [i, i + 1): word in, row lights, cells out') },
+  },
+  scroll: {
+    about: 'A listing that grows: lines of assembly pouring down a paper strip, shrinking into grey texture.',
+    size: [70, 420], params: { lines: { kind: 'list', default: [] } }, channels: { grow: num(1, 'how far the lines have poured, 0 → 1') },
+  },
+  chipcompare: {
+    about: 'Two chip families side by side as a flat comparison table: two logos and captions, one word, two rows of cells that do not match; the phone\'s rows slide across and read as noise.',
+    size: [150, 86], params: { left: { kind: 'list', default: [] }, right: { kind: 'list', default: [] }, word: { kind: 'text', default: 'ADD' } },
+    channels: { slide: num(0, 'the phone\'s rows slide into the second column, 0 → 1'), noise: num(0, 'over 0.5 they read as noise there (red)') },
   },
 };
 
 // ── The key frames: production.heroShots, each a still request built from the desk ──
-const cam = (target, yaw, pitch, dist, lens = 14) => ({ orbit: [...target, yaw, pitch, dist, lens] });
+export const cam = (target, yaw, pitch, dist, lens = 14) => ({ orbit: [...target, yaw, pitch, dist, lens] });
 // where the like button is on the phone's page (videoPage), and the top of the glass
-const LIKE = { x: DESK.phone.x - 20, z: DESK.phone.z + 12.4 };
+export const LIKE = { x: DESK.phone.x - 20, z: DESK.phone.z + 12.4 };
 // a layer's middle when the phone is apart (0 back shell … 4 glass), and a tag beside it with its leader line
-const layerAt = (i) => [DESK.phone.x + DESK.explode[0] * i, [1.1, 2.4, 8.8, 9.5, 10.4][i] + DESK.explode[1] * i, DESK.phone.z + DESK.explode[2] * i];
-const layerTag = (id, logo, word, i, side, dz = 0) => { const [x, y, z] = layerAt(i), tx = x + side * 100, tz = z + dz; return { id, type: 'callout', about: `${word} at the ${['back shell', 'logic board', 'frame', 'display', 'glass'][i]}.`, params: { ...(logo && { logo }), word, to: [x + side * 38 - tx, 0, 0] }, at: { x: tx, y, z: tz } }; };
+export const layerAt = (i) => [DESK.phone.x + DESK.explode[0] * i, [1.1, 2.4, 8.8, 9.5, 10.4][i] + DESK.explode[1] * i, DESK.phone.z + DESK.explode[2] * i];
+export const layerTag = (id, logo, word, i, side, dz = 0) => { const [x, y, z] = layerAt(i), tx = x + side * 116, tz = z + dz; return { id, type: 'callout', about: `${word} at the ${['back shell', 'logic board', 'frame', 'display', 'glass'][i]}.`, params: { ...(logo && { logo }), word, w: 84, d: 32, to: [x + side * 38 - tx, 0, 0] }, at: { x: tx, y, z: tz } }; };
 // the seven languages of the opening: id, logo, word, layer, side (-1 left, 1 right), along the layer
-const TEARDOWN_TAGS = [['t-swift', 'swift-logo', 'Swift', 3, -1, 0], ['t-cpp', 'c-logo', 'C++', 2, -1, 10], ['t-c', 'c-logo-2', 'C', 1, -1, -22], ['t-asm', '', 'ASM', 1, -1, 30]];
-const sil = (ch = {}, params = {}) => ({ id: 'silicon', type: 'silicon', about: 'The silicon, drawn out as a detail view.', params, at: { x: DESK.silicon.x, y: 0, z: DESK.silicon.z }, ch });
-const mem = (ch = {}, extra = {}, more = {}) => ({ id: 'memory', type: 'memtable', about: 'The memory table.', params: { rows: MEM_ROWS, blocks: [[3, 4, 'YOUR LIKE', 'signal', "A STRANGER'S MESSAGE", 'blue']], edits: [[5, '01100110', 'f']], ...extra }, at: { x: DESK.memory.x, y: 0, z: DESK.memory.z }, ch: { ...ch, ...more } });
-const inset = (ch = {}) => ({ id: 'inset', type: 'inset', about: 'The phone inset.', at: { x: DESK.inset.x, y: 0, z: DESK.inset.z }, ch });
-const dataCentre = () => [
+export const TEARDOWN_TAGS = [['t-swift', 'swift-logo', 'Swift', 3, -1, 0], ['t-cpp', 'c-logo', 'C++', 2, -1, 10], ['t-c', 'c-logo-2', 'C', 1, -1, -26], ['t-asm', '', 'ASM', 1, -1, 30]];
+export const sil = (ch = {}, params = {}) => ({ id: 'silicon', type: 'silicon', about: 'The silicon, drawn out as a detail view.', params, at: { x: DESK.silicon.x, y: 0, z: DESK.silicon.z }, ch });
+export const mem = (ch = {}, extra = {}, more = {}) => ({ id: 'memory', type: 'memtable', about: 'The memory table.', params: { rows: MEM_ROWS, blocks: [[3, 4, 'YOUR LIKE', 'signal', "A STRANGER'S MESSAGE", 'blue']], edits: [[5, '01100110', 'f']], ...extra }, at: { x: DESK.memory.x, y: 0, z: DESK.memory.z }, ch: { ...ch, ...more } });
+export const inset = (ch = {}) => ({ id: 'inset', type: 'inset', about: 'The phone inset.', at: { x: DESK.inset.x, y: 0, z: DESK.inset.z }, ch });
+export const dataCentre = () => [
   { id: 'dc', type: 'datacentre', about: 'The data centre, far away.', at: { x: DESK.datacentre.x, y: 0, z: DESK.datacentre.z } },
-  { id: 'dc-go', type: 'callout', params: { logo: 'go-logo', word: 'Go', w: 48 }, at: { x: DESK.datacentre.x - 44, y: 0, z: DESK.datacentre.z + 60 } },
-  { id: 'dc-sql', type: 'callout', params: { word: 'SQL', w: 40 }, at: { x: DESK.datacentre.x + 4, y: 0, z: DESK.datacentre.z + 60 } },
-  { id: 'dc-py', type: 'callout', params: { logo: 'python-logo', word: 'Python', w: 66 }, at: { x: DESK.datacentre.x + 64, y: 0, z: DESK.datacentre.z + 60 } }];
+  { id: 'dc-go', type: 'callout', params: { logo: 'go-logo', word: 'Go', w: 62, d: 28 }, at: { x: DESK.datacentre.x - 56, y: 0, z: DESK.datacentre.z + 64 } },
+  { id: 'dc-sql', type: 'callout', params: { word: 'SQL', w: 50, d: 28 }, at: { x: DESK.datacentre.x + 5, y: 0, z: DESK.datacentre.z + 64 } },
+  { id: 'dc-py', type: 'callout', params: { logo: 'python-logo', word: 'Python', w: 84, d: 28 }, at: { x: DESK.datacentre.x + 78, y: 0, z: DESK.datacentre.z + 64 } }];
 // the processor on the logic board (phone closed)
-const CHIPW = { x: DESK.phone.x + 10, z: DESK.phone.z - 44 };
-const C1W = { x: DESK.silicon.x - 74, z: DESK.silicon.z + 41 }, C2W = { x: DESK.silicon.x - 4, z: DESK.silicon.z + 41 };
-const ph = (ch = {}, params = {}) => ({ id: 'phone', type: 'phone', about: 'The phone.', params: { explode: DESK.explode, ...params }, at: { x: DESK.phone.x, y: 0, z: DESK.phone.z }, ch });
+export const CHIPW = { x: DESK.phone.x + 10, z: DESK.phone.z - 44 };
+export const C1W = { x: DESK.silicon.x - 74, z: DESK.silicon.z + 41 }, C2W = { x: DESK.silicon.x - 4, z: DESK.silicon.z + 41 };
+export const ph = (ch = {}, params = {}) => ({ id: 'phone', type: 'phone', about: 'The phone.', params: { explode: DESK.explode, ...params }, at: { x: DESK.phone.x, y: 0, z: DESK.phone.z }, ch });
 export const SHOTS = {
   'the-tap': () => ({
     scene: 'the-tap', title: 'Key frame 1 · The tap', at: 2.4, ref: 'ref-teardown-infographic-switch',
@@ -278,19 +307,23 @@ async function draw(name, keep) {
   console.log(`${name}: kept as ${r.asset} (${r.src}) → ${saveJpeg(name, r.jpeg)}${r.compare ? ` · compare ${saveJpeg(`${name}.compare`, r.compare)}` : ''}`);
 }
 
+export { call, motionFile, saveJpeg, BOARD, ROOT, CODE, OUT };
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 const [cmd, ...names] = process.argv.slice(2);
-const pick = names.includes('all') ? Object.keys(SHOTS) : names;
-if (cmd === 'list') console.log(Object.keys(SHOTS).join('\n'));
-else if (cmd === 'probe' || cmd === 'save') { for (const n of pick) await draw(n, cmd === 'save'); }
-else if (cmd === 'register') {
-  // a still holding every type as a one-off, its code then made the graph's (the still is drawn again later in place)
-  const first = Object.keys(SHOTS)[0], req = SHOTS[first](), have = motionFile().components ?? {};
-  const add = Object.keys(TYPES).filter(t => !have[t]);
-  if (!add.length) { console.log('Every type is the graph\'s already.'); process.exit(0); }
-  req.oneoffs = add.map(t => ({ type: t, ...TYPES[t], code: readFileSync(path.join(CODE, `${t}.js`), 'utf8') }));
-  const kept = Object.entries(motionFile().stills ?? {}).find(([, s]) => s.title === req.title)?.[0];
-  if (kept) req.replace = kept;
-  const r = await call('/motion/still', req);
-  console.log(await call('/motion/still/apply-parts', { asset: r.asset }));
-} else console.log('node scripts/v3-desk.mjs probe|save <shot…|all> · register · list');
-if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
+  const pick = names.includes('all') ? Object.keys(SHOTS) : names;
+  if (cmd === 'list') console.log(Object.keys(SHOTS).join('\n'));
+  else if (cmd === 'probe' || cmd === 'save') { for (const n of pick) await draw(n, cmd === 'save'); }
+  else if (cmd === 'register') {
+    // a still holding every type as a one-off, its code then made the graph's (the still is drawn again later in place)
+    const first = Object.keys(SHOTS)[0], req = SHOTS[first](), have = motionFile().components ?? {};
+    const add = Object.keys(TYPES).filter(t => !have[t]);
+    if (!add.length) { console.log('Every type is the graph\'s already.'); process.exit(0); }
+    req.oneoffs = add.map(t => ({ type: t, ...TYPES[t], code: readFileSync(path.join(CODE, `${t}.js`), 'utf8') }));
+    const kept = Object.entries(motionFile().stills ?? {}).find(([, s]) => s.title === req.title)?.[0];
+    if (kept) req.replace = kept;
+    const r = await call('/motion/still', req);
+    console.log(await call('/motion/still/apply-parts', { asset: r.asset }));
+  } else console.log('node scripts/v3-desk.mjs probe|save <shot…|all> · register · list');
+  if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
+}
