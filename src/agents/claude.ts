@@ -7,7 +7,9 @@ export const CLAUDE_MODELS: readonly { id: string; label: string; note: string; 
   { id: 'opus', label: 'Opus', note: 'most careful' },
   // The CLI refuses a model it is too old to know, so the picker says so before a run fails on it.
   { id: 'claude-opus-5-5', label: 'Opus 5.5', note: 'pinned version', minVersion: '2.1.280' },
-  { id: 'fable', label: 'Fable', note: 'most capable' },
+  { id: 'claude-fable-5-2', label: 'Fable 5.2', note: 'most capable', minVersion: '2.1.319' },
+  // the alias is whichever Fable the installed Claude Code takes it for (2.1.319: Fable 5.1, not 5.2)
+  { id: 'fable', label: 'Fable (Claude Code\'s pick)', note: 'version set by the CLI' },
   { id: 'haiku', label: 'Haiku', note: 'fastest' },
 ];
 

@@ -47,7 +47,7 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
   const [pictures, setPictures] = useState<Picture[]>([]);
   const [rounds, setRounds] = useState(LOOP_ROUNDS);
   // the reviewer's own Claude model: it looks and judges, so a stronger one than the fixer's can pay for itself in rounds
-  const [reviewerModel, setReviewerModel] = useState('fable');
+  const [reviewerModel, setReviewerModel] = useState('claude-fable-5-2');
   // the takes it can work on instead of those that play: one version, changed alone
   const [takes, setTakes] = useState<Awaited<ReturnType<typeof motionApi.takes>>['takes']>([]);
   useEffect(() => { let on = true; motionApi.takes(doc.id).then(r => { if (on) setTakes(r.takes); }, () => undefined); return () => { on = false; }; }, [doc.id]);
