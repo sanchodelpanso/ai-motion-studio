@@ -278,15 +278,13 @@ export interface Chat {
   cost: number;
   /**
    * Runs its requests without asking (deleting still waits for the OK), and carries on by itself when a run it
-   * started ends, up to MAX_WAKES answers after the creator's last message.
+   * started ends.
    */
   auto?: boolean;
   /** A review loop's chat: how it stands. */
   loop?: ChatLoop;
 }
 
-/** The most answers an auto chat writes by itself, woken by its runs ending, before it waits for the creator again. */
-export const MAX_WAKES = 12;
 /** A request an auto chat still puts to the creator: anything that deletes. */
 export const alwaysAsks = (method: string, path: string) => method === 'DELETE' || /\/(delete|remove)$/.test(path.split('?')[0]);
 

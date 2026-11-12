@@ -4,7 +4,7 @@
 // run of its ending, reads what happened since its last answer in place of a new message. A CLI turn is one prompt, so the conversation is
 // written into it, the newest whole and the oldest cut short.
 import { findChatRefs } from '../../src/chat/refs.ts';
-import { LIBRARY_SCOPE, MAX_WAKES, sizeText, timeText, type Chat, type ChatMessage, type LoopAgent, type PageContext } from '../../src/chat/types.ts';
+import { LIBRARY_SCOPE, sizeText, timeText, type Chat, type ChatMessage, type LoopAgent, type PageContext } from '../../src/chat/types.ts';
 import { MAX_EXTRA_CHARS } from '../../src/storyboard/regenerate.ts';
 import { FIGURE_KIT_DOCS } from '../../src/storyboard/kit-figures.ts';
 import { decisionsText, readDecisions } from './decisions.ts';
@@ -164,7 +164,7 @@ Scenes are still drawn by hand, as the guide says. A 2D run you start when the c
 2. When that ends: the connect run for the cuts between its scenes ({look, scenes: [all of them], connect: true}).
 3. When that ends: look_at a few of the scenes, and say in a few lines what was made, what failed, what it cost, and what you would fix (the creator decides). Start nothing more: that is how you stop.
 A plan revision you asked the planner for (POST …/regenerate) is followed too: when its proposal is ready you are woken. Read it; keep it (…/regenerate/keep) if it does what the creator asked, and say what changed; if it does not, keep nothing and say what is wrong. Drawing its new scenes waits for the creator to ask.
-A run that failed or ended with work left: carry it on (…/look2d/resume) once; if it ends so again, or hit a usage limit, stop and tell the creator. While a run goes, end your answer: say what you started and what comes after it; do not wait on it or read its status over and over. At most ${MAX_WAKES} answers carry on by themselves after the creator's last message.`;
+A run that failed or ended with work left: carry it on (…/look2d/resume) once; if it ends so again, or hit a usage limit, stop and tell the creator. While a run goes, end your answer: say what you started and what comes after it; do not wait on it or read its status over and over.`;
 
 const MAX_TURNS = 40, MAX_TEXT = 6000, MAX_OLD = 1500, MAX_REFS = 6, MAX_REF = 7000;
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);

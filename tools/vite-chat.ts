@@ -32,7 +32,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
-import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_CLIP_BYTES, MAX_FILE_BYTES, isAnimatedPicture, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, MAX_SCHEDULE_MS, MAX_SEND_BYTES, MAX_WAKES, LOOP_REFS, LOOP_ROUNDS, MAX_LOOP_BRIEF, SCOPE, alwaysAsks, titleOf, whenText, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatScheduled, type ChatTurn, type ChatUndo, type KeptText, type LoopScope, type PageContext } from '../src/chat/types.ts';
+import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_CLIP_BYTES, MAX_FILE_BYTES, isAnimatedPicture, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, MAX_SCHEDULE_MS, MAX_SEND_BYTES, LOOP_REFS, LOOP_ROUNDS, MAX_LOOP_BRIEF, SCOPE, alwaysAsks, titleOf, whenText, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatScheduled, type ChatTurn, type ChatUndo, type KeptText, type LoopScope, type PageContext } from '../src/chat/types.ts';
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
@@ -354,17 +354,12 @@ async function followOn() {
 
 /**
  * A chat set to run by itself carries on when a run it started ends: a new answer that reads the note of how it went
- * and takes the next step of what the creator asked. At most MAX_WAKES answers after the creator's last message.
+ * and takes the next step of what the creator asked.
  */
 const wake = (scope: string, chat: string) => serial(`wake ${scope}/${chat}`, async () => {
   const c = await readChat(scope, chat);
   if (!c.auto || loopRunning(c)) return;
   if (turnRunning(await liveTurn(scope, chat))) return void setTimeout(() => void wake(scope, chat).catch(() => undefined), 5000);
-  const since = c.messages.slice(c.messages.findLastIndex(m => m.role === 'user') + 1).filter(m => m.role === 'assistant').length;
-  if (since >= MAX_WAKES) {
-    await updateChat(scope, chat, x => ({ ...x, messages: [...x.messages, note(`Carried on by itself ${since} times since your last message, so it waits for you now: say "go on" to carry on.`)] }));
-    return;
-  }
   usable(c.engine);
   await startTurn(scope, chat);
 });
