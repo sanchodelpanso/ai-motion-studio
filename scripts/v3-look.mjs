@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const BOARD = 'every-programming-language-explained-v3';
-const API = process.env.API ?? 'http://localhost:5173';
+const API = process.env.API ?? 'http://127.0.0.1:5845';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
 export const PALETTE = {
@@ -20,7 +20,7 @@ export const PALETTE = {
   card: '#f4f7fb', cardSide: '#c3d0e3', cardInk: '#16345f', disc: '#0f1c30',
   fill: '#eaf0f8', fillShade: '#c7d5e9', fillLine: '#16345f',
   // meaning, bright enough on blue
-  signal: '#ff8a1f', signalHot: '#ffb066', signalSoft: '#ffd3aa', hero: '#ff8a1f', heroSide: '#d4660f',
+  signal: '#ff6340', signalHot: '#ff9a80', signalSoft: '#ffd0c4', hero: '#ff6340', heroSide: '#d9472a',
   wrong: '#ff5a5a', wrongSoft: '#ffcac6', right: '#3fd68b', rightSoft: '#c9f2dc', blue: '#6fd0ff', blueSoft: '#cdeeff',
   // hardware (Finish B, kept): a green logic board, black chips and memory, a light phone shell
   board: '#4a7457', boardSide: '#33533e', boardRim: '#5a8667', trace: '#6e9e7b', mask: '#43694f', via: '#9fbfa8', pad: '#d8b25a',
@@ -35,7 +35,7 @@ export const TUNE = {
 };
 
 if (process.argv[2] === 'apply') {
-  const code = readFileSync(path.join(ROOT, 'scripts/v3-look-turn.js'), 'utf8');
+  const code = ['scripts/v3-look-turn.js', 'scripts/v3-look-page.js'].map(f => readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
   const r = await fetch(`${API}/api/storyboards/${BOARD}/motion/look/apply`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ look: { palette: PALETTE, tune: TUNE, code }, name: 'Blueprint: blue paper, real hardware, pale ink' }) });
   const t = await r.text();
   console.log(r.status, t.slice(0, 600));

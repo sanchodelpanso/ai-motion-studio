@@ -1,29 +1,35 @@
-// Every Programming Language Explained (15-minute rewrite, blueprint look): chapter 1, "One like", as one take.
-// The phone lies on blueprint paper for the tap, stands up and comes apart sideways into its three layers (display:
-// Swift, logic board: C and C++, bottom layer with the modules: assembly), the like's dot runs display → SoC → modem
-// → along the paper to the rack (Go, SQL, Python); the SoC opens sideways, its die is drawn out onto the paper and
-// becomes a blueprint drawing of Core 1 with the camera going square-on (3D → flat), a pattern opens a path (41 + 1,
-// then flipped: 42 − 1); the patterns flicker by the billion, the camera pulls back and the stack's eight floors wait.
-import { DESK, PHONE, phonePoint, at3, eio, phoneNode, LAYER_TAGS, rackNodes, roadNode, silNode, stackNode, SIL, C1, ANTENNA, ROAD, DIE_ROT, dieW, STACK_ROT } from './v3-desk.mjs';
+// Every Programming Language Explained (15-minute rewrite, blueprint look): chapter 1, "One like", as one take,
+// after the creator's notes of 2026-11-12 (comments 153–167).
+// The phone lies on the blue for the tap, stands up hovering and comes apart along its depth into its three layers
+// (display: Swift, logic board: C and C++, bottom layer with the modules: assembly); the like is a piercing line of
+// light, like button → SoC → modem → down to the paper → along it to the server stack (Go, SQL, Python). Then the screen
+// and the case turn see-through, the SoC decomposes into its layers, the camera zooms into the die (the middle layer)
+// down to the microscopic level of Core 1's ALU, and turns square-on so the core reads as a flat drawing (no fade): a
+// pattern of switches opens a path (41 + 1, then flipped: 42 − 1). The patterns flicker by the billion, the camera pulls
+// back out to the desk, and the stack draws itself flat to the screen beside the phone.
+import { DESK, PHONE, phonePoint, at3, eio, phoneNode, LAYER_TAGS, rackNodes, silNode } from './v3-desk.mjs';
 
 const O = (t, yaw, pitch, dist, lens = 14) => [...t, yaw, pitch, dist, lens];
-const LIKE_L = [-20, 11.7, 12.4];                         // the like button on the page, a hair above it
-const SOC = at3('soc'), MODEM = at3('modem');
-const DIE0 = phonePoint('board', [PHONE.CHIP[0], 8.0, PHONE.CHIP[1]]); // the die in the SoC, standing with the board
-// one side of the desk for the whole chapter: the camera stays front-right (yaw 35°), so the standing layers recede
-// in a diagonal row as on the Switch page
-const SOCV = at3('soc');
+const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const LIKE = at3('like'), SOC = at3('soc'), MODEM = at3('modem'), DIE = at3('die');
+const SC = 11 / 220;                                       // the silicon part at the die's real size
+// a point of the standing silicon part (its own units, top face up, RESULT toward -z) on the desk
+const silW = (x, y, z) => [DIE[0] + x * SC, DIE[1] - z * SC, DIE[2] + y * SC];
+const C1 = silW(-4, 6.4, 37);
+const FOOT = [MODEM[0], .6, MODEM[2] + 3];
+const R = DESK.rack;
+const ROAD = [FOOT, [330, .6, FOOT[2]], [330, .6, R.z + 23], [R.x - 6, 6, R.z + 22.6]];
 export const VIEW = {
   tap0: O([DESK.phone.x + 4, 0, 4], 35, 52, 900),
   tap1: O([86, 0, 8], 35, 54, 560),
   row: O([90, 102, 0], 35, 16, 990),
   dc: O([200, 80, -30], 35, 16, 1250),
   rowSoc: O([30, 90, 0], 35, 16, 1050),
-  chip: O([SOCV[0], SOCV[1] - 2, SOCV[2] + 4], 35, 12, 300),
-  die3d: O([SIL[0] - 30, 30, SIL[2] - 40], 35, 30, 1050),
-  core: O([C1[0] - 31, 0, C1[2] + 22], 35, 88, 470),
-  desk: O([70, 30, 120], 35, 32, 1700),
-  stack: O([0, 45, 50], 35, 28, 1250),
+  chip: O(add3(SOC, [0, -2, 10]), 48, 10, 200),
+  die: O(add3(DIE, [0, 0, .3]), 28, 10, 62),
+  micro: O(add3(C1, [0, 0, .1]), 24, 20, 15),
+  flat: O(add3(C1, [-.95, -.05, .1]), 0, 0, 17),
+  desk: O([25, 92, 60], 35, 18, 1150),
 };
 
 export function hook15(k) {
@@ -32,109 +38,81 @@ export function hook15(k) {
   k.add(phoneNode());
   for (const n of LAYER_TAGS()) k.add(n);
   for (const n of rackNodes()) k.add(n);
-  k.add(roadNode());
-  k.add(silNode());
-  k.add(stackNode());
-  const like0 = phonePoint('display', LIKE_L, { stand: 0, open: 0 });
-  k.add({ id: 'dot', type: 'like', about: 'The like.', params: { r: 1.8 }, at: { x: like0[0], y: like0[1], z: like0[2] } });
+  // the like as a piercing line through the layers, then the same line along the paper to the server stack
+  k.add({ id: 'beam', type: 'beam', about: 'The like: a line of light through the phone\'s layers.', at: { x: 0, y: 0, z: 0 }, params: { points: [LIKE, SOC, MODEM, FOOT].map(p => p.map(v => +v.toFixed(2))), w: .9 } });
+  k.add({ id: 'road', type: 'beam', about: 'The like, along the paper to the data centre.', at: { x: 0, y: 0, z: 0 }, params: { points: ROAD.map(p => p.map(v => +v.toFixed(2))), w: .9 } });
+  k.add({ ...silNode(), at: { x: DIE[0], y: DIE[1], z: DIE[2], rx: +PHONE.LEAN.toFixed(4), sc: SC } });
 
-  // at rest: the phone whole and lying, the page at 41; nothing else on the desk yet
+  // at rest: the phone whole and lying, the page at 41; nothing else yet
   k.set('phone', 'count', 0, 41); k.set('phone', 'liked', 0, 0);
-  k.set('dot', 'on', 0, 0);
   for (const id of [...tags, ...dcTags]) k.set(id, 'on', 0, 0);
-  for (const id of ['dc', 'silicon', 'stack']) k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
-  k.set('road', 'draw', 0, 0);
+  for (const id of ['dc', 'silicon']) k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
+  for (const id of ['beam', 'road']) k.set(id, 'draw', 0, 0);
   for (const [ch, v] of [['labels', 1], ['cells', 0], ['path', 0], ['a', -1], ['b', -1], ['res', -1], ['flat', 0], ['proj', 0]]) k.set('silicon', ch, 0, v);
-  k.set('stack', 'drawn', 0, 0); k.set('stack', 'named', 0, 0);
+  k.drive('dc', 'blink', 0, 0, 70, 70, 'linear');
 
-  // a node following a point of the phone while a channel eases (n samples of the same easing the part applies)
-  const follow = (id, cue, length, pos, n = 14) => {
-    const P = Array.from({ length: n + 1 }, (_, i) => pos(i / n));
-    for (const [ax, j] of [['at.x', 0], ['at.y', 1], ['at.z', 2]]) k.keys(id, ax, cue, length, P.map((p, i) => [i / n, +p[j].toFixed(2)]));
-  };
-  // a dot's arc from a to b, lifted toward the camera at its middle
-  const arc = (id, cue, length, a, b, lift = [0, 26, 14]) => follow(id, cue, length, (f) => { const e = eio(f), m = [(a[0] + b[0]) / 2 + lift[0], (a[1] + b[1]) / 2 + lift[1], (a[2] + b[2]) / 2 + lift[2]]; return [0, 1, 2].map(j => (1 - e) * (1 - e) * a[j] + 2 * (1 - e) * e * m[j] + e * e * b[j]); });
-
-  // ── SC01 · the tap: a slow push to the like button; on "tap" the thumb fills, a ripple, 41 → 42, the dot lights ──
+  // ── SC01 · the tap: a slow push to the like button; on "tap" the thumb fills, a ripple, 41 → 42 ──
   k.camTo(0, VIEW.tap1, 3, 'eout');
   k.set('phone', 'liked', ['the-tap', 'tap.'], 1); k.set('phone', 'count', ['the-tap', 'tap.', 0, .15], 42);
   k.drive('phone', 'ripple', ['the-tap', 'tap.'], 0, 1, .9, 'linear');
-  k.drive('dot', 'on', ['the-tap', 'tap.', 0, .1], 0, 1, .4, 'eout');
 
-  // ── SC02 · seven languages: the phone stands up on its bottom edge, then comes apart sideways into three layers ──
+  // ── SC02 · seven languages: it stands up hovering, then comes apart along its depth into three layers ──
   k.drive('phone', 'stand', ['seven-languages', 'That'], 0, 1, 2.2, 'eio');
-  follow('dot', ['seven-languages', 'That'], 2.2, (f) => phonePoint('display', LIKE_L, { stand: eio(f), open: 0 }));
-  k.keys('dot', 'at.rx', ['seven-languages', 'That'], 2.2, Array.from({ length: 9 }, (_, i) => [i / 8, +(PHONE.LEAN * eio(eio(i / 8))).toFixed(4)]));
   k.camTo(['seven-languages', 'That'], VIEW.row, 2.8);
-  k.drive('phone', 'open', ['seven-languages', 'seven'], 0, 1, 2.4, 'linear');
-  k.keys('dot', 'at.sc', ['seven-languages', 'seven'], 1.2, [[0, 1], [1, 2.4, 'eio']]);
-  follow('dot', ['seven-languages', 'seven'], 2.4, (f) => phonePoint('display', LIKE_L, { stand: 1, open: f }));
-  // each language on its layer: Swift at the page, C and C++ at the SoC, assembly at the modem; the dot goes with them
+  k.drive('phone', 'open', ['seven-languages', 'seven'], 0, 1, 2.4, 'eio');
+  // each language on its layer, and the like's line of light pierces from one to the next
+  const seg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const L1 = seg(LIKE, SOC), L2 = seg(SOC, MODEM), L3 = seg(MODEM, FOOT), LT = L1 + L2 + L3;
   k.drive('t-swift', 'on', ['seven-languages', 'Swift'], 0, 1, .45, 'eout');
-  const likeOpen = phonePoint('display', LIKE_L, { stand: 1, open: 1 }), socDot = [SOC[0], SOC[1], SOC[2] + 2.5], modemDot = [MODEM[0], MODEM[1], MODEM[2] + 3];
+  k.drive('beam', 'draw', ['seven-languages', 'Swift', 0, .3], 0, .004, .3, 'eout');
   k.drive('t-c', 'on', ['seven-languages', 'C'], 0, 1, .45, 'eout');
   k.drive('t-cpp', 'on', ['seven-languages', 'C', 1], 0, 1, .45, 'eout');
-  arc('dot', ['seven-languages', 'C'], 1.3, likeOpen, socDot);
-  k.drive('dot', 'ring', ['seven-languages', 'carried'], 0, 1, .9, 'linear');
+  k.drive('beam', 'draw', ['seven-languages', 'C'], .004, L1 / LT, 1.2, 'eio');
   k.drive('t-asm', 'on', ['seven-languages', 'Assembly,'], 0, 1, .45, 'eout');
-  arc('dot', ['seven-languages', 'Assembly,'], 1.3, socDot, modemDot, [0, 22, 16]);
-  k.drive('phone', 'modem', ['seven-languages', 'drives'], 0, 1, .5);
-  // the radio sends it: the dot runs down the layer to the paper, the road draws to the rack and carries it there
-  const foot = [ANTENNA.x, 1.2, ANTENNA.z];
-  follow('dot', ['seven-languages', 'sent'], .9, (f) => { const e = eio(f); return [modemDot[0] + (foot[0] - modemDot[0]) * e, modemDot[1] + (foot[1] - modemDot[1]) * e, modemDot[2] + (foot[2] - modemDot[2]) * e]; });
-  k.keys('dot', 'at.rx', ['seven-languages', 'sent'], .9, [[0, +PHONE.LEAN.toFixed(4)], [1, 0]]);
+  k.drive('beam', 'draw', ['seven-languages', 'Assembly,'], L1 / LT, (L1 + L2) / LT, 1.2, 'eio');
+  // the radio sends it: down the layer to the paper, along the paper to the data centre, which appears and answers
+  k.drive('beam', 'draw', ['seven-languages', 'sent'], (L1 + L2) / LT, 1, .7, 'eio');
+  k.set('beam', 'head', ['seven-languages', 'sent', 0, .7], 0);
   k.camTo(['seven-languages', 'data'], VIEW.dc, 1.8);
-  k.keys('dc', 'at.a', ['seven-languages', 'data'], .5, [[0, 0], [1, 1]]);
-  k.drive('road', 'draw', ['seven-languages', 'sent'], 0, 1, 1.4, 'eio');
-  k.set('dot', 'on', ['seven-languages', 'to', 1, .25], 0);
-  k.set('road', 'dot', ['seven-languages', 'to', 1, .25], 1);
-  k.drive('road', 'k', ['seven-languages', 'to', 1, .25], 0, 1, 2.0, 'eio');
-  k.drive('dc', 'lit', ['seven-languages', 'away,'], 0, 1, .5);
-  k.set('road', 'dot', ['seven-languages', 'where'], 0);
+  k.keys('dc', 'at.a', ['seven-languages', 'to', 1], .6, [[0, 0], [1, 1]]);
+  k.drive('road', 'draw', ['seven-languages', 'sent', 0, .7], 0, 1, 1.9, 'eio');
+  k.drive('dc', 'lit', ['seven-languages', 'away,'], 0, 1, .4);
   for (const [id, w] of [['dc-go', 'Go,'], ['dc-sql', 'SQL'], ['dc-py', 'Python']]) k.drive(id, 'on', ['seven-languages', w], 0, 1, .45, 'eout');
-  // the chip that did the work lights; the languages it cannot read grey out, all at once
+  // back to the phone: the chip that did the work; the screen and the case turn see-through so the board is what reads
   k.camTo(['seven-languages', 'And'], VIEW.rowSoc, 1.6);
   for (const id of dcTags) k.drive(id, 'on', ['seven-languages', 'And'], 1, 0, .4);
-  k.drive('phone', 'lit', ['seven-languages', 'chip'], 0, 1, .5);
-  k.drive('phone', 'modem', ['seven-languages', 'chip'], 1, 0, .5);
-  k.set('road', 'quiet', ['seven-languages', 'chip'], 1);
-  for (const id of [...tags, ...dcTags]) k.set(id, 'grey', ['seven-languages', 'read'], 1);
+  k.drive('road', 'quiet', ['seven-languages', 'And'], 0, 1, .6);
+  k.drive('phone', 'ghost', ['seven-languages', 'chip'], 0, 1, .9);
+  for (const id of tags) k.set(id, 'grey', ['seven-languages', 'read'], 1);
 
-  // ── SC03 · what it reads: close on the SoC; it opens sideways; the die is drawn out onto the paper ──
+  // ── SC03 · what it reads: close on the SoC; it decomposes into its layers; the camera zooms into the die ──
   for (const id of tags) k.drive(id, 'on', ['what-it-reads', 'So'], 1, 0, .4);
+  k.drive('beam', 'quiet', ['what-it-reads', 'So'], 0, 1, .6);
   k.camTo(['what-it-reads', 'So'], VIEW.chip, 1.8);
-  k.drive('phone', 'focus', ['what-it-reads', 'So'], 0, .5, 1);
-  k.drive('phone', 'chip', ['what-it-reads', 'Open'], 0, 1, 1.8, 'linear');
-  k.drive('phone', 'lit', ['what-it-reads', 'Open'], 1, 0, .6);
-  const out = ['what-it-reads', 'all'], SC0 = 14 / 220, L = 2.4;
-  k.set('phone', 'dieOut', out, 1);
-  k.drive('phone', 'focus', out, .5, 0, .8);
-  k.keys('silicon', 'at.a', out, .05, [[0, 1], [1, 1]]);
-  k.keys('silicon', 'at.sc', out, L, [[0, SC0], [1, 1, 'eio']]);
-  k.keys('silicon', 'at.rx', out, L, [[0, +PHONE.LEAN.toFixed(4)], [.75, 0, 'eio'], [1, 0]]);
-  k.keys('silicon', 'at.rot', out, L, [[0, 0], [1, +DIE_ROT.toFixed(4), 'eio']]);
-  k.keys('silicon', 'at.x', out, L, [[0, DIE0[0]], [1, SIL[0], 'eio']]);
-  k.keys('silicon', 'at.y', out, L, [[0, DIE0[1]], [.6, 40, 'eio'], [1, 0, 'eio']]);
-  k.keys('silicon', 'at.z', out, L, [[0, DIE0[2]], [1, SIL[2], 'eio']]);
-  k.set('silicon', 'proj', out, 1);
-  k.camTo(['what-it-reads', 'all', 0, .2], VIEW.die3d, L);
-  // 3D → flat: the camera goes square-on over Core 1 while the die sinks into its own blueprint drawing
-  k.camTo(['what-it-reads', 'pattern'], VIEW.core, 2.1);
-  k.drive('silicon', 'flat', ['what-it-reads', 'pattern'], 0, 1, 2.1, 'eio');
-  k.set('silicon', 'proj', ['what-it-reads', 'pattern', 0, 1], 0);
+  k.drive('phone', 'chip', ['what-it-reads', 'Open'], 0, 1, 2.0, 'linear');
+  // the silicon part takes the die's place (same size, same floor plan) as the camera closes in; the package veils
+  k.keys('silicon', 'at.a', ['what-it-reads', 'Open', 0, 2.05], .02, [[0, 1], [1, 1]]);
+  k.set('phone', 'dieOut', ['what-it-reads', 'Open', 0, 2.05], 1);
+  k.drive('phone', 'veil', ['what-it-reads', 'all'], 0, 1, .9);
+  k.camTo(['what-it-reads', 'all'], VIEW.die, 1.6);
+  // down to the microscopic level: Core 1, its switches and its ALU among the cells and the metal
+  k.camTo(['what-it-reads', 'pattern'], VIEW.micro, 1.8);
   k.set('silicon', 'cells', ['what-it-reads', 'on'], 1);
+  // 3D → flat: the camera turns square-on to the die, the blocks lower; the core reads as the flat drawing
+  k.camTo(['what-it-reads', 'pattern', 1, 0], VIEW.flat, 1.6);
+  k.drive('silicon', 'flat', ['what-it-reads', 'pattern', 1], 0, 1, 1.6, 'eio');
   k.drive('silicon', 'path', ['what-it-reads', 'opens'], 0, 1, .7, 'linear');
   k.set('silicon', 'a', ['what-it-reads', 'forty-one'], 41); k.set('silicon', 'b', ['what-it-reads', 'forty-one'], 1);
   k.drive('silicon', 'path', ['what-it-reads', 'adder.'], 1, 2, .6, 'linear');
   k.set('silicon', 'res', ['what-it-reads', 'Forty-two.'], 42);
   k.drive('silicon', 'path', ['what-it-reads', 'Forty-two.'], 2, 3, .5, 'linear');
-  // flip two switches: the path swings to SUBTRACT, 42 and 1 go in, RESULT 41
-  k.set('silicon', 'pat', ['what-it-reads', 'Flip'], 1);
+  // flip two switches: their knobs travel, the path swings to SUBTRACT, 42 and 1 go in, RESULT 41
+  k.drive('silicon', 'pat', ['what-it-reads', 'Flip'], 0, 1, .45, 'eio');
   k.drive('silicon', 'path', ['what-it-reads', 'Flip'], 3, 0, .25, 'linear');
   for (const [ch, v] of [['op', 1], ['a', 42], ['res', 41]]) k.set('silicon', ch, ['what-it-reads', 'Flip', 0, .3], v);
   k.drive('silicon', 'path', ['what-it-reads', 'same'], 0, 3, 1.4, 'linear');
 
-  // ── SC04 · why so many: patterns trading the path faster and faster, then the desk and the stack's empty floors ──
+  // ── SC04 · why so many: patterns trading the path faster and faster; the camera pulls out; the stack draws itself ──
   const q0 = k.at(['the-question', 'That\'s']).t, q1 = k.at(['the-question', 'billion']).t + .6;
   const flips = []; for (let t = q0, step = .9; t < q1; t += step, step = Math.max(.07, step * .8)) flips.push(t);
   const FL = q1 - q0 + .4, kk = (t) => (t - q0) / FL;
@@ -143,27 +121,26 @@ export function hook15(k) {
   k.keys('silicon', 'pat', q0, FL, stepKeys(op)); k.keys('silicon', 'op', q0, FL, stepKeys(op));
   k.keys('silicon', 'a', q0, FL, stepKeys(i => op(i) ? 42 : 41)); k.keys('silicon', 'res', q0, FL, stepKeys(i => op(i) ? 41 : 42));
   k.keys('silicon', 'path', q0, FL, [[0, 3], ...flips.flatMap(t => [[kk(t), 1.2], [Math.min(1, kk(t) + .015), 3]]), [1, 3]]);
-  k.camTo(['the-question', 'Nobody'], VIEW.desk, 3.2);
-  for (const id of tags) k.drive(id, 'on', ['the-question', 'hand.'], 0, 1, .5);
-  k.keys('stack', 'at.a', ['the-question', 'every', 1], .05, [[0, 1], [1, 1]]);
-  k.camTo(['the-question', 'every', 1], VIEW.stack, 2.6);
-  k.drive('stack', 'drawn', ['the-question', 'every', 1], 0, 10, 3.2, 'linear');
-  k.drive('stack', 'named', ['the-question', 'different'], 0, 10, 1.4, 'linear');
-  // your like, back on its chip: a dot on the SoC pulsing; at "meet them all" every language lights again
-  k.keys('dot', 'at.x', ['the-question', 'Follow'], .05, [[0, socDot[0]], [1, socDot[0]]]);
-  k.keys('dot', 'at.y', ['the-question', 'Follow'], .05, [[0, socDot[1] + 1.5], [1, socDot[1] + 1.5]]);
-  k.keys('dot', 'at.z', ['the-question', 'Follow'], .05, [[0, socDot[2] + 4], [1, socDot[2] + 4]]);
-  k.keys('dot', 'at.sc', ['the-question', 'Follow'], .4, [[0, 1], [1, 5]]);
-  k.drive('dot', 'on', ['the-question', 'Follow'], 0, 1, .3, 'eout');
-  k.drive('dot', 'ring', ['the-question', 'your'], 0, 2, 1.8, 'linear');
-  for (const id of tags) { k.set(id, 'grey', ['the-question', 'meet'], 0); k.set(id, 'on', ['the-question', 'meet'], 1); }
+  // out of the die to the desk, in steps that keep the zoom even (each about three times as far as the last)
+  const lerpO = (a, b, f) => a.map((v, i) => +(v + (b[i] - v) * f).toFixed(3));
+  const D0 = VIEW.flat, D1 = VIEW.desk, at = (dist, f, yaw, pitch) => { const o = lerpO(D0, D1, f); o[5] = dist; o[3] = yaw; o[4] = pitch; return o; };
+  k.keys('camera', 'orbit', ['the-question', 'Nobody'], 3.6, [[0, null], [.22, at(60, .02, 14, 6), 'eio'], [.45, at(200, .12, 26, 12)], [.7, at(600, .45, 32, 16)], [1, VIEW.desk, 'eout']]);
+  k.drive('silicon', 'flat', ['the-question', 'Nobody'], 1, 0, 1.2, 'eio');
+  k.drive('phone', 'veil', ['the-question', 'Nobody', 0, .8], 1, 0, 1.4);
+  k.drive('phone', 'ghost', ['the-question', 'Nobody', 0, 1.4], 1, 0, 1.6);
+  // your like, back up: the line of light runs through the layers once more, its head travelling
+  k.drive('beam', 'quiet', ['the-question', 'Follow'], 1, 0, .3);
+  k.set('beam', 'head', ['the-question', 'Follow'], 1);
+  k.drive('beam', 'draw', ['the-question', 'Follow'], 0, 1, 1.6, 'eio');
+  k.drive('beam', 'from', ['the-question', 'Follow', 0, .5], 0, .85, 1.6, 'eio');
 
-  // ── the magazine layer: numbered notes flat to the screen, in the frame's empty space ──
+  // ── the magazine layer: notes flat to the screen beside what they explain, the stack as a flat drawing ──
   const P = (o, pt) => k.proj(o, pt);
-  k.panel({ on: ['seven-languages', 'seven'], off: ['seven-languages', 'Swift'], x: 72, y: 70, w: 560, big: '7', bigSize: 150, tone: 'signal', title: 'languages in one tap', lines: ['four on the phone, three in a data centre'] });
-  k.panel({ on: ['seven-languages', 'read'], off: ['what-it-reads', 'So'], x: 60, y: 300, w: 460, big: '0', bigSize: 150, tone: 'signal', title: 'of them the chip can read', lines: [] });
-  k.panel({ on: ['what-it-reads', 'comes', 0, .6], off: ['what-it-reads', 'Flip'], x: 72, y: 90, w: 540, n: 1, title: 'All a chip reads', lines: ['eight switches, each on or off', 'one pattern opens one path'], lead: P(VIEW.core, dieW(-74 - 23, 41 + 27)) });
-  k.panel({ on: ['what-it-reads', 'unlike.'], off: ['the-question', 'patterns,'], x: 72, y: 470, w: 540, big: '−1', bigSize: 120, tone: 'signal', title: 'An unlike', lines: ['same wires, two switches flipped'] });
-  k.panel({ on: ['the-question', 'billion'], off: ['the-question', 'Nobody'], x: 72, y: 70, w: 600, big: 'BILLIONS', bigSize: 110, tone: 'signal', title: 'of patterns every second', lines: [] });
-  k.panel({ on: ['the-question', 'price.'], off: null, x: 60, y: 60, w: 560, n: 2, title: 'The stack', lines: ['one floor for each family of languages', 'the higher, the further from the chip'], lead: P(VIEW.stack, [DESK.stack.x - Math.sin(STACK_ROT) * 128, 0, DESK.stack.z - Math.cos(STACK_ROT) * 128]) });
+  k.panel({ on: ['seven-languages', 'seven', 0, .4], off: ['seven-languages', 'Swift'], x: 60, y: 54, w: 600, n: 1, title: 'Seven languages, one tap', lines: ['four on the phone, three in a data centre'] });
+  k.panel({ on: ['what-it-reads', 'comes', 0, .6], off: ['what-it-reads', 'Flip'], x: 70, y: 270, w: 500, n: 2, title: 'All a chip reads', lines: ['eight switches, each on or off', 'one pattern opens one path'], lead: P(VIEW.flat, silW(-4 - 26.4, 6.4, 37 + 27)) });
+  k.panel({ on: ['what-it-reads', 'unlike.'], off: ['the-question', 'understands:'], x: 70, y: 270, w: 500, n: 3, title: 'An unlike', lines: ['flip two switches:', 'the same wires subtract'] });
+  k.panel({ on: ['the-question', 'billion'], off: ['the-question', 'Nobody'], x: 70, y: 270, w: 520, n: 4, title: 'Billions a second', lines: ['each pattern opens its own path'] });
+  k.panel({ kind: 'stack', on: ['the-question', 'every', 1], off: null, drawOn: ['the-question', 'every', 1], drawDur: 3.2, nameOn: ['the-question', 'different'], nameDur: 1.4, sweepOn: ['the-question', 'meet'], sweepDur: 1.2, x: 130, y: 200, w: 420, h: 560, n: 5 });
+  // at the microscopic scale the look's ambient occlusion (radius in mm) would darken everything: off for these scenes
+  return { looks: { 'what-it-reads': { tune: { ao: 0 } }, 'the-question': { tune: { ao: 0 } } } };
 }

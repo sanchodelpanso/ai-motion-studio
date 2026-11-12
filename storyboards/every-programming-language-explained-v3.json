@@ -6948,6 +6948,52 @@
           "at": 1794515195821
         }
       ]
+    },
+    {
+      "id": "asm-logo",
+      "name": "Assembly badge",
+      "kind": "logo",
+      "description": "A badge for assembly (no official logo): a chip with ASM",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "svg",
+      "query": "Assembly badge",
+      "status": "accepted",
+      "by": "model",
+      "at": 1794520366128,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/asm-badge-mwe4asm3.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 1325,
+        "how": "upload",
+        "at": 1794521551371
+      }
+    },
+    {
+      "id": "sql-logo",
+      "name": "SQL badge",
+      "kind": "logo",
+      "description": "A badge for SQL (no official logo): a database cylinder with SQL",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "svg",
+      "query": "SQL badge",
+      "status": "accepted",
+      "by": "model",
+      "at": 1794520366128,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/sql-logo-mwe3sql1.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 622,
+        "how": "upload",
+        "at": 1794520366128
+      }
     }
   ],
   "sequence": {
@@ -9077,9 +9123,137 @@
           "at": 1794511425133,
           "reply": "The data centre is now one black server rack standing on the paper, as in your picture: server units with small status lights (one unit wakes orange when lit), a vented base, louvres on the side, and a short soft contact shadow. Waiting for your OK: GO, SQL and PYTHON stacked right of it on short leaders, the ② disc above it, and the dotted road running to its front."
         }
+      },
+      {
+        "id": "mwe2a4exaztx",
+        "n": 153,
+        "start": 11.31,
+        "end": 12.31,
+        "text": "Lets try some peircieng line not this dot, it looks bad\n[Area: x 51–53%, y 37–43% of the frame; covers callout \"t-c\", callout \"t-cpp\", like \"dot\"; take the-tap@ch]",
+        "at": 1794519002841
+      },
+      {
+        "id": "mwe2avjfa8ey",
+        "n": 154,
+        "start": 11.31,
+        "end": 12.31,
+        "text": "lets make those higher fidelity not just boxes with text\n[Area: x 60–73%, y 20–40% of the frame; covers callout \"t-cpp\"; take the-tap@ch]",
+        "at": 1794519037995
+      },
+      {
+        "id": "mwe2c5a9atbe",
+        "n": 155,
+        "start": 11.31,
+        "end": 12.31,
+        "text": "make it closer to actual youtube ui, remove comments\n\nand make it close to latests ipnone os and shape \n\nalso fix corners\n[Area: x 31–48%, y 34–100% of the frame; covers callout \"t-swift\", callout \"t-c\"; take the-tap@ch]",
+        "at": 1794519097281
+      },
+      {
+        "id": "mwe2d4fz6azw",
+        "n": 156,
+        "start": 12.48,
+        "end": 13.48,
+        "text": "no need for c and c++ use text and logo, logo is enough, move swift left bottom so line does not cross screen\n[Area: x 26–66%, y 7–28% of the frame; covers callout \"t-swift\", callout \"t-c\", callout \"t-cpp\"; take the-tap@ch]",
+        "at": 1794519142847
+      },
+      {
+        "id": "mwe2dioy3zzs",
+        "n": 157,
+        "start": 14.86,
+        "end": 15.86,
+        "text": "assembly have logo as well i think\n[Area: x 60–76%, y 2–9% of the frame; covers callout \"t-cpp\", callout \"t-asm\"; take the-tap@ch]",
+        "at": 1794519161314
+      },
+      {
+        "id": "mwe2f8mbeta9",
+        "n": 158,
+        "start": 22.59,
+        "end": 23.59,
+        "text": "use something like this but apply animation of blinking leds\n[Area: x 79–96%, y 38–88% of the frame; covers datacentre \"dc\", callout \"dc-go\", callout \"dc-sql\", callout \"dc-py\", route \"road\"; take the-tap@ch]",
+        "image": "refs/image-1794519219191.png",
+        "images": [
+          "refs/image-1794519219191.png"
+        ],
+        "at": 1794519241571
+      },
+      {
+        "id": "mwe2fwiwmvqs",
+        "n": 159,
+        "start": 23.02,
+        "end": 24.02,
+        "text": "same, logos is enough, cause now it looks dirty\n[Area: x 57–71%, y 42–68% of the frame; covers callout \"dc-go\", callout \"dc-sql\", callout \"dc-py\"; take the-tap@ch]",
+        "at": 1794519272552
+      },
+      {
+        "id": "mwe2hdmcba3k",
+        "n": 160,
+        "start": 30.75,
+        "end": 31.75,
+        "text": "why at this point it looks like image applied with some sort of blue shade filter\n[Area: x 22–72%, y 6–96% of the frame; take the-tap@ch]",
+        "at": 1794519341364
+      },
+      {
+        "id": "mwe2i8noo0qi",
+        "n": 161,
+        "start": 32.01,
+        "end": 33.01,
+        "text": "make this module smaller , and more fine fidelity not jsut grey box\n[Area: x 58–67%, y 22–48% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "at": 1794519381588
+      },
+      {
+        "id": "mwe2kecj06l8",
+        "n": 162,
+        "start": 32.01,
+        "end": 33.01,
+        "text": "this animaation decomposition awful, decompose processor into layers, screen and case behind shod go ttransparent and we zoom in to middle cpu decomposed layer and show on microscopic level ACU, and then transit ot flat with camera rotation not just fade in\n[Area: x 29–62%, y 31–81% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "at": 1794519482275
+      },
+      {
+        "id": "mwe2pxqjpemj",
+        "n": 163,
+        "start": 35.79,
+        "end": 36.79,
+        "text": "improve this screen, orange colors not matching, better fonts better representation like image ref, ofc its not applicable but u could see how much better fidelity and style it has\n\nalso this input of 8 switches, looks horrible as well and overall aestetics is really bad\n[Area: x 48–97%, y 2–94% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "image": "refs/image-1794519670481.png",
+        "images": [
+          "refs/image-1794519670481.png"
+        ],
+        "at": 1794519740683
+      },
+      {
+        "id": "mwe2qztnd0hs",
+        "n": 164,
+        "start": 48.77,
+        "end": 49.77,
+        "text": "a lot of empty space and this text with -1 looks bad, also why u still use this yellow color its not matching pallete\n[Area: x 1–48%, y 3–96% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "at": 1794519790043
+      },
+      {
+        "id": "mwe2smrkxjtg",
+        "n": 165,
+        "start": 56.69,
+        "end": 57.69,
+        "text": "I mentioned that we neve use 2d drawings in 3d perscpective  - we always show them flat to screen\n[Area: x 16–84%, y 37–95% of the frame; covers callout \"t-swift\", route \"road\", silicon \"silicon\", stack \"stack\"; take the-tap@ch]",
+        "at": 1794519866432
+      },
+      {
+        "id": "mwe2tdy2cfiq",
+        "n": 166,
+        "start": 57.47,
+        "end": 58.47,
+        "text": "text and logos and lines and line to assembly alll is a mess improve quality\n[Area: x 45–82%, y 0–24% of the frame; covers callout \"t-swift\", callout \"t-c\", callout \"t-cpp\", callout \"t-asm\", stack \"stack\"; take the-tap@ch]",
+        "at": 1794519901658
+      },
+      {
+        "id": "mwe2ug4xstu2",
+        "n": 167,
+        "start": 64.09,
+        "end": 65.09,
+        "text": "boring and aestetically bad, plus line crosses text and overall fonts in vedoe is aestetically bad\n[Area: x 3–45%, y 4–88% of the frame; covers silicon \"silicon\", stack \"stack\"; take the-tap@ch]",
+        "at": 1794519951153
       }
     ],
-    "lastNote": 152
+    "lastNote": 167
   },
   "review": {
     "findings": [],

@@ -24,48 +24,88 @@ function build(p) {
     stand[k].position.set(0, 0, L / 2); lay[k].position.set(0, 0, -L / 2);
     g.add(wrap[k]); wrap[k].add(stand[k]); stand[k].add(lay[k]);
   }
-  // ── the bottom layer: back, frame, battery and the modules near the hardware ──
+  // ── the bottom layer: back, frame, battery and the modules near the hardware, drawn as the real parts are ──
   const B = lay.bottom;
-  const back = slab(rounded(W, L, R, 6), 1.1, P.alu, P.aluSide, [[-26.5, -59.5, 6.2], [-13.5, -59.5, 6.2], [-26.5, -46.5, 6.2]]);
+  const TI = '#b8b2a7', TIS = '#8f8a80';                                  // natural titanium frame
+  const back = slab(rounded(W, L, R, 6), 1.1, '#d9dbde', '#b9bcc1', [[-26.5, -59.5, 6.2], [-13.5, -59.5, 6.2], [-26.5, -46.5, 6.2]]);
   B.add(back);
   const inside = ink(W - 6, L - 6, (c, w, d) => {
-    c.fillStyle = '#dfe2e6'; rr(c, 0, 0, w, d, 7); c.fill();
-    c.strokeStyle = '#b7a48c'; c.lineWidth = .55;
-    for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(w / 2, d * .58, 8 + i * 1.25, 0, Math.PI * 2); c.stroke(); }
-  }, { ppu: 10 });
+    c.fillStyle = '#c9ccd1'; rr(c, 0, 0, w, d, 7); c.fill();
+    // the inside of the back glass: a fine matte, the charging coil's copper rings, a few adhesive outlines
+    c.strokeStyle = '#b2875a'; c.lineWidth = .45;
+    for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(w / 2, d * .6, 6 + i * 1.05, 0, Math.PI * 2); c.stroke(); }
+    c.strokeStyle = 'rgba(80,86,95,.35)'; c.lineWidth = .3; rr(c, 4, d * .27, w - 8, d * .66, 4); c.stroke();
+  }, { ppu: 12 });
   inside.position.y = 1.13; B.add(inside);
-  const ring = plateRing(W, L, R, 2, 10.2, P.alu); ring.position.y = 1.1; B.add(ring);
-  for (const [x, z, w, d] of [[-W / 2 + 1, -48, 2.2, 1.4], [W / 2 - 1, -48, 2.2, 1.4], [-W / 2 + 1, 52, 2.2, 1.4], [W / 2 - 1, 52, 2.2, 1.4], [18, -L / 2 + 1, 1.4, 2.2], [-18, L / 2 - 1, 1.4, 2.2]]) {
-    const b = box(w + .1, 10.22, d, '#5d6168'); b.position.set(x, 1.1, z); B.add(b);
+  const ring = plateRing(W, L, R, 2, 10.2, TI); ring.position.y = 1.1; B.add(ring);
+  // antenna breaks in the frame (plastic bands), the buttons: action and volume left, side button and camera control right
+  for (const [x, z, w, d] of [[-W / 2 + 1, -48, 2.2, 1.2], [W / 2 - 1, -48, 2.2, 1.2], [-W / 2 + 1, 52, 2.2, 1.2], [W / 2 - 1, 52, 2.2, 1.2], [18, -L / 2 + 1, 1.2, 2.2], [-18, L / 2 - 1, 1.2, 2.2]]) {
+    const b2 = box(w + .1, 10.22, d, '#4a4e55'); b2.position.set(x, 1.1, z); B.add(b2);
   }
-  for (const [z, len, side] of [[-34, 12, 1], [-18, 8, -1], [-6, 8, -1]]) { const b = rbox(1.2, 2.4, len, P.aluDark, { r: .5 }); b.position.set(side * (W / 2 + .4), 5, z); B.add(b); }
-  // the battery, lower down, its label on its face
-  const bat = rbox(56, 3.6, 72, P.battery, { r: 3, side: P.batterySide }); bat.position.set(0, 1.3, 24); B.add(bat);
-  const batT = printed(40, 24, 'Li-ion · 4,383 mAh', { color: P.batteryInk, size: 4.4, weight: 700, font: FONT }); batT.position.set(0, 4.95, 22); B.add(batT);
-  // a module: a small board with a silver shielding can, its name on the can's lid (a label on its face)
-  const modMat = {}, module = (name, x, z, w, d, can) => {
-    const m = new THREE.Group(); m.position.set(x, 1.15, z); B.add(m);
-    m.add(rbox(w, .8, d, '#2f6b48', { r: .8, side: '#1f4a31' }));
-    const c = rbox(can[0], 1.8, can[1], '#c9cdd2', { r: .5, side: '#9ca2a9' }); c.position.y = .8; m.add(c);
-    const t = printed(can[0] - 1.5, Math.min(can[1] - 1.5, 6), name, { color: '#2c3440', size: Math.min(4.2, (can[1] - 1.5) * .62), weight: 800, font: FONT }); t.position.y = 2.64; m.add(t);
-    modMat[name] = c; return m;
+  for (const [z, len, side] of [[-40, 6, -1], [-28, 9, -1], [-16, 9, -1], [-30, 14, 1], [12, 9, 1]]) { const b2 = rbox(1.1, 2.6, len, TIS, { r: .5 }); b2.position.set(side * (W / 2 + .35), 5, z); B.add(b2); }
+  // screws holding the shields (silver, a dark cross)
+  const screw = (x, z, y = 1.15) => { const a = cyl(.9, .6, '#c9ccd1', 14); a.position.set(x, y, z); B.add(a); const t = box(1.1, .05, .22, '#55595f'); t.position.set(x, y + .62, z); B.add(t); const t2 = box(.22, .05, 1.1, '#55595f'); t2.position.set(x, y + .62, z); B.add(t2); };
+  // the battery: a dark pouch with rounded corners, a black tape band, a small white label and its flex tab
+  const bat = rbox(56, 3.6, 72, '#33363c', { r: 3, side: '#25272c' }); bat.position.set(0, 1.3, 24); B.add(bat);
+  const batT = ink(54, 70, (c, w, d) => {
+    c.fillStyle = '#3a3e45'; rr(c, 0, 0, w, d, 3); c.fill();
+    c.fillStyle = '#1b1d21'; c.fillRect(0, d * .12, w, 5);
+    c.fillStyle = '#e9ebee'; rr(c, w * .18, d * .42, w * .64, d * .2, 1); c.fill();
+    c.fillStyle = '#aab0b8'; for (let i = 0; i < 5; i++) c.fillRect(w * .22, d * .45 + i * 2.4, w * (.5 - i * .06), .7);
+    c.fillStyle = '#c9ccd1'; c.fillRect(w * .22, d * .58, 6, 2.2);
+  }, { ppu: 10 });
+  batT.position.set(0, 4.92, 24); B.add(batT);
+  const tab = box(10, .3, 8, '#c9a95e'); tab.position.set(14, 4.95, -14); B.add(tab);
+  const tabC = rbox(6, .9, 3.4, '#1c1e22', { r: .3 }); tabC.position.set(14, 5.2, -17.5); B.add(tabC);
+  // a module: a small board with an RF shield can (stamped rim, perforated lid), parts beside it, coax sockets and their
+  // thin black cables running to the frame's antenna bands; no words on it
+  const mods = [];
+  const module = (x, z, w, d, can, cables) => {
+    const m = new THREE.Group(); m.position.set(x, 1.15, z); B.add(m); mods.push(m);
+    m.add(rbox(w, .7, d, '#3d6a4c', { r: .6, side: '#2c4f38' }));
+    const cn = rbox(can[0], 1.7, can[1], '#c9cdd2', { r: .4, side: '#9ca2a9' }); cn.position.set(-w / 2 + can[0] / 2 + 1.2, .7, 0); m.add(cn);
+    const lid = ink(can[0] - .6, can[1] - .6, (c, cw, cd) => {
+      c.strokeStyle = 'rgba(120,126,134,.9)'; c.lineWidth = .5; rr(c, .5, .5, cw - 1, cd - 1, .6); c.stroke();
+      c.fillStyle = 'rgba(80,84,91,.65)'; for (let yy = 2.2; yy < cd - 1.6; yy += 1.9) for (let xx = 2.2 + ((yy / 1.9) % 2) * .95; xx < cw - 1.6; xx += 1.9) { c.beginPath(); c.arc(xx, yy, .36, 0, Math.PI * 2); c.fill(); }
+    }, { ppu: 28 });
+    lid.position.set(cn.position.x, 2.42, 0); m.add(lid);
+    for (const [px, pz, pw, pd] of [[w / 2 - 3, -d / 2 + 2.6, 2.6, 2], [w / 2 - 3, d / 2 - 2.6, 2.6, 2], [w / 2 - 6.4, 0, 2, 1.4]]) { const q = rbox(pw, .7, pd, '#1c1e22', { r: .2 }); q.position.set(px, .7, pz); m.add(q); }
+    for (const [cx, cz, tx, tz] of cables) {
+      const so = cyl(.9, .9, '#d8b25a', 14); so.position.set(cx, .7, cz); m.add(so);
+      const wire = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(cx, 1.7, cz), new THREE.Vector3((cx + tx) / 2, 2.4, (cz + tz) / 2), new THREE.Vector3(tx, 1.2, tz)]), 16, .32, 6), mat('#18191c'));
+      m.add(wire);
+    }
+    return m;
   };
-  // the camera module: a dark block with its lenses facing out of the back (down through the shell's holes)
+  module(17, -57, 28, 20, [17, 13], [[11.5, -6, 15, -8.5], [11.5, 6, 15, 9]]);   // the 5G modem
+  module(19, -33, 22, 13, [12, 9], [[8, 0, 13, -2]]);                           // Wi-Fi and Bluetooth
+  // the camera module: a metal bracket holding three sensor blocks, each with a gold flex and its connector; the
+  // lenses face out through the back (their rings stand out under the shell)
   const cam = new THREE.Group(); cam.position.set(-20, 1.15, -53); B.add(cam);
-  cam.add(rbox(26, 4.6, 26, '#3a3d43', { r: 3, side: '#2a2c31' }));
-  for (const [x, z] of [[-6.5, -6.5], [6.5, -6.5], [-6.5, 6.5]]) { const l = cyl(5.2, 5, '#2a2c31', 20); l.position.set(x, -5, z); cam.add(l); const gl = cyl(3.4, .3, '#1a2433', 20); gl.position.set(x, -5.3, z); cam.add(gl); }
-  const camT = printed(20, 5, 'CAMERA', { color: '#c9ccd1', size: 3.8, weight: 800, font: FONT }); camT.position.set(0, 4.65, 8.5); cam.add(camT);
-  module('5G MODEM', 16, -56, 28, 22, [22, 14]);
-  module('WI-FI', 19, -33, 22, 14, [16, 9]);
-  // the antenna: thin gold bands along the frame's top and its upper sides (the radio's way out)
+  cam.add(rbox(28, 1.2, 28, '#9aa0a8', { r: 3, side: '#7c828b' }));
+  for (const [x, z] of [[-6.5, -6.5], [6.5, -6.5], [-6.5, 6.5]]) {
+    const blk = rbox(10.5, 3.6, 10.5, '#2b2e33', { r: 1.4, side: '#1d1f23' }); blk.position.set(x, 1.2, z); cam.add(blk);
+    const top = ink(10, 10, (c, w, d) => { c.fillStyle = '#34383e'; rr(c, 0, 0, w, d, 1.3); c.fill(); c.strokeStyle = 'rgba(160,166,175,.5)'; c.lineWidth = .3; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(1.5, i * 1.6 + .5); c.lineTo(w - 1.5, i * 1.6 + .5); c.stroke(); } }, { ppu: 30 });
+    top.position.set(x, 4.83, z); cam.add(top);
+    const fx = box(3, .25, 6, '#c9a95e'); fx.position.set(x + 4, 4.85, z + 3); cam.add(fx);
+    const lens = cyl(5.2, 4, '#26292e', 24); lens.position.set(x, -4, z); cam.add(lens);
+    const lr = cyl(5.6, .5, '#a7acb3', 24); lr.position.set(x, -4.3, z); cam.add(lr);
+    const gl = cyl(3.6, .3, '#14202f', 24); gl.position.set(x, -4.5, z); cam.add(gl);
+  }
+  const camFlex = box(4, .25, 18, '#c9a95e'); camFlex.position.set(-7, 1.2, -34); B.add(camFlex);
+  // the antenna: thin gold bands inside the frame's top and upper sides (the radio's way out)
   const antMat = mat('#c9a24a'), ant = new THREE.Group(); B.add(ant);
-  for (const [x, z, w, d] of [[0, -L / 2 + 3.3, W - 26, .9], [W / 2 - 3.3, -54, .9, 26], [-W / 2 + 3.3, -40, .9, 18]]) { const a = new THREE.Mesh(new THREE.BoxGeometry(w, .5, d).translate(0, .25, 0), antMat); a.position.set(x, 1.15, z); ant.add(a); }
-  // USB-C at the bottom wall, the speaker and the vibration motor beside it, flex cables to the modules
-  const usb = rbox(10, 3.4, 7, '#c4c8cd', { r: 1.4, side: '#959aa1' }); usb.position.set(0, 1.4, L / 2 - 6); B.add(usb);
-  const usbT = printed(10, 3.4, 'USB-C', { color: '#2c3440', size: 2.6, weight: 800, font: FONT }); usbT.position.set(0, 4.83, L / 2 - 6.4); B.add(usbT);
-  const spk = rbox(18, 3, 8, '#3a3d43', { r: 1.2, side: P.partSide }); spk.position.set(-20, 1.3, L / 2 - 8); B.add(spk);
-  const tap = rbox(16, 3, 7, '#7d8188', { r: 1.2 }); tap.position.set(20, 1.3, L / 2 - 8); B.add(tap);
-  for (const [x, z, w, d] of [[8, -8, 3.2, 92], [16, -44, 3.2, 6]]) { const f = box(w, .25, d, '#c9a95e'); f.position.set(x, 1.15, z); B.add(f); }
+  for (const [x, z, w, d] of [[0, -L / 2 + 3.3, W - 26, .9], [W / 2 - 3.3, -54, .9, 26], [-W / 2 + 3.3, -40, .9, 18]]) { const a2 = new THREE.Mesh(new THREE.BoxGeometry(w, .5, d).translate(0, .25, 0), antMat); a2.position.set(x, 1.15, z); ant.add(a2); }
+  // USB-C: a metal port shell with its opening at the bottom wall, on a small flex; the speaker with its mesh and the
+  // vibration motor (a metal box with two screws) beside it
+  const usb = rbox(9.6, 3.4, 6.4, '#c4c8cd', { r: 1.6, side: '#959aa1' }); usb.position.set(0, 1.4, L / 2 - 5.6); B.add(usb);
+  const usbIn = rbox(7.2, .2, 2.4, '#1c1e22', { r: 1 }); usbIn.position.set(0, 4.8, L / 2 - 4.4); B.add(usbIn);
+  const usbFlex = box(14, .25, 9, '#c9a95e'); usbFlex.position.set(0, 1.2, L / 2 - 13); B.add(usbFlex);
+  const spk = rbox(18, 3, 8, '#26282c', { r: 1.2, side: '#17181b' }); spk.position.set(-20, 1.3, L / 2 - 8); B.add(spk);
+  const mesh = ink(16, 6, (c, w, d) => { c.fillStyle = '#3a3d43'; for (let yy = .8; yy < d; yy += 1.1) for (let xx = .8 + ((yy / 1.1) % 2) * .5; xx < w; xx += 1.1) { c.beginPath(); c.arc(xx, yy, .3, 0, Math.PI * 2); c.fill(); } }, { ppu: 30 });
+  mesh.position.set(-20, 4.33, L / 2 - 8); B.add(mesh);
+  const tap = rbox(16, 3, 7, '#9ea3aa', { r: 1, side: '#7d8288' }); tap.position.set(20, 1.3, L / 2 - 8); B.add(tap);
+  screw(13.5, L / 2 - 8, 4.3); screw(26.5, L / 2 - 8, 4.3); screw(30, -45); screw(30, -68); screw(-31, -66); screw(6, -66);
   // ── the logic board: one L-shaped green board across the top, the camera's corner cut away ──
   const BD = { x0: -W / 2 + 3, x1: W / 2 - 3, z0: -L / 2 + 4, z1: 46, nx: -2, nz: -36 };
   const outline = [[BD.nx, BD.z0], [BD.x1 - 3, BD.z0], [BD.x1, BD.z0 + 3], [BD.x1, BD.z1 - 3], [BD.x1 - 3, BD.z1], [BD.x0 + 3, BD.z1], [BD.x0, BD.z1 - 3], [BD.x0, BD.nz + 3], [BD.x0 + 3, BD.nz], [BD.nx - 3, BD.nz], [BD.nx, BD.nz - 3]];
@@ -151,17 +191,23 @@ function build(p) {
   const chip = new THREE.Group(); chip.position.set(CHIP[0], BASE.board + 1, CHIP[1]); lay.board.add(chip);
   chip.add(rbox(25, .7, 25, '#20262a', { r: .5, side: '#14181b' }));
   const padG = new THREE.CylinderGeometry(.36, .36, .16, 10); padG.translate(0, .08, 0);
-  const PITCH = 1.3, NG = 17, pads = [], inDie = (i, k) => Math.abs(i - (NG - 1) / 2) < 4.6 && Math.abs(k - (NG - 1) / 2) < 4.6;
+  const PITCH = 1.3, NG = 17, pads = [], inDie = (i, k) => Math.abs(i - (NG - 1) / 2) < 4.9 && Math.abs(k - (NG - 1) / 2) < 3.8;
   for (let i = 0; i < NG; i++) for (let k = 0; k < NG; k++) if (!inDie(i, k)) pads.push([(i - (NG - 1) / 2) * PITCH, (k - (NG - 1) / 2) * PITCH]);
   const padM = new THREE.InstancedMesh(padG, mat('#d8b25a'), pads.length), po = new THREE.Object3D();
   pads.forEach(([x, z], i) => { po.position.set(x, .7, z); po.updateMatrix(); padM.setMatrixAt(i, po.matrix); });
   chip.add(padM);
-  const die = rbox(10.4, .55, 10.4, '#5a606a', { r: .2, side: '#3e434b' }); die.position.y = .7; chip.add(die);
-  const dieTop = ink(10.2, 10.2, (c, w, d) => {
-    c.fillStyle = '#4b5059'; c.fillRect(0, 0, w, d); c.strokeStyle = '#8d949e'; c.lineWidth = .35; c.strokeRect(.4, .4, w - .8, d - .8);
-    c.fillStyle = '#6d7480'; for (let i = 0; i < 6; i++) c.fillRect(1 + (i % 3) * 2.2, 1 + Math.floor(i / 3) * 2.6, 1.8, 2.2);
-    c.fillStyle = '#5f6672'; c.fillRect(1, 6.6, 6.2, 1.2); c.fillStyle = '#7a818c'; c.fillRect(7.7, 1, 1.6, 6.8); c.fillStyle = '#666d78'; c.fillRect(1, 8.2, 8.3, 1);
-  }, { ppu: 40 });
+  // the die: 11 × 8, the silicon part's own proportions (a take stands that part in its place for the zoom)
+  const die = rbox(11, .55, 8, '#2a3142', { r: .2, side: '#1b2029' }); die.position.y = .7; chip.add(die);
+  const dieTop = ink(10.8, 7.8, (c, w, d) => {
+    // the silicon part's floor plan at the die's size (220 × 160 → w × d): so the swap to the part is never seen
+    const k = w / 220, X = (x) => (x + 110) * k, Z = (z) => (z + 80) * k;
+    c.fillStyle = '#283043'; c.fillRect(0, 0, w, d);
+    c.fillStyle = '#b89a5e'; for (let x = .3; x < w - .2; x += .21) { c.fillRect(x, .1, .11, .11); c.fillRect(x, d - .21, .11, .11); }
+    c.fillStyle = '#2d3548'; for (const [x, z, bw, bd] of [[-74, 37, 64, 70], [-4, 37, 64, 70], [52, 23, 32, 33], [88, 23, 32, 33], [52, 59, 32, 33], [88, 59, 32, 33], [74, -44, 64, 64]]) c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw * k, bd * k);
+    c.fillStyle = '#2f3a52'; c.fillRect(X(-106), Z(-7), 212 * k, 9 * k);
+    c.fillStyle = '#3a4357'; for (let i = 0; i < 36; i++) for (let j = 0; j < 16; j++) c.fillRect(X(-104 + i * 3.83), Z(-74 + j * 3.75), 2.6 * k, 2.6 * k);
+    c.fillStyle = '#f3f5f9'; for (const [x, z, bw, bd] of [[-14, 6, 20, 13], [14, 6, 20, 13], [-14, -12, 22, 10], [14, -12, 22, 10], [0, -29, 36, 13]]) for (const cx of [-74, -4]) c.fillRect(X(cx + x - bw / 2), Z(37 + z - bd / 2), bw * k, bd * k);
+  }, { ppu: 60 });
   dieTop.position.y = .57; die.add(dieTop);
   const memMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#1b1d21'), flatShading: true, roughness: .55, metalness: .1 });
   const mem = new THREE.Group(); mem.position.y = 1.5; chip.add(mem);
@@ -181,7 +227,7 @@ function build(p) {
   page.position.y = BASE.display + 1.03; D.add(page);
   const rim = plateRing(W - 5, L - 5, R - 2, 1.3, 1.1, P.bezel); rim.position.y = BASE.display + .05; D.add(rim);
   const flex = rbox(14, .3, 12, '#c9a95e', { r: .8, side: '#9e8445' }); flex.position.set(-12, BASE.display - .3, L / 2 - 14); D.add(flex);
-  g.userData = { wrap, stand, lay, nandMat, chip, mem, die, memMat, cols, colPads, po, page, modMat, antMat, ant, mods: [modMat['5G MODEM'], modMat['WI-FI']] };
+  g.userData = { wrap, stand, lay, nandMat, chip, mem, die, memMat, cols, colPads, po, page, antMat, ant, mods };
   return g;
 }
 function pageState(p, ch) {
@@ -198,8 +244,11 @@ function update(g, p, ch) {
   for (const k of LAYERS) { const q = layerPose(k, open, spread); u.wrap[k].position.set(0, HOVER * st, q.z); u.stand[k].rotation.x = a; }
   // the SoC opens: the top package lifts straight off along the board's normal (horizontal when standing), the gold
   // columns standing between its balls and the pads while it is off
-  const c = Math.max(0, Math.min(1, ch.chip ?? 0)), lift = eio(c) * 18;
+  // three layers, as a decomposed package: the pads and substrate stay on the board, the die rises to the middle, the
+  // top package (the memory) furthest; the die rises a beat after the package has cleared it
+  const c = Math.max(0, Math.min(1, ch.chip ?? 0)), lift = eio(c) * 22;
   u.mem.position.set(0, 1.5 + lift, 0);
+  u.die.position.y = .7 + eio(Math.max(0, Math.min(1, (c - .25) / .75))) * 10;
   u.cols.visible = lift > .6 && (ch.memOut ?? 0) < .5;
   if (u.cols.visible && u.colLift !== lift) { u.colLift = lift; u.colPads.forEach(([x, z], i) => { u.po.position.set(x, .86, z); u.po.scale.set(1, Math.max(.01, lift + .45), 1); u.po.updateMatrix(); u.cols.setMatrixAt(i, u.po.matrix); }); u.cols.instanceMatrix.needsUpdate = true; }
   u.die.visible = (ch.dieOut ?? 0) < .5;
@@ -207,7 +256,33 @@ function update(g, p, ch) {
   // no part is filled with the accent colour (creator, 2026-11-12): lit / modem only mark what a focus keeps
   const lit = Math.max(0, Math.min(1, ch.lit ?? 0)), modem = Math.max(0, Math.min(1, ch.modem ?? 0));
   accent(u.chip, lit > .5);
-  for (const m of u.mods) accent(m.parent, modem > .5); accent(u.ant, modem > .5);
+  for (const m of u.mods) accent(m, modem > .5); accent(u.ant, modem > .5);
   if ((ch.focus ?? 0) > 0) dimRest(ch.focus);
+  // ghost: the display and the bottom layer turn see-through (their own clones of the materials, the shared ones untouched)
+  const gk = Math.max(0, Math.min(1, ch.ghost ?? 0));
+  if (gk > .001 || u.ghosted) {
+    for (const k of ['display', 'bottom']) u.lay[k].traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      const ud = o.userData;
+      if (!ud.ghost) { ud.orig = o.material; ud.ghost = Array.isArray(o.material) ? o.material.map(m => { const q = m.clone(); q.transparent = true; q.depthWrite = false; return q; }) : (() => { const q = o.material.clone(); q.transparent = true; q.depthWrite = false; return q; })(); ud.base = (Array.isArray(ud.orig) ? ud.orig : [ud.orig]).map(m => m.opacity ?? 1); }
+      if (gk <= .001) { o.material = ud.orig; return; }
+      o.material = ud.ghost; (Array.isArray(ud.ghost) ? ud.ghost : [ud.ghost]).forEach((m, i) => { m.opacity = ud.base[i] * (1 - .88 * gk); });
+      o.castShadow = gk < .5;
+    });
+    u.ghosted = gk > .001;
+  }
+  // veil: the lifted top package turns see-through, so a camera zooming in on the die looks past it
+  const vk = Math.max(0, Math.min(1, ch.veil ?? 0));
+  if (vk > .001 || u.veiled) {
+    u.mem.traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      const ud = o.userData;
+      if (!ud.vmat) { ud.vorig = o.material; ud.vmat = (Array.isArray(o.material) ? o.material : [o.material]).map(m => { const q = m.clone(); q.transparent = true; q.depthWrite = false; return q; }); }
+      if (vk <= .001) { o.material = ud.vorig; return; }
+      ud.vmat.forEach(m => { m.opacity = 1 - .9 * vk; }); o.material = Array.isArray(ud.vorig) ? ud.vmat : ud.vmat[0];
+    });
+    u.cols.material.opacity = .3 * (1 - vk);
+    u.veiled = vk > .001;
+  }
   reink(u.page, pageState(p, ch));
 }

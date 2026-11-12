@@ -104,9 +104,11 @@ function __sort(scene) {
   walk(scene, false, false);
   return out;
 }
+// the video's type (creator, 2026-11-12: "fonts are bad"): headings and labels in Roboto Condensed bold, the Switch
+// page's condensed capitals; copy in DM Sans; codes and numbers in DM Mono; no serif numerals
+const TYPE = { cond: '"Roboto Condensed", "Archivo Variable", sans-serif', sans: '"DM Sans Variable", "DM Sans", sans-serif', mono: '"DM Mono", "JetBrains Mono", monospace', serif: '"DM Sans Variable", sans-serif' };
 function pageWrap(c, s, px, max, font, weight) {
-  c.save(); c.font = `${weight || 700} ${px}px ${FONT}`;
-  try { c.fontStretch = font === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }
+  c.save(); c.font = `${weight || 700} ${px}px ${TYPE[font] || TYPE.sans}`;
   const words = String(s ?? '').split(/\s+/).filter(Boolean), out = []; let line = '';
   for (const w of words) { const t = line ? line + ' ' + w : w; if (line && c.measureText(t).width * 1.04 > max) { out.push(line); line = w; } else line = t; }
   if (line) out.push(line); c.restore(); return out;
@@ -213,88 +215,17 @@ function reink(m, state) {
 function txt(c, s, x, y, size, o) {
   const opt = o || {}, f = opt.font || 'cond', str = String(s ?? '');
   c.save();
-  c.font = `${opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)} ${size}px ${f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT}`;
-  try { c.fontStretch = f === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }
-  try { c.letterSpacing = `${(opt.track ?? (f === 'cond' ? .03 : 0)) * size}px`; } catch (e) { /* older canvas */ }
+  c.font = `${opt.weight || (f === 'mono' ? 500 : f === 'sans' ? 500 : 700)} ${size}px ${TYPE[f] || TYPE.cond}`;
+  try { c.letterSpacing = `${(opt.track ?? (f === 'cond' ? .02 : 0)) * size}px`; } catch (e) { /* older canvas */ }
   c.fillStyle = opt.col || P.ink; c.textAlign = opt.align || 'left'; c.textBaseline = opt.base || 'alphabetic';
   let w = c.measureText(str).width, k = 1;
   if (opt.max && w > opt.max) { k = opt.max / w; w = opt.max; }
   // inside a flat print: the word is not laid in the paper but lifted off it and set flat to the screen (__fwSync)
   if (__flatWords && str.trim()) {
-    __flatWords.push({ str, x, y, size, k, T: c.getTransform(), w8: String(opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)), fam: f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT, stretch: f === 'cond' ? 'condensed' : 'normal', track: opt.track ?? (f === 'cond' ? .03 : 0), col: String(c.fillStyle), align: c.textAlign, base: c.textBaseline, a: c.globalAlpha });
+    __flatWords.push({ str, x, y, size, k, T: c.getTransform(), w8: String(opt.weight || (f === 'mono' ? 500 : f === 'sans' ? 500 : 700)), fam: TYPE[f] || TYPE.cond, stretch: 'normal', track: opt.track ?? (f === 'cond' ? .02 : 0), col: String(c.fillStyle), align: c.textAlign, base: c.textBaseline, a: c.globalAlpha });
     c.restore(); return w;
   }
   c.translate(x, y); c.scale(k, 1); c.fillText(str, 0, 0);
   c.restore();
   return w;
-}
-// the page's player shows this very shot: now a phone on blueprint paper
-function videoPage(c, w, h, s) {
-  const S = s || {}, u = w / 66, white = '#f1f1f1', soft = '#aaaaaa', pill = '#272727';
-  c.fillStyle = '#0f0f0f'; c.fillRect(0, 0, w, h);
-  // status bar and the camera's pill
-  txt(c, '9:41', 5 * u, 6.2 * u, 3.2 * u, { font: 'sans', weight: 600, col: white });
-  c.fillStyle = '#000'; rr(c, w / 2 - 9 * u, 2.2 * u, 18 * u, 5.2 * u, 2.6 * u); c.fill();
-  c.fillStyle = white; for (let i = 0; i < 4; i++) c.fillRect(w - 15 * u + i * 1.5 * u, 6 * u - (1 + i) * .8 * u, 1 * u, (1 + i) * .8 * u);
-  c.strokeStyle = white; c.lineWidth = .35 * u; rr(c, w - 8.5 * u, 3.6 * u, 5 * u, 2.6 * u, .7 * u); c.stroke(); c.fillStyle = white; c.fillRect(w - 8 * u, 4.1 * u, 3.4 * u, 1.6 * u);
-  // the player: this very shot (a phone on graph paper)
-  const py = 11 * u, ph = w * 9 / 16;
-  c.fillStyle = '#2f5d9f'; c.fillRect(0, py, w, ph);
-  c.strokeStyle = 'rgba(242,246,252,.22)'; c.lineWidth = .18 * u;
-  for (let x = 0; x <= w; x += 4 * u) { c.beginPath(); c.moveTo(x, py); c.lineTo(x, py + ph); c.stroke(); }
-  for (let y = py; y <= py + ph; y += 4 * u) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
-  c.save(); c.translate(w / 2, py + ph / 2); c.rotate(-.5);
-  c.fillStyle = 'rgba(10,25,60,.35)'; rr(c, -6.5 * u, -12 * u, 15 * u, 26 * u, 3 * u); c.fill();
-  c.fillStyle = '#c8cbcf'; rr(c, -7.5 * u, -13 * u, 15 * u, 26 * u, 3 * u); c.fill();
-  c.fillStyle = '#0f0f0f'; rr(c, -6.6 * u, -12.1 * u, 13.2 * u, 24.2 * u, 2.4 * u); c.fill();
-  c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(1 * u, 4 * u, 1.1 * u, 0, Math.PI * 2); c.fill();
-  c.restore();
-  c.fillStyle = '#ff0033'; c.fillRect(0, py + ph - .7 * u, w * .38, .7 * u);
-  c.fillStyle = '#ff0033'; c.beginPath(); c.arc(w * .38, py + ph - .35 * u, 1.1 * u, 0, Math.PI * 2); c.fill();
-  // the title and the channel
-  let y = py + ph + 7.4 * u;
-  txt(c, S.title || 'Every Programming Language', 4 * u, y, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });
-  txt(c, S.title2 ?? 'Explained', 4 * u, y + 5.6 * u, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });
-  y += 11.5 * u;
-  c.fillStyle = '#3d6fd6'; c.beginPath(); c.arc(7.5 * u, y + 2.2 * u, 3.4 * u, 0, Math.PI * 2); c.fill();
-  txt(c, (S.channel || 'V')[0], 7.5 * u, y + 3.6 * u, 3.6 * u, { font: 'sans', weight: 700, col: white, align: 'center' });
-  txt(c, S.channel || 'VisuPlain', 13 * u, y + 3.4 * u, 3.4 * u, { font: 'sans', weight: 600, col: white });
-  c.fillStyle = white; rr(c, w - 23 * u, y - .6 * u, 19 * u, 6.6 * u, 3.3 * u); c.fill();
-  txt(c, 'Subscribe', w - 13.5 * u, y + 3.6 * u, 3 * u, { font: 'sans', weight: 600, col: '#0f0f0f', align: 'center' });
-  // the like row, large: the like pill (thumb and count), the dislike, share
-  y += 10 * u;
-  const lw = 50 * u, lh = 15 * u, liked = Math.max(0, Math.min(1, S.liked ?? 0));
-  c.fillStyle = pill; rr(c, 4 * u, y, lw, lh, lh / 2); c.fill();
-  const tone = S.tone === 'wrong' ? '#ff5a5f' : S.tone === 'right' ? '#3ddc84' : white;
-  // the press, with no finger: two rings spreading from the thumb as it fills (ripple 0 → 1)
-  const rp = Math.max(0, Math.min(1, S.ripple ?? 0));
-  if (rp > 0 && rp < 1) for (const [k, a] of [[1, 1], [.6, .6]]) { c.strokeStyle = `rgba(255,122,26,${(1 - rp) * a})`; c.lineWidth = 1.1 * u; c.beginPath(); c.arc(13 * u, y + 7.4 * u, (5 + rp * 13 * k) * u, 0, Math.PI * 2); c.stroke(); }
-  thumbIcon(c, 8 * u, y + 2.4 * u, 10 * u, liked > .5, liked > .5 ? '#ff7a1a' : white);
-  txt(c, String(S.count ?? 41), 20.5 * u, y + 11 * u, 8.6 * u, { font: 'sans', weight: 700, col: tone, max: lw * .74 - 18 * u });
-  c.fillStyle = '#555'; c.fillRect(4 * u + lw * .76, y + 3 * u, .35 * u, lh - 6 * u);
-  c.save(); c.translate(4 * u + lw * .76 + 6.2 * u, y + 11.6 * u); c.scale(1, -1); thumbIcon(c, -4 * u, -1.6 * u, 8 * u, false, white); c.restore();
-  // a comment, and the next videos
-  y += lh + 5 * u;
-  c.fillStyle = '#212121'; rr(c, 4 * u, y, w - 8 * u, 13 * u, 2.4 * u); c.fill();
-  const cm = S.comment || { who: '@mara_k', text: 'Great video!' };
-  c.fillStyle = '#9b59b6'; c.beginPath(); c.arc(9 * u, y + 6.5 * u, 2.6 * u, 0, Math.PI * 2); c.fill();
-  txt(c, cm.who, 13.4 * u, y + 5 * u, 2.6 * u, { font: 'sans', weight: 500, col: soft });
-  const tx = 13.4 * u, ty = y + 9.6 * u;
-  if (cm.broken) {
-    // a character overwritten: the text breaks where the stray write landed
-    const [a, b] = [cm.text.slice(0, cm.broken), cm.text.slice(cm.broken + 1)];
-    // the stray write changed one letter: it shows in red
-    const wa = txt(c, a, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });
-    const wb = txt(c, cm.with || 'f', tx + wa, ty, 3.4 * u, { font: 'sans', weight: 800, col: '#ff4d55' });
-    txt(c, b, tx + wa + wb, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });
-  } else txt(c, cm.text, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: white });
-  y += 18 * u;
-  const nx = Math.max(0, Math.min(1, S.next ?? 0));
-  for (let i = 0; i < 2; i++) {
-    const yy = y + i * (ph * .62 + 6 * u);
-    if (yy > h - 4 * u) break;
-    c.fillStyle = i === 0 && nx > 0 ? '#ff7a1a' : '#2a2a2a'; c.globalAlpha = i === 0 && nx > 0 ? .25 + .75 * nx : 1;
-    rr(c, 4 * u, yy, w * .44, ph * .5, 1.6 * u); c.fill(); c.globalAlpha = 1;
-    c.fillStyle = '#3a3a3a'; c.fillRect(w * .44 + 7 * u, yy + 1 * u, w * .4, 2.4 * u); c.fillRect(w * .44 + 7 * u, yy + 5 * u, w * .28, 2 * u);
-  }
 }
