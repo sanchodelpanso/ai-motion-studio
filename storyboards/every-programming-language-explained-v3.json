@@ -6994,6 +6994,75 @@
         "how": "upload",
         "at": 1794520366128
       }
+    },
+    {
+      "id": "backdrop-a-glow-to-indigo-applied",
+      "name": "Backdrop A · glow to indigo (applied)",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop A · glow to indigo (applied)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794522905573,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-a-glow-to-indigo-applied-mwe4lrs9.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 125523,
+        "how": "upload",
+        "at": 1794522905578
+      }
+    },
+    {
+      "id": "backdrop-b-deeper-more-contrast",
+      "name": "Backdrop B · deeper, more contrast",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop B · deeper, more contrast",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794522905894,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-b-deeper-more-contrast-mwe4ls16.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 138329,
+        "how": "upload",
+        "at": 1794522905898
+      }
+    },
+    {
+      "id": "backdrop-c-softer-less-cyan",
+      "name": "Backdrop C · softer, less cyan",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop C · softer, less cyan",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794522906097,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-c-softer-less-cyan-mwe4ls6s.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 114045,
+        "how": "upload",
+        "at": 1794522906100
+      }
     }
   ],
   "sequence": {
@@ -7026,19 +7095,6 @@
         "done": {
           "at": 1794477968441,
           "reply": "Checked: the push now settles close on the like row, with 42 at about 6–7% of the frame's height and the thumb, ring and dot reading at a glance."
-        }
-      },
-      {
-        "id": "mwcpzzmm14t9",
-        "n": 3,
-        "start": 19.34,
-        "end": 21.25,
-        "text": "[layout] The subject is too small for what the words say. While the voice counts \"seven programming languages\" (3–9 s) the teardown is a 29%-wide strip at the left edge and its seven tags are the smallest things in the frame: SWIFT, C++, C, ASM are each about 14% wide with 6 px lettering (2–3 px with the frame 400 px wide), the data-centre inset's GO, SQL, PYTHON half that, and the like's dot falling through the layers is 1% of the frame, so the event the tags switch on to cannot be seen. Meanwhile half the frame is bare paper. Frame the teardown about 1.6× larger (its line of layers filling the frame's height without the back shell cut by the bottom edge), make each tag at least 20% of the frame's width with its logo clearly recognisable, the data-centre inset and its three tags about twice their size, and the dot large enough to follow (about 2.5% of the frame). The two numbered panels keep their places in what paper remains.\n[Area: x 2–39%, y 23–100% of the frame; covers phone \"phone\", like \"dot\", callout \"t-swift\", callout \"t-cpp\", callout \"t-c\", callout \"t-asm\", route \"road\"]",
-        "at": 1794437908510,
-        "by": "Reviewer",
-        "declined": {
-          "at": 1794477970090,
-          "reason": "Superseded by comment 141, which asked for the whole teardown framed with a margin and was accepted. Framing it 1.6× larger would crop the back shell and ASM again. What this comment was after now reads: the like's dot is about 2.5% wide with a ring at each layer, and heading ① fills the right of the frame."
         }
       },
       {

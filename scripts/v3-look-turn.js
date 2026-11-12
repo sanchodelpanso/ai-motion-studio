@@ -54,9 +54,9 @@ function bpBox(c, x, y, w, h, o) {
   const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();
   c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();
 }
-// the paper (creator, 2026-11-12: "flat blue is boring, the picture looks desaturated"): a deep, saturated blueprint
-// blue with a soft pool of light round the desk, darker toward the far edges, and a crisp blueprint grid drawn in the
-// shader (anti-aliased per pixel, fading where it would get too fine, so it never blurs or shimmers); a second plane
+// the paper (creator, 2026-11-12: "flat blue is boring, the picture looks desaturated", then "not a grid, too generic"):
+// a lit backdrop, a soft cyan-tinted glow where the subject stands, royal blue round it, indigo far off (no grid, no
+// texture: only light and colour); a second plane
 // over it only darkens where something shades it, so every object keeps its close soft shadow. The sun stands high and a
 // little behind; a small studio round the desk gives the hardware real reflections, so metal and plastic read rich.
 const __SUN2 = new THREE.Vector3(30, 600, -70).normalize();
@@ -82,20 +82,18 @@ function setup(scene, renderer) {
   sun.shadow.bias = -.0004; sun.shadow.normalBias = .3; sun.shadow.radius = TUNE.shadowSoft;
   scene.add(sun); scene.add(sun.target); __fx.sun = sun;
   const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShaderMaterial({
-    uniforms: { cIn: { value: new THREE.Color(P.paper) }, cOut: { value: new THREE.Color(P.paperEdge) }, cGrid: { value: new THREE.Color(P.gridLine) },
-      ctr: { value: new THREE.Vector2(TUNE.poolX, TUNE.poolZ) }, r0: { value: TUNE.pool0 }, r1: { value: TUNE.pool1 }, gA: { value: TUNE.gridMinor }, gB: { value: TUNE.gridMajor } },
+    uniforms: { cHi: { value: new THREE.Color(P.paperHi) }, cIn: { value: new THREE.Color(P.paper) }, cOut: { value: new THREE.Color(P.paperEdge) },
+      ctr: { value: new THREE.Vector2(TUNE.poolX, TUNE.poolZ) }, r0: { value: TUNE.pool0 }, r1: { value: TUNE.pool1 }, hi: { value: TUNE.poolHi } },
     vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform vec3 cIn, cOut, cGrid; uniform vec2 ctr; uniform float r0, r1, gA, gB; varying vec3 vW;
-      float grid(vec2 p, float step, float wd) {
-        vec2 q = p / step, fw = fwidth(q), g = abs(fract(q - .5) - .5) / max(fw, vec2(1e-5));
-        float l = 1.0 - min(min(g.x, g.y) / wd, 1.0);
-        return l * (1.0 - smoothstep(.08, .32, max(fw.x, fw.y)));
-      }
+    fragmentShader: `uniform vec3 cHi, cIn, cOut; uniform vec2 ctr; uniform float r0, r1, hi; varying vec3 vW;
+      float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       void main() {
-        float r = length(vW.xz - ctr), k = smoothstep(r0, r1, r);
-        vec3 c = mix(cIn, cOut, k * k * (3.0 - 2.0 * k));
-        float g = max(grid(vW.xz, 10.0, 1.0) * gA, grid(vW.xz, 50.0, 1.3) * gB);
-        c = mix(c, cGrid, g * (1.0 - .6 * k));
+        // a lit backdrop: a soft cyan-tinted glow where the subject stands, royal blue round it, indigo far off
+        float r = length((vW.xz - ctr) * vec2(1.0, 1.25));
+        float a = 1.0 - smoothstep(0.0, hi, r), k = smoothstep(r0, r1, r);
+        vec3 c = mix(mix(cIn, cHi, a * a), cOut, k * k * (3.0 - 2.0 * k));
+        // a hair of dither so the long gradient never bands (below what reads as texture)
+        c += (hash(gl_FragCoord.xy) - .5) / 255.0;
         gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
       }`,

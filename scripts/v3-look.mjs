@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 
 export const PALETTE = {
   // the desk: blueprint blue, pale ink
-  paper: '#3f6ec0', paperEdge: '#1a356f', gridLine: '#cfe0fb', shadow: '#0b1d48', grid: '#4a6fae', grid5: '#5579b6',
+  paperHi: '#4f8fda', paper: '#3667c0', paperEdge: '#16286a', shadow: '#0b1d48', grid: '#4a6fae', grid5: '#5579b6',
   ink: '#f2f6fc', inkSoft: '#c4d4eb', inkFaint: '#8aa6cf', chalk: '#f2f6fc', chalkSoft: '#c4d4eb', edge: '#1b2b44', xline: '#f2f6fc',
   // white cards and flat filled illustrations (their type is navy)
   card: '#f4f7fb', cardSide: '#c3d0e3', cardInk: '#16345f', disc: '#0f1c30',
@@ -32,8 +32,8 @@ export const TUNE = {
   edge: 0, shadow: .36, shadowSoft: 6, ao: .45, aoRadius: 7,
   sun: 2.5, sky: .95, back: .55, skyColor: '#f6f8ff', groundColor: '#5c6370', sunColor: '#fff1df', backColor: '#cfe0ff', env: .75,
   roughness: .5, metalness: .1, glow: .9, vignette: 0, fogNear: 6000, fogFar: 14000, grain: 0, mottle: 0, speck: 0, hatch: 0, wobble: 0,
-  // the paper's pool of light round the desk (its middle, where it starts to fall off, where it is fully deep) and grid
-  poolX: 110, poolZ: 20, pool0: 260, pool1: 1500, gridMinor: .07, gridMajor: .14,
+  // the backdrop's light: its middle, the glow's reach, where the royal blue starts to fall off and where it is fully deep
+  poolX: 110, poolZ: 0, poolHi: 520, pool0: 300, pool1: 1700,
   // the grade at the frame's end
   sat: 1.1, con: 1.06,
 };
