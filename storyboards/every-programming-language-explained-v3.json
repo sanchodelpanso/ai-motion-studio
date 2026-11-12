@@ -9130,7 +9130,11 @@
         "start": 11.31,
         "end": 12.31,
         "text": "Lets try some peircieng line not this dot, it looks bad\n[Area: x 51–53%, y 37–43% of the frame; covers callout \"t-c\", callout \"t-cpp\", like \"dot\"; take the-tap@ch]",
-        "at": 1794519002841
+        "at": 1794519002841,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The like is now a piercing line of light in the accent colour: like button → SoC → modem, straight through the layers, then down to the paper and along it to the data centre. No dot."
+        }
       },
       {
         "id": "mwe2avjfa8ey",
@@ -9138,7 +9142,11 @@
         "start": 11.31,
         "end": 12.31,
         "text": "lets make those higher fidelity not just boxes with text\n[Area: x 60–73%, y 20–40% of the frame; covers callout \"t-cpp\"; take the-tap@ch]",
-        "at": 1794519037995
+        "at": 1794519037995,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The bottom layer modules are drawn as real parts: RF shield cans with perforated lids, coax sockets with thin cables to the antenna bands, the camera bracket with three sensor blocks and gold flexes, the USB-C shell, speaker mesh, screws. No text boxes."
+        }
       },
       {
         "id": "mwe2c5a9atbe",
@@ -9146,7 +9154,11 @@
         "start": 11.31,
         "end": 12.31,
         "text": "make it closer to actual youtube ui, remove comments\n\nand make it close to latests ipnone os and shape \n\nalso fix corners\n[Area: x 31–48%, y 34–100% of the frame; covers callout \"t-swift\", callout \"t-c\"; take the-tap@ch]",
-        "at": 1794519097281
+        "at": 1794519097281,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The screen is the YouTube iOS watch page in dark mode: iOS status bar with the Dynamic Island, player, title, channel row with Subscribe, action pills (like/dislike first), the feed instead of comments; clipped to the rounded screen corners."
+        }
       },
       {
         "id": "mwe2d4fz6azw",
@@ -9154,7 +9166,11 @@
         "start": 12.48,
         "end": 13.48,
         "text": "no need for c and c++ use text and logo, logo is enough, move swift left bottom so line does not cross screen\n[Area: x 26–66%, y 7–28% of the frame; covers callout \"t-swift\", callout \"t-c\", callout \"t-cpp\"; take the-tap@ch]",
-        "at": 1794519142847
+        "at": 1794519142847,
+        "done": {
+          "at": 1794521712069,
+          "reply": "Tags are logos only. Swift sits at the display lower left and its line ends on the bezel, never across the screen."
+        }
       },
       {
         "id": "mwe2dioy3zzs",
@@ -9162,7 +9178,11 @@
         "start": 14.86,
         "end": 15.86,
         "text": "assembly have logo as well i think\n[Area: x 60–76%, y 2–9% of the frame; covers callout \"t-cpp\", callout \"t-asm\"; take the-tap@ch]",
-        "at": 1794519161314
+        "at": 1794519161314,
+        "done": {
+          "at": 1794521712069,
+          "reply": "Assembly has no official logo, so it gets a chip badge with ASM, drawn in the tag itself."
+        }
       },
       {
         "id": "mwe2f8mbeta9",
@@ -9174,7 +9194,11 @@
         "images": [
           "refs/image-1794519219191.png"
         ],
-        "at": 1794519241571
+        "at": 1794519241571,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The data centre is now three light server units stacked as in your picture, status LEDs blinking on their own rhythms; the like arriving lights one unit."
+        }
       },
       {
         "id": "mwe2fwiwmvqs",
@@ -9182,7 +9206,11 @@
         "start": 23.02,
         "end": 24.02,
         "text": "same, logos is enough, cause now it looks dirty\n[Area: x 57–71%, y 42–68% of the frame; covers callout \"dc-go\", callout \"dc-sql\", callout \"dc-py\"; take the-tap@ch]",
-        "at": 1794519272552
+        "at": 1794519272552,
+        "done": {
+          "at": 1794521712069,
+          "reply": "Go, SQL (a database badge) and Python are logos only beside the server stack, each with one thin line to a unit."
+        }
       },
       {
         "id": "mwe2hdmcba3k",
@@ -9190,7 +9218,11 @@
         "start": 30.75,
         "end": 31.75,
         "text": "why at this point it looks like image applied with some sort of blue shade filter\n[Area: x 22–72%, y 6–96% of the frame; take the-tap@ch]",
-        "at": 1794519341364
+        "at": 1794519341364,
+        "done": {
+          "at": 1794521712069,
+          "reply": "That was the focus dimming washing everything toward the blue. It is gone: the screen and the case turn see-through instead, so the board reads."
+        }
       },
       {
         "id": "mwe2i8noo0qi",
@@ -9198,7 +9230,11 @@
         "start": 32.01,
         "end": 33.01,
         "text": "make this module smaller , and more fine fidelity not jsut grey box\n[Area: x 58–67%, y 22–48% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
-        "at": 1794519381588
+        "at": 1794519381588,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The die is drawn at its real size inside the chip, with fine detail: pad ring, standard-cell rows, SRAM grid, GPU array, and on Core 1 cells, copper and aluminium metal and vias."
+        }
       },
       {
         "id": "mwe2kecj06l8",
@@ -9206,7 +9242,11 @@
         "start": 32.01,
         "end": 33.01,
         "text": "this animaation decomposition awful, decompose processor into layers, screen and case behind shod go ttransparent and we zoom in to middle cpu decomposed layer and show on microscopic level ACU, and then transit ot flat with camera rotation not just fade in\n[Area: x 29–62%, y 31–81% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
-        "at": 1794519482275
+        "at": 1794519482275,
+        "done": {
+          "at": 1794521712069,
+          "reply": "Rebuilt: the screen and case go see-through, the SoC decomposes into three layers, its top package veils, the camera zooms into the die (the middle layer) down to the microscopic ALU, then turns square-on so the core is the flat drawing. No fade-in."
+        }
       },
       {
         "id": "mwe2pxqjpemj",
@@ -9218,7 +9258,11 @@
         "images": [
           "refs/image-1794519670481.png"
         ],
-        "at": 1794519740683
+        "at": 1794519740683,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The schematic is redrawn in the Switch page style: white blocks, thin navy line, Roboto Condensed labels, the active path in the accent with arrowheads; the 8 inputs are DIP switches whose knobs slide up when on."
+        }
       },
       {
         "id": "mwe2qztnd0hs",
@@ -9226,7 +9270,11 @@
         "start": 48.77,
         "end": 49.77,
         "text": "a lot of empty space and this text with -1 looks bad, also why u still use this yellow color its not matching pallete\n[Area: x 1–48%, y 3–96% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
-        "at": 1794519790043
+        "at": 1794519790043,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The −1 panel and the big numerals are gone; notes are compact. The accent is now a coral red-orange (#ff6340) instead of the yellowish orange."
+        }
       },
       {
         "id": "mwe2smrkxjtg",
@@ -9234,7 +9282,11 @@
         "start": 56.69,
         "end": 57.69,
         "text": "I mentioned that we neve use 2d drawings in 3d perscpective  - we always show them flat to screen\n[Area: x 16–84%, y 37–95% of the frame; covers callout \"t-swift\", route \"road\", silicon \"silicon\", stack \"stack\"; take the-tap@ch]",
-        "at": 1794519866432
+        "at": 1794519866432,
+        "done": {
+          "at": 1794521712069,
+          "reply": "Every 2D drawing is now flat to the screen: the stack is a flat drawing beside the phone, and the core becomes flat only by the camera turning square-on."
+        }
       },
       {
         "id": "mwe2tdy2cfiq",
@@ -9242,7 +9294,11 @@
         "start": 57.47,
         "end": 58.47,
         "text": "text and logos and lines and line to assembly alll is a mess improve quality\n[Area: x 45–82%, y 0–24% of the frame; covers callout \"t-swift\", callout \"t-c\", callout \"t-cpp\", callout \"t-asm\", stack \"stack\"; take the-tap@ch]",
-        "at": 1794519901658
+        "at": 1794519901658,
+        "done": {
+          "at": 1794521712069,
+          "reply": "Tags are logos only with straight thin leaders ending in a small ring, placed so no line crosses another tag."
+        }
       },
       {
         "id": "mwe2ug4xstu2",
@@ -9250,7 +9306,11 @@
         "start": 64.09,
         "end": 65.09,
         "text": "boring and aestetically bad, plus line crosses text and overall fonts in vedoe is aestetically bad\n[Area: x 3–45%, y 4–88% of the frame; covers silicon \"silicon\", stack \"stack\"; take the-tap@ch]",
-        "at": 1794519951153
+        "at": 1794519951153,
+        "done": {
+          "at": 1794521712069,
+          "reply": "The ending is the phone with the flat stack drawn beside it, names in Roboto Condensed, a sweep of the accent up the floors on \"you will meet them all\"; no line crosses text. Type across the video: Roboto Condensed headings, DM Sans copy."
+        }
       }
     ],
     "lastNote": 167
