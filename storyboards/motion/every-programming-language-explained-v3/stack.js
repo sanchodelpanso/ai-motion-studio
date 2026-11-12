@@ -43,7 +43,7 @@ function build(p) {
   const cards = CARDS.map((k, i) => {
     const q = place(k), tall = k.floor < 0, half = k.half !== undefined;
     const draw = (c, cw, cd, s) => {
-      c.fillStyle = s.dim ? '#efece5' : P.card; rr(c, 0, 0, cw, cd, 1.5); c.fill();
+      c.fillStyle = s.lit ? P.signalSoft : s.dim ? '#efece5' : P.card; rr(c, 0, 0, cw, cd, 1.5); c.fill();
       const ink2 = s.dim ? '#bdbab2' : P.ink, soft = s.dim ? '#cfccc4' : P.inkSoft;
       if (tall) {
         txt(c, k.name, cw / 2, 18, 13, { font: 'cond', weight: 800, col: ink2, align: 'center' });
@@ -59,7 +59,7 @@ function build(p) {
         txt(c, '+ ' + k.plus, 4, cd - 10.4, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.right, max: cw - 8 });
         txt(c, '− ' + k.minus, 4, cd - 3.2, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.wrong, max: cw - 8 });
       }
-      if (s.lit) { c.strokeStyle = P.signal; c.lineWidth = 1.4; rr(c, .7, .7, cw - 1.4, cd - 1.4, 1.5); c.stroke(); }
+      if (s.lit) { c.strokeStyle = P.signal; c.lineWidth = 2.6; rr(c, 1.2, 1.2, cw - 2.4, cd - 2.4, 1.5); c.stroke(); }
     };
     const body = card(q.w, q.d, draw, { ppu: 14, state: {}, t: .7 });
     body.position.set(q.x, 0, q.z); g.add(body);

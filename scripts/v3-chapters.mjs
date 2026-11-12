@@ -111,7 +111,7 @@ function persist(k, chapter) {
   for (const [ch, v] of [['dropA', 1], ['sweep', .4], ['hops', 3], ['likes', 43], ['ok', 1]]) k.set('database', ch, 0, v);
   if (!after('python')) return;
   pyNodes(k);
-  k.set('race', 'ride', 0, 1); k.set('crate', 'step', 0, 5); k.set('crate', 'tally', 0, 1); k.set('model', 'learn', 0, 1); k.set('silicon', 'faint', 0, 1);
+  k.set('race', 'ride', 0, 1); k.set('crate', 'step', 0, 5); k.set('crate', 'tally', 0, 1); k.set('model', 'learn', 0, 1); k.set('silicon', 'faint', 0, 1); k.set('toModel', 'quiet', 0, 1);
   if (!after('gpu')) return;
   gpuNodes(k);
   for (const [ch, v] of [['gpu', 1], ['stamp', 1], ['ok', 1], ['gpuName', 1]]) k.set('silicon', ch, 0, v);
@@ -130,6 +130,7 @@ function pyNodes(k) {
   k.add({ id: 'pycard', type: 'codecard', about: 'Three lines of Python.', params: { logo: 'python-logo', tag: 'Python', lines: ['likes = load("likes")', 'model.train(likes)', 'feed = model.rank(videos)'], size: 9 }, at: PLACES.pycard });
   k.add({ id: 'slab', type: 'slab', about: 'NumPy and PyTorch, written in C and C++.', at: PLACES.slab });
   k.add({ id: 'model', type: 'model', about: 'The recommendation model.', at: PLACES.model });
+  k.add({ id: 'toModel', type: 'route', about: 'Your like, from the table into the model.', params: { points: [[0, 0], [30, 0], [30, 260], [-25, 260]], col: 'signal', r: 1, dotR: 3.4 }, at: { x: PLACES.database.x + 115, z: PLACES.database.z - 23 } });
 }
 function sqlNodes(k) {
   k.add({ id: 'database', type: 'database', about: 'The database: a table of videos with its planner and index.', at: PLACES.database });
@@ -890,7 +891,6 @@ CHAPTERS.python = (k) => {
   k.add({ id: 'fifty', type: 'numeral', about: 'Fifty times slower.', params: { text: '50×', size: 44, tone: 'wrong', w: 90 }, at: { x: PLACES.race.x - 40, z: PLACES.race.z - 92 } });
   k.add({ id: 'ytTag2', type: 'callout', about: 'YouTube\'s first version.', params: { logo: 'youtube-logo', lw: 2.6, word: '2005 · Python', w: 170, d: 34 }, at: PLACES.ytTag2 });
   k.add({ id: 'pyline', type: 'route', about: 'The thick line from train() down into the fast code.', params: { points: [[0, 0], [0, 60]], col: 'signal', r: 1.6, gap: 3 }, at: { x: PLACES.pycard.x + 30, z: PLACES.pycard.z + 6 } });
-  k.add({ id: 'toModel', type: 'route', about: 'Your like, from the table into the model.', params: { points: [[0, 0], [30, 0], [30, 260], [-25, 260]], col: 'signal', r: 1, dotR: 3.4 }, at: { x: PLACES.database.x + 115, z: PLACES.database.z - 23 } });
   for (const id of ['race', 'podium', 'crate', 'pycard', 'slab', 'model']) hidden(k, id);
   k.set('fifty', 'on', 0, 0); k.set('ytTag2', 'on', 0, 0); k.set('pyline', 'draw', 0, 0); k.set('toModel', 'draw', 0, 0);
   k.set('race', 'run', 0, 0); k.set('podium', 'on', 0, 0); k.set('crate', 'step', 0, 0);
@@ -1004,5 +1004,62 @@ CHAPTERS.gpu = (k) => {
   k.panel({ on: [C, 'wait'], off: [C, 'arithmetic'], x: 1100, y: 60, w: 440, n: '', title: 'The condition', lines: ['the same simple thing', 'no core waits for another'] });
 };
 CHAPTERS.gpu.moments = (k) => [k.at(['one-pixel-at-a-time', 'another.']).t, k.at(['one-pixel-at-a-time', 'second.']).t, k.at(['one-pixel-at-a-time', 'crawls.']).t, k.at(['all-at-once', 'GPU.']).t + .3, k.at(['all-at-once', 'loop.']).t, k.at(['all-at-once', 'instant.']).t + .3, k.at(['the-condition', 'another.']).t + .3, k.at(['the-condition', 'other.']).t, k.at(['the-condition', 'program,']).t, k.at(['the-condition', 'Python.']).t + .3];
+
+CHAPTERS.finale = (k) => {
+  const T = 'the-tap-again', S = 'the-same-promise';
+  const WIDE = O([140, 0, -30], -6, 54, 2700), PHONEV = O([-12, 0, 4], -28, 52, 720);
+  k.add({ id: 'camera', type: 'camera', about: 'The finale: the whole desk, then the opening frame.', at: { x: 0, y: 0 }, params: { orbit: O([DESK.stack.x + 20, 0, DESK.stack.z], -4, 62, 600) } });
+  persist(k, 'finale');
+  const lo = DESK.stack.z + 140, hi = DESK.stack.z - 140;
+  k.add({ id: 'ctl', type: 'numeral', about: 'Low on the stack: control.', params: { text: 'CONTROL', size: 14, font: 'cond', w: 70 }, at: { x: DESK.stack.x - 150, z: lo - 10 } });
+  k.add({ id: 'ease', type: 'numeral', about: 'High on the stack: ease.', params: { text: 'EASE', size: 14, font: 'cond', w: 50 }, at: { x: DESK.stack.x - 140, z: hi - 16 } });
+  k.add({ id: 'mark', type: 'like', about: 'A marker sliding up the side of the stack.', params: { r: 4 }, at: { x: DESK.stack.x - 82, z: lo } });
+  k.add({ id: 'scale', type: 'route', about: 'The scale beside the stack.', params: { points: [[0, 0], [0, hi - lo]], r: .7, gap: 4 }, at: { x: DESK.stack.x - 82, z: lo } });
+  for (const id of ['ctl', 'ease']) k.set(id, 'on', 0, 0); k.set('mark', 'on', 0, 0); k.set('scale', 'draw', 0, 0);
+  k.set('stack', 'filled', 0, 10); k.set('database', 'likes', 0, 41); k.set('database', 'ok', 0, 0); k.set('model', 'fire', 0, 0); k.set('gpufield', 'fire', 0, 0);
+  // now watch that tap again: the widest frame; the phone closes, the last lifted first to land; the full stack beside it
+  k.camTo([T, 'Now'], WIDE, 2.2);
+  k.drive('phone', 'chip', [T, 'Now'], 1, 0, .8, 'linear');
+  k.drive('phone', 'open', [T, 'watch'], 1, 0, 2, 'linear');
+  // what hung beside the layers in the air goes as they close
+  for (const id of [...TEARDOWN_TAGS.map(t => t[0]), 'kernel', 'os0', 'os1', 'os2', 'os3']) k.drive(id, 'on', [T, 'watch'], 1, 0, .5);
+  k.set('phone', 'liked', [T, 'watch'], 0); k.set('phone', 'count', [T, 'watch'], 41);
+  // the tap replays: each language's card lights as it is named, the like's dot seen at that stage
+  const card = (w, i, nth = 0) => k.set('stack', 'lit', [T, w, nth], i);
+  card('Swift', 4); card('C', 2); card('Machine', 0); card('Go', 4); card('SQL', 7); card('Python', 8); card('GPU', 9);
+  k.set('phone', 'liked', [T, 'Swift'], 1); k.set('phone', 'count', [T, 'Swift'], 42); k.drive('phone', 'ripple', [T, 'Swift'], 0, 1, .9, 'linear');
+  k.drive('dot', 'on', [T, 'Swift'], 0, 1, .3);
+  k.keys('dot', 'at.sc', [T, 'Swift'], .3, [[0, 12], [1, 12]]);
+  const P0 = [LIKE.x, 11, LIKE.z], P1 = [10, 3, -44], P2 = [C1W.x, 6, C1W.z], P3 = [ANTENNA.x, 2, ANTENNA.z];
+  [['Swift', P0], ['C', P1], ['Machine', P2], ['like', P3]].forEach(([w, p]) => { for (const [ax, v] of [['at.x', p[0]], ['at.y', p[1]], ['at.z', p[2]]]) k.keys('dot', ax, [T, w], .7, [[0, null], [1, v, 'eio']]); });
+  k.set('memory', 'hot', [T, 'Machine'], ROW.program); k.set('memory', 'hot', [T, 'like'], -1);
+  k.drive('dot', 'on', [T, 'Go'], 1, 0, .2);
+  k.set('dc-go', 'grey', [T, 'Go'], 0); k.set('dc-sql', 'grey', [T, 'SQL'], 0); k.set('dc-py', 'grey', [T, 'Python'], 0);
+  k.set('road', 'dot', [T, 'Go'], 1); k.drive('road', 'k', [T, 'Go'], 0, 1, 1.2, 'eio'); k.set('road', 'dot', [T, 'SQL'], 0);
+  k.set('database', 'likes', [T, 'stores'], 42); k.set('database', 'ok', [T, 'stores'], 1);
+  k.set('toModel', 'dot', [T, 'Python'], 1); k.drive('toModel', 'k', [T, 'Python'], 0, 1, 1, 'eio'); k.set('toModel', 'dot', [T, 'GPU'], 0);
+  k.drive('model', 'flow', [T, 'learns'], 0, 2, 3, 'linear'); k.set('model', 'fire', [T, 'GPU'], 1); k.set('gpufield', 'fire', [T, 'GPU'], 1);
+  k.set('inset', 'next', [T, 'next.'], 0); k.drive('inset', 'next', [T, 'next.'], 0, 1, .6);
+  // a tenth of a second: the whole run once more at real speed, every card in the stack blinking in order
+  k.keys('stack', 'lit', [T, 'tenth'], 1.4, [[0, -1], ...[0, 1, 2, 3, 5, 4, 6, 7, 8, 9].flatMap((c, i) => [[i / 10, c], [Math.min(1, (i + .95) / 10), c]]), [1, -1]]);
+  k.set('road', 'dot', [T, 'tenth'], 1); k.drive('road', 'k', [T, 'tenth'], 0, 1, .6, 'eio'); k.drive('road', 'k', [T, 'tenth', 0, .6], 1, 0, .6, 'eio'); k.set('road', 'dot', [T, 'second.'], 0);
+  // the same promise from a different height: the camera rises slowly up the stack, bottom to top
+  k.set('stack', 'lit', [S, 'Every'], -1);
+  k.camTo([S, 'Every'], O([DESK.stack.x + 10, 0, lo - 40], -4, 60, 560), 1.6);
+  k.camTo([S, 'height:'], O([DESK.stack.x + 10, 0, hi + 40], -4, 60, 560), 4.4);
+  // stand low: control; stand high: ease; a marker slides up the side
+  k.camTo([S, 'say'], O([DESK.stack.x - 50, 0, DESK.stack.z], -4, 62, 1050), 1.4);
+  k.drive('scale', 'draw', [S, 'Stand'], 0, 1, .6); k.drive('ctl', 'on', [S, 'low,'], 0, 1, .3); k.drive('ease', 'on', [S, 'high,'], 0, 1, .3);
+  k.drive('mark', 'on', [S, 'low,'], 0, 1, .3); k.keys('mark', 'at.z', [S, 'high,'], 1.6, [[0, lo], [1, hi, 'eio']]);
+  // the opening frame again: the whole phone on the paper, this video's page at 42; the like button pulses once
+  k.camTo([S, 'There\'s'], PHONEV, 2);
+  for (const id of ['road', 'exitA', 'exitB', 'bus', 'feed', 'toModel']) k.drive(id, 'draw', [S, 'There\'s'], 1, 0, .6);
+  k.drive('phone', 'ripple', [S, 'does.', 0, .5], 0, 1, 1.1, 'linear');
+  k.set('inset', 'next', [S, 'There\'s'], 0);
+
+  // the stages as the voice names them: one numbered note at a time, on the paper's margin
+  [['Swift', 'Swift', 'draws the button'], ['C', 'C', 'feels your thumb'], ['Machine', 'Machine code', 'opens the paths'], ['Go', 'Go', 'routes it'], ['SQL', 'SQL', 'stores it'], ['Python', 'Python', 'learns from it'], ['GPU', 'A GPU', 'picks what you see next']].forEach(([w, title, line], i, all) => k.panel({ on: [T, w], off: i < all.length - 1 ? [T, all[i + 1][0]] : [T, 'The', 1], x: 60, y: 620, w: 520, n: i + 1, title, lines: [line] }));
+};
+CHAPTERS.finale.moments = (k) => [k.at(['the-tap-again', 'again.']).t + 1, k.at(['the-tap-again', 'thumb.']).t, k.at(['the-tap-again', 'phone.']).t, k.at(['the-tap-again', 'it.', 1]).t, k.at(['the-tap-again', 'next.']).t, k.at(['the-tap-again', 'second.']).t, k.at(['the-same-promise', 'patterns.']).t, k.at(['the-same-promise', 'trade.']).t, k.at(['the-same-promise', 'does.']).t + .5];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

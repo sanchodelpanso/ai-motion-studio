@@ -121,7 +121,7 @@ function font(c, w, size, fam, cond) { c.font = w + ' ' + size + 'px ' + fam; tr
 function wrap(c, text, w) { const out = []; let cur = ''; for (const word of String(text).split(' ')) { const t = cur ? cur + ' ' + word : word; if (c.measureText(t).width > w && cur) { out.push(cur); cur = word; } else cur = t; } if (cur) out.push(cur); return out; }
 function panel(c, p, k, dry) {
   const col = TONES[p.tone] || INK, w = p.w || 400;
-  if (!dry && p.plate !== false) { const h = panel(c, p, k, true); c.save(); c.globalAlpha = k * .93; c.fillStyle = '#f3efe5'; const r = 10; c.beginPath(); c.roundRect(p.x - 16, p.y + (1 - k) * 10 - 14, w + 32, h + 22, r); c.fill(); c.restore(); }
+  if (!dry && p.plate !== false) { const h = panel(c, p, k, true); c.save(); c.globalAlpha = k; c.fillStyle = '#f2eee4'; const r = 10; c.beginPath(); c.roundRect(p.x - 16, p.y + (1 - k) * 10 - 14, w + 32, h + 22, r); c.fill(); c.restore(); }
   if (dry) { c.save(); c.globalAlpha = 0; } else { c.save(); c.globalAlpha = k; } c.translate(p.x, p.y + (1 - k) * 10);
   let y = 0;
   if (p.big) { font(c, 300, p.bigSize || 96, SERIF); c.fillStyle = col; c.textBaseline = 'alphabetic'; c.fillText(p.big, -4, (p.bigSize || 96) * .8); y += (p.bigSize || 96) * .92; }

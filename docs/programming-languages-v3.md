@@ -117,6 +117,12 @@ The decisions file is the rule book; these are the ones that failed in v2.
    datacentre); the desk and the nine stills (`Key frame 1 … 8`, plus `2b`, the dive) in `scripts/v3-desk.mjs`
    (`node scripts/v3-desk.mjs probe|save <shot|all>`). The tap is shown on the screen alone (thumb fills, ripple,
    41 → 42, the dot): no finger, by the creator's call.
+   *2026-11-12, overnight:* the creator chose the teardown opening and asked for the whole video at once, one reviewer
+   pass per chapter. All 11 chapters are takes (one shot each, `<first scene>@ch`), written by
+   `node scripts/v3-takes.mjs write <chapter|all>` from `scripts/v3-chapters.mjs` on the desk in `scripts/v3-desk.mjs`;
+   frames with `… frames <chapter>` and `scripts/v3-sheet.sh <chapter>`; one Fable reviewer pass with
+   `… review <chapter>` (stopped before its fixer; the comments fixed by hand). Voice: Kokoro af_heart at 0.82
+   (about 156 words a minute, AI Explained's pace + 3%), word-aligned.
 2. **The opening as a pilot.** One take for the `hook` chapter (4 scenes, about a minute), with the voice (Kokoro
    `af_heart` at 0.8). Watch it with the sound off, then on. The creator decides here whether the direction holds.
 3. **One take per chapter**, in order. Parts as stills first, then the take, then a review loop held to that take
