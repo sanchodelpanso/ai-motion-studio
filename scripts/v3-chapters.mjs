@@ -62,7 +62,7 @@ function afterHook(k) {
 const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
 const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
 export const PLACES = {
-  ccard: { x: -205, z: 255 }, browser: { x: -470, z: -40 }, queue: { x: -470, z: 70 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
+  ccard: { x: -205, z: 255 }, database: { x: 900, z: 40 }, sqlcard: { x: 900, z: 190 }, browser: { x: -470, z: -40 }, queue: { x: -470, z: 70 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
   kernel: { x: -110, z: -150 },
 };
 function persist(k, chapter) {
@@ -106,6 +106,13 @@ function persist(k, chapter) {
   jsNodes(k);
   for (const [ch, v] of [['count', 9], ['hot', 1], ['stamp', 1], ['skip', 1], ['speed', .85], ['read', -1]]) k.set('browser', ch, 0, v);
   k.set('jscard', 'ver', 0, 3); k.set('jscard', 'fix', 0, -1); k.set('queue', 'done', 0, 3); k.set('queue', 'back', 0, 0);
+  if (!after('sql')) return;
+  sqlNodes(k);
+  for (const [ch, v] of [['dropA', 1], ['sweep', .4], ['hops', 3], ['likes', 43], ['ok', 1]]) k.set('database', ch, 0, v);
+}
+function sqlNodes(k) {
+  k.add({ id: 'database', type: 'database', about: 'The database: a table of videos with its planner and index.', at: PLACES.database });
+  k.add({ id: 'sqlcard', type: 'codecard', about: 'One SQL statement: what you want, not how.', params: { tag: 'SQL', lines: ['UPDATE videos SET likes = likes + 1', "WHERE id = 'this video'"], size: 9.5 }, at: PLACES.sqlcard });
 }
 function jsNodes(k) {
   k.add({ id: 'browser', type: 'browser', about: 'The browser card and its JavaScript engine.', at: PLACES.browser });
@@ -795,5 +802,63 @@ CHAPTERS.js = (k) => {
   k.panel({ on: [N, 'never'], off: null, x: 1100, y: 700, w: 440, n: '', title: 'It never waits', lines: ['the page keeps moving while the like is away'] });
 };
 CHAPTERS.js.moments = (k) => [.9, k.at(['ships-as-text', 'browser,']).t + .6, k.at(['ships-as-text', 'plain']).t + .6, k.at(['ships-as-text', 'spot.']).t, k.at(['learns-while-running', 'watches.']).t, k.at(['learns-while-running', 'patterns,']).t, k.at(['learns-while-running', 'speed.']).t, k.at(['four-eleven', 'used.']).t, k.at(['four-eleven', 'eleven.']).t + .3, k.at(['four-eleven', 'ships.']).t, k.at(['never-waits', 'like,']).t + .5, k.at(['never-waits', 'arrives.']).t + .3];
+
+CHAPTERS.sql = (k) => {
+  const W = 'where-it-lives', D = 'it-decides-how';
+  const RUNV0 = O([PLACES.queue.x - 5, 0, PLACES.queue.z - 20], -4, 62, 760);
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through SQL.', at: { x: 0, y: 0 }, params: { orbit: RUNV0 } });
+  persist(k, 'sql'); sqlNodes(k);
+  k.add({ id: 'cppTag', type: 'callout', about: 'The database engine is written in C++.', params: { logo: 'c-logo', word: 'Engine: C++', w: 100, d: 28 }, at: { x: PLACES.database.x - 70, z: PLACES.database.z - 126 } });
+  k.add({ id: 'likeB', type: 'like', about: 'A second like.', params: { r: 3 }, at: { x: PLACES.database.x + 170, z: PLACES.database.z + 30 } });
+  k.add({ id: 'likeA', type: 'like', about: 'A like.', params: { r: 3 }, at: { x: PLACES.database.x + 158, z: PLACES.database.z + 30 } });
+  k.add({ id: 'sqlRoute', type: 'route', about: 'The statement into the planner.', params: { points: [[0, 0], [-140, 0], [-140, -238]], col: 'signal', r: .9, dotR: 2.6 }, at: { x: PLACES.sqlcard.x - 20, z: PLACES.sqlcard.z - 24 } });
+  k.set('sqlRoute', 'draw', 0, 0);
+  k.add({ id: 'right2', type: 'numeral', about: 'Two taps, two likes.', params: { text: 'TAPS 2 · LIKES +2', size: 18, font: 'cond', tone: 'right', w: 170 }, at: { x: PLACES.database.x + 128, z: PLACES.database.z - 30 } });
+  hidden(k, 'database'); hidden(k, 'sqlcard'); k.set('right2', 'on', 0, 0);
+  for (const id of ['cppTag', 'likeA', 'likeB']) k.set(id, 'on', 0, 0);
+  k.set('database', 'unfold', 0, 0);
+  // your like has crossed the internet: the camera travels the dotted line to the data centre, which unfolds into a table
+  k.set('road', 'dot', [W, 'crossed'], 1); k.drive('road', 'k', [W, 'crossed'], 0, 1, 2.4, 'eio');
+  k.keys('camera', 'orbit', [W, 'By'], 3.6, [[0, null], [.35, O([ANTENNA.x + 40, 0, -110], -4, 56, 900)], [1, O([DESK.datacentre.x + 60, 0, -100], -6, 56, 1000), 'eio']]);
+  const DBV = O([PLACES.database.x + 40, 0, PLACES.database.z + 16], -4, 62, 920), SQLV = O([PLACES.database.x + 30, 0, PLACES.database.z + 70], -4, 62, 1080);
+  k.keys('database', 'at.a', [W, 'permanent'], .05, [[0, 1], [1, 1]]);
+  k.keys('database', 'at.sc', [W, 'permanent'], 1.4, [[0, .3], [1, 1, 'eio']]);
+  k.keys('database', 'at.x', [W, 'permanent'], 1.4, [[0, DESK.datacentre.x + 5], [1, PLACES.database.x, 'eio']]);
+  k.keys('database', 'at.z', [W, 'permanent'], 1.4, [[0, DESK.datacentre.z + 50], [1, PLACES.database.z, 'eio']]);
+  k.set('dc-sql', 'grey', [W, 'permanent'], 0);
+  k.drive('database', 'unfold', [W, 'database'], 0, 1, 1.4, 'linear');
+  k.camTo([W, 'home:'], DBV, 1.6);
+  k.set('road', 'dot', [W, 'database'], 0);
+  // you say what you want: one statement over two lines
+  k.keys('sqlcard', 'at.a', [W, 'language'], .4, [[0, 0], [1, 1]]);
+  k.camTo([W, 'language'], SQLV, 1.4);
+  // it decides how: the engine (written in C++); route A sweeps every row while its counter races; dropped, grey
+  k.drive('cppTag', 'on', [D, 'C++,'], 0, 1, .4, 'eout');
+  k.drive('sqlRoute', 'draw', [D, 'works'], 0, 1, .5, 'eout'); k.set('sqlRoute', 'dot', [D, 'works'], 1); k.drive('sqlRoute', 'k', [D, 'works'], 0, 1, 1, 'eio'); k.set('sqlRoute', 'dot', [D, 'It'], 0); k.set('sqlRoute', 'quiet', [D, 'It'], 1);
+  k.camTo([D, 'It'], DBV, 1.2);
+  k.drive('database', 'sweep', [D, 'check'], 0, .6, 2, 'linear');
+  k.set('database', 'dropA', [D, 'Or'], 1);
+  // route B: the index, three hops down to this video's row
+  [['index', 1], ['reach', 2], ['hops.', 3]].forEach(([w, n]) => k.set('database', 'hops', [D, w], n));
+  // it holds the row: a bracket; two likes arrive together and are taken one after the other: 41 → 42 → 43; TAPS 2 · LIKES +2
+  k.set('database', 'lock', [D, 'holds'], 1);
+  k.drive('likeA', 'on', [D, 'two'], 0, 1, .3); k.drive('likeB', 'on', [D, 'two'], 0, 1, .3);
+  // each like travels into the row's count, one after the other
+  k.keys('likeA', 'at.x', [D, 'instant,'], .6, [[0, null], [1, PLACES.database.x + 105, 'eio']]); k.keys('likeA', 'at.z', [D, 'instant,'], .6, [[0, null], [1, PLACES.database.z - 23, 'eio']]);
+  k.drive('likeA', 'on', [D, 'likes'], 1, 0, .3); k.set('database', 'likes', [D, 'likes'], 42);
+  k.keys('likeB', 'at.x', [D, 'never'], .6, [[0, null], [1, PLACES.database.x + 105, 'eio']]); k.keys('likeB', 'at.z', [D, 'never'], .6, [[0, null], [1, PLACES.database.z - 23, 'eio']]);
+  k.drive('likeB', 'on', [D, 'collide.'], 1, 0, .3); k.set('database', 'likes', [D, 'collide.'], 43); k.set('database', 'ok', [D, 'collide.'], 1);
+  k.drive('right2', 'on', [D, 'lost'], 0, 1, .4);
+  // you described the result; something else wrote the steps: the stack's top card fills: SQL
+  const TOP = O([DESK.stack.x - 15, 0, DESK.stack.z - 60], -4, 62, 620);
+  k.camTo([D, 'You'], TOP, 2.2);
+  k.drive('stack', 'filled', [D, 'else'], 7, 8, .5);
+
+  const lead = (o, p) => k.proj(o, p);
+  k.panel({ on: [W, 'say'], off: [D, 'The'], x: 1140, y: 60, w: 420, n: '', title: 'Say what, not how', lines: ['the database works out the steps'] });
+  k.panel({ on: [D, 'check'], off: [D, 'holds'], x: 1150, y: 80, w: 410, n: '', title: 'Two routes', lines: ['A: every row, 800,000,000 of them', 'B: the index, three hops'] });
+  k.panel({ on: [D, 'holds'], off: [D, 'You'], x: 1150, y: 640, w: 410, n: '', tone: 'right', title: 'The row is held', lines: ['two likes, one after the other'] });
+};
+CHAPTERS.sql.moments = (k) => [k.at(['where-it-lives', 'internet.']).t, k.at(['where-it-lives', 'count.']).t, k.at(['where-it-lives', 'want.']).t + .5, k.at(['it-decides-how', 'how.']).t, k.at(['it-decides-how', 'video.']).t, k.at(['it-decides-how', 'hops.']).t + .4, k.at(['it-decides-how', 'collide.']).t + .4, k.at(['it-decides-how', 'here.']).t, k.at(['it-decides-how', 'steps.']).t + .3];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

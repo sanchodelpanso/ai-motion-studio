@@ -221,6 +221,11 @@ export const TYPES = {
     about: 'JavaScript\'s one runner on a small loop and its queue of task cards (SCROLL, TAP, DONE).', size: [150, 54], params: { tasks: { kind: 'list', default: [] } },
     channels: { done: num(0, 'tasks taken'), away: num(0, 'over 0.5 the TAP card has left'), back: num(0, 'over 0.5 a DONE card has joined the queue'), lap: num(0, 'the runner\'s place, in laps') },
   },
+  database: {
+    about: 'The database: the data-centre inset unfolded into a flat table of videos (thumbnail, title, count; this video\'s row among them), with a planner above: route A sweeping every row, route B the index tree, three hops; a bracket holds the row.',
+    size: [240, 196], params: {},
+    channels: { unfold: num(1, 'the rows appear, 0 → 1'), sweep: num(0, 'route A\'s sweep, 0 → 1'), dropA: num(0, 'over 0.5 route A greyed'), hops: num(0, 'route B, 0 → 3 hops'), lock: num(0, 'over 0.5 the row held'), likes: num(41, 'this video\'s count'), ok: num(0, 'over 0.5 its count green') },
+  },
 };
 
 // ── The key frames: production.heroShots, each a still request built from the desk ──

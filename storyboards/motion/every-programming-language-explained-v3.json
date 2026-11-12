@@ -1718,6 +1718,58 @@
      "about": "the runner's place, in laps"
     }
    }
+  },
+  "database": {
+   "code": {
+    "file": "database.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794442106028
+   },
+   "about": "The database: the data-centre inset unfolded into a flat table of videos (thumbnail, title, count; this video's row among them), with a planner above: route A sweeping every row, route B the index tree, three hops; a bracket holds the row.",
+   "size": [
+    240,
+    196
+   ],
+   "params": {},
+   "channels": {
+    "unfold": {
+     "kind": "number",
+     "default": 1,
+     "about": "the rows appear, 0 → 1"
+    },
+    "sweep": {
+     "kind": "number",
+     "default": 0,
+     "about": "route A's sweep, 0 → 1"
+    },
+    "dropA": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 route A greyed"
+    },
+    "hops": {
+     "kind": "number",
+     "default": 0,
+     "about": "route B, 0 → 3 hops"
+    },
+    "lock": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 the row held"
+    },
+    "likes": {
+     "kind": "number",
+     "default": 41,
+     "about": "this video's count"
+    },
+    "ok": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 its count green"
+    }
+   }
   }
  },
  "sequences": {
@@ -31015,6 +31067,3880 @@
    "overlay": {
     "file": "ships-as-text@ch/overlay.js"
    }
+  },
+  "where-it-lives@ch": {
+   "scene": "where-it-lives",
+   "span": [
+    "where-it-lives",
+    "it-decides-how"
+   ],
+   "length": 40.678,
+   "dim": "3d",
+   "transition": {
+    "kind": "cut",
+    "length": 0
+   },
+   "instances": [
+    {
+     "y": 0,
+     "id": "camera",
+     "type": "camera",
+     "about": "One camera through SQL.",
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": 0
+     },
+     "params": {
+      "orbit": [
+       -475,
+       0,
+       50,
+       -4,
+       62,
+       760,
+       14
+      ]
+     }
+    },
+    {
+     "y": 0,
+     "id": "phone",
+     "type": "phone",
+     "about": "The phone, apart.",
+     "params": {
+      "explode": [
+       -8,
+       58,
+       -26
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": 0
+     }
+    },
+    {
+     "y": 0,
+     "id": "silicon",
+     "type": "silicon",
+     "about": "The silicon, drawn out on the paper.",
+     "params": {
+      "from": [
+       -208,
+       61.8,
+       -40
+      ],
+      "home": [
+       210,
+       0,
+       -30
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -30,
+      "x": 210
+     }
+    },
+    {
+     "y": 0,
+     "id": "stack",
+     "type": "stack",
+     "about": "The stack: the map.",
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": -250
+     }
+    },
+    {
+     "y": 0,
+     "id": "dot",
+     "type": "like",
+     "about": "The like.",
+     "params": {
+      "r": 1.8
+     },
+     "at": {
+      "y": 61.6,
+      "z": -56,
+      "x": 1
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-swift",
+     "type": "callout",
+     "about": "Swift at the display.",
+     "params": {
+      "logo": "swift-logo",
+      "word": "Swift",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 183.5,
+      "z": -78,
+      "x": -140
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-cpp",
+     "type": "callout",
+     "about": "C++ at the frame.",
+     "params": {
+      "logo": "c-logo",
+      "word": "C++",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 124.8,
+      "z": -42,
+      "x": -132
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-c",
+     "type": "callout",
+     "about": "C at the logic board.",
+     "params": {
+      "logo": "c-logo-2",
+      "word": "C",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 60.4,
+      "z": -52,
+      "x": -124
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-asm",
+     "type": "callout",
+     "about": "ASM at the logic board.",
+     "params": {
+      "word": "ASM",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 60.4,
+      "z": 4,
+      "x": -124
+     }
+    },
+    {
+     "y": 0,
+     "id": "dc",
+     "type": "datacentre",
+     "about": "The data centre, far away.",
+     "at": {
+      "y": 0,
+      "z": -150,
+      "x": 640
+     }
+    },
+    {
+     "y": 0,
+     "id": "dc-go",
+     "type": "callout",
+     "params": {
+      "logo": "go-logo",
+      "word": "Go",
+      "w": 62,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 584
+     },
+     "about": "dc-go"
+    },
+    {
+     "y": 0,
+     "id": "dc-sql",
+     "type": "callout",
+     "params": {
+      "word": "SQL",
+      "w": 50,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 645
+     },
+     "about": "dc-sql"
+    },
+    {
+     "y": 0,
+     "id": "dc-py",
+     "type": "callout",
+     "params": {
+      "logo": "python-logo",
+      "word": "Python",
+      "w": 84,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 718
+     },
+     "about": "dc-py"
+    },
+    {
+     "y": 0,
+     "id": "road",
+     "type": "route",
+     "about": "The like's road from the antenna to the data centre.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        -56
+       ],
+       [
+        546,
+        -56
+       ]
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -66,
+      "x": 34
+     }
+    },
+    {
+     "y": 0,
+     "id": "memory",
+     "type": "memtable",
+     "about": "The memory table: the memory package unfolded.",
+     "params": {
+      "rows": [
+       [
+        "38",
+        "00000000",
+        ""
+       ],
+       [
+        "39",
+        "01011000",
+        ""
+       ],
+       [
+        "40",
+        "11100101",
+        ""
+       ],
+       [
+        "41",
+        "10001011",
+        ""
+       ],
+       [
+        "42",
+        "11100100",
+        ""
+       ],
+       [
+        "43",
+        "00000000",
+        ""
+       ],
+       [
+        "44",
+        "00101001",
+        "41"
+       ],
+       [
+        "45",
+        "00101010",
+        "42"
+       ],
+       [
+        "46",
+        "01111001",
+        "you"
+       ],
+       [
+        "47",
+        "01110110",
+        "vid"
+       ],
+       [
+        "48",
+        "00001001",
+        "9:41"
+       ],
+       [
+        "49",
+        "00000000",
+        ""
+       ]
+      ],
+      "blocks": [
+       [
+        2,
+        3,
+        "MACHINE CODE",
+        "grey"
+       ],
+       [
+        6,
+        1,
+        "LIKES",
+        ""
+       ]
+      ],
+      "edits": [
+       [
+        6,
+        "00101010",
+        "42"
+       ]
+      ],
+      "states": [
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ]
+       ],
+       [
+        [
+         7,
+         "01000111",
+         "G"
+        ],
+        [
+         8,
+         "01110010",
+         "r"
+        ],
+        [
+         9,
+         "01100101",
+         "e"
+        ],
+        [
+         10,
+         "01100001",
+         "a"
+        ]
+       ],
+       [
+        [
+         7,
+         "01000111",
+         "G"
+        ],
+        [
+         8,
+         "01110010",
+         "r"
+        ],
+        [
+         9,
+         "01100110",
+         "f"
+        ],
+        [
+         10,
+         "01100001",
+         "a"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "01011000",
+         "old"
+        ],
+        [
+         11,
+         "01110100",
+         "tmp"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "00000000",
+         ""
+        ],
+        [
+         11,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ],
+        [
+         6,
+         "00101011",
+         "43"
+        ]
+       ]
+      ],
+      "blockSets": [
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "A STRANGER'S MESSAGE",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ]
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 445
+     }
+    },
+    {
+     "y": 0,
+     "id": "counter",
+     "type": "counter",
+     "about": "The counter plate.",
+     "at": {
+      "y": 0,
+      "z": 72,
+      "x": 300
+     }
+    },
+    {
+     "y": 0,
+     "id": "bus",
+     "type": "route",
+     "about": "The bus from memory into Core 1.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -22,
+        0
+       ],
+       [
+        -22,
+        141
+       ],
+       [
+        -209,
+        141
+       ],
+       [
+        -209,
+        93
+       ]
+      ],
+      "col": "signal",
+      "r": 0.9,
+      "gap": 2.8,
+      "dotR": 2
+     },
+     "at": {
+      "y": 0,
+      "z": -46,
+      "x": 345
+     }
+    },
+    {
+     "y": 0,
+     "id": "inset",
+     "type": "inset",
+     "about": "The phone inset.",
+     "at": {
+      "y": 0,
+      "z": -212,
+      "x": 360
+     }
+    },
+    {
+     "y": 0,
+     "id": "sheet",
+     "type": "sheet",
+     "about": "The coding sheet.",
+     "params": {
+      "rows": [
+       "11100101",
+       "10001011",
+       "11100100",
+       "01011000",
+       "11010010",
+       "00101001",
+       "10110000",
+       "01100001"
+      ],
+      "first": 40
+     },
+     "at": {
+      "y": 0,
+      "z": 155,
+      "x": 475
+     }
+    },
+    {
+     "y": 0,
+     "id": "listing",
+     "type": "codecard",
+     "about": "The ARM listing.",
+     "params": {
+      "tag": "ARM assembly",
+      "lines": [
+       "LDR w1, [x0]",
+       "ADD w1, w1, #1",
+       "STR w1, [x0]"
+      ],
+      "size": 8
+     },
+     "at": {
+      "y": 0,
+      "z": 165,
+      "x": 185
+     }
+    },
+    {
+     "y": 0,
+     "id": "asm",
+     "type": "assembler",
+     "about": "The assembler.",
+     "params": {
+      "words": [
+       "ADD",
+       "LDR",
+       "STR"
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 160,
+      "x": 322
+     }
+    },
+    {
+     "y": 0,
+     "id": "feed",
+     "type": "route",
+     "about": "The assembler's cells to memory.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        -194
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 160,
+      "x": 380
+     }
+    },
+    {
+     "y": 0,
+     "id": "two",
+     "type": "chipcompare",
+     "about": "Two chip families, a drawing.",
+     "at": {
+      "y": 0,
+      "z": -178,
+      "x": 205
+     }
+    },
+    {
+     "y": 0,
+     "id": "ccard",
+     "type": "codecard",
+     "about": "The line of C.",
+     "params": {
+      "logo": "c-logo-2",
+      "tag": "C",
+      "lines": [
+       "likes = likes + 1;",
+       "free(like);"
+      ],
+      "size": 11
+     },
+     "at": {
+      "y": 0,
+      "z": 255,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "bell",
+     "type": "callout",
+     "about": "When and where C was made.",
+     "params": {
+      "logo": "bell-labs-logo",
+      "lw": 3.2,
+      "word": "1972",
+      "word2": "1985",
+      "w": 130,
+      "d": 34
+     },
+     "at": {
+      "y": 0,
+      "z": 312,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "compiler",
+     "type": "compiler",
+     "about": "The compiler: the chapter's machine, on the paper for the rest of the video.",
+     "at": {
+      "y": 0,
+      "z": 252,
+      "x": 40
+     }
+    },
+    {
+     "y": 0,
+     "id": "exitA",
+     "type": "route",
+     "about": "The compiler's first exit, to the phone's chip.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        -114
+       ],
+       [
+        -80,
+        -114
+       ],
+       [
+        -80,
+        -150
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 204,
+      "x": 100
+     }
+    },
+    {
+     "y": 0,
+     "id": "exitB",
+     "type": "route",
+     "about": "The compiler's second exit, to the Intel column.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        400,
+        0
+       ],
+       [
+        400,
+        -382
+       ],
+       [
+        155,
+        -382
+       ],
+       [
+        155,
+        -398
+       ],
+       [
+        55,
+        -398
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 266,
+      "x": 190
+     }
+    },
+    {
+     "y": 0,
+     "id": "note",
+     "type": "note",
+     "about": "The note: a pointer, a locker number on a slip of paper.",
+     "params": {
+      "address": "47",
+      "to": [
+       -65,
+       18
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 20,
+      "x": 610
+     }
+    },
+    {
+     "y": 0,
+     "id": "kernel",
+     "type": "callout",
+     "about": "The kernel: written in C.",
+     "params": {
+      "logo": "c-logo-2",
+      "word": "Kernel · written in C",
+      "w": 150,
+      "d": 34,
+      "to": [
+       100,
+       -9,
+       4
+      ]
+     },
+     "at": {
+      "y": 69.4,
+      "z": -78,
+      "x": -113
+     }
+    },
+    {
+     "y": 0,
+     "id": "os0",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "linux-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -170
+     }
+    },
+    {
+     "y": 0,
+     "id": "os1",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "android-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -132
+     }
+    },
+    {
+     "y": 0,
+     "id": "os2",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "apple-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -94
+     }
+    },
+    {
+     "y": 0,
+     "id": "os3",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "windows-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -56
+     }
+    },
+    {
+     "y": 0,
+     "id": "spec",
+     "type": "spec",
+     "about": "The Video spec card: a thing, not numbers.",
+     "at": {
+      "y": 0,
+      "z": 400,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "match",
+     "type": "match",
+     "about": "FROM C and FROM C++: the same cells.",
+     "at": {
+      "y": 0,
+      "z": 340,
+      "x": 300
+     }
+    },
+    {
+     "y": 0,
+     "id": "runtime",
+     "type": "runtime",
+     "about": "The runtime: a rail on the memory table with its collector.",
+     "params": {
+      "keep": [
+       7,
+       8,
+       9,
+       10
+      ],
+      "drop": [
+       1,
+       11
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 553
+     }
+    },
+    {
+     "y": 0,
+     "id": "tabs",
+     "type": "tabs",
+     "about": "Java, C#, Kotlin, Go.",
+     "at": {
+      "y": 0,
+      "z": 520,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "strip",
+     "type": "strip",
+     "about": "The frame strip: time.",
+     "params": {
+      "drop": [
+       10,
+       11
+      ],
+      "barAt": 10
+     },
+     "at": {
+      "y": 0,
+      "z": -140,
+      "x": 470
+     }
+    },
+    {
+     "y": 0,
+     "id": "gauge",
+     "type": "gauge",
+     "about": "Memory: program and runtime.",
+     "at": {
+      "y": 0,
+      "z": 20,
+      "x": 690
+     }
+    },
+    {
+     "y": 0,
+     "id": "runners",
+     "type": "runners",
+     "about": "Go's runners at the data centre.",
+     "at": {
+      "y": 0,
+      "z": -150,
+      "x": 790
+     }
+    },
+    {
+     "y": 0,
+     "id": "rustcard",
+     "type": "codecard",
+     "about": "The program with two writers, in Rust; its corrections as versions.",
+     "params": {
+      "logo": "rust-logo",
+      "tag": "Rust",
+      "lines": [
+       "let a = &mut likes;",
+       "let b = &mut likes;",
+       "*a += 1;  *b += 1;"
+      ],
+      "versions": [
+       [
+        "let a = &mut likes;",
+        "// one writer only",
+        "*a += 1;  *b += 1;"
+       ],
+       [
+        "let a = &mut likes;",
+        "// one writer only",
+        "*a += 1;"
+       ],
+       [
+        "let a = &mut likes;",
+        "*a += 1;",
+        "drop(a);  // done"
+       ]
+      ],
+      "size": 9.5
+     },
+     "at": {
+      "y": 0,
+      "z": 395,
+      "x": -20
+     }
+    },
+    {
+     "y": 0,
+     "id": "life",
+     "type": "lifetime",
+     "about": "The note outliving its block.",
+     "at": {
+      "y": 0,
+      "z": 490,
+      "x": 120
+     }
+    },
+    {
+     "y": 0,
+     "id": "bars",
+     "type": "bars",
+     "about": "Android memory-safety bugs, 2019 → 2024.",
+     "at": {
+      "y": 0,
+      "z": 270,
+      "x": 700
+     }
+    },
+    {
+     "y": 0,
+     "id": "browser",
+     "type": "browser",
+     "about": "The browser card and its JavaScript engine.",
+     "at": {
+      "y": 0,
+      "z": -40,
+      "x": -470
+     }
+    },
+    {
+     "y": 0,
+     "id": "queue",
+     "type": "queue",
+     "about": "One runner, one queue.",
+     "at": {
+      "y": 0,
+      "z": 70,
+      "x": -470,
+      "sc": 1.5
+     }
+    },
+    {
+     "y": 0,
+     "id": "jscard",
+     "type": "codecard",
+     "about": "The JavaScript card, then TypeScript's.",
+     "params": {
+      "logo": "javascript-logo",
+      "tag": "JavaScript",
+      "lines": [
+       "likes = \"41\"",
+       "likes = likes + 1",
+       "→ \"411\""
+      ],
+      "result": "wrong",
+      "versions": [
+       [
+        "let likes: number = \"41\"",
+        "likes = likes + 1",
+        "→ ?"
+       ],
+       [
+        "let likes: number = 41",
+        "likes = likes + 1",
+        "→ 42"
+       ],
+       [
+        "let likes = 41",
+        "likes = likes + 1",
+        "→ 42"
+       ]
+      ],
+      "size": 10,
+      "w": 230
+     },
+     "at": {
+      "y": 0,
+      "z": -335,
+      "x": 330
+     }
+    },
+    {
+     "y": 0,
+     "id": "database",
+     "type": "database",
+     "about": "The database: a table of videos with its planner and index.",
+     "at": {
+      "y": 0,
+      "z": 40,
+      "x": 900
+     }
+    },
+    {
+     "y": 0,
+     "id": "sqlcard",
+     "type": "codecard",
+     "about": "One SQL statement: what you want, not how.",
+     "params": {
+      "tag": "SQL",
+      "lines": [
+       "UPDATE videos SET likes = likes + 1",
+       "WHERE id = 'this video'"
+      ],
+      "size": 9.5
+     },
+     "at": {
+      "y": 0,
+      "z": 190,
+      "x": 900
+     }
+    },
+    {
+     "y": 0,
+     "id": "cppTag",
+     "type": "callout",
+     "about": "The database engine is written in C++.",
+     "params": {
+      "logo": "c-logo",
+      "word": "Engine: C++",
+      "w": 100,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -86,
+      "x": 830
+     }
+    },
+    {
+     "y": 0,
+     "id": "likeB",
+     "type": "like",
+     "about": "A second like.",
+     "params": {
+      "r": 3
+     },
+     "at": {
+      "y": 0,
+      "z": 70,
+      "x": 1070
+     }
+    },
+    {
+     "y": 0,
+     "id": "likeA",
+     "type": "like",
+     "about": "A like.",
+     "params": {
+      "r": 3
+     },
+     "at": {
+      "y": 0,
+      "z": 70,
+      "x": 1058
+     }
+    },
+    {
+     "y": 0,
+     "id": "sqlRoute",
+     "type": "route",
+     "about": "The statement into the planner.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -140,
+        0
+       ],
+       [
+        -140,
+        -238
+       ]
+      ],
+      "col": "signal",
+      "r": 0.9,
+      "dotR": 2.6
+     },
+     "at": {
+      "y": 0,
+      "z": 166,
+      "x": 880
+     }
+    },
+    {
+     "y": 0,
+     "id": "right2",
+     "type": "numeral",
+     "about": "Two taps, two likes.",
+     "params": {
+      "text": "TAPS 2 · LIKES +2",
+      "size": 18,
+      "font": "cond",
+      "tone": "right",
+      "w": 170
+     },
+     "at": {
+      "y": 0,
+      "z": 10,
+      "x": 1028
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "database-ok-rest",
+     "target": "database",
+     "verb": "drive",
+     "channel": "ok",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "database-likes-rest",
+     "target": "database",
+     "verb": "drive",
+     "channel": "likes",
+     "from": 41,
+     "to": 41,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "database-lock-rest",
+     "target": "database",
+     "verb": "drive",
+     "channel": "lock",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "database-hops-rest",
+     "target": "database",
+     "verb": "drive",
+     "channel": "hops",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "database-dropA-rest",
+     "target": "database",
+     "verb": "drive",
+     "channel": "dropA",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "sqlRoute-quiet-rest",
+     "target": "sqlRoute",
+     "verb": "drive",
+     "channel": "quiet",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "sqlRoute-dot-rest",
+     "target": "sqlRoute",
+     "verb": "drive",
+     "channel": "dot",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "road-dot-rest",
+     "target": "road",
+     "verb": "drive",
+     "channel": "dot",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "phone-open-1",
+     "target": "phone",
+     "channel": "open",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-clear-2",
+     "target": "phone",
+     "channel": "clear",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-chip-3",
+     "target": "phone",
+     "channel": "chip",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-dieOut-4",
+     "target": "phone",
+     "channel": "dieOut",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-liked-5",
+     "target": "phone",
+     "channel": "liked",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-count-6",
+     "target": "phone",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-cells-7",
+     "target": "silicon",
+     "channel": "cells",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-pat-8",
+     "target": "silicon",
+     "channel": "pat",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-op-9",
+     "target": "silicon",
+     "channel": "op",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-a-10",
+     "target": "silicon",
+     "channel": "a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-b-11",
+     "target": "silicon",
+     "channel": "b",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-res-12",
+     "target": "silicon",
+     "channel": "res",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path-13",
+     "target": "silicon",
+     "channel": "path",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-labels-14",
+     "target": "silicon",
+     "channel": "labels",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dot-on-15",
+     "target": "dot",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "t-swift-grey-16",
+     "target": "t-swift",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-cpp-grey-17",
+     "target": "t-cpp",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-c-grey-18",
+     "target": "t-c",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-asm-grey-19",
+     "target": "t-asm",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-go-grey-20",
+     "target": "dc-go",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-sql-grey-21",
+     "target": "dc-sql",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-py-grey-22",
+     "target": "dc-py",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-named-23",
+     "target": "stack",
+     "channel": "named",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-filled-24",
+     "target": "stack",
+     "channel": "filled",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 7,
+     "to": 7,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-memOut-25",
+     "target": "phone",
+     "channel": "memOut",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-edit-26",
+     "target": "memory",
+     "channel": "edit",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "counter-row-27",
+     "target": "counter",
+     "channel": "row",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "inset-count-28",
+     "target": "inset",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "sheet-words-29",
+     "target": "sheet",
+     "channel": "words",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "bus-quiet-30",
+     "target": "bus",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "feed-quiet-31",
+     "target": "feed",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-run-32",
+     "target": "compiler",
+     "channel": "run",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-ok-33",
+     "target": "compiler",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "two-ok-34",
+     "target": "two",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-blk-35",
+     "target": "memory",
+     "channel": "blk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-36",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "note-stale-37",
+     "target": "note",
+     "channel": "stale",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "exitA-quiet-38",
+     "target": "exitA",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "exitB-quiet-39",
+     "target": "exitB",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "kernel-grey-40",
+     "target": "kernel",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os0-grey-41",
+     "target": "os0",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os1-grey-42",
+     "target": "os1",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os2-grey-43",
+     "target": "os2",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os3-grey-44",
+     "target": "os3",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "bell-alt-45",
+     "target": "bell",
+     "channel": "alt",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-extra-46",
+     "target": "compiler",
+     "channel": "extra",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "note-harm-47",
+     "target": "note",
+     "channel": "harm",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-src-48",
+     "target": "compiler",
+     "channel": "src",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-dissolve-49",
+     "target": "compiler",
+     "channel": "dissolve",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-slide-50",
+     "target": "match",
+     "channel": "slide",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-ok-51",
+     "target": "match",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-obj-52",
+     "target": "match",
+     "channel": "obj",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-ghost-53",
+     "target": "match",
+     "channel": "ghost",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "runtime-walk-54",
+     "target": "runtime",
+     "channel": "walk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "runners-go-55",
+     "target": "runners",
+     "channel": "go",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1.3,
+     "to": 1.3,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-56",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 8,
+     "to": 8,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-blk-57",
+     "target": "memory",
+     "channel": "blk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "note-harm-58",
+     "target": "note",
+     "channel": "harm",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "ccard-strike-59",
+     "target": "ccard",
+     "channel": "strike",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-go-grey-60",
+     "target": "dc-go",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-gate-61",
+     "target": "compiler",
+     "channel": "gate",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-pass-62",
+     "target": "compiler",
+     "channel": "pass",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-63",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 9,
+     "to": 9,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-ver-64",
+     "target": "rustcard",
+     "channel": "ver",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-fixes-65",
+     "target": "rustcard",
+     "channel": "fixes",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "runtime-off-66",
+     "target": "runtime",
+     "channel": "off",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-count-67",
+     "target": "browser",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 9,
+     "to": 9,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-hot-68",
+     "target": "browser",
+     "channel": "hot",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-stamp-69",
+     "target": "browser",
+     "channel": "stamp",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-skip-70",
+     "target": "browser",
+     "channel": "skip",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-speed-71",
+     "target": "browser",
+     "channel": "speed",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0.85,
+     "to": 0.85,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-read-72",
+     "target": "browser",
+     "channel": "read",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "jscard-ver-73",
+     "target": "jscard",
+     "channel": "ver",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "jscard-fix-74",
+     "target": "jscard",
+     "channel": "fix",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "queue-done-75",
+     "target": "queue",
+     "channel": "done",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "queue-back-76",
+     "target": "queue",
+     "channel": "back",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "sqlRoute-draw-77",
+     "target": "sqlRoute",
+     "channel": "draw",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "database-ata-78",
+     "target": "database",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "sqlcard-ata-79",
+     "target": "sqlcard",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "right2-on-80",
+     "target": "right2",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "cppTag-on-81",
+     "target": "cppTag",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "likeA-on-82",
+     "target": "likeA",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "likeB-on-83",
+     "target": "likeB",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "database-unfold-84",
+     "target": "database",
+     "channel": "unfold",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "road-dot-85",
+     "target": "road",
+     "channel": "dot",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 5,
+      "said": "crossed",
+      "lead": 0,
+      "by": "hand",
+      "at": 1.342
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/5",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "road-k-86",
+     "target": "road",
+     "channel": "k",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 5,
+      "said": "crossed",
+      "lead": 0,
+      "by": "hand",
+      "at": 1.342
+     },
+     "length": 2.4,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/5",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "camera-orbit-87",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 0,
+      "said": "By",
+      "lead": 0,
+      "by": "hand",
+      "at": 0.1
+     },
+     "length": 3.6,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       0.35,
+       [
+        74,
+        0,
+        -110,
+        -4,
+        56,
+        900,
+        14
+       ]
+      ],
+      [
+       1,
+       [
+        700,
+        0,
+        -100,
+        -6,
+        56,
+        1000,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "database-ata-88",
+     "target": "database",
+     "channel": "at.a",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 11,
+      "said": "permanent",
+      "lead": 0,
+      "by": "hand",
+      "at": 3.344
+     },
+     "length": 0.05,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/11",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "database-atsc-89",
+     "target": "database",
+     "channel": "at.sc",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 11,
+      "said": "permanent",
+      "lead": 0,
+      "by": "hand",
+      "at": 3.344
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/11",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       1,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "database-atx-90",
+     "target": "database",
+     "channel": "at.x",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 11,
+      "said": "permanent",
+      "lead": 0,
+      "by": "hand",
+      "at": 3.344
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/11",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       645
+      ],
+      [
+       1,
+       900,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "database-atz-91",
+     "target": "database",
+     "channel": "at.z",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 11,
+      "said": "permanent",
+      "lead": 0,
+      "by": "hand",
+      "at": 3.344
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/11",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       -100
+      ],
+      [
+       1,
+       40,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "dc-sql-grey-92",
+     "target": "dc-sql",
+     "channel": "grey",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 11,
+      "said": "permanent",
+      "lead": 0,
+      "by": "hand",
+      "at": 3.344
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/11",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "database-unfold-93",
+     "target": "database",
+     "channel": "unfold",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 14,
+      "said": "database",
+      "lead": 0,
+      "by": "hand",
+      "at": 4.966
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/14",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-94",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 12,
+      "said": "home:",
+      "lead": 0,
+      "by": "hand",
+      "at": 3.844
+     },
+     "length": 1.6,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/12",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        940,
+        0,
+        56,
+        -4,
+        62,
+        920,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "road-dot-95",
+     "target": "road",
+     "channel": "dot",
+     "start": {
+      "part": "p2801",
+      "scene": "where-it-lives",
+      "word": 14,
+      "said": "database",
+      "lead": 0,
+      "by": "hand",
+      "at": 4.966
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "where-it-lives/p2801/14",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "sqlcard-ata-96",
+     "target": "sqlcard",
+     "channel": "at.a",
+     "start": {
+      "part": "p2802",
+      "scene": "where-it-lives",
+      "word": 2,
+      "said": "language",
+      "lead": 0,
+      "by": "hand",
+      "at": 8.791
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "where-it-lives/p2802/2",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "camera-orbit-97",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2802",
+      "scene": "where-it-lives",
+      "word": 2,
+      "said": "language",
+      "lead": 0,
+      "by": "hand",
+      "at": 8.791
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "where-it-lives/p2802/2",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        930,
+        0,
+        110,
+        -4,
+        62,
+        1080,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "cppTag-on-98",
+     "target": "cppTag",
+     "channel": "on",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 6,
+      "said": "C++,",
+      "lead": 0,
+      "by": "hand",
+      "at": 19.387
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/6",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "sqlRoute-draw-99",
+     "target": "sqlRoute",
+     "channel": "draw",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 7,
+      "said": "works",
+      "lead": 0,
+      "by": "hand",
+      "at": 20.667
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/7",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "sqlRoute-dot-100",
+     "target": "sqlRoute",
+     "channel": "dot",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 7,
+      "said": "works",
+      "lead": 0,
+      "by": "hand",
+      "at": 20.667
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/7",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "sqlRoute-k-101",
+     "target": "sqlRoute",
+     "channel": "k",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 7,
+      "said": "works",
+      "lead": 0,
+      "by": "hand",
+      "at": 20.667
+     },
+     "length": 1,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/7",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "sqlRoute-dot-102",
+     "target": "sqlRoute",
+     "channel": "dot",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 11,
+      "said": "It",
+      "lead": 0,
+      "by": "hand",
+      "at": 22.368
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/11",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "sqlRoute-quiet-103",
+     "target": "sqlRoute",
+     "channel": "quiet",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 11,
+      "said": "It",
+      "lead": 0,
+      "by": "hand",
+      "at": 22.368
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/11",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-104",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 11,
+      "said": "It",
+      "lead": 0,
+      "by": "hand",
+      "at": 22.368
+     },
+     "length": 1.2,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/11",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        940,
+        0,
+        56,
+        -4,
+        62,
+        920,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "database-sweep-105",
+     "target": "database",
+     "channel": "sweep",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 13,
+      "said": "check",
+      "lead": 0,
+      "by": "hand",
+      "at": 22.688
+     },
+     "length": 2,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/13",
+     "verb": "drive",
+     "from": 0,
+     "to": 0.6,
+     "ease": "linear"
+    },
+    {
+     "id": "database-dropA-106",
+     "target": "database",
+     "channel": "dropA",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 19,
+      "said": "Or",
+      "lead": 0,
+      "by": "hand",
+      "at": 25.35
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/19",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "database-hops-107",
+     "target": "database",
+     "channel": "hops",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 24,
+      "said": "index",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.29
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/24",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "database-hops-108",
+     "target": "database",
+     "channel": "hops",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 26,
+      "said": "reach",
+      "lead": 0,
+      "by": "hand",
+      "at": 27.071
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/26",
+     "verb": "drive",
+     "from": 2,
+     "to": 2,
+     "ease": "linear"
+    },
+    {
+     "id": "database-hops-109",
+     "target": "database",
+     "channel": "hops",
+     "start": {
+      "part": "p2901",
+      "scene": "it-decides-how",
+      "word": 30,
+      "said": "hops.",
+      "lead": 0,
+      "by": "hand",
+      "at": 28.312
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2901/30",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "database-lock-110",
+     "target": "database",
+     "channel": "lock",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 2,
+      "said": "holds",
+      "lead": 0,
+      "by": "hand",
+      "at": 29.673
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/2",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "likeA-on-111",
+     "target": "likeA",
+     "channel": "on",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 9,
+      "said": "two",
+      "lead": 0,
+      "by": "hand",
+      "at": 31.937
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/9",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "likeB-on-112",
+     "target": "likeB",
+     "channel": "on",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 9,
+      "said": "two",
+      "lead": 0,
+      "by": "hand",
+      "at": 31.937
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/9",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "likeA-atx-113",
+     "target": "likeA",
+     "channel": "at.x",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 7,
+      "said": "instant,",
+      "lead": 0,
+      "by": "hand",
+      "at": 30.775
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/7",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       1005,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "likeA-atz-114",
+     "target": "likeA",
+     "channel": "at.z",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 7,
+      "said": "instant,",
+      "lead": 0,
+      "by": "hand",
+      "at": 30.775
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/7",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       17,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "likeA-on-115",
+     "target": "likeA",
+     "channel": "on",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 10,
+      "said": "likes",
+      "lead": 0,
+      "by": "hand",
+      "at": 32.177
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/10",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "database-likes-116",
+     "target": "database",
+     "channel": "likes",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 10,
+      "said": "likes",
+      "lead": 0,
+      "by": "hand",
+      "at": 32.177
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/10",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "likeB-atx-117",
+     "target": "likeB",
+     "channel": "at.x",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 12,
+      "said": "never",
+      "lead": 0,
+      "by": "hand",
+      "at": 32.778
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/12",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       1005,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "likeB-atz-118",
+     "target": "likeB",
+     "channel": "at.z",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 12,
+      "said": "never",
+      "lead": 0,
+      "by": "hand",
+      "at": 32.778
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/12",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       17,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "likeB-on-119",
+     "target": "likeB",
+     "channel": "on",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 13,
+      "said": "collide.",
+      "lead": 0,
+      "by": "hand",
+      "at": 33.059
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/13",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "database-likes-120",
+     "target": "database",
+     "channel": "likes",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 13,
+      "said": "collide.",
+      "lead": 0,
+      "by": "hand",
+      "at": 33.059
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/13",
+     "verb": "drive",
+     "from": 43,
+     "to": 43,
+     "ease": "linear"
+    },
+    {
+     "id": "database-ok-121",
+     "target": "database",
+     "channel": "ok",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 13,
+      "said": "collide.",
+      "lead": 0,
+      "by": "hand",
+      "at": 33.059
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/13",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "right2-on-122",
+     "target": "right2",
+     "channel": "on",
+     "start": {
+      "part": "p2902",
+      "scene": "it-decides-how",
+      "word": 15,
+      "said": "lost",
+      "lead": 0,
+      "by": "hand",
+      "at": 34.421
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "it-decides-how/p2902/15",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "camera-orbit-123",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p2903",
+      "scene": "it-decides-how",
+      "word": 0,
+      "said": "You",
+      "lead": 0,
+      "by": "hand",
+      "at": 37.046
+     },
+     "length": 2.2,
+     "by": "hand",
+     "moment": "it-decides-how/p2903/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        -265,
+        0,
+        -60,
+        -4,
+        62,
+        620,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "stack-filled-124",
+     "target": "stack",
+     "channel": "filled",
+     "start": {
+      "part": "p2903",
+      "scene": "it-decides-how",
+      "word": 5,
+      "said": "else",
+      "lead": 0,
+      "by": "hand",
+      "at": 39.22
+     },
+     "length": 0.5,
+     "by": "hand",
+     "moment": "it-decides-how/p2903/5",
+     "verb": "drive",
+     "from": 7,
+     "to": 8,
+     "ease": "eio"
+    }
+   ],
+   "made": {
+    "by": "hand",
+    "at": 1794442437956,
+    "notes": "Chapter sql as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
+   },
+   "overlay": {
+    "file": "where-it-lives@ch/overlay.js"
+   }
   }
  },
  "look": {
@@ -34273,6 +38199,8 @@
   "ships-as-text": "ships-as-text@ch",
   "learns-while-running": "ships-as-text@ch",
   "four-eleven": "ships-as-text@ch",
-  "never-waits": "ships-as-text@ch"
+  "never-waits": "ships-as-text@ch",
+  "where-it-lives": "where-it-lives@ch",
+  "it-decides-how": "where-it-lives@ch"
  }
 }
