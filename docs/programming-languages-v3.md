@@ -14,6 +14,32 @@ It replaces v2's row of eight sockets, the pixel fire and the one-shot staging. 
 of v2: the opening showed nothing to stay for, only the camera moved, new ideas arrived as labelled boxes, and type was
 too small for a phone. v3 is judged on those four things first.
 
+## The 15-minute rewrite (2026-11-12)
+
+The creator rewrote the script at 15 minutes and 40 scenes (voiced at 13:34, Kokoro af_heart 0.82, 152 words a
+minute). The 10:49 cut told seven mechanisms in one sentence each; the new cut shows each one working or failing:
+jumps by row number breaking when rows are inserted (assembly), scratchpad rows versus lockers (why C needs pointers),
+a C++ call compiled away into plain C, and templates, bytecode and runtimes, Swift's reference counter and Go's
+scheduler, Rust freeing at the end of a scope, and immutable pipelines. The plan is data in `scripts/v3-plan.mjs`
+(`put` writes it, `restore` puts the visual notes back if a voice run cuts them, `check` prints the lengths). The board,
+its parts and its desk stay; the takes of chapters 2–11 are superseded and get rebuilt on the new words.
+
+The look changed with it (the creator's Switch teardown page and their blue blueprint picture):
+
+- **Blueprint blue.** A blue sheet with a faint pale grid; ink is pale. Hardware stays 3D in real colours. Flat
+  drawings come in two kinds: blueprint line drawings, and flat filled illustrations with dimension lines and arrows.
+- **Type is split.** Explanation (headings, callouts, notes, panels) is flat to the screen; a label that belongs to a
+  part or a cell lies on that face in perspective. This replaces "all type flat to the screen".
+- **Horizontal explodes.** The phone lies flat for the tap, then stands up and comes apart sideways into three standing
+  layers, each a language: display (Swift), logic board with the SoC (C and C++), and the bottom layer, the case with
+  its battery, camera module, USB-C port, 5G modem and Wi-Fi module (assembly, for driver-like code). No glass layer.
+  Everything else that opens slides apart sideways too.
+- **3D → flat by camera move.** Where a flat drawing explains better (Core 1, the memory array, the crate, the index
+  tree, the GPU block), the camera goes square-on and the object itself becomes the drawing. Never a drawing from
+  nowhere.
+
+The rules are in the board's decisions file; the brief's notes say the same for the planner.
+
 ## Where everything is
 
 | What | Where |
