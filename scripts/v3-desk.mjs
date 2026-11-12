@@ -27,8 +27,8 @@ export const DESK = {
   memory: { x: 445, z: -10 },                  // the memory table (180 × 144), right of the silicon
   note: { x: 610, z: 20 },                     // the note, on clear paper right of the memory table
   cards: { x: -10, z: 190 },                   // code cards and the compiler, in front of the phone
-  jsCard: { x: 330, z: -330 },                 // the JavaScript card, behind the phone inset
-  ruleCard: { x: 40, z: -175 },                // the GPU's rule card, behind the phone
+  jsCard: { x: 330, z: -335 },                 // the JavaScript card, behind the phone inset
+  ruleCard: { x: 110, z: -215 },               // the GPU's rule card, behind the phone
   pixels: { x: 470, z: -205 },                 // the display's pixel grid, right of the phone inset
   strip: { x: 470, z: -160 },                  // the frame strip, under the pixel grid
   stack: { x: -250, z: 0 },                    // the stack of trade cards, left
@@ -211,6 +211,15 @@ export const TYPES = {
     about: 'Two bars with large numerals, before and after, and one small line under them.', size: [140, 120],
     params: { a: { kind: 'number', default: 76 }, b: { kind: 'number', default: 24 }, from: { kind: 'text', default: '2019' }, to: { kind: 'text', default: '2024' }, sub: { kind: 'text', default: 'ANDROID MEMORY-SAFETY BUGS' } },
     channels: { grow: num(1, 'the second bar falls to its value, 0 → 1') },
+  },
+  browser: {
+    about: 'A browser card beside the phone: the same YouTube page in a window, and the JavaScript engine inside it reading the text it was sent word by word, counting the loop, stamping it into cells, a speed gauge.',
+    size: [190, 120], params: {},
+    channels: { text: num(1, 'over 0.5 the text has arrived'), read: num(-1, 'the word the reading head is on'), count: num(0, 'the loop\'s count'), hot: num(0, 'over 0.5 the loop in orange'), stamp: num(0, 'over 0.5 the loop stamped into cells'), skip: num(0, 'over 0.5 the head passes the loop by'), speed: num(.2, 'the gauge\'s needle, 0 → 1'), scroll: num(0, 'the page\'s scroll'), liked: num(1, 'over 0.5 the thumb filled'), likes: num(42, 'the page\'s like count'), dim: num(0, 'over 0.5 the engine greyed') },
+  },
+  queue: {
+    about: 'JavaScript\'s one runner on a small loop and its queue of task cards (SCROLL, TAP, DONE).', size: [150, 54], params: { tasks: { kind: 'list', default: [] } },
+    channels: { done: num(0, 'tasks taken'), away: num(0, 'over 0.5 the TAP card has left'), back: num(0, 'over 0.5 a DONE card has joined the queue'), lap: num(0, 'the runner\'s place, in laps') },
   },
 };
 

@@ -17,10 +17,10 @@ function build(p) {
       c.fillStyle = '#e3ded2'; c.fillRect(4, top - 1, cw - 8, .4);
     }
     (versions[Math.min(versions.length - 1, s.ver || 0)] || lines).forEach((l, i) => {
-      if (i === lines.length - 1 && p.result && !s.out) return;
+      if (i === lines.length - 1 && p.result && !s.out && !(s.ver > 0)) return;
       const y = top + 3 + (i + .78) * size * 1.55;
       if (s.glow === i) { c.fillStyle = P.signalSoft; c.fillRect(3, y - size * 1.08, cw - 6, size * 1.5); }
-      const res = i === lines.length - 1 && p.result;
+      const res = i === lines.length - 1 && p.result && !(s.ver > 0);
       txt(c, l, 6, y, size, { font: 'mono', weight: 500, col: res ? ({ wrong: P.wrong, right: P.right }[p.result] || P.ink) : ({ wrong: P.wrong, right: P.right }[p.tone] || (s.fixed?.includes?.(i) ? P.right : P.ink)), max: cw - 12 });
       if (s.strike === i) { c.strokeStyle = P.wrong; c.lineWidth = size * .14; c.beginPath(); c.moveTo(5, y - size * .32); c.lineTo(Math.min(cw - 5, 8 + l.length * size * .6), y - size * .32); c.stroke(); }
       for (const [row, col] of [[s.mark, P.wrong], [s.fix, P.right]]) if (row === i) { c.strokeStyle = col; c.lineWidth = size * .12; c.beginPath(); for (let x = 6; x < Math.min(cw - 6, 6 + l.length * size * .6); x += size * .5) { c.lineTo(x, y + size * .3 + (Math.floor(x / (size * .5)) % 2 ? size * .14 : 0)); } c.stroke(); }

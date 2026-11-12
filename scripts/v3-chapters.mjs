@@ -62,7 +62,7 @@ function afterHook(k) {
 const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
 const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
 export const PLACES = {
-  ccard: { x: -205, z: 255 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
+  ccard: { x: -205, z: 255 }, browser: { x: -470, z: -40 }, queue: { x: -470, z: 70 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
   kernel: { x: -110, z: -150 },
 };
 function persist(k, chapter) {
@@ -102,6 +102,15 @@ function persist(k, chapter) {
   if (!after('rust')) return;
   rustNodes(k);
   k.set('compiler', 'gate', 0, 1); k.set('compiler', 'pass', 0, 1); k.set('memory', 'state', 0, 9); k.set('rustcard', 'ver', 0, 3); k.set('rustcard', 'fixes', 0, 3); k.set('runtime', 'off', 0, 0);
+  if (!after('js')) return;
+  jsNodes(k);
+  for (const [ch, v] of [['count', 9], ['hot', 1], ['stamp', 1], ['skip', 1], ['speed', .85], ['read', -1]]) k.set('browser', ch, 0, v);
+  k.set('jscard', 'ver', 0, 3); k.set('jscard', 'fix', 0, -1); k.set('queue', 'done', 0, 3); k.set('queue', 'back', 0, 0);
+}
+function jsNodes(k) {
+  k.add({ id: 'browser', type: 'browser', about: 'The browser card and its JavaScript engine.', at: PLACES.browser });
+  k.add({ id: 'queue', type: 'queue', about: 'One runner, one queue.', at: { ...PLACES.queue, sc: 1.5 } });
+  k.add({ id: 'jscard', type: 'codecard', about: 'The JavaScript card, then TypeScript\'s.', params: { logo: 'javascript-logo', tag: 'JavaScript', lines: ['likes = "41"', 'likes = likes + 1', '→ "411"'], result: 'wrong', versions: [['let likes: number = "41"', 'likes = likes + 1', '→ ?'], ['let likes: number = 41', 'likes = likes + 1', '→ 42'], ['let likes = 41', 'likes = likes + 1', '→ 42']], size: 10, w: 230 }, at: { x: DESK.jsCard.x, z: DESK.jsCard.z } });
 }
 function rustNodes(k) {
   k.add({ id: 'rustcard', type: 'codecard', about: 'The program with two writers, in Rust; its corrections as versions.', params: { logo: 'rust-logo', tag: 'Rust', lines: ['let a = &mut likes;', 'let b = &mut likes;', '*a += 1;  *b += 1;'], versions: [['let a = &mut likes;', '// one writer only', '*a += 1;  *b += 1;'], ['let a = &mut likes;', '// one writer only', '*a += 1;'], ['let a = &mut likes;', '*a += 1;', 'drop(a);  // done']], size: 9.5 }, at: PLACES.rustcard });
@@ -708,5 +717,83 @@ CHAPTERS.rust = (k) => {
   k.panel({ on: [P3, 'examiner.'], off: [P3, 'But'], x: 1060, y: 640, w: 480, n: '', title: 'A strict examiner', lines: ['longer to learn, longer to write'], lead: lead(REF, [PLACES.rustcard.x, 0, PLACES.rustcard.z]) });
 };
 CHAPTERS.rust.moments = (k) => [k.at(['two-at-once', 'instant.']).t, k.at(['two-at-once', 'one.']).t, k.at(['two-at-once', 'gone.']).t + .4, k.at(['the-rule', 'compiler.']).t, k.at(['the-rule', 'once,']).t, k.at(['the-rule', 'both.']).t + .3, k.at(['refused', 'line.']).t, k.at(['refused', 'block.']).t, k.at(['refused', 'runs.']).t, k.at(['the-price', 'examiner.']).t, k.at(['the-price', 'most.']).t + .4, k.at(['the-price', 'quarter.']).t + .2];
+
+CHAPTERS.js = (k) => {
+  const S = 'ships-as-text', L2 = 'learns-while-running', F = 'four-eleven', N = 'never-waits';
+  const STACK = O([DESK.stack.x - 5, 0, DESK.stack.z + 5], -4, 62, 520), STACK7 = O([DESK.stack.x - 5, 0, DESK.stack.z - 30], -4, 62, 520);
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through JavaScript and TypeScript.', at: { x: 0, y: 0 }, params: { orbit: STACK } });
+  persist(k, 'js'); jsNodes(k);
+  k.add({ id: 'jsline', type: 'codecard', about: 'The like button as plain text, travelling from the data centre.', params: { logo: 'javascript-logo', tag: 'JavaScript', lines: ['button.onclick = () =>', '  likes = likes + 1'], size: 12 }, at: { x: DESK.datacentre.x - 40, z: -122 } });
+  k.add({ id: 'tNum', type: 'callout', params: { word: 'Number?', w: 60, d: 22 }, at: { x: DESK.jsCard.x - 50, z: DESK.jsCard.z - 66 } });
+  k.add({ id: 'tText', type: 'callout', params: { word: 'Text?', w: 50, d: 22 }, at: { x: DESK.jsCard.x + 20, z: DESK.jsCard.z - 66 } });
+  k.add({ id: 'tsTag', type: 'callout', about: 'TypeScript.', params: { logo: 'typescript-logo', word: 'TypeScript', w: 110, d: 28 }, at: { x: DESK.jsCard.x + 90, z: DESK.jsCard.z - 66 } });
+  for (const id of ['browser', 'queue', 'jscard', 'jsline']) hidden(k, id);
+  for (const id of ['tNum', 'tText', 'tsTag']) k.set(id, 'on', 0, 0);
+  for (const [ch, v] of [['text', 0], ['read', -1], ['count', 0], ['speed', .2]]) k.set('browser', ch, 0, v);
+  k.set('jscard', 'out', 0, 0); k.set('stack', 'filled', 0, 6);
+  k.add({ id: 'tapRoad', type: 'route', about: 'The tap\'s way out of the queue, toward the data centre.', params: { points: [[0, 0], [0, 100], [330, 100]], col: 'signal', r: .9, dotR: 3.4 }, at: { x: PLACES.queue.x + 115, z: PLACES.queue.z } });
+  k.set('tapRoad', 'draw', 0, 0);
+  // shipped as text: the compiler on the paper goes dim; a browser card beside the phone, the same page
+  k.camTo([S, 'Everything'], O([PLACES.compiler.x, 0, PLACES.compiler.z - 30], -4, 58, 900), 1.6);
+  k.keys('compiler', 'at.a', [S, 'skips'], .6, [[0, 1], [1, .35]]);
+  const BRW = O([PLACES.browser.x + 40, 0, PLACES.browser.z + 10], -4, 60, 640), ROADV = O([60, 0, -120], -4, 52, 1900);
+  k.keys('browser', 'at.a', [S, 'Open'], .05, [[0, 1], [1, 1]]);
+  k.camTo([S, 'Open'], BRW, 1.4);
+  // the like button arrives as JavaScript: plain text, travelling along the dotted line into it, the camera with it
+  k.keys('jsline', 'at.a', [S, 'arrives'], .05, [[0, 1], [1, 1]]);
+  k.keys('jsline', 'at.x', [S, 'arrives'], 3.6, [[0, DESK.datacentre.x - 40], [.45, ANTENNA.x], [1, PLACES.browser.x + 60, 'eio']]);
+  k.keys('jsline', 'at.z', [S, 'arrives'], 3.6, [[0, -122], [.45, -122], [.75, -180], [1, PLACES.browser.z, 'eio']]);
+  k.keys('camera', 'orbit', [S, 'arrives'], 3.6, [[0, null], [.12, O([DESK.datacentre.x - 60, 0, -112], -4, 58, 520), 'eio'], [.45, O([ANTENNA.x, 0, -112], -4, 58, 520)], [.75, O([(ANTENNA.x + PLACES.browser.x) / 2, 0, -150], -4, 58, 560)], [1, O([PLACES.browser.x + 50, 0, PLACES.browser.z], -4, 58, 520), 'eio']]);
+  k.keys('jsline', 'at.a', [S, 'itself.', 0, .4], .4, [[0, 1], [1, 0]]); k.set('browser', 'text', [S, 'itself.', 0, .4], 1);
+  // an engine inside the browser reads it and runs it: a reading head, word by word
+  k.camTo([S, 'An'], BRW, 1.2);
+  k.drive('browser', 'read', [S, 'reads'], 0, 8.9, 2, 'linear');
+  // reading step by step is slow: the head plods round the loop, its count climbing; the gauge low
+  k.keys('browser', 'read', [L2, 'Reading'], 7, [[0, 9], ...[1, 2, 3, 4, 5, 6].flatMap(i => [[i / 7 - .001, 13.9], [i / 7, 9]]), [1, 13.9]]);
+  k.keys('browser', 'count', [L2, 'Reading'], 7, [[0, 1], ...[1, 2, 3, 4, 5, 6].flatMap(i => [[i / 7 - .001, i], [i / 7, i + 1]]), [1, 7]]);
+  // again and again: past its mark the loop turns orange; compiled into cells, right there; then the head skips it
+  k.set('browser', 'hot', [L2, 'again'], 1); k.set('browser', 'stamp', [L2, 'compiles'], 1);
+  k.set('browser', 'skip', [L2, 'right'], 1); k.drive('browser', 'count', [L2, 'right'], 7, 240, 5.4, 'ein');
+  k.drive('browser', 'speed', [L2, 'right'], .2, .85, 5, 'eio');
+  // four hundred and eleven: the code card, its likes with no label, NUMBER? TEXT?; "41" + 1; the inset's count 411, red
+  const ELEV = O([DESK.inset.x + 5, 0, DESK.inset.z - 72], 0, 60, 800);
+  k.camTo([F, 'The'], ELEV, 1.6);
+  k.keys('jscard', 'at.a', [F, 'price.'], .3, [[0, 0], [1, 1]]);
+  k.drive('tNum', 'on', [F, 'kind'], 0, 1, .3, 'eout'); k.drive('tText', 'on', [F, 'thing'], 0, 1, .3, 'eout');
+  k.set('tNum', 'grey', [F, 'text'], 1);
+  k.set('jscard', 'out', [F, 'four'], 1); k.set('jscard', 'mark', [F, 'four'], 1);
+  k.drive('inset', 'zoom', [F, 'If'], 0, 1, 1.2); k.set('inset', 'count', [F, 'four'], 411); k.set('inset', 'tone', [F, 'four'], 1);
+  // TypeScript adds labels: likes: number; the bad value underlined red before it ships, and corrected
+  for (const id of ['tNum', 'tText']) k.drive(id, 'on', [F, 'TypeScript'], 1, 0, .3);
+  k.drive('tsTag', 'on', [F, 'TypeScript'], 0, 1, .4, 'eout');
+  k.set('jscard', 'ver', [F, 'labels'], 1); k.set('jscard', 'mark', [F, 'labels'], 0);
+  k.set('jscard', 'ver', [F, 'ships.'], 2); k.set('jscard', 'mark', [F, 'ships.'], -1); k.set('jscard', 'fix', [F, 'ships.'], 0);
+  // the labels are erased; plain JavaScript goes out; the count: 42, green; the stack's sixth card fills
+  k.set('jscard', 'ver', [F, 'erased,'], 3); k.set('inset', 'count', [F, 'erased,'], 42); k.set('inset', 'tone', [F, 'erased,'], 2);
+  k.camTo([F, 'plain'], STACK7, 1.1);
+  k.drive('stack', 'filled', [F, 'out.'], 6, 7, .5);
+  // it never waits: one runner, one queue, the subject; the page keeps moving
+  const RUNV = O([PLACES.queue.x - 5, 0, PLACES.queue.z - 20], -4, 62, 760);
+  k.keys('queue', 'at.a', [N, 'One'], .05, [[0, 1], [1, 1]]);
+  k.camTo([N, 'One'], RUNV, 1.4);
+  k.set('inset', 'zoom', [N, 'One'], 0); k.set('inset', 'tone', [N, 'One'], 0);
+  k.drive('queue', 'lap', [N, 'One'], 0, 10, 12, 'linear'); k.drive('browser', 'scroll', [N, 'One'], 0, 600, 12, 'linear');
+  k.set('browser', 'liked', [N, 'One'], 0); k.set('browser', 'likes', [N, 'One'], 41);
+  k.drive('queue', 'done', [N, 'thing'], 0, 2, 2.2, 'linear');
+  // it sends your like: the TAP card leaves as a dot along a dotted line toward the data centre; the runner takes the next SCROLL at once
+  k.set('queue', 'away', [N, 'sends'], 1); k.drive('queue', 'done', [N, 'goes'], 2, 4, 2, 'linear');
+  k.drive('tapRoad', 'draw', [N, 'sends'], 0, 1, .5, 'eout'); k.set('tapRoad', 'dot', [N, 'sends'], 1); k.drive('tapRoad', 'k', [N, 'sends'], 0, 1, 1.6, 'eio');
+  // it picks up the answer: the dot comes back as a DONE card at the queue's tail; the runner takes it; the thumb fills, 42
+  k.drive('tapRoad', 'k', [N, 'page,'], 1, 0, 1, 'eio'); k.set('queue', 'back', [N, 'picks'], 1); k.set('tapRoad', 'dot', [N, 'picks'], 0);
+  k.drive('queue', 'done', [N, 'answer'], 4, 6, 1, 'linear');
+  k.set('browser', 'liked', [N, 'arrives.'], 1); k.set('browser', 'likes', [N, 'arrives.'], 42);
+
+  const lead = (o, p) => k.proj(o, p);
+  k.panel({ on: [S, 'plain'], off: [S, 'An'], x: 60, y: 640, w: 480, n: '', title: 'Shipped as text', lines: ['the source code itself'] });
+  k.panel({ on: [L2, 'again'], off: [F, 'The'], x: 1140, y: 640, w: 420, n: '', title: 'It learns while it runs', lines: ['code that runs often is compiled on the spot'], lead: lead(BRW, [PLACES.browser.x - 20, 0, PLACES.browser.z - 6]) });
+  k.panel({ on: [F, 'eleven.'], off: [F, 'TypeScript'], x: 1100, y: 440, w: 420, n: '', tone: 'wrong', title: '41, as text, plus 1', lines: ['the 1 is glued on the end'] });
+  k.panel({ on: [N, 'never'], off: null, x: 1100, y: 700, w: 440, n: '', title: 'It never waits', lines: ['the page keeps moving while the like is away'] });
+};
+CHAPTERS.js.moments = (k) => [.9, k.at(['ships-as-text', 'browser,']).t + .6, k.at(['ships-as-text', 'plain']).t + .6, k.at(['ships-as-text', 'spot.']).t, k.at(['learns-while-running', 'watches.']).t, k.at(['learns-while-running', 'patterns,']).t, k.at(['learns-while-running', 'speed.']).t, k.at(['four-eleven', 'used.']).t, k.at(['four-eleven', 'eleven.']).t + .3, k.at(['four-eleven', 'ships.']).t, k.at(['never-waits', 'like,']).t + .5, k.at(['never-waits', 'arrives.']).t + .3];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];
