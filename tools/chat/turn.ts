@@ -29,10 +29,8 @@ export function fixerTools(motion: MotionDoc | null): string[] {
   return ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'edit_scene', 'answer_note', 'routes', 'api',
     ...(motion ? ['edit_motion'] : ['edit_drawing', 'edit_shared']), world ? 'still3d' : 'canvas_guide'];
 }
-/** The most one answer may spend, in US dollars (Claude). */
-const TURN_BUDGET = 5;
-/** A review loop's answer goes through a whole chapter, so it has more room. */
-const LOOP_BUDGET = 12;
+// No cap on what one answer spends (removed 2026-11-12 at the creator's ask: a $5 cap cut long passes, like working
+// through a video's comments, into answers that each stopped for "go on"). CLAUDE_MAX_BUDGET_USD still caps it if set.
 
 /** The engine an answer runs on: a review loop's reviewer its own when it has one, else the chat's. */
 export const engineFor = (chat: Pick<Chat, 'engine' | 'loop'>, agent?: LoopAgent): ChatEngine => (agent === 'reviewer' && chat.loop?.reviewer) || chat.engine;
@@ -149,7 +147,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
         });
         return { text: r.text };
       }
-      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), budget: agent ? LOOP_BUDGET : TURN_BUDGET, research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }) });
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }) });
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });
