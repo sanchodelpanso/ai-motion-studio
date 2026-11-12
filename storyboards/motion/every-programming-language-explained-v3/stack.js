@@ -47,32 +47,32 @@ function build(p) {
       c.beginPath(); c.moveTo(xd - 4, y0); c.lineTo(xd + 4, y0); c.moveTo(xd - 4, y1); c.lineTo(xd + 4, y1); c.stroke();
       c.fillStyle = P.ink; c.beginPath(); c.moveTo(xd, y1); c.lineTo(xd - 2.2, y1 + 5.5); c.lineTo(xd + 2.2, y1 + 5.5); c.closePath(); c.fill();
       // upright to the screen: at the arrow's tip, above the column
-      txt(c, 'FURTHER FROM THE CHIP', xd, y1 - 3, 7, { font: 'cond', weight: 700, col: P.ink, align: 'left', base: 'bottom', track: .08 });
+      txt(c, 'FURTHER FROM THE CHIP', xd - 4, y1 - 12, 7, { font: 'cond', weight: 700, col: P.ink, align: 'left', base: 'bottom', track: .08 });
     }
-  }, { ppu: 10, state: { n: 10, named: 0 } });
+  }, { ppu: 10, state: { n: 10, named: 0 }, face: true });
   outlines.position.set((GAP + GW) / 2 - L / 2, .04, 0); g.add(outlines);
   const cards = CARDS.map((k, i) => {
     const q = place(k), tall = k.floor < 0, half = k.half !== undefined;
     const draw = (c, cw, cd, s) => {
-      c.fillStyle = s.lit ? P.signalSoft : s.dim ? '#efece5' : P.card; rr(c, 0, 0, cw, cd, 1.5); c.fill();
-      const ink2 = s.dim ? '#bdbab2' : P.ink, soft = s.dim ? '#cfccc4' : P.inkSoft, sh = s.show ?? 3;
+      c.fillStyle = s.lit ? P.signalSoft : s.dim ? '#c9d3e2' : P.card; rr(c, 0, 0, cw, cd, 1.5); c.fill();
+      const ink2 = s.dim ? '#8796ad' : P.cardInk, soft = s.dim ? '#a7b3c5' : '#4a5f80', GOOD = '#178a50', BAD = '#d23434', sh = s.show ?? 3;
       if (tall) {
         if (sh >= 1) { txt(c, k.name, cw / 2, 18, 13, { font: 'cond', weight: 800, col: ink2, align: 'center' });
         txt(c, 'CUDA · SHADERS', cw / 2, 28, 4.6, { font: 'cond', weight: 800, col: soft, align: 'center', max: cw - 4 }); }
-        if (sh >= 2) ['+ thousands', 'at once'].forEach((l, i) => txt(c, l, cw / 2, 46 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : P.right, align: 'center', max: cw - 4 }));
-        if (sh >= 3) ['− one rule', 'for all'].forEach((l, i) => txt(c, l, cw / 2, 70 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : P.wrong, align: 'center', max: cw - 4 }));
+        if (sh >= 2) ['+ thousands', 'at once'].forEach((l, i) => txt(c, l, cw / 2, 46 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : GOOD, align: 'center', max: cw - 4 }));
+        if (sh >= 3) ['− one rule', 'for all'].forEach((l, i) => txt(c, l, cw / 2, 70 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : BAD, align: 'center', max: cw - 4 }));
       } else if (sh >= 1) {
         let x = 3;
         const ls = k.logos.slice(0, half ? 1 : 5), lsz = k.logos.length > 2 ? 8 : 11;
-        for (const id of ls) { logo(c, id, x, 3, lsz, lsz, s.dim ? '#c9c6be' : undefined); x += lsz + 1.6; }
+        for (const id of ls) { logo(c, id, x, 3, lsz, lsz, s.dim ? '#a7b3c5' : undefined); x += lsz + 1.6; }
         const nameSize = k.name.length > 14 ? 5.2 : half ? 7.4 : 8.6;
         txt(c, k.name, ls.length ? x + 1 : 4, 3 + Math.max(lsz, 9) * .78, nameSize, { font: 'cond', weight: 800, col: ink2, max: cw - x - 4 });
-        if (sh >= 2) txt(c, '+ ' + k.plus, 4, cd - 10.4, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.right, max: cw - 8 });
-        if (sh >= 3) txt(c, '− ' + k.minus, 4, cd - 3.2, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : P.wrong, max: cw - 8 });
+        if (sh >= 2) txt(c, '+ ' + k.plus, 4, cd - 10.4, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : GOOD, max: cw - 8 });
+        if (sh >= 3) txt(c, '− ' + k.minus, 4, cd - 3.2, half ? 4.8 : 6, { font: 'cond', weight: 700, col: s.dim ? soft : BAD, max: cw - 8 });
       }
       if (s.lit) { c.strokeStyle = P.signal; c.lineWidth = 2.6; rr(c, 1.2, 1.2, cw - 2.4, cd - 2.4, 1.5); c.stroke(); }
     };
-    const body = card(q.w, q.d, draw, { ppu: 14, state: {}, t: .7 });
+    const body = card(q.w, q.d, draw, { ppu: 14, state: {}, t: .7, face: true });
     body.position.set(q.x, 0, q.z); g.add(body);
     return { body, print: body.userData.print, i };
   });

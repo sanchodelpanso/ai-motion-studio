@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// Every Programming Language Explained v3 (15-minute rewrite): the board's turn of the Teardown look, as data in the repo.
+// Blueprint paper (creator, 2026-11-12): a saturated blue sheet with a faint pale grid, real hardware in its own colours,
+// pale ink line drawings and flat filled illustrations on the blue, explanation facing the screen, labels on their faces.
+// The code is scripts/v3-look-turn.js (helpers the board owns over the look); palette and tune are here.
+//
+//   node scripts/v3-look.mjs apply     keep it as the board's turn of the look (the turn it had is kept to go back to)
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+const BOARD = 'every-programming-language-explained-v3';
+const API = process.env.API ?? 'http://localhost:5173';
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+
+export const PALETTE = {
+  // the desk: blueprint blue, pale ink
+  paper: '#2f5d9f', grid: '#3f6cad', grid5: '#5280bf',
+  ink: '#f2f6fc', inkSoft: '#c4d4eb', inkFaint: '#8aa6cf', chalk: '#f2f6fc', chalkSoft: '#c4d4eb', edge: '#1b2b44', xline: '#f2f6fc',
+  // white cards and flat filled illustrations (their type is navy)
+  card: '#f4f7fb', cardSide: '#c3d0e3', cardInk: '#16345f', disc: '#0f1c30',
+  fill: '#eaf0f8', fillShade: '#c7d5e9', fillLine: '#16345f',
+  // meaning, bright enough on blue
+  signal: '#ff8a1f', signalHot: '#ffb066', signalSoft: '#ffd3aa', hero: '#ff8a1f', heroSide: '#d4660f',
+  wrong: '#ff5a5a', wrongSoft: '#ffcac6', right: '#3fd68b', rightSoft: '#c9f2dc', blue: '#6fd0ff', blueSoft: '#cdeeff',
+  // hardware (Finish B, kept): a green logic board, black chips and memory, a light phone shell
+  board: '#2f6b48', boardSide: '#1f4a31', boardRim: '#3f8a5e', trace: '#3c7d56', mask: '#29603f',
+  alu: '#d2d6db', aluSide: '#a2a7ae', aluDark: '#7c8189', glass: '#dfe7ec', bezel: '#14161a',
+  siliconSide: '#3f4550', coreSide: '#7f8894', memorySide: '#9a9fa6', batterySide: '#33363c', partSide: '#141518',
+  silicon: '#5e6674', siliconTop: '#8c95a3', core: '#c6ccd4', cache: '#7d8796', memory: '#2f3238', memoryInk: '#e6e7e9',
+};
+export const TUNE = {
+  edge: 0, shadow: .7, shadowSoft: 10, ao: .7, aoRadius: 10,
+  sun: 2.3, sky: 1.35, back: .25, skyColor: '#eef4ff', groundColor: '#3a66a5', sunColor: '#fff7ec', backColor: '#dfe9ff',
+  roughness: .7, metalness: .06, glow: .9, vignette: .32, fogNear: 6000, fogFar: 14000,
+};
+
+if (process.argv[2] === 'apply') {
+  const code = readFileSync(path.join(ROOT, 'scripts/v3-look-turn.js'), 'utf8');
+  const r = await fetch(`${API}/api/storyboards/${BOARD}/motion/look/apply`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ look: { palette: PALETTE, tune: TUNE, code }, name: 'Blueprint: blue paper, real hardware, pale ink' }) });
+  const t = await r.text();
+  console.log(r.status, t.slice(0, 600));
+} else console.log('node scripts/v3-look.mjs apply');

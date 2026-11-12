@@ -40,6 +40,22 @@ The look changed with it (the creator's Switch teardown page and their blue blue
 
 The rules are in the board's decisions file; the brief's notes say the same for the planner.
 
+How it is built (chapter 1 done as the pilot, 2026-11-12):
+
+- **The look's turn** is data in the repo: `scripts/v3-look.mjs` (palette, tune; `apply` keeps it as the board's turn)
+  and `scripts/v3-look-turn.js` (its code: the blue paper, only orange glows, `ink(…, {face: true})` to lift a print's
+  words to the screen, the flat-drawing helpers `bpLine`, `bpArrow`, `bpDim`, `bpHatch`, `bpBox`, navy number discs).
+- **The phone** (`phone.js`): channels `stand` (lying → standing on its bottom edge, leaning back 18°) and `open`
+  (sideways apart, display two steps, board one); `chip` slides the LPDDR5 package off the SoC and out to the side;
+  `modem` lights the modem, Wi-Fi and antenna. `phonePoint` / `at3` in `scripts/v3-desk.mjs` mirror its geometry, so a
+  take can follow any point of any layer (the like's dot rides the page while the phone stands and opens).
+- **3D → flat** is a part's own channel: `silicon.flat` sinks the solid die into the paper while its blueprint drawing,
+  at the same coordinates, comes up through it; Core 1 in the drawing is driven by the same channels (cells, path, op,
+  a, b, res). Pair it with a camera move to square-on (pitch 88).
+- **Chapter 1's take** is `scripts/v3-hook.mjs` (`node scripts/v3-takes.mjs write hook`); the key stills are
+  `node scripts/v3-desk.mjs save tap teardown chip-open die-3d die-mid die-flat stack` ("Blueprint 1 … 5" on the board).
+  Only chapter 1 plays a take; chapters 2–11 show the plan until they are rebuilt (their old takes are still stored).
+
 ## Where everything is
 
 | What | Where |

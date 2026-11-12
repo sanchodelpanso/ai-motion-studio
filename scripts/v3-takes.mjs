@@ -68,8 +68,10 @@ export function takeKit(chapter) {
     if (typeof cue === 'number') return { start: { at: cue }, t: cue, moment: `at-${cue}` };
     if (cue.scene && !cue.text) { const t = sceneAt(cue.scene)[0] + (cue.plus ?? 0); return { start: { at: t }, t, moment: `at-${t.toFixed(2)}` }; }
     const [scene, text, nth] = Array.isArray(cue) ? cue : [cue.scene, cue.text, cue.nth];
-    const w = word(scene, text, nth ?? 0), t = w.t - t0 + (cue.plus ?? 0);
-    return { start: { part: w.part, scene, word: w.word, said: w.said, lead: -(cue.plus ?? 0), by: 'hand', at: +t.toFixed(3) }, t, moment: `${scene}/${w.part}/${w.word}` };
+    // a delay after the word: cue.plus, or an array cue's fourth element (it was read only by overlays before)
+    const plus = Array.isArray(cue) ? (cue[3] ?? 0) : (cue.plus ?? 0);
+    const w = word(scene, text, nth ?? 0), t = w.t - t0 + plus;
+    return { start: { part: w.part, scene, word: w.word, said: w.said, lead: -plus, by: 'hand', at: +t.toFixed(3) }, t, moment: `${scene}/${w.part}/${w.word}` };
   };
   const add = (node) => { instances.push({ y: 0, ...node, at: { y: 0, z: 0, ...node.at }, about: node.about ?? node.id }); return node.id; };
   const clipOf = (target, channel, cue, length, rest) => {
@@ -105,18 +107,19 @@ export function takeKit(chapter) {
 // lines: [text…], big (a large numeral above the title), tone ('' ink | signal | wrong | right), lead: [x, y] (a leader
 // line from the panel's edge to that frame point, ending in a dot)}.
 const OVERLAY_LIB = String.raw`
-const INK = '#2c2e33', SOFT = '#5d6067', TONES = { signal: '#ff7a1a', wrong: '#e0383e', right: '#25a95f', blue: '#2f7fd8' };
+// blueprint (2026-11-12): pale ink on the blue paper, navy discs with white numerals, no plate unless asked
+const INK = '#f2f6fc', SOFT = '#c4d4eb', DISC = '#0f1c30', TONES = { signal: '#ff8a1f', wrong: '#ff5a5a', right: '#3fd68b', blue: '#6fd0ff' };
 const COND = '"Archivo Variable", Archivo, "Arial Narrow", sans-serif', SANS = '"DM Sans Variable", "DM Sans", Archivo, sans-serif', SERIF = '"Source Serif 4 Variable", Georgia, serif';
 function font(c, w, size, fam, cond) { c.font = w + ' ' + size + 'px ' + fam; try { c.fontStretch = cond ? 'condensed' : 'normal'; } catch (e) {} }
 function wrap(c, text, w) { const out = []; let cur = ''; for (const word of String(text).split(' ')) { const t = cur ? cur + ' ' + word : word; if (c.measureText(t).width > w && cur) { out.push(cur); cur = word; } else cur = t; } if (cur) out.push(cur); return out; }
 function panel(c, p, k, dry) {
   const col = TONES[p.tone] || INK, w = p.w || 400;
-  if (!dry && p.plate !== false) { const h = panel(c, p, k, true); c.save(); c.globalAlpha = k; c.fillStyle = '#f2eee4'; const r = 10; c.beginPath(); c.roundRect(p.x - 16, p.y + (1 - k) * 10 - 14, w + 32, h + 22, r); c.fill(); c.restore(); }
+  if (!dry && p.plate === true) { const h = panel(c, p, k, true); c.save(); c.globalAlpha = k * .85; c.fillStyle = 'rgba(16,38,78,.72)'; const r = 10; c.beginPath(); c.roundRect(p.x - 16, p.y + (1 - k) * 10 - 14, w + 32, h + 22, r); c.fill(); c.restore(); }
   if (dry) { c.save(); c.globalAlpha = 0; } else { c.save(); c.globalAlpha = k; } c.translate(p.x, p.y + (1 - k) * 10);
   let y = 0;
   if (p.big) { font(c, 300, p.bigSize || 96, SERIF); c.fillStyle = col; c.textBaseline = 'alphabetic'; c.fillText(p.big, -4, (p.bigSize || 96) * .8); y += (p.bigSize || 96) * .92; }
   const x0 = p.n ? 62 : 0;
-  if (p.n) { c.fillStyle = INK; c.beginPath(); c.arc(22, y + 22, 22, 0, Math.PI * 2); c.fill(); font(c, 800, 26, COND, true); c.fillStyle = '#fbf9f4'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(p.n), 22, y + 23); c.textAlign = 'left'; }
+  if (p.n) { c.fillStyle = DISC; c.beginPath(); c.arc(22, y + 22, 22, 0, Math.PI * 2); c.fill(); c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke(); font(c, 800, 26, COND, true); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(p.n), 22, y + 23); c.textAlign = 'left'; }
   if (p.title) { font(c, 800, p.titleSize || 42, COND, true); c.fillStyle = p.big ? INK : col; c.textBaseline = 'top'; for (const l of wrap(c, String(p.title).toUpperCase(), w - x0)) { c.fillText(l, x0, y + 1); y += (p.titleSize || 42) * 1.04; } y += 6; c.fillStyle = col; c.fillRect(x0, y, 56, 5); y += 18; }
   font(c, 600, p.size || 31, SANS); c.fillStyle = SOFT; c.textBaseline = 'top';
   for (const line of p.lines || []) { for (const l of wrap(c, line, w - x0)) { c.fillText(l, x0, y); y += (p.size || 31) * 1.25; } y += 4; }

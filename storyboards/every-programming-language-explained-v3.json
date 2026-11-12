@@ -6710,6 +6710,167 @@
         "how": "upload",
         "at": 1794511771023
       }
+    },
+    {
+      "id": "blueprint-1-the-tap",
+      "name": "Blueprint 1 · The tap",
+      "kind": "illustration",
+      "description": "The phone lying on blueprint paper with this video's page; the like pressed (no finger): the thumb fills, a ripple, 41 → 42, the like's dot.",
+      "scenes": [
+        "the-tap"
+      ],
+      "format": "jpg",
+      "query": "Blueprint 1 · The tap",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794515194867,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-1-the-tap-mwe00i5z.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 157509,
+        "how": "upload",
+        "at": 1794515194871
+      }
+    },
+    {
+      "id": "blueprint-2-three-layers-seven-languages",
+      "name": "Blueprint 2 · Three layers, seven languages",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Blueprint 2 · Three layers, seven languages",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794515195029,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-2-three-layers-seven-languages-mwe00iag.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 179157,
+        "how": "upload",
+        "at": 1794515195033
+      }
+    },
+    {
+      "id": "blueprint-3-the-soc-opens-sideways",
+      "name": "Blueprint 3 · The SoC opens sideways",
+      "kind": "illustration",
+      "description": "Close on the SoC on the standing logic board: the LPDDR5 memory package slid off it along the board's normal (horizontal), the die bare in its gold frame.",
+      "scenes": [
+        "what-it-reads"
+      ],
+      "format": "jpg",
+      "query": "Blueprint 3 · The SoC opens sideways",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794515195161,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-3-the-soc-opens-sideways-mwe00ie5.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 141456,
+        "how": "upload",
+        "at": 1794515195165
+      }
+    },
+    {
+      "id": "blueprint-4a-the-die-drawn-out-3d",
+      "name": "Blueprint 4a · The die drawn out (3D)",
+      "kind": "illustration",
+      "description": "The die drawn out of the SoC along projection lines and set on the paper enlarged in front of the board: solid, its cores and Core 1's blocks standing.",
+      "scenes": [
+        "what-it-reads"
+      ],
+      "format": "jpg",
+      "query": "Blueprint 4a · The die drawn out (3D)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794515195315,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4a-the-die-drawn-out-3d-mwe00iie.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 186449,
+        "how": "upload",
+        "at": 1794515195319
+      }
+    },
+    {
+      "id": "blueprint-4b-becoming-a-drawing-halfway",
+      "name": "Blueprint 4b · Becoming a drawing (halfway)",
+      "kind": "illustration",
+      "description": "Halfway from 3D to flat: the camera rising toward square-on over Core 1, the blocks sinking, the blueprint coming up through them.",
+      "scenes": [
+        "what-it-reads"
+      ],
+      "format": "jpg",
+      "query": "Blueprint 4b · Becoming a drawing (halfway)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794515195479,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4b-becoming-a-drawing-halfway-mwe00imy.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 172554,
+        "how": "upload",
+        "at": 1794515195483
+      }
+    },
+    {
+      "id": "blueprint-4c-core-1-as-a-drawing-41-1",
+      "name": "Blueprint 4c · Core 1 as a drawing: 41 + 1",
+      "kind": "illustration",
+      "description": "Square-on: Core 1 as a flat blueprint schematic, eight input cells set, the lit path through A and B into ADD, RESULT 42.",
+      "scenes": [
+        "what-it-reads"
+      ],
+      "format": "jpg",
+      "query": "Blueprint 4c · Core 1 as a drawing: 41 + 1",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794515195602,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4c-core-1-as-a-drawing-41-1-mwe00iqg.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 169797,
+        "how": "upload",
+        "at": 1794515195608
+      }
+    },
+    {
+      "id": "blueprint-5-the-stack-waiting",
+      "name": "Blueprint 5 · The stack waiting",
+      "kind": "illustration",
+      "description": "Pulled back over the desk: the phone apart, the die drawn flat on the paper, and the stack's eight empty floors with their names to the left: how much is to come.",
+      "scenes": [
+        "the-question"
+      ],
+      "format": "jpg",
+      "query": "Blueprint 5 · The stack waiting",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794515195817,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-5-the-stack-waiting-mwe00iwd.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 236849,
+        "how": "upload",
+        "at": 1794515195821
+      }
     }
   ],
   "sequence": {

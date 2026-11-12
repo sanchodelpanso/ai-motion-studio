@@ -20,26 +20,53 @@ const CODE = path.join(ROOT, 'storyboards/motion', BOARD);
 const OUT = path.join(ROOT, 'renders/v3-desk');
 
 // ── The desk: every instance's place, in one table ──
+// 15-minute rewrite (2026-11-12): the phone stands up and comes apart sideways into three standing layers (the Switch
+// page's horizontal explode): bottom layer at phone.x, the logic board one spread to its left, the display two. The
+// silicon and the memory table lie on the paper in front of the row; the stack left; the rack right.
 export const DESK = {
-  phone: { x: 0, z: 0 },                       // centre (72 × 150)
-  explode: [-8, 58, -26],                      // one layer's step when the phone is apart (up, a little back and left)
-  silicon: { x: 210, z: -30 },                 // the detail view of the die (220 × 160), right of the phone
-  memory: { x: 445, z: -10 },                  // the memory table (180 × 144), right of the silicon
+  phone: { x: 100, z: 0 },                     // the phone lying for the tap (72 × 150); standing, its bottom edge at z 75
+  spread: 100,                                 // one layer's step sideways (-x) when it is apart
+  explode: [-8, 58, -26],                      // (v3, unused by the phone now)
+  silicon: { x: 10, z: 265 },                  // the die's detail view (220 × 160), on the paper in front of the board
+  memory: { x: 290, z: 265 },                  // the memory table, right of the silicon
+  stack: { x: -300, z: 120 },                  // the stack of trade cards, left of the row
+  rack: { x: 330, z: 10 },                     // the data centre: one black rack, right of the row
   note: { x: 610, z: 20 },                     // the note, on clear paper right of the memory table
   cards: { x: -10, z: 190 },                   // code cards and the compiler, in front of the phone
   jsCard: { x: 330, z: -335 },                 // the JavaScript card, behind the phone inset
   ruleCard: { x: 110, z: -215 },               // the GPU's rule card, behind the phone
   pixels: { x: 470, z: -205 },                 // the display's pixel grid, right of the phone inset
   strip: { x: 470, z: -160 },                  // the frame strip, under the pixel grid
-  stack: { x: -250, z: 0 },                    // the stack of trade cards, left
   inset: { x: 360, z: -212 },                  // the phone inset (72 × 150), upper right
   datacentre: { x: 640, z: -150 },             // the data-centre inset (120 × 80), far right
   numeral: { x: 570, z: 80 },                 // where a chapter's big numeral is printed, right of the memory table
 };
-// the like's road from the antenna (the phone's top right) along a clear lane at z −122 (between the silicon and the
-// cards, inset and strip behind it) to the data centre
-export const ANTENNA = { x: 34, z: -66 };
-export const ROAD = [[0, 0], [0, -56], [DESK.datacentre.x - 60 - ANTENNA.x, -56]];
+// ── The phone's geometry, mirrored from phone.js (layerPose and the stand), so takes can find any point of it ──
+export const PHONE = { W: 72, L: 150, LEAN: 72 * Math.PI / 180, BASE: { bottom: 0, board: 6.2, display: 10 }, RISE: { bottom: 0, board: 7, display: 12 }, STEPS: { bottom: 0, board: 1, display: 2 }, CHIP: [10, -48] };
+export const ease = (k) => { const e = Math.max(0, Math.min(1, k)); return 1 - Math.pow(1 - e, 3); };
+export const eio = (k) => { const e = Math.max(0, Math.min(1, k)); return e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2; };
+function layerPose(k, open, a, spread) {
+  const e = k === 'display' ? eio(Math.min(1, open * 1.5)) : k === 'board' ? eio(Math.max(0, Math.min(1, open * 1.5 - .5))) : 0;
+  const up = PHONE.RISE[k] * ease(Math.min(1, e / .35)), side = eio(Math.max(0, Math.min(1, (e - .25) / .75)));
+  return { up, x: -PHONE.STEPS[k] * spread * side, y: -(PHONE.BASE[k] + up) * Math.cos(a) * side };
+}
+/** A point of one layer of the phone ([x, y, z] in the lying phone's own mm) on the desk, for stand and open. */
+export function phonePoint(layer, [x, y, z], { stand = 1, open = 1, spread = DESK.spread } = {}) {
+  const a = PHONE.LEAN * eio(stand), q = layerPose(layer, open, a, spread), L = PHONE.L;
+  const y0 = y + q.up, z0 = z - L / 2, y1 = y0 * Math.cos(a) - z0 * Math.sin(a), z1 = y0 * Math.sin(a) + z0 * Math.cos(a);
+  return [DESK.phone.x + x + q.x, y1 + q.y, DESK.phone.z + z1 + L / 2];
+}
+// named points: the like button on the page, the SoC's die, the memory package lifted, the modem, a layer's middle
+export const PT = {
+  like: ['display', [-20, 11.1, 12.4]], soc: ['board', [PHONE.CHIP[0], 8.2, PHONE.CHIP[1]]], modem: ['bottom', [16, 4.8, -56]],
+  wifi: ['bottom', [19, 4, -33]], camera: ['bottom', [-20, 6, -53]], usb: ['bottom', [0, 5, 69]],
+  displayMid: ['display', [0, 11, 0]], boardMid: ['board', [0, 8, -34]], bottomMid: ['bottom', [0, 4, 0]],
+  displayTop: ['display', [0, 11, -75]], boardTop: ['board', [0, 8, -71]], bottomTop: ['bottom', [0, 11, -75]],
+};
+export const at3 = (name, o) => phonePoint(PT[name][0], PT[name][1], o);
+// the like's road: from the foot of the bottom layer under the modem, along the paper to the rack's front
+export const ANTENNA = { x: DESK.phone.x + 16, z: 78 };
+export const ROAD = [[0, 0], [0, 22], [DESK.rack.x - 34 - ANTENNA.x, 22], [DESK.rack.x - 34 - ANTENNA.x, DESK.rack.z - ANTENNA.z]];
 // the memory: ten rows from 0x7F34, four bytes apart; rows 3–6 a block (your like's, then a stranger's message)
 export const MEM_ROWS = [['38', '00000000', ''], ['39', '01011000', ''], ['40', '11100101', ''], ['41', '10001011', ''], ['42', '11100100', ''], ['43', '00000000', ''], ['44', '00101001', '41'], ['45', '00101010', '42'], ['46', '01111001', 'you'], ['47', '01110110', 'vid'], ['48', '00001001', '9:41'], ['49', '00000000', '']];
 // the rows by what they hold: the program (LDR, ADD, STR), the like count, and your like's record (later a stranger's message)
@@ -50,24 +77,24 @@ export const MEM = { w: 200, rh: 12, head: 18 }, memRowZ = (i) => DESK.memory.z 
 const num = (d, about) => ({ kind: 'number', default: d, about });
 export const TYPES = {
   phone: {
-    about: 'The one phone, lying on the paper screen up, in five layers (back shell, logic board, frame with battery, display, glass) that come apart along one line and close again; its processor opens on the logic board; its display draws this video\'s page.',
+    about: 'The one phone in three layers, one per kind of code: the display (Swift), the logic board with the SoC — CPU, GPU, LPDDR5 memory on top — (C and C++), the bottom layer: case, battery, camera, 5G modem with its antenna, Wi-Fi, USB-C (assembly, near the hardware). It lies for the tap, stands up on its bottom edge and comes apart sideways (the Switch page\'s horizontal explode).',
     size: [72, 150],
-    params: { explode: { kind: 'list', default: [-8, 58, -26], about: 'one layer\'s step when apart [x, y, z]' }, title: { kind: 'text', default: '' }, channel: { kind: 'text', default: '' } },
+    params: { spread: { kind: 'number', default: 100, about: 'one layer\'s step sideways when apart (mm, toward -x)' }, title: { kind: 'text', default: '' }, channel: { kind: 'text', default: '' } },
     channels: {
-      open: num(0, '0 whole, 1 apart: the layers lift along explode, the glass first and furthest; closing, the last lifted lands first'),
-      chip: num(0, 'the processor opens in order: shield, memory package, lid (0 closed, 1 open, the silicon bare)'),
-      dieOut: num(0, 'over 0.5 the silicon is gone from the package (drawn out as the silicon part)'),
+      stand: num(0, '0 lying screen up, 1 standing on its bottom edge (leaning back 18°), its screen toward +z'),
+      open: num(0, '0 whole, 1 apart: the display first, then the board, each rising clear of the frame and sliding out sideways to stand beside the one before; closing, the reverse'),
+      chip: num(0, 'the memory package slides off the SoC along the board\'s normal (0 on, 1 off: the die bare)'),
+      dieOut: num(0, 'over 0.5 the die is gone from the SoC (drawn out as the silicon part)'),
       memOut: num(0, 'over 0.5 the memory package is gone (drawn out as the memory part)'),
-      lit: num(0, 'the processor\'s shield takes the accent colour, 0 → 1'),
-      focus: num(0, 'everything but the processor dimmed toward the paper, 0 → 1'),
+      lit: num(0, 'the SoC (its memory package) takes the accent colour, 0 → 1'),
+      modem: num(0, 'the 5G modem, the Wi-Fi module and the antenna take the accent colour, 0 → 1'),
+      focus: num(0, 'everything but what is accented dimmed toward the paper, 0 → 1'),
       liked: num(0, 'over 0.5 the page\'s thumb is filled (the like)'),
       count: num(41, 'the like count on the page'),
       tone: num(0, 'the count\'s colour: 0 white, 1 red (wrong), 2 green (right)'),
       next: num(0, 'the next video sliding in on the page, 0 → 1'),
       ripple: num(0, 'the press: two orange rings spreading from the thumb icon, 0 → 1'),
       storage: num(0, 'the storage chip (where apps are kept) takes the accent colour, 0 → 1'),
-      clear: num(0, 'the layers above the logic board lifted out of the frame (0 → 1), to look at the board from above'),
-      cut: num(0, 'over 0.5 seen through the glass: glass, display and the frame\'s inside gone (a dive)'),
     },
   },
   like: {
@@ -102,6 +129,7 @@ export const TYPES = {
       ['pat2', 0, 'Core 2\'s pattern'], ['cells2', 0, 'Core 2\'s cells set'], ['path2', 0, 'Core 2\'s lit path'], ['op2', 0, 'Core 2\'s op'], ['a2', -1, 'Core 2\'s A'], ['b2', -1, 'Core 2\'s B'], ['res2', -1, 'Core 2\'s RESULT'],
       ['tint1', 0, 'Core 1 tinted orange'], ['tint2', 0, 'Core 2 tinted blue'], ['focus', 0, 'all but Core 1 dimmed'], ['names', 0, 'CORE 1 / CORE 2 printed (over 0.5)'], ['labels', 1, 'Core 1\'s five labels (over 0.5)'], ['labels2', 0, 'Core 2\'s labels'], ['dash', 0, 'Core 1\'s RESULT a red dash (over 0.5)'], ['dash2', 0, 'Core 2\'s RESULT a red dash'],
       ['gpu', 0, 'the GPU\'s tiny cores light in a wave from the left, 0 → 1'], ['faint', 0, 'the GPU block takes a faint light, 0 → 1'], ['pair', 0, 'over 0.5 two tiny cores that tried to wait on each other, grey'], ['stamp', 0, 'all the tiny cores lit at once (over 0.5)'], ['ok', 0, 'lit tiny cores green (over 0.5)'], ['gpuName', 0, 'the GPU callout (over 0.5)'], ['proj', 0, 'the projection lines from the chip, 0 → 1'],
+      ['flat', 0, '3D → flat: the solid die sinks into the paper while its blueprint drawing comes up through it (Core 1 a live datapath schematic driven by the same channels), 0 → 1; pair it with the camera going square-on'],
     ].map(([k, d, a]) => [k, num(d, a)])),
   },
   memtable: {
@@ -255,91 +283,76 @@ export const dataCentre = () => [
 export const CHIPW = { x: DESK.phone.x + 10, z: DESK.phone.z - 44 };
 export const C1W = { x: DESK.silicon.x - 74, z: DESK.silicon.z + 41 }, C2W = { x: DESK.silicon.x - 4, z: DESK.silicon.z + 41 };
 export const ph = (ch = {}, params = {}) => ({ id: 'phone', type: 'phone', about: 'The phone.', params: { explode: DESK.explode, ...params }, at: { x: DESK.phone.x, y: 0, z: DESK.phone.z }, ch });
+// ── 15-minute rewrite: the desk's nodes and the key frames (production.heroShots), each a still request ──
+export const phoneNode = (ch = {}, params = {}) => ({ id: 'phone', type: 'phone', about: 'The phone.', params: { spread: DESK.spread, ...params }, at: { x: DESK.phone.x, y: 0, z: DESK.phone.z }, ch });
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+// a callout standing at [x, y, z], its leader to a desk point
+export const tagAt = (id, logo, word, pos, to, more = {}) => ({ id, type: 'callout', about: `${word}.`, params: { ...(logo && { logo }), word, w: (logo ? 44 : 14) + word.length * 10, d: 30, to: sub3(to, pos), ...more }, at: { x: pos[0], y: pos[1], z: pos[2] } });
+// the layer tags of the teardown, over each standing layer, their leaders to what that language drives
+export const LAYER_TAGS = (o = {}) => {
+  const top = (n, dx = 0) => { const p = at3(n, o); return [p[0] + dx, p[1] + 34, p[2] - 8]; };
+  return [
+    tagAt('t-swift', 'swift-logo', 'Swift', top('displayTop', -10), at3('like', o)),
+    tagAt('t-c', 'c-logo-2', 'C', top('boardTop', -26), at3('soc', o)),
+    tagAt('t-cpp', 'c-logo', 'C++', top('boardTop', 22), at3('soc', o)),
+    tagAt('t-asm', '', 'Assembly', top('bottomTop', 8), at3('modem', o)),
+  ];
+};
+export const RACK = { w: 40, h: 96 };
+export const rackNodes = () => {
+  const R = DESK.rack, face = (y) => [R.x + 4, y, R.z + RACK.w / 2 + .5];
+  return [{ id: 'dc', type: 'datacentre', about: 'The data centre: one black rack on the paper.', at: { x: R.x, y: 0, z: R.z } },
+    tagAt('dc-go', 'go-logo', 'Go', [R.x + 70, 84, R.z], face(78)), tagAt('dc-sql', '', 'SQL', [R.x + 70, 58, R.z], face(56)), tagAt('dc-py', 'python-logo', 'Python', [R.x + 80, 32, R.z], face(34))];
+};
+export const roadNode = (ch = {}) => ({ id: 'road', type: 'route', about: 'The like\'s road from the modem\'s foot to the rack.', at: { x: ANTENNA.x, y: 0, z: ANTENNA.z }, params: { points: ROAD }, ch });
+export const SIL = [DESK.silicon.x, 0, DESK.silicon.z];
+export const C1 = [DESK.silicon.x - 74, 0, DESK.silicon.z + 41];
+export const silNode = (ch = {}) => ({ id: 'silicon', type: 'silicon', about: 'The die, drawn out on the paper.', params: { from: sub3(at3('soc'), SIL), home: SIL }, at: { x: SIL[0], y: 0, z: SIL[2] }, ch });
+export const stackNode = (ch = {}) => ({ id: 'stack', type: 'stack', about: 'The stack: the map.', at: { x: DESK.stack.x, y: 0, z: DESK.stack.z }, ch });
+const SOC = at3('soc');
 export const SHOTS = {
-  'the-tap': () => ({
-    scene: 'the-tap', title: 'Key frame 1 · The tap', at: 2.4, ref: 'ref-teardown-infographic-switch',
-    about: 'The phone on graph paper with this video\'s page; the like pressed (no finger): the thumb fills, a ripple, 41 → 42, the like\'s dot under the glass.',
-    camera: cam([2, 0, 4], -28, 52, 900),
-    nodes: [ph({ liked: 1, count: 42, ripple: .45 }), { id: 'dot', type: 'like', about: 'The like, under the glass.', at: { x: LIKE.x + 9, y: 9.7, z: LIKE.z + 9 }, params: { r: 1.6 } }],
+  'tap': () => ({
+    scene: 'the-tap', title: 'Blueprint 1 · The tap', at: 2.4,
+    about: 'The phone lying on blueprint paper with this video\'s page; the like pressed (no finger): the thumb fills, a ripple, 41 → 42, the like\'s dot.',
+    camera: cam([DESK.phone.x + 4, 0, 4], -28, 52, 640),
+    nodes: [phoneNode({ liked: 1, count: 42, ripple: .45 }), { id: 'dot', type: 'like', about: 'The like.', at: (() => { const p = phonePoint('display', [-20, 11.4, 12.4], { stand: 0, open: 0 }); return { x: p[0] + 9, y: p[1] + .4, z: p[2] + 9 }; })(), params: { r: 1.6 } }],
   }),
   'teardown': () => ({
-    scene: 'seven-languages', title: 'Key frame 2 · The teardown', at: 11, ref: 'ref-teardown-infographic-switch',
-    about: 'The phone apart in five layers along one line, logo tags at their layers, the dotted line from the antenna to the data-centre inset; the chip that did the work lit.',
-    camera: cam([250, 90, -120], -30, 24, 1850),
-    nodes: [ph({ open: 1, count: 42, liked: 1, lit: 1 }),
-      ...TEARDOWN_TAGS.map(([id, logo, word, layer, side, dz]) => layerTag(id, logo, word, layer, side, dz)),
-      ...dataCentre(),
-      { id: 'road', type: 'route', about: 'The like\'s road from the antenna to the data centre.', at: { x: ANTENNA.x, y: 0, z: ANTENNA.z }, params: { points: ROAD } }],
+    scene: 'seven-languages', title: 'Blueprint 2 · Three layers, seven languages', at: 14,
+    about: 'The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.',
+    camera: cam([110, 62, 40], -24, 16, 1500),
+    nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, modem: 1 }), ...LAYER_TAGS(), ...rackNodes(), roadNode({ draw: 1 }),
+      { id: 'dot', type: 'like', at: (() => { const p = at3('modem'); return { x: p[0], y: p[1] + 2, z: p[2] + 3 }; })(), params: { r: 2.2 } }],
   }),
-  'teardown-dive': () => ({
-    scene: 'seven-languages', title: 'Key frame 2b · The dive through the glass (other opening)', at: 4, ref: 'ref-teardown-infographic-switch',
-    about: 'The other opening: the camera dives through the glass at the like button; the screen gives way to the logic board inside the frame, the like\'s dot falling to its chip.',
-    camera: cam([4, 4, -30], -28, 64, 520),
-    nodes: [ph({ cut: 1, count: 42, liked: 1, lit: 1 }),
-      { id: 'dot', type: 'like', at: { x: CHIPW.x - 1, y: 7.6, z: CHIPW.z + 14 }, params: { r: 2 } },
-      { id: 'fall', type: 'route', about: 'The dot\'s way from the button to the chip.', at: { x: LIKE.x + 2, y: 2.5, z: LIKE.z - 24 }, params: { points: [[0, 0], [0, -6], [CHIPW.x - LIKE.x - 2, -6 - (CHIPW.x - LIKE.x - 2)], [CHIPW.x - LIKE.x - 2, CHIPW.z - LIKE.z + 24 + 12]], col: 'signal', r: .85, gap: 2.4 } },
-      { id: 't-swift', type: 'callout', params: { logo: 'swift-logo', word: 'Swift', w: 44, d: 17, to: [34, 0, 4] }, at: { x: -66, y: 10, z: -50 } },
-      { id: 't-c', type: 'callout', params: { logo: 'c-logo-2', word: 'C', w: 32, d: 17, to: [44, 0, 0] }, at: { x: -56, y: 4, z: -14 } }],
+  'chip-open': () => ({
+    scene: 'what-it-reads', title: 'Blueprint 3 · The SoC opens sideways', at: 4,
+    about: 'Close on the SoC on the standing logic board: the LPDDR5 memory package slid off it along the board\'s normal (horizontal), the die bare in its gold frame.',
+    camera: cam([SOC[0] - 2, SOC[1] - 4, SOC[2] + 8], -30, 14, 330),
+    nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, focus: .55, lit: 0 })],
   }),
-  'pattern-path': () => ({
-    scene: 'what-it-reads', title: 'Key frame 3 · Pattern → path', at: 15.5, ref: 'ref-teardown-infographic-switch',
-    about: 'Core 1 at reading size: eight input cells set, the lit path through A and B into ADD, 41 + 1, RESULT 42.',
-    camera: cam([C1W.x + 6, 4, C1W.z - 2], -18, 58, 430),
-    nodes: [sil({ pat: 0, cells: 1, path: 3, op: 0, a: 41, b: 1, res: 42, focus: 1, labels: 1 })],
+  'die-3d': () => ({
+    scene: 'what-it-reads', title: 'Blueprint 4a · The die drawn out (3D)', at: 9,
+    about: 'The die drawn out of the SoC along projection lines and set on the paper enlarged in front of the board: solid, its cores and Core 1\'s blocks standing.',
+    camera: cam([SIL[0] - 20, 0, SIL[2] - 10], -20, 42, 1150),
+    nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, dieOut: 1 }), silNode({ proj: 1, labels: 1, cells: 1, flat: 0 })],
   }),
-  'the-stranger': () => ({
-    scene: 'the-stranger', title: 'Key frame 4 · The stranger', at: 18, ref: 'ref-teardown-infographic-game-boy',
-    about: 'The memory table: the four rows that held your like now A STRANGER\'S MESSAGE; the stale note\'s line solid red, its +1 overwriting a row; the phone inset\'s comment broken; 70%.',
-    camera: cam([495, 0, -60], 0, 56, 1480),
-    nodes: [mem({ swap: 1, bad: 5, edit: 1 }), inset({ count: 42, broken: 1 }),
-      { id: 'note', type: 'note', about: 'The note, stale, now harmful.', params: { address: '0x7F48', to: [DESK.memory.x - 90 + 47 - DESK.note.x, memRowZ(5) - DESK.note.z] }, at: { x: DESK.note.x, y: 0, z: DESK.note.z }, ch: { harm: 1, send: .82 } },
-      { id: 'num', type: 'numeral', params: { text: '70%', sub: 'SERIOUS SECURITY BUGS · MICROSOFT, CHROMIUM', size: 56, tone: 'wrong', w: 150 }, at: { x: DESK.numeral.x, y: 0, z: DESK.numeral.z } }],
+  'die-mid': () => ({
+    scene: 'what-it-reads', title: 'Blueprint 4b · Becoming a drawing (halfway)', at: 11,
+    about: 'Halfway from 3D to flat: the camera rising toward square-on over Core 1, the blocks sinking, the blueprint coming up through them.',
+    camera: cam([C1[0] + 4, 0, C1[2] - 4], -8, 66, 560),
+    nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, dieOut: 1 }), silNode({ proj: 1, labels: 1, cells: 1, flat: .55, path: 1, a: 41, b: 1 })],
   }),
-  'two-at-once': () => ({
-    scene: 'two-at-once', title: 'Key frame 5 · The lost like', at: 19.5, ref: 'ref-teardown-infographic-game-boy',
-    about: 'Two cores (Core 1 orange, Core 2 blue) both read 41 from one memory row, both write 42: TAPS 2 · LIKES +1, one like dot grey.',
-    camera: cam([335, 0, -10], 0, 54, 1250),
-    nodes: [sil({ names: 1, labels: 0, tint1: 1, tint2: 1, cells: 1, path: 3, a: 41, b: 1, res: 42, cells2: 1, path2: 3, a2: 41, b2: 1, res2: 42 }),
-      mem({ bad: 8, edit: 1 }, { edits: [[8, '00101010', '42']], blocks: [] }),
-      ...[[C1W.x, 'signal', 64], [C2W.x, 'blue', 56]].map(([x, col, dz], i) => ({ id: `read${i + 1}`, type: 'route', about: `Core ${i + 1}'s line to the row.`, at: { x: DESK.memory.x - 90, y: 0, z: memRowZ(8) }, params: { points: [[0, 0], [-14, 0], [-14, dz + 40 - memRowZ(8) + DESK.silicon.z + 20], [x - DESK.memory.x + 90, dz + 40 - memRowZ(8) + DESK.silicon.z + 20], [x - DESK.memory.x + 90, DESK.silicon.z + 82 - memRowZ(8)]], col, r: .9 } })),
-      { id: 'like1', type: 'like', at: { x: DESK.memory.x + 100, y: 0, z: memRowZ(8) }, params: { r: 3 } },
-      { id: 'like2', type: 'like', at: { x: DESK.memory.x + 112, y: 0, z: memRowZ(8) + 16 }, params: { r: 3 }, ch: { lost: 1 } },
-      { id: 'counter', type: 'numeral', params: { text: 'TAPS 2 · LIKES +1', size: 22, font: 'cond', tone: 'wrong', w: 190 }, at: { x: DESK.memory.x - 80, y: 0, z: DESK.memory.z - 128 } }],
+  'die-flat': () => ({
+    scene: 'what-it-reads', title: 'Blueprint 4c · Core 1 as a drawing: 41 + 1', at: 13,
+    about: 'Square-on: Core 1 as a flat blueprint schematic, eight input cells set, the lit path through A and B into ADD, RESULT 42.',
+    camera: cam([C1[0] + 2, 0, C1[2] + 2], 0, 88, 420),
+    nodes: [silNode({ proj: 0, labels: 1, cells: 1, flat: 1, path: 3, a: 41, b: 1, res: 42, op: 0 })],
   }),
-  'four-eleven': () => ({
-    scene: 'four-eleven', title: 'Key frame 6 · 411', at: 15, ref: 'ref-teardown-infographic-game-boy',
-    about: 'The JavaScript card works it out, "41" + 1, and on the phone inset the like count jumps to 411. Red.',
-    camera: cam([DESK.inset.x - 5, 0, DESK.inset.z - 62], 0, 58, 1060),
-    nodes: [inset({ count: 411, tone: 1, zoom: 1 }),
-      { id: 'js', type: 'codecard', about: 'The JavaScript card.', params: { logo: 'javascript-logo', tag: 'JavaScript', lines: ['likes = "41"', 'likes = likes + 1', '→ "411"'], result: 'wrong', size: 10 }, at: { x: DESK.jsCard.x, y: 0, z: DESK.jsCard.z }, ch: { mark: 1 } }],
-  }),
-  'all-at-once': () => ({
-    scene: 'all-at-once', title: 'Key frame 7 · All at once', at: 17, ref: 'ref-teardown-infographic-switch',
-    about: 'The rule for one pixel (a SHADER card) stamped onto every tiny core of the GPU at once; the display\'s pixel grid filled in one frame; every tick in the frame strip. Green.',
-    camera: cam([290, 0, -150], -14, 56, 1500),
-    nodes: [sil({ gpu: 1, stamp: 1, ok: 1, gpuName: 1, labels: 0 }),
-      { id: 'rule', type: 'codecard', about: 'The rule for one pixel.', params: { tag: 'Shader', lines: ['fill = thumb.filled', 'y = pixel.y', 'colour = y < fill ? ORANGE : GREY'], size: 7.4 }, at: { x: DESK.ruleCard.x, y: 0, z: DESK.ruleCard.z } },
-      { id: 'px', type: 'pixels', at: { x: DESK.pixels.x, y: 0, z: DESK.pixels.z }, ch: { stamp: 1, ok: 1 } },
-      { id: 'frames', type: 'strip', at: { x: DESK.strip.x, y: 0, z: DESK.strip.z + 20 }, ch: { ok: 1 } },
-      { id: 'to-gpu', type: 'route', about: 'The rule to the GPU.', at: { x: DESK.ruleCard.x + 60, y: 0, z: DESK.ruleCard.z }, params: { points: [[0, 0], [104 - DESK.ruleCard.x - 60 + 30, 0], [104 - DESK.ruleCard.x - 60 + 30, -30 - 76 + 6 - DESK.ruleCard.z]], col: 'signal', r: .9 } },
-      { id: 'to-px', type: 'route', about: 'The GPU to the pixels.', at: { x: 246, y: 0, z: -75 }, params: { points: [[0, 0], [60, 0], [60, -130], [DESK.pixels.x - 48 - 246, -130]], col: 'signal', r: .9 } }],
-  }),
-  'full-desk': () => ({
-    scene: 'the-tap-again', title: 'Key frame 8 · The full desk', at: 21, ref: 'ref-teardown-infographic-game-boy',
-    about: 'Everything built over the video on the desk at once: the phone (closed, 42), the full stack, the silicon, the memory, the cards, the insets, the data centre, the like\'s dot running through all of it.',
-    camera: cam([195, 0, -40], -6, 52, 2650),
-    nodes: [ph({ liked: 1, count: 42 }),
-      { id: 'stack', type: 'stack', about: 'The stack, full.', at: { x: DESK.stack.x, y: 0, z: DESK.stack.z }, ch: { filled: 10, lit: 8 } },
-      sil({ names: 1, labels: 0, path: 3, cells: 1, a: 41, b: 1, res: 42, gpu: 1, stamp: 1 }),
-      mem({ hot: 8 }, { edits: [[8, '00101010', '42']] }, { edit: 1 }),
-      inset({ count: 42, next: 1 }), ...dataCentre(),
-      { id: 'road', type: 'route', at: { x: ANTENNA.x, y: 0, z: ANTENNA.z }, params: { points: ROAD, col: 'signal', dotR: 4.5, r: .9 }, ch: { dot: 1, k: .55 } },
-      { id: 'note', type: 'note', params: { address: '0x7F54', to: [DESK.memory.x - 90 + 47 - DESK.note.x, memRowZ(8) - DESK.note.z] }, at: { x: DESK.note.x, y: 0, z: DESK.note.z } },
-      { id: 'c', type: 'codecard', params: { logo: 'c-logo-2', tag: 'C', lines: ['int *likes = &row;', '*likes = *likes + 1;'], size: 7 }, at: { x: DESK.cards.x, y: 0, z: DESK.cards.z } },
-      { id: 'rule', type: 'codecard', params: { tag: 'Shader', lines: ['fill = thumb.filled', 'y = pixel.y', 'colour = y < fill ? ORANGE : GREY'], size: 7.4 }, at: { x: DESK.ruleCard.x, y: 0, z: DESK.ruleCard.z } },
-      { id: 'px', type: 'pixels', at: { x: DESK.pixels.x, y: 0, z: DESK.pixels.z }, ch: { stamp: 1 } },
-      { id: 'frames', type: 'strip', at: { x: DESK.strip.x, y: 0, z: DESK.strip.z + 20 } },
-      { id: 'dot', type: 'like', at: { x: LIKE.x, y: 10.4, z: LIKE.z }, params: { r: 2.4 } }],
+  'stack': () => ({
+    scene: 'the-question', title: 'Blueprint 5 · The stack waiting', at: 14,
+    about: 'Pulled back over the desk: the phone apart, the die drawn flat on the paper, and the stack\'s eight empty floors with their names to the left: how much is to come.',
+    camera: cam([-130, 50, 110], -14, 30, 1500),
+    nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, dieOut: 1 }), silNode({ proj: 1, labels: 1, cells: 1, flat: 1, path: 3, a: 42, b: 1, res: 41, op: 1, pat: 1 }), stackNode({ drawn: 10, named: 10, filled: 0 }), ...LAYER_TAGS(), ...rackNodes(), roadNode({ draw: 1, quiet: 1 })],
   }),
 };
 
@@ -377,6 +390,12 @@ const [cmd, ...names] = process.argv.slice(2);
   const pick = names.includes('all') ? Object.keys(SHOTS) : names;
   if (cmd === 'list') console.log(Object.keys(SHOTS).join('\n'));
   else if (cmd === 'probe' || cmd === 'save') { for (const n of pick) await draw(n, cmd === 'save'); }
+  else if (cmd === 'types') {
+    // the graph's types kept in step with TYPES (about, size, params, channels), their code as it is beside the graph
+    const file = path.join(ROOT, 'storyboards/motion', `${BOARD}.json`), m = motionFile();
+    for (const [type, t] of Object.entries(TYPES)) if (m.components[type]) m.components[type] = { ...m.components[type], about: t.about, size: t.size, params: t.params, channels: t.channels };
+    writeFileSync(file, JSON.stringify(m, null, 1)); console.log('types in step');
+  }
   else if (cmd === 'register') {
     // a still holding every type as a one-off, its code then made the graph's (the still is drawn again later in place)
     const first = Object.keys(SHOTS)[0], req = SHOTS[first](), have = motionFile().components ?? {};

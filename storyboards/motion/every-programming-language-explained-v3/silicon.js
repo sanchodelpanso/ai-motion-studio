@@ -46,7 +46,7 @@ function build(p) {
   }
   g.add(tiny);
   const gpuName = new THREE.Group(); g.add(gpuName);
-  const gl = ink(44, 16, (c, w, d) => { c.fillStyle = P.card; rr(c, 0, 0, w, d, 2); c.fill(); c.strokeStyle = P.ink; c.lineWidth = .5; rr(c, .3, .3, w - .6, d - .6, 2); c.stroke(); txt(c, 'GPU', w / 2, d * .72, 12, { font: 'cond', weight: 800, col: P.ink, align: 'center', track: .08 }); }, { ppu: 20 });
+  const gl = ink(44, 16, (c, w, d) => { c.fillStyle = P.card; rr(c, 0, 0, w, d, 2); c.fill(); c.strokeStyle = P.cardInk; c.lineWidth = .5; rr(c, .3, .3, w - .6, d - .6, 2); c.stroke(); txt(c, 'GPU', w / 2, d * .72, 12, { font: 'cond', weight: 800, col: P.cardInk, align: 'center', track: .08 }); }, { ppu: 20 });
   gl.position.set(GPU.x0 + 40, DT + 1.4, GPU.z0 - 12); gpuName.add(gl);
   gpuName.add(inkLine([[GPU.x0 + 40, GPU.z0 - 4], [GPU.x0 + 40, GPU.z0 + 8]], { width: .5, y: DT + .1, end: 'dot' }).group);
   // Core 1 and Core 2's datapaths
@@ -74,7 +74,14 @@ function build(p) {
   // pair: the value one tiny core passes to its neighbour (cells 17 and 18 of row 7)
   const pairDot = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, .6, 14).translate(0, .3, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color('#2c2e33') })); pairDot.visible = false; g.add(pairDot);
   const pc = cells.filter(q => q.k === 7 && (q.i === 17 || q.i === 18));
-  g.userData = { pairDot, pc, aimDots, aimEdge, home: Array.isArray(p.home) && p.home.length === 3 ? p.home.map(Number) : [0, 0, 0], tiny, cells, n, gpuName, dp1, dp2, small, smallOn, smallOff, smallSide, names, t1, t2, proj, mm: new THREE.Matrix4(), col: new THREE.Color() };
+  // 3D → flat (blueprint, 2026-11-12): everything solid in one group that sinks into the paper while the die's
+  // blueprint drawing, at the same place and scale, comes up through it (flat 0 → 1, with the camera going square-on)
+  const solid = new THREE.Group();
+  for (const o of [...g.children]) if (!proj.some(q => q.r === o)) { g.remove(o); solid.add(o); }
+  g.add(solid);
+  const bp = ink(DW + 14, DD + 22, (c, w, d, s) => drawBlueprint(c, w, d, s || {}), { ppu: 8, lit: false, state: {} });
+  bp.position.set(0, .45, 3); bp.visible = false; bp.material.depthWrite = false; bp.renderOrder = 2; g.add(bp);
+  g.userData = { solid, bp, pairDot, pc, aimDots, aimEdge, home: Array.isArray(p.home) && p.home.length === 3 ? p.home.map(Number) : [0, 0, 0], tiny, cells, n, gpuName, dp1, dp2, small, smallOn, smallOff, smallSide, names, t1, t2, proj, mm: new THREE.Matrix4(), col: new THREE.Color() };
   return g;
 }
 // one big core's datapath, laid on its floor around (cx, cz): cells, slots A and B, ADD, SUBTRACT, RESULT and routes
@@ -113,24 +120,83 @@ function datapath(g, at, p, which) {
   };
   const slot = (name) => (c, w, d, s) => {
     c.fillStyle = s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : (s.labels || s.v != null) ? '#f3f4f6' : '#a3abb6'; c.fillRect(0, 0, w, d);
-    if (s.labels) txt(c, name, 1.4, 5.4, 5.2, { font: 'cond', weight: 800, col: P.ink });
-    if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2, d - 2.2, 8.6, { font: 'sans', weight: 800, col: P.ink, align: 'right' });
+    if (s.labels) txt(c, name, 1.4, 5.4, 5.2, { font: 'cond', weight: 800, col: P.cardInk });
+    if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2, d - 2.2, 8.6, { font: 'sans', weight: 800, col: P.cardInk, align: 'right' });
   };
   const unit = (name) => (c, w, d, s) => {
     c.fillStyle = s.hot ? (which === 2 ? P.blue : P.signal) : s.dim ? '#e3e6ea' : s.labels ? '#f3f4f6' : '#a3abb6'; c.fillRect(0, 0, w, d);
-    if (s.labels) txt(c, name, w / 2, d / 2 + .2, name.length > 4 ? 3.9 : 5, { font: 'cond', weight: 800, col: s.hot ? '#ffffff' : s.dim ? '#a5abb3' : P.ink, align: 'center', base: 'middle', max: w - 2 });
+    if (s.labels) txt(c, name, w / 2, d / 2 + .2, name.length > 4 ? 3.9 : 5, { font: 'cond', weight: 800, col: s.hot ? '#ffffff' : s.dim ? '#a5abb3' : P.cardInk, align: 'center', base: 'middle', max: w - 2 });
   };
   const blocks = {
     A: block(20, 13, 3, -14, 6, slot('A'), {}), B: block(20, 13, 3, 14, 6, slot('B'), {}),
     ADD: block(22, 10, 2.4, -14, -12, unit('ADD'), {}), SUB: block(22, 10, 2.4, 14, -12, unit('SUBTRACT'), {}),
     RES: block(36, 13, 3, 0, -29, (c, w, d, s) => {
       c.fillStyle = s.bad ? P.wrongSoft : s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : (s.labels || s.v != null) ? '#f3f4f6' : '#a3abb6'; c.fillRect(0, 0, w, d);
-      if (s.labels) txt(c, 'RESULT', 1.6, 5.4, 5.2, { font: 'cond', weight: 800, col: P.ink });
-      if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2.4, d - 2, 10, { font: 'sans', weight: 800, col: s.bad ? P.wrong : P.ink, align: 'right' });
+      if (s.labels) txt(c, 'RESULT', 1.6, 5.4, 5.2, { font: 'cond', weight: 800, col: P.cardInk });
+      if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2.4, d - 2, 10, { font: 'sans', weight: 800, col: s.bad ? P.wrong : P.cardInk, align: 'right' });
     }, {}),
   };
-  const input = printed(22, 5, 'INPUT', { color: P.ink, size: 4.2, weight: 800, font: FONT }); input.position.set(0, .4, 32.6); grp.add(input);
+  const input = printed(22, 5, 'INPUT', { color: P.cardInk, size: 4.2, weight: 800, font: FONT }); input.position.set(0, .4, 32.6); grp.add(input);
   return { grp, cells, on, off, side: mat('#3a3e45'), routes, blocks, input, which };
+}
+// the die as a blueprint drawing (the flat state): pale ink floor plan on the paper, Core 1 a live datapath schematic at
+// the same coordinates as its 3D blocks (cells, A, B, ADD, SUBTRACT, RESULT, the wires lighting section by section)
+const ROUTES = {
+  inA: [[-13.2, 23.5], [-13.2, 12.5]], inB: [[13.2, 23.5], [13.2, 12.5]],
+  Aadd: [[-14, -.5], [-14, -7]], Badd: [[14, -.5], [14, -3.4], [-7, -3.4], [-7, -7]],
+  Asub: [[-14, -.5], [-14, -3.4], [7, -3.4], [7, -7]], Bsub: [[14, -.5], [14, -7]],
+  addR: [[-14, -17], [-14, -19.8], [-5, -19.8], [-5, -22.5]], subR: [[14, -17], [14, -19.8], [5, -19.8], [5, -22.5]],
+};
+function drawBlueprint(c, w, d, s) {
+  const ox = w / 2, oz = (d - 6) / 2 - 3 + 3, X = x => x + ox, Z = z => z + oz;
+  const box = (x, z, bw, bd) => [X(x - bw / 2), Z(z - bd / 2), bw, bd];
+  // the die's sheet: the paper itself inside a pale outline, so the 3D underneath is covered by its drawing
+  c.fillStyle = P.paper; rr(c, X(-DW / 2) - 1, Z(-DD / 2) - 1, DW + 2, DD + 2, 3); c.fill();
+  c.strokeStyle = P.ink; c.lineWidth = .7; rr(c, X(-DW / 2), Z(-DD / 2), DW, DD, 2.5); c.stroke();
+  const faint = { col: P.inkFaint, w: .35 };
+  // the floor plan, faint: Core 2, the four small cores, the cache band, the GPU's grid, the rest
+  for (const [x, z, cw, cd] of [[C2.x, C2.z, CW, CDp], [52, 23, 32, 33], [88, 23, 32, 33], [52, 59, 32, 33], [88, 59, 32, 33]]) { const [bx, bz, bw, bd] = box(x, z, cw, cd); c.strokeStyle = P.inkFaint; c.lineWidth = .4; c.strokeRect(bx, bz, bw, bd); bpHatch(c, bx, bz, bw, bd, { step: 3.2, col: 'rgba(196,212,235,.18)' }); }
+  { const [bx, bz] = box(0, -2.5, 212, 9); bpHatch(c, bx, bz, 212, 9, { step: 1.4, col: 'rgba(196,212,235,.4)' }); c.strokeStyle = P.inkFaint; c.lineWidth = .35; c.strokeRect(bx, bz, 212, 9); }
+  { const gw = (GPU.x1 - GPU.x0 - 4) / 36, gd = (GPU.z1 - GPU.z0 - 4) / 16; c.strokeStyle = 'rgba(196,212,235,.35)'; c.lineWidth = .2;
+    for (let i = 0; i < 36; i++) for (let k = 0; k < 16; k++) c.strokeRect(X(GPU.x0 + 2 + i * gw + gw * .14), Z(GPU.z0 + 2 + k * gd + gd * .14), gw * .72, gd * .72);
+    c.strokeStyle = P.inkFaint; c.lineWidth = .4; c.strokeRect(X(GPU.x0), Z(GPU.z0), GPU.x1 - GPU.x0, GPU.z1 - GPU.z0); }
+  c.strokeStyle = P.inkFaint; c.lineWidth = .4; c.strokeRect(X(42), Z(-76), 64, 64);
+  txt(c, 'CORE 2', X(C2.x), Z(C2.z + CDp / 2) + 6.5, 5, { font: 'cond', weight: 800, col: P.inkFaint, align: 'center' });
+  // a drawing's note: which part this is and its scale
+  txt(c, 'DETAIL A · THE DIE · 20 : 1', X(-DW / 2), Z(DD / 2) + 8.5, 5, { font: 'cond', weight: 700, col: P.inkSoft, track: .08 });
+  bpDim(c, X(-DW / 2), Z(-DD / 2), X(DW / 2), Z(-DD / 2), '≈ 1 CM ACROSS', { off: -5, size: 4, col: P.inkSoft });
+  // Core 1, bright: its outline and the schematic inside
+  const at = (x, z) => [X(C1.x + x), Z(C1.z + z)];
+  { const [bx, bz, bw, bd] = box(C1.x, C1.z, CW, CDp); c.strokeStyle = P.ink; c.lineWidth = .7; c.strokeRect(bx, bz, bw, bd); }
+  txt(c, 'CORE 1', X(C1.x), Z(C1.z + CDp / 2) + 6.5, 5.4, { font: 'cond', weight: 800, col: P.ink, align: 'center' });
+  const path = s.path ?? 0, sub = !!s.sub, lit = P.signal;
+  const run = (pts, k, col, wd) => {
+    if (k <= 0) return; let L = 0; for (let i = 0; i < pts.length - 1; i++) L += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    let left = Math.min(1, k) * L; const out = [at(...pts[0])];
+    for (let i = 0; i < pts.length - 1 && left > 0; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], len = Math.hypot(x1 - x0, z1 - z0), f = Math.min(1, left / len); out.push(at(x0 + (x1 - x0) * f, z0 + (z1 - z0) * f)); left -= len; }
+    bpLine(c, out, { col, w: wd });
+    if (k >= 1) { const a = out[out.length - 2], b = out[out.length - 1]; bpArrow(c, a[0], a[1], b[0], b[1], { col, w: wd, head: 2.4 }); }
+  };
+  for (const pts of Object.values(ROUTES)) run(pts, 1, P.inkSoft, .6);
+  run(ROUTES.inA, path, lit, 1.1); run(ROUTES.inB, path, lit, 1.1);
+  run(ROUTES.Aadd, sub ? 0 : path - 1, lit, 1.1); run(ROUTES.Badd, sub ? 0 : path - 1, lit, 1.1);
+  run(ROUTES.Asub, sub ? path - 1 : 0, lit, 1.1); run(ROUTES.Bsub, sub ? path - 1 : 0, lit, 1.1);
+  run(ROUTES.addR, sub ? 0 : path - 2, lit, 1.1); run(ROUTES.subR, sub ? path - 2 : 0, lit, 1.1);
+  // the eight input cells: a lit cell is a filled orange square, a dark one an empty outline
+  const bits = String(s.bits || '00000000');
+  for (let i = 0; i < 8; i++) { const [x, z] = at(-23.1 + i * 6.6, 27); if (bits[i] === '1') { c.fillStyle = lit; c.fillRect(x - 2.7, z - 2.7, 5.4, 5.4); } c.strokeStyle = bits[i] === '1' ? lit : P.ink; c.lineWidth = .5; c.strokeRect(x - 2.7, z - 2.7, 5.4, 5.4); }
+  if (s.labels) { const [x, z] = at(0, 34.2); txt(c, 'INPUT · 8 SWITCHES', x, z, 4, { font: 'cond', weight: 800, col: P.ink, align: 'center', track: .06 }); }
+  // the blocks as flat filled drawings, their names and numbers on them
+  const blk = (x, z, bw, bd, fill, line) => { const [cx, cz] = at(x, z); bpBox(c, cx - bw / 2, cz - bd / 2, bw, bd, { fill, line, r: 1 }); return [cx - bw / 2, cz - bd / 2]; };
+  const slotFill = (hot) => hot ? P.signalSoft : P.fill;
+  for (const [nm, x, v] of [['A', -14, s.a], ['B', 14, s.b]]) { const [bx, bz] = blk(x, 6, 20, 13, slotFill(path > .9 && v != null), P.fillLine); if (s.labels) txt(c, nm, bx + 1.6, bz + 5.4, 5.2, { font: 'cond', weight: 800, col: P.cardInk }); if (v != null && path > .6) txt(c, String(v), bx + 18, bz + 10.8, 8.6, { font: 'sans', weight: 800, col: P.cardInk, align: 'right' }); }
+  for (const [nm, x, me] of [['ADD', -14, !sub], ['SUBTRACT', 14, sub]]) {
+    const hot = me && path > 1.9, dim = !me && path > 1.2, [bx, bz] = blk(x, -12, 22, 10, hot ? lit : dim ? '#8ea6c8' : P.fill, hot ? P.signalHot : P.fillLine);
+    if (s.labels) txt(c, nm, bx + 11, bz + 5.2, nm.length > 4 ? 3.9 : 5, { font: 'cond', weight: 800, col: hot ? '#ffffff' : dim ? '#dbe4f1' : P.cardInk, align: 'center', base: 'middle', max: 20 });
+  }
+  { const bad = !!s.dash, hot = path > 2.9 && !bad, [bx, bz] = blk(0, -29, 36, 13, bad ? P.wrongSoft : hot ? P.signalSoft : P.fill, P.fillLine);
+    if (s.labels) txt(c, 'RESULT', bx + 1.6, bz + 5.4, 5.2, { font: 'cond', weight: 800, col: P.cardInk });
+    const v = bad ? '—' : path > 2.9 ? s.res : null; if (v != null) txt(c, String(v), bx + 33.6, bz + 11, 10, { font: 'sans', weight: 800, col: bad ? P.wrong : P.cardInk, align: 'right' }); }
 }
 function setPath(dp, p, raw, sfx) {
   // a channel with no value yet (or NaN) is its rest
@@ -189,5 +255,16 @@ function update(g, p, ch) {
     q.r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(w).normalize());
   }
   accent(u.dp1.grp, true);
+  // flat: the solid die sinks into the paper while its drawing comes up through it
+  const fk = Math.max(0, Math.min(1, Number.isFinite(ch.flat) ? ch.flat : 0));
+  u.solid.scale.y = Math.max(.02, 1 - eio(fk) * .98); u.solid.visible = fk < .999;
+  u.bp.visible = fk > .25;
+  if (u.bp.visible) {
+    u.bp.material.opacity = Math.max(0, Math.min(1, (fk - .25) / .5));
+    const pats = (Array.isArray(p.patterns) && p.patterns.length ? p.patterns : ['10110010', '10011010']).map(String);
+    const pv = Math.max(0, Math.min(pats.length - 1, Number.isFinite(ch.pat) ? ch.pat : 0)), bits = (ch.cells ?? 1) > .5 ? pats[Math.round(pv)] : '00000000';
+    const v = (k) => { const x = ch[k]; return !Number.isFinite(x) || x < -.5 ? null : Math.round(x); };
+    reink(u.bp, { bits, path: Math.round(Math.max(0, Math.min(3, ch.path ?? 0)) * 20) / 20, sub: (ch.op ?? 0) > .5, a: v('a'), b: v('b'), res: v('res'), dash: (ch.dash ?? 0) > .5, labels: (ch.labels ?? 1) > .5 });
+  }
   if ((ch.focus ?? 0) > 0) dimRest(ch.focus);
 }
