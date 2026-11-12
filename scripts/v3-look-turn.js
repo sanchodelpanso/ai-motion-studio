@@ -54,14 +54,26 @@ function bpBox(c, x, y, w, h, o) {
   const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();
   c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();
 }
-// the paper: one flat blue (the creator's picture, #4065a4), exact whatever the light, no grid, no texture; a second
-// plane over it only darkens where something shades it, so every object has its own close soft shadow under it.
-// The sun stands high and a little behind, so a shadow falls just under its object, a touch toward the viewer.
+// the paper (creator, 2026-11-12: "flat blue is boring, the picture looks desaturated"): a deep, saturated blueprint
+// blue with a soft pool of light round the desk, darker toward the far edges, and a crisp blueprint grid drawn in the
+// shader (anti-aliased per pixel, fading where it would get too fine, so it never blurs or shimmers); a second plane
+// over it only darkens where something shades it, so every object keeps its close soft shadow. The sun stands high and a
+// little behind; a small studio round the desk gives the hardware real reflections, so metal and plastic read rich.
 const __SUN2 = new THREE.Vector3(30, 600, -70).normalize();
 function setup(scene, renderer) {
-  scene.background = new THREE.Color(P.paper);
-  scene.fog = new THREE.Fog(P.paper, TUNE.fogNear, TUNE.fogFar);
+  scene.background = new THREE.Color(P.paperEdge);
+  scene.fog = new THREE.Fog(P.paperEdge, TUNE.fogNear, TUNE.fogFar);
   renderer.toneMapping = THREE.NoToneMapping;
+  // the studio the hardware reflects: a deep blue room, a broad soft light overhead, a warm key front-left, a cool rim
+  const env = new THREE.Scene(), add = (geo, col, k, at, rot) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(...at); if (rot) m.rotation.set(...rot); env.add(m); };
+  add(new THREE.BoxGeometry(80, 40, 80), '#1d2f52', 1, [0, 0, 0]);
+  add(new THREE.PlaneGeometry(46, 46), '#ffffff', 2.2, [0, 19.5, 0], [Math.PI / 2, 0, 0]);
+  add(new THREE.PlaneGeometry(26, 16), '#fff1df', 2.6, [-30, 6, 30], [0, Math.PI / 4, 0]);
+  add(new THREE.PlaneGeometry(18, 22), '#cfe2ff', 1.6, [34, 4, -30], [0, -Math.PI / 4 - Math.PI, 0]);
+  add(new THREE.PlaneGeometry(80, 80), '#2a4f8f', .9, [0, -19.5, 0], [-Math.PI / 2, 0, 0]);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(env, .04).texture; pm.dispose();
+  scene.environmentIntensity = TUNE.env;
   scene.add(new THREE.HemisphereLight(TUNE.skyColor, TUNE.groundColor, TUNE.sky));
   const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(-420, 300, 520); scene.add(back);
   const sun = new THREE.DirectionalLight(TUNE.sunColor, TUNE.sun);
@@ -69,14 +81,41 @@ function setup(scene, renderer) {
   const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;
   sun.shadow.bias = -.0004; sun.shadow.normalBias = .3; sun.shadow.radius = TUNE.shadowSoft;
   scene.add(sun); scene.add(sun.target); __fx.sun = sun;
-  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.paper) }));
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShaderMaterial({
+    uniforms: { cIn: { value: new THREE.Color(P.paper) }, cOut: { value: new THREE.Color(P.paperEdge) }, cGrid: { value: new THREE.Color(P.gridLine) },
+      ctr: { value: new THREE.Vector2(TUNE.poolX, TUNE.poolZ) }, r0: { value: TUNE.pool0 }, r1: { value: TUNE.pool1 }, gA: { value: TUNE.gridMinor }, gB: { value: TUNE.gridMajor } },
+    vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `uniform vec3 cIn, cOut, cGrid; uniform vec2 ctr; uniform float r0, r1, gA, gB; varying vec3 vW;
+      float grid(vec2 p, float step, float wd) {
+        vec2 q = p / step, fw = fwidth(q), g = abs(fract(q - .5) - .5) / max(fw, vec2(1e-5));
+        float l = 1.0 - min(min(g.x, g.y) / wd, 1.0);
+        return l * (1.0 - smoothstep(.08, .32, max(fw.x, fw.y)));
+      }
+      void main() {
+        float r = length(vW.xz - ctr), k = smoothstep(r0, r1, r);
+        vec3 c = mix(cIn, cOut, k * k * (3.0 - 2.0 * k));
+        float g = max(grid(vW.xz, 10.0, 1.0) * gA, grid(vW.xz, 50.0, 1.3) * gB);
+        c = mix(c, cGrid, g * (1.0 - .6 * k));
+        gl_FragColor = vec4(c, 1.0);
+        #include <colorspace_fragment>
+      }`,
+  }));
   paper.rotation.x = -Math.PI / 2; paper.position.y = -.08; paper.userData.ground = true;
   scene.add(paper);
   const shade = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ color: new THREE.Color(P.shadow), opacity: TUNE.shadow, depthWrite: false }));
   shade.rotation.x = -Math.PI / 2; shade.position.y = -.05; shade.receiveShadow = true; shade.userData.ground = true; shade.userData.flat = true;
   scene.add(shade);
 }
+// the grade: a little more saturation and contrast at the very end of the frame (patched into the look's finishing
+// shader once, the first frame it exists), so the picture never reads washed out
+function __grade() {
+  if (!__pp || __pp.graded) return;
+  const m = __pp.quad.material, sat = (TUNE.sat ?? 1.15).toFixed(3), con = (TUNE.con ?? 1.06).toFixed(3);
+  m.fragmentShader = m.fragmentShader.replace('gl_FragColor = vec4(c, 1.0);', `{ float lg = dot(c, vec3(.2126, .7152, .0722)); c = max(mix(vec3(lg), c, ${sat}), 0.0); c = pow(c / .18, vec3(${con})) * .18; }\n        gl_FragColor = vec4(c, 1.0);`);
+  m.needsUpdate = true; __pp.graded = true;
+}
 function __fitShadow(camera) {
+  __grade();
   const sun = __fx.sun;
   if (!sun) return;
   camera.getWorldDirection(__dir);
