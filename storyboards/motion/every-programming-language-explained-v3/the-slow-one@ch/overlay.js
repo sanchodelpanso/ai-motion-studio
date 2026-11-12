@@ -9,13 +9,17 @@ const PANELS = [
    "boxes",
    "Here's"
   ],
-  "x": 1100,
-  "y": 720,
-  "w": 440,
+  "x": 620,
+  "y": 70,
+  "w": 540,
   "n": "",
   "title": "Slowest and most popular",
   "lines": [
    "the same logo on both"
+  ],
+  "lead": [
+   1262,
+   445
   ]
  },
  {
@@ -27,27 +31,36 @@ const PANELS = [
    "boxes",
    "opens"
   ],
-  "x": 1100,
+  "x": 1080,
   "y": 60,
-  "w": 440,
+  "w": 460,
   "n": "",
   "title": "Everything is a box",
   "lines": [
    "the value, plus paperwork about it"
+  ],
+  "lead": [
+   880,
+   250
   ]
  },
  {
   "on": [
    "the-steering-wheel",
-   "hand"
+   "Python",
+   2
   ],
   "off": [
    "the-steering-wheel",
-   "steering"
+   "Quick"
   ],
-  "x": 60,
-  "y": 60,
-  "w": 440,
+  "x": 1010,
+  "y": 420,
+  "w": 420,
+  "lead": [
+   916,
+   480
+  ],
   "n": "",
   "title": "The steering wheel",
   "lines": [

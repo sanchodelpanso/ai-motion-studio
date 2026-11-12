@@ -12,7 +12,8 @@ function build(p) {
     const py = s.ride > 0 ? .02 + (.96 - .02) * s.ride : .02 * s.run;
     if (s.ride > 0) { c.fillStyle = P.ink; c.fillRect(x0, 42, L * Math.min(1, s.ride * 1.02), 4); }
     lane(40 + (s.ride > 0 ? 6 : 0), py, P.signal);
-    txt(c, Math.round(py * 100) + '%', x0 + L * py + 3, 49 + (s.ride > 0 ? 6 : 0), 6, { font: 'sans', weight: 800, col: P.signal });
+    const inside = py > .8;
+    txt(c, Math.round(py * 100) + '%', inside ? x0 + L * py - 2 : x0 + L * py + 3, 49 + (s.ride > 0 ? 6 : 0), 6, { font: 'sans', weight: 800, col: inside ? '#ffffff' : P.signal, align: inside ? 'right' : 'left' });
   };
   const m = card(W, D, draw, { ppu: 16, state: {} }); g.add(m); g.userData = { print: m.userData.print };
   return g;

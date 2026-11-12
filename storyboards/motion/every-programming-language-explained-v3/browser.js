@@ -1,4 +1,4 @@
-// A browser card beside the phone: on its left a browser window showing the same YouTube page (videoPage, scrolling
+// A browser card beside the phone: on its left a browser frame showing the same YouTube page (videoPage, scrolling
 // with scroll), on its right the JavaScript engine inside it: the text it was sent, a reading head (an orange frame)
 // walking it one word at a time, a count climbing beside the loop line, the loop stamped into a row of cells once it
 // has run often enough (then the head skips it), and a speed gauge. Channels: text (over 0.5 the text has arrived),
@@ -11,7 +11,7 @@ function build(p) {
   const words = []; LINES.forEach((l, li) => { let x = 0; for (const w of l.split(/(\s+)/)) { if (w.trim()) words.push({ li, x, w }); x += w.length; } });
   const draw = (c, cw, cd, s) => {
     c.fillStyle = P.card; rr(c, 0, 0, cw, cd, 3); c.fill(); c.strokeStyle = P.ink; c.lineWidth = .8; rr(c, .4, .4, cw - .8, cd - .8, 3); c.stroke();
-    // the window: tab, address bar, the page
+    // the browser frame: tab, address bar, the page
     const wx = 5, wy = 5, ww = 66, wh = cd - 10;
     c.fillStyle = '#e4e0d6'; rr(c, wx, wy, ww, wh, 2); c.fill();
     c.fillStyle = '#c9c4b8'; c.beginPath(); c.arc(wx + 4, wy + 4, 1.2, 0, 7); c.arc(wx + 8, wy + 4, 1.2, 0, 7); c.arc(wx + 12, wy + 4, 1.2, 0, 7); c.fill();
@@ -34,11 +34,11 @@ function build(p) {
       if (s.stamp) for (let b = 0; b < 8; b++) { c.fillStyle = (s.skip && b % 2) || '10001011'[b] === '1' ? P.signal : '#dcd9d1'; c.fillRect(ex + b * 6, ly(2) + 6, 4.6, 4.6); }
     }
     // the speed gauge
-    const gx = ex + ew / 2, gy = cd - 12, gr = 22;
+    const gx = ex + ew / 2, gy = cd - 15, gr = 32;
     c.strokeStyle = P.inkFaint; c.lineWidth = 3; c.beginPath(); c.arc(gx, gy, gr, Math.PI, 0); c.stroke();
     c.strokeStyle = P.right; c.beginPath(); c.arc(gx, gy, gr, Math.PI * 1.85, 0); c.stroke();
     const a = Math.PI * (1 + s.speed); c.strokeStyle = P.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(a) * (gr - 2), gy + Math.sin(a) * (gr - 2)); c.stroke();
-    txt(c, 'SPEED', gx, gy + 8, 5.6, { font: 'cond', weight: 800, col: P.inkSoft, align: 'center' });
+    txt(c, 'SPEED', gx, gy + 10, 7.4, { font: 'cond', weight: 800, col: P.inkSoft, align: 'center' });
     c.globalAlpha = 1;
   };
   const m = card(W, D, draw, { ppu: 16, state: {} }); g.add(m);

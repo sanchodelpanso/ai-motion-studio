@@ -17,7 +17,7 @@ function build(p) {
     c.restore();
     if (s.dead) { c.fillStyle = '#050505'; rr(c, sx, sy, sw, sh, cw * .1); c.fill(); c.strokeStyle = P.wrong; c.lineWidth = cw * .02; c.beginPath(); c.moveTo(cw * .35, cd * .44); c.lineTo(cw * .65, cd * .56); c.moveTo(cw * .65, cd * .44); c.lineTo(cw * .35, cd * .56); c.stroke(); }
   };
-  const m = card(w, d, draw, { ppu: 16, state: {} });
+  const m = card(w, d, draw, { ppu: 16, state: {}, flat: false });
   g.add(m); g.userData = { print: m.userData.print };
   return g;
 }

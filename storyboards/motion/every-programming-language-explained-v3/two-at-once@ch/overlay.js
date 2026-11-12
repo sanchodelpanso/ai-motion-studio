@@ -55,8 +55,8 @@ const PANELS = [
    "refused",
    "stale"
   ],
-  "x": 680,
-  "y": 380,
+  "x": 640,
+  "y": 400,
   "w": 420,
   "n": "",
   "tone": "wrong",
@@ -65,8 +65,8 @@ const PANELS = [
    "it never becomes a program"
   ],
   "lead": [
-   1351,
-   106
+   1160,
+   300
   ]
  },
  {
@@ -78,8 +78,8 @@ const PANELS = [
    "the-price",
    "But"
   ],
-  "x": 1060,
-  "y": 640,
+  "x": 1000,
+  "y": 580,
   "w": 480,
   "n": "",
   "title": "A strict examiner",
@@ -87,8 +87,8 @@ const PANELS = [
    "longer to learn, longer to write"
   ],
   "lead": [
-   689,
-   639
+   1160,
+   300
   ]
  }
 ];

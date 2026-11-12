@@ -7,15 +7,19 @@ const PANELS = [
   ],
   "off": [
    "ships-as-text",
-   "An"
+   "itself."
   ],
-  "x": 60,
-  "y": 640,
-  "w": 480,
+  "x": 80,
+  "y": 190,
+  "w": 380,
   "n": "",
   "title": "Shipped as text",
   "lines": [
    "the source code itself"
+  ],
+  "lead": [
+   690,
+   280
   ]
  },
  {
@@ -27,17 +31,17 @@ const PANELS = [
    "four-eleven",
    "The"
   ],
-  "x": 1140,
-  "y": 640,
-  "w": 420,
+  "x": 470,
+  "y": 710,
+  "w": 660,
   "n": "",
   "title": "It learns while it runs",
   "lines": [
    "code that runs often is compiled on the spot"
   ],
   "lead": [
-   454,
-   392
+   560,
+   320
   ]
  },
  {
@@ -65,9 +69,13 @@ const PANELS = [
    "never"
   ],
   "off": null,
-  "x": 1100,
-  "y": 700,
-  "w": 440,
+  "x": 40,
+  "y": 70,
+  "w": 420,
+  "lead": [
+   690,
+   190
+  ],
   "n": "",
   "title": "It never waits",
   "lines": [

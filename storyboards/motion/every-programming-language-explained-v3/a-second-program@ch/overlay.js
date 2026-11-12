@@ -32,9 +32,11 @@ const PANELS = [
    "the-collector",
    "Every"
   ],
-  "x": 1190,
-  "y": 740,
-  "w": 380,
+  "x": 1204,
+  "y": 700,
+  "w": 336,
+  "titleSize": 34,
+  "size": 26,
   "n": "",
   "title": "A second program",
   "lines": [
@@ -54,9 +56,11 @@ const PANELS = [
    "the-pause",
    "The"
   ],
-  "x": 1190,
-  "y": 740,
-  "w": 380,
+  "x": 1204,
+  "y": 700,
+  "w": 336,
+  "titleSize": 34,
+  "size": 26,
   "n": "",
   "title": "Garbage collector",
   "lines": [
@@ -86,8 +90,8 @@ const PANELS = [
    "the program waits while it walks"
   ],
   "lead": [
-   1149,
-   601
+   1042,
+   566
   ]
  },
  {
@@ -97,19 +101,21 @@ const PANELS = [
   ],
   "off": [
    "where-they-run",
-   "it"
+   "sweeping."
   ],
-  "x": 60,
-  "y": 640,
-  "w": 480,
+  "x": 880,
+  "y": 720,
+  "w": 420,
+  "titleSize": 36,
+  "size": 26,
   "n": "",
   "title": "Swift counts the notes",
   "lines": [
    "freed the moment none is left"
   ],
   "lead": [
-   1176,
-   287
+   1250,
+   450
   ]
  }
 ];

@@ -10,9 +10,16 @@ const PANELS = [
    "C"
   ],
   "x": 60,
-  "y": 620,
-  "w": 520,
+  "y": 70,
+  "w": 560,
   "n": 1,
+  "plate": false,
+  "titleSize": 60,
+  "logo": "swift-logo",
+  "lead": [
+   304,
+   455
+  ],
   "title": "Swift",
   "lines": [
    "draws the button"
@@ -28,9 +35,16 @@ const PANELS = [
    "Machine"
   ],
   "x": 60,
-  "y": 620,
-  "w": 520,
+  "y": 70,
+  "w": 560,
   "n": 2,
+  "plate": false,
+  "titleSize": 60,
+  "logo": "c-logo-2",
+  "lead": [
+   304,
+   511
+  ],
   "title": "C",
   "lines": [
    "feels your thumb"
@@ -46,9 +60,15 @@ const PANELS = [
    "Go"
   ],
   "x": 60,
-  "y": 620,
-  "w": 520,
+  "y": 70,
+  "w": 560,
   "n": 3,
+  "plate": false,
+  "titleSize": 60,
+  "lead": [
+   304,
+   567
+  ],
   "title": "Machine code",
   "lines": [
    "opens the paths"
@@ -64,9 +84,16 @@ const PANELS = [
    "SQL"
   ],
   "x": 60,
-  "y": 620,
-  "w": 520,
+  "y": 70,
+  "w": 560,
   "n": 4,
+  "plate": false,
+  "titleSize": 60,
+  "logo": "go-logo",
+  "lead": [
+   304,
+   455
+  ],
   "title": "Go",
   "lines": [
    "routes it"
@@ -82,9 +109,15 @@ const PANELS = [
    "Python"
   ],
   "x": 60,
-  "y": 620,
-  "w": 520,
+  "y": 70,
+  "w": 560,
   "n": 5,
+  "plate": false,
+  "titleSize": 60,
+  "lead": [
+   304,
+   372
+  ],
   "title": "SQL",
   "lines": [
    "stores it"
@@ -100,9 +133,16 @@ const PANELS = [
    "GPU"
   ],
   "x": 60,
-  "y": 620,
-  "w": 520,
+  "y": 70,
+  "w": 560,
   "n": 6,
+  "plate": false,
+  "titleSize": 60,
+  "logo": "python-logo",
+  "lead": [
+   304,
+   400
+  ],
   "title": "Python",
   "lines": [
    "learns from it"
@@ -119,9 +159,15 @@ const PANELS = [
    1
   ],
   "x": 60,
-  "y": 620,
-  "w": 520,
+  "y": 70,
+  "w": 560,
   "n": 7,
+  "plate": false,
+  "titleSize": 60,
+  "lead": [
+   384,
+   468
+  ],
   "title": "A GPU",
   "lines": [
    "picks what you see next"
@@ -139,8 +185,9 @@ function panel(c, p, k, dry) {
   if (dry) { c.save(); c.globalAlpha = 0; } else { c.save(); c.globalAlpha = k; } c.translate(p.x, p.y + (1 - k) * 10);
   let y = 0;
   if (p.big) { font(c, 300, p.bigSize || 96, SERIF); c.fillStyle = col; c.textBaseline = 'alphabetic'; c.fillText(p.big, -4, (p.bigSize || 96) * .8); y += (p.bigSize || 96) * .92; }
-  const x0 = p.n ? 62 : 0;
-  if (p.n) { c.fillStyle = INK; c.beginPath(); c.arc(22, y + 22, 22, 0, Math.PI * 2); c.fill(); font(c, 800, 26, COND, true); c.fillStyle = '#fbf9f4'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(p.n), 22, y + 23); c.textAlign = 'left'; }
+  const x0 = p.logo ? 120 : p.n ? 62 : 0;
+  if (p.logo) { try { logo(c, p.logo, 0, y, 100, 100); } catch (e) {} }
+  if (p.n && !p.logo) { c.fillStyle = INK; c.beginPath(); c.arc(22, y + 22, 22, 0, Math.PI * 2); c.fill(); font(c, 800, 26, COND, true); c.fillStyle = '#fbf9f4'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(p.n), 22, y + 23); c.textAlign = 'left'; }
   if (p.title) { font(c, 800, p.titleSize || 42, COND, true); c.fillStyle = p.big ? INK : col; c.textBaseline = 'top'; for (const l of wrap(c, String(p.title).toUpperCase(), w - x0)) { c.fillText(l, x0, y + 1); y += (p.titleSize || 42) * 1.04; } y += 6; c.fillStyle = col; c.fillRect(x0, y, 56, 5); y += 18; }
   font(c, 600, p.size || 31, SANS); c.fillStyle = SOFT; c.textBaseline = 'top';
   for (const line of p.lines || []) { for (const l of wrap(c, line, w - x0)) { c.fillText(l, x0, y); y += (p.size || 31) * 1.25; } y += 4; }

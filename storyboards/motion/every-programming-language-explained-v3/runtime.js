@@ -5,8 +5,9 @@
 function build(p) {
   const n = Number(p.rows) || 12, RH = Number(p.rowH) || 12, head = Number(p.head) || 18, D = head + n * RH + 6, g = new THREE.Group();
   const rows0 = -D / 2 + head, rail = rbox(5, 3, n * RH, P.aluDark, { r: 1.2, side: P.aluSide }); rail.position.set(0, 0, rows0 + n * RH / 2); g.add(rail);
-  const lab = ink(18, 72, (c, w, d) => { c.save(); c.translate(w / 2, d / 2); c.rotate(-Math.PI / 2); txt(c, 'RUNTIME', 0, 0, 12, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .12 }); c.restore(); }, { ppu: 18 });
-  lab.position.set(14, 3.1, rows0 + n * RH - 40); g.add(lab);
+  // upright to the screen, at the rail's foot
+  const lab = ink(60, 16, (c, w, d) => { txt(c, 'RUNTIME', w / 2, d / 2, 10, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .12 }); }, { ppu: 18 });
+  lab.position.set(0, 3.1, rows0 + n * RH + 17); g.add(lab);
   const insp = new THREE.Group(); g.add(insp);
   insp.add(rbox(14, 6, 11, P.card, { r: 2, side: P.cardSide }));
   const lens = cyl(3.4, 2, P.signal, 18); lens.userData.keep = true; lens.position.set(0, 6, 0); insp.add(lens);

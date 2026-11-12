@@ -3,15 +3,22 @@ const PANELS = [
  {
   "on": [
    "one-pixel-at-a-time",
-   "crawls."
+   "Give"
   ],
   "off": [
    "all-at-once",
-   "So"
+   "So",
+   0,
+   -0.4
   ],
-  "x": 1100,
-  "y": 700,
-  "w": 440,
+  "x": 600,
+  "y": 16,
+  "w": 520,
+  "plate": false,
+  "lead": [
+   540,
+   190
+  ],
   "n": "",
   "tone": "wrong",
   "title": "One core: it crawls",
@@ -22,15 +29,22 @@ const PANELS = [
  {
   "on": [
    "all-at-once",
-   "GPU."
+   "thousands"
   ],
   "off": [
    "all-at-once",
-   "every"
+   "GPU.",
+   0,
+   -0.05
   ],
-  "x": 60,
-  "y": 60,
-  "w": 460,
+  "x": 24,
+  "y": 300,
+  "w": 250,
+  "plate": false,
+  "lead": [
+   340,
+   420
+  ],
   "n": "",
   "title": "A GPU",
   "lines": [
@@ -41,20 +55,26 @@ const PANELS = [
  {
   "on": [
    "the-condition",
-   "wait"
+   "condition"
   ],
   "off": [
    "the-condition",
-   "arithmetic"
+   "none",
+   0,
+   0.3
   ],
-  "x": 1100,
-  "y": 60,
-  "w": 440,
+  "x": 1010,
+  "y": 10,
+  "w": 540,
+  "plate": false,
+  "lead": [
+   960,
+   250
+  ],
   "n": "",
   "title": "The condition",
   "lines": [
-   "the same simple thing",
-   "no core waits for another"
+   "every core the same, none waits"
   ]
  }
 ];

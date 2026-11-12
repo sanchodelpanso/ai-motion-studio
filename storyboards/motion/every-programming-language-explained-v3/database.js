@@ -41,7 +41,7 @@ function build(p) {
       txt(c, title, 40, y + 10.5, 6.4, { font: 'sans', weight: mine ? 700 : 500, col: P.ink, max: cw - 90 });
       const count = mine ? String(s.likes) : n;
       txt(c, count, cw - 8, y + 11, mine ? 9 : 6.6, { font: 'sans', weight: 800, col: mine ? (s.ok ? P.right : P.signal) : P.inkSoft, align: 'right' });
-      if (mine && s.lock) { c.strokeStyle = P.ink; c.lineWidth = 2.6; c.beginPath(); c.moveTo(cw - 2, y - 1); c.lineTo(cw + 0, y - 1); c.lineTo(cw + 0, y + rh - 1); c.lineTo(cw - 2, y + rh - 1); c.stroke(); c.beginPath(); c.moveTo(2, y - 1); c.lineTo(0, y - 1); c.lineTo(0, y + rh - 1); c.lineTo(2, y + rh - 1); c.stroke(); }
+      if (mine && s.lock) { c.strokeStyle = P.ink; c.lineWidth = 1.8; rr(c, 2.5, y - 1.2, cw - 5, rh + .6, 2); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(7, y - 1.2); c.lineTo(2.5, y - 1.2); c.lineTo(2.5, y + rh - .6); c.lineTo(7, y + rh - .6); c.stroke(); c.beginPath(); c.moveTo(cw - 7, y - 1.2); c.lineTo(cw - 2.5, y - 1.2); c.lineTo(cw - 2.5, y + rh - .6); c.lineTo(cw - 7, y + rh - .6); c.stroke(); }
       c.fillStyle = '#ebe6db'; c.fillRect(4, y + rh - 1.5, cw - 8, .4);
     });
     logo(c, 'mysql-logo', 60, 2, 50, 14);

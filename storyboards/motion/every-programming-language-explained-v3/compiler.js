@@ -59,9 +59,9 @@ function build(p) {
       ['title', 'channel', 'likes'].forEach((f, i) => {
         const fall = Math.max(0, Math.min(1, (fade - .35 - i * .15) / .3)), y = 49 + i * 9 + fall * 22;
         if (fall >= 1) return;
-        c.globalAlpha = 1 - fall; txt(c, f, q.x + 6, y, 5.2, { font: 'mono', weight: 500, col: P.ink });
-        if (s.dissolve > -.5) txt(c, '✓', q.x + q.w - 5, y, 6, { font: 'sans', weight: 800, col: P.right, align: 'right' });
-        if (fade > .1 + i * .1) { c.strokeStyle = P.wrong; c.lineWidth = .7; c.beginPath(); c.moveTo(q.x + 5, y - 1.8); c.lineTo(q.x + 32, y - 1.8); c.stroke(); }
+        c.globalAlpha = 1 - fall; txt(c, f, q.x + 5, y, 4.5, { font: 'mono', weight: 500, col: P.ink });
+        if (s.dissolve > -.5) txt(c, '✓', q.x + q.w - 3.5, y, 5.2, { font: 'sans', weight: 800, col: P.right, align: 'right' });
+        if (fade > .1 + i * .1) { c.strokeStyle = P.wrong; c.lineWidth = .7; c.beginPath(); c.moveTo(q.x + 4, y - 1.6); c.lineTo(q.x + 27, y - 1.6); c.stroke(); }
         c.globalAlpha = 1;
       });
       c.globalAlpha = Math.max(0, fade * 2 - 1); txt(c, 'ADD', q.x + q.w / 2, 58, 9, { font: 'mono', weight: 700, col: P.ink, align: 'center' }); c.globalAlpha = 1;
@@ -76,9 +76,9 @@ function build(p) {
     // OUT: two exits, two different rows of cells
     const q = at('OUT');
     exits.forEach(([name, bits], i) => {
-      const y = 32 + i * 26; txt(c, name, q.x + 4, y, 5.2, { font: 'cond', weight: 800, col: P.inkSoft, track: .08 });
-      const out = s.run >= 4.9 && !s.refuse;
-      for (let k = 0; k < 8; k++) { c.fillStyle = out && bits[k] === '1' ? (s.ok ? P.right : P.signal) : '#dcd9d1'; c.fillRect(q.x + 4 + k * 5.9, y + 3, 4.8, 4.8); }
+      const y = 35 + i * 29; txt(c, name, q.x + 4, y, 7, { font: 'cond', weight: 800, col: P.ink, track: .08 });
+      const out = s.run >= 4.9 && !s.refuse, cs = Math.min(10, (q.w - 8) / 4 - 1.6);
+      for (let k = 0; k < 8; k++) { c.fillStyle = out && bits[k] === '1' ? (s.ok ? P.right : P.signal) : '#dcd9d1'; c.fillRect(q.x + 4 + (k % 4) * (cs + 1.6), y + 3 + Math.floor(k / 4) * (cs + 1.6), cs, cs); }
     });
   };
   const m = card(W, H, draw, { ppu: 14, state: {} }); g.add(m);

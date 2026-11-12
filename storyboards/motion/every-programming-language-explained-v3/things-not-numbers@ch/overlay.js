@@ -77,7 +77,12 @@ const PANELS = [
    "engines",
    "deal."
   ],
-  "off": null,
+  "off": [
+   "engines",
+   "works",
+   0,
+   0.4
+  ],
   "x": 1060,
   "y": 80,
   "w": 480,

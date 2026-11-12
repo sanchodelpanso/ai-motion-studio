@@ -51,6 +51,9 @@ function build(p) {
   gpuName.add(inkLine([[GPU.x0 + 40, GPU.z0 - 4], [GPU.x0 + 40, GPU.z0 + 8]], { width: .5, y: DT + .1, end: 'dot' }).group);
   // Core 1 and Core 2's datapaths
   const dp1 = datapath(g, C1, p, 1), dp2 = datapath(g, C2, p, 2);
+  // the four small cores' input cells: dark at rest, ticking while busy
+  const smallOn = new THREE.MeshStandardMaterial({ color: new THREE.Color(P.signal), flatShading: true, roughness: .7, metalness: 0 }), smallOff = mat('#4b5059'), smallSide = mat('#3a3e45'), small = [];
+  [[52, 23], [88, 23], [52, 59], [88, 59]].forEach(([x, z], ci) => { for (let i = 0; i < 4; i++) { const m = rbox(4.6, 1.2, 4.6, '#4b5059', { r: .5, side: '#3a3e45' }); m.position.set(x - 9.6 + i * 6.4, DT, z + 10); g.add(m); small.push({ m, ci, i }); } });
   // the core names, printed beside them
   const names = new THREE.Group(); g.add(names);
   for (const [cx, label] of [[C1.x, 'CORE 1'], [C2.x, 'CORE 2']]) { const t = printed(30, 7, label, { color: P.ink, size: 5.2, weight: 800, font: FONT }); t.position.set(cx, .05, DD / 2 + 7); names.add(t); }
@@ -62,7 +65,16 @@ function build(p) {
   // two corners of this die that face it, drawn at its foot so they pass behind its face; held to both ends while it moves
   const from = Array.isArray(p.from) && p.from.length === 3 ? p.from.map(Number) : null, proj = [];
   if (from) for (const [sx, sz, bx, bz] of [[-5, -5, -DW / 2, -DD / 2], [-5, 5, -DW / 2, DD / 2]]) { const r = rod([0, 0, 0], [0, 1, 0], .45, P.inkSoft); g.add(r); proj.push({ r, w: [from[0] + sx, from[1], from[2] + sz], b: new THREE.Vector3(bx, .2, bz) }); }
-  g.userData = { home: Array.isArray(p.home) && p.home.length === 3 ? p.home.map(Number) : [0, 0, 0], tiny, cells, n, gpuName, dp1, dp2, names, t1, t2, proj, mm: new THREE.Matrix4(), col: new THREE.Color() };
+  // aim: the like's dots running to the GPU block, and its outline in orange once they arrive
+  const aimMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal) }), aimDots = [], aimEdge = new THREE.Group();
+  for (let j = 0; j < 5; j++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, .8, 16).translate(0, .4, 0), aimMat); m.visible = false; g.add(m); aimDots.push(m); }
+  { const ex0 = GPU.x0 - .8, ex1 = GPU.x1 + .8, ez0 = GPU.z0 - .8, ez1 = GPU.z1 + .8, t = 1.4;
+    for (const [x, z, w, d] of [[(ex0 + ex1) / 2, ez0, ex1 - ex0 + t, t], [(ex0 + ex1) / 2, ez1, ex1 - ex0 + t, t], [ex0, (ez0 + ez1) / 2, t, ez1 - ez0], [ex1, (ez0 + ez1) / 2, t, ez1 - ez0]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, .5, d), aimMat); m.position.set(x, DT + .3, z); aimEdge.add(m); } }
+  aimEdge.visible = false; g.add(aimEdge);
+  // pair: the value one tiny core passes to its neighbour (cells 17 and 18 of row 7)
+  const pairDot = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, .6, 14).translate(0, .3, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color('#2c2e33') })); pairDot.visible = false; g.add(pairDot);
+  const pc = cells.filter(q => q.k === 7 && (q.i === 17 || q.i === 18));
+  g.userData = { pairDot, pc, aimDots, aimEdge, home: Array.isArray(p.home) && p.home.length === 3 ? p.home.map(Number) : [0, 0, 0], tiny, cells, n, gpuName, dp1, dp2, small, smallOn, smallOff, smallSide, names, t1, t2, proj, mm: new THREE.Matrix4(), col: new THREE.Color() };
   return g;
 }
 // one big core's datapath, laid on its floor around (cx, cz): cells, slots A and B, ADD, SUBTRACT, RESULT and routes
@@ -100,19 +112,19 @@ function datapath(g, at, p, which) {
     return { b, body, top };
   };
   const slot = (name) => (c, w, d, s) => {
-    c.fillStyle = s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : '#f3f4f6'; c.fillRect(0, 0, w, d);
+    c.fillStyle = s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : (s.labels || s.v != null) ? '#f3f4f6' : '#a3abb6'; c.fillRect(0, 0, w, d);
     if (s.labels) txt(c, name, 1.4, 5.4, 5.2, { font: 'cond', weight: 800, col: P.ink });
     if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2, d - 2.2, 8.6, { font: 'sans', weight: 800, col: P.ink, align: 'right' });
   };
   const unit = (name) => (c, w, d, s) => {
-    c.fillStyle = s.hot ? (which === 2 ? P.blue : P.signal) : s.dim ? '#e3e6ea' : '#f3f4f6'; c.fillRect(0, 0, w, d);
+    c.fillStyle = s.hot ? (which === 2 ? P.blue : P.signal) : s.dim ? '#e3e6ea' : s.labels ? '#f3f4f6' : '#a3abb6'; c.fillRect(0, 0, w, d);
     if (s.labels) txt(c, name, w / 2, d / 2 + .2, name.length > 4 ? 3.9 : 5, { font: 'cond', weight: 800, col: s.hot ? '#ffffff' : s.dim ? '#a5abb3' : P.ink, align: 'center', base: 'middle', max: w - 2 });
   };
   const blocks = {
     A: block(20, 13, 3, -14, 6, slot('A'), {}), B: block(20, 13, 3, 14, 6, slot('B'), {}),
     ADD: block(22, 10, 2.4, -14, -12, unit('ADD'), {}), SUB: block(22, 10, 2.4, 14, -12, unit('SUBTRACT'), {}),
     RES: block(36, 13, 3, 0, -29, (c, w, d, s) => {
-      c.fillStyle = s.bad ? P.wrongSoft : s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : '#f3f4f6'; c.fillRect(0, 0, w, d);
+      c.fillStyle = s.bad ? P.wrongSoft : s.hot ? (which === 2 ? P.blueSoft : P.signalSoft) : (s.labels || s.v != null) ? '#f3f4f6' : '#a3abb6'; c.fillRect(0, 0, w, d);
       if (s.labels) txt(c, 'RESULT', 1.6, 5.4, 5.2, { font: 'cond', weight: 800, col: P.ink });
       if (s.v !== null && s.v !== undefined) txt(c, String(s.v), w - 2.4, d - 2, 10, { font: 'sans', weight: 800, col: s.bad ? P.wrong : P.ink, align: 'right' });
     }, {}),
@@ -148,16 +160,24 @@ function update(g, p, ch) {
   u.t1.visible = (ch.tint1 ?? 0) > .02; u.t1.material.opacity = .3 * (ch.tint1 ?? 0);
   u.t2.visible = (ch.tint2 ?? 0) > .02; u.t2.material.opacity = .3 * (ch.tint2 ?? 0);
   u.names.visible = (ch.names ?? 0) > .5;
+  // the small cores: busy ticks their cells (a new pattern each whole step), 0 leaves them dark
+  const busy = Number.isFinite(ch.busy) ? ch.busy : 0, step = Math.floor(busy);
+  for (const q of u.small) { const h = Math.sin((q.ci * 7.3 + q.i * 3.1 + step * 5.7) * 12.9898) * 43758.5453; const bit = busy > .02 && (h - Math.floor(h)) > .45; q.m.material = [bit ? u.smallOn : u.smallOff, u.smallSide]; }
   // the GPU: dark, then a wave from the left, or all at once (stamp); green once right
   const wave = Math.max(0, Math.min(1, ch.gpu ?? 0)), stamp = (ch.stamp ?? 0) > .5, ok = (ch.ok ?? 0) > .5;
   u.cells.forEach((cl, i) => {
     const litK = stamp ? 1 : Math.max(0, Math.min(1, (wave * (u.n.cols + 8) - cl.i - (cl.k % 3) * .4) / 6));
     u.col.set('#5d6571').lerp(new THREE.Color('#9aa4b2'), Math.max(0, Math.min(1, raw.faint ?? 0))).lerp(new THREE.Color(ok ? P.right : P.signal), litK);
-    if ((raw.pair ?? 0) > .5 && cl.k === 7 && (cl.i === 17 || cl.i === 18)) u.col.set(P.wrong);
+    const pr = Math.max(0, Math.min(1, Number.isFinite(raw.pair) ? raw.pair : 0));
+    if (pr > .01 && cl.k === 7 && (cl.i === 17 || cl.i === 18)) u.col.set(pr >= .98 ? P.wrong : '#4b5059');
     u.tiny.setColorAt(i, u.col);
   });
   if (u.tiny.instanceColor) u.tiny.instanceColor.needsUpdate = true;
   u.gpuName.visible = (ch.gpuName ?? 0) > .5;
+  { const pr = Math.max(0, Math.min(1, Number.isFinite(ch.pair) ? ch.pair : 0)), [a, b] = u.pc; u.pairDot.visible = pr > .05 && pr < .98 && !!a && !!b; if (u.pairDot.visible) { const f = Math.min(1, pr / .8), e = f * f * (3 - 2 * f); u.pairDot.position.set(a.x + (b.x - a.x) * e, DT + 1.1, a.z); } }
+  const aim = Math.max(0, Math.min(1, Number.isFinite(ch.aim) ? ch.aim : 0)), zc = (GPU.z0 + GPU.z1) / 2;
+  u.aimDots.forEach((m, j) => { const f = Math.max(0, Math.min(1, aim * 1.6 - j * .15)); m.visible = aim > .01 && f > 0; const e = f * f * (3 - 2 * f); m.position.set(DW / 2 + 4 + (GPU.x1 + 3 + j * 4.2 - DW / 2 - 4) * e, DT, zc + (j % 2 ? 3 : -3)); });
+  u.aimEdge.visible = aim > .97;
   const pk = Math.max(0, Math.min(1, ch.proj ?? 0)), sc = Math.max(1e-3, g.scale.x);
   for (const q of u.proj) {
     q.r.visible = pk > .01;

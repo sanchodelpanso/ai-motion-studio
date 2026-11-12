@@ -9,13 +9,17 @@ const PANELS = [
    "it-decides-how",
    "The"
   ],
-  "x": 1140,
-  "y": 60,
-  "w": 420,
+  "x": 1090,
+  "y": 620,
+  "w": 460,
   "n": "",
   "title": "Say what, not how",
   "lines": [
    "the database works out the steps"
+  ],
+  "lead": [
+   800,
+   735
   ]
  },
  {
@@ -27,14 +31,18 @@ const PANELS = [
    "it-decides-how",
    "holds"
   ],
-  "x": 1150,
-  "y": 80,
-  "w": 410,
+  "x": 1110,
+  "y": 110,
+  "w": 440,
   "n": "",
   "title": "Two routes",
   "lines": [
-   "A: every row, 800,000,000 of them",
-   "B: the index, three hops"
+   "A: read every row",
+   "B: the index, 3 hops"
+  ],
+  "lead": [
+   880,
+   175
   ]
  },
  {
@@ -46,14 +54,18 @@ const PANELS = [
    "it-decides-how",
    "You"
   ],
-  "x": 1150,
-  "y": 640,
-  "w": 410,
+  "x": 1110,
+  "y": 450,
+  "w": 440,
   "n": "",
   "tone": "right",
   "title": "The row is held",
   "lines": [
    "two likes, one after the other"
+  ],
+  "lead": [
+   900,
+   470
   ]
  }
 ];
