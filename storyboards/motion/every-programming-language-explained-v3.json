@@ -2,7 +2,7 @@
  "version": 1,
  "components": {
   "phone": {
-   "about": "The one phone in three layers, one per kind of code: the display (Swift), the logic board with the SoC — CPU, GPU, LPDDR5 memory on top — (C and C++), the bottom layer: case, battery, camera, 5G modem with its antenna, Wi-Fi, USB-C (assembly, near the hardware). It lies for the tap, stands up on its bottom edge and comes apart sideways (the Switch page's horizontal explode).",
+   "about": "The one phone in three layers, one per kind of code: the display (Swift), the logic board with the SoC — CPU, GPU and memory, package on package — (C and C++), the bottom layer: case, battery, camera, 5G modem with its antenna, Wi-Fi, USB-C (assembly, near the hardware). It lies for the tap, stands upright hovering just above the paper and comes apart along its depth (the Switch page's horizontal explode).",
    "size": [
     72,
     150
@@ -11,7 +11,7 @@
     "spread": {
      "kind": "number",
      "default": 100,
-     "about": "one layer's step sideways when apart (mm, toward -x)"
+     "about": "one layer's step back along the phone's depth when apart (mm)"
     },
     "title": {
      "kind": "text",
@@ -26,17 +26,17 @@
     "stand": {
      "kind": "number",
      "default": 0,
-     "about": "0 lying screen up, 1 standing on its bottom edge (leaning back 18°), its screen toward +z"
+     "about": "0 lying screen up, 1 standing upright on its bottom edge, hovering 10 mm above the paper, its screen toward +z"
     },
     "open": {
      "kind": "number",
      "default": 0,
-     "about": "0 whole, 1 apart: the display first, then the board, each rising clear of the frame and sliding out sideways to stand beside the one before; closing, the reverse"
+     "about": "0 whole, 1 apart along its depth: the display stays in front, the board slides back one spread, the bottom layer two (a diagonal row seen from the front three-quarter)"
     },
     "chip": {
      "kind": "number",
      "default": 0,
-     "about": "the memory package slides off the SoC along the board's normal (0 on, 1 off: the die bare)"
+     "about": "the SoC's top package lifts straight off along the board's normal, faint gold columns from pads to balls (0 on, 1 off: the die bare among the pads)"
     },
     "dieOut": {
      "kind": "number",
@@ -51,12 +51,12 @@
     "lit": {
      "kind": "number",
      "default": 0,
-     "about": "the SoC (its memory package) takes the accent colour, 0 → 1"
+     "about": "over 0.5 the SoC is what a focus keeps (no colour change: parts are never filled orange)"
     },
     "modem": {
      "kind": "number",
      "default": 0,
-     "about": "the 5G modem, the Wi-Fi module and the antenna take the accent colour, 0 → 1"
+     "about": "over 0.5 the modem, Wi-Fi and antenna are what a focus keeps (no colour change)"
     },
     "focus": {
      "kind": "number",
@@ -91,7 +91,7 @@
     "storage": {
      "kind": "number",
      "default": 0,
-     "about": "the storage chip (where apps are kept) takes the accent colour, 0 → 1"
+     "about": "(unused: parts are never filled with the accent colour)"
     }
    },
    "code": {
@@ -2013,7 +2013,7 @@
        104,
        0,
        4,
-       -28,
+       35,
        52,
        900,
        14
@@ -2047,14 +2047,14 @@
       "d": 30,
       "to": [
        -10,
-       -117.09143782475893,
-       35.10319095999992
+       -121.4,
+       8.100000000000009
       ]
      },
      "at": {
-      "y": 176.96749443864798,
-      "z": 42.521750718546414,
-      "x": -110
+      "y": 194,
+      "z": 77.99999999999999,
+      "x": 90
      }
     },
     {
@@ -2069,14 +2069,14 @@
       "d": 30,
       "to": [
        36,
-       -55.81249647591352,
-       15.297602173882815
+       -57,
+       8.200000000000003
       ]
      },
      "at": {
-      "y": 173.4104819689673,
-      "z": 36.14936656568498,
-      "x": -26
+      "y": 190,
+      "z": -25.000000000000014,
+      "x": 74
      }
     },
     {
@@ -2091,14 +2091,14 @@
       "d": 30,
       "to": [
        -12,
-       -55.81249647591352,
-       15.297602173882815
+       -57,
+       8.200000000000003
       ]
      },
      "at": {
-      "y": 173.4104819689673,
-      "z": 36.14936656568498,
-      "x": 22
+      "y": 190,
+      "z": -25.000000000000014,
+      "x": 122
      }
     },
     {
@@ -2112,13 +2112,13 @@
       "d": 30,
       "to": [
        8,
-       -53.98597917473258,
-       7.974772492094047
+       -53,
+       1.8000000000000114
       ]
      },
      "at": {
-      "y": 180.05766438239743,
-      "z": 31.10907252300457,
+      "y": 194,
+      "z": -122.00000000000001,
       "x": 108
      }
     },
@@ -2129,8 +2129,8 @@
      "about": "The data centre: one black rack on the paper.",
      "at": {
       "y": 0,
-      "z": 10,
-      "x": 330
+      "z": -130,
+      "x": 390
      }
     },
     {
@@ -2144,15 +2144,15 @@
       "w": 64,
       "d": 30,
       "to": [
-       -66,
-       -6,
-       20.5
+       99.5,
+       -8,
+       -34
       ]
      },
      "at": {
-      "y": 84,
-      "z": 10,
-      "x": 400
+      "y": 88,
+      "z": -90,
+      "x": 270
      }
     },
     {
@@ -2165,15 +2165,15 @@
       "w": 44,
       "d": 30,
       "to": [
-       -66,
-       -2,
-       20.5
+       99.5,
+       -6,
+       -34
       ]
      },
      "at": {
-      "y": 58,
-      "z": 10,
-      "x": 400
+      "y": 62,
+      "z": -90,
+      "x": 270
      }
     },
     {
@@ -2187,15 +2187,15 @@
       "w": 104,
       "d": 30,
       "to": [
-       -76,
-       2,
-       20.5
+       107.5,
+       -4,
+       -34
       ]
      },
      "at": {
-      "y": 32,
-      "z": 10,
-      "x": 410
+      "y": 36,
+      "z": -90,
+      "x": 262
      }
     },
     {
@@ -2205,7 +2205,7 @@
      "about": "The like's road from the modem's foot to the rack.",
      "at": {
       "y": 0,
-      "z": 78,
+      "z": -116,
       "x": 116
      },
      "params": {
@@ -2215,16 +2215,16 @@
         0
        ],
        [
-        0,
-        22
+        194,
+        0
        ],
        [
-        180,
-        22
+        194,
+        -14
        ],
        [
-        180,
-        -68
+        250,
+        -14
        ]
       ]
      },
@@ -2237,20 +2237,21 @@
      "about": "The die, drawn out on the paper.",
      "params": {
       "from": [
-       0,
-       117.59798549305378,
-       -213.5530312604322
+       -140,
+       133,
+       -191.8
       ],
       "home": [
-       10,
+       250,
        0,
-       265
+       175
       ]
      },
      "at": {
       "y": 0,
-      "z": 265,
-      "x": 10
+      "z": 175,
+      "x": 250,
+      "rot": 0.6108652381980153
      },
      "ch": {}
     },
@@ -2262,7 +2263,8 @@
      "at": {
       "y": 0,
       "z": 120,
-      "x": -300
+      "x": -150,
+      "rot": 0.6108652381980153
      },
      "ch": {}
     },
@@ -2862,10 +2864,10 @@
       [
        1,
        [
-        96,
+        86,
         0,
-        10,
-        -28,
+        8,
+        35,
         54,
         560,
         14
@@ -3091,51 +3093,51 @@
       ],
       [
        0.21429,
-       11.72
+       11.73
       ],
       [
        0.28571,
-       11.96
+       12.05
       ],
       [
        0.35714,
-       13.6
+       14.31
       ],
       [
        0.42857,
-       21.34
+       24.92
       ],
       [
        0.5,
-       46.26
+       57.54
       ],
       [
        0.57143,
-       61.09
+       72.43
       ],
       [
        0.64286,
-       62.87
+       72.76
       ],
       [
        0.71429,
-       63.12
+       72.63
       ],
       [
        0.78571,
-       63.15
+       72.6
       ],
       [
        0.85714,
-       63.15
+       72.6
       ],
       [
        0.92857,
-       63.15
+       72.6
       ],
       [
        1,
-       63.15
+       72.6
       ]
      ]
     },
@@ -3175,47 +3177,47 @@
       ],
       [
        0.28571,
-       12.45
+       12.46
       ],
       [
        0.35714,
-       12.78
+       12.89
       ],
       [
        0.42857,
-       15
+       15.88
       ],
       [
        0.5,
-       31.23
+       39.01
       ],
       [
        0.57143,
-       57.02
+       74.28
       ],
       [
        0.64286,
-       64.87
+       84.31
       ],
       [
        0.71429,
-       66.53
+       86.38
       ],
       [
        0.78571,
-       66.76
+       86.68
       ],
       [
        0.85714,
-       66.78
+       86.7
       ],
       [
        0.92857,
-       66.78
+       86.7
       ],
       [
        1,
-       66.78
+       86.7
       ]
      ]
     },
@@ -3247,31 +3249,31 @@
       ],
       [
        0.25,
-       0.0012
+       0.0015
       ],
       [
        0.375,
-       0.0472
+       0.059
       ],
       [
        0.5,
-       0.6283
+       0.7854
       ],
       [
        0.625,
-       1.2095
+       1.5118
       ],
       [
        0.75,
-       1.2554
+       1.5693
       ],
       [
        0.875,
-       1.2566
+       1.5708
       ],
       [
        1,
-       1.2566
+       1.5708
       ]
      ]
     },
@@ -3300,12 +3302,12 @@
       [
        1,
        [
-        5,
-        80,
-        48,
-        -24,
-        17,
-        1180,
+        90,
+        102,
+        0,
+        35,
+        16,
+        990,
         14
        ],
        "eio"
@@ -3398,47 +3400,47 @@
       ],
       [
        0.28571,
-       79.48
+       80
       ],
       [
        0.35714,
-       -1.08
+       80
       ],
       [
        0.42857,
-       -108.53
+       80
       ],
       [
        0.5,
-       -119.54
+       80
       ],
       [
        0.57143,
-       -120
+       80
       ],
       [
        0.64286,
-       -120
+       80
       ],
       [
        0.71429,
-       -120
+       80
       ],
       [
        0.78571,
-       -120
+       80
       ],
       [
        0.85714,
-       -120
+       80
       ],
       [
        0.92857,
-       -120
+       80
       ],
       [
        1,
-       -120
+       80
       ]
      ]
     },
@@ -3462,63 +3464,63 @@
      "keys": [
       [
        0,
-       63.15
+       72.6
       ],
       [
        0.07143,
-       63.31
+       72.6
       ],
       [
        0.14286,
-       64.27
+       72.6
       ],
       [
        0.21429,
-       65.97
+       72.6
       ],
       [
        0.28571,
-       66.84
+       72.6
       ],
       [
        0.35714,
-       64.1
+       72.6
       ],
       [
        0.42857,
-       60.45
+       72.6
       ],
       [
        0.5,
-       60.08
+       72.6
       ],
       [
        0.57143,
-       60.06
+       72.6
       ],
       [
        0.64286,
-       60.06
+       72.6
       ],
       [
        0.71429,
-       60.06
+       72.6
       ],
       [
        0.78571,
-       60.06
+       72.6
       ],
       [
        0.85714,
-       60.06
+       72.6
       ],
       [
        0.92857,
-       60.06
+       72.6
       ],
       [
        1,
-       60.06
+       72.6
       ]
      ]
     },
@@ -3542,63 +3544,63 @@
      "keys": [
       [
        0,
-       66.78
+       86.7
       ],
       [
        0.07143,
-       67.26
+       86.7
       ],
       [
        0.14286,
-       70.22
+       86.7
       ],
       [
        0.21429,
-       75.47
+       86.7
       ],
       [
        0.28571,
-       78.18
+       86.7
       ],
       [
        0.35714,
-       78.2
+       86.7
       ],
       [
        0.42857,
-       78.2
+       86.7
       ],
       [
        0.5,
-       78.2
+       86.7
       ],
       [
        0.57143,
-       78.2
+       86.7
       ],
       [
        0.64286,
-       78.2
+       86.7
       ],
       [
        0.71429,
-       78.2
+       86.7
       ],
       [
        0.78571,
-       78.2
+       86.7
       ],
       [
        0.85714,
-       78.2
+       86.7
       ],
       [
        0.92857,
-       78.2
+       86.7
       ],
       [
        1,
-       78.2
+       86.7
       ]
      ]
     },
@@ -3685,63 +3687,63 @@
      "keys": [
       [
        0,
-       -120
+       80
       ],
       [
        0.07143,
-       -119.81
+       80.04
       ],
       [
        0.14286,
-       -118.48
+       80.35
       ],
       [
        0.21429,
-       -114.88
+       81.18
       ],
       [
        0.28571,
-       -107.87
+       82.8
       ],
       [
        0.35714,
-       -96.31
+       85.47
       ],
       [
        0.42857,
-       -79.07
+       89.45
       ],
       [
        0.5,
-       -55
+       95
       ],
       [
        0.57143,
-       -30.93
+       100.55
       ],
       [
        0.64286,
-       -13.69
+       104.53
       ],
       [
        0.71429,
-       -2.13
+       107.2
       ],
       [
        0.78571,
-       4.88
+       108.82
       ],
       [
        0.85714,
-       8.48
+       109.65
       ],
       [
        0.92857,
-       9.81
+       109.96
       ],
       [
        1,
-       10
+       110
       ]
      ]
     },
@@ -3765,63 +3767,63 @@
      "keys": [
       [
        0,
-       60.06
+       72.6
       ],
       [
        0.07143,
-       60.22
+       72.76
       ],
       [
        0.14286,
-       61.33
+       73.9
       ],
       [
        0.21429,
-       64.29
+       76.94
       ],
       [
        0.28571,
-       69.83
+       82.63
       ],
       [
        0.35714,
-       78.29
+       91.35
       ],
       [
        0.42857,
-       89.4
+       102.84
       ],
       [
        0.5,
-       101.83
+       115.8
       ],
       [
        0.57143,
-       110.7
+       125.2
       ],
       [
        0.64286,
-       114.86
+       129.74
       ],
       [
        0.71429,
-       116.63
+       131.76
       ],
       [
        0.78571,
-       117.3
+       132.59
       ],
       [
        0.85714,
-       117.53
+       132.89
       ],
       [
        0.92857,
-       117.59
+       132.99
       ],
       [
        1,
-       117.6
+       133
       ]
      ]
     },
@@ -3845,63 +3847,63 @@
      "keys": [
       [
        0,
-       78.2
+       86.7
       ],
       [
        0.07143,
-       78.2
+       86.59
       ],
       [
        0.14286,
-       78.24
+       85.84
       ],
       [
        0.21429,
-       78.3
+       83.78
       ],
       [
        0.28571,
-       78.3
+       79.65
       ],
       [
        0.35714,
-       77.95
+       72.47
       ],
       [
        0.42857,
-       76.6
+       60.94
       ],
       [
        0.5,
-       73.07
+       43.2
       ],
       [
        0.57143,
-       67.62
+       23.54
       ],
       [
        0.64286,
-       62.54
+       8.28
       ],
       [
        0.71429,
-       58.58
+       -2.51
       ],
       [
        0.78571,
-       55.96
+       -9.27
       ],
       [
        0.85714,
-       54.55
+       -12.8
       ],
       [
        0.92857,
-       54.02
+       -14.11
       ],
       [
        1,
-       53.95
+       -14.3
       ]
      ]
     },
@@ -3967,59 +3969,59 @@
      "keys": [
       [
        0,
-       10
+       110
       ],
       [
        0.07143,
-       10.15
+       110.01
       ],
       [
        0.14286,
-       11.24
+       110.07
       ],
       [
        0.21429,
-       14.17
+       110.24
       ],
       [
        0.28571,
-       19.89
+       110.56
       ],
       [
        0.35714,
-       29.31
+       111.09
       ],
       [
        0.42857,
-       43.38
+       111.89
       ],
       [
        0.5,
-       63
+       113
       ],
       [
        0.57143,
-       82.62
+       114.11
       ],
       [
        0.64286,
-       96.69
+       114.91
       ],
       [
        0.71429,
-       106.11
+       115.44
       ],
       [
        0.78571,
-       111.83
+       115.76
       ],
       [
        0.85714,
-       114.76
+       115.93
       ],
       [
        0.92857,
-       115.85
+       115.99
       ],
       [
        1,
@@ -4047,63 +4049,63 @@
      "keys": [
       [
        0,
-       117.6
+       133
       ],
       [
        0.07143,
-       117.67
+       133.08
       ],
       [
        0.14286,
-       118.2
+       133.6
       ],
       [
        0.21429,
-       119.6
+       134.98
       ],
       [
        0.28571,
-       122.11
+       137.47
       ],
       [
        0.35714,
-       125.7
+       141.01
       ],
       [
        0.42857,
-       129.76
+       145.01
       ],
       [
        0.5,
-       132.83
+       148
       ],
       [
        0.57143,
-       132.9
+       147.97
       ],
       [
        0.64286,
-       131.08
+       146.1
       ],
       [
        0.71429,
-       129
+       143.98
       ],
       [
        0.78571,
-       127.4
+       142.35
       ],
       [
        0.85714,
-       126.48
+       141.41
       ],
       [
        0.92857,
-       126.12
+       141.05
       ],
       [
        1,
-       126.07
+       141
       ]
      ]
     },
@@ -4127,63 +4129,63 @@
      "keys": [
       [
        0,
-       53.95
+       -14.3
       ],
       [
        0.07143,
-       53.98
+       -14.4
       ],
       [
        0.14286,
-       54.18
+       -15.13
       ],
       [
        0.21429,
-       54.69
+       -17.14
       ],
       [
        0.28571,
-       55.55
+       -21.19
       ],
       [
        0.35714,
-       56.55
+       -28.28
       ],
       [
        0.42857,
-       57.11
+       -39.8
       ],
       [
        0.5,
-       56.02
+       -57.75
       ],
       [
        0.57143,
-       52.72
+       -77.9
       ],
       [
        0.64286,
-       49.01
+       -93.68
       ],
       [
        0.71429,
-       45.9
+       -104.89
       ],
       [
        0.78571,
-       43.76
+       -111.94
       ],
       [
        0.85714,
-       42.59
+       -115.63
       ],
       [
        0.92857,
-       42.15
+       -117
       ],
       [
        1,
-       42.08
+       -117.2
       ]
      ]
     },
@@ -4308,59 +4310,59 @@
      "keys": [
       [
        0,
-       126.07
+       141
       ],
       [
        0.07143,
-       125.89
+       140.8
       ],
       [
        0.14286,
-       124.62
+       139.37
       ],
       [
        0.21429,
-       121.16
+       135.5
       ],
       [
        0.28571,
-       114.42
+       127.96
       ],
       [
        0.35714,
-       103.32
+       115.53
       ],
       [
        0.42857,
-       86.75
+       96.98
       ],
       [
        0.5,
-       63.64
+       71.1
       ],
       [
        0.57143,
-       40.52
+       45.22
       ],
       [
        0.64286,
-       23.95
+       26.67
       ],
       [
        0.71429,
-       12.85
+       14.24
       ],
       [
        0.78571,
-       6.11
+       6.7
       ],
       [
        0.85714,
-       2.66
+       2.83
       ],
       [
        0.92857,
-       1.38
+       1.4
       ],
       [
        1,
@@ -4388,63 +4390,63 @@
      "keys": [
       [
        0,
-       42.08
+       -117.2
       ],
       [
        0.07143,
-       42.14
+       -117.2
       ],
       [
        0.14286,
-       42.5
+       -117.19
       ],
       [
        0.21429,
-       43.5
+       -117.15
       ],
       [
        0.28571,
-       45.43
+       -117.09
       ],
       [
        0.35714,
-       48.63
+       -116.98
       ],
       [
        0.42857,
-       53.39
+       -116.82
       ],
       [
        0.5,
-       60.04
+       -116.6
       ],
       [
        0.57143,
-       66.69
+       -116.38
       ],
       [
        0.64286,
-       71.46
+       -116.22
       ],
       [
        0.71429,
-       74.65
+       -116.11
       ],
       [
        0.78571,
-       76.59
+       -116.05
       ],
       [
        0.85714,
-       77.58
+       -116.01
       ],
       [
        0.92857,
-       77.95
+       -116
       ],
       [
        1,
-       78
+       -116
       ]
      ]
     },
@@ -4468,7 +4470,7 @@
      "keys": [
       [
        0,
-       1.2566
+       1.5708
       ],
       [
        1,
@@ -4501,12 +4503,12 @@
       [
        1,
        [
-        125,
-        66,
-        44,
-        -22,
-        17,
-        1380,
+        200,
+        80,
+        -30,
+        35,
+        16,
+        1250,
         14
        ],
        "eio"
@@ -4755,12 +4757,12 @@
       [
        1,
        [
-        -90,
-        80,
-        48,
-        -24,
-        17,
-        1150,
+        30,
+        90,
+        0,
+        35,
+        16,
+        1050,
         14
        ],
        "eio"
@@ -4768,7 +4770,70 @@
      ]
     },
     {
-     "id": "phone-lit-69",
+     "id": "dc-go-on-69",
+     "target": "dc-go",
+     "channel": "on",
+     "start": {
+      "part": "p0205",
+      "scene": "seven-languages",
+      "word": 0,
+      "said": "And",
+      "lead": 0,
+      "by": "hand",
+      "at": 23.524
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "seven-languages/p0205/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "dc-sql-on-70",
+     "target": "dc-sql",
+     "channel": "on",
+     "start": {
+      "part": "p0205",
+      "scene": "seven-languages",
+      "word": 0,
+      "said": "And",
+      "lead": 0,
+      "by": "hand",
+      "at": 23.524
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "seven-languages/p0205/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "dc-py-on-71",
+     "target": "dc-py",
+     "channel": "on",
+     "start": {
+      "part": "p0205",
+      "scene": "seven-languages",
+      "word": 0,
+      "said": "And",
+      "lead": 0,
+      "by": "hand",
+      "at": 23.524
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "seven-languages/p0205/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "phone-lit-72",
      "target": "phone",
      "channel": "lit",
      "start": {
@@ -4789,7 +4854,7 @@
      "ease": "eio"
     },
     {
-     "id": "phone-modem-70",
+     "id": "phone-modem-73",
      "target": "phone",
      "channel": "modem",
      "start": {
@@ -4810,7 +4875,7 @@
      "ease": "eio"
     },
     {
-     "id": "road-quiet-71",
+     "id": "road-quiet-74",
      "target": "road",
      "channel": "quiet",
      "start": {
@@ -4831,7 +4896,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-swift-grey-72",
+     "id": "t-swift-grey-75",
      "target": "t-swift",
      "channel": "grey",
      "start": {
@@ -4852,7 +4917,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-c-grey-73",
+     "id": "t-c-grey-76",
      "target": "t-c",
      "channel": "grey",
      "start": {
@@ -4873,7 +4938,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-cpp-grey-74",
+     "id": "t-cpp-grey-77",
      "target": "t-cpp",
      "channel": "grey",
      "start": {
@@ -4894,7 +4959,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-asm-grey-75",
+     "id": "t-asm-grey-78",
      "target": "t-asm",
      "channel": "grey",
      "start": {
@@ -4915,7 +4980,7 @@
      "ease": "linear"
     },
     {
-     "id": "dc-go-grey-76",
+     "id": "dc-go-grey-79",
      "target": "dc-go",
      "channel": "grey",
      "start": {
@@ -4936,7 +5001,7 @@
      "ease": "linear"
     },
     {
-     "id": "dc-sql-grey-77",
+     "id": "dc-sql-grey-80",
      "target": "dc-sql",
      "channel": "grey",
      "start": {
@@ -4957,7 +5022,7 @@
      "ease": "linear"
     },
     {
-     "id": "dc-py-grey-78",
+     "id": "dc-py-grey-81",
      "target": "dc-py",
      "channel": "grey",
      "start": {
@@ -4978,7 +5043,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-swift-on-79",
+     "id": "t-swift-on-82",
      "target": "t-swift",
      "channel": "on",
      "start": {
@@ -4999,7 +5064,7 @@
      "ease": "eio"
     },
     {
-     "id": "t-c-on-80",
+     "id": "t-c-on-83",
      "target": "t-c",
      "channel": "on",
      "start": {
@@ -5020,7 +5085,7 @@
      "ease": "eio"
     },
     {
-     "id": "t-cpp-on-81",
+     "id": "t-cpp-on-84",
      "target": "t-cpp",
      "channel": "on",
      "start": {
@@ -5041,7 +5106,7 @@
      "ease": "eio"
     },
     {
-     "id": "t-asm-on-82",
+     "id": "t-asm-on-85",
      "target": "t-asm",
      "channel": "on",
      "start": {
@@ -5062,7 +5127,7 @@
      "ease": "eio"
     },
     {
-     "id": "camera-orbit-83",
+     "id": "camera-orbit-86",
      "target": "camera",
      "channel": "orbit",
      "start": {
@@ -5086,11 +5151,11 @@
       [
        1,
        [
-        -2,
-        115.59798549305378,
-        57.446968739567794,
-        -30,
-        14,
+        110,
+        131,
+        -12.800000000000011,
+        35,
+        12,
         300,
         14
        ],
@@ -5099,7 +5164,7 @@
      ]
     },
     {
-     "id": "phone-focus-84",
+     "id": "phone-focus-87",
      "target": "phone",
      "channel": "focus",
      "start": {
@@ -5120,7 +5185,7 @@
      "ease": "eio"
     },
     {
-     "id": "phone-chip-85",
+     "id": "phone-chip-88",
      "target": "phone",
      "channel": "chip",
      "start": {
@@ -5141,7 +5206,7 @@
      "ease": "linear"
     },
     {
-     "id": "phone-lit-86",
+     "id": "phone-lit-89",
      "target": "phone",
      "channel": "lit",
      "start": {
@@ -5162,7 +5227,7 @@
      "ease": "eio"
     },
     {
-     "id": "phone-dieOut-87",
+     "id": "phone-dieOut-90",
      "target": "phone",
      "channel": "dieOut",
      "start": {
@@ -5183,7 +5248,7 @@
      "ease": "linear"
     },
     {
-     "id": "phone-focus-88",
+     "id": "phone-focus-91",
      "target": "phone",
      "channel": "focus",
      "start": {
@@ -5204,7 +5269,7 @@
      "ease": "eio"
     },
     {
-     "id": "silicon-ata-89",
+     "id": "silicon-ata-92",
      "target": "silicon",
      "channel": "at.a",
      "start": {
@@ -5232,7 +5297,7 @@
      ]
     },
     {
-     "id": "silicon-atsc-90",
+     "id": "silicon-atsc-93",
      "target": "silicon",
      "channel": "at.sc",
      "start": {
@@ -5261,7 +5326,7 @@
      ]
     },
     {
-     "id": "silicon-atrx-91",
+     "id": "silicon-atrx-94",
      "target": "silicon",
      "channel": "at.rx",
      "start": {
@@ -5280,7 +5345,7 @@
      "keys": [
       [
        0,
-       1.2566
+       1.5708
       ],
       [
        0.75,
@@ -5294,7 +5359,36 @@
      ]
     },
     {
-     "id": "silicon-atx-92",
+     "id": "silicon-atrot-95",
+     "target": "silicon",
+     "channel": "at.rot",
+     "start": {
+      "part": "p0302",
+      "scene": "what-it-reads",
+      "word": 6,
+      "said": "all",
+      "lead": 0,
+      "by": "hand",
+      "at": 31.51
+     },
+     "length": 2.4,
+     "by": "hand",
+     "moment": "what-it-reads/p0302/6",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0.6109,
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "silicon-atx-96",
      "target": "silicon",
      "channel": "at.x",
      "start": {
@@ -5313,17 +5407,17 @@
      "keys": [
       [
        0,
-       10
+       110
       ],
       [
        1,
-       10,
+       250,
        "eio"
       ]
      ]
     },
     {
-     "id": "silicon-aty-93",
+     "id": "silicon-aty-97",
      "target": "silicon",
      "channel": "at.y",
      "start": {
@@ -5342,7 +5436,7 @@
      "keys": [
       [
        0,
-       117.5361820941788
+       133
       ],
       [
        0.6,
@@ -5357,7 +5451,7 @@
      ]
     },
     {
-     "id": "silicon-atz-94",
+     "id": "silicon-atz-98",
      "target": "silicon",
      "channel": "at.z",
      "start": {
@@ -5376,17 +5470,17 @@
      "keys": [
       [
        0,
-       51.25675743630877
+       -17
       ],
       [
        1,
-       265,
+       175,
        "eio"
       ]
      ]
     },
     {
-     "id": "silicon-proj-95",
+     "id": "silicon-proj-99",
      "target": "silicon",
      "channel": "proj",
      "start": {
@@ -5407,7 +5501,7 @@
      "ease": "linear"
     },
     {
-     "id": "camera-orbit-96",
+     "id": "camera-orbit-100",
      "target": "camera",
      "channel": "orbit",
      "start": {
@@ -5431,12 +5525,12 @@
       [
        1,
        [
-        -14,
-        0,
-        255,
-        -20,
-        40,
-        900,
+        220,
+        30,
+        135,
+        35,
+        30,
+        1050,
         14
        ],
        "eio"
@@ -5444,7 +5538,7 @@
      ]
     },
     {
-     "id": "camera-orbit-97",
+     "id": "camera-orbit-101",
      "target": "camera",
      "channel": "orbit",
      "start": {
@@ -5468,10 +5562,10 @@
       [
        1,
        [
-        -102,
+        181.8993826130075,
         0,
-        307,
-        0,
+        273.0298901058261,
+        35,
         88,
         470,
         14
@@ -5481,7 +5575,7 @@
      ]
     },
     {
-     "id": "silicon-flat-98",
+     "id": "silicon-flat-102",
      "target": "silicon",
      "channel": "flat",
      "start": {
@@ -5502,7 +5596,7 @@
      "ease": "eio"
     },
     {
-     "id": "silicon-proj-99",
+     "id": "silicon-proj-103",
      "target": "silicon",
      "channel": "proj",
      "start": {
@@ -5523,7 +5617,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-cells-100",
+     "id": "silicon-cells-104",
      "target": "silicon",
      "channel": "cells",
      "start": {
@@ -5544,7 +5638,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-path-101",
+     "id": "silicon-path-105",
      "target": "silicon",
      "channel": "path",
      "start": {
@@ -5565,7 +5659,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-a-102",
+     "id": "silicon-a-106",
      "target": "silicon",
      "channel": "a",
      "start": {
@@ -5586,7 +5680,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-b-103",
+     "id": "silicon-b-107",
      "target": "silicon",
      "channel": "b",
      "start": {
@@ -5607,7 +5701,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-path-104",
+     "id": "silicon-path-108",
      "target": "silicon",
      "channel": "path",
      "start": {
@@ -5628,7 +5722,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-res-105",
+     "id": "silicon-res-109",
      "target": "silicon",
      "channel": "res",
      "start": {
@@ -5649,7 +5743,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-path-106",
+     "id": "silicon-path-110",
      "target": "silicon",
      "channel": "path",
      "start": {
@@ -5670,7 +5764,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-pat-107",
+     "id": "silicon-pat-111",
      "target": "silicon",
      "channel": "pat",
      "start": {
@@ -5691,7 +5785,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-path-108",
+     "id": "silicon-path-112",
      "target": "silicon",
      "channel": "path",
      "start": {
@@ -5712,7 +5806,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-op-109",
+     "id": "silicon-op-113",
      "target": "silicon",
      "channel": "op",
      "start": {
@@ -5733,7 +5827,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-a-110",
+     "id": "silicon-a-114",
      "target": "silicon",
      "channel": "a",
      "start": {
@@ -5754,7 +5848,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-res-111",
+     "id": "silicon-res-115",
      "target": "silicon",
      "channel": "res",
      "start": {
@@ -5775,7 +5869,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-path-112",
+     "id": "silicon-path-116",
      "target": "silicon",
      "channel": "path",
      "start": {
@@ -5796,7 +5890,7 @@
      "ease": "linear"
     },
     {
-     "id": "silicon-pat-113",
+     "id": "silicon-pat-117",
      "target": "silicon",
      "channel": "pat",
      "start": {
@@ -5962,7 +6056,7 @@
      ]
     },
     {
-     "id": "silicon-op-114",
+     "id": "silicon-op-118",
      "target": "silicon",
      "channel": "op",
      "start": {
@@ -6128,7 +6222,7 @@
      ]
     },
     {
-     "id": "silicon-a-115",
+     "id": "silicon-a-119",
      "target": "silicon",
      "channel": "a",
      "start": {
@@ -6294,7 +6388,7 @@
      ]
     },
     {
-     "id": "silicon-res-116",
+     "id": "silicon-res-120",
      "target": "silicon",
      "channel": "res",
      "start": {
@@ -6460,7 +6554,7 @@
      ]
     },
     {
-     "id": "silicon-path-117",
+     "id": "silicon-path-121",
      "target": "silicon",
      "channel": "path",
      "start": {
@@ -6626,7 +6720,7 @@
      ]
     },
     {
-     "id": "camera-orbit-118",
+     "id": "camera-orbit-122",
      "target": "camera",
      "channel": "orbit",
      "start": {
@@ -6650,12 +6744,12 @@
       [
        1,
        [
-        -130,
-        50,
-        110,
-        -14,
+        70,
         30,
-        1500,
+        120,
+        35,
+        32,
+        1700,
         14
        ],
        "eio"
@@ -6663,7 +6757,7 @@
      ]
     },
     {
-     "id": "t-swift-on-119",
+     "id": "t-swift-on-123",
      "target": "t-swift",
      "channel": "on",
      "start": {
@@ -6684,7 +6778,7 @@
      "ease": "eio"
     },
     {
-     "id": "t-c-on-120",
+     "id": "t-c-on-124",
      "target": "t-c",
      "channel": "on",
      "start": {
@@ -6705,7 +6799,7 @@
      "ease": "eio"
     },
     {
-     "id": "t-cpp-on-121",
+     "id": "t-cpp-on-125",
      "target": "t-cpp",
      "channel": "on",
      "start": {
@@ -6726,7 +6820,7 @@
      "ease": "eio"
     },
     {
-     "id": "t-asm-on-122",
+     "id": "t-asm-on-126",
      "target": "t-asm",
      "channel": "on",
      "start": {
@@ -6747,7 +6841,7 @@
      "ease": "eio"
     },
     {
-     "id": "stack-ata-123",
+     "id": "stack-ata-127",
      "target": "stack",
      "channel": "at.a",
      "start": {
@@ -6775,7 +6869,44 @@
      ]
     },
     {
-     "id": "stack-drawn-124",
+     "id": "camera-orbit-128",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p0403",
+      "scene": "the-question",
+      "word": 1,
+      "said": "every",
+      "lead": 0,
+      "by": "hand",
+      "at": 56.54
+     },
+     "length": 2.6,
+     "by": "hand",
+     "moment": "the-question/p0403/1",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        0,
+        45,
+        50,
+        35,
+        28,
+        1250,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "stack-drawn-129",
      "target": "stack",
      "channel": "drawn",
      "start": {
@@ -6796,7 +6927,7 @@
      "ease": "linear"
     },
     {
-     "id": "stack-named-125",
+     "id": "stack-named-130",
      "target": "stack",
      "channel": "named",
      "start": {
@@ -6817,7 +6948,7 @@
      "ease": "linear"
     },
     {
-     "id": "dot-atx-126",
+     "id": "dot-atx-131",
      "target": "dot",
      "channel": "at.x",
      "start": {
@@ -6836,16 +6967,16 @@
      "keys": [
       [
        0,
-       10
+       110
       ],
       [
        1,
-       10
+       110
       ]
      ]
     },
     {
-     "id": "dot-aty-127",
+     "id": "dot-aty-132",
      "target": "dot",
      "channel": "at.y",
      "start": {
@@ -6864,16 +6995,16 @@
      "keys": [
       [
        0,
-       119.09798549305378
+       134.5
       ],
       [
        1,
-       119.09798549305378
+       134.5
       ]
      ]
     },
     {
-     "id": "dot-atz-128",
+     "id": "dot-atz-133",
      "target": "dot",
      "channel": "at.z",
      "start": {
@@ -6892,16 +7023,16 @@
      "keys": [
       [
        0,
-       57.946968739567794
+       -10.300000000000011
       ],
       [
        1,
-       57.946968739567794
+       -10.300000000000011
       ]
      ]
     },
     {
-     "id": "dot-atsc-129",
+     "id": "dot-atsc-134",
      "target": "dot",
      "channel": "at.sc",
      "start": {
@@ -6929,7 +7060,7 @@
      ]
     },
     {
-     "id": "dot-on-130",
+     "id": "dot-on-135",
      "target": "dot",
      "channel": "on",
      "start": {
@@ -6950,7 +7081,7 @@
      "ease": "eout"
     },
     {
-     "id": "dot-ring-131",
+     "id": "dot-ring-136",
      "target": "dot",
      "channel": "ring",
      "start": {
@@ -6971,7 +7102,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-swift-grey-132",
+     "id": "t-swift-grey-137",
      "target": "t-swift",
      "channel": "grey",
      "start": {
@@ -6992,7 +7123,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-swift-on-133",
+     "id": "t-swift-on-138",
      "target": "t-swift",
      "channel": "on",
      "start": {
@@ -7013,7 +7144,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-c-grey-134",
+     "id": "t-c-grey-139",
      "target": "t-c",
      "channel": "grey",
      "start": {
@@ -7034,7 +7165,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-c-on-135",
+     "id": "t-c-on-140",
      "target": "t-c",
      "channel": "on",
      "start": {
@@ -7055,7 +7186,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-cpp-grey-136",
+     "id": "t-cpp-grey-141",
      "target": "t-cpp",
      "channel": "grey",
      "start": {
@@ -7076,7 +7207,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-cpp-on-137",
+     "id": "t-cpp-on-142",
      "target": "t-cpp",
      "channel": "on",
      "start": {
@@ -7097,7 +7228,7 @@
      "ease": "linear"
     },
     {
-     "id": "t-asm-grey-138",
+     "id": "t-asm-grey-143",
      "target": "t-asm",
      "channel": "grey",
      "start": {
@@ -7118,134 +7249,8 @@
      "ease": "linear"
     },
     {
-     "id": "t-asm-on-139",
+     "id": "t-asm-on-144",
      "target": "t-asm",
-     "channel": "on",
-     "start": {
-      "part": "p0404",
-      "scene": "the-question",
-      "word": 7,
-      "said": "meet",
-      "lead": 0,
-      "by": "hand",
-      "at": 65.636
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "the-question/p0404/7",
-     "verb": "drive",
-     "from": 1,
-     "to": 1,
-     "ease": "linear"
-    },
-    {
-     "id": "dc-go-grey-140",
-     "target": "dc-go",
-     "channel": "grey",
-     "start": {
-      "part": "p0404",
-      "scene": "the-question",
-      "word": 7,
-      "said": "meet",
-      "lead": 0,
-      "by": "hand",
-      "at": 65.636
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "the-question/p0404/7",
-     "verb": "drive",
-     "from": 0,
-     "to": 0,
-     "ease": "linear"
-    },
-    {
-     "id": "dc-go-on-141",
-     "target": "dc-go",
-     "channel": "on",
-     "start": {
-      "part": "p0404",
-      "scene": "the-question",
-      "word": 7,
-      "said": "meet",
-      "lead": 0,
-      "by": "hand",
-      "at": 65.636
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "the-question/p0404/7",
-     "verb": "drive",
-     "from": 1,
-     "to": 1,
-     "ease": "linear"
-    },
-    {
-     "id": "dc-sql-grey-142",
-     "target": "dc-sql",
-     "channel": "grey",
-     "start": {
-      "part": "p0404",
-      "scene": "the-question",
-      "word": 7,
-      "said": "meet",
-      "lead": 0,
-      "by": "hand",
-      "at": 65.636
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "the-question/p0404/7",
-     "verb": "drive",
-     "from": 0,
-     "to": 0,
-     "ease": "linear"
-    },
-    {
-     "id": "dc-sql-on-143",
-     "target": "dc-sql",
-     "channel": "on",
-     "start": {
-      "part": "p0404",
-      "scene": "the-question",
-      "word": 7,
-      "said": "meet",
-      "lead": 0,
-      "by": "hand",
-      "at": 65.636
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "the-question/p0404/7",
-     "verb": "drive",
-     "from": 1,
-     "to": 1,
-     "ease": "linear"
-    },
-    {
-     "id": "dc-py-grey-144",
-     "target": "dc-py",
-     "channel": "grey",
-     "start": {
-      "part": "p0404",
-      "scene": "the-question",
-      "word": 7,
-      "said": "meet",
-      "lead": 0,
-      "by": "hand",
-      "at": 65.636
-     },
-     "length": 0.02,
-     "by": "hand",
-     "moment": "the-question/p0404/7",
-     "verb": "drive",
-     "from": 0,
-     "to": 0,
-     "ease": "linear"
-    },
-    {
-     "id": "dc-py-on-145",
-     "target": "dc-py",
      "channel": "on",
      "start": {
       "part": "p0404",
@@ -7267,7 +7272,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794515181027,
+    "at": 1794518771537,
     "notes": "Chapter hook as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -118067,10 +118072,10 @@
       },
       "params": {
        "orbit": [
-        104,
+        94,
         0,
-        4,
-        -28,
+        6,
+        35,
         52,
         640,
         14
@@ -118149,7 +118154,7 @@
      }
     ]
    },
-   "made": 1794515194882
+   "made": 1794518874266
   },
   "blueprint-2-three-layers-seven-languages": {
    "scene": "seven-languages",
@@ -118170,12 +118175,12 @@
       },
       "params": {
        "orbit": [
-        110,
-        62,
-        40,
-        -24,
+        150,
+        82,
+        -10,
+        35,
         16,
-        1500,
+        1150,
         14
        ]
       }
@@ -118204,14 +118209,14 @@
        "d": 30,
        "to": [
         -10,
-        -117.09143782475893,
-        35.10319095999992
+        -121.4,
+        8.100000000000009
        ]
       },
       "at": {
-       "y": 176.96749443864798,
-       "z": 42.521750718546414,
-       "x": -110
+       "y": 194,
+       "z": 77.99999999999999,
+       "x": 90
       }
      },
      {
@@ -118225,14 +118230,14 @@
        "d": 30,
        "to": [
         36,
-        -55.81249647591352,
-        15.297602173882815
+        -57,
+        8.200000000000003
        ]
       },
       "at": {
-       "y": 173.4104819689673,
-       "z": 36.14936656568498,
-       "x": -26
+       "y": 190,
+       "z": -25.000000000000014,
+       "x": 74
       }
      },
      {
@@ -118246,14 +118251,14 @@
        "d": 30,
        "to": [
         -12,
-        -55.81249647591352,
-        15.297602173882815
+        -57,
+        8.200000000000003
        ]
       },
       "at": {
-       "y": 173.4104819689673,
-       "z": 36.14936656568498,
-       "x": 22
+       "y": 190,
+       "z": -25.000000000000014,
+       "x": 122
       }
      },
      {
@@ -118266,13 +118271,13 @@
        "d": 30,
        "to": [
         8,
-        -53.98597917473258,
-        7.974772492094047
+        -53,
+        1.8000000000000114
        ]
       },
       "at": {
-       "y": 180.05766438239743,
-       "z": 31.10907252300457,
+       "y": 194,
+       "z": -122.00000000000001,
        "x": 108
       }
      },
@@ -118283,8 +118288,8 @@
       "params": {},
       "at": {
        "y": 0,
-       "z": 10,
-       "x": 330
+       "z": -130,
+       "x": 390
       }
      },
      {
@@ -118297,15 +118302,15 @@
        "w": 64,
        "d": 30,
        "to": [
-        -66,
-        -6,
-        20.5
+        99.5,
+        -8,
+        -34
        ]
       },
       "at": {
-       "y": 84,
-       "z": 10,
-       "x": 400
+       "y": 88,
+       "z": -90,
+       "x": 270
       }
      },
      {
@@ -118317,15 +118322,15 @@
        "w": 44,
        "d": 30,
        "to": [
-        -66,
-        -2,
-        20.5
+        99.5,
+        -6,
+        -34
        ]
       },
       "at": {
-       "y": 58,
-       "z": 10,
-       "x": 400
+       "y": 62,
+       "z": -90,
+       "x": 270
       }
      },
      {
@@ -118338,15 +118343,15 @@
        "w": 104,
        "d": 30,
        "to": [
-        -76,
-        2,
-        20.5
+        107.5,
+        -4,
+        -34
        ]
       },
       "at": {
-       "y": 32,
-       "z": 10,
-       "x": 410
+       "y": 36,
+       "z": -90,
+       "x": 262
       }
      },
      {
@@ -118360,22 +118365,22 @@
          0
         ],
         [
-         0,
-         22
+         194,
+         0
         ],
         [
-         180,
-         22
+         194,
+         -14
         ],
         [
-         180,
-         -68
+         250,
+         -14
         ]
        ]
       },
       "at": {
        "y": 0,
-       "z": 78,
+       "z": -116,
        "x": 116
       }
      },
@@ -118387,8 +118392,8 @@
        "r": 2.2
       },
       "at": {
-       "y": 128.07168520766487,
-       "z": 42.08384501509862,
+       "y": 143,
+       "z": -117.2,
        "x": 116
       }
      }
@@ -118480,7 +118485,7 @@
      }
     ]
    },
-   "made": 1794515195042
+   "made": 1794518874415
   },
   "blueprint-3-the-soc-opens-sideways": {
    "scene": "what-it-reads",
@@ -118501,12 +118506,12 @@
       },
       "params": {
        "orbit": [
-        8,
-        113.59798549305378,
-        59.446968739567794,
-        -30,
-        14,
-        330,
+        110,
+        131,
+        -12.800000000000011,
+        35,
+        12,
+        300,
         14
        ]
       }
@@ -118626,7 +118631,7 @@
      }
     ]
    },
-   "made": 1794515195174
+   "made": 1794518874548
   },
   "blueprint-4a-the-die-drawn-out-3d": {
    "scene": "what-it-reads",
@@ -118647,11 +118652,11 @@
       },
       "params": {
        "orbit": [
-        -10,
-        0,
-        255,
-        -20,
-        42,
+        220,
+        30,
+        135,
+        35,
+        30,
         1150,
         14
        ]
@@ -118676,20 +118681,21 @@
       "about": "The die, drawn out on the paper.",
       "params": {
        "from": [
-        0,
-        117.59798549305378,
-        -213.5530312604322
+        -140,
+        133,
+        -191.8
        ],
        "home": [
-        10,
+        250,
         0,
-        265
+        175
        ]
       },
       "at": {
        "y": 0,
-       "z": 265,
-       "x": 10
+       "z": 175,
+       "x": 250,
+       "rot": 0.6108652381980153
       }
      }
     ],
@@ -118836,7 +118842,7 @@
      }
     ]
    },
-   "made": 1794515195328
+   "made": 1794518874703
   },
   "blueprint-4b-becoming-a-drawing-halfway": {
    "scene": "what-it-reads",
@@ -118857,11 +118863,11 @@
       },
       "params": {
        "orbit": [
-        -60,
+        212.8993826130075,
         0,
-        302,
-        -8,
-        66,
+        251.02989010582607,
+        35,
+        64,
         560,
         14
        ]
@@ -118886,20 +118892,21 @@
       "about": "The die, drawn out on the paper.",
       "params": {
        "from": [
-        0,
-        117.59798549305378,
-        -213.5530312604322
+        -140,
+        133,
+        -191.8
        ],
        "home": [
-        10,
+        250,
         0,
-        265
+        175
        ]
       },
       "at": {
        "y": 0,
-       "z": 265,
-       "x": 10
+       "z": 175,
+       "x": 250,
+       "rot": 0.6108652381980153
       }
      }
     ],
@@ -119088,7 +119095,7 @@
      }
     ]
    },
-   "made": 1794515195492
+   "made": 1794518874840
   },
   "blueprint-4c-core-1-as-a-drawing-41-1": {
    "scene": "what-it-reads",
@@ -119109,12 +119116,12 @@
       },
       "params": {
        "orbit": [
-        -62,
+        212.8993826130075,
         0,
-        308,
-        0,
+        251.02989010582607,
+        35,
         88,
-        420,
+        440,
         14
        ]
       }
@@ -119125,20 +119132,21 @@
       "about": "The die, drawn out on the paper.",
       "params": {
        "from": [
-        0,
-        117.59798549305378,
-        -213.5530312604322
+        -140,
+        133,
+        -191.8
        ],
        "home": [
-        10,
+        250,
         0,
-        265
+        175
        ]
       },
       "at": {
        "y": 0,
-       "z": 265,
-       "x": 10
+       "z": 175,
+       "x": 250,
+       "rot": 0.6108652381980153
       }
      }
     ],
@@ -119271,7 +119279,7 @@
      }
     ]
    },
-   "made": 1794515195618
+   "made": 1794518874952
   },
   "blueprint-5-the-stack-waiting": {
    "scene": "the-question",
@@ -119292,12 +119300,12 @@
       },
       "params": {
        "orbit": [
-        -130,
-        50,
-        110,
-        -14,
+        70,
         30,
-        1500,
+        120,
+        35,
+        32,
+        1700,
         14
        ]
       }
@@ -119321,20 +119329,21 @@
       "about": "The die, drawn out on the paper.",
       "params": {
        "from": [
-        0,
-        117.59798549305378,
-        -213.5530312604322
+        -140,
+        133,
+        -191.8
        ],
        "home": [
-        10,
+        250,
         0,
-        265
+        175
        ]
       },
       "at": {
        "y": 0,
-       "z": 265,
-       "x": 10
+       "z": 175,
+       "x": 250,
+       "rot": 0.6108652381980153
       }
      },
      {
@@ -119345,7 +119354,8 @@
       "at": {
        "y": 0,
        "z": 120,
-       "x": -300
+       "x": -150,
+       "rot": 0.6108652381980153
       }
      },
      {
@@ -119359,14 +119369,14 @@
        "d": 30,
        "to": [
         -10,
-        -117.09143782475893,
-        35.10319095999992
+        -121.4,
+        8.100000000000009
        ]
       },
       "at": {
-       "y": 176.96749443864798,
-       "z": 42.521750718546414,
-       "x": -110
+       "y": 194,
+       "z": 77.99999999999999,
+       "x": 90
       }
      },
      {
@@ -119380,14 +119390,14 @@
        "d": 30,
        "to": [
         36,
-        -55.81249647591352,
-        15.297602173882815
+        -57,
+        8.200000000000003
        ]
       },
       "at": {
-       "y": 173.4104819689673,
-       "z": 36.14936656568498,
-       "x": -26
+       "y": 190,
+       "z": -25.000000000000014,
+       "x": 74
       }
      },
      {
@@ -119401,14 +119411,14 @@
        "d": 30,
        "to": [
         -12,
-        -55.81249647591352,
-        15.297602173882815
+        -57,
+        8.200000000000003
        ]
       },
       "at": {
-       "y": 173.4104819689673,
-       "z": 36.14936656568498,
-       "x": 22
+       "y": 190,
+       "z": -25.000000000000014,
+       "x": 122
       }
      },
      {
@@ -119421,13 +119431,13 @@
        "d": 30,
        "to": [
         8,
-        -53.98597917473258,
-        7.974772492094047
+        -53,
+        1.8000000000000114
        ]
       },
       "at": {
-       "y": 180.05766438239743,
-       "z": 31.10907252300457,
+       "y": 194,
+       "z": -122.00000000000001,
        "x": 108
       }
      },
@@ -119438,8 +119448,8 @@
       "params": {},
       "at": {
        "y": 0,
-       "z": 10,
-       "x": 330
+       "z": -130,
+       "x": 390
       }
      },
      {
@@ -119452,15 +119462,15 @@
        "w": 64,
        "d": 30,
        "to": [
-        -66,
-        -6,
-        20.5
+        99.5,
+        -8,
+        -34
        ]
       },
       "at": {
-       "y": 84,
-       "z": 10,
-       "x": 400
+       "y": 88,
+       "z": -90,
+       "x": 270
       }
      },
      {
@@ -119472,15 +119482,15 @@
        "w": 44,
        "d": 30,
        "to": [
-        -66,
-        -2,
-        20.5
+        99.5,
+        -6,
+        -34
        ]
       },
       "at": {
-       "y": 58,
-       "z": 10,
-       "x": 400
+       "y": 62,
+       "z": -90,
+       "x": 270
       }
      },
      {
@@ -119493,15 +119503,15 @@
        "w": 104,
        "d": 30,
        "to": [
-        -76,
-        2,
-        20.5
+        107.5,
+        -4,
+        -34
        ]
       },
       "at": {
-       "y": 32,
-       "z": 10,
-       "x": 410
+       "y": 36,
+       "z": -90,
+       "x": 262
       }
      },
      {
@@ -119515,22 +119525,22 @@
          0
         ],
         [
-         0,
-         22
+         194,
+         0
         ],
         [
-         180,
-         22
+         194,
+         -14
         ],
         [
-         180,
-         -68
+         250,
+         -14
         ]
        ]
       },
       "at": {
        "y": 0,
-       "z": 78,
+       "z": -116,
        "x": 116
       }
      }
@@ -119832,7 +119842,7 @@
      }
     ]
    },
-   "made": 1794515195833
+   "made": 1794518875110
   }
  },
  "play": {
@@ -119843,9 +119853,10 @@
  },
  "lookPatch": {
   "palette": {
-   "paper": "#2f5d9f",
-   "grid": "#3f6cad",
-   "grid5": "#5280bf",
+   "paper": "#4065a4",
+   "shadow": "#0e2350",
+   "grid": "#4a6fae",
+   "grid5": "#5579b6",
    "ink": "#f2f6fc",
    "inkSoft": "#c4d4eb",
    "inkFaint": "#8aa6cf",
@@ -119871,11 +119882,13 @@
    "rightSoft": "#c9f2dc",
    "blue": "#6fd0ff",
    "blueSoft": "#cdeeff",
-   "board": "#2f6b48",
-   "boardSide": "#1f4a31",
-   "boardRim": "#3f8a5e",
-   "trace": "#3c7d56",
-   "mask": "#29603f",
+   "board": "#4a7457",
+   "boardSide": "#33533e",
+   "boardRim": "#5a8667",
+   "trace": "#6e9e7b",
+   "mask": "#43694f",
+   "via": "#9fbfa8",
+   "pad": "#d8b25a",
    "alu": "#d2d6db",
    "aluSide": "#a2a7ae",
    "aluDark": "#7c8189",
@@ -119895,27 +119908,32 @@
   },
   "tune": {
    "edge": 0,
-   "shadow": 0.7,
-   "shadowSoft": 10,
-   "ao": 0.7,
-   "aoRadius": 10,
-   "sun": 2.3,
-   "sky": 1.35,
-   "back": 0.25,
+   "shadow": 0.32,
+   "shadowSoft": 6,
+   "ao": 0.45,
+   "aoRadius": 7,
+   "sun": 2.1,
+   "sky": 1.45,
+   "back": 0.35,
    "skyColor": "#eef4ff",
-   "groundColor": "#3a66a5",
-   "sunColor": "#fff7ec",
+   "groundColor": "#4065a4",
+   "sunColor": "#fff8ef",
    "backColor": "#dfe9ff",
-   "roughness": 0.7,
-   "metalness": 0.06,
+   "roughness": 0.62,
+   "metalness": 0.08,
    "glow": 0.9,
-   "vignette": 0.32,
+   "vignette": 0,
    "fogNear": 6000,
-   "fogFar": 14000
+   "fogFar": 14000,
+   "grain": 0,
+   "mottle": 0,
+   "speck": 0,
+   "hatch": 0,
+   "wobble": 0
   },
-  "code": "/* BLUEPRINT (creator, 2026-11-12: \"3D mixed with blueprint-like drawings\") */\n// The desk is a sheet of blueprint paper: a saturated blue with a faint pale grid (a line every 10 units, a stronger one\n// every 50) and a slow mottle, never cream. Hardware stays real and solid in its own colours (a green logic board,\n// black chips, a light phone shell, the black rack), no outlines, soft contact shadows. What is abstract is drawn ON\n// the blue in two ways: pale ink line drawings (P.ink, thin even strokes, dimension lines with arrowheads, hatching)\n// and flat filled illustrations (P.fill bodies with P.fillLine outlines and P.fillShade shading, as the Switch page's\n// small front-view drawing), both lying in the paper's plane. Explanation (headings, callouts, numbered notes, the\n// stack's words) faces the screen; labels on a part or a cell lie on that face in perspective: a print lifts its words\n// to the screen only when it asks (ink(..., {face: true})). Where a flat drawing explains better, the 3D thing becomes\n// it with a camera move (square-on, perspective flattening, shading draining to flat fills): never a drawing from\n// nowhere. Orange (P.signal) is the like and what is happening now and the only thing that glows; red wrong, green\n// right; logos keep their colours.\n/* RECIPE */\n// pageDisc(c, x, y, r, n, col?): the navy number disc (P.disc), its numeral white, centred on x, y with radius r.\n// pageWrap(c, s, px, max, font?, weight?): s broken into lines no wider than max at that type size.\n// pageHead(c, x, y, o): a numbered heading at its top-left x, y: o.num, o.head (set in capitals), o.lines (copy,\n//   each wrapped to o.w), o.size (the heading's type height: the disc, the copy and the leading follow it), o.fig\n//   (a large light figure under the copy, as −1) in o.tone, o.col (ink), o.soft (the copy's ink). Returns the\n//   block's height. The heading part draws it in paper units; an overlay draws it in frame px.\n// bpLine(c, pts, {w, col, dash}): a pale ink polyline [[x, y], …] on a print. bpArrow(c, x0, y0, x1, y1, {w, col,\n//   head}): a line ending in a filled arrowhead. bpDim(c, x0, y0, x1, y1, label, {off, col, size}): a dimension line\n//   offset off from the edge it measures, arrowheads both ends, extension lines, its label in the middle.\n//   bpHatch(c, x, y, w, h, {step, col}): diagonal hatching clipped to the box. bpBox(c, x, y, w, h, {fill, line, r,\n//   lw}): a filled illustration's body (P.fill and P.fillLine unless said).\nfunction pageDisc(c, x, y, r, n, col) {\n  c.save(); c.fillStyle = col || P.disc; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = Math.max(.3, r * .08); c.stroke();\n  txt(c, String(n), x, y + r * .06, r * 1.3, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle', track: 0 });\n  c.restore();\n}\nfunction bpLine(c, pts, o) {\n  const q = o || {}; c.save(); c.strokeStyle = q.col || P.ink; c.lineWidth = q.w ?? .5; c.lineCap = 'round'; c.lineJoin = 'round';\n  if (q.dash) c.setLineDash(q.dash);\n  c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore();\n}\nfunction bpArrow(c, x0, y0, x1, y1, o) {\n  const q = o || {}, h = q.head ?? 2.4, a = Math.atan2(y1 - y0, x1 - x0), col = q.col || P.ink;\n  bpLine(c, [[x0, y0], [x1 - Math.cos(a) * h * .8, y1 - Math.sin(a) * h * .8]], q);\n  c.save(); c.fillStyle = col; c.beginPath(); c.moveTo(x1, y1);\n  c.lineTo(x1 - Math.cos(a - .38) * h, y1 - Math.sin(a - .38) * h); c.lineTo(x1 - Math.cos(a + .38) * h, y1 - Math.sin(a + .38) * h); c.closePath(); c.fill(); c.restore();\n}\nfunction bpDim(c, x0, y0, x1, y1, label, o) {\n  const q = o || {}, off = q.off ?? 4, col = q.col || P.inkSoft, size = q.size ?? 3.2, a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a) * off, ny = Math.cos(a) * off;\n  bpLine(c, [[x0, y0], [x0 + nx * 1.25, y0 + ny * 1.25]], { w: .3, col }); bpLine(c, [[x1, y1], [x1 + nx * 1.25, y1 + ny * 1.25]], { w: .3, col });\n  const ax = x0 + nx, ay = y0 + ny, bx = x1 + nx, by = y1 + ny, mx = (ax + bx) / 2, my = (ay + by) / 2;\n  bpArrow(c, mx, my, ax, ay, { w: .3, col, head: size * .6 }); bpArrow(c, mx, my, bx, by, { w: .3, col, head: size * .6 });\n  if (label) { c.save(); c.translate(mx, my); c.rotate(Math.abs(a) > Math.PI / 2 ? a + Math.PI : a); const tw = String(label).length * size * .55 + size * .6; c.fillStyle = P.paper; c.fillRect(-tw / 2, -size * .7, tw, size * 1.4); txt(c, label, 0, 0, size, { font: 'cond', weight: 700, col, align: 'center', base: 'middle' }); c.restore(); }\n}\nfunction bpHatch(c, x, y, w, h, o) {\n  const q = o || {}, s = q.step ?? 1.6; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.strokeStyle = q.col || P.inkFaint; c.lineWidth = q.w ?? .25;\n  for (let t = -h; t < w; t += s) { c.beginPath(); c.moveTo(x + t, y + h); c.lineTo(x + t + h, y); c.stroke(); } c.restore();\n}\nfunction bpBox(c, x, y, w, h, o) {\n  const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();\n  c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();\n}\n// the paper: blueprint blue, a faint pale grid, a slow mottle; one soft sun, cool sky\nfunction setup(scene, renderer) {\n  scene.background = new THREE.Color(P.paper);\n  scene.fog = new THREE.Fog(P.paper, TUNE.fogNear, TUNE.fogFar);\n  renderer.toneMapping = THREE.NoToneMapping;\n  scene.add(new THREE.HemisphereLight(TUNE.skyColor, TUNE.groundColor, TUNE.sky));\n  const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(420, 260, -520); scene.add(back);\n  const sun = new THREE.DirectionalLight(TUNE.sunColor, TUNE.sun);\n  sun.position.set(-200, 520, 160); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);\n  const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;\n  sun.shadow.bias = -.0005; sun.shadow.normalBias = .4; sun.shadow.radius = TUNE.shadowSoft; sun.shadow.intensity = TUNE.shadow;\n  scene.add(sun); scene.add(sun.target); __fx.sun = sun;\n  const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N;\n  const c = cv.getContext('2d'), u = N / 50, r = rng(7);\n  c.fillStyle = P.paper; c.fillRect(0, 0, N, N);\n  // a slow mottle, as printed paper has (tiles of 50 units, soft enough not to show the repeat)\n  for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, rad = 30 + r() * 120, g = c.createRadialGradient(x, y, 0, x, y, rad); const a = .008 + r() * .014, lite = r() < .5; g.addColorStop(0, lite ? `rgba(255,255,255,${a})` : `rgba(10,25,60,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }\n  c.fillStyle = P.grid; for (let i = 1; i < 5; i++) { c.fillRect(i * 10 * u - 1, 0, 2, N); c.fillRect(0, i * 10 * u - 1, N, 2); }\n  c.fillStyle = P.grid5; c.fillRect(0, 0, 3, N); c.fillRect(0, 0, N, 3);\n  const tex = new THREE.CanvasTexture(cv);\n  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(12000 / 50, 12000 / 50);\n  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();\n  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ map: tex }));\n  paper.rotation.x = -Math.PI / 2; paper.position.y = -.05; paper.receiveShadow = true; paper.userData.ground = true;\n  scene.add(paper);\n}\n// only what is orange or red glows (the like, a signal, a fault): pale ink lines and white rings stay crisp\nfunction __sort(scene) {\n  const out = [];\n  const warm = (m) => { const k = m.color; return !!k && k.r > .7 && k.g < .72 && k.b < .5; };\n  const walk = (o, solid, acc) => {\n    if (!o.visible) return;\n    solid = solid || !!o.userData.solid; acc = acc || !!o.userData.accent;\n    if (o.isMesh && o.material) {\n      const m = Array.isArray(o.material) ? o.material[0] : o.material;\n      const glow = (!!m.isMeshBasicMaterial && m.fog === false && m.colorWrite !== false) || !!m.isShaderMaterial;\n      out.push({ o, glow, lit: glow && !m.map && m.visible !== false && m.opacity >= .4 && !m.isShaderMaterial && warm(m), flat: !!o.userData.flat || (m.transparent && m.opacity < 1), solid, accent: acc, ground: !!o.userData.ground });\n    } else if ((o.isLine || o.isPoints) && o.material) out.push({ o, glow: false, lit: false, flat: true, solid, accent: acc, ground: false });\n    for (const k of o.children) walk(k, solid, acc);\n  };\n  walk(scene, false, false);\n  return out;\n}\nfunction pageWrap(c, s, px, max, font, weight) {\n  c.save(); c.font = `${weight || 700} ${px}px ${FONT}`;\n  try { c.fontStretch = font === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  const words = String(s ?? '').split(/\\s+/).filter(Boolean), out = []; let line = '';\n  for (const w of words) { const t = line ? line + ' ' + w : w; if (line && c.measureText(t).width * 1.04 > max) { out.push(line); line = w; } else line = t; }\n  if (line) out.push(line); c.restore(); return out;\n}\nfunction pageHead(c, x, y, o) {\n  const size = o.size || 8, R = size * .7, col = o.col || P.ink, soft = o.soft || P.inkSoft, w = o.w || size * 14;\n  const hx = x + 2 * R + size * .45, lh = size * 1.08, cs = size * .62, cl = cs * 1.34, max = w - (hx - x);\n  const heads = pageWrap(c, String(o.head || '').toUpperCase(), size, max, 'cond', 800);\n  pageDisc(c, x + R, y + R, R, o.num ?? 1, o.disc);\n  const ty = heads.length > 1 ? y + size * .92 : y + R + size * .36;\n  heads.forEach((l, i) => txt(c, l, hx, ty + i * lh, size, { font: 'cond', weight: 800, col, track: .02 }));\n  let cy = Math.max(y + 2 * R, ty + (heads.length - 1) * lh + size * .28) + cl * .95;\n  for (const para of (o.lines || [])) for (const l of pageWrap(c, para, cs, max, 'sans', 500)) { txt(c, l, hx, cy, cs, { font: 'sans', weight: 500, col: soft }); cy += cl; }\n  if (o.fig) { cy += size * .25; c.fillStyle = o.tone || col; c.fillRect(hx, cy, size * 1.8, Math.max(.5, size * .06)); txt(c, String(o.fig), hx, cy + size * 2.3, size * 2.5, { font: 'serif', weight: 300, col: o.tone || col }); cy += size * 2.6; }\n  return cy - y;\n}\n\n// the look's ink, owned by the board\nfunction ink(w, d, draw, o) {\n  const opt = o || {}, k = Math.min(opt.ppu || 20, 4096 / Math.max(w, d)), cv = document.createElement('canvas');\n  cv.width = Math.max(2, Math.round(w * k)); cv.height = Math.max(2, Math.round(d * k));\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;\n  const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2);\n  const props = { map: tex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };\n  const m = new THREE.Mesh(g, opt.lit === false ? new THREE.MeshBasicMaterial(props) : new THREE.MeshLambertMaterial(props));\n  m.material.userData.owner = m.uuid;\n  m.userData.flat = true; m.receiveShadow = true;\n  // its words lie in its own plane (a label on a part, a cell's value) unless it asks to face the screen (face: true)\n  m.userData.ink = { cv, k, w, d, draw, want: null, missing: false, flat: opt.face === true, words: [] };\n  reink(m, opt.state ?? null);\n  return m;\n}\n\n// the look's reink, owned by the board\n// Explanation flat to the screen, labels on their faces (creator, 2026-11-12, blueprint): a print that asks\n// (ink(..., {face: true}): the stack's words, a card read as explanation) has each word lifted off its paper and stood\n// upright facing the camera at its own place and size, drawn over the parts; every other print keeps its words in its\n// own plane, in perspective, as a label on a part or a value in a cell is.\nlet __flatWords = null;\nconst __fwTex = new Map(), __fwA = new THREE.Vector3(), __fwQ = new THREE.Quaternion(), __fwS = new THREE.Vector3();\nfunction __fwTexture(r) {\n  const H = 64, key = [r.w8, r.fam, r.stretch, r.track, r.col, r.align, r.base, r.str].join('|');\n  let t = __fwTex.get(key); if (t) return t;\n  const cv = document.createElement('canvas'); let c = cv.getContext('2d');\n  const setF = () => { c.font = `${r.w8} ${H}px ${r.fam}`; try { c.fontStretch = r.stretch; } catch (e) { /* older canvas */ } try { c.letterSpacing = `${r.track * H}px`; } catch (e) { /* older canvas */ } };\n  setF();\n  const mw = c.measureText(r.str).width, pad = H * .25;\n  cv.width = Math.max(2, Math.ceil(mw + 2 * pad)); cv.height = Math.ceil(H * 1.7);\n  c = cv.getContext('2d'); setF();\n  const al = r.align === 'center' ? 'center' : (r.align === 'right' || r.align === 'end') ? 'right' : 'left';\n  const ax = al === 'center' ? cv.width / 2 : al === 'right' ? cv.width - pad : pad;\n  const ay = (r.base === 'top' || r.base === 'hanging') ? H * .2 : r.base === 'middle' ? H * .85 : r.base === 'bottom' ? H * 1.55 : H * 1.25;\n  c.fillStyle = r.col; c.textAlign = al; c.textBaseline = r.base || 'alphabetic'; c.fillText(r.str, ax, ay);\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;\n  t = { tex, cw: cv.width, ch: cv.height, ax, ay, H };\n  if (__fwTex.size > 3000) __fwTex.clear();\n  __fwTex.set(key, t);\n  return t;\n}\nfunction __fwSync(m, list) {\n  const p = m.userData.ink;\n  for (const o of p.words || []) { m.remove(o); o.geometry.dispose(); o.material.dispose(); }\n  p.words = list.map((r) => {\n    const t = __fwTexture(r), T = r.T, sy = Math.hypot(T.c, T.d) / p.k, sx = Math.hypot(T.a, T.b) / p.k;\n    const hW = r.size * sy, u = hW / t.H, kx = r.k * (sy > 0 ? sx / sy : 1), gw = t.cw * u * kx, gh = t.ch * u;\n    // held by the middle of its letters, where their middle was on the print\n    const off = (r.base === 'top' || r.base === 'hanging') ? .5 : r.base === 'middle' ? 0 : r.base === 'bottom' ? -.5 : -.36;\n    const geo = new THREE.PlaneGeometry(gw, gh); geo.translate(gw / 2 - t.ax * u * kx, (t.ay + off * t.H) * u - gh / 2, 0);\n    const mt = new THREE.MeshBasicMaterial({ map: t.tex, transparent: true, depthTest: false, depthWrite: false });\n    const w = new THREE.Mesh(geo, mt); w.renderOrder = 38; w.frustumCulled = false; w.castShadow = false; w.receiveShadow = false;\n    const q = T.transformPoint(new DOMPoint(r.x, r.y + off * r.size));\n    w.userData = { flat: true, word: { at: new THREE.Vector3(q.x / p.k - p.w / 2, .04, q.y / p.k - p.d / 2), a: r.a } };\n    w.onBeforeRender = (rd, sc, cam) => __fwPlace(m, w, cam);\n    m.add(w);\n    return w;\n  });\n}\n// the word upright to the camera at its anchor, at the print's own scale (its size on the paper, not foreshortened)\nfunction __fwPlace(m, w, cam) {\n  const W = w.userData.word, e = m.matrixWorld.elements;\n  const s = Math.min(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10]));\n  __fwA.copy(W.at).applyMatrix4(m.matrixWorld);\n  cam.getWorldQuaternion(__fwQ);\n  w.matrixWorld.compose(__fwA, __fwQ, __fwS.set(s, s, s));\n  w.material.opacity = Math.max(0, Math.min(1, (m.material.opacity ?? 1) * (W.a ?? 1)));\n}\nfunction reink(m, state) {\n  const p = m && m.userData.ink; if (!p) return;\n  const want = JSON.stringify(state ?? null);\n  if (p.want === want && !p.missing) return;\n  const c = p.cv.getContext('2d');\n  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, p.cv.width, p.cv.height); c.scale(p.k, p.k);\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  __inkMissing = false;\n  if (p.flat) __flatWords = [];\n  let words = null;\n  try { p.draw(c, p.w, p.d, state); } finally { words = __flatWords; __flatWords = null; }\n  if (p.flat) __fwSync(m, words || []);\n  p.missing = __inkMissing; p.want = want;\n  m.material.map.needsUpdate = true;\n}\n\n// the look's txt, owned by the board\nfunction txt(c, s, x, y, size, o) {\n  const opt = o || {}, f = opt.font || 'cond', str = String(s ?? '');\n  c.save();\n  c.font = `${opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)} ${size}px ${f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT}`;\n  try { c.fontStretch = f === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  try { c.letterSpacing = `${(opt.track ?? (f === 'cond' ? .03 : 0)) * size}px`; } catch (e) { /* older canvas */ }\n  c.fillStyle = opt.col || P.ink; c.textAlign = opt.align || 'left'; c.textBaseline = opt.base || 'alphabetic';\n  let w = c.measureText(str).width, k = 1;\n  if (opt.max && w > opt.max) { k = opt.max / w; w = opt.max; }\n  // inside a flat print: the word is not laid in the paper but lifted off it and set flat to the screen (__fwSync)\n  if (__flatWords && str.trim()) {\n    __flatWords.push({ str, x, y, size, k, T: c.getTransform(), w8: String(opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)), fam: f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT, stretch: f === 'cond' ? 'condensed' : 'normal', track: opt.track ?? (f === 'cond' ? .03 : 0), col: String(c.fillStyle), align: c.textAlign, base: c.textBaseline, a: c.globalAlpha });\n    c.restore(); return w;\n  }\n  c.translate(x, y); c.scale(k, 1); c.fillText(str, 0, 0);\n  c.restore();\n  return w;\n}\n// the page's player shows this very shot: now a phone on blueprint paper\nfunction videoPage(c, w, h, s) {\n  const S = s || {}, u = w / 66, white = '#f1f1f1', soft = '#aaaaaa', pill = '#272727';\n  c.fillStyle = '#0f0f0f'; c.fillRect(0, 0, w, h);\n  // status bar and the camera's pill\n  txt(c, '9:41', 5 * u, 6.2 * u, 3.2 * u, { font: 'sans', weight: 600, col: white });\n  c.fillStyle = '#000'; rr(c, w / 2 - 9 * u, 2.2 * u, 18 * u, 5.2 * u, 2.6 * u); c.fill();\n  c.fillStyle = white; for (let i = 0; i < 4; i++) c.fillRect(w - 15 * u + i * 1.5 * u, 6 * u - (1 + i) * .8 * u, 1 * u, (1 + i) * .8 * u);\n  c.strokeStyle = white; c.lineWidth = .35 * u; rr(c, w - 8.5 * u, 3.6 * u, 5 * u, 2.6 * u, .7 * u); c.stroke(); c.fillStyle = white; c.fillRect(w - 8 * u, 4.1 * u, 3.4 * u, 1.6 * u);\n  // the player: this very shot (a phone on graph paper)\n  const py = 11 * u, ph = w * 9 / 16;\n  c.fillStyle = '#2f5d9f'; c.fillRect(0, py, w, ph);\n  c.strokeStyle = 'rgba(242,246,252,.22)'; c.lineWidth = .18 * u;\n  for (let x = 0; x <= w; x += 4 * u) { c.beginPath(); c.moveTo(x, py); c.lineTo(x, py + ph); c.stroke(); }\n  for (let y = py; y <= py + ph; y += 4 * u) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }\n  c.save(); c.translate(w / 2, py + ph / 2); c.rotate(-.5);\n  c.fillStyle = 'rgba(10,25,60,.35)'; rr(c, -6.5 * u, -12 * u, 15 * u, 26 * u, 3 * u); c.fill();\n  c.fillStyle = '#c8cbcf'; rr(c, -7.5 * u, -13 * u, 15 * u, 26 * u, 3 * u); c.fill();\n  c.fillStyle = '#0f0f0f'; rr(c, -6.6 * u, -12.1 * u, 13.2 * u, 24.2 * u, 2.4 * u); c.fill();\n  c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(1 * u, 4 * u, 1.1 * u, 0, Math.PI * 2); c.fill();\n  c.restore();\n  c.fillStyle = '#ff0033'; c.fillRect(0, py + ph - .7 * u, w * .38, .7 * u);\n  c.fillStyle = '#ff0033'; c.beginPath(); c.arc(w * .38, py + ph - .35 * u, 1.1 * u, 0, Math.PI * 2); c.fill();\n  // the title and the channel\n  let y = py + ph + 7.4 * u;\n  txt(c, S.title || 'Every Programming Language', 4 * u, y, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });\n  txt(c, S.title2 ?? 'Explained', 4 * u, y + 5.6 * u, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });\n  y += 11.5 * u;\n  c.fillStyle = '#3d6fd6'; c.beginPath(); c.arc(7.5 * u, y + 2.2 * u, 3.4 * u, 0, Math.PI * 2); c.fill();\n  txt(c, (S.channel || 'V')[0], 7.5 * u, y + 3.6 * u, 3.6 * u, { font: 'sans', weight: 700, col: white, align: 'center' });\n  txt(c, S.channel || 'VisuPlain', 13 * u, y + 3.4 * u, 3.4 * u, { font: 'sans', weight: 600, col: white });\n  c.fillStyle = white; rr(c, w - 23 * u, y - .6 * u, 19 * u, 6.6 * u, 3.3 * u); c.fill();\n  txt(c, 'Subscribe', w - 13.5 * u, y + 3.6 * u, 3 * u, { font: 'sans', weight: 600, col: '#0f0f0f', align: 'center' });\n  // the like row, large: the like pill (thumb and count), the dislike, share\n  y += 10 * u;\n  const lw = 50 * u, lh = 15 * u, liked = Math.max(0, Math.min(1, S.liked ?? 0));\n  c.fillStyle = pill; rr(c, 4 * u, y, lw, lh, lh / 2); c.fill();\n  const tone = S.tone === 'wrong' ? '#ff5a5f' : S.tone === 'right' ? '#3ddc84' : white;\n  // the press, with no finger: two rings spreading from the thumb as it fills (ripple 0 → 1)\n  const rp = Math.max(0, Math.min(1, S.ripple ?? 0));\n  if (rp > 0 && rp < 1) for (const [k, a] of [[1, 1], [.6, .6]]) { c.strokeStyle = `rgba(255,122,26,${(1 - rp) * a})`; c.lineWidth = 1.1 * u; c.beginPath(); c.arc(13 * u, y + 7.4 * u, (5 + rp * 13 * k) * u, 0, Math.PI * 2); c.stroke(); }\n  thumbIcon(c, 8 * u, y + 2.4 * u, 10 * u, liked > .5, liked > .5 ? '#ff7a1a' : white);\n  txt(c, String(S.count ?? 41), 20.5 * u, y + 11 * u, 8.6 * u, { font: 'sans', weight: 700, col: tone, max: lw * .74 - 18 * u });\n  c.fillStyle = '#555'; c.fillRect(4 * u + lw * .76, y + 3 * u, .35 * u, lh - 6 * u);\n  c.save(); c.translate(4 * u + lw * .76 + 6.2 * u, y + 11.6 * u); c.scale(1, -1); thumbIcon(c, -4 * u, -1.6 * u, 8 * u, false, white); c.restore();\n  // a comment, and the next videos\n  y += lh + 5 * u;\n  c.fillStyle = '#212121'; rr(c, 4 * u, y, w - 8 * u, 13 * u, 2.4 * u); c.fill();\n  const cm = S.comment || { who: '@mara_k', text: 'Great video!' };\n  c.fillStyle = '#9b59b6'; c.beginPath(); c.arc(9 * u, y + 6.5 * u, 2.6 * u, 0, Math.PI * 2); c.fill();\n  txt(c, cm.who, 13.4 * u, y + 5 * u, 2.6 * u, { font: 'sans', weight: 500, col: soft });\n  const tx = 13.4 * u, ty = y + 9.6 * u;\n  if (cm.broken) {\n    // a character overwritten: the text breaks where the stray write landed\n    const [a, b] = [cm.text.slice(0, cm.broken), cm.text.slice(cm.broken + 1)];\n    // the stray write changed one letter: it shows in red\n    const wa = txt(c, a, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });\n    const wb = txt(c, cm.with || 'f', tx + wa, ty, 3.4 * u, { font: 'sans', weight: 800, col: '#ff4d55' });\n    txt(c, b, tx + wa + wb, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });\n  } else txt(c, cm.text, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: white });\n  y += 18 * u;\n  const nx = Math.max(0, Math.min(1, S.next ?? 0));\n  for (let i = 0; i < 2; i++) {\n    const yy = y + i * (ph * .62 + 6 * u);\n    if (yy > h - 4 * u) break;\n    c.fillStyle = i === 0 && nx > 0 ? '#ff7a1a' : '#2a2a2a'; c.globalAlpha = i === 0 && nx > 0 ? .25 + .75 * nx : 1;\n    rr(c, 4 * u, yy, w * .44, ph * .5, 1.6 * u); c.fill(); c.globalAlpha = 1;\n    c.fillStyle = '#3a3a3a'; c.fillRect(w * .44 + 7 * u, yy + 1 * u, w * .4, 2.4 * u); c.fillRect(w * .44 + 7 * u, yy + 5 * u, w * .28, 2 * u);\n  }\n}\n",
+  "code": "/* BLUEPRINT (creator, 2026-11-12: \"3D mixed with blueprint-like drawings\") */\n// The desk is a sheet of blueprint paper: a saturated blue with a faint pale grid (a line every 10 units, a stronger one\n// every 50) and a slow mottle, never cream. Hardware stays real and solid in its own colours (a green logic board,\n// black chips, a light phone shell, the black rack), no outlines, soft contact shadows. What is abstract is drawn ON\n// the blue in two ways: pale ink line drawings (P.ink, thin even strokes, dimension lines with arrowheads, hatching)\n// and flat filled illustrations (P.fill bodies with P.fillLine outlines and P.fillShade shading, as the Switch page's\n// small front-view drawing), both lying in the paper's plane. Explanation (headings, callouts, numbered notes, the\n// stack's words) faces the screen; labels on a part or a cell lie on that face in perspective: a print lifts its words\n// to the screen only when it asks (ink(..., {face: true})). Where a flat drawing explains better, the 3D thing becomes\n// it with a camera move (square-on, perspective flattening, shading draining to flat fills): never a drawing from\n// nowhere. Orange (P.signal) is the like and what is happening now and the only thing that glows; red wrong, green\n// right; logos keep their colours.\n/* RECIPE */\n// pageDisc(c, x, y, r, n, col?): the navy number disc (P.disc), its numeral white, centred on x, y with radius r.\n// pageWrap(c, s, px, max, font?, weight?): s broken into lines no wider than max at that type size.\n// pageHead(c, x, y, o): a numbered heading at its top-left x, y: o.num, o.head (set in capitals), o.lines (copy,\n//   each wrapped to o.w), o.size (the heading's type height: the disc, the copy and the leading follow it), o.fig\n//   (a large light figure under the copy, as −1) in o.tone, o.col (ink), o.soft (the copy's ink). Returns the\n//   block's height. The heading part draws it in paper units; an overlay draws it in frame px.\n// bpLine(c, pts, {w, col, dash}): a pale ink polyline [[x, y], …] on a print. bpArrow(c, x0, y0, x1, y1, {w, col,\n//   head}): a line ending in a filled arrowhead. bpDim(c, x0, y0, x1, y1, label, {off, col, size}): a dimension line\n//   offset off from the edge it measures, arrowheads both ends, extension lines, its label in the middle.\n//   bpHatch(c, x, y, w, h, {step, col}): diagonal hatching clipped to the box. bpBox(c, x, y, w, h, {fill, line, r,\n//   lw}): a filled illustration's body (P.fill and P.fillLine unless said).\nfunction pageDisc(c, x, y, r, n, col) {\n  c.save(); c.fillStyle = col || P.disc; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = Math.max(.3, r * .08); c.stroke();\n  txt(c, String(n), x, y + r * .06, r * 1.3, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle', track: 0 });\n  c.restore();\n}\nfunction bpLine(c, pts, o) {\n  const q = o || {}; c.save(); c.strokeStyle = q.col || P.ink; c.lineWidth = q.w ?? .5; c.lineCap = 'round'; c.lineJoin = 'round';\n  if (q.dash) c.setLineDash(q.dash);\n  c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore();\n}\nfunction bpArrow(c, x0, y0, x1, y1, o) {\n  const q = o || {}, h = q.head ?? 2.4, a = Math.atan2(y1 - y0, x1 - x0), col = q.col || P.ink;\n  bpLine(c, [[x0, y0], [x1 - Math.cos(a) * h * .8, y1 - Math.sin(a) * h * .8]], q);\n  c.save(); c.fillStyle = col; c.beginPath(); c.moveTo(x1, y1);\n  c.lineTo(x1 - Math.cos(a - .38) * h, y1 - Math.sin(a - .38) * h); c.lineTo(x1 - Math.cos(a + .38) * h, y1 - Math.sin(a + .38) * h); c.closePath(); c.fill(); c.restore();\n}\nfunction bpDim(c, x0, y0, x1, y1, label, o) {\n  const q = o || {}, off = q.off ?? 4, col = q.col || P.inkSoft, size = q.size ?? 3.2, a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a) * off, ny = Math.cos(a) * off;\n  bpLine(c, [[x0, y0], [x0 + nx * 1.25, y0 + ny * 1.25]], { w: .3, col }); bpLine(c, [[x1, y1], [x1 + nx * 1.25, y1 + ny * 1.25]], { w: .3, col });\n  const ax = x0 + nx, ay = y0 + ny, bx = x1 + nx, by = y1 + ny, mx = (ax + bx) / 2, my = (ay + by) / 2;\n  bpArrow(c, mx, my, ax, ay, { w: .3, col, head: size * .6 }); bpArrow(c, mx, my, bx, by, { w: .3, col, head: size * .6 });\n  if (label) { c.save(); c.translate(mx, my); c.rotate(Math.abs(a) > Math.PI / 2 ? a + Math.PI : a); const tw = String(label).length * size * .55 + size * .6; c.fillStyle = P.paper; c.fillRect(-tw / 2, -size * .7, tw, size * 1.4); txt(c, label, 0, 0, size, { font: 'cond', weight: 700, col, align: 'center', base: 'middle' }); c.restore(); }\n}\nfunction bpHatch(c, x, y, w, h, o) {\n  const q = o || {}, s = q.step ?? 1.6; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.strokeStyle = q.col || P.inkFaint; c.lineWidth = q.w ?? .25;\n  for (let t = -h; t < w; t += s) { c.beginPath(); c.moveTo(x + t, y + h); c.lineTo(x + t + h, y); c.stroke(); } c.restore();\n}\nfunction bpBox(c, x, y, w, h, o) {\n  const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();\n  c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();\n}\n// the paper: one flat blue (the creator's picture, #4065a4), exact whatever the light, no grid, no texture; a second\n// plane over it only darkens where something shades it, so every object has its own close soft shadow under it.\n// The sun stands high and a little behind, so a shadow falls just under its object, a touch toward the viewer.\nconst __SUN2 = new THREE.Vector3(30, 600, -70).normalize();\nfunction setup(scene, renderer) {\n  scene.background = new THREE.Color(P.paper);\n  scene.fog = new THREE.Fog(P.paper, TUNE.fogNear, TUNE.fogFar);\n  renderer.toneMapping = THREE.NoToneMapping;\n  scene.add(new THREE.HemisphereLight(TUNE.skyColor, TUNE.groundColor, TUNE.sky));\n  const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(-420, 300, 520); scene.add(back);\n  const sun = new THREE.DirectionalLight(TUNE.sunColor, TUNE.sun);\n  sun.position.copy(__SUN2).multiplyScalar(800); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);\n  const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;\n  sun.shadow.bias = -.0004; sun.shadow.normalBias = .3; sun.shadow.radius = TUNE.shadowSoft;\n  scene.add(sun); scene.add(sun.target); __fx.sun = sun;\n  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.paper) }));\n  paper.rotation.x = -Math.PI / 2; paper.position.y = -.08; paper.userData.ground = true;\n  scene.add(paper);\n  const shade = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ color: new THREE.Color(P.shadow), opacity: TUNE.shadow, depthWrite: false }));\n  shade.rotation.x = -Math.PI / 2; shade.position.y = -.05; shade.receiveShadow = true; shade.userData.ground = true; shade.userData.flat = true;\n  scene.add(shade);\n}\nfunction __fitShadow(camera) {\n  const sun = __fx.sun;\n  if (!sun) return;\n  camera.getWorldDirection(__dir);\n  const o = camera.position, t = __dir.y < -1e-3 ? -o.y / __dir.y : 0;\n  __mid.copy(o).addScaledVector(__dir, t); __mid.y = 0;\n  const span = camera.isOrthographicCamera ? (camera.top - camera.bottom) / camera.zoom : 2 * o.distanceTo(__mid) * Math.tan(camera.fov * Math.PI / 360);\n  const e = Math.max(30, Math.min(1400, span * 1.15)), s = sun.shadow.camera;\n  sun.position.copy(__mid).addScaledVector(__SUN2, 1200); sun.target.position.copy(__mid); sun.target.updateMatrixWorld();\n  if (s.right !== e) { s.left = -e; s.right = e; s.top = e; s.bottom = -e; s.updateProjectionMatrix(); }\n}\n// only what is orange or red glows (the like, a signal, a fault): pale ink lines and white rings stay crisp\nfunction __sort(scene) {\n  const out = [];\n  const warm = (m) => { const k = m.color; return !!k && k.r > .7 && k.g < .72 && k.b < .5; };\n  const walk = (o, solid, acc) => {\n    if (!o.visible) return;\n    solid = solid || !!o.userData.solid; acc = acc || !!o.userData.accent;\n    if (o.isMesh && o.material) {\n      const m = Array.isArray(o.material) ? o.material[0] : o.material;\n      const glow = (!!m.isMeshBasicMaterial && m.fog === false && m.colorWrite !== false) || !!m.isShaderMaterial;\n      out.push({ o, glow, lit: glow && !m.map && m.visible !== false && m.opacity >= .4 && !m.isShaderMaterial && warm(m), flat: !!o.userData.flat || (m.transparent && m.opacity < 1), solid, accent: acc, ground: !!o.userData.ground });\n    } else if ((o.isLine || o.isPoints) && o.material) out.push({ o, glow: false, lit: false, flat: true, solid, accent: acc, ground: false });\n    for (const k of o.children) walk(k, solid, acc);\n  };\n  walk(scene, false, false);\n  return out;\n}\nfunction pageWrap(c, s, px, max, font, weight) {\n  c.save(); c.font = `${weight || 700} ${px}px ${FONT}`;\n  try { c.fontStretch = font === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  const words = String(s ?? '').split(/\\s+/).filter(Boolean), out = []; let line = '';\n  for (const w of words) { const t = line ? line + ' ' + w : w; if (line && c.measureText(t).width * 1.04 > max) { out.push(line); line = w; } else line = t; }\n  if (line) out.push(line); c.restore(); return out;\n}\nfunction pageHead(c, x, y, o) {\n  const size = o.size || 8, R = size * .7, col = o.col || P.ink, soft = o.soft || P.inkSoft, w = o.w || size * 14;\n  const hx = x + 2 * R + size * .45, lh = size * 1.08, cs = size * .62, cl = cs * 1.34, max = w - (hx - x);\n  const heads = pageWrap(c, String(o.head || '').toUpperCase(), size, max, 'cond', 800);\n  pageDisc(c, x + R, y + R, R, o.num ?? 1, o.disc);\n  const ty = heads.length > 1 ? y + size * .92 : y + R + size * .36;\n  heads.forEach((l, i) => txt(c, l, hx, ty + i * lh, size, { font: 'cond', weight: 800, col, track: .02 }));\n  let cy = Math.max(y + 2 * R, ty + (heads.length - 1) * lh + size * .28) + cl * .95;\n  for (const para of (o.lines || [])) for (const l of pageWrap(c, para, cs, max, 'sans', 500)) { txt(c, l, hx, cy, cs, { font: 'sans', weight: 500, col: soft }); cy += cl; }\n  if (o.fig) { cy += size * .25; c.fillStyle = o.tone || col; c.fillRect(hx, cy, size * 1.8, Math.max(.5, size * .06)); txt(c, String(o.fig), hx, cy + size * 2.3, size * 2.5, { font: 'serif', weight: 300, col: o.tone || col }); cy += size * 2.6; }\n  return cy - y;\n}\n\n// the look's ink, owned by the board\nfunction ink(w, d, draw, o) {\n  const opt = o || {}, k = Math.min(opt.ppu || 20, 4096 / Math.max(w, d)), cv = document.createElement('canvas');\n  cv.width = Math.max(2, Math.round(w * k)); cv.height = Math.max(2, Math.round(d * k));\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;\n  const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2);\n  const props = { map: tex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };\n  const m = new THREE.Mesh(g, opt.lit === false ? new THREE.MeshBasicMaterial(props) : new THREE.MeshLambertMaterial(props));\n  m.material.userData.owner = m.uuid;\n  m.userData.flat = true; m.receiveShadow = true;\n  // its words lie in its own plane (a label on a part, a cell's value) unless it asks to face the screen (face: true)\n  m.userData.ink = { cv, k, w, d, draw, want: null, missing: false, flat: opt.face === true, words: [] };\n  reink(m, opt.state ?? null);\n  return m;\n}\n\n// the look's reink, owned by the board\n// Explanation flat to the screen, labels on their faces (creator, 2026-11-12, blueprint): a print that asks\n// (ink(..., {face: true}): the stack's words, a card read as explanation) has each word lifted off its paper and stood\n// upright facing the camera at its own place and size, drawn over the parts; every other print keeps its words in its\n// own plane, in perspective, as a label on a part or a value in a cell is.\nlet __flatWords = null;\nconst __fwTex = new Map(), __fwA = new THREE.Vector3(), __fwQ = new THREE.Quaternion(), __fwS = new THREE.Vector3();\nfunction __fwTexture(r) {\n  const H = 64, key = [r.w8, r.fam, r.stretch, r.track, r.col, r.align, r.base, r.str].join('|');\n  let t = __fwTex.get(key); if (t) return t;\n  const cv = document.createElement('canvas'); let c = cv.getContext('2d');\n  const setF = () => { c.font = `${r.w8} ${H}px ${r.fam}`; try { c.fontStretch = r.stretch; } catch (e) { /* older canvas */ } try { c.letterSpacing = `${r.track * H}px`; } catch (e) { /* older canvas */ } };\n  setF();\n  const mw = c.measureText(r.str).width, pad = H * .25;\n  cv.width = Math.max(2, Math.ceil(mw + 2 * pad)); cv.height = Math.ceil(H * 1.7);\n  c = cv.getContext('2d'); setF();\n  const al = r.align === 'center' ? 'center' : (r.align === 'right' || r.align === 'end') ? 'right' : 'left';\n  const ax = al === 'center' ? cv.width / 2 : al === 'right' ? cv.width - pad : pad;\n  const ay = (r.base === 'top' || r.base === 'hanging') ? H * .2 : r.base === 'middle' ? H * .85 : r.base === 'bottom' ? H * 1.55 : H * 1.25;\n  c.fillStyle = r.col; c.textAlign = al; c.textBaseline = r.base || 'alphabetic'; c.fillText(r.str, ax, ay);\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;\n  t = { tex, cw: cv.width, ch: cv.height, ax, ay, H };\n  if (__fwTex.size > 3000) __fwTex.clear();\n  __fwTex.set(key, t);\n  return t;\n}\nfunction __fwSync(m, list) {\n  const p = m.userData.ink;\n  for (const o of p.words || []) { m.remove(o); o.geometry.dispose(); o.material.dispose(); }\n  p.words = list.map((r) => {\n    const t = __fwTexture(r), T = r.T, sy = Math.hypot(T.c, T.d) / p.k, sx = Math.hypot(T.a, T.b) / p.k;\n    const hW = r.size * sy, u = hW / t.H, kx = r.k * (sy > 0 ? sx / sy : 1), gw = t.cw * u * kx, gh = t.ch * u;\n    // held by the middle of its letters, where their middle was on the print\n    const off = (r.base === 'top' || r.base === 'hanging') ? .5 : r.base === 'middle' ? 0 : r.base === 'bottom' ? -.5 : -.36;\n    const geo = new THREE.PlaneGeometry(gw, gh); geo.translate(gw / 2 - t.ax * u * kx, (t.ay + off * t.H) * u - gh / 2, 0);\n    const mt = new THREE.MeshBasicMaterial({ map: t.tex, transparent: true, depthTest: false, depthWrite: false });\n    const w = new THREE.Mesh(geo, mt); w.renderOrder = 38; w.frustumCulled = false; w.castShadow = false; w.receiveShadow = false;\n    const q = T.transformPoint(new DOMPoint(r.x, r.y + off * r.size));\n    w.userData = { flat: true, word: { at: new THREE.Vector3(q.x / p.k - p.w / 2, .04, q.y / p.k - p.d / 2), a: r.a } };\n    w.onBeforeRender = (rd, sc, cam) => __fwPlace(m, w, cam);\n    m.add(w);\n    return w;\n  });\n}\n// the word upright to the camera at its anchor, at the print's own scale (its size on the paper, not foreshortened)\nfunction __fwPlace(m, w, cam) {\n  const W = w.userData.word, e = m.matrixWorld.elements;\n  const s = Math.min(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10]));\n  __fwA.copy(W.at).applyMatrix4(m.matrixWorld);\n  cam.getWorldQuaternion(__fwQ);\n  w.matrixWorld.compose(__fwA, __fwQ, __fwS.set(s, s, s));\n  w.material.opacity = Math.max(0, Math.min(1, (m.material.opacity ?? 1) * (W.a ?? 1)));\n}\nfunction reink(m, state) {\n  const p = m && m.userData.ink; if (!p) return;\n  const want = JSON.stringify(state ?? null);\n  if (p.want === want && !p.missing) return;\n  const c = p.cv.getContext('2d');\n  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, p.cv.width, p.cv.height); c.scale(p.k, p.k);\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  __inkMissing = false;\n  if (p.flat) __flatWords = [];\n  let words = null;\n  try { p.draw(c, p.w, p.d, state); } finally { words = __flatWords; __flatWords = null; }\n  if (p.flat) __fwSync(m, words || []);\n  p.missing = __inkMissing; p.want = want;\n  m.material.map.needsUpdate = true;\n}\n\n// the look's txt, owned by the board\nfunction txt(c, s, x, y, size, o) {\n  const opt = o || {}, f = opt.font || 'cond', str = String(s ?? '');\n  c.save();\n  c.font = `${opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)} ${size}px ${f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT}`;\n  try { c.fontStretch = f === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  try { c.letterSpacing = `${(opt.track ?? (f === 'cond' ? .03 : 0)) * size}px`; } catch (e) { /* older canvas */ }\n  c.fillStyle = opt.col || P.ink; c.textAlign = opt.align || 'left'; c.textBaseline = opt.base || 'alphabetic';\n  let w = c.measureText(str).width, k = 1;\n  if (opt.max && w > opt.max) { k = opt.max / w; w = opt.max; }\n  // inside a flat print: the word is not laid in the paper but lifted off it and set flat to the screen (__fwSync)\n  if (__flatWords && str.trim()) {\n    __flatWords.push({ str, x, y, size, k, T: c.getTransform(), w8: String(opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)), fam: f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT, stretch: f === 'cond' ? 'condensed' : 'normal', track: opt.track ?? (f === 'cond' ? .03 : 0), col: String(c.fillStyle), align: c.textAlign, base: c.textBaseline, a: c.globalAlpha });\n    c.restore(); return w;\n  }\n  c.translate(x, y); c.scale(k, 1); c.fillText(str, 0, 0);\n  c.restore();\n  return w;\n}\n// the page's player shows this very shot: now a phone on blueprint paper\nfunction videoPage(c, w, h, s) {\n  const S = s || {}, u = w / 66, white = '#f1f1f1', soft = '#aaaaaa', pill = '#272727';\n  c.fillStyle = '#0f0f0f'; c.fillRect(0, 0, w, h);\n  // status bar and the camera's pill\n  txt(c, '9:41', 5 * u, 6.2 * u, 3.2 * u, { font: 'sans', weight: 600, col: white });\n  c.fillStyle = '#000'; rr(c, w / 2 - 9 * u, 2.2 * u, 18 * u, 5.2 * u, 2.6 * u); c.fill();\n  c.fillStyle = white; for (let i = 0; i < 4; i++) c.fillRect(w - 15 * u + i * 1.5 * u, 6 * u - (1 + i) * .8 * u, 1 * u, (1 + i) * .8 * u);\n  c.strokeStyle = white; c.lineWidth = .35 * u; rr(c, w - 8.5 * u, 3.6 * u, 5 * u, 2.6 * u, .7 * u); c.stroke(); c.fillStyle = white; c.fillRect(w - 8 * u, 4.1 * u, 3.4 * u, 1.6 * u);\n  // the player: this very shot (a phone on graph paper)\n  const py = 11 * u, ph = w * 9 / 16;\n  c.fillStyle = '#2f5d9f'; c.fillRect(0, py, w, ph);\n  c.strokeStyle = 'rgba(242,246,252,.22)'; c.lineWidth = .18 * u;\n  for (let x = 0; x <= w; x += 4 * u) { c.beginPath(); c.moveTo(x, py); c.lineTo(x, py + ph); c.stroke(); }\n  for (let y = py; y <= py + ph; y += 4 * u) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }\n  c.save(); c.translate(w / 2, py + ph / 2); c.rotate(-.5);\n  c.fillStyle = 'rgba(10,25,60,.35)'; rr(c, -6.5 * u, -12 * u, 15 * u, 26 * u, 3 * u); c.fill();\n  c.fillStyle = '#c8cbcf'; rr(c, -7.5 * u, -13 * u, 15 * u, 26 * u, 3 * u); c.fill();\n  c.fillStyle = '#0f0f0f'; rr(c, -6.6 * u, -12.1 * u, 13.2 * u, 24.2 * u, 2.4 * u); c.fill();\n  c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(1 * u, 4 * u, 1.1 * u, 0, Math.PI * 2); c.fill();\n  c.restore();\n  c.fillStyle = '#ff0033'; c.fillRect(0, py + ph - .7 * u, w * .38, .7 * u);\n  c.fillStyle = '#ff0033'; c.beginPath(); c.arc(w * .38, py + ph - .35 * u, 1.1 * u, 0, Math.PI * 2); c.fill();\n  // the title and the channel\n  let y = py + ph + 7.4 * u;\n  txt(c, S.title || 'Every Programming Language', 4 * u, y, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });\n  txt(c, S.title2 ?? 'Explained', 4 * u, y + 5.6 * u, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });\n  y += 11.5 * u;\n  c.fillStyle = '#3d6fd6'; c.beginPath(); c.arc(7.5 * u, y + 2.2 * u, 3.4 * u, 0, Math.PI * 2); c.fill();\n  txt(c, (S.channel || 'V')[0], 7.5 * u, y + 3.6 * u, 3.6 * u, { font: 'sans', weight: 700, col: white, align: 'center' });\n  txt(c, S.channel || 'VisuPlain', 13 * u, y + 3.4 * u, 3.4 * u, { font: 'sans', weight: 600, col: white });\n  c.fillStyle = white; rr(c, w - 23 * u, y - .6 * u, 19 * u, 6.6 * u, 3.3 * u); c.fill();\n  txt(c, 'Subscribe', w - 13.5 * u, y + 3.6 * u, 3 * u, { font: 'sans', weight: 600, col: '#0f0f0f', align: 'center' });\n  // the like row, large: the like pill (thumb and count), the dislike, share\n  y += 10 * u;\n  const lw = 50 * u, lh = 15 * u, liked = Math.max(0, Math.min(1, S.liked ?? 0));\n  c.fillStyle = pill; rr(c, 4 * u, y, lw, lh, lh / 2); c.fill();\n  const tone = S.tone === 'wrong' ? '#ff5a5f' : S.tone === 'right' ? '#3ddc84' : white;\n  // the press, with no finger: two rings spreading from the thumb as it fills (ripple 0 → 1)\n  const rp = Math.max(0, Math.min(1, S.ripple ?? 0));\n  if (rp > 0 && rp < 1) for (const [k, a] of [[1, 1], [.6, .6]]) { c.strokeStyle = `rgba(255,122,26,${(1 - rp) * a})`; c.lineWidth = 1.1 * u; c.beginPath(); c.arc(13 * u, y + 7.4 * u, (5 + rp * 13 * k) * u, 0, Math.PI * 2); c.stroke(); }\n  thumbIcon(c, 8 * u, y + 2.4 * u, 10 * u, liked > .5, liked > .5 ? '#ff7a1a' : white);\n  txt(c, String(S.count ?? 41), 20.5 * u, y + 11 * u, 8.6 * u, { font: 'sans', weight: 700, col: tone, max: lw * .74 - 18 * u });\n  c.fillStyle = '#555'; c.fillRect(4 * u + lw * .76, y + 3 * u, .35 * u, lh - 6 * u);\n  c.save(); c.translate(4 * u + lw * .76 + 6.2 * u, y + 11.6 * u); c.scale(1, -1); thumbIcon(c, -4 * u, -1.6 * u, 8 * u, false, white); c.restore();\n  // a comment, and the next videos\n  y += lh + 5 * u;\n  c.fillStyle = '#212121'; rr(c, 4 * u, y, w - 8 * u, 13 * u, 2.4 * u); c.fill();\n  const cm = S.comment || { who: '@mara_k', text: 'Great video!' };\n  c.fillStyle = '#9b59b6'; c.beginPath(); c.arc(9 * u, y + 6.5 * u, 2.6 * u, 0, Math.PI * 2); c.fill();\n  txt(c, cm.who, 13.4 * u, y + 5 * u, 2.6 * u, { font: 'sans', weight: 500, col: soft });\n  const tx = 13.4 * u, ty = y + 9.6 * u;\n  if (cm.broken) {\n    // a character overwritten: the text breaks where the stray write landed\n    const [a, b] = [cm.text.slice(0, cm.broken), cm.text.slice(cm.broken + 1)];\n    // the stray write changed one letter: it shows in red\n    const wa = txt(c, a, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });\n    const wb = txt(c, cm.with || 'f', tx + wa, ty, 3.4 * u, { font: 'sans', weight: 800, col: '#ff4d55' });\n    txt(c, b, tx + wa + wb, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });\n  } else txt(c, cm.text, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: white });\n  y += 18 * u;\n  const nx = Math.max(0, Math.min(1, S.next ?? 0));\n  for (let i = 0; i < 2; i++) {\n    const yy = y + i * (ph * .62 + 6 * u);\n    if (yy > h - 4 * u) break;\n    c.fillStyle = i === 0 && nx > 0 ? '#ff7a1a' : '#2a2a2a'; c.globalAlpha = i === 0 && nx > 0 ? .25 + .75 * nx : 1;\n    rr(c, 4 * u, yy, w * .44, ph * .5, 1.6 * u); c.fill(); c.globalAlpha = 1;\n    c.fillStyle = '#3a3a3a'; c.fillRect(w * .44 + 7 * u, yy + 1 * u, w * .4, 2.4 * u); c.fillRect(w * .44 + 7 * u, yy + 5 * u, w * .28, 2 * u);\n  }\n}\n",
   "name": "Blueprint: blue paper, real hardware, pale ink",
-  "at": 1794514733551
+  "at": 1794518625278
  },
  "lookHistory": [
   null,
@@ -120170,6 +120188,82 @@
    "code": "/* BLUEPRINT (creator, 2026-11-12: \"3D mixed with blueprint-like drawings\") */\n// The desk is a sheet of blueprint paper: a saturated blue with a faint pale grid (a line every 10 units, a stronger one\n// every 50) and a slow mottle, never cream. Hardware stays real and solid in its own colours (a green logic board,\n// black chips, a light phone shell, the black rack), no outlines, soft contact shadows. What is abstract is drawn ON\n// the blue in two ways: pale ink line drawings (P.ink, thin even strokes, dimension lines with arrowheads, hatching)\n// and flat filled illustrations (P.fill bodies with P.fillLine outlines and P.fillShade shading, as the Switch page's\n// small front-view drawing), both lying in the paper's plane. Explanation (headings, callouts, numbered notes, the\n// stack's words) faces the screen; labels on a part or a cell lie on that face in perspective: a print lifts its words\n// to the screen only when it asks (ink(..., {face: true})). Where a flat drawing explains better, the 3D thing becomes\n// it with a camera move (square-on, perspective flattening, shading draining to flat fills): never a drawing from\n// nowhere. Orange (P.signal) is the like and what is happening now and the only thing that glows; red wrong, green\n// right; logos keep their colours.\n/* RECIPE */\n// pageDisc(c, x, y, r, n, col?): the navy number disc (P.disc), its numeral white, centred on x, y with radius r.\n// pageWrap(c, s, px, max, font?, weight?): s broken into lines no wider than max at that type size.\n// pageHead(c, x, y, o): a numbered heading at its top-left x, y: o.num, o.head (set in capitals), o.lines (copy,\n//   each wrapped to o.w), o.size (the heading's type height: the disc, the copy and the leading follow it), o.fig\n//   (a large light figure under the copy, as −1) in o.tone, o.col (ink), o.soft (the copy's ink). Returns the\n//   block's height. The heading part draws it in paper units; an overlay draws it in frame px.\n// bpLine(c, pts, {w, col, dash}): a pale ink polyline [[x, y], …] on a print. bpArrow(c, x0, y0, x1, y1, {w, col,\n//   head}): a line ending in a filled arrowhead. bpDim(c, x0, y0, x1, y1, label, {off, col, size}): a dimension line\n//   offset off from the edge it measures, arrowheads both ends, extension lines, its label in the middle.\n//   bpHatch(c, x, y, w, h, {step, col}): diagonal hatching clipped to the box. bpBox(c, x, y, w, h, {fill, line, r,\n//   lw}): a filled illustration's body (P.fill and P.fillLine unless said).\nfunction pageDisc(c, x, y, r, n, col) {\n  c.save(); c.fillStyle = col || P.disc; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = Math.max(.3, r * .08); c.stroke();\n  txt(c, String(n), x, y + r * .06, r * 1.3, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle', track: 0 });\n  c.restore();\n}\nfunction bpLine(c, pts, o) {\n  const q = o || {}; c.save(); c.strokeStyle = q.col || P.ink; c.lineWidth = q.w ?? .5; c.lineCap = 'round'; c.lineJoin = 'round';\n  if (q.dash) c.setLineDash(q.dash);\n  c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore();\n}\nfunction bpArrow(c, x0, y0, x1, y1, o) {\n  const q = o || {}, h = q.head ?? 2.4, a = Math.atan2(y1 - y0, x1 - x0), col = q.col || P.ink;\n  bpLine(c, [[x0, y0], [x1 - Math.cos(a) * h * .8, y1 - Math.sin(a) * h * .8]], q);\n  c.save(); c.fillStyle = col; c.beginPath(); c.moveTo(x1, y1);\n  c.lineTo(x1 - Math.cos(a - .38) * h, y1 - Math.sin(a - .38) * h); c.lineTo(x1 - Math.cos(a + .38) * h, y1 - Math.sin(a + .38) * h); c.closePath(); c.fill(); c.restore();\n}\nfunction bpDim(c, x0, y0, x1, y1, label, o) {\n  const q = o || {}, off = q.off ?? 4, col = q.col || P.inkSoft, size = q.size ?? 3.2, a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a) * off, ny = Math.cos(a) * off;\n  bpLine(c, [[x0, y0], [x0 + nx * 1.25, y0 + ny * 1.25]], { w: .3, col }); bpLine(c, [[x1, y1], [x1 + nx * 1.25, y1 + ny * 1.25]], { w: .3, col });\n  const ax = x0 + nx, ay = y0 + ny, bx = x1 + nx, by = y1 + ny, mx = (ax + bx) / 2, my = (ay + by) / 2;\n  bpArrow(c, mx, my, ax, ay, { w: .3, col, head: size * .6 }); bpArrow(c, mx, my, bx, by, { w: .3, col, head: size * .6 });\n  if (label) { c.save(); c.translate(mx, my); c.rotate(Math.abs(a) > Math.PI / 2 ? a + Math.PI : a); const tw = String(label).length * size * .55 + size * .6; c.fillStyle = P.paper; c.fillRect(-tw / 2, -size * .7, tw, size * 1.4); txt(c, label, 0, 0, size, { font: 'cond', weight: 700, col, align: 'center', base: 'middle' }); c.restore(); }\n}\nfunction bpHatch(c, x, y, w, h, o) {\n  const q = o || {}, s = q.step ?? 1.6; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.strokeStyle = q.col || P.inkFaint; c.lineWidth = q.w ?? .25;\n  for (let t = -h; t < w; t += s) { c.beginPath(); c.moveTo(x + t, y + h); c.lineTo(x + t + h, y); c.stroke(); } c.restore();\n}\nfunction bpBox(c, x, y, w, h, o) {\n  const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();\n  c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();\n}\n// the paper: blueprint blue, a faint pale grid, a slow mottle; one soft sun, cool sky\nfunction setup(scene, renderer) {\n  scene.background = new THREE.Color(P.paper);\n  scene.fog = new THREE.Fog(P.paper, TUNE.fogNear, TUNE.fogFar);\n  renderer.toneMapping = THREE.NoToneMapping;\n  scene.add(new THREE.HemisphereLight(TUNE.skyColor, TUNE.groundColor, TUNE.sky));\n  const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(420, 260, -520); scene.add(back);\n  const sun = new THREE.DirectionalLight(TUNE.sunColor, TUNE.sun);\n  sun.position.set(-200, 520, 160); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);\n  const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;\n  sun.shadow.bias = -.0005; sun.shadow.normalBias = .4; sun.shadow.radius = TUNE.shadowSoft; sun.shadow.intensity = TUNE.shadow;\n  scene.add(sun); scene.add(sun.target); __fx.sun = sun;\n  const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N;\n  const c = cv.getContext('2d'), u = N / 50, r = rng(7);\n  c.fillStyle = P.paper; c.fillRect(0, 0, N, N);\n  // a slow mottle, as printed paper has (tiles of 50 units, soft enough not to show the repeat)\n  for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, rad = 30 + r() * 120, g = c.createRadialGradient(x, y, 0, x, y, rad); const a = .025 + r() * .03, lite = r() < .5; g.addColorStop(0, lite ? `rgba(255,255,255,${a})` : `rgba(10,25,60,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }\n  c.fillStyle = P.grid; for (let i = 1; i < 5; i++) { c.fillRect(i * 10 * u - 1, 0, 2, N); c.fillRect(0, i * 10 * u - 1, N, 2); }\n  c.fillStyle = P.grid5; c.fillRect(0, 0, 3, N); c.fillRect(0, 0, N, 3);\n  const tex = new THREE.CanvasTexture(cv);\n  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(12000 / 50, 12000 / 50);\n  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();\n  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ map: tex }));\n  paper.rotation.x = -Math.PI / 2; paper.position.y = -.05; paper.receiveShadow = true; paper.userData.ground = true;\n  scene.add(paper);\n}\n// only what is orange or red glows (the like, a signal, a fault): pale ink lines and white rings stay crisp\nfunction __sort(scene) {\n  const out = [];\n  const warm = (m) => { const k = m.color; return !!k && k.r > .7 && k.g < .72 && k.b < .5; };\n  const walk = (o, solid, acc) => {\n    if (!o.visible) return;\n    solid = solid || !!o.userData.solid; acc = acc || !!o.userData.accent;\n    if (o.isMesh && o.material) {\n      const m = Array.isArray(o.material) ? o.material[0] : o.material;\n      const glow = (!!m.isMeshBasicMaterial && m.fog === false && m.colorWrite !== false) || !!m.isShaderMaterial;\n      out.push({ o, glow, lit: glow && !m.map && m.visible !== false && m.opacity >= .4 && !m.isShaderMaterial && warm(m), flat: !!o.userData.flat || (m.transparent && m.opacity < 1), solid, accent: acc, ground: !!o.userData.ground });\n    } else if ((o.isLine || o.isPoints) && o.material) out.push({ o, glow: false, lit: false, flat: true, solid, accent: acc, ground: false });\n    for (const k of o.children) walk(k, solid, acc);\n  };\n  walk(scene, false, false);\n  return out;\n}\nfunction pageWrap(c, s, px, max, font, weight) {\n  c.save(); c.font = `${weight || 700} ${px}px ${FONT}`;\n  try { c.fontStretch = font === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  const words = String(s ?? '').split(/\\s+/).filter(Boolean), out = []; let line = '';\n  for (const w of words) { const t = line ? line + ' ' + w : w; if (line && c.measureText(t).width * 1.04 > max) { out.push(line); line = w; } else line = t; }\n  if (line) out.push(line); c.restore(); return out;\n}\nfunction pageHead(c, x, y, o) {\n  const size = o.size || 8, R = size * .7, col = o.col || P.ink, soft = o.soft || P.inkSoft, w = o.w || size * 14;\n  const hx = x + 2 * R + size * .45, lh = size * 1.08, cs = size * .62, cl = cs * 1.34, max = w - (hx - x);\n  const heads = pageWrap(c, String(o.head || '').toUpperCase(), size, max, 'cond', 800);\n  pageDisc(c, x + R, y + R, R, o.num ?? 1, o.disc);\n  const ty = heads.length > 1 ? y + size * .92 : y + R + size * .36;\n  heads.forEach((l, i) => txt(c, l, hx, ty + i * lh, size, { font: 'cond', weight: 800, col, track: .02 }));\n  let cy = Math.max(y + 2 * R, ty + (heads.length - 1) * lh + size * .28) + cl * .95;\n  for (const para of (o.lines || [])) for (const l of pageWrap(c, para, cs, max, 'sans', 500)) { txt(c, l, hx, cy, cs, { font: 'sans', weight: 500, col: soft }); cy += cl; }\n  if (o.fig) { cy += size * .25; c.fillStyle = o.tone || col; c.fillRect(hx, cy, size * 1.8, Math.max(.5, size * .06)); txt(c, String(o.fig), hx, cy + size * 2.3, size * 2.5, { font: 'serif', weight: 300, col: o.tone || col }); cy += size * 2.6; }\n  return cy - y;\n}\n\n// the look's ink, owned by the board\nfunction ink(w, d, draw, o) {\n  const opt = o || {}, k = Math.min(opt.ppu || 20, 4096 / Math.max(w, d)), cv = document.createElement('canvas');\n  cv.width = Math.max(2, Math.round(w * k)); cv.height = Math.max(2, Math.round(d * k));\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;\n  const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2);\n  const props = { map: tex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };\n  const m = new THREE.Mesh(g, opt.lit === false ? new THREE.MeshBasicMaterial(props) : new THREE.MeshLambertMaterial(props));\n  m.material.userData.owner = m.uuid;\n  m.userData.flat = true; m.receiveShadow = true;\n  // its words lie in its own plane (a label on a part, a cell's value) unless it asks to face the screen (face: true)\n  m.userData.ink = { cv, k, w, d, draw, want: null, missing: false, flat: opt.face === true, words: [] };\n  reink(m, opt.state ?? null);\n  return m;\n}\n\n// the look's reink, owned by the board\n// Explanation flat to the screen, labels on their faces (creator, 2026-11-12, blueprint): a print that asks\n// (ink(..., {face: true}): the stack's words, a card read as explanation) has each word lifted off its paper and stood\n// upright facing the camera at its own place and size, drawn over the parts; every other print keeps its words in its\n// own plane, in perspective, as a label on a part or a value in a cell is.\nlet __flatWords = null;\nconst __fwTex = new Map(), __fwA = new THREE.Vector3(), __fwQ = new THREE.Quaternion(), __fwS = new THREE.Vector3();\nfunction __fwTexture(r) {\n  const H = 64, key = [r.w8, r.fam, r.stretch, r.track, r.col, r.align, r.base, r.str].join('|');\n  let t = __fwTex.get(key); if (t) return t;\n  const cv = document.createElement('canvas'); let c = cv.getContext('2d');\n  const setF = () => { c.font = `${r.w8} ${H}px ${r.fam}`; try { c.fontStretch = r.stretch; } catch (e) { /* older canvas */ } try { c.letterSpacing = `${r.track * H}px`; } catch (e) { /* older canvas */ } };\n  setF();\n  const mw = c.measureText(r.str).width, pad = H * .25;\n  cv.width = Math.max(2, Math.ceil(mw + 2 * pad)); cv.height = Math.ceil(H * 1.7);\n  c = cv.getContext('2d'); setF();\n  const al = r.align === 'center' ? 'center' : (r.align === 'right' || r.align === 'end') ? 'right' : 'left';\n  const ax = al === 'center' ? cv.width / 2 : al === 'right' ? cv.width - pad : pad;\n  const ay = (r.base === 'top' || r.base === 'hanging') ? H * .2 : r.base === 'middle' ? H * .85 : r.base === 'bottom' ? H * 1.55 : H * 1.25;\n  c.fillStyle = r.col; c.textAlign = al; c.textBaseline = r.base || 'alphabetic'; c.fillText(r.str, ax, ay);\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;\n  t = { tex, cw: cv.width, ch: cv.height, ax, ay, H };\n  if (__fwTex.size > 3000) __fwTex.clear();\n  __fwTex.set(key, t);\n  return t;\n}\nfunction __fwSync(m, list) {\n  const p = m.userData.ink;\n  for (const o of p.words || []) { m.remove(o); o.geometry.dispose(); o.material.dispose(); }\n  p.words = list.map((r) => {\n    const t = __fwTexture(r), T = r.T, sy = Math.hypot(T.c, T.d) / p.k, sx = Math.hypot(T.a, T.b) / p.k;\n    const hW = r.size * sy, u = hW / t.H, kx = r.k * (sy > 0 ? sx / sy : 1), gw = t.cw * u * kx, gh = t.ch * u;\n    // held by the middle of its letters, where their middle was on the print\n    const off = (r.base === 'top' || r.base === 'hanging') ? .5 : r.base === 'middle' ? 0 : r.base === 'bottom' ? -.5 : -.36;\n    const geo = new THREE.PlaneGeometry(gw, gh); geo.translate(gw / 2 - t.ax * u * kx, (t.ay + off * t.H) * u - gh / 2, 0);\n    const mt = new THREE.MeshBasicMaterial({ map: t.tex, transparent: true, depthTest: false, depthWrite: false });\n    const w = new THREE.Mesh(geo, mt); w.renderOrder = 38; w.frustumCulled = false; w.castShadow = false; w.receiveShadow = false;\n    const q = T.transformPoint(new DOMPoint(r.x, r.y + off * r.size));\n    w.userData = { flat: true, word: { at: new THREE.Vector3(q.x / p.k - p.w / 2, .04, q.y / p.k - p.d / 2), a: r.a } };\n    w.onBeforeRender = (rd, sc, cam) => __fwPlace(m, w, cam);\n    m.add(w);\n    return w;\n  });\n}\n// the word upright to the camera at its anchor, at the print's own scale (its size on the paper, not foreshortened)\nfunction __fwPlace(m, w, cam) {\n  const W = w.userData.word, e = m.matrixWorld.elements;\n  const s = Math.min(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10]));\n  __fwA.copy(W.at).applyMatrix4(m.matrixWorld);\n  cam.getWorldQuaternion(__fwQ);\n  w.matrixWorld.compose(__fwA, __fwQ, __fwS.set(s, s, s));\n  w.material.opacity = Math.max(0, Math.min(1, (m.material.opacity ?? 1) * (W.a ?? 1)));\n}\nfunction reink(m, state) {\n  const p = m && m.userData.ink; if (!p) return;\n  const want = JSON.stringify(state ?? null);\n  if (p.want === want && !p.missing) return;\n  const c = p.cv.getContext('2d');\n  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, p.cv.width, p.cv.height); c.scale(p.k, p.k);\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  __inkMissing = false;\n  if (p.flat) __flatWords = [];\n  let words = null;\n  try { p.draw(c, p.w, p.d, state); } finally { words = __flatWords; __flatWords = null; }\n  if (p.flat) __fwSync(m, words || []);\n  p.missing = __inkMissing; p.want = want;\n  m.material.map.needsUpdate = true;\n}\n\n// the look's txt, owned by the board\nfunction txt(c, s, x, y, size, o) {\n  const opt = o || {}, f = opt.font || 'cond', str = String(s ?? '');\n  c.save();\n  c.font = `${opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)} ${size}px ${f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT}`;\n  try { c.fontStretch = f === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  try { c.letterSpacing = `${(opt.track ?? (f === 'cond' ? .03 : 0)) * size}px`; } catch (e) { /* older canvas */ }\n  c.fillStyle = opt.col || P.ink; c.textAlign = opt.align || 'left'; c.textBaseline = opt.base || 'alphabetic';\n  let w = c.measureText(str).width, k = 1;\n  if (opt.max && w > opt.max) { k = opt.max / w; w = opt.max; }\n  // inside a flat print: the word is not laid in the paper but lifted off it and set flat to the screen (__fwSync)\n  if (__flatWords && str.trim()) {\n    __flatWords.push({ str, x, y, size, k, T: c.getTransform(), w8: String(opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)), fam: f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT, stretch: f === 'cond' ? 'condensed' : 'normal', track: opt.track ?? (f === 'cond' ? .03 : 0), col: String(c.fillStyle), align: c.textAlign, base: c.textBaseline, a: c.globalAlpha });\n    c.restore(); return w;\n  }\n  c.translate(x, y); c.scale(k, 1); c.fillText(str, 0, 0);\n  c.restore();\n  return w;\n}",
    "name": "Blueprint: blue paper, real hardware, pale ink",
    "at": 1794514282045
+  },
+  {
+   "palette": {
+    "paper": "#2f5d9f",
+    "grid": "#3f6cad",
+    "grid5": "#5280bf",
+    "ink": "#f2f6fc",
+    "inkSoft": "#c4d4eb",
+    "inkFaint": "#8aa6cf",
+    "chalk": "#f2f6fc",
+    "chalkSoft": "#c4d4eb",
+    "edge": "#1b2b44",
+    "xline": "#f2f6fc",
+    "card": "#f4f7fb",
+    "cardSide": "#c3d0e3",
+    "cardInk": "#16345f",
+    "disc": "#0f1c30",
+    "fill": "#eaf0f8",
+    "fillShade": "#c7d5e9",
+    "fillLine": "#16345f",
+    "signal": "#ff8a1f",
+    "signalHot": "#ffb066",
+    "signalSoft": "#ffd3aa",
+    "hero": "#ff8a1f",
+    "heroSide": "#d4660f",
+    "wrong": "#ff5a5a",
+    "wrongSoft": "#ffcac6",
+    "right": "#3fd68b",
+    "rightSoft": "#c9f2dc",
+    "blue": "#6fd0ff",
+    "blueSoft": "#cdeeff",
+    "board": "#2f6b48",
+    "boardSide": "#1f4a31",
+    "boardRim": "#3f8a5e",
+    "trace": "#3c7d56",
+    "mask": "#29603f",
+    "alu": "#d2d6db",
+    "aluSide": "#a2a7ae",
+    "aluDark": "#7c8189",
+    "glass": "#dfe7ec",
+    "bezel": "#14161a",
+    "siliconSide": "#3f4550",
+    "coreSide": "#7f8894",
+    "memorySide": "#9a9fa6",
+    "batterySide": "#33363c",
+    "partSide": "#141518",
+    "silicon": "#5e6674",
+    "siliconTop": "#8c95a3",
+    "core": "#c6ccd4",
+    "cache": "#7d8796",
+    "memory": "#2f3238",
+    "memoryInk": "#e6e7e9"
+   },
+   "tune": {
+    "edge": 0,
+    "shadow": 0.7,
+    "shadowSoft": 10,
+    "ao": 0.7,
+    "aoRadius": 10,
+    "sun": 2.3,
+    "sky": 1.35,
+    "back": 0.25,
+    "skyColor": "#eef4ff",
+    "groundColor": "#3a66a5",
+    "sunColor": "#fff7ec",
+    "backColor": "#dfe9ff",
+    "roughness": 0.7,
+    "metalness": 0.06,
+    "glow": 0.9,
+    "vignette": 0.32,
+    "fogNear": 6000,
+    "fogFar": 14000
+   },
+   "code": "/* BLUEPRINT (creator, 2026-11-12: \"3D mixed with blueprint-like drawings\") */\n// The desk is a sheet of blueprint paper: a saturated blue with a faint pale grid (a line every 10 units, a stronger one\n// every 50) and a slow mottle, never cream. Hardware stays real and solid in its own colours (a green logic board,\n// black chips, a light phone shell, the black rack), no outlines, soft contact shadows. What is abstract is drawn ON\n// the blue in two ways: pale ink line drawings (P.ink, thin even strokes, dimension lines with arrowheads, hatching)\n// and flat filled illustrations (P.fill bodies with P.fillLine outlines and P.fillShade shading, as the Switch page's\n// small front-view drawing), both lying in the paper's plane. Explanation (headings, callouts, numbered notes, the\n// stack's words) faces the screen; labels on a part or a cell lie on that face in perspective: a print lifts its words\n// to the screen only when it asks (ink(..., {face: true})). Where a flat drawing explains better, the 3D thing becomes\n// it with a camera move (square-on, perspective flattening, shading draining to flat fills): never a drawing from\n// nowhere. Orange (P.signal) is the like and what is happening now and the only thing that glows; red wrong, green\n// right; logos keep their colours.\n/* RECIPE */\n// pageDisc(c, x, y, r, n, col?): the navy number disc (P.disc), its numeral white, centred on x, y with radius r.\n// pageWrap(c, s, px, max, font?, weight?): s broken into lines no wider than max at that type size.\n// pageHead(c, x, y, o): a numbered heading at its top-left x, y: o.num, o.head (set in capitals), o.lines (copy,\n//   each wrapped to o.w), o.size (the heading's type height: the disc, the copy and the leading follow it), o.fig\n//   (a large light figure under the copy, as −1) in o.tone, o.col (ink), o.soft (the copy's ink). Returns the\n//   block's height. The heading part draws it in paper units; an overlay draws it in frame px.\n// bpLine(c, pts, {w, col, dash}): a pale ink polyline [[x, y], …] on a print. bpArrow(c, x0, y0, x1, y1, {w, col,\n//   head}): a line ending in a filled arrowhead. bpDim(c, x0, y0, x1, y1, label, {off, col, size}): a dimension line\n//   offset off from the edge it measures, arrowheads both ends, extension lines, its label in the middle.\n//   bpHatch(c, x, y, w, h, {step, col}): diagonal hatching clipped to the box. bpBox(c, x, y, w, h, {fill, line, r,\n//   lw}): a filled illustration's body (P.fill and P.fillLine unless said).\nfunction pageDisc(c, x, y, r, n, col) {\n  c.save(); c.fillStyle = col || P.disc; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = Math.max(.3, r * .08); c.stroke();\n  txt(c, String(n), x, y + r * .06, r * 1.3, { font: 'cond', weight: 800, col: '#ffffff', align: 'center', base: 'middle', track: 0 });\n  c.restore();\n}\nfunction bpLine(c, pts, o) {\n  const q = o || {}; c.save(); c.strokeStyle = q.col || P.ink; c.lineWidth = q.w ?? .5; c.lineCap = 'round'; c.lineJoin = 'round';\n  if (q.dash) c.setLineDash(q.dash);\n  c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore();\n}\nfunction bpArrow(c, x0, y0, x1, y1, o) {\n  const q = o || {}, h = q.head ?? 2.4, a = Math.atan2(y1 - y0, x1 - x0), col = q.col || P.ink;\n  bpLine(c, [[x0, y0], [x1 - Math.cos(a) * h * .8, y1 - Math.sin(a) * h * .8]], q);\n  c.save(); c.fillStyle = col; c.beginPath(); c.moveTo(x1, y1);\n  c.lineTo(x1 - Math.cos(a - .38) * h, y1 - Math.sin(a - .38) * h); c.lineTo(x1 - Math.cos(a + .38) * h, y1 - Math.sin(a + .38) * h); c.closePath(); c.fill(); c.restore();\n}\nfunction bpDim(c, x0, y0, x1, y1, label, o) {\n  const q = o || {}, off = q.off ?? 4, col = q.col || P.inkSoft, size = q.size ?? 3.2, a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a) * off, ny = Math.cos(a) * off;\n  bpLine(c, [[x0, y0], [x0 + nx * 1.25, y0 + ny * 1.25]], { w: .3, col }); bpLine(c, [[x1, y1], [x1 + nx * 1.25, y1 + ny * 1.25]], { w: .3, col });\n  const ax = x0 + nx, ay = y0 + ny, bx = x1 + nx, by = y1 + ny, mx = (ax + bx) / 2, my = (ay + by) / 2;\n  bpArrow(c, mx, my, ax, ay, { w: .3, col, head: size * .6 }); bpArrow(c, mx, my, bx, by, { w: .3, col, head: size * .6 });\n  if (label) { c.save(); c.translate(mx, my); c.rotate(Math.abs(a) > Math.PI / 2 ? a + Math.PI : a); const tw = String(label).length * size * .55 + size * .6; c.fillStyle = P.paper; c.fillRect(-tw / 2, -size * .7, tw, size * 1.4); txt(c, label, 0, 0, size, { font: 'cond', weight: 700, col, align: 'center', base: 'middle' }); c.restore(); }\n}\nfunction bpHatch(c, x, y, w, h, o) {\n  const q = o || {}, s = q.step ?? 1.6; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.strokeStyle = q.col || P.inkFaint; c.lineWidth = q.w ?? .25;\n  for (let t = -h; t < w; t += s) { c.beginPath(); c.moveTo(x + t, y + h); c.lineTo(x + t + h, y); c.stroke(); } c.restore();\n}\nfunction bpBox(c, x, y, w, h, o) {\n  const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();\n  c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();\n}\n// the paper: blueprint blue, a faint pale grid, a slow mottle; one soft sun, cool sky\nfunction setup(scene, renderer) {\n  scene.background = new THREE.Color(P.paper);\n  scene.fog = new THREE.Fog(P.paper, TUNE.fogNear, TUNE.fogFar);\n  renderer.toneMapping = THREE.NoToneMapping;\n  scene.add(new THREE.HemisphereLight(TUNE.skyColor, TUNE.groundColor, TUNE.sky));\n  const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(420, 260, -520); scene.add(back);\n  const sun = new THREE.DirectionalLight(TUNE.sunColor, TUNE.sun);\n  sun.position.set(-200, 520, 160); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);\n  const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;\n  sun.shadow.bias = -.0005; sun.shadow.normalBias = .4; sun.shadow.radius = TUNE.shadowSoft; sun.shadow.intensity = TUNE.shadow;\n  scene.add(sun); scene.add(sun.target); __fx.sun = sun;\n  const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N;\n  const c = cv.getContext('2d'), u = N / 50, r = rng(7);\n  c.fillStyle = P.paper; c.fillRect(0, 0, N, N);\n  // a slow mottle, as printed paper has (tiles of 50 units, soft enough not to show the repeat)\n  for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, rad = 30 + r() * 120, g = c.createRadialGradient(x, y, 0, x, y, rad); const a = .008 + r() * .014, lite = r() < .5; g.addColorStop(0, lite ? `rgba(255,255,255,${a})` : `rgba(10,25,60,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }\n  c.fillStyle = P.grid; for (let i = 1; i < 5; i++) { c.fillRect(i * 10 * u - 1, 0, 2, N); c.fillRect(0, i * 10 * u - 1, N, 2); }\n  c.fillStyle = P.grid5; c.fillRect(0, 0, 3, N); c.fillRect(0, 0, N, 3);\n  const tex = new THREE.CanvasTexture(cv);\n  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(12000 / 50, 12000 / 50);\n  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();\n  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ map: tex }));\n  paper.rotation.x = -Math.PI / 2; paper.position.y = -.05; paper.receiveShadow = true; paper.userData.ground = true;\n  scene.add(paper);\n}\n// only what is orange or red glows (the like, a signal, a fault): pale ink lines and white rings stay crisp\nfunction __sort(scene) {\n  const out = [];\n  const warm = (m) => { const k = m.color; return !!k && k.r > .7 && k.g < .72 && k.b < .5; };\n  const walk = (o, solid, acc) => {\n    if (!o.visible) return;\n    solid = solid || !!o.userData.solid; acc = acc || !!o.userData.accent;\n    if (o.isMesh && o.material) {\n      const m = Array.isArray(o.material) ? o.material[0] : o.material;\n      const glow = (!!m.isMeshBasicMaterial && m.fog === false && m.colorWrite !== false) || !!m.isShaderMaterial;\n      out.push({ o, glow, lit: glow && !m.map && m.visible !== false && m.opacity >= .4 && !m.isShaderMaterial && warm(m), flat: !!o.userData.flat || (m.transparent && m.opacity < 1), solid, accent: acc, ground: !!o.userData.ground });\n    } else if ((o.isLine || o.isPoints) && o.material) out.push({ o, glow: false, lit: false, flat: true, solid, accent: acc, ground: false });\n    for (const k of o.children) walk(k, solid, acc);\n  };\n  walk(scene, false, false);\n  return out;\n}\nfunction pageWrap(c, s, px, max, font, weight) {\n  c.save(); c.font = `${weight || 700} ${px}px ${FONT}`;\n  try { c.fontStretch = font === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  const words = String(s ?? '').split(/\\s+/).filter(Boolean), out = []; let line = '';\n  for (const w of words) { const t = line ? line + ' ' + w : w; if (line && c.measureText(t).width * 1.04 > max) { out.push(line); line = w; } else line = t; }\n  if (line) out.push(line); c.restore(); return out;\n}\nfunction pageHead(c, x, y, o) {\n  const size = o.size || 8, R = size * .7, col = o.col || P.ink, soft = o.soft || P.inkSoft, w = o.w || size * 14;\n  const hx = x + 2 * R + size * .45, lh = size * 1.08, cs = size * .62, cl = cs * 1.34, max = w - (hx - x);\n  const heads = pageWrap(c, String(o.head || '').toUpperCase(), size, max, 'cond', 800);\n  pageDisc(c, x + R, y + R, R, o.num ?? 1, o.disc);\n  const ty = heads.length > 1 ? y + size * .92 : y + R + size * .36;\n  heads.forEach((l, i) => txt(c, l, hx, ty + i * lh, size, { font: 'cond', weight: 800, col, track: .02 }));\n  let cy = Math.max(y + 2 * R, ty + (heads.length - 1) * lh + size * .28) + cl * .95;\n  for (const para of (o.lines || [])) for (const l of pageWrap(c, para, cs, max, 'sans', 500)) { txt(c, l, hx, cy, cs, { font: 'sans', weight: 500, col: soft }); cy += cl; }\n  if (o.fig) { cy += size * .25; c.fillStyle = o.tone || col; c.fillRect(hx, cy, size * 1.8, Math.max(.5, size * .06)); txt(c, String(o.fig), hx, cy + size * 2.3, size * 2.5, { font: 'serif', weight: 300, col: o.tone || col }); cy += size * 2.6; }\n  return cy - y;\n}\n\n// the look's ink, owned by the board\nfunction ink(w, d, draw, o) {\n  const opt = o || {}, k = Math.min(opt.ppu || 20, 4096 / Math.max(w, d)), cv = document.createElement('canvas');\n  cv.width = Math.max(2, Math.round(w * k)); cv.height = Math.max(2, Math.round(d * k));\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;\n  const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2);\n  const props = { map: tex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };\n  const m = new THREE.Mesh(g, opt.lit === false ? new THREE.MeshBasicMaterial(props) : new THREE.MeshLambertMaterial(props));\n  m.material.userData.owner = m.uuid;\n  m.userData.flat = true; m.receiveShadow = true;\n  // its words lie in its own plane (a label on a part, a cell's value) unless it asks to face the screen (face: true)\n  m.userData.ink = { cv, k, w, d, draw, want: null, missing: false, flat: opt.face === true, words: [] };\n  reink(m, opt.state ?? null);\n  return m;\n}\n\n// the look's reink, owned by the board\n// Explanation flat to the screen, labels on their faces (creator, 2026-11-12, blueprint): a print that asks\n// (ink(..., {face: true}): the stack's words, a card read as explanation) has each word lifted off its paper and stood\n// upright facing the camera at its own place and size, drawn over the parts; every other print keeps its words in its\n// own plane, in perspective, as a label on a part or a value in a cell is.\nlet __flatWords = null;\nconst __fwTex = new Map(), __fwA = new THREE.Vector3(), __fwQ = new THREE.Quaternion(), __fwS = new THREE.Vector3();\nfunction __fwTexture(r) {\n  const H = 64, key = [r.w8, r.fam, r.stretch, r.track, r.col, r.align, r.base, r.str].join('|');\n  let t = __fwTex.get(key); if (t) return t;\n  const cv = document.createElement('canvas'); let c = cv.getContext('2d');\n  const setF = () => { c.font = `${r.w8} ${H}px ${r.fam}`; try { c.fontStretch = r.stretch; } catch (e) { /* older canvas */ } try { c.letterSpacing = `${r.track * H}px`; } catch (e) { /* older canvas */ } };\n  setF();\n  const mw = c.measureText(r.str).width, pad = H * .25;\n  cv.width = Math.max(2, Math.ceil(mw + 2 * pad)); cv.height = Math.ceil(H * 1.7);\n  c = cv.getContext('2d'); setF();\n  const al = r.align === 'center' ? 'center' : (r.align === 'right' || r.align === 'end') ? 'right' : 'left';\n  const ax = al === 'center' ? cv.width / 2 : al === 'right' ? cv.width - pad : pad;\n  const ay = (r.base === 'top' || r.base === 'hanging') ? H * .2 : r.base === 'middle' ? H * .85 : r.base === 'bottom' ? H * 1.55 : H * 1.25;\n  c.fillStyle = r.col; c.textAlign = al; c.textBaseline = r.base || 'alphabetic'; c.fillText(r.str, ax, ay);\n  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;\n  t = { tex, cw: cv.width, ch: cv.height, ax, ay, H };\n  if (__fwTex.size > 3000) __fwTex.clear();\n  __fwTex.set(key, t);\n  return t;\n}\nfunction __fwSync(m, list) {\n  const p = m.userData.ink;\n  for (const o of p.words || []) { m.remove(o); o.geometry.dispose(); o.material.dispose(); }\n  p.words = list.map((r) => {\n    const t = __fwTexture(r), T = r.T, sy = Math.hypot(T.c, T.d) / p.k, sx = Math.hypot(T.a, T.b) / p.k;\n    const hW = r.size * sy, u = hW / t.H, kx = r.k * (sy > 0 ? sx / sy : 1), gw = t.cw * u * kx, gh = t.ch * u;\n    // held by the middle of its letters, where their middle was on the print\n    const off = (r.base === 'top' || r.base === 'hanging') ? .5 : r.base === 'middle' ? 0 : r.base === 'bottom' ? -.5 : -.36;\n    const geo = new THREE.PlaneGeometry(gw, gh); geo.translate(gw / 2 - t.ax * u * kx, (t.ay + off * t.H) * u - gh / 2, 0);\n    const mt = new THREE.MeshBasicMaterial({ map: t.tex, transparent: true, depthTest: false, depthWrite: false });\n    const w = new THREE.Mesh(geo, mt); w.renderOrder = 38; w.frustumCulled = false; w.castShadow = false; w.receiveShadow = false;\n    const q = T.transformPoint(new DOMPoint(r.x, r.y + off * r.size));\n    w.userData = { flat: true, word: { at: new THREE.Vector3(q.x / p.k - p.w / 2, .04, q.y / p.k - p.d / 2), a: r.a } };\n    w.onBeforeRender = (rd, sc, cam) => __fwPlace(m, w, cam);\n    m.add(w);\n    return w;\n  });\n}\n// the word upright to the camera at its anchor, at the print's own scale (its size on the paper, not foreshortened)\nfunction __fwPlace(m, w, cam) {\n  const W = w.userData.word, e = m.matrixWorld.elements;\n  const s = Math.min(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[8], e[9], e[10]));\n  __fwA.copy(W.at).applyMatrix4(m.matrixWorld);\n  cam.getWorldQuaternion(__fwQ);\n  w.matrixWorld.compose(__fwA, __fwQ, __fwS.set(s, s, s));\n  w.material.opacity = Math.max(0, Math.min(1, (m.material.opacity ?? 1) * (W.a ?? 1)));\n}\nfunction reink(m, state) {\n  const p = m && m.userData.ink; if (!p) return;\n  const want = JSON.stringify(state ?? null);\n  if (p.want === want && !p.missing) return;\n  const c = p.cv.getContext('2d');\n  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, p.cv.width, p.cv.height); c.scale(p.k, p.k);\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  __inkMissing = false;\n  if (p.flat) __flatWords = [];\n  let words = null;\n  try { p.draw(c, p.w, p.d, state); } finally { words = __flatWords; __flatWords = null; }\n  if (p.flat) __fwSync(m, words || []);\n  p.missing = __inkMissing; p.want = want;\n  m.material.map.needsUpdate = true;\n}\n\n// the look's txt, owned by the board\nfunction txt(c, s, x, y, size, o) {\n  const opt = o || {}, f = opt.font || 'cond', str = String(s ?? '');\n  c.save();\n  c.font = `${opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)} ${size}px ${f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT}`;\n  try { c.fontStretch = f === 'cond' ? 'condensed' : 'normal'; } catch (e) { /* older canvas */ }\n  try { c.letterSpacing = `${(opt.track ?? (f === 'cond' ? .03 : 0)) * size}px`; } catch (e) { /* older canvas */ }\n  c.fillStyle = opt.col || P.ink; c.textAlign = opt.align || 'left'; c.textBaseline = opt.base || 'alphabetic';\n  let w = c.measureText(str).width, k = 1;\n  if (opt.max && w > opt.max) { k = opt.max / w; w = opt.max; }\n  // inside a flat print: the word is not laid in the paper but lifted off it and set flat to the screen (__fwSync)\n  if (__flatWords && str.trim()) {\n    __flatWords.push({ str, x, y, size, k, T: c.getTransform(), w8: String(opt.weight || (f === 'serif' ? 300 : f === 'mono' ? 500 : f === 'sans' ? 600 : 700)), fam: f === 'mono' ? MONO : f === 'serif' ? SERIF : FONT, stretch: f === 'cond' ? 'condensed' : 'normal', track: opt.track ?? (f === 'cond' ? .03 : 0), col: String(c.fillStyle), align: c.textAlign, base: c.textBaseline, a: c.globalAlpha });\n    c.restore(); return w;\n  }\n  c.translate(x, y); c.scale(k, 1); c.fillText(str, 0, 0);\n  c.restore();\n  return w;\n}\n// the page's player shows this very shot: now a phone on blueprint paper\nfunction videoPage(c, w, h, s) {\n  const S = s || {}, u = w / 66, white = '#f1f1f1', soft = '#aaaaaa', pill = '#272727';\n  c.fillStyle = '#0f0f0f'; c.fillRect(0, 0, w, h);\n  // status bar and the camera's pill\n  txt(c, '9:41', 5 * u, 6.2 * u, 3.2 * u, { font: 'sans', weight: 600, col: white });\n  c.fillStyle = '#000'; rr(c, w / 2 - 9 * u, 2.2 * u, 18 * u, 5.2 * u, 2.6 * u); c.fill();\n  c.fillStyle = white; for (let i = 0; i < 4; i++) c.fillRect(w - 15 * u + i * 1.5 * u, 6 * u - (1 + i) * .8 * u, 1 * u, (1 + i) * .8 * u);\n  c.strokeStyle = white; c.lineWidth = .35 * u; rr(c, w - 8.5 * u, 3.6 * u, 5 * u, 2.6 * u, .7 * u); c.stroke(); c.fillStyle = white; c.fillRect(w - 8 * u, 4.1 * u, 3.4 * u, 1.6 * u);\n  // the player: this very shot (a phone on graph paper)\n  const py = 11 * u, ph = w * 9 / 16;\n  c.fillStyle = '#2f5d9f'; c.fillRect(0, py, w, ph);\n  c.strokeStyle = 'rgba(242,246,252,.22)'; c.lineWidth = .18 * u;\n  for (let x = 0; x <= w; x += 4 * u) { c.beginPath(); c.moveTo(x, py); c.lineTo(x, py + ph); c.stroke(); }\n  for (let y = py; y <= py + ph; y += 4 * u) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }\n  c.save(); c.translate(w / 2, py + ph / 2); c.rotate(-.5);\n  c.fillStyle = 'rgba(10,25,60,.35)'; rr(c, -6.5 * u, -12 * u, 15 * u, 26 * u, 3 * u); c.fill();\n  c.fillStyle = '#c8cbcf'; rr(c, -7.5 * u, -13 * u, 15 * u, 26 * u, 3 * u); c.fill();\n  c.fillStyle = '#0f0f0f'; rr(c, -6.6 * u, -12.1 * u, 13.2 * u, 24.2 * u, 2.4 * u); c.fill();\n  c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(1 * u, 4 * u, 1.1 * u, 0, Math.PI * 2); c.fill();\n  c.restore();\n  c.fillStyle = '#ff0033'; c.fillRect(0, py + ph - .7 * u, w * .38, .7 * u);\n  c.fillStyle = '#ff0033'; c.beginPath(); c.arc(w * .38, py + ph - .35 * u, 1.1 * u, 0, Math.PI * 2); c.fill();\n  // the title and the channel\n  let y = py + ph + 7.4 * u;\n  txt(c, S.title || 'Every Programming Language', 4 * u, y, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });\n  txt(c, S.title2 ?? 'Explained', 4 * u, y + 5.6 * u, 4.6 * u, { font: 'sans', weight: 700, col: white, max: w - 8 * u });\n  y += 11.5 * u;\n  c.fillStyle = '#3d6fd6'; c.beginPath(); c.arc(7.5 * u, y + 2.2 * u, 3.4 * u, 0, Math.PI * 2); c.fill();\n  txt(c, (S.channel || 'V')[0], 7.5 * u, y + 3.6 * u, 3.6 * u, { font: 'sans', weight: 700, col: white, align: 'center' });\n  txt(c, S.channel || 'VisuPlain', 13 * u, y + 3.4 * u, 3.4 * u, { font: 'sans', weight: 600, col: white });\n  c.fillStyle = white; rr(c, w - 23 * u, y - .6 * u, 19 * u, 6.6 * u, 3.3 * u); c.fill();\n  txt(c, 'Subscribe', w - 13.5 * u, y + 3.6 * u, 3 * u, { font: 'sans', weight: 600, col: '#0f0f0f', align: 'center' });\n  // the like row, large: the like pill (thumb and count), the dislike, share\n  y += 10 * u;\n  const lw = 50 * u, lh = 15 * u, liked = Math.max(0, Math.min(1, S.liked ?? 0));\n  c.fillStyle = pill; rr(c, 4 * u, y, lw, lh, lh / 2); c.fill();\n  const tone = S.tone === 'wrong' ? '#ff5a5f' : S.tone === 'right' ? '#3ddc84' : white;\n  // the press, with no finger: two rings spreading from the thumb as it fills (ripple 0 → 1)\n  const rp = Math.max(0, Math.min(1, S.ripple ?? 0));\n  if (rp > 0 && rp < 1) for (const [k, a] of [[1, 1], [.6, .6]]) { c.strokeStyle = `rgba(255,122,26,${(1 - rp) * a})`; c.lineWidth = 1.1 * u; c.beginPath(); c.arc(13 * u, y + 7.4 * u, (5 + rp * 13 * k) * u, 0, Math.PI * 2); c.stroke(); }\n  thumbIcon(c, 8 * u, y + 2.4 * u, 10 * u, liked > .5, liked > .5 ? '#ff7a1a' : white);\n  txt(c, String(S.count ?? 41), 20.5 * u, y + 11 * u, 8.6 * u, { font: 'sans', weight: 700, col: tone, max: lw * .74 - 18 * u });\n  c.fillStyle = '#555'; c.fillRect(4 * u + lw * .76, y + 3 * u, .35 * u, lh - 6 * u);\n  c.save(); c.translate(4 * u + lw * .76 + 6.2 * u, y + 11.6 * u); c.scale(1, -1); thumbIcon(c, -4 * u, -1.6 * u, 8 * u, false, white); c.restore();\n  // a comment, and the next videos\n  y += lh + 5 * u;\n  c.fillStyle = '#212121'; rr(c, 4 * u, y, w - 8 * u, 13 * u, 2.4 * u); c.fill();\n  const cm = S.comment || { who: '@mara_k', text: 'Great video!' };\n  c.fillStyle = '#9b59b6'; c.beginPath(); c.arc(9 * u, y + 6.5 * u, 2.6 * u, 0, Math.PI * 2); c.fill();\n  txt(c, cm.who, 13.4 * u, y + 5 * u, 2.6 * u, { font: 'sans', weight: 500, col: soft });\n  const tx = 13.4 * u, ty = y + 9.6 * u;\n  if (cm.broken) {\n    // a character overwritten: the text breaks where the stray write landed\n    const [a, b] = [cm.text.slice(0, cm.broken), cm.text.slice(cm.broken + 1)];\n    // the stray write changed one letter: it shows in red\n    const wa = txt(c, a, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });\n    const wb = txt(c, cm.with || 'f', tx + wa, ty, 3.4 * u, { font: 'sans', weight: 800, col: '#ff4d55' });\n    txt(c, b, tx + wa + wb, ty, 3.4 * u, { font: 'sans', weight: 500, col: '#ff8a8e' });\n  } else txt(c, cm.text, tx, ty, 3.4 * u, { font: 'sans', weight: 500, col: white });\n  y += 18 * u;\n  const nx = Math.max(0, Math.min(1, S.next ?? 0));\n  for (let i = 0; i < 2; i++) {\n    const yy = y + i * (ph * .62 + 6 * u);\n    if (yy > h - 4 * u) break;\n    c.fillStyle = i === 0 && nx > 0 ? '#ff7a1a' : '#2a2a2a'; c.globalAlpha = i === 0 && nx > 0 ? .25 + .75 * nx : 1;\n    rr(c, 4 * u, yy, w * .44, ph * .5, 1.6 * u); c.fill(); c.globalAlpha = 1;\n    c.fillStyle = '#3a3a3a'; c.fillRect(w * .44 + 7 * u, yy + 1 * u, w * .4, 2.4 * u); c.fillRect(w * .44 + 7 * u, yy + 5 * u, w * .28, 2 * u);\n  }\n}\n",
+   "name": "Blueprint: blue paper, real hardware, pale ink",
+   "at": 1794514733551
   }
  ]
 }

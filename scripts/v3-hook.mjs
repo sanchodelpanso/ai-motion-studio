@@ -4,22 +4,26 @@
 // → along the paper to the rack (Go, SQL, Python); the SoC opens sideways, its die is drawn out onto the paper and
 // becomes a blueprint drawing of Core 1 with the camera going square-on (3D → flat), a pattern opens a path (41 + 1,
 // then flipped: 42 − 1); the patterns flicker by the billion, the camera pulls back and the stack's eight floors wait.
-import { DESK, PHONE, phonePoint, at3, eio, phoneNode, LAYER_TAGS, rackNodes, roadNode, silNode, stackNode, SIL, C1, ANTENNA, ROAD } from './v3-desk.mjs';
+import { DESK, PHONE, phonePoint, at3, eio, phoneNode, LAYER_TAGS, rackNodes, roadNode, silNode, stackNode, SIL, C1, ANTENNA, ROAD, DIE_ROT, dieW, STACK_ROT } from './v3-desk.mjs';
 
 const O = (t, yaw, pitch, dist, lens = 14) => [...t, yaw, pitch, dist, lens];
 const LIKE_L = [-20, 11.7, 12.4];                         // the like button on the page, a hair above it
 const SOC = at3('soc'), MODEM = at3('modem');
 const DIE0 = phonePoint('board', [PHONE.CHIP[0], 8.0, PHONE.CHIP[1]]); // the die in the SoC, standing with the board
+// one side of the desk for the whole chapter: the camera stays front-right (yaw 35°), so the standing layers recede
+// in a diagonal row as on the Switch page
+const SOCV = at3('soc');
 export const VIEW = {
-  tap0: O([DESK.phone.x + 4, 0, 4], -28, 52, 900),
-  tap1: O([DESK.phone.x - 4, 0, 10], -28, 54, 560),
-  row: O([5, 80, 48], -24, 17, 1180),
-  dc: O([125, 66, 44], -22, 17, 1380),
-  rowSoc: O([-90, 80, 48], -24, 17, 1150),
-  chip: O([SOC[0] - 12, SOC[1] - 2, SOC[2] + 6], -30, 14, 300),
-  die3d: O([SIL[0] - 24, 0, SIL[2] - 10], -20, 40, 900),
-  core: O([C1[0] - 38, 0, C1[2] + 1], 0, 88, 470),
-  desk: O([-130, 50, 110], -14, 30, 1500),
+  tap0: O([DESK.phone.x + 4, 0, 4], 35, 52, 900),
+  tap1: O([86, 0, 8], 35, 54, 560),
+  row: O([90, 102, 0], 35, 16, 990),
+  dc: O([200, 80, -30], 35, 16, 1250),
+  rowSoc: O([30, 90, 0], 35, 16, 1050),
+  chip: O([SOCV[0], SOCV[1] - 2, SOCV[2] + 4], 35, 12, 300),
+  die3d: O([SIL[0] - 30, 30, SIL[2] - 40], 35, 30, 1050),
+  core: O([C1[0] - 31, 0, C1[2] + 22], 35, 88, 470),
+  desk: O([70, 30, 120], 35, 32, 1700),
+  stack: O([0, 45, 50], 35, 28, 1250),
 };
 
 export function hook15(k) {
@@ -90,6 +94,7 @@ export function hook15(k) {
   for (const [id, w] of [['dc-go', 'Go,'], ['dc-sql', 'SQL'], ['dc-py', 'Python']]) k.drive(id, 'on', ['seven-languages', w], 0, 1, .45, 'eout');
   // the chip that did the work lights; the languages it cannot read grey out, all at once
   k.camTo(['seven-languages', 'And'], VIEW.rowSoc, 1.6);
+  for (const id of dcTags) k.drive(id, 'on', ['seven-languages', 'And'], 1, 0, .4);
   k.drive('phone', 'lit', ['seven-languages', 'chip'], 0, 1, .5);
   k.drive('phone', 'modem', ['seven-languages', 'chip'], 1, 0, .5);
   k.set('road', 'quiet', ['seven-languages', 'chip'], 1);
@@ -107,6 +112,7 @@ export function hook15(k) {
   k.keys('silicon', 'at.a', out, .05, [[0, 1], [1, 1]]);
   k.keys('silicon', 'at.sc', out, L, [[0, SC0], [1, 1, 'eio']]);
   k.keys('silicon', 'at.rx', out, L, [[0, +PHONE.LEAN.toFixed(4)], [.75, 0, 'eio'], [1, 0]]);
+  k.keys('silicon', 'at.rot', out, L, [[0, 0], [1, +DIE_ROT.toFixed(4), 'eio']]);
   k.keys('silicon', 'at.x', out, L, [[0, DIE0[0]], [1, SIL[0], 'eio']]);
   k.keys('silicon', 'at.y', out, L, [[0, DIE0[1]], [.6, 40, 'eio'], [1, 0, 'eio']]);
   k.keys('silicon', 'at.z', out, L, [[0, DIE0[2]], [1, SIL[2], 'eio']]);
@@ -140,6 +146,7 @@ export function hook15(k) {
   k.camTo(['the-question', 'Nobody'], VIEW.desk, 3.2);
   for (const id of tags) k.drive(id, 'on', ['the-question', 'hand.'], 0, 1, .5);
   k.keys('stack', 'at.a', ['the-question', 'every', 1], .05, [[0, 1], [1, 1]]);
+  k.camTo(['the-question', 'every', 1], VIEW.stack, 2.6);
   k.drive('stack', 'drawn', ['the-question', 'every', 1], 0, 10, 3.2, 'linear');
   k.drive('stack', 'named', ['the-question', 'different'], 0, 10, 1.4, 'linear');
   // your like, back on its chip: a dot on the SoC pulsing; at "meet them all" every language lights again
@@ -149,14 +156,14 @@ export function hook15(k) {
   k.keys('dot', 'at.sc', ['the-question', 'Follow'], .4, [[0, 1], [1, 5]]);
   k.drive('dot', 'on', ['the-question', 'Follow'], 0, 1, .3, 'eout');
   k.drive('dot', 'ring', ['the-question', 'your'], 0, 2, 1.8, 'linear');
-  for (const id of [...tags, ...dcTags]) { k.set(id, 'grey', ['the-question', 'meet'], 0); k.set(id, 'on', ['the-question', 'meet'], 1); }
+  for (const id of tags) { k.set(id, 'grey', ['the-question', 'meet'], 0); k.set(id, 'on', ['the-question', 'meet'], 1); }
 
   // ── the magazine layer: numbered notes flat to the screen, in the frame's empty space ──
   const P = (o, pt) => k.proj(o, pt);
   k.panel({ on: ['seven-languages', 'seven'], off: ['seven-languages', 'Swift'], x: 72, y: 70, w: 560, big: '7', bigSize: 150, tone: 'signal', title: 'languages in one tap', lines: ['four on the phone, three in a data centre'] });
   k.panel({ on: ['seven-languages', 'read'], off: ['what-it-reads', 'So'], x: 60, y: 300, w: 460, big: '0', bigSize: 150, tone: 'signal', title: 'of them the chip can read', lines: [] });
-  k.panel({ on: ['what-it-reads', 'comes', 0, .6], off: ['what-it-reads', 'Flip'], x: 72, y: 90, w: 540, n: 1, title: 'All a chip reads', lines: ['eight switches, each on or off', 'one pattern opens one path'], lead: P(VIEW.core, [C1[0] - 26, 0, C1[2] + 27]) });
+  k.panel({ on: ['what-it-reads', 'comes', 0, .6], off: ['what-it-reads', 'Flip'], x: 72, y: 90, w: 540, n: 1, title: 'All a chip reads', lines: ['eight switches, each on or off', 'one pattern opens one path'], lead: P(VIEW.core, dieW(-74 - 23, 41 + 27)) });
   k.panel({ on: ['what-it-reads', 'unlike.'], off: ['the-question', 'patterns,'], x: 72, y: 470, w: 540, big: '−1', bigSize: 120, tone: 'signal', title: 'An unlike', lines: ['same wires, two switches flipped'] });
   k.panel({ on: ['the-question', 'billion'], off: ['the-question', 'Nobody'], x: 72, y: 70, w: 600, big: 'BILLIONS', bigSize: 110, tone: 'signal', title: 'of patterns every second', lines: [] });
-  k.panel({ on: ['the-question', 'price.'], off: null, x: 72, y: 90, w: 560, n: 2, title: 'The stack', lines: ['one floor for each family of languages', 'the higher, the further from the chip'], lead: P(VIEW.desk, [DESK.stack.x - 10, 0, DESK.stack.z - 132]) });
+  k.panel({ on: ['the-question', 'price.'], off: null, x: 60, y: 60, w: 560, n: 2, title: 'The stack', lines: ['one floor for each family of languages', 'the higher, the further from the chip'], lead: P(VIEW.stack, [DESK.stack.x - Math.sin(STACK_ROT) * 128, 0, DESK.stack.z - Math.cos(STACK_ROT) * 128]) });
 }

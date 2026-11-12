@@ -248,8 +248,9 @@ function update(g, p, ch) {
   for (const q of u.proj) {
     q.r.visible = pk > .01;
     if (!q.r.visible) continue;
-    // the chip's corner, a fixed point on the desk, in this die's own units as it stands now
-        const w = new THREE.Vector3(q.w[0] + u.home[0] - g.position.x, q.w[1] - g.position.y, q.w[2] + u.home[2] - g.position.z).divideScalar(sc);
+    // the chip's corner, a fixed point on the desk, in this die's own frame as it stands now (moved, turned, scaled)
+    g.updateWorldMatrix(true, false);
+    const w = g.worldToLocal(new THREE.Vector3(q.w[0] + u.home[0], q.w[1] + u.home[1], q.w[2] + u.home[2]));
     const end = w.clone().lerp(q.b, pk);
     q.r.position.copy(w); q.r.scale.set(1 / sc, Math.max(1e-4, w.distanceTo(end)), 1 / sc);
     q.r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(w).normalize());

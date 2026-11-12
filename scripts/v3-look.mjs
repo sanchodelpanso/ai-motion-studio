@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 
 export const PALETTE = {
   // the desk: blueprint blue, pale ink
-  paper: '#2f5d9f', grid: '#3f6cad', grid5: '#5280bf',
+  paper: '#4065a4', shadow: '#0e2350', grid: '#4a6fae', grid5: '#5579b6',
   ink: '#f2f6fc', inkSoft: '#c4d4eb', inkFaint: '#8aa6cf', chalk: '#f2f6fc', chalkSoft: '#c4d4eb', edge: '#1b2b44', xline: '#f2f6fc',
   // white cards and flat filled illustrations (their type is navy)
   card: '#f4f7fb', cardSide: '#c3d0e3', cardInk: '#16345f', disc: '#0f1c30',
@@ -23,15 +23,15 @@ export const PALETTE = {
   signal: '#ff8a1f', signalHot: '#ffb066', signalSoft: '#ffd3aa', hero: '#ff8a1f', heroSide: '#d4660f',
   wrong: '#ff5a5a', wrongSoft: '#ffcac6', right: '#3fd68b', rightSoft: '#c9f2dc', blue: '#6fd0ff', blueSoft: '#cdeeff',
   // hardware (Finish B, kept): a green logic board, black chips and memory, a light phone shell
-  board: '#2f6b48', boardSide: '#1f4a31', boardRim: '#3f8a5e', trace: '#3c7d56', mask: '#29603f',
+  board: '#4a7457', boardSide: '#33533e', boardRim: '#5a8667', trace: '#6e9e7b', mask: '#43694f', via: '#9fbfa8', pad: '#d8b25a',
   alu: '#d2d6db', aluSide: '#a2a7ae', aluDark: '#7c8189', glass: '#dfe7ec', bezel: '#14161a',
   siliconSide: '#3f4550', coreSide: '#7f8894', memorySide: '#9a9fa6', batterySide: '#33363c', partSide: '#141518',
   silicon: '#5e6674', siliconTop: '#8c95a3', core: '#c6ccd4', cache: '#7d8796', memory: '#2f3238', memoryInk: '#e6e7e9',
 };
 export const TUNE = {
-  edge: 0, shadow: .7, shadowSoft: 10, ao: .7, aoRadius: 10,
-  sun: 2.3, sky: 1.35, back: .25, skyColor: '#eef4ff', groundColor: '#3a66a5', sunColor: '#fff7ec', backColor: '#dfe9ff',
-  roughness: .7, metalness: .06, glow: .9, vignette: .32, fogNear: 6000, fogFar: 14000,
+  edge: 0, shadow: .32, shadowSoft: 6, ao: .45, aoRadius: 7,
+  sun: 2.1, sky: 1.45, back: .35, skyColor: '#eef4ff', groundColor: '#4065a4', sunColor: '#fff8ef', backColor: '#dfe9ff',
+  roughness: .62, metalness: .08, glow: .9, vignette: 0, fogNear: 6000, fogFar: 14000, grain: 0, mottle: 0, speck: 0, hatch: 0, wobble: 0,
 };
 
 if (process.argv[2] === 'apply') {

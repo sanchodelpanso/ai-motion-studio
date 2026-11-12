@@ -157,13 +157,13 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Imagine\": Blueprint-blue paper with a faint pale grid. The phone lies flat on it, screen up, playing this video; a slow push toward the like button.",
+        "0.0s On \"Imagine\": One flat blue (no grid, no texture). The phone hovers just above it, a close soft shadow under it, lying flat, screen up, playing this video; a slow push toward the like button.",
         "2.1s On \"tap.\": The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass."
       ],
       "beats": [
         [
           0,
-          "On \"Imagine\": Blueprint-blue paper with a faint pale grid. The phone lies flat on it, screen up, playing this video; a slow push toward the like button.",
+          "On \"Imagine\": One flat blue (no grid, no texture). The phone hovers just above it, a close soft shadow under it, lying flat, screen up, playing this video; a slow push toward the like button.",
           {
             "part": "p0101"
           }
@@ -250,7 +250,7 @@
         }
       ],
       "visuals": [
-        "0.0s On \"That\": The phone stands up on its bottom edge and comes apart sideways, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
+        "0.0s On \"That\": The phone stands up on its bottom edge and comes apart along its depth, hovering just above the paper, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
         "4.6s On \"Swift\": The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.",
         "6.2s On \"C\": The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.",
         "9.7s On \"Assembly,\": The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.",
@@ -262,7 +262,7 @@
       "beats": [
         [
           0,
-          "On \"That\": The phone stands up on its bottom edge and comes apart sideways, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
+          "On \"That\": The phone stands up on its bottom edge and comes apart along its depth, hovering just above the paper, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
           {
             "part": "p0201"
           }
@@ -409,7 +409,7 @@
       ],
       "visuals": [
         "0.0s On \"So\": The camera closes on the SoC on the standing logic board.",
-        "1.9s On \"Open\": The chip comes apart sideways: the black memory package slides off the processor, leaving the silicon bare. The die is drawn out along two thin projection lines and laid on the paper to the right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
+        "1.9s On \"Open\": The SoC comes apart along the board's normal: its black top package (the memory) lifts straight off a field of gold ball pads, faint gold columns between them, the die bare among the pads. The die is drawn out along two thin projection lines and laid on the paper front-right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
         "3.9s On \"pattern\": The camera rises until it looks straight down on Core 1; perspective flattens, the shading drains into flat ink, and the core becomes a blueprint datapath schematic: eight INPUT cells, slots A and B, ADD and SUBTRACT, RESULT.",
         "5.9s On \"on\": The eight input cells set, each lit or dark, no digits.",
         "7.9s On \"opens\": One route through the schematic lights orange, section by section.",
@@ -428,7 +428,7 @@
         ],
         [
           1.85,
-          "On \"Open\": The chip comes apart sideways: the black memory package slides off the processor, leaving the silicon bare. The die is drawn out along two thin projection lines and laid on the paper to the right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
+          "On \"Open\": The SoC comes apart along the board's normal: its black top package (the memory) lifts straight off a field of gold ball pads, faint gold columns between them, the die bare among the pads. The die is drawn out along two thin projection lines and laid on the paper front-right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
           {
             "part": "p0302"
           }
@@ -714,7 +714,7 @@
         }
       ],
       "visuals": [
-        "0.0s On \"patterns\": The black memory package, still floating beside the processor, slides out sideways onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
+        "0.0s On \"patterns\": The black memory package, still hovering off the SoC, glides down onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
         "5.0s On \"fetches\": The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.",
         "10.5s On \"Fetch,\": FETCH: the slider's row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.",
         "12.0s On \"machine\": The rows tint as one block, MACHINE CODE.",
@@ -723,7 +723,7 @@
       "beats": [
         [
           0,
-          "On \"patterns\": The black memory package, still floating beside the processor, slides out sideways onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
+          "On \"patterns\": The black memory package, still hovering off the SoC, glides down onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
           {
             "part": "p0501"
           }
@@ -4714,12 +4714,12 @@
     {
       "id": "paper",
       "name": "Paper",
-      "means": "the desk: a blueprint-blue sheet with a faint pale grid; 3D things stand on it, flat drawings in pale ink and flat filled illustrations are printed on it"
+      "means": "the desk: one flat blue sheet (#4065a4: no grid, no texture), everything hovering just above it with a close soft shadow; 3D things stand on it, flat drawings in pale ink and flat filled illustrations are printed on it"
     },
     {
       "id": "phone",
       "name": "Phone",
-      "means": "the one phone, showing this video on YouTube; lies flat for the tap, then stands up on its bottom edge and comes apart sideways into three standing layers (display, logic board, bottom layer); closes and lies down again at the end",
+      "means": "the one phone, showing this video on YouTube; lies flat for the tap, then stands upright on its bottom edge, hovering, and comes apart along its depth into three standing layers (display, logic board, bottom layer); closes and lies down again at the end",
       "states": [
         "whole",
         "standing apart"
@@ -4748,7 +4748,7 @@
     {
       "id": "chip",
       "name": "SoC",
-      "means": "the phone's processor package on the logic board; comes apart sideways: the memory package slides off, the silicon bare",
+      "means": "the phone's processor package on the logic board; comes apart along the board’s normal: the black top package lifts off its gold ball pads, the silicon bare",
       "states": [
         "closed",
         "open"
@@ -4922,7 +4922,7 @@
       "COLOUR, one meaning each, on blue: orange is the like and whatever is happening now; red only for something going wrong; green for fixed or right; real logos keep their own colours. Ink is pale (near white) on the blue; hardware keeps its real colours, so the accent always carries the eye.",
       "CAMERA: three-quarter with a long lens; one move per idea, then hold. Where a flat drawing explains better than the 3D object (Core 1, the memory array, the crate, the index tree, the GPU block), the camera moves square-on onto it and the object turns into its drawing: perspective flattens, shading drains to flat ink. Never a drawing from nowhere. Hard cuts are allowed between chapters, on the stack; inside a chapter the camera is continuous.",
       "STANDING RULES: the world never changes behind the story (parts only change state); one model per thing, opened in place; explodes are horizontal, as on the Switch page, wherever something comes apart (the phone's three standing layers, the SoC's memory package sliding off sideways, the rack's sled, the crate's lid), in order and never passing through each other; signals are small dots of light; bits are cells lit or dark, never digits and never read aloud; every company, product and language by its real logo; no chapter headers or wordmark on screen; no human finger.",
-      "OPENING (about 1:15): the tap on the phone lying flat; the phone stands up and comes apart sideways into three layers, each a language (display Swift, logic board C and C++, the bottom layer with its camera, USB-C, modem and Wi-Fi assembly); the dotted line to the rack (Go, SQL, Python); the chip that reads none of it; the die drawn out and Core 1 flattened into its schematic; the question and the stack.",
+      "OPENING (about 1:15): the tap on the phone lying flat; the phone stands up and comes apart along its depth, hovering into three layers, each a language (display Swift, logic board C and C++, the bottom layer with its camera, USB-C, modem and Wi-Fi assembly); the dotted line to the rack (Go, SQL, Python); the chip that reads none of it; the die drawn out and Core 1 flattened into its schematic; the question and the stack.",
       "NUMBERS on screen are illustrative (3,000 rows, 2,000,000 lines, 50×, 30 steps, 800,000,000 rows, × 10,000): plausible and consistent, never measured. The facts listed in this brief are the ones to check before the voice is recorded.",
       "REUSE: v3's parts and desk are the stock (the phone, the silicon, the memory table, the note, cards, compiler, stack, rack, callouts, headings); the 15-minute rewrite changes the look (blueprint blue), the phone (three standing layers) and adds the 3D → flat turns. The v3 takes of chapters 2–11 are superseded by the new plan.",
       "VOICE: Kokoro af_heart at 0.82 (about 152–160 words a minute, the creator's pace rule) while it is built; the creator records the final. Length: the creator's 15-minute script; minutes are a first target only.",
@@ -6725,14 +6725,25 @@
       "by": "creator",
       "at": 1794515194867,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-1-the-tap-mwe00i5z.jpg",
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-1-the-tap-mwe27d75.jpg",
         "mime": "image/jpeg",
         "width": 1600,
         "height": 900,
-        "bytes": 157509,
+        "bytes": 87736,
         "how": "upload",
-        "at": 1794515194871
-      }
+        "at": 1794518874257
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/blueprint-1-the-tap-mwe00i5z.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 157509,
+          "how": "upload",
+          "at": 1794515194871
+        }
+      ]
     },
     {
       "id": "blueprint-2-three-layers-seven-languages",
@@ -6748,14 +6759,25 @@
       "by": "creator",
       "at": 1794515195029,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-2-three-layers-seven-languages-mwe00iag.jpg",
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-2-three-layers-seven-languages-mwe27db7.jpg",
         "mime": "image/jpeg",
         "width": 1600,
         "height": 900,
-        "bytes": 179157,
+        "bytes": 94672,
         "how": "upload",
-        "at": 1794515195033
-      }
+        "at": 1794518874403
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/blueprint-2-three-layers-seven-languages-mwe00iag.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 179157,
+          "how": "upload",
+          "at": 1794515195033
+        }
+      ]
     },
     {
       "id": "blueprint-3-the-soc-opens-sideways",
@@ -6771,14 +6793,25 @@
       "by": "creator",
       "at": 1794515195161,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-3-the-soc-opens-sideways-mwe00ie5.jpg",
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-3-the-soc-opens-sideways-mwe27dez.jpg",
         "mime": "image/jpeg",
         "width": 1600,
         "height": 900,
-        "bytes": 141456,
+        "bytes": 100581,
         "how": "upload",
-        "at": 1794515195165
-      }
+        "at": 1794518874540
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/blueprint-3-the-soc-opens-sideways-mwe00ie5.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 141456,
+          "how": "upload",
+          "at": 1794515195165
+        }
+      ]
     },
     {
       "id": "blueprint-4a-the-die-drawn-out-3d",
@@ -6794,14 +6827,25 @@
       "by": "creator",
       "at": 1794515195315,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4a-the-die-drawn-out-3d-mwe00iie.jpg",
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4a-the-die-drawn-out-3d-mwe27dja.jpg",
         "mime": "image/jpeg",
         "width": 1600,
         "height": 900,
-        "bytes": 186449,
+        "bytes": 97030,
         "how": "upload",
-        "at": 1794515195319
-      }
+        "at": 1794518874694
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4a-the-die-drawn-out-3d-mwe00iie.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 186449,
+          "how": "upload",
+          "at": 1794515195319
+        }
+      ]
     },
     {
       "id": "blueprint-4b-becoming-a-drawing-halfway",
@@ -6817,14 +6861,25 @@
       "by": "creator",
       "at": 1794515195479,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4b-becoming-a-drawing-halfway-mwe00imy.jpg",
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4b-becoming-a-drawing-halfway-mwe27dn1.jpg",
         "mime": "image/jpeg",
         "width": 1600,
         "height": 900,
-        "bytes": 172554,
+        "bytes": 108930,
         "how": "upload",
-        "at": 1794515195483
-      }
+        "at": 1794518874830
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4b-becoming-a-drawing-halfway-mwe00imy.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 172554,
+          "how": "upload",
+          "at": 1794515195483
+        }
+      ]
     },
     {
       "id": "blueprint-4c-core-1-as-a-drawing-41-1",
@@ -6840,14 +6895,25 @@
       "by": "creator",
       "at": 1794515195602,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4c-core-1-as-a-drawing-41-1-mwe00iqg.jpg",
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4c-core-1-as-a-drawing-41-1-mwe27dq4.jpg",
         "mime": "image/jpeg",
         "width": 1600,
         "height": 900,
-        "bytes": 169797,
+        "bytes": 142182,
         "how": "upload",
-        "at": 1794515195608
-      }
+        "at": 1794518874941
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/blueprint-4c-core-1-as-a-drawing-41-1-mwe00iqg.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 169797,
+          "how": "upload",
+          "at": 1794515195608
+        }
+      ]
     },
     {
       "id": "blueprint-5-the-stack-waiting",
@@ -6863,14 +6929,25 @@
       "by": "creator",
       "at": 1794515195817,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-5-the-stack-waiting-mwe00iwd.jpg",
+        "src": "scenes/assets/every-programming-language-explained-v3/blueprint-5-the-stack-waiting-mwe27duk.jpg",
         "mime": "image/jpeg",
         "width": 1600,
         "height": 900,
-        "bytes": 236849,
+        "bytes": 119758,
         "how": "upload",
-        "at": 1794515195821
-      }
+        "at": 1794518875100
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/blueprint-5-the-stack-waiting-mwe00iwd.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 236849,
+          "how": "upload",
+          "at": 1794515195821
+        }
+      ]
     }
   ],
   "sequence": {
@@ -9006,6 +9083,6 @@
   },
   "review": {
     "findings": [],
-    "revision": 16
+    "revision": 17
   }
 }

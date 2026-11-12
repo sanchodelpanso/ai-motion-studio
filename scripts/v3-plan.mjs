@@ -43,7 +43,7 @@ export const SCENES = [
     cam: ['Close on the phone lying on the paper', ISO, 'A slow push of about 8% toward the like button, settled by "tap"', 'Opens the video'],
     say: ['Imagine you like this video.', 'One tap.', P(1, 'The count ticks from 41 to 42.')],
     beats: [
-      ['Imagine', 'Blueprint-blue paper with a faint pale grid. The phone lies flat on it, screen up, playing this video; a slow push toward the like button.'],
+      ['Imagine', 'One flat blue (no grid, no texture). The phone hovers just above it, a close soft shadow under it, lying flat, screen up, playing this video; a slow push toward the like button.'],
       ['tap.', 'The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass.'],
     ],
     on: ['41 → 42'],
@@ -55,7 +55,7 @@ export const SCENES = [
     cam: ['The whole teardown, then the rack and back', 'Three-quarter, lower, long lens', 'One pull-back as the phone stands and comes apart; a pan along the dotted line to the rack and back to the chip', 'Continuous'],
     say: ['That tap just ran code written in at least seven programming languages.', 'Swift drew the button.', 'C and C++ carried your tap through the phone.', 'Assembly, right next to the hardware, drives the radio that sent it to a data centre far away, where Go, SQL and Python take over.', 'And the physical chip that did the work can\'t read a single one of them.'],
     beats: [
-      ['That', 'The phone stands up on its bottom edge and comes apart sideways, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.'],
+      ['That', 'The phone stands up on its bottom edge and comes apart along its depth, hovering just above the paper, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.'],
       ['Swift', 'The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.'],
       ['C', 'The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.'],
       ['Assembly,', 'The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.'],
@@ -75,7 +75,7 @@ export const SCENES = [
     say: ['So what did it actually run?', 'Open the chip, and this is all there is: a pattern of on and off comes in, and the pattern physically opens a path.', 'This one sends forty-one and one into an adder. Forty-two.', P(0.6, 'RESULT holds 42.'), 'Flip two switches, and the same wires subtract. That\'s an unlike.'],
     beats: [
       ['So', 'The camera closes on the SoC on the standing logic board.'],
-      ['Open', 'The chip comes apart sideways: the black memory package slides off the processor, leaving the silicon bare. The die is drawn out along two thin projection lines and laid on the paper to the right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.'],
+      ['Open', 'The SoC comes apart along the board\'s normal: its black top package (the memory) lifts straight off a field of gold ball pads, faint gold columns between them, the die bare among the pads. The die is drawn out along two thin projection lines and laid on the paper front-right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.'],
       ['pattern', 'The camera rises until it looks straight down on Core 1; perspective flattens, the shading drains into flat ink, and the core becomes a blueprint datapath schematic: eight INPUT cells, slots A and B, ADD and SUBTRACT, RESULT.'],
       ['on', 'The eight input cells set, each lit or dark, no digits.'],
       ['opens', 'One route through the schematic lights orange, section by section.'],
@@ -112,7 +112,7 @@ export const SCENES = [
     cam: ['The memory array beside the die, then square over the table', 'Three-quarter, then square-on from above', 'One rise to straight down as the array flattens into the table, then hold', 'Cut in on the stack, then continuous'],
     say: ['The patterns wait in memory, a chip stacked right on top of the processor.', 'The processor fetches one row, does what the switches say, and reaches for the next.', 'Fetch, do, next.', 'This is machine code.', 'Every app on your phone ends up as a list like this.'],
     beats: [
-      ['patterns', 'The black memory package, still floating beside the processor, slides out sideways onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.'],
+      ['patterns', 'The black memory package, still hovering off the SoC, glides down onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.'],
       ['fetches', 'The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.'],
       ['Fetch,', 'FETCH: the slider\'s row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.'],
       ['machine', 'The rows tint as one block, MACHINE CODE.'],
@@ -666,13 +666,13 @@ export const SCENES = [
 
 // ── The board's other fields ──
 export const ENTITIES = [
-  { id: 'paper', name: 'Paper', means: 'the desk: a blueprint-blue sheet with a faint pale grid; 3D things stand on it, flat drawings in pale ink and flat filled illustrations are printed on it' },
-  { id: 'phone', name: 'Phone', means: 'the one phone, showing this video on YouTube; lies flat for the tap, then stands up on its bottom edge and comes apart sideways into three standing layers (display, logic board, bottom layer); closes and lies down again at the end', states: ['whole', 'standing apart'] },
+  { id: 'paper', name: 'Paper', means: 'the desk: one flat blue sheet (#4065a4: no grid, no texture), everything hovering just above it with a close soft shadow; 3D things stand on it, flat drawings in pale ink and flat filled illustrations are printed on it' },
+  { id: 'phone', name: 'Phone', means: 'the one phone, showing this video on YouTube; lies flat for the tap, then stands upright on its bottom edge, hovering, and comes apart along its depth into three standing layers (display, logic board, bottom layer); closes and lies down again at the end', states: ['whole', 'standing apart'] },
   { id: 'display', name: 'Display layer', means: 'the front layer: the screen with this video\'s page, the like button and the count; Swift' },
   { id: 'board', name: 'Logic board', means: 'the middle layer: a green board with the SoC (CPU cores, GPU, the memory package on top), storage, power; C and C++' },
   { id: 'modules', name: 'Bottom layer', means: 'the back layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its face; assembly drives them' },
   { id: 'like', name: 'The like', means: 'the viewer\'s like as a small orange dot that travels: display → logic board → SoC → modem → dotted line → rack → model; the count goes 41 → 42' },
-  { id: 'chip', name: 'SoC', means: 'the phone\'s processor package on the logic board; comes apart sideways: the memory package slides off, the silicon bare', states: ['closed', 'open'] },
+  { id: 'chip', name: 'SoC', means: 'the phone\'s processor package on the logic board; comes apart along the board\'s normal: the black top package lifts off its gold ball pads, the silicon bare', states: ['closed', 'open'] },
   { id: 'silicon', name: 'Silicon', means: 'the die, drawn out of the open chip along two projection lines and laid on the paper enlarged: six CPU cores, a cache band, one dark block of tiny cores (the GPU) kept for the last chapter' },
   { id: 'core', name: 'Core 1', means: 'one CPU core; seen straight down it flattens into a datapath schematic: eight input cells, slots A and B, ADD and SUBTRACT, RESULT' },
   { id: 'memory', name: 'Memory table', means: 'the memory package slid out beside the silicon: a 3D array of cells that flattens into the memory table (rows of eight cells with row numbers), scratchpad rows at the top and lockers below' },
@@ -730,8 +730,8 @@ export const NOTES = {
   2: 'THE STYLE MIX (creator, 2026-11-12): 3D for what is physical, in real colours (green logic board, black chips, a light phone shell, the black rack), mixed with blueprint drawings in pale ink AND flat filled illustrations (flat fills, dimension lines, arrows, as the Switch page\'s bottom-left drawing). Explanation text (numbered headings, callouts, notes, panels) is flat to the screen; labels on parts and cells (chip markings, a cell\'s value, a module\'s name) lie on their faces in perspective.',
   6: 'COLOUR, one meaning each, on blue: orange is the like and whatever is happening now; red only for something going wrong; green for fixed or right; real logos keep their own colours. Ink is pale (near white) on the blue; hardware keeps its real colours, so the accent always carries the eye.',
   7: 'CAMERA: three-quarter with a long lens; one move per idea, then hold. Where a flat drawing explains better than the 3D object (Core 1, the memory array, the crate, the index tree, the GPU block), the camera moves square-on onto it and the object turns into its drawing: perspective flattens, shading drains to flat ink. Never a drawing from nowhere. Hard cuts are allowed between chapters, on the stack; inside a chapter the camera is continuous.',
-  8: 'STANDING RULES: the world never changes behind the story (parts only change state); one model per thing, opened in place; explodes are horizontal, as on the Switch page, wherever something comes apart (the phone\'s three standing layers, the SoC\'s memory package sliding off sideways, the rack\'s sled, the crate\'s lid), in order and never passing through each other; signals are small dots of light; bits are cells lit or dark, never digits and never read aloud; every company, product and language by its real logo; no chapter headers or wordmark on screen; no human finger.',
-  9: 'OPENING (about 1:15): the tap on the phone lying flat; the phone stands up and comes apart sideways into three layers, each a language (display Swift, logic board C and C++, the bottom layer with its camera, USB-C, modem and Wi-Fi assembly); the dotted line to the rack (Go, SQL, Python); the chip that reads none of it; the die drawn out and Core 1 flattened into its schematic; the question and the stack.',
+  8: 'STANDING RULES: the world never changes behind the story (parts only change state); one model per thing, opened in place; explodes are horizontal, as on the Switch page, wherever something comes apart (the phone\'s three standing layers, the SoC\'s top package lifting off its pads, the rack\'s sled, the crate\'s lid), in order and never passing through each other; signals are small dots of light; bits are cells lit or dark, never digits and never read aloud; every company, product and language by its real logo; no chapter headers or wordmark on screen; no human finger.',
+  9: 'OPENING (about 1:15): the tap on the phone lying flat; the phone stands up and comes apart along its depth into three layers, each a language (display Swift, logic board C and C++, the bottom layer with its camera, USB-C, modem and Wi-Fi assembly); the dotted line to the rack (Go, SQL, Python); the chip that reads none of it; the die drawn out and Core 1 flattened into its schematic; the question and the stack.',
   11: 'REUSE: v3\'s parts and desk are the stock (the phone, the silicon, the memory table, the note, cards, compiler, stack, rack, callouts, headings); the 15-minute rewrite changes the look (blueprint blue), the phone (three standing layers) and adds the 3D → flat turns. The v3 takes of chapters 2–11 are superseded by the new plan.',
   12: 'VOICE: Kokoro af_heart at 0.82 (about 152–160 words a minute, the creator\'s pace rule) while it is built; the creator records the final. Length: the creator\'s 15-minute script; minutes are a first target only.',
 };

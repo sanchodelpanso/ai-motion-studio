@@ -59,8 +59,8 @@ const PANELS = [
    "one pattern opens one path"
   ],
   "lead": [
-   894,
-   653
+   917,
+   659
   ]
  },
  {
@@ -107,8 +107,8 @@ const PANELS = [
    "price."
   ],
   "off": null,
-  "x": 72,
-  "y": 90,
+  "x": 60,
+  "y": 60,
   "w": 560,
   "n": 2,
   "title": "The stack",
@@ -117,8 +117,8 @@ const PANELS = [
    "the higher, the further from the chip"
   ],
   "lead": [
-   329,
-   464
+   376,
+   362
   ]
  }
 ];

@@ -54,31 +54,38 @@ function bpBox(c, x, y, w, h, o) {
   const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();
   c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();
 }
-// the paper: blueprint blue, a faint pale grid, a slow mottle; one soft sun, cool sky
+// the paper: one flat blue (the creator's picture, #4065a4), exact whatever the light, no grid, no texture; a second
+// plane over it only darkens where something shades it, so every object has its own close soft shadow under it.
+// The sun stands high and a little behind, so a shadow falls just under its object, a touch toward the viewer.
+const __SUN2 = new THREE.Vector3(30, 600, -70).normalize();
 function setup(scene, renderer) {
   scene.background = new THREE.Color(P.paper);
   scene.fog = new THREE.Fog(P.paper, TUNE.fogNear, TUNE.fogFar);
   renderer.toneMapping = THREE.NoToneMapping;
   scene.add(new THREE.HemisphereLight(TUNE.skyColor, TUNE.groundColor, TUNE.sky));
-  const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(420, 260, -520); scene.add(back);
+  const back = new THREE.DirectionalLight(TUNE.backColor, TUNE.back); back.position.set(-420, 300, 520); scene.add(back);
   const sun = new THREE.DirectionalLight(TUNE.sunColor, TUNE.sun);
-  sun.position.set(-200, 520, 160); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+  sun.position.copy(__SUN2).multiplyScalar(800); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
   const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;
-  sun.shadow.bias = -.0005; sun.shadow.normalBias = .4; sun.shadow.radius = TUNE.shadowSoft; sun.shadow.intensity = TUNE.shadow;
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .3; sun.shadow.radius = TUNE.shadowSoft;
   scene.add(sun); scene.add(sun.target); __fx.sun = sun;
-  const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N;
-  const c = cv.getContext('2d'), u = N / 50, r = rng(7);
-  c.fillStyle = P.paper; c.fillRect(0, 0, N, N);
-  // a slow mottle, as printed paper has (tiles of 50 units, soft enough not to show the repeat)
-  for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, rad = 30 + r() * 120, g = c.createRadialGradient(x, y, 0, x, y, rad); const a = .008 + r() * .014, lite = r() < .5; g.addColorStop(0, lite ? `rgba(255,255,255,${a})` : `rgba(10,25,60,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
-  c.fillStyle = P.grid; for (let i = 1; i < 5; i++) { c.fillRect(i * 10 * u - 1, 0, 2, N); c.fillRect(0, i * 10 * u - 1, N, 2); }
-  c.fillStyle = P.grid5; c.fillRect(0, 0, 3, N); c.fillRect(0, 0, N, 3);
-  const tex = new THREE.CanvasTexture(cv);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(12000 / 50, 12000 / 50);
-  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ map: tex }));
-  paper.rotation.x = -Math.PI / 2; paper.position.y = -.05; paper.receiveShadow = true; paper.userData.ground = true;
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.paper) }));
+  paper.rotation.x = -Math.PI / 2; paper.position.y = -.08; paper.userData.ground = true;
   scene.add(paper);
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ color: new THREE.Color(P.shadow), opacity: TUNE.shadow, depthWrite: false }));
+  shade.rotation.x = -Math.PI / 2; shade.position.y = -.05; shade.receiveShadow = true; shade.userData.ground = true; shade.userData.flat = true;
+  scene.add(shade);
+}
+function __fitShadow(camera) {
+  const sun = __fx.sun;
+  if (!sun) return;
+  camera.getWorldDirection(__dir);
+  const o = camera.position, t = __dir.y < -1e-3 ? -o.y / __dir.y : 0;
+  __mid.copy(o).addScaledVector(__dir, t); __mid.y = 0;
+  const span = camera.isOrthographicCamera ? (camera.top - camera.bottom) / camera.zoom : 2 * o.distanceTo(__mid) * Math.tan(camera.fov * Math.PI / 360);
+  const e = Math.max(30, Math.min(1400, span * 1.15)), s = sun.shadow.camera;
+  sun.position.copy(__mid).addScaledVector(__SUN2, 1200); sun.target.position.copy(__mid); sun.target.updateMatrixWorld();
+  if (s.right !== e) { s.left = -e; s.right = e; s.top = e; s.bottom = -e; s.updateProjectionMatrix(); }
 }
 // only what is orange or red glows (the like, a signal, a fault): pale ink lines and white rings stay crisp
 function __sort(scene) {

@@ -25,12 +25,12 @@ const OUT = path.join(ROOT, 'renders/v3-desk');
 // silicon and the memory table lie on the paper in front of the row; the stack left; the rack right.
 export const DESK = {
   phone: { x: 100, z: 0 },                     // the phone lying for the tap (72 × 150); standing, its bottom edge at z 75
-  spread: 100,                                 // one layer's step sideways (-x) when it is apart
+  spread: 100,                                 // one layer's step back along the phone's depth when it is apart
   explode: [-8, 58, -26],                      // (v3, unused by the phone now)
-  silicon: { x: 10, z: 265 },                  // the die's detail view (220 × 160), on the paper in front of the board
-  memory: { x: 290, z: 265 },                  // the memory table, right of the silicon
-  stack: { x: -300, z: 120 },                  // the stack of trade cards, left of the row
-  rack: { x: 330, z: 10 },                     // the data centre: one black rack, right of the row
+  silicon: { x: 250, z: 175 },                 // the die's detail view (220 × 160), on the paper front-right of the phone
+  memory: { x: 520, z: 140 },                  // the memory table, right of the silicon
+  stack: { x: -150, z: 120 },                  // the stack of trade cards, left of the phone
+  rack: { x: 390, z: -130 },                   // the data centre: one black rack, back right
   note: { x: 610, z: 20 },                     // the note, on clear paper right of the memory table
   cards: { x: -10, z: 190 },                   // code cards and the compiler, in front of the phone
   jsCard: { x: 330, z: -335 },                 // the JavaScript card, behind the phone inset
@@ -42,19 +42,14 @@ export const DESK = {
   numeral: { x: 570, z: 80 },                 // where a chapter's big numeral is printed, right of the memory table
 };
 // ── The phone's geometry, mirrored from phone.js (layerPose and the stand), so takes can find any point of it ──
-export const PHONE = { W: 72, L: 150, LEAN: 72 * Math.PI / 180, BASE: { bottom: 0, board: 6.2, display: 10 }, RISE: { bottom: 0, board: 7, display: 12 }, STEPS: { bottom: 0, board: 1, display: 2 }, CHIP: [10, -48] };
+export const PHONE = { W: 72, L: 150, LEAN: Math.PI / 2, HOVER: 10, BASE: { bottom: 0, board: 6.2, display: 10 }, BACK: { bottom: 2, board: 1, display: 0 }, CHIP: [10, -48] };
 export const ease = (k) => { const e = Math.max(0, Math.min(1, k)); return 1 - Math.pow(1 - e, 3); };
 export const eio = (k) => { const e = Math.max(0, Math.min(1, k)); return e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2; };
-function layerPose(k, open, a, spread) {
-  const e = k === 'display' ? eio(Math.min(1, open * 1.5)) : k === 'board' ? eio(Math.max(0, Math.min(1, open * 1.5 - .5))) : 0;
-  const up = PHONE.RISE[k] * ease(Math.min(1, e / .35)), side = eio(Math.max(0, Math.min(1, (e - .25) / .75)));
-  return { up, x: -PHONE.STEPS[k] * spread * side, y: -(PHONE.BASE[k] + up) * Math.cos(a) * side };
-}
-/** A point of one layer of the phone ([x, y, z] in the lying phone's own mm) on the desk, for stand and open. */
+/** A point of one layer of the phone ([x, y, z] in the lying phone's own mm) on the desk, for stand and open (phone.js). */
 export function phonePoint(layer, [x, y, z], { stand = 1, open = 1, spread = DESK.spread } = {}) {
-  const a = PHONE.LEAN * eio(stand), q = layerPose(layer, open, a, spread), L = PHONE.L;
-  const y0 = y + q.up, z0 = z - L / 2, y1 = y0 * Math.cos(a) - z0 * Math.sin(a), z1 = y0 * Math.sin(a) + z0 * Math.cos(a);
-  return [DESK.phone.x + x + q.x, y1 + q.y, DESK.phone.z + z1 + L / 2];
+  const st = eio(stand), a = PHONE.LEAN * st, L = PHONE.L, dz = -PHONE.BACK[layer] * spread * eio(open);
+  const z0 = z - L / 2, y1 = y * Math.cos(a) - z0 * Math.sin(a), z1 = y * Math.sin(a) + z0 * Math.cos(a);
+  return [DESK.phone.x + x, y1 + PHONE.HOVER * st, DESK.phone.z + z1 + L / 2 + dz];
 }
 // named points: the like button on the page, the SoC's die, the memory package lifted, the modem, a layer's middle
 export const PT = {
@@ -65,8 +60,8 @@ export const PT = {
 };
 export const at3 = (name, o) => phonePoint(PT[name][0], PT[name][1], o);
 // the like's road: from the foot of the bottom layer under the modem, along the paper to the rack's front
-export const ANTENNA = { x: DESK.phone.x + 16, z: 78 };
-export const ROAD = [[0, 0], [0, 22], [DESK.rack.x - 34 - ANTENNA.x, 22], [DESK.rack.x - 34 - ANTENNA.x, DESK.rack.z - ANTENNA.z]];
+export const ANTENNA = { x: DESK.phone.x + 16, z: DESK.phone.z + 75 - 2 * DESK.spread + 9 };
+export const ROAD = [[0, 0], [DESK.rack.x - 80 - ANTENNA.x, 0], [DESK.rack.x - 80 - ANTENNA.x, DESK.rack.z - ANTENNA.z], [DESK.rack.x - 24 - ANTENNA.x, DESK.rack.z - ANTENNA.z]];
 // the memory: ten rows from 0x7F34, four bytes apart; rows 3–6 a block (your like's, then a stranger's message)
 export const MEM_ROWS = [['38', '00000000', ''], ['39', '01011000', ''], ['40', '11100101', ''], ['41', '10001011', ''], ['42', '11100100', ''], ['43', '00000000', ''], ['44', '00101001', '41'], ['45', '00101010', '42'], ['46', '01111001', 'you'], ['47', '01110110', 'vid'], ['48', '00001001', '9:41'], ['49', '00000000', '']];
 // the rows by what they hold: the program (LDR, ADD, STR), the like count, and your like's record (later a stranger's message)
@@ -77,24 +72,24 @@ export const MEM = { w: 200, rh: 12, head: 18 }, memRowZ = (i) => DESK.memory.z 
 const num = (d, about) => ({ kind: 'number', default: d, about });
 export const TYPES = {
   phone: {
-    about: 'The one phone in three layers, one per kind of code: the display (Swift), the logic board with the SoC — CPU, GPU, LPDDR5 memory on top — (C and C++), the bottom layer: case, battery, camera, 5G modem with its antenna, Wi-Fi, USB-C (assembly, near the hardware). It lies for the tap, stands up on its bottom edge and comes apart sideways (the Switch page\'s horizontal explode).',
+    about: 'The one phone in three layers, one per kind of code: the display (Swift), the logic board with the SoC — CPU, GPU and memory, package on package — (C and C++), the bottom layer: case, battery, camera, 5G modem with its antenna, Wi-Fi, USB-C (assembly, near the hardware). It lies for the tap, stands upright hovering just above the paper and comes apart along its depth (the Switch page\'s horizontal explode).',
     size: [72, 150],
-    params: { spread: { kind: 'number', default: 100, about: 'one layer\'s step sideways when apart (mm, toward -x)' }, title: { kind: 'text', default: '' }, channel: { kind: 'text', default: '' } },
+    params: { spread: { kind: 'number', default: 100, about: 'one layer\'s step back along the phone\'s depth when apart (mm)' }, title: { kind: 'text', default: '' }, channel: { kind: 'text', default: '' } },
     channels: {
-      stand: num(0, '0 lying screen up, 1 standing on its bottom edge (leaning back 18°), its screen toward +z'),
-      open: num(0, '0 whole, 1 apart: the display first, then the board, each rising clear of the frame and sliding out sideways to stand beside the one before; closing, the reverse'),
-      chip: num(0, 'the memory package slides off the SoC along the board\'s normal (0 on, 1 off: the die bare)'),
+      stand: num(0, '0 lying screen up, 1 standing upright on its bottom edge, hovering 10 mm above the paper, its screen toward +z'),
+      open: num(0, '0 whole, 1 apart along its depth: the display stays in front, the board slides back one spread, the bottom layer two (a diagonal row seen from the front three-quarter)'),
+      chip: num(0, 'the SoC\'s top package lifts straight off along the board\'s normal, faint gold columns from pads to balls (0 on, 1 off: the die bare among the pads)'),
       dieOut: num(0, 'over 0.5 the die is gone from the SoC (drawn out as the silicon part)'),
       memOut: num(0, 'over 0.5 the memory package is gone (drawn out as the memory part)'),
-      lit: num(0, 'the SoC (its memory package) takes the accent colour, 0 → 1'),
-      modem: num(0, 'the 5G modem, the Wi-Fi module and the antenna take the accent colour, 0 → 1'),
+      lit: num(0, 'over 0.5 the SoC is what a focus keeps (no colour change: parts are never filled orange)'),
+      modem: num(0, 'over 0.5 the modem, Wi-Fi and antenna are what a focus keeps (no colour change)'),
       focus: num(0, 'everything but what is accented dimmed toward the paper, 0 → 1'),
       liked: num(0, 'over 0.5 the page\'s thumb is filled (the like)'),
       count: num(41, 'the like count on the page'),
       tone: num(0, 'the count\'s colour: 0 white, 1 red (wrong), 2 green (right)'),
       next: num(0, 'the next video sliding in on the page, 0 → 1'),
       ripple: num(0, 'the press: two orange rings spreading from the thumb icon, 0 → 1'),
-      storage: num(0, 'the storage chip (where apps are kept) takes the accent colour, 0 → 1'),
+      storage: num(0, '(unused: parts are never filled with the accent colour)'),
     },
   },
   like: {
@@ -300,58 +295,62 @@ export const LAYER_TAGS = (o = {}) => {
 };
 export const RACK = { w: 40, h: 96 };
 export const rackNodes = () => {
-  const R = DESK.rack, face = (y) => [R.x + 4, y, R.z + RACK.w / 2 + .5];
+  // the tags stand on the rack's near side (toward the phone), their leaders to its front, so they stay in a shot of both
+  const R = DESK.rack, face = (y) => [R.x - RACK.w / 2 - .5, y, R.z + 6];
   return [{ id: 'dc', type: 'datacentre', about: 'The data centre: one black rack on the paper.', at: { x: R.x, y: 0, z: R.z } },
-    tagAt('dc-go', 'go-logo', 'Go', [R.x + 70, 84, R.z], face(78)), tagAt('dc-sql', '', 'SQL', [R.x + 70, 58, R.z], face(56)), tagAt('dc-py', 'python-logo', 'Python', [R.x + 80, 32, R.z], face(34))];
+    tagAt('dc-go', 'go-logo', 'Go', [R.x - 120, 88, R.z + 40], face(80)), tagAt('dc-sql', '', 'SQL', [R.x - 120, 62, R.z + 40], face(56)), tagAt('dc-py', 'python-logo', 'Python', [R.x - 128, 36, R.z + 40], face(32))];
 };
 export const roadNode = (ch = {}) => ({ id: 'road', type: 'route', about: 'The like\'s road from the modem\'s foot to the rack.', at: { x: ANTENNA.x, y: 0, z: ANTENNA.z }, params: { points: ROAD }, ch });
 export const SIL = [DESK.silicon.x, 0, DESK.silicon.z];
-export const C1 = [DESK.silicon.x - 74, 0, DESK.silicon.z + 41];
-export const silNode = (ch = {}) => ({ id: 'silicon', type: 'silicon', about: 'The die, drawn out on the paper.', params: { from: sub3(at3('soc'), SIL), home: SIL }, at: { x: SIL[0], y: 0, z: SIL[2] }, ch });
-export const stackNode = (ch = {}) => ({ id: 'stack', type: 'stack', about: 'The stack: the map.', at: { x: DESK.stack.x, y: 0, z: DESK.stack.z }, ch });
+// the die and the stack lie turned toward the camera's side (yaw 35°), so they read upright from it
+export const DIE_ROT = 35 * Math.PI / 180, STACK_ROT = 35 * Math.PI / 180;
+export const dieW = (lx, lz) => [SIL[0] + lx * Math.cos(DIE_ROT) + lz * Math.sin(DIE_ROT), 0, SIL[2] - lx * Math.sin(DIE_ROT) + lz * Math.cos(DIE_ROT)];
+export const C1 = dieW(-74, 41);
+export const silNode = (ch = {}) => ({ id: 'silicon', type: 'silicon', about: 'The die, drawn out on the paper.', params: { from: sub3(at3('soc'), SIL), home: SIL }, at: { x: SIL[0], y: 0, z: SIL[2], rot: DIE_ROT }, ch });
+export const stackNode = (ch = {}) => ({ id: 'stack', type: 'stack', about: 'The stack: the map.', at: { x: DESK.stack.x, y: 0, z: DESK.stack.z, rot: STACK_ROT }, ch });
 const SOC = at3('soc');
 export const SHOTS = {
   'tap': () => ({
     scene: 'the-tap', title: 'Blueprint 1 · The tap', at: 2.4,
     about: 'The phone lying on blueprint paper with this video\'s page; the like pressed (no finger): the thumb fills, a ripple, 41 → 42, the like\'s dot.',
-    camera: cam([DESK.phone.x + 4, 0, 4], -28, 52, 640),
+    camera: cam([DESK.phone.x - 6, 0, 6], 35, 52, 640),
     nodes: [phoneNode({ liked: 1, count: 42, ripple: .45 }), { id: 'dot', type: 'like', about: 'The like.', at: (() => { const p = phonePoint('display', [-20, 11.4, 12.4], { stand: 0, open: 0 }); return { x: p[0] + 9, y: p[1] + .4, z: p[2] + 9 }; })(), params: { r: 1.6 } }],
   }),
   'teardown': () => ({
     scene: 'seven-languages', title: 'Blueprint 2 · Three layers, seven languages', at: 14,
     about: 'The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.',
-    camera: cam([110, 62, 40], -24, 16, 1500),
+    camera: cam([150, 82, -10], 35, 16, 1150),
     nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, modem: 1 }), ...LAYER_TAGS(), ...rackNodes(), roadNode({ draw: 1 }),
       { id: 'dot', type: 'like', at: (() => { const p = at3('modem'); return { x: p[0], y: p[1] + 2, z: p[2] + 3 }; })(), params: { r: 2.2 } }],
   }),
   'chip-open': () => ({
     scene: 'what-it-reads', title: 'Blueprint 3 · The SoC opens sideways', at: 4,
-    about: 'Close on the SoC on the standing logic board: the LPDDR5 memory package slid off it along the board\'s normal (horizontal), the die bare in its gold frame.',
-    camera: cam([SOC[0] - 2, SOC[1] - 4, SOC[2] + 8], -30, 14, 330),
+    about: 'Close on the SoC on the standing logic board: its black top package lifted straight off along the board\'s normal (horizontal), faint gold columns from the pads, the die bare among them.',
+    camera: cam([SOC[0], SOC[1] - 2, SOC[2] + 4], 35, 12, 300),
     nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, focus: .55, lit: 0 })],
   }),
   'die-3d': () => ({
     scene: 'what-it-reads', title: 'Blueprint 4a · The die drawn out (3D)', at: 9,
     about: 'The die drawn out of the SoC along projection lines and set on the paper enlarged in front of the board: solid, its cores and Core 1\'s blocks standing.',
-    camera: cam([SIL[0] - 20, 0, SIL[2] - 10], -20, 42, 1150),
+    camera: cam([SIL[0] - 30, 30, SIL[2] - 40], 35, 30, 1150),
     nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, dieOut: 1 }), silNode({ proj: 1, labels: 1, cells: 1, flat: 0 })],
   }),
   'die-mid': () => ({
     scene: 'what-it-reads', title: 'Blueprint 4b · Becoming a drawing (halfway)', at: 11,
     about: 'Halfway from 3D to flat: the camera rising toward square-on over Core 1, the blocks sinking, the blueprint coming up through them.',
-    camera: cam([C1[0] + 4, 0, C1[2] - 4], -8, 66, 560),
+    camera: cam([C1[0], 0, C1[2]], 35, 64, 560),
     nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, dieOut: 1 }), silNode({ proj: 1, labels: 1, cells: 1, flat: .55, path: 1, a: 41, b: 1 })],
   }),
   'die-flat': () => ({
     scene: 'what-it-reads', title: 'Blueprint 4c · Core 1 as a drawing: 41 + 1', at: 13,
     about: 'Square-on: Core 1 as a flat blueprint schematic, eight input cells set, the lit path through A and B into ADD, RESULT 42.',
-    camera: cam([C1[0] + 2, 0, C1[2] + 2], 0, 88, 420),
+    camera: cam([C1[0], 0, C1[2]], 35, 88, 440),
     nodes: [silNode({ proj: 0, labels: 1, cells: 1, flat: 1, path: 3, a: 41, b: 1, res: 42, op: 0 })],
   }),
   'stack': () => ({
     scene: 'the-question', title: 'Blueprint 5 · The stack waiting', at: 14,
     about: 'Pulled back over the desk: the phone apart, the die drawn flat on the paper, and the stack\'s eight empty floors with their names to the left: how much is to come.',
-    camera: cam([-130, 50, 110], -14, 30, 1500),
+    camera: cam([70, 30, 120], 35, 32, 1700),
     nodes: [phoneNode({ stand: 1, open: 1, liked: 1, count: 42, chip: 1, dieOut: 1 }), silNode({ proj: 1, labels: 1, cells: 1, flat: 1, path: 3, a: 42, b: 1, res: 41, op: 1, pat: 1 }), stackNode({ drawn: 10, named: 10, filled: 0 }), ...LAYER_TAGS(), ...rackNodes(), roadNode({ draw: 1, quiet: 1 })],
   }),
 };
