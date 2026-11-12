@@ -14265,6 +14265,469 @@
           "after": 870.15
         }
       ]
+    },
+    {
+      "n": 17,
+      "parent": 16,
+      "at": 1794518864758,
+      "author": "import",
+      "note": "A newer cut was imported.",
+      "scenes": [
+        "the-tap",
+        "seven-languages",
+        "what-it-reads",
+        "in-memory"
+      ],
+      "changes": [
+        {
+          "scene": "the-tap",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"Imagine\": Blueprint-blue paper with a faint pale grid. The phone lies flat on it, screen up, playing this video; a slow push toward the like button.",
+            "2.1s On \"tap.\": The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass."
+          ],
+          "after": [
+            "0.0s On \"Imagine\": One flat blue (no grid, no texture). The phone hovers just above it, a close soft shadow under it, lying flat, screen up, playing this video; a slow push toward the like button.",
+            "2.1s On \"tap.\": The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass."
+          ]
+        },
+        {
+          "scene": "the-tap",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"Imagine\": Blueprint-blue paper with a faint pale grid. The phone lies flat on it, screen up, playing this video; a slow push toward the like button.",
+              {
+                "part": "p0101"
+              }
+            ],
+            [
+              2.067,
+              "On \"tap.\": The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass.",
+              {
+                "part": "p0102"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"Imagine\": One flat blue (no grid, no texture). The phone hovers just above it, a close soft shadow under it, lying flat, screen up, playing this video; a slow push toward the like button.",
+              {
+                "part": "p0101"
+              }
+            ],
+            [
+              2.067,
+              "On \"tap.\": The press shows on the screen itself, no finger: the thumb icon fills orange, a ripple rings out, the count ticks 41 → 42, and a small orange dot, the like, lights under the glass.",
+              {
+                "part": "p0102"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"That\": The phone stands up on its bottom edge and comes apart sideways, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
+            "4.6s On \"Swift\": The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.",
+            "6.2s On \"C\": The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.",
+            "9.7s On \"Assembly,\": The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.",
+            "12.8s On \"data\": A dotted pale-ink line runs from the modem across the paper to one black server rack standing far right; the camera follows the dot to it.",
+            "16.0s On \"Go,\": Tags Go, SQL and Python light beside the rack, one on each name.",
+            "19.3s On \"physical\": Back at the logic board, the SoC takes the accent orange and everything else dims.",
+            "21.4s On \"read\": Every language tag greys at once; only the chip stays orange."
+          ],
+          "after": [
+            "0.0s On \"That\": The phone stands up on its bottom edge and comes apart along its depth, hovering just above the paper, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
+            "4.6s On \"Swift\": The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.",
+            "6.2s On \"C\": The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.",
+            "9.7s On \"Assembly,\": The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.",
+            "12.8s On \"data\": A dotted pale-ink line runs from the modem across the paper to one black server rack standing far right; the camera follows the dot to it.",
+            "16.0s On \"Go,\": Tags Go, SQL and Python light beside the rack, one on each name.",
+            "19.3s On \"physical\": Back at the logic board, the SoC takes the accent orange and everything else dims.",
+            "21.4s On \"read\": Every language tag greys at once; only the chip stays orange."
+          ]
+        },
+        {
+          "scene": "seven-languages",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"That\": The phone stands up on its bottom edge and comes apart sideways, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              4.627,
+              "On \"Swift\": The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.",
+              {
+                "part": "p0202"
+              }
+            ],
+            [
+              6.234,
+              "On \"C\": The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.",
+              {
+                "part": "p0203"
+              }
+            ],
+            [
+              9.678,
+              "On \"Assembly,\": The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.",
+              {
+                "part": "p0204"
+              }
+            ],
+            [
+              12.837,
+              "On \"data\": A dotted pale-ink line runs from the modem across the paper to one black server rack standing far right; the camera follows the dot to it.",
+              {
+                "part": "p0204"
+              }
+            ],
+            [
+              15.997,
+              "On \"Go,\": Tags Go, SQL and Python light beside the rack, one on each name.",
+              {
+                "part": "p0204"
+              }
+            ],
+            [
+              19.336,
+              "On \"physical\": Back at the logic board, the SoC takes the accent orange and everything else dims.",
+              {
+                "part": "p0205"
+              }
+            ],
+            [
+              21.428,
+              "On \"read\": Every language tag greys at once; only the chip stays orange.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"That\": The phone stands up on its bottom edge and comes apart along its depth, hovering just above the paper, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
+              {
+                "part": "p0201"
+              }
+            ],
+            [
+              4.627,
+              "On \"Swift\": The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.",
+              {
+                "part": "p0202"
+              }
+            ],
+            [
+              6.234,
+              "On \"C\": The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.",
+              {
+                "part": "p0203"
+              }
+            ],
+            [
+              9.678,
+              "On \"Assembly,\": The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.",
+              {
+                "part": "p0204"
+              }
+            ],
+            [
+              12.837,
+              "On \"data\": A dotted pale-ink line runs from the modem across the paper to one black server rack standing far right; the camera follows the dot to it.",
+              {
+                "part": "p0204"
+              }
+            ],
+            [
+              15.997,
+              "On \"Go,\": Tags Go, SQL and Python light beside the rack, one on each name.",
+              {
+                "part": "p0204"
+              }
+            ],
+            [
+              19.336,
+              "On \"physical\": Back at the logic board, the SoC takes the accent orange and everything else dims.",
+              {
+                "part": "p0205"
+              }
+            ],
+            [
+              21.428,
+              "On \"read\": Every language tag greys at once; only the chip stays orange.",
+              {
+                "part": "p0205"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "what-it-reads",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"So\": The camera closes on the SoC on the standing logic board.",
+            "1.9s On \"Open\": The chip comes apart sideways: the black memory package slides off the processor, leaving the silicon bare. The die is drawn out along two thin projection lines and laid on the paper to the right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
+            "3.9s On \"pattern\": The camera rises until it looks straight down on Core 1; perspective flattens, the shading drains into flat ink, and the core becomes a blueprint datapath schematic: eight INPUT cells, slots A and B, ADD and SUBTRACT, RESULT.",
+            "5.9s On \"on\": The eight input cells set, each lit or dark, no digits.",
+            "7.9s On \"opens\": One route through the schematic lights orange, section by section.",
+            "10.1s On \"forty-one\": Slot A shows 41, slot B shows 1.",
+            "12.1s On \"Forty-two.\": RESULT shows 42.",
+            "14.7s On \"Flip\": Two of the eight cells flip; the lit route swings from ADD to SUBTRACT.",
+            "17.0s On \"unlike.\": 42 and 1 go in and RESULT shows 41; a flat note beside it: an unlike, −1."
+          ],
+          "after": [
+            "0.0s On \"So\": The camera closes on the SoC on the standing logic board.",
+            "1.9s On \"Open\": The SoC comes apart along the board's normal: its black top package (the memory) lifts straight off a field of gold ball pads, faint gold columns between them, the die bare among the pads. The die is drawn out along two thin projection lines and laid on the paper front-right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
+            "3.9s On \"pattern\": The camera rises until it looks straight down on Core 1; perspective flattens, the shading drains into flat ink, and the core becomes a blueprint datapath schematic: eight INPUT cells, slots A and B, ADD and SUBTRACT, RESULT.",
+            "5.9s On \"on\": The eight input cells set, each lit or dark, no digits.",
+            "7.9s On \"opens\": One route through the schematic lights orange, section by section.",
+            "10.1s On \"forty-one\": Slot A shows 41, slot B shows 1.",
+            "12.1s On \"Forty-two.\": RESULT shows 42.",
+            "14.7s On \"Flip\": Two of the eight cells flip; the lit route swings from ADD to SUBTRACT.",
+            "17.0s On \"unlike.\": 42 and 1 go in and RESULT shows 41; a flat note beside it: an unlike, −1."
+          ]
+        },
+        {
+          "scene": "what-it-reads",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"So\": The camera closes on the SoC on the standing logic board.",
+              {
+                "part": "p0301"
+              }
+            ],
+            [
+              1.85,
+              "On \"Open\": The chip comes apart sideways: the black memory package slides off the processor, leaving the silicon bare. The die is drawn out along two thin projection lines and laid on the paper to the right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              3.875,
+              "On \"pattern\": The camera rises until it looks straight down on Core 1; perspective flattens, the shading drains into flat ink, and the core becomes a blueprint datapath schematic: eight INPUT cells, slots A and B, ADD and SUBTRACT, RESULT.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              5.9,
+              "On \"on\": The eight input cells set, each lit or dark, no digits.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              7.925,
+              "On \"opens\": One route through the schematic lights orange, section by section.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              10.13,
+              "On \"forty-one\": Slot A shows 41, slot B shows 1.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              12.129,
+              "On \"Forty-two.\": RESULT shows 42.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              14.728,
+              "On \"Flip\": Two of the eight cells flip; the lit route swings from ADD to SUBTRACT.",
+              {
+                "part": "p0305"
+              }
+            ],
+            [
+              17.012,
+              "On \"unlike.\": 42 and 1 go in and RESULT shows 41; a flat note beside it: an unlike, −1.",
+              {
+                "part": "p0305"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"So\": The camera closes on the SoC on the standing logic board.",
+              {
+                "part": "p0301"
+              }
+            ],
+            [
+              1.85,
+              "On \"Open\": The SoC comes apart along the board's normal: its black top package (the memory) lifts straight off a field of gold ball pads, faint gold columns between them, the die bare among the pads. The die is drawn out along two thin projection lines and laid on the paper front-right, enlarged as a detail view: six CPU cores, a cache band, a dark block of tiny cores.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              3.875,
+              "On \"pattern\": The camera rises until it looks straight down on Core 1; perspective flattens, the shading drains into flat ink, and the core becomes a blueprint datapath schematic: eight INPUT cells, slots A and B, ADD and SUBTRACT, RESULT.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              5.9,
+              "On \"on\": The eight input cells set, each lit or dark, no digits.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              7.925,
+              "On \"opens\": One route through the schematic lights orange, section by section.",
+              {
+                "part": "p0302"
+              }
+            ],
+            [
+              10.13,
+              "On \"forty-one\": Slot A shows 41, slot B shows 1.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              12.129,
+              "On \"Forty-two.\": RESULT shows 42.",
+              {
+                "part": "p0303"
+              }
+            ],
+            [
+              14.728,
+              "On \"Flip\": Two of the eight cells flip; the lit route swings from ADD to SUBTRACT.",
+              {
+                "part": "p0305"
+              }
+            ],
+            [
+              17.012,
+              "On \"unlike.\": 42 and 1 go in and RESULT shows 41; a flat note beside it: an unlike, −1.",
+              {
+                "part": "p0305"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "in-memory",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"patterns\": The black memory package, still floating beside the processor, slides out sideways onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
+            "5.0s On \"fetches\": The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.",
+            "10.5s On \"Fetch,\": FETCH: the slider's row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.",
+            "12.0s On \"machine\": The rows tint as one block, MACHINE CODE.",
+            "13.6s On \"Every\": The table pulls back; more rows run on below it."
+          ],
+          "after": [
+            "0.0s On \"patterns\": The black memory package, still hovering off the SoC, glides down onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
+            "5.0s On \"fetches\": The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.",
+            "10.5s On \"Fetch,\": FETCH: the slider's row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.",
+            "12.0s On \"machine\": The rows tint as one block, MACHINE CODE.",
+            "13.6s On \"Every\": The table pulls back; more rows run on below it."
+          ]
+        },
+        {
+          "scene": "in-memory",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"patterns\": The black memory package, still floating beside the processor, slides out sideways onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
+              {
+                "part": "p0501"
+              }
+            ],
+            [
+              5.01,
+              "On \"fetches\": The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.",
+              {
+                "part": "p0502"
+              }
+            ],
+            [
+              10.484,
+              "On \"Fetch,\": FETCH: the slider's row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.",
+              {
+                "part": "p0503"
+              }
+            ],
+            [
+              11.992,
+              "On \"machine\": The rows tint as one block, MACHINE CODE.",
+              {
+                "part": "p0504"
+              }
+            ],
+            [
+              13.639,
+              "On \"Every\": The table pulls back; more rows run on below it.",
+              {
+                "part": "p0505"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"patterns\": The black memory package, still hovering off the SoC, glides down onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
+              {
+                "part": "p0501"
+              }
+            ],
+            [
+              5.01,
+              "On \"fetches\": The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.",
+              {
+                "part": "p0502"
+              }
+            ],
+            [
+              10.484,
+              "On \"Fetch,\": FETCH: the slider's row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.",
+              {
+                "part": "p0503"
+              }
+            ],
+            [
+              11.992,
+              "On \"machine\": The rows tint as one block, MACHINE CODE.",
+              {
+                "part": "p0504"
+              }
+            ],
+            [
+              13.639,
+              "On \"Every\": The table pulls back; more rows run on below it.",
+              {
+                "part": "p0505"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
