@@ -14,7 +14,7 @@ const RANGE: Record<string, [number, number, number]> = {
   sky: [0, 4, .05], sun: [0, 4, .05], back: [0, 4, .05], roughness: [0, 1, .01], metalness: [0, 1, .01],
   edge: [0, 1, .01], edgeDark: [0, .6, .01], edgeDarkJump: [0, .8, .01], edgeLight: [0, 1, .01],
   grain: [0, .4, .005], speck: [0, 1, .01], hatch: [0, .6, .01], mottle: [0, .3, .005], wobble: [0, 3, .05],
-  vignette: [0, 1, .01], glow: [0, 4, .05], fogNear: [0, 10000, 50], fogFar: [0, 14000, 50], density: [.2, 2.5, .05], aperture: [0, 3, .05], focus: [0, 4000, 10], focusRange: [.05, 1.5, .01],
+  vignette: [0, 1, .01], glow: [0, 4, .05], backdropGrain: [0, 1, .01], fogNear: [0, 10000, 50], fogFar: [0, 14000, 50], density: [.2, 2.5, .05], aperture: [0, 3, .05], focus: [0, 4000, 10], focusRange: [.05, 1.5, .01],
 };
 const GROUPS: [string, string[]][] = [
   ['Light', ['sky', 'sun', 'back', 'skyColor', 'sunColor', 'backColor']], ['Satin', ['roughness', 'metalness']],
@@ -71,9 +71,17 @@ export function LookKnobs({ board, sceneKey, onTry, onKept }: { board: string; s
       <input type="range" min={lo} max={hi} step={step} value={v} onChange={e => setTune(t => ({ ...t, [key]: Number(e.target.value) }))} />
       <output>{Number(v).toFixed(step < .01 ? 3 : step < 1 ? 2 : 0)}</output></label>;
   };
+  // a look that offers backdrops (TUNE.backdrop, its names in TUNE.backdropNames 'A|B|C') gets them as one list to try
+  const names = typeof base.tune.backdropNames === 'string' ? String(base.tune.backdropNames).split('|') : [];
+  const backdrop = names.length && typeof (tune.backdrop ?? base.tune.backdrop) === 'number' ? Number(tune.backdrop ?? base.tune.backdrop) : null;
   return <section className="mg-look">
     <h3>{tr('Look')} <span className="mg-type">{knobs.look}</span></h3>
     <p className="hint">{knobs.patch ? `${tr('Turned')}: ${knobs.patch.name ?? tr('by hand')}` : tr('As the look is, with no turn.')} {tr('Changes show on the stage at once; nothing is kept until you keep it.')}</p>
+    {backdrop !== null && <details open><summary>{tr('Backdrop')}</summary>
+      <label className="mg-knob"><span>{tr('backdrop')}</span>
+        <select value={backdrop} onChange={e => setTune(t => ({ ...t, backdrop: Number(e.target.value) }))}>{names.map((n, i) => <option key={n} value={i}>{n}</option>)}</select></label>
+      {control('backdropGrain')}
+    </details>}
     {GROUPS.map(([g, keys]) => <details key={g} open={g === 'Light' || g === 'Satin'}><summary>{tr(g)}</summary>{keys.map(control)}</details>)}
     <details><summary>{tr('Palette')}</summary>
       <div className="mg-palette">{Object.entries(base.palette).filter(([, c]) => /^#[0-9a-f]{6}$/i.test(String(c))).map(([k, c]) =>

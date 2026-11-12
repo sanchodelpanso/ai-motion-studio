@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 
 export const PALETTE = {
   // the desk: blueprint blue, pale ink
-  paperHi: '#4f8fda', paper: '#3667c0', paperEdge: '#16286a', shadow: '#0b1d48', grid: '#4a6fae', grid5: '#5579b6',
+  paperHi: '#5e90cf', paper: '#2c5ca6', paperEdge: '#0e2561', shadow: '#0b1d48', grid: '#4a6fae', grid5: '#5579b6',
   ink: '#f2f6fc', inkSoft: '#c4d4eb', inkFaint: '#8aa6cf', chalk: '#f2f6fc', chalkSoft: '#c4d4eb', edge: '#1b2b44', xline: '#f2f6fc',
   // white cards and flat filled illustrations (their type is navy)
   card: '#f4f7fb', cardSide: '#c3d0e3', cardInk: '#16345f', disc: '#0f1c30',
@@ -32,8 +32,12 @@ export const TUNE = {
   edge: 0, shadow: .36, shadowSoft: 6, ao: .45, aoRadius: 7,
   sun: 2.5, sky: .95, back: .55, skyColor: '#f6f8ff', groundColor: '#5c6370', sunColor: '#fff1df', backColor: '#cfe0ff', env: .75,
   roughness: .5, metalness: .1, glow: .9, vignette: 0, fogNear: 6000, fogFar: 14000, grain: 0, mottle: 0, speck: 0, hatch: 0, wobble: 0,
-  // the backdrop's light: its middle, the glow's reach, where the royal blue starts to fall off and where it is fully deep
-  poolX: 110, poolZ: 0, poolHi: 520, pool0: 300, pool1: 1700,
+  // the paper-cut ridges: their middle, the view direction they face (yaw), a layer's depth, how wavy their edges are,
+  // how many layers span light to deep; the relief's strength and grain size (mm)
+  // the backdrop: which one (0 royal glow, 1 paper ridges, 2 grain split, 3 halftone, 4 aurora grain, 5 HUD, 6 fluted
+  // glass; the knobs panel lists them by name), and how much film grain the grained ones carry
+  backdrop: 1, backdropGrain: .5, backdropNames: 'Royal glow|Paper ridges|Grain split|Halftone|Aurora grain|HUD crosshairs|Fluted glass',
+  poolX: 110, poolZ: 0, ridgeYaw: 35, ridgeBand: 640, ridgeWave: 640, ridgeLayers: 6, relief: 3.2, grainSize: 11,
   // the grade at the frame's end
   sat: 1.1, con: 1.06,
 };

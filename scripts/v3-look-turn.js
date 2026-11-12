@@ -54,9 +54,8 @@ function bpBox(c, x, y, w, h, o) {
   const q = o || {}; rr(c, x, y, w, h, q.r ?? 1); c.fillStyle = q.fill || P.fill; c.fill();
   c.strokeStyle = q.line || P.fillLine; c.lineWidth = q.lw ?? .5; c.stroke();
 }
-// the paper (creator, 2026-11-12: "flat blue is boring, the picture looks desaturated", then "not a grid, too generic"):
-// a lit backdrop, a soft cyan-tinted glow where the subject stands, royal blue round it, indigo far off (no grid, no
-// texture: only light and colour); a second plane
+// the paper (creator, 2026-11-12: "flat blue is boring", "not a grid", then their picture of layered blue paper
+// ridges): paper-cut layers of blue with a rough lit relief (below); a second plane
 // over it only darkens where something shades it, so every object keeps its close soft shadow. The sun stands high and a
 // little behind; a small studio round the desk gives the hardware real reflections, so metal and plastic read rich.
 const __SUN2 = new THREE.Vector3(30, 600, -70).normalize();
@@ -81,23 +80,106 @@ function setup(scene, renderer) {
   const s = sun.shadow.camera; s.left = -900; s.right = 900; s.top = 900; s.bottom = -900; s.near = 10; s.far = 2400;
   sun.shadow.bias = -.0004; sun.shadow.normalBias = .3; sun.shadow.radius = TUNE.shadowSoft;
   scene.add(sun); scene.add(sun.target); __fx.sun = sun;
+  // the backdrop, switchable (creator, 2026-11-12: "functionality to switch such backgrounds so I could test which I
+  // like"): TUNE.backdrop picks one of BACKDROPS, the look's knobs panel shows them as a list. 0 and 1 lie on the desk
+  // in the world; the others are wallpapers behind the 3D, flat to the frame (their dots, ribs and crosses stay crisp
+  // and undistorted), drifting a little with the camera so the world still moves over them. Shadows fall on all of them.
   const paper = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShaderMaterial({
-    uniforms: { cHi: { value: new THREE.Color(P.paperHi) }, cIn: { value: new THREE.Color(P.paper) }, cOut: { value: new THREE.Color(P.paperEdge) },
-      ctr: { value: new THREE.Vector2(TUNE.poolX, TUNE.poolZ) }, r0: { value: TUNE.pool0 }, r1: { value: TUNE.pool1 }, hi: { value: TUNE.poolHi } },
+    uniforms: { mode: { value: Math.round(TUNE.backdrop ?? 0) }, grainK: { value: TUNE.backdropGrain ?? .5 }, res: { value: new THREE.Vector2(1600, 900) }, drift: { value: new THREE.Vector2() },
+      cLight: { value: new THREE.Color(P.paperHi) }, cMid: { value: new THREE.Color(P.paper) }, cDeep: { value: new THREE.Color(P.paperEdge) },
+      ctr: { value: new THREE.Vector2(TUNE.poolX, TUNE.poolZ) }, dir: { value: new THREE.Vector2(-Math.sin(TUNE.ridgeYaw * Math.PI / 180), -Math.cos(TUNE.ridgeYaw * Math.PI / 180)) },
+      band: { value: TUNE.ridgeBand }, wave: { value: TUNE.ridgeWave }, layers: { value: TUNE.ridgeLayers }, relief: { value: TUNE.relief }, grain: { value: TUNE.grainSize } },
     vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform vec3 cHi, cIn, cOut; uniform vec2 ctr; uniform float r0, r1, hi; varying vec3 vW;
-      float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    fragmentShader: `uniform int mode; uniform float grainK; uniform vec2 res, drift;
+      uniform vec3 cLight, cMid, cDeep; uniform vec2 ctr, dir; uniform float band, wave, layers, relief, grain; varying vec3 vW;
+      float hash(vec2 p) { p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.53); return fract(p.x * p.y); }
+      float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y); }
+      float fbm(vec2 p) { float h = 0.0, a = .5; for (int o = 0; o < 5; o++) { h += a * vnoise(p); p *= 2.03; a *= .5; } return h; }
+      float n1(float x) { float i = floor(x), f = fract(x); float u = f * f * (3.0 - 2.0 * f); return mix(hash(vec2(i, 7.0)), hash(vec2(i + 1.0, 7.0)), u); }
+      vec3 hx(float r, float g, float b) { return pow(vec3(r, g, b) / 255.0, vec3(2.2)); }
+      float height(vec2 p, float px) { float h = 0.0, a = .5, f = 1.0 / grain;
+        for (int o = 0; o < 6; o++) { float fade = 1.0 - smoothstep(.35, .7, px * f); h += a * (vnoise(p * f) - .5) * fade; f *= 2.03; a *= .52; } return h; }
+      // film grain on the frame's pixels: crisp, never a blur
+      vec3 grainy(vec3 c, float k) { float g = hash(floor(gl_FragCoord.xy)) - .5, g2 = hash(floor(gl_FragCoord.xy) + 17.3) - .5; return c * (1.0 + k * (g * .9 + g2 * .5)); }
+      // 0 · royal glow: a soft cyan-tinted pool round the desk, royal blue, deep indigo far off
+      vec3 royal(vec2 p) { float r = length((p - ctr) * vec2(1.0, 1.25)), a = 1.0 - smoothstep(0.0, 520.0, r), k = smoothstep(300.0, 1700.0, r);
+        return mix(mix(hx(54.0, 103.0, 192.0), hx(79.0, 143.0, 218.0), a * a), hx(22.0, 40.0, 106.0), k * k * (3.0 - 2.0 * k)); }
+      // 1 · paper ridges: layered paper-cut ridges, lighter toward the back, a rough relief lit like paper
+      vec3 ridges(vec2 p) {
+        vec2 d = normalize(dir), q = vec2(d.y, -d.x);
+        float t = dot(p - ctr, q), s = dot(p - ctr, d);
+        s += wave * (n1(t / 720.0 + 3.1) + n1(t / 250.0 + 11.7) * .45 + n1(t / 90.0 + 5.3) * .16 + n1(t / 34.0 + 1.7) * .05 - .83);
+        float L = s / band, i = floor(L), f = fract(L), lev = clamp((i + layers * .5) / layers, 0.0, 1.0);
+        vec3 c = lev < .5 ? mix(cDeep, cMid, lev * 2.0) : mix(cMid, cLight, (lev - .5) * 2.0);
+        c *= 1.0 - .3 * pow(1.0 - smoothstep(0.0, .3, f), 1.6); c *= 1.0 + .07 * smoothstep(.95, 1.0, f);
+        vec3 v = normalize(vW - cameraPosition); float el = clamp(abs(v.y), .2, 1.0); vec2 hd = normalize(v.xz + vec2(1e-5)), hp = vec2(hd.y, -hd.x);
+        vec2 g = hp * dot(p, hp) + hd * dot(p, hd) * el; float px = length(fwidth(g)), e = max(px, .4);
+        float h0 = height(g, px), hX = height(g + vec2(e, 0.0), px), hZ = height(g + vec2(0.0, e), px);
+        vec3 n = normalize(vec3(-(hX - h0) / e * relief, 1.0, -(hZ - h0) / e * relief));
+        return c * clamp(.9 + .75 * dot(n - vec3(0, 1, 0), normalize(vec3(-.35, .0, -.9))), .55, 1.35);
+      }
+      // 2 · grain split: deep navy above, a teal field below a soft diagonal, heavy film grain
+      vec3 split(vec2 uv) {
+        vec3 c = mix(hx(10.0, 14.0, 42.0), hx(36.0, 46.0, 98.0), smoothstep(1.0, .25, uv.y));
+        vec2 A = vec2(.18, .22), B = vec2(1.05, .64), n = normalize(vec2(-(B.y - A.y), B.x - A.x));
+        float dd = dot(uv - A, n), side = smoothstep(.012, -.012, dd);
+        vec3 teal = mix(hx(14.0, 72.0, 98.0), hx(46.0, 158.0, 178.0), exp(-length((uv - vec2(.62, .44)) * vec2(1.0, 1.6)) * 2.6));
+        return grainy(mix(c, teal, side), .55 * grainK + .1);
+      }
+      // 3 · halftone: blue dots on charcoal, their size following a slow cloudy field, fuller toward the bottom
+      vec3 halftone(vec2 fc) {
+        float pitch = 15.0 * res.y / 900.0; vec2 cell = floor(fc / pitch), cc = (cell + .5) * pitch, uv = cc / res;
+        float f = fbm(uv * vec2(3.0, 2.2) + vec2(1.7, 4.1)) * 1.25 + (.62 - uv.y) * 1.25 - .35;
+        float r = pitch * .46 * clamp(f, 0.0, 1.0), d = length(fc - cc), aa = 1.0;
+        float dot0 = 1.0 - smoothstep(r - aa, r + aa, d);
+        return mix(hx(30.0, 30.0, 34.0), hx(58.0, 120.0, 196.0), dot0 * step(.06, f));
+      }
+      // 4 · aurora grain: a mesh of blue, violet, ember orange and magenta, grained
+      vec3 aurora(vec2 uv) {
+        vec2 a = vec2(res.x / res.y, 1.0), p = uv * a; vec3 acc = vec3(0.0); float ws = 0.0;
+        vec3 cols[5]; vec2 pts[5];
+        cols[0] = hx(48.0, 140.0, 196.0); pts[0] = vec2(1.45, .95); cols[1] = hx(28.0, 40.0, 120.0); pts[1] = vec2(.25, .9);
+        cols[2] = hx(110.0, 40.0, 140.0); pts[2] = vec2(.35, .5); cols[3] = hx(226.0, 132.0, 52.0); pts[3] = vec2(.05, .12); cols[4] = hx(200.0, 38.0, 90.0); pts[4] = vec2(1.5, .05);
+        for (int i = 0; i < 5; i++) { float w = exp(-dot(p - pts[i], p - pts[i]) / .22); acc += cols[i] * w; ws += w; }
+        return grainy(acc / max(ws, 1e-4), .6 * grainK + .12);
+      }
+      // 5 · HUD: a dark navy plate, faint diagonal stripes, a field of tiny crosses, large crosshairs on a wider grid,
+      // two tinted tiles
+      vec3 hud(vec2 fc) {
+        float k = res.y / 900.0; vec2 q = fc / k; vec3 c = hx(5.0, 16.0, 28.0);
+        if (fract((q.x + q.y) / 18.0) < .5) c += hx(8.0, 18.0, 30.0) * .25;
+        vec2 big = mod(q, 150.0), small = mod(q, 37.5);
+        vec2 tile = floor(q / 150.0);
+        if ((tile.x == 6.0 && tile.y == 4.0) || (tile.x == 1.0 && tile.y == 1.0)) c = mix(c, hx(14.0, 48.0, 66.0), .55);
+        float lineG = (min(big.x, 150.0 - big.x) < .6 || min(big.y, 150.0 - big.y) < .6) ? .06 : 0.0;
+        vec2 sd = min(small, 37.5 - small), bd = min(big, 150.0 - big);
+        float tiny = (sd.x < .55 && sd.y < 3.0) || (sd.y < .55 && sd.x < 3.0) ? .35 : 0.0;
+        float cross = (bd.x < .9 && bd.y < 11.0) || (bd.y < .9 && bd.x < 11.0) ? .85 : 0.0;
+        return mix(c, hx(200.0, 214.0, 228.0), max(max(tiny, cross), lineG));
+      }
+      // 6 · fluted glass: a soft ember-and-blue light seen through vertical glass ribs
+      vec3 fluted(vec2 fc) {
+        float k = res.y / 900.0, w = 11.0 * k, i = floor(fc.x / w), f = fract(fc.x / w);
+        float xs = (i + .5) * w + (f - .5) * w * -1.4;
+        vec2 uv = vec2(xs, fc.y) / res, a = vec2(res.x / res.y, 1.0);
+        vec3 c = hx(10.0, 18.0, 48.0);
+        c = mix(c, hx(232.0, 120.0, 86.0), exp(-dot((uv - vec2(.0, .62)) * a, (uv - vec2(.0, .62)) * a) / .1));
+        c = mix(c, hx(240.0, 170.0, 150.0), .6 * exp(-dot((uv - vec2(.08, .5)) * a, (uv - vec2(.08, .5)) * a) / .03));
+        c = mix(c, hx(74.0, 120.0, 184.0), exp(-dot((uv - vec2(.72, .22)) * a, (uv - vec2(.72, .22)) * a) / .14));
+        float prof = .78 + .34 * sin(f * 3.14159); c *= prof; c *= 1.0 - .35 * smoothstep(.9, 1.0, f);
+        return c;
+      }
       void main() {
-        // a lit backdrop: a soft cyan-tinted glow where the subject stands, royal blue round it, indigo far off
-        float r = length((vW.xz - ctr) * vec2(1.0, 1.25));
-        float a = 1.0 - smoothstep(0.0, hi, r), k = smoothstep(r0, r1, r);
-        vec3 c = mix(mix(cIn, cHi, a * a), cOut, k * k * (3.0 - 2.0 * k));
-        // a hair of dither so the long gradient never bands (below what reads as texture)
+        vec2 fc = gl_FragCoord.xy + drift, uv = fc / res;
+        vec3 c = mode == 1 ? ridges(vW.xz) : mode == 2 ? split(uv) : mode == 3 ? halftone(fc) : mode == 4 ? aurora(uv) : mode == 5 ? hud(fc) : mode == 6 ? fluted(fc) : royal(vW.xz);
         c += (hash(gl_FragCoord.xy) - .5) / 255.0;
-        gl_FragColor = vec4(c, 1.0);
+        gl_FragColor = vec4(max(c, 0.0), 1.0);
         #include <colorspace_fragment>
       }`,
   }));
+  // the wallpapers know the frame's size and drift a touch with the camera's aim, so the world moves over them
+  paper.onBeforeRender = (rd, sc, cam) => { const u = paper.material.uniforms; rd.getDrawingBufferSize(u.res.value); const t = cam.position; u.drift.value.set(t.x * .12, -t.z * .06).multiplyScalar(u.res.value.y / 900); };
   paper.rotation.x = -Math.PI / 2; paper.position.y = -.08; paper.userData.ground = true;
   scene.add(paper);
   const shade = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ color: new THREE.Color(P.shadow), opacity: TUNE.shadow, depthWrite: false }));

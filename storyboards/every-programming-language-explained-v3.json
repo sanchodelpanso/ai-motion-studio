@@ -7063,6 +7063,167 @@
         "how": "upload",
         "at": 1794522906100
       }
+    },
+    {
+      "id": "backdrop-0-royal-glow",
+      "name": "Backdrop 0 · Royal glow",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop 0 · Royal glow",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794523508577,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-0-royal-glow-mwe4yp2d.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 130194,
+        "how": "upload",
+        "at": 1794523508581
+      }
+    },
+    {
+      "id": "backdrop-1-paper-ridges",
+      "name": "Backdrop 1 · Paper ridges",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop 1 · Paper ridges",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794523508729,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-1-paper-ridges-mwe4yp6l.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 231266,
+        "how": "upload",
+        "at": 1794523508735
+      }
+    },
+    {
+      "id": "backdrop-2-grain-split",
+      "name": "Backdrop 2 · Grain split",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop 2 · Grain split",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794523508882,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-2-grain-split-mwe4ypau.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 274316,
+        "how": "upload",
+        "at": 1794523508886
+      }
+    },
+    {
+      "id": "backdrop-3-halftone",
+      "name": "Backdrop 3 · Halftone",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop 3 · Halftone",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794523509039,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-3-halftone-mwe4ypf6.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 534195,
+        "how": "upload",
+        "at": 1794523509042
+      }
+    },
+    {
+      "id": "backdrop-4-aurora-grain",
+      "name": "Backdrop 4 · Aurora grain",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop 4 · Aurora grain",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794523509189,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-4-aurora-grain-mwe4ypjc.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 410772,
+        "how": "upload",
+        "at": 1794523509193
+      }
+    },
+    {
+      "id": "backdrop-5-hud-crosshairs",
+      "name": "Backdrop 5 · HUD crosshairs",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop 5 · HUD crosshairs",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794523509336,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-5-hud-crosshairs-mwe4ypnf.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 300655,
+        "how": "upload",
+        "at": 1794523509339
+      }
+    },
+    {
+      "id": "backdrop-6-fluted-glass",
+      "name": "Backdrop 6 · Fluted glass",
+      "kind": "illustration",
+      "description": "The phone stood up and apart sideways in three standing layers (display, logic board, bottom layer with its modules), a language tag over each with its leader; the dotted road from the modem to the rack; Go, SQL, Python at the rack.",
+      "scenes": [
+        "seven-languages"
+      ],
+      "format": "jpg",
+      "query": "Backdrop 6 · Fluted glass",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794523509485,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/backdrop-6-fluted-glass-mwe4yprk.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 238139,
+        "how": "upload",
+        "at": 1794523509489
+      }
     }
   ],
   "sequence": {
@@ -9367,9 +9528,17 @@
           "at": 1794521712069,
           "reply": "The ending is the phone with the flat stack drawn beside it, names in Roboto Condensed, a sweep of the accent up the floors on \"you will meet them all\"; no line crosses text. Type across the video: Roboto Condensed headings, DM Sans copy."
         }
+      },
+      {
+        "id": "mwe4nqhq0uy7",
+        "n": 168,
+        "start": 4.07,
+        "end": 27.94,
+        "text": "Put the look’s key light here.\n[Light: the look's key light (its shadow-casting sun) tried shining from (0.425, 0.280, 0.861), 26° round from +z toward +x, 16° above the ground; the look has it from (0.050, 0.992, -0.116), 157° round from +z toward +x, 83° above the ground. A direction is the unit vector from the scene to the light. Scene seven-languages; take the-tap@ch. Set this direction in the look's code.]",
+        "at": 1794522997214
       }
     ],
-    "lastNote": 167
+    "lastNote": 168
   },
   "review": {
     "findings": [],
