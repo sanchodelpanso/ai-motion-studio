@@ -62,7 +62,7 @@ function afterHook(k) {
 const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
 const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
 export const PLACES = {
-  ccard: { x: -205, z: 255 }, database: { x: 900, z: 40 }, sqlcard: { x: 900, z: 190 }, browser: { x: -470, z: -40 }, queue: { x: -470, z: 70 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
+  ccard: { x: -205, z: 255 }, race: { x: 300, z: 720 }, podium: { x: 490, z: 725 }, crate: { x: 320, z: 850 }, pycard: { x: 600, z: 850 }, slab: { x: 600, z: 945 }, model: { x: 905, z: 300 }, ytTag2: { x: 905, z: 382 }, database: { x: 900, z: 40 }, sqlcard: { x: 900, z: 190 }, browser: { x: -470, z: -40 }, queue: { x: -470, z: 70 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
   kernel: { x: -110, z: -150 },
 };
 function persist(k, chapter) {
@@ -109,6 +109,17 @@ function persist(k, chapter) {
   if (!after('sql')) return;
   sqlNodes(k);
   for (const [ch, v] of [['dropA', 1], ['sweep', .4], ['hops', 3], ['likes', 43], ['ok', 1]]) k.set('database', ch, 0, v);
+  if (!after('python')) return;
+  pyNodes(k);
+  k.set('race', 'ride', 0, 1); k.set('crate', 'step', 0, 5); k.set('crate', 'tally', 0, 1); k.set('model', 'learn', 0, 1); k.set('silicon', 'faint', 0, 1);
+}
+function pyNodes(k) {
+  k.add({ id: 'race', type: 'race', about: 'C and Python counting to a million.', at: PLACES.race });
+  k.add({ id: 'podium', type: 'podium', about: 'The most popular languages.', at: PLACES.podium });
+  k.add({ id: 'crate', type: 'crate', about: 'Forty-one in C and in Python.', at: PLACES.crate });
+  k.add({ id: 'pycard', type: 'codecard', about: 'Three lines of Python.', params: { logo: 'python-logo', tag: 'Python', lines: ['likes = load("likes")', 'model.train(likes)', 'feed = model.rank(videos)'], size: 9 }, at: PLACES.pycard });
+  k.add({ id: 'slab', type: 'slab', about: 'NumPy and PyTorch, written in C and C++.', at: PLACES.slab });
+  k.add({ id: 'model', type: 'model', about: 'The recommendation model.', at: PLACES.model });
 }
 function sqlNodes(k) {
   k.add({ id: 'database', type: 'database', about: 'The database: a table of videos with its planner and index.', at: PLACES.database });
@@ -860,5 +871,63 @@ CHAPTERS.sql = (k) => {
   k.panel({ on: [D, 'holds'], off: [D, 'You'], x: 1150, y: 640, w: 410, n: '', tone: 'right', title: 'The row is held', lines: ['two likes, one after the other'] });
 };
 CHAPTERS.sql.moments = (k) => [k.at(['where-it-lives', 'internet.']).t, k.at(['where-it-lives', 'count.']).t, k.at(['where-it-lives', 'want.']).t + .5, k.at(['it-decides-how', 'how.']).t, k.at(['it-decides-how', 'video.']).t, k.at(['it-decides-how', 'hops.']).t + .4, k.at(['it-decides-how', 'collide.']).t + .4, k.at(['it-decides-how', 'here.']).t, k.at(['it-decides-how', 'steps.']).t + .3];
+
+CHAPTERS.python = (k) => {
+  const S = 'the-slow-one', B = 'boxes', W = 'the-steering-wheel', T = 'what-your-like-teaches';
+  const TOP = O([DESK.stack.x - 15, 0, DESK.stack.z - 60], -4, 62, 620);
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through Python.', at: { x: 0, y: 0 }, params: { orbit: TOP } });
+  persist(k, 'python'); pyNodes(k);
+  k.add({ id: 'fifty', type: 'numeral', about: 'Fifty times slower.', params: { text: '50×', size: 44, tone: 'wrong', w: 90 }, at: { x: PLACES.race.x - 40, z: PLACES.race.z - 92 } });
+  k.add({ id: 'ytTag2', type: 'callout', about: 'YouTube\'s first version.', params: { logo: 'youtube-logo', lw: 2.6, word: '2005 · Python', w: 170, d: 34 }, at: PLACES.ytTag2 });
+  k.add({ id: 'pyline', type: 'route', about: 'The thick line from train() down into the fast code.', params: { points: [[0, 0], [0, 60]], col: 'signal', r: 1.6, gap: 3 }, at: { x: PLACES.pycard.x + 30, z: PLACES.pycard.z + 6 } });
+  k.add({ id: 'toModel', type: 'route', about: 'Your like, from the table into the model.', params: { points: [[0, 0], [30, 0], [30, 260], [-25, 260]], col: 'signal', r: 1, dotR: 3.4 }, at: { x: PLACES.database.x + 115, z: PLACES.database.z - 23 } });
+  for (const id of ['race', 'podium', 'crate', 'pycard', 'slab', 'model']) hidden(k, id);
+  k.set('fifty', 'on', 0, 0); k.set('ytTag2', 'on', 0, 0); k.set('pyline', 'draw', 0, 0); k.set('toModel', 'draw', 0, 0);
+  k.set('race', 'run', 0, 0); k.set('podium', 'on', 0, 0); k.set('crate', 'step', 0, 0);
+  // the slow one: two lanes counting to a million; C across at once, Python creeping; 50×; the podium beside it
+  const RACEV = O([PLACES.race.x + 70, 0, PLACES.race.z - 25], -4, 62, 720);
+  k.camTo([S, 'Now'], RACEV, 2);
+  k.keys('race', 'at.a', [S, 'strangest'], .05, [[0, 1], [1, 1]]);
+  k.drive('race', 'run', [S, 'simple'], 0, 1, 3.6, 'linear');
+  k.drive('fifty', 'on', [S, 'fifty'], 0, 1, .4);
+  k.keys('podium', 'at.a', [S, 'popular'], .05, [[0, 1], [1, 1]]); k.drive('podium', 'on', [S, 'popular'], 0, 1, .8);
+  // everything is a box: forty-one in C, four cells; in Python, a crate with its paperwork
+  const BOXV = O([PLACES.crate.x + 10, 0, PLACES.crate.z - 5], -4, 62, 720);
+  k.camTo([B, 'Here\'s'], BOXV, 1.6); k.drive('fifty', 'on', [B, 'Here\'s'], 1, 0, .3);
+  k.keys('crate', 'at.a', [B, 'Here\'s'], .05, [[0, 1], [1, 1]]); k.set('crate', 'build', 0, 0);
+  [['four', 1], ['box:', 2], ['value,', 3], ['kind', 4], ['using', 5], ['add', 6]].forEach(([w, n]) => k.set('crate', 'build', [B, w], n));
+  // to add one: the lid, the label, the lookup, the add, a new box; dozens of steps
+  [['opens', 1], ['reads', 2], ['looks', 3], ['does', 4], ['packs', 5]].forEach(([w, n]) => k.set('crate', 'step', [B, w], n));
+  k.drive('crate', 'steps', [B, 'opens'], 0, 30, 9.6, 'linear');
+  k.set('crate', 'tally', [B, 'Dozens'], 1);
+  // the steering wheel: three short lines of Python; train() hands the real work down to C and C++, at full speed
+  const WHEEL = O([PLACES.pycard.x + 10, 0, PLACES.pycard.z + 45], -4, 62, 600);
+  k.camTo([W, 'So'], RACEV, 1.4);
+  k.camTo([W, 'heavy'], WHEEL, 1.6);
+  k.keys('pycard', 'at.a', [W, 'few'], .3, [[0, 0], [1, 1]]); k.keys('slab', 'at.a', [W, 'few'], .3, [[0, 0], [1, 1]]);
+  k.set('pycard', 'glow', [W, 'hand'], 1); k.drive('pyline', 'draw', [W, 'hand'], 0, 1, .6, 'eout'); k.set('slab', 'busy', [W, 'libraries'], 1);
+  // the race again: Python's bar rides on C's; they finish almost together
+  k.camTo([W, 'steering'], RACEV, 1.4);
+  k.drive('race', 'ride', [W, 'steering'], 0, 1, 2.4);
+  k.set('pycard', 'glow', [W, 'Quick'], -1);
+  // what your like teaches: this video's 42 leaves the table as a dot into the model; weights shift as the likes pass
+  const MODV = O([PLACES.model.x + 20, 0, PLACES.model.z + 25], -4, 60, 920);
+  k.camTo([T, 'And'], MODV, 1.8);
+  k.keys('model', 'at.a', [T, 'Together'], .3, [[0, 0], [1, 1]]);
+  k.drive('toModel', 'draw', [T, 'Together'], 0, 1, .6, 'eout'); k.set('toModel', 'dot', [T, 'Together'], 1); k.drive('toModel', 'k', [T, 'Together'], 0, 1, 1.4, 'eio'); k.set('toModel', 'dot', [T, 'lesson'], 0);
+  k.drive('model', 'flow', [T, 'becomes'], 0, 3, 8, 'linear'); k.drive('model', 'learn', [T, 'lesson'], 0, 1, 5);
+  k.drive('ytTag2', 'on', [T, 'YouTube\'s'], 0, 1, .4, 'eout');
+  // the stack: the seventh card fills; the column is full, the tall outline beside it still empty
+  k.camTo([T, 'Today,'], TOP, 1.6);
+  k.drive('stack', 'filled', [T, 'trained'], 8, 9, .8);
+  // but the heavy lifting goes to a very different kind of chip: back to the silicon; the block of tiny cells takes a faint light
+  k.camTo([T, 'But'], O([DESK.silicon.x - 35, 0, DESK.silicon.z - 70], -4, 60, 520), 2);
+  k.drive('silicon', 'faint', [T, 'different'], 0, 1, 1.2); k.set('silicon', 'labels', [T, 'But'], 0); k.set('silicon', 'focus', [T, 'But'], 0);
+
+  k.panel({ on: [S, 'popular'], off: [B, 'Here\'s'], x: 1100, y: 720, w: 440, n: '', title: 'Slowest and most popular', lines: ['the same logo on both'] });
+  k.panel({ on: [B, 'box:'], off: [B, 'opens'], x: 1100, y: 60, w: 440, n: '', title: 'Everything is a box', lines: ['the value, plus paperwork about it'] });
+  k.panel({ on: [W, 'hand'], off: [W, 'steering'], x: 60, y: 60, w: 440, n: '', title: 'The steering wheel', lines: ['not the engine'] });
+};
+CHAPTERS.python.moments = (k) => [k.at(['the-slow-one', 'slower']).t + .5, k.at(['the-slow-one', 'world.']).t, k.at(['boxes', 'it.']).t, k.at(['boxes', 'works']).t, k.at(['boxes', 'add.']).t, k.at(['the-steering-wheel', 'speed.']).t, k.at(['the-steering-wheel', 'is.']).t, k.at(['what-your-like-teaches', 'watch.']).t, k.at(['what-your-like-teaches', 'it.']).t, k.at(['what-your-like-teaches', 'chip.']).t + .3];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

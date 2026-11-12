@@ -55,8 +55,10 @@ export function takeKit(chapter) {
   const word = (scene, text, nth = 0) => {
     const want = text.split(/\s+/).map(norm), list = W[scene];
     if (!list) throw new Error(`No scene "${scene}" in ${chapter}.`);
-    let hit = -1, seen = 0;
-    for (let i = 0; i < list.length; i++) if (want.every((w, k) => list[i + k] && norm(list[i + k].said) === w && list[i + k].part === list[i].part)) { if (seen++ === nth) { hit = i; break; } }
+    // a cue's capitals count first ("The" is not "the"), then any case
+    const exact = text.split(/\s+/).map(w => w.replace(/[^A-Za-z0-9%×]+/g, ''));
+    const find = (same) => { let seen = 0; for (let i = 0; i < list.length; i++) if (want.every((w, k) => list[i + k] && (same ? list[i + k].said.replace(/[^A-Za-z0-9%×]+/g, '') === exact[k] : norm(list[i + k].said) === w) && list[i + k].part === list[i].part)) { if (seen++ === nth) return i; } return -1; };
+    let hit = find(true); if (hit < 0) hit = find(false);
     if (hit < 0) throw new Error(`"${text}" is not spoken in ${scene} (${list.map(x => x.said).join(' ')}).`);
     return list[hit];
   };

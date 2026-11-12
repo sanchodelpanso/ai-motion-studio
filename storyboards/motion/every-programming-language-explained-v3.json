@@ -451,6 +451,11 @@
      "default": 0,
      "about": "the GPU's tiny cores light in a wave from the left, 0 → 1"
     },
+    "faint": {
+     "kind": "number",
+     "default": 0,
+     "about": "the GPU block takes a faint light, 0 → 1"
+    },
     "stamp": {
      "kind": "number",
      "default": 0,
@@ -1770,6 +1775,146 @@
      "about": "over 0.5 its count green"
     }
    }
+  },
+  "race": {
+   "code": {
+    "file": "race.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794442553797
+   },
+   "about": "Two lanes counting to a million: C across at once, Python creeping; later Python riding on C.",
+   "size": [
+    190,
+    62
+   ],
+   "params": {},
+   "channels": {
+    "run": {
+     "kind": "number",
+     "default": 1,
+     "about": "the race, 0 → 1"
+    },
+    "ride": {
+     "kind": "number",
+     "default": 0,
+     "about": "Python riding on C, 0 → 1"
+    }
+   }
+  },
+  "podium": {
+   "code": {
+    "file": "podium.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794442553797
+   },
+   "about": "A podium card: Python on the first step, the index and month under it.",
+   "size": [
+    120,
+    86
+   ],
+   "params": {},
+   "channels": {
+    "on": {
+     "kind": "number",
+     "default": 1,
+     "about": "the steps rise, 0 → 1"
+    }
+   }
+  },
+  "crate": {
+   "code": {
+    "file": "crate.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794442553797
+   },
+   "about": "Forty-one in C (four cells) beside forty-one in Python (a crate of 28 cells with its paperwork), acting out one add.",
+   "size": [
+    220,
+    110
+   ],
+   "params": {},
+   "channels": {
+    "build": {
+     "kind": "number",
+     "default": 6,
+     "about": "built on the words: 1 C, 2 the box, 3 VALUE, 4 KIND, 5 USED BY, 6 the lookup"
+    },
+    "step": {
+     "kind": "number",
+     "default": 0,
+     "about": "0 → 5: lid, label, lookup, add, new box"
+    },
+    "steps": {
+     "kind": "number",
+     "default": 0,
+     "about": "the step counter"
+    },
+    "tally": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 C 1 STEP · PYTHON 30 STEPS"
+    }
+   }
+  },
+  "slab": {
+   "code": {
+    "file": "slab.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794442553797
+   },
+   "about": "The fast code under Python: a slab with NumPy and PyTorch, written in C and C++.",
+   "size": [
+    170,
+    46
+   ],
+   "params": {},
+   "channels": {
+    "busy": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 running at full speed"
+    }
+   }
+  },
+  "model": {
+   "code": {
+    "file": "model.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794442553797
+   },
+   "about": "The recommendation model as a grid of small weights, a stream of likes flowing in, weights shifting tint.",
+   "size": [
+    170,
+    96
+   ],
+   "params": {},
+   "channels": {
+    "flow": {
+     "kind": "number",
+     "default": 0,
+     "about": "the stream of likes"
+    },
+    "learn": {
+     "kind": "number",
+     "default": 0,
+     "about": "weights shifted, 0 → 1"
+    },
+    "fire": {
+     "kind": "number",
+     "default": 0,
+     "about": "over 0.5 every weight lit"
+    }
+   }
   }
  },
  "sequences": {
@@ -1986,7 +2131,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 584
      },
      "about": "dc-go"
@@ -2002,7 +2147,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 645
      },
      "about": "dc-sql"
@@ -2019,7 +2164,7 @@
      },
      "at": {
       "y": 0,
-      "z": -86,
+      "z": -100,
       "x": 718
      },
      "about": "dc-py"
@@ -5412,7 +5557,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794438165496,
+    "at": 1794442454504,
     "notes": "Chapter hook as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -9589,7 +9734,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794441399904,
+    "at": 1794442454543,
     "notes": "Chapter machine as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -13229,7 +13374,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794441399939,
+    "at": 1794442454565,
     "notes": "Chapter c as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -15507,15 +15652,15 @@
      "start": {
       "part": "p1301",
       "scene": "things-not-numbers",
-      "word": 3,
-      "said": "a",
+      "word": 7,
+      "said": "A",
       "lead": 0,
       "by": "hand",
-      "at": 1.501
+      "at": 3.562
      },
      "length": 0.05,
      "by": "hand",
-     "moment": "things-not-numbers/p1301/3",
+     "moment": "things-not-numbers/p1301/7",
      "verb": "keys",
      "keys": [
       [
@@ -15535,15 +15680,15 @@
      "start": {
       "part": "p1301",
       "scene": "things-not-numbers",
-      "word": 3,
-      "said": "a",
+      "word": 7,
+      "said": "A",
       "lead": 0,
       "by": "hand",
-      "at": 1.501
+      "at": 3.562
      },
      "length": 1.4,
      "by": "hand",
-     "moment": "things-not-numbers/p1301/3",
+     "moment": "things-not-numbers/p1301/7",
      "verb": "keys",
      "keys": [
       [
@@ -16448,7 +16593,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794441399955,
+    "at": 1794442454584,
     "notes": "Chapter cpp as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -20469,7 +20614,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794441399973,
+    "at": 1794442454603,
     "notes": "Chapter managed as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -26551,7 +26696,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794441399991,
+    "at": 1794442454623,
     "notes": "Chapter rust as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -31061,7 +31206,7 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794441981403,
+    "at": 1794442454645,
     "notes": "Chapter js as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
@@ -34935,11 +35080,4253 @@
    ],
    "made": {
     "by": "hand",
-    "at": 1794442437956,
+    "at": 1794442454662,
     "notes": "Chapter sql as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
    },
    "overlay": {
     "file": "where-it-lives@ch/overlay.js"
+   }
+  },
+  "the-slow-one@ch": {
+   "scene": "the-slow-one",
+   "span": [
+    "the-slow-one",
+    "boxes",
+    "the-steering-wheel",
+    "what-your-like-teaches"
+   ],
+   "length": 86.473,
+   "dim": "3d",
+   "transition": {
+    "kind": "cut",
+    "length": 0
+   },
+   "instances": [
+    {
+     "y": 0,
+     "id": "camera",
+     "type": "camera",
+     "about": "One camera through Python.",
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": 0
+     },
+     "params": {
+      "orbit": [
+       -265,
+       0,
+       -60,
+       -4,
+       62,
+       620,
+       14
+      ]
+     }
+    },
+    {
+     "y": 0,
+     "id": "phone",
+     "type": "phone",
+     "about": "The phone, apart.",
+     "params": {
+      "explode": [
+       -8,
+       58,
+       -26
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": 0
+     }
+    },
+    {
+     "y": 0,
+     "id": "silicon",
+     "type": "silicon",
+     "about": "The silicon, drawn out on the paper.",
+     "params": {
+      "from": [
+       -208,
+       61.8,
+       -40
+      ],
+      "home": [
+       210,
+       0,
+       -30
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -30,
+      "x": 210
+     }
+    },
+    {
+     "y": 0,
+     "id": "stack",
+     "type": "stack",
+     "about": "The stack: the map.",
+     "at": {
+      "y": 0,
+      "z": 0,
+      "x": -250
+     }
+    },
+    {
+     "y": 0,
+     "id": "dot",
+     "type": "like",
+     "about": "The like.",
+     "params": {
+      "r": 1.8
+     },
+     "at": {
+      "y": 61.6,
+      "z": -56,
+      "x": 1
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-swift",
+     "type": "callout",
+     "about": "Swift at the display.",
+     "params": {
+      "logo": "swift-logo",
+      "word": "Swift",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 183.5,
+      "z": -78,
+      "x": -140
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-cpp",
+     "type": "callout",
+     "about": "C++ at the frame.",
+     "params": {
+      "logo": "c-logo",
+      "word": "C++",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 124.8,
+      "z": -42,
+      "x": -132
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-c",
+     "type": "callout",
+     "about": "C at the logic board.",
+     "params": {
+      "logo": "c-logo-2",
+      "word": "C",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 60.4,
+      "z": -52,
+      "x": -124
+     }
+    },
+    {
+     "y": 0,
+     "id": "t-asm",
+     "type": "callout",
+     "about": "ASM at the logic board.",
+     "params": {
+      "word": "ASM",
+      "w": 84,
+      "d": 32,
+      "to": [
+       78,
+       0,
+       0
+      ]
+     },
+     "at": {
+      "y": 60.4,
+      "z": 4,
+      "x": -124
+     }
+    },
+    {
+     "y": 0,
+     "id": "dc",
+     "type": "datacentre",
+     "about": "The data centre, far away.",
+     "at": {
+      "y": 0,
+      "z": -150,
+      "x": 640
+     }
+    },
+    {
+     "y": 0,
+     "id": "dc-go",
+     "type": "callout",
+     "params": {
+      "logo": "go-logo",
+      "word": "Go",
+      "w": 62,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 584
+     },
+     "about": "dc-go"
+    },
+    {
+     "y": 0,
+     "id": "dc-sql",
+     "type": "callout",
+     "params": {
+      "word": "SQL",
+      "w": 50,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 645
+     },
+     "about": "dc-sql"
+    },
+    {
+     "y": 0,
+     "id": "dc-py",
+     "type": "callout",
+     "params": {
+      "logo": "python-logo",
+      "word": "Python",
+      "w": 84,
+      "d": 28
+     },
+     "at": {
+      "y": 0,
+      "z": -100,
+      "x": 718
+     },
+     "about": "dc-py"
+    },
+    {
+     "y": 0,
+     "id": "road",
+     "type": "route",
+     "about": "The like's road from the antenna to the data centre.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        -56
+       ],
+       [
+        546,
+        -56
+       ]
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -66,
+      "x": 34
+     }
+    },
+    {
+     "y": 0,
+     "id": "memory",
+     "type": "memtable",
+     "about": "The memory table: the memory package unfolded.",
+     "params": {
+      "rows": [
+       [
+        "38",
+        "00000000",
+        ""
+       ],
+       [
+        "39",
+        "01011000",
+        ""
+       ],
+       [
+        "40",
+        "11100101",
+        ""
+       ],
+       [
+        "41",
+        "10001011",
+        ""
+       ],
+       [
+        "42",
+        "11100100",
+        ""
+       ],
+       [
+        "43",
+        "00000000",
+        ""
+       ],
+       [
+        "44",
+        "00101001",
+        "41"
+       ],
+       [
+        "45",
+        "00101010",
+        "42"
+       ],
+       [
+        "46",
+        "01111001",
+        "you"
+       ],
+       [
+        "47",
+        "01110110",
+        "vid"
+       ],
+       [
+        "48",
+        "00001001",
+        "9:41"
+       ],
+       [
+        "49",
+        "00000000",
+        ""
+       ]
+      ],
+      "blocks": [
+       [
+        2,
+        3,
+        "MACHINE CODE",
+        "grey"
+       ],
+       [
+        6,
+        1,
+        "LIKES",
+        ""
+       ]
+      ],
+      "edits": [
+       [
+        6,
+        "00101010",
+        "42"
+       ]
+      ],
+      "states": [
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ]
+       ],
+       [
+        [
+         7,
+         "01000111",
+         "G"
+        ],
+        [
+         8,
+         "01110010",
+         "r"
+        ],
+        [
+         9,
+         "01100101",
+         "e"
+        ],
+        [
+         10,
+         "01100001",
+         "a"
+        ]
+       ],
+       [
+        [
+         7,
+         "01000111",
+         "G"
+        ],
+        [
+         8,
+         "01110010",
+         "r"
+        ],
+        [
+         9,
+         "01100110",
+         "f"
+        ],
+        [
+         10,
+         "01100001",
+         "a"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "01011000",
+         "old"
+        ],
+        [
+         11,
+         "01110100",
+         "tmp"
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         1,
+         "00000000",
+         ""
+        ],
+        [
+         11,
+         "00000000",
+         ""
+        ]
+       ],
+       [
+        [
+         7,
+         "00101010",
+         "42"
+        ],
+        [
+         8,
+         "01111001",
+         "you"
+        ],
+        [
+         9,
+         "01110110",
+         "vid"
+        ],
+        [
+         10,
+         "00001001",
+         "9:41"
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ]
+       ],
+       [
+        [
+         7,
+         "00000000",
+         ""
+        ],
+        [
+         8,
+         "00000000",
+         ""
+        ],
+        [
+         9,
+         "00000000",
+         ""
+        ],
+        [
+         10,
+         "00000000",
+         ""
+        ],
+        [
+         0,
+         "01000111",
+         "Gr"
+        ],
+        [
+         1,
+         "01100101",
+         "ea"
+        ],
+        [
+         6,
+         "00101011",
+         "43"
+        ]
+       ]
+      ],
+      "blockSets": [
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "A STRANGER'S MESSAGE",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         7,
+         4,
+         "YOUR LIKE",
+         "signal"
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ],
+       [
+        [
+         2,
+         3,
+         "MACHINE CODE",
+         "grey"
+        ],
+        [
+         6,
+         1,
+         "LIKES",
+         ""
+        ],
+        [
+         0,
+         2,
+         "STRANGER",
+         "blue"
+        ]
+       ]
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 445
+     }
+    },
+    {
+     "y": 0,
+     "id": "counter",
+     "type": "counter",
+     "about": "The counter plate.",
+     "at": {
+      "y": 0,
+      "z": 72,
+      "x": 300
+     }
+    },
+    {
+     "y": 0,
+     "id": "bus",
+     "type": "route",
+     "about": "The bus from memory into Core 1.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        -22,
+        0
+       ],
+       [
+        -22,
+        141
+       ],
+       [
+        -209,
+        141
+       ],
+       [
+        -209,
+        93
+       ]
+      ],
+      "col": "signal",
+      "r": 0.9,
+      "gap": 2.8,
+      "dotR": 2
+     },
+     "at": {
+      "y": 0,
+      "z": -46,
+      "x": 345
+     }
+    },
+    {
+     "y": 0,
+     "id": "inset",
+     "type": "inset",
+     "about": "The phone inset.",
+     "at": {
+      "y": 0,
+      "z": -212,
+      "x": 360
+     }
+    },
+    {
+     "y": 0,
+     "id": "sheet",
+     "type": "sheet",
+     "about": "The coding sheet.",
+     "params": {
+      "rows": [
+       "11100101",
+       "10001011",
+       "11100100",
+       "01011000",
+       "11010010",
+       "00101001",
+       "10110000",
+       "01100001"
+      ],
+      "first": 40
+     },
+     "at": {
+      "y": 0,
+      "z": 155,
+      "x": 475
+     }
+    },
+    {
+     "y": 0,
+     "id": "listing",
+     "type": "codecard",
+     "about": "The ARM listing.",
+     "params": {
+      "tag": "ARM assembly",
+      "lines": [
+       "LDR w1, [x0]",
+       "ADD w1, w1, #1",
+       "STR w1, [x0]"
+      ],
+      "size": 8
+     },
+     "at": {
+      "y": 0,
+      "z": 165,
+      "x": 185
+     }
+    },
+    {
+     "y": 0,
+     "id": "asm",
+     "type": "assembler",
+     "about": "The assembler.",
+     "params": {
+      "words": [
+       "ADD",
+       "LDR",
+       "STR"
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 160,
+      "x": 322
+     }
+    },
+    {
+     "y": 0,
+     "id": "feed",
+     "type": "route",
+     "about": "The assembler's cells to memory.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        -194
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 160,
+      "x": 380
+     }
+    },
+    {
+     "y": 0,
+     "id": "two",
+     "type": "chipcompare",
+     "about": "Two chip families, a drawing.",
+     "at": {
+      "y": 0,
+      "z": -178,
+      "x": 205
+     }
+    },
+    {
+     "y": 0,
+     "id": "ccard",
+     "type": "codecard",
+     "about": "The line of C.",
+     "params": {
+      "logo": "c-logo-2",
+      "tag": "C",
+      "lines": [
+       "likes = likes + 1;",
+       "free(like);"
+      ],
+      "size": 11
+     },
+     "at": {
+      "y": 0,
+      "z": 255,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "bell",
+     "type": "callout",
+     "about": "When and where C was made.",
+     "params": {
+      "logo": "bell-labs-logo",
+      "lw": 3.2,
+      "word": "1972",
+      "word2": "1985",
+      "w": 130,
+      "d": 34
+     },
+     "at": {
+      "y": 0,
+      "z": 312,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "compiler",
+     "type": "compiler",
+     "about": "The compiler: the chapter's machine, on the paper for the rest of the video.",
+     "at": {
+      "y": 0,
+      "z": 252,
+      "x": 40
+     }
+    },
+    {
+     "y": 0,
+     "id": "exitA",
+     "type": "route",
+     "about": "The compiler's first exit, to the phone's chip.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        -114
+       ],
+       [
+        -80,
+        -114
+       ],
+       [
+        -80,
+        -150
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 204,
+      "x": 100
+     }
+    },
+    {
+     "y": 0,
+     "id": "exitB",
+     "type": "route",
+     "about": "The compiler's second exit, to the Intel column.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        400,
+        0
+       ],
+       [
+        400,
+        -382
+       ],
+       [
+        155,
+        -382
+       ],
+       [
+        155,
+        -398
+       ],
+       [
+        55,
+        -398
+       ]
+      ],
+      "col": "signal",
+      "r": 0.8
+     },
+     "at": {
+      "y": 0,
+      "z": 266,
+      "x": 190
+     }
+    },
+    {
+     "y": 0,
+     "id": "note",
+     "type": "note",
+     "about": "The note: a pointer, a locker number on a slip of paper.",
+     "params": {
+      "address": "47",
+      "to": [
+       -65,
+       18
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": 20,
+      "x": 610
+     }
+    },
+    {
+     "y": 0,
+     "id": "kernel",
+     "type": "callout",
+     "about": "The kernel: written in C.",
+     "params": {
+      "logo": "c-logo-2",
+      "word": "Kernel · written in C",
+      "w": 150,
+      "d": 34,
+      "to": [
+       100,
+       -9,
+       4
+      ]
+     },
+     "at": {
+      "y": 69.4,
+      "z": -78,
+      "x": -113
+     }
+    },
+    {
+     "y": 0,
+     "id": "os0",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "linux-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -170
+     }
+    },
+    {
+     "y": 0,
+     "id": "os1",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "android-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -132
+     }
+    },
+    {
+     "y": 0,
+     "id": "os2",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "apple-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -94
+     }
+    },
+    {
+     "y": 0,
+     "id": "os3",
+     "type": "callout",
+     "about": "An operating system whose core is C.",
+     "params": {
+      "logo": "windows-logo",
+      "word": "",
+      "w": 34,
+      "d": 34
+     },
+     "at": {
+      "y": 69.4,
+      "z": -40,
+      "x": -56
+     }
+    },
+    {
+     "y": 0,
+     "id": "spec",
+     "type": "spec",
+     "about": "The Video spec card: a thing, not numbers.",
+     "at": {
+      "y": 0,
+      "z": 400,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "match",
+     "type": "match",
+     "about": "FROM C and FROM C++: the same cells.",
+     "at": {
+      "y": 0,
+      "z": 340,
+      "x": 300
+     }
+    },
+    {
+     "y": 0,
+     "id": "runtime",
+     "type": "runtime",
+     "about": "The runtime: a rail on the memory table with its collector.",
+     "params": {
+      "keep": [
+       7,
+       8,
+       9,
+       10
+      ],
+      "drop": [
+       1,
+       11
+      ]
+     },
+     "at": {
+      "y": 0,
+      "z": -10,
+      "x": 553
+     }
+    },
+    {
+     "y": 0,
+     "id": "tabs",
+     "type": "tabs",
+     "about": "Java, C#, Kotlin, Go.",
+     "at": {
+      "y": 0,
+      "z": 520,
+      "x": -205
+     }
+    },
+    {
+     "y": 0,
+     "id": "strip",
+     "type": "strip",
+     "about": "The frame strip: time.",
+     "params": {
+      "drop": [
+       10,
+       11
+      ],
+      "barAt": 10
+     },
+     "at": {
+      "y": 0,
+      "z": -140,
+      "x": 470
+     }
+    },
+    {
+     "y": 0,
+     "id": "gauge",
+     "type": "gauge",
+     "about": "Memory: program and runtime.",
+     "at": {
+      "y": 0,
+      "z": 20,
+      "x": 690
+     }
+    },
+    {
+     "y": 0,
+     "id": "runners",
+     "type": "runners",
+     "about": "Go's runners at the data centre.",
+     "at": {
+      "y": 0,
+      "z": -150,
+      "x": 790
+     }
+    },
+    {
+     "y": 0,
+     "id": "rustcard",
+     "type": "codecard",
+     "about": "The program with two writers, in Rust; its corrections as versions.",
+     "params": {
+      "logo": "rust-logo",
+      "tag": "Rust",
+      "lines": [
+       "let a = &mut likes;",
+       "let b = &mut likes;",
+       "*a += 1;  *b += 1;"
+      ],
+      "versions": [
+       [
+        "let a = &mut likes;",
+        "// one writer only",
+        "*a += 1;  *b += 1;"
+       ],
+       [
+        "let a = &mut likes;",
+        "// one writer only",
+        "*a += 1;"
+       ],
+       [
+        "let a = &mut likes;",
+        "*a += 1;",
+        "drop(a);  // done"
+       ]
+      ],
+      "size": 9.5
+     },
+     "at": {
+      "y": 0,
+      "z": 395,
+      "x": -20
+     }
+    },
+    {
+     "y": 0,
+     "id": "life",
+     "type": "lifetime",
+     "about": "The note outliving its block.",
+     "at": {
+      "y": 0,
+      "z": 490,
+      "x": 120
+     }
+    },
+    {
+     "y": 0,
+     "id": "bars",
+     "type": "bars",
+     "about": "Android memory-safety bugs, 2019 → 2024.",
+     "at": {
+      "y": 0,
+      "z": 270,
+      "x": 700
+     }
+    },
+    {
+     "y": 0,
+     "id": "browser",
+     "type": "browser",
+     "about": "The browser card and its JavaScript engine.",
+     "at": {
+      "y": 0,
+      "z": -40,
+      "x": -470
+     }
+    },
+    {
+     "y": 0,
+     "id": "queue",
+     "type": "queue",
+     "about": "One runner, one queue.",
+     "at": {
+      "y": 0,
+      "z": 70,
+      "x": -470,
+      "sc": 1.5
+     }
+    },
+    {
+     "y": 0,
+     "id": "jscard",
+     "type": "codecard",
+     "about": "The JavaScript card, then TypeScript's.",
+     "params": {
+      "logo": "javascript-logo",
+      "tag": "JavaScript",
+      "lines": [
+       "likes = \"41\"",
+       "likes = likes + 1",
+       "→ \"411\""
+      ],
+      "result": "wrong",
+      "versions": [
+       [
+        "let likes: number = \"41\"",
+        "likes = likes + 1",
+        "→ ?"
+       ],
+       [
+        "let likes: number = 41",
+        "likes = likes + 1",
+        "→ 42"
+       ],
+       [
+        "let likes = 41",
+        "likes = likes + 1",
+        "→ 42"
+       ]
+      ],
+      "size": 10,
+      "w": 230
+     },
+     "at": {
+      "y": 0,
+      "z": -335,
+      "x": 330
+     }
+    },
+    {
+     "y": 0,
+     "id": "database",
+     "type": "database",
+     "about": "The database: a table of videos with its planner and index.",
+     "at": {
+      "y": 0,
+      "z": 40,
+      "x": 900
+     }
+    },
+    {
+     "y": 0,
+     "id": "sqlcard",
+     "type": "codecard",
+     "about": "One SQL statement: what you want, not how.",
+     "params": {
+      "tag": "SQL",
+      "lines": [
+       "UPDATE videos SET likes = likes + 1",
+       "WHERE id = 'this video'"
+      ],
+      "size": 9.5
+     },
+     "at": {
+      "y": 0,
+      "z": 190,
+      "x": 900
+     }
+    },
+    {
+     "y": 0,
+     "id": "race",
+     "type": "race",
+     "about": "C and Python counting to a million.",
+     "at": {
+      "y": 0,
+      "z": 720,
+      "x": 300
+     }
+    },
+    {
+     "y": 0,
+     "id": "podium",
+     "type": "podium",
+     "about": "The most popular languages.",
+     "at": {
+      "y": 0,
+      "z": 725,
+      "x": 490
+     }
+    },
+    {
+     "y": 0,
+     "id": "crate",
+     "type": "crate",
+     "about": "Forty-one in C and in Python.",
+     "at": {
+      "y": 0,
+      "z": 850,
+      "x": 320
+     }
+    },
+    {
+     "y": 0,
+     "id": "pycard",
+     "type": "codecard",
+     "about": "Three lines of Python.",
+     "params": {
+      "logo": "python-logo",
+      "tag": "Python",
+      "lines": [
+       "likes = load(\"likes\")",
+       "model.train(likes)",
+       "feed = model.rank(videos)"
+      ],
+      "size": 9
+     },
+     "at": {
+      "y": 0,
+      "z": 850,
+      "x": 600
+     }
+    },
+    {
+     "y": 0,
+     "id": "slab",
+     "type": "slab",
+     "about": "NumPy and PyTorch, written in C and C++.",
+     "at": {
+      "y": 0,
+      "z": 945,
+      "x": 600
+     }
+    },
+    {
+     "y": 0,
+     "id": "model",
+     "type": "model",
+     "about": "The recommendation model.",
+     "at": {
+      "y": 0,
+      "z": 300,
+      "x": 905
+     }
+    },
+    {
+     "y": 0,
+     "id": "fifty",
+     "type": "numeral",
+     "about": "Fifty times slower.",
+     "params": {
+      "text": "50×",
+      "size": 44,
+      "tone": "wrong",
+      "w": 90
+     },
+     "at": {
+      "y": 0,
+      "z": 628,
+      "x": 260
+     }
+    },
+    {
+     "y": 0,
+     "id": "ytTag2",
+     "type": "callout",
+     "about": "YouTube's first version.",
+     "params": {
+      "logo": "youtube-logo",
+      "lw": 2.6,
+      "word": "2005 · Python",
+      "w": 170,
+      "d": 34
+     },
+     "at": {
+      "y": 0,
+      "z": 382,
+      "x": 905
+     }
+    },
+    {
+     "y": 0,
+     "id": "pyline",
+     "type": "route",
+     "about": "The thick line from train() down into the fast code.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        60
+       ]
+      ],
+      "col": "signal",
+      "r": 1.6,
+      "gap": 3
+     },
+     "at": {
+      "y": 0,
+      "z": 856,
+      "x": 630
+     }
+    },
+    {
+     "y": 0,
+     "id": "toModel",
+     "type": "route",
+     "about": "Your like, from the table into the model.",
+     "params": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        30,
+        0
+       ],
+       [
+        30,
+        260
+       ],
+       [
+        -25,
+        260
+       ]
+      ],
+      "col": "signal",
+      "r": 1,
+      "dotR": 3.4
+     },
+     "at": {
+      "y": 0,
+      "z": 17,
+      "x": 1015
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "toModel-dot-rest",
+     "target": "toModel",
+     "verb": "drive",
+     "channel": "dot",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "slab-busy-rest",
+     "target": "slab",
+     "verb": "drive",
+     "channel": "busy",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "pycard-glow-rest",
+     "target": "pycard",
+     "verb": "drive",
+     "channel": "glow",
+     "from": -1,
+     "to": -1,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "crate-tally-rest",
+     "target": "crate",
+     "verb": "drive",
+     "channel": "tally",
+     "from": 0,
+     "to": 0,
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "ease": "linear",
+     "by": "hand",
+     "moment": "at-0"
+    },
+    {
+     "id": "phone-open-1",
+     "target": "phone",
+     "channel": "open",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-clear-2",
+     "target": "phone",
+     "channel": "clear",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-chip-3",
+     "target": "phone",
+     "channel": "chip",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-dieOut-4",
+     "target": "phone",
+     "channel": "dieOut",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-liked-5",
+     "target": "phone",
+     "channel": "liked",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-count-6",
+     "target": "phone",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-cells-7",
+     "target": "silicon",
+     "channel": "cells",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-pat-8",
+     "target": "silicon",
+     "channel": "pat",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-op-9",
+     "target": "silicon",
+     "channel": "op",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-a-10",
+     "target": "silicon",
+     "channel": "a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-b-11",
+     "target": "silicon",
+     "channel": "b",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-res-12",
+     "target": "silicon",
+     "channel": "res",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-path-13",
+     "target": "silicon",
+     "channel": "path",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-labels-14",
+     "target": "silicon",
+     "channel": "labels",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dot-on-15",
+     "target": "dot",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "t-swift-grey-16",
+     "target": "t-swift",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-cpp-grey-17",
+     "target": "t-cpp",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-c-grey-18",
+     "target": "t-c",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "t-asm-grey-19",
+     "target": "t-asm",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-go-grey-20",
+     "target": "dc-go",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-sql-grey-21",
+     "target": "dc-sql",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-py-grey-22",
+     "target": "dc-py",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-named-23",
+     "target": "stack",
+     "channel": "named",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "stack-filled-24",
+     "target": "stack",
+     "channel": "filled",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 8,
+     "to": 8,
+     "ease": "linear"
+    },
+    {
+     "id": "phone-memOut-25",
+     "target": "phone",
+     "channel": "memOut",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-edit-26",
+     "target": "memory",
+     "channel": "edit",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "counter-row-27",
+     "target": "counter",
+     "channel": "row",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "inset-count-28",
+     "target": "inset",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 42,
+     "to": 42,
+     "ease": "linear"
+    },
+    {
+     "id": "sheet-words-29",
+     "target": "sheet",
+     "channel": "words",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "bus-quiet-30",
+     "target": "bus",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "feed-quiet-31",
+     "target": "feed",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-run-32",
+     "target": "compiler",
+     "channel": "run",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-ok-33",
+     "target": "compiler",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "two-ok-34",
+     "target": "two",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-blk-35",
+     "target": "memory",
+     "channel": "blk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-36",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "note-stale-37",
+     "target": "note",
+     "channel": "stale",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "exitA-quiet-38",
+     "target": "exitA",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "exitB-quiet-39",
+     "target": "exitB",
+     "channel": "quiet",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "kernel-grey-40",
+     "target": "kernel",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os0-grey-41",
+     "target": "os0",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os1-grey-42",
+     "target": "os1",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os2-grey-43",
+     "target": "os2",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "os3-grey-44",
+     "target": "os3",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "bell-alt-45",
+     "target": "bell",
+     "channel": "alt",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-extra-46",
+     "target": "compiler",
+     "channel": "extra",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "note-harm-47",
+     "target": "note",
+     "channel": "harm",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-src-48",
+     "target": "compiler",
+     "channel": "src",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-dissolve-49",
+     "target": "compiler",
+     "channel": "dissolve",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-slide-50",
+     "target": "match",
+     "channel": "slide",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-ok-51",
+     "target": "match",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-obj-52",
+     "target": "match",
+     "channel": "obj",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "match-ghost-53",
+     "target": "match",
+     "channel": "ghost",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "runtime-walk-54",
+     "target": "runtime",
+     "channel": "walk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "runners-go-55",
+     "target": "runners",
+     "channel": "go",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1.3,
+     "to": 1.3,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-56",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 8,
+     "to": 8,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-blk-57",
+     "target": "memory",
+     "channel": "blk",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "note-harm-58",
+     "target": "note",
+     "channel": "harm",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "ccard-strike-59",
+     "target": "ccard",
+     "channel": "strike",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "dc-go-grey-60",
+     "target": "dc-go",
+     "channel": "grey",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-gate-61",
+     "target": "compiler",
+     "channel": "gate",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "compiler-pass-62",
+     "target": "compiler",
+     "channel": "pass",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "memory-state-63",
+     "target": "memory",
+     "channel": "state",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 9,
+     "to": 9,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-ver-64",
+     "target": "rustcard",
+     "channel": "ver",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "rustcard-fixes-65",
+     "target": "rustcard",
+     "channel": "fixes",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "runtime-off-66",
+     "target": "runtime",
+     "channel": "off",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-count-67",
+     "target": "browser",
+     "channel": "count",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 9,
+     "to": 9,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-hot-68",
+     "target": "browser",
+     "channel": "hot",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-stamp-69",
+     "target": "browser",
+     "channel": "stamp",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-skip-70",
+     "target": "browser",
+     "channel": "skip",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-speed-71",
+     "target": "browser",
+     "channel": "speed",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0.85,
+     "to": 0.85,
+     "ease": "linear"
+    },
+    {
+     "id": "browser-read-72",
+     "target": "browser",
+     "channel": "read",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "jscard-ver-73",
+     "target": "jscard",
+     "channel": "ver",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "jscard-fix-74",
+     "target": "jscard",
+     "channel": "fix",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "queue-done-75",
+     "target": "queue",
+     "channel": "done",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "queue-back-76",
+     "target": "queue",
+     "channel": "back",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "database-dropA-77",
+     "target": "database",
+     "channel": "dropA",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "database-sweep-78",
+     "target": "database",
+     "channel": "sweep",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0.4,
+     "to": 0.4,
+     "ease": "linear"
+    },
+    {
+     "id": "database-hops-79",
+     "target": "database",
+     "channel": "hops",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "database-likes-80",
+     "target": "database",
+     "channel": "likes",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 43,
+     "to": 43,
+     "ease": "linear"
+    },
+    {
+     "id": "database-ok-81",
+     "target": "database",
+     "channel": "ok",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "race-ata-82",
+     "target": "race",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "podium-ata-83",
+     "target": "podium",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "crate-ata-84",
+     "target": "crate",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "pycard-ata-85",
+     "target": "pycard",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "slab-ata-86",
+     "target": "slab",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "model-ata-87",
+     "target": "model",
+     "channel": "at.a",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "fifty-on-88",
+     "target": "fifty",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "ytTag2-on-89",
+     "target": "ytTag2",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "pyline-draw-90",
+     "target": "pyline",
+     "channel": "draw",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "toModel-draw-91",
+     "target": "toModel",
+     "channel": "draw",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "race-run-92",
+     "target": "race",
+     "channel": "run",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "podium-on-93",
+     "target": "podium",
+     "channel": "on",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-step-94",
+     "target": "crate",
+     "channel": "step",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-95",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3001",
+      "scene": "the-slow-one",
+      "word": 0,
+      "said": "Now",
+      "lead": 0,
+      "by": "hand",
+      "at": 0.12
+     },
+     "length": 2,
+     "by": "hand",
+     "moment": "the-slow-one/p3001/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        370,
+        0,
+        695,
+        -4,
+        62,
+        720,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "race-ata-96",
+     "target": "race",
+     "channel": "at.a",
+     "start": {
+      "part": "p3001",
+      "scene": "the-slow-one",
+      "word": 2,
+      "said": "strangest",
+      "lead": 0,
+      "by": "hand",
+      "at": 0.501
+     },
+     "length": 0.05,
+     "by": "hand",
+     "moment": "the-slow-one/p3001/2",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "race-run-97",
+     "target": "race",
+     "channel": "run",
+     "start": {
+      "part": "p3001",
+      "scene": "the-slow-one",
+      "word": 9,
+      "said": "simple",
+      "lead": 0,
+      "by": "hand",
+      "at": 2.923
+     },
+     "length": 3.6,
+     "by": "hand",
+     "moment": "the-slow-one/p3001/9",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "fifty-on-98",
+     "target": "fifty",
+     "channel": "on",
+     "start": {
+      "part": "p3001",
+      "scene": "the-slow-one",
+      "word": 14,
+      "said": "fifty",
+      "lead": 0,
+      "by": "hand",
+      "at": 4.846
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "the-slow-one/p3001/14",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "podium-ata-99",
+     "target": "podium",
+     "channel": "at.a",
+     "start": {
+      "part": "p3002",
+      "scene": "the-slow-one",
+      "word": 7,
+      "said": "popular",
+      "lead": 0,
+      "by": "hand",
+      "at": 9.438
+     },
+     "length": 0.05,
+     "by": "hand",
+     "moment": "the-slow-one/p3002/7",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "podium-on-100",
+     "target": "podium",
+     "channel": "on",
+     "start": {
+      "part": "p3002",
+      "scene": "the-slow-one",
+      "word": 7,
+      "said": "popular",
+      "lead": 0,
+      "by": "hand",
+      "at": 9.438
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "the-slow-one/p3002/7",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "camera-orbit-101",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3101",
+      "scene": "boxes",
+      "word": 0,
+      "said": "Here's",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.157
+     },
+     "length": 1.6,
+     "by": "hand",
+     "moment": "boxes/p3101/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        330,
+        0,
+        845,
+        -4,
+        62,
+        720,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "fifty-on-102",
+     "target": "fifty",
+     "channel": "on",
+     "start": {
+      "part": "p3101",
+      "scene": "boxes",
+      "word": 0,
+      "said": "Here's",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.157
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "boxes/p3101/0",
+     "verb": "drive",
+     "from": 1,
+     "to": 0,
+     "ease": "eio"
+    },
+    {
+     "id": "crate-ata-103",
+     "target": "crate",
+     "channel": "at.a",
+     "start": {
+      "part": "p3101",
+      "scene": "boxes",
+      "word": 0,
+      "said": "Here's",
+      "lead": 0,
+      "by": "hand",
+      "at": 12.157
+     },
+     "length": 0.05,
+     "by": "hand",
+     "moment": "boxes/p3101/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "crate-build-104",
+     "target": "crate",
+     "channel": "build",
+     "start": {
+      "at": 0
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "at-0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-build-105",
+     "target": "crate",
+     "channel": "build",
+     "start": {
+      "part": "p3101",
+      "scene": "boxes",
+      "word": 10,
+      "said": "four",
+      "lead": 0,
+      "by": "hand",
+      "at": 16.03
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3101/10",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-build-106",
+     "target": "crate",
+     "channel": "build",
+     "start": {
+      "part": "p3102",
+      "scene": "boxes",
+      "word": 5,
+      "said": "box:",
+      "lead": 0,
+      "by": "hand",
+      "at": 20.559
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3102/5",
+     "verb": "drive",
+     "from": 2,
+     "to": 2,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-build-107",
+     "target": "crate",
+     "channel": "build",
+     "start": {
+      "part": "p3102",
+      "scene": "boxes",
+      "word": 7,
+      "said": "value,",
+      "lead": 0,
+      "by": "hand",
+      "at": 21.761
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3102/7",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-build-108",
+     "target": "crate",
+     "channel": "build",
+     "start": {
+      "part": "p3102",
+      "scene": "boxes",
+      "word": 12,
+      "said": "kind",
+      "lead": 0,
+      "by": "hand",
+      "at": 23.983
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3102/12",
+     "verb": "drive",
+     "from": 4,
+     "to": 4,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-build-109",
+     "target": "crate",
+     "channel": "build",
+     "start": {
+      "part": "p3102",
+      "scene": "boxes",
+      "word": 19,
+      "said": "using",
+      "lead": 0,
+      "by": "hand",
+      "at": 25.605
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3102/19",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-build-110",
+     "target": "crate",
+     "channel": "build",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 1,
+      "said": "add",
+      "lead": 0,
+      "by": "hand",
+      "at": 26.686
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3103/1",
+     "verb": "drive",
+     "from": 6,
+     "to": 6,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-step-111",
+     "target": "crate",
+     "channel": "step",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 4,
+      "said": "opens",
+      "lead": 0,
+      "by": "hand",
+      "at": 28.067
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3103/4",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-step-112",
+     "target": "crate",
+     "channel": "step",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 7,
+      "said": "reads",
+      "lead": 0,
+      "by": "hand",
+      "at": 29.387
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3103/7",
+     "verb": "drive",
+     "from": 2,
+     "to": 2,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-step-113",
+     "target": "crate",
+     "channel": "step",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 10,
+      "said": "looks",
+      "lead": 0,
+      "by": "hand",
+      "at": 30.988
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3103/10",
+     "verb": "drive",
+     "from": 3,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-step-114",
+     "target": "crate",
+     "channel": "step",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 20,
+      "said": "does",
+      "lead": 0,
+      "by": "hand",
+      "at": 33.629
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3103/20",
+     "verb": "drive",
+     "from": 4,
+     "to": 4,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-step-115",
+     "target": "crate",
+     "channel": "step",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 23,
+      "said": "packs",
+      "lead": 0,
+      "by": "hand",
+      "at": 34.61
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3103/23",
+     "verb": "drive",
+     "from": 5,
+     "to": 5,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-steps-116",
+     "target": "crate",
+     "channel": "steps",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 4,
+      "said": "opens",
+      "lead": 0,
+      "by": "hand",
+      "at": 28.067
+     },
+     "length": 9.6,
+     "by": "hand",
+     "moment": "boxes/p3103/4",
+     "verb": "drive",
+     "from": 0,
+     "to": 30,
+     "ease": "linear"
+    },
+    {
+     "id": "crate-tally-117",
+     "target": "crate",
+     "channel": "tally",
+     "start": {
+      "part": "p3103",
+      "scene": "boxes",
+      "word": 30,
+      "said": "Dozens",
+      "lead": 0,
+      "by": "hand",
+      "at": 37.491
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "boxes/p3103/30",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-118",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3201",
+      "scene": "the-steering-wheel",
+      "word": 0,
+      "said": "So",
+      "lead": 0,
+      "by": "hand",
+      "at": 39.862
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3201/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        370,
+        0,
+        695,
+        -4,
+        62,
+        720,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "camera-orbit-119",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3201",
+      "scene": "the-steering-wheel",
+      "word": 11,
+      "said": "heavy",
+      "lead": 0,
+      "by": "hand",
+      "at": 43.848
+     },
+     "length": 1.6,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3201/11",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        610,
+        0,
+        895,
+        -4,
+        62,
+        600,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "pycard-ata-120",
+     "target": "pycard",
+     "channel": "at.a",
+     "start": {
+      "part": "p3202",
+      "scene": "the-steering-wheel",
+      "word": 1,
+      "said": "few",
+      "lead": 0,
+      "by": "hand",
+      "at": 45.671
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3202/1",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "slab-ata-121",
+     "target": "slab",
+     "channel": "at.a",
+     "start": {
+      "part": "p3202",
+      "scene": "the-steering-wheel",
+      "word": 1,
+      "said": "few",
+      "lead": 0,
+      "by": "hand",
+      "at": 45.671
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3202/1",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "pycard-glow-122",
+     "target": "pycard",
+     "channel": "glow",
+     "start": {
+      "part": "p3202",
+      "scene": "the-steering-wheel",
+      "word": 6,
+      "said": "hand",
+      "lead": 0,
+      "by": "hand",
+      "at": 47.515
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3202/6",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "pyline-draw-123",
+     "target": "pyline",
+     "channel": "draw",
+     "start": {
+      "part": "p3202",
+      "scene": "the-steering-wheel",
+      "word": 6,
+      "said": "hand",
+      "lead": 0,
+      "by": "hand",
+      "at": 47.515
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3202/6",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "slab-busy-124",
+     "target": "slab",
+     "channel": "busy",
+     "start": {
+      "part": "p3202",
+      "scene": "the-steering-wheel",
+      "word": 11,
+      "said": "libraries",
+      "lead": 0,
+      "by": "hand",
+      "at": 48.698
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3202/11",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-125",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3203",
+      "scene": "the-steering-wheel",
+      "word": 3,
+      "said": "steering",
+      "lead": 0,
+      "by": "hand",
+      "at": 54.753
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3203/3",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        370,
+        0,
+        695,
+        -4,
+        62,
+        720,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "race-ride-126",
+     "target": "race",
+     "channel": "ride",
+     "start": {
+      "part": "p3203",
+      "scene": "the-steering-wheel",
+      "word": 3,
+      "said": "steering",
+      "lead": 0,
+      "by": "hand",
+      "at": 54.753
+     },
+     "length": 2.4,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3203/3",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "pycard-glow-127",
+     "target": "pycard",
+     "channel": "glow",
+     "start": {
+      "part": "p3203",
+      "scene": "the-steering-wheel",
+      "word": 8,
+      "said": "Quick",
+      "lead": 0,
+      "by": "hand",
+      "at": 57.3
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "the-steering-wheel/p3203/8",
+     "verb": "drive",
+     "from": -1,
+     "to": -1,
+     "ease": "linear"
+    },
+    {
+     "id": "camera-orbit-128",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 0,
+      "said": "And",
+      "lead": 0,
+      "by": "hand",
+      "at": 62.743
+     },
+     "length": 1.8,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        925,
+        0,
+        325,
+        -4,
+        60,
+        920,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "model-ata-129",
+     "target": "model",
+     "channel": "at.a",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 8,
+      "said": "Together",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.665
+     },
+     "length": 0.3,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/8",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "toModel-draw-130",
+     "target": "toModel",
+     "channel": "draw",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 8,
+      "said": "Together",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.665
+     },
+     "length": 0.6,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/8",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "toModel-dot-131",
+     "target": "toModel",
+     "channel": "dot",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 8,
+      "said": "Together",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.665
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/8",
+     "verb": "drive",
+     "from": 1,
+     "to": 1,
+     "ease": "linear"
+    },
+    {
+     "id": "toModel-k-132",
+     "target": "toModel",
+     "channel": "k",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 8,
+      "said": "Together",
+      "lead": 0,
+      "by": "hand",
+      "at": 65.665
+     },
+     "length": 1.4,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/8",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "toModel-dot-133",
+     "target": "toModel",
+     "channel": "dot",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 16,
+      "said": "lesson",
+      "lead": 0,
+      "by": "hand",
+      "at": 68.548
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/16",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "model-flow-134",
+     "target": "model",
+     "channel": "flow",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 14,
+      "said": "becomes",
+      "lead": 0,
+      "by": "hand",
+      "at": 67.967
+     },
+     "length": 8,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/14",
+     "verb": "drive",
+     "from": 0,
+     "to": 3,
+     "ease": "linear"
+    },
+    {
+     "id": "model-learn-135",
+     "target": "model",
+     "channel": "learn",
+     "start": {
+      "part": "p3301",
+      "scene": "what-your-like-teaches",
+      "word": 16,
+      "said": "lesson",
+      "lead": 0,
+      "by": "hand",
+      "at": 68.548
+     },
+     "length": 5,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3301/16",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "ytTag2-on-136",
+     "target": "ytTag2",
+     "channel": "on",
+     "start": {
+      "part": "p3302",
+      "scene": "what-your-like-teaches",
+      "word": 0,
+      "said": "YouTube's",
+      "lead": 0,
+      "by": "hand",
+      "at": 72.371
+     },
+     "length": 0.4,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3302/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eout"
+    },
+    {
+     "id": "camera-orbit-137",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3302",
+      "scene": "what-your-like-teaches",
+      "word": 9,
+      "said": "Today,",
+      "lead": 0,
+      "by": "hand",
+      "at": 77.334
+     },
+     "length": 1.6,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3302/9",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        -265,
+        0,
+        -60,
+        -4,
+        62,
+        620,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "stack-filled-138",
+     "target": "stack",
+     "channel": "filled",
+     "start": {
+      "part": "p3302",
+      "scene": "what-your-like-teaches",
+      "word": 18,
+      "said": "trained",
+      "lead": 0,
+      "by": "hand",
+      "at": 80.456
+     },
+     "length": 0.8,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3302/18",
+     "verb": "drive",
+     "from": 8,
+     "to": 9,
+     "ease": "eio"
+    },
+    {
+     "id": "camera-orbit-139",
+     "target": "camera",
+     "channel": "orbit",
+     "start": {
+      "part": "p3303",
+      "scene": "what-your-like-teaches",
+      "word": 0,
+      "said": "But",
+      "lead": 0,
+      "by": "hand",
+      "at": 81.536
+     },
+     "length": 2,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3303/0",
+     "verb": "keys",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        175,
+        0,
+        -100,
+        -4,
+        60,
+        520,
+        14
+       ],
+       "eio"
+      ]
+     ]
+    },
+    {
+     "id": "silicon-faint-140",
+     "target": "silicon",
+     "channel": "faint",
+     "start": {
+      "part": "p3303",
+      "scene": "what-your-like-teaches",
+      "word": 11,
+      "said": "different",
+      "lead": 0,
+      "by": "hand",
+      "at": 84.941
+     },
+     "length": 1.2,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3303/11",
+     "verb": "drive",
+     "from": 0,
+     "to": 1,
+     "ease": "eio"
+    },
+    {
+     "id": "silicon-labels-141",
+     "target": "silicon",
+     "channel": "labels",
+     "start": {
+      "part": "p3303",
+      "scene": "what-your-like-teaches",
+      "word": 0,
+      "said": "But",
+      "lead": 0,
+      "by": "hand",
+      "at": 81.536
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3303/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    },
+    {
+     "id": "silicon-focus-142",
+     "target": "silicon",
+     "channel": "focus",
+     "start": {
+      "part": "p3303",
+      "scene": "what-your-like-teaches",
+      "word": 0,
+      "said": "But",
+      "lead": 0,
+      "by": "hand",
+      "at": 81.536
+     },
+     "length": 0.02,
+     "by": "hand",
+     "moment": "what-your-like-teaches/p3303/0",
+     "verb": "drive",
+     "from": 0,
+     "to": 0,
+     "ease": "linear"
+    }
+   ],
+   "made": {
+    "by": "hand",
+    "at": 1794442924953,
+    "notes": "Chapter python as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
+   },
+   "overlay": {
+    "file": "the-slow-one@ch/overlay.js"
    }
   }
  },
@@ -38201,6 +42588,10 @@
   "four-eleven": "ships-as-text@ch",
   "never-waits": "ships-as-text@ch",
   "where-it-lives": "where-it-lives@ch",
-  "it-decides-how": "where-it-lives@ch"
+  "it-decides-how": "where-it-lives@ch",
+  "the-slow-one": "the-slow-one@ch",
+  "boxes": "the-slow-one@ch",
+  "the-steering-wheel": "the-slow-one@ch",
+  "what-your-like-teaches": "the-slow-one@ch"
  }
 }

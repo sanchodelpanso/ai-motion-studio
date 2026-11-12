@@ -143,7 +143,7 @@ function setPath(dp, p, raw, sfx) {
   dp.input.visible = lab;
 }
 function update(g, p, ch) {
-  const u = g.userData;
+  const u = g.userData, raw = ch;
   setPath(u.dp1, p, ch, ''); setPath(u.dp2, p, ch, '2');
   u.t1.visible = (ch.tint1 ?? 0) > .02; u.t1.material.opacity = .3 * (ch.tint1 ?? 0);
   u.t2.visible = (ch.tint2 ?? 0) > .02; u.t2.material.opacity = .3 * (ch.tint2 ?? 0);
@@ -152,7 +152,7 @@ function update(g, p, ch) {
   const wave = Math.max(0, Math.min(1, ch.gpu ?? 0)), stamp = (ch.stamp ?? 0) > .5, ok = (ch.ok ?? 0) > .5;
   u.cells.forEach((cl, i) => {
     const litK = stamp ? 1 : Math.max(0, Math.min(1, (wave * (u.n.cols + 8) - cl.i - (cl.k % 3) * .4) / 6));
-    u.col.set('#5d6571').lerp(new THREE.Color(ok ? P.right : P.signal), litK);
+    u.col.set('#5d6571').lerp(new THREE.Color('#9aa4b2'), Math.max(0, Math.min(1, raw.faint ?? 0))).lerp(new THREE.Color(ok ? P.right : P.signal), litK);
     u.tiny.setColorAt(i, u.col);
   });
   if (u.tiny.instanceColor) u.tiny.instanceColor.needsUpdate = true;
