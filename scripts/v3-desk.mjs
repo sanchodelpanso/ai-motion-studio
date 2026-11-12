@@ -101,7 +101,7 @@ export const TYPES = {
       ['a', -1, 'the number in slot A (-1 none)'], ['b', -1, 'the number in slot B'], ['res', -1, 'the number in RESULT'],
       ['pat2', 0, 'Core 2\'s pattern'], ['cells2', 0, 'Core 2\'s cells set'], ['path2', 0, 'Core 2\'s lit path'], ['op2', 0, 'Core 2\'s op'], ['a2', -1, 'Core 2\'s A'], ['b2', -1, 'Core 2\'s B'], ['res2', -1, 'Core 2\'s RESULT'],
       ['tint1', 0, 'Core 1 tinted orange'], ['tint2', 0, 'Core 2 tinted blue'], ['focus', 0, 'all but Core 1 dimmed'], ['names', 0, 'CORE 1 / CORE 2 printed (over 0.5)'], ['labels', 1, 'Core 1\'s five labels (over 0.5)'], ['labels2', 0, 'Core 2\'s labels'], ['dash', 0, 'Core 1\'s RESULT a red dash (over 0.5)'], ['dash2', 0, 'Core 2\'s RESULT a red dash'],
-      ['gpu', 0, 'the GPU\'s tiny cores light in a wave from the left, 0 → 1'], ['faint', 0, 'the GPU block takes a faint light, 0 → 1'], ['stamp', 0, 'all the tiny cores lit at once (over 0.5)'], ['ok', 0, 'lit tiny cores green (over 0.5)'], ['gpuName', 0, 'the GPU callout (over 0.5)'], ['proj', 0, 'the projection lines from the chip, 0 → 1'],
+      ['gpu', 0, 'the GPU\'s tiny cores light in a wave from the left, 0 → 1'], ['faint', 0, 'the GPU block takes a faint light, 0 → 1'], ['pair', 0, 'over 0.5 two tiny cores that tried to wait on each other, grey'], ['stamp', 0, 'all the tiny cores lit at once (over 0.5)'], ['ok', 0, 'lit tiny cores green (over 0.5)'], ['gpuName', 0, 'the GPU callout (over 0.5)'], ['proj', 0, 'the projection lines from the chip, 0 → 1'],
     ].map(([k, d, a]) => [k, num(d, a)])),
   },
   memtable: {
@@ -133,12 +133,12 @@ export const TYPES = {
   pixels: {
     about: 'The display\'s pixel grid as a flat detail: the like\'s thumb in square pixels, filling from the bottom, or every pixel set in one frame.',
     size: [88, 88], params: { n: { kind: 'number', default: 20 }, cell: { kind: 'number', default: 4 } },
-    channels: { fill: num(0, 'the thumb filled from the bottom, 0 → 1'), stamp: num(0, 'over 0.5 every pixel set at once'), ok: num(0, 'over 0.5 a green frame') },
+    channels: { paint: num(0, 'one dot painting the pixels one by one, 0 → 1'), fill: num(0, 'the thumb filled from the bottom, 0 → 1'), stamp: num(0, 'over 0.5 every pixel set at once'), ok: num(0, 'over 0.5 a green frame') },
   },
   strip: {
     about: 'The frame strip: time as evenly spaced ticks, one per picture drawn; a missing tick is a dropped frame.',
     size: [140, 16], params: { n: { kind: 'number', default: 24 }, w: { kind: 'number', default: 140 }, drop: { kind: 'list', default: [], about: 'indices of dropped ticks' }, barAt: { kind: 'number', default: 10 } },
-    channels: { bar: num(0, 'the collector\'s walk as a grey bar over two ticks, 0 → 1'), shown: num(24, 'ticks drawn so far'), drops: num(0, 'over 0.5 the dropped ticks show as red gaps'), ok: num(0, 'over 0.5 every tick green') },
+    channels: { crawl: num(0, 'over 0.5 every tick after the first two missed (red rings): one core crawling'), bar: num(0, 'the collector\'s walk as a grey bar over two ticks, 0 → 1'), shown: num(24, 'ticks drawn so far'), drops: num(0, 'over 0.5 the dropped ticks show as red gaps'), ok: num(0, 'over 0.5 every tick green') },
   },
   stack: {
     about: 'The stack: the map, a column of trade cards (machine code, assembly, C, C++ | Rust, managed, JS/TS, Python, SQL at the top) and the GPU\'s tall card beside it; empty outlines fill in chapter by chapter.',
@@ -231,6 +231,7 @@ export const TYPES = {
   crate: { about: 'Forty-one in C (four cells) beside forty-one in Python (a crate of 28 cells with its paperwork), acting out one add.', size: [220, 110], params: {}, channels: { build: num(6, 'built on the words: 1 C, 2 the box, 3 VALUE, 4 KIND, 5 USED BY, 6 the lookup'), step: num(0, '0 → 5: lid, label, lookup, add, new box'), steps: num(0, 'the step counter'), tally: num(0, 'over 0.5 C 1 STEP · PYTHON 30 STEPS') } },
   slab: { about: 'The fast code under Python: a slab with NumPy and PyTorch, written in C and C++.', size: [170, 46], params: {}, channels: { busy: num(0, 'over 0.5 running at full speed') } },
   model: { about: 'The recommendation model as a grid of small weights, a stream of likes flowing in, weights shifting tint.', size: [170, 96], params: {}, channels: { flow: num(0, 'the stream of likes'), learn: num(0, 'weights shifted, 0 → 1'), fire: num(0, 'over 0.5 every weight lit') } },
+  gpufield: { about: 'The data centre full of GPUs: the block repeated as a tiled field in flat ink, tagged × 10,000.', size: [200, 110], params: {}, channels: { fill: num(1, 'the tiles drawn, 0 → 1'), fire: num(0, 'over 0.5 every tile lit') } },
 };
 
 // ── The key frames: production.heroShots, each a still request built from the desk ──

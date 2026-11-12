@@ -153,6 +153,7 @@ function update(g, p, ch) {
   u.cells.forEach((cl, i) => {
     const litK = stamp ? 1 : Math.max(0, Math.min(1, (wave * (u.n.cols + 8) - cl.i - (cl.k % 3) * .4) / 6));
     u.col.set('#5d6571').lerp(new THREE.Color('#9aa4b2'), Math.max(0, Math.min(1, raw.faint ?? 0))).lerp(new THREE.Color(ok ? P.right : P.signal), litK);
+    if ((raw.pair ?? 0) > .5 && cl.k === 7 && (cl.i === 17 || cl.i === 18)) u.col.set(P.wrong);
     u.tiny.setColorAt(i, u.col);
   });
   if (u.tiny.instanceColor) u.tiny.instanceColor.needsUpdate = true;

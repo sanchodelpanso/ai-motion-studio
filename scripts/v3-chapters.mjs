@@ -62,7 +62,7 @@ function afterHook(k) {
 const ORDER = ['hook', 'machine', 'c', 'cpp', 'managed', 'rust', 'js', 'sql', 'python', 'gpu', 'finale'];
 const hidden = (k, id) => k.keys(id, 'at.a', 0, .02, [[0, 0], [1, 0]]);
 export const PLACES = {
-  ccard: { x: -205, z: 255 }, race: { x: 300, z: 720 }, podium: { x: 490, z: 725 }, crate: { x: 320, z: 850 }, pycard: { x: 600, z: 850 }, slab: { x: 600, z: 945 }, model: { x: 905, z: 300 }, ytTag2: { x: 905, z: 382 }, database: { x: 900, z: 40 }, sqlcard: { x: 900, z: 190 }, browser: { x: -470, z: -40 }, queue: { x: -470, z: 70 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
+  ccard: { x: -205, z: 255 }, race: { x: 300, z: 720 }, podium: { x: 490, z: 725 }, crate: { x: 320, z: 850 }, pycard: { x: 600, z: 850 }, slab: { x: 600, z: 945 }, model: { x: 905, z: 300 }, field: { x: 640, z: -262 }, rank: { x: 830, z: -262 }, ytTag2: { x: 905, z: 382 }, database: { x: 900, z: 40 }, sqlcard: { x: 900, z: 190 }, browser: { x: -470, z: -40 }, queue: { x: -470, z: 70 }, rustcard: { x: -20, z: 395 }, err: { x: 175, z: 395 }, life: { x: 120, z: 490 }, bars: { x: 700, z: 270 }, uses: { x: 620, z: 170 }, tabs: { x: -205, z: 520 }, runtime: { x: 553, z: -10 }, strip: { x: 470, z: -140 }, gauge: { x: 690, z: 20 }, runners: { x: 790, z: -150 }, bell: { x: -205, z: 312 }, compiler: { x: 40, z: 252 }, spec: { x: -205, z: 400 }, match: { x: 300, z: 340 },
   kernel: { x: -110, z: -150 },
 };
 function persist(k, chapter) {
@@ -112,6 +112,16 @@ function persist(k, chapter) {
   if (!after('python')) return;
   pyNodes(k);
   k.set('race', 'ride', 0, 1); k.set('crate', 'step', 0, 5); k.set('crate', 'tally', 0, 1); k.set('model', 'learn', 0, 1); k.set('silicon', 'faint', 0, 1);
+  if (!after('gpu')) return;
+  gpuNodes(k);
+  for (const [ch, v] of [['gpu', 1], ['stamp', 1], ['ok', 1], ['gpuName', 1]]) k.set('silicon', ch, 0, v);
+  k.set('pixels', 'stamp', 0, 1); k.set('pixels', 'ok', 0, 1); k.set('strip', 'ok', 0, 1); k.set('gpufield', 'fire', 0, 1); k.set('stack', 'filled', 0, 10);
+}
+function gpuNodes(k) {
+  k.add({ id: 'pixels', type: 'pixels', about: 'The display\'s pixel grid.', at: { x: DESK.pixels.x, z: DESK.pixels.z } });
+  k.add({ id: 'rule', type: 'codecard', about: 'The rule for one pixel: a shader.', params: { tag: 'Shader', lines: ['fill = thumb.filled', 'y = pixel.y', 'colour = y < fill ? ORANGE : GREY'], size: 9.5 }, at: { x: DESK.ruleCard.x, z: DESK.ruleCard.z - 10 } });
+  k.add({ id: 'gpufield', type: 'gpufield', about: 'GPUs in the data centre.', at: PLACES.field });
+  k.add({ id: 'rank', type: 'codecard', about: 'The Python line that starts it all.', params: { logo: 'python-logo', tag: 'Python', lines: ['feed = model.rank(videos)'], size: 7.4 }, at: PLACES.rank });
 }
 function pyNodes(k) {
   k.add({ id: 'race', type: 'race', about: 'C and Python counting to a million.', at: PLACES.race });
@@ -929,5 +939,70 @@ CHAPTERS.python = (k) => {
   k.panel({ on: [W, 'hand'], off: [W, 'steering'], x: 60, y: 60, w: 440, n: '', title: 'The steering wheel', lines: ['not the engine'] });
 };
 CHAPTERS.python.moments = (k) => [k.at(['the-slow-one', 'slower']).t + .5, k.at(['the-slow-one', 'world.']).t, k.at(['boxes', 'it.']).t, k.at(['boxes', 'works']).t, k.at(['boxes', 'add.']).t, k.at(['the-steering-wheel', 'speed.']).t, k.at(['the-steering-wheel', 'is.']).t, k.at(['what-your-like-teaches', 'watch.']).t, k.at(['what-your-like-teaches', 'it.']).t, k.at(['what-your-like-teaches', 'chip.']).t + .3];
+
+CHAPTERS.gpu = (k) => {
+  const O1 = 'one-pixel-at-a-time', A = 'all-at-once', C = 'the-condition';
+  const SILV = O([DESK.silicon.x - 35, 0, DESK.silicon.z - 70], -4, 60, 520);
+  k.add({ id: 'camera', type: 'camera', about: 'One camera through the GPU.', at: { x: 0, y: 0 }, params: { orbit: SILV } });
+  persist(k, 'gpu'); gpuNodes(k);
+  k.add({ id: 'px60', type: 'numeral', about: 'Three million pixels, sixty times a second.', params: { text: '3,000,000 × 60', size: 24, font: 'cond', w: 200, sub: 'PIXELS · EVERY SECOND' }, at: { x: DESK.pixels.x + 52, z: DESK.pixels.z - 40 } });
+  k.add({ id: 'toGpu', type: 'route', about: 'The rule to the GPU.', params: { points: [[0, 0], [54, 0], [54, 109]], col: 'signal', r: .9 }, at: { x: DESK.ruleCard.x + 88, z: DESK.ruleCard.z } });
+  k.add({ id: 'toPx', type: 'route', about: 'The GPU to the pixels.', params: { points: [[0, 0], [70, 0], [70, -130], [DESK.pixels.x - 48 - 246, -130]], col: 'signal', r: .9 }, at: { x: 246, z: -75 } });
+  k.add({ id: 'toField', type: 'route', about: 'The Python line to the field of GPUs.', params: { points: [[0, 0], [-90, 0]], col: 'signal', r: .9 }, at: { x: PLACES.rank.x - 80, z: PLACES.rank.z } });
+  for (const id of ['pixels', 'rule', 'gpufield', 'rank']) hidden(k, id);
+  k.set('px60', 'on', 0, 0); for (const id of ['toGpu', 'toPx', 'toField']) k.set(id, 'draw', 0, 0);
+  k.set('strip', 'shown', 0, 0); k.set('strip', 'drops', 0, 0); k.set('strip', 'ok', 0, 0); k.set('strip', 'bar', 0, 0);
+  k.set('stack', 'filled', 0, 9); k.set('silicon', 'faint', 0, 1);
+  // every language so far tells one core what to do, one step after another: Core 1 alone is lit
+  k.set('silicon', 'labels', 0, 0);
+  k.camTo([O1, 'Every'], VIEW.silicon, 1.6);
+  for (const [ch, v] of [['cells', 1], ['a', 41], ['b', 1], ['res', 42]]) k.set('silicon', ch, [O1, 'step'], v);
+  k.drive('silicon', 'path', [O1, 'step'], 0, 3, 1, 'linear'); k.drive('silicon', 'tint1', [O1, 'step'], 0, 1, .4); k.drive('silicon', 'focus', [O1, 'step'], 0, .7, .6);
+  // three million pixels, sixty times a second: the display's pixel grid; one core, pixel by pixel: it crawls
+  const PXV = O([DESK.pixels.x + 60, 0, DESK.pixels.z - 5], -4, 60, 760);
+  k.keys('pixels', 'at.a', [O1, 'Take'], .3, [[0, 0], [1, 1]]);
+  k.camTo([O1, 'Take'], PXV, 1.6);
+  k.drive('silicon', 'focus', [O1, 'Take'], .7, 0, .5); k.drive('silicon', 'tint1', [O1, 'Take'], 1, 0, .5);
+  k.drive('px60', 'on', [O1, 'three'], 0, 1, .4);
+  k.drive('pixels', 'paint', [O1, 'Give'], 0, .14, 3.4, 'linear');
+  k.drive('strip', 'shown', [O1, 'redrawn'], 0, 24, 4, 'linear'); k.set('strip', 'crawl', [O1, 'Give'], 1);
+  // so chips grew a second kind of processor: the big block lights in a wave, cell by cell; a callout: GPU
+  const ALLV = O([280, 0, -150], -6, 60, 1050);
+  k.camTo([A, 'So'], ALLV, 1.8);
+  k.drive('px60', 'on', [A, 'So'], 1, 0, .3);
+  k.drive('silicon', 'gpu', [A, 'thousands'], 0, 1, 2.6, 'linear'); k.set('silicon', 'gpuName', [A, 'GPU.'], 1);
+  // the rule for one pixel, a shader; no loop; stamped onto every tiny core at once; the pixels fill in a single frame
+  k.keys('rule', 'at.a', [A, 'rule'], .3, [[0, 0], [1, 1]]);
+  k.drive('toGpu', 'draw', [A, 'loop.'], 0, 1, .5, 'eout');
+  k.set('silicon', 'gpu', [A, 'runs'], 0); k.set('silicon', 'stamp', [A, 'every'], 1);
+  k.drive('toPx', 'draw', [A, 'every'], 0, 1, .4, 'eout');
+  k.set('pixels', 'stamp', [A, 'same', 1], 1); k.set('pixels', 'paint', [A, 'same', 1], 0); k.set('strip', 'crawl', [A, 'same', 1], 0); k.drive('strip', 'shown', [A, 'same', 1], 0, 24, 1, 'linear');
+  k.set('silicon', 'ok', [A, 'instant.'], 1); k.set('pixels', 'ok', [A, 'instant.'], 1); k.set('strip', 'ok', [A, 'instant.'], 1);
+  // the condition: every core the same simple thing; none can wait: two that try go grey while the wave goes on round them
+  const BLOCKV = O([DESK.silicon.x - 35, 0, DESK.silicon.z - 74], -4, 62, 330);
+  k.camTo([C, 'The'], BLOCKV, 1.6);
+  k.set('silicon', 'ok', [C, 'The'], 0); k.set('silicon', 'stamp', [C, 'The'], 0); k.drive('silicon', 'gpu', [C, 'every'], 0, 1, 2.4, 'linear');
+  k.set('silicon', 'pair', [C, 'wait'], 1);
+  // the arithmetic inside an AI model: millions of small multiplications, all of them fire together
+  k.set('silicon', 'pair', [C, 'Pixels'], 0);
+  k.camTo([C, 'arithmetic'], O([PLACES.model.x, 0, PLACES.model.z], -4, 62, 560), 1.4);
+  k.keys('model', 'fire', [C, 'millions'], 2.4, [[0, 0], [.1, 1], [.3, 1], [.31, 0], [.45, 0], [.46, 1], [.65, 1], [.66, 0], [.8, 0], [.81, 1], [1, 1]]);
+  k.keys('silicon', 'stamp', [C, 'millions'], 2.4, [[0, 0], [.1, 1], [.3, 1], [.31, 0], [.45, 0], [.46, 1], [.65, 1], [.66, 0], [.8, 0], [.81, 1], [1, 1]]);
+  // the data centre: full of chips like this one, a tiled field, × 10,000, started by a few lines of Python
+  const DCV = O([PLACES.field.x + 60, 0, PLACES.field.z + 25], -4, 60, 820);
+  k.camTo([C, 'Which'], DCV, 1.8);
+  k.keys('gpufield', 'at.a', [C, 'chips'], .05, [[0, 1], [1, 1]]); k.drive('gpufield', 'fill', [C, 'chips'], 0, 1, 1.2, 'linear');
+  k.drive('gpufield', 'fire', [C, 'thousands'], 0, 1, .1);
+  k.keys('rank', 'at.a', [C, 'started'], .3, [[0, 0], [1, 1]]); k.drive('toField', 'draw', [C, 'started'], 0, 1, .5, 'eout');
+  // the next video slides in on the phone inset; the GPU card fills beside the stack
+  k.set('inset', 'next', [C, 'video'], 1);
+  k.camTo([C, 'started'], O([DESK.stack.x + 20, 0, DESK.stack.z], -4, 62, 600), .9);
+  k.drive('stack', 'filled', [C, 'few'], 9, 10, .5);
+
+  k.panel({ on: [O1, 'crawls.'], off: [A, 'So'], x: 1100, y: 700, w: 440, n: '', tone: 'wrong', title: 'One core: it crawls', lines: ['pixel by pixel, frames missed'] });
+  k.panel({ on: [A, 'GPU.'], off: [A, 'every'], x: 60, y: 60, w: 460, n: '', title: 'A GPU', lines: ['thousands of tiny cores', 'one small program, all at once'] });
+  k.panel({ on: [C, 'wait'], off: [C, 'arithmetic'], x: 1100, y: 60, w: 440, n: '', title: 'The condition', lines: ['the same simple thing', 'no core waits for another'] });
+};
+CHAPTERS.gpu.moments = (k) => [k.at(['one-pixel-at-a-time', 'another.']).t, k.at(['one-pixel-at-a-time', 'second.']).t, k.at(['one-pixel-at-a-time', 'crawls.']).t, k.at(['all-at-once', 'GPU.']).t + .3, k.at(['all-at-once', 'loop.']).t, k.at(['all-at-once', 'instant.']).t + .3, k.at(['the-condition', 'another.']).t + .3, k.at(['the-condition', 'other.']).t, k.at(['the-condition', 'program,']).t, k.at(['the-condition', 'Python.']).t + .3];
 
 CHAPTERS.hook.moments = (k) => [k.at(['the-tap', 'tap.']).t + .5, k.at(['seven-languages', 'some']).t + .8, k.at(['seven-languages', 'read']).t + .4, k.at(['what-it-reads', 'Open']).t + 1.5, k.at(['what-it-reads', 'all']).t + 2.8, k.at(['what-it-reads', 'Forty-two.']).t + .8, k.at(['what-it-reads', 'unlike.']).t + .4, k.at(['the-question', 'billion']).t, k.at(['the-question', 'Follow']).t + 1];

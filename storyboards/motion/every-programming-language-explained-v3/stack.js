@@ -47,10 +47,9 @@ function build(p) {
       const ink2 = s.dim ? '#bdbab2' : P.ink, soft = s.dim ? '#cfccc4' : P.inkSoft;
       if (tall) {
         txt(c, k.name, cw / 2, 18, 13, { font: 'cond', weight: 800, col: ink2, align: 'center' });
-        c.save(); c.translate(cw / 2 + 3, cd / 2 + 10); c.rotate(-Math.PI / 2);
-        txt(c, '+ ' + k.plus, 0, -6, 5.6, { font: 'cond', weight: 700, col: s.dim ? soft : P.right, align: 'center' });
-        txt(c, '− ' + k.minus, 0, 4, 5.6, { font: 'cond', weight: 700, col: s.dim ? soft : P.wrong, align: 'center' });
-        c.restore();
+        txt(c, 'CUDA · SHADERS', cw / 2, 28, 4.6, { font: 'cond', weight: 800, col: soft, align: 'center', max: cw - 4 });
+        ['+ thousands', 'at once'].forEach((l, i) => txt(c, l, cw / 2, 46 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : P.right, align: 'center', max: cw - 4 }));
+        ['− one rule', 'for all'].forEach((l, i) => txt(c, l, cw / 2, 70 + i * 8, 5.6, { font: 'cond', weight: 800, col: s.dim ? soft : P.wrong, align: 'center', max: cw - 4 }));
       } else {
         let x = 3;
         const ls = k.logos.slice(0, half ? 1 : 5), lsz = k.logos.length > 2 ? 8 : 11;

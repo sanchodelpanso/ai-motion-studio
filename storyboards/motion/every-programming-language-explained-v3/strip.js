@@ -10,6 +10,7 @@ function build(p) {
     for (let i = 0; i < n; i++) {
       const x = x0 + i * step + step / 2, dropped = s.drops && (p.drop || []).includes(i);
       if (i >= s.shown) continue;
+      if (s.crawl && i >= 2) { c.strokeStyle = P.wrong; c.lineWidth = .5; c.beginPath(); c.arc(x, cd * .5, step * .32, 0, 7); c.stroke(); continue; }
       if (dropped) { c.strokeStyle = P.wrong; c.lineWidth = .7; c.beginPath(); c.ellipse(x + step * .5 * ((p.drop || []).indexOf(i) === 0 ? 1 : -1), cd * .5, step * 1.1, cd * .42, 0, 0, 7); c.stroke(); continue; }
       c.fillStyle = s.ok ? P.right : P.ink; c.fillRect(x - step * .18, cd * .2, step * .36, cd * .6);
     }
@@ -19,4 +20,4 @@ function build(p) {
   m.position.y = .05; g.add(m); g.userData = { m };
   return g;
 }
-function update(g, p, ch) { reink(g.userData.m, { bar: Math.round(Math.max(0, Math.min(1, ch.bar ?? 0)) * 20) / 20, shown: Math.round(ch.shown ?? (Number(p.n) || 24)), drops: (ch.drops ?? 0) > .5, ok: (ch.ok ?? 0) > .5 }); }
+function update(g, p, ch) { reink(g.userData.m, { crawl: (ch.crawl ?? 0) > .5, bar: Math.round(Math.max(0, Math.min(1, ch.bar ?? 0)) * 20) / 20, shown: Math.round(ch.shown ?? (Number(p.n) || 24)), drops: (ch.drops ?? 0) > .5, ok: (ch.ok ?? 0) > .5 }); }
