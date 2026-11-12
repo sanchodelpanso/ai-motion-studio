@@ -276,7 +276,12 @@ export async function applyLook(board: string, r: { from?: string; look?: LookPa
     if (!st) throw fail(404, `No 3D still "${r.from}".`);
     if (!st.look) throw fail(400, `The still "${r.from}" tried no turn of the look: it shows the look as it is.`);
     next = { ...st.look, name: r.name ?? st.title, from: r.from, at: Date.now() };
-  } else if (patchOk(r.look)) next = { ...r.look, ...(r.name && { name: r.name }), at: Date.now() };
+  } else if (patchOk(r.look)) {
+    // A turn of palette/tune alone keeps the code the board's turn already owns (helpers takes and overlays call):
+    // replacing it whole once left chapter 1 of Programming Languages v3 with "pageHead is not defined". `code: ''` clears it.
+    const code = r.look!.code ?? had?.code;
+    next = { ...r.look, ...(code && { code }), ...(r.name && { name: r.name }), at: Date.now() };
+  }
   else throw fail(400, '{from: <a 3D still\'s asset>} | {look: {palette?, tune?, code?}, name?} | {own: [helper names], edits?} | {edits: [{find, replace}]} | {clear: true} | {back: true}.');
   // a 2D look's turn runs before every part: each board type must still draw with it
   const sheets: { type: string; sheet: string }[] = [];
