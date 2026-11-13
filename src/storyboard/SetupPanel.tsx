@@ -108,7 +108,7 @@ export function SetupModal({ focus, firstRun, onClose }: { focus?: SetupId; firs
         <ul className="setup-list">{status ? needed.map(row) : <li className="setup-row placeholder" />}</ul>
       </section>
       <section>
-        <div className="setup-group-title" title={tr('Free and private, on this computer. ElevenLabs in Settings › API keys does the same in the cloud.')}>{tr('Optional · local voice and sound')}</div>
+        <div className="setup-group-title" title={tr('Local voice and sound are free and private, on this computer; ElevenLabs in Settings › API keys does the same in the cloud.')}>{tr('Optional')}</div>
         <ul className="setup-list">{status ? optional.map(row) : <li className="setup-row placeholder" />}</ul>
       </section>
 

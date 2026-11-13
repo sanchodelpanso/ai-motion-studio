@@ -3,14 +3,15 @@
 //   seed/    the look library, copied into the user's data folder on first launch; no storyboards, no renders of them
 //   bin/     the agents' CLIs (claude, codex, agy) when staged for this machine, static ffmpeg and ffprobe, and uv,
 //            which the setup page installs Kokoro and Stable Audio 3 with (tools/setup.ts)
-//   voice/   Kokoro's Python, weights and English voices (Mac, Apple Silicon only; elsewhere the setup page installs it)
+//   voice/   Kokoro's Python, weights and English voices: MLX on Apple Silicon, PyTorch (CPU) on Windows; the Intel
+//            Mac's setup page installs it
 //   browsers/ Playwright's headless Chromium, for rendering without Google Chrome (when staging for this machine)
 // electron-builder takes them as resources (package.json "build.extraResources").
 //
 //   node scripts/stage-app.mjs mac arm64 | mac x64 | win x64
 import { execFileSync } from 'node:child_process';
 import { builtinModules } from 'node:module';
-import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -233,6 +234,52 @@ if (os === 'mac' && arch === 'arm64') {
     env: { PATH: '/usr/bin:/bin', HOME: process.env.HOME, HF_HOME: path.join(voiceOut, 'hf'), HF_HUB_OFFLINE: '1' }, stdio: ['pipe', 'ignore', 'inherit'],
   });
   if (!existsSync(wav)) throw new Error('Kokoro did not speak from the staged folder.');
+}
+
+// Kokoro for Windows, staged from any machine: python-build-standalone's Windows Python, with Kokoro's packages on
+// PyTorch's CPU build installed into it by uv for that platform, and Kokoro's own weights and English voices
+// (tools/voice.ts TORCH_KOKORO), laid out as a Hugging Face cache read offline. The app finds it in resources/voice
+// (electron/main.ts) and speaks with it on the CPU (tools/voice/kokoro.py's torch backend). Windows binaries cannot
+// speak here, so the check is of the files.
+if (os === 'win' && arch === 'x64') {
+  const uv = process.env.UV_BIN || 'uv';
+  const PYTHON_URL = 'https://releases.astral.sh/github/python-build-standalone/releases/download/20260623/cpython-3.12.13%2B20260623-x86_64-pc-windows-msvc-install_only_stripped.tar.gz';
+  const tarball = path.join(CACHE, 'cpython-3.12.13-20260623-windows-x86_64.tar.gz');
+  if (!existsSync(tarball)) {
+    console.log('Downloading Python for Windows…');
+    run('curl', ['-fsSL', '-o', `${tarball}.part`, PYTHON_URL]);
+    renameSync(`${tarball}.part`, tarball);
+  }
+  run('tar', ['-xf', tarball, '-C', voiceOut]);
+  const python = path.join(voiceOut, 'python'), site = path.join(python, 'Lib', 'site-packages');
+  console.log("Installing Kokoro's packages for Windows (PyTorch CPU)…");
+  run(uv, ['pip', 'install', '-q', '--target', site, '--python-platform', 'x86_64-pc-windows-msvc', '--python-version', '3.12', '--torch-backend', 'cpu',
+    'kokoro==0.9.4', 'misaki[en]==0.9.4', 'soundfile',
+    'en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl']);
+  // Only for compiling extensions against: C/C++ headers and import libraries (≈ 108 MB).
+  for (const dir of [path.join(site, 'torch', 'include'), path.join(python, 'include'), path.join(python, 'libs')]) rmSync(dir, { recursive: true, force: true });
+  for (const e of readdirSync(python, { recursive: true, withFileTypes: true })) {
+    if ((e.isFile() && e.name.endsWith('.lib')) || (e.isDirectory() && e.name === '__pycache__')) rmSync(path.join(e.parentPath, e.name), { recursive: true, force: true });
+  }
+
+  const hfCache = path.join(CACHE, 'hf'), hub = path.join(voiceOut, 'hf', 'hub');
+  const repo = 'hexgrad/Kokoro-82M', rev = 'f3ff3571791e39611d31c381e3a41a3af07b4987';
+  console.log(`Downloading ${repo}…`);
+  run(uv, ['tool', 'run', '--from', 'huggingface_hub', 'hf', 'download', repo, '--revision', rev,
+    '--include', 'config.json', '--include', 'kokoro-v1_0.pth', '--include', 'voices/[ab][fm]_*.pt'],
+    { env: { ...process.env, HF_HOME: hfCache }, stdio: ['ignore', 'ignore', 'inherit'] });
+  const name = `models--${repo.replace('/', '--')}`, snapshot = path.join(hub, name, 'snapshots', rev);
+  mkdirSync(path.dirname(snapshot), { recursive: true });
+  run('cp', ['-RL', path.join(hfCache, 'hub', name, 'snapshots', rev), snapshot]);
+  mkdirSync(path.join(hub, name, 'refs'), { recursive: true });
+  writeFileSync(path.join(hub, name, 'refs', 'main'), rev);
+
+  const need = [path.join(python, 'python.exe'), path.join(site, 'kokoro', '__init__.py'), path.join(site, 'torch', 'lib', 'torch_cpu.dll'),
+    path.join(site, 'espeakng_loader', 'espeak-ng.dll'), path.join(site, 'en_core_web_sm'), path.join(snapshot, 'kokoro-v1_0.pth'), path.join(snapshot, 'voices', 'af_heart.pt')];
+  const missing = need.filter(f => !existsSync(f));
+  if (missing.length) throw new Error(`Kokoro for Windows is missing ${missing.map(f => path.relative(voiceOut, f)).join(', ')}.`);
+  const linked = readdirSync(voiceOut, { recursive: true, withFileTypes: true }).filter(e => e.isSymbolicLink());
+  if (linked.length) throw new Error(`Links left in the staged Windows voice: ${linked.slice(0, 5).map(e => e.name).join(', ')}`);
 }
 
 // Playwright's headless Chromium (only the host's own can be fetched): rendering falls back to it without Chrome.

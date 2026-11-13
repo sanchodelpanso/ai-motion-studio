@@ -106,9 +106,10 @@ function configureBundledBinaries() {
   // The packaged app is 2D only for now: the 3D features need Blender installed and are not ready (src/storyboard/features.ts).
   process.env.VITE_CS_MOTION_NO_3D = '1';
   // Kokoro is the one local voice the app speaks with (the others need more memory than it is built for). The Apple
-  // Silicon app ships it (scripts/stage-app.mjs); elsewhere it is installed from Settings › This computer.
+  // Silicon and Windows apps ship it (scripts/stage-app.mjs); the Intel Mac's installs it from Settings › This computer.
   process.env.VOICE_TTS_ENGINES = 'kokoro';
-  const voice = path.join(process.resourcesPath, 'voice'), python = path.join(voice, 'python', 'bin', 'python3');
+  const voice = path.join(process.resourcesPath, 'voice');
+  const python = process.platform === 'win32' ? path.join(voice, 'python', 'python.exe') : path.join(voice, 'python', 'bin', 'python3');
   if (existsSync(python)) {
     Object.assign(process.env, { VOICE_TTS_PYTHON: python, VOICE_TTS_HF_HOME: path.join(voice, 'hf'), CS_MOTION_PYTHON: python });
   }

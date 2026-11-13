@@ -1,9 +1,9 @@
 // What this computer has of the tools the studio runs, and installers for what it lacks, so a freshly installed app
 // (on Windows above all, where nothing local ships) can be set up from its own window: Settings › This computer.
 //
-//   needed:   ffmpeg (export, mixdown, audio), a browser to render frames in, Claude Code (the agents),
-//             Git for Windows (Claude Code's shell on Windows)
-//   optional: Kokoro (the local voice), Stable Audio 3 (local music and sound effects)
+//   needed:   ffmpeg (export, mixdown, audio), a browser to render frames in, Claude Code (the agents)
+//   optional: Kokoro (the local voice), Stable Audio 3 (local music and sound effects), Git for Windows (Claude
+//             Code's shell on Windows, which the studio does not use: only if Claude Code refuses to start without it)
 //
 // Kokoro runs on MLX on Apple Silicon and on PyTorch elsewhere (tools/voice.ts); Stable Audio 3 on MLX or on LiteRT
 // (tools/sound.ts). Both install with uv, which the app ships (scripts/stage-app.mjs) or downloads (local-runtime.ts).
@@ -287,7 +287,8 @@ export function setupItems(): SetupItem[] {
   if (isWin) {
     const bash = findGitBash();
     items.push({
-      id: 'git', name: 'Git for Windows', purpose: 'The shell Claude Code runs its commands in', group: 'needed',
+      // The studio gives Claude no shell (--tools ''), so Git Bash matters only if Claude Code still asks for it to start.
+      id: 'git', name: 'Git for Windows', purpose: 'Only if Claude Code says it needs Git Bash to start', group: 'optional',
       state: bash ? 'ready' : 'missing', detail: bash ? shortPath(bash) : 'Not installed', size: '≈ 350 MB',
       canInstall: !bash, link: 'https://git-scm.com/download/win',
     });
@@ -297,7 +298,7 @@ export function setupItems(): SetupItem[] {
   items.push({
     id: 'kokoro', name: 'Kokoro voice', purpose: 'Speaks the voice-over on this computer, free', group: 'optional',
     state: voice.length ? 'missing' : 'ready',
-    detail: voice.length ? voice[0].message : `${torch ? 'PyTorch, on the CPU' : 'MLX, on Apple Silicon'} · ${shortPath(voiceDir())}`,
+    detail: voice.length ? voice[0].message : `${torch ? 'PyTorch, on the CPU' : 'MLX, on Apple Silicon'} · ${process.env.VOICE_TTS_PYTHON ? 'shipped with the app' : shortPath(voiceDir())}`,
     size: torch ? '≈ 1.2 GB' : '≈ 600 MB',
     // The app's shipped Kokoro lives inside it: nothing to install over. One installed here can be run again to repair it.
     canInstall: !process.env.VOICE_TTS_PYTHON && (!!voice.length || existsSync(KOKORO_MARK())),
