@@ -63,7 +63,8 @@ function build(p) {
   const microMats = [];
   const mmat = (col, op = 1) => { const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(col), flatShading: true, roughness: .45, metalness: .35, transparent: true, opacity: op }); microMats.push([m, op]); return m; };
   const cellMat = mmat('#4a5357'), m1 = mmat('#a77d5a'), m2 = mmat('#a3abb0'), viaMat = mmat('#d0b27a');
-  const kept = (cx, cz, x, z, pad) => DP_KEEP.some(([kx, kz, kw, kd]) => Math.abs(x - (cx + kx)) < kw / 2 + pad && Math.abs(z - (cz + kz)) < kd / 2 + pad);
+  // Core 1 keeps no datapath on it (its ALU is the gate cascade, reviewer 2026-11-13): its micro detail runs right across
+  const kept = (cx, cz, x, z, pad) => cx !== C1.x && DP_KEEP.some(([kx, kz, kw, kd]) => Math.abs(x - (cx + kx)) < kw / 2 + pad && Math.abs(z - (cz + kz)) < kd / 2 + pad);
   for (const cr of [C1, C2]) {
     const r = rng(cr.x * 7 + 13), cellG = new THREE.BoxGeometry(1, .6, 1.1); cellG.translate(0, .3, 0);
     const cl = [];
@@ -84,6 +85,8 @@ function build(p) {
   }
   // Core 1 and Core 2's datapaths
   const dp1 = datapath(g, C1, p, 1), dp2 = datapath(g, C2, p, 2);
+  // Core 1's plates are never shown: one idea, one picture (the ALU is the gate cascade, reached through the die)
+  dp1.grp.visible = false;
   // the four small cores' activity lights: dark at rest, ticking while busy
   const smallOn = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), fog: false }), smallOff = mat('#465054'), smallSide = mat('#363d40'), small = [];
   [[52, 23], [88, 23], [52, 59], [88, 59]].forEach(([x, z], ci) => { for (let i = 0; i < 4; i++) { const m = rbox(4.2, .9, 4.2, '#465054', { r: .5, side: '#363d40' }); m.position.set(x - 9.6 + i * 6.4, DT, z + 10); g.add(m); small.push({ m, ci, i }); } });

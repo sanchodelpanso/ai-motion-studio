@@ -1,0 +1,5265 @@
+{
+  "board": "the-blind-photographer-of-berlin",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1794577927273,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "listing",
+          "title": "A strange listing",
+          "short": "Listing",
+          "start": 0,
+          "end": 22,
+          "category": "box",
+          "chapter": "box",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pn5k5ge",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "pzr50vt",
+              "say": "In 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow when one listing stopped him."
+            },
+            {
+              "id": "p6jp77x",
+              "say": "Someone was selling nearly five hundred negatives from the Second World War."
+            },
+            {
+              "id": "pd43q74",
+              "say": "No prints, no postcards."
+            },
+            {
+              "id": "pi98owb",
+              "say": "These were the original strips of thirty-five millimeter film."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "auction",
+                "type": "browser",
+                "about": "an online auction page in Moscow in 2016: one lot of old photographic film with its thumbnail, a price and a bid button"
+              },
+              {
+                "id": "strip",
+                "type": "negative",
+                "about": "a strip from the lot, wartime frames on 35 mm film, dark until held to the light"
+              },
+              {
+                "id": "lot",
+                "type": "tag",
+                "about": "the size of the lot",
+                "params": {
+                  "text": "≈ 500 negatives",
+                  "to": "auction"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "auction",
+                "verb": "enter",
+                "part": "pzr50vt",
+                "word": 0
+              },
+              {
+                "target": "strip",
+                "verb": "enter",
+                "part": "p6jp77x",
+                "word": 0
+              },
+              {
+                "target": "lot",
+                "verb": "enter",
+                "part": "p6jp77x",
+                "word": 7
+              },
+              {
+                "target": "strip",
+                "verb": "drive",
+                "channel": "lit",
+                "part": "pi98owb",
+                "word": 0
+              }
+            ]
+          },
+          "sfx": [
+            [
+              0,
+              "the shutter click of an old rangefinder camera",
+              {
+                "part": "pn5k5ge"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "no-trace",
+          "title": "A name with no trace",
+          "short": "No trace",
+          "start": 22,
+          "end": 47.5,
+          "category": "box",
+          "chapter": "box",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pc3av00",
+              "say": "The seller gave the photographer's name: Valery Faminsky."
+            },
+            {
+              "id": "po0s6rz",
+              "say": "Bondar knew Soviet war photography inside out, and he had never heard it."
+            },
+            {
+              "id": "peydlvn",
+              "say": "So he typed it into Google."
+            },
+            {
+              "id": "pypgqf5",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pc02jq7",
+              "say": "Nothing."
+            },
+            {
+              "id": "pnjxluo",
+              "say": "No article, no exhibition, not one photograph."
+            },
+            {
+              "id": "phzwgd7",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p0519q9",
+              "say": "How does a man shoot nearly five hundred frames of a world war and leave no trace at all?"
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [
+            "0 results"
+          ],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "auction",
+                "type": "browser",
+                "about": "the auction page with the lot of negatives"
+              },
+              {
+                "id": "name",
+                "type": "tag",
+                "about": "the photographer's name as the seller gave it",
+                "params": {
+                  "text": "Valery Faminsky",
+                  "to": "auction"
+                }
+              },
+              {
+                "id": "search",
+                "type": "browser",
+                "about": "Google's search page in its own colours, the name going into the search box, the results area blank"
+              },
+              {
+                "id": "zero",
+                "type": "text",
+                "about": "what the search returned",
+                "params": {
+                  "text": "0 results"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "name",
+                "verb": "enter",
+                "part": "pc3av00",
+                "word": 5
+              },
+              {
+                "target": "search",
+                "verb": "enter",
+                "part": "peydlvn",
+                "word": 0
+              },
+              {
+                "target": "search",
+                "verb": "drive",
+                "channel": "typed",
+                "part": "pypgqf5",
+                "word": 0
+              },
+              {
+                "target": "zero",
+                "verb": "enter",
+                "part": "pc02jq7",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "bought",
+          "title": "Bought on the spot",
+          "short": "Bought",
+          "start": 47.5,
+          "end": 62.5,
+          "category": "box",
+          "chapter": "box",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "piy5qq6",
+              "say": "Out of curiosity, and despite a steep asking price, Bondar met the sellers, looked through the box, and bought the whole archive on the spot."
+            },
+            {
+              "id": "pl8obrf",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p5mlaz9",
+              "say": "Inside stood rows of small paper envelopes."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the sellers' carton, closed, then its lid lifted on rows of small paper envelopes"
+              }
+            ],
+            "clips": [
+              {
+                "target": "box",
+                "verb": "enter",
+                "part": "piy5qq6",
+                "word": 0
+              },
+              {
+                "target": "box",
+                "verb": "drive",
+                "channel": "open",
+                "part": "pl8obrf",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "envelope",
+          "title": "What one envelope held",
+          "short": "Envelope",
+          "start": 62.5,
+          "end": 88,
+          "category": "box",
+          "chapter": "box",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pz2t5jf",
+              "say": "A name nobody knows, a box sold online."
+            },
+            {
+              "id": "psqtp97",
+              "say": "It sounds like an amateur's leftovers."
+            },
+            {
+              "id": "pgdehsp",
+              "say": "Then Bondar put the envelopes under a magnifying glass."
+            },
+            {
+              "id": "puk96js",
+              "say": "Each frame had been cut from its roll by hand, wrapped in acid-free paper, captioned in handwriting, and paired with a tiny contact print, a positive no bigger than the negative itself."
+            },
+            {
+              "id": "pkeqqn3",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the open box of envelopes"
+              },
+              {
+                "id": "env",
+                "type": "envelope",
+                "about": "one envelope from the box, a handwritten caption on its face, holding a single hand-cut frame and its thumbnail contact print"
+              },
+              {
+                "id": "loupe",
+                "type": "focus",
+                "about": "the magnifying glass held over the envelope",
+                "params": {
+                  "to": "env"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "env",
+                "verb": "enter",
+                "part": "pgdehsp",
+                "word": 0
+              },
+              {
+                "target": "loupe",
+                "verb": "enter",
+                "part": "pgdehsp",
+                "word": 5
+              },
+              {
+                "target": "env",
+                "verb": "drive",
+                "channel": "open",
+                "part": "puk96js",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "autobiography",
+          "title": "The signed autobiography",
+          "short": "Memoir",
+          "start": 88,
+          "end": 103,
+          "category": "box",
+          "chapter": "box",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pmk4up9",
+              "say": "At the bottom of the box lay a typewritten autobiography, signed by the photographer himself."
+            },
+            {
+              "id": "pytuncf",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p2vq6o9",
+              "say": "This was no pile of snapshots."
+            },
+            {
+              "id": "pritmc7",
+              "say": "It was an archive, with its author's life story attached."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the open box, emptied down to its bottom layer"
+              },
+              {
+                "id": "env",
+                "type": "envelope",
+                "about": "the opened envelope with its negative and contact print out"
+              },
+              {
+                "id": "memoir",
+                "type": "document",
+                "about": "the typewritten autobiography from the bottom of the box, Faminsky's signature at its foot"
+              }
+            ],
+            "clips": [
+              {
+                "target": "memoir",
+                "verb": "enter",
+                "part": "pmk4up9",
+                "word": 0
+              },
+              {
+                "target": "memoir",
+                "verb": "drive",
+                "channel": "signed",
+                "part": "pmk4up9",
+                "word": 10
+              }
+            ]
+          }
+        },
+        {
+          "id": "diary",
+          "title": "An uncensored diary",
+          "short": "Diary",
+          "start": 103,
+          "end": 120.5,
+          "category": "box",
+          "chapter": "box",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pk0ndnw",
+              "say": "What the envelopes held was an uncensored diary in pictures of the last days of the war in Europe, kept by a man who was never meant to be at the front at all."
+            },
+            {
+              "id": "pm3o0m1",
+              "pause": "Hold",
+              "seconds": 2.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "burn",
+                "type": "print",
+                "about": "Berlin, 1945: a street of burning ruins"
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "Friedrichstrasse: medics lifting a wounded soldier on a blanket from a horse-drawn cart"
+              },
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "wounded soldiers on small carts pulled by teams of dogs"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "German women clearing rubble near the Reichstag, May 1945"
+              }
+            ],
+            "clips": [
+              {
+                "target": "burn",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 0
+              },
+              {
+                "target": "blanket",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 10
+              },
+              {
+                "target": "dogs",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 19
+              },
+              {
+                "target": "rubble",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 33,
+                "end": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "unlike-textbooks",
+          "title": "Nothing like the textbooks",
+          "short": "Unlike",
+          "start": 120.5,
+          "end": 137,
+          "category": "box",
+          "chapter": "box",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pnnxynm",
+              "say": "These frames look nothing like the Soviet war pictures printed in history textbooks."
+            },
+            {
+              "id": "ph89fpt",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "plh8vc1",
+              "say": "The reason they look different is also the reason nobody knew his name, and it begins with a pair of thick glasses."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "burn",
+                "type": "print",
+                "about": "Berlin, 1945: a street of burning ruins"
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "Friedrichstrasse: medics lifting a wounded soldier on a blanket"
+              },
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "wounded soldiers on carts pulled by dogs"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "German women clearing rubble near the Reichstag"
+              },
+              {
+                "id": "paper",
+                "type": "newspaper",
+                "about": "a wartime Soviet front page under the Pravda masthead, its one picture a posed, clean, triumphant soldier: the official kind of image"
+              },
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "Faminsky's thick-lensed glasses, the thing the answer starts from"
+              }
+            ],
+            "clips": [
+              {
+                "target": "paper",
+                "verb": "enter",
+                "part": "pnnxynm",
+                "word": 6
+              },
+              {
+                "target": "specs",
+                "verb": "enter",
+                "part": "plh8vc1",
+                "word": 17
+              }
+            ]
+          }
+        },
+        {
+          "id": "born",
+          "title": "The volunteer",
+          "short": "Volunteer",
+          "start": 137,
+          "end": 156,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p45bvog",
+              "say": "Their owner, Valery Faminsky, was born in Moscow in 1914."
+            },
+            {
+              "id": "pgz6uzq",
+              "say": "Before the war he ran the photo lab at the Aviakhim aviation plant."
+            },
+            {
+              "id": "pokfgcr",
+              "say": "When Germany invaded the Soviet Union in 1941, he volunteered at once to go to the front as a war correspondent."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [
+            "1941"
+          ],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "Faminsky's thick-lensed glasses"
+              },
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card: Valery Faminsky, born 15 May 1914, Moscow; its occupation line, when added, reads photo lab, Aviakhim plant"
+              },
+              {
+                "id": "y41",
+                "type": "text",
+                "about": "the year of the invasion",
+                "params": {
+                  "text": "1941"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "file",
+                "verb": "enter",
+                "part": "p45bvog",
+                "word": 0
+              },
+              {
+                "target": "file",
+                "verb": "drive",
+                "channel": "job",
+                "part": "pgz6uzq",
+                "word": 0
+              },
+              {
+                "target": "y41",
+                "verb": "enter",
+                "part": "pokfgcr",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "rejected",
+          "title": "Rejected",
+          "short": "Rejected",
+          "start": 156,
+          "end": 172,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxlbjko",
+              "say": "The recruitment board took one look at those glasses and turned him down on the spot."
+            },
+            {
+              "id": "pddkjyt",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pm1gp2b",
+              "say": "Its official answer was blunt."
+            },
+            {
+              "id": "ppotapu",
+              "say": "We don't need a blind photographer at the front."
+            },
+            {
+              "id": "pxw1vcs",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card with his name, birth date and photo-lab job"
+              },
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "the thick glasses the recruitment board looked at"
+              },
+              {
+                "id": "ring",
+                "type": "focus",
+                "about": "the board's eye on the lenses",
+                "params": {
+                  "to": "specs"
+                }
+              },
+              {
+                "id": "no",
+                "type": "stamp",
+                "about": "the refusal, stamped across the file card",
+                "params": {
+                  "text": "REJECTED"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "ring",
+                "verb": "enter",
+                "part": "pxlbjko",
+                "word": 7
+              },
+              {
+                "target": "no",
+                "verb": "enter",
+                "part": "pxlbjko",
+                "word": 9
+              },
+              {
+                "target": "no",
+                "verb": "drive",
+                "channel": "hit",
+                "part": "pxlbjko",
+                "word": 9
+              }
+            ]
+          }
+        },
+        {
+          "id": "letters",
+          "title": "Two years of letters",
+          "short": "Letters",
+          "start": 172,
+          "end": 182,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pslobez",
+              "say": "For two years Faminsky wrote to every military office he could reach."
+            },
+            {
+              "id": "paem79z",
+              "say": "He even wrote to Joseph Stalin."
+            },
+            {
+              "id": "pr1urd2",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pdvrlb1",
+              "say": "Nothing worked."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card"
+              },
+              {
+                "id": "no",
+                "type": "stamp",
+                "about": "the refusal already stamped on the card",
+                "params": {
+                  "text": "REJECTED"
+                }
+              },
+              {
+                "id": "l1",
+                "type": "letter",
+                "about": "an appeal addressed to a military office"
+              },
+              {
+                "id": "l2",
+                "type": "letter",
+                "about": "a second appeal to another military office"
+              },
+              {
+                "id": "l3",
+                "type": "letter",
+                "about": "a third appeal to yet another office"
+              },
+              {
+                "id": "l4",
+                "type": "letter",
+                "about": "the appeal addressed to Joseph Stalin in the Kremlin"
+              }
+            ],
+            "clips": [
+              {
+                "target": "l1",
+                "verb": "enter",
+                "part": "pslobez",
+                "word": 4
+              },
+              {
+                "target": "l2",
+                "verb": "enter",
+                "part": "paem79z",
+                "word": 0
+              },
+              {
+                "target": "l3",
+                "verb": "enter",
+                "part": "paem79z",
+                "word": 0
+              },
+              {
+                "target": "l4",
+                "verb": "enter",
+                "part": "paem79z",
+                "word": 3
+              },
+              {
+                "target": "l1",
+                "verb": "drive",
+                "channel": "fails",
+                "part": "pr1urd2",
+                "word": 0
+              },
+              {
+                "target": "l2",
+                "verb": "drive",
+                "channel": "fails",
+                "part": "pr1urd2",
+                "word": 0
+              },
+              {
+                "target": "l3",
+                "verb": "drive",
+                "channel": "fails",
+                "part": "pr1urd2",
+                "word": 0
+              },
+              {
+                "target": "l4",
+                "verb": "drive",
+                "channel": "fails",
+                "part": "pr1urd2",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "stepfather",
+          "title": "The stepfather",
+          "short": "Kotov",
+          "start": 182,
+          "end": 194.5,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p0hsmqk",
+              "say": "Then, late in 1943, his stepfather stepped in."
+            },
+            {
+              "id": "ppyi5k7",
+              "say": "Pyotr Kotov was a well-known Soviet painter, and he pulled strings to get Faminsky an unusual assignment."
+            },
+            {
+              "id": "ph8clqg",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [
+            "late 1943"
+          ],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card, still stamped with the refusal"
+              },
+              {
+                "id": "y43",
+                "type": "text",
+                "about": "when the break came",
+                "params": {
+                  "text": "late 1943"
+                }
+              },
+              {
+                "id": "kotov",
+                "type": "dossier",
+                "about": "a second file card: Pyotr Kotov, painter, Faminsky's stepfather"
+              },
+              {
+                "id": "pull",
+                "type": "flow",
+                "about": "the string Kotov pulls on his stepson's behalf",
+                "params": {
+                  "from": "kotov",
+                  "to": "file"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "y43",
+                "verb": "enter",
+                "part": "p0hsmqk",
+                "word": 0
+              },
+              {
+                "target": "kotov",
+                "verb": "enter",
+                "part": "ppyi5k7",
+                "word": 0
+              },
+              {
+                "target": "pull",
+                "verb": "enter",
+                "part": "ppyi5k7",
+                "word": 7
+              },
+              {
+                "target": "pull",
+                "verb": "drive",
+                "channel": "run",
+                "part": "ppyi5k7",
+                "word": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "posting",
+          "title": "An unusual posting",
+          "short": "Posting",
+          "start": 194.5,
+          "end": 215,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p02rzt8",
+              "say": "Faminsky was going to the front at last."
+            },
+            {
+              "id": "p0y884o",
+              "say": "No newspaper had taken him, no state news agency, and not the propaganda department either."
+            },
+            {
+              "id": "p08x3ud",
+              "say": "He was enlisted as a photographer for the Military Medical Museum of the Red Army."
+            },
+            {
+              "id": "petvev2",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "plg8x7c",
+              "say": "That one detail changes everything."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card, waiting for a posting"
+              },
+              {
+                "id": "paper",
+                "type": "stop",
+                "about": "a newspaper, the usual employer of a war photographer"
+              },
+              {
+                "id": "agency",
+                "type": "stop",
+                "about": "the state news agency"
+              },
+              {
+                "id": "dept",
+                "type": "stop",
+                "about": "the propaganda department"
+              },
+              {
+                "id": "museum",
+                "type": "stop",
+                "about": "the Military Medical Museum of the Red Army, the employer he actually gets"
+              },
+              {
+                "id": "post",
+                "type": "flow",
+                "about": "his assignment, passing the three press employers by and ending at the museum",
+                "params": {
+                  "from": "file",
+                  "to": "museum"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "paper",
+                "verb": "enter",
+                "part": "p0y884o",
+                "word": 0
+              },
+              {
+                "target": "agency",
+                "verb": "enter",
+                "part": "p0y884o",
+                "word": 5
+              },
+              {
+                "target": "dept",
+                "verb": "enter",
+                "part": "p0y884o",
+                "word": 9
+              },
+              {
+                "target": "museum",
+                "verb": "enter",
+                "part": "p08x3ud",
+                "word": 0
+              },
+              {
+                "target": "post",
+                "verb": "enter",
+                "part": "p08x3ud",
+                "word": 14,
+                "end": true
+              },
+              {
+                "target": "post",
+                "verb": "drive",
+                "channel": "run",
+                "part": "p08x3ud",
+                "word": 14,
+                "end": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "press-route",
+          "title": "The route of a press roll",
+          "short": "Press roll",
+          "start": 215,
+          "end": 235,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pvvu9g2",
+              "say": "To see why, follow one roll of film."
+            },
+            {
+              "id": "psjofbp",
+              "say": "A Soviet newspaper photographer shoots it at the front."
+            },
+            {
+              "id": "pw8fnln",
+              "say": "Before a single frame is printed, the roll goes to a military censor, whose job is to destroy anything that might lower morale."
+            },
+            {
+              "id": "p76x5ht",
+              "say": "Only what survives reaches the page."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "press",
+                "type": "stop",
+                "about": "a Soviet newspaper photographer at the front, where a roll of film starts"
+              },
+              {
+                "id": "censor",
+                "type": "stop",
+                "about": "the military censor every press roll passes, the catch on this route: frames are destroyed here"
+              },
+              {
+                "id": "page",
+                "type": "newspaper",
+                "about": "the newspaper front page where the surviving frames are printed"
+              },
+              {
+                "id": "r1",
+                "type": "flow",
+                "about": "the roll's way from the photographer to the censor",
+                "params": {
+                  "from": "press",
+                  "to": "censor"
+                }
+              },
+              {
+                "id": "r2",
+                "type": "flow",
+                "about": "what is left of the roll going on to the page",
+                "params": {
+                  "from": "censor",
+                  "to": "page"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "press",
+                "verb": "enter",
+                "part": "psjofbp",
+                "word": 0
+              },
+              {
+                "target": "censor",
+                "verb": "enter",
+                "part": "pw8fnln",
+                "word": 0
+              },
+              {
+                "target": "r1",
+                "verb": "enter",
+                "part": "pw8fnln",
+                "word": 0
+              },
+              {
+                "target": "r1",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pw8fnln",
+                "word": 0
+              },
+              {
+                "target": "censor",
+                "verb": "drive",
+                "channel": "cuts",
+                "part": "pw8fnln",
+                "word": 13
+              },
+              {
+                "target": "page",
+                "verb": "enter",
+                "part": "p76x5ht",
+                "word": 0
+              },
+              {
+                "target": "r2",
+                "verb": "enter",
+                "part": "p76x5ht",
+                "word": 0
+              },
+              {
+                "target": "r2",
+                "verb": "drive",
+                "channel": "run",
+                "part": "p76x5ht",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "cut-frames",
+          "title": "What the censor cut",
+          "short": "Cut",
+          "start": 235,
+          "end": 251,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p60zodn",
+              "say": "So in the official press, a Red Army soldier never looks exhausted."
+            },
+            {
+              "id": "p4cdfs3",
+              "say": "His uniform is never torn."
+            },
+            {
+              "id": "pj8c2cq",
+              "say": "And you will not find a dead Soviet soldier, or raw human suffering of any kind."
+            },
+            {
+              "id": "p0ug982",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "censor",
+                "type": "stop",
+                "about": "the military censor, frames arriving at the desk"
+              },
+              {
+                "id": "page",
+                "type": "newspaper",
+                "about": "the front page with its clean, posed picture"
+              },
+              {
+                "id": "r2",
+                "type": "flow",
+                "about": "the way from the censor to the page",
+                "params": {
+                  "from": "censor",
+                  "to": "page"
+                }
+              },
+              {
+                "id": "n1",
+                "type": "negative",
+                "about": "a frame of a soldier slumped asleep, exhausted; destroyed by the censor"
+              },
+              {
+                "id": "n2",
+                "type": "negative",
+                "about": "a frame of a soldier in a torn, patched greatcoat; destroyed by the censor"
+              },
+              {
+                "id": "n3",
+                "type": "negative",
+                "about": "a frame of a dead Soviet soldier under a cape; destroyed by the censor"
+              }
+            ],
+            "clips": [
+              {
+                "target": "n1",
+                "verb": "enter",
+                "part": "p60zodn",
+                "word": 9
+              },
+              {
+                "target": "n1",
+                "verb": "drive",
+                "channel": "cut",
+                "part": "p4cdfs3",
+                "word": 0
+              },
+              {
+                "target": "n2",
+                "verb": "enter",
+                "part": "p4cdfs3",
+                "word": 2
+              },
+              {
+                "target": "n2",
+                "verb": "drive",
+                "channel": "cut",
+                "part": "pj8c2cq",
+                "word": 0
+              },
+              {
+                "target": "n3",
+                "verb": "enter",
+                "part": "pj8c2cq",
+                "word": 5
+              },
+              {
+                "target": "n3",
+                "verb": "drive",
+                "channel": "cut",
+                "part": "pj8c2cq",
+                "word": 15,
+                "end": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "one-change",
+          "title": "Change one thing",
+          "short": "One change",
+          "start": 251,
+          "end": 277.5,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p834nht",
+              "say": "Now change one thing."
+            },
+            {
+              "id": "pw2etlv",
+              "say": "It is the same war and the same kind of camera, but this photographer answers to a medical museum."
+            },
+            {
+              "id": "polk4qj",
+              "say": "He works alongside the field medical units, his pictures are meant for the museum's record, and no newspaper is waiting for them."
+            },
+            {
+              "id": "putz0sj",
+              "say": "What gets onto that film?"
+            },
+            {
+              "id": "pafm23d",
+              "pause": "Hold",
+              "seconds": 5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "press",
+                "type": "stop",
+                "about": "the newspaper photographer, start of the press route"
+              },
+              {
+                "id": "censor",
+                "type": "stop",
+                "about": "the military censor on the press route"
+              },
+              {
+                "id": "page",
+                "type": "newspaper",
+                "about": "the front page at the end of the press route"
+              },
+              {
+                "id": "r1",
+                "type": "flow",
+                "about": "the press roll's way to the censor",
+                "params": {
+                  "from": "press",
+                  "to": "censor"
+                }
+              },
+              {
+                "id": "r2",
+                "type": "flow",
+                "about": "the press roll's way on to the page",
+                "params": {
+                  "from": "censor",
+                  "to": "page"
+                }
+              },
+              {
+                "id": "fam",
+                "type": "stop",
+                "about": "Faminsky, the museum's photographer, start of a second route"
+              },
+              {
+                "id": "units",
+                "type": "stop",
+                "about": "the field medical units he works alongside"
+              },
+              {
+                "id": "museum",
+                "type": "stop",
+                "about": "the Military Medical Museum, whose record his pictures are meant for"
+              },
+              {
+                "id": "m1",
+                "type": "flow",
+                "about": "his roll's way from the front to the medical units",
+                "params": {
+                  "from": "fam",
+                  "to": "units"
+                }
+              },
+              {
+                "id": "m2",
+                "type": "flow",
+                "about": "his pictures' way on to the museum's record, with no censor's desk and no newspaper on it",
+                "params": {
+                  "from": "units",
+                  "to": "museum"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "fam",
+                "verb": "enter",
+                "part": "pw2etlv",
+                "word": 11
+              },
+              {
+                "target": "units",
+                "verb": "enter",
+                "part": "polk4qj",
+                "word": 0
+              },
+              {
+                "target": "m1",
+                "verb": "enter",
+                "part": "polk4qj",
+                "word": 0
+              },
+              {
+                "target": "m1",
+                "verb": "drive",
+                "channel": "run",
+                "part": "polk4qj",
+                "word": 0
+              },
+              {
+                "target": "museum",
+                "verb": "enter",
+                "part": "polk4qj",
+                "word": 7
+              },
+              {
+                "target": "m2",
+                "verb": "enter",
+                "part": "polk4qj",
+                "word": 7
+              },
+              {
+                "target": "m2",
+                "verb": "drive",
+                "channel": "run",
+                "part": "polk4qj",
+                "word": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "mandate",
+          "title": "A different brief",
+          "short": "Brief",
+          "start": 277.5,
+          "end": 299,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pqszn6v",
+              "say": "The very things a press censor cut."
+            },
+            {
+              "id": "px83265",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "paqe60y",
+              "say": "Faminsky's brief was battlefield medicine: evacuations, field surgery, blood transfusions, the real physical toll of the war."
+            },
+            {
+              "id": "p5ruzjj",
+              "say": "Because he was shooting for medical science and not for the front page, he was free to record the front as it was."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "censor",
+                "type": "stop",
+                "about": "the press censor, whose rejects are exactly this photographer's subject"
+              },
+              {
+                "id": "fam",
+                "type": "stop",
+                "about": "Faminsky, the museum's photographer"
+              },
+              {
+                "id": "units",
+                "type": "stop",
+                "about": "the field medical units"
+              },
+              {
+                "id": "museum",
+                "type": "stop",
+                "about": "the Military Medical Museum"
+              },
+              {
+                "id": "m1",
+                "type": "flow",
+                "about": "his roll's way to the medical units",
+                "params": {
+                  "from": "fam",
+                  "to": "units"
+                }
+              },
+              {
+                "id": "m2",
+                "type": "flow",
+                "about": "his pictures' way to the museum's record",
+                "params": {
+                  "from": "units",
+                  "to": "museum"
+                }
+              },
+              {
+                "id": "e1",
+                "type": "print",
+                "about": "stretcher-bearers evacuating a wounded man from the line"
+              },
+              {
+                "id": "e2",
+                "type": "print",
+                "about": "surgeons operating in a field hospital"
+              },
+              {
+                "id": "e3",
+                "type": "print",
+                "about": "a blood transfusion given close to the front"
+              }
+            ],
+            "clips": [
+              {
+                "target": "e1",
+                "verb": "enter",
+                "part": "paqe60y",
+                "word": 5
+              },
+              {
+                "target": "e2",
+                "verb": "enter",
+                "part": "paqe60y",
+                "word": 6
+              },
+              {
+                "target": "e3",
+                "verb": "enter",
+                "part": "paqe60y",
+                "word": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "seven-fronts",
+          "title": "Seven fronts",
+          "short": "7 fronts",
+          "start": 299,
+          "end": 314,
+          "category": "blind",
+          "chapter": "blind",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pmhpjrr",
+              "say": "Being kept out of the press had looked like the end of his war."
+            },
+            {
+              "id": "p82nnkn",
+              "say": "It turned out to be the reason these pictures exist."
+            },
+            {
+              "id": "pnjuc47",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pmxabe4",
+              "say": "He carried that freedom across seven different fronts."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [
+            "7 fronts"
+          ],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card from 1941"
+              },
+              {
+                "id": "no",
+                "type": "stamp",
+                "about": "the refusal of 1941, already stamped on the card",
+                "params": {
+                  "text": "REJECTED"
+                }
+              },
+              {
+                "id": "emap",
+                "type": "map",
+                "about": "Eastern Europe in 1944, the front line running from the Baltic to the Black Sea"
+              },
+              {
+                "id": "seven",
+                "type": "text",
+                "about": "how many fronts he worked on",
+                "params": {
+                  "text": "7 fronts"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "file",
+                "verb": "enter",
+                "part": "pmhpjrr",
+                "word": 0
+              },
+              {
+                "target": "no",
+                "verb": "enter",
+                "part": "pmhpjrr",
+                "word": 0
+              },
+              {
+                "target": "emap",
+                "verb": "enter",
+                "part": "pmxabe4",
+                "word": 0
+              },
+              {
+                "target": "seven",
+                "verb": "enter",
+                "part": "pmxabe4",
+                "word": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "crimea",
+          "title": "Crimea, spring 1944",
+          "short": "Crimea",
+          "start": 314,
+          "end": 332.5,
+          "category": "crimea",
+          "chapter": "crimea",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1uf73j",
+              "say": "Before he reached Germany, one of those fronts took him to Crimea."
+            },
+            {
+              "id": "pjqw75t",
+              "say": "In April and May of 1944 the Red Army fought a brutal campaign to take the peninsula back, and Faminsky worked the battlefield around Sevastopol and Cape Chersonesus."
+            },
+            {
+              "id": "proc385",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "emap",
+                "type": "map",
+                "about": "Eastern Europe in 1944, the Crimean peninsula in the Black Sea"
+              },
+              {
+                "id": "msk",
+                "type": "place",
+                "about": "Moscow, where he set out from",
+                "params": {
+                  "text": "Moscow"
+                }
+              },
+              {
+                "id": "sev",
+                "type": "place",
+                "about": "Sevastopol, on Crimea's south-west coast",
+                "params": {
+                  "text": "Sevastopol"
+                }
+              },
+              {
+                "id": "cher",
+                "type": "place",
+                "about": "Cape Chersonesus, the tip of land beyond Sevastopol",
+                "params": {
+                  "text": "Cape Chersonesus"
+                }
+              },
+              {
+                "id": "south",
+                "type": "flow",
+                "about": "the way south from Moscow to Crimea",
+                "params": {
+                  "from": "msk",
+                  "to": "sev"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "sev",
+                "verb": "enter",
+                "part": "p1uf73j",
+                "word": 11
+              },
+              {
+                "target": "msk",
+                "verb": "enter",
+                "part": "pjqw75t",
+                "word": 0
+              },
+              {
+                "target": "south",
+                "verb": "enter",
+                "part": "pjqw75t",
+                "word": 0
+              },
+              {
+                "target": "south",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pjqw75t",
+                "word": 0
+              },
+              {
+                "target": "cher",
+                "verb": "enter",
+                "part": "pjqw75t",
+                "word": 25
+              }
+            ]
+          }
+        },
+        {
+          "id": "tripod",
+          "title": "No panoramic camera",
+          "short": "Tripod",
+          "start": 332.5,
+          "end": 347.5,
+          "category": "crimea",
+          "chapter": "crimea",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pm3wkd2",
+              "say": "The Soviet field kit of the time had no panoramic camera, and this battlefield was too wide for one frame."
+            },
+            {
+              "id": "pw2gq28",
+              "say": "So Faminsky carried a heavy tripod up to the front line."
+            },
+            {
+              "id": "py7hd78",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "cam",
+                "type": "camera",
+                "about": "Faminsky's rangefinder, first in the hand, then set on its heavy wooden tripod"
+              }
+            ],
+            "clips": [
+              {
+                "target": "cam",
+                "verb": "enter",
+                "part": "pm3wkd2",
+                "word": 0
+              },
+              {
+                "target": "cam",
+                "verb": "drive",
+                "channel": "mounted",
+                "part": "pw2gq28",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "panorama",
+          "title": "A panorama by hand",
+          "short": "Panorama",
+          "start": 347.5,
+          "end": 366.5,
+          "category": "crimea",
+          "chapter": "crimea",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pfou9c5",
+              "say": "He shot one frame, turned the camera a little and shot the next, then another."
+            },
+            {
+              "id": "p90r2o6",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "prwc38y",
+              "say": "Afterwards he joined the prints by hand into a single wide view, wide enough to hold the scale of the battlefield."
+            },
+            {
+              "id": "pu33sgy",
+              "pause": "Hold",
+              "seconds": 2
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "cam",
+                "type": "camera",
+                "about": "the rangefinder on its tripod, turning a little between exposures"
+              },
+              {
+                "id": "pano",
+                "type": "panorama",
+                "about": "starts as one frame of the battlefield around Sevastopol; second: a second frame of the next stretch of ground, overlapping the first; third: a third frame overlapping the second; stitch: the three prints slide together, their overlaps align and the seams close into one wide view of the whole battlefield",
+                "set": true
+              }
+            ],
+            "clips": [
+              {
+                "target": "pano",
+                "verb": "enter",
+                "part": "pfou9c5",
+                "word": 0
+              },
+              {
+                "target": "pano",
+                "verb": "drive",
+                "channel": "second",
+                "part": "pfou9c5",
+                "word": 4
+              },
+              {
+                "target": "pano",
+                "verb": "drive",
+                "channel": "third",
+                "part": "pfou9c5",
+                "word": 13
+              },
+              {
+                "target": "pano",
+                "verb": "drive",
+                "channel": "stitch",
+                "part": "prwc38y",
+                "word": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "other-lenses",
+          "title": "What others looked for",
+          "short": "Others",
+          "start": 366.5,
+          "end": 379,
+          "category": "crimea",
+          "chapter": "crimea",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pz6evxo",
+              "say": "Other photographers went looking for the triumphant frame, a flag over a ruined fortress."
+            },
+            {
+              "id": "ps91z8l",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p69xjoa",
+              "say": "Faminsky pointed his lens at what the fighting had left behind."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "pano",
+                "type": "panorama",
+                "about": "the finished three-frame panorama of the battlefield"
+              },
+              {
+                "id": "flag",
+                "type": "print",
+                "about": "the official kind of picture: a flag raised over a ruined fortress"
+              }
+            ],
+            "clips": [
+              {
+                "target": "flag",
+                "verb": "enter",
+                "part": "pz6evxo",
+                "word": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "horses",
+          "title": "The horses",
+          "short": "Horses",
+          "start": 379,
+          "end": 395.5,
+          "category": "crimea",
+          "chapter": "crimea",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p84fvfx",
+              "say": "One of his frames from May 1944 shows horses lying in rows."
+            },
+            {
+              "id": "piieo83",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "ppeoxfy",
+              "say": "Retreating German forces had shot them so that the advancing Red Army could not use them."
+            },
+            {
+              "id": "plaql37",
+              "pause": "Hold",
+              "seconds": 2.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "horses",
+                "type": "print",
+                "about": "Faminsky's frame from Crimea: dead horses lying in rows on open ground"
+              },
+              {
+                "id": "tagc",
+                "type": "tag",
+                "about": "where and when the frame was taken",
+                "params": {
+                  "text": "Crimea, May 1944",
+                  "to": "horses"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "horses",
+                "verb": "enter",
+                "part": "p84fvfx",
+                "word": 0
+              },
+              {
+                "target": "tagc",
+                "verb": "enter",
+                "part": "ppeoxfy",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "same-lens",
+          "title": "The same way of looking",
+          "short": "Same lens",
+          "start": 395.5,
+          "end": 412.5,
+          "category": "crimea",
+          "chapter": "crimea",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pb3axk4",
+              "say": "He was not hunting for heroes in Crimea, or for villains."
+            },
+            {
+              "id": "p0sk0b9",
+              "say": "He was recording, quietly, what the campaign cost."
+            },
+            {
+              "id": "pq0ahld",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pwlezhi",
+              "say": "A year later he would carry that same way of looking into the heart of Nazi Germany."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "horses",
+                "type": "print",
+                "about": "the frame of the dead horses"
+              },
+              {
+                "id": "emap",
+                "type": "map",
+                "about": "Eastern Europe, Crimea in the south and Germany in the west"
+              },
+              {
+                "id": "sev",
+                "type": "place",
+                "about": "Sevastopol in Crimea",
+                "params": {
+                  "text": "Sevastopol"
+                }
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin, where he will be a year later",
+                "params": {
+                  "text": "Berlin"
+                }
+              },
+              {
+                "id": "west",
+                "type": "flow",
+                "about": "the year's way from Crimea to Berlin",
+                "params": {
+                  "from": "sev",
+                  "to": "ber"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "emap",
+                "verb": "enter",
+                "part": "pwlezhi",
+                "word": 0
+              },
+              {
+                "target": "sev",
+                "verb": "enter",
+                "part": "pwlezhi",
+                "word": 0
+              },
+              {
+                "target": "ber",
+                "verb": "enter",
+                "part": "pwlezhi",
+                "word": 6
+              },
+              {
+                "target": "west",
+                "verb": "enter",
+                "part": "pwlezhi",
+                "word": 6
+              },
+              {
+                "target": "west",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pwlezhi",
+                "word": 6
+              }
+            ]
+          }
+        },
+        {
+          "id": "april-1945",
+          "title": "The last weeks",
+          "short": "April 1945",
+          "start": 412.5,
+          "end": 427,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pf0b8mq",
+              "say": "April 1945."
+            },
+            {
+              "id": "p6hmm10",
+              "say": "The war in Europe has only weeks left to run, and yet the fighting on the approaches to Berlin is some of the fiercest of the whole conflict."
+            },
+            {
+              "id": "pgthowj",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "bmap",
+                "type": "map",
+                "about": "the approaches to Berlin in April 1945, from the Oder river in the east to the city"
+              },
+              {
+                "id": "oder",
+                "type": "place",
+                "about": "the Oder river line",
+                "params": {
+                  "text": "Oder"
+                }
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin, the German capital",
+                "params": {
+                  "text": "Berlin"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "bmap",
+                "verb": "enter",
+                "part": "pf0b8mq",
+                "word": 0
+              },
+              {
+                "target": "oder",
+                "verb": "enter",
+                "part": "p6hmm10",
+                "word": 10
+              },
+              {
+                "target": "ber",
+                "verb": "enter",
+                "part": "p6hmm10",
+                "word": 17
+              }
+            ]
+          }
+        },
+        {
+          "id": "seelow",
+          "title": "The Seelow Heights",
+          "short": "Seelow",
+          "start": 427,
+          "end": 440,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p84oeho",
+              "say": "Ninety kilometers east of the capital stand the Seelow Heights."
+            },
+            {
+              "id": "pihnfre",
+              "say": "The First Belorussian Front is forcing its way west across them, and Faminsky is moving with its medical units."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "bmap",
+                "type": "map",
+                "about": "the approaches to Berlin, April 1945"
+              },
+              {
+                "id": "oder",
+                "type": "place",
+                "about": "the Oder river line",
+                "params": {
+                  "text": "Oder"
+                }
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin",
+                "params": {
+                  "text": "Berlin"
+                }
+              },
+              {
+                "id": "seel",
+                "type": "place",
+                "about": "the Seelow Heights, the ridge above the Oder",
+                "params": {
+                  "text": "Seelow Heights"
+                }
+              },
+              {
+                "id": "adv",
+                "type": "flow",
+                "about": "the First Belorussian Front's advance west from the heights towards the capital",
+                "params": {
+                  "from": "seel",
+                  "to": "ber"
+                }
+              },
+              {
+                "id": "km",
+                "type": "tag",
+                "about": "the distance left to the capital",
+                "params": {
+                  "text": "90 km",
+                  "to": "adv"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "seel",
+                "verb": "enter",
+                "part": "p84oeho",
+                "word": 0
+              },
+              {
+                "target": "km",
+                "verb": "enter",
+                "part": "pihnfre",
+                "word": 0
+              },
+              {
+                "target": "adv",
+                "verb": "enter",
+                "part": "pihnfre",
+                "word": 0
+              },
+              {
+                "target": "adv",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pihnfre",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "king-tiger",
+          "title": "Beside a King Tiger",
+          "short": "King Tiger",
+          "start": 440,
+          "end": 452.5,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppnv1cr",
+              "say": "Here he photographs Soviet tank crews resting beside a knocked-out German Tiger Two, the heavy tank better known as the dreaded King Tiger."
+            },
+            {
+              "id": "pc0jpqz",
+              "pause": "Hold",
+              "seconds": 2
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "bmap",
+                "type": "map",
+                "about": "the approaches to Berlin, April 1945"
+              },
+              {
+                "id": "seel",
+                "type": "place",
+                "about": "the Seelow Heights",
+                "params": {
+                  "text": "Seelow Heights"
+                }
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin",
+                "params": {
+                  "text": "Berlin"
+                }
+              },
+              {
+                "id": "tiger",
+                "type": "print",
+                "about": "Soviet tank crews resting beside a knocked-out German Tiger II heavy tank; its detail is the dead tank's hull and long gun"
+              },
+              {
+                "id": "th1",
+                "type": "flow",
+                "about": "the thread pinning this frame to where it was taken",
+                "params": {
+                  "from": "tiger",
+                  "to": "seel"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "tiger",
+                "verb": "enter",
+                "part": "ppnv1cr",
+                "word": 0
+              },
+              {
+                "target": "th1",
+                "verb": "enter",
+                "part": "ppnv1cr",
+                "word": 0
+              },
+              {
+                "target": "tiger",
+                "verb": "drive",
+                "channel": "detail",
+                "part": "ppnv1cr",
+                "word": 13
+              }
+            ]
+          }
+        },
+        {
+          "id": "jeep",
+          "title": "Through the barrage",
+          "short": "Jeep",
+          "start": 452.5,
+          "end": 472,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pw1o2r1",
+              "say": "Nearby he shoots from the back of a Willys jeep, an American vehicle supplied under Lend-Lease, as it carries wounded soldiers out of a shelling zone."
+            },
+            {
+              "id": "pi2gmua",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p3pxr9x",
+              "say": "His handwritten title for the frame is short."
+            },
+            {
+              "id": "ppi932m",
+              "say": "Slipped through the artillery barrage."
+            },
+            {
+              "id": "pl7bpti",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "bmap",
+                "type": "map",
+                "about": "the approaches to Berlin, April 1945"
+              },
+              {
+                "id": "seel",
+                "type": "place",
+                "about": "the Seelow Heights",
+                "params": {
+                  "text": "Seelow Heights"
+                }
+              },
+              {
+                "id": "tiger",
+                "type": "print",
+                "about": "the frame of the tank crews beside the knocked-out Tiger II"
+              },
+              {
+                "id": "th1",
+                "type": "flow",
+                "about": "the thread pinning the tank frame to the heights",
+                "params": {
+                  "from": "tiger",
+                  "to": "seel"
+                }
+              },
+              {
+                "id": "jeep",
+                "type": "print",
+                "about": "the view from the back of a Willys jeep carrying wounded soldiers out of shellfire, the road behind them"
+              },
+              {
+                "id": "th2",
+                "type": "flow",
+                "about": "the thread pinning the jeep frame to the same stretch of front",
+                "params": {
+                  "from": "jeep",
+                  "to": "seel"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "jeep",
+                "verb": "enter",
+                "part": "pw1o2r1",
+                "word": 0
+              },
+              {
+                "target": "th2",
+                "verb": "enter",
+                "part": "pw1o2r1",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "dog-carts",
+          "title": "Carts pulled by dogs",
+          "short": "Dog carts",
+          "start": 472,
+          "end": 489,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pkcxxi3",
+              "say": "He travelled with the medical units, so his film kept details of this war that rarely reach the history books."
+            },
+            {
+              "id": "p1crmwa",
+              "say": "In this one, wounded soldiers are leaving the front line on carts pulled by dogs."
+            },
+            {
+              "id": "pcei2m5",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "tiger",
+                "type": "print",
+                "about": "the frame of the tank crews beside the Tiger II"
+              },
+              {
+                "id": "jeep",
+                "type": "print",
+                "about": "the frame shot from the back of the jeep"
+              },
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "wounded soldiers lying on small carts pulled by teams of dogs; its detail is the dogs in harness"
+              }
+            ],
+            "clips": [
+              {
+                "target": "tiger",
+                "verb": "exit",
+                "part": "pkcxxi3",
+                "word": 6
+              },
+              {
+                "target": "jeep",
+                "verb": "exit",
+                "part": "pkcxxi3",
+                "word": 6
+              },
+              {
+                "target": "dogs",
+                "verb": "enter",
+                "part": "p1crmwa",
+                "word": 0
+              },
+              {
+                "target": "dogs",
+                "verb": "drive",
+                "channel": "detail",
+                "part": "p1crmwa",
+                "word": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "medical-dogs",
+          "title": "Sixty-five thousand dogs",
+          "short": "65,000",
+          "start": 489,
+          "end": 504,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p243l3z",
+              "say": "Over the course of the war the Red Army put more than sixty-five thousand dogs to this work, hauling the wounded through mud and rubble that no ambulance could cross."
+            },
+            {
+              "id": "pu5kepd",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [
+            "65,000+ medical dogs"
+          ],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "the frame of the wounded on dog-drawn carts"
+              },
+              {
+                "id": "count",
+                "type": "text",
+                "about": "how many dogs the Red Army used for this work across the war",
+                "params": {
+                  "text": "65,000+ medical dogs"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "count",
+                "verb": "enter",
+                "part": "p243l3z",
+                "word": 10
+              }
+            ]
+          }
+        },
+        {
+          "id": "sole-survivor",
+          "title": "The sole survivor",
+          "short": "Survivor",
+          "start": 504,
+          "end": 519.5,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p79eiom",
+              "say": "Then there is a portrait."
+            },
+            {
+              "id": "p8c1eck",
+              "say": "A bandaged soldier sits alone in the back of a truck."
+            },
+            {
+              "id": "pagdo0l",
+              "pause": "Hold",
+              "seconds": 2
+            },
+            {
+              "id": "p2gb0jy",
+              "say": "Faminsky's caption calls him the sole survivor of a tank crew."
+            },
+            {
+              "id": "prx6ptz",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "surv",
+                "type": "print",
+                "about": "a portrait: a bandaged soldier sitting alone in the back of a truck"
+              }
+            ],
+            "clips": [
+              {
+                "target": "surv",
+                "verb": "enter",
+                "part": "p79eiom",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "the-crew",
+          "title": "The neighboring frame",
+          "short": "The crew",
+          "start": 519.5,
+          "end": 543,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pfhv56x",
+              "say": "In the neighboring frame, his crewmates lie dead in the back of a transport."
+            },
+            {
+              "id": "pr369x6",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "p485lci",
+              "say": "Look at what they are wearing."
+            },
+            {
+              "id": "pyqs6qj",
+              "say": "Mismatched belts, torn coats, whatever they could salvage."
+            },
+            {
+              "id": "p60fd3y",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p80gvn4",
+              "say": "A press censor would have destroyed this frame."
+            },
+            {
+              "id": "p70wube",
+              "say": "Here it survives, the war with every bit of ceremony stripped off."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "surv",
+                "type": "print",
+                "about": "the portrait of the bandaged survivor"
+              },
+              {
+                "id": "crew",
+                "type": "print",
+                "about": "the next frame on the roll: his dead crewmates lying in the back of a transport vehicle; its detail is their mismatched belts and torn coats"
+              },
+              {
+                "id": "censor",
+                "type": "stop",
+                "about": "the press censor from the newspaper route, who destroyed frames of the dead and of torn uniforms"
+              }
+            ],
+            "clips": [
+              {
+                "target": "crew",
+                "verb": "enter",
+                "part": "pfhv56x",
+                "word": 0
+              },
+              {
+                "target": "crew",
+                "verb": "drive",
+                "channel": "detail",
+                "part": "pyqs6qj",
+                "word": 0
+              },
+              {
+                "target": "censor",
+                "verb": "enter",
+                "part": "p80gvn4",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "eberswalde",
+          "title": "Eberswalde",
+          "short": "Eberswalde",
+          "start": 543,
+          "end": 561,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pax1grt",
+              "say": "His road now bends just north of Berlin, to Eberswalde."
+            },
+            {
+              "id": "pg4w1wy",
+              "say": "There Faminsky meets prisoners newly freed from a subcamp of the Ravensbrück concentration camp, gaunt survivors walking out into the spring light of April 1945."
+            },
+            {
+              "id": "pdhyzmu",
+              "pause": "Hold",
+              "seconds": 2.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "bmap",
+                "type": "map",
+                "about": "the approaches to Berlin, April 1945"
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin",
+                "params": {
+                  "text": "Berlin"
+                }
+              },
+              {
+                "id": "seel",
+                "type": "place",
+                "about": "the Seelow Heights",
+                "params": {
+                  "text": "Seelow Heights"
+                }
+              },
+              {
+                "id": "ebers",
+                "type": "place",
+                "about": "Eberswalde, just north of Berlin, site of a Ravensbrück subcamp",
+                "params": {
+                  "text": "Eberswalde"
+                }
+              },
+              {
+                "id": "north",
+                "type": "flow",
+                "about": "his road bending north from the heights to Eberswalde",
+                "params": {
+                  "from": "seel",
+                  "to": "ebers"
+                }
+              },
+              {
+                "id": "freed",
+                "type": "print",
+                "about": "gaunt prisoners just liberated from a Ravensbrück subcamp walking out into daylight"
+              },
+              {
+                "id": "th3",
+                "type": "flow",
+                "about": "the thread pinning this frame to Eberswalde",
+                "params": {
+                  "from": "freed",
+                  "to": "ebers"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "ebers",
+                "verb": "enter",
+                "part": "pax1grt",
+                "word": 3
+              },
+              {
+                "target": "north",
+                "verb": "enter",
+                "part": "pax1grt",
+                "word": 3
+              },
+              {
+                "target": "north",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pax1grt",
+                "word": 3
+              },
+              {
+                "target": "freed",
+                "verb": "enter",
+                "part": "pg4w1wy",
+                "word": 0
+              },
+              {
+                "target": "th3",
+                "verb": "enter",
+                "part": "pg4w1wy",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "into-berlin",
+          "title": "Into the city",
+          "short": "Into Berlin",
+          "start": 561,
+          "end": 572.5,
+          "category": "road",
+          "chapter": "road",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pox1fcm",
+              "say": "Days later Faminsky crosses into Berlin itself."
+            },
+            {
+              "id": "p8ef07u",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pdabs5f",
+              "say": "The streets are burning, and the battle for the city is being fought block by block."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "bmap",
+                "type": "map",
+                "about": "the approaches to Berlin, April 1945"
+              },
+              {
+                "id": "ebers",
+                "type": "place",
+                "about": "Eberswalde",
+                "params": {
+                  "text": "Eberswalde"
+                }
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin",
+                "params": {
+                  "text": "Berlin"
+                }
+              },
+              {
+                "id": "into",
+                "type": "flow",
+                "about": "the last leg, from Eberswalde into Berlin",
+                "params": {
+                  "from": "ebers",
+                  "to": "ber"
+                }
+              },
+              {
+                "id": "burn",
+                "type": "print",
+                "about": "Berlin, 1945: a street of burning ruins"
+              }
+            ],
+            "clips": [
+              {
+                "target": "into",
+                "verb": "enter",
+                "part": "pox1fcm",
+                "word": 2
+              },
+              {
+                "target": "into",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pox1fcm",
+                "word": 2
+              },
+              {
+                "target": "burn",
+                "verb": "enter",
+                "part": "pdabs5f",
+                "word": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "friedrichstrasse",
+          "title": "Friedrichstrasse, 30 April",
+          "short": "30 April",
+          "start": 572.5,
+          "end": 585.5,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p5vqzkv",
+              "say": "April the thirtieth, 1945."
+            },
+            {
+              "id": "padq1j4",
+              "say": "On Friedrichstrasse, right in the center of the city, Soviet medics have set up an emergency field hospital inside a damaged German school."
+            },
+            {
+              "id": "p5v2vsr",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "cmap",
+                "type": "map",
+                "about": "central Berlin in the last days of April 1945: the street grid, the Spree and the Tiergarten"
+              },
+              {
+                "id": "fried",
+                "type": "place",
+                "about": "Friedrichstrasse, in the middle of the city",
+                "params": {
+                  "text": "Friedrichstraße"
+                }
+              },
+              {
+                "id": "hosp",
+                "type": "tag",
+                "about": "what the damaged German school on the street has become",
+                "params": {
+                  "text": "Field hospital",
+                  "to": "fried"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "cmap",
+                "verb": "enter",
+                "part": "p5vqzkv",
+                "word": 0
+              },
+              {
+                "target": "fried",
+                "verb": "enter",
+                "part": "padq1j4",
+                "word": 0
+              },
+              {
+                "target": "hosp",
+                "verb": "enter",
+                "part": "padq1j4",
+                "word": 9
+              }
+            ]
+          }
+        },
+        {
+          "id": "the-blanket",
+          "title": "The man on the blanket",
+          "short": "Blanket",
+          "start": 585.5,
+          "end": 605.5,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pzk7m1k",
+              "say": "Faminsky stands across the street and takes this frame."
+            },
+            {
+              "id": "pl890ku",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "pocazh4",
+              "say": "Medics are lifting a severely wounded soldier down from a horse-drawn cart on a blood-stained blanket, with the street signs and broken shop windows of Friedrichstrasse behind them."
+            },
+            {
+              "id": "p8u3hrx",
+              "pause": "Hold",
+              "seconds": 2
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "cmap",
+                "type": "map",
+                "about": "central Berlin, 30 April 1945"
+              },
+              {
+                "id": "fried",
+                "type": "place",
+                "about": "Friedrichstrasse",
+                "params": {
+                  "text": "Friedrichstraße"
+                }
+              },
+              {
+                "id": "hosp",
+                "type": "tag",
+                "about": "the school turned field hospital",
+                "params": {
+                  "text": "Field hospital",
+                  "to": "fried"
+                }
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "shot from across the street: medics lifting a severely wounded soldier down from a horse-drawn cart on a blood-stained blanket at the school entrance, street signs and smashed shop windows behind; its detail is the wounded man on the blanket"
+              },
+              {
+                "id": "th4",
+                "type": "flow",
+                "about": "the thread pinning the frame to the spot on Friedrichstrasse",
+                "params": {
+                  "from": "blanket",
+                  "to": "fried"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "blanket",
+                "verb": "enter",
+                "part": "pzk7m1k",
+                "word": 5
+              },
+              {
+                "target": "th4",
+                "verb": "enter",
+                "part": "pzk7m1k",
+                "word": 5
+              },
+              {
+                "target": "blanket",
+                "verb": "drive",
+                "channel": "detail",
+                "part": "pocazh4",
+                "word": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "inside-school",
+          "title": "Inside the school",
+          "short": "Inside",
+          "start": 605.5,
+          "end": 624,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxbnw2y",
+              "say": "Inside the school he photographs surgeons giving emergency blood transfusions, and lightly wounded soldiers cleaning their rifles between bandages."
+            },
+            {
+              "id": "pnyxno4",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pilsxtn",
+              "say": "That frame got one of his dry captions."
+            },
+            {
+              "id": "pyj3ond",
+              "say": "A wound is a wound, but duty is duty."
+            },
+            {
+              "id": "phf1wdz",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "the frame of the wounded man carried in on the blanket"
+              },
+              {
+                "id": "transf",
+                "type": "print",
+                "about": "inside the school: surgeons giving an emergency blood transfusion"
+              },
+              {
+                "id": "rifles",
+                "type": "print",
+                "about": "inside the school: lightly wounded soldiers, bandaged, cleaning their rifles"
+              }
+            ],
+            "clips": [
+              {
+                "target": "transf",
+                "verb": "enter",
+                "part": "pxbnw2y",
+                "word": 3
+              },
+              {
+                "target": "rifles",
+                "verb": "enter",
+                "part": "pxbnw2y",
+                "word": 10
+              }
+            ]
+          }
+        },
+        {
+          "id": "anonymous",
+          "title": "Seventy-one years without a name",
+          "short": "71 years",
+          "start": 624,
+          "end": 644.5,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1yainf",
+              "say": "For seventy-one years, the man on that blanket was completely anonymous."
+            },
+            {
+              "id": "pbicwb6",
+              "pause": "Hold",
+              "seconds": 2
+            },
+            {
+              "id": "pks6ill",
+              "say": "Then, late in 2016, Arthur Bondar published the archive in The New York Times, and a young man got in touch."
+            },
+            {
+              "id": "phb0mtr",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pxne2bv",
+              "say": "He had been staring at this exact photograph."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "the frame of the wounded man on the blanket"
+              },
+              {
+                "id": "transf",
+                "type": "print",
+                "about": "the blood transfusion frame"
+              },
+              {
+                "id": "rifles",
+                "type": "print",
+                "about": "the frame of the soldiers cleaning rifles"
+              },
+              {
+                "id": "ring",
+                "type": "focus",
+                "about": "the unnamed man in the frame",
+                "params": {
+                  "to": "blanket"
+                }
+              },
+              {
+                "id": "years",
+                "type": "timeline",
+                "about": "the strip of years, its marker at 1945, then running forward to 2016"
+              },
+              {
+                "id": "nyt",
+                "type": "newspaper",
+                "about": "The New York Times page of late 2016, under its own masthead, carrying Faminsky's Berlin frames"
+              }
+            ],
+            "clips": [
+              {
+                "target": "transf",
+                "verb": "exit",
+                "part": "p1yainf",
+                "word": 0
+              },
+              {
+                "target": "rifles",
+                "verb": "exit",
+                "part": "p1yainf",
+                "word": 0
+              },
+              {
+                "target": "ring",
+                "verb": "enter",
+                "part": "p1yainf",
+                "word": 5
+              },
+              {
+                "target": "years",
+                "verb": "enter",
+                "part": "pbicwb6",
+                "word": 0
+              },
+              {
+                "target": "years",
+                "verb": "drive",
+                "channel": "year",
+                "to": 2016,
+                "part": "pbicwb6",
+                "word": 0
+              },
+              {
+                "target": "nyt",
+                "verb": "enter",
+                "part": "pks6ill",
+                "word": 9
+              }
+            ]
+          }
+        },
+        {
+          "id": "certificate",
+          "title": "The death certificate",
+          "short": "Certificate",
+          "start": 644.5,
+          "end": 664,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p5pdhy7",
+              "say": "His family had kept a wartime death certificate."
+            },
+            {
+              "id": "pssk3z4",
+              "say": "It said his grandfather was severely wounded in the left shoulder on April the thirtieth, 1945, brought to the field hospital on Friedrichstrasse, and died there during surgery."
+            },
+            {
+              "id": "p4e0dyq",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p1wt5r6",
+              "say": "Where he was buried, nobody knew."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "the frame of the wounded man on the blanket"
+              },
+              {
+                "id": "cert",
+                "type": "document",
+                "about": "the family's wartime death certificate, an official form with three entries: wounded, left shoulder; 30 April 1945; field hospital, Friedrichstrasse, died in surgery"
+              }
+            ],
+            "clips": [
+              {
+                "target": "cert",
+                "verb": "enter",
+                "part": "p5pdhy7",
+                "word": 0
+              },
+              {
+                "target": "cert",
+                "verb": "drive",
+                "channel": "read",
+                "part": "pssk3z4",
+                "word": 0
+              },
+              {
+                "target": "cert",
+                "verb": "drive",
+                "channel": "read",
+                "to": 2,
+                "part": "pssk3z4",
+                "word": 11
+              },
+              {
+                "target": "cert",
+                "verb": "drive",
+                "channel": "read",
+                "to": 3,
+                "part": "pssk3z4",
+                "word": 16
+              }
+            ]
+          }
+        },
+        {
+          "id": "compare",
+          "title": "Line by line",
+          "short": "Compare",
+          "start": 664,
+          "end": 684.5,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p0ljmwt",
+              "say": "Now set the certificate beside the frame, and check it line by line."
+            },
+            {
+              "id": "pqzscmq",
+              "pause": "Hold",
+              "seconds": 4
+            },
+            {
+              "id": "pvjzye5",
+              "say": "The soldier on the blanket is wounded in the left shoulder."
+            },
+            {
+              "id": "p2p7mk2",
+              "say": "He is arriving at that hospital."
+            },
+            {
+              "id": "pjwympa",
+              "say": "It is that day."
+            },
+            {
+              "id": "pw6gm92",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "the frame of the wounded man on the blanket; its detail is his bandaged left shoulder"
+              },
+              {
+                "id": "cert",
+                "type": "document",
+                "about": "the death certificate with its three entries: the wound, the date, the hospital"
+              },
+              {
+                "id": "w",
+                "type": "flow",
+                "about": "the wound entry matched to the soldier's left shoulder in the frame",
+                "params": {
+                  "from": "cert",
+                  "to": "blanket"
+                }
+              },
+              {
+                "id": "h",
+                "type": "flow",
+                "about": "the hospital entry matched to the school entrance in the frame",
+                "params": {
+                  "from": "cert",
+                  "to": "blanket"
+                }
+              },
+              {
+                "id": "d",
+                "type": "flow",
+                "about": "the date entry matched to the day the frame was shot",
+                "params": {
+                  "from": "cert",
+                  "to": "blanket"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "w",
+                "verb": "enter",
+                "part": "pvjzye5",
+                "word": 0
+              },
+              {
+                "target": "w",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pvjzye5",
+                "word": 0
+              },
+              {
+                "target": "blanket",
+                "verb": "drive",
+                "channel": "detail",
+                "part": "pvjzye5",
+                "word": 0
+              },
+              {
+                "target": "h",
+                "verb": "enter",
+                "part": "p2p7mk2",
+                "word": 0
+              },
+              {
+                "target": "h",
+                "verb": "drive",
+                "channel": "run",
+                "part": "p2p7mk2",
+                "word": 0
+              },
+              {
+                "target": "d",
+                "verb": "enter",
+                "part": "pjwympa",
+                "word": 0
+              },
+              {
+                "target": "d",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pjwympa",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "final-hours",
+          "title": "His final hours",
+          "short": "Final hours",
+          "start": 684.5,
+          "end": 703.5,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pbjg6iq",
+              "say": "The grandson did not claim to be certain."
+            },
+            {
+              "id": "puyt6u1",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p74nzx9",
+              "say": "He told Bondar: even if there's a chance it isn't him, for the first time in my life, I know what his final hours looked like."
+            },
+            {
+              "id": "pelbxzz",
+              "pause": "Hold",
+              "seconds": 3
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "the frame of the wounded man on the blanket"
+              },
+              {
+                "id": "cert",
+                "type": "document",
+                "about": "the death certificate, its three entries matched"
+              },
+              {
+                "id": "w",
+                "type": "flow",
+                "about": "the wound match",
+                "params": {
+                  "from": "cert",
+                  "to": "blanket"
+                }
+              },
+              {
+                "id": "h",
+                "type": "flow",
+                "about": "the hospital match",
+                "params": {
+                  "from": "cert",
+                  "to": "blanket"
+                }
+              },
+              {
+                "id": "d",
+                "type": "flow",
+                "about": "the date match",
+                "params": {
+                  "from": "cert",
+                  "to": "blanket"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "w",
+                "verb": "exit",
+                "part": "pbjg6iq",
+                "word": 7
+              },
+              {
+                "target": "h",
+                "verb": "exit",
+                "part": "pbjg6iq",
+                "word": 7
+              },
+              {
+                "target": "d",
+                "verb": "exit",
+                "part": "pbjg6iq",
+                "word": 7
+              },
+              {
+                "target": "cert",
+                "verb": "exit",
+                "part": "p74nzx9",
+                "word": 22
+              }
+            ]
+          }
+        },
+        {
+          "id": "guns-silent",
+          "title": "The guns fall silent",
+          "short": "8 May",
+          "start": 703.5,
+          "end": 720,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pbh55pg",
+              "say": "Eight days after that frame, on May the eighth, 1945, the guns finally fell silent."
+            },
+            {
+              "id": "p1jic6q",
+              "say": "Official photographers staged triumphant poses on the roof of the Reichstag."
+            },
+            {
+              "id": "piqeprx",
+              "say": "Faminsky walked the ruined streets below, among ordinary Berliners."
+            },
+            {
+              "id": "prtjot6",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "cmap",
+                "type": "map",
+                "about": "central Berlin in May 1945: the Reichstag, the Brandenburg Gate, the Spree and the Tiergarten"
+              },
+              {
+                "id": "reich",
+                "type": "place",
+                "about": "the Reichstag",
+                "params": {
+                  "text": "Reichstag"
+                }
+              },
+              {
+                "id": "roof",
+                "type": "print",
+                "about": "the official kind of picture: soldiers posed with a flag on the Reichstag roof"
+              },
+              {
+                "id": "gate",
+                "type": "place",
+                "about": "the Brandenburg Gate",
+                "params": {
+                  "text": "Brandenburg Gate"
+                }
+              },
+              {
+                "id": "walk",
+                "type": "flow",
+                "about": "Faminsky's walk through the ruined streets below, from the Reichstag towards the Brandenburg Gate",
+                "params": {
+                  "from": "reich",
+                  "to": "gate"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "cmap",
+                "verb": "enter",
+                "part": "pbh55pg",
+                "word": 0
+              },
+              {
+                "target": "reich",
+                "verb": "enter",
+                "part": "p1jic6q",
+                "word": 0
+              },
+              {
+                "target": "roof",
+                "verb": "enter",
+                "part": "p1jic6q",
+                "word": 2
+              },
+              {
+                "target": "gate",
+                "verb": "enter",
+                "part": "piqeprx",
+                "word": 0
+              },
+              {
+                "target": "walk",
+                "verb": "enter",
+                "part": "piqeprx",
+                "word": 0
+              },
+              {
+                "target": "walk",
+                "verb": "drive",
+                "channel": "run",
+                "part": "piqeprx",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "ordinary-berliners",
+          "title": "Ordinary Berliners",
+          "short": "Berliners",
+          "start": 720,
+          "end": 735,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p2lt54k",
+              "say": "He photographed Soviet loudspeaker trucks announcing the German surrender, starving civilians lining up for bread and water, and German women clearing rubble between the Reichstag and the Brandenburg Gate."
+            },
+            {
+              "id": "p7v0lo3",
+              "pause": "Hold",
+              "seconds": 2
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "cmap",
+                "type": "map",
+                "about": "central Berlin, May 1945"
+              },
+              {
+                "id": "reich",
+                "type": "place",
+                "about": "the Reichstag",
+                "params": {
+                  "text": "Reichstag"
+                }
+              },
+              {
+                "id": "gate",
+                "type": "place",
+                "about": "the Brandenburg Gate",
+                "params": {
+                  "text": "Brandenburg Gate"
+                }
+              },
+              {
+                "id": "truck",
+                "type": "print",
+                "about": "a Soviet loudspeaker truck in a Berlin street announcing the German surrender"
+              },
+              {
+                "id": "queue",
+                "type": "print",
+                "about": "starving Berlin civilians queuing for bread and water"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "German women clearing rubble between the Reichstag and the Brandenburg Gate"
+              },
+              {
+                "id": "th5",
+                "type": "flow",
+                "about": "the thread pinning the rubble frame to the ground by the Brandenburg Gate",
+                "params": {
+                  "from": "rubble",
+                  "to": "gate"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "truck",
+                "verb": "enter",
+                "part": "p2lt54k",
+                "word": 0
+              },
+              {
+                "target": "queue",
+                "verb": "enter",
+                "part": "p2lt54k",
+                "word": 9
+              },
+              {
+                "target": "rubble",
+                "verb": "enter",
+                "part": "p2lt54k",
+                "word": 17
+              },
+              {
+                "target": "th5",
+                "verb": "enter",
+                "part": "p2lt54k",
+                "word": 17
+              }
+            ]
+          }
+        },
+        {
+          "id": "no-hatred",
+          "title": "No hatred in the lens",
+          "short": "No hatred",
+          "start": 735,
+          "end": 748.5,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p25iyyf",
+              "say": "Look closely at his frames from May 1945 and you notice something extraordinary."
+            },
+            {
+              "id": "ps0wky0",
+              "say": "There is no hatred in his lens."
+            },
+            {
+              "id": "p7z5tjg",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "pkps5m6",
+              "say": "Soviet soldiers share music around a gramophone."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "truck",
+                "type": "print",
+                "about": "the loudspeaker truck frame"
+              },
+              {
+                "id": "queue",
+                "type": "print",
+                "about": "the frame of civilians queuing for bread and water"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "the frame of the women clearing rubble"
+              },
+              {
+                "id": "ring",
+                "type": "focus",
+                "about": "a closer look at the faces in the bread queue",
+                "params": {
+                  "to": "queue"
+                }
+              },
+              {
+                "id": "gram",
+                "type": "print",
+                "about": "Soviet soldiers gathered round a gramophone, sharing music"
+              }
+            ],
+            "clips": [
+              {
+                "target": "ring",
+                "verb": "enter",
+                "part": "p25iyyf",
+                "word": 1
+              },
+              {
+                "target": "gram",
+                "verb": "enter",
+                "part": "pkps5m6",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "matches-piano",
+          "title": "Matches and a piano",
+          "short": "Piano",
+          "start": 748.5,
+          "end": 769,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pc3ggpv",
+              "say": "His fellow artist Yevgeny Lvov lights a cigarette from a burning beam, under the caption: in Berlin, matches aren't needed."
+            },
+            {
+              "id": "p5pvqbt",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "p3dt8jb",
+              "say": "And once he turns the camera on himself, sitting at an abandoned piano inside a ruined German apartment."
+            },
+            {
+              "id": "pmyv1ri",
+              "pause": "Hold",
+              "seconds": 2.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "gram",
+                "type": "print",
+                "about": "the gramophone frame"
+              },
+              {
+                "id": "lvov",
+                "type": "print",
+                "about": "the artist Yevgeny Lvov lighting a cigarette from a burning beam"
+              },
+              {
+                "id": "piano",
+                "type": "print",
+                "about": "Faminsky's self-portrait: the photographer in his thick glasses at an abandoned piano in a ruined Berlin apartment"
+              }
+            ],
+            "clips": [
+              {
+                "target": "lvov",
+                "verb": "enter",
+                "part": "pc3ggpv",
+                "word": 0
+              },
+              {
+                "target": "piano",
+                "verb": "enter",
+                "part": "p3dt8jb",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "may-twenty",
+          "title": "The banner leaves",
+          "short": "20 May",
+          "start": 769,
+          "end": 790,
+          "category": "berlin",
+          "chapter": "berlin",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pnqdf2q",
+              "say": "On May the twentieth he photographs the solemn ceremony that sends the Victory Banner from Berlin back to Moscow."
+            },
+            {
+              "id": "p5a0teb",
+              "say": "He also records the Soviet commandant of the city, Nikolai Berzarin, inspecting a surgical hospital, only weeks before Berzarin died in a motorcycle crash that June."
+            },
+            {
+              "id": "pqpeajf",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "banner",
+                "type": "print",
+                "about": "the solemn ceremony sending the Victory Banner from Berlin to Moscow, 20 May 1945"
+              },
+              {
+                "id": "berz",
+                "type": "print",
+                "about": "the Soviet commandant of Berlin inspecting a surgical hospital"
+              },
+              {
+                "id": "tagb",
+                "type": "tag",
+                "about": "the commandant's name",
+                "params": {
+                  "text": "Nikolai Berzarin",
+                  "to": "berz"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "banner",
+                "verb": "enter",
+                "part": "pnqdf2q",
+                "word": 4
+              },
+              {
+                "target": "berz",
+                "verb": "enter",
+                "part": "p5a0teb",
+                "word": 0
+              },
+              {
+                "target": "tagb",
+                "verb": "enter",
+                "part": "p5a0teb",
+                "word": 9
+              }
+            ]
+          }
+        },
+        {
+          "id": "home",
+          "title": "Back to Moscow",
+          "short": "Home",
+          "start": 790,
+          "end": 801.5,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pe1wjw2",
+              "say": "Four days after the ceremony, on May the twenty-fourth, Valery Faminsky came back to Moscow with his negatives."
+            },
+            {
+              "id": "pbier2e",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "phnm4yi",
+              "say": "They were never published."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "emap",
+                "type": "map",
+                "about": "Europe from Berlin to Moscow, May 1945"
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin",
+                "params": {
+                  "text": "Berlin"
+                }
+              },
+              {
+                "id": "msk",
+                "type": "place",
+                "about": "Moscow",
+                "params": {
+                  "text": "Moscow"
+                }
+              },
+              {
+                "id": "home",
+                "type": "flow",
+                "about": "his journey home from Berlin to Moscow",
+                "params": {
+                  "from": "ber",
+                  "to": "msk"
+                }
+              },
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the box in Moscow, open, filling with his envelopes of negatives"
+              }
+            ],
+            "clips": [
+              {
+                "target": "emap",
+                "verb": "enter",
+                "part": "pe1wjw2",
+                "word": 0
+              },
+              {
+                "target": "ber",
+                "verb": "enter",
+                "part": "pe1wjw2",
+                "word": 0
+              },
+              {
+                "target": "msk",
+                "verb": "enter",
+                "part": "pe1wjw2",
+                "word": 0
+              },
+              {
+                "target": "home",
+                "verb": "enter",
+                "part": "pe1wjw2",
+                "word": 9
+              },
+              {
+                "target": "home",
+                "verb": "drive",
+                "channel": "run",
+                "part": "pe1wjw2",
+                "word": 9
+              },
+              {
+                "target": "box",
+                "verb": "enter",
+                "part": "pe1wjw2",
+                "word": 15
+              },
+              {
+                "target": "box",
+                "verb": "drive",
+                "channel": "fills",
+                "part": "pe1wjw2",
+                "word": 17,
+                "end": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "no-room",
+          "title": "No room for these pictures",
+          "short": "No room",
+          "start": 801.5,
+          "end": 817,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgw111d",
+              "say": "The post-war Soviet Union had no room for pictures like these."
+            },
+            {
+              "id": "pmq0181",
+              "say": "They were nuanced and deeply human, and they showed the misery of the victors alongside the misery of the vanquished."
+            },
+            {
+              "id": "pjiehsb",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the packed box, its lid going back on"
+              },
+              {
+                "id": "crew",
+                "type": "print",
+                "about": "the misery of the victors: the dead tank crew in their torn coats"
+              },
+              {
+                "id": "queue",
+                "type": "print",
+                "about": "the misery of the vanquished: Berliners queuing for bread and water"
+              }
+            ],
+            "clips": [
+              {
+                "target": "box",
+                "verb": "drive",
+                "channel": "open",
+                "to": 0,
+                "part": "pgw111d",
+                "word": 5
+              },
+              {
+                "target": "crew",
+                "verb": "enter",
+                "part": "pmq0181",
+                "word": 12
+              },
+              {
+                "target": "queue",
+                "verb": "enter",
+                "part": "pmq0181",
+                "word": 17
+              }
+            ]
+          }
+        },
+        {
+          "id": "retoucher",
+          "title": "A quiet career",
+          "short": "Retoucher",
+          "start": 817,
+          "end": 836,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "paulun2",
+              "say": "Faminsky had one small exhibition in his whole lifetime."
+            },
+            {
+              "id": "p43ly4w",
+              "say": "He spent the rest of his career working quietly as a photo retoucher, and died in Moscow in 1993."
+            },
+            {
+              "id": "pmhzyre",
+              "say": "The book of wartime photographs he had dreamed of publishing never appeared."
+            },
+            {
+              "id": "po3l70f",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the closed box, kept at home"
+              },
+              {
+                "id": "years",
+                "type": "timeline",
+                "about": "the strip of years, its marker at 1945, then moving to 1993"
+              },
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card, its occupation line now reading photo retoucher"
+              }
+            ],
+            "clips": [
+              {
+                "target": "years",
+                "verb": "enter",
+                "part": "paulun2",
+                "word": 0
+              },
+              {
+                "target": "file",
+                "verb": "enter",
+                "part": "p43ly4w",
+                "word": 0
+              },
+              {
+                "target": "years",
+                "verb": "drive",
+                "channel": "year",
+                "to": 1993,
+                "part": "p43ly4w",
+                "word": 13
+              }
+            ]
+          }
+        },
+        {
+          "id": "what-if",
+          "title": "Run it the other way",
+          "short": "What if",
+          "start": 836,
+          "end": 857.5,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ph9eaz3",
+              "say": "Now run the story the other way."
+            },
+            {
+              "id": "p8z8mvh",
+              "say": "Suppose the recruitment board had said yes in 1941, and Faminsky had spent the war on a newspaper's staff."
+            },
+            {
+              "id": "po9c7rm",
+              "say": "His film goes where press film went."
+            },
+            {
+              "id": "pdugr0c",
+              "say": "Where are these negatives today?"
+            },
+            {
+              "id": "pcam8i8",
+              "pause": "Hold",
+              "seconds": 5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the closed box of negatives as it actually survived"
+              },
+              {
+                "id": "press",
+                "type": "stop",
+                "about": "a newspaper photographer: the job Faminsky asked for in 1941"
+              },
+              {
+                "id": "arch",
+                "type": "stop",
+                "about": "a state newspaper archive, where press film was handed over"
+              },
+              {
+                "id": "a1",
+                "type": "flow",
+                "about": "the way his film would have gone as press film",
+                "params": {
+                  "from": "press",
+                  "to": "arch"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "press",
+                "verb": "enter",
+                "part": "p8z8mvh",
+                "word": 9
+              },
+              {
+                "target": "arch",
+                "verb": "enter",
+                "part": "po9c7rm",
+                "word": 0
+              },
+              {
+                "target": "a1",
+                "verb": "enter",
+                "part": "po9c7rm",
+                "word": 0
+              },
+              {
+                "target": "a1",
+                "verb": "drive",
+                "channel": "run",
+                "part": "po9c7rm",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "silence-saved",
+          "title": "The silence saved them",
+          "short": "Saved",
+          "start": 857.5,
+          "end": 875,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pynb8zg",
+              "say": "Most of them would be gone."
+            },
+            {
+              "id": "p3sx4a9",
+              "say": "Handed over to a state newspaper archive, they would have passed through the censors, and frames like his were the ones censors destroyed."
+            },
+            {
+              "id": "pn07u39",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "p1x6ggo",
+              "say": "So the silence is what saved them."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the closed box, intact"
+              },
+              {
+                "id": "press",
+                "type": "stop",
+                "about": "the newspaper photographer he never became"
+              },
+              {
+                "id": "arch",
+                "type": "stop",
+                "about": "the state newspaper archive"
+              },
+              {
+                "id": "a1",
+                "type": "flow",
+                "about": "the way press film went to the archive",
+                "params": {
+                  "from": "press",
+                  "to": "arch"
+                }
+              },
+              {
+                "id": "censor",
+                "type": "stop",
+                "about": "the censors that film on this route passed through, destroying frames like his"
+              }
+            ],
+            "clips": [
+              {
+                "target": "censor",
+                "verb": "enter",
+                "part": "pynb8zg",
+                "word": 0
+              },
+              {
+                "target": "censor",
+                "verb": "drive",
+                "channel": "cuts",
+                "part": "p3sx4a9",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "apartment",
+          "title": "Seven decades at home",
+          "short": "Apartment",
+          "start": 875,
+          "end": 889.5,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "phgpqrw",
+              "say": "For more than seven decades the negatives sat in his family's apartment, each one still wrapped in the paper he had folded around it with his own hands."
+            },
+            {
+              "id": "pydgi4s",
+              "pause": "Hold",
+              "seconds": 2
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the box in the family's apartment, untouched"
+              },
+              {
+                "id": "years",
+                "type": "timeline",
+                "about": "the strip of years, its marker running from 1945 through 1993 to 2016"
+              },
+              {
+                "id": "env",
+                "type": "envelope",
+                "about": "one envelope from the box, still folded as he left it, his caption on its face"
+              }
+            ],
+            "clips": [
+              {
+                "target": "years",
+                "verb": "enter",
+                "part": "phgpqrw",
+                "word": 0
+              },
+              {
+                "target": "years",
+                "verb": "drive",
+                "channel": "year",
+                "to": 2016,
+                "part": "phgpqrw",
+                "word": 5
+              },
+              {
+                "target": "env",
+                "verb": "enter",
+                "part": "phgpqrw",
+                "word": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "compared",
+          "title": "Into the light",
+          "short": "2016",
+          "start": 889.5,
+          "end": 905,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pis0355",
+              "say": "When Arthur Bondar brought them into the light in 2016, historians and photo editors set Faminsky's eye beside Robert Capa and Yevgeny Khaldei, two of the best-known war photographers of the century."
+            },
+            {
+              "id": "pgczw5p",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the box, opened again in 2016"
+              },
+              {
+                "id": "nyt",
+                "type": "newspaper",
+                "about": "The New York Times page carrying Faminsky's frames"
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "the Friedrichstrasse frame of the man on the blanket"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "the frame of the women clearing rubble"
+              }
+            ],
+            "clips": [
+              {
+                "target": "box",
+                "verb": "drive",
+                "channel": "open",
+                "part": "pis0355",
+                "word": 10
+              },
+              {
+                "target": "nyt",
+                "verb": "enter",
+                "part": "pis0355",
+                "word": 10
+              },
+              {
+                "target": "blanket",
+                "verb": "enter",
+                "part": "pis0355",
+                "word": 11
+              },
+              {
+                "target": "rubble",
+                "verb": "enter",
+                "part": "pis0355",
+                "word": 14
+              }
+            ]
+          }
+        },
+        {
+          "id": "book-and-berlin",
+          "title": "The book, and Berlin again",
+          "short": "Book",
+          "start": 905,
+          "end": 920,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p22hf2o",
+              "say": "The book he never saw was finally published."
+            },
+            {
+              "id": "pojqaxu",
+              "say": "And his photographs went on show in Berlin, the very city he had photographed in ruins more than seventy years earlier."
+            },
+            {
+              "id": "p4vfdbt",
+              "pause": "Hold",
+              "seconds": 2
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "nyt",
+                "type": "newspaper",
+                "about": "The New York Times page with his frames"
+              },
+              {
+                "id": "book",
+                "type": "book",
+                "about": "the published book of his Berlin photographs, Berlin May 1945"
+              },
+              {
+                "id": "emap",
+                "type": "map",
+                "about": "Europe, Moscow in the east and Berlin in the west"
+              },
+              {
+                "id": "ber",
+                "type": "place",
+                "about": "Berlin, the city he photographed in ruins",
+                "params": {
+                  "text": "Berlin"
+                }
+              },
+              {
+                "id": "show",
+                "type": "tag",
+                "about": "what happened to his photographs in that city",
+                "params": {
+                  "text": "Exhibition",
+                  "to": "ber"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "book",
+                "verb": "enter",
+                "part": "p22hf2o",
+                "word": 0
+              },
+              {
+                "target": "emap",
+                "verb": "enter",
+                "part": "pojqaxu",
+                "word": 0
+              },
+              {
+                "target": "ber",
+                "verb": "enter",
+                "part": "pojqaxu",
+                "word": 0
+              },
+              {
+                "target": "show",
+                "verb": "enter",
+                "part": "pojqaxu",
+                "word": 6
+              }
+            ]
+          }
+        },
+        {
+          "id": "answer",
+          "title": "Why there was no trace",
+          "short": "Answer",
+          "start": 920,
+          "end": 949.5,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pn93ygj",
+              "say": "So back to that empty search page."
+            },
+            {
+              "id": "pbzdab4",
+              "say": "How does a man shoot nearly five hundred frames of a world war and leave no trace?"
+            },
+            {
+              "id": "plwwunr",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "p611rg0",
+              "say": "He was turned away from the press, so he shot for a museum, and no press censor decided what his film could hold."
+            },
+            {
+              "id": "p97vric",
+              "say": "After the war nobody published it, so it stayed at home, where no archive could thin it out."
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "file",
+                "type": "dossier",
+                "about": "Faminsky's file card from 1941"
+              },
+              {
+                "id": "no",
+                "type": "stamp",
+                "about": "the refusal that kept him out of the press, already stamped",
+                "params": {
+                  "text": "REJECTED"
+                }
+              },
+              {
+                "id": "museum",
+                "type": "stop",
+                "about": "the Military Medical Museum he shot for instead"
+              },
+              {
+                "id": "c1",
+                "type": "flow",
+                "about": "the refusal leading to the museum posting, with no press censor on the way",
+                "params": {
+                  "from": "file",
+                  "to": "museum"
+                }
+              },
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the box of unpublished negatives kept at home until 2016"
+              },
+              {
+                "id": "c2",
+                "type": "flow",
+                "about": "the unpublished film going home into the box and not to a newspaper archive",
+                "params": {
+                  "from": "museum",
+                  "to": "box"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "file",
+                "verb": "enter",
+                "part": "p611rg0",
+                "word": 0
+              },
+              {
+                "target": "no",
+                "verb": "enter",
+                "part": "p611rg0",
+                "word": 0
+              },
+              {
+                "target": "museum",
+                "verb": "enter",
+                "part": "p611rg0",
+                "word": 7
+              },
+              {
+                "target": "c1",
+                "verb": "enter",
+                "part": "p611rg0",
+                "word": 7
+              },
+              {
+                "target": "c1",
+                "verb": "drive",
+                "channel": "run",
+                "part": "p611rg0",
+                "word": 7
+              },
+              {
+                "target": "box",
+                "verb": "enter",
+                "part": "p97vric",
+                "word": 0
+              },
+              {
+                "target": "c2",
+                "verb": "enter",
+                "part": "p97vric",
+                "word": 0
+              },
+              {
+                "target": "c2",
+                "verb": "drive",
+                "channel": "run",
+                "part": "p97vric",
+                "word": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "eyes",
+          "title": "Too blind to photograph a war",
+          "short": "His eyes",
+          "start": 949.5,
+          "end": 974,
+          "category": "silence",
+          "chapter": "silence",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p4lbiwu",
+              "say": "Valery Faminsky was once told he was too blind to photograph a war."
+            },
+            {
+              "id": "p627k0r",
+              "pause": "Hold",
+              "seconds": 2
+            },
+            {
+              "id": "piksc3i",
+              "say": "More than eighty years later, his eyes give us one of the clearest and most deeply human views of how the Second World War ended that has ever survived."
+            },
+            {
+              "id": "pn3dj96",
+              "pause": "Hold",
+              "seconds": 4
+            }
+          ],
+          "visuals": [],
+          "motion": [],
+          "composition": "",
+          "onScreen": [
+            "Photographs © Valery Faminsky / Arthur Bondar Collection"
+          ],
+          "thumb": 0.5,
+          "draft": {
+            "nodes": [
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "the thick glasses that got him rejected in 1941"
+              },
+              {
+                "id": "piano",
+                "type": "print",
+                "about": "Faminsky's self-portrait at the abandoned piano in a ruined Berlin apartment, the same glasses on his face"
+              },
+              {
+                "id": "credit",
+                "type": "text",
+                "about": "the credit for the archive",
+                "params": {
+                  "text": "Photographs © Valery Faminsky / Arthur Bondar Collection"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "specs",
+                "verb": "enter",
+                "part": "p4lbiwu",
+                "word": 0
+              },
+              {
+                "target": "piano",
+                "verb": "enter",
+                "part": "piksc3i",
+                "word": 0
+              },
+              {
+                "target": "credit",
+                "verb": "enter",
+                "part": "pn3dj96",
+                "word": 0
+              }
+            ]
+          }
+        }
+      ],
+      "guidance": {
+        "prompt": 9,
+        "hash": "1d82c166c449",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-fable-5-2",
+        "effort": "high",
+        "at": 1794577927269,
+        "cost": 2.1340346
+      }
+    }
+  ]
+}

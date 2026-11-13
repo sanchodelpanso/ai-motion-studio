@@ -102,23 +102,41 @@ function build(p) {
   const screen = __gFace(104, 20, (c, w, h, s) => {
     c.fillStyle = '#17191b'; rr(c, 0, 0, w, h, 1.6); c.fill();
     txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#ff7b4f', base: 'middle', track: .12 });
-    // the digits' window: the unlit segments faint, the value bright
+    // the digits' recess: the unlit segments faint, the value bright
     c.fillStyle = '#0d0e0f'; rr(c, w - 44, 2.5, 40, h - 5, 1.2); c.fill();
     txt(c, '88', w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: '#3a221b', align: 'right', base: 'middle' });
     if (s && s.v >= 0) txt(c, String(s.v), w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: '#ff6a3d', align: 'right', base: 'middle' });
   }, { v: -1 });
   screen.position.set(6.06, 13, 0); disp.add(screen); U.screen = screen.userData.print; U.disp = disp;
   // the values' flags: a post and a small card by the gates (A by the first pair, B by the second), turned to the view
-  for (const [z, name] of [[-58, 'A'], [57, 'B']]) {
-    const f = new THREE.Group(); f.position.set(-47, 21, z); g.add(f);
-    const post = new THREE.Mesh(__shared('gPost', () => new THREE.CylinderGeometry(.45, .45, 13, 8).translate(0, 6.5, 0)), mat(P.ink)); f.add(post);
-    const card = new THREE.Group(); card.position.y = 13; card.rotation.y = 35 * Math.PI / 180; f.add(card);
-    const cb = box(14, 9, .8, '#fbf8ef'); cb.position.set(7, 0, 0); card.add(cb);
-    const face = ink(13, 8, (c, w, h, s) => {
-      txt(c, name, 1, h / 2 + .3, 3.4, { font: 'cond', weight: 800, col: P.inkSoft, base: 'middle' });
-      txt(c, s && s.v >= 0 ? String(s.v) : '', w - .8, h / 2 + .5, 6.4, { font: 'mono', weight: 500, col: P.ink, align: 'right', base: 'middle' });
-    }, { ppu: 40, lit: false, state: { v: -1 } });
-    face.rotation.x = Math.PI / 2; face.position.set(7, 4.5, .42); card.add(face);
+  // cards three times the old size (reviewer, 2026-11-13), DM Mono numerals about as tall as the RESULT digits, short
+  // posts; A's card hangs right, B's left, so neither covers a gate
+  // now the callout's tag (creator, 2026-11-13, comment 195: "as on scene 2, outlined"): a thin rounded box on a cream
+  // card, flat to the screen whatever the camera does, drawn over the parts, one thin ink line from it to a dot on the
+  // input it names; the letter in condensed capitals, the value in DM Mono
+  const FW = 40, FH = 20, __fQ = new THREE.Quaternion();
+  for (const [fx, fz, nm, ox, oy, oz] of [[-50, -60, 'A', 4, 30, -14], [-56, 63, 'B', -4, 14, 36]]) {
+    const f = new THREE.Group(); f.position.set(fx, 21, fz); g.add(f);
+    const over = (m) => { m.material = m.material.clone(); m.material.depthTest = false; m.material.depthWrite = false; m.material.transparent = true; m.renderOrder = 40; m.castShadow = false; m.userData.flat = true; return m; };
+    f.add(over(rod([0, 0, 0], [ox, oy, oz], .35, P.ink)));
+    const tag = new THREE.Group(); tag.position.set(ox, oy, oz); f.add(tag);
+    const hold = new THREE.Group(); tag.add(hold);
+    const face = ink(FW, FH, (c, w, h, s) => {
+      const BH = h * .84, y0 = (h - BH) / 2;
+      rr(c, 1, y0, w - 2, BH, BH * .16); c.fillStyle = P.card; c.fill(); c.lineWidth = Math.max(.35, h * .035); c.strokeStyle = P.ink; c.stroke();
+      txt(c, nm, 5, h / 2 + .3, h * .4, { font: 'cond', weight: 700, col: P.ink, base: 'middle', track: .04 });
+      txt(c, s && s.v >= 0 ? String(s.v) : '', w - 5, h / 2 + .6, h * .5, { font: 'mono', weight: 500, col: P.ink, align: 'right', base: 'middle' });
+    }, { ppu: 24, lit: false, flat: false, state: { v: -1 } });
+    face.material.depthTest = false; face.material.depthWrite = false; face.material.transparent = true; face.renderOrder = 41; face.castShadow = false; face.userData.flat = true;
+    face.rotation.x = Math.PI / 2; hold.add(face);
+    const dotM = over(new THREE.Mesh(new THREE.CircleGeometry(1.6, 20), glow(P.ink))); f.add(dotM);
+    const __fV = new THREE.Vector3();
+    const sync = (cam) => { tag.updateWorldMatrix(true, false); tag.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); hold.quaternion.copy(__fQ);
+      // the letter 26 frame px tall in every frame, as the callouts' names are
+      tag.getWorldPosition(__fV); const ws = tag.getWorldScale(new THREE.Vector3()).x || 1;
+      const pu = (cam.isOrthographicCamera ? 900 * cam.zoom / (cam.top - cam.bottom) : 900 / (2 * Math.max(1e-3, -__fV.applyMatrix4(cam.matrixWorldInverse).z) * Math.tan(cam.fov * Math.PI / 360))) * ws;
+      hold.scale.setScalar(26 / (FH * .4 * pu)); hold.updateMatrixWorld(true); f.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); dotM.quaternion.copy(__fQ); dotM.updateMatrixWorld(); };
+    face.onBeforeRender = (r, sc, cam) => sync(cam);
     f.visible = false; U.flags.push({ f, face });
   }
   // the traces: switch → gate (one each), gate → bus → each unit (four lanes), unit → display (four lanes)
@@ -166,7 +184,8 @@ function build(p) {
       txt(c, label, 0, .2, 4.6, { font: 'cond', weight: 600, col: P.ink, align: 'center', base: 'middle', track: .04 }); c.restore();
     };
     dim(-130, 65, 130, 65, 0, 20, '38 µm');
-    dim(130, -65, 130, 65, 22, 0, '19 µm');
+    // drawn from the far end to the near one, so its figure reads upright from the view (creator, comment 194)
+    dim(130, 65, 130, -65, 22, 0, '19 µm');
     // a schematic in the margin, turned to read upright from the view (yaw 35°): two gates into a third
     const sketch = (cx, cz, flip) => {
       c.save(); c.translate(X(cx), Z(cz)); c.rotate(-35 * Math.PI / 180); c.lineWidth = .5;
@@ -183,7 +202,8 @@ function build(p) {
       c.beginPath(); c.arc(28, 0, .9, 0, Math.PI * 2); c.fill();
       c.restore();
     };
-    sketch(20, -190, false); sketch(-10, 190, true);
+    // no margin schematics (creator, comment 193: "it does not fit here"); sketch kept unused
+    void sketch;
   }, { ppu: 8, lit: false });
   paper.position.y = .06; paper.receiveShadow = false; paper.material.depthWrite = false; paper.renderOrder = -1; g.add(paper); U.paper = paper;
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
@@ -195,11 +215,16 @@ function update(g, p, ch) {
   const win = (a, z) => Math.max(0, Math.min(1, (b - a) / (z - a)));
   // build: the tiers rise one after another, the parts drop in, the traces draw
   U.tiers.forEach((t, i) => rise(t, win(i * .08, .3 + i * .08)));
-  const path = Math.max(0, Math.min(3, ch.path ?? 0)), op = (ch.op ?? 0) > .5 ? 1 : 0, pat = Math.max(0, Math.min(1, ch.pat ?? 0));
+  // rattle (creator, 2026-11-13, comment 196: "only add, to show how quickly we increment"): while it runs the path stays
+  // on ADD, A counts up one a step (the switches show its bits), B stays 1 and RESULT ticks A + 1; at 0 or 1 the other
+  // channels hold
+  const rt = Number.isFinite(ch.rattle) ? ch.rattle : 0, rOn = rt > .001 && rt < .999, step = Math.floor(rt * 34), rA = 42 + step;
+  const path = rOn ? 3 : Math.max(0, Math.min(3, ch.path ?? 0)), op = rOn ? 0 : (ch.op ?? 0) > .5 ? 1 : 0, pat = Math.max(0, Math.min(1, ch.pat ?? 0));
+  const swv = (i) => rOn ? (rA >> (7 - i)) & 1 : __gP0[i] + (__gP1[i] - __gP0[i]) * pat;
   const f1 = Math.min(1, path), f2 = Math.max(0, Math.min(1, path - 1)), f3 = Math.max(0, Math.min(1, path - 2));
   U.sw.forEach((s, i) => {
     const k = win(.38 + i * .03, .62 + i * .03); s.s.visible = k > .001; s.s.position.y = 30 + (1 - ease(k)) * 16;
-    const v = __gP0[i] + (__gP1[i] - __gP0[i]) * pat, on = v > .5;
+    const v = swv(i), on = v > .5;
     s.baseOn.visible = s.rOn.visible = s.fOn.visible = on; s.baseOff.visible = s.rOff.visible = s.fOff.visible = !on;
     s.rock.rotation.z = (v * 2 - 1) * .38;
   });
@@ -212,12 +237,12 @@ function update(g, p, ch) {
   const tk = win(.6, 1);
   for (const t of U.idle) t.draw(tk);
   // the open path: the traces of the switches that are on, then the lanes to the chosen unit, then on to RESULT
-  for (let i = 0; i < 8; i++) { const v = __gP0[i] + (__gP1[i] - __gP0[i]) * pat; for (const h of U.hot['in' + i]) h.draw(v > .5 ? f1 : 0); }
+  for (let i = 0; i < 8; i++) { const v = swv(i); for (const h of U.hot['in' + i]) h.draw(v > .5 ? f1 : 0); }
   for (const u of [0, 1]) {
     for (const h of U.hot['mid' + u]) h.draw(u === op ? f2 : 0);
     for (const h of U.hot['out' + u]) h.draw(u === op ? f3 : 0);
   }
-  const va = Math.round(ch.a ?? -1), vb = Math.round(ch.b ?? -1), vr = Math.round(ch.res ?? -1);
+  const va = rOn ? rA : Math.round(ch.a ?? -1), vb = rOn ? 1 : Math.round(ch.b ?? -1), vr = rOn ? rA + 1 : Math.round(ch.res ?? -1);
   [[U.flags[0], va], [U.flags[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99; reink(f.face, { v }); });
   reink(U.screen, { v: b > .7 ? vr : -1 });
   const fl = Math.max(0, Math.min(1, ch.flip ?? 0));

@@ -58,7 +58,8 @@ function build(p) {
     const o = new THREE.Group(), w = f.w || __tW, l = f.l || __tL; g.add(o);
     if (f.kind === 'solid') {
       o.add(rbox(w, f.h, l, f.col, { r: 2, bevel: .6, side: f.side }));
-      const n = __tFace(l * .8, f.h * .8, __tName(f.names[0], f.ink, f.h * .46)); n.position.set(w / 2 + .08, f.h / 2, 0); o.add(n);
+      // read at 400 px (reviewer, 2026-11-13): as large as the face allows, a little low so the ring on the top edge clears it
+      const n = __tFace(l * .8, f.h, __tName(f.names[0], f.ink, Math.min(f.h * .74, 10.5))); n.position.set(w / 2 + .08, f.h / 2 - .4, 0); o.add(n);
     } else if (f.kind === 'row') {
       const bl = (l - 4) / 3;
       f.names.forEach((nm, i) => {
@@ -69,7 +70,13 @@ function build(p) {
       const glass = new THREE.Mesh(new THREE.BoxGeometry(w, f.h, l).translate(0, f.h / 2, 0), new THREE.MeshStandardMaterial({ color: new THREE.Color('#fbf8ef'), transparent: true, opacity: .34, depthWrite: false, roughness: .35, metalness: 0 }));
       glass.userData.flat = true; glass.castShadow = false; o.add(glass);
       o.add(__tEdges(w, f.h, l, P.ink, .32));
-      const n = __tFace(l * .8, f.h * .8, __tName(f.names[0], P.ink, f.h * .52)); n.position.set(w / 2 + .1, f.h / 2, 0); o.add(n);
+      // dark ink about the size of C++, drawn over the glass, a little low so the ring on the top edge clears it
+      const nm0 = f.names[0], sz = f.h * .86;
+      const n = __tFace(l * .8, f.h, (c, cw, chh) => {
+        c.save(); c.font = `800 ${sz}px ${TYPE.cond}`; const tw = c.measureText(nm0).width + nm0.length * sz * .1; c.restore();
+        c.fillStyle = 'rgba(251,248,239,.9)'; rr(c, cw / 2 - tw / 2 - 2.4, chh / 2 - sz * .46, tw + 4.8, sz * .92, .8); c.fill();
+        __tName(nm0, P.ink, sz)(c, cw, chh);
+      }); n.position.set(w / 2 + .12, f.h / 2 - .9, 0); n.traverse(m => { m.renderOrder = 3; }); o.add(n);
     }
     const ring = __tRing(w, l, f.h + .4, P.signal); ring.visible = false; o.add(ring);
     U.items.push({ o, y: f.y, drop: 16 }); U.rings.push({ ring, at: f.y + f.h / 2 });

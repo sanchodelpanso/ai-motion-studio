@@ -44,7 +44,12 @@ const PLANES: Record<'xy' | 'xz' | 'yz', { dir: [number, number, number]; up: [n
 export const orbitFrom = (o: CameraOrbit): CameraOrbit => o.view === 'xy' || o.view === 'xz' || o.view === 'yz' ? { ...o, view: 'orbit', yaw: PLANES[o.view].yaw, pitch: PLANES[o.view].pitch } : o;
 /** How a drag moves the view, from the last drawing: the world's directions right and up on screen, and world units
  *  per canvas pixel. A drag of dx, dy canvas px moves pan by −right·dx·perPx + up·dy·perPx. */
-export interface CameraNav { right: [number, number, number]; up: [number, number, number]; perPx: number }
+export interface CameraNav {
+  right: [number, number, number]; up: [number, number, number]; perPx: number;
+  /** The key light as drawn (3D, when it shows): where its sun is in the pane (CSS px), whether it is on the side
+   *  facing the view, and the direction (scene → light) a point of the pane puts it at, on that side. */
+  light?: { at: [number, number]; front: boolean; from(x: number, y: number, front: boolean): [number, number, number] | null };
+}
 export const panBy = (pan: [number, number, number], nav: CameraNav, dx: number, dy: number): [number, number, number] =>
   [0, 1, 2].map(i => pan[i] - nav.right[i] * dx * nav.perPx + nav.up[i] * dy * nav.perPx) as [number, number, number];
 
@@ -152,6 +157,71 @@ export function cameraNoteText(words: string, o: { scene: string; range: [number
   return `${words}\n[Camera: ${f(o.range[0])}–${f(o.range[1])} s of scene ${o.scene}; ${clips.length ? `camera clips ${clips.join(', ')}` : 'no camera clip runs then'}${o.take ? `; take ${o.take}` : ''}]`;
 }
 
+// The key light: the look's sun (its shadow-casting directional light, else its brightest), shown in the Camera view
+// and dragged there to try it from another direction. A trial lives only in the player's world, never in the look: the
+// creator sends it to the agent as a comment and the agent writes it into the look's code. A look may place its sun
+// again every frame (to fit the shadow to the camera), so the trial turns it just before each draw, keeping the look's
+// target and distance and changing only where it shines from.
+interface KeyLight {
+  light: THREE.DirectionalLight;
+  /** Where the look has it shine from, scene → light (unit), and how far from its target. */ look: THREE.Vector3; dist: number;
+  /** The direction tried, or none. */ dir: THREE.Vector3 | null;
+  /** Where the trial last put it (its local position): a different one means the look placed it since. */ set: THREE.Vector3 | null;
+}
+const keyLights = new WeakMap<Renderer3D, KeyLight | null>();
+const wp = new THREE.Vector3(), wt = new THREE.Vector3();
+function measure(k: KeyLight) {
+  k.light.getWorldPosition(wp); k.light.target.getWorldPosition(wt);
+  const d = wp.sub(wt), len = d.length();
+  if (len > 1e-6) { k.look.copy(d).divideScalar(len); k.dist = len; }
+}
+/** Run just before every draw of the world: the look's light measured, then turned to the trial (or back from it). */
+function aimLight(k: KeyLight) {
+  const L = k.light;
+  if (!k.set || L.position.distanceToSquared(k.set) > 1e-8) measure(k);
+  const dir = k.dir ?? (k.set ? k.look : null);
+  if (!dir) return;
+  L.target.getWorldPosition(wt);
+  const p = wt.clone().addScaledVector(dir, k.dist);
+  if (L.parent) L.parent.worldToLocal(p);
+  L.position.copy(p); L.updateMatrixWorld(true);
+  k.set = k.dir ? L.position.clone() : null;
+}
+function keyLightOf(r: Renderer3D): KeyLight | null {
+  if (keyLights.has(r)) return keyLights.get(r) ?? null;
+  const all: THREE.DirectionalLight[] = [];
+  r.scene.traverse(o => { if ((o as THREE.DirectionalLight).isDirectionalLight) all.push(o as THREE.DirectionalLight); });
+  const light = all.sort((a, b) => Number(b.castShadow) - Number(a.castShadow) || b.intensity - a.intensity)[0];
+  if (!light) { keyLights.set(r, null); return null; }
+  const k: KeyLight = { light, look: new THREE.Vector3(0, 1, 0), dist: 1000, dir: null, set: null };
+  measure(k);
+  const own = r.scene.onBeforeRender.bind(r.scene);
+  r.scene.onBeforeRender = (...a: Parameters<THREE.Scene['onBeforeRender']>) => { own(...a); aimLight(k); };
+  keyLights.set(r, k);
+  return k;
+}
+const worldOf = (ms: MotionScene | null) => (ms && ms.world && ms.shown().seq.dim === '3d' ? ms.world() : null);
+type Vec = [number, number, number];
+/** A scene's key light: where it shines from now (the trial's, when one is on) and where the look has it, scene →
+ *  light (unit). Null when the scene is not 3D or its world has no directional light. */
+export function keyLight(ms: MotionScene | null): { dir: Vec; look: Vec; trial: boolean } | null {
+  const r = worldOf(ms), k = r && keyLightOf(r);
+  if (!k) return null;
+  return { dir: (k.dir ?? k.look).toArray() as Vec, look: k.look.toArray() as Vec, trial: !!k.dir };
+}
+/** Tries the scene's key light from another direction (scene → light), or puts the look's back (null). Drawn next frame. */
+export function tryLight(ms: MotionScene | null, dir: Vec | null) {
+  const r = worldOf(ms), k = r && keyLightOf(r);
+  if (k) k.dir = dir ? new THREE.Vector3(...dir).normalize() : null;
+}
+/** A direction as degrees round (from +z toward +x, as the views' yaw) and above the ground. */
+export const lightAngles = ([x, y, z]: Vec) => ({ round: Math.round(THREE.MathUtils.radToDeg(Math.atan2(x, z))), up: Math.round(THREE.MathUtils.radToDeg(Math.asin(Math.max(-1, Math.min(1, y))))) });
+/** A comment on the key light: the creator's words with the direction tried and the look's. Read by the agents. */
+export function lightNoteText(words: string, o: { scene: string; dir: Vec; look: Vec; take?: string }) {
+  const v = (d: Vec) => `(${d.map(x => x.toFixed(3)).join(', ')})`, a = (d: Vec) => { const g = lightAngles(d); return `${g.round}° round from +z toward +x, ${g.up}° above the ground`; };
+  return `${words}\n[Light: the look's key light (its shadow-casting sun) tried shining from ${v(o.dir)}, ${a(o.dir)}; the look has it from ${v(o.look)}, ${a(o.look)}. A direction is the unit vector from the scene to the light. Scene ${o.scene}${o.take ? `; take ${o.take}` : ''}. Set this direction in the look's code.]`;
+}
+
 /**
  * The Camera view of a scene at `s` seconds into it, drawn into c, a canvas of any shape (`dpr` canvas px a CSS px, for
  * its labels). Null when the scene plays no graph; else how a drag moves the view.
@@ -167,7 +237,7 @@ export function paintCameraView(c: CanvasRenderingContext2D, ms: MotionScene | n
   } finally { c.restore(); }
 }
 
-const ORANGE = 0xe8603c, CAMERA = 0xffffff, MARK = '#34d2e8';
+const ORANGE = 0xe8603c, CAMERA = 0xffffff, MARK = '#34d2e8', SUN = '#ffd34d';
 
 // Materials shared by every drawing (one shader each, compiled once), and each world's helpers kept between frames: the
 // path, its moves and the picked stretch built again only when they change; the camera at the playhead only moved.
@@ -320,6 +390,51 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
     polyOver(c, out, tri, W2, H2, MARK);
     linesOver(c, out, segs, W2, H2, { colour: MARK, width: 1.5 });
   }
+  // the key light: a sun on a sphere round what the camera looks at, where it shines from, a dashed line from it to
+  // that middle; when one is being tried, the look's own sun faint where it was. Dragged in the pane (Board.tsx).
+  const sun = keyLightOf(r);
+  let light: CameraNav['light'];
+  if (sun) {
+    const aims = new THREE.Box3();
+    for (const w of path.view) aims.expandByPoint(new THREE.Vector3(w[3], w[4], w[5]));
+    const hub = aims.isEmpty() ? box.getCenter(new THREE.Vector3()) : aims.getCenter(new THREE.Vector3()), R = diag * .28;
+    const now = (sun.dir ?? sun.look).clone(), sunAt = hub.clone().addScaledVector(now, R);
+    const toViewer = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 2).normalize();
+    if (sun.dir) {
+      const was = hub.clone().addScaledVector(sun.look, R);
+      linesOver(c, out, [[was, hub]], W2, H2, { colour: 'rgba(255,211,77,.45)', width: 1, dash: [3, 4] });
+      if (seen(project(was))) { const [x, y] = screen(was); c.save(); c.strokeStyle = 'rgba(255,211,77,.6)'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2); c.stroke(); c.restore(); }
+    }
+    linesOver(c, out, [[sunAt, hub]], W2, H2, { colour: SUN, width: 1.5, dash: [5, 4] });
+    if (seen(project(sunAt))) {
+      const [x, y] = screen(sunAt);
+      c.save(); c.lineCap = 'round';
+      c.strokeStyle = 'rgba(11,12,14,.75)'; c.lineWidth = 4;
+      const rays = () => { c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.moveTo(x + Math.cos(a) * 10, y + Math.sin(a) * 10); c.lineTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); } };
+      rays(); c.stroke(); c.strokeStyle = SUN; c.lineWidth = 2; rays(); c.stroke();
+      c.fillStyle = SUN; c.strokeStyle = '#0b0c0e'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 6.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.restore();
+      const g = lightAngles(now.toArray() as Vec);
+      c.font = '500 11px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
+      label(c, `light ${g.round}° · ${g.up}° up`, x + 17, y - 6, SUN);
+      // a point of the pane to a direction: where the ray through it meets the sphere, on the side the drag began on
+      // (past its edge, the edge), never under the ground
+      const ray = new THREE.Raycaster(), low = Math.sin(THREE.MathUtils.degToRad(2));
+      light = {
+        at: [x, y], front: now.dot(toViewer) >= 0,
+        from(px, py, front) {
+          ray.setFromCamera(new THREE.Vector2(px / W2 * 2 - 1, 1 - py / H2 * 2), out);
+          const { origin, direction } = ray.ray, oc = origin.clone().sub(hub), b = oc.dot(direction), disc = b * b - (oc.lengthSq() - R * R);
+          const t = disc < 0 ? -b : -b + (front ? -1 : 1) * Math.sqrt(disc);
+          const d = origin.clone().addScaledVector(direction, t).sub(hub);
+          if (d.lengthSq() < 1e-9) return null;
+          d.normalize();
+          if (d.y < low) { const flat = new THREE.Vector3(d.x, 0, d.z); if (flat.lengthSq() < 1e-9) flat.set(0, 0, 1); flat.normalize().multiplyScalar(Math.cos(Math.asin(low))); d.set(flat.x, low, flat.z); }
+          return d.toArray() as Vec;
+        },
+      };
+    }
+  }
   c.font = '500 11px "DM Mono", ui-monospace, monospace'; c.textBaseline = 'bottom';
   const picked = range ? new Set(movesIn(moves, range).map(m => m.id)) : new Set<string>();
   for (const m of moves) {
@@ -333,7 +448,7 @@ function outside3d(c: CanvasRenderingContext2D, r: Renderer3D, frame: FrameState
   }
   const right = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(out.matrixWorld, 1);
   axes(c, CH / dpr, ([x, y, z]) => [x * right.x + y * right.y + z * right.z, -(x * up.x + y * up.y + z * up.z)], ['X', 'Y', 'Z']);
-  return { right: right.toArray() as [number, number, number], up: up.toArray() as [number, number, number], perPx };
+  return { right: right.toArray() as [number, number, number], up: up.toArray() as [number, number, number], perPx, light };
 }
 
 /**

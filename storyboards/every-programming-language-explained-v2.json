@@ -11848,6 +11848,296 @@
         "at": 1794221454794,
         "transparent": true
       }
+    },
+    {
+      "id": "1a-contrast-test-as-now",
+      "name": "1A · Contrast test: as now",
+      "kind": "illustration",
+      "description": "The-board, 5 s in: the high wide over the eight sockets, the light take exactly as it plays now (the baseline for turns B and C).",
+      "scenes": [
+        "the-board"
+      ],
+      "format": "jpg",
+      "query": "1A · Contrast test: as now",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794428696567,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/1a-contrast-test-as-now-mwckijng.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 558868,
+        "how": "upload",
+        "at": 1794428696573
+      }
+    },
+    {
+      "id": "1b-contrast-test-grey-traces-quiet-parts",
+      "name": "1B · Contrast test: grey traces, quiet parts",
+      "kind": "illustration",
+      "description": "Same frame as 1A. Traces and vias neutral grey, small parts one quiet tone nearer the board; amber left for signals and Socket 1's outline.",
+      "scenes": [
+        "the-board"
+      ],
+      "format": "jpg",
+      "query": "1B · Contrast test: grey traces, quiet parts",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794428754899,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/1b-contrast-test-grey-traces-quiet-parts-mwcknfsh.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 565467,
+        "how": "upload",
+        "at": 1794428924849
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/1b-contrast-test-grey-traces-quiet-parts-mwckmule.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 487623,
+          "how": "upload",
+          "at": 1794428897378
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/1b-contrast-test-grey-traces-quiet-parts-mwckljup.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 153551,
+          "how": "upload",
+          "at": 1794428836802
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/1b-contrast-test-grey-traces-quiet-parts-mwckky77.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 558629,
+          "how": "upload",
+          "at": 1794428808739
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/1b-contrast-test-grey-traces-quiet-parts-mwckkkec.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 362569,
+          "how": "upload",
+          "at": 1794428790853
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/1b-contrast-test-grey-traces-quiet-parts-mwckjsns.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 559363,
+          "how": "upload",
+          "at": 1794428754904
+        }
+      ]
+    },
+    {
+      "id": "1c-contrast-test-b-plus-a-darker-board",
+      "name": "1C · Contrast test: B plus a darker board",
+      "kind": "illustration",
+      "description": "Turn B (grey traces, quiet parts, amber only on Socket 1) on a darker board ground, so the processor lids and the lit display are the brightest things in the frame.",
+      "scenes": [
+        "the-board"
+      ],
+      "format": "jpg",
+      "query": "1C · Contrast test: B plus a darker board",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794428943034,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/1c-contrast-test-b-plus-a-darker-board-mwckp261.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 422843,
+        "how": "upload",
+        "at": 1794429000505
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/1c-contrast-test-b-plus-a-darker-board-mwcknttr.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 479853,
+          "how": "upload",
+          "at": 1794428943039
+        }
+      ]
+    },
+    {
+      "id": "2-opening-four-programs-nothing-alike",
+      "name": "2 · Opening: four programs, nothing alike",
+      "kind": "illustration",
+      "description": "Four-codes, 6 s in: Socket 1's display close and nearly top-down, filling the frame. Four quadrants: Assembly a dense wall of mnemonics, Python three lines, each with the same empty dark output strip. The processor's south pins peek in at the top. Turn C's ground.",
+      "scenes": [
+        "four-codes"
+      ],
+      "format": "jpg",
+      "query": "2 · Opening: four programs, nothing alike",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794429060302,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/2-opening-four-programs-nothing-alike-mwcks3nw.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 176454,
+        "how": "upload",
+        "at": 1794429142412
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/2-opening-four-programs-nothing-alike-mwckr0ye.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 146567,
+          "how": "upload",
+          "at": 1794429092246
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/2-opening-four-programs-nothing-alike-mwckqcb6.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 150004,
+          "how": "upload",
+          "at": 1794429060307
+        }
+      ]
+    },
+    {
+      "id": "3-signals-four-programs-one-row-of-pins",
+      "name": "3 · Signals: four programs, one row of pins",
+      "kind": "illustration",
+      "description": "Same-pulses, 8 s in: the display at the bottom, the processor at the top, the trace bundle between them the hero, its bits running up as small amber points to the south pins; everything off that path dimmed. No scope boxes. Turn C's ground.",
+      "scenes": [
+        "same-pulses"
+      ],
+      "format": "jpg",
+      "query": "3 · Signals: four programs, one row of pins",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794429182794,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/3-signals-four-programs-one-row-of-pins-mwckuve5.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 145253,
+        "how": "upload",
+        "at": 1794429271661
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/3-signals-four-programs-one-row-of-pins-mwcku2ha.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 218378,
+          "how": "upload",
+          "at": 1794429234190
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/3-signals-four-programs-one-row-of-pins-mwcksytq.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 145744,
+          "how": "upload",
+          "at": 1794429182799
+        }
+      ]
+    },
+    {
+      "id": "4-readable-die-one-path-opens",
+      "name": "4 · Readable die: one path opens",
+      "kind": "illustration",
+      "description": "Routes, 8 s in, as the shot frames it, in turn C's ground: Core 1's datapath (pins, decoder, A and B, ADD lit, RESULT), to judge whether it reads at phone size before reframing.",
+      "scenes": [
+        "routes"
+      ],
+      "format": "jpg",
+      "query": "4 · Readable die: one path opens",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794429292269,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/4-readable-die-one-path-opens-mwckw6ay.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 191944,
+        "how": "upload",
+        "at": 1794429332458
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/4-readable-die-one-path-opens-mwckvsae.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 203527,
+          "how": "upload",
+          "at": 1794429314295
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/4-readable-die-one-path-opens-mwckvbap.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 207918,
+          "how": "upload",
+          "at": 1794429292273
+        }
+      ]
+    },
+    {
+      "id": "5-an-idea-as-a-part-the-assembler",
+      "name": "5 · An idea as a part: the assembler",
+      "kind": "illustration",
+      "description": "Assembler, 15 s in, as the shot frames it, in turn C's ground: where the assembler box sits on the path from Socket 1's display to its processor, and which real chip is nearest.",
+      "scenes": [
+        "assembler"
+      ],
+      "format": "jpg",
+      "query": "5 · An idea as a part: the assembler",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794429348389,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v2/5-an-idea-as-a-part-the-assembler-mwckxaya.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 231706,
+        "how": "upload",
+        "at": 1794429385139
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v2/5-an-idea-as-a-part-the-assembler-mwckwilo.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 218933,
+          "how": "upload",
+          "at": 1794429348396
+        }
+      ]
     }
   ],
   "voice": {

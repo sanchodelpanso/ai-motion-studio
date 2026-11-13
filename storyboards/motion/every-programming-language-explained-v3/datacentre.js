@@ -7,9 +7,13 @@
 // activity flickering, one slow), the same picture for the same value, no randomness.
 // lit 0 → 1: the like has arrived (their animation): the middle unit slides out like a drawer and its inside glows teal
 // (P.net), its LEDs teal. w, d: kept so older takes still place it (the stack is 44 × 44 × about 51 whatever they say).
+// scale: the whole stack bigger or smaller (1). out0, out1, out2 0 → 1 (creator, comment 192: "animate each layer of
+// server shift with glow"): that unit (0 the bottom, 2 the top) slides out like a drawer, its front glows teal and its
+// LEDs turn teal, while its language is named.
 const UW = 44, UD = 44, UH = 15, GAP = .9, HOVER = 4, N = 3, SLIDE = 13;
 function build(p) {
   const g = new THREE.Group(), stack = new THREE.Group(); stack.position.y = HOVER; g.add(stack);
+  stack.scale.setScalar(Number(p.scale) > 0 ? Number(p.scale) : 1); stack.position.y = HOVER * stack.scale.x;
   const F = UD / 2, R = UW / 2;
   const BODY = P.server || '#454d51', SIDE = P.serverSide || '#383f43', FACE = P.serverFace || '#3d4549', MESH = P.serverMesh || '#23292c';
   const ledG = __shared('dcLed2', () => new THREE.CylinderGeometry(.55, .55, .5, 14).rotateX(Math.PI / 2));
@@ -46,11 +50,14 @@ function build(p) {
     // the drawer's inside, seen only when it slides out: a teal glowing tray under its top
     const tray = new THREE.Mesh(new THREE.PlaneGeometry(UW - 4, UD - 4).rotateX(-Math.PI / 2), glow(P.net || '#2fd3b0'));
     tray.position.set(0, UH + .25, 0); tray.visible = false; u.add(tray);
-    units.push({ u, tray, z: 0 });
+    // the front's glow when it slides out: a teal light over the mesh panel, its strength set in update
+    const shine = new THREE.Mesh(new THREE.PlaneGeometry(mw + .6, mh + .6), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.net || '#2fd3b0'), transparent: true, opacity: 0, fog: false, depthWrite: false }));
+    shine.position.set(1.5, 2.5 + mh / 2, F + .9); shine.visible = false; shine.userData.flat = true; u.add(shine);
+    units.push({ u, tray, shine, z: 0 });
   }
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   for (const l of leds) l.m.castShadow = false;
-  for (const x of units) x.tray.castShadow = false;
+  for (const x of units) { x.tray.castShadow = false; x.shine.castShadow = false; x.shine.receiveShadow = false; }
   g.userData = { leds, units, off: mat('#20262a'), net: glow(P.net || '#2fd3b0') };
   return g;
 }
@@ -58,20 +65,26 @@ function __dcHash(a, b) { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
 function update(g, p, ch) {
   const u = g.userData, t = Number.isFinite(ch.blink) ? ch.blink : 0, k = Math.max(0, Math.min(1, ch.lit ?? 0)), lit = k > .5;
   // the middle unit slides out as a drawer; its tray glows while it is out
-  const e = eio(k), mid = u.units[1];
-  mid.u.position.z = e * SLIDE; mid.tray.visible = e > .02;
-  // the tray stops under the unit above: only the part slid out shows (scaled from the front edge)
-  if (mid.tray.visible) { mid.tray.scale.z = Math.max(.02, Math.min(1, (e * SLIDE + .5) / (UD - 4))); mid.tray.position.z = (UD - 4) / 2 - (UD - 4) * mid.tray.scale.z / 2; }
+  const outs = [ch.out0, ch.out1, ch.out2].map((v, i) => Math.max(i === 1 ? k : 0, Math.max(0, Math.min(1, v ?? 0))));
+  u.units.forEach((x, i) => {
+    const e = eio(outs[i]);
+    x.u.position.z = e * SLIDE;
+    // the tray stops under the unit above: only the part slid out shows (scaled from the front edge); the top one has none
+    x.tray.visible = e > .02 && i < N - 1;
+    if (x.tray.visible) { x.tray.scale.z = Math.max(.02, Math.min(1, (e * SLIDE + .5) / (UD - 4))); x.tray.position.z = (UD - 4) / 2 - (UD - 4) * x.tray.scale.z / 2; }
+    x.shine.visible = e > .02; x.shine.material.opacity = .62 * e;
+  });
   for (const l of u.leds) {
     let on;
-    if (lit && l.i === 1) on = true;
+    const out = outs[l.i] > .5;
+    if (out) on = true;
     else if (l.kind === 'power') on = true;
     else if (l.kind === 'slow') { const per = 1.6 + __dcHash(l.i, 3) * 1.4; on = ((t / per + __dcHash(l.i, 5)) % 1) < .5; }
     else {
       const per = .11 + __dcHash(l.i, l.k) * .16, burst = 1.2 + __dcHash(l.i + 9, l.k) * 1.6, ph = __dcHash(l.k, l.i + 4);
       on = ((t / burst + ph) % 1) < .62 && ((t / per + ph * 3.7) % 1) < .55;
     }
-    const want = !on ? u.off : lit && l.i === 1 ? u.net : l.on;
+    const want = !on ? u.off : out ? u.net : l.on;
     if (l.m.material !== want) l.m.material = want;
   }
 }

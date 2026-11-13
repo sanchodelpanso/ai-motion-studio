@@ -220,7 +220,6 @@ function build(p) {
     c.fillStyle = '#3b4346'; for (const [x, z, bw, bd] of [[-74, 37, 64, 70], [-4, 37, 64, 70], [52, 23, 32, 33], [88, 23, 32, 33], [52, 59, 32, 33], [88, 59, 32, 33], [74, -44, 64, 64]]) c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw * k, bd * k);
     c.fillStyle = '#3e474b'; c.fillRect(X(-106), Z(-7), 212 * k, 9 * k);
     c.fillStyle = '#465054'; for (let i = 0; i < 36; i++) for (let j = 0; j < 16; j++) c.fillRect(X(-104 + i * 3.83), Z(-74 + j * 3.75), 2.6 * k, 2.6 * k);
-    c.fillStyle = '#f3f5f9'; for (const [x, z, bw, bd] of [[-14, 6, 20, 13], [14, 6, 20, 13], [-14, -12, 22, 10], [14, -12, 22, 10], [0, -29, 36, 13]]) for (const cx of [-74, -4]) c.fillRect(X(cx + x - bw / 2), Z(37 + z - bd / 2), bw * k, bd * k);
   }, { ppu: 60 });
   dieTop.position.y = .57; die.add(dieTop);
   const memMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#1b1d21'), flatShading: true, roughness: .55, metalness: .1 });
@@ -241,14 +240,29 @@ function build(p) {
     for (let i = 0; i < pts.length - 1; i++) { const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 1e-3) continue; const ang = Math.atan2(bz - az, bx - ax), m = new THREE.Mesh(pulseG, glow(P.signal)); m.rotation.y = -ang; m.visible = false; m.castShadow = false; brd.add(m); segs.push({ m, from: len, l, ax, az, ang }); len += l; }
     return { segs, len, delay };
   });
+  // the back's pulses (creator, comment 190: "such signal animation on the assembler layer as well"): the same short
+  // bright runs, out from the 5G modem along the back to the camera, the Wi-Fi, the antenna bands and down to USB-C
+  // (pulseBack channel)
+  const bpulses = [[[3, -55], [-6, -55]], [[3, -61], [-4, -68], [-33, -68]], [[17, -47], [17, -40]], [[31, -61], [33, -64], [33, -72]], [[31, -50], [33, -46], [33, 58], [20, 70], [4, 70]], [[24, -47], [26, -40], [26, -20]], [[9, -47], [9, -30], [-2, -18], [-2, 6]]].map((pts, b) => {
+    const segs = []; let len = 0;
+    for (let i = 0; i < pts.length - 1; i++) { const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 1e-3) continue; const ang = Math.atan2(bz - az, bx - ax), m = new THREE.Mesh(pulseG, glow(P.signal)); m.rotation.y = -ang; m.visible = false; m.castShadow = false; B.add(m); segs.push({ m, from: len, l, ax, az, ang }); len += l; }
+    return { segs, len, delay: (b % 4) * .06 };
+  });
+  // radio waves (creator, comment 191: "like radio waves, the same colour as the signal lines"): three orange arcs open
+  // out from the modem in the back's own plane, toward the data centre (+x), and fade as they grow (radio channel); the
+  // arcs are built once at 40 radii from 6 to 110 mm, so the stroke stays about 1.1 mm at every size
+  const waveGeos = Array.from({ length: 40 }, (_, i) => { const r = 6 + i * 104 / 39, t = new THREE.TorusGeometry(r, .55, 6, 48, Math.PI * .55); t.rotateZ(-Math.PI * .275); t.rotateX(Math.PI / 2); return t; });
+  const waves = [0, 1, 2].map(() => { const m = new THREE.Mesh(waveGeos[0], new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), transparent: true, fog: false, depthWrite: false })); m.position.set(17, 3.2, -57); m.visible = false; m.castShadow = false; m.userData.flat = true; B.add(m); return m; });
   // ── the display: the panel and its cover in one, drawing this video's page ──
   const D = lay.display;
   const disp = rbox(W - 5, 1, L - 5, P.screenSide, { r: R - 2, side: P.screenSide }); disp.position.y = BASE.display; D.add(disp);
+  // the page lies just above the bezel's top, overlapping its inner edge a hair: no sliver of the bezel's inner wall shows
   const page = ink(W - 6, L - 6, (c, w, d, s) => videoPage(c, w, d, s), { ppu: 14, lit: false, state: pageState(p, {}) });
   page.position.y = BASE.display + 1.03; D.add(page);
-  const rim = plateRing(W - 5, L - 5, R - 2, 1.3, 1.1, P.bezel); rim.position.y = BASE.display + .05; D.add(rim);
+  // the bezel fills out to the frame's inner wall (W - 4): no gap between them to see down into
+  const rim = plateRing(W - 4, L - 4, R - 2, 1.8, 1.55, P.bezel); rim.position.y = BASE.display + .05;   // a clear step over the screen: one even ink line, never a broken one D.add(rim);
   const flex = rbox(14, .3, 12, '#c9a95e', { r: .8, side: '#9e8445' }); flex.position.set(-12, BASE.display - .3, L / 2 - 14); D.add(flex);
-  g.userData = { wrap, stand, lay, nandMat, chip, mem, die, memMat, cols, colPads, po, page, antMat, ant, mods, pulses, balls };
+  g.userData = { wrap, stand, lay, nandMat, chip, mem, die, memMat, cols, colPads, po, page, antMat, ant, mods, pulses, balls, bpulses, waves, waveGeos };
   return g;
 }
 function pageState(p, ch) {
@@ -284,6 +298,24 @@ function update(g, p, ch) {
       if (on) { const t = a0 - sg.from; sg.m.scale.x = a1 - a0; sg.m.position.set(sg.ax + Math.cos(sg.ang) * t, 1.08, sg.az + Math.sin(sg.ang) * t); }
     }
   }
+  // the back's pulses, as the board's
+  const bk = Math.max(0, Math.min(1, ch.pulseBack ?? 0));
+  for (const q of u.bpulses || []) {
+    const head = (bk - q.delay) / (1 - .3) * (q.len + 14), tail = head - 14;
+    for (const sg of q.segs) {
+      const a0 = Math.max(tail, sg.from), a1 = Math.min(head, sg.from + sg.l), on = bk > 0 && bk < 1 && a1 > a0 + .05;
+      sg.m.visible = on; sg.m.castShadow = false;
+      if (on) { const t = a0 - sg.from; sg.m.scale.x = a1 - a0; sg.m.position.set(sg.ax + Math.cos(sg.ang) * t, 1.3, sg.az + Math.sin(sg.ang) * t); }
+    }
+  }
+  // the radio waves: each arc opens from 6 to 110 mm, staggered, fading as it grows
+  const rk = Math.max(0, Math.min(1, ch.radio ?? 0));
+  (u.waves || []).forEach((m, i) => {
+    const k = (rk - i * .2) / .6, on = rk > 0 && rk < 1 && k > 0 && k < 1;
+    m.visible = on; if (!on) return;
+    m.geometry = u.waveGeos[Math.min(39, Math.round(eio(k) * 39))];
+    m.material.opacity = Math.min(1, k * 6) * (1 - k);
+  });
   // no part is filled with the accent colour (creator, 2026-11-12): lit / modem only mark what a focus keeps
   const lit = Math.max(0, Math.min(1, ch.lit ?? 0)), modem = Math.max(0, Math.min(1, ch.modem ?? 0));
   accent(u.chip, lit > .5);

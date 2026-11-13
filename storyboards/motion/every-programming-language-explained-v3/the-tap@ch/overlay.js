@@ -21,7 +21,7 @@ const PANELS = [
    450
   ],
   "t": [
-   53.744,
+   53.444,
    54.044,
    54.124,
    54.724
@@ -204,7 +204,9 @@ function iris(c, p, s) {
     if (s < t1) grow((s - t0) / Math.max(1e-3, t1 - t0));
     else { c.globalAlpha = s < t2 ? 1 : 1 - ease((s - t2) / Math.max(1e-3, t3 - t2)); c.fillRect(0, 0, 1600, 900); }
   } else {
-    if (s < t2) { c.globalAlpha = s < t1 ? ease((s - t0) / Math.max(1e-3, t1 - t0)) : 1; c.fillRect(0, 0, 1600, 900); }
+    // out as in (creator, comment 197): the cream opens from the point as a circle, never a fade, holds, then closes into it
+    if (s < t1) grow((s - t0) / Math.max(1e-3, t1 - t0));
+    else if (s < t2) c.fillRect(0, 0, 1600, 900);
     else grow(1 - (s - t2) / Math.max(1e-3, t3 - t2));
   }
   c.restore();
@@ -215,6 +217,7 @@ function draw(c, s, d, x) {
     if (p.kind === 'iris') { iris(c, p, s); continue; }
     const a = cueT(x, p.on, 0), b = cueT(x, p.off, d + 1), k = k01(s, a, b);
     if (k <= 0) continue;
-    if (p.kind === 'stack') stack(c, p, k, s, x); else note(c, p, k, s, x);
+    // no heading panels anywhere in the video (creator, comment 189): only the stack drawing is drawn here
+    if (p.kind === 'stack') stack(c, p, k, s, x);
   }
 }

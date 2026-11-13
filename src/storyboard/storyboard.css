@@ -4422,6 +4422,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .camera-outside:active { cursor: grabbing; }
 .sb .camera-outside[hidden] { display: none; }
 .sb .camera-outside canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the key light's sun takes a move cursor; the box that sends a light tried to the agent floats over the pane's foot */
+.sb .camera-outside.over-light, .sb .camera-outside.over-light:active { cursor: move; }
+.sb .camera-outside .light-say { position: absolute; z-index: 3; top: auto; bottom: 12px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 24px)); cursor: default; user-select: text; }
+.sb .light-say .camera-covers b { color: #ffd34d; }
 .camera-timeline { flex: none; display: flex; gap: 6px; align-items: stretch; margin-top: 6px; height: 48px; }
 .camera-timeline > p.hint { margin: 0; align-self: center; }
 .camera-comment-toggle { flex: none; width: 30px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); color: var(--soft); cursor: pointer; }

@@ -55,8 +55,9 @@ import { ProposalPanel } from '../editor/AssistPanel.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
 import { loadMotionPlayback, paintGraph, playedMotionScene, useMotionPlayback } from '../mg/playback.ts';
-import { DEFAULT_ORBIT, nodeMark, orbitFrom, panBy, paintCameraView, type CameraNav, type CameraViewMode } from '../mg/camera-view.ts';
+import { DEFAULT_ORBIT, keyLight, lightNoteText, nodeMark, orbitFrom, panBy, paintCameraView, tryLight, type CameraNav, type CameraViewMode } from '../mg/camera-view.ts';
 import { CameraComments } from './CameraComments.tsx';
+import { LightComment } from './LightComment.tsx';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
@@ -535,6 +536,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   /** Commenting on the camera (C in the Camera view): a click on its timeline picks a move, a drag a piece of the scene. */
   const [cameraCommenting, setCameraCommenting] = useState(false);
   useEffect(() => { if (!cameraCommenting) setCameraRange(null); }, [cameraCommenting]);
+  // the Camera view's key light: its sun dragged in the path pane (a trial in the player's world only), then sent to the
+  // agent as a comment from the box that opens over the pane
+  const [lightSay, setLightSay] = useState<{ dir: [number, number, number]; look: [number, number, number] } | null>(null);
+  const lightDrag = useRef<{ nav: CameraNav; front: boolean; x: number; y: number; moved: boolean } | null>(null);
+  const lightTried = useRef<ReturnType<typeof playedMotionScene> | null>(null);
   useEffect(() => { if (shownView !== 'camera') setCameraCommenting(false); }, [shownView]);
   /** The view the Camera button goes back to. */
   const beforeCamera = useRef<View>('render');
@@ -591,6 +597,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   useEffect(() => { invalidate(); }, [hoverObject, invalidate]);
   // the stretch picked in the Camera view shows on its path at once
   useEffect(() => { invalidate(); }, [cameraRange, invalidate]);
+  // a light tried goes back to the look's when the scene or the view changes
+  useEffect(() => () => { tryLight(lightTried.current, null); lightTried.current = null; setLightSay(null); invalidate(); }, [doc.id, hoverScene, shownView, invalidate]);
   useEffect(invalidate, [play, lookDoc, takes, blender, guides, shownView, frameShown, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
   useEffect(() => { try { localStorage.setItem(TRACKS_KEY, JSON.stringify(tracksOn)); } catch { /* a convenience */ } }, [tracksOn]);
@@ -953,6 +961,25 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     cancelArea(); setSelectedNote(id);
   };
 
+  /** Whether a pointer is on the Camera view's sun (the key light), as it was last drawn. */
+  const onLight = (e: { clientX: number; clientY: number; currentTarget: Element }) => {
+    const at = live.current.nav?.light?.at;
+    if (!at) return false;
+    const r = e.currentTarget.getBoundingClientRect();
+    return Math.hypot(e.clientX - r.left - at[0], e.clientY - r.top - at[1]) <= 14;
+  };
+  const resetLight = () => { tryLight(lightTried.current, null); lightTried.current = null; setLightSay(null); invalidate(); };
+  /** The light tried, sent to the agent: a comment over the whole scene with its direction and the look's. */
+  const sendLightNote = async (words: string) => {
+    const ms = lightTried.current, k = keyLight(ms), ps = play.scenes[index], sid = doc.scenes[index]?.id;
+    if (!ms || !k || !ps || !sid) throw new Error(tr('The light tried has gone (the scene changed): drag the sun again.'));
+    const at = (t: number) => Math.round((dubbed ? sameMoment(t, dubbed, null) : t) * 100) / 100, a = at(ps.start);
+    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const text = lightNoteText(words || tr('Put the look’s key light here.'), { scene: sid, dir: k.dir, look: k.look, take: ms.motion });
+    await onPatch({ notes: { add: [{ id, start: a, end: Math.max(a + .1, at(ps.end)), text, at: Date.now() }] } });
+    setSelectedNote(id);
+  };
+
   const s = doc.scenes[index];
   // The stills show the scene's still for the beat at the playhead; a beat without one plays as the scene does.
   const still = shownView === 'stills' ? stillAt(doc, s, (dubbed ? sameMoment(T.current, dubbed, null) : T.current) - s.start) : undefined;
@@ -1122,11 +1149,14 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               {/* the Camera view's left pane: the camera's path seen from outside; drag moves it, ⌘-drag turns it, scroll zooms, double-click resets */}
               <div className="camera-outside" hidden={shownView !== 'camera'}
                 onWheel={e => { const o = live.current.orbit; o.zoom = Math.max(.1, Math.min(20, o.zoom * Math.exp(-e.deltaY * .0015))); invalidate(); }}
-                onDoubleClick={() => { live.current.orbit = { ...DEFAULT_ORBIT, view: camMode }; invalidate(); }}
+                onDoubleClick={e => { if (onLight(e)) { resetLight(); return; } live.current.orbit = { ...DEFAULT_ORBIT, view: camMode }; invalidate(); }}
                 onPointerDown={e => {
                   if (e.button !== 0) return;
                   e.preventDefault();
                   e.currentTarget.setPointerCapture(e.pointerId);
+                  // on the sun a drag moves the key light, in any view
+                  const nav = live.current.nav;
+                  if (nav?.light && onLight(e)) { lightDrag.current = { nav, front: nav.light.front, x: e.clientX, y: e.clientY, moved: false }; return; }
                   // behind the camera any drag turns round it; a ⌘-drag on a straight-on view turns it into the orbit
                   let o = live.current.orbit;
                   const turn = e.metaKey || e.ctrlKey;
@@ -1135,16 +1165,33 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   orbitDrag.current = { mode, x: e.clientX, y: e.clientY, yaw: mode === 'around' ? o.fyaw ?? 0 : o.yaw, pitch: mode === 'around' ? o.fpitch ?? 14 : o.pitch, pan: o.pan, nav: live.current.nav };
                 }}
                 onPointerMove={e => {
+                  const ld = lightDrag.current;
+                  if (ld) {
+                    if (!e.currentTarget.hasPointerCapture(e.pointerId) || (!ld.moved && Math.hypot(e.clientX - ld.x, e.clientY - ld.y) < 3)) return;
+                    ld.moved = true;
+                    const r = e.currentTarget.getBoundingClientRect(), dir = ld.nav.light?.from(e.clientX - r.left, e.clientY - r.top, ld.front);
+                    if (dir) { const ms = playedMotionScene(live.current.doc.id, hoverScene); tryLight(ms, dir); lightTried.current = ms; invalidate(); }
+                    return;
+                  }
                   const od = orbitDrag.current;
-                  if (!od || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                  if (!od) { e.currentTarget.classList.toggle('over-light', onLight(e)); return; }
+                  if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
                   const o = live.current.orbit, dx = e.clientX - od.x, dy = e.clientY - od.y;
                   if (od.mode === 'around') { o.fyaw = od.yaw - dx * .4; o.fpitch = Math.max(-80, Math.min(80, od.pitch + dy * .3)); }
                   else if (od.mode === 'turn') { o.yaw = od.yaw - dx * .4; o.pitch = Math.max(2, Math.min(89, od.pitch + dy * .3)); }
                   else if (od.nav) { const dpr = Math.min(2, window.devicePixelRatio || 1); o.pan = panBy(od.pan, od.nav, dx * dpr, dy * dpr); }
                   invalidate();
                 }}
-                onPointerUp={e => { orbitDrag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}>
-                <canvas ref={outsideCanvas} aria-label={tr('The scene’s camera seen from outside, with its path')} />
+                onPointerUp={e => {
+                  const ld = lightDrag.current;
+                  lightDrag.current = null; orbitDrag.current = null;
+                  if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+                  // a light moved: the box to send it to the agent opens over the pane
+                  if (ld?.moved) { const k = keyLight(lightTried.current); if (k?.trial) setLightSay({ dir: k.dir, look: k.look }); }
+                }}
+                onPointerLeave={e => e.currentTarget.classList.remove('over-light')}>
+                <canvas ref={outsideCanvas} aria-label={tr('The scene’s camera seen from outside, with its path and its key light (drag the sun to try the light from elsewhere)')} />
+                {lightSay && <LightComment key={hoverScene} dir={lightSay.dir} look={lightSay.look} onSend={sendLightNote} onReset={resetLight} onClose={() => setLightSay(null)} />}
                 {/* how the pane looks: round the world, from behind the camera, or straight onto a plane (3D scenes) */}
                 <div className="camera-views" role="radiogroup" aria-label={tr('Camera view')} onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
                   {([['orbit', tr('Free'), tr('Round the world: drag moves, ⌘ + drag turns')], ['follow', tr('Behind'), tr('Behind the camera, third person: drag turns round it, scroll moves closer')],

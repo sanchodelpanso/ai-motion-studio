@@ -250,80 +250,46 @@
         }
       ],
       "visuals": [
-        "0.0s On \"That\": The phone stands up on its bottom edge and comes apart along its depth, hovering just above the paper, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
-        "4.6s On \"Swift\": The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.",
-        "6.2s On \"C\": The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.",
-        "9.7s On \"Assembly,\": The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.",
-        "12.8s On \"data\": A dotted pale-ink line runs from the modem across the paper to one black server rack standing far right; the camera follows the dot to it.",
-        "16.0s On \"Go,\": Tags Go, SQL and Python light beside the rack, one on each name.",
-        "19.3s On \"physical\": Back at the logic board, the SoC takes the accent orange and everything else dims.",
-        "21.4s On \"read\": Every language tag greys at once; only the chip stays orange."
+        "0.0s On \"That\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper, as on the Switch teardown page. The camera pulls back and lowers to see every face. No heading on screen.",
+        "4.6s On \"Swift\": The display gets its Swift tag; a bright orange bead sits on the like button.",
+        "6.2s On \"C\": The bead runs as a short pulse of light straight through to the SoC and vanishes there; orange pulses run out along the board's traces. Tag C at the SoC.",
+        "9.7s On \"Assembly,\": The pulse runs on, straight, to the 5G modem on the back layer and vanishes; orange pulses run out along the back to the camera, Wi-Fi, antenna and USB-C. Tag Assembly on the modem.",
+        "12.8s On \"radio\": Three orange radio arcs open out from the modem toward the data centre and fade; on \"sent\" a teal line runs along the paper to the stack of three server units (shown bigger) far right; the camera follows it.",
+        "16.0s On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights beside it.",
+        "19.3s On \"And\": the lines fade and the units slide back; on \"chip\" the camera starts into the chip as the tags clear."
       ],
       "beats": [
         [
           0,
-          "On \"That\": The phone stands up on its bottom edge and comes apart along its depth, hovering just above the paper, as on the Switch teardown page, into three standing layers spaced along the paper: the display in front, the logic board in the middle, the bottom layer behind. The camera pulls back and lowers to see all three faces.",
-          {
-            "part": "p0201"
-          }
+          "On \"That\": The phone stands up on its bottom edge and comes apart along its depth into five standing layers, hovering just above the paper, as on the Switch teardown page. The camera pulls back and lowers to see every face. No heading on screen."
         ],
         [
-          4.627,
-          "On \"Swift\": The display layer gets its tag, the Swift logo and name flat to the screen on a short leader; the orange dot sits on the like button.",
-          {
-            "part": "p0202"
-          }
+          4.6,
+          "On \"Swift\": The display gets its Swift tag; a bright orange bead sits on the like button."
         ],
         [
-          6.234,
-          "On \"C\": The dot drops from the display onto the logic board, to the SoC (CPU cores, GPU, memory on top): tags C and C++ at the board.",
-          {
-            "part": "p0203"
-          }
+          6.2,
+          "On \"C\": The bead runs as a short pulse of light straight through to the SoC and vanishes there; orange pulses run out along the board's traces. Tag C at the SoC."
         ],
         [
-          9.678,
-          "On \"Assembly,\": The bottom layer: the case with its battery, camera module, USB-C port, 5G modem and Wi-Fi module, each labelled on its own face. Tag Assembly on the modem, the code that drives it; the dot runs into the modem.",
-          {
-            "part": "p0204"
-          }
+          9.7,
+          "On \"Assembly,\": The pulse runs on, straight, to the 5G modem on the back layer and vanishes; orange pulses run out along the back to the camera, Wi-Fi, antenna and USB-C. Tag Assembly on the modem."
         ],
         [
-          12.837,
-          "On \"data\": A dotted pale-ink line runs from the modem across the paper to one black server rack standing far right; the camera follows the dot to it.",
-          {
-            "part": "p0204"
-          }
+          12.8,
+          "On \"radio\": Three orange radio arcs open out from the modem toward the data centre and fade; on \"sent\" a teal line runs along the paper to the stack of three server units (shown bigger) far right; the camera follows it."
         ],
         [
-          15.997,
-          "On \"Go,\": Tags Go, SQL and Python light beside the rack, one on each name.",
-          {
-            "part": "p0204"
-          }
+          16,
+          "On \"Go,\" / \"SQL\" / \"Python\": the top, middle and bottom units slide out in turn, each glowing teal, as its tag lights beside it."
         ],
         [
-          19.336,
-          "On \"physical\": Back at the logic board, the SoC takes the accent orange and everything else dims.",
-          {
-            "part": "p0205"
-          }
-        ],
-        [
-          21.428,
-          "On \"read\": Every language tag greys at once; only the chip stays orange.",
-          {
-            "part": "p0205"
-          }
+          19.3,
+          "On \"And\": the lines fade and the units slide back; on \"chip\" the camera starts into the chip as the tags clear."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "Swift",
-        "C · C++",
-        "Assembly",
-        "Go · SQL · Python"
-      ],
+      "onScreen": [],
       "composition": "The three standing layers spread across the middle of the frame like the Switch page, each face seen at an angle and none hiding the next; language tags flat to the screen on short leaders; the rack small at the far right when the dot reaches it.",
       "purpose": "Shows how many languages one tap touches, a layer each, and that the chip itself reads none of them.",
       "assumes": [
@@ -334,7 +300,6 @@
         "The chip reads none of them"
       ],
       "link": "Then what does the chip run?",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p0201\",\"say\":\"That tap just ran code written in at least seven programming languages.\"},{\"id\":\"p0202\",\"say\":\"Swift drew the button.\"},{\"id\":\"p0203\",\"say\":\"C and C++ carried your tap through the phone.\"},{\"id\":\"p0204\",\"say\":\"Assembly, right next to the hardware, drives the radio that sent it to a data centre far away, where Go, SQL and Python take over.\"},{\"id\":\"p0205\",\"say\":\"And the physical chip that did the work can't read a single one of them.\"}]",
@@ -714,68 +679,61 @@
         }
       ],
       "visuals": [
-        "0.0s On \"patterns\": The black memory package, still hovering off the SoC, glides down onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
-        "5.0s On \"fetches\": The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.",
-        "10.5s On \"Fetch,\": FETCH: the slider's row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.",
-        "12.0s On \"machine\": The rows tint as one block, MACHINE CODE.",
-        "13.6s On \"Every\": The table pulls back; more rows run on below it."
+        "0.0s On \"patterns\": The memory package glides out and opens into INSTRUCTIONS (sage, rows 100–105) and DATA (charcoal, rows 500–507; row 503 holds 41).",
+        "2.4s On \"processor\": Round chapter 1's cascade the core stands up: program counter, control unit, registers R0–R3; a sage lid closes over the cascade, printed ALU.",
+        "5.0s On \"fetches\": Lap 1, LDR. The counter (100) puts the slider on row 100; its cells run into the control unit, which shows LDR; the address runs to DATA, row 503 rings coral, and its eight cells ride the data bus as dots of light into R1.",
+        "7.5s On \"does\": Lap 2, ADD. Counter 101, ADD decoded; the control lines set the ALU; R1 runs in and RESULT reads 42, back into R0.",
+        "10.5s On \"Fetch,\": Lap 3, STR. Counter 102, STR decoded; R0's cells ride back to DATA and the two cells of row 503 that change flip, ringed: the count in memory is now 42.",
+        "12.0s On \"machine\": The INSTRUCTIONS rows ring coral as one block, MACHINE CODE.",
+        "13.6s On \"Every\": The camera pulls back; INSTRUCTIONS runs on as a long strip out of the frame."
       ],
       "beats": [
         [
           0,
-          "On \"patterns\": The black memory package, still hovering off the SoC, glides down onto the paper beside the die and opens into a 3D array of memory cells, rows of eight small blocks, some lit.",
-          {
-            "part": "p0501"
-          }
+          "On \"patterns\": The memory package glides out and opens into INSTRUCTIONS (sage, rows 100–105) and DATA (charcoal, rows 500–507; row 503 holds 41)."
         ],
         [
-          5.01,
-          "On \"fetches\": The camera rises square over the array; the blocks sink flat and the shading drains, and it becomes the flat memory table: one row per address, eight cells and a row number, a brass slider on its side at the next row.",
-          {
-            "part": "p0502"
-          }
+          2.4,
+          "On \"processor\": Round chapter 1's cascade the core stands up: program counter, control unit, registers R0–R3; a sage lid closes over the cascade, printed ALU."
         ],
         [
-          10.484,
-          "On \"Fetch,\": FETCH: the slider's row slides along a short bus into Core 1. DO: its path flashes. NEXT: the slider ticks down one row.",
-          {
-            "part": "p0503"
-          }
+          5,
+          "On \"fetches\": Lap 1, LDR. The counter (100) puts the slider on row 100; its cells run into the control unit, which shows LDR; the address runs to DATA, row 503 rings coral, and its eight cells ride the data bus as dots of light into R1."
         ],
         [
-          11.992,
-          "On \"machine\": The rows tint as one block, MACHINE CODE.",
-          {
-            "part": "p0504"
-          }
+          7.5,
+          "On \"does\": Lap 2, ADD. Counter 101, ADD decoded; the control lines set the ALU; R1 runs in and RESULT reads 42, back into R0."
         ],
         [
-          13.639,
-          "On \"Every\": The table pulls back; more rows run on below it.",
-          {
-            "part": "p0505"
-          }
+          10.5,
+          "On \"Fetch,\": Lap 3, STR. Counter 102, STR decoded; R0's cells ride back to DATA and the two cells of row 503 that change flip, ringed: the count in memory is now 42."
+        ],
+        [
+          12,
+          "On \"machine\": The INSTRUCTIONS rows ring coral as one block, MACHINE CODE."
+        ],
+        [
+          13.6,
+          "On \"Every\": The camera pulls back; INSTRUCTIONS runs on as a long strip out of the frame."
         ]
       ],
       "motion": [],
       "onScreen": [
-        "FETCH",
-        "DO",
-        "NEXT",
-        "MACHINE CODE",
-        "ROW 40"
+        "MACHINE CODE"
       ],
-      "composition": "The flat table in the left two thirds, Core 1's schematic at the right edge joined to it by the bus; the slider and its row large.",
+      "composition": "The core desk round chapter 1's cascade: program counter and INSTRUCTIONS at the back left, DATA beside it, the control unit at the right, registers at the left, the ALU lid in front with RESULT on its face. Wires on the paper: the one in use bright coral, the ones used this lap pale coral, the rest ink. Isometric three-quarter, long lens; one move as the package opens, hold through the three laps, a pull-back on \"Every\".",
       "purpose": "Machine code is a list of patterns in memory, taken one row at a time.",
       "assumes": [
         "A pattern opens a path"
       ],
       "establishes": [
         "Machine code: a list of patterns in memory",
-        "Fetch, do, next; the slider marks the next row"
+        "Fetch, do, next",
+        "The slider marks the next row",
+        "The core: program counter, control unit, registers, ALU",
+        "Memory holds instructions and data apart"
       ],
       "link": "Who wrote the list?",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p0501\",\"say\":\"The patterns wait in memory, a chip stacked right on top of the processor.\"},{\"id\":\"p0502\",\"say\":\"The processor fetches one row, does what the switches say, and reaches for the next.\"},{\"id\":\"p0503\",\"say\":\"Fetch, do, next.\"},{\"id\":\"p0504\",\"say\":\"This is machine code.\"},{\"id\":\"p0505\",\"say\":\"Every app on your phone ends up as a list like this.\"}]",
@@ -808,7 +766,13 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "type": [
+        [
+          12,
+          "MACHINE CODE"
+        ]
+      ]
     },
     {
       "id": "by-hand",
@@ -839,47 +803,32 @@
         }
       ],
       "visuals": [
-        "0.0s On \"first\": A paper coding sheet lies beside the table; rows of eight cells are inked in one by one.",
-        "4.5s On \"thousand\": The sheet runs on into a long strip of about 3,000 rows, shrinking toward the edge of the frame; a flat numeral, 3,000 ROWS.",
-        "8.3s On \"Flip\": One cell in row 142 flips; the row frames red.",
-        "11.1s On \"crashes\": The phone inset, a flat filled drawing of the screen at the upper right, shows the like landing on the wrong video, then goes black with a red cross."
+        "0.0s On \"first\": At the near end of INSTRUCTIONS, a row's cells set one by one, as if pressed in by hand.",
+        "4.5s On \"thousand\": The camera drifts as INSTRUCTIONS runs on into a strip of a few thousand rows, out of the frame.",
+        "8.3s On \"Flip\": In LDR's row 100 one cell flips: it rises red, ringed red. The control unit's slot shows it red, and the address line runs red to DATA row 507 (ringed red) instead of 503, where the count lives (ringed green).",
+        "11.1s On \"crashes\": The phone inset, a flat filled drawing at the upper right, shows the like on another video, its count red; then the screen goes black with a red cross."
       ],
       "beats": [
         [
           0,
-          "On \"first\": A paper coding sheet lies beside the table; rows of eight cells are inked in one by one.",
-          {
-            "part": "p0601"
-          }
+          "On \"first\": At the near end of INSTRUCTIONS, a row's cells set one by one, as if pressed in by hand."
         ],
         [
-          4.484,
-          "On \"thousand\": The sheet runs on into a long strip of about 3,000 rows, shrinking toward the edge of the frame; a flat numeral, 3,000 ROWS.",
-          {
-            "part": "p0602"
-          }
+          4.5,
+          "On \"thousand\": The camera drifts as INSTRUCTIONS runs on into a strip of a few thousand rows, out of the frame."
         ],
         [
-          8.314,
-          "On \"Flip\": One cell in row 142 flips; the row frames red.",
-          {
-            "part": "p0603"
-          }
+          8.3,
+          "On \"Flip\": In LDR's row 100 one cell flips: it rises red, ringed red. The control unit's slot shows it red, and the address line runs red to DATA row 507 (ringed red) instead of 503, where the count lives (ringed green)."
         ],
         [
-          11.103,
-          "On \"crashes\": The phone inset, a flat filled drawing of the screen at the upper right, shows the like landing on the wrong video, then goes black with a red cross.",
-          {
-            "part": "p0603"
-          }
+          11.1,
+          "On \"crashes\": The phone inset, a flat filled drawing at the upper right, shows the like on another video, its count red; then the screen goes black with a red cross."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "3,000 ROWS",
-        "ROW 142"
-      ],
-      "composition": "The strip runs diagonally out of the frame; the inset small at the upper right, the numeral large in the empty paper.",
+      "onScreen": [],
+      "composition": "The core desk from above the memory: INSTRUCTIONS, the control unit and DATA in one frame with the red line between them; the phone inset at the upper right. Isometric three-quarter, long lens; a slow drift along the strip, then hold on the red cell and the wrong row.",
       "purpose": "Why nobody writes patterns by hand: thousands of rows, one wrong cell breaks it.",
       "assumes": [
         "Machine code is a list of rows"
@@ -889,7 +838,6 @@
         "One wrong cell breaks it"
       ],
       "link": "The first fix.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p0601\",\"say\":\"The first programmers wrote these patterns by hand, cell after cell.\"},{\"id\":\"p0602\",\"say\":\"Written that way, your one like takes a few thousand rows.\"},{\"id\":\"p0603\",\"say\":\"Flip a single cell the wrong way, and it likes the wrong video, or crashes the phone.\"}]",
@@ -947,50 +895,35 @@
         }
       ],
       "visuals": [
-        "0.0s On \"nickname.\": Short words appear beside the sheet's rows: LDR, ADD, STR.",
-        "3.8s On \"word,\": The assembler prints on the paper as a flat mechanism: a word slot, a lookup wheel of words and patterns, a stamp.",
-        "7.4s On \"assembler,\": ADD slides in; its row on the wheel lights; eight cells are stamped out and fed along a short line into the memory table.",
-        "13.2s On \"assembly,\": The ARM assembly card, three lines in large mono, lies beside the table."
+        "0.0s On \"nickname.\": Cream word blocks LDR, ADD, STR drop onto a chute at the left of the desk, beside the program counter.",
+        "3.8s On \"word,\": The assembler stands up there: a sage machine with a word slot, an upright lookup card of words and their eight cells, and a gold stamp.",
+        "7.4s On \"assembler,\": ADD slides into the slot; its line on the card lights; the stamp presses eight cells out and they run along coral traces into INSTRUCTIONS row 101, which rings coral.",
+        "13.2s On \"assembly,\": LDR, ADD, STR run in turn through the core: the counter steps 100, 101, 102, each row decoded in the control unit, RESULT 42."
       ],
       "beats": [
         [
           0,
-          "On \"nickname.\": Short words appear beside the sheet's rows: LDR, ADD, STR.",
-          {
-            "part": "p0701"
-          }
+          "On \"nickname.\": Cream word blocks LDR, ADD, STR drop onto a chute at the left of the desk, beside the program counter."
         ],
         [
-          3.763,
-          "On \"word,\": The assembler prints on the paper as a flat mechanism: a word slot, a lookup wheel of words and patterns, a stamp.",
-          {
-            "part": "p0702"
-          }
+          3.8,
+          "On \"word,\": The assembler stands up there: a sage machine with a word slot, an upright lookup card of words and their eight cells, and a gold stamp."
         ],
         [
-          7.418,
-          "On \"assembler,\": ADD slides in; its row on the wheel lights; eight cells are stamped out and fed along a short line into the memory table.",
-          {
-            "part": "p0703"
-          }
+          7.4,
+          "On \"assembler,\": ADD slides into the slot; its line on the card lights; the stamp presses eight cells out and they run along coral traces into INSTRUCTIONS row 101, which rings coral."
         ],
         [
-          13.198,
-          "On \"assembly,\": The ARM assembly card, three lines in large mono, lies beside the table.",
-          {
-            "part": "p0704"
-          }
+          13.2,
+          "On \"assembly,\": LDR, ADD, STR run in turn through the core: the counter steps 100, 101, 102, each row decoded in the control unit, RESULT 42."
         ]
       ],
       "motion": [],
       "onScreen": [
-        "LDR",
-        "ADD",
-        "STR",
-        "ASSEMBLER",
-        "ARM assembly"
+        "LDR · ADD · STR",
+        "ASSEMBLER"
       ],
-      "composition": "The assembler fills the middle of the frame, square to the camera; the card and the table at its sides.",
+      "composition": "The assembler at the left of the core desk, the program counter beside it, INSTRUCTIONS at the right, the stamp's traces between them. Isometric three-quarter, long lens; a short move from the memory to the assembler, then hold.",
       "purpose": "Assembly: readable names for the same patterns, turned into cells by a tiny program.",
       "assumes": [
         "Patterns written by hand"
@@ -999,7 +932,6 @@
         "Assembly: a word per pattern, the assembler writes the cells"
       ],
       "link": "Readable is not easy.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p0701\",\"say\":\"The first fix was simple: give each pattern a nickname.\"},{\"id\":\"p0702\",\"say\":\"Instead of eight cells, you write a short word, like add.\"},{\"id\":\"p0703\",\"say\":\"A tiny program, the assembler, looks the word up in a table and writes the cells for you.\"},{\"id\":\"p0704\",\"say\":\"That's assembly, the first step up: the exact same tiny steps, but now a person can read them.\"}]",
@@ -1027,7 +959,17 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "type": [
+        [
+          0,
+          "LDR · ADD · STR"
+        ],
+        [
+          3.8,
+          "ASSEMBLER"
+        ]
+      ]
     },
     {
       "id": "jumps",
@@ -1062,56 +1004,37 @@
         }
       ],
       "visuals": [
-        "0.0s On \"logic\": On the assembly card a check appears: has this viewer already liked? 41 or 42.",
-        "4.4s On \"jump\": A JUMP TO 84 line draws an arched pale-ink arrow from its row on the table over twenty rows to row 84; the slider leaps along it.",
-        "10.4s On \"Insert\": Two new rows push in at row 50; every row below slides down two places, their row numbers ticking up.",
-        "15.1s On \"wrong\": The arrow still points at 84, which now holds a different step: it lands red, two rows short of the step it meant.",
-        "17.3s On \"knots.\": More jump arrows draw across the table and cross into a red tangle."
+        "0.0s On \"logic\": INSTRUCTIONS close, row numbers toward the camera (82–87); the program counter reads 82 and the brass slider stands at row 82.",
+        "4.4s On \"jump\": The control unit decodes B 84 and writes 84 into the program counter; an ink arc draws from row 82 over the rows to row 84 and the slider follows it.",
+        "10.4s On \"Insert\": Two new rows on cream bases drop in at 83; every row after them slides two places, their row numbers ticking up.",
+        "15.1s On \"wrong\": The counter still says 84 and the arc lands on 84, now a new row: it rings red and the arrowhead turns red; the step it meant, now at 86, rings green.",
+        "17.3s On \"knots.\": More ink arcs draw across the rows and cross into a red tangle."
       ],
       "beats": [
         [
           0,
-          "On \"logic\": On the assembly card a check appears: has this viewer already liked? 41 or 42.",
-          {
-            "part": "p0801"
-          }
+          "On \"logic\": INSTRUCTIONS close, row numbers toward the camera (82–87); the program counter reads 82 and the brass slider stands at row 82."
         ],
         [
-          4.361,
-          "On \"jump\": A JUMP TO 84 line draws an arched pale-ink arrow from its row on the table over twenty rows to row 84; the slider leaps along it.",
-          {
-            "part": "p0802"
-          }
+          4.4,
+          "On \"jump\": The control unit decodes B 84 and writes 84 into the program counter; an ink arc draws from row 82 over the rows to row 84 and the slider follows it."
         ],
         [
-          10.427,
-          "On \"Insert\": Two new rows push in at row 50; every row below slides down two places, their row numbers ticking up.",
-          {
-            "part": "p0803"
-          }
+          10.4,
+          "On \"Insert\": Two new rows on cream bases drop in at 83; every row after them slides two places, their row numbers ticking up."
         ],
         [
-          15.09,
-          "On \"wrong\": The arrow still points at 84, which now holds a different step: it lands red, two rows short of the step it meant.",
-          {
-            "part": "p0804"
-          }
+          15.1,
+          "On \"wrong\": The counter still says 84 and the arc lands on 84, now a new row: it rings red and the arrowhead turns red; the step it meant, now at 86, rings green."
         ],
         [
-          17.286,
-          "On \"knots.\": More jump arrows draw across the table and cross into a red tangle.",
-          {
-            "part": "p0804"
-          }
+          17.3,
+          "On \"knots.\": More ink arcs draw across the rows and cross into a red tangle."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "JUMP TO 84",
-        "ROW 50",
-        "ROW 84"
-      ],
-      "composition": "The table fills the frame square to the camera; the arched arrows in pale ink, the wrong landing red.",
+      "onScreen": [],
+      "composition": "INSTRUCTIONS fills the frame with the program counter at its left, row numbers toward the camera, the arc over the rows; DATA at the right edge. Isometric three-quarter, long lens; hold, a short pull-back as the arcs tangle.",
       "purpose": "Why assembly does not scale: logic is jumps to row numbers, and row numbers move.",
       "assumes": [
         "Assembly",
@@ -1122,7 +1045,6 @@
         "Inserting rows breaks every jump"
       ],
       "link": "And there is a wall.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p0801\",\"say\":\"Even with nicknames, writing real logic in assembly is brutal.\"},{\"id\":\"p0802\",\"say\":\"A chip has no if statements or loops, only commands that say “jump to row eighty-four.”\"},{\"id\":\"p0803\",\"say\":\"Insert a few new lines of code above, and every row number shifts.\"},{\"id\":\"p0804\",\"say\":\"Your jumps land in the wrong place, and the logic tangles into knots.\"}]",
@@ -1181,42 +1103,27 @@
         }
       ],
       "visuals": [
-        "0.0s On \"family\": A flat comparison drawing prints between the phone and the rack: the Arm logo over the phone chip's column, the Intel logo over the server chip's, x86.",
-        "4.2s On \"differently,\": The phone's ADD row slides across into the x86 column; its cells line up with nothing and turn red, noise.",
+        "0.0s On \"family\": An Arm callout pins to Core 1's control unit; an Intel callout pins to a flat filled drawing in the clear paper at the upper right: an x86 control unit, its input wires crossing in another order.",
+        "4.2s On \"differently,\": Row 101 (ADD) is fetched and decoded ADD in Core 1, RESULT 42; a dashed ink arrow carries the same eight cells to the x86 drawing: they land on the wrong switches, which turn red, and its decoded word fills with red noise.",
         "14.3s On \"once,\": On the stack, the MACHINE CODE and ASSEMBLY floors fill: their logos and words, what each gives in green and what it costs in red."
       ],
       "beats": [
         [
           0,
-          "On \"family\": A flat comparison drawing prints between the phone and the rack: the Arm logo over the phone chip's column, the Intel logo over the server chip's, x86.",
-          {
-            "part": "p0901"
-          }
+          "On \"family\": An Arm callout pins to Core 1's control unit; an Intel callout pins to a flat filled drawing in the clear paper at the upper right: an x86 control unit, its input wires crossing in another order."
         ],
         [
-          4.165,
-          "On \"differently,\": The phone's ADD row slides across into the x86 column; its cells line up with nothing and turn red, noise.",
-          {
-            "part": "p0902"
-          }
+          4.2,
+          "On \"differently,\": Row 101 (ADD) is fetched and decoded ADD in Core 1, RESULT 42; a dashed ink arrow carries the same eight cells to the x86 drawing: they land on the wrong switches, which turn red, and its decoded word fills with red noise."
         ],
         [
-          14.272,
-          "On \"once,\": On the stack, the MACHINE CODE and ASSEMBLY floors fill: their logos and words, what each gives in green and what it costs in red.",
-          {
-            "part": "p0903"
-          }
+          14.3,
+          "On \"once,\": On the stack, the MACHINE CODE and ASSEMBLY floors fill: their logos and words, what each gives in green and what it costs in red."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "ARM",
-        "x86",
-        "ADD",
-        "MACHINE CODE · every switch · unreadable",
-        "ASSEMBLY · readable steps · one chip family"
-      ],
-      "composition": "Two columns of cells side by side, large; then the stack's two lowest cards square enough to read.",
+      "onScreen": [],
+      "composition": "The whole core desk, the x86 drawing in the clear paper at the upper right, the dashed arrow from INSTRUCTIONS to it; then the stack. Three-quarter from above, long lens; hold, then a move to the stack; cut to the next chapter on the stack.",
       "purpose": "The second wall: assembly is locked to one chip family. Fills the first two cards.",
       "assumes": [
         "Assembly",
@@ -1227,7 +1134,6 @@
         "Machine code and assembly: total control, one chip, tiny steps"
       ],
       "link": "Write the idea once.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p0901\",\"say\":\"Worse still, those nicknames belong to one family of chips.\"},{\"id\":\"p0902\",\"say\":\"Your phone's processor and the processors in the data centre wire their switches differently, so assembly written for one is gibberish to the other.\"},{\"id\":\"p0903\",\"say\":\"We needed a way to write the idea once, and let a machine figure out the rows.\"}]",
@@ -1398,44 +1304,30 @@
       "visuals": [
         "1.6s On \"core\": On the standing display layer, the touch trace lights where the like was pressed and runs onto the logic board, into the lowest software layer: a callout, Kernel · written in C.",
         "9.1s On \"Linux,\": The logos of Linux, Windows, Apple and Android line up under the kernel callout, one on each name.",
-        "12.6s On \"nothing\": The camera turns to the memory table beside the die.",
-        "16.0s On \"memory.\": The table's rows show their addresses plainly."
+        "12.6s On \"nothing\": The camera turns to the memory bank on Core 1's desk (chapter 2's), its DATA block square enough to read.",
+        "16.0s On \"memory.\": The row numbers along the bank's front light one after another: every row has a plain address, row 503 still holding the like count, 42."
       ],
       "beats": [
         [
-          1.614,
-          "On \"core\": On the standing display layer, the touch trace lights where the like was pressed and runs onto the logic board, into the lowest software layer: a callout, Kernel · written in C.",
-          {
-            "part": "p1102"
-          }
+          1.6,
+          "On \"core\": On the standing display layer, the touch trace lights where the like was pressed and runs onto the logic board, into the lowest software layer: a callout, Kernel · written in C."
         ],
         [
-          9.121,
-          "On \"Linux,\": The logos of Linux, Windows, Apple and Android line up under the kernel callout, one on each name.",
-          {
-            "part": "p1103"
-          }
+          9.1,
+          "On \"Linux,\": The logos of Linux, Windows, Apple and Android line up under the kernel callout, one on each name."
         ],
         [
-          12.64,
-          "On \"nothing\": The camera turns to the memory table beside the die.",
-          {
-            "part": "p1104"
-          }
+          12.6,
+          "On \"nothing\": The camera turns to the memory bank on Core 1's desk (chapter 2's), its DATA block square enough to read."
         ],
         [
-          16.013,
-          "On \"memory.\": The table's rows show their addresses plainly.",
-          {
-            "part": "p1105"
-          }
+          16,
+          "On \"memory.\": The row numbers along the bank's front light one after another: every row has a plain address, row 503 still holding the like count, 42."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "Kernel · written in C"
-      ],
-      "composition": "The display and board layers large with the callout in the open paper beside them; the logos in one row, flat to the screen.",
+      "onScreen": [],
+      "composition": "The display and board layers large with the callout in the open paper beside them; the logos in one row, flat to the screen. At the end, the memory bank's DATA block fills the frame, its row numbers large enough to read on a phone.",
       "purpose": "C is everywhere under the apps, and it hands you memory directly.",
       "assumes": [
         "C",
@@ -1446,7 +1338,6 @@
         "C hides nothing, including memory"
       ],
       "link": "What memory looks like to C.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p1101\",\"say\":\"C spread everywhere.\"},{\"id\":\"p1102\",\"say\":\"The core of your phone's operating system, the part that physically sensed your thumb on the glass, is written in C.\"},{\"id\":\"p1103\",\"say\":\"So is the core of Linux, Windows, and macOS.\"},{\"id\":\"p1104\",\"say\":\"It's small, it's fast, and it hides nothing from you.\"},{\"id\":\"p1105\",\"say\":\"Including memory.\"}]",
@@ -1510,59 +1401,41 @@
         }
       ],
       "visuals": [
-        "0.0s On \"scratchpad\": The flat memory table: its top rows tinted SCRATCHPAD, the long rows below numbered LOCKERS.",
-        "4.1s On \"wipes\": The tap's working values fill the scratchpad rows, then wipe blank as the step ends; the like would vanish with them.",
-        "14.1s On \"locker,\": The program asks for a locker: the rows of locker 408 tint orange, YOUR LIKE.",
-        "16.7s On \"note\": A paper note, a pointer, slides out onto the desk with 408 written on it, a thin pale line from it to the locker."
+        "0.0s On \"scratchpad\": The memory bank's DATA block: its first rows marked SCRATCHPAD on their base, the long run of rows after them marked LOCKERS.",
+        "4.1s On \"wipes\": The tap's working values light the scratchpad rows' cells coral, then every cell drops back to slate as the step ends; the like would vanish with them.",
+        "14.1s On \"locker,\": The program asks for a locker: the rows from 408 ring coral, YOUR LIKE, and the like's cells set in them.",
+        "16.7s On \"note\": A paper note, a pointer, slides out onto the desk with 408 written on it, a thin pale line from it to the locker's rows."
       ],
       "beats": [
         [
           0,
-          "On \"scratchpad\": The flat memory table: its top rows tinted SCRATCHPAD, the long rows below numbered LOCKERS.",
-          {
-            "part": "p1201"
-          }
+          "On \"scratchpad\": The memory bank's DATA block: its first rows marked SCRATCHPAD on their base, the long run of rows after them marked LOCKERS."
         ],
         [
-          4.128,
-          "On \"wipes\": The tap's working values fill the scratchpad rows, then wipe blank as the step ends; the like would vanish with them.",
-          {
-            "part": "p1201"
-          }
+          4.1,
+          "On \"wipes\": The tap's working values light the scratchpad rows' cells coral, then every cell drops back to slate as the step ends; the like would vanish with them."
         ],
         [
-          14.056,
-          "On \"locker,\": The program asks for a locker: the rows of locker 408 tint orange, YOUR LIKE.",
-          {
-            "part": "p1203"
-          }
+          14.1,
+          "On \"locker,\": The program asks for a locker: the rows from 408 ring coral, YOUR LIKE, and the like's cells set in them."
         ],
         [
-          16.68,
-          "On \"note\": A paper note, a pointer, slides out onto the desk with 408 written on it, a thin pale line from it to the locker.",
-          {
-            "part": "p1203"
-          }
+          16.7,
+          "On \"note\": A paper note, a pointer, slides out onto the desk with 408 written on it, a thin pale line from it to the locker's rows."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "SCRATCHPAD",
-        "LOCKERS",
-        "408",
-        "YOUR LIKE"
-      ],
-      "composition": "The table fills two thirds of the frame square to the camera; the note on the open paper at its right, its number large.",
+      "onScreen": [],
+      "composition": "The memory bank fills two thirds of the frame, the camera square enough to its front for the row numbers to read; the note on the open paper at its right, its number large.",
       "purpose": "Why manual memory exists: short-lived scratchpad versus lockers you ask for, and the note that finds them.",
       "assumes": [
-        "The memory table"
+        "The memory bank (its DATA block, rows of eight cells)"
       ],
       "establishes": [
         "Scratchpad rows wipe when a step ends",
         "A locker is asked for; a note (pointer) holds its address"
       ],
       "link": "The note is the trick.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p1201\",\"say\":\"When a C function runs, its quick scratchpad memory at the top of the table wipes itself clean the instant the step finishes.\"},{\"id\":\"p1202\",\"say\":\"So if your like needs to stick around, you have to manage long-term memory by hand.\"},{\"id\":\"p1203\",\"say\":\"You ask the system for a locker, and it hands you a note with the locker's address on it.\"}]",
@@ -1621,48 +1494,32 @@
         }
       ],
       "visuals": [
-        "0.0s On \"pointer,\": A flat heading: POINTER, a note with an address.",
-        "4.6s On \"pass\": Copies of the note slide to two places on the desk; the block itself never moves.",
-        "9.3s On \"back.\": The C card's second line, free(like);, lights; locker 408 goes blank.",
+        "0.0s On \"pointer,\": The note on the desk, 408 on it and POINTER printed on the note itself, its thin line to the locker's rows in the memory bank.",
+        "4.6s Copies of the note slide to two places on the desk; the locker's rows never move.",
+        "9.3s On \"back.\": The C card's second line, free(like);, lights; the cells of locker 408 drop to slate, blank.",
         "12.4s On \"Wait,\": The note is still on the desk, its line to 408 now dashed."
       ],
       "beats": [
         [
           0,
-          "On \"pointer,\": A flat heading: POINTER, a note with an address.",
-          {
-            "part": "p1301"
-          }
+          "On \"pointer,\": The note on the desk, 408 on it and POINTER printed on the note itself, its thin line to the locker's rows in the memory bank."
         ],
         [
-          4.558,
-          "On \"pass\": Copies of the note slide to two places on the desk; the block itself never moves.",
-          {
-            "part": "p1301"
-          }
+          4.6,
+          "Copies of the note slide to two places on the desk; the locker's rows never move."
         ],
         [
-          9.296,
-          "On \"back.\": The C card's second line, free(like);, lights; locker 408 goes blank.",
-          {
-            "part": "p1302"
-          }
+          9.3,
+          "On \"back.\": The C card's second line, free(like);, lights; the cells of locker 408 drop to slate, blank."
         ],
         [
-          12.411,
-          "On \"Wait,\": The note is still on the desk, its line to 408 now dashed.",
-          {
-            "part": "p1304"
-          }
+          12.4,
+          "On \"Wait,\": The note is still on the desk, its line to 408 now dashed."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "POINTER",
-        "free(like);",
-        "408"
-      ],
-      "composition": "The note large in the open paper, the table at the left; the dashed line between them is the picture.",
+      "onScreen": [],
+      "composition": "The note large in the open paper, the memory bank at the left; the dashed line between them is the picture.",
       "purpose": "Pointers make C fast; handing memory back by hand leaves stale notes.",
       "assumes": [
         "Locker and note"
@@ -1672,7 +1529,6 @@
         "free gives the locker back; the note stays"
       ],
       "link": "Someone else gets the locker.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p1301\",\"say\":\"That note, called a pointer, is why C is so fast: instead of copying huge blocks of data, you just pass the tiny note around.\"},{\"id\":\"p1302\",\"say\":\"When you're done with the locker, you hand it back.\"},{\"id\":\"p1303\",\"pause\":\"The locker is blank; the note is still on the desk.\",\"seconds\":0.5},{\"id\":\"p1304\",\"say\":\"Wait, look at the desk. Nothing took away your old note.\"}]",
@@ -1732,48 +1588,32 @@
         }
       ],
       "visuals": [
-        "0.0s On \"someone\": Locker 408 fills with someone else's message, tinted blue, A STRANGER'S MESSAGE.",
+        "0.0s On \"someone\": Locker 408's rows in the memory bank take someone else's message: their cells change pattern, ringed blue, A STRANGER'S MESSAGE.",
         "4.4s On \"writes\": The dashed note turns solid red; a +1 runs along its line into the locker.",
-        "7.6s On \"overwrites\": One of the stranger's rows changes, red; on the phone inset a comment shows a broken character.",
-        "11.0s On \"seventy\": A big numeral, 70%, in red, with a small line: serious security bugs · Microsoft, Chromium. On the stack the C card fills: portable speed in green, manual memory in red."
+        "7.6s On \"overwrites\": One of the stranger's rows changes: its cells flip, ringed red; on the phone inset a comment shows a broken character.",
+        "11.0s On \"seventy\": 70% in red, with a small line: serious security bugs, with the Microsoft and Chrome logos. On the stack the C card fills: portable speed in green, manual memory in red."
       ],
       "beats": [
         [
           0,
-          "On \"someone\": Locker 408 fills with someone else's message, tinted blue, A STRANGER'S MESSAGE.",
-          {
-            "part": "p1401"
-          }
+          "On \"someone\": Locker 408's rows in the memory bank take someone else's message: their cells change pattern, ringed blue, A STRANGER'S MESSAGE."
         ],
         [
-          4.412,
-          "On \"writes\": The dashed note turns solid red; a +1 runs along its line into the locker.",
-          {
-            "part": "p1402"
-          }
+          4.4,
+          "On \"writes\": The dashed note turns solid red; a +1 runs along its line into the locker."
         ],
         [
-          7.621,
-          "On \"overwrites\": One of the stranger's rows changes, red; on the phone inset a comment shows a broken character.",
-          {
-            "part": "p1402"
-          }
+          7.6,
+          "On \"overwrites\": One of the stranger's rows changes: its cells flip, ringed red; on the phone inset a comment shows a broken character."
         ],
         [
-          11.01,
-          "On \"seventy\": A big numeral, 70%, in red, with a small line: serious security bugs · Microsoft, Chromium. On the stack the C card fills: portable speed in green, manual memory in red.",
-          {
-            "part": "p1403"
-          }
+          11,
+          "On \"seventy\": 70% in red, with a small line: serious security bugs, with the Microsoft and Chrome logos. On the stack the C card fills: portable speed in green, manual memory in red."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "A STRANGER'S MESSAGE",
-        "70%",
-        "C · portable speed · manual memory"
-      ],
-      "composition": "The table and the red note large; the numeral in the open paper; the inset small at the upper right.",
+      "onScreen": [],
+      "composition": "The memory bank and the red note large; 70% on the open paper; the inset small at the upper right.",
       "purpose": "C's cost shown breaking: a stale pointer corrupts a stranger's data. Fills C's card.",
       "assumes": [
         "The stale note"
@@ -1783,7 +1623,6 @@
         "About 70% of serious security bugs"
       ],
       "link": "A second problem: size.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p1401\",\"say\":\"A moment later, the system gives locker four-oh-eight to someone else.\"},{\"id\":\"p1402\",\"say\":\"Your program still has the old note, writes your like to that address, and overwrites a stranger's data.\"},{\"id\":\"p1403\",\"say\":\"That single mistake and its close cousins cause roughly seventy percent of serious security holes in C and C++ software.\"}]",
@@ -2381,30 +2220,21 @@
       ],
       "visuals": [
         "0.0s On \"radical\": On the C card, free(like); is struck through in red and lifted off.",
-        "7.7s On \"runtime\": A rail docks along the side of the memory table, its full height: the runtime, with a small inspector on it."
+        "7.7s On \"runtime\": A rail docks along the side of the memory bank's DATA block, its full length: the runtime, with a small inspector on it."
       ],
       "beats": [
         [
           0,
-          "On \"radical\": On the C card, free(like); is struck through in red and lifted off.",
-          {
-            "part": "p2001"
-          }
+          "On \"radical\": On the C card, free(like); is struck through in red and lifted off."
         ],
         [
-          7.694,
-          "On \"runtime\": A rail docks along the side of the memory table, its full height: the runtime, with a small inspector on it.",
-          {
-            "part": "p2002"
-          }
+          7.7,
+          "On \"runtime\": A rail docks along the side of the memory bank's DATA block, its full length: the runtime, with a small inspector on it."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "free(like);",
-        "RUNTIME"
-      ],
-      "composition": "The table and its new rail fill the frame; the struck line on the card at the left.",
+      "onScreen": [],
+      "composition": "The memory bank and its new rail fill the frame; the struck line on the card at the left.",
       "purpose": "Managed memory: no freeing by hand; the runtime looks after it.",
       "assumes": [
         "free and the stale note",
@@ -2414,7 +2244,6 @@
         "Managed languages never let you free memory"
       ],
       "link": "How it knows what to clear.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p2001\",\"say\":\"Second, they solved the stale note bug with a radical rule: never let the programmer hand memory back at all.\"},{\"id\":\"p2002\",\"say\":\"Instead, that same runtime stays awake beside your program and manages memory for you.\"}]",
@@ -2467,46 +2296,32 @@
         }
       ],
       "visuals": [
-        "0.0s On \"walks\": The inspector slides down the rail, following each note's line.",
+        "0.0s On \"walks\": The inspector slides along the rail beside the bank's rows, following each note's line.",
         "4.8s On \"reach\": Your like's locker, still reached by a note, ticks green.",
-        "8.3s On \"swept\": Two lockers nobody's note reaches are crossed out and wiped blank.",
+        "8.3s On \"swept\": Two lockers nobody's note reaches are crossed out and their cells drop to slate, blank.",
         "11.8s On \"impossible.\": The stranger is given other rows, far from your note's locker."
       ],
       "beats": [
         [
           0,
-          "On \"walks\": The inspector slides down the rail, following each note's line.",
-          {
-            "part": "p2101"
-          }
+          "On \"walks\": The inspector slides along the rail beside the bank's rows, following each note's line."
         ],
         [
-          4.795,
-          "On \"reach\": Your like's locker, still reached by a note, ticks green.",
-          {
-            "part": "p2102"
-          }
+          4.8,
+          "On \"reach\": Your like's locker, still reached by a note, ticks green."
         ],
         [
-          8.288,
-          "On \"swept\": Two lockers nobody's note reaches are crossed out and wiped blank.",
-          {
-            "part": "p2103"
-          }
+          8.3,
+          "On \"swept\": Two lockers nobody's note reaches are crossed out and their cells drop to slate, blank."
         ],
         [
-          11.785,
-          "On \"impossible.\": The stranger is given other rows, far from your note's locker.",
-          {
-            "part": "p2104"
-          }
+          11.8,
+          "On \"impossible.\": The stranger is given other rows, far from your note's locker."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "GARBAGE COLLECTOR"
-      ],
-      "composition": "The table square to the camera, the rail at its edge; ticks and crosses large.",
+      "onScreen": [],
+      "composition": "The memory bank square enough to read its row numbers, the rail along its edge; ticks and crosses large over the rows.",
       "purpose": "Garbage collection shown working: reachable stays, unreachable goes, so no stale note can harm.",
       "assumes": [
         "Notes and lockers",
@@ -2516,7 +2331,6 @@
         "The collector keeps what a note reaches and clears the rest"
       ],
       "link": "What it costs.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p2101\",\"say\":\"Every so often, its garbage collector walks through the notes on the desk.\"},{\"id\":\"p2102\",\"say\":\"Any locker that a note can still reach stays untouched.\"},{\"id\":\"p2103\",\"say\":\"Any locker with no notes pointing to it is swept clean.\"},{\"id\":\"p2104\",\"say\":\"Because a locker is never taken while you still hold a note, the stranger bug is impossible.\"}]",
@@ -2816,75 +2630,50 @@
       ],
       "visuals": [
         "0.0s On \"raw\": The runtime's rail switches off, a dark strike across it.",
-        "7.9s On \"two\": On the die, Core 1 tints orange and Core 2 blue; both reach for the like count's row at the same tick.",
+        "7.9s On \"two\": On the die, Core 1 tints orange and Core 2 blue; both reach for row 503 of the memory bank, the like count, at the same tick.",
         "10.8s On \"read\": Both read 41.",
         "13.7s On \"add\": Both add one.",
-        "16.6s On \"write\": Both write 42 into the same row.",
+        "16.6s On \"write\": Both write 42 into row 503.",
         "19.7s On \"vanished.\": Two like dots arrive and one turns grey: TAPS 2 · LIKES +1, in red."
       ],
       "beats": [
         [
           0,
-          "On \"raw\": The runtime's rail switches off, a dark strike across it.",
-          {
-            "part": "p2401"
-          }
+          "On \"raw\": The runtime's rail switches off, a dark strike across it."
         ],
         [
-          7.88,
-          "On \"two\": On the die, Core 1 tints orange and Core 2 blue; both reach for the like count's row at the same tick.",
-          {
-            "part": "p2402"
-          }
+          7.9,
+          "On \"two\": On the die, Core 1 tints orange and Core 2 blue; both reach for row 503 of the memory bank, the like count, at the same tick."
         ],
         [
-          10.785,
-          "On \"read\": Both read 41.",
-          {
-            "part": "p2402"
-          }
+          10.8,
+          "On \"read\": Both read 41."
         ],
         [
-          13.689,
-          "On \"add\": Both add one.",
-          {
-            "part": "p2402"
-          }
+          13.7,
+          "On \"add\": Both add one."
         ],
         [
-          16.594,
-          "On \"write\": Both write 42 into the same row.",
-          {
-            "part": "p2402"
-          }
+          16.6,
+          "On \"write\": Both write 42 into row 503."
         ],
         [
-          19.678,
-          "On \"vanished.\": Two like dots arrive and one turns grey: TAPS 2 · LIKES +1, in red.",
-          {
-            "part": "p2403"
-          }
+          19.7,
+          "On \"vanished.\": Two like dots arrive and one turns grey: TAPS 2 · LIKES +1, in red."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "CORE 1",
-        "CORE 2",
-        "41",
-        "42",
-        "TAPS 2 · LIKES +1"
-      ],
-      "composition": "The two cores' schematics side by side with the one row between them; the counter large in red.",
+      "onScreen": [],
+      "composition": "The two cores' schematics side by side with the memory bank's row 503 between them; the counter large in red.",
       "purpose": "The bugs Rust targets, shown: no runtime wanted, and a data race losing a like.",
       "assumes": [
         "Two cores on the die",
-        "The memory table"
+        "The memory bank, row 503 holding the like count"
       ],
       "establishes": [
         "A data race: two cores write at once and a like is lost"
       ],
       "link": "Rust's one law.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p2401\",\"say\":\"But what if you need the raw speed of C++ with no runtime and no pauses, yet you still want memory safety?\"},{\"id\":\"p2402\",\"say\":\"Worse, look what happens when two processor cores update the like count in the exact same instant: both read forty-one, both add one, and both write forty-two.\"},{\"id\":\"p2403\",\"say\":\"Two people tapped, and one like vanished.\"}]",
@@ -4497,53 +4286,36 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Watch\": The camera pulls back to the whole desk: the phone's three standing layers, the die, the memory table, the cards and compiler, the full stack, the rack.",
+        "0.0s On \"Watch\": The camera pulls back to the whole desk: the phone's three standing layers, the die, Core 1's desk with the memory bank, the cards and compiler, the full stack, the rack.",
         "2.1s On \"Swift\": One tap: the dot starts at the display's like button; its tag lights.",
         "3.9s On \"C\": Down onto the logic board; C lights.",
-        "5.5s On \"Machine\": Through the die's schematic route; then into the modem, Assembly lit.",
+        "5.5s On \"Machine\": Through Core 1's desk (an instruction row of the bank lights); then into the modem, Assembly lit.",
         "10.2s On \"Go\": Along the dotted line to the rack: Go, SQL, Python and the GPU light in turn, each card on the stack flashing as the dot passes; a numeral, 0.1 s."
       ],
       "beats": [
         [
           0,
-          "On \"Watch\": The camera pulls back to the whole desk: the phone's three standing layers, the die, the memory table, the cards and compiler, the full stack, the rack.",
-          {
-            "part": "p3901"
-          }
+          "On \"Watch\": The camera pulls back to the whole desk: the phone's three standing layers, the die, Core 1's desk with the memory bank, the cards and compiler, the full stack, the rack."
         ],
         [
-          2.131,
-          "On \"Swift\": One tap: the dot starts at the display's like button; its tag lights.",
-          {
-            "part": "p3902"
-          }
+          2.1,
+          "On \"Swift\": One tap: the dot starts at the display's like button; its tag lights."
         ],
         [
-          3.895,
-          "On \"C\": Down onto the logic board; C lights.",
-          {
-            "part": "p3903"
-          }
+          3.9,
+          "On \"C\": Down onto the logic board; C lights."
         ],
         [
-          5.465,
-          "On \"Machine\": Through the die's schematic route; then into the modem, Assembly lit.",
-          {
-            "part": "p3904"
-          }
+          5.5,
+          "On \"Machine\": Through Core 1's desk (an instruction row of the bank lights); then into the modem, Assembly lit."
         ],
         [
-          10.168,
-          "On \"Go\": Along the dotted line to the rack: Go, SQL, Python and the GPU light in turn, each card on the stack flashing as the dot passes; a numeral, 0.1 s.",
-          {
-            "part": "p3905"
-          }
+          10.2,
+          "On \"Go\": Along the dotted line to the rack: Go, SQL, Python and the GPU light in turn, each card on the stack flashing as the dot passes; a numeral, 0.1 s."
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "0.1 s"
-      ],
+      "onScreen": [],
       "composition": "Everything on the desk in one frame, the dot's road readable from the display to the rack; the stack at the left.",
       "purpose": "The whole video in one pass of the like.",
       "assumes": [
@@ -4553,7 +4325,6 @@
         "One tap runs through every layer in a tenth of a second"
       ],
       "link": "What they all promise.",
-      "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
         "signature": "[{\"id\":\"p3901\",\"say\":\"Watch that tap one last time.\"},{\"id\":\"p3902\",\"say\":\"Swift draws the button.\"},{\"id\":\"p3903\",\"say\":\"C feels your thumb.\"},{\"id\":\"p3904\",\"say\":\"Machine code opens the switches, and assembly drives the radio.\"},{\"id\":\"p3905\",\"say\":\"Go routes the like, SQL locks and saves it, Python steers the model, and a GPU picks what you watch next, all in a tenth of a second.\"}]",
@@ -7224,6 +6995,624 @@
         "how": "upload",
         "at": 1794523509489
       }
+    },
+    {
+      "id": "close-look-screen-s-left-edge",
+      "name": "Close look: screen's left edge",
+      "kind": "illustration",
+      "description": "Close-up of the phone's left screen edge at 3.6 s, to see what draws the dashed line.",
+      "scenes": [
+        "the-tap"
+      ],
+      "format": "jpg",
+      "query": "Close look: screen's left edge",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794566250283,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/close-look-screen-s-left-edge-mweuess1.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 121828,
+        "how": "upload",
+        "at": 1794566250289
+      }
+    },
+    {
+      "id": "ch2-key-fetch-do-next-memory-bank-feeds",
+      "name": "Ch2 key · Fetch, do, next (memory bank feeds the gates)",
+      "kind": "illustration",
+      "description": "In-memory on \"Fetch, do, next\": the memory package opened as a 3D bank on the same paper as Core 1's gate cascade: rows of eight cell blocks (coral lit, slate dark, the switches' own blocks), row numbers on its front, a brass slider at row 41. That row's pattern runs along eight coral traces into the eight switches, the path lights, RESULT 42.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Fetch, do, next (memory bank feeds the gates)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794570154398,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-fetch-do-next-memory-bank-feeds-mwewqzis.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 176278,
+        "how": "upload",
+        "at": 1794570178132
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-fetch-do-next-memory-bank-feeds-mwewqh7m.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 191148,
+          "how": "upload",
+          "at": 1794570154402
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-the-assembler-stamps-add-into-me",
+      "name": "Ch2 key · The assembler stamps ADD into memory",
+      "kind": "illustration",
+      "description": "Assembly on \"looks the word up… writes the cells\": the assembler as a 3D machine on the paper upstream of the memory bank. Cream word blocks LDR, ADD, STR queue on a chute (the gates' cream); ADD sits in the slot; its line on the upright lookup card lights; eight cells come out under the stamp and run along coral traces into the bank's next row.",
+      "scenes": [
+        "assembly"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · The assembler stamps ADD into memory",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794570243690,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-the-assembler-stamps-add-into-me-mwewse3y.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 174986,
+        "how": "upload",
+        "at": 1794570243694
+      }
+    },
+    {
+      "id": "ch2-key-one-wrong-cell-by-hand",
+      "name": "Ch2 key · One wrong cell (by-hand)",
+      "kind": "illustration",
+      "description": "By-hand on \"Flip a single cell\": the memory bank runs on as a long strip of rows out of the frame (a few thousand rows); in row 142 one cell has flipped, raised and red, ringed red, its trace red. A flat phone inset at the upper right shows the like landing on the wrong video.",
+      "scenes": [
+        "by-hand"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · One wrong cell (by-hand)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794570556482,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-one-wrong-cell-by-hand-mwewzpj7.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 285778,
+        "how": "upload",
+        "at": 1794570585091
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-one-wrong-cell-by-hand-mwewz3gm.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 240576,
+          "how": "upload",
+          "at": 1794570556487
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-the-jump-lands-wrong-jumps",
+      "name": "Ch2 key · The jump lands wrong (jumps)",
+      "kind": "illustration",
+      "description": "Jumps on \"wrong\": on the memory bank, an ink arc jumps from row 63 (the slider) over twenty rows to row 84. Two new rows (cream bases, still dropping in) were pushed in at 70, so every row after them moved down two: the arc still lands on 84, now another step, ringed red with a red arrowhead; the step it meant sits two rows on at 86, ringed in ink.",
+      "scenes": [
+        "jumps"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · The jump lands wrong (jumps)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794570628908,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-the-jump-lands-wrong-jumps-mwex185b.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 191095,
+        "how": "upload",
+        "at": 1794570655871
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-the-jump-lands-wrong-jumps-mwex0ncf.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 206389,
+          "how": "upload",
+          "at": 1794570628911
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-two-chip-families-two-walls",
+      "name": "Ch2 key · Two chip families (two-walls)",
+      "kind": "illustration",
+      "description": "Two-walls on \"differently\": the bank's row 42 feeds the phone's own cascade (Arm callout), its path lit, RESULT 42. The same row, sent to the data centre's family (Intel callout, x86), is a flat filled drawing on the paper: its eight switches are wired another way, the cells land on the wrong switches, they go red and its display shows noise.",
+      "scenes": [
+        "two-walls"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Two chip families (two-walls)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794570691613,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-two-chip-families-two-walls-mwex428q.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 170040,
+        "how": "upload",
+        "at": 1794570788186
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-two-chip-families-two-walls-mwex3ozr.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 169361,
+          "how": "upload",
+          "at": 1794570771015
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-two-chip-families-two-walls-mwex30n4.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 169066,
+          "how": "upload",
+          "at": 1794570739456
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-two-chip-families-two-walls-mwex1zq9.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 169764,
+          "how": "upload",
+          "at": 1794570691617
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-core-1-s-architecture-fetch-deco",
+      "name": "Ch2 key · Core 1's architecture (fetch, decode, do)",
+      "kind": "illustration",
+      "description": "One level up from the gates: Core 1 as its parts on the paper. The program counter (41) points the slider at row 41; the row's eight cells run into the control unit's instruction slot, which decodes them to ADD; control lines set the ALU (chapter 1's cascade) and pick register R1 (41); R1's cells feed the switches, RESULT 42 runs back into R0.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Core 1's architecture (fetch, decode, do)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794571522227,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-core-1-s-architecture-fetch-deco-mwexk6lj.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 162141,
+        "how": "upload",
+        "at": 1794571540327
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-core-1-s-architecture-fetch-deco-mwexjsmu.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 196371,
+          "how": "upload",
+          "at": 1794571522230
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-core-1-s-architecture-alu-closed",
+      "name": "Ch2 key · Core 1's architecture, ALU closed",
+      "kind": "illustration",
+      "description": "The same architecture one step higher: chapter 1's gate cascade closes under a sage lid printed ALU (its RESULT display still showing 42), so the frame reads as the core's blocks: program counter, memory, control unit, registers, ALU, and the lines between them.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Core 1's architecture, ALU closed",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794571600336,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-core-1-s-architecture-alu-closed-mwexlgwk.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 141119,
+        "how": "upload",
+        "at": 1794571600341
+      }
+    },
+    {
+      "id": "brainstorm-a-one-lap-per-instruction",
+      "name": "Brainstorm A · One lap per instruction",
+      "kind": "illustration",
+      "description": "The CPU cycle as a loop on the desk: a dial on the paper (FETCH, DECODE, EXECUTE) and the coral dot running the wires PC → instruction row → control unit → registers → ALU → back to PC +1. Memory is split into two blocks: INSTRUCTIONS (sage, rows 100–103: LDR, ADD, STR, B) and DATA (charcoal, rows 500–505, row 503 holds the likes). Moment: EXECUTE of ADD, R1 (41) feeding the ALU.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Brainstorm A · One lap per instruction",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794573631912,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/brainstorm-a-one-lap-per-instruction-mweytdbn.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 149475,
+        "how": "upload",
+        "at": 1794573648563
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/brainstorm-a-one-lap-per-instruction-mweyt0h8.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 191858,
+          "how": "upload",
+          "at": 1794573631916
+        }
+      ]
+    },
+    {
+      "id": "brainstorm-b-two-spaces-two-roads",
+      "name": "Brainstorm B · Two spaces, two roads",
+      "kind": "illustration",
+      "description": "RAM as two blocks of one memory, reached two ways: the program counter's slider walks the INSTRUCTIONS block; the instruction itself names a DATA address. Moment: LDR runs: address 503 rides the address bus to DATA, row 503's eight cells come back as dots of light on the data bus into R1 (41). The ALU waits.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Brainstorm B · Two spaces, two roads",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794573711912,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/brainstorm-b-two-spaces-two-roads-mweyuq7g.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 149151,
+        "how": "upload",
+        "at": 1794573711916
+      }
+    },
+    {
+      "id": "brainstorm-c-the-control-unit-as-a-drum",
+      "name": "Brainstorm C · The control unit as a drum",
+      "kind": "illustration",
+      "description": "The control unit as a music-box sequencer: a clock ticks, the drum turns one notch per step (FETCH, DECODE, EXECUTE), and its pegs throw levers that open the control lines to PC, memory, registers and ALU. Moment: EXECUTE of ADD: the REGISTERS and ALU levers are up, their lines lit, R1 (41) running into the ALU.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Brainstorm C · The control unit as a drum",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794573773690,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/brainstorm-c-the-control-unit-as-a-drum-mweyw1vi.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 156606,
+        "how": "upload",
+        "at": 1794573773694
+      }
+    },
+    {
+      "id": "ch2-key-lap-1-of-the-like-ldr-brings-41",
+      "name": "Ch2 key · Lap 1 of the like: LDR brings 41 in",
+      "kind": "illustration",
+      "description": "In the shot's world, round chapter 1's cascade closed under a sage ALU lid. Memory in two: INSTRUCTIONS (rows 100–105) and DATA (500–507; 503 holds the like count). Lap 1: the program counter (100) points the slider at LDR, its cells went to the control unit (pale: done); the address runs to DATA, row 503 rings coral, its eight cells ride the data bus as dots into R1.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Lap 1 of the like: LDR brings 41 in",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794574607230,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-lap-1-of-the-like-ldr-brings-41-mwezf7j1.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 177791,
+        "how": "upload",
+        "at": 1794574667486
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-lap-1-of-the-like-ldr-brings-41-mwezdx1e.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 179254,
+          "how": "upload",
+          "at": 1794574607234
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-lap-3-of-the-like-str-writes-42",
+      "name": "Ch2 key · Lap 3 of the like: STR writes 42 back",
+      "kind": "illustration",
+      "description": "Same desk, lap 3. The program counter reads 102 and the slider stands on STR; the control unit shows STR. ADD has run (RESULT 42, into R0: pale, done). R0's eight cells ride the data bus back as dots and row 503 in DATA turns from 41 to 42: the like count changes in memory.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Lap 3 of the like: STR writes 42 back",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794574714522,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-lap-3-of-the-like-str-writes-42-mwezg7tq.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 178360,
+        "how": "upload",
+        "at": 1794574714527
+      }
+    },
+    {
+      "id": "ch2-key-assembly-on-the-core-desk",
+      "name": "Ch2 key · Assembly on the core desk",
+      "kind": "illustration",
+      "description": "On \"writes the cells\": the assembler, a sage machine at the left of the core desk, has ADD in its slot, its lookup card line lit; the gold stamp sends eight coral traces into row 101 of INSTRUCTIONS, which rings coral. PC, DATA, control unit, registers and the ALU lid stand as in the lap frames.",
+      "scenes": [
+        "assembly"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Assembly on the core desk",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794575611975,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-assembly-on-the-core-desk-mwf031ga.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 193484,
+        "how": "upload",
+        "at": 1794575779355
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-assembly-on-the-core-desk-mwf02t2x.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 198638,
+          "how": "upload",
+          "at": 1794575768505
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-assembly-on-the-core-desk-mwf02idh.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 185003,
+          "how": "upload",
+          "at": 1794575754629
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-assembly-on-the-core-desk-mwf0166q.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 199530,
+          "how": "upload",
+          "at": 1794575692179
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-assembly-on-the-core-desk-mwf00t4a.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 169318,
+          "how": "upload",
+          "at": 1794575675242
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-assembly-on-the-core-desk-mwezzgaz.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 201117,
+          "how": "upload",
+          "at": 1794575611979
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-one-wrong-cell-on-the-core-desk",
+      "name": "Ch2 key · One wrong cell on the core desk",
+      "kind": "illustration",
+      "description": "On \"Flip a single cell\": in INSTRUCTIONS row 100 (LDR) one cell rises red, ringed. The control unit still reads LDR but its slot shows the red cell, and the address line runs red to the wrong row of DATA, 507 (ringed red) instead of 503. The flat phone inset at the upper right: the like lands on another video, its count red.",
+      "scenes": [
+        "by-hand"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · One wrong cell on the core desk",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794575863956,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-one-wrong-cell-on-the-core-desk-mwf058mc.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 193825,
+        "how": "upload",
+        "at": 1794575881956
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-one-wrong-cell-on-the-core-desk-mwf04uqg.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 153944,
+          "how": "upload",
+          "at": 1794575863960
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-the-jump-lands-wrong-on-the-core",
+      "name": "Ch2 key · The jump lands wrong on the core desk",
+      "kind": "illustration",
+      "description": "On \"wrong\": the control unit holds B 84 (jump to row 84) and has written 84 into the program counter. Two new rows on cream bases sit at 83 and 84, so the arc from 82 still lands on 84, now a new row: ringed red, arrowhead red, slider there. The step it meant has slid to 86, ringed green.",
+      "scenes": [
+        "jumps"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · The jump lands wrong on the core desk",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794575945016,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-the-jump-lands-wrong-on-the-core-mwf07ymc.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 210072,
+        "how": "upload",
+        "at": 1794576008965
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-the-jump-lands-wrong-on-the-core-mwf06la4.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 186418,
+          "how": "upload",
+          "at": 1794575945020
+        }
+      ]
+    },
+    {
+      "id": "ch2-key-two-chip-families-on-the-core-de",
+      "name": "Ch2 key · Two chip families on the core desk",
+      "kind": "illustration",
+      "description": "On \"differently\": row 101 (ADD) is fetched into Core 1's control unit (Arm tag), which decodes ADD and runs it: RESULT 42. A dashed ink arrow carries the same eight cells to a flat drawing of an x86 control unit (Intel tag) in the clear paper at the upper left: wired another way, its switches go red and its decoded word is red noise.",
+      "scenes": [
+        "two-walls"
+      ],
+      "format": "jpg",
+      "query": "Ch2 key · Two chip families on the core desk",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794576083645,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-two-chip-families-on-the-core-de-mwf0c6bj.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 192663,
+        "how": "upload",
+        "at": 1794576205568
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-two-chip-families-on-the-core-de-mwf0bunx.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 192680,
+          "how": "upload",
+          "at": 1794576190461
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/ch2-key-two-chip-families-on-the-core-de-mwf09k8y.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 177681,
+          "how": "upload",
+          "at": 1794576083650
+        }
+      ]
+    },
+    {
+      "id": "core-desk-part-test-lap-1-the-bits-ride",
+      "name": "Core desk part test · lap 1, the bits ride the bus",
+      "kind": "illustration",
+      "description": "Test of the animated core desk part: lap 1 (LDR), step 3.5, 503's cells riding the bus into R1, round chapter 1's cascade closed under the ALU lid.",
+      "scenes": [
+        "in-memory"
+      ],
+      "format": "jpg",
+      "query": "Core desk part test · lap 1, the bits ride the bus",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794581325431,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-v3/core-desk-part-test-lap-1-the-bits-ride-mwf3eniy.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 147122,
+        "how": "upload",
+        "at": 1794581360026
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/core-desk-part-test-lap-1-the-bits-ride-mwf3e8vr.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 195708,
+          "how": "upload",
+          "at": 1794581341047
+        },
+        {
+          "src": "scenes/assets/every-programming-language-explained-v3/core-desk-part-test-lap-1-the-bits-ride-mwf3dwu4.jpg",
+          "mime": "image/jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 116797,
+          "how": "upload",
+          "at": 1794581325436
+        }
+      ]
     }
   ],
   "sequence": {
@@ -9710,12 +10099,404 @@
           "at": 1794531053233,
           "reply": "On \"And\" both lines fade, and on \"chip\" the camera starts into the chip as it's said (the tags clear, the other layers turn see-through)."
         }
+      },
+      {
+        "id": "mweub6nymjoa",
+        "n": 182,
+        "start": 3.6,
+        "end": 4.07,
+        "text": "[artifact] A dashed grey line runs down the whole left edge of the phone's screen, between the screen and the bezel (and shows again on the phone at the-question 9 s, left edge). It looks like a debug outline or a gap in the screen. Remove it, so the black bezel meets the screen with one clean edge, as on the right side.\n[Area: x 29–37%, y 6–90% of the frame; covers beam \"beam\", beam \"road\", tower \"tower\", beam \"climb\"]",
+        "at": 1794566081662,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794566315008,
+          "reply": "The dashed line was the look's ink catching a tiny step between the bezel and the screen, and a thin gap down to the frame. In the phone part, the black bezel now fills out to the frame and stands a clear step above the screen. The bezel now meets the screen in one clean edge at the-tap 3.6 s and the-question 9 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794566805467,
+            "text": "At the-tap 3.6 s the black bezel now meets the screen in one clean edge down the left side, with no dashed line. At the-question 9 s the phone's screen edge is clean too.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mweub9h7ibu1",
+        "n": 183,
+        "start": 33.34,
+        "end": 34.34,
+        "text": "[content] The die still has the old white-box datapath on it: plates for RESULT, ADD, SUBTRACT, two blank A and B boxes and \"INPUT · 8 SWITCHES\" (seen big at 6.4 s, and again at the-question 7.4 s). Seconds later the ALU turns out to be the gate cascade, so one idea gets two different pictures, and the blank boxes look unfinished. Take the plates off Core 1. Leave plain silicon detail there (cells and metal), with at most a faint coral outline on Core 1 where the iris opens.\n[Area: x 42–55%, y 44–76% of the frame; covers silicon \"silicon\", tower \"tower\", beam \"climb\"]",
+        "at": 1794566085307,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794566374100,
+          "reply": "Took Core 1's old datapath plates off the silicon part: no RESULT, ADD, SUBTRACT, A, B or INPUT · 8 SWITCHES. Its cells and metal now run right across. The small die in the phone's chip lost the matching white marks, so the swap still matches. Core 1 now shows plain silicon at what-it-reads 5.4 and 6.4 s and at the-question 7.4 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794566806768,
+            "text": "At what-it-reads 5.4 s the die shows only cells and metal blocks. No RESULT, ADD, SUBTRACT, A or B plates and no INPUT text, so the gate cascade is the only picture of the ALU.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mweubbf56gr7",
+        "n": 184,
+        "start": 40.54,
+        "end": 41.54,
+        "text": "[motion] On \"Forty-two.\" (12.1 s) the RESULT display is still dark \"88\", and the path hasn't reached ADD. 42 only lights at about 14 s, during the pause after the word. Bring the path into ADD and the orange 42 up on the word itself (about 12.1 s), so the pause (p0304) holds on a lit 42.\n[Area: x 69–88%, y 44–81% of the frame; covers gates \"gates\"]",
+        "at": 1794566087825,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794566403549,
+          "reply": "The path now runs into ADD from \"into\", so it is lit there by about 12.5 s. The 42 snaps on in 0.2 s on \"Forty-two.\" itself, then holds lit through the pause. In the voice, \"Forty-two.\" falls at 13.36 s into the scene; 12.1 s was the plan's old beat time."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794566808269,
+            "text": "The path into ADD is lit by 12.6 s. RESULT goes from 88 at 13.2 s to an orange 42 at 13.45 s, on \"Forty-two.\" as voiced (13.36 s), and holds lit at 13.7 and 14.1 s through the pause.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mweubdnf1gl9",
+        "n": 185,
+        "start": 42.04,
+        "end": 43.04,
+        "text": "[text] The value flags A 41 and B 1 are what the voice reads out (\"forty-one and one\"), but in the wide view they are tiny white tags, unreadable with the frame 400 px wide. Make them about three times bigger: a cream card with a thin dark rule, DM Mono numerals about as tall as the RESULT digits look, on short posts by their inputs, kept clear of the gates.\n[Area: x 26–53%, y 18–48% of the frame; covers gates \"gates\"]",
+        "at": 1794566090715,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794566625385,
+          "reply": "The A and B flags in the gates part are now cream cards three times the old size, with a thin dark rule, a condensed A or B and DM Mono numerals about as tall as the RESULT digits. A stands on a short post behind its AND gate. B stands lower at the slab's front edge and hangs left, so neither card covers a gate. Both read in the wide view at 14.1 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794566809622,
+            "text": "At 14.1 s A 41 and B 1 are large cream cards with a dark rule and big DM Mono numerals, on short posts. They read easily in the wide view and cover no gate.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mweubfmbdg0w",
+        "n": 186,
+        "start": 51.28,
+        "end": 52.28,
+        "text": "[content] From 0 to about 7 s the ALU just sits on 41 while the camera drifts, under \"patterns, a few billion of them every second\". Nothing happens on screen. On \"billion\", make the eight switches rattle through quick random patterns, the lit path jumping between ADD and SUB and the RESULT digits flickering. Then let it settle as the camera leaves.\n[Area: x 8–92%, y 12–94% of the frame; covers gates \"gates\"]",
+        "at": 1794566093267,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794566693967,
+          "reply": "Gave the gates part a new \"rattle\" channel and clipped it to start on \"billion\" and run 2.2 s. The eight switches race through random on/off patterns, the lit path jumps between ADD and SUB and the RESULT digits flicker (33, 18, 25, 66…). It settles back on 41 as the camera pulls out."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794566811216,
+            "text": "From 3.7 to 5.5 s the switches change pattern frame to frame, the lit path jumps between SUB and ADD and RESULT flickers (33, 66). The ALU is visibly busy on \"billion\".",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mweubhu4j4sz",
+        "n": 187,
+        "start": 56.08,
+        "end": 57.08,
+        "text": "[artifact] On the way out, the camera passes through the exploded phone while the tower's glass floors (JS / TS, MANAGED) and their black outlines already cut straight through the logic board, the frame and the back: parts clip through each other in a cluttered close-up. Keep the floors hidden until the phone has closed and stands clear (about 9.6 s), or route the camera outside the layers, so this frame shows the phone closing and no intersecting slabs.\n[Area: x 0–100%, y 0–100% of the frame; covers tower \"tower\", beam \"climb\"]",
+        "at": 1794566096140,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794566701547,
+          "reply": "The cause was the clip that drops in floor 6 of the tower. It was keyed to the first \"patterns,\" at 50 s, so floors 1–6 stood inside the exploded phone until the build reset at 56 s. It is now keyed to the second \"patterns\" (p0403, 59.7 s), between floors 5 and 7. At 8.5 s no glass slabs cut through the phone's layers. The floors only drop in under the phone once it has closed and stands clear."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794566812521,
+            "text": "At 8.5 s the camera passes the exploded logic board, frame and back with no glass floors or outlines cutting through them. By 9 s the phone has closed and stands clear over the tower's board.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mweubjpkbilg",
+        "n": 188,
+        "start": 66.66,
+        "end": 66.71,
+        "text": "[text] The floor names on the glass slabs (SQL, PYTHON, JS / TS, MANAGED) and on ASSEMBLY are tiny pale letters behind the orange rings, unreadable at 400 px. Only MACHINE CODE and C / C++ / RUST read. This is the map of the whole video, so the names must read: set them in dark ink Roboto Condensed on each slab's front edge at about the size of C++, and keep the rings from crossing them.\n[Area: x 35–77%, y 25–61% of the frame; covers tower \"tower\", beam \"climb\"]",
+        "at": 1794566098568,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794566769555,
+          "reply": "In the tower part, the glass floors' names (SQL, PYTHON, JS / TS, MANAGED) are now dark Roboto Condensed about the size of C++, each on a light cream plate on the slab's front face. Before, the glass washed them grey. They sit low on the face, so the coral rings along the top edges pass above them. ASSEMBLY is set larger too, in cream on its slate slab. All the names read in the 19.1 s frame."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794566813874,
+            "text": "At 19.1 s SQL, PYTHON, JS / TS and MANAGED are dark condensed capitals on cream plates, about the size of C++, below the coral rings. ASSEMBLY reads in cream on its slab. Every floor name now reads.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwewdpr9ncnb",
+        "n": 189,
+        "start": 8.36,
+        "end": 9.36,
+        "text": "Dont use shcuh labels across video\n[Area: x 1–43%, y 4–32% of the frame; covers beam \"beam\", tower \"tower\", beam \"climb\"; take the-tap@ch]",
+        "at": 1794569558950,
+        "done": {
+          "at": 1794570608549,
+          "reply": "Numbered heading panels are gone from every shot's overlay: the opening (SEVEN LANGUAGES, ONE TAP), machine code (FETCH · DO · NEXT, 300 MB, ONE WRONG CELL, A NICKNAME PER PATTERN, TOO MANY STEPS, ONE FAMILY OF CHIPS), and the C++, Rust, JS and finale takes that aren't played yet."
+        }
+      },
+      {
+        "id": "mwewf03g30mo",
+        "n": 190,
+        "start": 12.01,
+        "end": 13.01,
+        "text": "use such signal animation on next Assembelr layer as well, and straight throug line should not stay, just animated as pulse and disapear\n[Area: x 49–68%, y 30–62% of the frame; covers callout \"t-c\", beam \"beam\", tower \"tower\", beam \"climb\"; take the-tap@ch]",
+        "at": 1794569619004
+      },
+      {
+        "id": "mwewg3pj490c",
+        "n": 191,
+        "start": 18.23,
+        "end": 19.23,
+        "text": "use radio waves like animation, use similar style and same color as signal lines on C level\n[Area: x 71–77%, y 27–77% of the frame; covers beam \"beam\", beam \"road\", tower \"tower\"; take the-tap@ch]",
+        "at": 1794569670343
+      },
+      {
+        "id": "mwewh102sn5g",
+        "n": 192,
+        "start": 20.03,
+        "end": 21.03,
+        "text": "make servers a bit bigger and animate each layer of server shift with glow and each language label\n[Area: x 76–96%, y 49–90% of the frame; covers datacentre \"dc\", beam \"road\"; take the-tap@ch]",
+        "at": 1794569713490
+      },
+      {
+        "id": "mwewhppj2nph",
+        "n": 193,
+        "start": 37.07,
+        "end": 38.07,
+        "text": "remove this scema it does not fit here\n[Area: x 67–83%, y 16–31% of the frame; covers gates \"gates\"; take the-tap@ch]",
+        "at": 1794569745511,
+        "done": {
+          "at": 1794570609651,
+          "reply": "Both small gate schematics in the paper's margins round the ALU are removed; the dimension lines stay."
+        }
+      },
+      {
+        "id": "mwewidjz6mls",
+        "n": 194,
+        "start": 37.07,
+        "end": 38.07,
+        "text": "flip text so it faces opposite\n[Area: x 81–88%, y 75–80% of the frame; covers gates \"gates\"; take the-tap@ch]",
+        "at": 1794569776415,
+        "done": {
+          "at": 1794570610652,
+          "reply": "The 19 µm dimension is now drawn from the far end to the near one, so its figure reads upright from the view."
+        }
+      },
+      {
+        "id": "mwewj6i6bedn",
+        "n": 195,
+        "start": 40.4,
+        "end": 41.4,
+        "text": "be consistent and use text labels as on scene 2 with languages outlied\n[Area: x 16–28%, y 38–56% of the frame; covers gates \"gates\"; take the-tap@ch]",
+        "at": 1794569813934,
+        "done": {
+          "at": 1794570611913,
+          "reply": "A and B are now drawn like the language callouts: a thin rounded outlined box on a cream card, flat to the screen and the same size in every frame, with one thin line to a dot on the input. B has moved off the switches to the front edge."
+        }
+      },
+      {
+        "id": "mwewl10xvjwn",
+        "n": 196,
+        "start": 51.57,
+        "end": 52.57,
+        "text": "when we show fast number change usee only add logic signal to show how we quickly increnment\n[Area: x 81–96%, y 41–59% of the frame; covers gates \"gates\"; take the-tap@ch]",
+        "at": 1794569900145,
+        "done": {
+          "at": 1794570613148,
+          "reply": "During the fast run the path stays on ADD. A counts up one a step (42, 43, 44…), the switches show its bits, B stays 1 and RESULT ticks A + 1 (43 → 76)."
+        }
+      },
+      {
+        "id": "mwewlzkwaapj",
+        "n": 197,
+        "start": 53.86,
+        "end": 54.86,
+        "text": "dont use fade, but same as transition in from cpu(expanding cirle)\n[Area: x 9–76%, y 10–83% of the frame; covers gates \"gates\"; take the-tap@ch]",
+        "at": 1794569944928,
+        "done": {
+          "at": 1794570614551,
+          "reply": "No more fade on the way out of the ALU: the cream opens from the middle of the frame as an expanding circle, like the way in, then closes into the point over the chip. It now starts 0.3 s earlier, so the circle has 0.6 s to open."
+        }
       }
     ],
-    "lastNote": 181
+    "lastNote": 197
   },
   "review": {
     "findings": [],
-    "revision": 17
-  }
+    "revision": 36
+  },
+  "stills": {
+    "model": "chat",
+    "at": 1794576243813,
+    "scenes": {
+      "by-hand": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "by-hand-chat-0-mwf0cfpz.jpg",
+            "prompt": "On \"Flip\": one red cell in LDR's row 100; the control unit reads the wrong address and the line runs red to DATA row 507, not 503 (green); the phone inset shows the like on another video."
+          }
+        ],
+        "hash": "57515270",
+        "at": 1794576217775,
+        "model": "chat",
+        "writer": "chat"
+      },
+      "assembly": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "assembly-chat-0-mwf0cgxn.jpg",
+            "prompt": "On \"writes the cells\": the assembler beside the program counter, ADD in its slot, its lookup line lit; the stamp's traces write row 101 of INSTRUCTIONS (ringed coral)."
+          }
+        ],
+        "hash": "dbcdb2d0",
+        "at": 1794576219324,
+        "model": "chat",
+        "writer": "chat"
+      },
+      "jumps": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "jumps-chat-0-mwf0ci65.jpg",
+            "prompt": "On \"wrong\": program counter 84; two cream rows inserted at 83–84; the red arc from 82 lands on the new 84 (ringed red); the step it meant is now 86 (ringed green)."
+          }
+        ],
+        "hash": "a7e586eb",
+        "at": 1794576220927,
+        "model": "chat",
+        "writer": "chat"
+      },
+      "two-walls": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "two-walls-chat-0-mwf0cjai.jpg",
+            "prompt": "On \"differently\": row 101 decodes as ADD in Core 1's control unit (Arm), RESULT 42; a dashed arrow carries the same cells to a flat x86 control unit (Intel), wired in another order: red switches, red noise."
+          }
+        ],
+        "hash": "a9bedc0d",
+        "at": 1794576222380,
+        "model": "chat",
+        "writer": "chat"
+      },
+      "in-memory": {
+        "frames": [
+          {
+            "t": 0,
+            "file": "in-memory-chat-0-mwf0czts.jpg",
+            "prompt": "Lap 1 of the like (LDR brings 41 from DATA row 503 into R1) on the core desk; lap 3 (STR writes 42 back, asset ch2-key-lap-3-of-the-like-str-writes-42) is the scene's second key frame, on \"Fetch, do, next\"."
+          }
+        ],
+        "hash": "94031443",
+        "at": 1794576243810,
+        "model": "chat",
+        "writer": "chat"
+      }
+    }
+  },
+  "stillsVersions": [
+    {
+      "id": "mwf0cfqc",
+      "name": "Before the chat's changes, 13 Nov, 14:23",
+      "at": 1794576217769,
+      "stills": {
+        "model": "chat",
+        "at": 1794570881202,
+        "scenes": {
+          "in-memory": {
+            "frames": [
+              {
+                "t": 0,
+                "file": "in-memory-chat-0-mwex5zhu__vmwf0cfqc.jpg",
+                "prompt": "In-memory on \"Fetch, do, next\": the memory package opened as a 3D bank on the same paper as Core 1's gate cascade: rows of eight cell blocks (coral lit, slate dark, the switches' own blocks), row numbers on its front, a brass slider at row 41. That row's pattern runs along eight coral traces into the eight switches, the path lights, RESULT 42."
+              }
+            ],
+            "hash": "94031443",
+            "at": 1794570877959,
+            "model": "chat",
+            "writer": "chat"
+          },
+          "by-hand": {
+            "frames": [
+              {
+                "t": 0,
+                "file": "by-hand-chat-0-mwex605r__vmwf0cfqc.jpg",
+                "prompt": "By-hand on \"Flip a single cell\": the memory bank runs on as a long strip of rows out of the frame (a few thousand rows); in row 142 one cell has flipped, raised and red, ringed red, its trace red. A flat phone inset at the upper right shows the like landing on the wrong video."
+              }
+            ],
+            "hash": "57515270",
+            "at": 1794570878799,
+            "model": "chat",
+            "writer": "chat"
+          },
+          "assembly": {
+            "frames": [
+              {
+                "t": 0,
+                "file": "assembly-chat-0-mwex60td__vmwf0cfqc.jpg",
+                "prompt": "Assembly on \"looks the word up… writes the cells\": the assembler as a 3D machine on the paper upstream of the memory bank. Cream word blocks LDR, ADD, STR queue on a chute (the gates' cream); ADD sits in the slot; its line on the upright lookup card lights; eight cells come out under the stamp and run along coral traces into the bank's next row."
+              }
+            ],
+            "hash": "dbcdb2d0",
+            "at": 1794570879650,
+            "model": "chat",
+            "writer": "chat"
+          },
+          "jumps": {
+            "frames": [
+              {
+                "t": 0,
+                "file": "jumps-chat-0-mwex61h4__vmwf0cfqc.jpg",
+                "prompt": "Jumps on \"wrong\": on the memory bank, an ink arc jumps from row 63 (the slider) over twenty rows to row 84. Two new rows (cream bases, still dropping in) were pushed in at 70, so every row after them moved down two: the arc still lands on 84, now another step, ringed red with a red arrowhead; the step it meant sits two rows on at 86, ringed in ink."
+              }
+            ],
+            "hash": "a7e586eb",
+            "at": 1794570880505,
+            "model": "chat",
+            "writer": "chat"
+          },
+          "two-walls": {
+            "frames": [
+              {
+                "t": 0,
+                "file": "two-walls-chat-0-mwex620d__vmwf0cfqc.jpg",
+                "prompt": "Two-walls on \"differently\": the bank's row 42 feeds the phone's own cascade (Arm callout), its path lit, RESULT 42. The same row, sent to the data centre's family (Intel callout, x86), is a flat filled drawing on the paper: its eight switches are wired another way, the cells land on the wrong switches, they go red and its display shows noise."
+              }
+            ],
+            "hash": "a9bedc0d",
+            "at": 1794570881198,
+            "model": "chat",
+            "writer": "chat"
+          }
+        }
+      }
+    }
+  ]
 }

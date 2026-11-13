@@ -108,6 +108,7 @@ function draw(c, s, d, x) {
   for (const p of PANELS) {
     const a = cueT(x, p.on, 0), b = cueT(x, p.off, d + 1);
     const k = Math.min(1, Math.max(0, (s - a) / .45)) * Math.min(1, Math.max(0, (b - s) / .4));
-    if (k > 0) panel(c, p, k);
+    // no heading panels anywhere in the video (creator, comment 189)
+    void k;
   }
 }
