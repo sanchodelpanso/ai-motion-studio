@@ -24,6 +24,11 @@ export interface SketchInput extends LookRunRequest {
    * code of the version it came from, which is shown only as examples of other applications.
    */
   redraw?: boolean;
+  /**
+   * Only its style, and none of its applications: what a video's parts are written on, in a minute or two rather than
+   * the showcase's twenty. The applications are drawn by a later run, which carries on from the style.
+   */
+  styleOnly?: boolean;
   client?: ChatClient;
 }
 
@@ -37,7 +42,8 @@ export function startSketch(input: SketchInput): LookJob {
   // A drawing that stopped part way carries on with the applications it is missing, on the style it has.
   const resume = !!v.sketch, missing = v.applications.filter(a => !v.sketch?.scenes[a.id]);
   if (resume && !missing.length) throw fail(409, `${v.id} is drawn already: iterate on it to make the next version.`);
-  if (!v.applications.length) throw fail(400, 'Plan the applications first.');
+  if (input.styleOnly && v.sketch?.style) throw fail(409, `${v.id} has its style drawn already.`);
+  if (!v.applications.length && !input.styleOnly) throw fail(400, 'Plan the applications first.');
   const prev: LookVersion | undefined = v.from && !input.fresh ? look.versions.find(x => x.id === v.from) : undefined;
   const before = prev?.sketch;
   const doc = showcaseDoc(look, v);
@@ -117,6 +123,7 @@ export function startSketch(input: SketchInput): LookJob {
     // The applications it keeps as they were, then the style they run on.
     const kept = Object.fromEntries(v.applications.filter(a => !todo.includes(a) && before?.scenes[a.id]).map(a => [a.id, before!.scenes[a.id]]));
     await save(s => resume ? { ...s, failed: [] } : { ...s, ...meta, style, scenes: kept, failed: [] });
+    if (input.styleOnly) { await save(s => ({ ...s, ...(current.cost && { cost: current.cost }) })); return end(current, { ok: true }); }
     current.phase = 'applications';
     const queue = todo.map(a => a.id);
     const one = async (id: string) => {
@@ -148,4 +155,23 @@ export function startSketch(input: SketchInput): LookJob {
     end(current, current.done.length || !todo.length ? { ok: true } : { ok: false, error: 'No application could be drawn.' });
   })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
   return publicJob(current);
+}
+
+/**
+ * A version's style written by hand (the chat porting the helpers of stills it drew, say): checked to run on its own
+ * and to still run every application drawn on the version, then kept as its style. No model, nothing spent.
+ */
+export async function styleByHand(look: LibraryLook, version: string, code: string) {
+  const v = versionOf(look, version), own = checkAnimaticCode(code, null, 'cut', 6, [0, 1.7, 5]);
+  if (own.errors.length) throw fail(400, `The style does not run: ${own.errors.slice(0, 3).join(' ')}`);
+  const doc = showcaseDoc(look, v);
+  const broken = Object.entries(v.sketch?.scenes ?? {}).flatMap(([id, app]) => {
+    const scene = doc.scenes.find(s => s.id === id);
+    if (!scene) return [];
+    const d = durationOf(scene), r = checkAnimaticCode(code, app, transitionOf(scene), d, probeTimes(d, beatsOf(scene).map(([t]) => t)));
+    return r.errors.length ? [`${id}: ${r.errors[0]}`] : [];
+  });
+  if (broken.length) throw fail(400, `Applications drawn on ${v.id} fail on it: ${broken.slice(0, 4).join('; ')}.`);
+  await updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.map(x => x.id !== v.id ? x : { ...x, sketch: { scenes: {}, ...x.sketch, style: code, at: Date.now(), engine: 'hand', model: 'hand' } }) }));
+  return { look: look.id, version: v.id, chars: code.length, ...(own.warnings.length && { warnings: own.warnings.slice(0, 6) }) };
 }

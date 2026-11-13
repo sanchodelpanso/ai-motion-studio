@@ -177,6 +177,27 @@ export async function refsFromAssets(doc: StoryboardDoc, ids: string[]): Promise
   return out;
 }
 
+/**
+ * Pictures of a storyboard's stills (the chat's set_stills, scene by scene) as reference pictures for a look, copied
+ * as refsFromAssets copies assets: a look made from stills learns from them as they are, never redrawn as sketches.
+ */
+export async function refsFromStills(doc: StoryboardDoc, scenes: string[]): Promise<string[]> {
+  const out: string[] = [], dir = path.join(SCENES_DIR, 'refs'), from = path.join(DATA_ROOT, 'renders', 'stills', doc.id);
+  if (!scenes.length) return out;
+  await mkdir(dir, { recursive: true });
+  for (const id of [...new Set(scenes)]) {
+    const kept = doc.stills?.scenes[id];
+    if (!kept?.frames.length) throw Object.assign(new Error(`"${doc.title}" has no stills of scene "${id}".`), { status: 400 });
+    for (const f of kept.frames) {
+      if (out.length >= MAX_ASSET_REFS) return out;
+      const name = `look-${doc.id}-${id}-${String(f.t).replace('.', '_')}-${Date.now().toString(36)}${path.extname(f.file)}`.replace(/[^\w.-]/g, '-');
+      await copyFile(path.join(from, f.file), path.join(dir, name));
+      out.push(`refs/${name}`);
+    }
+  }
+  return out;
+}
+
 export async function createBoardLook(doc: StoryboardDoc, prefs = '', refs: string[] = []): Promise<LibraryLook> {
   const title = doc.title.trim().slice(0, 80) || doc.id, asked = prefs.trim().slice(0, MAX_LOOK_PREFS);
   const look = await createLibraryLook(`Look of ${title}`.slice(0, 80), [`From the storyboard "${title}".`, asked && `Asked for: ${asked}`].filter(Boolean).join('\n'), refs);

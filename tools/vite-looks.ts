@@ -8,8 +8,8 @@
 //                                                {board: {id, prefs?, assets?}, engine, model, effort?, reasoning?}: one written
 //                                                for a storyboard from its plan, steered by the creator's words on its colours
 //                                                and style (prefs) and copying the pictures of its assets named (assets, its
-//                                                sketches: kept as the look's reference pictures); its first applications
-//                                                taken from the video's scenes
+//                                                sketches: kept as the look's reference pictures) and of its scenes' stills
+//                                                (stills: [scene ids]); its first applications taken from the video's scenes
 //   GET  /api/library/looks/<id>                the look with every version
 //   POST /api/library/looks/<id>/rename         {name}
 //   POST /api/library/looks/<id>/delete
@@ -29,7 +29,10 @@
 //                                                in the next version, then drawn; suggest: only planned, handed back
 //                                                as the run's last.suggestion
 //   POST /api/library/looks/<id>/sketch         {version, engine, model, effort?, feedback?, notes?}: draw a draft,
-//                                                or make the next version of a drawn one with this feedback
+//                                                or make the next version of a drawn one with this feedback;
+//                                                styleOnly: true draws a draft's style alone, none of its applications
+//   POST /api/library/looks/<id>/style          {version, code}: a version's style written by hand (its helpers,
+//                                                P, LOOK), checked to run; its drawn applications must still run on it
 //   POST /api/library/looks/<id>/palettes       {version, engine, model, effort?, ask?}: propose other palettes for a drawn
 //                                                version, kept on it (palettes, newest first) for the page to preview
 //   POST /api/library/looks/<id>/palette-keep   {version, palette: {name, mood?, colors}}: the next version with its
@@ -58,7 +61,7 @@ import type { RestyleLayer } from '../src/storyboard/types.ts';
 import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { cancelLookJob, createBoardLook, createDeckLook, refsFromAssets, lookActivity, lookBusy, lookJobStatus, startAdd, startBoardLook, startDeckLook, startMix, startPropose, startSketch, startTeach, startPalettes, keepPalette } from './look-library-job.ts';
+import { cancelLookJob, createBoardLook, createDeckLook, refsFromAssets, refsFromStills, styleByHand, lookActivity, lookBusy, lookJobStatus, startAdd, startBoardLook, startDeckLook, startMix, startPropose, startSketch, startTeach, startPalettes, keepPalette } from './look-library-job.ts';
 import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { fail, readBody, reply, sameOrigin } from './http.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
@@ -171,7 +174,9 @@ export function looksApi(): Plugin {
                 const doc = await boardOf(from.id);
                 const prefs = typeof from.prefs === 'string' ? from.prefs.slice(0, MAX_LOOK_PREFS).trim() : '';
                 if (from.assets !== undefined && !(Array.isArray(from.assets) && from.assets.every(a => typeof a === 'string'))) throw fail(400, 'board.assets is a list of the storyboard\'s asset ids.');
-                const look = await createBoardLook(doc, prefs, await refsFromAssets(doc, (from.assets as string[] | undefined) ?? []));
+                if (from.stills !== undefined && !(Array.isArray(from.stills) && from.stills.every(a => typeof a === 'string'))) throw fail(400, 'board.stills is a list of the storyboard\'s scene ids.');
+                const refs = [...await refsFromAssets(doc, (from.assets as string[] | undefined) ?? []), ...await refsFromStills(doc, (from.stills as string[] | undefined) ?? [])].slice(0, MAX_LOOK_REFS);
+                const look = await createBoardLook(doc, prefs, refs);
                 return reply(res, 202, { look, job: startBoardLook({ ...run, look, doc }) });
               }
               const name = text(b.name, 80, 'name').trim();
@@ -305,7 +310,12 @@ export function looksApi(): Plugin {
               look = made;
               version = made.versions[0].id;
             }
-            return reply(res, 202, startSketch({ ...run, look, version }));
+            return reply(res, 202, startSketch({ ...run, look, version, styleOnly: b.styleOnly === true }));
+          }
+          if (action === 'style') {
+            if (typeof b.code !== 'string' || b.code.trim().length < 20) throw fail(400, 'A style by hand is {version, code}.');
+            idle(id);
+            return reply(res, 200, await styleByHand(await readLibraryLook(id), String(b.version), b.code));
           }
           if (action === 'palettes') {
             const run = runOf(b);

@@ -48,6 +48,7 @@ import { hold } from './busy.ts';
 import { isAgyBin } from './gemini-cli.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './paths.ts';
+import { readLibraryLook } from './look-library-store.ts';
 import { STORYBOARDS_DIR, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { mergeStoryboard, sceneLookOf, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { readMotion } from './motion/store.ts';
@@ -212,7 +213,7 @@ function serial<T>(key: string, f: () => Promise<T>): Promise<T> {
  * A 2D run an approved request started, or a revision of the plan it asked the planner for (kind "plan"), followed
  * to its end: kept in the chat's runs.json, so a restarted API follows it on.
  */
-interface Followed { approval: string; title: string; board: string; job: string; notes: string[]; started: number; kind?: 'plan' | 'motion' }
+interface Followed { approval: string; title: string; board: string; job: string; notes: string[]; started: number; kind?: 'plan' | 'motion' | 'look' }
 
 const changeRuns = (scope: string, chat: string, change: (runs: Followed[]) => Followed[]) => serial(`runs ${scope}/${chat}`, async () => {
   const file = runsFile(scope, chat), next = change(JSON.parse(await readFile(file, 'utf8').catch(() => '[]')) as Followed[]);
@@ -240,6 +241,14 @@ async function followRun(scope: string, chat: string, a: ChatApproval, answered:
   if (mc) {
     if (!answered.includes('"started":true')) return;
     const f: Followed = { approval: a.id, title: a.title, board: decodeURIComponent(mc[1]), job: `motion-${a.id}`, notes: [], started: Date.now(), kind: 'motion' };
+    await changeRuns(scope, chat, runs => [...runs.filter(r => r.job !== f.job), f]);
+    return watch(scope, chat, f);
+  }
+  // A library look drawn (POST /api/library/looks/<look>/sketch, its style alone or its showcase): followed to its end,
+  // so a chat waiting on a look's style to write parts on carries on without the creator saying it is done.
+  const lk = a.method === 'POST' && /^\/api\/library\/looks\/([^/?]+)\/sketch$/.exec(a.path.split('?')[0]);
+  if (lk) {
+    const f: Followed = { approval: a.id, title: a.title, board: decodeURIComponent(lk[1]), job: `look-${a.id}`, notes: [], started: Date.now(), kind: 'look' };
     await changeRuns(scope, chat, runs => [...runs.filter(r => r.job !== f.job), f]);
     return watch(scope, chat, f);
   }
@@ -281,6 +290,22 @@ function watch(scope: string, chat: string, f: Followed) {
           `The scene can be seen drawn in the Motion graph workspace (Render) or in Objects; to play it in the video: POST /api/storyboards/${board}/motion/play {"scene", "key": "${l.key}"}.`].filter(Boolean).join(' '));
     };
     setTimeout(() => void motionTick(), 10_000).unref();
+    return;
+  }
+  if (f.kind === 'look') {
+    const lookTick = async (): Promise<void> => {
+      if (Date.now() - f.started > 3 * 3600_000) return void await forget();
+      const s = await fetch(`http://127.0.0.1:${API_PORT}/api/library/looks/${board}/status`).then(r => r.json() as Promise<{ job: unknown; last: { version: string; kind: string; ok: boolean; error?: string; cost?: number; seconds?: number; finished?: number } | null }>).catch(() => null);
+      if (!s || s.job) { setTimeout(() => void lookTick(), 10_000).unref(); return; }
+      if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void lookTick(), 5000).unref(); return; }
+      const l = s.last && (s.last.finished ?? 0) >= f.started - 60_000 ? s.last : null;
+      const look = l ? await readLibraryLook(f.board).catch(() => null) : null, v = look?.versions.find(x => x.id === l?.version);
+      await tell(!l ? `"${f.title}" ended without a record (it may have been stopped by a restart): read GET /api/library/looks/${board}/status.`
+        : [`"${f.title}" ${l.ok ? 'finished' : `ended: ${clip(l.error ?? 'failed', 300)}`}${l.cost ? `, $${l.cost.toFixed(2)}` : ''}${l.seconds ? ` in ${Math.round(l.seconds / 60)} min` : ''}.`,
+          v?.sketch?.style ? `Its style is drawn (${v.id}): parts can be written on it now.` : `${v?.id ?? 'The version'} has no style drawn.`,
+          v?.sketch ? `${Object.keys(v.sketch.scenes).length} of ${v.applications.length} showcase examples drawn.` : ''].filter(Boolean).join(' '));
+    };
+    setTimeout(() => void lookTick(), 10_000).unref();
     return;
   }
   if (f.kind === 'plan') {

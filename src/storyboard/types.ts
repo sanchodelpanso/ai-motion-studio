@@ -925,7 +925,8 @@ export interface StillFrame { t: number; file: string; prompt: string; options?:
  * direction they explored, and who wrote their briefs ('plan': from the plan's words, without a model). `code`: the
  * file (beside the pictures) of the chat's draw(c, s, d) they were drawn from, which can be the scene's drawing as it is.
  */
-export interface SceneStills { frames: StillFrame[]; hash: string; at: number; model: string; direction?: string; writer?: string; code?: string }
+/** look: the look the chat's code was drawn in, as it named it ("@<look>", a board look's id), so a change of the code draws in it again. */
+export interface SceneStills { frames: StillFrame[]; hash: string; at: number; model: string; direction?: string; writer?: string; code?: string; look?: string }
 export interface StoryStills { model: string; at: number; scenes: Record<string, SceneStills> }
 /**
  * A set of the storyboard's stills saved to go back to: a copy of them as they were, its pictures copies of their own

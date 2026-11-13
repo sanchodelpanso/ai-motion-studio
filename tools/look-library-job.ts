@@ -14,8 +14,8 @@
 //
 // The parts are in tools/look-library/: the runs, new looks, the showcase, drawing in 2D, teaching a style, and palettes.
 export { cancelLookJob, lookActivity, lookBusy, lookJobStatus } from './look-library/runs.ts';
-export { MAX_ASSET_REFS, createBoardLook, createDeckLook, refsFromAssets, startBoardLook, startDeckLook, startMix, type BoardLookInput, type DeckLookInput, type MixInput } from './look-library/new-look.ts';
+export { MAX_ASSET_REFS, createBoardLook, createDeckLook, refsFromAssets, refsFromStills, startBoardLook, startDeckLook, startMix, type BoardLookInput, type DeckLookInput, type MixInput } from './look-library/new-look.ts';
 export { startAdd, startPropose, type AddInput, type ProposeInput } from './look-library/showcase.ts';
-export { startSketch, type SketchInput } from './look-library/sketch.ts';
+export { startSketch, styleByHand, type SketchInput } from './look-library/sketch.ts';
 export { startTeach, type TeachInput } from './look-library/teach.ts';
 export { keepPalette, startPalettes, type PalettesInput } from './look-library/palettes.ts';

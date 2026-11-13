@@ -41,7 +41,12 @@ export function codeOf(motion: MotionDoc, type: string, key?: string): { file: s
   const own = key ? seqOf(motion, key).components?.[type] : undefined;
   if (own?.code) return { file: own.code.file, local: true, def: own };
   const board = motion.components[type];
-  if (!board?.code) throw fail(404, key && own ? `"${type}" of ${key} has no code yet.` : `No type "${type}" with code${key ? ` in ${key} or the board` : ' on the board'}. Types: ${Object.keys(motion.components).join(', ')}.`);
+  if (!board?.code) {
+    // a take's own type sent to the board: it is made the board's by sharing it, not by writing it there
+    const owners = key ? [] : Object.entries(motion.sequences).filter(([, q]) => q.components?.[type]?.code).map(([k]) => k);
+    if (owners.length) throw fail(404, `"${type}" is not the board's: it is ${owners.join(', ')}'s own. To make it the board's, as it is (every scene that places it then draws it): POST /api/storyboards/<board>/motion/share {"key": "${owners[0]}", "types": ["${type}"]}; to change it in that take: key "${owners[0]}".`);
+    throw fail(404, key && own ? `"${type}" of ${key} has no code yet.` : `No type "${type}" with code${key ? ` in ${key} or the board` : ' on the board'}. Types: ${Object.keys(motion.components).join(', ')}.`);
+  }
   return { file: board.code.file, local: false, def: board };
 }
 

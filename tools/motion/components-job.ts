@@ -6,6 +6,30 @@ import { KIT_DEFS } from '../../src/mg/kit.ts';
 import { resolveDefs, sequenceDefs } from '../../src/mg/validate.ts';
 import { componentRunning, writeComponent } from './component-agent.ts';
 import { componentsOf, readMotion } from './store.ts';
+import { readLibraryLook, versionOf } from '../look-library-store.ts';
+import { lookJobStatus } from '../look-library/runs.ts';
+
+/** How long the job waits for its library look's style to be drawn before it writes anything. */
+const STYLE_WAIT_MS = 30 * 60_000;
+
+/**
+ * Its library look's style, waited for while a run of that look draws it (a look being made for the video): the
+ * parts are written on the style, so starting them first only fails them all. Ends at once when nothing draws it.
+ */
+async function styleReady(board: string, job: ComponentsJob): Promise<string | null> {
+  const motion = await readMotion(board), look = motion?.look;
+  if (!look || typeof look === 'string' || look.dim === '3d') return null;
+  const until = Date.now() + STYLE_WAIT_MS;
+  for (;;) {
+    const v = await readLibraryLook(look.library).then(l => versionOf(l, look.version), () => null);
+    if (v?.sketch?.style) return null;
+    const drawing = lookJobStatus(look.library).job;
+    if (!drawing) return `The library look ${look.library} ${look.version} has no style drawn, and nothing is drawing it: draw its style first (POST /api/library/looks/${look.library}/sketch {"version": "${look.version}", "styleOnly": true, …}), or write it by hand (POST /api/library/looks/${look.library}/style {"version", "code"}).`;
+    if (Date.now() > until) return `The style of ${look.library} ${look.version} was not drawn within ${STYLE_WAIT_MS / 60_000} minutes.`;
+    job.current = `waiting for the style of ${look.library}`;
+    await new Promise(r => setTimeout(r, 5000));
+  }
+}
 
 export interface ComponentsJob {
   key: string; started: number; types: { type: string; own: boolean }[];
@@ -38,7 +62,9 @@ export async function startComponentsJob(board: string, key: string, o: { engine
   const job: ComponentsJob = { key, started: Date.now(), types, done: 0, written: [], failed: [], cost: 0 };
   running.set(board, job);
   void (async () => {
-    for (const t of types) {
+    const waited = await styleReady(board, job).catch(e => (e as Error).message);
+    if (waited) for (const t of types) { job.failed.push({ type: t.type, error: waited }); job.done++; }
+    for (const t of waited ? [] : types) {
       job.current = t.type;
       try {
         const r = await writeComponent({ board, type: t.type, key: t.own ? key : undefined, ...o });
