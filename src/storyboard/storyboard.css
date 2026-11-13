@@ -617,6 +617,16 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .side-panel-body h3 { margin: 0 0 8px; font-size: var(--text-heading); line-height: 1.25; }
 .sb .board-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .sb .board-title-row button { flex: none; }
+.sb .board-title-actions { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+/* Export project: the parts to pack, one row each, their size on the right */
+.sb .sb-modal.project-export { width: min(480px, calc(100vw - 32px)); }
+.sb .project-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sb .project-parts label { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.sb .project-parts label:has(input:disabled) { cursor: default; }
+.sb .project-parts label.none { color: var(--faint); }
+.sb .project-parts small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sb .project-export-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sb .project-export-actions small { color: var(--muted); }
 .title-editor { display: grid; gap: 6px; margin: 0 0 8px; }
 .title-editor input { width: 100%; font: inherit; font-size: var(--text-body); }
 .title-editor .actions { display: flex; gap: 6px; margin: 0; }

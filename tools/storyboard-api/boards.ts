@@ -43,6 +43,21 @@ function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: Storyboar
   }
 }
 
+/** What is writing into the board's files, if anything: they may not be deleted or replaced under it. */
+export async function boardBusy(name: string): Promise<string | undefined> {
+  return [
+    runningShotJob()?.board === name && 'A run is working on one of its shots',
+    takeRenderStatus().job?.board === name && 'Its shots are rendering',
+    voiceJobStatus().job?.board === name && 'Its voice-over is being spoken',
+    variantsJobStatus().job?.board === name && 'Art directions are being written for it',
+    animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
+    look2DJobStatus(name).job && 'It is being drawn in a look',
+    (await visualReviewStatus(name)).job && 'Its 2D animatics are being reviewed',
+    webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',
+    assetJobStatus(name).job && 'Pictures are being found for its assets',
+  ].find((b): b is string => typeof b === 'string');
+}
+
 /**
  *   GET   /api/storyboards               every storyboard in storyboards/
  *   GET   /api/storyboards/<name>        one storyboard
@@ -66,18 +81,7 @@ export const boardRoutes: Routes = async (req, res, url, query) => {
     const name = decodeURIComponent(board[1]);
     if (req.method === 'GET') return reply(res, 200, await readStoryboard(name));
     if (req.method === 'DELETE') {
-      // Nothing may be writing into its files while they go.
-      const busy = [
-        runningShotJob()?.board === name && 'A run is working on one of its shots',
-        takeRenderStatus().job?.board === name && 'Its shots are rendering',
-        voiceJobStatus().job?.board === name && 'Its voice-over is being spoken',
-        variantsJobStatus().job?.board === name && 'Art directions are being written for it',
-        animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
-        look2DJobStatus(name).job && 'It is being drawn in a look',
-        (await visualReviewStatus(name)).job && 'Its 2D animatics are being reviewed',
-        webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',
-        assetJobStatus(name).job && 'Pictures are being found for its assets',
-      ].find(Boolean);
+      const busy = await boardBusy(name);
       if (busy) return reply(res, 409, { error: `${busy}. Stop that first, then delete it.` });
       return reply(res, 200, { removed: await removeStoryboard(name) });
     }

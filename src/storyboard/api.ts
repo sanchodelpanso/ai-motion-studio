@@ -154,6 +154,12 @@ async function json<T>(res: Response): Promise<T> {
 }
 const send = (method: string, body: unknown) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
+/** A board's project file (tools/project-export.ts): its parts, and what importing one did. */
+export type ProjectPart = 'board' | 'voice' | 'chats' | 'blender';
+export interface ProjectSummary { board: string; title: string; parts: { id: ProjectPart; files: number; bytes: number }[] }
+export interface ProjectImported { board: string; title: string; replaced: boolean; written: number; kept: { file: string; why: string }[] }
+export interface ProjectExists { exists: true; board: string; title: string; upload: string }
+
 export const boardApi = {
   list: () => apiFetch('/api/storyboards').then(r => json<StoryboardSummary[]>(r)),
   /** The still its card shows (board-preview.ts), or null. */
@@ -166,8 +172,22 @@ export const boardApi = {
   remove: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
   /** Everything running for it, and how each kind of work last ended. */
   activity: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
+  /** What each part of its project file holds (tools/project-export.ts). */
+  project: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/project`).then(r => json<ProjectSummary>(r)),
+  /** Where its project file downloads from, with the parts besides the board's own. */
+  projectZip: (name: string, parts: ProjectPart[]) => `/api/storyboards/${encodeURIComponent(name)}/project.zip${parts.length ? `?parts=${parts.join(',')}` : ''}`,
+  /**
+   * Imports a project file. When its board is here already, nothing is written: the answer says so and names the
+   * upload, kept for an hour, to replace it with (`replace`) or to drop (`dropUpload`).
+   */
+  importProject: async (file: File | null, replace?: { upload: string }): Promise<ProjectImported | ProjectExists> => {
+    const res = await apiFetch(`/api/storyboards/import-project${replace ? `?upload=${encodeURIComponent(replace.upload)}&replace=1` : ''}`, { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: replace ? null : file });
+    if (res.status === 409) { const b = await res.json() as ProjectExists & { error?: string }; if (b.exists) return b; throw new Error(b.error ?? serverError(res)); }
+    return json<ProjectImported>(res);
+  },
+  dropUpload: (upload: string) => apiFetch(`/api/storyboards/import-project?upload=${encodeURIComponent(upload)}`, { method: 'DELETE' }).then(() => undefined),
   /** Stop running work by the route it names (Activity.stop). */
-  stop: (a: Activity) => a.stop ? apiFetch(a.stop.path, send('POST', a.stop.body ?? {})).then(r => json<{ ok?: boolean }>(r)) : Promise.reject(new Error('This work cannot be stopped from here.')),
+  stop: (a: Activity) =>a.stop ? apiFetch(a.stop.path, send('POST', a.stop.body ?? {})).then(r => json<{ ok?: boolean }>(r)) : Promise.reject(new Error('This work cannot be stopped from here.')),
 };
 
 /** The board's motion graph (docs/motion-graph-plan.md): its scenes as nodes and clips, and its components compiled to draw one. */

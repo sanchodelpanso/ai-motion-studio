@@ -58,6 +58,7 @@ import { loadMotionPlayback, paintGraph, playedMotionScene, useMotionPlayback } 
 import { DEFAULT_ORBIT, keyLight, lightNoteText, nodeMark, orbitFrom, panBy, paintCameraView, tryLight, type CameraNav, type CameraViewMode } from '../mg/camera-view.ts';
 import { CameraComments } from './CameraComments.tsx';
 import { LightComment } from './LightComment.tsx';
+import { ProjectExport } from './ProjectExport.tsx';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
@@ -208,6 +209,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'animatic', v => shownWorkspaces().some(w => w.id === v));
   /** The title being edited, in About this storyboard. */
   const [renaming, setRenaming] = useState(false);
+  /** Export project, opened from About this storyboard. */
+  const [exporting, setExporting] = useState(false);
   // The address says the tab too, so a reload, Back or a copied link opens the board where it was.
   useEffect(() => {
     const url = new URL(location.href);
@@ -1059,13 +1062,18 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           <div className="side-panel-head"><h2 id="brief-h">{tr('About this storyboard')}</h2><button type="button" className="quiet" aria-label={tr('Close storyboard details')} popoverTarget="storyboard-details" popoverTargetAction="hide"><X className="glyph" /></button></div>
           <div className="side-panel-body">
             {renaming ? <TitleEditor value={doc.title} onSave={async title => onReplace(await boardApi.patch(doc.id, { title }))} onDone={() => setRenaming(false)} />
-              : <div className="board-title-row"><h3>{doc.title}</h3><button type="button" className="quiet" onClick={() => setRenaming(true)}>{tr('Rename…')}</button></div>}
+              : <div className="board-title-row"><h3>{doc.title}</h3><span className="board-title-actions">
+                <button type="button" className="quiet" onClick={() => setRenaming(true)}>{tr('Rename…')}</button>
+                <button type="button" className="quiet" title={tr('Save this storyboard and what was made for it as one file, to open on another computer')}
+                  onClick={() => { document.getElementById('storyboard-details')?.hidePopover(); setExporting(true); }}>{tr('Export project…')}</button>
+              </span></div>}
             {doc.kicker && <p className="kicker">{doc.kicker}</p>}
             {doc.lede && <p className="lede">{doc.lede}</p>}
             <div className="meta"><span title={doc.brief ? tr('Actual runtime, then the length asked for in the brief') : undefined}>{timecode(doc.duration)} {tr('runtime')}{doc.brief && <span className="board-target"> / {doc.brief.minutes} {tr('min requested')}</span>}</span>{doc.brief && <span>{doc.brief.language ?? tr('English')}</span>}<span>{doc.scenes.length} {tr('scenes')}</span><span>{doc.chapters.length} {tr('chapters')}</span><span>~{Math.round(wordCount(doc) / 10) * 10} {tr('words of VO')}</span><span>{tr('16:9 frame')}</span></div>
             {!!doc.legend.length && <ul className="legend" aria-label={tr('Color language')}>{doc.legend.map(l => <li key={l.label}><i className={l.ghost ? 'gh' : undefined} style={{ '--sw': l.color } as CSSProperties} />{l.label}</li>)}</ul>}
           </div>
         </div>
+        <ProjectExport board={doc.id} open={exporting} onClose={() => setExporting(false)} />
       <WorkspaceRail value={workspace} onChange={openWorkspace} boardTitle={doc.title} detailsOpen={detailsOpen} />
       <div className="workspace-layout" ref={workspaceTop}>
         <main className={`workspace-content${editing && inspectorOpen && !dockInspector ? ' editor-docked' : ''}`}>

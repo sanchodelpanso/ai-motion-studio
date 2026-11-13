@@ -168,9 +168,25 @@ export default function StoryboardsPage() {
       await load();
     } catch (e) { setError((e as Error).message); }
   };
+  const [importing, setImporting] = useState(false);
+  /** A project file (Export project, tools/project-export.ts): the board with what was made for it. */
+  const importProject = async (f: File) => {
+    setImporting(true);
+    try {
+      let done = await boardApi.importProject(f);
+      if ('exists' in done) {
+        if (!confirm(tr('Replace “{title}” with the one in the project file? What this computer has of the parts the project carries is replaced; library looks and reference pictures already here stay.', { title: done.title }))) { await boardApi.dropUpload(done.upload); return; }
+        done = await boardApi.importProject(null, { upload: done.upload });
+        if ('exists' in done) throw new Error(tr('The storyboard is still here: try again.'));
+      }
+      if (done.kept.length) alert(`${tr('Imported. Kept as this computer has them:')}\n\n${done.kept.slice(0, 12).map(k => `${k.file}: ${k.why}`).join('\n')}${done.kept.length > 12 ? `\n… ${done.kept.length - 12}` : ''}`);
+      location.href = boardUrl(done.board);
+    } finally { setImporting(false); }
+  };
   const importFile = async (f: File) => {
     setError('');
     try {
+      if (/\.zip$/i.test(f.name) || f.type === 'application/zip') return await importProject(f);
       // Match the server import path: old narration strings become stable parts before validation.
       const { doc: next, errors } = checkStoryboard(upgradeStoryboard(JSON.parse(await f.text())));
       if (!next) throw new Error(`Not a storyboard: ${errors.slice(0, 4).join(' ')}`);
@@ -190,10 +206,10 @@ export default function StoryboardsPage() {
         <h1>{tr('Storyboards')}</h1>
         {!!boards?.length && <input type="search" className="boards-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={tr('Search storyboards')} aria-label={tr('Search storyboards')} />}
         <div className="spacer" />
-        <button type="button" className="quiet" onClick={() => file.current?.click()}>{tr('Import storyboard…')}</button>
+        <button type="button" className="quiet" disabled={importing} onClick={() => file.current?.click()} title={tr('A storyboard JSON file, or a project file made with Export project')}>{importing ? tr('Importing…') : tr('Import storyboard…')}</button>
         <a className="go" href="/new-storyboard.html" title={tr('Write a new storyboard from a description of the video')}>{tr('New storyboard')}</a>
       </div>
-      <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
+      <input ref={file} type="file" accept="application/json,.json,application/zip,.zip" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
       {error && <p className="error" role="alert">{error}</p>}
       {!boards ? (error ? null : <p className="hint">{tr('Loading…')}</p>)
         : !boards.length ? <div className="empty">
