@@ -1,0 +1,3191 @@
+{
+  "version": 1,
+  "id": "every-type-of-computer-memory-explained",
+  "plan": "graph",
+  "approach": "full-3d",
+  "title": "Every Type of Computer Memory Explained",
+  "kicker": "15 minutes · one clock, ten kinds of memory, from a ring of transistors to a kilometre of tape",
+  "lede": "Slow a computer down until one step of its work takes one second. On that clock, RAM is six minutes away, the SSD four days, a hard disk a year. Ten kinds of memory exist to shorten that wait. Each is shown the same way: where it lives, how it physically holds one bit, its time on the clock and what it costs. Halfway, the plug is pulled, and the ladder splits into the memories that forget and the ones that remember.",
+  "source": "Planned by hand on 2026-11-13 from the creator's direction: an \"Every X Explained\" video in the model look (cream paper, cobalt, coral, charcoal; detailed hardware), compact per kind, with one thread through all of it.",
+  "duration": 629.295,
+  "legend": [
+    {
+      "color": "#E2553A",
+      "label": "Coral: the bit being held, charge, and data on the move"
+    },
+    {
+      "color": "#2C54C6",
+      "label": "Blue: memory itself"
+    },
+    {
+      "color": "#30343A",
+      "label": "Charcoal: the processor, chips and cases"
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "The wait",
+      "color": "#E2553A"
+    },
+    "ladder": {
+      "label": "Why a ladder",
+      "color": "#B7A26A"
+    },
+    "registers": {
+      "label": "Registers",
+      "color": "#30343A"
+    },
+    "cache": {
+      "label": "Cache",
+      "color": "#5B79B8"
+    },
+    "ram": {
+      "label": "RAM",
+      "color": "#2C54C6"
+    },
+    "vram": {
+      "label": "VRAM",
+      "color": "#4F8EC2"
+    },
+    "hbm": {
+      "label": "HBM",
+      "color": "#1F3E9A"
+    },
+    "power": {
+      "label": "Pull the plug",
+      "color": "#E2553A"
+    },
+    "firmware": {
+      "label": "ROM and firmware",
+      "color": "#C4775E"
+    },
+    "flash": {
+      "label": "Flash and SSDs",
+      "color": "#D9B45A"
+    },
+    "hdd": {
+      "label": "Hard disks",
+      "color": "#6F7780"
+    },
+    "tape": {
+      "label": "Tape",
+      "color": "#8A7A5C"
+    },
+    "virtual": {
+      "label": "Virtual memory",
+      "color": "#8FA6E6"
+    },
+    "close": {
+      "label": "The whole ladder",
+      "color": "#E2553A"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "The wait",
+      "title": "The wait"
+    },
+    {
+      "id": "ladder",
+      "name": "Why a ladder",
+      "title": "Why a ladder"
+    },
+    {
+      "id": "registers",
+      "name": "Registers",
+      "title": "Registers"
+    },
+    {
+      "id": "cache",
+      "name": "Cache",
+      "title": "Cache"
+    },
+    {
+      "id": "ram",
+      "name": "RAM",
+      "title": "RAM"
+    },
+    {
+      "id": "vram",
+      "name": "VRAM",
+      "title": "VRAM"
+    },
+    {
+      "id": "hbm",
+      "name": "HBM",
+      "title": "HBM"
+    },
+    {
+      "id": "power",
+      "name": "Pull the plug",
+      "title": "Pull the plug"
+    },
+    {
+      "id": "firmware",
+      "name": "ROM and firmware",
+      "title": "ROM and firmware"
+    },
+    {
+      "id": "flash",
+      "name": "Flash and SSDs",
+      "title": "Flash and SSDs"
+    },
+    {
+      "id": "hdd",
+      "name": "Hard disks",
+      "title": "Hard disks"
+    },
+    {
+      "id": "tape",
+      "name": "Tape",
+      "title": "Tape"
+    },
+    {
+      "id": "virtual",
+      "name": "Virtual memory",
+      "title": "Virtual memory"
+    },
+    {
+      "id": "close",
+      "name": "The whole ladder",
+      "title": "The whole ladder"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "the-clock",
+      "title": "One step, one second",
+      "short": "The clock",
+      "start": 0,
+      "end": 12.003,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "Close on one processor core on the cream paper",
+        "angle": "Three-quarter from above, long lens",
+        "move": "A slow push of about 6% toward the core, settled by \"second\"",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Your computer finishes one step of work in a third of a nanosecond."
+        },
+        {
+          "id": "p0102",
+          "say": "That's too small to picture. So slow it down, until one step takes one second."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Your\": Cream paper, soft light. One processor core lies on it, lid off: a charcoal die, blue blocks of logic, fine gold bond pads round its edge. A coral pulse crosses the core so fast it is only a flicker; a small white tag beside it reads 0.3 NS.",
+        "7.8s On \"slow\": The flicker slows until it is one pulse crossing the core, then stopping, once a second. The tag turns over like a flap display and reads 1 SECOND, with \"really 0.3 ns\" small under it. This tag is the clock: it stays for the whole video."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Your\": Cream paper, soft light. One processor core lies on it, lid off: a charcoal die, blue blocks of logic, fine gold bond pads round its edge. A coral pulse crosses the core so fast it is only a flicker; a small white tag beside it reads 0.3 NS.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          7.85,
+          "On \"slow\": The flicker slows until it is one pulse crossing the core, then stopping, once a second. The tag turns over like a flap display and reads 1 SECOND, with \"really 0.3 ns\" small under it. This tag is the clock: it stays for the whole video.",
+          {
+            "part": "p0102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "0.3 NS",
+        "1 SECOND",
+        "really 0.3 ns"
+      ],
+      "composition": "The core fills the middle third; the clock tag at its upper right, large enough to read on a phone. Nothing else on the paper.",
+      "purpose": "Sets the one ruler of the video: a clock on which one step of the processor takes one second.",
+      "assumes": [],
+      "establishes": [
+        "One step of work takes about 0.3 ns",
+        "The clock: one step = 1 second"
+      ],
+      "link": "On that clock, how far away is everything else?",
+      "keep": [
+        "The tag reads 1 SECOND after the turn",
+        "One pulse per second once slowed"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-gap",
+      "title": "Six minutes, four days, a year",
+      "short": "The gap",
+      "start": 12.003,
+      "end": 25.661,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "The long road of memories, the core at its near end",
+        "angle": "Three-quarter from above",
+        "move": "Travels up the road from the core to the hard disk, each stop reached on its word; settles wide on the whole road",
+        "transition": "Pulls back from the core without a cut"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "On that clock, fetching a number from memory takes six minutes."
+        },
+        {
+          "id": "p0202",
+          "say": "From the SSD, four days."
+        },
+        {
+          "id": "p0203",
+          "say": "From a hard disk: a year."
+        },
+        {
+          "id": "p0204",
+          "pause": "The number 33,000,000× settles behind the road.",
+          "seconds": 1
+        },
+        {
+          "id": "p0205",
+          "say": "A year, for one number."
+        }
+      ],
+      "visuals": [
+        "2.8s On \"memory\": The core turns out to stand at the near end of a long pale road running away to the upper right. A coral cube, one byte, sets off down it. The camera passes the cache (not yet named) and reaches two RAM sticks standing in their slots: a tag lands, RAM · 6 MINUTES.",
+        "5.5s On \"SSD\": Further up the road, an M.2 SSD lying flat: SSD · 4 DAYS.",
+        "7.8s On \"hard\": At the far end, a hard disk with its lid off, the platter turning: HARD DISK · 1 YEAR. Each tag carries its real time small under it (100 ns, 0.1 ms, 10 ms).",
+        "9.7s Wide on the whole road. Behind it, very large and pale in the paper: 33,000,000×."
+      ],
+      "beats": [
+        [
+          2.76,
+          "On \"memory\": The core turns out to stand at the near end of a long pale road running away to the upper right. A coral cube, one byte, sets off down it. The camera passes the cache (not yet named) and reaches two RAM sticks standing in their slots: a tag lands, RAM · 6 MINUTES.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          5.48,
+          "On \"SSD\": Further up the road, an M.2 SSD lying flat: SSD · 4 DAYS.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          7.81,
+          "On \"hard\": At the far end, a hard disk with its lid off, the platter turning: HARD DISK · 1 YEAR. Each tag carries its real time small under it (100 ns, 0.1 ms, 10 ms).",
+          {
+            "part": "p0203"
+          }
+        ],
+        [
+          9.73,
+          "Wide on the whole road. Behind it, very large and pale in the paper: 33,000,000×.",
+          {
+            "part": "p0204"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "RAM · 6 MINUTES",
+        "SSD · 4 DAYS",
+        "HARD DISK · 1 YEAR",
+        "33,000,000×"
+      ],
+      "composition": "The road runs from lower left to upper right; tags sit in the empty lower-right; the big number in the empty upper-left, behind everything.",
+      "purpose": "The hook: on a human clock the distances between memories are absurd.",
+      "assumes": [
+        "The clock"
+      ],
+      "establishes": [
+        "RAM is 6 minutes away, an SSD 4 days, a hard disk a year",
+        "The slowest is tens of millions of times slower than the fastest"
+      ],
+      "link": "So what does the processor do all that time?",
+      "keep": [
+        "6 minutes, 4 days, 1 year, in that order along the road",
+        "The coral cube is the one byte being fetched"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-wait",
+      "title": "Mostly, it waits",
+      "short": "Waiting",
+      "start": 25.661,
+      "end": 41.171,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "Back on the core, then wide on the road",
+        "angle": "Three-quarter from above",
+        "move": "Close on the core for the first line; a steady pull back to the whole road as the ten shapes light",
+        "transition": "Cuts to the core"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "So most of the time, your processor isn't working. It's waiting."
+        },
+        {
+          "id": "p0302",
+          "say": "And nearly everything inside a computer is there to shorten that wait: ten different kinds of memory, each one a different bargain."
+        },
+        {
+          "id": "p0303",
+          "say": "Here's every one."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"So\": The core again. Under it a strip fills like a timeline of one moment of its life: a thin coral sliver (working), then a long pale stretch (waiting). The pulse on the core sits still.",
+        "8.2s On \"shorten\": Pull back along the road. Ten shapes stand along it as pale, unlit models: only their outlines read. From the near end they light one after another, in colour.",
+        "13.7s On \"Here's\": All ten lit: a full line of hardware from a core to a tape cartridge."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"So\": The core again. Under it a strip fills like a timeline of one moment of its life: a thin coral sliver (working), then a long pale stretch (waiting). The pulse on the core sits still.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          8.24,
+          "On \"shorten\": Pull back along the road. Ten shapes stand along it as pale, unlit models: only their outlines read. From the near end they light one after another, in colour.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          13.73,
+          "On \"Here's\": All ten lit: a full line of hardware from a core to a tape cartridge.",
+          {
+            "part": "p0303"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "WORKING",
+        "WAITING"
+      ],
+      "composition": "The strip sits directly under the core, as wide as the core. For the pull back, the road as in the scene before, the ten shapes evenly spaced.",
+      "purpose": "Names the problem (waiting) and the promise (ten kinds, all of them).",
+      "assumes": [
+        "The gap"
+      ],
+      "establishes": [
+        "A processor mostly waits for memory",
+        "There are ten kinds of memory to see"
+      ],
+      "link": "Why ten? Why not one?",
+      "keep": [
+        "The working sliver is much thinner than the waiting stretch",
+        "Ten shapes"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "light",
+      "title": "Nine centimetres",
+      "short": "Light",
+      "start": 41.171,
+      "end": 63.392,
+      "category": "ladder",
+      "chapter": "ladder",
+      "camera": {
+        "shot": "A motherboard from above, the processor in the middle",
+        "angle": "Nearly straight down, a slight tilt",
+        "move": "Still; a small push as the ring stops",
+        "transition": "Cuts in"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Why not build all of it from the fastest kind?"
+        },
+        {
+          "id": "p0402",
+          "say": "Start with light. In the time one step takes, light itself travels about nine centimetres: the width of your hand. A signal in a wire, less."
+        },
+        {
+          "id": "p0403",
+          "say": "So the fastest memory has to sit within millimetres of the processor. It has to be tiny."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Why\": A motherboard on the paper, in real detail: the processor in its socket, two RAM sticks in their slots a hand away, an SSD further off, traces running between them.",
+        "5.1s On \"light\": A coral ring of light leaves the core and spreads across the board for exactly one tick of the clock, then stops. A ruler printed on the board measures it: 9 CM. The RAM sticks stand just outside the ring; the SSD far outside.",
+        "18.1s On \"millimetres\": Everything outside the ring dims. Inside it, close round the core, a small bright patch remains: the only place memory can be reached in one step."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Why\": A motherboard on the paper, in real detail: the processor in its socket, two RAM sticks in their slots a hand away, an SSD further off, traces running between them.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          5.09,
+          "On \"light\": A coral ring of light leaves the core and spreads across the board for exactly one tick of the clock, then stops. A ruler printed on the board measures it: 9 CM. The RAM sticks stand just outside the ring; the SSD far outside.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          18.07,
+          "On \"millimetres\": Everything outside the ring dims. Inside it, close round the core, a small bright patch remains: the only place memory can be reached in one step.",
+          {
+            "part": "p0403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "9 CM",
+        "1 SECOND"
+      ],
+      "composition": "The processor dead centre; the ring is the picture. The RAM sticks clearly outside its edge.",
+      "purpose": "The physical reason fast memory must be small: even light is too slow.",
+      "assumes": [
+        "The clock"
+      ],
+      "establishes": [
+        "In one step light travels about 9 cm",
+        "Fast memory must be millimetres from the core, so it is tiny"
+      ],
+      "link": "And there is a second reason.",
+      "keep": [
+        "The ring stops at 9 cm after one tick",
+        "RAM is outside the ring"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-ladder",
+      "title": "A little instant, a lot far away",
+      "short": "The ladder",
+      "start": 63.392,
+      "end": 95.042,
+      "category": "ladder",
+      "chapter": "ladder",
+      "hero": true,
+      "camera": {
+        "shot": "The ladder of memories, whole",
+        "angle": "Three-quarter from above",
+        "move": "Rises from the top step to show all ten steps as they build",
+        "transition": "The ring shrinks into the top step of the ladder"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "And it's expensive. The fastest kind spends six transistors on every single bit; a terabyte of it would take thousands of chips."
+        },
+        {
+          "id": "p0502",
+          "say": "So a computer does what you do with your own things. Keys in your pocket. Books on a shelf. Old boxes in the attic."
+        },
+        {
+          "id": "p0503",
+          "say": "A little memory that's instant, more that's near, and a great deal that's far."
+        },
+        {
+          "id": "p0504",
+          "say": "A ladder. Every step down is bigger, cheaper, and slower. We'll take it from the top."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"And\": One bit of the fastest memory as six tiny transistors on silicon. It multiplies into a sheet, the sheet into chips, the chips into a stack of thousands: a price tag swings on the stack.",
+        "13.4s On \"Keys\": The stack folds away. Three small models stand on the paper in a row, each further from the camera than the last: a key, a short shelf of books, a taped cardboard box.",
+        "19.3s On \"little\": The three sink into the paper and a staircase builds where they stood, step by step: the top step small and high, each one below wider and lower, ten in all. They are empty, each with a blank card standing on it.",
+        "25.1s On \"ladder\": An arrow lies on the paper along the foot of the stairs: FAST · TINY at the top end, SLOW · HUGE at the bottom. The top step lights."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"And\": One bit of the fastest memory as six tiny transistors on silicon. It multiplies into a sheet, the sheet into chips, the chips into a stack of thousands: a price tag swings on the stack.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          13.38,
+          "On \"Keys\": The stack folds away. Three small models stand on the paper in a row, each further from the camera than the last: a key, a short shelf of books, a taped cardboard box.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          19.25,
+          "On \"little\": The three sink into the paper and a staircase builds where they stood, step by step: the top step small and high, each one below wider and lower, ten in all. They are empty, each with a blank card standing on it.",
+          {
+            "part": "p0503"
+          }
+        ],
+        [
+          25.13,
+          "On \"ladder\": An arrow lies on the paper along the foot of the stairs: FAST · TINY at the top end, SLOW · HUGE at the bottom. The top step lights.",
+          {
+            "part": "p0504"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "FAST · TINY",
+        "SLOW · HUGE"
+      ],
+      "composition": "The stairs descend from upper left to lower right and fill the frame; cards stand toward the upper right of each step.",
+      "purpose": "The second reason (price) and the shape of the whole video: one ladder, taken from the top.",
+      "assumes": [
+        "Fast memory must be tiny"
+      ],
+      "establishes": [
+        "Fast memory costs six transistors a bit",
+        "Memory is a ladder: each step down is bigger, cheaper, slower"
+      ],
+      "link": "The top step.",
+      "keep": [
+        "Ten steps",
+        "Each step lower and wider than the one above"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "registers-where",
+      "title": "Inside the core",
+      "short": "Registers",
+      "start": 95.042,
+      "end": 117.613,
+      "category": "registers",
+      "chapter": "registers",
+      "camera": {
+        "shot": "Into the core",
+        "angle": "Three-quarter, then nearly square-on above the register file",
+        "move": "Dives from the top step into the core; settles over the row of registers",
+        "transition": "The top step opens into the core"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "The top step is inside the processor core itself."
+        },
+        {
+          "id": "p0602",
+          "say": "Registers: the few numbers the core is working on this instant."
+        },
+        {
+          "id": "p0603",
+          "say": "To add two numbers, both have to be in registers first, and the answer lands in a third."
+        },
+        {
+          "id": "p0604",
+          "say": "On most chips a program can name just sixteen of them. About a hundred bytes."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"The\": The core from the opening, now filling the frame: blocks of logic in blue on the charcoal die, fine wiring between them.",
+        "3.9s On \"Registers\": One block lifts its roof: sixteen long trays side by side, each a row of 64 small cells, some coral (ones), some empty. The coral byte from the road sits in one of the trays.",
+        "9.0s On \"add\": Two trays send their numbers along short wires into an adder beside them; the result comes out and lands in a third tray.",
+        "19.2s On \"sixteen\": A small count beside the trays: 16."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"The\": The core from the opening, now filling the frame: blocks of logic in blue on the charcoal die, fine wiring between them.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          3.9,
+          "On \"Registers\": One block lifts its roof: sixteen long trays side by side, each a row of 64 small cells, some coral (ones), some empty. The coral byte from the road sits in one of the trays.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          8.99,
+          "On \"add\": Two trays send their numbers along short wires into an adder beside them; the result comes out and lands in a third tray.",
+          {
+            "part": "p0603"
+          }
+        ],
+        [
+          19.21,
+          "On \"sixteen\": A small count beside the trays: 16.",
+          {
+            "part": "p0604"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "16"
+      ],
+      "composition": "The sixteen trays run across the frame like the rows of a table; the adder at their right end.",
+      "purpose": "Where registers are and how few there are.",
+      "assumes": [
+        "The ladder"
+      ],
+      "establishes": [
+        "Registers are inside the core",
+        "A program can name about sixteen: roughly a hundred bytes"
+      ],
+      "link": "How does one of those cells hold its bit?",
+      "keep": [
+        "Sixteen trays",
+        "The adder takes two and writes a third"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "registers-how",
+      "title": "A ring that holds itself",
+      "short": "The loop",
+      "start": 117.613,
+      "end": 131.939,
+      "category": "registers",
+      "chapter": "registers",
+      "camera": {
+        "shot": "One cell of a register, very close; then the ladder",
+        "angle": "Square-on, then three-quarter",
+        "move": "Holds on the ring; cuts wide to the ladder for the card",
+        "transition": "Pushes into one cell"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "Each bit is a small ring of transistors, holding itself in place."
+        },
+        {
+          "id": "p0702",
+          "say": "Nothing is fetched. The wires are already there."
+        },
+        {
+          "id": "p0703",
+          "say": "On our clock: one second. The price: there is almost none of it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Each\": One cell, enlarged: two pairs of transistors wired in a ring, each feeding the other. A coral charge runs round and round the ring and never leaves: that is the bit.",
+        "5.1s On \"Nothing\": Wires lead straight from the ring to the adder. The value is simply there at the end of them: no door to open, no trip to make.",
+        "9.4s On \"clock\": The ladder. On its top step a small chip settles and its card turns over: REGISTERS · 1 SECOND · 100 BYTES."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Each\": One cell, enlarged: two pairs of transistors wired in a ring, each feeding the other. A coral charge runs round and round the ring and never leaves: that is the bit.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          5.09,
+          "On \"Nothing\": Wires lead straight from the ring to the adder. The value is simply there at the end of them: no door to open, no trip to make.",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          9.38,
+          "On \"clock\": The ladder. On its top step a small chip settles and its card turns over: REGISTERS · 1 SECOND · 100 BYTES.",
+          {
+            "part": "p0703"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "REGISTERS · 1 SECOND · 100 BYTES"
+      ],
+      "composition": "The ring fills the frame for the first two lines. On the ladder, the top step and its card are lit; the nine below wait, dim.",
+      "purpose": "How a register holds a bit, its time and its price: the first card.",
+      "assumes": [
+        "Registers are inside the core"
+      ],
+      "establishes": [
+        "A register bit is a self-holding ring of transistors",
+        "Registers: 1 second, about 100 bytes"
+      ],
+      "link": "A hundred bytes is nothing. What holds the rest?",
+      "keep": [
+        "The card reads 1 SECOND and 100 BYTES"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "cache-idea",
+      "title": "What you just used",
+      "short": "The bet",
+      "start": 131.939,
+      "end": 154.161,
+      "category": "cache",
+      "chapter": "cache",
+      "camera": {
+        "shot": "The core and the small memory beside it",
+        "angle": "Three-quarter from above",
+        "move": "A slow drift from the core to the stash beside it",
+        "transition": "Returns to the core from the ladder"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "A hundred bytes can't hold a program. So beside each core sits a private stash of whatever it used most recently. The cache."
+        },
+        {
+          "id": "p0802",
+          "say": "The bet is simple: what you just used, you'll need again."
+        },
+        {
+          "id": "p0803",
+          "say": "And it pays off, because programs repeat themselves: a loop runs the same few instructions a million times over."
+        }
+      ],
+      "visuals": [
+        "5.5s On \"stash\": The core at work: bytes it asks for arrive from far off the edge of the frame, slowly, along a long trace. Each one, as it arrives, leaves a copy in a small tray set right against the core.",
+        "9.4s On \"The\": The core asks for the same byte again. This time it comes from the tray, at once; the long trace stays empty.",
+        "17.7s On \"loop\": A short loop of instructions, eight small tiles in a ring, turns beside the core. Every lap is served from the tray; a counter runs up to 1,000,000."
+      ],
+      "beats": [
+        [
+          5.53,
+          "On \"stash\": The core at work: bytes it asks for arrive from far off the edge of the frame, slowly, along a long trace. Each one, as it arrives, leaves a copy in a small tray set right against the core.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          9.43,
+          "On \"The\": The core asks for the same byte again. This time it comes from the tray, at once; the long trace stays empty.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          17.67,
+          "On \"loop\": A short loop of instructions, eight small tiles in a ring, turns beside the core. Every lap is served from the tray; a counter runs up to 1,000,000.",
+          {
+            "part": "p0803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1,000,000"
+      ],
+      "composition": "The core left of centre, the tray tight against its right side, the long trace leaving to the far right edge.",
+      "purpose": "The idea of a cache: keep what was just used close by.",
+      "assumes": [
+        "Registers are tiny"
+      ],
+      "establishes": [
+        "A cache keeps recently used data beside the core",
+        "It works because data is reused"
+      ],
+      "link": "There is more than one of them.",
+      "keep": [
+        "The second fetch comes from the tray, not the trace"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "cache-levels",
+      "title": "Three sizes",
+      "short": "L1 · L2 · L3",
+      "start": 154.161,
+      "end": 170.371,
+      "category": "cache",
+      "chapter": "cache",
+      "hero": true,
+      "camera": {
+        "shot": "The whole processor die, lid off",
+        "angle": "Three-quarter from above",
+        "move": "Rises from one core to the whole die; a small move toward each level as it is named",
+        "transition": "Pulls up from the core"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "It comes in three sizes."
+        },
+        {
+          "id": "p0902",
+          "say": "L1, inside the core: three seconds away."
+        },
+        {
+          "id": "p0903",
+          "say": "L2, beside it: twelve seconds."
+        },
+        {
+          "id": "p0904",
+          "say": "L3, shared by every core: about a minute."
+        },
+        {
+          "id": "p0905",
+          "say": "Each one bigger than the last, and each one further away."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"It\": The whole die on its package: gold pads round the package edge, four cores in blue, each with a coral L1 set into it and a paler L2 strip beside it, and one large pale L3 sheet along the side, its surface a fine grid.",
+        "2.3s On \"L1\": The L1 blocks light: tag L1 · 3 SECONDS · 48 KB.",
+        "5.4s On \"L2\": The L2 strips light: tag L2 · 12 SECONDS · 2 MB.",
+        "7.8s On \"L3\": The L3 sheet lights: tag L3 · 1 MINUTE · 32 MB.",
+        "11.3s On \"Each\": All three lit together, their tags standing in a row from the core outward: small and near, large and far."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"It\": The whole die on its package: gold pads round the package edge, four cores in blue, each with a coral L1 set into it and a paler L2 strip beside it, and one large pale L3 sheet along the side, its surface a fine grid.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          2.32,
+          "On \"L1\": The L1 blocks light: tag L1 · 3 SECONDS · 48 KB.",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          5.44,
+          "On \"L2\": The L2 strips light: tag L2 · 12 SECONDS · 2 MB.",
+          {
+            "part": "p0903"
+          }
+        ],
+        [
+          7.76,
+          "On \"L3\": The L3 sheet lights: tag L3 · 1 MINUTE · 32 MB.",
+          {
+            "part": "p0904"
+          }
+        ],
+        [
+          11.27,
+          "On \"Each\": All three lit together, their tags standing in a row from the core outward: small and near, large and far.",
+          {
+            "part": "p0905"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "L1 · 3 SECONDS · 48 KB",
+        "L2 · 12 SECONDS · 2 MB",
+        "L3 · 1 MINUTE · 32 MB",
+        "CORE"
+      ],
+      "composition": "The die square in the frame; one tag per level, placed in the empty paper round the package, never over the die.",
+      "purpose": "The three cache levels, where each sits, and their times.",
+      "assumes": [
+        "What a cache is"
+      ],
+      "establishes": [
+        "L1 is in the core (3 s), L2 beside it (12 s), L3 shared (1 min)",
+        "Each level is bigger and slower"
+      ],
+      "link": "What are they made of?",
+      "keep": [
+        "Four cores",
+        "L1 inside each core, L2 beside each, one L3 shared",
+        "3 seconds, 12 seconds, 1 minute"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "cache-sram",
+      "title": "Six transistors a bit",
+      "short": "SRAM",
+      "start": 170.371,
+      "end": 185.532,
+      "category": "cache",
+      "chapter": "cache",
+      "camera": {
+        "shot": "Into the L3 sheet, then back to the die",
+        "angle": "Close and square-on, then three-quarter",
+        "move": "Pushes into the grid until single cells read; pulls back to the whole die",
+        "transition": "Pushes into the L3"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "All three are built like registers: six transistors for every bit, locked in a loop."
+        },
+        {
+          "id": "p1002",
+          "say": "That makes them fast, and bulky. On a modern processor, cache covers about half the chip, and still holds only megabytes."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"All\": The fine grid of the L3 resolves into rows of identical cells, each one six tiny transistors round a coral loop: the register ring again, repeated without end.",
+        "11.4s On \"half\": Back out to the die. Everything that is cache tints coral: the L1s, the L2s and the whole L3. About half the die is coral."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"All\": The fine grid of the L3 resolves into rows of identical cells, each one six tiny transistors round a coral loop: the register ring again, repeated without end.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          11.4,
+          "On \"half\": Back out to the die. Everything that is cache tints coral: the L1s, the L2s and the whole L3. About half the die is coral.",
+          {
+            "part": "p1002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "6 TRANSISTORS · 1 BIT"
+      ],
+      "composition": "Close: a field of cells, one in the middle held large. Wide: the die as in the scene before, tinted.",
+      "purpose": "Cache is register-style memory: fast because it holds itself, bulky for the same reason.",
+      "assumes": [
+        "The register ring",
+        "The three levels"
+      ],
+      "establishes": [
+        "Cache spends six transistors a bit",
+        "Cache covers about half the chip and holds megabytes"
+      ],
+      "link": "And when what the core wants is not in any of them?",
+      "keep": [
+        "Six transistors in each cell",
+        "About half the die tinted"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "cache-miss",
+      "title": "A miss",
+      "short": "The miss",
+      "start": 185.532,
+      "end": 211.261,
+      "category": "cache",
+      "chapter": "cache",
+      "camera": {
+        "shot": "The die, then out along the trace to the RAM",
+        "angle": "Three-quarter from above",
+        "move": "Follows the request outward across the die and off the chip; ends wide on the ladder",
+        "transition": "Stays on the die"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "When the number is in the cache, that's a hit."
+        },
+        {
+          "id": "p1102",
+          "say": "When it isn't, a miss, the core has to go all the way out to RAM. Stop everything, and wait six minutes."
+        },
+        {
+          "id": "p1103",
+          "say": "So the processor guesses. It watches what you ask for, and fetches what you will probably want next, before you ask."
+        },
+        {
+          "id": "p1104",
+          "say": "Fast programs are mostly programs that miss less."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"When\": A core asks for a byte: it is in its L1. A short coral hop, a quick green tick on the L1, and the core carries on.",
+        "5.9s On \"miss\": The next request finds nothing: L1, L2 and L3 each flash empty in turn. The request leaves the die along a dotted coral path, out over the package and away down a trace toward the RAM sticks. The clock tag runs up to 6 MINUTES; the core sits idle, its strip all pale.",
+        "14.5s On \"guesses\": Back on the die: a core reads along a row of bytes, one after the next. Ahead of it, the next few bytes are already arriving in the L1 by themselves, before they are asked for.",
+        "22.0s On \"Fast\": The ladder: the second step takes its part, a die with its three levels, and its card turns over: CACHE · 3 SECONDS – 1 MINUTE · MEGABYTES."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"When\": A core asks for a byte: it is in its L1. A short coral hop, a quick green tick on the L1, and the core carries on.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          5.88,
+          "On \"miss\": The next request finds nothing: L1, L2 and L3 each flash empty in turn. The request leaves the die along a dotted coral path, out over the package and away down a trace toward the RAM sticks. The clock tag runs up to 6 MINUTES; the core sits idle, its strip all pale.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          14.52,
+          "On \"guesses\": Back on the die: a core reads along a row of bytes, one after the next. Ahead of it, the next few bytes are already arriving in the L1 by themselves, before they are asked for.",
+          {
+            "part": "p1103"
+          }
+        ],
+        [
+          21.97,
+          "On \"Fast\": The ladder: the second step takes its part, a die with its three levels, and its card turns over: CACHE · 3 SECONDS – 1 MINUTE · MEGABYTES.",
+          {
+            "part": "p1104"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "6 MINUTES",
+        "CACHE · 3 SECONDS – 1 MINUTE · MEGABYTES"
+      ],
+      "composition": "The dotted path leads the eye from the core at the left to the frame edge at the right. On the ladder, two steps are lit.",
+      "purpose": "What a miss costs, and the cache card.",
+      "assumes": [
+        "The three levels",
+        "RAM is 6 minutes away"
+      ],
+      "establishes": [
+        "A miss sends the core to RAM: a six-minute wait",
+        "Speed is largely about missing less"
+      ],
+      "link": "Follow the request out to where it was going.",
+      "keep": [
+        "L1, L2, L3 tried in that order",
+        "The clock reads 6 MINUTES on the miss"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "ram-where",
+      "title": "Where programs live",
+      "short": "RAM",
+      "start": 211.261,
+      "end": 231.113,
+      "category": "ram",
+      "chapter": "ram",
+      "camera": {
+        "shot": "The RAM sticks on the motherboard",
+        "angle": "Three-quarter from above, low",
+        "move": "Arrives along the trace; settles on the two sticks",
+        "transition": "Follows the trace from the processor"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "RAM: the sticks on the motherboard. Every program you have open is living in here."
+        },
+        {
+          "id": "p1202",
+          "say": "That's what loading is: copying a program up from the drive into RAM, where the processor can reach it."
+        },
+        {
+          "id": "p1203",
+          "say": "It holds gigabytes, not megabytes, because each bit is built far more cheaply."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"RAM\": Two memory sticks standing in their slots, in real detail: blue boards, eight black chips on each with fine markings, a row of gold contacts along the foot, the notch, the clips at each end. The request arrives along the trace and goes in.",
+        "2.8s On \"program\": Bands of colour run along the chips, each a program held in memory, with its real logo on its band: a browser, a music player.",
+        "7.1s On \"loading\": A game, shown as a card with its real logo, travels the long way across the board from the SSD, a progress bar filling under it, and settles into the sticks as a third band.",
+        "14.9s On \"gigabytes\": One chip lifts its lid to show a sheet of cells far finer than the cache grid."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"RAM\": Two memory sticks standing in their slots, in real detail: blue boards, eight black chips on each with fine markings, a row of gold contacts along the foot, the notch, the clips at each end. The request arrives along the trace and goes in.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          2.76,
+          "On \"program\": Bands of colour run along the chips, each a program held in memory, with its real logo on its band: a browser, a music player.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          7.06,
+          "On \"loading\": A game, shown as a card with its real logo, travels the long way across the board from the SSD, a progress bar filling under it, and settles into the sticks as a third band.",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          14.91,
+          "On \"gigabytes\": One chip lifts its lid to show a sheet of cells far finer than the cache grid.",
+          {
+            "part": "p1203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The two sticks fill the frame on a diagonal; the processor stays in the far corner, out of focus.",
+      "purpose": "What RAM is and what lives in it.",
+      "assumes": [
+        "A miss goes out to RAM"
+      ],
+      "establishes": [
+        "RAM holds every open program",
+        "It holds gigabytes because its bits are cheap"
+      ],
+      "link": "What does a cheap bit look like?",
+      "keep": [
+        "Two sticks",
+        "Programs shown by their real logos"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "ram-bucket",
+      "title": "One bucket, one bit",
+      "short": "The bucket",
+      "start": 231.113,
+      "end": 246.624,
+      "category": "ram",
+      "chapter": "ram",
+      "hero": true,
+      "camera": {
+        "shot": "A small block of memory cells, very close",
+        "angle": "Three-quarter from above",
+        "move": "Pushes in from the chip to a block of twenty cells; holds",
+        "transition": "Pushes through the lifted lid"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "One transistor, and one tiny bucket: a capacitor."
+        },
+        {
+          "id": "p1302",
+          "say": "Filled with charge, a few tens of thousands of electrons, it's a one. Empty, it's a zero."
+        },
+        {
+          "id": "p1303",
+          "say": "A single stick holds more than a hundred billion of them."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"One\": Twenty cells on a dark slab of silicon, five by four. Each is a small blue transistor beside a glass bucket; thin gold lines run one way under the cells, thin blue lines the other.",
+        "3.5s On \"Filled\": Some buckets fill with coral charge to the brim, others stay empty. Over each, a small white badge shows its bit: 1 over the full ones, 0 over the empty.",
+        "13.3s On \"hundred\": The view pulls up fast: the twenty become thousands, a sheet, a chip, the stick. A count runs up to 128,000,000,000."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"One\": Twenty cells on a dark slab of silicon, five by four. Each is a small blue transistor beside a glass bucket; thin gold lines run one way under the cells, thin blue lines the other.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          3.51,
+          "On \"Filled\": Some buckets fill with coral charge to the brim, others stay empty. Over each, a small white badge shows its bit: 1 over the full ones, 0 over the empty.",
+          {
+            "part": "p1302"
+          }
+        ],
+        [
+          13.33,
+          "On \"hundred\": The view pulls up fast: the twenty become thousands, a sheet, a chip, the stick. A count runs up to 128,000,000,000.",
+          {
+            "part": "p1303"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1",
+        "0",
+        "ONE BIT · 1 TRANSISTOR + 1 CAPACITOR",
+        "128,000,000,000"
+      ],
+      "composition": "The block of cells square in the frame, the badges standing clear above the buckets.",
+      "purpose": "How RAM holds a bit: charge in a bucket.",
+      "assumes": [
+        "RAM bits are cheap"
+      ],
+      "establishes": [
+        "A RAM bit is one transistor and one capacitor",
+        "Full is 1, empty is 0",
+        "A stick holds over a hundred billion"
+      ],
+      "link": "There is a catch with buckets.",
+      "keep": [
+        "Full = 1, empty = 0",
+        "One transistor beside each bucket"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "ram-leak",
+      "title": "The buckets leak",
+      "short": "The leak",
+      "start": 246.624,
+      "end": 267.266,
+      "category": "ram",
+      "chapter": "ram",
+      "camera": {
+        "shot": "The same block of cells",
+        "angle": "Three-quarter from above",
+        "move": "Still; a slight drift with the sweep as it crosses",
+        "transition": "Stays"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "But the buckets leak. Left alone, a one fades to a zero in a fraction of a second."
+        },
+        {
+          "id": "p1402",
+          "say": "So, every sixty-four milliseconds, the computer reads every bucket and pours it back in, full."
+        },
+        {
+          "id": "p1403",
+          "say": "Your memory is rewritten sixteen times a second, for as long as the power is on."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"But\": The charge in every full bucket sinks, small coral wisps drifting off the tops. One bucket falls to half and its badge turns from 1 to a coral question mark.",
+        "8.2s On \"sixty-four\": A pale blue band sweeps across the block, row by row. Where it passes, each sinking bucket is read and filled back to the brim; the question mark turns back to 1. A small counter: 64 MS.",
+        "15.3s On \"sixteen\": The sweep comes round again, and again, a steady pulse: sixteen passes in one second on the counter."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"But\": The charge in every full bucket sinks, small coral wisps drifting off the tops. One bucket falls to half and its badge turns from 1 to a coral question mark.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          8.24,
+          "On \"sixty-four\": A pale blue band sweeps across the block, row by row. Where it passes, each sinking bucket is read and filled back to the brim; the question mark turns back to 1. A small counter: 64 MS.",
+          {
+            "part": "p1402"
+          }
+        ],
+        [
+          15.31,
+          "On \"sixteen\": The sweep comes round again, and again, a steady pulse: sixteen passes in one second on the counter.",
+          {
+            "part": "p1403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "?",
+        "64 MS",
+        "16× A SECOND"
+      ],
+      "composition": "As the scene before. The sweep crosses from the back row to the front row.",
+      "purpose": "RAM leaks and must be refreshed: the D in DRAM.",
+      "assumes": [
+        "The bucket"
+      ],
+      "establishes": [
+        "RAM cells leak in a fraction of a second",
+        "They are refreshed every 64 ms, sixteen times a second"
+      ],
+      "link": "So what is its place on the ladder?",
+      "keep": [
+        "Levels sink before the sweep and are full after it",
+        "64 ms"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "ram-card",
+      "title": "Only while it is fed",
+      "short": "RAM · card",
+      "start": 267.266,
+      "end": 281.592,
+      "category": "ram",
+      "chapter": "ram",
+      "camera": {
+        "shot": "The ladder",
+        "angle": "Three-quarter from above",
+        "move": "A small push toward the third step",
+        "transition": "Cuts to the ladder"
+      },
+      "narration": [
+        {
+          "id": "p1501",
+          "say": "On our clock: six minutes."
+        },
+        {
+          "id": "p1502",
+          "say": "DDR4, DDR5: the number is only the generation. Faster each time; the same leaking buckets."
+        },
+        {
+          "id": "p1503",
+          "say": "The price: it only remembers while it is fed. Keep that in mind."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"On\": The third step takes its part: the two sticks in their slots. The card turns over: RAM · 6 MINUTES · 32 GB.",
+        "2.3s On \"DDR4\": Two sticks lie side by side, one marked DDR4, one DDR5. Their lids lift: under both, the same sheet of buckets.",
+        "11.8s On \"fed\": A thin coral power line comes up through the paper and runs into the sticks, and on into the cache and the registers above: the three lit steps all hang on it."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"On\": The third step takes its part: the two sticks in their slots. The card turns over: RAM · 6 MINUTES · 32 GB.",
+          {
+            "part": "p1501"
+          }
+        ],
+        [
+          2.32,
+          "On \"DDR4\": Two sticks lie side by side, one marked DDR4, one DDR5. Their lids lift: under both, the same sheet of buckets.",
+          {
+            "part": "p1502"
+          }
+        ],
+        [
+          11.75,
+          "On \"fed\": A thin coral power line comes up through the paper and runs into the sticks, and on into the cache and the registers above: the three lit steps all hang on it.",
+          {
+            "part": "p1503"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "RAM · 6 MINUTES · 32 GB",
+        "DDR4",
+        "DDR5"
+      ],
+      "composition": "Three steps lit; the power line is thin but plainly reaches each of them.",
+      "purpose": "The RAM card, and the seed of the midpoint: it needs power to remember.",
+      "assumes": [
+        "RAM is refreshed constantly"
+      ],
+      "establishes": [
+        "RAM: 6 minutes, gigabytes",
+        "It forgets without power"
+      ],
+      "link": "RAM has two specialised cousins.",
+      "keep": [
+        "The power line reaches registers, cache and RAM"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "vram",
+      "title": "RAM for pictures",
+      "short": "VRAM",
+      "start": 281.592,
+      "end": 307.761,
+      "category": "vram",
+      "chapter": "vram",
+      "camera": {
+        "shot": "A graphics card with its cooler off",
+        "angle": "Three-quarter from above",
+        "move": "Circles a quarter turn round the board, ends close on the chips beside the GPU; cuts to the ladder for the card",
+        "transition": "Cuts in"
+      },
+      "narration": [
+        {
+          "id": "p1601",
+          "say": "A graphics card carries RAM of its own. VRAM."
+        },
+        {
+          "id": "p1602",
+          "say": "The same leaking buckets, soldered a few millimetres from the graphics chip and built to move enormous blocks of data at once: every texture, every frame you're about to see."
+        },
+        {
+          "id": "p1603",
+          "say": "It's why a game asks how much VRAM you have. Run out, and the card reaches back to ordinary RAM, the long way round."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": A graphics card on the paper, cooler lifted off beside it: the big GPU chip in the middle of the board, and round it a ring of eight smaller black chips, each marked, with rows of tiny capacitors between.",
+        "13.0s On \"texture\": Textures arrive as flat tiles (a brick wall, a face, a sky) and stack inside the small chips; whole frames leave the GPU, one after another, toward the display connector.",
+        "20.0s On \"Run\": The small chips fill to the brim; the next tile cannot fit and has to come the long way across the motherboard from the RAM sticks, slowly. Then the ladder: a fourth step, standing level with RAM beside it, takes the card: VRAM · 6 MINUTES · 16 GB."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": A graphics card on the paper, cooler lifted off beside it: the big GPU chip in the middle of the board, and round it a ring of eight smaller black chips, each marked, with rows of tiny capacitors between.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          12.98,
+          "On \"texture\": Textures arrive as flat tiles (a brick wall, a face, a sky) and stack inside the small chips; whole frames leave the GPU, one after another, toward the display connector.",
+          {
+            "part": "p1602"
+          }
+        ],
+        [
+          20.04,
+          "On \"Run\": The small chips fill to the brim; the next tile cannot fit and has to come the long way across the motherboard from the RAM sticks, slowly. Then the ladder: a fourth step, standing level with RAM beside it, takes the card: VRAM · 6 MINUTES · 16 GB.",
+          {
+            "part": "p1603"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "VRAM · 6 MINUTES · 16 GB"
+      ],
+      "composition": "The GPU chip dead centre, the eight memory chips evenly round it; the cooler sits off to one side as a prop.",
+      "purpose": "VRAM: the same RAM, placed beside the GPU and built for bulk.",
+      "assumes": [
+        "RAM"
+      ],
+      "establishes": [
+        "VRAM is RAM beside the graphics chip",
+        "It holds textures and frames",
+        "Running out sends the card to ordinary RAM"
+      ],
+      "link": "One more cousin, and it is the one everyone is fighting over.",
+      "keep": [
+        "Eight memory chips round one GPU chip"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "hbm-problem",
+      "title": "Waiting on memory",
+      "short": "The AI problem",
+      "start": 307.761,
+      "end": 333.095,
+      "category": "hbm",
+      "chapter": "hbm",
+      "camera": {
+        "shot": "An AI accelerator chip, lid off",
+        "angle": "Three-quarter from above",
+        "move": "A slow push toward the die while the field of numbers streams past",
+        "transition": "Cuts in"
+      },
+      "narration": [
+        {
+          "id": "p1701",
+          "say": "Then AI broke the pattern."
+        },
+        {
+          "id": "p1702",
+          "say": "A large model is hundreds of gigabytes of numbers. And to produce a single word, the chip reads through all of them."
+        },
+        {
+          "id": "p1703",
+          "say": "The processor isn't waiting on arithmetic. It's waiting on memory."
+        },
+        {
+          "id": "p1704",
+          "say": "And ordinary RAM is no help: it sits centimetres away, at the end of a few hundred wires. Too far, and too narrow."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Then\": A large processor die on a pale slab, capacitors in rows round the edge of its package. Beside it, off the package, a wide field of tiny blue tiles stretching away: the model, every tile a number.",
+        "7.5s On \"single\": The whole field streams toward the die in one long ribbon and through it. When the last tile has passed, one word appears in a white tag, a letter at a time. The ribbon starts again for the next word.",
+        "12.5s On \"waiting\": The strip under the die from the opening: a coral sliver of working, a long pale stretch of waiting.",
+        "16.1s On \"ordinary\": The RAM sticks, far across the motherboard from the chip, joined to it by one thin bundle of traces. The ribbon of tiles squeezes into the bundle and slows to a trickle."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Then\": A large processor die on a pale slab, capacitors in rows round the edge of its package. Beside it, off the package, a wide field of tiny blue tiles stretching away: the model, every tile a number.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          7.46,
+          "On \"single\": The whole field streams toward the die in one long ribbon and through it. When the last tile has passed, one word appears in a white tag, a letter at a time. The ribbon starts again for the next word.",
+          {
+            "part": "p1702"
+          }
+        ],
+        [
+          12.54,
+          "On \"waiting\": The strip under the die from the opening: a coral sliver of working, a long pale stretch of waiting.",
+          {
+            "part": "p1703"
+          }
+        ],
+        [
+          16.05,
+          "On \"ordinary\": The RAM sticks, far across the motherboard from the chip, joined to it by one thin bundle of traces. The ribbon of tiles squeezes into the bundle and slows to a trickle.",
+          {
+            "part": "p1704"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "WORKING",
+        "WAITING"
+      ],
+      "composition": "The die at the right, the field of tiles filling the left two thirds; the word tag above the die.",
+      "purpose": "Why AI is limited by memory speed, not arithmetic.",
+      "assumes": [
+        "The working / waiting strip"
+      ],
+      "establishes": [
+        "A model is hundreds of gigabytes of numbers",
+        "Each word reads all of them",
+        "AI chips wait on memory"
+      ],
+      "link": "So the memory had to change shape.",
+      "keep": [
+        "The whole field passes for one word"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "hbm-stack",
+      "title": "Memory went up",
+      "short": "HBM",
+      "start": 333.095,
+      "end": 350.945,
+      "category": "hbm",
+      "chapter": "hbm",
+      "hero": true,
+      "camera": {
+        "shot": "The package: the die with six towers of memory beside it",
+        "angle": "Three-quarter from above",
+        "move": "Rises with the lifted tower as it comes apart; settles on the whole package",
+        "transition": "The field of tiles folds up into the towers"
+      },
+      "narration": [
+        {
+          "id": "p1801",
+          "say": "So memory went up."
+        },
+        {
+          "id": "p1802",
+          "say": "High-bandwidth memory: eight or more RAM chips, ground thinner than paper and stacked, with thousands of wires drilled straight down through the silicon."
+        },
+        {
+          "id": "p1803",
+          "pause": "The lifted tower hangs apart, the gold wires running through it.",
+          "seconds": 1.2
+        },
+        {
+          "id": "p1804",
+          "say": "The towers stand right against the processor, on one shared slab."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"So\": The field of tiles folds up into six low towers, three along each side of the die, all standing on the same pale silicon slab; a metal stiffener frames the package, rows of tiny capacitors inside it.",
+        "2.7s On \"eight\": One tower lifts apart: a dark base chip and eight thin blue chips above it, with gaps between. Columns of fine gold wire run straight down through every chip, top to bottom; rows of tiny silver bumps under the lowest.",
+        "13.3s On \"towers\": The tower closes again. Fine blue wiring printed on the slab joins every tower to the edge of the die beside it: a few millimetres."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"So\": The field of tiles folds up into six low towers, three along each side of the die, all standing on the same pale silicon slab; a metal stiffener frames the package, rows of tiny capacitors inside it.",
+          {
+            "part": "p1801"
+          }
+        ],
+        [
+          2.72,
+          "On \"eight\": One tower lifts apart: a dark base chip and eight thin blue chips above it, with gaps between. Columns of fine gold wire run straight down through every chip, top to bottom; rows of tiny silver bumps under the lowest.",
+          {
+            "part": "p1802"
+          }
+        ],
+        [
+          13.3,
+          "On \"towers\": The tower closes again. Fine blue wiring printed on the slab joins every tower to the edge of the die beside it: a few millimetres.",
+          {
+            "part": "p1804"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "HBM · 8 MEMORY CHIPS, STACKED",
+        "THROUGH-SILICON WIRES"
+      ],
+      "composition": "The die in the middle, three towers each side. The lifted tower is the one nearest the camera at the left, so nothing hides it.",
+      "purpose": "What HBM is: RAM stacked and wired vertically, beside the processor.",
+      "assumes": [
+        "AI chips wait on memory",
+        "RAM cells"
+      ],
+      "establishes": [
+        "HBM is eight or more RAM chips stacked",
+        "Wires run straight down through the silicon",
+        "It sits millimetres from the processor"
+      ],
+      "link": "What does that buy?",
+      "keep": [
+        "Six towers",
+        "Eight memory chips over one base chip",
+        "Gold wires run through every chip"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "hbm-card",
+      "title": "The scarcest memory",
+      "short": "HBM · card",
+      "start": 350.945,
+      "end": 362.947,
+      "category": "hbm",
+      "chapter": "hbm",
+      "camera": {
+        "shot": "The package, then the ladder",
+        "angle": "Three-quarter from above",
+        "move": "Holds on the package as the data pours in; cuts to the ladder",
+        "transition": "Stays"
+      },
+      "narration": [
+        {
+          "id": "p1901",
+          "say": "Together they move terabytes every second."
+        },
+        {
+          "id": "p1902",
+          "say": "It's the most expensive memory there is, and the scarcest. How much of it exists decides how many AI chips get built."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Together\": Data pours from all six towers into the die at once, six thick coral streams. The word tag over the die now fills quickly, word after word. The strip under the die turns mostly coral.",
+        "6.3s On \"scarcest\": The ladder: a fifth step, level with RAM and VRAM, takes the package as its part. The card: HBM · 6 MINUTES · 192 GB."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Together\": Data pours from all six towers into the die at once, six thick coral streams. The word tag over the die now fills quickly, word after word. The strip under the die turns mostly coral.",
+          {
+            "part": "p1901"
+          }
+        ],
+        [
+          6.27,
+          "On \"scarcest\": The ladder: a fifth step, level with RAM and VRAM, takes the package as its part. The card: HBM · 6 MINUTES · 192 GB.",
+          {
+            "part": "p1902"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "HBM · 6 MINUTES · 192 GB"
+      ],
+      "composition": "On the ladder, RAM, VRAM and HBM stand side by side on one broad level: three kinds of the same memory.",
+      "purpose": "What HBM gives and costs: the HBM card.",
+      "assumes": [
+        "The towers"
+      ],
+      "establishes": [
+        "HBM moves terabytes a second",
+        "It is the most expensive and scarcest memory",
+        "RAM, VRAM and HBM are one level of the ladder"
+      ],
+      "link": "Five kinds of memory, all with the same weakness.",
+      "keep": [
+        "RAM, VRAM and HBM on one level"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "power-cut",
+      "title": "Pull the plug",
+      "short": "Power off",
+      "start": 362.947,
+      "end": 377.639,
+      "category": "power",
+      "chapter": "power",
+      "hero": true,
+      "camera": {
+        "shot": "The ladder, its upper half lit",
+        "angle": "Three-quarter from above",
+        "move": "Still, wide; a slow push toward the dark lower half on the question",
+        "transition": "Stays on the ladder"
+      },
+      "narration": [
+        {
+          "id": "p2001",
+          "say": "Now pull the plug."
+        },
+        {
+          "id": "p2002",
+          "pause": "The power line goes dark.",
+          "seconds": 1.2
+        },
+        {
+          "id": "p2003",
+          "say": "Registers: gone. Cache: gone. Every bucket in RAM drains in under a second."
+        },
+        {
+          "id": "p2004",
+          "say": "Everything so far forgets. So how does a computer ever wake up again?"
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Now\": The ladder with its five lit steps, the thin coral power line feeding each of them.",
+        "1.9s The line goes dark from the wall inward.",
+        "3.5s On \"Registers\": The registers go grey, their coral cells gone; then the cache; then, in a small inset on the RAM step, the buckets drain to nothing and every badge reads 0. VRAM and HBM grey with them.",
+        "12.9s On \"wake\": The upper half of the ladder stands colourless. Below it, the five empty steps wait; on the nearest of them something small glows faintly."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Now\": The ladder with its five lit steps, the thin coral power line feeding each of them.",
+          {
+            "part": "p2001"
+          }
+        ],
+        [
+          1.93,
+          "The line goes dark from the wall inward.",
+          {
+            "part": "p2002"
+          }
+        ],
+        [
+          3.48,
+          "On \"Registers\": The registers go grey, their coral cells gone; then the cache; then, in a small inset on the RAM step, the buckets drain to nothing and every badge reads 0. VRAM and HBM grey with them.",
+          {
+            "part": "p2003"
+          }
+        ],
+        [
+          12.91,
+          "On \"wake\": The upper half of the ladder stands colourless. Below it, the five empty steps wait; on the nearest of them something small glows faintly.",
+          {
+            "part": "p2004"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "0"
+      ],
+      "composition": "Wide on the whole ladder: grey above, the one faint glow below drawing the eye.",
+      "purpose": "The midpoint: everything so far is volatile. Opens the second half.",
+      "assumes": [
+        "RAM only remembers while fed",
+        "The five cards so far"
+      ],
+      "establishes": [
+        "Registers, cache, RAM, VRAM and HBM forget without power"
+      ],
+      "link": "With memory that cannot forget.",
+      "keep": [
+        "All five upper steps go grey",
+        "The buckets read 0"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "rom",
+      "title": "Wired in at the factory",
+      "short": "ROM",
+      "start": 377.639,
+      "end": 395.518,
+      "category": "firmware",
+      "chapter": "firmware",
+      "camera": {
+        "shot": "An old ROM chip on a board, then inside it",
+        "angle": "Three-quarter, then square-on above the grid",
+        "move": "Pushes through the top of the chip to its grid; holds",
+        "transition": "Pushes into the glow on the sixth step"
+      },
+      "narration": [
+        {
+          "id": "p2101",
+          "say": "With memory that can't forget."
+        },
+        {
+          "id": "p2102",
+          "say": "The first kind was ROM, read-only memory: ones and zeros wired in at the factory, impossible to change."
+        },
+        {
+          "id": "p2103",
+          "say": "It held the first instructions the machine would ever run: check the hardware, find the disk, load the system."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"With\": The glow is a long old chip with two rows of legs, soldered to a tan board. No power line runs to it; it is lit all the same.",
+        "3.9s On \"ROM\": Inside: a grid of crossing wires. At some crossings a small link joins the two wires (a one, coral); at others there is none (a zero). The pattern is fixed: nothing in it can move.",
+        "13.7s On \"check\": Rows of the grid are read off one at a time, and three small marks light beside the chip in turn: a board, a disk, a window."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"With\": The glow is a long old chip with two rows of legs, soldered to a tan board. No power line runs to it; it is lit all the same.",
+          {
+            "part": "p2101"
+          }
+        ],
+        [
+          3.9,
+          "On \"ROM\": Inside: a grid of crossing wires. At some crossings a small link joins the two wires (a one, coral); at others there is none (a zero). The pattern is fixed: nothing in it can move.",
+          {
+            "part": "p2102"
+          }
+        ],
+        [
+          13.73,
+          "On \"check\": Rows of the grid are read off one at a time, and three small marks light beside the chip in turn: a board, a disk, a window.",
+          {
+            "part": "p2103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1",
+        "0"
+      ],
+      "composition": "The grid square to the camera, links clearly present or absent at each crossing.",
+      "purpose": "The first memory that survives power: ROM, fixed at the factory, holding the start-up instructions.",
+      "assumes": [
+        "Everything above forgets"
+      ],
+      "establishes": [
+        "ROM is fixed when it is made",
+        "It holds the first instructions a computer runs"
+      ],
+      "link": "That chip is still on every board. It has only changed what it is made of.",
+      "keep": [
+        "A link at a crossing = 1, none = 0",
+        "Three steps: hardware, disk, system"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "eprom",
+      "title": "A window in the lid",
+      "short": "Erasable",
+      "start": 395.518,
+      "end": 406.687,
+      "category": "firmware",
+      "chapter": "firmware",
+      "camera": {
+        "shot": "The ROM chip, now with a small round window in its lid",
+        "angle": "Three-quarter from above, close",
+        "move": "A slow push to the window",
+        "transition": "The old chip gains a window"
+      },
+      "narration": [
+        {
+          "id": "p2201",
+          "say": "Then came chips you could wipe and write again."
+        },
+        {
+          "id": "p2202",
+          "say": "First with ultraviolet light, shone through a tiny window in the lid."
+        },
+        {
+          "id": "p2203",
+          "say": "Then with electricity alone."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Then\": The same long chip, now with a small round quartz window in the middle of its lid. Through it the tiny silicon die and its gold wires can be seen.",
+        "4.7s On \"ultraviolet\": A violet lamp comes over the window. Inside, the coral ones fade out of the grid until it is blank; the lamp leaves and a new pattern is written in.",
+        "9.8s On \"electricity\": The window closes over. A small spark at one leg wipes the grid, another writes it again: no lamp."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Then\": The same long chip, now with a small round quartz window in the middle of its lid. Through it the tiny silicon die and its gold wires can be seen.",
+          {
+            "part": "p2201"
+          }
+        ],
+        [
+          4.69,
+          "On \"ultraviolet\": A violet lamp comes over the window. Inside, the coral ones fade out of the grid until it is blank; the lamp leaves and a new pattern is written in.",
+          {
+            "part": "p2202"
+          }
+        ],
+        [
+          9.78,
+          "On \"electricity\": The window closes over. A small spark at one leg wipes the grid, another writes it again: no lamp.",
+          {
+            "part": "p2203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The window is the centre of the frame, the die small and exact inside it.",
+      "purpose": "How fixed ROM became rewritable: the step that leads to flash.",
+      "assumes": [
+        "ROM"
+      ],
+      "establishes": [
+        "ROM became erasable: first with ultraviolet light, then electrically"
+      ],
+      "link": "That last kind has a name you know.",
+      "keep": [
+        "The die is visible through the window"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "firmware",
+      "title": "The first memory awake",
+      "short": "Firmware",
+      "start": 406.687,
+      "end": 426.145,
+      "category": "firmware",
+      "chapter": "firmware",
+      "camera": {
+        "shot": "A modern motherboard, dark, one small chip lit",
+        "angle": "Three-quarter from above",
+        "move": "Close on the small chip; pulls back as the board wakes; cuts to the ladder",
+        "transition": "The old chip shrinks into the small one"
+      },
+      "narration": [
+        {
+          "id": "p2301",
+          "say": "Today that chip is a small piece of flash, so it can be rewritten. That's all a firmware update is."
+        },
+        {
+          "id": "p2302",
+          "say": "The job is the same. It is the only memory awake when you press the power button."
+        },
+        {
+          "id": "p2303",
+          "say": "It's slow, and it doesn't matter. It runs once."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Today\": The old chip shrinks to a tiny black chip with eight legs beside the processor on the motherboard from before. A new pattern is written into it, row by row, and it settles.",
+        "12.2s On \"awake\": The board is dark. The power button at its edge is pressed: the press shows on the button itself, a coral ring spreading from it. The small chip lights first, alone; then, from it, the processor, the RAM sticks and the SSD light one after another.",
+        "15.7s On \"slow\": The ladder, its upper half lit again. The sixth step takes the small chip: FIRMWARE · RUNS FIRST · 32 MB."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Today\": The old chip shrinks to a tiny black chip with eight legs beside the processor on the motherboard from before. A new pattern is written into it, row by row, and it settles.",
+          {
+            "part": "p2301"
+          }
+        ],
+        [
+          12.19,
+          "On \"awake\": The board is dark. The power button at its edge is pressed: the press shows on the button itself, a coral ring spreading from it. The small chip lights first, alone; then, from it, the processor, the RAM sticks and the SSD light one after another.",
+          {
+            "part": "p2302"
+          }
+        ],
+        [
+          15.7,
+          "On \"slow\": The ladder, its upper half lit again. The sixth step takes the small chip: FIRMWARE · RUNS FIRST · 32 MB.",
+          {
+            "part": "p2303"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "FIRMWARE · RUNS FIRST · 32 MB"
+      ],
+      "composition": "The small chip is tiny on the board: the camera starts close enough that it fills a fifth of the frame.",
+      "purpose": "ROM today: a small flash chip holding the firmware, the first thing to run.",
+      "assumes": [
+        "ROM"
+      ],
+      "establishes": [
+        "Firmware lives on a small rewritable flash chip",
+        "It is the first memory used at power-on"
+      ],
+      "link": "Flash. That is the invention the whole lower ladder stands on.",
+      "keep": [
+        "The small chip lights before anything else",
+        "No finger on the power button"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "flash-cell",
+      "title": "An island for electrons",
+      "short": "The trap",
+      "start": 426.145,
+      "end": 445.997,
+      "category": "flash",
+      "chapter": "flash",
+      "hero": true,
+      "camera": {
+        "shot": "One flash cell cut in half",
+        "angle": "Square-on to the cut face",
+        "move": "A slow push; holds while the electrons cross and stay",
+        "transition": "Pushes into the small chip"
+      },
+      "narration": [
+        {
+          "id": "p2401",
+          "say": "Flash is how memory learned to remember without power."
+        },
+        {
+          "id": "p2402",
+          "say": "Take a transistor and bury a tiny island inside it, walled in by insulator."
+        },
+        {
+          "id": "p2403",
+          "say": "Force electrons onto the island with a jolt of about twenty volts, and they're trapped. No leak. No refresh. They'll stay for ten years."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Flash\": One transistor cut in half like a model in a museum: a gate across the top, a channel through the silicon below, a contact at each end.",
+        "6.7s On \"island\": Between the gate and the channel, inside a clear glassy wall, a small island lights up: it touches nothing.",
+        "12.5s On \"jolt\": A spark at the gate: 20 V. Coral electrons are driven up through the wall and onto the island. The spark goes; they stay, crowded on the island. A small calendar beside the cell turns over year after year to 10 YEARS, and they have not moved."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Flash\": One transistor cut in half like a model in a museum: a gate across the top, a channel through the silicon below, a contact at each end.",
+          {
+            "part": "p2401"
+          }
+        ],
+        [
+          6.67,
+          "On \"island\": Between the gate and the channel, inside a clear glassy wall, a small island lights up: it touches nothing.",
+          {
+            "part": "p2402"
+          }
+        ],
+        [
+          12.54,
+          "On \"jolt\": A spark at the gate: 20 V. Coral electrons are driven up through the wall and onto the island. The spark goes; they stay, crowded on the island. A small calendar beside the cell turns over year after year to 10 YEARS, and they have not moved.",
+          {
+            "part": "p2403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "20 V",
+        "10 YEARS"
+      ],
+      "composition": "The cut face fills the frame: gate above, island in the middle, channel below, like a labelled cross-section.",
+      "purpose": "How flash holds a bit without power: electrons trapped on an insulated island.",
+      "assumes": [
+        "Firmware is flash",
+        "A transistor"
+      ],
+      "establishes": [
+        "A flash cell traps electrons on an insulated island",
+        "It needs no power or refresh",
+        "The charge stays for about ten years"
+      ],
+      "link": "And one island can hold more than one bit.",
+      "keep": [
+        "The island touches nothing",
+        "The electrons stay after the spark has gone"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "flash-levels",
+      "title": "Three bits in one cell, 200 layers high",
+      "short": "Levels and layers",
+      "start": 445.997,
+      "end": 460.368,
+      "category": "flash",
+      "chapter": "flash",
+      "camera": {
+        "shot": "The same cell, then a tower of them",
+        "angle": "Square-on, then three-quarter from below the top of the tower",
+        "move": "Holds on the gauge; pulls back and rises as the layers stack",
+        "transition": "Stays on the cell"
+      },
+      "narration": [
+        {
+          "id": "p2501",
+          "say": "And a cell doesn't have to hold just one bit. Measure how much charge is trapped, eight different levels, and one cell stores three."
+        },
+        {
+          "id": "p2502",
+          "say": "Then stack the cells, more than two hundred layers tall."
+        }
+      ],
+      "visuals": [
+        "6.3s On \"eight\": A gauge stands beside the island with eight marks, from empty to full, each marked with three bits: 000 at the bottom, 111 at the top. The island fills to the sixth mark: 101.",
+        "10.2s On \"stack\": The cell shrinks and repeats: a row, a sheet, then sheets stacked one on another, pierced by fine vertical channels, rising into a tower like a block of flats. A count climbs with it past 200."
+      ],
+      "beats": [
+        [
+          6.32,
+          "On \"eight\": A gauge stands beside the island with eight marks, from empty to full, each marked with three bits: 000 at the bottom, 111 at the top. The island fills to the sixth mark: 101.",
+          {
+            "part": "p2501"
+          }
+        ],
+        [
+          10.22,
+          "On \"stack\": The cell shrinks and repeats: a row, a sheet, then sheets stacked one on another, pierced by fine vertical channels, rising into a tower like a block of flats. A count climbs with it past 200.",
+          {
+            "part": "p2502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "000",
+        "111",
+        "101",
+        "200+ LAYERS"
+      ],
+      "composition": "The gauge right beside the island, the same height as the cell. The tower is seen from low enough to feel tall.",
+      "purpose": "Why flash is dense: several bits a cell, and cells stacked in hundreds of layers.",
+      "assumes": [
+        "The trapped charge"
+      ],
+      "establishes": [
+        "Eight charge levels store three bits in one cell",
+        "Cells are stacked over 200 layers high"
+      ],
+      "link": "It is not free.",
+      "keep": [
+        "Eight levels",
+        "Three bits beside each level"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "flash-wear",
+      "title": "Every write wears the wall",
+      "short": "Wear",
+      "start": 460.368,
+      "end": 473.161,
+      "category": "flash",
+      "chapter": "flash",
+      "camera": {
+        "shot": "The cell wall, close; then a sheet of cells",
+        "angle": "Square-on, then three-quarter from above",
+        "move": "Close on the wall; pulls back to the sheet",
+        "transition": "Returns to the cell"
+      },
+      "narration": [
+        {
+          "id": "p2601",
+          "say": "The price: every write wears the wall a little. After a few thousand rewrites, a cell stops holding."
+        },
+        {
+          "id": "p2602",
+          "say": "So a drive quietly spreads its writes around, wearing every cell evenly."
+        }
+      ],
+      "visuals": [
+        "1.6s On \"wears\": The spark again and again. With each one, a faint flaw appears in the glassy wall. A counter runs up: 3,000. Then one electron slips back out through a flaw, and another.",
+        "9.0s On \"spreads\": A sheet of cells from above, each with a small wear bar. A few bars are much higher than the rest; then new writes land only on the freshest cells, and the bars level out across the sheet."
+      ],
+      "beats": [
+        [
+          1.58,
+          "On \"wears\": The spark again and again. With each one, a faint flaw appears in the glassy wall. A counter runs up: 3,000. Then one electron slips back out through a flaw, and another.",
+          {
+            "part": "p2601"
+          }
+        ],
+        [
+          9.03,
+          "On \"spreads\": A sheet of cells from above, each with a small wear bar. A few bars are much higher than the rest; then new writes land only on the freshest cells, and the bars level out across the sheet.",
+          {
+            "part": "p2602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "3,000"
+      ],
+      "composition": "Close: the wall is the picture. Wide: a regular sheet of cells, the wear bars reading like a small bar chart.",
+      "purpose": "The price of flash: cells wear out, so drives level the wear.",
+      "assumes": [
+        "Writing forces electrons through the wall"
+      ],
+      "establishes": [
+        "A cell survives a few thousand rewrites",
+        "Drives spread writes evenly"
+      ],
+      "link": "Put billions of them on a board.",
+      "keep": [
+        "The wall is damaged by writing, not by holding"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "ssd-card",
+      "title": "No moving parts",
+      "short": "SSD · card",
+      "start": 473.161,
+      "end": 489.855,
+      "category": "flash",
+      "chapter": "flash",
+      "camera": {
+        "shot": "An SSD, then the ladder",
+        "angle": "Three-quarter from above",
+        "move": "A slow turn over the drive; cuts to the ladder",
+        "transition": "The sheet of cells folds into the chips of a drive"
+      },
+      "narration": [
+        {
+          "id": "p2701",
+          "say": "An SSD is a slab of these, with no moving parts. So is a memory card, a thumb drive, and the storage in your phone."
+        },
+        {
+          "id": "p2702",
+          "say": "On our clock: four days."
+        },
+        {
+          "id": "p2703",
+          "say": "Which sounds terrible, until you see what it replaced."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"An\": An M.2 drive in real detail: a narrow black board, a controller chip, two long flash chips with fine markings, a row of small capacitors, the gold edge connector with its notch, the half-moon for its screw.",
+        "5.5s On \"memory\": Beside it, for a moment, a memory card, a thumb drive and the storage chip from a phone, each opened to show the same black flash chip inside.",
+        "11.0s On \"clock\": The ladder: the seventh step takes the drive. SSD · 4 DAYS · 2 TB.",
+        "15.7s On \"replaced\": On the step below, something large and round begins to turn in the half-dark."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"An\": An M.2 drive in real detail: a narrow black board, a controller chip, two long flash chips with fine markings, a row of small capacitors, the gold edge connector with its notch, the half-moon for its screw.",
+          {
+            "part": "p2701"
+          }
+        ],
+        [
+          5.53,
+          "On \"memory\": Beside it, for a moment, a memory card, a thumb drive and the storage chip from a phone, each opened to show the same black flash chip inside.",
+          {
+            "part": "p2701"
+          }
+        ],
+        [
+          11.01,
+          "On \"clock\": The ladder: the seventh step takes the drive. SSD · 4 DAYS · 2 TB.",
+          {
+            "part": "p2702"
+          }
+        ],
+        [
+          15.7,
+          "On \"replaced\": On the step below, something large and round begins to turn in the half-dark.",
+          {
+            "part": "p2703"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "SSD · 4 DAYS · 2 TB"
+      ],
+      "composition": "The drive lies on a diagonal across the frame. On the ladder, seven steps lit; the eighth just stirring.",
+      "purpose": "The SSD card, and the hand-over to the hard disk.",
+      "assumes": [
+        "Flash cells"
+      ],
+      "establishes": [
+        "An SSD is flash with no moving parts",
+        "SSD: 4 days, terabytes"
+      ],
+      "link": "What it replaced.",
+      "keep": [
+        "The card reads 4 DAYS"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "hdd-machine",
+      "title": "A machine that remembers",
+      "short": "The hard disk",
+      "start": 489.855,
+      "end": 509.708,
+      "category": "hdd",
+      "chapter": "hdd",
+      "hero": true,
+      "camera": {
+        "shot": "A hard disk with its lid off",
+        "angle": "Three-quarter from above",
+        "move": "A slow quarter turn round the drive; ends near the head",
+        "transition": "Pushes into the turning shape on the eighth step"
+      },
+      "narration": [
+        {
+          "id": "p2801",
+          "say": "The hard disk."
+        },
+        {
+          "id": "p2802",
+          "say": "A mirror-smooth platter spinning seven thousand two hundred times a minute, its edge moving faster than a hundred kilometres an hour, and a head flying a few nanometres above it."
+        },
+        {
+          "id": "p2803",
+          "say": "At that scale, it is a jumbo jet flying a millimetre above the ground."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"The\": The drive in full: a cast case with a raised rim and screw holes, the lid lying beside it. Inside, a mirror platter under its clamp ring and six screws, an arm with lightening holes reaching over it, a coral coil behind the pivot between two steel magnets, a ramp at the platter edge, a gold ribbon cable.",
+        "2.7s On \"spinning\": The platter spins up to a blur, light sliding across its mirror. A small gauge reads 7,200 RPM, then 120 KM/H at its edge.",
+        "10.6s On \"head\": Very close on the tip of the arm: the head rides just over the surface, the gap marked 5 NM.",
+        "16.1s On \"jumbo\": A small inset beside the head: a jumbo jet drawn to the scale of the gap, skimming a runway with only a sliver of light under it."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"The\": The drive in full: a cast case with a raised rim and screw holes, the lid lying beside it. Inside, a mirror platter under its clamp ring and six screws, an arm with lightening holes reaching over it, a coral coil behind the pivot between two steel magnets, a ramp at the platter edge, a gold ribbon cable.",
+          {
+            "part": "p2801"
+          }
+        ],
+        [
+          2.72,
+          "On \"spinning\": The platter spins up to a blur, light sliding across its mirror. A small gauge reads 7,200 RPM, then 120 KM/H at its edge.",
+          {
+            "part": "p2802"
+          }
+        ],
+        [
+          10.61,
+          "On \"head\": Very close on the tip of the arm: the head rides just over the surface, the gap marked 5 NM.",
+          {
+            "part": "p2802"
+          }
+        ],
+        [
+          16.09,
+          "On \"jumbo\": A small inset beside the head: a jumbo jet drawn to the scale of the gap, skimming a runway with only a sliver of light under it.",
+          {
+            "part": "p2803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "7,200 RPM",
+        "120 KM/H",
+        "5 NM"
+      ],
+      "composition": "The platter is the largest thing in the frame; the arm crosses it from the lower right.",
+      "purpose": "What a hard disk is: a precise machine.",
+      "assumes": [
+        "The SSD replaced something"
+      ],
+      "establishes": [
+        "A hard disk is a platter spinning 7,200 times a minute",
+        "A head flies nanometres above it"
+      ],
+      "link": "Where is the bit?",
+      "keep": [
+        "One platter, one arm",
+        "The head does not touch the platter"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "hdd-bits",
+      "title": "A patch of magnetism",
+      "short": "Magnetic bits",
+      "start": 509.708,
+      "end": 523.289,
+      "category": "hdd",
+      "chapter": "hdd",
+      "camera": {
+        "shot": "The track under the head, through a lens",
+        "angle": "Three-quarter from above; the lens square-on",
+        "move": "Holds; follows the arm as it swings",
+        "transition": "Stays close on the head"
+      },
+      "narration": [
+        {
+          "id": "p2901",
+          "say": "Each bit is a patch of magnetism, pointing one way or the other."
+        },
+        {
+          "id": "p2902",
+          "say": "To read one, the arm swings to the right track, then waits for the platter to bring it round."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Each\": A round lens opens over the track under the head: rows of small patches, blue ones pointing one way with a white arrow, coral ones the other. Blue is a one, coral a zero.",
+        "7.5s On \"swings\": The arm swings across the platter to another track, its coil pulling it. Then it holds still, and the wanted patch, ringed, comes round with the platter until it passes under the head."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Each\": A round lens opens over the track under the head: rows of small patches, blue ones pointing one way with a white arrow, coral ones the other. Blue is a one, coral a zero.",
+          {
+            "part": "p2901"
+          }
+        ],
+        [
+          7.46,
+          "On \"swings\": The arm swings across the platter to another track, its coil pulling it. Then it holds still, and the wanted patch, ringed, comes round with the platter until it passes under the head.",
+          {
+            "part": "p2902"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "ONE BIT · A PATCH OF MAGNETISM"
+      ],
+      "composition": "The lens in the upper right, joined to the head by two fine lines; the drive fills the rest.",
+      "purpose": "How a hard disk holds and finds a bit, and where its wait comes from.",
+      "assumes": [
+        "The platter and the head"
+      ],
+      "establishes": [
+        "A bit is a patch of magnetism pointing one of two ways",
+        "Reading means swinging the arm, then waiting for the platter"
+      ],
+      "link": "That wait has a number.",
+      "keep": [
+        "Two directions of magnetism",
+        "First the arm moves, then the platter brings the bit"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "hdd-card",
+      "title": "The year",
+      "short": "HDD · card",
+      "start": 523.289,
+      "end": 537.661,
+      "category": "hdd",
+      "chapter": "hdd",
+      "camera": {
+        "shot": "Shelves of drives, then the ladder",
+        "angle": "Three-quarter from above",
+        "move": "Pulls back from one drive to a wall of them; cuts to the ladder",
+        "transition": "Pulls back from the drive"
+      },
+      "narration": [
+        {
+          "id": "p3001",
+          "say": "That wait is the year."
+        },
+        {
+          "id": "p3002",
+          "say": "But nothing is cheaper for what it holds: about a fifth the price of an SSD. Most of the photos and video on the internet still sit on these."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"That\": The clock tag over the drive: 1 YEAR.",
+        "3.5s On \"cheaper\": Pull back: the drive is one of dozens in a tray, the tray one of many in a tall rack, the rack one of a row. Small flat pictures and film frames drift into the drives.",
+        "11.8s On \"internet\": The ladder: the ninth step. HARD DISK · 1 YEAR · 20 TB."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"That\": The clock tag over the drive: 1 YEAR.",
+          {
+            "part": "p3001"
+          }
+        ],
+        [
+          3.51,
+          "On \"cheaper\": Pull back: the drive is one of dozens in a tray, the tray one of many in a tall rack, the rack one of a row. Small flat pictures and film frames drift into the drives.",
+          {
+            "part": "p3002"
+          }
+        ],
+        [
+          11.8,
+          "On \"internet\": The ladder: the ninth step. HARD DISK · 1 YEAR · 20 TB.",
+          {
+            "part": "p3002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1 YEAR",
+        "HARD DISK · 1 YEAR · 20 TB"
+      ],
+      "composition": "The rack row recedes to the upper right; the pictures drift in from the left.",
+      "purpose": "The hard disk card: slow, but the cheapest thing that spins.",
+      "assumes": [
+        "Seek and spin"
+      ],
+      "establishes": [
+        "Hard disk: 1 year, tens of terabytes",
+        "It is the cheapest for what it holds, so the cloud still uses it"
+      ],
+      "link": "There is one step lower.",
+      "keep": [
+        "The card reads 1 YEAR"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "tape",
+      "title": "A kilometre in your hand",
+      "short": "Tape",
+      "start": 537.661,
+      "end": 565.758,
+      "category": "tape",
+      "chapter": "tape",
+      "hero": true,
+      "camera": {
+        "shot": "A tape cartridge, then a tape library aisle",
+        "angle": "Three-quarter from above",
+        "move": "Close on the cartridge as it opens; follows the tape through the drive; pulls back down the aisle; cuts to the ladder",
+        "transition": "Cuts in"
+      },
+      "narration": [
+        {
+          "id": "p3101",
+          "say": "And below the hard disk, one more step. Tape."
+        },
+        {
+          "id": "p3102",
+          "say": "A kilometre of it in a cartridge the size of your hand: eighteen terabytes, good for thirty years on a shelf, using no power at all."
+        },
+        {
+          "id": "p3103",
+          "say": "The catch: to reach a file, the tape has to wind to it. On our clock, six thousand years."
+        },
+        {
+          "id": "p3104",
+          "say": "It's where the world keeps what it can't lose, and almost never reads."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"And\": A square grey cartridge on the paper. Its shell lifts off: one reel, wound tight with dark tape.",
+        "4.3s On \"kilometre\": The tape is drawn out through a drive, across a small head, onto a second reel; along it run fine stripes of blue and coral patches, the hard disk's magnetic bits again. A counter runs the length: 1,000 M. A small calendar: 30 YEARS.",
+        "18.5s On \"wind\": The reels spin and spin, the wanted patch, ringed, still far down the tape. The clock tag: 6,000 YEARS.",
+        "23.6s On \"world\": An aisle of shelves holding thousands of cartridges, a robot arm travelling along it. Then the ladder: the tenth and lowest step. TAPE · 6,000 YEARS · 18 TB."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"And\": A square grey cartridge on the paper. Its shell lifts off: one reel, wound tight with dark tape.",
+          {
+            "part": "p3101"
+          }
+        ],
+        [
+          4.3,
+          "On \"kilometre\": The tape is drawn out through a drive, across a small head, onto a second reel; along it run fine stripes of blue and coral patches, the hard disk's magnetic bits again. A counter runs the length: 1,000 M. A small calendar: 30 YEARS.",
+          {
+            "part": "p3102"
+          }
+        ],
+        [
+          18.46,
+          "On \"wind\": The reels spin and spin, the wanted patch, ringed, still far down the tape. The clock tag: 6,000 YEARS.",
+          {
+            "part": "p3103"
+          }
+        ],
+        [
+          23.55,
+          "On \"world\": An aisle of shelves holding thousands of cartridges, a robot arm travelling along it. Then the ladder: the tenth and lowest step. TAPE · 6,000 YEARS · 18 TB.",
+          {
+            "part": "p3104"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1,000 M",
+        "30 YEARS",
+        "6,000 YEARS",
+        "TAPE · 6,000 YEARS · 18 TB"
+      ],
+      "composition": "The cartridge large and central at first; the aisle recedes in one clean perspective line.",
+      "purpose": "Tape: the bottom of the ladder, cheapest and slowest, for archives.",
+      "assumes": [
+        "Magnetic bits"
+      ],
+      "establishes": [
+        "A cartridge holds 18 TB on a kilometre of tape for 30 years without power",
+        "Reaching a file means winding: 6,000 years on the clock",
+        "Archives live on tape"
+      ],
+      "link": "Nine kinds of memory. A program sees none of them.",
+      "keep": [
+        "The same magnetic patches as the hard disk",
+        "The card reads 6,000 YEARS"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "virtual",
+      "title": "The one that is not there",
+      "short": "Virtual memory",
+      "start": 565.758,
+      "end": 585.216,
+      "category": "virtual",
+      "chapter": "virtual",
+      "camera": {
+        "shot": "One program card in front of the ladder",
+        "angle": "Three-quarter from above",
+        "move": "A slow push toward the program card, the ladder soft behind it",
+        "transition": "Cuts to the ladder, whole and lit"
+      },
+      "narration": [
+        {
+          "id": "p3201",
+          "say": "Nine kinds of memory. And a program sees none of them."
+        },
+        {
+          "id": "p3202",
+          "say": "The operating system hands every program one simple, endless-looking memory, and quietly moves the real data up and down the ladder behind it."
+        },
+        {
+          "id": "p3203",
+          "say": "That's the tenth kind. Virtual memory: the one that isn't really there."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Nine\": The whole ladder, nine cards standing. In front of it, a program, shown as a card with its real logo. The card faces away from the ladder.",
+        "7.8s On \"endless-looking\": From the card runs one long, smooth, even strip of memory, numbered along its edge, running off the frame. Behind it, thin lines join pieces of the strip to where they really are: most to the RAM step, a few to the SSD step. Small tiles, pages, hop between the two steps without the strip changing at all.",
+        "14.9s On \"tenth\": A tenth card stands up, not on any step but in front of the ladder, drawn in outline only: VIRTUAL MEMORY · AS BIG AS IT PRETENDS."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Nine\": The whole ladder, nine cards standing. In front of it, a program, shown as a card with its real logo. The card faces away from the ladder.",
+          {
+            "part": "p3201"
+          }
+        ],
+        [
+          7.85,
+          "On \"endless-looking\": From the card runs one long, smooth, even strip of memory, numbered along its edge, running off the frame. Behind it, thin lines join pieces of the strip to where they really are: most to the RAM step, a few to the SSD step. Small tiles, pages, hop between the two steps without the strip changing at all.",
+          {
+            "part": "p3202"
+          }
+        ],
+        [
+          14.91,
+          "On \"tenth\": A tenth card stands up, not on any step but in front of the ladder, drawn in outline only: VIRTUAL MEMORY · AS BIG AS IT PRETENDS.",
+          {
+            "part": "p3203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "VIRTUAL MEMORY · AS BIG AS IT PRETENDS"
+      ],
+      "composition": "The smooth strip crosses the lower third of the frame; the ladder behind it; the thin lines fan up from one to the other.",
+      "purpose": "The tenth kind: the single simple memory a program is shown, mapped onto the real ladder.",
+      "assumes": [
+        "The nine cards"
+      ],
+      "establishes": [
+        "A program sees one simple memory",
+        "The operating system maps it onto RAM and the SSD and moves pages between them"
+      ],
+      "link": "Usually you never notice it.",
+      "keep": [
+        "The strip stays smooth while the pages move",
+        "The tenth card is an outline"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "swap",
+      "title": "Six minutes becomes four days",
+      "short": "The freeze",
+      "start": 585.216,
+      "end": 603.05,
+      "category": "virtual",
+      "chapter": "virtual",
+      "camera": {
+        "shot": "The RAM and SSD steps of the ladder",
+        "angle": "Three-quarter from above",
+        "move": "Close on the two steps; a small push on the clock tag as it turns",
+        "transition": "Stays"
+      },
+      "narration": [
+        {
+          "id": "p3301",
+          "say": "Usually you never notice."
+        },
+        {
+          "id": "p3302",
+          "say": "Until RAM fills up, and pieces of your programs get pushed down to the SSD. Six minutes becomes four days."
+        },
+        {
+          "id": "p3303",
+          "say": "That is the moment your computer freezes."
+        },
+        {
+          "id": "p3304",
+          "say": "Close a few programs, and it is six minutes again."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Usually\": The RAM step, comfortably half full of page tiles, pages hopping in and out easily.",
+        "2.7s On \"fills\": More programs open, each a card with its logo, each pouring tiles onto the RAM step until it is full to the edge. The oldest tiles are pushed off it, down onto the SSD step. A program asks for one of them: the clock tag over the request turns from 6 MINUTES to 4 DAYS.",
+        "12.5s On \"freezes\": The core, far up the ladder: its strip is one long pale stretch of waiting. Every program card greys and stops.",
+        "13.3s On \"Close\": Three program cards close and their tiles vanish from the RAM step. The pushed-down tiles hop back up, the clock tag turns back to 6 MINUTES, and every card regains its colour."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Usually\": The RAM step, comfortably half full of page tiles, pages hopping in and out easily.",
+          {
+            "part": "p3301"
+          }
+        ],
+        [
+          2.72,
+          "On \"fills\": More programs open, each a card with its logo, each pouring tiles onto the RAM step until it is full to the edge. The oldest tiles are pushed off it, down onto the SSD step. A program asks for one of them: the clock tag over the request turns from 6 MINUTES to 4 DAYS.",
+          {
+            "part": "p3302"
+          }
+        ],
+        [
+          12.54,
+          "On \"freezes\": The core, far up the ladder: its strip is one long pale stretch of waiting. Every program card greys and stops.",
+          {
+            "part": "p3303"
+          }
+        ],
+        [
+          13.29,
+          "On \"Close\": Three program cards close and their tiles vanish from the RAM step. The pushed-down tiles hop back up, the clock tag turns back to 6 MINUTES, and every card regains its colour.",
+          {
+            "part": "p3304"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "6 MINUTES",
+        "4 DAYS",
+        "WAITING"
+      ],
+      "composition": "The RAM step above and left, the SSD step below and right, the falling tiles between them.",
+      "purpose": "The clock pays off on something every viewer has felt: a full RAM and a frozen computer.",
+      "assumes": [
+        "Virtual memory",
+        "RAM is 6 minutes, SSD is 4 days"
+      ],
+      "establishes": [
+        "When RAM is full, pages move to the SSD",
+        "Each one then costs 4 days instead of 6 minutes: the freeze"
+      ],
+      "link": "So that is all of them.",
+      "keep": [
+        "The tag turns from 6 MINUTES to 4 DAYS"
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-whole-ladder",
+      "title": "Every memory in a computer",
+      "short": "The whole ladder",
+      "start": 603.05,
+      "end": 629.295,
+      "category": "close",
+      "chapter": "close",
+      "hero": true,
+      "camera": {
+        "shot": "The whole ladder, every card standing",
+        "angle": "Three-quarter from above",
+        "move": "A slow rise from the lowest step to the top, with the byte; ends wide",
+        "transition": "Pulls back"
+      },
+      "narration": [
+        {
+          "id": "p3401",
+          "say": "So that is every memory in a computer."
+        },
+        {
+          "id": "p3402",
+          "say": "A ring of transistors. A leaking bucket. A trapped electron. A patch of magnetism."
+        },
+        {
+          "id": "p3403",
+          "say": "Each one faster and smaller than the one below it, or slower and vaster than the one above."
+        },
+        {
+          "id": "p3404",
+          "say": "None of them is the best. Together, they build a machine that almost never has to wait."
+        },
+        {
+          "id": "p3405",
+          "pause": "The byte reaches the register; the clock ticks once.",
+          "seconds": 1
+        },
+        {
+          "id": "p3406",
+          "say": "Almost."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"So\": The whole ladder in full colour, ten cards, each step with its hardware.",
+        "3.9s On \"ring\": Four small insets light in turn beside their steps: the ring, the bucket, the island, the magnetic patch.",
+        "10.2s On \"faster\": The coral byte from the opening starts on the lowest step and climbs: tape, hard disk, SSD, RAM, cache. At each step the clock tag over it shows that step's time, shrinking from 6,000 YEARS toward seconds.",
+        "19.2s On \"Together\": It lands in a register on the top step. The clock: 1 SECOND. The core beside it pulses once.",
+        "25.3s On \"Almost\": The clock ticks once more. Hold on the ladder."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"So\": The whole ladder in full colour, ten cards, each step with its hardware.",
+          {
+            "part": "p3401"
+          }
+        ],
+        [
+          3.9,
+          "On \"ring\": Four small insets light in turn beside their steps: the ring, the bucket, the island, the magnetic patch.",
+          {
+            "part": "p3402"
+          }
+        ],
+        [
+          10.17,
+          "On \"faster\": The coral byte from the opening starts on the lowest step and climbs: tape, hard disk, SSD, RAM, cache. At each step the clock tag over it shows that step's time, shrinking from 6,000 YEARS toward seconds.",
+          {
+            "part": "p3403"
+          }
+        ],
+        [
+          19.21,
+          "On \"Together\": It lands in a register on the top step. The clock: 1 SECOND. The core beside it pulses once.",
+          {
+            "part": "p3404"
+          }
+        ],
+        [
+          25.25,
+          "On \"Almost\": The clock ticks once more. Hold on the ladder.",
+          {
+            "part": "p3406"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1 SECOND"
+      ],
+      "composition": "The ladder as in \"the-ladder\", now full. The byte and its clock tag are the only things moving.",
+      "purpose": "The close: all ten in one picture, the four ways of holding a bit, and the opening clock again.",
+      "assumes": [
+        "All ten cards"
+      ],
+      "establishes": [
+        "Every kind of memory is a different trade of speed for size",
+        "Together they hide most of the wait"
+      ],
+      "link": "Ends the video on the clock it began with.",
+      "keep": [
+        "Ten cards",
+        "The byte climbs from the lowest step to the top",
+        "The last reading is 1 SECOND"
+      ],
+      "thumb": 0.5
+    }
+  ],
+  "entities": [
+    {
+      "id": "paper",
+      "name": "Paper",
+      "means": "the ground of every scene: warm cream paper under soft light, no grid; real 3D hardware stands on it with soft shadows"
+    },
+    {
+      "id": "clock",
+      "name": "The clock",
+      "means": "a white tag that reads a time on the human scale (1 SECOND, 6 MINUTES, 4 DAYS, 1 YEAR, 6,000 YEARS), sometimes with the real time small under it; it turns over like a flap display when the time changes"
+    },
+    {
+      "id": "byte",
+      "name": "The byte",
+      "means": "one small coral cube: the piece of data being fetched; it travels the road in the hook and climbs the whole ladder at the end"
+    },
+    {
+      "id": "strip",
+      "name": "Working / waiting strip",
+      "means": "a bar under a processor: a coral sliver for the time it works, a long pale stretch for the time it waits",
+      "states": [
+        "mostly waiting",
+        "mostly working",
+        "all waiting"
+      ]
+    },
+    {
+      "id": "road",
+      "name": "The road",
+      "means": "the long pale road of the hook, the memories standing along it at their distances from the core"
+    },
+    {
+      "id": "ladder",
+      "name": "The ladder",
+      "means": "a staircase of ten steps, each lower and wider than the one above; every kind of memory ends as hardware on a step with its card",
+      "states": [
+        "empty",
+        "filling",
+        "upper half dark",
+        "full"
+      ]
+    },
+    {
+      "id": "card",
+      "name": "Memory card",
+      "means": "the card standing on a step of the ladder: the memory's name, its time on the clock, its size",
+      "states": [
+        "blank",
+        "turned over"
+      ]
+    },
+    {
+      "id": "power-line",
+      "name": "Power line",
+      "means": "a thin coral line feeding the upper steps of the ladder",
+      "states": [
+        "live",
+        "dark"
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Processor core",
+      "means": "one core with its lid off: a charcoal die, blue blocks of logic, gold bond pads; a coral pulse crosses it once per step"
+    },
+    {
+      "id": "registers",
+      "name": "Registers",
+      "means": "sixteen long trays of 64 cells inside the core, beside an adder"
+    },
+    {
+      "id": "ring",
+      "name": "The ring",
+      "means": "one register or cache bit: transistors wired in a ring, a coral charge circling in it"
+    },
+    {
+      "id": "die",
+      "name": "Processor die",
+      "means": "the whole chip with its lid off: four cores, an L1 in each, an L2 beside each, one shared L3 sheet, on a package with gold pads"
+    },
+    {
+      "id": "motherboard",
+      "name": "Motherboard",
+      "means": "a board in real detail: the processor in its socket, two RAM sticks, an SSD, a tiny firmware chip, a power button at its edge, traces between them"
+    },
+    {
+      "id": "ram-stick",
+      "name": "RAM stick",
+      "means": "a memory stick in real detail: blue board, eight black chips with markings, gold contacts, the notch, clips"
+    },
+    {
+      "id": "bucket",
+      "name": "RAM cell",
+      "means": "one transistor beside a glass bucket of coral charge, with a white badge over it showing its bit",
+      "states": [
+        "full: 1",
+        "empty: 0",
+        "half: ?"
+      ]
+    },
+    {
+      "id": "graphics-card",
+      "name": "Graphics card",
+      "means": "a graphics card with its cooler lifted off: the GPU chip ringed by eight memory chips"
+    },
+    {
+      "id": "ai-chip",
+      "name": "AI chip package",
+      "means": "a large processor die on a silicon slab with six towers of stacked memory beside it, a metal stiffener and rows of capacitors round it",
+      "states": [
+        "closed",
+        "one tower lifted apart"
+      ]
+    },
+    {
+      "id": "model",
+      "name": "The model",
+      "means": "a wide field of tiny blue tiles, each a number: an AI model's weights"
+    },
+    {
+      "id": "rom-chip",
+      "name": "ROM chip",
+      "means": "a long old chip with two rows of legs; inside, a fixed grid of wires joined at some crossings"
+    },
+    {
+      "id": "firmware-chip",
+      "name": "Firmware chip",
+      "means": "the tiny eight-legged flash chip beside the processor that holds the firmware"
+    },
+    {
+      "id": "flash-cell",
+      "name": "Flash cell",
+      "means": "a transistor cut in half: gate, a small island inside a glassy wall, channel; coral electrons trapped on the island",
+      "states": [
+        "empty",
+        "charged",
+        "worn"
+      ]
+    },
+    {
+      "id": "ssd",
+      "name": "SSD",
+      "means": "an M.2 drive in real detail: controller, two flash chips, capacitors, gold edge connector"
+    },
+    {
+      "id": "hard-disk",
+      "name": "Hard disk",
+      "means": "a 3.5-inch drive with its lid off: cast case, mirror platter, clamp ring, arm and head, coral voice coil, magnets, ramp, ribbon cable",
+      "states": [
+        "still",
+        "spinning"
+      ]
+    },
+    {
+      "id": "lens",
+      "name": "Lens",
+      "means": "a round magnified view joined to a point by two fine lines; over a hard disk or tape it shows blue and coral patches of magnetism with arrows"
+    },
+    {
+      "id": "tape-cartridge",
+      "name": "Tape cartridge",
+      "means": "a square grey cartridge with one reel of dark tape; in a drive the tape runs across a head to a second reel",
+      "states": [
+        "closed",
+        "open",
+        "winding"
+      ]
+    },
+    {
+      "id": "program",
+      "name": "Program",
+      "means": "a running program, shown as a card with its real logo"
+    },
+    {
+      "id": "page",
+      "name": "Page",
+      "means": "a small tile of a program's memory, hopping between the RAM step and the SSD step"
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "The gap",
+        "text": "the-gap: the road with the five memories and their human-scale times; 33,000,000× behind it. Key frame drawn (1)."
+      },
+      {
+        "title": "The ladder",
+        "text": "the-ladder: ten steps building on the paper; returns in every card scene, at the midpoint and at the close."
+      },
+      {
+        "title": "Cache on the chip",
+        "text": "cache-levels: the die with four cores, L1, L2 and the shared L3. Key frame drawn (3)."
+      },
+      {
+        "title": "One bit of RAM",
+        "text": "ram-bucket: twenty glass buckets with their bit badges. Key frame drawn (2)."
+      },
+      {
+        "title": "Memory went up",
+        "text": "hbm-stack: the AI chip with six towers, one lifted apart, gold wires through it. Detailed key frame drawn (4)."
+      },
+      {
+        "title": "Pull the plug",
+        "text": "power-cut: the upper half of the ladder going grey."
+      },
+      {
+        "title": "The trap",
+        "text": "flash-cell: a flash cell cut in half, electrons crossing the wall and staying."
+      },
+      {
+        "title": "The hard disk",
+        "text": "hdd-machine: the drive with its lid off. Detailed key frame drawn (5)."
+      },
+      {
+        "title": "Tape",
+        "text": "tape: the cartridge open, the tape through the drive, the library aisle."
+      }
+    ],
+    "continuity": [
+      "The clock tag reads on the human scale everywhere: registers 1 second, L1 3 seconds, L2 12 seconds, L3 1 minute, RAM / VRAM / HBM 6 minutes, SSD 4 days, hard disk 1 year, tape 6,000 years.",
+      "Every kind ends as hardware on its step of the ladder with its card turned over; the ladder keeps what it has been given.",
+      "RAM, VRAM and HBM stand side by side on one level of the ladder.",
+      "Coral is always the bit, charge or data; blue is memory; charcoal is the processor and cases.",
+      "A press is shown on the thing pressed (a ring from the power button), never with a finger or hand.",
+      "No chapter headings or wordmark on screen; tags name parts and carry numbers, never the narration.",
+      "Every company or program appears by its real logo."
+    ],
+    "openQuestions": [
+      "\"Sixteen registers a program can name\" is the general-purpose set of a 64-bit x86 chip; a real core has many more (vector registers, hundreds of hidden physical ones).",
+      "\"Reads through all of them for a single word\" is true of the model's weights in broad terms; it leaves out caching and batching.",
+      "\"The only memory awake when you press the power button\" simplifies the start-up sequence (the processor has small built-in ROM too).",
+      "Tape at 6,000 years uses an average wind of about a minute; hard disk and SSD times are round figures (10 ms, 0.1 ms).",
+      "Cache as \"about half the chip\" is a round figure for a desktop processor."
+    ]
+  },
+  "brief": {
+    "topic": "Every type of computer memory, explained on one clock: slow the computer until one step takes one second, then show each memory (registers, cache, RAM, VRAM, HBM, ROM and firmware, flash and SSDs, hard disks, tape, virtual memory) by where it lives, how it physically holds one bit, its time on that clock and what it costs.",
+    "objective": "The viewer can name the ten kinds of memory, say how each one physically holds a bit, and explain why a computer needs all of them instead of one.",
+    "minutes": 15,
+    "language": "English",
+    "hook": {
+      "mode": "supplied",
+      "text": "Your computer finishes one step of work in a third of a nanosecond. That's too small to picture. So slow it down, until one step takes one second. On that clock, fetching a number from memory takes six minutes. From the SSD, four days. From a hard disk: a year."
+    },
+    "notes": [
+      "THE THREAD: one clock. One step of the processor = 1 second; every memory is given its time on that clock, and the numbers escalate from 1 second to 6,000 years. The clock tag closes every chapter.",
+      "EVERY KIND IN THREE BEATS, kept short (about a minute a kind): where it lives (real hardware), how it physically holds one bit (the close-up), its time on the clock and its price; then its card on the ladder.",
+      "THE MIDPOINT: pull the plug. Registers, cache, RAM, VRAM and HBM forget; ROM / firmware, flash, hard disk and tape remember.",
+      "THE PAYOFF: virtual memory and the freeze: when RAM is full, 6 minutes becomes 4 days.",
+      "THE LOOK: the model look. Cream paper, soft light, cobalt blue, coral, charcoal, a little gold; hardware as detailed 3D models (real parts: screws, contacts, markings, capacitors), white tags with fine leaders.",
+      "No chapter headings, no wordmark, no finger or hand; text on screen names parts and gives numbers, never repeats the narration.",
+      "Openings in the Veritasium / 3Blue1Brown manner: a surprising picture first, never a definition.",
+      "Real logos for every company and program shown."
+    ],
+    "facts": [
+      {
+        "statement": "One step (clock cycle) of a modern processor takes about 0.2–0.3 ns.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Typical access times: L1 cache about 1 ns, L2 about 4 ns, L3 about 15–20 ns, RAM about 100 ns, an NVMe SSD about 0.1 ms, a hard disk about 10 ms.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Light travels about 9 cm in 0.3 ns.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Cache and registers use static cells of six transistors a bit (SRAM).",
+        "status": "supplied"
+      },
+      {
+        "statement": "A DRAM cell is one transistor and one capacitor and is refreshed about every 64 ms.",
+        "status": "supplied"
+      },
+      {
+        "statement": "HBM stacks 8 or more DRAM dies joined by through-silicon vias, placed beside the processor on a silicon interposer.",
+        "status": "supplied"
+      },
+      {
+        "statement": "Flash stores charge on an insulated floating gate or charge trap, programmed at about 20 V, retaining data for about 10 years; TLC stores 3 bits a cell in 8 levels; 3D NAND exceeds 200 layers; consumer cells endure a few thousand rewrites.",
+        "status": "supplied"
+      },
+      {
+        "statement": "A 7,200 rpm 3.5-inch platter moves at over 100 km/h at its edge; the head flies a few nanometres above it.",
+        "status": "supplied"
+      },
+      {
+        "statement": "An LTO-9 cartridge holds 18 TB on about a kilometre of tape, with a shelf life of about 30 years.",
+        "status": "supplied"
+      }
+    ]
+  },
+  "voice": {
+    "engine": "kokoro",
+    "source": "narration",
+    "script": "",
+    "voice": "af_heart",
+    "speed": 0.82
+  }
+}
