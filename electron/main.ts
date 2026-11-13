@@ -42,6 +42,24 @@ let quitting = false;
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
+/**
+ * How the app started, step by step, in its own folder (%APPDATA%\Explanation Motion Studio\startup.log on Windows,
+ * ~/Library/Application Support/… on the Mac): written before the data folder is known, so a launch that ends
+ * before any window shows still says how far it got.
+ */
+function bootLog(msg: string) {
+  try {
+    const file = path.join(app.getPath('userData'), 'startup.log');
+    mkdirSync(path.dirname(file), { recursive: true });
+    appendFileSync(file, `${new Date().toISOString()} ${msg}\n`);
+  } catch { /* nowhere to write: nothing else to do */ }
+}
+process.on('uncaughtException', e => {
+  bootLog(`uncaught: ${e.stack ?? e}`);
+  try { dialog.showErrorBox('The studio hit an error', String(e.stack ?? e)); } catch { /* before ready */ }
+});
+process.on('unhandledRejection', e => bootLog(`unhandled rejection: ${(e as Error)?.stack ?? e}`));
+
 function readSettings(): Settings {
   try { return JSON.parse(readFileSync(SETTINGS(), 'utf8')) as Settings; } catch { return {}; }
 }
@@ -279,6 +297,9 @@ function openWindow() {
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   win.once('ready-to-show', () => win.show());
+  // ready-to-show never comes where the GPU process fails (some virtual machines, old graphics drivers): the window
+  // would stay hidden, holding the single-instance lock, and every later launch would quit at once without a word.
+  setTimeout(() => { if (!win.isDestroyed() && !win.isVisible()) { bootLog('ready-to-show did not come in 4 s: shown anyway'); win.show(); } }, 4000);
   // A page that dies (out of memory, a fatal error) takes its DevTools with it: why it ended, and what it said last,
   // go to renders/app-renderer.log, and it is offered again.
   const said: string[] = [];
@@ -419,13 +440,18 @@ async function start() {
   // Packaged, the icon is the bundle's; run from the checkout, Electron's own would show.
   if (!app.isPackaged) app.dock?.setIcon(path.resolve(__dirname, '..', 'build', 'icon.png'));
   paths = studioPaths();
+  bootLog(`code ${paths.code}, data ${paths.data ?? '(the checkout)'}`);
   const win = openWindow();
   try {
     if (paths.data) seedData(paths.data);
+    bootLog('starting the studio server');
     studioUrl = await startStudio(paths);
+    bootLog(`studio up at ${studioUrl}`);
     notifyEndedJobs(paths.data ?? paths.code);
     await win.loadURL(`${studioUrl}${FIRST_PAGE}`);
+    bootLog('first page loaded');
   } catch (e) {
+    bootLog(`did not start: ${(e as Error).stack ?? e}`);
     dialog.showErrorBox('The studio did not start', (e as Error).message);
     quitting = true;
     stopStudio();
@@ -433,7 +459,9 @@ async function start() {
   }
 }
 
+bootLog(`launch ${app.getVersion()} on ${process.platform} ${process.arch} (${process.getSystemVersion()}), from ${process.execPath}`);
 if (!app.requestSingleInstanceLock()) {
+  bootLog('another copy of the app is already running: handed over to it');
   app.quit();
 } else {
   // macOS can send these while the app is still starting (opened from the Finder, its Dock icon clicked), before a
@@ -441,8 +469,9 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', () => {
     if (!app.isReady()) return;
     const win = BrowserWindow.getAllWindows()[0];
-    if (win) { if (win.isMinimized()) win.restore(); win.focus(); } else openWindow();
+    if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } else openWindow();
   });
+  app.on('child-process-gone', (_e, d) => bootLog(`${d.type} process gone: ${d.reason} (exit ${d.exitCode})`));
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
   app.on('activate', () => { if (app.isReady() && !BrowserWindow.getAllWindows().length) openWindow(); });
   app.on('before-quit', () => { quitting = true; jobWatch?.close(); stopStudio(); });
