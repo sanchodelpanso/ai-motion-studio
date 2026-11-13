@@ -71,12 +71,12 @@ export interface ElevenQuota { used: number; limit: number; resets?: number }
 /** The VoiceStudio app's saved voice profiles (cloned and designed voices) and the engines it speaks with. */
 export interface StudioCatalog { voices: { id: string; name: string; language?: string }[]; models: string[] }
 
-export interface VoiceEngineStatus { ready: boolean; problems: { message: string; fix?: string }[]; voices: string[] }
+export interface VoiceEngineStatus { ready: boolean; problems: { message: string; fix?: string; install?: string }[]; voices: string[] }
 export interface VoicePreview { url: string; key: string; seconds: number }
 export interface VoiceStatus {
   engines?: Record<VoiceEngine, VoiceEngineStatus>;
   ready: boolean;
-  problems: { message: string; fix?: string }[];
+  problems: { message: string; fix?: string; install?: string }[];
   /** English voices in the downloaded pack. */
   voices: string[];
   job: VoiceJob | null;

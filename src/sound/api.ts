@@ -36,7 +36,7 @@ export interface SoundStatus {
   problem?: string;
   musicModel: string;
   effectsModel: string;
-  providers: Record<SoundProvider, { ready: boolean; problem?: string; musicModel: string; effectsModel: string }>;
+  providers: Record<SoundProvider, { ready: boolean; problem?: string; install?: string; musicModel: string; effectsModel: string }>;
   manifest: SoundManifest | null;
 }
 

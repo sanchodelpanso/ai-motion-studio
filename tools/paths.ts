@@ -15,6 +15,6 @@ export const RENDERS_DIR = path.join(DATA_ROOT, 'renders');
 
 /** What a process this one starts (an MCP server, the API process) needs to find the same data, ports and Node. */
 export function runtimeEnv(): Record<string, string> {
-  const keys = ['CS_MOTION_DATA', 'CS_MOTION_API_PORT', 'CS_MOTION_CACHE_DIR', 'CS_MOTION_URL', 'ELECTRON_RUN_AS_NODE', 'VOICE_TTS_DIR'];
+  const keys = ['CS_MOTION_DATA', 'CS_MOTION_API_PORT', 'CS_MOTION_CACHE_DIR', 'CS_MOTION_URL', 'ELECTRON_RUN_AS_NODE', 'VOICE_TTS_DIR', 'CS_MOTION_TOOLS_DIR'];
   return Object.fromEntries(keys.flatMap(k => process.env[k] ? [[k, process.env[k]!]] : []));
 }

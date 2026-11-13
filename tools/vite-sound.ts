@@ -35,7 +35,7 @@ export function soundApi(): Plugin {
           return reply(res, 200, {
             ready, ...(!ready && { problem: 'Set up a local or ElevenLabs generator. Uploads work without either.' }), musicModel: MUSIC_MODEL, effectsModel: EFFECTS_MODEL,
             providers: {
-              local: { ready: !localProblems.length, ...(localProblems.length && { problem: localProblems.join(' ') }), musicModel: MUSIC_MODEL, effectsModel: EFFECTS_MODEL },
+              local: { ready: !localProblems.length, ...(localProblems.length && { problem: localProblems.join(' '), install: 'stable-audio' }), musicModel: MUSIC_MODEL, effectsModel: EFFECTS_MODEL },
               elevenlabs: { ready: !elevenProblem, ...(elevenProblem && { problem: elevenProblem }), musicModel: ELEVEN_MUSIC_MODEL, effectsModel: ELEVEN_EFFECTS_MODEL },
             },
             manifest: await readSoundManifest(board),

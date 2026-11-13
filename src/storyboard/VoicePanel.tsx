@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { openSetup, type SetupId } from './setup-api.ts';
 import { Copy, Play, RefreshCw, Square } from 'lucide-react';
 import { CLONED_VOICE, DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, MIN_CLONE_SECONDS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, isClonedVoice, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import { ElevenVoiceSettings, approveCharacters, recordingBudget } from './ElevenVoice.tsx';
@@ -503,7 +504,9 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             </div>
           )}
           {status?.job && !job && <p className="hint">{status.job.kind === 'preview' ? tr('A voice preview is being generated.') : `The voice-over for “${status.job.board}” is being spoken.`}</p>}
-          {engineStatus && !engineStatus.ready && engineStatus.problems.map(p => <p key={p.message} className="error">{p.message}{p.fix && <> {tr('Run')} <code>{p.fix}</code>.</>}</p>)}
+          {engineStatus && !engineStatus.ready && engineStatus.problems.map(p => <p key={p.message} className="error">{p.message}
+            {p.install ? <> <button type="button" className="btn compact" onClick={() => openSetup(p.install as SetupId)}>{tr('Install…')}</button></>
+              : p.fix && <> {tr('Run')} <code>{p.fix}</code>.</>}</p>)}
           {statusError && <p className="error">{statusError}</p>}
           {error && <p className="error">{error}</p>}
           {last?.error && !job && <p className="error">{last.error}</p>}

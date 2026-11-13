@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { tr } from '../i18n/index.ts';
+import { openSetup } from './setup-api.ts';
 import { effectId, soundApi, soundUrl, type SoundProvider, type SoundStatus } from '../sound/api.ts';
 import { pad2, timecode, type StoryboardDoc } from './types.ts';
 
@@ -43,7 +44,8 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
           <button role="radio" aria-checked={provider === 'local'} onClick={() => setProvider('local')}>{tr('Local · Stable Audio 3')}</button>
           <button role="radio" aria-checked={provider === 'elevenlabs'} onClick={() => setProvider('elevenlabs')}>{tr('ElevenLabs')}</button>
         </div>
-        {selected && !selected.ready && <p className="hint warn-text">{selected.problem}</p>}
+        {selected && !selected.ready && <p className="hint warn-text">{selected.problem}
+          {selected.install && <> <button type="button" className="btn compact" onClick={() => openSetup('stable-audio')}>{tr('Install…')}</button></>}</p>}
         {!status && <p className="hint warn-text">{statusError || tr('Checking audio generation…')}</p>}
       </div>
 

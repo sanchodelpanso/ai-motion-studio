@@ -16,17 +16,30 @@ import os from 'node:os';
 import path from 'node:path';
 import type { GeneratedRead, SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } from '../src/voice/api.ts';
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
-import { DATA_ROOT, RENDERS_DIR, ROOT } from './paths.ts';
+import { RENDERS_DIR, ROOT } from './paths.ts';
+import { besideData, packaged } from './local-runtime.ts';
 import { hold } from './busy.ts';
 import { dubFolder } from '../src/storyboard/dub.ts';
 
 export type { SpokenClip, VoiceManifest };
 
 /** Beside the checkout (where scripts/setup-voice.sh puts it), or in the desktop app's data folder. */
-export const voiceDir = () => path.resolve(process.env.VOICE_TTS_DIR || (DATA_ROOT === ROOT ? path.join(ROOT, '..', 'voice-tts') : path.join(DATA_ROOT, 'voice-tts')));
+export const voiceDir = () => path.resolve(process.env.VOICE_TTS_DIR || besideData('voice-tts'));
 export const voicePython = () => process.env.VOICE_TTS_PYTHON
   || (process.platform === 'win32' ? path.join(voiceDir(), '.venv', 'Scripts', 'python.exe') : path.join(voiceDir(), '.venv', 'bin', 'python'));
 export const VOICE_MODEL = VOICE_MODELS.kokoro;
+/**
+ * Kokoro runs on MLX on Apple Silicon, and on PyTorch (on the CPU) everywhere else: Windows, Intel Macs, Linux.
+ * VOICE_TTS_BACKEND picks one by hand (with VOICE_TTS_DIR naming its environment) to try the other on a Mac.
+ */
+export const voiceBackend = (): 'mlx' | 'torch' => {
+  const set = process.env.VOICE_TTS_BACKEND;
+  if (set === 'mlx' || set === 'torch') return set;
+  return process.platform === 'darwin' && process.arch === 'arm64' ? 'mlx' : 'torch';
+};
+/** Kokoro's own weights and voices, which the PyTorch backend reads; the MLX one reads mlx-community's copy. */
+export const TORCH_KOKORO = { repo: 'hexgrad/Kokoro-82M', rev: 'f3ff3571791e39611d31c381e3a41a3af07b4987' };
+const kokoroRepo = () => voiceBackend() === 'torch' ? TORCH_KOKORO.repo : VOICE_MODEL;
 export const DEFAULT_VOICE = 'af_heart';
 const RUNNER = path.join(ROOT, 'tools', 'voice', 'kokoro.py');
 /** XTTS-v2 pins its own torch and transformers, so it has an environment of its own beside the MLX one. */
@@ -37,17 +50,23 @@ const XTTS_LANGUAGES = ['en', 'es', 'fr', 'de', 'it', 'pt', 'pl', 'tr', 'ru', 'n
 const xttsLanguage = (code?: string) => { const c = code?.toLowerCase() === 'zh' ? 'zh-cn' : code?.toLowerCase(); return c && XTTS_LANGUAGES.includes(c) ? c : undefined; };
 /** coqui-tts keeps XTTS-v2 in the Hugging Face cache; older releases kept it in their own folder. */
 const XTTS_REPO = 'tts-hub/XTTS-v2', XTTS_LEGACY = path.join(os.homedir(), 'Library', 'Application Support', 'tts', 'tts_models--multilingual--multi-dataset--xtts_v2');
-/** The desktop app's own weights (VOICE_TTS_HF_HOME), read offline, or the Hugging Face cache setup-voice.sh fills. */
-const HF_HOME = process.env.VOICE_TTS_HF_HOME || process.env.HF_HOME;
-const HUB = HF_HOME ? path.join(HF_HOME, 'hub') : path.join(os.homedir(), '.cache', 'huggingface', 'hub');
+/**
+ * The voice's own Hugging Face cache, read offline: the weights the desktop app ships (VOICE_TTS_HF_HOME), or those the
+ * setup page downloaded beside the voice environment (tools/setup.ts). Else the cache setup-voice.sh fills.
+ */
+export const voiceHfHome = () => process.env.VOICE_TTS_HF_HOME || (existsSync(path.join(voiceDir(), 'hf', 'hub')) ? path.join(voiceDir(), 'hf') : undefined);
+const hub = () => {
+  const home = voiceHfHome() || process.env.HF_HOME;
+  return home ? path.join(home, 'hub') : path.join(os.homedir(), '.cache', 'huggingface', 'hub');
+};
 
 /** A storyboard's voice-over: renders/voice/<board>/, with the track named after the board. */
 export const boardVoiceDir = (board: string) => path.join(RENDERS_DIR, 'voice', board);
 /** A dub's audio, inside its board's voice-over folder (src/storyboard/dub.ts). */
 export const dubVoiceDir = (board: string, dub: string) => path.join(boardVoiceDir(board), dubFolder(dub));
 
-const snapshots = (model = VOICE_MODEL) => {
-  const dir = path.join(HUB, `models--${model.replace('/', '--')}`, 'snapshots');
+const snapshots = (model = kokoroRepo()) => {
+  const dir = path.join(hub(), `models--${model.replace('/', '--')}`, 'snapshots');
   try { return readdirSync(dir).filter(s => !s.startsWith('.')).map(s => path.join(dir, s)); } catch { return []; }
 };
 
@@ -55,7 +74,8 @@ const snapshots = (model = VOICE_MODEL) => {
 export function listVoices(): string[] {
   const names = new Set<string>();
   for (const s of snapshots()) {
-    try { readdirSync(path.join(s, 'voices')).forEach(f => f.endsWith('.safetensors') && names.add(f.replace(/\.safetensors$/, ''))); } catch { /* not downloaded */ }
+    // mlx-community's pack holds .safetensors, Kokoro's own (the PyTorch backend's) .pt.
+    try { readdirSync(path.join(s, 'voices')).forEach(f => /\.(safetensors|pt)$/.test(f) && names.add(f.replace(/\.(safetensors|pt)$/, ''))); } catch { /* not downloaded */ }
   }
   return [...names].sort();
 }
@@ -63,7 +83,10 @@ export function listVoices(): string[] {
 /** The voices that speak English; the others need phonemizers the setup does not install. */
 export const englishVoices = () => listVoices().filter(v => /^[ab][fm]_/.test(v));
 
-export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string; fix?: string }[] {
+/** What stops a voice: why, the command that fixes it in a checkout, and the setup page's item that installs it. */
+export interface VoiceProblem { message: string; fix?: string; install?: 'kokoro' }
+
+export function voiceProblems(engine: VoiceEngine = 'kokoro'): VoiceProblem[] {
   // ElevenLabs runs in the cloud: it needs its key, not a Mac or a Python environment.
   if (engine === 'elevenlabs') return elevenProblems();
   // The narrator's own voice needs a microphone, nothing installed.
@@ -74,7 +97,14 @@ export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string
   const shipped = process.env.VOICE_TTS_ENGINES?.split(',');
   if (shipped && !shipped.includes(engine)) return [{ message: `This build of the app speaks with ${shipped.map(e => e[0].toUpperCase() + e.slice(1)).join(', ')} only.` }];
   const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : engine === 'silero' ? 'npm run voice:setup:silero' : engine === 'xtts' ? 'npm run voice:setup:xtts' : 'npm run voice:setup';
-  if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Local voice generation needs a Mac with Apple Silicon.' }];
+  if (engine === 'kokoro') {
+    // Installed from the setup page on any computer (tools/setup.ts); a checkout on Apple Silicon can also run setup-voice.sh.
+    const fix = !packaged() && voiceBackend() === 'mlx' ? setup : undefined;
+    if (!existsSync(voicePython())) return [{ message: 'Kokoro, the local voice, is not installed yet.', fix, install: 'kokoro' }];
+    if (!listVoices().length) return [{ message: 'The Kokoro weights and voices are not downloaded.', fix, install: 'kokoro' }];
+    return [];
+  }
+  if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'This voice needs a Mac with Apple Silicon. Kokoro speaks on any computer.' }];
   if (engine === 'xtts') {
     if (!existsSync(xttsPython())) return [{ message: `The XTTS-v2 environment is not installed at ${path.dirname(path.dirname(xttsPython()))}.`, fix: setup }];
     const downloaded = [...snapshots(XTTS_REPO), XTTS_LEGACY].some(dir => existsSync(path.join(dir, 'model.pth')));
@@ -88,7 +118,6 @@ export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string
   if (engine === 'silero') {
     return [];
   }
-  if (!listVoices().length) return [{ message: 'The Kokoro weights and voices are not downloaded.', fix: setup }];
   return [];
 }
 
@@ -297,8 +326,14 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
 
 type VoiceEvent = { event: 'ready' } | { event: 'clip'; id: string; seconds: number; speed: number };
 
-const speak = (job: object, signal: AbortSignal | undefined, xtts: boolean, onEvent: (e: VoiceEvent) => void) =>
-  pythonJob(xtts ? xttsPython() : voicePython(), xtts ? XTTS_RUNNER : RUNNER, job, { signal, setup: `npm run voice:setup${xtts ? ':xtts' : ''}`, onEvent, explain });
+function speak(job: object, signal: AbortSignal | undefined, xtts: boolean, onEvent: (e: VoiceEvent) => void) {
+  if (xtts) return pythonJob(xttsPython(), XTTS_RUNNER, job, { signal, setup: 'npm run voice:setup:xtts', onEvent, explain });
+  const hf = voiceHfHome();
+  return pythonJob(voicePython(), RUNNER, { ...job, backend: voiceBackend() }, {
+    signal, setup: packaged() ? 'the installer in Settings › This computer' : 'npm run voice:setup', onEvent, explain,
+    ...(hf && { env: { HF_HOME: hf, HF_HUB_OFFLINE: '1' } }),
+  });
+}
 
 function explain(tail: string[]) {
   const text = tail.join('\n');

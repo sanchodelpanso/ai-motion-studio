@@ -1,15 +1,14 @@
 // The motion graph's render page (mg-render.html) in headless Chrome, on this checkout's dev server: one page, opened
 // when first asked for and kept, for tools that draw a sequence or a component.
-import { existsSync } from 'node:fs';
 import type { Browser, Page } from 'playwright';
+import { browserExecutable } from '../browser-path.ts';
 import { ensureStudio } from '../studio-server.ts';
 
-const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 let browser: Browser | undefined, page: Promise<Page> | undefined;
 
 async function open(): Promise<Page> {
   const url = await ensureStudio(), { chromium } = await import('playwright');
-  browser ??= await chromium.launch({ executablePath: process.env.CHROME_PATH || (existsSync(MAC_CHROME) ? MAC_CHROME : undefined) });
+  browser ??= await chromium.launch({ executablePath: browserExecutable() });
   const p = await browser.newPage({ viewport: { width: 1000, height: 600 } }), errors: string[] = [];
   p.on('pageerror', e => errors.push(e.message));
   await p.goto(`${url}/mg-render.html`);

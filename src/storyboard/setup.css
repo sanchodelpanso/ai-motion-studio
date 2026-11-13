@@ -1,0 +1,46 @@
+/* This computer (SetupPanel.tsx): what the studio runs, what is here, installers and their output. Portalled to
+   <body>, so nothing here leans on a page's own scope. */
+.modal.setup-modal { width: min(640px, 100%); gap: 14px; }
+.setup-modal header > div { display: grid; gap: 3px; min-width: 0; }
+.setup-modal header small { font-size: var(--text-caption); }
+.setup-modal .icon-button { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid transparent; border-radius: 7px;
+  background: none; color: var(--muted); cursor: pointer; }
+.setup-modal .icon-button:hover { border-color: var(--line); color: var(--ink); }
+.setup-modal .icon-button .glyph { width: 16px; height: 16px; }
+
+.setup-group-title { margin-bottom: 7px; font-family: var(--mono); font-size: var(--text-label); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+.setup-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.setup-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 64px;
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); cursor: default; }
+.setup-row.selected { border-color: var(--control-line); }
+.setup-row.placeholder { min-height: 64px; opacity: .4; }
+.setup-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
+.setup-row.ready .setup-dot { background: var(--ok); }
+.setup-row.missing .setup-dot { background: var(--warning); }
+.setup-row.failed .setup-dot { background: var(--err); }
+.setup-row.running .setup-dot { background: var(--motion); animation: setup-pulse 1.2s ease-in-out infinite; }
+@keyframes setup-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .setup-row.running .setup-dot { animation: none; } }
+
+.setup-row-text { display: grid; gap: 2px; min-width: 0; }
+.setup-row-name { display: flex; align-items: baseline; gap: 8px; font-size: var(--text-ui); font-weight: 600; color: var(--ink); }
+.setup-row-state { font-family: var(--mono); font-size: var(--text-label); font-weight: 400; color: var(--muted); }
+.setup-row.ready .setup-row-state { color: var(--ok); }
+.setup-row.missing .setup-row-state { color: var(--warning); }
+.setup-row.failed .setup-row-state { color: var(--err); }
+.setup-row.running .setup-row-state { color: var(--motion); }
+.setup-row-purpose { font-size: var(--text-caption); color: var(--muted); }
+.setup-row-detail { overflow: hidden; font-family: var(--mono); font-size: var(--text-label); color: var(--faint); text-overflow: ellipsis; white-space: nowrap; }
+/* A fixed width: the row never shifts as its button turns from Install to Stop to Repair. */
+.setup-row-action { display: grid; justify-items: end; gap: 3px; width: 84px; }
+.setup-row-action .btn { min-width: 74px; text-align: center; font-size: var(--text-caption); text-decoration: none; color: inherit; }
+.setup-row-action .btn.primary { color: var(--accent-ink); }
+.setup-row-size { font-family: var(--mono); font-size: var(--text-micro); color: var(--faint); }
+
+.setup-log { height: 132px; margin: 0; padding: 9px 11px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line-soft); border-radius: 8px;
+  background: #101215; font: var(--text-label)/1.5 var(--mono); color: var(--muted); white-space: pre-wrap; word-break: break-all; }
+.setup-error { min-height: 1.4em; margin: -4px 0 0; font-size: var(--text-caption); color: var(--err); }
+.setup-modal footer small { font-size: var(--text-label); }
+
+/* Settings › This computer: one line, opening the setup page. */
+.settings-computer-row { cursor: pointer; }

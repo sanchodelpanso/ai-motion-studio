@@ -15,6 +15,7 @@ import { showDollars, usd } from '../agents/spend.ts';
 import { ENGINE_LABEL, useEngine, type EngineChoice } from '../storyboard/engine.tsx';
 import { inTime, RunUse, useMeters } from '../storyboard/meters.tsx';
 import { PerspectivesHost, openPerspectives } from '../looks/PerspectiveOverview.tsx';
+import { SetupHost } from '../storyboard/SetupPanel.tsx';
 import { chatApi, type ChatState } from './api.ts';
 import { onChatInsert, onChatInsertAsked, onOpenChat, onOpenChatAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
@@ -58,6 +59,7 @@ export function ChatDock() {
     </button>
     {open && createPortal(<ChatDrawer scope={scope} onClose={close} />, document.body)}
     <PerspectivesHost />
+    <SetupHost />
   </>;
 }
 

@@ -1,8 +1,9 @@
 // Lays out what the desktop app ships, for one platform: electron/stage/<os>-<arch>/
 //   studio/  the code the studio runs (tools, src, mcp, pages) with node_modules installed for that platform
 //   seed/    the look library, copied into the user's data folder on first launch; no storyboards, no renders of them
-//   bin/     the agents' CLIs (claude, codex, agy) and, on a Mac, static ffmpeg and ffprobe
-//   voice/   Kokoro's Python, weights and English voices (Mac, Apple Silicon only)
+//   bin/     the agents' CLIs (claude, codex, agy) when staged for this machine, static ffmpeg and ffprobe, and uv,
+//            which the setup page installs Kokoro and Stable Audio 3 with (tools/setup.ts)
+//   voice/   Kokoro's Python, weights and English voices (Mac, Apple Silicon only; elsewhere the setup page installs it)
 //   browsers/ Playwright's headless Chromium, for rendering without Google Chrome (when staging for this machine)
 // electron-builder takes them as resources (package.json "build.extraResources").
 //
@@ -138,6 +139,46 @@ if (os === 'mac') {
     const missing = ['libx264', 'libwebp_anim', 'h264_videotoolbox', 'aac'].filter(e => !encoders.includes(` ${e} `));
     if (missing.length) throw new Error(`The staged ffmpeg has no ${missing.join(', ')}.`);
   }
+} else if (os === 'win') {
+  // BtbN's static GPL build (libx264, AAC), as tools/setup.ts downloads it when missing. Unpacked with bsdtar, which
+  // reads zips on a Mac and on Windows alike.
+  if (arch !== 'x64') throw new Error('Windows builds are x64 only (BtbN, LiteRT).');
+  const dir = path.join(CACHE, 'ffmpeg-win-x64');
+  if (!['ffmpeg.exe', 'ffprobe.exe'].every(t => existsSync(path.join(dir, t)))) {
+    console.log('Downloading a static ffmpeg for Windows…');
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    const zip = path.join(dir, 'ffmpeg.zip'), unpacked = path.join(dir, 'x');
+    run('curl', ['-fsSL', '-o', zip, 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip']);
+    mkdirSync(unpacked);
+    run('tar', ['-xf', zip, '-C', unpacked]);
+    const [top] = readdirSync(unpacked);
+    for (const t of ['ffmpeg.exe', 'ffprobe.exe']) cpSync(path.join(unpacked, top, 'bin', t), path.join(dir, t));
+    rmSync(unpacked, { recursive: true, force: true });
+    rmSync(zip);
+  }
+  for (const t of ['ffmpeg.exe', 'ffprobe.exe']) cpSync(path.join(dir, t), path.join(binOut, t));
+}
+
+// uv, pinned (tools/local-runtime.ts UV_VERSION downloads the same one when it is missing): the setup page makes
+// Kokoro's and Stable Audio 3's Python environments with it, on any platform.
+{
+  const UV_VERSION = readFileSync(path.join(ROOT, 'tools', 'local-runtime.ts'), 'utf8').match(/UV_VERSION = '([\d.]+)'/)[1];
+  const target = { 'mac-arm64': 'aarch64-apple-darwin', 'mac-x64': 'x86_64-apple-darwin', 'win-x64': 'x86_64-pc-windows-msvc', 'linux-x64': 'x86_64-unknown-linux-gnu', 'linux-arm64': 'aarch64-unknown-linux-gnu' }[`${os}-${arch}`];
+  const zip = os === 'win', uv = zip ? 'uv.exe' : 'uv', dir = path.join(CACHE, `uv-${UV_VERSION}-${target}`);
+  if (!existsSync(path.join(dir, uv))) {
+    console.log(`Downloading uv ${UV_VERSION} for ${target}…`);
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    const archive = path.join(dir, zip ? 'uv.zip' : 'uv.tar.gz');
+    run('curl', ['-fsSL', '-o', archive, `https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/uv-${target}.${zip ? 'zip' : 'tar.gz'}`]);
+    run('tar', ['-xf', archive, '-C', dir]);
+    // The Windows zip holds uv.exe at its top; the tarballs a folder named after the target.
+    if (!zip) cpSync(path.join(dir, `uv-${target}`, 'uv'), path.join(dir, 'uv'));
+    rmSync(archive);
+  }
+  cpSync(path.join(dir, uv), path.join(binOut, uv));
+  if (!zip) chmodSync(path.join(binOut, uv), 0o755);
 }
 
 // Kokoro, the one local voice the app ships: Apple Silicon only (MLX), small enough for a 16 GB Mac. Qwen3-TTS and

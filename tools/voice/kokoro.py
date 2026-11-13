@@ -1,7 +1,8 @@
-"""Speaks narration clips with Kokoro or Qwen3-TTS on MLX (mlx-audio). Run by tools/voice.ts, which writes one JSON job
-to stdin and reads one JSON object per line from stdout.
+"""Speaks narration clips with Kokoro or Qwen3-TTS on MLX (mlx-audio), or Kokoro on PyTorch (hexgrad's kokoro package:
+Windows, Intel Macs, Linux). Run by tools/voice.ts, which writes one JSON job to stdin and reads one JSON object per
+line from stdout.
 
-  job:    {"model", "voice", "speed", "lang", "fit"?: max speed,
+  job:    {"model", "voice", "speed", "lang", "backend"?: "mlx" | "torch", "fit"?: max speed,
            "clips": [{"id", "text", "out", "slot"?}]}
   events: {"event": "ready"} · {"event": "clip", "id", "seconds", "speed"}
 
@@ -18,6 +19,11 @@ import wave
 
 import numpy as np
 
+# Run as a script, this folder comes first on sys.path, and this file is named kokoro.py: `from kokoro import …` would
+# import it instead of hexgrad's package (the PyTorch backend). Nothing is imported from this folder.
+_here = os.path.dirname(os.path.abspath(__file__))
+sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.curdir) != _here]
+
 
 def short_espeak_data():
     """espeak-ng keeps its data path in a 160-byte buffer and silently falls back to a path that does not exist. Inside
@@ -33,7 +39,8 @@ def short_espeak_data():
         return
     short = os.path.join(os.path.expanduser("~"), ".cache", f"ems-espeak-{version('espeakng-loader')}", "espeak-ng-data")
     if len(short) >= 120:
-        short = os.path.join("/tmp", f"ems-espeak-{os.getuid()}-{version('espeakng-loader')}", "espeak-ng-data")
+        # Windows has no getuid; its home folder is short enough not to get here.
+        short = os.path.join("/tmp", f"ems-espeak-{getattr(os, 'getuid', lambda: 0)()}-{version('espeakng-loader')}", "espeak-ng-data")
     if not os.path.isfile(os.path.join(short, "phontab")):
         staging = f"{short}.{os.getpid()}"
         shutil.copytree(data, staging, copy_function=shutil.copyfile)
@@ -45,12 +52,33 @@ def short_espeak_data():
 
 
 short_espeak_data()
-import mlx.core as mx  # noqa: E402
-from mlx_audio.tts.utils import load_model  # noqa: E402
 
-# MLX keeps freed buffers for reuse, and the cache grows with each clip: three 50-second clips peaked at 7.6 GB, too
-# much for an 8 GB Mac. Capped, they peak at 3.7 GB and speak as fast.
-mx.set_cache_limit(256 * 1024 * 1024)
+# Kokoro's own weights and voices, for the PyTorch backend (the MLX one reads mlx-community's copy named in the job).
+TORCH_REPO = "hexgrad/Kokoro-82M"
+
+
+def load_mlx(model_path):
+    import mlx.core as mx
+    from mlx_audio.tts.utils import load_model
+
+    # MLX keeps freed buffers for reuse, and the cache grows with each clip: three 50-second clips peaked at 7.6 GB, too
+    # much for an 8 GB Mac. Capped, they peak at 3.7 GB and speak as fast.
+    mx.set_cache_limit(256 * 1024 * 1024)
+    return load_model(model_path=model_path)
+
+
+class TorchKokoro:
+    """Kokoro on PyTorch, on the CPU: 82M parameters speak faster than real time without a GPU."""
+    sample_rate = 24000
+
+    def __init__(self, lang):
+        from kokoro import KModel, KPipeline
+        self.pipeline = KPipeline(lang_code=lang, repo_id=TORCH_REPO, model=KModel(repo_id=TORCH_REPO).eval())
+
+    def generate(self, text, voice, speed, lang_code=None):
+        for result in self.pipeline(text, voice=voice, speed=speed):
+            if result.audio is not None:
+                yield type("Part", (), {"audio": result.audio.detach().cpu().numpy()})()
 
 
 def emit(**event):
@@ -140,8 +168,11 @@ def main():
     if engine == "silero":
         model = load_silero_model(job.get("voice", "mykyta")) if job.get("clips") else None
         rate = 24000
+    elif job.get("clips") and engine == "kokoro" and job.get("backend") == "torch":
+        model = TorchKokoro(job["lang"])
+        rate = model.sample_rate
     elif job.get("clips"):
-        model = load_model(model_path=job["model"])
+        model = load_mlx(job["model"])
         rate = model.sample_rate
     else:
         rate = 24000

@@ -9,11 +9,13 @@ export interface PythonJobOptions<E> {
   onEvent(event: E): void;
   /** What went wrong, from the last lines the runner printed. */
   explain?(tail: string[]): string;
+  /** More of the runner's environment (the voice's own Hugging Face cache). */
+  env?: NodeJS.ProcessEnv;
 }
 
-export function pythonJob<E>(python: string, script: string, job: object, { signal, setup, onEvent, explain }: PythonJobOptions<E>) {
+export function pythonJob<E>(python: string, script: string, job: object, { signal, setup, onEvent, explain, env }: PythonJobOptions<E>) {
   return new Promise<void>((resolve, reject) => {
-    const child = spawn(python, [script], { env: { ...process.env, PYTHONUNBUFFERED: '1', TOKENIZERS_PARALLELISM: 'false', ...(process.env.VOICE_TTS_HF_HOME && { HF_HOME: process.env.VOICE_TTS_HF_HOME, HF_HUB_OFFLINE: '1' }) }, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(python, [script], { env: { ...process.env, PYTHONUNBUFFERED: '1', TOKENIZERS_PARALLELISM: 'false', ...(process.env.VOICE_TTS_HF_HOME && { HF_HOME: process.env.VOICE_TTS_HF_HOME, HF_HUB_OFFLINE: '1' }), ...env }, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     const tail: string[] = [];
     let settled = false, buffer = '';
     const finish = (fn: () => void) => { if (!settled) { settled = true; process.off('exit', kill); signal?.removeEventListener('abort', onAbort); fn(); } };

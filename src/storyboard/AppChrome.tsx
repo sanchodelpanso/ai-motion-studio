@@ -12,6 +12,7 @@ import { QuotaMeter } from './meters.tsx';
 import { EngineMenu } from './engine.tsx';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { APP_ICON, APP_NAME, sections, type Section } from './nav.ts';
+import { openSetup, setupApi, type SetupItem } from './setup-api.ts';
 
 
 /** The studio's icon and name; it goes to the storyboards. */
@@ -103,6 +104,24 @@ function LocalModelsCheck() {
   </>;
 }
 
+/** One line for this computer's tools: how many are missing, opening the setup page (SetupPanel.tsx). */
+function ComputerRow({ items, failed, onOpen }: { items: SetupItem[] | null; failed: boolean; onOpen(): void }) {
+  const missing = items?.filter(i => i.state === 'missing') ?? [], needed = missing.filter(i => i.group === 'needed');
+  const state = !items ? (failed ? 'unknown' : 'checking') : needed.length ? 'missing' : missing.length ? 'login' : 'ready';
+  return <div className={`settings-provider-row settings-computer-row ${state}`} onClick={onOpen}>
+    <div className="settings-provider-info">
+      <span className="settings-provider-name" title={tr('ffmpeg, a browser for rendering, Claude Code, Kokoro voice, Stable Audio 3')}>{tr('Tools the studio runs')}</span>
+      <span className={`settings-provider-state-tag ${state}`}>
+        {!items ? (failed ? tr('Could not check') : tr('Checking…'))
+          : !missing.length ? tr('All installed')
+          : needed.length ? tr('{n} needed missing', { n: needed.length }) : tr('{n} optional not installed', { n: missing.length })}
+      </span>
+    </div>
+    <button type="button" className={`settings-auth-btn ${needed.length ? 'primary' : 'secondary'}`} onClick={e => { e.stopPropagation(); onOpen(); }}
+      title={tr('See what is installed and install what is missing')}>{missing.length ? tr('Set up') : tr('Open')}</button>
+  </div>;
+}
+
 /** Settings that belong to this browser (or the desktop app): the interface language, AI providers and API keys. */
 export function SettingsMenu() {
   const [authModal, setAuthModal] = useState<ProviderStatus['id'] | null>(null);
@@ -112,6 +131,11 @@ export function SettingsMenu() {
   const [failed, setFailed] = useState({ providers: false, keys: false });
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
   const [dollars, setDollars] = useState(showDollars());
+  const [computer, setComputer] = useState<SetupItem[] | null>(null);
+  const [computerFailed, setComputerFailed] = useState(false);
+  const loadComputer = useCallback(async () => {
+    try { setComputer((await setupApi.status()).items); setComputerFailed(false); } catch { setComputerFailed(true); }
+  }, []);
   useEffect(() => onShowDollars(() => setDollars(showDollars())), []);
 
   const loadProviders = useCallback(async (fresh = false) => {
@@ -154,6 +178,7 @@ export function SettingsMenu() {
           if ((e.currentTarget as HTMLDetailsElement).open) {
             void loadProviders(true);
             void loadKeys();
+            void loadComputer();
           }
         }}
       >
@@ -177,6 +202,18 @@ export function SettingsMenu() {
           </label>}
 
           <LocalModelsCheck />
+
+          <div className="settings-divider" />
+
+          <div className="settings-providers-header">
+            <span className="settings-section-title">{tr('This computer')}</span>
+          </div>
+          <div className="settings-providers-list">
+            <ComputerRow items={computer} failed={computerFailed} onOpen={() => {
+              if (detailsRef.current) detailsRef.current.open = false;
+              openSetup();
+            }} />
+          </div>
 
           <div className="settings-divider" />
 

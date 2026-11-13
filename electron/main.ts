@@ -9,7 +9,7 @@
 //
 // Built to electron/app/main.cjs (npm run app:main); packaged with electron-builder (npm run dist:mac, dist:win).
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { appendFileSync, cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, watch, writeFileSync, type FSWatcher } from 'node:fs';
+import { appendFileSync, cpSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, watch, writeFileSync, type FSWatcher } from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import { app, BrowserWindow, dialog, Menu, Notification, shell, type MenuItemConstructorOptions } from 'electron';
@@ -105,14 +105,24 @@ function configureBundledBinaries() {
   if (!app.isPackaged) return;
   // The packaged app is 2D only for now: the 3D features need Blender installed and are not ready (src/storyboard/features.ts).
   process.env.VITE_CS_MOTION_NO_3D = '1';
-  // Kokoro's Python, weights and voices (scripts/stage-app.mjs, Apple Silicon only), the one local voice shipped.
+  // Kokoro is the one local voice the app speaks with (the others need more memory than it is built for). The Apple
+  // Silicon app ships it (scripts/stage-app.mjs); elsewhere it is installed from Settings › This computer.
+  process.env.VOICE_TTS_ENGINES = 'kokoro';
   const voice = path.join(process.resourcesPath, 'voice'), python = path.join(voice, 'python', 'bin', 'python3');
   if (existsSync(python)) {
-    Object.assign(process.env, { VOICE_TTS_PYTHON: python, VOICE_TTS_HF_HOME: path.join(voice, 'hf'), VOICE_TTS_ENGINES: 'kokoro', CS_MOTION_PYTHON: python });
+    Object.assign(process.env, { VOICE_TTS_PYTHON: python, VOICE_TTS_HF_HOME: path.join(voice, 'hf'), CS_MOTION_PYTHON: python });
   }
-  // Playwright's headless Chromium, for rendering where Google Chrome is not installed.
+  // Playwright's headless Chromium, for rendering where Google Chrome is not installed. A Windows app staged on a Mac
+  // has an empty folder here, and renders in Edge (tools/browser-path.ts).
   const browsers = path.join(process.resourcesPath, 'browsers');
-  if (existsSync(browsers)) process.env.PLAYWRIGHT_BROWSERS_PATH = browsers;
+  if (existsSync(browsers) && readdirSync(browsers).length) process.env.PLAYWRIGHT_BROWSERS_PATH = browsers;
+  // What the setup page installs (tools/setup.ts): out of the data folder in Documents, which OneDrive or iCloud may
+  // sync. Its ffmpeg and uv go on PATH for everything the app starts.
+  const tools = process.platform === 'win32' && process.env.LOCALAPPDATA
+    ? path.join(process.env.LOCALAPPDATA, DATA_FOLDER_NAME, 'tools') : path.join(app.getPath('userData'), 'tools');
+  process.env.CS_MOTION_TOOLS_DIR = tools;
+  const own = [path.join(tools, 'studio-tools', 'ffmpeg'), path.join(tools, 'studio-tools', 'uv')].filter(d => existsSync(d));
+  if (own.length) process.env.PATH = `${own.join(path.delimiter)}${path.delimiter}${process.env.PATH || ''}`;
 }
 
 /**
