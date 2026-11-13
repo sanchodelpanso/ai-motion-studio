@@ -9535,10 +9535,184 @@
         "start": 4.07,
         "end": 27.94,
         "text": "Put the look’s key light here.\n[Light: the look's key light (its shadow-casting sun) tried shining from (0.425, 0.280, 0.861), 26° round from +z toward +x, 16° above the ground; the look has it from (0.050, 0.992, -0.116), 157° round from +z toward +x, 83° above the ground. A direction is the unit vector from the scene to the light. Scene seven-languages; take the-tap@ch. Set this direction in the look's code.]",
-        "at": 1794522997214
+        "at": 1794522997214,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The key light now comes from where you set it (26° round from the front toward the right, 16° up), so the shadows fall long behind the parts."
+        }
+      },
+      {
+        "id": "mwe8h6eh7tkg",
+        "n": 169,
+        "start": 31.66,
+        "end": 32.66,
+        "text": "remove thos perpendicular lines and zoom in into i yellow cell to show alu mechanics\n[Area: x 34–69%, y 18–76% of the frame; take the-tap@ch]",
+        "at": 1794529409705,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The gold columns between the pads and the lifted package are gone, and so are its balls once it turns see-through, so nothing floats in front of the die. The camera goes on into Core 1 and its ALU."
+        }
+      },
+      {
+        "id": "mwe8nvzeb96k",
+        "n": 170,
+        "start": 37.4,
+        "end": 38.4,
+        "text": "once we land on alu scematics explanation lets use pure flat view with cream background use mixute of such style for abstract topics explanations\n[Area: x 1–84%, y 1–100% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "image": "refs/screenshot-2026-11-13-at-01-27-49-1794529695304.png",
+        "images": [
+          "refs/screenshot-2026-11-13-at-01-27-49-1794529695304.png",
+          "refs/screenshot-2026-11-12-at-20-20-02-1794529695315.png"
+        ],
+        "at": 1794529722794,
+        "done": {
+          "at": 1794531053233,
+          "reply": "Once the camera is square-on to the ALU, the frame turns into the cream page and the die's view draws in to a blueprint sheet (blue, fine grid, white drawing, a title block). The switches, A, B, ADD/SUBTRACT and RESULT play on it with the path in coral, through the flicker, until the camera pulls out."
+        }
+      },
+      {
+        "id": "mwe8r4msn27d",
+        "n": 171,
+        "start": 11.77,
+        "end": 12.77,
+        "text": "lets revise pcb, so its closer to thisand add such effect when touch reaches pcb\n[Area: x 48–61%, y 29–74% of the frame; covers callout \"t-c\", callout \"t-cpp\", beam \"beam\"; take the-tap@ch]",
+        "image": "refs/image-1794529810652.png",
+        "images": [
+          "refs/image-1794529810652.png",
+          "refs/image-1794529848790.png"
+        ],
+        "at": 1794529873972,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The board is now slate-teal with fine traces, gold test pads and a gold contact block, and denser black chips. When the like reaches the SoC, orange pulses run out along the traces, twice."
+        }
+      },
+      {
+        "id": "mwe8rma7656a",
+        "n": 172,
+        "start": 11.77,
+        "end": 12.77,
+        "text": "remove c++, c is enough\n[Area: x 55–67%, y 7–21% of the frame; covers callout \"t-c\", callout \"t-cpp\"; take the-tap@ch]",
+        "at": 1794529896847,
+        "done": {
+          "at": 1794531053233,
+          "reply": "C++ is gone; C alone points at the SoC."
+        }
+      },
+      {
+        "id": "mwe8ss80tqag",
+        "n": 173,
+        "start": 17.53,
+        "end": 18.53,
+        "text": "lets make that glowing signal line is straight from scrren to assembly, meaning 1st part shoudl be on the same line as second part going from c to assembly, to make it cpu and assembly gsm unit shoud be aligned on 1 line\n[Area: x 46–76%, y 22–62% of the frame; covers callout \"t-c\", callout \"t-cpp\", callout \"t-asm\", beam \"beam\"; take the-tap@ch]",
+        "at": 1794529951201,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The SoC now sits where the like button, the SoC and the modem fall on one straight line, so the line runs straight from the screen through the chip to the modem."
+        }
+      },
+      {
+        "id": "mwe8uq3mccry",
+        "n": 174,
+        "start": 23.18,
+        "end": 24.18,
+        "text": "dont cast shadow from signal line\n[Area: x 35–44%, y 64–70% of the frame; covers beam \"beam\"; take the-tap@ch]",
+        "at": 1794530041763,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The like's line casts no shadow any more."
+        }
+      },
+      {
+        "id": "mwe8w2wsmxql",
+        "n": 175,
+        "start": 16.31,
+        "end": 17.31,
+        "text": "for more interesting picture could we tear down phone to more layer like on this iamge\n[Area: x 27–80%, y 5–98% of the frame; covers callout \"t-swift\", callout \"t-c\", callout \"t-cpp\", callout \"t-asm\", beam \"beam\", beam \"road\"; take the-tap@ch]",
+        "image": "refs/image-1794530103721.png",
+        "images": [
+          "refs/image-1794530103721.png"
+        ],
+        "at": 1794530105020,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The phone now comes apart into five layers like your picture: display, frame, logic board, battery, and the back with its modules."
+        }
+      },
+      {
+        "id": "mwe8ymsi5mif",
+        "n": 176,
+        "start": 59.72,
+        "end": 60.72,
+        "text": "remove this text\n[Area: x 7–29%, y 10–20% of the frame; take the-tap@ch]",
+        "at": 1794530224098,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The STACK heading is gone."
+        }
+      },
+      {
+        "id": "mwe8zlieezcf",
+        "n": 177,
+        "start": 66.65,
+        "end": 67.65,
+        "text": "this is too boring visuals\n[Area: x 6–43%, y 19–93% of the frame; take the-tap@ch]",
+        "at": 1794530269094,
+        "done": {
+          "at": 1794531053233,
+          "reply": "The stack now starts from a chip at its foot. Its floors drop in with a bounce onto a spine, each shows its languages' real logos (a family as a row), and on \"Follow your like back up\" your like climbs from the chip, lighting each floor."
+        }
+      },
+      {
+        "id": "mwe90e5nmn2g",
+        "n": 178,
+        "start": 37.7,
+        "end": 38.7,
+        "text": "no need of this on screen text\n[Area: x 1–35%, y 7–33% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "at": 1794530306219,
+        "done": {
+          "at": 1794531053233,
+          "reply": "Removed."
+        }
+      },
+      {
+        "id": "mwe90ssxog1f",
+        "n": 179,
+        "start": 47.25,
+        "end": 48.25,
+        "text": "pointless text\n[Area: x 2–33%, y 28–52% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "at": 1794530325201,
+        "done": {
+          "at": 1794531053233,
+          "reply": "Removed."
+        }
+      },
+      {
+        "id": "mwe91dyqsxbq",
+        "n": 180,
+        "start": 52.89,
+        "end": 53.89,
+        "text": "pointless text so far text with number is completly pointless on screen\n[Area: x 3–37%, y 27–53% of the frame; covers silicon \"silicon\"; take the-tap@ch]",
+        "at": 1794530352626,
+        "done": {
+          "at": 1794531053233,
+          "reply": "Removed. Chapter 1 has no numbered notes now; the picture carries it."
+        }
+      },
+      {
+        "id": "mwe92tgpn3go",
+        "n": 181,
+        "start": 24.97,
+        "end": 25.97,
+        "text": "remove signal line and start to zoom into chip as its narrated\n[Area: x 38–83%, y 4–95% of the frame; covers callout \"t-swift\", callout \"t-c\", callout \"t-cpp\", callout \"t-asm\", beam \"beam\"; take the-tap@ch]",
+        "at": 1794530419369,
+        "done": {
+          "at": 1794531053233,
+          "reply": "On \"And\" both lines fade, and on \"chip\" the camera starts into the chip as it's said (the tags clear, the other layers turn see-through)."
+        }
       }
     ],
-    "lastNote": 168
+    "lastNote": 181
   },
   "review": {
     "findings": [],

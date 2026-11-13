@@ -33,6 +33,8 @@ function build(p) {
 function update(g, p, ch) {
   const u = g.userData, d = Math.max(0, Math.min(1, ch.draw ?? 0)) * u.L, f = Math.max(0, Math.min(1, ch.from ?? 0)) * u.L;
   const quiet = Math.max(0, Math.min(1, ch.quiet ?? 0));
+  // light casts no shadow (creator, 2026-11-13): kept off every frame, whatever the runtime set after build
+  if (!u.noShadow) { u.noShadow = true; g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); }
   u.core.opacity = 1 - quiet * .8; u.halo.opacity = .28 * (1 - quiet);
   // fully quiet: gone (inside the chip, where it would cross the close-ups as a band)
   g.visible = quiet < .99;

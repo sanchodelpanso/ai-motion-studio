@@ -25,7 +25,7 @@ const OUT = path.join(ROOT, 'renders/v3-desk');
 // silicon and the memory table lie on the paper in front of the row; the stack left; the rack right.
 export const DESK = {
   phone: { x: 100, z: 0 },                     // the phone lying for the tap (72 × 150); standing, its bottom edge at z 75
-  spread: 100,                                 // one layer's step back along the phone's depth when it is apart
+  spread: 60,                                  // one layer's step back along the phone's depth when it is apart (five layers)
   explode: [-8, 58, -26],                      // (v3, unused by the phone now)
   silicon: { x: 250, z: 175 },                 // the die's detail view (220 × 160), on the paper front-right of the phone
   memory: { x: 520, z: 140 },                  // the memory table, right of the silicon
@@ -42,7 +42,8 @@ export const DESK = {
   numeral: { x: 570, z: 80 },                 // where a chapter's big numeral is printed, right of the memory table
 };
 // ── The phone's geometry, mirrored from phone.js (layerPose and the stand), so takes can find any point of it ──
-export const PHONE = { W: 72, L: 150, LEAN: Math.PI / 2, HOVER: 10, BASE: { bottom: 0, board: 6.2, display: 10 }, BACK: { bottom: 2, board: 1, display: 0 }, CHIP: [10, -48] };
+// five layers (creator, 2026-11-13); CHIP puts the like button, the SoC and the modem on one straight line when apart
+export const PHONE = { W: 72, L: 150, LEAN: Math.PI / 2, HOVER: 10, BASE: { bottom: 0, battery: 0, board: 6.2, frame: 0, display: 10 }, BACK: { bottom: 4, battery: 3, board: 2, frame: 1, display: 0 }, CHIP: [-3.75, -22.1] };
 export const ease = (k) => { const e = Math.max(0, Math.min(1, k)); return 1 - Math.pow(1 - e, 3); };
 export const eio = (k) => { const e = Math.max(0, Math.min(1, k)); return e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2; };
 /** A point of one layer of the phone ([x, y, z] in the lying phone's own mm) on the desk, for stand and open (phone.js). */
@@ -77,7 +78,8 @@ export const TYPES = {
     params: { spread: { kind: 'number', default: 100, about: 'one layer\'s step back along the phone\'s depth when apart (mm)' }, title: { kind: 'text', default: '' }, channel: { kind: 'text', default: '' } },
     channels: {
       stand: num(0, '0 lying screen up, 1 standing upright on its bottom edge, hovering 10 mm above the paper, its screen toward +z'),
-      open: num(0, '0 whole, 1 apart along its depth: the display stays in front, the board slides back one spread, the bottom layer two (a diagonal row seen from the front three-quarter)'),
+      open: num(0, '0 whole, 1 apart along its depth into five layers: display, frame, logic board, battery, bottom (each one spread further back; a diagonal row seen from the front three-quarter)'),
+      pulse: num(0, '0 → 1 orange pulses run out from the SoC along the board\'s traces (the tap reaching the board)'),
       chip: num(0, 'the SoC\'s top package lifts straight off along the board\'s normal, faint gold columns from pads to balls (0 on, 1 off: the die bare among the pads)'),
       dieOut: num(0, 'over 0.5 the die is gone from the SoC (drawn out as the silicon part)'),
       memOut: num(0, 'over 0.5 the memory package is gone (drawn out as the memory part)'),
@@ -299,8 +301,7 @@ export const LAYER_TAGS = (o = {}) => {
   const bez = phonePoint('display', [-34.5, 11, 40], o);
   return [
     tagAt('t-swift', 'swift-logo', 'Swift', [bez[0] - 34, bez[1] - 8, bez[2] + 6], [bez[0] - 1, bez[1], bez[2]]),
-    tagAt('t-c', 'c-logo-2', 'C', top('boardTop', -42), P3('soc')),
-    tagAt('t-cpp', 'c-logo', 'C++', top('boardTop', 30), P3('soc')),
+    tagAt('t-c', 'c-logo-2', 'C', top('boardTop', -10), P3('soc')),
     tagAt('t-asm', '', 'Assembly', top('bottomTop', 10), P3('modem')),
   ];
 };

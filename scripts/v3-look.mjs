@@ -24,8 +24,8 @@ export const PALETTE = {
   signal: '#ff6a3d', signalHot: '#ffa27f', signalSoft: '#ffd6c4', hero: '#ff6a3d', heroSide: '#d94f28',
   net: '#2fd3b0', netHot: '#a6f3e0',
   wrong: '#d9473b', wrongSoft: '#f3c9c2', right: '#3a9a63', rightSoft: '#cfe8d6', blue: '#4f7fae', blueSoft: '#d3e0ee',
-  // hardware as the video paints it: a muted green board with gold traces and pads, slate case, charcoal chips
-  board: '#4c5f45', boardSide: '#36452f', boardRim: '#5b7152', trace: '#c9b27c', mask: '#47593f', via: '#d8c48f', pad: '#d9b876',
+  // hardware: a slate-teal board with fine traces and gold pads (the creator's board picture, 2026-11-13), slate case, charcoal chips
+  board: '#3e5250', boardSide: '#2b3a39', boardRim: '#4d6461', trace: '#5f7c78', mask: '#3a4d4b', via: '#a3b8b3', pad: '#cfae68',
   alu: '#cfd2d4', aluSide: '#a3a8ab', aluDark: '#7c8287', glass: '#dfe5e6', bezel: '#17191b',
   case: '#69757b', caseSide: '#535e64',
   siliconSide: '#3f4550', coreSide: '#7f8894', memorySide: '#9a9fa6', batterySide: '#33363c', partSide: '#141518',

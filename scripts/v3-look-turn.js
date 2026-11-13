@@ -56,7 +56,9 @@ function bpBox(c, x, y, w, h, o) {
 // ridges): paper-cut layers of blue with a rough lit relief (below); a second plane
 // over it only darkens where something shades it, so every object keeps its close soft shadow. The sun stands high and a
 // little behind; a small studio round the desk gives the hardware real reflections, so metal and plastic read rich.
-const __SUN2 = new THREE.Vector3(30, 600, -70).normalize();
+// the key light low from the front right (creator, 2026-11-13, set with the light tool: 26° round from +z toward +x,
+// 16° above the ground), so shadows fall long behind the parts
+const __SUN2 = new THREE.Vector3(.425, .280, .861).normalize();
 function setup(scene, renderer) {
   scene.background = new THREE.Color(P.paperEdge);
   scene.fog = new THREE.Fog(P.paperEdge, TUNE.fogNear, TUNE.fogFar);
