@@ -40,6 +40,8 @@ export const DESK = {
   inset: { x: 360, z: -212 },                  // the phone inset (72 × 150), upper right
   datacentre: { x: 640, z: -150 },             // the data-centre inset (120 × 80), far right
   numeral: { x: 570, z: 80 },                 // where a chapter's big numeral is printed, right of the memory table
+  alu: { x: 900, z: 900 },                     // Core 1's logic-gate cascade at its own scale, far out on clear paper (reached through the die)
+  tower: { x: 100, z: 0 },                     // the stack as an exploded tower, where the phone lay; the phone lies on its top
 };
 // ── The phone's geometry, mirrored from phone.js (layerPose and the stand), so takes can find any point of it ──
 // five layers (creator, 2026-11-13); CHIP puts the like button, the SoC and the modem on one straight line when apart
@@ -122,6 +124,25 @@ export const TYPES = {
     about: 'The data centre: three plain charcoal server units stacked, hovering on the paper (the creator\'s second picture), status LEDs blinking; the middle one slides out as a drawer when the like arrives.',
     size: [120, 80], params: { w: { kind: 'number', default: 120 }, d: { kind: 'number', default: 80 } },
     channels: { lit: num(0, '0 → 1 the like has arrived: the middle unit slides out as a drawer, its inside and LEDs glowing teal'), blink: num(0, 'the clock its status LEDs blink on (seconds; drive it linearly through a take): each LED its own deterministic rhythm') },
+  },
+  gates: {
+    about: 'Core 1\'s arithmetic unit as a logic-gate cascade (the creator\'s reference, 2026-11-13): a sage slab in three tiers stepping down along +x, eight input switches (coral on, slate off), cream gates (AND, XOR, AND, OR), gold ADD and SUB units, the RESULT display with orange LED digits, coral traces between them; ink dimension lines and two small schematics on the paper round it. 260 × 130, 30 high.',
+    size: [260, 130], params: {},
+    channels: {
+      build: num(1, '0 → 1 the tiers rise, the parts drop in, the traces draw'),
+      path: num(0, 'the open path 0 → 3, lit orange as it travels: switches → gates, gates → the chosen unit, unit → RESULT'),
+      a: num(-1, 'the value on flag A (-1 none)'), b: num(-1, 'the value on flag B (-1 none)'), res: num(-1, 'RESULT\'s digits (-1 none)'),
+      op: num(0, '0 ADD, 1 SUB: the unit the path opens into'), pat: num(0, '0 → 1 switches 2 and 4 flip (the pattern that turns add into subtract)'),
+      flip: num(0, '0 → 1 curved coral arrows over the two switches that flip'),
+    },
+  },
+  tower: {
+    about: 'The stack as an exploded tower (the creator\'s reference, 2026-11-13): a board with the chip at its front corner; machine code (charcoal block), assembly (slate slab), C, C++ and Rust (terracotta blocks side by side), then managed, JS / TS, Python and SQL as clear glass slabs outlined in ink; the GPU a tall slate-blue tower at the far end. 150 × 270 board, long along z; the top floor\'s top at 138, room for the phone to lie on it.',
+    size: [150, 270], params: {},
+    channels: {
+      built: num(8, 'the board then each floor drops in, 0 → 8'), gpu: num(1, '0 → 1 the GPU rises'),
+      lit: num(-1, 'how high the like has climbed (mm over the paper): floors passed get a coral ring round their top'),
+    },
   },
   silicon: {
     about: 'The processor\'s silicon as a detail view on the paper: six CPU cores (Core 1 and Core 2 readable datapaths: eight INPUT cells, slots A and B, ADD, SUBTRACT, RESULT), a cache band, and the GPU, a block of tiny identical cores.',

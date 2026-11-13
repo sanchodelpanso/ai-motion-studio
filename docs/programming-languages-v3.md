@@ -199,3 +199,10 @@ The creator picked the final look from three references: their 10 s animated tea
 - **Tags** (`callout.js`): logo + name in a thin rounded box on a cream card, flat to the screen, a thin line to a dot.
 - **Server** (`datacentre.js`): three plain charcoal units; `lit` slides the middle one out as a drawer glowing teal. The road (`beam` with `col: 'net'`) rises beside the stack into the drawer.
 - **Overlay** (`scripts/v3-takes.mjs`): notes in dark ink on cream cards (`leadOn` holds a leader until its camera arrives, leaders have a cream halo); the stack's floors filled in the anatomy page's muted colours.
+
+Later the same day: no blueprint on blue anywhere. Blueprint marks are only extra ink on the cream paper. Abstract mechanisms are 3D isometric illustrations standing on cream, reached through the camera.
+
+- **ALU** (`gates.js`, at `DESK.alu`, far out on clear paper): the creator's "3D logic gate cascade" reference. A sage slab in three tiers, eight switches (coral on, slate off), cream gates, gold ADD/SUB, a RESULT display with LED digits, coral trace bundles. Channels: `build`, `path` 0→3, `a`/`b`/`res`, `op`, `pat`, `flip`. Ink dimension lines and two gate schematics lie on the paper round it.
+- **Into the core and out** (overlay `iris` panel): the paper's cream opens as a circle from Core 1 at the micro view, the camera cuts to the cascade under it, and the cream clears. On "Nobody" it comes back, the camera cuts to the micro view, and the cream closes into Core 1 before the pull-out.
+- **Stack** (`tower.js`, at `DESK.tower`, where the phone lay): the creator's exploded-tower reference. Board and chip, machine code, assembly, C/C++/Rust, glass managed/JS-TS/Python/SQL, and the GPU tower. The phone closes, lifts (`at.y`) and lies on top as the floors drop in (`built` 0→8). The `climb` beam runs from the chip to the like button, and `lit` rings each floor as the like passes it.
+- **Ground** (`v3-look-turn.js`): the paper writes no depth, and the shadow plane has a depth offset. Only 0.03 mm apart, they fought in the depth buffer on wide shots, so shadows flickered in bands.

@@ -190,8 +190,11 @@ function setup(scene, renderer) {
   // the wallpapers know the frame's size and drift a touch with the camera's aim, so the world moves over them
   paper.onBeforeRender = (rd, sc, cam) => { const u = paper.material.uniforms; rd.getDrawingBufferSize(u.res.value); const t = cam.position; u.drift.value.set(t.x * .12, -t.z * .06).multiplyScalar(u.res.value.y / 900); };
   paper.rotation.x = -Math.PI / 2; paper.position.y = -.08; paper.userData.ground = true;
+  // the paper writes no depth and the shade over it is pushed toward the eye: 0.03 mm apart they fought in the depth
+  // buffer on wide shots (near 1 mm, a metre out the depth's step is ~0.06 mm) and the shadows came and went in bands
+  paper.material.depthWrite = false; paper.renderOrder = -10;
   scene.add(paper);
-  const shade = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ color: new THREE.Color(P.shadow), opacity: TUNE.shadow, depthWrite: false }));
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ color: new THREE.Color(P.shadow), opacity: TUNE.shadow, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -6 }));
   shade.rotation.x = -Math.PI / 2; shade.position.y = -.05; shade.receiveShadow = true; shade.userData.ground = true; shade.userData.flat = true;
   scene.add(shade);
 }

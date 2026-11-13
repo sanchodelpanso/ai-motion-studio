@@ -248,83 +248,32 @@ function polyPart(c, pts, f) {
   for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + l >= L) { const g = (L - acc) / Math.max(1e-6, l); c.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * g, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * g); break; } c.lineTo(pts[i][0], pts[i][1]); acc += l; }
   c.stroke();
 }
-const BP = '#4a6e98', BPW = '#eef3f9', P0 = [1, 0, 1, 1, 0, 0, 1, 0], P1 = [1, 0, 0, 1, 1, 0, 1, 0];
-function alu(c, p, k, s) {
-  const T = p.tracks || {}, path = track(T.path || [[0, 0]], s, false), op = Math.round(track(T.op || [[0, 0]], s, true)), pat = track(T.pat || [[0, 0]], s, false);
-  const va = track(T.a || [[0, -1]], s, true), vb = track(T.b || [[0, -1]], s, true), vr = track(T.res || [[0, -1]], s, true);
-  const e = ease(k), F = { x: 0, y: 0, w: 1600, h: 900 }, G = { x: 250, y: 64, w: 1100, h: 772 };
-  const R = { x: F.x + (G.x - F.x) * e, y: F.y + (G.y - F.y) * e, w: F.w + (G.w - F.w) * e, h: F.h + (G.h - F.h) * e };
-  c.save();
-  // the page round the sheet
-  c.globalAlpha = Math.min(1, k * 1.4); c.fillStyle = '#efe8d4'; c.fillRect(0, 0, 1600, 900);
-  // the sheet: blueprint blue, a fine grid, a double border
-  c.fillStyle = BP; c.fillRect(R.x, R.y, R.w, R.h);
-  c.save(); c.beginPath(); c.rect(R.x, R.y, R.w, R.h); c.clip();
-  for (let gx = R.x; gx < R.x + R.w; gx += 22) { c.fillStyle = Math.round((gx - R.x) / 22) % 5 === 0 ? 'rgba(255,255,255,.13)' : 'rgba(255,255,255,.06)'; c.fillRect(gx, R.y, 1, R.h); }
-  for (let gy = R.y; gy < R.y + R.h; gy += 22) { c.fillStyle = Math.round((gy - R.y) / 22) % 5 === 0 ? 'rgba(255,255,255,.13)' : 'rgba(255,255,255,.06)'; c.fillRect(R.x, gy, R.w, 1); }
-  c.restore();
-  c.globalAlpha = Math.max(0, (k - .45) / .55);
-  c.strokeStyle = BPW; c.lineWidth = 2; c.strokeRect(R.x + 16, R.y + 16, R.w - 32, R.h - 32); c.lineWidth = 1; c.strokeRect(R.x + 22, R.y + 22, R.w - 44, R.h - 44);
-  // the title block, bottom right
-  const tbx = R.x + R.w - 22 - 300, tby = R.y + R.h - 22 - 62;
-  c.lineWidth = 1.5; c.strokeRect(tbx, tby, 300, 62); c.beginPath(); c.moveTo(tbx, tby + 34); c.lineTo(tbx + 300, tby + 34); c.moveTo(tbx + 200, tby + 34); c.lineTo(tbx + 200, tby + 62); c.stroke();
-  c.fillStyle = BPW; c.font = '700 20px ' + HEAD; c.textBaseline = 'middle'; try { c.letterSpacing = '2px'; } catch (e) {} c.fillText('CORE 1 · ARITHMETIC UNIT', tbx + 12, tby + 18);
-  c.font = '500 15px ' + BODY; c.fillText('FIG. 1', tbx + 12, tby + 49); c.fillText('SHEET 1', tbx + 212, tby + 49); try { c.letterSpacing = '0px'; } catch (e) {}
-  // the schematic, in the sheet's own coordinates (the sheet at rest: G)
-  const ox = R.x + (R.w - G.w) / 2 - G.x, oy = R.y + (R.h - G.h) / 2 - G.y; c.translate(ox, oy);
-  const box = (cx, cy, w, h, label, val, state) => {
-    c.fillStyle = state === 'dim' ? 'rgba(238,243,249,.10)' : state === 'hot' ? 'rgba(255,106,61,.16)' : 'rgba(238,243,249,.06)';
-    c.beginPath(); c.roundRect(cx - w / 2, cy - h / 2, w, h, 8); c.fill();
-    c.save(); if (state === 'hot') { c.shadowColor = ACC; c.shadowBlur = 14; } c.strokeStyle = state === 'hot' ? ACC : state === 'dim' ? 'rgba(238,243,249,.45)' : BPW; c.lineWidth = state === 'hot' ? 4 : 2.2; c.stroke(); c.restore();
-    c.fillStyle = state === 'dim' ? 'rgba(238,243,249,.5)' : state === 'hot' ? '#ffd6c4' : BPW; c.textBaseline = 'middle';
-    try { c.letterSpacing = '2px'; } catch (e) {}
-    if (val == null) { c.font = '700 34px ' + HEAD; c.textAlign = 'center'; c.fillText(label, cx, cy + 1); c.textAlign = 'left'; }
-    else { c.font = '700 22px ' + HEAD; c.fillText(label, cx - w / 2 + 14, cy - h / 2 + 22); if (val >= 0) { c.font = '500 62px "DM Mono", monospace'; c.textAlign = 'right'; c.fillStyle = BPW; c.fillText(String(val), cx + w / 2 - 18, cy + 10); c.textAlign = 'left'; } }
-    try { c.letterSpacing = '0px'; } catch (e) {}
-  };
-  // wires: every route in thin white, the open ones over them in the accent as the path reaches them
-  const A = [650, 500], B = [950, 500], ADD = [650, 330], SUB = [950, 330], RES = [800, 160];
-  const busL = [[555, 652], [555, 628], [650, 628], [650, 555]], busL2 = [[765, 652], [765, 628], [650, 628]], busR = [[835, 652], [835, 628], [950, 628], [950, 555]], busR2 = [[1045, 652], [1045, 628], [950, 628]];
-  const aAdd = [[650, 445], [650, 370]], aSub = [[650, 445], [650, 412], [900, 412], [900, 370]], bSub = [[950, 445], [950, 370]], bAdd = [[950, 445], [950, 426], [700, 426], [700, 370]];
-  const addR = [[650, 290], [650, 250], [760, 250], [760, 210]], subR = [[950, 290], [950, 250], [840, 250], [840, 210]];
-  c.lineCap = 'round'; c.lineJoin = 'round';
-  c.strokeStyle = 'rgba(238,243,249,.55)'; c.lineWidth = 2;
-  for (const w of [busL, busL2, busR, busR2, aAdd, aSub, bSub, bAdd, addR, subR]) polyPart(c, w, 1);
-  const hotW = (w, f) => { if (f <= 0) return; c.save(); c.shadowColor = ACC; c.shadowBlur = 16; c.strokeStyle = ACC; c.lineWidth = 6; polyPart(c, w, f); c.restore(); };
-  const f1 = Math.min(1, path), f2 = Math.max(0, Math.min(1, path - 1)), f3 = Math.max(0, Math.min(1, path - 2));
-  for (const w of [busL, busL2, busR, busR2]) hotW(w, f1);
-  for (const w of op ? [aSub, bSub] : [aAdd, bAdd]) hotW(w, f2);
-  hotW(op ? subR : addR, f3);
-  box(A[0], A[1], 200, 110, 'A', va, f1 >= 1 ? 'hot' : ''); box(B[0], B[1], 200, 110, 'B', vb, f1 >= 1 ? 'hot' : '');
-  box(ADD[0], ADD[1], 210, 80, 'ADD', null, f2 > 0 && !op ? 'hot' : op && f2 > 0 ? 'dim' : '');
-  box(SUB[0], SUB[1], 210, 80, 'SUBTRACT', null, f2 > 0 && op ? 'hot' : !op && f2 > 0 ? 'dim' : '');
-  box(RES[0], RES[1], 300, 100, 'RESULT', vr, f3 >= 1 ? 'hot' : '');
-  // the eight switches: a slot each, its knob up (on, in the accent) or down
-  for (let i = 0; i < 8; i++) {
-    const cx = 555 + i * 70, v = P0[i] + (P1[i] - P0[i]) * pat, top = 652, h = 74;
-    c.fillStyle = 'rgba(10,24,44,.35)'; c.beginPath(); c.roundRect(cx - 21, top, 42, h, 7); c.fill(); c.strokeStyle = BPW; c.lineWidth = 2; c.stroke();
-    const ky = top + 6 + (1 - v) * (h - 40);
-    c.save(); if (v > .5) { c.shadowColor = ACC; c.shadowBlur = 12; } c.fillStyle = v > .5 ? ACC : '#cfd9e6'; c.beginPath(); c.roundRect(cx - 15, ky, 30, 28, 5); c.fill(); c.restore();
+// the way into the core and back out (creator, 2026-11-13: no blueprint sheet on blue): the cream of the paper opens
+// from a point of the frame as a circle until it is the whole frame, holds, then clears to show what is under it (the
+// cascade on the cream paper); out: the cream comes back over the frame, then closes into the point. Times on the take's
+// clock: t = [start, covered, clearing, clear]; out: true runs it the other way (cover by fading, uncover by closing).
+const PAGE = '#ece5d1';
+function iris(c, p, s) {
+  const [t0, t1, t2, t3] = p.t, [px, py] = p.at || [800, 450], R = Math.hypot(Math.max(px, 1600 - px), Math.max(py, 900 - py)) + 4;
+  if (s < t0 || s > t3) return;
+  c.save(); c.fillStyle = PAGE;
+  const grow = (k) => { const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; c.beginPath(); c.arc(px, py, Math.max(.5, R * e), 0, Math.PI * 2); c.fill(); };
+  if (!p.out) {
+    if (s < t1) grow((s - t0) / Math.max(1e-3, t1 - t0));
+    else { c.globalAlpha = s < t2 ? 1 : 1 - ease((s - t2) / Math.max(1e-3, t3 - t2)); c.fillRect(0, 0, 1600, 900); }
+  } else {
+    if (s < t2) { c.globalAlpha = s < t1 ? ease((s - t0) / Math.max(1e-3, t1 - t0)) : 1; c.fillRect(0, 0, 1600, 900); }
+    else grow(1 - (s - t2) / Math.max(1e-3, t3 - t2));
   }
-  // the flip, drawn as the flat illustrations draw a move (their reference): a curved coral arrow over each switch
-  // that flips, from p.flipAt for a moment
-  const fa = p.flipAt == null ? 0 : Math.min(1, Math.max(0, (s - p.flipAt) / .35)) * Math.min(1, Math.max(0, (p.flipAt + 1.8 - s) / .4));
-  if (fa > 0) for (const i of [2, 4]) {
-    const cx = 555 + i * 70, up = P1[i] > P0[i], y0 = up ? 712 : 664, y1 = up ? 664 : 712, bx = cx + 44;
-    c.save(); c.globalAlpha *= fa; c.strokeStyle = ACC; c.fillStyle = ACC; c.lineWidth = 4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(cx + 20, y0); c.quadraticCurveTo(bx, (y0 + y1) / 2, cx + 20, y1); c.stroke();
-    const ang = Math.atan2(y1 - (y0 + y1) / 2, (cx + 20) - bx); c.beginPath(); c.moveTo(cx + 20, y1); c.lineTo(cx + 20 - 13 * Math.cos(ang - .45), y1 - 13 * Math.sin(ang - .45)); c.lineTo(cx + 20 - 13 * Math.cos(ang + .45), y1 - 13 * Math.sin(ang + .45)); c.closePath(); c.fill();
-    c.restore();
-  }
-  c.fillStyle = BPW; c.font = '700 22px ' + HEAD; c.textAlign = 'center'; c.textBaseline = 'middle'; try { c.letterSpacing = '4px'; } catch (e) {} c.fillText('INPUT', 800, 752); try { c.letterSpacing = '0px'; } catch (e) {} c.textAlign = 'left';
   c.restore();
 }
 function cueT(x, cue, fallback) { if (cue === null || cue === undefined) return fallback; if (typeof cue === 'number') return cue; const t = x.word(cue[0], cue[1], cue[2] || 0); return (isFinite(t) ? t : fallback) + (cue[3] || 0); }
 function draw(c, s, d, x) {
   for (const p of PANELS) {
+    if (p.kind === 'iris') { iris(c, p, s); continue; }
     const a = cueT(x, p.on, 0), b = cueT(x, p.off, d + 1), k = k01(s, a, b);
     if (k <= 0) continue;
-    if (p.kind === 'stack') stack(c, p, k, s, x); else if (p.kind === 'alu') alu(c, p, k, s); else note(c, p, k, s, x);
+    if (p.kind === 'stack') stack(c, p, k, s, x); else note(c, p, k, s, x);
   }
 }`;
 
