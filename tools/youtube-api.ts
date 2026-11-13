@@ -9,7 +9,7 @@
 // other API keys in the app's data directory (tools/api-keys.ts), owner-only, and never reach the page.
 import { createHash, randomBytes } from 'node:crypto';
 import { chmodSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { open, stat } from 'node:fs/promises';
+import { open, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { isoSeconds, type YoutubeStats, type YoutubeVideo } from '../src/storyboard/upload.ts';
 import { API_PORT } from './api-process.ts';
@@ -17,7 +17,9 @@ import { getAppAuthDir } from './cli-binaries.ts';
 import { fail } from './http.ts';
 
 export const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube.upload';
-const SCOPES = ['https://www.googleapis.com/auth/youtube.readonly', 'https://www.googleapis.com/auth/yt-analytics.readonly', UPLOAD_SCOPE];
+/** Editing a published video's title, description and tags (videos.update): the upload permission does not cover it. */
+export const EDIT_SCOPE = 'https://www.googleapis.com/auth/youtube.force-ssl';
+const SCOPES = ['https://www.googleapis.com/auth/youtube.readonly', 'https://www.googleapis.com/auth/yt-analytics.readonly', UPLOAD_SCOPE, EDIT_SCOPE];
 const DATA = 'https://www.googleapis.com/youtube/v3';
 const ANALYTICS = 'https://youtubeanalytics.googleapis.com/v2/reports';
 export const CALLBACK_PATH = '/api/youtube/callback';
@@ -324,6 +326,53 @@ export async function uploadVideo(filePath: string, meta: UploadMeta, onProgress
       throw res ? await googleError(res) : new Error('The upload lost its connection to YouTube.');
     }
   } finally { await handle.close(); }
+}
+
+// ---- Editing a published video ----
+
+/** What videos.update must be sent back whole: leaving a field out of the snippet clears it on YouTube. */
+export interface VideoSnippet { title: string; description: string; tags?: string[]; categoryId: string; defaultLanguage?: string; defaultAudioLanguage?: string }
+
+/** One of the channel's own videos' editable details, as YouTube has them now. */
+export async function videoSnippet(id: string): Promise<VideoSnippet> {
+  const r = await data<{ items?: { snippet: VideoSnippet & { channelId: string } }[] }>('videos', { part: 'snippet', id });
+  const s = r.items?.[0]?.snippet;
+  if (!s) throw fail(404, 'YouTube has no video with that id.');
+  const mine = token()?.channel?.id;
+  if (mine && s.channelId !== mine) throw fail(403, 'That video is on another channel.');
+  const { title, description, tags, categoryId, defaultLanguage, defaultAudioLanguage } = s;
+  return { title, description, categoryId, ...(tags && { tags }), ...(defaultLanguage && { defaultLanguage }), ...(defaultAudioLanguage && { defaultAudioLanguage }) };
+}
+
+/**
+ * Changes a published video's title, description or tags; the rest of its snippet is read first and sent back as it was.
+ * YouTube asks for its full "youtube" permission here (the upload permission is not enough): connect again if refused.
+ */
+export async function updateVideoSnippet(id: string, change: Partial<Pick<VideoSnippet, 'title' | 'description' | 'tags'>>): Promise<VideoSnippet> {
+  if (!token()?.scopes?.includes(EDIT_SCOPE)) throw fail(403, 'Allow editing first: connect YouTube again, and the app asks Google for permission to edit your videos.');
+  const snippet = { ...await videoSnippet(id), ...change };
+  if (snippet.title.length > 100) throw fail(400, 'A YouTube title is at most 100 characters.');
+  if (snippet.description.length > 5000) throw fail(400, 'A YouTube description is at most 5000 characters.');
+  if ((snippet.tags ?? []).join(',').length > 500) throw fail(400, 'YouTube allows at most 500 characters of tags.');
+  const res = await fetch(`${DATA}/videos?part=snippet`, {
+    method: 'PUT', headers: { authorization: `Bearer ${await accessToken()}`, 'content-type': 'application/json; charset=UTF-8' },
+    body: JSON.stringify({ id, snippet }),
+  });
+  if (!res.ok) throw await googleError(res);
+  return videoSnippet(id);
+}
+
+/** Sets a video's custom thumbnail from a JPG or PNG of at most 2 MB (the channel must be verified for custom thumbnails). */
+export async function setThumbnail(id: string, filePath: string): Promise<{ url?: string }> {
+  const bytes = await readFile(filePath);
+  if (bytes.length > 2 * 1024 * 1024) throw fail(400, 'YouTube takes thumbnails of at most 2 MB.');
+  const type = /\.png$/i.test(filePath) ? 'image/png' : 'image/jpeg';
+  const res = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(id)}&uploadType=media`, {
+    method: 'POST', headers: { authorization: `Bearer ${await accessToken()}`, 'content-type': type }, body: bytes,
+  });
+  if (!res.ok) throw await googleError(res);
+  const body = await res.json() as { items?: { maxres?: { url: string }; high?: { url: string } }[] };
+  return { url: body.items?.[0]?.maxres?.url ?? body.items?.[0]?.high?.url };
 }
 
 /** Where a video stands on YouTube: uploaded or processed (or why not), and who can see it. */
