@@ -100,14 +100,14 @@ export const TYPES = {
     channels: { on: num(1, 'grown in, 0 → 1'), lost: num(0, 'over 0.5 grey: a lost like'), ring: num(0, 'a pulse: an orange ring opening and fading, once per whole number') },
   },
   callout: {
-    about: 'A callout tag: a small paper card with a real logo and one word, and a thin leader line to the point it names.',
+    about: 'A callout tag: a thin rounded box on a cream card with a real logo and the name in condensed capitals, flat to the screen, and one thin line to a dot on the point it names.',
     size: [60, 24],
     params: { logo: { kind: 'asset', default: '', about: 'the logo\'s asset id' }, lw: { kind: 'number', default: 1, about: 'the logo\'s width, in heights (a wide lockup)' }, word: { kind: 'text', default: '' }, word2: { kind: 'text', default: '', about: 'what it says when alt is on' }, w: { kind: 'number', default: 60 }, d: { kind: 'number', default: 24 }, to: { kind: 'list', default: [], about: 'where its leader line ends, [x, y, z] from its middle' } },
     channels: { on: num(1, 'switched on, 0 → 1'), grey: num(0, 'over 0.5 its logo and word grey'), alt: num(0, 'over 0.5 it says word2') },
   },
   beam: {
     about: 'The like as a piercing line of light: a thin glowing line in the accent colour drawn point to point through the phone\'s layers (like button → SoC → modem → down to the paper), a bright head where it is being drawn.',
-    size: [10, 10], params: { points: { kind: 'list', default: [[0, 0, 0], [0, 0, 10]], about: '[[x, y, z], …] from its place' }, w: { kind: 'number', default: .45, about: 'its thickness (mm)' } },
+    size: [10, 10], params: { points: { kind: 'list', default: [[0, 0, 0], [0, 0, 10]], about: '[[x, y, z], …] from its place' }, w: { kind: 'number', default: .45, about: 'its thickness (mm)' }, col: { kind: 'text', default: '', about: "the palette's colour: '' or 'signal' the like's orange, 'net' the network's teal" } },
     channels: { draw: num(0, 'how much of the line is drawn, 0 → 1 (by length)'), from: num(0, 'where it starts, 0 → 1 (by length): a tail that leaves as the head goes on'), head: num(1, 'over 0.5 the bright head shows at the drawn end'), quiet: num(0, 'the line dims to a faint trace, 0 → 1') },
   },
   route: {
@@ -117,9 +117,9 @@ export const TYPES = {
     channels: { quiet: num(0, 'over 0.5 its dots in soft ink (its moment has passed)'), draw: num(1, 'how much of the line is drawn, 0 → 1'), dot: num(0, 'over 0 the like\'s dot rides it'), k: num(0, 'where the dot is along it, 0 → 1') },
   },
   datacentre: {
-    about: 'The data centre: a small stack of three light server units hovering on the paper (the creator\'s picture), status LEDs blinking.',
+    about: 'The data centre: three plain charcoal server units stacked, hovering on the paper (the creator\'s second picture), status LEDs blinking; the middle one slides out as a drawer when the like arrives.',
     size: [120, 80], params: { w: { kind: 'number', default: 120 }, d: { kind: 'number', default: 80 } },
-    channels: { lit: num(0, 'over 0.5 the like has arrived: one unit\'s lights answer in the accent colour'), blink: num(0, 'the clock its status LEDs blink on (seconds; drive it linearly through a take): each LED its own deterministic rhythm') },
+    channels: { lit: num(0, '0 → 1 the like has arrived: the middle unit slides out as a drawer, its inside and LEDs glowing teal'), blink: num(0, 'the clock its status LEDs blink on (seconds; drive it linearly through a take): each LED its own deterministic rhythm') },
   },
   silicon: {
     about: 'The processor\'s silicon as a detail view on the paper: six CPU cores (Core 1 and Core 2 readable datapaths: eight INPUT cells, slots A and B, ADD, SUBTRACT, RESULT), a cache band, and the GPU, a block of tiny identical cores.',
@@ -289,26 +289,27 @@ export const ph = (ch = {}, params = {}) => ({ id: 'phone', type: 'phone', about
 export const phoneNode = (ch = {}, params = {}) => ({ id: 'phone', type: 'phone', about: 'The phone.', params: { spread: DESK.spread, ...params }, at: { x: DESK.phone.x, y: 0, z: DESK.phone.z }, ch });
 const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 // a callout standing at [x, y, z], its leader to a desk point
-export const tagAt = (id, logo, word, pos, to, more = {}) => ({ id, type: 'callout', about: `${word || logo}.`, params: { ...(logo && { logo }), word, w: word ? (logo ? 44 : 14) + word.length * 10 : 30, d: 30, to: sub3(to, pos), ...more }, at: { x: pos[0], y: pos[1], z: pos[2] } });
+export const tagAt = (id, logo, word, pos, to, more = {}) => ({ id, type: 'callout', about: `${word || logo}.`, params: { ...(logo && { logo }), word, w: word ? (logo ? 34 : 14) + word.length * 9 : 30, d: 30, to: sub3(to, pos), ...more }, at: { x: pos[0], y: pos[1], z: pos[2] } });
 // the layer tags of the teardown, over each standing layer, their leaders to what that language drives
 export const LAYER_TAGS = (o = {}) => {
-  // logos only (creator: "logo is enough"); Swift at the display's lower left, its line to the bezel, never across the
-  // screen; C and C++ over the board, their lines to the SoC; assembly over the bottom layer, its line to the modem
+  // a logo and its name in a thin box (creator, 2026-11-13, their second picture); Swift at the display's lower left, its
+  // line to the bezel, never across the screen; C and C++ over the board, their lines to the SoC; Assembly (a name, no
+  // logo) over the bottom layer, its line to the modem
   const P3 = (n) => at3(n, o), top = (n, dx = 0, dy = 30) => { const p = P3(n); return [p[0] + dx, p[1] + dy, p[2] - 6]; };
   const bez = phonePoint('display', [-34.5, 11, 40], o);
   return [
-    tagAt('t-swift', 'swift-logo', '', [bez[0] - 34, bez[1] - 8, bez[2] + 6], [bez[0] - 1, bez[1], bez[2]]),
-    tagAt('t-c', 'c-logo-2', '', top('boardTop', -18), P3('soc')),
-    tagAt('t-cpp', 'c-logo', '', top('boardTop', 22), P3('soc')),
-    tagAt('t-asm', 'asm-logo', '', top('bottomTop', 10), P3('modem')),
+    tagAt('t-swift', 'swift-logo', 'Swift', [bez[0] - 34, bez[1] - 8, bez[2] + 6], [bez[0] - 1, bez[1], bez[2]]),
+    tagAt('t-c', 'c-logo-2', 'C', top('boardTop', -42), P3('soc')),
+    tagAt('t-cpp', 'c-logo', 'C++', top('boardTop', 30), P3('soc')),
+    tagAt('t-asm', '', 'Assembly', top('bottomTop', 10), P3('modem')),
   ];
 };
 export const RACK = { w: 44, h: 56 };
 export const rackNodes = () => {
-  // the server stack's front faces +z; its three tags (logos only) stand in a column to its left, a line to each unit
-  const R = DESK.rack, face = (y) => [R.x - 14, y, R.z + RACK.w / 2 + .5];
+  // the server stack's front faces +z; its three tags (logo and name) stand in a column to its left, a line to each unit
+  const R = DESK.rack, face = (y) => [R.x - 14, y, R.z + RACK.w / 2 + 1.2];
   return [{ id: 'dc', type: 'datacentre', about: 'The data centre: a small stack of three server units, LEDs blinking.', at: { x: R.x, y: 0, z: R.z } },
-    tagAt('dc-go', 'go-logo', '', [R.x - 82, 52, R.z + 26], face(51)), tagAt('dc-sql', 'sql-logo', '', [R.x - 82, 32, R.z + 26], face(32)), tagAt('dc-py', 'python-logo', '', [R.x - 82, 12, R.z + 26], face(13))];
+    tagAt('dc-go', 'go-logo', 'Go', [R.x - 86, 54, R.z + 26], face(44), { lw: 1.6 }), tagAt('dc-sql', 'sql-logo', 'SQL', [R.x - 86, 32, R.z + 26], face(28)), tagAt('dc-py', 'python-logo', 'Python', [R.x - 86, 10, R.z + 26], face(12))];
 };
 export const roadNode = (ch = {}) => ({ id: 'road', type: 'route', about: 'The like\'s road from the modem\'s foot to the rack.', at: { x: ANTENNA.x, y: 0, z: ANTENNA.z }, params: { points: ROAD }, ch });
 export const SIL = [DESK.silicon.x, 0, DESK.silicon.z];

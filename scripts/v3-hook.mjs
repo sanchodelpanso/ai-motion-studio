@@ -1,8 +1,9 @@
-// Every Programming Language Explained (15-minute rewrite, blueprint look): chapter 1, "One like", as one take,
+// Every Programming Language Explained (15-minute rewrite, field-manual look: cream paper, inked parts): chapter 1, "One like", as one take,
 // after the creator's notes of 2026-11-12 (comments 153–167).
 // The phone lies on the blue for the tap, stands up hovering and comes apart along its depth into its three layers
 // (display: Swift, logic board: C and C++, bottom layer with the modules: assembly); the like is a piercing line of
-// light, like button → SoC → modem → down to the paper → along it to the server stack (Go, SQL, Python). Then the screen
+// light, like button → SoC → modem → down to the paper, then a teal line along it into the server stack, whose middle
+// unit slides out as a drawer (Go, SQL, Python). Then the screen
 // and the case turn see-through, the SoC decomposes into its layers, the camera zooms into the die (the middle layer)
 // down to the microscopic level of Core 1's ALU, and turns square-on so the core reads as a flat drawing (no fade): a
 // pattern of switches opens a path (41 + 1, then flipped: 42 − 1). The patterns flicker by the billion, the camera pulls
@@ -18,7 +19,9 @@ const silW = (x, y, z) => [DIE[0] + x * SC, DIE[1] - z * SC, DIE[2] + y * SC];
 const C1 = silW(-4, 6.4, 37);
 const FOOT = [MODEM[0], .6, MODEM[2] + 3];
 const R = DESK.rack;
-const ROAD = [FOOT, [330, .6, FOOT[2]], [330, .6, R.z + 23], [R.x - 6, 6, R.z + 22.6]];
+// the network's line: along the paper, up beside the server stack, then across into the middle unit's drawer as it
+// slides out to meet it (the drawer's left side, 8 mm in front of the closed face)
+const ROAD = [FOOT, [330, .6, FOOT[2]], [330, .6, R.z + 30], [R.x - 40, .6, R.z + 30], [R.x - 40, 27.4, R.z + 30], [R.x - 12, 27.4, R.z + 30]];
 export const VIEW = {
   tap0: O([DESK.phone.x + 4, 0, 4], 35, 52, 900),
   tap1: O([86, 0, 8], 35, 54, 560),
@@ -40,7 +43,7 @@ export function hook15(k) {
   for (const n of rackNodes()) k.add(n);
   // the like as a piercing line through the layers, then the same line along the paper to the server stack
   k.add({ id: 'beam', type: 'beam', about: 'The like: a line of light through the phone\'s layers.', at: { x: 0, y: 0, z: 0 }, params: { points: [LIKE, SOC, MODEM, FOOT].map(p => p.map(v => +v.toFixed(2))), w: .9 } });
-  k.add({ id: 'road', type: 'beam', about: 'The like, along the paper to the data centre.', at: { x: 0, y: 0, z: 0 }, params: { points: ROAD.map(p => p.map(v => +v.toFixed(2))), w: .9 } });
+  k.add({ id: 'road', type: 'beam', about: 'The like, along the paper to the data centre.', at: { x: 0, y: 0, z: 0 }, params: { points: ROAD.map(p => p.map(v => +v.toFixed(2))), w: .8, col: 'net' } });
   k.add({ ...silNode(), at: { x: DIE[0], y: DIE[1], z: DIE[2], rx: +PHONE.LEAN.toFixed(4), sc: SC } });
 
   // at rest: the phone whole and lying, the page at 41; nothing else yet
@@ -76,7 +79,7 @@ export function hook15(k) {
   k.camTo(['seven-languages', 'data'], VIEW.dc, 1.8);
   k.keys('dc', 'at.a', ['seven-languages', 'to', 1], .6, [[0, 0], [1, 1]]);
   k.drive('road', 'draw', ['seven-languages', 'sent', 0, .7], 0, 1, 1.9, 'eio');
-  k.drive('dc', 'lit', ['seven-languages', 'away,'], 0, 1, .4);
+  k.drive('dc', 'lit', ['seven-languages', 'sent', 0, 1.6], 0, 1, .8, 'linear');
   for (const [id, w] of [['dc-go', 'Go,'], ['dc-sql', 'SQL'], ['dc-py', 'Python']]) k.drive(id, 'on', ['seven-languages', w], 0, 1, .45, 'eout');
   // back to the phone: the chip that did the work; the screen and the case turn see-through so the board is what reads
   k.camTo(['seven-languages', 'And'], VIEW.rowSoc, 1.6);
@@ -137,7 +140,7 @@ export function hook15(k) {
   // ── the magazine layer: notes flat to the screen beside what they explain, the stack as a flat drawing ──
   const P = (o, pt) => k.proj(o, pt);
   k.panel({ on: ['seven-languages', 'seven', 0, .4], off: ['seven-languages', 'Swift'], x: 60, y: 54, w: 600, n: 1, title: 'Seven languages, one tap', lines: ['four on the phone, three in a data centre'] });
-  k.panel({ on: ['what-it-reads', 'comes', 0, .6], off: ['what-it-reads', 'Flip'], x: 70, y: 270, w: 500, n: 2, title: 'All a chip reads', lines: ['eight switches, each on or off', 'one pattern opens one path'], lead: P(VIEW.flat, silW(-4 - 26.4, 6.4, 37 + 27)) });
+  k.panel({ on: ['what-it-reads', 'comes', 0, .6], off: ['what-it-reads', 'Flip'], x: 44, y: 96, w: 460, titleSize: 42, size: 28, n: 2, title: 'All a chip reads', lines: ['eight switches, each on or off', 'one pattern opens one path'], lead: P(VIEW.flat, silW(-4 - 26.4, 6.4, 37 + 27)), leadOn: ['what-it-reads', 'pattern', 1, 1.7] });
   k.panel({ on: ['what-it-reads', 'unlike.'], off: ['the-question', 'understands:'], x: 70, y: 270, w: 500, n: 3, title: 'An unlike', lines: ['flip two switches:', 'the same wires subtract'] });
   k.panel({ on: ['the-question', 'billion'], off: ['the-question', 'Nobody'], x: 70, y: 270, w: 520, n: 4, title: 'Billions a second', lines: ['each pattern opens its own path'] });
   k.panel({ kind: 'stack', on: ['the-question', 'every', 1], off: null, drawOn: ['the-question', 'every', 1], drawDur: 3.2, nameOn: ['the-question', 'different'], nameDur: 1.4, sweepOn: ['the-question', 'meet'], sweepDur: 1.2, x: 130, y: 200, w: 420, h: 560, n: 5 });

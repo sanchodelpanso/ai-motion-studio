@@ -1,15 +1,13 @@
-/* BLUEPRINT (creator, 2026-11-12: "3D mixed with blueprint-like drawings") */
-// The desk is a sheet of blueprint paper: a saturated blue with a faint pale grid (a line every 10 units, a stronger one
-// every 50) and a slow mottle, never cream. Hardware stays real and solid in its own colours (a green logic board,
-// black chips, a light phone shell, the black rack), no outlines, soft contact shadows. What is abstract is drawn ON
-// the blue in two ways: pale ink line drawings (P.ink, thin even strokes, dimension lines with arrowheads, hatching)
-// and flat filled illustrations (P.fill bodies with P.fillLine outlines and P.fillShade shading, as the Switch page's
-// small front-view drawing), both lying in the paper's plane. Explanation (headings, callouts, numbered notes, the
-// stack's words) faces the screen; labels on a part or a cell lie on that face in perspective: a print lifts its words
-// to the screen only when it asks (ink(..., {face: true})). Where a flat drawing explains better, the 3D thing becomes
-// it with a camera move (square-on, perspective flattening, shading draining to flat fills): never a drawing from
-// nowhere. Orange (P.signal) is the like and what is happening now and the only thing that glows; red wrong, green
-// right; logos keep their colours.
+/* FIELD MANUAL (creator, 2026-11-13: "palette, details and overall style" from their 10 s animation and the anatomy
+   page; the plain server and the boxed tags from the second picture) */
+// The desk is warm cream paper, never a grid. Every solid part is inked by the look with one even dark line (its
+// silhouette and folds), faces matte and lit evenly, a close soft shadow under what hovers: a flat illustration made
+// solid. Hardware in the video's colours: a muted green board with gold traces and pads, charcoal chips, a slate case,
+// plain charcoal server units. Tags: a real logo and the name in condensed capitals in a thin rounded box on a cream
+// card, one thin dark line to the part ending in a dot. Notes and the stack: dark ink flat to the screen, the stack's
+// floors filled in the anatomy page's muted colours. Orange (P.signal) is the like and what happens now; teal (P.net)
+// is the network: the packet and the server answering; only those two glow. Red wrong, green right; logos keep their
+// colours. Where a flat drawing explains better, the 3D thing becomes it with a camera move.
 /* RECIPE */
 // pageDisc(c, x, y, r, n, col?): the navy number disc (P.disc), its numeral white, centred on x, y with radius r.
 // pageWrap(c, s, px, max, font?, weight?): s broken into lines no wider than max at that type size.
@@ -63,13 +61,13 @@ function setup(scene, renderer) {
   scene.background = new THREE.Color(P.paperEdge);
   scene.fog = new THREE.Fog(P.paperEdge, TUNE.fogNear, TUNE.fogFar);
   renderer.toneMapping = THREE.NoToneMapping;
-  // the studio the hardware reflects: a deep blue room, a broad soft light overhead, a warm key front-left, a cool rim
+  // the studio the hardware reflects: a warm grey room, a cream floor, a broad soft light overhead, a warm key front-left, a cool rim
   const env = new THREE.Scene(), add = (geo, col, k, at, rot) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(...at); if (rot) m.rotation.set(...rot); env.add(m); };
-  add(new THREE.BoxGeometry(80, 40, 80), '#1d2f52', 1, [0, 0, 0]);
+  add(new THREE.BoxGeometry(80, 40, 80), '#bdb6a6', 1, [0, 0, 0]);
   add(new THREE.PlaneGeometry(46, 46), '#ffffff', 2.2, [0, 19.5, 0], [Math.PI / 2, 0, 0]);
   add(new THREE.PlaneGeometry(26, 16), '#fff1df', 2.6, [-30, 6, 30], [0, Math.PI / 4, 0]);
   add(new THREE.PlaneGeometry(18, 22), '#cfe2ff', 1.6, [34, 4, -30], [0, -Math.PI / 4 - Math.PI, 0]);
-  add(new THREE.PlaneGeometry(80, 80), '#2a4f8f', .9, [0, -19.5, 0], [-Math.PI / 2, 0, 0]);
+  add(new THREE.PlaneGeometry(80, 80), '#e9e2cf', .9, [0, -19.5, 0], [-Math.PI / 2, 0, 0]);
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(env, .04).texture; pm.dispose();
   scene.environmentIntensity = TUNE.env;
@@ -170,9 +168,18 @@ function setup(scene, renderer) {
         float prof = .78 + .34 * sin(f * 3.14159); c *= prof; c *= 1.0 - .35 * smoothstep(.9, 1.0, f);
         return c;
       }
+      // 7 · cream paper (creator, 2026-11-13): the video's warm cream, a slow mottle (no fibre: it read as lines), deeper
+      // toward the frame's edges, a whisper of grain: paper, not a flat fill
+      vec3 cream(vec2 fc, vec2 uv) {
+        float k = res.y / 900.0; vec2 q = fc / k, a = vec2(res.x / res.y, 1.0);
+        vec3 c = mix(cMid, cDeep, .55 * smoothstep(.45, 1.25, length((uv - vec2(.5, .5)) * a * vec2(.85, 1.1))));
+        c = mix(c, cLight, .35 * (1.0 - smoothstep(0.0, .5, length((uv - vec2(.5, .55)) * a))));
+        c *= 1.0 + (fbm(q / 300.0 + 3.7) - .5) * .045;
+        return grainy(c, .09 * grainK);
+      }
       void main() {
         vec2 fc = gl_FragCoord.xy + drift, uv = fc / res;
-        vec3 c = mode == 1 ? ridges(vW.xz) : mode == 2 ? split(uv) : mode == 3 ? halftone(fc) : mode == 4 ? aurora(uv) : mode == 5 ? hud(fc) : mode == 6 ? fluted(fc) : royal(vW.xz);
+        vec3 c = mode == 1 ? ridges(vW.xz) : mode == 2 ? split(uv) : mode == 3 ? halftone(fc) : mode == 4 ? aurora(uv) : mode == 5 ? hud(fc) : mode == 6 ? fluted(fc) : mode == 7 ? cream(fc, uv) : royal(vW.xz);
         c += (hash(gl_FragCoord.xy) - .5) / 255.0;
         gl_FragColor = vec4(max(c, 0.0), 1.0);
         #include <colorspace_fragment>
@@ -206,10 +213,10 @@ function __fitShadow(camera) {
   sun.position.copy(__mid).addScaledVector(__SUN2, 1200); sun.target.position.copy(__mid); sun.target.updateMatrixWorld();
   if (s.right !== e) { s.left = -e; s.right = e; s.top = e; s.bottom = -e; s.updateProjectionMatrix(); }
 }
-// only what is orange or red glows (the like, a signal, a fault): pale ink lines and white rings stay crisp
+// only what is orange or red (the like, a signal, a fault) or teal (the network) glows: ink lines and rings stay crisp
 function __sort(scene) {
   const out = [];
-  const warm = (m) => { const k = m.color; return !!k && k.r > .7 && k.g < .72 && k.b < .5; };
+  const warm = (m) => { const k = m.color; return !!k && ((k.r > .7 && k.g < .72 && k.b < .5) || (k.r < .2 && k.g > .45 && k.b > .3)); };
   const walk = (o, solid, acc) => {
     if (!o.visible) return;
     solid = solid || !!o.userData.solid; acc = acc || !!o.userData.accent;

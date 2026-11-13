@@ -3,7 +3,7 @@
 // videoPage(c, w, h, s): this video's watch page as the YouTube iOS app draws it in dark mode, on an iPhone of today
 // (creator, 2026-11-12: "closer to actual YouTube UI, remove comments, latest iPhone OS and shape, fix corners").
 // Top to bottom: the iOS status bar (9:41, the Dynamic Island, signal, Wi-Fi, battery), the player edge to edge showing
-// this very shot (a phone on the flat blue paper) with its red progress bar, the title, views, the channel row with
+// this very shot (a phone on the cream paper) with its red progress bar, the title, views, the channel row with
 // its Subscribe pill, the row of action pills (the like pill first, large: thumb, count | thumb down; then Share,
 // Remix, Download running off the edge), then the feed of next videos; no comments. Everything is clipped to the
 // screen's rounded corners (radius 0.12 × w), so nothing pokes past the bezel. Laid out at about 1.4× the app's own
@@ -36,16 +36,16 @@ function videoPage(c, w, h, s) {
     c.fillStyle = white; rr(c, bx + .45 * u, by + .45 * u, bw * .72, bh - .9 * u, .4 * u); c.fill();
     c.fillStyle = 'rgba(241,241,241,.45)'; rr(c, bx + bw + .25 * u, by + .75 * u, .45 * u, bh - 1.5 * u, .2 * u); c.fill(); }
 
-  // ── the player, edge to edge: this very shot, a phone lying on the flat blue paper ──
+  // ── the player, edge to edge: this very shot, a phone lying on the cream paper, inked ──
   const py = 8.9 * u, ph = w * 9 / 16;
-  c.fillStyle = '#4065a4'; c.fillRect(0, py, w, ph);
+  c.fillStyle = P.paper; c.fillRect(0, py, w, ph);
   c.save(); c.beginPath(); c.rect(0, py, w, ph); c.clip();
   c.translate(w * .5, py + ph * .52); c.rotate(-.62);
-  c.fillStyle = 'rgba(14,35,80,.32)'; rr(c, -6.2 * u, -11.2 * u, 14 * u, 26 * u, 3.2 * u); c.fill();
-  c.fillStyle = '#c9cdd3'; rr(c, -7.4 * u, -13 * u, 14 * u, 26 * u, 3.2 * u); c.fill();
+  c.fillStyle = 'rgba(74,67,52,.22)'; rr(c, -6.2 * u, -11.2 * u, 14 * u, 26 * u, 3.2 * u); c.fill();
+  c.fillStyle = P.case || '#69757b'; rr(c, -7.4 * u, -13 * u, 14 * u, 26 * u, 3.2 * u); c.fill(); c.strokeStyle = P.ink; c.lineWidth = .35 * u; c.stroke();
   c.fillStyle = '#111214'; rr(c, -6.7 * u, -12.3 * u, 12.6 * u, 24.6 * u, 2.6 * u); c.fill();
   c.fillStyle = '#000'; rr(c, -2.4 * u, -11.6 * u, 4.6 * u, 1.3 * u, .65 * u); c.fill();
-  c.fillStyle = '#4065a4'; c.fillRect(-6.7 * u, -9.6 * u, 12.6 * u, 7 * u);
+  c.fillStyle = P.paper; c.fillRect(-6.7 * u, -9.6 * u, 12.6 * u, 7 * u);
   c.fillStyle = '#3a3a3a'; for (const [yy, ww] of [[-1.3, 9], [.5, 6], [3.2, 10]]) c.fillRect(-5.6 * u, yy * u, ww * u, .9 * u);
   c.fillStyle = P.signal; c.beginPath(); c.arc(-4.4 * u, 5.6 * u, .9 * u, 0, Math.PI * 2); c.fill();
   c.restore();

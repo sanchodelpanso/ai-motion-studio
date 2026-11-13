@@ -190,3 +190,12 @@ v2's staging scripts lived in a session's scratch folder and were lost.
 - With the frame 400 px wide, every label and numeral reads.
 - The like's dot can be followed by eye from the glass to RESULT.
 - The stack's empty outlines make it plain how much is to come.
+
+## Style finalized: field manual (2026-11-13)
+
+The creator picked the final look from three references: their 10 s animated teardown (cream paper, inked isometric parts, orange tap rings, teal packet to a server drawer), an "anatomy of a horizontally split phone" page (palette, details, overall style), and a dark picture for its plain server and boxed tags.
+
+- **Look** (`scripts/v3-look.mjs`, `scripts/v3-look-turn.js`): cream paper backdrop (TUNE.backdrop 7, the other presets stay in the look panel's list), the teardown look's ink line on every part (edge 1), even matte light, warm studio reflections, no grade. Palette from the video: green board with gold traces, slate case, charcoal chips and die; coral `#ff6a3d` for the like, teal `#2fd3b0` (`P.net`) for the network. Only those two glow.
+- **Tags** (`callout.js`): logo + name in a thin rounded box on a cream card, flat to the screen, a thin line to a dot.
+- **Server** (`datacentre.js`): three plain charcoal units; `lit` slides the middle one out as a drawer glowing teal. The road (`beam` with `col: 'net'`) rises beside the stack into the drawer.
+- **Overlay** (`scripts/v3-takes.mjs`): notes in dark ink on cream cards (`leadOn` holds a leader until its camera arrives, leaders have a cream halo); the stack's floors filled in the anatomy page's muted colours.

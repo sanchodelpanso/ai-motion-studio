@@ -26,15 +26,15 @@ function build(p) {
   }
   // ── the bottom layer: back, frame, battery and the modules near the hardware, drawn as the real parts are ──
   const B = lay.bottom;
-  const TI = '#b8b2a7', TIS = '#8f8a80';                                  // natural titanium frame
-  const back = slab(rounded(W, L, R, 6), 1.1, '#d9dbde', '#b9bcc1', [[-26.5, -59.5, 6.2], [-13.5, -59.5, 6.2], [-26.5, -46.5, 6.2]]);
+  const TI = P.case || '#69757b', TIS = P.caseSide || '#535e64';           // the slate case (the creator's animation)
+  const back = slab(rounded(W, L, R, 6), 1.1, P.case || '#69757b', P.caseSide || '#535e64', [[-26.5, -59.5, 6.2], [-13.5, -59.5, 6.2], [-26.5, -46.5, 6.2]]);
   B.add(back);
   const inside = ink(W - 6, L - 6, (c, w, d) => {
-    c.fillStyle = '#c9ccd1'; rr(c, 0, 0, w, d, 7); c.fill();
+    c.fillStyle = P.case || '#69757b'; rr(c, 0, 0, w, d, 7); c.fill();
     // the inside of the back glass: a fine matte, the charging coil's copper rings, a few adhesive outlines
     c.strokeStyle = '#b2875a'; c.lineWidth = .45;
     for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(w / 2, d * .6, 6 + i * 1.05, 0, Math.PI * 2); c.stroke(); }
-    c.strokeStyle = 'rgba(80,86,95,.35)'; c.lineWidth = .3; rr(c, 4, d * .27, w - 8, d * .66, 4); c.stroke();
+    c.strokeStyle = 'rgba(30,34,38,.35)'; c.lineWidth = .3; rr(c, 4, d * .27, w - 8, d * .66, 4); c.stroke();
   }, { ppu: 12 });
   inside.position.y = 1.13; B.add(inside);
   const ring = plateRing(W, L, R, 2, 10.2, TI); ring.position.y = 1.1; B.add(ring);
@@ -62,7 +62,7 @@ function build(p) {
   const mods = [];
   const module = (x, z, w, d, can, cables) => {
     const m = new THREE.Group(); m.position.set(x, 1.15, z); B.add(m); mods.push(m);
-    m.add(rbox(w, .7, d, '#3d6a4c', { r: .6, side: '#2c4f38' }));
+    m.add(rbox(w, .7, d, P.board, { r: .6, side: P.boardSide }));
     const cn = rbox(can[0], 1.7, can[1], '#c9cdd2', { r: .4, side: '#9ca2a9' }); cn.position.set(-w / 2 + can[0] / 2 + 1.2, .7, 0); m.add(cn);
     const lid = ink(can[0] - .6, can[1] - .6, (c, cw, cd) => {
       c.strokeStyle = 'rgba(120,126,134,.9)'; c.lineWidth = .5; rr(c, .5, .5, cw - 1, cd - 1, .6); c.stroke();
@@ -118,7 +118,7 @@ function build(p) {
     c.save(); c.beginPath(); outline.forEach(([x, z], i) => (i ? c.lineTo : c.moveTo).call(c, x - BD.x0, z - BD.z0)); c.closePath(); c.clip();
     const X = (x) => x - BD.x0, Z = (z) => z - BD.z0, r = rng(41);
     // traces: bundles of 45° runs fanning out from the SoC to its neighbours, lighter green than the mask, thin
-    c.strokeStyle = P.trace; c.lineWidth = .3;
+    c.strokeStyle = P.trace; c.lineWidth = .5;
     for (const [tx, tz, n] of [[-18, -21, 7], [20, -16, 6], [-10, 24, 6], [18, 34, 5], [28, -66, 4], [-4, -5, 6], [4, 40, 5], [-24, 38, 4], [20, 14, 5]]) {
       for (let k = 0; k < n; k++) {
         const o = (k - n / 2) * .85, sx = CHIP[0] + Math.sign(tx - CHIP[0]) * 13.5, sz = CHIP[1] + o;
@@ -127,7 +127,7 @@ function build(p) {
       }
     }
     // a few long runs along the board's edges, and vias
-    c.lineWidth = .45; for (const zz of [-68, -66.8, -65.6]) { c.beginPath(); c.moveTo(X(-2), Z(zz)); c.lineTo(X(30), Z(zz)); c.stroke(); }
+    c.lineWidth = .7; for (const zz of [-68, -66.8, -65.6]) { c.beginPath(); c.moveTo(X(-2), Z(zz)); c.lineTo(X(30), Z(zz)); c.stroke(); }
     for (const xx of [-31, -29.8]) { c.beginPath(); c.moveTo(X(xx), Z(-32)); c.lineTo(X(xx), Z(44)); c.stroke(); }
     c.fillStyle = P.via; for (let i = 0; i < 160; i++) { c.beginPath(); c.arc(r() * w, r() * d, .3, 0, Math.PI * 2); c.fill(); }
     // silkscreen: thin white outlines round the parts and the SoC's footprint, a few reference marks

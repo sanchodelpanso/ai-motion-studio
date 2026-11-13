@@ -3,14 +3,16 @@
 // paper), so it passes straight through every layer between, with a bright head where it is being drawn and a soft
 // halo the look's bloom gives it. points: [[x, y, z], …] from its place. draw 0 → 1: how much of it is drawn (by
 // length); from 0 → 1: where it starts (a tail leaving as the head goes on); head over 0.5: the head shows; quiet 0 → 1:
-// it dims to a faint trace once its moment has passed. Units: mm.
+// it dims to a faint trace once its moment has passed. col: the palette's colour ('signal', the like; 'net', the
+// network's teal, as the line to the server). Units: mm.
 function build(p) {
   const g = new THREE.Group();
   const pts = (Array.isArray(p.points) && p.points.length > 1 ? p.points : [[0, 0, 0], [0, 0, 10]]).map(q => new THREE.Vector3(+q[0] || 0, +q[1] || 0, +q[2] || 0));
   const w = Number(p.w) || .45, segs = [];
   let L = 0;
-  const core = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), fog: false, transparent: true });
-  const halo = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signalHot), fog: false, transparent: true, opacity: .28, depthWrite: false });
+  const C = P[p.col] || P.signal, CH = P[(p.col || 'signal') + 'Hot'] || P.signalHot;
+  const core = new THREE.MeshBasicMaterial({ color: new THREE.Color(C), fog: false, transparent: true });
+  const halo = new THREE.MeshBasicMaterial({ color: new THREE.Color(CH), fog: false, transparent: true, opacity: .28, depthWrite: false });
   const geo = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true); geo.translate(0, .5, 0);
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i], b = pts[i + 1], len = a.distanceTo(b);
@@ -21,8 +23,8 @@ function build(p) {
   }
   // the head: a small bright bead with a wider soft glow
   const head = new THREE.Group();
-  head.add(new THREE.Mesh(new THREE.SphereGeometry(w * 1.5, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff1ea'), fog: false })));
-  const hg = new THREE.Mesh(new THREE.SphereGeometry(w * 4, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), fog: false, transparent: true, opacity: .35, depthWrite: false }));
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(w * 1.5, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(CH).lerp(new THREE.Color('#ffffff'), .5), fog: false })));
+  const hg = new THREE.Mesh(new THREE.SphereGeometry(w * 4, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(C), fog: false, transparent: true, opacity: .35, depthWrite: false }));
   hg.userData.flat = true; head.add(hg); g.add(head);
   g.userData = { segs, L, head, core, halo };
   g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });

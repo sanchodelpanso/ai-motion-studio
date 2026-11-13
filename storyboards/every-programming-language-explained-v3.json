@@ -6976,7 +6976,7 @@
       "id": "sql-logo",
       "name": "SQL badge",
       "kind": "logo",
-      "description": "A badge for SQL (no official logo): a database cylinder with SQL",
+      "description": "A badge for SQL (no official logo): a database cylinder, inked, muted blue",
       "scenes": [
         "seven-languages"
       ],
@@ -6986,11 +6986,11 @@
       "by": "model",
       "at": 1794520366128,
       "file": {
-        "src": "scenes/assets/every-programming-language-explained-v3/sql-logo-mwe3sql1.svg",
+        "src": "scenes/assets/every-programming-language-explained-v3/sql-logo-mwf1sql2.svg",
         "mime": "image/svg+xml",
         "width": 512,
         "height": 512,
-        "bytes": 622,
+        "bytes": 519,
         "how": "upload",
         "at": 1794520366128
       }
