@@ -7,12 +7,12 @@ const __mWB = [[430, __mY, -70], [430, __mY, 10]];
 const __mWR = [[562, __mY, 75], [588, __mY, 75], [588, __mY, 186], [268, __mY, 186], [268, __mY, 70], [260, __mY, 70]];
 // the rides: each a path for what travels (T) and the wire it lights (R), corner for corner
 const __mPCT = (row) => [[92, 28, -191], [30, 28, __mBUSA], [-24, 22, __mBUSA], [__mRX, 22, __mBUSA], [__mRX, 22, __mMZ(row)]];
-const __mPCR = (row) => [[16, 4, __mBUSA], [16, 4, __mBUSA], [-24, 4, __mBUSA], [__mRX, 4, __mBUSA], [__mRX, 4, __mMZ(row)]];
+const __mPCR = (row) => [[16, 1.6, __mBUSA], [16, 1.6, __mBUSA], [-24, 1.6, __mBUSA], [__mRX, 1.6, __mBUSA], [__mRX, 1.6, __mMZ(row)]];
 const __mADT = (row) => [[__mIRX(5.5), 30, __mCU.z0 + 161], [30, 28, __mBUSA], [-24, 22, __mBUSA], [__mRX, 22, __mBUSA], [__mRX, 22, __mMZ(row)]];
 const __mVALT = [[-168, 22, __mMZ(13)], [__mRX, 22, __mMZ(13)], [__mRX, 22, __mBUSD], [-4, 22, __mBUSD], [16, 28, __mBUSD], [150, 28, __mBUSD], [163, 28, __mRZ(1) - 2]];
-const __mVALR = [[__mRX, 4, __mMZ(13)], [__mRX, 4, __mMZ(13)], [__mRX, 4, __mBUSD], [-4, 4, __mBUSD], [16, 13, __mBUSD], [150, 13, __mBUSD], [150, 13, __mRG.z0]];
+const __mVALR = [[__mRX, 1.6, __mMZ(13)], [__mRX, 1.6, __mMZ(13)], [__mRX, 1.6, __mBUSD], [-4, 1.6, __mBUSD], [16, 13, __mBUSD], [150, 13, __mBUSD], [150, 13, __mRG.z0]];
 const __mDOTT = (j, row) => [[__mMX(j), 18, __mMZ(row)], [__mRX, 12, __mMZ(row)], [__mRX, 12, __mBUSD], [-4, 12, __mBUSD], [16, 20, __mBUSD], [__mIRX(j), 20, __mBUSD], [__mIRX(j), 38, -76], [__mIRX(j), 38, __mIRZ]];
-const __mDOTR = (row) => [[__mRX, 4, __mMZ(row)], [__mRX, 4, __mMZ(row)], [__mRX, 4, __mBUSD], [-4, 4, __mBUSD], [16, 13, __mBUSD], [__mIRX(7) + 2, 13, __mBUSD], [__mIRX(7) + 2, 13, __mBUSD], [__mIRX(7) + 2, 13, __mBUSD]];
+const __mDOTR = (row) => [[__mRX, 1.6, __mMZ(row)], [__mRX, 1.6, __mMZ(row)], [__mRX, 1.6, __mBUSD], [-4, 1.6, __mBUSD], [16, 13, __mBUSD], [__mIRX(7) + 2, 13, __mBUSD], [__mIRX(7) + 2, 13, __mBUSD], [__mIRX(7) + 2, 13, __mBUSD]];
 const __mAT = [[226, 30, 52], [262, 30, 52], [270, 16, 52], [288, 16, 52], [288, 16, 152], [374, 16, 152], [374, 16, 141]];
 const __mAR = [[260, 13, 52], [260, 13, 52], [260, 13, 52], [288, 13, 52], [288, 13, 152], [374, 13, 152], [374, 13, 140]];
 const __mBT = [[410, 30, -109], [430, 30, -100], [430, 30, -74], [430, 16, -64], [430, 16, 9]];

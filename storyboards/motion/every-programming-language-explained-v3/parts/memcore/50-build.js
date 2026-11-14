@@ -144,10 +144,15 @@ function build(p) {
   for (const w of [__mWD, __mWD2, __mWA, __mWB, __mWR]) __mStrip(cpu, onDie(w), 3);
   // (comments 229, 230) the decoder's register field to R1: a short flex ribbon of three traces, from under the field across
   // the gap (over the data bus) onto the registers, down their right edge and into R1; it lights when R1 is chosen
-  { const sel = new THREE.Group(); cpu.add(sel); U.selT = [];
-    const P = onDie([[254, 26.7, -77], [254, 27.4, -36], [254, 26.7, 48], [247, 26.7, 60]]);
-    __mStrip(sel, P, 10, mat('#1f2023'), .5);
-    for (const o of [-2.8, 0, 2.8]) { const Q = P.map(([x, y, z], i) => [x + (i < 3 ? o : 0), y + .45, z + (i === 3 ? o : 0)]); U.selT.push(...__mStrip(sel, Q, 1.2, pinMat(), .3)); } }
+  // (comment 235) as three gold traces on the board: from under the field to the control unit's front, down its face to
+  // the plate, under the data bus through two vias, up the registers' face, along their right margin and into R1
+  { const sel = new THREE.Group(); cpu.add(sel); U.selT = []; U.selP = [];
+    const yT = 26.4, yP = 12.4, zCU = -69.6, zRG = -40.4;
+    for (const o of [-3, 0, 3]) {
+      const x = 254 + o, a = onDie([[x, yT, -78], [x, yT, zCU], [x, yP, zCU], [x, yP, -61]]), b = onDie([[x, yP, -49], [x, yP, zRG], [x, yT, zRG], [x, yT, 56 + o], [247, yT, 56 + o]]);
+      U.selT.push(...__mPath(sel, a, 1.5), ...__mPath(sel, b, 1.5)); U.selP.push(a, b);
+      for (const z of [-61, -49]) { const v = cyl(1.9, .5, K.GOLD, 16); v.material = pinMat(); const [vx, , vz] = onDie([[x, 0, z]])[0]; v.position.set(vx, yP - .1, vz); sel.add(v); }
+    } }
   // ── the buses on the paper, and the rail along the memory's edge they join ──
   U.buses = new THREE.Group(); g.add(U.buses);
   __mStrip(U.buses, [[__mRX, 1, __mBUSA - 4], [__mCU.x0, 1, __mBUSA - 4]], 3.4); __mStrip(U.buses, [[__mRX, 1, __mBUSA + 4], [__mCU.x0, 1, __mBUSA + 4]], 3.4);
@@ -156,12 +161,14 @@ function build(p) {
   U.rail = __mStrip(U.buses, [[__mRX, 1, __mZP], [__mRX, 1, __mMEM.z1 - 8]], 4)[0];
   U.busNames = ink(120, 240, __mPaperDraw, { ppu: 8, lit: false, state: 1 }); U.busNames.position.set(-60, .3, -130); U.buses.add(U.busNames);
   // the whole buses lit (the list running on), and the trails that light behind what rides
-  U.lit = { a: __mLine(g, [[__mRX, 4, __mBUSA], [__mCU.x0, 4, __mBUSA]], K.LED, 2.2), d: __mLine(g, [[__mRX, 4, __mBUSD], [__mCPU.x0 + 2, 4, __mBUSD]], K.LED, 2.2) };
+  U.lit = { a: __mLine(g, [[__mRX, 1.6, __mBUSA], [__mCU.x0, 1.6, __mBUSA]], K.LED, 2.2), d: __mLine(g, [[__mRX, 1.6, __mBUSD], [__mCPU.x0 + 2, 1.6, __mBUSD]], K.LED, 2.2) };
   U.trA = __mPool(g, 4, K.LED, 2.2); U.trD = __mPool(g, 7, K.LED, 2.2);
   U.trX = [__mPool(g, 6, K.LED, 1.9), __mPool(g, 4, K.LED, 1.9), __mPool(g, 6, K.LED, 1.9)];
   U.wR = __mRod(K.GOLD, 2); g.add(U.wR); U.wA = __mRod('#2c54c6', 2); g.add(U.wA);
   // ── things that travel ──
   // (comment 231) an address the control unit asks for travels as a signal: a small glowing dot, not a card
+  // the lit paths light the boards for real (2026-11-14): a pool of warm lamps rides along whatever is lit
+  U.lamps = []; for (let i = 0; i < 8; i++) { const l = new THREE.PointLight(K.LED, 0, 95, 2); l.castShadow = false; g.add(l); U.lamps.push(l); }
   U.sig = new THREE.Mesh(__shared('msig', () => new THREE.SphereGeometry(6, 18, 12)), glow(K.LED)); U.sig.userData.flat = true; U.sig.visible = false; g.add(U.sig);
   const tok = new THREE.Group(); g.add(tok); U.tok = tok;
   tok.add(rbox(74, 10, 46, K.CREAM, { r: 7, bevel: 1, side: K.CREAMS }));

@@ -50,10 +50,11 @@ function __gTrace(pts, w, t, material) {
     g.add(m); segs.push({ m, len, from: L }); L += len;
   }
   const draw = (k) => {
+    out.k = k;
     const reach = Math.max(0, Math.min(1, k)) * L;
     for (const s of segs) { const f = Math.max(0, Math.min(1, (reach - s.from) / s.len)); s.m.visible = f > 0; s.m.scale.x = Math.max(1e-4, f * s.len + (f >= 1 ? w * .5 : 0)); }
   };
-  return { g, draw, L };
+  const out = { g, draw, L, pts, k: 0 }; return out;
 }
 // the light a lit trace throws on the glossy board round it: a soft coral band lying on the surface (or on the step it
 // drops down), wider than the trace, added to what is under it, drawn as the trace is
@@ -81,7 +82,10 @@ function __gFace(w, h, draw, state) {
   return holder;
 }
 function build(p) {
-  const g = new THREE.Group(), U = { tiers: [], sw: [], gates: [], units: [], flags: [], idle: [], hot: {}, arrows: [], routes: [] };
+  const g = new THREE.Group(), U = { tiers: [], sw: [], gates: [], units: [], flags: [], idle: [], hot: {}, arrows: [], routes: [], lit: [] };
+  // (2026-11-14: "glowing with light, not a low fidelity texture") the lit path lights the board for real: a pool of warm
+  // point lights rides along whatever is lit, so the glossy board, the parts and the chips round it take the glow
+  U.lamps = []; for (let i = 0; i < 10; i++) { const l = new THREE.PointLight(P.signal, 0, 30, 2); l.castShadow = false; g.add(l); U.lamps.push(l); }
   // the slab: three tiers, each a block from the paper to its top
   for (const [x0, x1, h] of __gTIERS) {
     const t = rbox(x1 - x0, h, __gW, PCB.top, { r: 1.2, bevel: .6, side: PCB.side }); t.material = [pcbTop(70), pcbSide(h)]; t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
@@ -196,7 +200,7 @@ function build(p) {
   const route = (key, pts) => {
     const idle = __gTrace(__gLift(pts, .18), .9, .3, wIdle); g.add(idle.g); idle.draw(1); U.idle.push(idle);
     const hot = __gTrace(__gLift(pts, .42), 1.05, .32, wHot); g.add(hot.g); hot.draw(0); (U.hot[key] = U.hot[key] || []).push(hot);
-    const sp = __gSpill(__gLift(pts, .1), 7.5); g.add(sp.g); sp.draw(0); (U.hot[key] = U.hot[key] || []).push(sp);
+    U.lit.push(hot);
     U.routes.push(pts);
   };
   for (let i = 0; i < 8; i++) {
@@ -315,6 +319,16 @@ function update(g, p, ch, x) {
     for (const h of U.hot['mid' + u]) h.draw(u === op ? f2 : 0);
     for (const h of U.hot['out' + u]) h.draw(u === op ? f3 : 0);
   }
+  // the lamps: points every 9 units along the lit length of every lit trace, as many lamps as there is room for, spread
+  // evenly over them; the rest dark (never removed, so no shader is rebuilt mid-shot)
+  { const pts = [];
+    for (const t of U.lit) { if (!(t.k > 0)) continue; let reach = Math.min(1, t.k) * t.L, acc = 0;
+      for (let i = 1; i < t.pts.length && reach > 0; i++) { const a = t.pts[i - 1], b = t.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (l < 1e-4) continue;
+        for (let d = (9 - acc % 9) % 9; d <= Math.min(l, reach); d += 9) { const f = d / l; pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]); }
+        acc += l; reach -= l; } }
+    const n = U.lamps.length, I = TUNE.lampI ?? 230;
+    U.lamps.forEach((l, i) => { if (!pts.length || i >= pts.length) { l.intensity = 0; return; }
+      const p = pts[Math.min(pts.length - 1, Math.floor((i + .5) * pts.length / Math.min(n, pts.length)))]; l.position.set(p[0], p[1] + 4.6, p[2]); l.intensity = I * Math.min(1, pts.length / n * 1.2); }); }
   const va = rOn ? rA : Math.round(ch.a ?? -1), vb = rOn ? 1 : Math.round(ch.b ?? -1), vr = rOn ? rA + 1 : Math.round(ch.res ?? -1);
   const inCpu = (ch.cpu ?? 0) > .5, FS = inCpu ? U.flagsC : U.flags;
   for (const f of inCpu ? U.flags : U.flagsC) f.f.visible = false;

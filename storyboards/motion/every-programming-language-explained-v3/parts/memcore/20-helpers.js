@@ -55,6 +55,22 @@ function __mStrip(g, pts, w, mt, th) {
   }
   return out;
 }
+// a trace that follows what it runs over (comment 235): flat on a top, flat against a face where it climbs or drops (its
+// thickness along the run it came from), each segment a flat strip with rounded ends
+function __mPath(g, pts, w, mt, th) {
+  const out = [], t = th ?? .6, Y = new THREE.Vector3(0, 1, 0), M = new THREE.Matrix4();
+  let flat = new THREE.Vector3(0, 0, 1);
+  for (let i = 1; i < pts.length; i++) {
+    const A = new THREE.Vector3(...pts[i - 1]), B = new THREE.Vector3(...pts[i]), L = A.distanceTo(B); if (L < 1e-3) continue;
+    const d = B.clone().sub(A).normalize(), vertical = Math.abs(d.y) > .7;
+    if (!vertical) flat = new THREE.Vector3(d.x, 0, d.z).normalize();
+    const up = vertical ? flat.clone() : Y.clone(), side = new THREE.Vector3().crossVectors(d, up).normalize(); up.crossVectors(side, d).normalize();
+    const m = new THREE.Mesh(__shared(`mpath${w}_${t}`, () => new ADD.RoundedBoxGeometry(1, t, w, 2, Math.min(w, t) * .45)), mt || pinMat());
+    M.makeBasis(d, up, side); m.quaternion.setFromRotationMatrix(M); m.position.copy(A).add(B).multiplyScalar(.5); m.scale.set(L + w, 1, 1);
+    m.castShadow = false; m.receiveShadow = true; g.add(m); out.push(m);
+  }
+  return out;
+}
 function __mLine(g, pts, col, r) { const rods = []; for (let i = 1; i < pts.length; i++) { const m = __mRod(col, r); __mSetRod(m, pts[i - 1], pts[i]); g.add(m); rods.push(m); } return rods; }
 function __mPool(g, n, col, r) { const p = []; for (let i = 0; i < n; i++) { const m = __mRod(col, r); m.visible = false; g.add(m); p.push(m); } return p; }
 function __mDots(g, rOn, rOff) {

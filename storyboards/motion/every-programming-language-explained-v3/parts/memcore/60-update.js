@@ -163,10 +163,16 @@ function update(g, p, ch) {
   for (const d of [...U.dA, ...U.dB, ...U.dR]) d.on.visible = d.off.visible = false;
   if (openAll) {
     for (const [pool, R, at] of lights) __mLight(pool, R, at);
-    for (const [pool, bits, T, R, tr, k, gap] of trains) __mLight(tr, R, __mTrain(pool, bits, T, k, gap));
+    for (const [pool, bits, T, R, tr, k, gap] of trains) { const at = __mTrain(pool, bits, T, k, gap); __mLight(tr, R, at); lights.push([tr, R, at]); for (const d of pool) d.on.visible = d.off.visible = false; }
   }
   const regField = [__mIRX(2.5), 30, __mCU.z0 + 184], adrField = [__mIRX(5.5), 30, __mCU.z0 + 184];
-  // the register field's ribbon to R1 lights while R1 is chosen (no diagonal line any more)
+  // the lamps: points every 28 units along every lit path (and the register traces while lit), spread over the pool
+  { const pts = [], walk = (R, at) => { if (!at) return; for (let j = 0; j <= Math.min(at.i, R.length - 2); j++) { const A = R[j], B = j < at.i ? R[j + 1] : __mLerp(R[j], R[j + 1], at.f), l = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]); for (let d = 0; d <= l; d += 28) pts.push(__mLerp(A, B, l ? d / l : 0)); } };
+    if (openAll) for (const [, R, at] of lights) walk(R, at);
+    if (openAll && wR > 0) for (const P of U.selP) walk(P.map(([x, y, z]) => [x + U.cpu.position.x, y + U.cpu.position.y, z + U.cpu.position.z]), { i: P.length - 2, f: 1 });
+    const n = U.lamps.length, I = TUNE.lampIm ?? 1300;
+    U.lamps.forEach((l, i) => { if (!pts.length || i >= pts.length) { l.intensity = 0; return; } const p = pts[Math.min(pts.length - 1, Math.floor((i + .5) * pts.length / Math.min(n, pts.length)))]; l.position.set(p[0], p[1] + 10, p[2]); l.intensity = I; }); }
+  // the register field's traces to R1 light while R1 is chosen (no diagonal line any more)
   U.wR.visible = false; void regField; { const on = wR > 0 && openAll, mt = on ? glow(K.LED) : pinMat(); for (const m of U.selT) if (m.material !== mt) m.material = mt; }
   // (the address field's diagonal to the bus is gone: it crossed the program counter, and the address itself rides there)
   U.wA.visible = false; void wA; void adrField;
@@ -174,10 +180,11 @@ function update(g, p, ch) {
     d.on.visible = d.off.visible = false; if (!dots || !openAll) return;
     const k = __mW(dots.k, j * .04, j * .04 + .7); if (k <= 0 || k >= 1) return;
     const pt = __mPoly(__mDOTT(j, dots.from))(__mE(k));
-    const m = dots.bits[j] === '1' ? d.on : d.off; m.visible = true; m.position.set(pt[0], pt[1], pt[2]);
+    void pt; void d;   // (comment 236: the row's cells no longer fly as dots; the path lights instead)
   });
-  U.tok.visible = !!tok && openAll; if (U.tok.visible) { U.tok.position.set(tok.at[0], tok.at[1], tok.at[2]); reink(U.tokTop, tok.v); }
-  U.sig.visible = !!sig && openAll; if (U.sig.visible) U.sig.position.set(sig[0], sig[1] - 6, sig[2]);
+  // (comments 236, 237) nothing that carries data flies: no cards, no dots; data travels as signals lit along the paths,
+  // and the value shows where it lands (a card flipping, a row ringed)
+  U.tok.visible = false; U.sig.visible = false; void tok; void sig;
   // ── the list: its cells (rows after 0x82 slide two places down as two rows are inserted), its band, its addresses ──
   if (Math.abs(U.insK - insK) > 1e-4) {
     U.insK = insK; const t = U.tmp;
