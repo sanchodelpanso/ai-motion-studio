@@ -4,6 +4,7 @@ import { ASSET_ID } from '../../src/storyboard/types.ts';
 import { during } from '../activity.ts';
 import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } from '../../src/storyboard/assets.ts';
 import { assetJobStatus, cancelAssetJob, changeAssets, copyAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from '../asset-job.ts';
+import { readSlice, sliceAssetPlanes } from '../asset-planes.ts';
 import { readBinaryBody, readBody, reply, type Routes } from '../http.ts';
 import { ENGINES } from './common.ts';
 
@@ -13,13 +14,16 @@ import { ENGINES } from './common.ts';
  *   POST  …/assets/copy    {from, assets: [{id, scenes?}]}: copy assets of another storyboard, files and credits, onto these scenes
  *   POST  …/assets/find    AssetFindRequest {assets?, engine, model, effort?, vision, web?}: find pictures for accepted assets (202)
  *   POST  …/assets/vector  {asset, engine, model, effort?}: redraw an asset's picture as an SVG (202)
+ *   POST  …/assets/planes  {asset, planes?: 2|3 (3), picks?: [{on: [[x, y]], off?, plane?: front|middle}]}: slice a
+ *         photo into flat planes (depth model + macOS subjects, or SAM picks, points as fractions) that pic() slides
+ *         apart as it moves across the frame; planes: 0 removes them. Answers {planes, how, subjects, sheet}
  *   GET   …/assets/status, POST …/assets/cancel: the find or redraw running, and how the last one ended
  *   POST  …/assets/pick {asset, candidate} · …/assets/use {asset, src}: keep a search result, or an earlier file, instead
  *   POST  …/assets/file?asset=<id>&how=upload|transparent  (a PNG, JPEG, WebP or SVG body): a picture of the creator's
  *         own; &clip=<frames>,<cols>,<fps> makes it a clip, the body a sheet of its frames in order, cols across
  */
 export const assetRoutes: Routes = async (req, res, url, query) => {
-  const assets = /^\/api\/storyboards\/([^/]+)\/assets(?:\/(status|propose|change|copy|find|cancel|pick|use|file|vector))?$/.exec(url);
+  const assets = /^\/api\/storyboards\/([^/]+)\/assets(?:\/(status|propose|change|copy|find|cancel|pick|use|file|vector|planes))?$/.exec(url);
   if (assets) {
     const name = decodeURIComponent(assets[1]), what = assets[2];
     if (what === 'status' && req.method === 'GET') return reply(res, 200, assetJobStatus(name));
@@ -36,6 +40,7 @@ export const assetRoutes: Routes = async (req, res, url, query) => {
     }
     const body = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
     if (what === 'change') return reply(res, 200, await changeAssets(name, body as AssetChange));
+    if (what === 'planes') { const { doc: _doc, ...done } = await during(name, 'Slicing a photo into planes', () => sliceAssetPlanes(name, readSlice(body))); return reply(res, 200, done); }
     if (what === 'copy') {
       if (typeof body.from !== 'string' || !Array.isArray(body.assets) || !body.assets.every(a => a && typeof (a as { id?: unknown }).id === 'string' && ((a as { scenes?: unknown }).scenes === undefined || (Array.isArray((a as { scenes?: unknown }).scenes) && ((a as { scenes: unknown[] }).scenes).every(x => typeof x === 'string'))))) return reply(res, 400, { error: 'A copy is {from, assets: [{id, scenes?}]}.' });
       return reply(res, 200, await copyAssets(name, body.from, body.assets as { id: string; scenes?: string[] }[]));

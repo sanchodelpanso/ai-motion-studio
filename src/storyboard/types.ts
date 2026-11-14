@@ -428,6 +428,9 @@ export interface AssetCandidate {
 /** How a file came to be: found and chosen by a model, chosen by the creator, uploaded, cut out of its background, or redrawn as a vector. */
 export type AssetHow = 'found' | 'picked' | 'upload' | 'transparent' | 'vector';
 
+/** One plane of a sliced photo: its file, and how near it is (0 the back, 1 the front). */
+export interface AssetPlane { src: string; depth: number }
+
 /** How a clip's frames sit in its sheet. */
 export interface AssetClip { frames: number; cols: number; fps: number }
 
@@ -445,6 +448,11 @@ export interface AssetFile {
   at: number;
   /** A PNG or WebP that can be see-through (an alpha channel or a transparent colour); an SVG always is. */
   transparent?: boolean;
+  /**
+   * The photo sliced into flat planes (tools/motion/photo_planes.py), back to front, each a PNG its size: the back one
+   * whole, the others see-through around what they hold. pic() slides them apart as the picture moves on screen.
+   */
+  planes?: AssetPlane[];
   /** Where the picture came from, for the credits: the source, its title, page, licence and author. */
   credit?: Pick<AssetCandidate, 'source' | 'title' | 'page' | 'license' | 'author'>;
   /** What the model said about it: why it chose this one, what it redrew. */

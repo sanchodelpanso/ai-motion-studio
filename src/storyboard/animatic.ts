@@ -176,6 +176,26 @@ function box(c, x, y, w, h, o = {}) {
 // {img, w, h, tint(col)}. Until one has loaded, and in the sandbox that checks the code, a labelled frame stands in.
 // A clip's img is a sheet of its frames ({clip: {frames, cols, fps}}, w × h each): o.at, seconds into it, picks the
 // frame, and past either end it holds its first or last.
+// A sliced photo's planes (tools/motion/photo_planes.py), back to front, over the photo drawn whole: each stands
+// depth × its width apart in depth (the middle on the paper, the back behind, the front before it) and is seen from
+// the frame's centre, so as the picture moves across the frame (the camera pans, the print drifts) the front slides
+// against the back, never further than the slicer filled in behind it. Where the drawing sits in the frame is read off
+// the canvas's transform: the frame's centre in the picture's own px.
+function __planes(c, planes, dw, dh, depth) {
+  const m = c.getTransform && c.getTransform();
+  if (!m || !m.inverse || !c.canvas) return;
+  const k = Math.hypot(m.a, m.b) || 1, eye = m.inverse().transformPoint({ x: c.canvas.width / 2, y: c.canvas.height / 2 });
+  const D = .76 * Math.hypot(c.canvas.width, c.canvas.height) / k, z0 = depth * dw, lim = .045 * dw;
+  c.save(); c.beginPath(); c.rect(-dw / 2, -dh / 2, dw, dh); c.clip();
+  for (const p of planes) {
+    const z = (.5 - p.depth) * 2 * z0, s = D / Math.max(1, D + z);
+    let dx = (1 - s) * eye.x, dy = (1 - s) * eye.y;
+    const l = Math.hypot(dx, dy);
+    if (l > lim) { dx *= lim / l; dy *= lim / l; }
+    c.drawImage(p.img, -dw / 2 + dx, -dh / 2 + dy, dw, dh);
+  }
+  c.restore();
+}
 function pic(c, id, x, y, w, h, o = {}) {
   const { a = 1, sc = 1, rot = 0, fit = 'contain', tint = null, r = 0, at = 0 } = o;
   if (a <= 0 || sc <= 0 || !(w > 0) || !(h > 0)) return;
@@ -188,7 +208,10 @@ function pic(c, id, x, y, w, h, o = {}) {
     if (it.clip) {
       const f = Math.max(0, Math.min(it.clip.frames - 1, Math.floor(at * it.clip.fps + 1e-6)));
       c.drawImage(it.img, (f % it.clip.cols) * it.w, Math.floor(f / it.clip.cols) * it.h, it.w, it.h, -dw / 2, -dh / 2, dw, dh);
-    } else c.drawImage(tint && it.tint ? it.tint(tint) : it.img, -dw / 2, -dh / 2, dw, dh);
+    } else {
+      c.drawImage(tint && it.tint ? it.tint(tint) : it.img, -dw / 2, -dh / 2, dw, dh);
+      if (it.planes && !tint && o.depth !== 0) __planes(c, it.planes, dw, dh, o.depth ?? .04);
+    }
   } else {
     c.setLineDash([10, 8]); c.strokeStyle = P.muted; c.lineWidth = 3; rr(c, -w / 2, -h / 2, w, h, Math.min(14, w / 4, h / 4)); c.stroke(); c.setLineDash([]);
     c.fillStyle = P.muted; c.font = FM(Math.max(10, Math.min(22, w / 10))); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(id), 0, 0);
@@ -508,7 +531,7 @@ Shapes
 - streaks(c, x, y, dir, a, {len = 180, col = P.ink}): speed lines behind something moving in direction dir (1 right, -1 left)
 - qpt(x0, y0, x1, y1, h, p): [x, y], the point p of the way along an arc h pixels high: things that hop
 Pictures
-- pic(c, id, x, y, w, h, {a = 1, sc = 1, rot = 0, fit = 'contain', tint, r = 0, at = 0}): one of the video's own pictures (a real logo or photo; the prompt lists them by id when the video has any), centred on x, y and fitted inside w × h without distorting it; fit 'cover' fills the box and crops, r rounds its corners, tint draws a one-colour logo in that colour (a P key), a and sc fade and scale it like box. A clip (a stretch of a real recording, listed as one) plays by at, seconds into it: at: s - 2 plays it from s = 2 at its own speed, at: (s - 2) / 4 at a quarter of it; past its end it holds its last frame. Where the video has a picture of a logo or a face, show it with pic(): never trace it by hand.
+- pic(c, id, x, y, w, h, {a = 1, sc = 1, rot = 0, fit = 'contain', tint, r = 0, at = 0, depth = .04}): one of the video's own pictures (a real logo or photo; the prompt lists them by id when the video has any), centred on x, y and fitted inside w × h without distorting it; fit 'cover' fills the box and crops, r rounds its corners, tint draws a one-colour logo in that colour (a P key), a and sc fade and scale it like box. A clip (a stretch of a real recording, listed as one) plays by at, seconds into it: at: s - 2 plays it from s = 2 at its own speed, at: (s - 2) / 4 at a quarter of it; past its end it holds its last frame. Where the video has a picture of a logo or a face, show it with pic(): never trace it by hand. A photo listed as sliced into planes is drawn in them: as it moves across the frame (a camera pan, a drift) its front slides against its back, inside its own edge; depth, a share of its width, is how far apart they stand (0 draws it flat).
 Frame
 - camera(c, s, [[t, x, y, zoom], …]): a 2D camera framing the point x, y at zoom, easing from key to key. Call it after c.save(), draw what it films, then c.restore() before type that stays put.
 - flash(c, a, col = '#fff'): a full-frame flash of opacity a

@@ -73,7 +73,7 @@ export async function writeAssetFile(board: string, asset: string, bytes: Buffer
 }
 
 /** Remove files of a board's assets, by src; anything outside its folder is left alone. */
-async function removeFiles(board: string, srcs: string[]) {
+export async function removeFiles(board: string, srcs: string[]) {
   const dir = boardAssetsDir(board);
   for (const src of srcs) {
     const file = path.resolve(DATA_ROOT, src);
@@ -81,7 +81,9 @@ async function removeFiles(board: string, srcs: string[]) {
   }
 }
 
-const filesOf = (a: StoryAsset) => [a.file, ...(a.earlier ?? [])].filter((f): f is AssetFile => !!f).map(f => f.src);
+/** A file's own src and its planes', when it is a sliced photo. */
+export const srcsOf = (f: AssetFile) => [f.src, ...(f.planes ?? []).map(p => p.src)];
+const filesOf = (a: StoryAsset) => [a.file, ...(a.earlier ?? [])].filter((f): f is AssetFile => !!f).flatMap(srcsOf);
 
 function assetOf(doc: StoryboardDoc | null, id: string): StoryAsset {
   if (!doc) throw fail(404, 'The storyboard is gone.');
@@ -100,7 +102,7 @@ export async function keepAssetFile(board: string, id: string, file: AssetFile, 
     const { doc } = await updateStoryboard(board, d => {
       const a = assetOf(d, id);
       const earlier = [...(a.file ? [a.file] : []), ...(a.earlier ?? [])].filter(f => f.src !== file.src);
-      dropped = earlier.slice(MAX_EARLIER).map(f => f.src);
+      dropped = earlier.slice(MAX_EARLIER).flatMap(srcsOf);
       const { note: _, ...rest } = a;
       const next: StoryAsset = { ...rest, ...more, file, ...(earlier.length && { earlier: earlier.slice(0, MAX_EARLIER) }) };
       return { ...d!, assets: d!.assets!.map(x => x.id === id ? next : x) };

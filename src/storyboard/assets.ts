@@ -344,7 +344,7 @@ export function assetSection(doc: Pick<StoryboardDoc, 'assets' | 'scenes'>, scen
   const here = sceneId ? ready.filter(a => a.scenes.includes(sceneId)) : [];
   const line = (a: StoryAsset & { file: AssetFile }) => a.file.clip
     ? `- pic(c, '${a.id}', …, {at}): ${a.name} (a clip of a real recording, ${clipSeconds(a.file.clip)} s long, ${ratio(a.file)}: at, seconds into it, plays it): ${a.description}`
-    : `- pic(c, '${a.id}', …): ${a.name} (${a.kind}, ${isTransparent(a.file) ? 'transparent background' : a.kind === 'photo' ? 'a rectangular photo' : 'a rectangular picture on its own background'}, ${ratio(a.file)}): ${a.description}`;
+    : `- pic(c, '${a.id}', …): ${a.name} (${a.kind}, ${isTransparent(a.file) ? 'transparent background' : a.kind === 'photo' ? 'a rectangular photo' : 'a rectangular picture on its own background'}, ${ratio(a.file)}${a.file.planes?.length ? `, sliced into ${a.file.planes.length} planes: it shows depth as it moves across the frame` : ''}): ${a.description}`;
   const brief = (a: StoryAsset & { file: AssetFile }) => `${a.id} (${a.name}, ${ratio(a.file)})`;
   const others = ready.filter(a => !here.includes(a));
   return [

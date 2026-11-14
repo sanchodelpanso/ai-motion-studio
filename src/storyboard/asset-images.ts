@@ -3,10 +3,10 @@
 // loaded ahead, once per file, and whoever draws is told when more have arrived to draw again.
 import { useEffect, useSyncExternalStore } from 'react';
 import { readyAssets } from './assets.ts';
-import type { AssetClip, StoryboardDoc } from './types.ts';
+import type { AssetClip, AssetFile, StoryboardDoc } from './types.ts';
 
-/** w × h is one frame's size when it is a clip: img is then the sheet of its frames. */
-interface Loaded { img: HTMLImageElement; w: number; h: number; clip?: AssetClip; tint(col: string): CanvasImageSource }
+/** w × h is one frame's size when it is a clip: img is then the sheet of its frames. planes: a sliced photo's, back to front. */
+interface Loaded { img: HTMLImageElement; w: number; h: number; clip?: AssetClip; planes?: { img: HTMLImageElement; depth: number }[]; tint(col: string): CanvasImageSource }
 
 const files = new Map<string, Promise<Loaded | null>>();
 let generation = 0;
@@ -44,10 +44,24 @@ function load(src: string, w: number, h: number, clip?: AssetClip): Promise<Load
   return files.get(src)!;
 }
 
+/** A picture with its planes, when it is a sliced photo (all of them, or the picture alone if one does not load). */
+const sliced = new Map<string, Promise<Loaded | null>>();
+function withPlanes(file: AssetFile): Promise<Loaded | null> {
+  const base = load(file.src, file.width, file.height, file.clip);
+  if (!file.planes?.length || file.clip) return base;
+  const key = [file.src, ...file.planes.map(p => `${p.src}@${p.depth}`)].join('|');
+  if (!sliced.has(key)) sliced.set(key, (async () => {
+    const [it, ...planes] = await Promise.all([base, ...file.planes!.map(p => load(p.src, file.width, file.height))]);
+    if (!it) return null;
+    return planes.every(Boolean) ? { ...it, planes: planes.map((p, i) => ({ img: p!.img, depth: file.planes![i].depth })) } : it;
+  })());
+  return sliced.get(key)!;
+}
+
 /** Load the storyboard's ready assets and make them the ones pic() draws; resolves once all that can load have. */
 export async function loadAssetImages(doc: Pick<StoryboardDoc, 'assets'>): Promise<void> {
   const ready = readyAssets(doc);
-  const loaded = await Promise.all(ready.map(a => load(a.file.src, a.file.width, a.file.height, a.file.clip)));
+  const loaded = await Promise.all(ready.map(a => withPlanes(a.file)));
   const next = Object.fromEntries(ready.flatMap((a, i) => loaded[i] ? [[a.id, loaded[i]]] : []));
   const now = (globalThis as { __ASSETS?: Record<string, Loaded> }).__ASSETS ?? {};
   const same = Object.keys(next).length === Object.keys(now).length && Object.entries(next).every(([id, v]) => now[id] === v);
@@ -62,7 +76,7 @@ export async function loadAssetImages(doc: Pick<StoryboardDoc, 'assets'>): Promi
  * when they do, so a frame drawn before a picture arrived is drawn again.
  */
 export function useAssetImages(doc: Pick<StoryboardDoc, 'assets'>): number {
-  const key = readyAssets(doc).map(a => `${a.id}:${a.file.src}`).join('|');
+  const key = readyAssets(doc).map(a => `${a.id}:${a.file.src}:${a.file.planes?.map(p => p.src).join(',') ?? ''}`).join('|');
   useEffect(() => { loadAssetImages(doc).catch(() => undefined); }, [key]);
   return useAssetGeneration();
 }
