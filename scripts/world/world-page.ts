@@ -301,9 +301,10 @@ async function partExport(id: string, t: number) {
  * drawn by code (not a model with a .blend), its model as glTF (root at identity, names kept). three.js axes.
  */
 async function recordTake(times: number[]) {
-  type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number> }[]; canvases?: Record<string, { i: number; url: string }[]> };
+  type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number>; hid?: number[] }[]; canvases?: Record<string, { i: number; url: string }[]> };
   const nodes: Record<string, Rec> = {}, camera: { m: number[]; fov: number; ortho: number }[] = [];
   const b64 = (u: Uint8Array) => { let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s2); };
+  // (kept for reference: the old average, no longer used)
   const opacity = (o: THREE.Object3D) => { let a = 0, n = 0; o.traverse(m => { const mesh = m as THREE.Mesh; if (!mesh.isMesh) return; let seen = mesh.visible; for (let p = mesh.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; for (const x of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) { a += seen ? (x.userData.base !== undefined ? x.opacity / (x.userData.base || 1) : x.opacity) : 0; n++; } }); return n ? a / n : 0; };
   // a mesh printed from a canvas that redraws (a page scrolling, a pencil mark going on): its canvas each time it
   // changes, so Blender plays it as an image sequence (a canvas seen once is its first look in the glTF)
@@ -332,12 +333,21 @@ async function recordTake(times: number[]) {
         if (!model && !e.glb) {
           const copy = o.clone(true); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = l.id;
           copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) x.opacity = x.userData.base; });
+          // each mesh numbered (in the same order as the player's own, so each frame can say which are hidden there: the
+          // copy shows them all), and the player's preview lamps left out: Cycles lights from the glowing traces themselves
+          { let k = 0; copy.traverse(n => { if ((n as THREE.Mesh).isMesh) n.userData.vis = k++; });
+            const lights: THREE.Object3D[] = []; copy.traverse(n => { if ((n as THREE.Light).isLight) lights.push(n); }); lights.forEach(n => n.removeFromParent()); }
+          const own: THREE.Mesh[] = []; o.traverse(n => { if ((n as THREE.Mesh).isMesh) own.push(n as THREE.Mesh); }); (e as unknown as { meshes: THREE.Mesh[] }).meshes = own;
           e.glb = '';   // (filled below, after the frames: a code node's model is its first look)
           (e as unknown as { obj: THREE.Object3D }).obj = copy;
         }
         const parts: Record<string, number[]> = {};
         root.traverse(n => { if (n === root || !n.name || !n.parent) return; parts[n.name] = n.matrix.elements.slice(); if (!n.matrixAutoUpdate) n.updateMatrix(); });
-        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? opacity(o) : 0, parts, ch: { ...(l as unknown as { ch: Record<string, number> }).ch } });
+        // its opacity is the node's own fade (what the player's fade uses), never an average over its meshes (hidden ones and
+        // clear glass dragged a solid board down to 0.65, so Blender drew it as smoked glass); which meshes are hidden now
+        const fadeA = (l as unknown as { at?: { a?: number } }).at?.a ?? 1, meshes = (e as unknown as { meshes?: THREE.Mesh[] }).meshes ?? [], hid: number[] = [];
+        meshes.forEach((mm, k) => { let seen = mm.visible; for (let p = mm.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; if (!seen) hid.push(k); });
+        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? Math.max(0, Math.min(1, fadeA)) : 0, parts, ch: { ...(l as unknown as { ch: Record<string, number> }).ch }, hid });
         if (!model) for (const m of canvasMeshes(o)) {
           const mat = m.material as THREE.MeshStandardMaterial, tex = mat.map as THREE.CanvasTexture;
           if (seenVersion.get(tex) === tex.version) continue;
@@ -354,7 +364,9 @@ async function recordTake(times: number[]) {
     for (const l of state.layers) walk(l as never);
   }
   for (const e of Object.values(nodes)) while (e.frames.length < times.length) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
+  void opacity;
   for (const e of Object.values(nodes)) {
+    delete (e as unknown as { meshes?: unknown }).meshes;
     const obj = (e as unknown as { obj?: THREE.Object3D }).obj;
     if (obj) { e.glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(finite(obj), { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer)); delete (e as unknown as { obj?: THREE.Object3D }).obj; }
   }

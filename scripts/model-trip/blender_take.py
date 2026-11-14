@@ -111,7 +111,17 @@ for nid, n in REC["nodes"].items():
                     node.image = seq
                     node.image_user.frame_duration = len(REC["times"]); node.image_user.frame_start = 1; node.image_user.frame_offset = 0
                     node.image_user.use_auto_refresh = True
-    built[nid] = {"root": root, "parts": parts, "mats": list(copies.values()), "all": new}
+    # each mesh by its number in the player (its glTF extra "vis"), so each frame hides what the player hides there
+    vis = {}
+    for o in new:
+        if "vis" in o.keys():
+            vis[int(o["vis"])] = o
+    # each material's own alpha, so a fade multiplies it (glass stays glass, a solid board stays solid at a = 1)
+    for m in copies.values():
+        bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
+        if bsdf is not None:
+            m["base_alpha"] = bsdf.inputs["Alpha"].default_value
+    built[nid] = {"root": root, "parts": parts, "mats": list(copies.values()), "all": new, "vis": vis}
     # pale: each material mixed toward matte paper (the same white as the kit's PALE), the mix keyed per frame
     if any((f.get("ch") or {}).get("pale", 0) > 0 for f in n["frames"]):
         mixes = []
@@ -201,14 +211,32 @@ for i in range(len(REC["times"])):
                 o.matrix_basis = C @ m4(e) @ Ci
                 key(o, f)
         a = st["a"]
+        hidden = set(st.get("hid") or [])
+        vis_objs = set(b["vis"].values())
         for o in b["all"]:
+            if o in vis_objs:
+                continue
             o.hide_render = a < .01
+            o.keyframe_insert("hide_render", frame=f)
+        for k, o in b["vis"].items():
+            o.hide_render = a < .01 or k in hidden
             o.keyframe_insert("hide_render", frame=f)
         if any(s["a"] < .999 for s in fr):
             for m in b["mats"]:
                 bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
-                if bsdf is not None:
-                    bsdf.inputs["Alpha"].default_value = a
+                if bsdf is None:
+                    continue
+                if bsdf.inputs["Alpha"].links:
+                    # a texture's alpha (a print's clear background): multiplied by the fade, never replaced
+                    mul = m.node_tree.nodes.get("fade alpha")
+                    if mul is None:
+                        mul = m.node_tree.nodes.new("ShaderNodeMath"); mul.name = "fade alpha"; mul.operation = "MULTIPLY"
+                        src = bsdf.inputs["Alpha"].links[0].from_socket
+                        m.node_tree.links.new(src, mul.inputs[0]); m.node_tree.links.new(mul.outputs[0], bsdf.inputs["Alpha"])
+                    mul.inputs[1].default_value = a
+                    mul.inputs[1].keyframe_insert("default_value", frame=f)
+                else:
+                    bsdf.inputs["Alpha"].default_value = m.get("base_alpha", 1.0) * a
                     bsdf.inputs["Alpha"].keyframe_insert("default_value", frame=f)
     # the lamp: its energy from the lamp node's "on", stuttering as the filament catches (as desk-lamp-3d does)
     if lamp is not None:
