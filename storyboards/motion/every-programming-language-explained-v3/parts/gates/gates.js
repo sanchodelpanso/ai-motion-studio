@@ -88,7 +88,10 @@ function build(p) {
   U.lamps = []; for (let i = 0; i < 10; i++) { const l = new THREE.PointLight(P.signal, 0, 30, 2); l.castShadow = false; g.add(l); U.lamps.push(l); }
   // the slab: three tiers, each a block from the paper to its top
   for (const [x0, x1, h] of __gTIERS) {
-    const t = rbox(x1 - x0, h, __gW, PCB.top, { r: 1.2, bevel: .6, side: PCB.side }); t.material = [pcbTop(70), pcbSide(h)]; t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
+    // a board with natural edges (the look's pcbBoard): rounded corners, a plated hole in its far-left corner, the lowest
+    // tier a plated half-moon notch in its far edge
+    const i = U.tiers.length, t = pcbBoard(x1 - x0, h, __gW, { r: 3, tile: 70, holes: i < 2 ? [[-(x1 - x0) / 2 + 6, -__gW / 2 + 6, 2.2]] : [], notches: i === 2 ? [[10, -1, 4]] : [] });
+    t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
     // gold fingers along the tier's near edge, as on a memory stick
     const fg = pcbFingers(x1 - x0 - 10, Math.round((x1 - x0 - 10) / 4.2), 5.6, .35); fg.position.set(0, h, __gW / 2 - 4.4); t.add(fg);
   }

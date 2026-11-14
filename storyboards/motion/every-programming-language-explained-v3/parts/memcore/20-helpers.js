@@ -9,6 +9,12 @@ function __mBlock(w, h, d, top, side, far, near) {
   g.setIndex(keep);
   return new THREE.Mesh(g, [mat(side || top), mat(top)]);
 }
+// a plated mounting hole on a board made of blocks (they cannot be cut): a gold ring and the paper showing through
+function __mHole(r) {
+  const g = new THREE.Group(), ring = new THREE.Mesh(new THREE.RingGeometry(r, r * 1.45, 28), pinMat()); ring.rotation.x = -Math.PI / 2; ring.position.y = .05; g.add(ring);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 28), mat(P.paper)); disc.rotation.x = -Math.PI / 2; disc.position.y = .04; g.add(disc);
+  return g;
+}
 function __mC(v) { return Math.max(0, Math.min(1, v)); }
 function __mW(v, a, b) { return __mC((v - a) / (b - a)); }
 function __mE(k) { const t = __mC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

@@ -88,6 +88,8 @@ function build(p) {
   const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material = [pcbSide(1), pcbTop(240, mw, footD)]; foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
   // small black chips on silver legs in the plate's right margin, as on a memory stick (comment 223, image 2)
   // (no small chips in the margin: black on the black board they read as hollow gold squares, comment 245)
+  // plated mounting holes at the stick's corners (its blocks cannot be cut, so the paper shows through a gold ring)
+  for (const x of [__mMEM.x0 + 13, __mMEM.x1 - 13]) { const h0 = __mHole(5); h0.position.set(x - mx, 10, (__mMEM.z0 + __mZP) / 2 - mz); mem.add(h0); const h1 = __mHole(5); h1.position.set(x - mx, 10, __mBD / 2 - 8); data.add(h1); }
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
   const mf = pcbFingers(mw - 40, 46, footD - 1.5, .7); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);
@@ -130,7 +132,8 @@ function build(p) {
   // ── the CPU: the die grown into the block diagram ──
   const cpu = new THREE.Group(); cpu.position.set((__mCPU.x0 + __mCPU.x1) / 2, 0, (__mCPU.z0 + __mCPU.z1) / 2); g.add(cpu); U.cpu = cpu;
   const cw = __mCPU.x1 - __mCPU.x0, cd = __mCPU.z1 - __mCPU.z0;
-  const plate = rbox(cw, 12, cd, PCB.top, { r: 10, bevel: 1.2, side: PCB.side }); plate.material = [pcbTop(220), pcbSide(12)]; cpu.add(plate);
+  // a board with natural edges (the look's pcbBoard): rounded corners, a plated half-moon notch in its free near edge
+  const plate = pcbBoard(cw, 12, cd, { r: 12, tile: 220, notches: [[130, 1, 8]] }); cpu.add(plate);
   // the board's near edge: gold fingers (comment 220)
   const cf = pcbFingers(cw * .62, 34, 12, .7); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
   U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
