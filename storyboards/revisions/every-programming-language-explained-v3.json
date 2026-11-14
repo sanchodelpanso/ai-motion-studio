@@ -16657,6 +16657,189 @@
           ]
         }
       ]
+    },
+    {
+      "n": 37,
+      "parent": 36,
+      "at": 1794608051962,
+      "author": "creator",
+      "note": "From the chat: Brought in line with the take: the floors ring on the tower rather than filling trade cards (no copy panels on screen).",
+      "scenes": [
+        "two-walls"
+      ],
+      "changes": [
+        {
+          "scene": "two-walls",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"family\": An Arm callout pins to Core 1's control unit; an Intel callout pins to a flat filled drawing in the clear paper at the upper right: an x86 control unit, its input wires crossing in another order.",
+            "4.2s On \"differently,\": Row 101 (ADD) is fetched and decoded ADD in Core 1, RESULT 42; a dashed ink arrow carries the same eight cells to the x86 drawing: they land on the wrong switches, which turn red, and its decoded word fills with red noise.",
+            "14.3s On \"once,\": On the stack, the MACHINE CODE and ASSEMBLY floors fill: their logos and words, what each gives in green and what it costs in red."
+          ],
+          "after": [
+            "0.0s On \"family\": An Arm callout pins to Core 1's control unit; an Intel callout pins to a flat filled drawing in the clear paper at the upper right: an x86 control unit, its input wires crossing in another order.",
+            "4.2s On \"differently,\": Row 101 (ADD) is fetched and decoded ADD in Core 1, RESULT 42; a dashed ink arrow carries the same eight cells to the x86 drawing: they land on the wrong switches, which turn red, and its decoded word fills with red noise.",
+            "14.3s On \"We\": the camera moves to the tower. On \"once,\" the MACHINE CODE floor rings coral; on \"figure\" the ASSEMBLY floor rings too."
+          ]
+        },
+        {
+          "scene": "two-walls",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"family\": An Arm callout pins to Core 1's control unit; an Intel callout pins to a flat filled drawing in the clear paper at the upper right: an x86 control unit, its input wires crossing in another order."
+            ],
+            [
+              4.2,
+              "On \"differently,\": Row 101 (ADD) is fetched and decoded ADD in Core 1, RESULT 42; a dashed ink arrow carries the same eight cells to the x86 drawing: they land on the wrong switches, which turn red, and its decoded word fills with red noise."
+            ],
+            [
+              14.3,
+              "On \"once,\": On the stack, the MACHINE CODE and ASSEMBLY floors fill: their logos and words, what each gives in green and what it costs in red."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"family\": An Arm callout pins to Core 1's control unit; an Intel callout pins to a flat filled drawing in the clear paper at the upper right: an x86 control unit, its input wires crossing in another order."
+            ],
+            [
+              4.2,
+              "On \"differently,\": Row 101 (ADD) is fetched and decoded ADD in Core 1, RESULT 42; a dashed ink arrow carries the same eight cells to the x86 drawing: they land on the wrong switches, which turn red, and its decoded word fills with red noise."
+            ],
+            [
+              14.3,
+              "On \"We\": the camera moves to the tower. On \"once,\" the MACHINE CODE floor rings coral; on \"figure\" the ASSEMBLY floor rings too."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "parent": 37,
+      "at": 1794614771904,
+      "author": "import",
+      "note": "A newer cut was imported.",
+      "scenes": [
+        "in-memory"
+      ],
+      "changes": [
+        {
+          "scene": "in-memory",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0501",
+              "say": "The patterns wait in memory, a chip stacked right on top of the processor."
+            },
+            {
+              "id": "p0502",
+              "say": "The processor fetches one row, does what the switches say, and reaches for the next."
+            },
+            {
+              "id": "p0503",
+              "say": "Fetch, do, next."
+            },
+            {
+              "id": "p0504",
+              "say": "This is machine code."
+            },
+            {
+              "id": "p0505",
+              "say": "Every app on your phone ends up as a list like this."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0501",
+              "say": "The patterns wait in memory, a chip right next to the processor."
+            },
+            {
+              "id": "p0502",
+              "say": "The processor fetches one row, does what the switches say, and reaches for the next."
+            },
+            {
+              "id": "p0503",
+              "say": "Fetch, do, next."
+            },
+            {
+              "id": "p0504",
+              "say": "This is machine code."
+            },
+            {
+              "id": "p0505",
+              "say": "Every app on your phone ends up as a list like this."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "parent": 38,
+      "at": 1794614856132,
+      "author": "import",
+      "note": "A newer cut was imported.",
+      "scenes": [
+        "in-memory"
+      ],
+      "changes": [
+        {
+          "scene": "in-memory",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p0501",
+              "say": "The patterns wait in memory, a chip right next to the processor."
+            },
+            {
+              "id": "p0502",
+              "say": "The processor fetches one row, does what the switches say, and reaches for the next."
+            },
+            {
+              "id": "p0503",
+              "say": "Fetch, do, next."
+            },
+            {
+              "id": "p0504",
+              "say": "This is machine code."
+            },
+            {
+              "id": "p0505",
+              "say": "Every app on your phone ends up as a list like this."
+            }
+          ],
+          "after": [
+            {
+              "id": "p0501",
+              "say": "The patterns wait in memory, a chip right next to the processor."
+            },
+            {
+              "id": "p0502",
+              "say": "The processor fetches one row, does what the switches say, and reaches for the next."
+            },
+            {
+              "id": "p0503",
+              "say": "Fetch, do, next."
+            },
+            {
+              "id": "p05st",
+              "pause": "The store lap plays with no voice: 42 rides back into likes at 0x0D and the phone ticks to 42.",
+              "seconds": 2.2
+            },
+            {
+              "id": "p0504",
+              "say": "This is machine code."
+            },
+            {
+              "id": "p0505",
+              "say": "Every app on your phone ends up as a list like this."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

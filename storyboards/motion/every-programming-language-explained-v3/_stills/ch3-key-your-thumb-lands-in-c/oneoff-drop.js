@@ -1,0 +1,2 @@
+function build(p){ const g=new THREE.Group(), a=p.a||[0,100,0], b=p.b||[0,0,0], col='#ff6a3d'; const r=rod(a,b,1.3,col); r.material=glow(col); g.add(r); const s=new THREE.Mesh(new THREE.SphereGeometry(3,16,12), glow(col)); s.position.set(b[0],b[1],b[2]); g.add(s); const s2=new THREE.Mesh(new THREE.SphereGeometry(3.4,16,12), glow(col)); s2.position.set(a[0],a[1],a[2]); g.add(s2); return g; }
+function update(){}
