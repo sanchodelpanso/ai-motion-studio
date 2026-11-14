@@ -92,6 +92,12 @@ function build(p) {
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
   // (at the board's very edge, a strip as deep as before; the board below the last row is plain, comment 253)
   const fd = 6.5, mf = pcbFingers(mw - 40, 46, fd, .7); mf.position.set(0, 10, __mBD / 2 + footD - fd / 2 - .75); data.add(mf);
+  // (TUNE.smd, a take's own turn: small parts as on a real board, the creator's close-ups, 2026-11-15) two capacitors in
+  // the left margin by the last free rows, three under the last row's right end
+  if (TUNE.smd) {
+    for (const z of [56, 76]) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.position.set(-616 - mx, 10, z - mz); mem.add(sp); }
+    for (let i = 0; i < 3; i++) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.rotation.y = Math.PI / 2; sp.position.set(-236 + i * 16 - mx, 10, __mBD / 2 + 10); data.add(sp); }
+  }
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);
   U.mcells = [];
   for (let i = 0; i < __mN; i++) {
@@ -139,6 +145,10 @@ function build(p) {
   // the board's near edge: gold fingers (comment 220)
   const cf = pcbFingers(cw * .62, 34, 12, .7); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
   U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
+  // (TUNE.smd) a cluster of small parts on the board below the ALU, clear of its wires (R1's result runs along z 186)
+  if (TUNE.smd) { const pl = (k, x, z, rot) => { const sp = smdPart(k, TUNE.smdUnit ?? 7); if (rot) sp.rotation.y = Math.PI / 2; sp.position.set(x - cpu.position.x, 12, z - cpu.position.z); cpu.add(sp); };
+    for (const x of [462, 478, 494]) pl('cap', x, 166, true);
+    for (const z of [158, 174]) pl('res', 526, z, false); }
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
   cuG.add(rbox(__mCU.w, 14, __mCU.d, '#232428', { r: 6, bevel: 1.2, side: '#18191b' }));
   const irw = rbox(266, __mPH, 62, K.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __mCU.w / 2, 14, 48 + 31 + 2 - __mCU.d / 2); cuG.add(irw);
