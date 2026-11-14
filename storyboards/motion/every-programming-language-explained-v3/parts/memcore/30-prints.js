@@ -36,31 +36,31 @@ function __mDataDraw(c, W, H, s) {
 }
 // ── the control unit's top print (origin at its far-left corner) ──
 function __mCUDraw(c, W, H, s) {
-  // a dark panel, light names, values on flip-calendar cards (comment 225, 2026-11-14: the CPU in the video's art direction)
-  const K = __mK, DK = '#141517'; s = s || {};
+  // a dark panel, light names, each value in a zone pressed into the panel, on a tape that scrolls top to bottom as the
+  // value changes (creator, 2026-11-15: no calendar cards, no black fills, only shades)
+  const K = __mK; s = s || {};
   txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  // the counter's card flips like a calendar as it steps on (creator, 2026-11-14)
-  flipCard(c, 15, 48, 115, 62, s.pc || '', s.pcPrev, s.pcK, (cc, v) => { if (v) txt(cc, v, 72, 80, v.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); });
+  tape(c, 15, 48, 115, 62, s.pc || '', s.pcPrev, s.pcK, (cc, v) => { if (v) txt(cc, v, 72, 80, v.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' }); }, { r: 10 });
   if (s.hot === 'pc') { c.beginPath(); c.roundRect(11, 44, 123, 70, 14); c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
   txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // the register's dark pane is a block under its cells; the print only rings it
   if (s.hot === 'ir') { c.beginPath(); c.roundRect(144, 44, 274, 70, 8); c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
   txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  c.beginPath(); c.roundRect(148, 136, 266, 56, 6); c.fillStyle = DK; c.fill(); if (s.hot === 'dec') { c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
+  if (s.hot === 'dec') { c.beginPath(); c.roundRect(148, 136, 266, 56, 6); c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
   const f = s.fields || [], fp = s.fieldsPrev || [], fk = s.fieldsK || [];
   __mFIELD.forEach(([a, b, col], k) => {
     if (!f[k] && !fp[k]) return;
     const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, cx = (x0 + x1) / 2, red = s.red === k;
     c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
-    // each field's card flips like a calendar from the last instruction's to this one's
-    flipCard(c, x0 + 1, 141, x1 - x0 - 2, 46, f[k] || '', fp[k] ?? '', fk[k], (cc, v) => { if (v) txt(cc, v, cx, 165, 24, { font: 'cond', weight: 800, col: red ? K.RED : '#1c1d20', align: 'center', base: 'middle', max: x1 - x0 - 8 }); });
-    c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 143.5, x1 - x0 - 16, 3.2, 1.6); c.fill();
+    // each field its own zone, its tape scrolling from the last instruction's value to this one's
+    tape(c, x0 + 1, 141, x1 - x0 - 2, 46, f[k] || '', fp[k] ?? '', fk[k], (cc, v) => { if (v) txt(cc, v, cx, 165, 24, { font: 'cond', weight: 800, col: red ? K.RED : K.LT, align: 'center', base: 'middle', max: x1 - x0 - 8 }); }, { r: 8 });
+    c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 135.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
     if (red || s.src === k) { c.beginPath(); c.roundRect(x0 - 2, 138, x1 - x0 + 4, 52, 10); c.lineWidth = 3; c.strokeStyle = red ? K.RED : K.RING; c.stroke(); }
   });
   // the opcode table: each code as the two cells it is in the register, never as digits
   txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  c.beginPath(); c.roundRect(436, 48, 132, 142, 6); c.fillStyle = DK; c.fill();
+  well(c, 436, 48, 132, 142, { r: 8 });
   __mOPC.forEach(([b, w], i) => {
     const y = 66 + i * 34, on = s.op === i;
     if (on) { c.beginPath(); c.roundRect(440, y - 15, 124, 30, 5); c.fillStyle = 'rgba(255,255,255,0.07)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = K.RING; c.stroke(); }
@@ -74,10 +74,9 @@ function __mRegDraw(c, W, H, s) {
   for (let i = 0; i < 4; i++) {
     const y = 50 + i * 50, hot = s.hot === i, v = (s.v || [])[i], has = v !== '' && v != null;
     txt(c, 'R' + i, 30, y + 1, 22, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
-    // the register in use holds its value on a calendar card; the others are dark windows
-    // the register in use holds its value on a calendar card that flips as a new value lands; the others are dark windows
-    if (i === 1) flipCard(c, 62, y - 19, 162, 38, has ? v : '', (s.prev || [])[i], (s.k || [])[i], (cc, vv) => { if (vv) txt(cc, vv, 143, y + 2, 28, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); });
-    else { c.beginPath(); c.roundRect(62, y - 19, 162, 38, 6); c.fillStyle = '#141517'; c.fill(); if (has) txt(c, v, 143, y + 2, 28, { font: 'cond', weight: 800, col: '#8a9098', align: 'center', base: 'middle' }); }
+    // each register a zone pressed into the panel, its value on a tape that scrolls top to bottom as a new one lands; the
+    // one in use reads brightest
+    tape(c, 62, y - 19, 162, 38, has ? v : '', (s.prev || [])[i], (s.k || [])[i], (cc, vv) => { if (vv) txt(cc, vv, 143, y + 2, 28, { font: 'cond', weight: 800, col: i === 1 ? K.LT : '#8a9098', align: 'center', base: 'middle' }); }, { r: 7 });
     if (hot) { c.beginPath(); c.roundRect(58, y - 23, 170, 46, 10); c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
   }
 }
@@ -93,7 +92,7 @@ function __mPaperDraw(c) {
   txt(c, 'ADDRESS BUS', 30, 58, 12, { font: 'cond', weight: 800, col: K.SOFT, base: 'middle', track: .06 });
   txt(c, 'DATA BUS', 30, 226, 12, { font: 'cond', weight: 800, col: K.SOFT, base: 'middle', track: .06 });
 }
-function __mTokDraw(c, W, H, s) { if (s) { calCard(c, 2, 2, W - 4, H - 4); txt(c, s, W / 2, H / 2 + 1, s.length > 3 ? 25 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); } }
+function __mTokDraw(c, W, H, s) { if (s) { flatCard(c, 2, 2, W - 4, H - 4); txt(c, s, W / 2, H / 2 + 1, s.length > 3 ? 25 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); } }
 // the list's addresses below row 0x0B, one strip of 30 rows; h0 … h1 the addresses lit (rows that moved, scene 8)
 function __mStripDraw(base) {
   return (c, W, H, s) => {
@@ -107,7 +106,7 @@ function __mRingDraw(c, W, H, s) { if (s) { c.beginPath(); c.roundRect(2, 2, W -
 function __mCardDraw(c, W, H, s) {
   // the assembler's table on its white card: each word and the two cells it becomes (2026-11-14: the art direction)
   const K = __mK; s = s || {};
-  calCard(c, 0, 0, W, H);
+  flatCard(c, 0, 0, W, H);
   __mOPC.forEach(([b, w], i) => {
     const y = 18 + i * 24, on = s.hot === i;
     if (on) { c.beginPath(); c.roundRect(6, y - 11, W - 12, 22, 5); c.fillStyle = 'rgba(30,30,30,0.06)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2a2b2e'; c.stroke(); }
@@ -125,8 +124,8 @@ function __mX86Draw(c, W, H, s) {
   c.lineWidth = .9;
   for (let j = 0; j < 8; j++) { const t = perm[j]; c.strokeStyle = hit && bits[j] === '1' ? K.RED : '#7d828a'; c.beginPath(); c.moveTo(xs(j), 20); c.bezierCurveTo(xs(j), 36, xs(t), 40, xs(t), 54); c.stroke(); }
   for (let t = 0; t < 8; t++) { const j = perm.indexOf(t), on = hit && bits[j] === '1'; rr(c, xs(t) - 5.5, 54, 11, 9, 1.5); c.fillStyle = on ? K.RED : K.OFF; c.fill(); c.lineWidth = .6; c.strokeStyle = RIM; c.stroke(); }
-  if (hit) { calCard(c, W / 2 - 34, 67, 68, 18); txt(c, '#%&?', W / 2, 76.5, 11, { font: 'mono', weight: 700, col: K.RED, align: 'center', base: 'middle' }); }
-  else { rr(c, W / 2 - 34, 68, 68, 16, 3); c.fillStyle = '#141517'; c.fill(); }
+  // its decoder's read-out, a zone pressed into the panel as this video's are
+  well(c, W / 2 - 34, 67, 68, 18, { r: 3 }); if (hit) txt(c, '#%&?', W / 2, 76.5, 11, { font: 'mono', weight: 700, col: K.RED, align: 'center', base: 'middle' });
   txt(c, 'CONTROL UNIT', W / 2, 94, 7, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .1 });
 }
 

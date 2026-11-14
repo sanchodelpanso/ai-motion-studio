@@ -192,11 +192,11 @@ function build(p) {
   const stp = new THREE.Group(); stp.position.set(55, 34, 30); mach.add(stp);
   { const sb = rbox(42, 8, 42, K.GOLD, { r: 1.5, bevel: .5 }); sb.material = pinMat(); stp.add(sb); }
   U.plunger = rbox(28, 18, 28, K.GOLD, { r: 1.2, bevel: .4 }); U.plunger.material = pinMat(); U.plunger.position.y = 18; stp.add(U.plunger);
-  const af = __mFront(166, 28, (c, W, H) => { calCard(c, 30, 3, W - 60, H - 6); txt(c, 'ASSEMBLER', W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .12 }); }); af.position.set(0, 17, 65.15); mach.add(af);
+  const af = __mFront(166, 28, (c, W, H) => { flatCard(c, 30, 3, W - 60, H - 6); txt(c, 'ASSEMBLER', W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .12 }); }); af.position.set(0, 17, 65.15); mach.add(af);
   U.chute = rbox(196, 3, 42, '#26272b', { r: 2, bevel: .6 }); U.chute.position.set(-40, 0, 128); am.add(U.chute);
   U.blocks = ['LOAD', 'ADD', 'STORE'].map((w, i) => {
     const q = new THREE.Group(); q.add(rbox(58, 12, 32, '#f4f2ec', { r: 4, bevel: 1, side: '#dcd9d0' }));
-    const t = ink(56, 30, (c, W, H) => { calCard(c, 1, 1, W - 2, H - 2); txt(c, w, W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .06 }); }, { ppu: 10, lit: false, state: 1 }); t.position.y = 12.2; q.add(t);
+    const t = ink(56, 30, (c, W, H) => { flatCard(c, 1, 1, W - 2, H - 2); txt(c, w, W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .06 }); }, { ppu: 10, lit: false, state: 1 }); t.position.y = 12.2; q.add(t);
     q.userData.home = [-105 + i * 64, 3, 128]; q.visible = false; am.add(q); return q;
   });
   // the stamp's mouth, where the cells it writes leave from (memcore coordinates)

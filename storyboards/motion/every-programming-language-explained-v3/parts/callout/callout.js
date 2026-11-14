@@ -1,5 +1,5 @@
-// A callout tag (creator, 2026-11-13, their second picture: "text labels with lines like C++, Swift"; since 2026-11-14 a
-// flip-calendar card, the look's calCard) holding a real logo in its colours and the name in condensed capitals, flat to the screen whatever
+// A callout tag (creator, 2026-11-13, their second picture: "text labels with lines like C++, Swift"; since 2026-11-14 the
+// look's tagLabel) holding a real logo in its colours and the name in condensed capitals, flat to the screen whatever
 // the camera does and the same size in every frame, drawn over the parts; one thin dark line leaves the box's edge
 // nearest the part and goes straight to the point it names (to: [x, y, z] from the tag's middle; none when left out),
 // ending in a small solid dot. A word with no logo (Assembly) is the box and the name alone. px: the name's height in
