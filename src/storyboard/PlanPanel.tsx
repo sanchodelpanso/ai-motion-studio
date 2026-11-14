@@ -9,7 +9,7 @@ import PlanBrief from './PlanBrief.tsx';
 import { planText } from './plan-text.ts';
 import { CopyButton } from './SelectedScenePlan.tsx';
 import { pad2, type StoryboardDoc } from './types.ts';
-import FramePicker from './FramePicker.tsx';
+import FramePicker, { FrameRatePicker } from './FramePicker.tsx';
 
 
 interface Props {
@@ -43,6 +43,7 @@ export default function PlanPanel({ doc, onRefresh, onSeek }: Props) {
         {!!doc.scenes.length && <CopyButton label="Copy plan" tip="Copy the whole plan to the clipboard: the brief, then every chapter's scenes with their role, narration, what viewers see, on-screen text, must preserve and open comments" text={() => planText(doc)} />}
       </div>
       <p className="plan-frame"><b>{tr('Frame')}</b> <FramePicker doc={doc} onChanged={onRefresh} /></p>
+      <p className="plan-frame"><b>{tr('Frame rate')}</b> <FrameRatePicker doc={doc} onChanged={onRefresh} /></p>
       {!b && <p className="hint">{tr('This storyboard was not planned from a brief. Its scenes can still be edited by hand, and each edit is kept below.')}</p>}
 
       {b ? <PlanBrief brief={b} lede={doc.lede} explanation={<Explanation n={4} doc={doc} onRefresh={onRefresh} onSeek={onSeek} />} />

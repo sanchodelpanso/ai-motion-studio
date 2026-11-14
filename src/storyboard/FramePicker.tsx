@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { loadMotionPlayback } from '../mg/playback.ts';
 import { boardApi } from './api.ts';
-import { FRAMES, frameOf, framePreset, type StoryboardDoc } from './types.ts';
+import { FPS_CHOICES, FRAMES, fpsOf, frameOf, framePreset, type StoryboardDoc } from './types.ts';
 import { tr } from '../i18n/index.ts';
 
 /** The frames as choices (a radio group): what New storyboard picks from before there is a board. */
@@ -39,6 +39,27 @@ export default function FramePicker({ doc, onChanged }: { doc: StoryboardDoc; on
       {FRAMES.map(f => <option key={f.id} value={f.id}>{tr(f.name)}</option>)}
     </select>
     <span className="hint"> {tr('3D scenes follow it at once; scenes drawn in a 2D look keep their layout until written again.')}</span>
+    {error && <span className="error" role="alert"> {error}</span>}
+  </span>;
+}
+
+/**
+ * A board's frame rate (StoryboardDoc.fps, 24 when it names none), changed in place: the timeline's frame grid,
+ * frame steps and timecodes, and the rate an export starts on, follow it.
+ */
+export function FrameRatePicker({ doc, onChanged }: { doc: StoryboardDoc; onChanged(): void }) {
+  const [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const fps = fpsOf(doc);
+  const pick = async (next: number) => {
+    if (next === fps) return;
+    setBusy(true); setError('');
+    try { await boardApi.patch(doc.id, { fps: next }); onChanged(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  };
+  return <span className="frame-picker">
+    <select aria-label={tr('Frame rate')} value={fps} disabled={busy} onChange={e => void pick(Number(e.target.value))}
+      title={tr('Frames a second: the timeline steps and shows frames at it, and an export starts at it')}>
+      {FPS_CHOICES.map(r => <option key={r} value={r}>{r} {tr('fps')}</option>)}
+    </select>
     {error && <span className="error" role="alert"> {error}</span>}
   </span>;
 }

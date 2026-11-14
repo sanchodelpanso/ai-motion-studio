@@ -303,6 +303,11 @@ export interface StoryboardDoc {
    * reels, shorts). Its scenes are drawn, looked at and exported in it (frameOf).
    */
   frame?: [number, number];
+  /**
+   * Frames a second the video is made at (FPS_CHOICES): the timeline's frame grid and frame steps, and the rate an
+   * export starts on. 24 when left out (fpsOf).
+   */
+  fps?: number;
   /** The creator's reference pictures the plan was written from: the things' looks, sizes and placement. */
   planRefs?: PlanRef[];
   /** The planning prompt and the guidance the plan was written with. */
@@ -1643,8 +1648,16 @@ export const FRAMES = [
   { id: '1:1', frame: [900, 900] as [number, number], name: 'Square 1:1' },
   { id: '4:5', frame: [900, 1125] as [number, number], name: 'Portrait 4:5' },
 ] as const;
+/** The frame rates a board can be made at, the ones the export renders at. */
+export const FPS_CHOICES = [24, 30, 60] as const;
+/** The rate a board is made at when it names none (StoryboardDoc.fps). */
+export const DEFAULT_FPS = 24;
+/** A board's frames a second: its own, or 24. */
+export const fpsOf = (doc?: { fps?: number } | null): number => FPS_CHOICES.includes(doc?.fps as typeof FPS_CHOICES[number]) ? doc!.fps! : DEFAULT_FPS;
+/** Why a rate cannot be a board's, or null. */
+export const fpsProblem = (fps: unknown): string | null => FPS_CHOICES.includes(fps as typeof FPS_CHOICES[number]) ? null : `fps must be one of ${FPS_CHOICES.join(', ')}.`;
 /** The preset a frame is, or undefined for one of its own. */
-export const framePreset = (frame: readonly [number, number]) => FRAMES.find(f => f.frame[0] === frame[0] && f.frame[1] === frame[1]);
+export const framePreset =(frame: readonly [number, number]) => FRAMES.find(f => f.frame[0] === frame[0] && f.frame[1] === frame[1]);
 /** Why a frame cannot be a board's ([width, height] in frame px, each 300–4000, at most 4:1 either way), or null. */
 export function frameProblem(frame: unknown): string | null {
   if (!Array.isArray(frame) || frame.length !== 2 || !frame.every(v => Number.isInteger(v) && v >= 300 && v <= 4000)) return 'frame must be [width, height] in frame px, whole numbers from 300 to 4000.';
@@ -1874,6 +1887,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   // (an older board names its frame's preset, as "16:9")
   const named = d.frame as unknown;
   if (named !== undefined && !(typeof named === 'string' && FRAMES.some(f => f.id === named))) { const bad = frameProblem(named); if (bad) errors.push(bad); }
+  if (d.fps !== undefined) { const bad = fpsProblem(d.fps); if (bad) errors.push(bad); }
   if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !validVoice(d.voice.engine ?? 'kokoro', d.voice.voice)
     || (d.voice.engine !== undefined && !VOICE_ENGINES.includes(d.voice.engine))
     || (d.voice.model !== undefined && (typeof d.voice.model !== 'string' || !/^[a-z0-9_.-]{2,60}$/.test(d.voice.model)))
@@ -2017,6 +2031,8 @@ export interface StoryboardPatch {
   dubs?: Record<string, DubPatch | null>;
   /** The frame to make it in, [width, height] in frame px (FRAMES); null goes back to 16:9. */
   frame?: [number, number] | null;
+  /** The frames a second to make it at (FPS_CHOICES); null goes back to 24. */
+  fps?: number | null;
 }
 
 /** The dubs after a patch: a new one needs its language and voice; none left is none at all. */
@@ -2054,6 +2070,8 @@ export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): Sto
   });
   // a frame of null, or the 16:9 every board is made in unless it says otherwise, leaves the board without one
   if (patch.frame !== undefined) { const { frame: _, ...rest } = doc; const f = patch.frame && (patch.frame[0] !== FRAME[0] || patch.frame[1] !== FRAME[1]) ? patch.frame : null; doc = f ? { ...rest, frame: [f[0], f[1]] } : rest; }
+  // likewise a rate of null, or the 24 a board is made at unless it says otherwise
+  if (patch.fps !== undefined) { const { fps: _, ...rest } = doc; doc = patch.fps && patch.fps !== DEFAULT_FPS ? { ...rest, fps: patch.fps } : rest; }
   return { ...doc, ...(patch.title?.trim() && { title: patch.title.trim() }), ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), ...(patch.themes && { themes: mergeThemes(doc.themes, patch.themes) }), ...(patch.dubs && { dubs: mergeDubs(doc.dubs, patch.dubs) }), scenes };
 }
 

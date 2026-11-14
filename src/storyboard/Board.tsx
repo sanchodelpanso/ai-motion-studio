@@ -68,7 +68,7 @@ import { changedSinceDrawn } from './staleness.ts';
 import { SceneCommentsButton, noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { api as devApi } from './dev-server.ts';
-import { activeTake, chapterStart, durationOf, frameOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
+import { activeTake, chapterStart, durationOf, fpsOf, frameOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 /** A dub's cut is never edited, so it never hands back a voice-over. */
@@ -731,7 +731,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           overlay.restore();
         }
         if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
-        if (editorClock.current) editorClock.current.textContent = `${frameTimecode(T.current, true)}${speed !== 1 ? ` · ${speed < 0 ? '−' : ''}${Math.abs(speed)}×` : ''}`;
+        if (editorClock.current) editorClock.current.textContent = `${frameTimecode(T.current, true, fpsOf(d))}${speed !== 1 ? ` · ${speed < 0 ? '−' : ''}${Math.abs(speed)}×` : ''}`;
         editorFollow.current?.(T.current, L.playing);
         for (const draw of frameListeners.current) draw(T.current);
         // The level meter: the loudest of the last moment, falling back slowly; red past −1 dBFS.
@@ -791,7 +791,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         // Editing steps by frames, or by seconds with Shift; viewing steps from scene to scene.
         e.preventDefault();
         const by = e.key === 'ArrowRight' ? 1 : -1;
-        seek(e.shiftKey ? T.current + by : stepFrames(T.current, by));
+        seek(e.shiftKey ? T.current + by : stepFrames(T.current, by, fpsOf(live.current.doc)));
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
         // ↑ and ↓ go to the cuts between scenes and the markers.
         e.preventDefault();
@@ -1369,7 +1369,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </section>
         </div>
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
-      <EditorTimeline doc={cut.doc} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
+      <EditorTimeline doc={cut.doc} picture={lookDoc ?? play} onPicturesDrawn={invalidate} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}

@@ -5,7 +5,7 @@ import { animaticJobStatus } from '../animatic-job.ts';
 import { removeStoryboard } from '../storyboard-delete.ts';
 import { webglBusyUnder } from '../webgl-job.ts';
 import { voiceJobStatus } from '../voice.ts';
-import { MAX_BOARD_TITLE, MAX_NOTE_CHARS, NOTE_ID, checkStoryboard, frameProblem, isPause, mergeStoryboard, themeProblem, type StoryboardDoc, type StoryboardPatch } from '../../src/storyboard/types.ts';
+import { MAX_BOARD_TITLE, MAX_NOTE_CHARS, NOTE_ID, checkStoryboard, fpsProblem, frameProblem, isPause, mergeStoryboard, themeProblem, type StoryboardDoc, type StoryboardPatch } from '../../src/storyboard/types.ts';
 import { narrationClipId } from '../../src/storyboard/narration.ts';
 import { assetJobStatus } from '../asset-job.ts';
 import { look2DJobStatus } from '../look2d-job.ts';
@@ -112,9 +112,10 @@ export const boardRoutes: Routes = async (req, res, url, query) => {
           if (stray.length) throw Object.assign(new Error(`No sentence ${stray.slice(0, 5).map(id => `"${id}"`).join(', ')} in "${name}".`), { status: 400 });
         }
         if (patch.frame !== undefined && patch.frame !== null) { const bad = frameProblem(patch.frame); if (bad) throw Object.assign(new Error(bad), { status: 400 }); }
+        if (patch.fps !== undefined && patch.fps !== null) { const bad = fpsProblem(patch.fps); if (bad) throw Object.assign(new Error(bad), { status: 400 }); }
         if (patch.title !== undefined && (typeof patch.title !== 'string' || !patch.title.trim() || patch.title.trim().length > MAX_BOARD_TITLE))
           throw Object.assign(new Error(`A title is 1 to ${MAX_BOARD_TITLE} characters.`), { status: 400 });
-        return mergeStoryboard(doc, { ...(patch.title !== undefined && { title: patch.title }), ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }), ...(patch.themes && { themes: patch.themes }), ...(patch.dubs && { dubs: patch.dubs }), ...(patch.frame !== undefined && { frame: patch.frame }) });
+        return mergeStoryboard(doc, { ...(patch.title !== undefined && { title: patch.title }), ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }), ...(patch.themes && { themes: patch.themes }), ...(patch.dubs && { dubs: patch.dubs }), ...(patch.frame !== undefined && { frame: patch.frame }), ...(patch.fps !== undefined && { fps: patch.fps }) });
       });
       return reply(res, 200, saved.doc);
     }

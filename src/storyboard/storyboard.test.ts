@@ -8,7 +8,7 @@ import { boardVoiceScript, narrationClipId, narrationScript, narrationText, pars
 import { formatClips, parseVoiceScript } from '../voice/script.ts';
 import { beatSpots, beatsWith, landingWords } from './edit.ts';
 import { callsHelper, helperOf, spliceHelper, styleForScene, topFunctions } from './look-helpers.ts';
-import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, notesFollowScenes, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc, type StoryScene } from './types.ts';
+import { carryProduction, checkStoryboard, fpsOf, mergeStoryboard, isPause, narrationParts, notesFollowScenes, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc, type StoryScene } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
 const stored = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')) as StoryboardDoc;
@@ -462,4 +462,17 @@ test('a comment keeps every picture attached to it, the first as its image', asy
   // one picture the old way still reads as a list of one
   const single = mergeStoryboard(added, { notes: { change: { abcd1: { image: 'refs/d.png' } } } }).sequence!.notes!.find(n => n.id === 'abcd1')!;
   assert.deepEqual(noteImages(single), ['refs/d.png']);
+});
+
+test('a board is made at 24 frames a second unless it names 30 or 60, and a patch sets or clears its rate', () => {
+  assert.equal(fpsOf(arrays), 24);
+  const at30 = mergeStoryboard(arrays, { fps: 30 });
+  assert.equal(at30.fps, 30);
+  assert.equal(fpsOf(at30), 30);
+  assert.equal('fps' in mergeStoryboard(at30, { fps: 24 }), false, '24 is kept as no rate at all');
+  assert.equal('fps' in mergeStoryboard(at30, { fps: null }), false);
+  assert.equal(mergeStoryboard(at30, { title: 'Renamed' }).fps, 30, 'a patch without one leaves it');
+  assert.deepEqual(checkStoryboard(at30).errors, checkStoryboard(arrays).errors);
+  assert.ok(checkStoryboard({ ...arrays, fps: 23 }).errors.some(e => /fps must be one of 24, 30, 60/.test(e)));
+  assert.equal(fpsOf({ fps: 23 }), 24, 'a rate it cannot be is read as 24');
 });

@@ -1,36 +1,56 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { clampZoom, columnPeaks, editPoints, fitZoom, frameTimecode, maxZoom, nextEditPoint, rulerStep, scrollFor, sliderFromZoom, stepFrames, zoomFromSlider } from './timeline-math.ts';
+import { clampZoom, columnPeaks, editPoints, fitZoom, frameAt, frameTimecode, maxZoom, nextEditPoint, rulerStep, scrollFor, sliderFromZoom, stepFrames, stripStep, zoomFromSlider } from './timeline-math.ts';
 import type { StoryboardDoc } from '../storyboard/types.ts';
 
-test('zoom runs from the whole video to 60 px a frame, and keeps the time under the cursor in place', () => {
+test('zoom runs from the whole video to 96 px a frame at the board\'s rate, and keeps the time under the cursor in place', () => {
   assert.equal(fitZoom(1200, 60), 20);
-  assert.equal(maxZoom(), 1800);
+  assert.equal(maxZoom(), 24 * 96, '24 fps unless the board says otherwise');
+  assert.equal(maxZoom(30), 30 * 96);
   assert.equal(clampZoom(5, 1200, 60), 20);
-  assert.equal(clampZoom(1e6, 1200, 60), 1800);
+  assert.equal(clampZoom(1e6, 1200, 60), 2304);
+  assert.equal(clampZoom(1e6, 1200, 60, 60), 5760);
   // A short video wider than frame level fits, rather than overflowing.
-  assert.equal(clampZoom(10, 2000, 1), 2000);
+  assert.equal(clampZoom(10, 3000, 1), 3000);
   // 30 s at 100 px/s sits 400 px in at scroll 2600; zoomed to 400 px/s it must still sit 400 px in.
   const t = (2600 + 400) / 100, scroll = scrollFor(t, 400, 400);
   assert.equal((scroll + 400) / 400, t);
   assert.equal(scrollFor(1, 400, 100), 0, 'never before the start');
-  for (const v of [0, 0.25, 0.5, 1]) assert.ok(Math.abs(sliderFromZoom(zoomFromSlider(v, 20), 20) - v) < 1e-9);
+  for (const fps of [24, 30, 60]) for (const v of [0, 0.25, 0.5, 1]) assert.ok(Math.abs(sliderFromZoom(zoomFromSlider(v, 20, fps), 20, fps) - v) < 1e-9);
   assert.equal(zoomFromSlider(0, 20), 20);
-  assert.equal(zoomFromSlider(1, 20), 1800);
+  assert.equal(zoomFromSlider(1, 20), 2304);
+  assert.equal(zoomFromSlider(1, 20, 30), 2880);
 });
 
 test('the ruler steps from minutes to single frames as it zooms in, labelling frames when they matter', () => {
   assert.deepEqual(rulerStep(1), { step: 120, minor: 30, frames: false });
   assert.deepEqual(rulerStep(20), { step: 5, minor: 1, frames: false });
   assert.deepEqual(rulerStep(100), { step: 1, minor: 0.1, frames: false });
-  assert.deepEqual(rulerStep(400), { step: 10 / 30, minor: 1 / 30, frames: true });
-  assert.deepEqual(rulerStep(1800), { step: 2 / 30, minor: 1 / 30, frames: true });
+  // frame steps divide the second, so labels land on whole seconds: 6 frames at 30 fps, 4 at 24
+  assert.deepEqual(rulerStep(400, 72, 30), { step: 6 / 30, minor: 1 / 30, frames: true });
+  assert.deepEqual(rulerStep(400), { step: 6 / 24, minor: 1 / 24, frames: true });
+  assert.deepEqual(rulerStep(1800, 72, 30), { step: 2 / 30, minor: 1 / 30, frames: true });
+  assert.deepEqual(rulerStep(2304), { step: 1 / 24, minor: 1 / 24, frames: true }, 'zoomed all the way in, every frame is labelled');
   assert.equal(frameTimecode(75.5, false), '1:15');
-  assert.equal(frameTimecode(75.5, true), '1:15:15');
+  assert.equal(frameTimecode(75.5, true, 30), '1:15:15');
+  assert.equal(frameTimecode(75.5, true), '1:15:12', 'half a second is frame 12 at 24 fps');
   assert.equal(frameTimecode(59.999, true), '1:00:00', 'rounds to the nearest frame');
-  assert.equal(stepFrames(1, 1), 31 / 30);
-  assert.equal(stepFrames(1.01, -1), 29 / 30);
+  assert.equal(stepFrames(1, 1, 30), 31 / 30);
+  assert.equal(stepFrames(1.01, -1, 30), 29 / 30);
+  assert.equal(stepFrames(1, 1), 25 / 24);
+});
+
+test('the Frames lane shows every frame once one is wide enough, else runs of frames that keep their starts as it zooms', () => {
+  assert.equal(stripStep(2304, 82), 1, '96 px a frame: each frame its own picture');
+  assert.equal(stripStep(1968, 82), 1);
+  assert.equal(stripStep(1000, 82), 2);
+  assert.equal(stripStep(100, 82), 24);
+  assert.equal(stripStep(2, 82), 1024, 'a long video fitted to the width');
+  assert.equal(frameAt(1), 24);
+  assert.equal(frameAt(25 / 24 - 1e-9), 25, 'a hair before a frame\'s start is that frame');
+  assert.equal(frameAt(1.03), 24);
+  assert.equal(frameAt(-1), 0);
 });
 
 test('a waveform column takes the quietest and loudest bucket it covers', () => {

@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
-import FramePicker from './FramePicker.tsx';
+import FramePicker, { FrameRatePicker } from './FramePicker.tsx';
 import { motionLookName } from './MotionLook.tsx';
 import { motionApi, newBoardApi, planApi, type ApproachSummary, type MotionLooks } from './api.ts';
 import { draftLines, scriptOf } from './graph-plan.ts';
@@ -98,6 +98,7 @@ export default function GraphPlan({ doc, onRefresh, onSeek }: { doc: StoryboardD
           {approach && <span className="hint"> {approach.description}</span>}
         </dd></div>
         <div><dt>{tr('Frame')}</dt><dd><FramePicker doc={doc} onChanged={onRefresh} /></dd></div>
+        <div><dt>{tr('Frame rate')}</dt><dd><FrameRatePicker doc={doc} onChanged={onRefresh} /></dd></div>
         <div><dt>{tr('Look')}</dt><dd>{lookName(looks?.look)}{looks?.look3d ? ` · ${tr('3D world')}: ${lookName(looks.look3d)}` : ''}</dd></div>
         {!!doc.planRefs?.length && <div><dt>{tr('References')}</dt><dd className="gp-refs">
           {doc.planRefs.map((r, i) => <a key={r.src} href={`/scenes/${r.src}`} target="_blank" rel="noreferrer" title={r.note || tr('Reference picture the plan was written from')}>

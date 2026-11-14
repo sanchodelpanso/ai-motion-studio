@@ -1,12 +1,13 @@
 // The Editor's timeline (docs/editor-implementation-plan.md, ED-08): the cut as the Program resolves it, one lane to a
-// track, under the shared player. It zooms from the whole video down to single frames. What is drawn per pixel (the
-// ruler, waveforms, pauses and words) is painted on a canvas behind the lanes, for the visible stretch only and only
-// when something changes; scenes, cues, clips and the picture's still and moving stretches are elements over it, each
-// with its name for a tooltip.
+// track, under the shared player. It zooms from the whole video down to single frames at the board's frame rate
+// (StoryboardDoc.fps, 24 unless set on the Plan page), where the Frames lane shows each frame's picture. What is drawn
+// per pixel (the ruler, the frames' pictures, waveforms, pauses and words) is painted on a canvas behind the lanes, for
+// the visible stretch only and only when something changes; scenes, cues and clips are elements over it, each with its
+// name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from 'react';
 import { MessageSquare, Scissors, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
-import { isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
+import { fpsOf, frameOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
 import type { SceneStatus } from '../storyboard/Navigation.tsx';
 import { narrationClipId, narrationScript, voiceSource } from '../storyboard/narration.ts';
 import { readUI, writeUI } from '../storyboard/ui-state.tsx';
@@ -17,10 +18,14 @@ import { sceneRetime } from '../storyboard/voice-timing.ts';
 import type { EditCut } from './Inspector.tsx';
 import type { EditOp } from './ops.ts';
 import type { Selection } from './useCut.ts';
-import { EDIT_FPS, clampZoom, columnPeaks, fitZoom, frameTimecode, maxZoom, rulerStep, scrollFor, sliderFromZoom, zoomFromSlider } from './timeline-math.ts';
+import { clampZoom, columnPeaks, fitZoom, frameAt, frameTimecode, maxZoom, rulerStep, scrollFor, sliderFromZoom, stripStep, zoomFromSlider } from './timeline-math.ts';
+import { FrameStrip } from './frame-strip.ts';
+import { onMotionPlayback } from '../mg/playback.ts';
+import { onModelLanded } from '../mg/render3d.ts';
+import { useAssetGeneration } from '../storyboard/asset-images.ts';
 
 /** The lanes, top to bottom. The ruler is drawn; the others hold items (the scenes outlined by chapter). */
-const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
+const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['frames', 'Frames'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
 type Lane = typeof LANE_NAMES[number][0];
 const GAP = 2;
 /** How tall a lane with nothing in it is: folded, it only keeps its name. */
@@ -30,10 +35,12 @@ const WORDS = 60, WORD_GAPS = 400;
 /** Room under the voice's waveform for its words. */
 const WORD_ROW = 14;
 const NAMES = 92;
+/** The Frames lane: its pictures this tall, inside a lane PICTURE + 2 × PAD high. */
+const PICTURE = 44, PAD = 2;
 interface Lanes { list: { id: Lane; label: string; height: number; empty: boolean }[]; top: Record<Lane, number>; height: number; wave: number }
-/** The lanes' heights: the voice's grows to show its words once they show, and an empty lane folds. */
+/** The lanes' heights: the voice's grows to show its words once they show, and an empty lane folds (the Frames lane on a page with no picture to draw). */
 function laneLayout(empty: Partial<Record<Lane, boolean>>, words: boolean): Lanes {
-  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
+  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, frames: PICTURE + 2 * PAD, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
   const list = LANE_NAMES.map(([id, label]) => ({ id, label, empty: !!empty[id], height: empty[id] ? FOLDED : heights[id] }));
   const top = {} as Record<Lane, number>;
   let y = 0;
@@ -61,8 +68,12 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onShorten, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
+export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onShorten, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
+  /** The board as the player draws it (in the look it plays in, its pictures and graphs in hand): the Frames lane's pictures. Left out, the lane folds. */
+  picture?: StoryboardDoc | null;
+  /** The Frames lane has drawn every picture it wanted: the scenes' worlds were last posed for one, so the player draws its frame again. */
+  onPicturesDrawn?(): void;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
   /** A sentence taken out of the narration (⇧⌫ on a selected clip; it asks first); left out while it cannot be. */
@@ -99,8 +110,9 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const d = Math.max(program.duration, 0.001);
   const [width, setWidth] = useState(0);
   const [pps, setPps] = useState(0);
+  const fps = fpsOf(doc);
   const fit = width ? fitZoom(width, d) : 1;
-  const zoom = pps ? clampZoom(pps, width, d) : fit;
+  const zoom = pps ? clampZoom(pps, width, d, fps) : fit;
   /** Where to scroll once the content is drawn at the zoom the scroll was worked out for. */
   const pendingScroll = useRef<{ scroll: number; zoom: number } | null>(null);
   const silences = useMemo(() => layoutSilences(doc), [doc]);
@@ -119,8 +131,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const [aim, setAim] = useState<{ clip: string; seconds: number } | null>(null);
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
   const words = zoom >= WORDS && !!analysis;
-  const lanes = useMemo(() => laneLayout({ voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words),
-    [!program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words]);
+  const lanes = useMemo(() => laneLayout({ frames: picture === undefined, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words),
+    [picture === undefined, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words]);
   const TOP = lanes.top, HEIGHT = lanes.height;
   /** Whether dragged edges snap to what is near them (N, or the toolbar's Snap). */
   const [snap, setSnap] = useState(() => readUI<boolean>('', 'editor.snap', true, v => typeof v === 'boolean'));
@@ -148,16 +160,18 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     });
   }, []);
   useEffect(() => () => cancelAnimationFrame(viewFrame.current), []);
-  const live = useRef({ zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence });
-  live.current = { zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence };
+  const live = useRef({ zoom, fps, doc, picture, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence });
+  live.current = { zoom, fps, doc, picture, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence };
 
   // ---- drawing, on demand ----
   const frame = useRef(0);
+  /** The Frames lane's pictures, drawn in idle time; each one drawn asks for the lanes to be painted again. */
+  const strip = useRef<FrameStrip | null>(null);
   const draw = useCallback(() => {
     frame.current = 0;
     const vp = viewport.current, cv = canvas.current;
     if (!vp || !cv) return;
-    const { zoom, program, analysis, width: w, lanes } = live.current, TOP = lanes.top, HEIGHT = lanes.height, WAVE = lanes.wave;
+    const { zoom, fps, picture, program, analysis, width: w, lanes } = live.current, TOP = lanes.top, HEIGHT = lanes.height, WAVE = lanes.wave;
     if (!w) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(HEIGHT * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(HEIGHT * dpr); cv.style.width = `${w}px`; }
@@ -171,11 +185,35 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
 
     // Lanes, and the cuts between scenes through all of them.
     for (const l of lanes.list) if (l.id !== 'ruler') { ctx.fillStyle = alpha(C.panel, l.empty ? 0.3 : 0.55); ctx.fillRect(0, TOP[l.id], w, l.height); }
+
+    // Frames: the picture at the start of each run of frames, every frame its own once a frame is wide enough for it.
+    // The ones in view are asked for first, then half a screen either side; each run's stretch is outlined faintly.
+    if (picture && strip.current) {
+      const [FW, FH] = frameOf(picture), pw = Math.max(8, Math.round(PICTURE * FW / FH)), top = TOP.frames + PAD;
+      strip.current.set(picture, Math.round(pw * dpr), Math.round(PICTURE * dpr), fps);
+      const n = stripStep(zoom, pw + 2 * PAD, fps), last = Math.max(0, Math.ceil(program.duration * fps) - 1), cell = n / fps * zoom;
+      const first = (t: number) => Math.min(last, Math.floor(frameAt(Math.max(0, t), fps) / n) * n);
+      const shown: number[] = [], around: number[] = [];
+      for (let f = first(t0); f <= last && f / fps <= t1; f += n) shown.push(f);
+      const reach = (t1 - t0) / 2;
+      for (let f = first(t1) + n; f <= last && f / fps <= t1 + reach; f += n) around.push(f);
+      for (let f = first(t0) - n; f >= 0 && (f + n) / fps >= t0 - reach; f -= n) around.push(f);
+      ctx.fillStyle = alpha(C.muted, 0.12);
+      for (const f of shown) {
+        const at = x(f / fps), room = Math.min(pw, cell - PAD), image = strip.current.get(f);
+        if (room <= 0) continue;
+        ctx.fillRect(Math.round(at), TOP.frames, 1, PICTURE + 2 * PAD);
+        if (image) ctx.drawImage(image, 0, 0, Math.min(image.width, Math.round(room * dpr)), image.height, at + PAD, top, room, PICTURE);
+        else ctx.fillRect(at + PAD, top, room, PICTURE);
+      }
+      strip.current.want([...shown, ...around], shown);
+    }
+
     ctx.fillStyle = alpha(C.muted, 0.18);
     for (const s of program.scenes) if (s.start > t0 && s.start < t1) ctx.fillRect(Math.round(x(s.start)), TOP.scenes, 1, HEIGHT - TOP.scenes);
 
     // The ruler: labelled steps, and finer ticks while they are not too dense.
-    const { step, minor, frames } = rulerStep(zoom);
+    const { step, minor, frames } = rulerStep(zoom, 72, fps);
     ctx.font = '10.5px "JetBrains Mono", ui-monospace, monospace';
     ctx.textBaseline = 'top';
     if (minor * zoom >= 5) {
@@ -185,7 +223,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     for (let k = Math.ceil(t0 / step - 1e-9); k * step <= t1 + 1e-9; k++) {
       const t = k * step, at = Math.round(x(t));
       ctx.fillStyle = C.muted; ctx.fillRect(at, 10, 1, 12);
-      ctx.fillStyle = C.faint; ctx.fillText(frameTimecode(t, frames), at + 3, 2);
+      ctx.fillStyle = C.faint; ctx.fillText(frameTimecode(t, frames, fps), at + 3, 2);
     }
 
     // Voice: the layout's silences and each clip's pauses shaded with their length (as edited: what plays), each
@@ -235,7 +273,17 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   }, []);
   const requestDraw = useCallback(() => { if (!frame.current) frame.current = requestAnimationFrame(draw); }, [draw]);
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
-  useEffect(requestDraw, [doc, program, analysis, lanes, requestDraw]);
+  const assets = useAssetGeneration();
+  const picturesDrawn = useRef(onPicturesDrawn);
+  picturesDrawn.current = onPicturesDrawn;
+  useEffect(requestDraw, [doc, picture, program, analysis, lanes, assets, requestDraw]);
+  useEffect(() => {
+    const s = new FrameStrip(requestDraw, () => picturesDrawn.current?.());
+    strip.current = s;
+    // the board's takes, or a model in one of its worlds, arriving after its frames were drawn: drawn again
+    const off = [onMotionPlayback(requestDraw), onModelLanded(requestDraw)];
+    return () => { off.forEach(f => f()); s.dispose(); strip.current = null; };
+  }, [requestDraw]);
 
   // ---- size, zoom and scroll ----
   useLayoutEffect(() => {
@@ -250,7 +298,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   useLayoutEffect(() => {
     if (!width || pps) return;
     const saved = readUI<View>(doc.id, 'editor.view', { pps: 0, t: 0 }, v => Number.isFinite(v.pps) && Number.isFinite(v.t));
-    const z = saved.pps ? clampZoom(saved.pps, width, d) : fitZoom(width, d);
+    const z = saved.pps ? clampZoom(saved.pps, width, d, fps) : fitZoom(width, d);
     pendingScroll.current = { scroll: saved.t * z, zoom: z };
     setPps(z);
   }, [width]);
@@ -273,18 +321,18 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
 
   /** Zoom to `next` px a second, keeping the time at `anchor` (px from the left edge) where it is. */
   const zoomTo = useCallback((next: number, anchor?: number) => {
-    const vp = viewport.current, { zoom, width } = live.current;
+    const vp = viewport.current, { zoom, width, fps } = live.current;
     if (!vp || !width) return;
-    const z = clampZoom(next, width, d), playheadX = time() * zoom - vp.scrollLeft;
+    const z = clampZoom(next, width, d, fps), playheadX = time() * zoom - vp.scrollLeft;
     const x = anchor ?? (playheadX >= 0 && playheadX <= width ? playheadX : width / 2);
     pendingScroll.current = { scroll: scrollFor((vp.scrollLeft + x) / zoom, x, z), zoom: z };
     setPps(z);
     remember();
   }, [d, time, remember]);
   const zoomToSpan = useCallback((start: number, end: number) => {
-    const { width } = live.current;
+    const { width, fps } = live.current;
     if (!width) return;
-    const z = clampZoom(width * 0.92 / Math.max(end - start, 1 / 30), width, d);
+    const z = clampZoom(width * 0.92 / Math.max(end - start, 1 / fps), width, d, fps);
     pendingScroll.current = { scroll: scrollFor(start, width * 0.04, z), zoom: z };
     setPps(z);
     remember();
@@ -336,6 +384,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     // The first frame only notes where the playhead is: the view the board was left at stays as it was.
     let last: number | null = null;
     follow.current = (t, playing) => {
+      strip.current?.hold(playing);
       if (last === null || (!playing && t === last)) { last = t; return; }
       last = t;
       const vp = viewport.current, { zoom } = live.current;
@@ -348,6 +397,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
 
   // Click or drag anywhere on the lanes to move the playhead.
   const timeAt = (e: { clientX: number }) => { const vp = viewport.current!; return Math.min(d, Math.max(0, (e.clientX - vp.getBoundingClientRect().left + vp.scrollLeft) / live.current.zoom)); };
+  /** Where a click or drag on the lanes puts the playhead: the start of the frame under it, so the player shows that frame. */
+  const frameTimeAt = (e: { clientX: number }) => { const { fps } = live.current; return Math.min(d, frameAt(timeAt(e), fps) / fps); };
 
   // ---- editing by dragging: heard and drawn while it moves, saved when let go, a click alone selects ----
   // The edge being moved snaps to what is near it (unless Shift is held, or snapping is off), with a guide line there.
@@ -461,8 +512,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       if (!selected || readOnly) return;
       if (e.key === 'Escape') { onSelect(null); return; }
       // , and . nudge what is selected by a frame: a sentence (with what follows), a cue, an effect, a marker, or an end.
-      const frame = e.key === ',' ? -1 / EDIT_FPS : e.key === '.' ? 1 / EDIT_FPS : 0;
-      const by = frame ? Math.sign(frame) : e.code === 'BracketLeft' ? -1 : e.code === 'BracketRight' ? 1 : 0, step = frame ? 1 / EDIT_FPS : e.shiftKey ? 0.01 : 0.05;
+      const fps = live.current.fps, frame = e.key === ',' ? -1 / fps : e.key === '.' ? 1 / fps : 0;
+      const by = frame ? Math.sign(frame) : e.code === 'BracketLeft' ? -1 : e.code === 'BracketRight' ? 1 : 0, step = frame ? 1 / fps : e.shiftKey ? 0.01 : 0.05;
       const reset = e.key === 'Delete' || e.key === 'Backspace';
       if (reset && e.shiftKey && selected.kind === 'clip' && live.current.onRemoveSentence) { e.preventDefault(); live.current.onRemoveSentence(selected.clip); return; }
       if (e.code === 'KeyC' && !e.shiftKey && selected.kind === 'clip' && live.current.onCommentSentence) { e.preventDefault(); live.current.onCommentSentence(selected.clip); return; }
@@ -521,7 +572,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const near = (start: number, end: number) => end >= view[0] && start <= view[1];
   const grabbable = (start: number, end: number) => (end - start) * zoom >= 2 && near(start, end);
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
-  const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length,
+  const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length, frames: undefined,
     voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length };
   /** Why a folded lane has nothing in it, on its name. */
   const emptyWhy: Partial<Record<Lane, string>> = { voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
@@ -535,14 +586,14 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       <span className="editor-meter" ref={meter} role="meter" aria-label={tr('Level')} aria-valuemin={-48} aria-valuemax={0}><i /></span>
       <span className="editor-zoom" role="group" aria-label={tr('Zoom')}>
         <button type="button" className="quiet" aria-label={tr('Zoom out (−)')} title={tr('Zoom out (−)')} onClick={() => zoomTo(zoom / 2)} disabled={zoom <= fit * 1.0001}><ZoomOut className="glyph" /></button>
-        <input type="range" min={0} max={1} step={0.001} value={sliderFromZoom(zoom, fit)} aria-label={tr('Timeline zoom')} aria-valuetext={`${Math.round(zoom)} px a second`}
-          onChange={e => zoomTo(zoomFromSlider(Number(e.target.value), fit))} />
-        <button type="button" className="quiet" aria-label={tr('Zoom in (+)')} title={tr('Zoom in (+)')} onClick={() => zoomTo(zoom * 2)} disabled={zoom >= Math.max(maxZoom(), fit) * 0.9999}><ZoomIn className="glyph" /></button>
+        <input type="range" min={0} max={1} step={0.001} value={sliderFromZoom(zoom, fit, fps)} aria-label={tr('Timeline zoom')} aria-valuetext={`${Math.round(zoom)} px a second`}
+          onChange={e => zoomTo(zoomFromSlider(Number(e.target.value), fit, fps))} />
+        <button type="button" className="quiet" aria-label={tr('Zoom in (+)')} title={tr('Zoom in (+)')} onClick={() => zoomTo(zoom * 2)} disabled={zoom >= Math.max(maxZoom(fps), fit) * 0.9999}><ZoomIn className="glyph" /></button>
       </span>
       <button type="button" className="quiet" onClick={fitAll} title={tr('Fit the whole video (Z)')}>{tr('Fit')}</button>
       <button type="button" className="quiet" onClick={() => { const s = program.scenes[index]; if (s) zoomToSpan(s.start, s.end); }} title={tr('Zoom to the scene at the playhead (⇧Z)')}>{tr('Scene')}</button>
       {!readOnly && <button type="button" className="quiet" aria-pressed={snap} onClick={toggleSnap} title={tr('Snap edges to scenes, words, cues and the playhead while dragging (N; hold Shift to drag freely)')}>{tr('Snap')}</button>}
-      <span className="hint editor-scale">{zoom >= 600 ? `${tr('1 frame')} = ${Math.round(zoom / 30)} px` : `${tr('1 s')} = ${zoom >= 10 ? Math.round(zoom) : zoom.toFixed(1)} px`}</span>
+      <span className="hint editor-scale" title={tr('Frames a second: set on the Plan page, beside the frame')}>{zoom / fps >= 20 ? `${tr('1 frame')} = ${Math.round(zoom / fps)} px` : `${tr('1 s')} = ${zoom >= 10 ? Math.round(zoom) : zoom.toFixed(1)} px`} · {fps} {tr('fps')}</span>
       {readOnly
         ? <span className="hint editor-keys" title={tr('Space play · J K L shuttle · < > speed · ← → the scene before or after · ↑ ↓ cuts and markers · I O range (X clears) · + − Z zoom · F full screen (T shows this timeline there)')}>{tr('⌘-scroll or pinch to zoom · ← → scenes · ↑ ↓ cuts · hover for every key')}</span>
         : <span className="hint editor-keys" title={tr('Space play · J K L shuttle · < > speed · ← → a frame (⇧ a second) · ↑ ↓ cuts and markers · M marker · I O range (X clears) · + − Z zoom · click a still stretch on Motion, drag its edges in and Apply to cut it (Enter applies, Escape lets go) · [ ] shorten or lengthen what is selected · , . nudge it a frame · Delete reset · ⌘Z undo · N snapping')}>{tr('⌘-scroll or pinch to zoom · ← → frames · ↑ ↓ cuts · hover for every key')}</span>}
@@ -550,13 +601,18 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     </div>
     <div className="editor-stage" style={{ '--names': `${NAMES}px` } as CSSProperties}>
       <div className="editor-names" aria-hidden="true">
-        {lanes.list.map(l => <div key={l.id} className={l.empty ? 'folded' : undefined} style={{ height: l.height, marginBottom: GAP }} title={l.empty ? emptyWhy[l.id] : undefined}>{l.label && <>{tr(l.label)}{!l.empty && <small>{counts[l.id]}</small>}</>}</div>)}
+        {lanes.list.map(l => <div key={l.id} className={l.empty ? 'folded' : undefined} style={{ height: l.height, marginBottom: GAP }} title={l.empty ? emptyWhy[l.id] : l.id === 'frames' ? tr('The picture at each moment; zoomed all the way in, every frame. Double-click the lane to zoom in to frames.') : undefined}>{l.label && <>{tr(l.label)}{!l.empty && <small>{counts[l.id]}</small>}</>}</div>)}
       </div>
       <canvas ref={canvas} className="editor-canvas" aria-hidden="true" />
       <div className="editor-viewport" ref={viewport} tabIndex={0} aria-label={tr('Timeline: click or drag to move the playhead')} onScroll={() => { requestDraw(); remember(); noteScroll(); }}>
         <div className="editor-content" style={{ width: d * zoom, height: HEIGHT, '--wave': `${lanes.wave}px` } as CSSProperties} data-duration={d}
-          onPointerDown={e => { if (e.button !== 0) return; e.currentTarget.setPointerCapture(e.pointerId); onSeek(timeAt(e)); }}
-          onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) onSeek(timeAt(e)); }}>
+          onPointerDown={e => { if (e.button !== 0) return; e.currentTarget.setPointerCapture(e.pointerId); onSeek(frameTimeAt(e)); }}
+          onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) onSeek(frameTimeAt(e)); }}
+          onDoubleClick={e => {
+            // a double-click on the Frames lane zooms in round it until every frame shows
+            const y = e.clientY - e.currentTarget.getBoundingClientRect().top;
+            if (picture && y >= TOP.frames && y < TOP.frames + laneHeight('frames')) zoomTo(maxZoom(fps), e.clientX - viewport.current!.getBoundingClientRect().left);
+          }}>
           {range && <div className="editor-range" style={span(range[0], range[1])} title={`${tr('Range')} ${timecodeTenths(range[0])}–${timecodeTenths(range[1])} (${(range[1] - range[0]).toFixed(2)} s) · ${tr('X clears it')}`} />}
           {(doc.edit?.markers ?? []).map(m => <i key={m.id} className={`editor-marker${selected?.kind === 'marker' && selected.id === m.id ? ' selected' : ''}`} style={{ left: pct(m.t) }} role={readOnly ? undefined : 'button'} tabIndex={readOnly ? undefined : -1}
             aria-label={`${tr('Marker')} ${m.text ?? ''}`} title={`${m.text || tr('Marker')} · ${timecodeTenths(m.t)}${how(tr('Drag to move it; Delete takes it away.'))}`}

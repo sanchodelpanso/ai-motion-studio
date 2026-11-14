@@ -6,7 +6,7 @@ import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
 import { drawnInLook } from './sketches/index.ts';
 import { show3d } from './features.ts';
-import { activeTake, frameOf, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
+import { activeTake, fpsOf, frameOf, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
 
 const SIZES = [
   { id: '480p', width: 854, height: 480 },
@@ -75,7 +75,10 @@ interface Props {
 }
 
 export default function ExportPanel({ doc, index, voice, sound, dub, languages, onLanguage }: Props) {
-  const [settings, setSettings] = useState<Settings>(load);
+  // the frame rate starts at the board's own (set on the Plan page); picked here, it holds for this export only
+  const boardFps = fpsOf(doc) as Settings['fps'];
+  const [settings, setSettings] = useState<Settings>(() => ({ ...load(), fps: boardFps }));
+  useEffect(() => setSettings(s => ({ ...s, fps: boardFps })), [boardFps]);
   const [running, setRunning] = useState<{ mode: Mode; progress: ExportProgress | null } | null>(null);
   const [errors, setErrors] = useState<Partial<Record<Mode, string>>>({});
   const [files, setFiles] = useState<VideoFile[]>([]);
