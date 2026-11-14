@@ -204,6 +204,29 @@ The store comes first because every later step is written against where the file
 - **at** gives the clips playing and starting within 1.5 s, and every node's channels and moved transform, at a
   scene's second (through the take that plays it) or a take's.
 
+## Measured (14 November)
+
+The baseline job ("fix comments on scene 5", Opus 5.5 xhigh) run again on `zz-bench-a`, v3 rebuilt as it stood before
+the first run (the chat's versions' before-texts, its ALU copy and probes taken away, comments 202–213 reopened):
+
+| | Workspace (12:23) | Board folder |
+|---|---|---|
+| Time | 24.0 min | 19.9 min |
+| Cost | $6.96 | $6.96 |
+| Steps | 92 | 95 |
+| Output | 142k (95k thinking) | 113k (73k thinking) |
+| Whole-file rewrites | 2 (50 KB) | 0 |
+| Walls hit | several | none |
+| Context re-read | 7.9M tokens | 12.3M tokens |
+
+All 12 comments were carried out, about as well (frames side by side), with no wall and no rewrite. Faster, but no
+cheaper: the context each step re-reads grew more than the output shrank. What filled it: thinking (73k, kept for the
+turn), the 84 KB system prompt read again at each of 96 steps, the whole of scene 5's own 42 KB memcore read (scene 5
+plays its take's unsplit copy, not the split board part), shell dumps (`.studio/README.md`, which repeats the prompt,
+and a whole clips file). About ten of the twenty minutes were two stretches of thinking over that code before the
+first edit. Next levers: scene 5 on the split board part; the system prompt cut to what a chat in the folder needs; no
+README repeating it; reads by slice.
+
 ## Open
 
 - The sandbox on Windows (the packaged app there is untested as it is).
