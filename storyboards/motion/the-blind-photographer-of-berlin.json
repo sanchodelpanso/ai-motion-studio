@@ -276,6 +276,274 @@
    "code": {
     "file": "box-stamp.js"
    }
+  },
+  "desk-lamp-3d": {
+   "about": "The desk lamp above the frame: one warm spot with a soft edge on the desk, a faint beam in the dark air, dust turning in it. It clicks on with a stutter.",
+   "size": [
+    400,
+    400
+   ],
+   "params": {
+    "from": {
+     "kind": "list",
+     "default": [
+      60,
+      1100,
+      -380
+     ],
+     "about": "the bulb, [x, y, z] mm"
+    },
+    "to": {
+     "kind": "list",
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "where it points"
+    },
+    "cone": {
+     "kind": "number",
+     "default": 42,
+     "about": "degrees across"
+    },
+    "power": {
+     "kind": "number",
+     "default": 3.2,
+     "about": "how bright on the desk"
+    }
+   },
+   "channels": {
+    "on": {
+     "kind": "number",
+     "default": 1,
+     "about": "0 off, 1 on (driven up, it stutters as it catches)"
+    },
+    "dust": {
+     "kind": "number",
+     "default": 1,
+     "about": "how much dust shows in the beam"
+    }
+   },
+   "code": {
+    "file": "desk-lamp-3d.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794659463414
+   }
+  },
+  "browser-3d": {
+   "about": "A 2016 browser window printed on a card, taped to the desk: a Moscow online auction in Russian, its feed of lots, one of them wartime negatives (≈ 500 шт., 120 000 ₽).",
+   "size": [
+    300,
+    198
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 300,
+     "about": "width, mm"
+    },
+    "lot": {
+     "kind": "text",
+     "default": "",
+     "about": "the negatives lot's thumbnail: a board picture, drawn as a negative"
+    }
+   },
+   "channels": {
+    "scroll": {
+     "kind": "number",
+     "default": 0,
+     "about": "the feed, in rows (4.45 puts the negatives lot in the middle)"
+    },
+    "pick": {
+     "kind": "number",
+     "default": 0,
+     "about": "the negatives lot lit, the rest dimmed"
+    },
+    "mark": {
+     "kind": "number",
+     "default": 0,
+     "about": "its count ringed in red pencil, drawn on"
+    }
+   },
+   "code": {
+    "file": "browser-3d.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794659463414
+   }
+  },
+  "print-3d": {
+   "about": "An old print lying on the desk: a black-and-white photograph on a white border, or a wartime postcard seen from its back.",
+   "size": [
+    110,
+    80
+   ],
+   "params": {
+    "kind": {
+     "kind": "text",
+     "default": "photo",
+     "about": "photo or postcard"
+    },
+    "photo": {
+     "kind": "text",
+     "default": "",
+     "about": "a board picture"
+    },
+    "w": {
+     "kind": "number",
+     "default": 110,
+     "about": "width, mm"
+    },
+    "ratio": {
+     "kind": "number",
+     "default": 0,
+     "about": "depth over width (0: the kind's own)"
+    },
+    "away": {
+     "kind": "list",
+     "default": [
+      260,
+      40
+     ],
+     "about": "where out slides it, [dx, dz] mm"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "number",
+     "default": 1,
+     "about": "dropped onto the desk"
+    },
+    "cross": {
+     "kind": "number",
+     "default": 0,
+     "about": "struck out in red pencil"
+    },
+    "out": {
+     "kind": "number",
+     "default": 0,
+     "about": "slid off the desk"
+    }
+   },
+   "code": {
+    "file": "print-3d.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794659463414
+   }
+  },
+  "tag-3d": {
+   "about": "A kraft luggage tag with an eyelet and string, a name handwritten in ink and a small typed line.",
+   "size": [
+    92,
+    42
+   ],
+   "params": {
+    "text": {
+     "kind": "text",
+     "default": "",
+     "about": "the handwritten name"
+    },
+    "sub": {
+     "kind": "text",
+     "default": "",
+     "about": "the typed line under it"
+    },
+    "w": {
+     "kind": "number",
+     "default": 92,
+     "about": "width, mm"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "number",
+     "default": 1,
+     "about": "set down on the desk"
+    }
+   },
+   "code": {
+    "file": "tag-3d.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794659463414
+   }
+  },
+  "film-3d": {
+   "about": "A strip of 35 mm black-and-white negative: sprocket holes, frames of the board's photos turned negative, Soviet edge print. Slides out from under a card; lights amber as if held to a lamp.",
+   "size": [
+    200,
+    35
+   ],
+   "params": {
+    "frames": {
+     "kind": "number",
+     "default": 5,
+     "about": "how many frames"
+    },
+    "photos": {
+     "kind": "list",
+     "default": [],
+     "about": "board pictures for its frames"
+    },
+    "slide": {
+     "kind": "number",
+     "default": 100,
+     "about": "how far out slides it, mm"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "number",
+     "default": 1,
+     "about": "shown"
+    },
+    "out": {
+     "kind": "number",
+     "default": 1,
+     "about": "0 hidden under the card, 1 out"
+    },
+    "glow": {
+     "kind": "number",
+     "default": 0,
+     "about": "lit from below, amber"
+    }
+   },
+   "code": {
+    "file": "film-3d.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794659463414
+   }
+  },
+  "clip-3d": {
+   "about": "A steel paper clip lying on the desk.",
+   "size": [
+    32,
+    10
+   ],
+   "params": {
+    "len": {
+     "kind": "number",
+     "default": 32,
+     "about": "length, mm"
+    }
+   },
+   "channels": {},
+   "code": {
+    "file": "clip-3d.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794659463414
+   }
   }
  },
  "sequences": {
@@ -1516,6 +1784,670 @@
     "notes": "The scene runs across three regions of one continuous archive desk, with one pan for each idea. First, the listing: a printed 2016 browser page holding the lot card sits in a collage of sepia deckle prints of the lot's photos. These drop in one by one while Bondar is introduced. On 'Someone' the camera pans right to a manila folder, and the 35 mm strip slides into the folder's pocket. The ≈ 500 card follows, then two slips that are struck through in red pencil on 'prints' and 'postcards'. On 'These' the camera pans up while the same strip is pulled out of the folder. It turns flat, grows to full width and lights up as it settles across the top of the frame. An 'original film' slip comes in, then the contact print of the marked frame.",
     "from": "draft"
    }
+  },
+  "listing@desk": {
+   "scene": "listing",
+   "length": 21.68,
+   "dim": "3d",
+   "transition": {
+    "kind": "cut",
+    "length": 0
+   },
+   "instances": [
+    {
+     "ch": {},
+     "id": "camera",
+     "type": "camera",
+     "about": "Looking down on the desk from a leaning person's height, a little tilted; it pushes in on the lot, pulls back for the prints, comes down to the film.",
+     "params": {
+      "orbit": [
+       0,
+       0,
+       -5,
+       0,
+       74,
+       980,
+       30
+      ]
+     },
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "ch": {
+      "on": 0
+     },
+     "id": "lamp",
+     "type": "desk-lamp-3d",
+     "about": "The desk lamp above the frame.",
+     "params": {
+      "from": [
+       40,
+       1400,
+       -380
+      ],
+      "to": [
+       5,
+       0,
+       10
+      ],
+      "cone": 27,
+      "power": 2.4
+     },
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "ch": {},
+     "id": "auction",
+     "type": "browser-3d",
+     "about": "The Moscow auction page, printed and taped to the desk.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": -10,
+      "rot": -0.03490658503988659
+     },
+     "params": {
+      "w": 300,
+      "lot": "/scenes/assets/the-blind-photographer-of-berlin/ruined-berlin-street-with-trams-may-1945-mwf1z03c.jpg"
+     }
+    },
+    {
+     "ch": {},
+     "id": "old-berzarin",
+     "type": "print-3d",
+     "about": "An old portrait print at the far left.",
+     "at": {
+      "x": -285,
+      "y": 0,
+      "z": -150,
+      "rot": 0.2792526803190927
+     },
+     "params": {
+      "photo": "/scenes/assets/the-blind-photographer-of-berlin/col-gen-n-e-berzarin-first-soviet-comman-mwf1z3oq.jpg",
+      "w": 92,
+      "ratio": 1.4
+     }
+    },
+    {
+     "ch": {},
+     "id": "old-banner",
+     "type": "print-3d",
+     "about": "An old print at the left.",
+     "at": {
+      "x": -265,
+      "y": 0,
+      "z": 140,
+      "rot": -0.19198621771937624
+     },
+     "params": {
+      "photo": "/scenes/assets/the-blind-photographer-of-berlin/victory-banner-sent-to-moscow-20-may-194-mwf1z1d9.jpg",
+      "w": 120
+     }
+    },
+    {
+     "ch": {},
+     "id": "old-reich",
+     "type": "print-3d",
+     "about": "An old print at the right, half in the dark.",
+     "at": {
+      "x": 300,
+      "y": 0,
+      "z": 165,
+      "rot": 0.3316125578789226
+     },
+     "params": {
+      "photo": "/scenes/assets/the-blind-photographer-of-berlin/reichstag-portico-may-1945-mwf1yz06.jpg",
+      "w": 115
+     }
+    },
+    {
+     "ch": {},
+     "id": "clip-a",
+     "type": "clip-3d",
+     "about": "A paper clip.",
+     "at": {
+      "x": -190,
+      "y": 0,
+      "z": -120,
+      "rot": 0.6108652381980153
+     }
+    },
+    {
+     "ch": {},
+     "id": "clip-b",
+     "type": "clip-3d",
+     "about": "A paper clip.",
+     "at": {
+      "x": 232,
+      "y": 0,
+      "z": -150,
+      "rot": -1.0821041362364843
+     }
+    },
+    {
+     "ch": {
+      "in": 0
+     },
+     "id": "bondar",
+     "type": "tag-3d",
+     "about": "Bondar's tag: who was scrolling.",
+     "at": {
+      "x": 215,
+      "y": 0,
+      "z": -98,
+      "rot": 0.24434609527920614
+     },
+     "params": {
+      "text": "Arthur Bondar",
+      "sub": "documentary photographer · Ukraine",
+      "w": 96
+     }
+    },
+    {
+     "ch": {
+      "in": 0,
+      "out": 0,
+      "glow": 0
+     },
+     "id": "film",
+     "type": "film-3d",
+     "about": "The original 35 mm strip, under the page until it slides out.",
+     "at": {
+      "x": 18,
+      "y": 0,
+      "z": 128,
+      "rot": -0.05235987755982988
+     },
+     "params": {
+      "frames": 5,
+      "photos": [
+       "/scenes/assets/the-blind-photographer-of-berlin/ruined-berlin-street-with-trams-may-1945-mwf1z03c.jpg",
+       "/scenes/assets/the-blind-photographer-of-berlin/surrender-announced-to-berliners-may-194-mwf1z2i0.jpg",
+       "/scenes/assets/the-blind-photographer-of-berlin/reichstag-portico-may-1945-mwf1yz06.jpg",
+       "/scenes/assets/the-blind-photographer-of-berlin/victory-banner-sent-to-moscow-20-may-194-mwf1z1d9.jpg",
+       "/scenes/assets/the-blind-photographer-of-berlin/col-gen-n-e-berzarin-first-soviet-comman-mwf1z3oq.jpg"
+      ],
+      "slide": 105
+     }
+    },
+    {
+     "ch": {
+      "in": 0
+     },
+     "id": "not-print",
+     "type": "print-3d",
+     "about": "A print, which the lot is not.",
+     "at": {
+      "x": -150,
+      "y": 0,
+      "z": 98,
+      "rot": -0.15707963267948966
+     },
+     "params": {
+      "photo": "/scenes/assets/the-blind-photographer-of-berlin/surrender-announced-to-berliners-may-194-mwf1z2i0.jpg",
+      "w": 108,
+      "away": [
+       -330,
+       70
+      ]
+     }
+    },
+    {
+     "ch": {
+      "in": 0
+     },
+     "id": "not-card",
+     "type": "print-3d",
+     "about": "A postcard, which the lot is not.",
+     "at": {
+      "x": 150,
+      "y": 0,
+      "z": 104,
+      "rot": 0.13962634015954636
+     },
+     "params": {
+      "kind": "postcard",
+      "w": 112,
+      "away": [
+       330,
+       70
+      ]
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "lamp-on-1",
+     "target": "lamp",
+     "verb": "drive",
+     "channel": "on",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 0.35
+     },
+     "length": 0.55,
+     "ease": "linear",
+     "by": "hand"
+    },
+    {
+     "id": "camera-orbit-2",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        -8,
+        0,
+        70,
+        760,
+        30
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "at": 0.3
+     },
+     "length": 7.5,
+     "by": "hand"
+    },
+    {
+     "id": "bondar-in-3",
+     "target": "bondar",
+     "verb": "drive",
+     "channel": "in",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pzr50vt",
+      "word": 7,
+      "said": "Arthur",
+      "by": "hand"
+     },
+     "length": 0.7,
+     "ease": "eout",
+     "by": "hand"
+    },
+    {
+     "id": "auction-scroll-4",
+     "target": "auction",
+     "verb": "drive",
+     "channel": "scroll",
+     "from": 0,
+     "to": 3.2,
+     "start": {
+      "part": "pzr50vt",
+      "word": 10,
+      "said": "scrolling",
+      "by": "hand"
+     },
+     "length": 2.6,
+     "ease": "ein",
+     "by": "hand"
+    },
+    {
+     "id": "auction-scroll-5",
+     "target": "auction",
+     "verb": "drive",
+     "channel": "scroll",
+     "from": 3.2,
+     "to": 4.45,
+     "start": {
+      "part": "pzr50vt",
+      "word": 18,
+      "said": "one",
+      "by": "hand"
+     },
+     "length": 1.1,
+     "ease": "eout",
+     "by": "hand"
+    },
+    {
+     "id": "auction-pick-6",
+     "target": "auction",
+     "verb": "drive",
+     "channel": "pick",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pzr50vt",
+      "word": 20,
+      "said": "stopped",
+      "by": "hand"
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "by": "hand"
+    },
+    {
+     "id": "camera-orbit-7",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        18,
+        0,
+        -12,
+        0,
+        64,
+        430,
+        30
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pzr50vt",
+      "word": 19,
+      "said": "listing",
+      "by": "hand"
+     },
+     "length": 1.6,
+     "by": "hand"
+    },
+    {
+     "id": "auction-mark-8",
+     "target": "auction",
+     "verb": "drive",
+     "channel": "mark",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p6jp77x",
+      "word": 3,
+      "said": "nearly",
+      "by": "hand"
+     },
+     "length": 1,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "camera-orbit-9",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        22,
+        0,
+        -12,
+        4,
+        62,
+        330,
+        30
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "p6jp77x",
+      "word": 2,
+      "said": "selling",
+      "by": "hand"
+     },
+     "length": 2.2,
+     "by": "hand"
+    },
+    {
+     "id": "camera-orbit-10",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        40,
+        0,
+        68,
+        720,
+        30
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "p6jp77x",
+      "word": 9,
+      "said": "Second",
+      "by": "hand"
+     },
+     "length": 1.6,
+     "by": "hand"
+    },
+    {
+     "id": "not-print-in-11",
+     "target": "not-print",
+     "verb": "drive",
+     "channel": "in",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pd43q74",
+      "word": 1,
+      "said": "prints,",
+      "by": "hand",
+      "lead": 0.35
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "by": "hand"
+    },
+    {
+     "id": "not-print-cross-12",
+     "target": "not-print",
+     "verb": "drive",
+     "channel": "cross",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pd43q74",
+      "word": 1,
+      "said": "prints,",
+      "by": "hand",
+      "lead": -0.15
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "not-card-in-13",
+     "target": "not-card",
+     "verb": "drive",
+     "channel": "in",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pd43q74",
+      "word": 3,
+      "said": "postcards.",
+      "by": "hand",
+      "lead": 0.35
+     },
+     "length": 0.55,
+     "ease": "eout",
+     "by": "hand"
+    },
+    {
+     "id": "not-card-cross-14",
+     "target": "not-card",
+     "verb": "drive",
+     "channel": "cross",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pd43q74",
+      "word": 3,
+      "said": "postcards.",
+      "by": "hand",
+      "lead": -0.15
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "not-print-out-15",
+     "target": "not-print",
+     "verb": "drive",
+     "channel": "out",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pi98owb",
+      "word": 0,
+      "said": "These",
+      "by": "hand"
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "not-card-out-16",
+     "target": "not-card",
+     "verb": "drive",
+     "channel": "out",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pi98owb",
+      "word": 0,
+      "said": "These",
+      "by": "hand"
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "film-in-17",
+     "target": "film",
+     "verb": "drive",
+     "channel": "in",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pi98owb",
+      "word": 3,
+      "said": "original",
+      "by": "hand"
+     },
+     "length": 0.15,
+     "ease": "linear",
+     "by": "hand"
+    },
+    {
+     "id": "film-out-18",
+     "target": "film",
+     "verb": "drive",
+     "channel": "out",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pi98owb",
+      "word": 3,
+      "said": "original",
+      "by": "hand"
+     },
+     "length": 1.3,
+     "ease": "eio",
+     "by": "hand"
+    },
+    {
+     "id": "camera-orbit-19",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        20,
+        0,
+        125,
+        0,
+        60,
+        330,
+        30
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pi98owb",
+      "word": 2,
+      "said": "the",
+      "by": "hand"
+     },
+     "length": 2.4,
+     "by": "hand"
+    },
+    {
+     "id": "film-glow-20",
+     "target": "film",
+     "verb": "drive",
+     "channel": "glow",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pi98owb",
+      "word": 8,
+      "said": "film.",
+      "by": "hand"
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "by": "hand"
+    }
+   ],
+   "made": {
+    "by": "hand",
+    "at": 1794659639295,
+    "notes": "SC01 directed by hand (scripts/berlin-takes.mjs) in the Archive Desk look: the lamp-lit desk, the auction page as a printed card, the lot ringed, prints struck out, the 35 mm strip."
+   }
   }
  },
  "look": {
@@ -1523,6 +2455,11 @@
   "version": "v1"
  },
  "play": {
-  "listing": "listing@v1"
+  "listing": "listing@desk"
+ },
+ "look3d": {
+  "library": "archive-desk",
+  "version": "v1",
+  "dim": "3d"
  }
 }
