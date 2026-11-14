@@ -42,7 +42,7 @@ function build(p) {
   body.rotation.x = Math.PI / 2;
   const face = new THREE.Group(); face.add(body); g.add(face);
   const to = Array.isArray(p.to) && p.to.length === 3 ? new THREE.Vector3(...p.to.map(Number)) : null;
-  const U = { face, body, to, f: 0, px: Number(p.px) || 26 };
+  const U = { face, body, to, f: 0, px: Number(p.px) || 26, t: 0, seed: labelSeed(`${word}|${id}|${p.w}`) };
   if (to) {
     U.l2 = __cOver(rod([0, 0, 0], [0, 1, 0], .22, P.ink));
     // the end: a small hollow ring on the part, facing the screen (the creator's label picture)
@@ -57,14 +57,19 @@ function build(p) {
     face.quaternion.copy(__cQ);
     // the name's height is px frame px: the tag's scale follows the camera's distance
     const ws = g.getWorldScale(O).x || 1, pu = __cPx(cam, g.getWorldPosition(O)) * ws, s = U.px / (TS * pu);
-    face.scale.setScalar(s); face.updateMatrixWorld(true);
-    if (!to) return;
+    face.scale.setScalar(s);
+    // the slow swing (the look's labelSwing): the box turns on a circular arc round the point its leader touches (a
+    // label with no leader circles where it stands); the ring stays on the part
     __cR.set(1, 0, 0).applyQuaternion(__cQ); __cU.set(0, 1, 0).applyQuaternion(__cQ);
+    { const vx = to ? -to.dot(__cR) : 0, vy = to ? -to.dot(__cU) : 0, [nx, ny] = labelSwing(vx, vy, pu, U.t, U.seed);
+      face.position.copy(__cR).multiplyScalar(to ? nx - vx : nx).addScaledVector(__cU, to ? ny - vy : ny); }
+    face.updateMatrixWorld(true);
+    if (!to) return;
     const th = .7 / pu / .22;
     // one straight line from the box's edge nearest the part (a gap of 3 px) to the dot
-    const hw = box.w / 2 * s, hh = box.h / 2 * s, dir = __cS.copy(to).normalize();
+    const hw = box.w / 2 * s, hh = box.h / 2 * s, dir = __cS.copy(to).sub(face.position).normalize();
     const k = Math.min(hw / Math.max(1e-6, Math.abs(dir.dot(__cR))), hh / Math.max(1e-6, Math.abs(dir.dot(__cU))));
-    A.copy(dir).multiplyScalar(k + 3 / pu); E.copy(to);
+    A.copy(dir).multiplyScalar(k + 3 / pu).add(face.position); E.copy(to);
     __cSeg(U.l2, A, E, U.f, th); U.l2.visible = U.f > 0;
     U.end.position.copy(to); U.end.quaternion.copy(cam.quaternion); U.end.scale.setScalar(4.4 / pu); U.end.updateMatrixWorld(); U.end.visible = U.f > .97;
   };
@@ -72,8 +77,8 @@ function build(p) {
   g.userData = U;
   return g;
 }
-function update(g, p, ch) {
-  const k = ease(ch.on ?? 1), u = g.userData;
+function update(g, p, ch, x) {
+  const k = ease(ch.on ?? 1), u = g.userData; u.t = x?.t ?? 0;
   if (!u.quiet) { u.quiet = true; g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); }
   g.visible = k > .01;
   u.body.material.opacity = Math.max(0, Math.min(1, k * 1.6));

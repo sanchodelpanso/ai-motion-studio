@@ -154,8 +154,10 @@ function build(p) {
   for (const [fx, fz, nm, ox, oy, oz, inCpu] of [[-58, -45, 'A', 4, 30, -14, 0], [-58, 11, 'B', -4, 16, 34, 0], [-56, 63, 'A', 34, 12, 30, 1], [0, -60, 'B', 40, 28, -10, 1]]) {
     const f = new THREE.Group(); f.position.set(fx, 21, fz); g.add(f);
     const over = (m) => { m.material = m.material.clone(); m.material.depthTest = false; m.material.depthWrite = false; m.material.transparent = true; m.renderOrder = 40; m.castShadow = false; m.userData.flat = true; return m; };
-    f.add(over(rod([0, 0, 0], [ox, oy, oz], .35, P.ink)));
+    // the leader, set each frame from the ring to the floating tag
+    const lead = over(rod([0, 0, 0], [0, 1, 0], .35, P.ink)); f.add(lead);
     const tag = new THREE.Group(); tag.position.set(ox, oy, oz); f.add(tag);
+    const home = new THREE.Vector3(ox, oy, oz), seed = labelSeed(nm + inCpu), __fR = new THREE.Vector3(), __fU = new THREE.Vector3(), __fY = new THREE.Vector3(0, 1, 0), __fD = new THREE.Vector3();
     const hold = new THREE.Group(); tag.add(hold);
     const face = ink(FW, FH, (c, w, h, s) => {
       const BH = h * .84, y0 = (h - BH) / 2;
@@ -169,7 +171,16 @@ function build(p) {
     const dotM = over(new THREE.Mesh(__shared('gRing', () => new THREE.RingGeometry(1.0, 1.6, 28)), new THREE.MeshBasicMaterial({ color: '#34363a' }))); f.add(dotM);
     { const fill = over(new THREE.Mesh(__shared('gRingIn', () => new THREE.CircleGeometry(1.02, 28)), new THREE.MeshBasicMaterial({ color: '#f6f4ee' }))); fill.renderOrder = 41; dotM.add(fill); }
     const __fV = new THREE.Vector3();
-    const sync = (cam) => { tag.updateWorldMatrix(true, false); tag.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); hold.quaternion.copy(__fQ);
+    const sync = (cam) => {
+      f.updateWorldMatrix(true, false); f.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion);
+      __fR.set(1, 0, 0).applyQuaternion(__fQ); __fU.set(0, 1, 0).applyQuaternion(__fQ);
+      { const hv = tag.getWorldPosition(new THREE.Vector3()), fs = f.getWorldScale(new THREE.Vector3()).x || 1;
+        const pf = (cam.isOrthographicCamera ? 900 * cam.zoom / (cam.top - cam.bottom) : 900 / (2 * Math.max(1e-3, -hv.applyMatrix4(cam.matrixWorldInverse).z) * Math.tan(cam.fov * Math.PI / 360))) * fs;
+        // the slow swing (the look's labelSwing): on a circular arc round the ring, the leader keeping its length
+        const vx = home.dot(__fR), vy = home.dot(__fU), [nx, ny] = labelSwing(vx, vy, pf, U.t, seed);
+        tag.position.copy(home).addScaledVector(__fR, nx - vx).addScaledVector(__fU, ny - vy);
+        const L = tag.position.length(); lead.position.set(0, 0, 0); lead.scale.set(1, Math.max(1e-4, L), 1); if (L > 1e-6) lead.quaternion.setFromUnitVectors(__fY, __fD.copy(tag.position).normalize()); lead.updateMatrixWorld(); }
+      tag.updateWorldMatrix(true, false); tag.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); hold.quaternion.copy(__fQ);
       // the letter 26 frame px tall in every frame, as the callouts' names are
       tag.getWorldPosition(__fV); const ws = tag.getWorldScale(new THREE.Vector3()).x || 1;
       const pu = (cam.isOrthographicCamera ? 900 * cam.zoom / (cam.top - cam.bottom) : 900 / (2 * Math.max(1e-3, -__fV.applyMatrix4(cam.matrixWorldInverse).z) * Math.tan(cam.fov * Math.PI / 360))) * ws;
@@ -269,8 +280,8 @@ function build(p) {
   g.userData = U;
   return g;
 }
-function update(g, p, ch) {
-  const U = g.userData, b = Math.max(0, Math.min(1, ch.build ?? 1));
+function update(g, p, ch, x) {
+  const U = g.userData, b = Math.max(0, Math.min(1, ch.build ?? 1)); U.t = x?.t ?? 0;
   const win = (a, z) => Math.max(0, Math.min(1, (b - a) / (z - a)));
   // build: the tiers rise one after another, the parts drop in, the traces draw
   U.tiers.forEach((t, i) => { const k = win(i * .08, .3 + i * .08); rise(t, k); if (U.tierParts) U.tierParts[i].visible = k > .98; });
