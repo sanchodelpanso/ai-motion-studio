@@ -1,0 +1,3 @@
+#!/bin/sh
+# The chat's command on its shell (tools/chat/project.ts): bin/studio.mjs, on the node that runs the app.
+exec node "$(dirname "$0")/studio.mjs" "$@"

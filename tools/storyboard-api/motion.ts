@@ -14,7 +14,8 @@ import { shareTypes } from '../motion/share.ts';
 import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
 import { isWord } from '../../src/mg/time.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
-import { componentsOf, logOps, motionPlay, motionSource, motionView, readMotion, sceneView, spanOf, writeMotion } from '../motion/store.ts';
+import { codeFallbacks, codeProblem, componentsOf, logOps, motionPlay, motionSource, motionView, readCode, readMotion, sceneView, spanOf, timingOf, writeMotion } from '../motion/store.ts';
+import { validate } from '../../src/mg/validate.ts';
 import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { readApproach } from '../approaches.ts';
 import { listLibraryLooks } from '../look-library-store.ts';
@@ -57,7 +58,11 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         probe: a JS expression run in the render page after it draws,
  *                                                         returned as {probe: <its value as text>}, nothing saved
  *   POST  /api/storyboards/<name>/motion/<key>/frames     {times?, width?}: a take drawn as the players draw it, at those
- *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}]}
+ *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}],
+ *                                                         warnings?}: warnings name parts drawn with their last good code
+ *   POST  /api/storyboards/<name>/motion/check             {names?}: what would not build or play, nothing drawn: each
+ *                                                         part's code parses (file:line in a part of several files), each
+ *                                                         take's graph holds, its words found: {ok, lines}
  *   POST  /api/storyboards/<name>/motion/write-many       {scene, stills: [asset…], engine?, model?, effort?}: a take written
  *                                                         from each 3D still, side by side, at once (take "from-<asset>");
  *                                                         answers when all are done: {takes: [{still, key?, error?}]}
@@ -605,7 +610,40 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const times = Array.isArray(body.times) && body.times.length ? body.times.filter((t): t is number => typeof t === 'number' && t >= 0).slice(0, 12) : settledMoments(doc, seq);
     const width = typeof body.width === 'number' ? Math.max(320, Math.min(1600, body.width)) : 960;
     const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true });
-    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }) })) });
+    const warnings = codeFallbacks(board);
+    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }) })), ...(warnings.length && { warnings }) });
+  }
+  // What would not build or play, cheaply, nothing drawn (the chat's `studio check`): each part's code parses, each
+  // take's graph holds (its nodes' types, its clips' targets and channels, its span), its words found on the voice.
+  const ck = /^\/api\/storyboards\/([^/]+)\/motion\/check$/.exec(url);
+  if (ck) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const board = decodeURIComponent(ck[1]), doc = await readStoryboard(board), motion = await readMotion(board);
+    if (!motion) return reply(res, 404, { error: 'This storyboard has no motion graph.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { names?: unknown };
+    const names = Array.isArray(body.names) ? body.names.map(String).filter(Boolean) : [], asked = (n: string) => !names.length || names.includes(n);
+    const lines: string[] = [];
+    let parts = 0, takes = 0, problems = 0;
+    const part = async (label: string, file: string) => {
+      parts++;
+      const p = await readCode(board, file).then(codeProblem, (e: Error) => `cannot be read: ${e.message}`);
+      if (p) { problems++; lines.push(`part ${label} (${file}): ${p}`); }
+    };
+    for (const [type, d] of Object.entries(motion.components)) if (d.code && asked(type)) await part(type, d.code.file);
+    const { defs } = await componentsOf(board, motion);
+    for (const [key, seq] of Object.entries(motion.sequences)) {
+      const own = Object.entries(seq.components ?? {});
+      for (const [type, d] of own) if (d.code && (asked(key) || asked(type))) await part(`${type} of ${key}`, d.code.file);
+      if (!asked(key)) continue;
+      takes++;
+      const all = { ...defs, ...Object.fromEntries(own.map(([t, d]) => [t, { ...d, type: t }])) };
+      const errs = validate(seq, all as never).filter(p => p.level === 'error');
+      for (const e of errs) { problems++; lines.push(`take ${key}: ${e.where}: ${e.message}`); }
+      if (seq.span && seq.span.length > 1) { try { spanOf(doc, seq); } catch (e) { problems++; lines.push(`take ${key}: ${(e as Error).message}`); } }
+      if (!errs.length) { try { for (const d of timingOf(doc, motion, key).dropped) lines.push(`take ${key}: moment ${d.moment} not on its word: ${d.why}`); } catch { /* not voiced: its layout times stand */ } }
+    }
+    lines.push(`${parts} part${parts === 1 ? '' : 's'} and ${takes} take${takes === 1 ? '' : 's'} checked: ${problems ? `${problems} problem${problems === 1 ? '' : 's'}` : 'nothing wrong'}.`);
+    return reply(res, 200, { ok: !problems, lines });
   }
   const sm = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/summary$/.exec(url);
   if (sm) {

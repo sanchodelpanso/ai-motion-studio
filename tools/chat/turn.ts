@@ -15,7 +15,10 @@ import { promptFor, systemFor, workspaceGuide } from './prompt.ts';
 import { checkout, workspaceDir } from './workspace.ts';
 import { readMotion } from '../motion/store.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
-import { imagesDir, newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
+import { addEffect, imagesDir, keepText, newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
+import { keptAsFiles, markBase, projectGuide, versionChange, versionSince, writeStudio } from './project.ts';
+import { projectDir } from '../motion/store.ts';
+import { API_PORT } from '../api-process.ts';
 
 export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'ask', 'routes', 'api', 'commit', 'versions'];
 /** A review loop's reviewer (tools/chat/review-loop.ts): it reads, looks and comments on areas of frames, and changes nothing else. */
@@ -134,7 +137,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     void save();
   };
 
-  let cost: number | undefined, error: string | undefined, phase: ChatTurn['phase'] = 'done';
+  let cost: number | undefined, error: string | undefined, phase: ChatTurn['phase'] = 'done', project = false;
   try {
     if (!message) throw new Error('The chat has no message to answer.');
     // a review loop's message is for one of its agents: the reviewer has only the tools that look and comment, the
@@ -144,10 +147,16 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     // a loop's task on Claude carries its pictures (the creator's, then the frames the loop drew) with its words
     const inline = !!agent && e.engine === 'claude' && !o.run ? await picturesOf(o.scope, o.chat, [...(message.images ?? []), ...(message.frames ?? [])]) : [];
     const [base, prompt] = await Promise.all([systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
-    // On Claude, a chat on a storyboard (not a review loop's reviewer) works on its files: brought up to the app first.
-    const ws = e.engine === 'claude' && !o.run && agent !== 'reviewer' && o.scope !== '_library'
+    // On Claude, a chat on a storyboard (not a review loop's reviewer) works on its files. A board kept as files: in its
+    // own folder, live, with a shell (tools/chat/project.ts); an older board: a workspace copy, brought up to the app first.
+    const files = e.engine === 'claude' && !o.run && agent !== 'reviewer' && o.scope !== '_library';
+    project = files && keptAsFiles(o.scope);
+    if (project) { await writeStudio(o.scope, projectGuide(o.scope)); await markBase(o.scope); }
+    const ws = files && !project
       ? await checkout(o.scope).catch(err => { o.log?.(`workspace of ${o.scope} not written: ${(err as Error).message}`); return null; }) : null;
-    const system = ws ? `${base}\n\n${workspaceGuide(o.scope, ws)}` : base;
+    const system = project ? `${base}\n\n${projectGuide(o.scope)}` : ws ? `${base}\n\n${workspaceGuide(o.scope, ws)}` : base;
+    // its shell: writes in the board's folder alone, the app's own code unread, the API on this computer its one host
+    const shell = project ? { denyRead: ['tools', 'src', 'mcp', 'scripts', 'electron', 'tests'].map(d => path.join(ROOT, d)), path: [path.join(ROOT, 'bin'), path.dirname(process.execPath)], env: { STUDIO_BOARD: o.scope, STUDIO_API: `http://127.0.0.1:${API_PORT}` } } : undefined;
     const run = o.run ?? (async ({ system, prompt, onEvent, onProgress }) => {
       if (e.engine === 'ollama') {
         const { Client } = await import('@modelcontextprotocol/client');
@@ -162,7 +171,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
         });
         return { text: r.text };
       }
-      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }), ...(ws && { workspace: workspaceDir(o.scope) }) });
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }), ...(project ? { workspace: projectDir(o.scope), shell } : ws ? { workspace: workspaceDir(o.scope) } : {}) });
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });
@@ -176,6 +185,17 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     o.log?.(`turn ${o.turn} ${phase}: ${error}`);
   }
 
+  // A board kept as files: what the answer changed in its folder, however it changed it, kept as a version, with Take back.
+  if (project) {
+    try {
+      const label = (message?.text ?? '').replace(/\s+/g, ' ').trim();
+      const v = await versionSince(o.scope, label ? `Chat: ${label.length > 90 ? `${label.slice(0, 89)}…` : label}` : 'Chat answer', o.chat);
+      if (v) {
+        const c = await versionChange(o.scope, v, t => keepText(o.scope, o.chat, t));
+        await addEffect(o.scope, o.chat, o.turn, { type: 'change', change: { id: newId(), turn: o.turn, at: Date.now(), board: o.scope, ...c } });
+      }
+    } catch (err) { o.log?.(`version of ${o.scope} not kept: ${(err as Error).message}`); }
+  }
   // What the tools did, now in the chat for good.
   const effects = await readEffects(o.scope, o.chat, o.turn);
   const images = effects.flatMap(x => (x.type === 'part' ? [x.part] : []));

@@ -31,7 +31,7 @@ const voiceOut = path.join(out, 'voice'), browsersOut = path.join(out, 'browsers
  * The code and pages: every page at the root, as vite.config.ts builds them (a listed one went missing: sg-render.html,
  * which every sketch and still renders through). Tests come along with their folders; nothing reads them.
  */
-const CODE = ['tools', 'src', 'mcp', 'public', 'library/skills', 'library/approaches', 'library/looks3d', 'library/sg', 'library/machines',
+const CODE = ['tools', 'src', 'mcp', 'bin', 'public', 'library/skills', 'library/approaches', 'library/looks3d', 'library/sg', 'library/machines',
   'vite.config.ts', 'tsconfig.json', 'package-lock.json',
   ...readdirSync(ROOT).filter(f => f.endsWith('.html'))];
 /** The look library and what it shows, with the reference pictures its looks name (scenes/refs/). */

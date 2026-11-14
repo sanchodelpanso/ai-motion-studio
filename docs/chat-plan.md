@@ -96,6 +96,14 @@ Each applied file is also a chat change (Take back works as before), and the com
 `renders/workspaces/<board>/meta/` (`versions.jsonl`, texts in `blobs/`): `versions` lists, shows and reverts them.
 The old tools stay for what a file cannot do: fork, copy, vector, measure, stills from an asset, 3D stills.
 
+## The board's folder (14 November 2026)
+
+A board kept as files (docs/chat-agent-plan.md) is not checked out: the chat works in `storyboards/motion/<board>/`
+itself, live, with a sandboxed shell and the `studio` command (`bin/studio.mjs`: frames, check, play, promote, api),
+reading `.studio/` (its guide, the graph format, the words, the plan) and keeping its own things in `.scratch/`. What an
+answer changes is kept as a version when it ends, with Take back; `commit` keeps one mid-answer. A part whose code
+does not parse plays on with its last good code. `tools/chat/project.ts`; details in docs/chat-agent-plan.md, step 3.
+
 ## No drawing agents (14 November 2026)
 
 The chat changes code directly; it never hands a scene, a part or a look to agents that work without its stills and

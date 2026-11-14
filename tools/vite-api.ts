@@ -194,6 +194,8 @@ export function storyboardChanges(): Plugin {
         const rel = path.relative(MOTION_DIR, file);
         if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return;
         const [top, ...inside] = rel.split(path.sep), name = inside.length ? top : top.endsWith('.json') ? top.slice(0, -5) : '';
+        // a chat's own folders in a board's folder (.studio/ read-only, .scratch/ its frames and scripts) are not the video
+        if (inside.some(p => p.startsWith('.'))) return;
         if (BOARD.test(name)) motion(name, file);
       };
       server.watcher.add(STORYBOARDS_DIR);

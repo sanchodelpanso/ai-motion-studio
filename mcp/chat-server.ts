@@ -27,6 +27,7 @@ import { READ_BUDGET, codePart, codeWindow } from '../tools/chat/code-read.ts';
 import { whereNodes } from '../tools/chat/where-nodes.ts';
 import { attachedFile, clipSheet, readAttached } from '../tools/chat/files.ts';
 import { addEffect, chatDir, filesDir, imagesDir, keepText, newId, readChat } from '../tools/chat/store.ts';
+import { keptAsFiles, namesOf, revertVersion, versionChange, versionSince } from '../tools/chat/project.ts';
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
 import { readLibraryLooks } from '../tools/look-library-store.ts';
 import { ensureStudio } from '../tools/studio-server.ts';
@@ -342,8 +343,10 @@ function createServer() {
   server.registerTool('remember', {
     title: 'Keep a decision for every chat on this storyboard',
     description: `Keep what the creator decided about this storyboard, for every answer of every chat on it from now on (they are given to you with each message): a rule for the video ("Meta lives in the hub as an engine, never on a plot of its own"; "no chapter labels on screen"; "strong colour only for the companies"), not a step of today's work. Keep one when the creator settles something that later scenes must follow, or corrects you in a way that holds beyond this scene; one line each, saying why when it is not plain. id with text changes a kept one, id with forget: true drops one that no longer holds (the creator changed their mind). Done at once; the creator can take it back from the chat.`,
-    inputSchema: z.object({ text: z.string().min(1).max(MAX_DECISION_CHARS).optional(), id: z.string().max(40).optional(), forget: z.boolean().optional() }),
-  }, async ({ text: words, id, forget }) => {
+    inputSchema: z.object({ text: z.string().min(1).optional(), id: z.string().max(40).optional(), forget: z.boolean().optional() }),
+  }, async ({ text: given, id, forget }) => {
+    // a decision is a line or two: a longer one is cut to its length, never refused
+    const cut = given && given.length > MAX_DECISION_CHARS, words = cut ? `${given!.slice(0, MAX_DECISION_CHARS - 1).trimEnd()}…` : given;
     try {
       const board = HERE ?? SCOPE;
       if (forget) {
@@ -357,7 +360,7 @@ function createServer() {
       const { decision, was } = await rememberDecision(SCOPE, words, id);
       await change(board, `${was === null ? 'Decision kept' : 'Decision changed'}: ${clip(decision.text, 200)}`, { kind: 'decision', scope: SCOPE, id: decision.id, was });
       const all = await readDecisions(SCOPE);
-      return done(text(`Kept as ${decision.id}${was === null ? '' : `, in place of "${was}"`}. ${all.length} decision${all.length === 1 ? '' : 's'} kept for ${HERE ? boardRef(HERE) : 'the library'}.`));
+      return done(text(`Kept as ${decision.id}${was === null ? '' : `, in place of "${was}"`}${cut ? ` (cut to ${MAX_DECISION_CHARS} characters: keep a decision to a line or two)` : ''}. ${all.length} decision${all.length === 1 ? '' : 's'} kept for ${HERE ? boardRef(HERE) : 'the library'}.`));
     } catch (e) { return fail((e as Error).message); }
   });
 
@@ -869,6 +872,19 @@ function createServer() {
     }),
   }, async ({ board: b, message, files, discard: drop }) => {
     try {
+      // a board kept as files: what changed in its folder so far kept as a version of its own, its check with it
+      if (keptAsFiles(b)) {
+        if (drop?.length) return fail('Nothing here waits to be applied: your changes are live. Put a file back as it was with versions revert, or edit it back.');
+        if (!message) return fail('Say what the commit does: message.');
+        const v = await versionSince(b, message, CHAT || undefined);
+        if (!v) return done(text('Nothing changed since the last version.'));
+        const c = await versionChange(b, v, t => (CHAT ? keepText(SCOPE, CHAT, t) : Promise.resolve(t)));
+        await change(b, c.what, c.undo);
+        // checked: the parts and takes it touched
+        const names = namesOf(v.files.map(f => f.path));
+        const ck = names.length ? await api<{ ok: boolean; lines: string[] }>('POST', `${boardPath(b)}/motion/check`, { names }).catch((e: Error) => ({ ok: false, lines: [`check not run: ${e.message}`] })) : { ok: true, lines: [] };
+        return done(text([`Kept as version ${v.id}: "${message}".`, ...v.files.map(f => `- ${f.path}${f.before === null ? ' (new)' : f.after === null ? ' (gone)' : ''}`), ck.ok ? ck.lines.at(-1) ?? '' : `Check: ${ck.lines.join('\n')}`].join('\n')));
+      }
       if (drop?.length) return done(text(`Put back as the app has them: ${(await discard(b, drop)).join(', ')}.`));
       if (!message) return fail('Say what the commit does: message.');
       const st = await workspaceStatus(b);
@@ -898,6 +914,14 @@ function createServer() {
         if (!f) return fail(`${v.id} did not change ${file}.`);
         const read = async (h: string | null) => (h ? clip(await readBlob(b, h), 12_000) : '(none)');
         return done(text(`${file} before ${v.id}:\n\`\`\`\n${await read(f.before)}\n\`\`\`\nafter:\n\`\`\`\n${await read(f.after)}\n\`\`\``));
+      }
+      if (keptAsFiles(b)) {
+        const { version: r, skipped } = await revertVersion(b, v.id, CHAT || undefined);
+        const kept = skipped.length ? `\nLeft as they are, changed again since ${v.id} (putting them back would undo that too): ${skipped.join(', ')}.` : '';
+        if (!r) return done(text(`Nothing put back.${kept}`));
+        const c = await versionChange(b, r, t => (CHAT ? keepText(SCOPE, CHAT, t) : Promise.resolve(t)));
+        await change(b, c.what, c.undo);
+        return done(text(`Reverted ${v.id} as version ${r.id}: ${r.files.map(f => f.path).join(', ')}.${kept}`));
       }
       const st = await workspaceStatus(b), dirty = v.files.map(f => f.path).filter(p => [...st.changed, ...st.added].includes(p));
       if (dirty.length) return fail(`Changed in the workspace and not committed: ${dirty.join(', ')}. Commit or discard them first.`);

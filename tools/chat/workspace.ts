@@ -203,18 +203,23 @@ export async function checkout(board: string): Promise<Status & { conflicts: str
   for (const f of Object.keys(base.files)) if (!store.files.has(f) && !dirty.has(f)) await rm(path.join(dir, f), { force: true });
   const doc = await readStoryboard(board), motion = await readMotion(board).catch(() => null);
   await writeFile(path.join(dir, 'README.md'), guide(doc));
-  // read-only: how a graph is written, and each scene's words numbered as clips start on them, with their times
-  if (motion) {
-    await writeFile(path.join(dir, 'GRAPH.md'), `# How a take's graph is written (motion/graph/<scene>@<take>.json)\n\nA file: {"length": seconds, "instances": [nodes, the camera first], "clips": [...], "transition"?: {...}}. Its types are the board's (motion/types) and the kit's below.\n\n${graphFormat(frameOf(doc), typeof motion.look === 'object' && motion.look.dim === '3d' ? '3d' : undefined)}`);
-    await rm(path.join(dir, 'voice'), { recursive: true, force: true });
-    await mkdir(path.join(dir, 'voice'), { recursive: true });
-    for (const s of doc.scenes) {
-      const parts = sayWords(doc, s.id);
-      await writeFile(path.join(dir, 'voice', `${s.id}.txt`), `${s.id}: ${s.title} (${Math.round(durationOf(s) * 100) / 100} s)${s.voiceTiming ? '' : ' (not voiced yet: words have no times, clips are solved onto the voice once it is made)'}\n${parts.map(p => p.pause ? `- ${p.id} (${p.start.toFixed(2)}–${p.end.toFixed(2)} s): pause ${p.pause}` : `- part ${p.id} (${p.start.toFixed(2)}–${p.end.toFixed(2)} s): "${p.say ?? ''}"\n  ${p.words.map(w => `${w.i} ${w.text}${w.t != null ? ` @${w.t.toFixed(2)}` : ''}`).join(' · ')}`).join('\n')}\n`);
-    }
-  }
+  if (motion) await writeRefs(dir, doc, motion);
   await writeBase(board, next);
   return { ...st, conflicts, dir };
+}
+
+/**
+ * The read-only files a chat on a storyboard reads beside what it changes: GRAPH.md (how a take's graph is written)
+ * and voice/<scene>.txt (each scene's words numbered as clips start on them, with their times), into dir.
+ */
+export async function writeRefs(dir: string, doc: StoryboardDoc, motion: NonNullable<Awaited<ReturnType<typeof readMotion>>>) {
+  await writeFile(path.join(dir, 'GRAPH.md'), `# How a take's graph is written (motion/graph/<scene>@<take>.json)\n\nA file: {"length": seconds, "instances": [nodes, the camera first], "clips": [...], "transition"?: {...}}. Its types are the board's (motion/types) and the kit's below.\n\n${graphFormat(frameOf(doc), typeof motion.look === 'object' && motion.look.dim === '3d' ? '3d' : undefined)}`);
+  await rm(path.join(dir, 'voice'), { recursive: true, force: true });
+  await mkdir(path.join(dir, 'voice'), { recursive: true });
+  for (const s of doc.scenes) {
+    const parts = sayWords(doc, s.id);
+    await writeFile(path.join(dir, 'voice', `${s.id}.txt`), `${s.id}: ${s.title} (${Math.round(durationOf(s) * 100) / 100} s)${s.voiceTiming ? '' : ' (not voiced yet: words have no times, clips are solved onto the voice once it is made)'}\n${parts.map(p => p.pause ? `- ${p.id} (${p.start.toFixed(2)}–${p.end.toFixed(2)} s): pause ${p.pause}` : `- part ${p.id} (${p.start.toFixed(2)}–${p.end.toFixed(2)} s): "${p.say ?? ''}"\n  ${p.words.map(w => `${w.i} ${w.text}${w.t != null ? ` @${w.t.toFixed(2)}` : ''}`).join(' · ')}`).join('\n')}\n`);
+  }
 }
 
 /**
@@ -266,7 +271,7 @@ export interface WorkspaceVersion {
   reverts?: string;
 }
 
-async function keepBlob(board: string, text: string | null): Promise<string | null> {
+export async function keepBlob(board: string, text: string | null): Promise<string | null> {
   if (text === null) return null;
   const h = hashOf(text), file = path.join(blobDir(board), h);
   if (!existsSync(file)) { await mkdir(blobDir(board), { recursive: true }); await writeFile(file, text); }

@@ -28,3 +28,7 @@ storyboards/every-ai-model-explained-2.json
 # interior toolkit data: CC0 material/HDRI cache, the TRELLIS engine, per-board work folders (tools/interior is code)
 /interior/
 __pycache__/
+
+# a chat's own folders in a board's folder (tools/chat/project.ts)
+storyboards/motion/*/.studio/
+storyboards/motion/*/.scratch/

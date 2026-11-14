@@ -16,6 +16,7 @@ spending tokens only on work that stays. Full description: `docs/chat-plan.md`.
 | The guide the chat is given | `tools/chat/prompt.ts` (`GUIDE`, `motionGuide`, `AUTO_GUIDE`, `workspaceGuide`) |
 | Its tools (MCP server, one per turn) | `mcp/chat-server.ts` |
 | The storyboard as files, versions | `tools/chat/workspace.ts` |
+| A board kept as files: the chat in its folder, `.studio/`, turn versions | `tools/chat/project.ts`; `bin/studio.mjs` (its shell command) |
 | Chat routes, run-following and waking | `tools/vite-chat.ts` (`followRun`, `watch`) |
 | Claude CLI flags (tools, permissions, cwd) | `tools/cli-agent.ts` (`runClaudeAgent`, `workspace` option) |
 | A chat's history | `renders/chats/<board>/<chat>.json`, `<chat>/turns.log` (time, $ per turn), `<chat>/effects-*.jsonl` |
@@ -23,7 +24,8 @@ spending tokens only on work that stays. Full description: `docs/chat-plan.md`.
 
 ## The creator's rules (keep them when you change the chat)
 
-1. **Files, then commit.** A chat on Claude works in `renders/workspaces/<board>/files/` with its own
+1. **Files, then commit.** On a board kept as files the chat edits the board's own folder live (shell sandboxed to it)
+   and every answer ends as a version by itself (`tools/chat/project.ts`); older boards: a chat on Claude works in `renders/workspaces/<board>/files/` with its own
    Read/Edit/Write/Grep/Glob (writes allowed there only), then calls `commit`. Code and plans are changed in files,
    not by sending whole code through tool calls. Every commit is a version (`versions` reverts).
 2. **No drawing agents.** The chat never starts a run that draws with agents of its own (`motion/write`,

@@ -111,8 +111,8 @@ times it shows) and `studio at in-memory 9.05` (the clips running and every chan
 
 1. **Done 14 November.** The store and the migration of the three boards: no change on screen (see *Step 1 as built*).
 2. **Done 14 November.** The split: code beside its part or take, memcore in six files, a shot's clips by scene (see *Step 2 as built*).
-3. The chat on the folder: shell, `studio`, `ref/`, live files with last good build, versions by themselves, the
-   shorter guide.
+3. **Done 14 November.** The chat on the folder: shell, `studio`, `.studio/` references, live files with last good
+   build, versions by themselves (see *Step 3 as built*). The guide is not shortened yet.
 4. The map, `where` and `at`.
 5. Measure on a copy of v3: the two baseline jobs again. Targets: under 10 minutes and $3 each, no refusals, under
    60 KB read.
@@ -162,6 +162,32 @@ The store comes first because every later step is written against where the file
   `in-memory@ch` skips `jumps`) keeps one `clips.jsonl`. One graph op on a shot rewrote one scene file.
 - Not done: an error naming the file and line inside a split part (the joined text has its `//# file:` lines, so the
   line can be found); the ops log still one file per board.
+
+## Step 3 as built (14 November)
+
+- **Where it works.** A chat on Claude on a board kept as files runs in the board's folder (`tools/chat/turn.ts`,
+  `tools/chat/project.ts`): no workspace copy, no checkout, nothing to apply. Before each answer `.studio/` is written
+  (README.md with the folder's guide, GRAPH.md, `voice/<scene>.txt`, `plan/NN-<scene>.json`, read-only) and `.scratch/`
+  made; both are left out of versions, git and the pages' reload. Older boards keep the workspace.
+- **Its tools.** Read, Edit, Write, Glob, Grep and Bash (`tools/cli-agent.ts` `shell`), the shell in the CLI's sandbox:
+  writes in the folder alone, `tools/`, `src/`, `mcp/`, `scripts/`, `electron/`, `tests/` unreadable, only the API on
+  this computer reachable. Tested: an edit, a `cp`, `studio` work; reading the app's code and writing outside the folder
+  are refused ("Operation not permitted").
+- **`studio`** (`bin/studio`, `bin/studio.mjs`, on the shell's PATH, packaged with the app): `frames <take> <s…>` (JPEGs
+  into `.scratch/frames/`, ~0.7 s a frame), `check [names]` (`POST …/motion/check`: each part parses, with
+  file:line in a part of several files; each take's graph holds; words found; v3 whole in 0.5 s), `play`, `promote`,
+  `api`.
+- **Last good build.** A part whose code does not parse is drawn with its last code that did (`goodCode` in
+  `tools/motion/store.ts`, kept in `renders/good-code/`); frames and checks say so. Tested by breaking memcore's
+  update file: the take drew on, the warning named `60-update.js:8`.
+- **Versions by themselves.** A turn's start marks the folder; its end keeps what changed, however (shell included), as a
+  version in the board's versions with Take back in the chat (the `motion-files` undo). `commit {message}` keeps a
+  version mid-answer and checks the parts and takes it touched; `versions revert` puts files back, leaving (and naming)
+  any changed again since. A decision longer than 600 characters is cut, not refused.
+- **Tested** on a throwaway copy of v3 with three Sonnet turns: one clip edited, a file copied, a frame drawn and read,
+  the sandbox held (12.6 s, $0.24); commit, versions, revert (10.7 s, $0.06 each).
+- **Found by `studio check` on v3:** the shots of chapters 3–11 still name scenes and channels the 15-minute rewrite
+  removed (24 problems), and `in-memory@ch` skips `jumps`: the chapters still to be rebuilt.
 
 ## Open
 

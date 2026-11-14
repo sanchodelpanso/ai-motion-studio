@@ -108,6 +108,11 @@ export interface CliAgentOptions {
    * directory: it may write inside it and nowhere else (the chat's storyboard workspace, tools/chat/workspace.ts).
    */
   workspace?: string;
+  /**
+   * A shell too (Bash), sandboxed: it writes in the working directory alone, reads nothing under denyRead (the app's
+   * own code), reaches only this computer's API, and finds the commands in path first (the chat's `studio`). Claude only.
+   */
+  shell?: { denyRead: string[]; path: string[]; env?: Record<string, string> };
   /** Pictures that come with the prompt, ahead of its words, so it sees them without a tool call (Claude only). */
   images?: { data: string; mime: string }[];
 }
@@ -256,14 +261,20 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
       : o.prompt;
     // the run's own file tools, on its workspace alone: Edit(./**) covers every tool that writes, inside the working directory
     const files = o.workspace ? ['Read', 'Edit', 'Write', 'Glob', 'Grep'] : [], fileRules = o.workspace ? ['Read(./**)', 'Edit(./**)', 'Glob', 'Grep'] : [];
-    const builtins = [...(o.research ? RESEARCH_TOOLS.split(',') : []), ...files].join(',');
-    return await drive(bin, o.workspace ?? dir, o, started, childEnv(), (finish, resolve, reject) => ({
+    const shell = o.shell && o.workspace ? o.shell : null;
+    const builtins = [...(o.research ? RESEARCH_TOOLS.split(',') : []), ...files, ...(shell ? ['Bash'] : [])].join(',');
+    // the shell's sandbox: writes in the working directory alone, the app's code unread, the local API the only host
+    const sandbox = shell ? ['--settings', JSON.stringify({ sandbox: { enabled: true, autoAllowBashIfSandboxed: true, allowUnsandboxedCommands: false, filesystem: { denyRead: shell.denyRead }, network: { allowLocalBinding: true, allowedDomains: ['127.0.0.1', 'localhost'] } } })] : [];
+    const env = childEnv();
+    if (shell) { env.PATH = [...shell.path, env.PATH ?? ''].join(path.delimiter); Object.assign(env, shell.env ?? {}); }
+    return await drive(bin, o.workspace ?? dir, o, started, env, (finish, resolve, reject) => ({
       args: [
         ...prefix, '-p', ...(pictures ? ['--input-format', 'stream-json'] : []), '--output-format', 'stream-json', '--verbose',
         '--model', o.model, '--effort', effort,
         '--system-prompt', `${o.system}${toolNames(o.server)}`,
         '--mcp-config', config, '--strict-mcp-config',
-        '--tools', builtins, '--allowedTools', ...allowed, ...(o.research ? RESEARCH_TOOLS.split(',') : []), ...fileRules,
+        '--tools', builtins, '--allowedTools', ...allowed, ...(o.research ? RESEARCH_TOOLS.split(',') : []), ...fileRules, ...(shell ? ['Bash'] : []),
+        ...sandbox,
         // No user, project or local settings: the user's CLAUDE.md, hooks and plugins stay out of the run.
         '--setting-sources', 'local',
         '--disable-slash-commands', '--no-session-persistence',

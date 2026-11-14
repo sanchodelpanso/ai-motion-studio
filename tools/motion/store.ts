@@ -1,7 +1,9 @@
 // The motion graph on disk (MG-15): kept as files in storyboards/motion/<board>/ (format 2, project-files.ts) or, on
 // an older board, as storyboards/motion/<board>.json with its components' code beside it in that folder; and a
 // sequence's timing solved on the board's voice, the words found as voice sync finds them (tools/voice-sync.ts).
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import vm from 'node:vm';
 import { appendFile, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { isProject, readProject, safeName, writeProject, type ClipScenes } from './project-files.ts';
 import path from 'node:path';
@@ -133,6 +135,56 @@ export async function writeCode(board: string, file: string, text: string) {
 }
 
 /**
+ * Whether a part's code parses, as the engine compiles it (a function body; a
+ * leading export dropped), and where it does not: the line in the code, and in a part kept in several files, the file
+ * and its line ("60-update.js:12").
+ */
+const parsedOk = new Map<string, string | null>();
+export function codeProblem(code: string): string | null {
+  const h = createHash('sha1').update(code).digest('hex');
+  if (parsedOk.has(h)) return parsedOk.get(h)!;
+  let out: string | null = null;
+  try { new vm.Script(`(function () {\n${code.replace(/^export\s+(?=(async\s+)?function|const|let|class)/gm, '')}\n})`, { filename: 'part.js' }); }
+  catch (e) {
+    const err = e as Error, at = /part\.js:(\d+)/.exec(err.stack ?? ''), line = at ? Number(at[1]) - 1 : 0;
+    out = `${err.name}: ${err.message}${line ? ` at ${whereInPart(code, line)}` : ''}`;
+  }
+  if (parsedOk.size > 2000) parsedOk.clear();
+  parsedOk.set(h, out);
+  return out;
+}
+/** A line of a part's code as its files have it: "60-update.js:12" in a part kept in several files, else "line 12". */
+export function whereInPart(code: string, line: number): string {
+  const lines = code.split('\n');
+  for (let i = Math.min(line, lines.length) - 1; i >= 0; i--) {
+    const m = PART_FILE_LINE.exec(lines[i]);
+    if (m) return `${m[1]}:${line - i - 1}`;
+  }
+  return `line ${line}`;
+}
+/**
+ * The code a part is drawn with: its code as kept, or, while that does not parse (a file half-changed, an edit that
+ * broke it), the last code of it that did, so the scenes that place it keep playing. Which parts fall back, and why,
+ * is in codeFallbacks(board) (said with frames and checks).
+ */
+const fallbacks = new Map<string, Map<string, string>>();
+export const codeFallbacks = (board: string) => [...(fallbacks.get(board) ?? new Map<string, string>()).entries()].map(([type, why]) => `${type}: ${why}; drawn with its last good code`);
+async function goodCode(board: string, type: string, file: string, code: string): Promise<string> {
+  const kept = path.join(RENDERS_DIR, 'good-code', board, `${file.replace(/\/$/, '')}${file.endsWith('/') ? '.joined.js' : ''}`);
+  const problem = codeProblem(code), mine = fallbacks.get(board) ?? new Map<string, string>();
+  fallbacks.set(board, mine);
+  if (!problem) {
+    mine.delete(type);
+    if (await readFile(kept, 'utf8').catch(() => null) !== code) { await mkdir(path.dirname(kept), { recursive: true }); await writeFile(kept, code); }
+    return code;
+  }
+  const good = await readFile(kept, 'utf8').catch(() => null);
+  if (good === null) return code;
+  mine.set(type, problem);
+  return good;
+}
+
+/**
  * A file of the motion store as a change keeps it, to put back on undo: the board's graph as one JSON text at
  * motionPath even when it is kept as files (the same text for the same graph), any other file as it is on disk.
  */
@@ -172,7 +224,7 @@ function sequenceAt(motion: MotionDoc | null, key: string) {
 export async function componentsOf(board: string, motion: MotionDoc): Promise<{ defs: Record<string, ComponentDef>; codes: ComponentCode[] }> {
   const own = Object.entries(motion.components).map(([type, { code, ...def }]) => ({ def: { type, ...def } as ComponentDef, code }));
   const codes = await Promise.all(own.filter(o => o.code).map(async ({ def, code }) =>
-    ({ type: def.type, base: def.extends, uses: code!.uses, code: await readCode(board, code!.file) })));
+    ({ type: def.type, base: def.extends, uses: code!.uses, code: await goodCode(board, def.type, code!.file, await readCode(board, code!.file)) })));
   return { defs: { ...KIT_DEFS, ...Object.fromEntries(own.map(o => [o.def.type, o.def])) }, codes: [...KIT_CODE, ...codes] };
 }
 
@@ -183,7 +235,7 @@ export async function componentsOf(board: string, motion: MotionDoc): Promise<{ 
 export async function codesFor(board: string, motion: MotionDoc, key: string): Promise<ComponentCode[]> {
   const seq = sequenceAt(motion, key), own = seq.components ?? {};
   const local = await Promise.all(Object.entries(own).filter(([, d]) => d.code).map(async ([type, d]) =>
-    ({ type, base: d.extends, uses: d.code!.uses, code: await readCode(board, d.code!.file) })));
+    ({ type, base: d.extends, uses: d.code!.uses, code: await goodCode(board, `${key}/${type}`, d.code!.file, await readCode(board, d.code!.file)) })));
   // Only the types the sequence places, with what they are built on: a board that mixes 2D and 3D keeps each
   // dimension's code apart (a 2D scene never compiles a 3D type's build, nor a 3D world a 2D type's draw).
   const { defs, codes } = await componentsOf(board, motion), all = resolveDefs(sequenceDefs(defs, seq)), need = new Set<string>();
