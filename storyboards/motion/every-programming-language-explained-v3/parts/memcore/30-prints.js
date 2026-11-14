@@ -16,6 +16,8 @@ function __mMemDraw(c, W, H, s) {
     // scene 7 on: the row's assembly beside its cells, once it has been read (a person can read them)
     if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' });
   }
+  // a silkscreen outline round PROGRAM (the same black board under PROGRAM and DATA, 2026-11-14)
+  c.strokeStyle = 'rgba(214,218,224,.38)'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(X(-628), Z(__mMZ(0) - 19), W - 24, prog * __mRP + 4, 6); c.stroke();
   if (s.mc) { c.lineWidth = 5; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7); c.stroke(); }
 }
 // ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
@@ -27,6 +29,7 @@ function __mDataDraw(c, W, H, s) {
     if (s.mark && k === __mLIKES - 12) __mRowRing(c, X(-602), z, 455);
     txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
   }
+  c.strokeStyle = 'rgba(214,218,224,.38)'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(X(-628), 16 - 19, W - 24, 4 * __mRP + 4, 6); c.stroke();
   // scene 6: the wrong row ringed red, the row it meant ringed green
   (s.rings || []).forEach(([k, col]) => __mRowRing(c, X(-602), 16 + k * __mRP, 455, col));
   // the variable as code reads it (comment 205): $likes = 41, its value coral while it changes

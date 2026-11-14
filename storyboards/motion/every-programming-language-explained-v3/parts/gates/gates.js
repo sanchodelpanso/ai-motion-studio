@@ -19,45 +19,9 @@ const __gDISP = 124;
 // studio finish (creator, 2026-11-14): a switch at rest is cobalt, the slab charcoal
 const __gON = '#ec6240', __gONHi = '#ff8a68', __gOFF = '#2c54c6', __gOFFHi = '#4d74e0', __gWIRE = '#8a6450';
 const __gSAGE = '#25282d', __gSAGESide = '#1d2024', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
-// the slab's relief (comment 215, the creator's dark chip picture): raised circuit lines, pads and block outlines, as
-// a bump map tiled every 90 units over every face; the slab dark and satin so it takes the studio's reflections
-const __gRelief = () => __shared('gRelief', () => {
-  const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N;
-  const c = cv.getContext('2d'), r = rng(215), q = (v) => Math.round(v / 8) * 8;
-  c.fillStyle = '#7a7a7a'; c.fillRect(0, 0, N, N); c.lineCap = 'butt'; c.lineJoin = 'miter';
-  // chip outlines: a raised rim, a recessed field, a row of pads along two sides
-  for (let i = 0; i < 7; i++) { const w = q(48 + r() * 96), h = q(40 + r() * 72), x = q(r() * (N - w)), y = q(r() * (N - h));
-    c.fillStyle = '#5e5e5e'; c.fillRect(x, y, w, h); c.strokeStyle = '#c4c4c4'; c.lineWidth = 4; c.strokeRect(x + 2, y + 2, w - 4, h - 4);
-    c.fillStyle = '#a8a8a8'; c.fillRect(x + 10, y + 10, w - 20, h - 20); c.fillStyle = '#5e5e5e'; c.fillRect(x + 13, y + 13, w - 26, h - 26);
-    for (let k = 8; k < w - 8; k += 8) { c.fillStyle = '#d0d0d0'; c.fillRect(x + k, y - 7, 4, 6); c.fillRect(x + k, y + h + 1, 4, 6); } }
-  // track bundles: three to six parallel runs, orthogonal with one 45° jog, a via at each end
-  for (let i = 0; i < 26; i++) {
-    const n = 3 + Math.floor(r() * 4), x0 = q(r() * N), y0 = q(r() * N), L1 = q(30 + r() * 120), L2 = q(30 + r() * 140), J = q(16 + r() * 32), hz = r() > .5;
-    c.strokeStyle = '#cfcfcf'; c.lineWidth = 3;
-    for (let k = 0; k < n; k++) { const o = k * 7; c.beginPath();
-      if (hz) { c.moveTo(x0, y0 + o); c.lineTo(x0 + L1 + o, y0 + o); c.lineTo(x0 + L1 + o + J, y0 + o + J); c.lineTo(x0 + L1 + o + J + L2, y0 + o + J); }
-      else { c.moveTo(x0 + o, y0); c.lineTo(x0 + o, y0 + L1 + o); c.lineTo(x0 + o + J, y0 + L1 + o + J); c.lineTo(x0 + o + J, y0 + L1 + o + J + L2); }
-      c.stroke();
-      const ex = hz ? x0 + L1 + o + J + L2 : x0 + o + J, ey = hz ? y0 + o + J : y0 + L1 + o + J + L2;
-      c.fillStyle = '#dedede'; c.beginPath(); c.arc(ex, ey, 3.2, 0, Math.PI * 2); c.fill(); }
-  }
-  // small parts: raised rectangles in rows
-  for (let i = 0; i < 40; i++) { const x = q(r() * N), y = q(r() * N), v = r() > .5; c.fillStyle = '#c0c0c0'; c.fillRect(x, y, v ? 5 : 11, v ? 11 : 5); }
-  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 70, 1 / 70); t.anisotropy = 8;
-  return t;
-});
-const __gSlabM = () => __shared('gSlabTop', () => new THREE.MeshPhysicalMaterial({ color: __gSAGE, roughness: .42, metalness: .12, clearcoat: .55, clearcoatRoughness: .3, envMapIntensity: 1.5, bumpMap: __gRelief(), bumpScale: 1.1 }));
-// a PCB's edge (comment 223: "like image 2"): the board's layers seen from the side, dark laminate with two thin copper
-// planes; rep is the side's height in units (an extruded tier's side runs its v in units)
-const __gPcbSide = (rep) => __shared('gPcbSide' + rep, () => {
-  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 64; const c = cv.getContext('2d');
-  c.fillStyle = '#202327'; c.fillRect(0, 0, 4, 64); c.fillStyle = '#3a3f45'; c.fillRect(0, 0, 4, 4); c.fillStyle = '#9a7650'; c.fillRect(0, 18, 4, 2); c.fillRect(0, 42, 4, 2);
-  c.fillStyle = '#2a2e33'; c.fillRect(0, 26, 4, 10); c.fillStyle = '#16181b'; c.fillRect(0, 60, 4, 4);
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 1 / rep);
-  return new THREE.MeshPhysicalMaterial({ map: t, roughness: .5, metalness: .1, clearcoat: .4, clearcoatRoughness: .35, envMapIntensity: 1.2 });
-});
+// the slab is the look's black PCB (pcbTop, pcbSide, pcbFingers, pcbParts: one board for every scene, the creator's
+// third ask, 2026-11-14); the lit path's light falls on the glossy black under it (__gSpill)
 const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f7fafb', roughness: .06, metalness: 0, transparent: true, opacity: .13, envMapIntensity: 2.2, depthWrite: false }));
-const __gChipM = () => __shared('gChipM', () => new THREE.MeshStandardMaterial({ color: '#1b1d20', roughness: .38, metalness: .1, envMapIntensity: 1.3 }));
 // a 2D route [[x, z], …] over the tiers: its height follows each tier's top, dropping down the step where it crosses one
 function __gLift(pts, dy) {
   const out = [], y = (x) => __gTop(x) + dy;
@@ -91,6 +55,25 @@ function __gTrace(pts, w, t, material) {
   };
   return { g, draw, L };
 }
+// the light a lit trace throws on the glossy board round it: a soft coral band lying on the surface (or on the step it
+// drops down), wider than the trace, added to what is under it, drawn as the trace is
+const __gSpillM = () => __shared('gSpillM', () => {
+  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 64; const c = cv.getContext('2d'), gr = c.createLinearGradient(0, 0, 0, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 4, 64);
+  const t = new THREE.CanvasTexture(cv);
+  return new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(P.signal).multiplyScalar(.55), transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+});
+function __gSpill(pts, w) {
+  const g = new THREE.Group(), segs = [], unit = __shared('gSpillU', () => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(.5, 0, 0)), X = new THREE.Vector3(1, 0, 0);
+  let L = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = new THREE.Vector3(...pts[i - 1]), b = new THREE.Vector3(...pts[i]), len = a.distanceTo(b);
+    if (len < 1e-4) continue;
+    const m = new THREE.Mesh(unit, __gSpillM()); m.position.copy(a); m.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize());
+    m.scale.set(len, 1, w); m.userData.flat = true; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 3; g.add(m); segs.push({ m, len, from: L }); L += len;
+  }
+  return { g, draw: (k) => { const reach = Math.max(0, Math.min(1, k)) * L; for (const sg of segs) { const f = Math.max(0, Math.min(1, (reach - sg.from) / sg.len)); sg.m.visible = f > 0; sg.m.scale.x = Math.max(1e-4, f * sg.len); } } };
+}
 // a print standing on a face that looks along +x (its width along -z, its top up), centred on its group's origin
 function __gFace(w, h, draw, state) {
   const holder = new THREE.Group(), m = ink(w, h, draw, { ppu: 30, lit: false, state: state ?? null });
@@ -98,13 +81,12 @@ function __gFace(w, h, draw, state) {
   return holder;
 }
 function build(p) {
-  const g = new THREE.Group(), U = { tiers: [], sw: [], gates: [], units: [], flags: [], idle: [], hot: {}, arrows: [] };
+  const g = new THREE.Group(), U = { tiers: [], sw: [], gates: [], units: [], flags: [], idle: [], hot: {}, arrows: [], routes: [] };
   // the slab: three tiers, each a block from the paper to its top
   for (const [x0, x1, h] of __gTIERS) {
-    const t = rbox(x1 - x0, h, __gW, __gSAGE, { r: 1.2, bevel: .5, side: __gSAGESide }); t.material = [__gSlabM(), __gPcbSide(h)]; t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
+    const t = rbox(x1 - x0, h, __gW, PCB.top, { r: 1.2, bevel: .6, side: PCB.side }); t.material = [pcbTop(70), pcbSide(h)]; t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
     // gold fingers along the tier's near edge, as on a memory stick
-    const fm = mat('#c8ad78'), nf = Math.round((x1 - x0 - 8) / 4.4);
-    for (let i = 0; i < nf; i++) { const f = box(3.3, .4, 5.5, '#c8ad78'); f.material = fm; f.castShadow = false; f.position.set(x0 + 4 + (i + .5) * (x1 - x0 - 8) / nf - (x0 + x1) / 2, h, __gW / 2 - 4.2); t.add(f); }
+    const fg = pcbFingers(x1 - x0 - 10, Math.round((x1 - x0 - 10) / 4.2), 5.6, .35); fg.position.set(0, h, __gW / 2 - 4.4); t.add(fg);
   }
   // the switches (comment 217): a glass container on a charcoal plinth, its core coral and glowing when on, cobalt when
   // off; ON or OFF printed on the plinth's face toward the flow
@@ -124,32 +106,23 @@ function build(p) {
     for (const f of [fOn, fOff]) { f.position.set(5.81, 1.3, 0); s.add(f); }
     U.sw.push({ s, baseOn, baseOff, rock, rOn, rOff, fOn, fOff });
   }
-  // the gates (comment 223: the ALU's colours as image 2): small black chips on silver legs, their kind printed light on top
-  const legG0 = __shared('gLeg', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(3.4, 0); s.lineTo(3.4, .7); s.lineTo(.7, .7); s.lineTo(.7, 3.2); s.lineTo(0, 3.2); s.lineTo(0, 0);
-    const e = new THREE.ExtrudeGeometry(s, { depth: 1.5, bevelEnabled: false }); e.translate(0, 0, -.75); return e; });
+  // the gates: white blocks with a round front toward the flow, their kind printed on top (the creator, 2026-11-14:
+  // "white boxes as before")
+  const dShape = (() => { const sh = new THREE.Shape(); sh.moveTo(-11, -8); sh.lineTo(3, -8); sh.absarc(3, 0, 8, -Math.PI / 2, Math.PI / 2, false); sh.lineTo(-11, 8); sh.lineTo(-11, -8); return sh; })();
+  const dGeo = __shared('gGate', () => { const e = new THREE.ExtrudeGeometry(dShape, { depth: 8.4, bevelEnabled: true, bevelThickness: .5, bevelSize: .5, bevelSegments: 2, curveSegments: 16 }); e.rotateX(-Math.PI / 2); e.translate(0, .5, 0); return e; });
   for (const [kind, x, z] of __gGATES) {
     const q = new THREE.Group(); q.position.set(x, __gTop(x), z); g.add(q);
-    const body = rbox(22, 5, 14, '#1b1d20', { r: .9, bevel: .5 }); body.material = __gChipM(); body.position.y = 2.2; q.add(body);
-    for (const side of [-1, 1]) for (let j = 0; j < 5; j++) { const leg = new THREE.Mesh(legG0, mat('#c9ccd1')); leg.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; leg.position.set(-7.2 + j * 3.6, 0, side * 6.8); q.add(leg); }
-    const top = ink(18, 11, (c, w, h) => txt(c, kind, w / 2, h / 2 + .3, 4.8, { font: 'cond', weight: 700, col: '#c9cdd3', align: 'center', base: 'middle', track: .12 }), { ppu: 30 });
-    top.position.y = 7.25; q.add(top);
+    const body = new THREE.Mesh(dGeo, [mat(__gCREAM), mat(__gCREAMSide)]); q.add(body);
+    const top = ink(20, 12, (c, w, h) => txt(c, kind, w / 2 - 1.5, h / 2 + .3, 5.2, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .06 }), { ppu: 30 });
+    top.position.y = 9.45; q.add(top);
     U.gates.push(q);
   }
-  // the units (comment 216): small black chips on metal legs, ADD and SUB printed light on top; a coral ring round the
-  // one the path opens
-  const legG = __shared('gLeg', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(3.4, 0); s.lineTo(3.4, .7); s.lineTo(.7, .7); s.lineTo(.7, 3.2); s.lineTo(0, 3.2); s.lineTo(0, 0);
-    const e = new THREE.ExtrudeGeometry(s, { depth: 1.5, bevelEnabled: false }); e.translate(0, 0, -.75); return e; });
-  const legM = mat('#c9ccd1');
+  // the units (the creator's chip picture, 2026-11-14): a square black chip with gold gull-wing pins on its four sides,
+  // ADD or SUB engraved on top; a coral ring round the one the path opens
   for (const [kind, x, z] of __gUNITS) {
     const q = new THREE.Group(); q.position.set(x, __gTop(x), z); g.add(q);
-    const body = rbox(24, 5, 15, '#1b1d20', { r: .9, bevel: .5 }); body.material = __gChipM(); body.position.y = 2.2; q.add(body);
-    for (const side of [-1, 1]) for (let j = 0; j < 6; j++) {
-      const leg = new THREE.Mesh(legG, legM); leg.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; leg.position.set(-9 + j * 3.6, 0, side * 7.3); q.add(leg);
-    }
-    const top = ink(18, 11, (c, w, h) => { txt(c, kind, w / 2, h / 2 - .6, 4.6, { font: 'cond', weight: 700, col: '#c9cdd3', align: 'center', base: 'middle', track: .12 });
-      txt(c, kind === 'ADD' ? 'ALU-A8' : 'ALU-S8', w / 2, h / 2 + 3.4, 1.9, { font: 'mono', weight: 500, col: '#8a8f96', align: 'center', base: 'middle' }); }, { ppu: 30 });
-    top.position.set(0, 7.25, 0); q.add(top);
-    const ring = new THREE.Group(), hw = 15.5, hd = 12.5;
+    q.add(qfp(20, 20, 4.4, 6, kind, kind === 'ADD' ? 'ALU-A8' : 'ALU-S8'));
+    const ring = new THREE.Group(), hw = 14.5, hd = 14.5;
     for (const [a, b] of [[[-hw, .5, -hd], [hw, .5, -hd]], [[hw, .5, -hd], [hw, .5, hd]], [[hw, .5, hd], [-hw, .5, hd]], [[-hw, .5, hd], [-hw, .5, -hd]]]) ring.add(rod(a, b, .55, P.signal));
     ring.visible = false; q.add(ring);
     U.units.push({ q, ring });
@@ -207,6 +180,8 @@ function build(p) {
   const route = (key, pts) => {
     const idle = __gTrace(__gLift(pts, .18), .9, .3, wIdle); g.add(idle.g); idle.draw(1); U.idle.push(idle);
     const hot = __gTrace(__gLift(pts, .42), 1.05, .32, wHot); g.add(hot.g); hot.draw(0); (U.hot[key] = U.hot[key] || []).push(hot);
+    const sp = __gSpill(__gLift(pts, .1), 7.5); g.add(sp.g); sp.draw(0); (U.hot[key] = U.hot[key] || []).push(sp);
+    U.routes.push(pts);
   };
   for (let i = 0; i < 8; i++) {
     const [, gx, gz] = __gGATES[i >> 1], z = __gSwZ(i), zt = gz + (i % 2 ? 3 : -3);
@@ -219,6 +194,25 @@ function build(p) {
       route('mid' + u, [[gx + 11.5, gz], [-8, gz], [-8 + d1, lane], [44, lane], [44 + d2, lu], [ux - 13.5, lu]]);
       route('out' + u, [[ux + 13.5, lu], [__gDISP - 6.5, lu]]);
     }
+  });
+  // small parts on each tier, as on a real board: clear of the traces, the switches, the gates, the chips, the display
+  // and the fingers
+  const near = (x, z, r) => {
+    if (z > __gW / 2 - 10 || z < -__gW / 2 + 4) return true;
+    if (Math.abs(x - __gSWX) < 9) return true;
+    for (const [, gx, gz] of __gGATES) if (Math.abs(x - gx + 4) < 16 && Math.abs(z - gz) < 12) return true;
+    for (const [, ux, uz] of __gUNITS) if (Math.abs(x - ux) < 18 && Math.abs(z - uz) < 18) return true;
+    if (x > __gDISP - 12) return true;
+    for (const pts of U.routes) for (let i = 1; i < pts.length; i++) {
+      const [ax, az] = pts[i - 1], [bx, bz] = pts[i], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2)), ex = ax + dx * t - x, ez = az + dz * t - z;
+      if (ex * ex + ez * ez < (r + 2.2) * (r + 2.2)) return true;
+    }
+    return false;
+  };
+  __gTIERS.forEach(([x0, x1, h], i) => {
+    const parts = pcbParts(x1 - x0 - 4, __gW - 4, 3.2, 31 + i, (x, z) => !near(x + (x0 + x1) / 2, z, 2.2), 70);
+    parts.position.set((x0 + x1) / 2, h, 0); g.add(parts); U.tierParts = (U.tierParts || []).concat([parts]);
   });
   // the curved arrows over the two switches that flip: an arch along the flow and a head pointing down
   for (const i of [2, 4]) {
@@ -277,7 +271,7 @@ function update(g, p, ch) {
   const U = g.userData, b = Math.max(0, Math.min(1, ch.build ?? 1));
   const win = (a, z) => Math.max(0, Math.min(1, (b - a) / (z - a)));
   // build: the tiers rise one after another, the parts drop in, the traces draw
-  U.tiers.forEach((t, i) => rise(t, win(i * .08, .3 + i * .08)));
+  U.tiers.forEach((t, i) => { const k = win(i * .08, .3 + i * .08); rise(t, k); if (U.tierParts) U.tierParts[i].visible = k > .98; });
   // rattle (creator, 2026-11-13, comment 196: "only add, to show how quickly we increment"): while it runs the path stays
   // on ADD, A counts up one a step (the switches show its bits), B stays 1 and RESULT ticks A + 1; at 0 or 1 the other
   // channels hold

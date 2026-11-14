@@ -2,7 +2,8 @@ function build(p) {
   const K = __mK, g = new THREE.Group(), U = {};
   // ── the board after the creator's memory-module picture: blue, gold fingers, tiny parts, the memory chips and the processor ──
   const brd = new THREE.Group(); g.add(brd); U.brd = brd;
-  const bslab = rbox(1240, 8, 660, K.PCB, { r: 14, bevel: 1.5, side: K.PCBS }); bslab.position.set(-40, 0, -40); brd.add(bslab);
+  // the look's black PCB (one board for every scene, 2026-11-14)
+  const bslab = rbox(1240, 8, 660, PCB.top, { r: 14, bevel: 1.5, side: PCB.side }); bslab.material = [pcbTop(220), pcbSide(8)]; bslab.position.set(-40, 0, -40); brd.add(bslab);
   bslab.material = bslab.material.map(m => m.clone()); bslab.renderOrder = -1;
   const bprint = ink(1236, 656, (c) => {
     const X = (x) => x + 658, Z = (z) => z + 368;
@@ -21,7 +22,7 @@ function build(p) {
     for (const [hx, hz] of [[-636, -346], [556, -346], [-636, 214]]) { c.beginPath(); c.arc(X(hx), Z(hz), 11, 0, Math.PI * 2); c.fillStyle = K.HOLE; c.fill(); c.lineWidth = 5; c.strokeStyle = K.PAD; c.stroke(); }
   }, { ppu: 3, lit: false, state: 1 }); bprint.position.set(-40, 8.15, -40); brd.add(bprint);
   U.fade = [bslab, bprint];
-  // the tiny parts: black resistors and tan capacitors, each with two silver ends, in short rows by the chips
+  // the tiny parts: black resistors and tan capacitors, each with two gold ends, in short rows by the chips
   const parts = [];
   for (let k = 0; k < 7; k++) parts.push([-556, -122 + k * 26, 0, k % 2]);
   for (let k = 0; k < 7; k++) parts.push([-500 + k * 40, -172, 1, (k + 1) % 2]);
@@ -29,7 +30,7 @@ function build(p) {
   for (let k = 0; k < 10; k++) parts.push([500 + (k % 2) * 40, 120 + (k >> 1) * 25, 0, (k >> 1) % 2]);
   for (let k = 0; k < 6; k++) parts.push([-150 + k * 52, 180, 0, (k + 1) % 2]);
   const bodyM = new THREE.InstancedMesh(__shared('msmdB', () => new THREE.BoxGeometry(10, 3.6, 5.4)), mat('#ffffff').clone(), parts.length);
-  const endM = new THREE.InstancedMesh(__shared('msmdE', () => new THREE.BoxGeometry(2.4, 4, 5.8)), mat(K.SMDE).clone(), parts.length * 2);
+  const endM = new THREE.InstancedMesh(__shared('msmdE', () => new THREE.BoxGeometry(2.4, 4, 5.8)), pinMat().clone(), parts.length * 2);
   const po = new THREE.Object3D(), cR = new THREE.Color(K.SMDR), cC = new THREE.Color(K.SMDC);
   parts.forEach(([x, z, r, kind], i) => {
     po.rotation.set(0, r ? Math.PI / 2 : 0, 0); po.position.set(x, 9.8, z); po.updateMatrix(); bodyM.setMatrixAt(i, po.matrix); bodyM.setColorAt(i, kind ? cC : cR);
@@ -41,7 +42,7 @@ function build(p) {
   U.socBase = new THREE.Group(); soc.add(U.socBase);
   U.socBase.add(rbox(300, 8, 300, K.SUB, { r: 6, side: K.SUBS }));
   const pads = []; for (let i = 0; i < 17; i++) for (let k = 0; k < 17; k++) { const x = (i - 8) * 16, z = (k - 8) * 16; if (Math.abs(x) < 80 && Math.abs(z) < 62) continue; pads.push([x, z]); }
-  const padM = new THREE.InstancedMesh(__shared('mpad', () => new THREE.CylinderGeometry(4.2, 4.2, 2, 10).translate(0, 1, 0)), mat('#d8b25a'), pads.length), pp = new THREE.Object3D();
+  const padM = new THREE.InstancedMesh(__shared('mpad', () => new THREE.CylinderGeometry(4.2, 4.2, 2, 10).translate(0, 1, 0)), pinMat(), pads.length), pp = new THREE.Object3D();
   pads.forEach(([x, z], i) => { pp.position.set(x, 8, z); pp.updateMatrix(); padM.setMatrixAt(i, pp.matrix); }); U.socBase.add(padM);
   U.die = new THREE.Group(); U.die.position.y = 8; soc.add(U.die);
   U.die.add(rbox(132, 6, 96, K.DIE, { r: 3, side: K.DIES }));
@@ -59,23 +60,19 @@ function build(p) {
   const mem = new THREE.Group(); mem.position.set((__mMEM.x0 + __mMEM.x1) / 2, 0, (__mMEM.z0 + __mMEM.z1) / 2); g.add(mem); U.mem = mem;
   const mw = __mMEM.x1 - __mMEM.x0, md = __mMEM.z1 - __mMEM.z0, mx = mem.position.x, mz = mem.position.z; void md;
   U.mx = mx; U.mz = mz;
-  const blockAt = (z0, z1, top, side, far) => { const b = __mBlock(mw, 10, z1 - z0, top, side, far, false); b.material[0] = __mPcbSide(1); b.position.set(0, 0, (z0 + z1) / 2 - mz); return b; };
+  const blockAt = (z0, z1, top, side, far) => { const b = __mBlock(mw, 10, z1 - z0, top, side, far, false); b.material = [pcbSide(1), pcbTop(240, mw, z1 - z0)]; b.position.set(0, 0, (z0 + z1) / 2 - mz); return b; };
   mem.add(blockAt(__mMEM.z0, __mZP, K.MEM, K.MEMS, true), blockAt(__mZP, __mZF, K.BAND, K.CHS, false));
   U.free = blockAt(__mZF, __mZD, K.MEM, K.MEMS, false); mem.add(U.free);
   const pd = __mZD - (__mMEM.z0 + 2);
   U.mtop = ink(mw - 4, pd, __mMemDraw, { ppu: 8, lit: false, state: null }); U.mtop.position.set(0, 10.2, __mMEM.z0 + 2 + pd / 2 - mz); mem.add(U.mtop);
   // DATA: its block, its four rows, its print and the plate's foot, one piece that the growing list can push along
   const data = new THREE.Group(); data.position.set(0, 0, __mZD + __mBD / 2 - mz); mem.add(data); U.data = data; U.dataZ = data.position.z;
-  const dblk = __mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false); dblk.material[0] = __mPcbSide(1); data.add(dblk);
-  const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material[0] = __mPcbSide(1); foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
+  const dblk = __mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false); dblk.material = [pcbSide(1), pcbTop(240, mw, __mBD)]; data.add(dblk);
+  const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material = [pcbSide(1), pcbTop(240, mw, footD)]; foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
   // small black chips on silver legs in the plate's right margin, as on a memory stick (comment 223, image 2)
-  for (const cz of [-150, -70, 10]) {
-    const ch = new THREE.Group(); ch.position.set(-182 - mx, 10, cz - mz); mem.add(ch);
-    const body = rbox(30, 5, 20, '#1b1d20', { r: 1, bevel: .6 }); body.position.y = 2.4; ch.add(body);
-    for (const sd of [-1, 1]) for (let j = 0; j < 5; j++) { const lg = box(2.2, 2.4, 4.2, '#c9ccd1'); lg.position.set(-10 + j * 5, 0, sd * 11.2); ch.add(lg); }
-  }
+  for (const cz of [-150, -70, 10]) { const ch = qfp(26, 26, 5, 6); ch.position.set(-182 - mx, 10, cz - mz); mem.add(ch); }
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
-  const mf = __mFingers(mw - 40, 46, 6.2, footD - 1.5); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
+  const mf = pcbFingers(mw - 40, 46, footD - 1.5, .7); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);
   U.mcells = [];
   for (let i = 0; i < __mN; i++) {
@@ -94,7 +91,7 @@ function build(p) {
   // scene 6: the flipped cell of LOAD's row, ringed red
   U.badRing = ring28(K.RED); U.badRing.position.set(__mMX(__mBADJ) - mx, 17, __mMZ(0) - mz); U.badRing.visible = false; mem.add(U.badRing);
   // the list running on: the PROGRAM block grows from row 0x04 over the free rows, then on, and its rows fill with cells
-  U.xband = __mBlock(mw, 10, 1, K.BAND, K.CHS, false, false); U.xband.visible = false; g.add(U.xband);
+  U.xband = __mBlock(mw, 10, 1, K.BAND, K.CHS, false, false); U.xband.material = [pcbSide(1), pcbTop(240, mw, 300)]; U.xband.visible = false; g.add(U.xband);
   U.xcells = new THREE.InstancedMesh(__mCell(), mat('#ffffff'), __mNXC * 8);
   const tmp = new THREE.Object3D(), cOn = new THREE.Color(K.ON), cOff = new THREE.Color(K.OFF); U.tmp = tmp;
   for (let k = 0; k < __mNXC; k++) for (let j = 0; j < 8; j++) {
@@ -116,9 +113,9 @@ function build(p) {
   // ── the CPU: the die grown into the block diagram ──
   const cpu = new THREE.Group(); cpu.position.set((__mCPU.x0 + __mCPU.x1) / 2, 0, (__mCPU.z0 + __mCPU.z1) / 2); g.add(cpu); U.cpu = cpu;
   const cw = __mCPU.x1 - __mCPU.x0, cd = __mCPU.z1 - __mCPU.z0;
-  const plate = rbox(cw, 12, cd, K.DIE, { r: 10, bevel: 1.2, side: K.DIES }); plate.material = [plate.material[0], __mPcbSide(12)]; cpu.add(plate);
+  const plate = rbox(cw, 12, cd, PCB.top, { r: 10, bevel: 1.2, side: PCB.side }); plate.material = [pcbTop(220), pcbSide(12)]; cpu.add(plate);
   // the board's near edge: gold fingers (comment 220)
-  const cf = __mFingers(cw * .62, 34, 6.4, 12); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
+  const cf = pcbFingers(cw * .62, 34, 12, .7); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
   U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
   cuG.add(rbox(__mCU.w, 14, __mCU.d, K.SAGE, { r: 6, bevel: 1, side: K.SAGES }));

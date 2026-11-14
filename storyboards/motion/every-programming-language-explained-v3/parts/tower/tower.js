@@ -41,7 +41,7 @@ function build(p) {
   const g = new THREE.Group(), U = { items: [], rings: [] };
   // the board: a slate-teal plate with gold pads and fine traces, the chip at its front corner (where the like starts)
   const board = new THREE.Group(); g.add(board);
-  board.add(rbox(150, 4, 270, P.board || '#3e5250', { r: 5, bevel: .6, side: P.boardSide || '#2b3a39' }));
+  { const b0 = rbox(150, 4, 270, P.board || '#3e5250', { r: 5, bevel: .6, side: P.boardSide || '#2b3a39' }); b0.material = [pcbTop(60), pcbSide(4)]; board.add(b0); }
   const print = ink(146, 266, (c, w, h) => {
     c.strokeStyle = P.trace || '#5f7c78'; c.lineWidth = .5;
     for (let i = 0; i < 14; i++) { const x = 6 + i * 10; c.beginPath(); c.moveTo(x, 4); c.lineTo(x, 22 + (i % 3) * 6); c.lineTo(x + 6, 30 + (i % 3) * 6); c.stroke(); c.beginPath(); c.moveTo(x, h - 4); c.lineTo(x, h - 20 - (i % 4) * 5); c.stroke(); }

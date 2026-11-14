@@ -115,7 +115,8 @@ function build(p) {
   const BD = { x0: -W / 2 + 3, x1: W / 2 - 3, z0: -L / 2 + 4, z1: 46, nx: -2, nz: -36 };
   const outline = [[BD.nx, BD.z0], [BD.x1 - 3, BD.z0], [BD.x1, BD.z0 + 3], [BD.x1, BD.z1 - 3], [BD.x1 - 3, BD.z1], [BD.x0 + 3, BD.z1], [BD.x0, BD.z1 - 3], [BD.x0, BD.nz + 3], [BD.x0 + 3, BD.nz], [BD.nx - 3, BD.nz], [BD.nx, BD.nz - 3]];
   const brd = new THREE.Group(); brd.position.y = BASE.board; lay.board.add(brd);
-  brd.add(slab(outline, 1, P.board, P.boardSide));
+  // the look's black PCB, the same board as every scene's (2026-11-14)
+  { const sb = slab(outline, 1, P.board, P.boardSide); sb.material = [pcbTop(24), pcbSide(1)]; brd.add(sb); }
   const bw = BD.x1 - BD.x0, bd = BD.z1 - BD.z0, chipAt = [CHIP[0] - BD.x0, CHIP[1] - BD.z0];
   // the traces' runs (board units), shared by the print and the pulses: from the SoC's edge, a straight run, a 45° run,
   // then on to the part
@@ -154,13 +155,13 @@ function build(p) {
   }, { ppu: 18 });
   pr.position.set(BD.x0 + bw / 2, 1.02, BD.z0 + bd / 2); brd.add(pr);
   const part = (w, h, d, col, x, z, side) => { const m = rbox(w, h, d, col, { r: .5, side: side || P.partSide }); m.position.set(x, 1, z); brd.add(m); return m; };
-  // an IC as the references draw it: a black body with a pin-1 dot, silver gull-wing legs along its sides (n a side)
+  // an IC as the references draw it: a black body with a pin-1 dot, gold gull-wing legs along its sides (n a side)
   const legG = new THREE.BoxGeometry(.38, .3, 1.5); legG.translate(0, .15, 0);
   const ic = (x, z, w, d, n) => {
     const m = rbox(w, 1.1, d, '#1c1e22', { r: .4, side: '#111214' }); m.position.set(x, 1.15, z); brd.add(m);
     const dot = cyl(.55, .05, '#3a3d43', 12); dot.position.set(x - w / 2 + 1.4, 2.26, z - d / 2 + 1.4); brd.add(dot);
     if (!n) return m;
-    const legs = new THREE.InstancedMesh(legG, mat('#c9ccd0'), n * 4), o = new THREE.Object3D(); let i = 0;
+    const legs = new THREE.InstancedMesh(legG, pinMat(), n * 4), o = new THREE.Object3D(); let i = 0;
     for (let k = 0; k < n; k++) {
       const tx = -w / 2 + w * (k + .5) / n, tz = -d / 2 + d * (k + .5) / n;
       for (const [px, pz, ry] of [[tx, -d / 2 - .55, 0], [tx, d / 2 + .55, 0], [-w / 2 - .55, tz, Math.PI / 2], [w / 2 + .55, tz, Math.PI / 2]]) { o.position.set(x + px, 1, z + pz); o.rotation.set(0, ry, 0); o.updateMatrix(); legs.setMatrixAt(i++, o.matrix); }
@@ -186,7 +187,7 @@ function build(p) {
   part(2.4, 1.3, 2.4, '#3a3d43', -28, -24); part(3, 1.5, 3, '#3a3d43', 14, -32);
   tall(-29, -30); tall(-23, -30); tall(28, -31);
   hole(-29, 43); hole(29, 43); hole(29, -70);
-  // the small parts as the references draw them: capacitors tan with silver ends, resistors black with silver ends
+  // the small parts as the references draw them: capacitors tan with gold ends, resistors black with gold ends
   const ex = (x, z, w, d) => [x - BD.x0 - bw / 2, z - BD.z0 - bd / 2, w, d];
   const notchAvoid = [BD.x0 + (BD.nx - BD.x0) / 2, BD.z0 + (BD.nz - BD.z0) / 2, BD.nx - BD.x0 + 3, BD.nz - BD.z0 + 3];
   const f = field([{ size: [1.1, .6, .6], col: '#c8a477', count: 150 }, { size: [1.1, .45, .6], col: '#202226', count: 90 }, { size: [1.7, .9, .9], col: '#b89263', count: 40 }], bw - 6, bd - 6, 9,
@@ -195,7 +196,7 @@ function build(p) {
   { const endG = new THREE.BoxGeometry(.26, 1, 1); endG.translate(0, .5, 0); const o = new THREE.Object3D(), M = new THREE.Matrix4();
     for (const { mesh, places } of f.parts) {
       const sz = mesh.geometry.parameters ? [mesh.geometry.parameters.width, mesh.geometry.parameters.height, mesh.geometry.parameters.depth] : [1.1, .6, .6];
-      const ends = new THREE.InstancedMesh(endG, mat('#d7dade'), places.length * 2); let i = 0;
+      const ends = new THREE.InstancedMesh(endG, pinMat(), places.length * 2); let i = 0;
       for (const q of places) for (const sgn of [-1, 1]) { const off = new THREE.Vector3(sgn * (sz[0] / 2 - .1), 0, 0).applyQuaternion(q); o.position.set(q.x + off.x, -.01, q.z + off.z); o.quaternion.copy(q); o.scale.set(1, sz[1] + .03, sz[2] + .03); o.updateMatrix(); ends.setMatrixAt(i++, o.matrix); }
       ends.count = i; ends.position.copy(f.group.position); brd.add(ends); void M;
     } }
@@ -207,7 +208,7 @@ function build(p) {
   const padG = new THREE.CylinderGeometry(.36, .36, .16, 10); padG.translate(0, .08, 0);
   const PITCH = 1.3, NG = 17, pads = [], inDie = (i, k) => Math.abs(i - (NG - 1) / 2) < 4.9 && Math.abs(k - (NG - 1) / 2) < 3.8;
   for (let i = 0; i < NG; i++) for (let k = 0; k < NG; k++) if (!inDie(i, k)) pads.push([(i - (NG - 1) / 2) * PITCH, (k - (NG - 1) / 2) * PITCH]);
-  const padM = new THREE.InstancedMesh(padG, mat('#6f7378'), pads.length), po = new THREE.Object3D();
+  const padM = new THREE.InstancedMesh(padG, pinMat(), pads.length), po = new THREE.Object3D();
   pads.forEach(([x, z], i) => { po.position.set(x, .7, z); po.updateMatrix(); padM.setMatrixAt(i, po.matrix); });
   chip.add(padM);
   // the die: 11 × 8, the silicon part's own proportions (a take stands that part in its place for the zoom)
@@ -226,7 +227,7 @@ function build(p) {
   const mem = new THREE.Group(); mem.position.y = 1.5; chip.add(mem);
   const memBody = rbox(22, 1.5, 22, '#1b1d21', { r: .6, side: '#101114' }); memBody.material = [memMat, mat('#101114')]; memBody.position.y = .3; mem.add(memBody);
   const pin1 = cyl(.8, .05, '#34373d', 14); pin1.position.set(-8.6, 1.82, -8.6); mem.add(pin1);
-  const ballG = new THREE.SphereGeometry(.34, 8, 6), balls = new THREE.InstancedMesh(ballG, mat('#6f7378'), pads.length);
+  const ballG = new THREE.SphereGeometry(.34, 8, 6), balls = new THREE.InstancedMesh(ballG, pinMat(), pads.length);
   pads.forEach(([x, z], i) => { po.position.set(x * 22 / 23, .1, z * 22 / 23); po.updateMatrix(); balls.setMatrixAt(i, po.matrix); });
   mem.add(balls);
   // the columns: every fourth pad, a faint gold shaft from its pad up to the package's ball (scaled to the lift)
