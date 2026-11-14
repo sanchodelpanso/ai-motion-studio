@@ -1,6 +1,6 @@
 {
  "$name": "tape-cart",
- "about": "A tape cartridge lying flat (102 × 105 × 21.5 mm, the LTO shape): charcoal shell of two halves, a corner cut for the leader-pin door, a cobalt write-protect tab, a grip and a white barcode label on its front edge.",
+ "about": "A tape cartridge lying flat (102 × 105 × 21.5 mm, the LTO shape): charcoal shell of two halves, a corner cut for the leader-pin door, a cobalt write-protect tab, a grip and a white barcode label on its front edge; a smoked window over the brown reel on top and a curl of leader tape out of the door, so it reads as tape.",
  "size": [102,105],
  "params": {},
  "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},

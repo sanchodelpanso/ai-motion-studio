@@ -26,6 +26,7 @@
   {"ch":{},"id":"tag-ssd","type":"clock-card","about":"ssd: its time on the clock.","at":{"x":224,"y":0,"z":-514,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"SSD","times":[["4","DAYS","0.1 ms"]]}},
   {"ch":{},"id":"tag-disk","type":"clock-card","about":"disk: its time on the clock.","at":{"x":224,"y":0,"z":-814,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"HARD DISK","times":[["1","YEAR","10 ms"]]}},
   {"ch":{},"id":"tag-tape","type":"clock-card","about":"tape: its time on the clock.","at":{"x":224,"y":0,"z":-1684,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"TAPE","numw":0.44,"times":[["6K","YEARS","60 s"]]}},
+  {"ch":{},"id":"tag-glass","type":"clock-card","about":"the empty place: the tenth kind, named only later (virtual memory).","at":{"x":-92,"y":6,"z":-952,"rot":2.2689280275926285,"sc":1.3,"a":0},"params":{"name":"TENTH","times":[["?","???",""]]}},
   {"ch":{},"id":"byte","type":"byte","about":"One byte, fetched.","at":{"x":-20,"y":6,"z":-40,"a":0}},
   {"ch":{},"id":"times","type":"big-number","about":"The slowest is 33 million times the fastest.","at":{"x":-360,"y":0,"z":-826,"a":0},"params":{"text":"33,000,000×","size":38,"yaw":14,"col":"rgba(58,53,46,.88)"}},
   {"ch":{},"id":"strip","type":"time-strip","about":"One moment of the processor's life: a sliver working, a long stretch waiting.","at":{"x":111,"y":6.9,"z":-25,"rot":1.5707963267948966,"sc":0.62,"a":0},"params":{"tilt":0}}
