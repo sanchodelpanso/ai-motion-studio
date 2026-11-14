@@ -1,0 +1,24 @@
+{
+ "$name": "strip",
+ "about": "The frame strip: time as evenly spaced ticks, one per picture drawn; a missing tick is a dropped frame.",
+ "size": [140,16],
+ "params": {
+  "n": {"kind":"number","default":24},
+  "w": {"kind":"number","default":140},
+  "drop": {"kind":"list","default":[],"about":"indices of dropped ticks"},
+  "barAt": {"kind":"number","default":10}
+ },
+ "channels": {
+  "crawl": {
+   "kind": "number",
+   "default": 0,
+   "about": "over 0.5 every tick after the first two missed (red rings): one core crawling"
+  },
+  "bar": {"kind":"number","default":0,"about":"the collector's walk as a grey bar over two ticks, 0 → 1"},
+  "shown": {"kind":"number","default":24,"about":"ticks drawn so far"},
+  "drops": {"kind":"number","default":0,"about":"over 0.5 the dropped ticks show as red gaps"},
+  "ok": {"kind":"number","default":0,"about":"over 0.5 every tick green"}
+ },
+ "code": {"file":"strip.js"},
+ "made": {"by":"hand","at":1794500676796}
+}

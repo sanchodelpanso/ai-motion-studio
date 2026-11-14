@@ -201,8 +201,9 @@ export interface ComponentCode {
 }
 
 /**
- * A board's motion graph, kept in storyboards/motion/<board>.json (MG-15): its sequences, by scene id, and for phase
- * 0 the components with their code in the board's look, each code file in storyboards/motion/<board>/.
+ * A board's motion graph (MG-15): its sequences, by scene id, and the components with their code in the board's look,
+ * each code file in storyboards/motion/<board>/. Kept as files in that folder (format 2, tools/motion/project-files.ts),
+ * or on an older board as storyboards/motion/<board>.json.
  */
 export interface MotionDoc {
   version: 1;

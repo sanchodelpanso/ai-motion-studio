@@ -1,0 +1,16 @@
+{
+ "$name": "label",
+ "about": "A small white label card standing in the world, a thin dark rule round it, its name in condensed capitals and an optional second line in coral or cobalt; faces the camera's yaw; a thin ink leader from its foot to the point it names, ending in a coral dot.",
+ "size": [40,10],
+ "params": {
+  "text": {"kind":"text","default":""},
+  "sub": {"kind":"text","default":"","about":"the second, smaller line"},
+  "col": {"kind":"text","default":"","about":"the second line's colour: '' coral, 'blue' cobalt"},
+  "size": {"kind":"number","default":4.6,"about":"its capitals' height, mm"},
+  "yaw": {"kind":"number","default":38,"about":"the way it faces, degrees (the camera's yaw)"},
+  "to": {"kind":"list","default":[],"about":"the point it names, [x, y, z] mm from its place"}
+ },
+ "channels": {"on":{"kind":"number","default":1,"about":"drawn in, 0 → 1"}},
+ "code": {"file":"label.js"},
+ "made": {"by":"hand","at":1794617782015}
+}

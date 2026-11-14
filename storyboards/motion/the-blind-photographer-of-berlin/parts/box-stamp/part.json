@@ -1,0 +1,9 @@
+{
+ "$name": "box-stamp",
+ "about": "A red double-ruled rubber box stamp in Rockwell Extra Bold caps, inked unevenly, thumped down onto the paper.",
+ "size": [420,48],
+ "params": {"text":"ORIGINAL FILM ONLY","size":22},
+ "channels": {"in":{"kind":"number","default":1,"about":"how far it has come in"}},
+ "made": {"by":"hand","at":1794583552610},
+ "code": {"file":"box-stamp.js"}
+}

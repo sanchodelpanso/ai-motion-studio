@@ -1,0 +1,23 @@
+{
+ "$name": "datacentre",
+ "about": "The data centre: three plain charcoal server units stacked, hovering on the paper (the creator's second picture), status LEDs blinking; the middle one slides out as a drawer when the like arrives.",
+ "size": [120,80],
+ "params": {"w":{"kind":"number","default":120},"d":{"kind":"number","default":80}},
+ "channels": {
+  "lit": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 the like has arrived: the middle unit slides out as a drawer, its inside and LEDs glowing teal"
+  },
+  "blink": {
+   "kind": "number",
+   "default": 0,
+   "about": "the clock its status LEDs blink on (seconds; drive it linearly through a take): each LED its own deterministic rhythm"
+  },
+  "out0": {"kind":"progress","default":0,"about":"0 → 1: the bottom unit slides out, its front glowing teal"},
+  "out1": {"kind":"progress","default":0,"about":"0 → 1: the middle unit slides out, its front glowing teal"},
+  "out2": {"kind":"progress","default":0,"about":"0 → 1: the top unit slides out, its front glowing teal"}
+ },
+ "code": {"file":"datacentre.js"},
+ "made": {"by":"hand","at":1794570540536}
+}

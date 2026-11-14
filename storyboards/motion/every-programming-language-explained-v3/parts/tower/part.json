@@ -1,0 +1,17 @@
+{
+ "$name": "tower",
+ "code": {"file":"tower.js"},
+ "made": {"by":"hand","at":1794566759811},
+ "about": "The stack as an exploded tower (the creator's reference, 2026-11-13): a board with the chip at its front corner; machine code (charcoal block), assembly (slate slab), C, C++ and Rust (terracotta blocks side by side), then managed, JS / TS, Python and SQL as clear glass slabs outlined in ink; the GPU a tall slate-blue tower at the far end. 150 × 270 board, long along z; the top floor's top at 138, room for the phone to lie on it.",
+ "size": [150,270],
+ "params": {},
+ "channels": {
+  "built": {"kind":"number","default":8,"about":"the board then each floor drops in, 0 → 8"},
+  "gpu": {"kind":"number","default":1,"about":"0 → 1 the GPU rises"},
+  "lit": {
+   "kind": "number",
+   "default": -1,
+   "about": "how high the like has climbed (mm over the paper): floors passed get a coral ring round their top"
+  }
+ }
+}

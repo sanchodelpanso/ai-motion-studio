@@ -1,0 +1,12 @@
+{
+ "$name": "slip",
+ "about": "A small cream paper label slip (#EFE7D4) with torn short ends, one word or two in Rockwell Extra Bold caps in ink #2A251F, laid at a slight tilt with a soft drop shadow. 'struck' draws a loose red #9A3A30 pencil cross over its words in two quick strokes, so the word reads as ruled out.",
+ "size": [180,52],
+ "params": {"text":{"kind":"text","default":"","about":"the word on the slip"}},
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0 not drawn; 1 dropped on the desk"},
+  "struck": {"kind":"progress","default":0,"about":"0 clean; 1 red pencil cross fully drawn over the words"}
+ },
+ "made": {"by":"hand","at":1794583528427},
+ "code": {"file":"slip.js"}
+}

@@ -1,0 +1,19 @@
+{
+ "$name": "stack",
+ "about": "The stack: the map, a column of trade cards (machine code, assembly, C, C++ | Rust, managed, JS/TS, Python, SQL at the top) and the GPU's tall card beside it; empty outlines fill in chapter by chapter.",
+ "size": [126,270],
+ "params": {},
+ "channels": {
+  "drawn": {"kind":"number","default":10,"about":"the empty outlines drawn in card by card, bottom up, 0 → 10"},
+  "named": {"kind":"number","default":0,"about":"how many outlines show their name (the lowest first)"},
+  "filled": {
+   "kind": "number",
+   "default": 0,
+   "about": "cards filled, 0 → 10, in chapter order: machine code, assembly, C, C++, managed, Rust, JS/TS, SQL, Python, GPU"
+  },
+  "lit": {"kind":"number","default":-1,"about":"the card at that place in the order framed orange"},
+  "dimOthers": {"kind":"number","default":0,"about":"over 0.5 all but the lit card greyed"}
+ },
+ "code": {"file":"stack.js"},
+ "made": {"by":"hand","at":1794509099955}
+}

@@ -1,0 +1,32 @@
+{
+ "$name": "gates",
+ "code": {"file":"gates.js"},
+ "made": {"by":"hand","at":1794658314980},
+ "about": "Core 1's arithmetic unit as a logic-gate cascade (the creator's reference, 2026-11-13): a sage slab in three tiers stepping down along +x, eight input switches (coral on, slate off), cream gates (AND, XOR, AND, OR), gold ADD and SUB units, the RESULT display with orange LED digits, coral traces between them; ink dimension lines and two small schematics on the paper round it. 260 × 130, 30 high.",
+ "size": [260,130],
+ "params": {},
+ "channels": {
+  "build": {"kind":"number","default":1,"about":"0 → 1 the tiers rise, the parts drop in, the traces draw"},
+  "path": {
+   "kind": "number",
+   "default": 0,
+   "about": "the open path 0 → 3, lit orange as it travels: switches → gates, gates → the chosen unit, unit → RESULT"
+  },
+  "a": {"kind":"number","default":-1,"about":"the value on flag A (-1 none)"},
+  "b": {"kind":"number","default":-1,"about":"the value on flag B (-1 none)"},
+  "res": {"kind":"number","default":-1,"about":"RESULT's digits (-1 none)"},
+  "op": {"kind":"number","default":0,"about":"0 ADD, 1 SUB: the unit the path opens into"},
+  "pat": {"kind":"number","default":0,"about":"0 → 1 switches 2 and 4 flip (the pattern that turns add into subtract)"},
+  "flip": {"kind":"number","default":0,"about":"0 → 1 curved coral arrows over the two switches that flip"},
+  "rattle": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 at rest; while between 0 and 1 the switches race through quick random patterns (faster toward the middle), the lit path jumps between ADD and SUB and RESULT flickers; 1 settles back to the pattern the other channels set"
+  },
+  "cpu": {
+   "kind": "progress",
+   "default": 0,
+   "about": "over 0.5 set in chapter 2's CPU as its ALU: no dimension lines, tag A on the near input (fed from R1), B on the far one (fed from the decoder)"
+  }
+ }
+}

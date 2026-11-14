@@ -1,0 +1,148 @@
+# The project as files: a chat that works as fast as Claude Code
+
+Plan, 14 November 2026. Not built yet. Follows `docs/chat-plan.md` (the chat as it is) and `docs/motion-graph-plan.md`.
+
+## Why
+
+Three chat runs on chapter 2 of *Every Programming Language Explained, v3* took 68 minutes and about $23 for changes
+Claude Code makes in a fraction of that. The traces (`renders/agent-runs/20261114-*`) show tools took 8–19 s per run;
+the rest was the model writing, at its usual ~100 tokens/s. What it wrote too much of:
+
+| Cause | What happened |
+|---|---|
+| Walls found by hitting them | No shell. `span` and `made` read-only in a shot's file. A take of one scene inside a shot refused (409) after it was written. A placed part can't gain a param. `remember` capped at 600 characters. |
+| Typing in place of copying | No file copy: 63 KB typed to turn a take's own part into a board part. |
+| Files too big | One part is one file (memcore 62 KB). One shot is one file for a chapter (75 KB, half whitespace: every number on its own line, so three edits missed). |
+| Cold starts | Each turn reads ~200 KB to find its way and carries it in every later step. |
+
+Baselines to beat: "fix 12 comments on scene 5" 24 min, $6.96, 92 steps; "scenes 6–9 on scene 5's desk" 39 min,
+$13.88, 162 steps, 8 refusals.
+
+## Decisions (the creator's, 14 November)
+
+1. **The chat works inside the project folder only.** No access to the app's source: the packaged app has none, and
+   the chat must work the same there. What it needs to know about the engine is written into the folder as reference
+   files.
+2. **The files are the store**, not a copy of it. The app, the chat and Claude Code work on the same files.
+3. **Only three boards migrate:** `every-programming-language-explained-v3`, `the-blind-photographer-of-berlin`,
+   `every-type-of-computer-memory-explained`, and boards made after. Older boards stay in the old format, read as
+   today, never rewritten.
+4. **Every job ends as a version** in the app's own versions (not git).
+
+## 1. The store: one folder per board
+
+`storyboards/motion/<board>/` becomes the whole motion store; `storyboards/motion/<board>.json` goes away for
+migrated boards (kept once as `<board>.v1.json`).
+
+```
+project.json                     format: 2, the look it started from, play (scene → take), the look's turn
+MAP.md                           the project's map of itself (section 3; generated)
+look/style.js                    the video's look
+parts/<type>/part.json           about, size, params, channels, files (their order)
+parts/<type>/*.js                the part's code, split by object: layout.js, memory.js, cpu.js, buses.js …
+parts/<type>/scenes/<NN-scene>.js   what one scene alone makes the part do
+takes/<key>/take.json            scene, span, length, dim, transition, instances (the camera first), made
+takes/<key>/<NN-scene>.clips.jsonl  that scene's clips, one per line
+takes/<key>/parts/<type>/…       a take's own part
+takes/<key>/overlay.js
+stills/<id>.json, stills/<id>.js  a 3D still and its code
+plan/scenes/NN-<scene>.json      the plan, as today: a file the app writes out, applied as a plan revision
+voice/<scene>.txt, ref/*.md      read-only: the words with times; the graph format, the look's helpers with their
+                                 signatures, the part contract, the commands
+.scratch/                        frames, probes, scripts: never part of a version
+.versions/                       versions.jsonl and blobs
+```
+
+- **One gate.** `readMotion`, `writeMotion` and `updateMotion` in `tools/motion/store.ts` are the only readers and
+  writers. For a format-2 board they assemble the same `MotionDoc` from the folder (cached by file times) and write
+  back only the files that changed. Pages, players, export and the ops log see no difference.
+- **A part's files are joined** in `part.json`'s order into the one source the engine compiles today: no import
+  system, one scope. A table of offsets turns an error's line back into file and line.
+- **Clips by scene.** A clip goes in the file of the scene its word is in, or the scene its time falls in. The clock
+  stays the take's, as today; each file's first line gives its scene's start on it. One clip per line, no defaults
+  written.
+- **Scripts that write the JSON directly** (`scripts/v3-*.mjs`, `scripts/memory-board.mjs`, `scripts/mg-chapter.ts`)
+  go through the store or the API.
+- **Migration:** `scripts/migrate-project.ts <board>`. Checked two ways: the doc assembled from the folder equals the
+  old one, and sample frames of every played take are the same before and after.
+
+After the move, memcore is split by hand into layout, memory, CPU, buses, tokens and one file per scene of chapter 2.
+A bus-label fix then reads about 8 KB, not 90 KB.
+
+## 2. The chat on the folder
+
+- **Tools:** the CLI's own Read, Edit, Write, Glob, Grep and **a shell**, with the board's folder as working
+  directory. Writes are held to that folder by the CLI's sandbox; nothing outside it is readable but what the shell
+  needs to run. Scripts, copies and moves cost nothing.
+- **`studio`**, a command on the run's PATH, a thin client of the local API (the same in the packaged app):
+  `frames <take> <times…>` (JPEGs into `.scratch/`, opened with Read), `check [paths]`, `commit -m`, `versions`,
+  `where <words>`, `at <scene> <seconds>`, `words <scene>`, `promote <take> <type>` (a take's own part made the
+  board's: a server-side copy), `take new|copy|play`.
+- **The MCP tools stay** for what has a face in the chat: `ask`, `comment`, `answer_note`, `remember` (longer notes
+  trimmed, not refused), `look_at`, `still3d`. Probes go to `.scratch/`, not into the board's assets.
+- **The guide shrinks:** the rules that exist only to steer round the walls go; `ref/` holds what the source used to
+  explain.
+
+## 3. The map
+
+`MAP.md`, regenerated on every write, small enough for every prompt (the whole board in short, the scene the creator
+is on in full):
+
+- each scene: when it plays, its take, its clips file, the parts placed in it;
+- each part: its files with sizes, its functions with line numbers, its channels, which clips drive each channel,
+  which scenes and takes use it (what an edit touches);
+- the rules as facts on the thing they hold for: "scenes 5–9 are one shot: change `takes/in-memory@ch/`".
+
+Two questions answered by command instead of by reading: `studio where "ADDRESS BUS"` (file, line, the scenes and
+times it shows) and `studio at in-memory 9.05` (the clips running and every channel's value at that moment).
+
+## 4. Versions that never refuse
+
+- **Live files, last good build.** The app plays the files as they are. A part that fails to compile, or a graph
+  that fails its check, keeps its last good build on screen and is flagged; nothing half-written breaks the page.
+- **A version is a snapshot of what changed** (by hash, however it changed: shell included), made by `commit` and
+  by itself when a turn ends. Take back and revert put files back, as now.
+- **Checks report, never block.** `studio check` runs at any time, cheaply, before anything long is written; a
+  version carries its open problems. Which take plays still changes only when asked.
+- **Fewer rules:** `span` and `made` are ordinary fields (a span must be scenes in a row); a placed part can gain a
+  param (its default fills in).
+
+## Order
+
+1. **Done 14 November.** The store and the migration of the three boards: no change on screen (see *Step 1 as built*).
+2. The split: memcore by object and scene, clips by scene, joined parts with file-and-line errors.
+3. The chat on the folder: shell, `studio`, `ref/`, live files with last good build, versions by themselves, the
+   shorter guide.
+4. The map, `where` and `at`.
+5. Measure on a copy of v3: the two baseline jobs again. Targets: under 10 minutes and $3 each, no refusals, under
+   60 KB read.
+
+The store comes first because every later step is written against where the files end up.
+
+## Step 1 as built (14 November)
+
+- `tools/motion/project-files.ts`: the format, pure (node built-ins only, so `scripts/*.mjs` import it as it is on
+  Node 24). A large field of the graph is replaced, where it stood, by where it is kept: `{"$files": "takes/*/take.json",
+  "order": […]}`, `{"$file": "look/patch.json"}`, `{"$lines": "look/history.jsonl"}`; each item's file names its key as
+  `"$name"`. Read back, the graph is exactly the old one (same keys, same order). Lists of objects are one per line;
+  texts are cached by size and time, so a read of v3 (178 files) takes ~10 ms. Writing touches only files whose text
+  changed, `project.json` last: one graph op is one changed line of one `clips.jsonl`.
+- `tools/motion/store.ts`: `readMotion`/`writeMotion` go to the folder when it holds `project.json` (a board with no
+  graph yet starts there); `readMotionFile`/`writeMotionFile` give undo the whole graph as one text at the old path,
+  so chat changes are taken back as before (`mcp/chat-server.ts`, `tools/vite-chat.ts`). The board card reads `play`
+  from `project.json` (`tools/storyboard-store.ts`).
+- `scripts/migrate-project.ts <board…>`: moves a board, checks the graph read back equals the old one and one frame
+  of every played take draws the same (PSNR ≥ 40 dB; a frame drawn twice is ~49), keeps the old file as
+  `renders/migrations/<board>.v1.json`. Run on the three boards: 6, 18 and 178 files, every played take the same.
+- `scripts/v3-takes.mjs`, `v3-desk.mjs`, `memory-takes.mjs`, `berlin-takes.mjs` read and write through
+  `readGraph`/`writeGraph`.
+- Not moved yet (step 2): parts' code stays where `code.file` says (`<type>.js` at the folder's top, a take's own in
+  `<key>/`), the ops log stays `storyboards/motion/<board>.ops.jsonl`, and clips are one file per take, not per scene.
+
+## Open
+
+- The sandbox on Windows (the packaged app there is untested as it is).
+- The plan itself (`storyboards/<board>.json`) stays one file with `plan/scenes/` written out of it; it moves into
+  the folder only if editing it turns out to cost.
+- Whether a take's clips may also be kept as a short script that writes them (how Claude Code built scene 5). Not
+  planned: timing stays data; the shell lets a run script it when that is shorter.

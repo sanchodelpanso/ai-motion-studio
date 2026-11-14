@@ -1,0 +1,21 @@
+{
+ "$name": "browser",
+ "about": "A desktop web browser window of 2016, drawn as a printed cream paper sheet (#EFE7D4) lying flat on the desk with a soft warm drop shadow and fine foxing. It has a manila-tinted title bar with three small round buttons in faded ink tints, an address bar slip carrying the url in small Rockwell caps, and one page. At the top of the page is a narrow search box; below it is a single lot card. The card shows a small black film-strip thumbnail at left, the lot title in large Rockwell Extra Bold #2A251F, a subtitle line, the count in hero Rockwell with the ≈ sign kept and a red #9A3A30 pencil underline beneath it, a price line, and a dark ink 'BID' button slip. About 40 cm across on the desk, a little wider than the archive box. 'typed' fills its search box with the query letter by letter, with a small ink caret.",
+ "size": [680,420],
+ "refs": ["archive-look-the-listing","style-reference-archive-collage"],
+ "params": {
+  "url": {"kind":"text","default":"","about":"text in the address bar"},
+  "query": {"kind":"text","default":"","about":"text that 'typed' fills into the search box"},
+  "title": {"kind":"text","default":"","about":"lot title, large"},
+  "sub": {"kind":"text","default":"","about":"subtitle line under the title"},
+  "count": {"kind":"text","default":"","about":"hero count line, red-underlined"},
+  "price": {"kind":"text","default":"","about":"price line beside the bid button"},
+  "lot": {"kind":"text","default":"","about":"lot number, top right of the card"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0 not drawn; 1 the sheet slid onto the desk and settled"},
+  "typed": {"kind":"progress","default":0,"about":"0 empty search box; 1 the query fully typed, caret after it"}
+ },
+ "made": {"by":"hand","at":1794583441597},
+ "code": {"file":"browser.js"}
+}

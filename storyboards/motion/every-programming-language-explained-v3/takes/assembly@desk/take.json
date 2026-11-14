@@ -1,0 +1,36 @@
+{
+ "$name": "assembly@desk",
+ "scene": "assembly",
+ "length": 20.171,
+ "instances": [
+  {"id":"camera","type":"camera","about":"The take's camera, continuous from by-hand. It holds the chosen still's three-quarter view over the assembler, the program counter and INSTRUCTIONS. On \"assembly\" it makes one gentle pull back and turn of target toward the desk's middle so the control unit, the registers and RESULT come into the frame, then holds.","at":{"x":0,"y":0},"params":{"orbit":[770,0,660,34,44,2300,14]}},
+  {"id":"coredesk","type":"coredesk","about":"Chapter 2's core desk on the cream paper, ALU lid closed, row 503 of DATA holding 42 (step 10). It opens with LDR's red flipped cell left from the crash (bad 1), which clears back to ink as the scene begins. The asm channel builds the assembler at the left of the desk beside the program counter: from 0 to 0.3 three cream word blocks lettered LDR, ADD and STR drop one after another onto a short tan chute; from 0.3 to 1 the sage assembler rises, with ASSEMBLER cut into its front face, a dark word slot, an upright cream lookup card listing LDR, ADD, STR and B, each with its eight coral and slate cells, and a gold stamp on a stepped base. The stamp channel works one word: from 0 to 0.25 the ADD block slides off the chute into the slot; from 0.25 to 0.5 ADD's line on the card lights coral, framed by a thin coral rule; from 0.5 to 0.8 the gold stamp presses down, eight cells pop out at its foot, and the stamp's traces to INSTRUCTIONS light coral (the chosen still); from 0.8 to 1 the eight cells travel as small coral dots along the traces and set into row 101, which rings coral and holds. The run channel, from 0 to 3, runs LDR, ADD and STR in turn through the core: the program counter steps 100, 101, 102, each row's cells slide into the control unit and are decoded, and the RESULT display ends on 42 in orange LED digits.","means":"Assembly: a short word per pattern, and the tiny program that writes the cells for you.","params":{},"at":{"x":900,"y":0,"z":900,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"gates","type":"gates","about":"Chapter 1's logic-gate cascade, left where it stood under the core desk's closed sage ALU lid. Its switches stay settled and no path is lit. It does not change in this scene.","params":{},"at":{"x":900,"y":0,"z":900,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"inset","type":"inset","about":"The phone inset, the flat filled drawing at the upper right, carried on from by-hand still showing the crash (black screen, red cross, the like on another video). It shrinks away to nothing at the scene's start and is tucked under the paper. Once hidden, its crash states reset.","params":{"w":72},"at":{"x":1124,"y":0,"z":446,"sc":1.4,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"phone","type":"phone","about":"The phone, lying over the tower, off-camera in this scene. It does not change.","params":{"spread":60,"title":"","channel":""},"at":{"x":100,"y":97.19282488888871,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay, off-camera in this scene, fully built with the GPU risen. It does not change.","params":{},"at":{"x":100,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-swift","type":"callout","about":"Swift callout on the phone's display, off-camera; unchanged.","params":{"logo":"swift-logo","lw":1,"word":"Swift","word2":"","w":79,"d":30,"to":[33,8,-6]},"at":{"x":31.5,"y":37,"z":92,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-c","type":"callout","about":"C callout on the SoC, off-camera; unchanged.","params":{"logo":"c-logo-2","lw":1,"word":"C","word2":"","w":43,"d":30,"to":[6.25,-78.9,6.200000000000003]},"at":{"x":90,"y":186,"z":-43.000000000000014,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"t-asm","type":"callout","about":"Assembly callout on the modem, off-camera; unchanged.","params":{"logo":"","lw":1,"word":"Assembly","word2":"","w":86,"d":30,"to":[2.700000000000003,-48,-1.3000000000000114]},"at":{"x":110,"y":190,"z":-160,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc","type":"datacentre","about":"The data centre's three stacked server units, hidden (opacity 0) in this scene and off-camera; unchanged.","params":{"w":120,"d":80,"scale":1.3},"at":{"x":390,"y":0,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":0}},
+  {"id":"dc-go","type":"callout","about":"Go callout by the server stack, off-camera; unchanged.","params":{"logo":"go-logo","lw":1.6,"word":"Go","word2":"","w":52,"d":30,"to":[75.8,-9.7,20.8]},"at":{"x":296,"y":66,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc-sql","type":"callout","about":"SQL callout by the server stack, off-camera; unchanged.","params":{"logo":"sql-logo","lw":1,"word":"SQL","word2":"","w":61,"d":30,"to":[75.8,-4.4,20.8]},"at":{"x":296,"y":40,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"dc-py","type":"callout","about":"Python callout by the server stack, off-camera; unchanged.","params":{"logo":"python-logo","lw":1,"word":"Python","word2":"","w":88,"d":30,"to":[75.8,1,20.8]},"at":{"x":296,"y":14,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"beam","type":"beam","about":"The like's line of light through the phone's layers, spent (nothing drawn), off-camera.","params":{"points":[[80,72.6,86.1],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"road","type":"beam","about":"The teal network line along the paper to the data centre, spent (nothing drawn), off-camera.","params":{"points":[[112.7,0.6,-158.3],[350,0.6,-91],[350,35.6,-91],[374,35.6,-91]],"w":0.8,"col":"net"},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"climb","type":"beam","about":"The like's climb up the tower, not drawn in this scene.","params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"silicon","type":"silicon","about":"The die's detail view, folded away inside the chip (opacity 0, tiny), off-camera; unchanged.","params":{"patterns":["10110010","10011010"],"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"x":96.25,"y":107.1,"z":-27.10000000000001,"sc":0.05,"rot":0,"rx":1.5708,"rz":0,"a":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "components": {},
+ "dim": "3d",
+ "look": {"tune":{"ao":0}},
+ "made": {
+  "by": "claude",
+  "model": "claude-opus-5-5",
+  "at": 1794607610417,
+  "cost": 0.5527,
+  "spend": {"tokens":50008,"cached":0,"output":12717,"calls":1,"session":0.18,"week":0.5,"sessionAtStart":0.18},
+  "notes": "One continuous take on the core desk, carried on from the crash. The camera holds the chosen still's framing on the assembler, the program counter and INSTRUCTIONS while the phone inset is put away and the red cell clears. On \"nickname\" the LDR, ADD and STR blocks drop onto the chute, and on \"word\" the sage assembler stands up. ADD slides in on \"add\", its card line lights and the stamp presses through \"tiny program, the assembler\" (stamp 0.8 at 9 s, the chosen still). On \"writes the cells\" the cells run into row 101, which rings coral. On \"assembly\" the camera eases back to take in the whole core while LDR, ADD and STR run through it: counter 100, 101, 102, RESULT 42."
+ }
+}

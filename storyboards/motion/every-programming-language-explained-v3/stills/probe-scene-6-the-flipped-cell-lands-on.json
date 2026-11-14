@@ -1,0 +1,33 @@
+{
+ "$name": "probe-scene-6-the-flipped-cell-lands-on",
+ "scene": "by-hand",
+ "title": "Probe · scene 6, the flipped cell lands on 0x0C",
+ "at": 11.4,
+ "seq": {
+  "scene": "by-hand",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[1060,0,860,4,52,3900,14]}},
+   {"id":"memcore","type":"memcore","about":"memcore","params":{},"at":{"y":0,"z":900,"x":900}},
+   {"id":"gates","type":"gates","about":"gates","params":{},"at":{"y":12,"z":975,"x":1330}},
+   {"id":"mc-tag","type":"callout","about":"mc-tag","params":{"logo":"","lw":1,"word":"Machine code","word2":"","w":120,"d":30,"to":[0,-2,113]},"at":{"y":12,"z":475,"x":520}},
+   {"id":"inset","type":"inset","about":"inset","params":{"w":72},"at":{"y":0,"z":640,"x":1730,"sc":2.6}}
+  ],
+  "clips": [
+   {"id":"memcore-step","target":"memcore","verb":"drive","channel":"step","from":18,"to":18,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-mc","target":"memcore","verb":"drive","channel":"mc","from":2,"to":2,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-bad","target":"memcore","verb":"drive","channel":"bad","from":0.97,"to":0.97,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"memcore-w01","target":"memcore","verb":"drive","channel":"w01","from":8,"to":8,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-cpu","target":"gates","verb":"drive","channel":"cpu","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-build","target":"gates","verb":"drive","channel":"build","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"gates-res","target":"gates","verb":"drive","channel":"res","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"mc-tag-on","target":"mc-tag","verb":"drive","channel":"on","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-count","target":"inset","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-other","target":"inset","verb":"drive","channel":"other","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-tone","target":"inset","verb":"drive","channel":"tone","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"inset-zoom","target":"inset","verb":"drive","channel":"zoom","from":0.6,"to":0.6,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794659277154
+}

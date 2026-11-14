@@ -1,0 +1,26 @@
+{
+ "$name": "beam",
+ "code": {"file":"beam.js"},
+ "made": {"by":"hand","at":1794521009288},
+ "about": "The like as a piercing line of light: a thin glowing line in the accent colour drawn point to point through the phone's layers (like button → SoC → modem → down to the paper), a bright head where it is being drawn.",
+ "size": [10,10],
+ "params": {
+  "points": {"kind":"list","default":[[0,0,0],[0,0,10]],"about":"[[x, y, z], …] from its place"},
+  "w": {"kind":"number","default":0.45,"about":"its thickness (mm)"},
+  "col": {
+   "kind": "text",
+   "default": "",
+   "about": "the palette's colour: '' or 'signal' the like's orange, 'net' the network's teal"
+  }
+ },
+ "channels": {
+  "draw": {"kind":"number","default":0,"about":"how much of the line is drawn, 0 → 1 (by length)"},
+  "from": {
+   "kind": "number",
+   "default": 0,
+   "about": "where it starts, 0 → 1 (by length): a tail that leaves as the head goes on"
+  },
+  "head": {"kind":"number","default":1,"about":"over 0.5 the bright head shows at the drawn end"},
+  "quiet": {"kind":"number","default":0,"about":"the line dims to a faint trace, 0 → 1"}
+ }
+}

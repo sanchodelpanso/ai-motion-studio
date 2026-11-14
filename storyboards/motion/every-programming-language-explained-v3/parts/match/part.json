@@ -1,0 +1,14 @@
+{
+ "$name": "match",
+ "code": {"file":"match.js"},
+ "made": {"by":"hand","at":1794439679298},
+ "about": "Two rows of eight cells, FROM C and FROM C++, that slide together and match cell for cell.",
+ "size": [170,70],
+ "params": {"bits":{"kind":"text","default":"10001011"}},
+ "channels": {
+  "slide": {"kind":"number","default":0,"about":"the rows slide together, 0 → 1"},
+  "ok": {"kind":"number","default":0,"about":"over 0.5 green, matched"},
+  "obj": {"kind":"number","default":0,"about":"a small VIDEO card beside them, 0 → 1"},
+  "ghost": {"kind":"number","default":0,"about":"over 0.5 that card a dashed outline (the chip never finds out)"}
+ }
+}

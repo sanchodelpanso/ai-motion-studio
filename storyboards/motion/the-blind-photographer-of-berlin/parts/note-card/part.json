@@ -1,0 +1,9 @@
+{
+ "$name": "note-card",
+ "about": "A large cream note card held by a silver paper clip at its top right, three lines typed in Rockwell Extra Bold: a small top line, a hero line, a small bottom line (the still's '≈ 500 NEGATIVES' card).",
+ "size": [542,285],
+ "params": {"top":"NEARLY","big":"≈ 500","bottom":"NEGATIVES"},
+ "channels": {"in":{"kind":"number","default":1,"about":"how far it has come in"}},
+ "made": {"by":"hand","at":1794583545674},
+ "code": {"file":"note-card.js"}
+}

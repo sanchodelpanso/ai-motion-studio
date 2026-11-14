@@ -1,0 +1,28 @@
+{
+ "$name": "key-frame-3-pattern-path",
+ "scene": "what-it-reads",
+ "title": "Key frame 3 · Pattern → path",
+ "at": 15.5,
+ "seq": {
+  "scene": "what-it-reads",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[142,4,9,-18,58,430,14]}},
+   {"id":"silicon","type":"silicon","about":"The silicon, drawn out as a detail view.","params":{},"at":{"y":0,"z":-30,"x":210}}
+  ],
+  "clips": [
+   {"id":"silicon-pat","target":"silicon","verb":"drive","channel":"pat","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-cells","target":"silicon","verb":"drive","channel":"cells","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-path","target":"silicon","verb":"drive","channel":"path","from":3,"to":3,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-op","target":"silicon","verb":"drive","channel":"op","from":0,"to":0,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-a","target":"silicon","verb":"drive","channel":"a","from":41,"to":41,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-b","target":"silicon","verb":"drive","channel":"b","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-res","target":"silicon","verb":"drive","channel":"res","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-focus","target":"silicon","verb":"drive","channel":"focus","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"silicon-labels","target":"silicon","verb":"drive","channel":"labels","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794436419539,
+ "ref": "ref-teardown-infographic-switch"
+}

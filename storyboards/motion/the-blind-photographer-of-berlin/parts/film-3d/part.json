@@ -1,0 +1,17 @@
+{
+ "$name": "film-3d",
+ "about": "A strip of 35 mm black-and-white negative: sprocket holes, frames of the board's photos turned negative, Soviet edge print. Slides out from under a card; lights amber as if held to a lamp.",
+ "size": [200,35],
+ "params": {
+  "frames": {"kind":"number","default":5,"about":"how many frames"},
+  "photos": {"kind":"list","default":[],"about":"board pictures for its frames"},
+  "slide": {"kind":"number","default":100,"about":"how far out slides it, mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"shown"},
+  "out": {"kind":"number","default":1,"about":"0 hidden under the card, 1 out"},
+  "glow": {"kind":"number","default":0,"about":"lit from below, amber"}
+ },
+ "code": {"file":"film-3d.js"},
+ "made": {"by":"hand","at":1794659463414}
+}

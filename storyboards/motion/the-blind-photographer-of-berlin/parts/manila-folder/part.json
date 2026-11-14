@@ -1,0 +1,22 @@
+{
+ "$name": "manila-folder",
+ "about": "An aged manila folder (#D6C08F) seen from straight above, with a scored fold line, worn edges, fine speckle and a soft drop shadow. It is drawn as one of its two leaves, so film can sit between them. The back leaf is the taller sheet with a cut tab at top right; a cream slip on the tab reads its tab text, and the top ends of two more black film strips peek out behind where the main strip will sit. The front leaf is the lower pocket. It carries a cream label slip with its label in Rockwell Extra Bold caps (second line smaller), a black binder clip on its right edge with a silver wire handle, a faint coffee ring and a violet #5E4A78 round 'ARCHIV' stamp.",
+ "size": [640,440],
+ "refs": ["style-reference-manila-folder","archive-look-the-folder"],
+ "params": {
+  "leaf": {
+   "kind": "choice",
+   "default": "back",
+   "about": "back: tall sheet with tab and peeking strips; front: pocket with label slip, binder clip and stamp"
+  },
+  "label": {
+   "kind": "text",
+   "default": "",
+   "about": "label slip text on the front leaf; a '/' breaks it onto a smaller second line"
+  },
+  "tab": {"kind":"text","default":"","about":"small slip on the back leaf's tab"}
+ },
+ "channels": {"in":{"kind":"progress","default":1,"about":"0 not drawn; 1 lying on the desk"}},
+ "made": {"by":"hand","at":1794583484538},
+ "code": {"file":"manila-folder.js"}
+}

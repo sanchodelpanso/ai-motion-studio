@@ -8,6 +8,7 @@
 //   node scripts/v3-takes.mjs frames <chapter> [t…]        draw the take at moments (seconds on its clock; default: its cues)
 //   node scripts/v3-takes.mjs words <scene>                the scene's words and when each is spoken (on the video's clock)
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CHAPTERS } from './v3-chapters.mjs';
@@ -15,7 +16,6 @@ import { BOARD, ROOT, CODE, call, TYPES } from './v3-desk.mjs';
 
 const OUT = path.join(ROOT, 'renders/v3-desk/frames');
 const doc = () => JSON.parse(readFileSync(path.join(ROOT, 'storyboards', `${BOARD}.json`), 'utf8'));
-const motionPath = path.join(ROOT, 'storyboards/motion', `${BOARD}.json`);
 
 // ── The voice: every word of every scene, when it is spoken on the video's clock ──
 const norm = (w) => String(w).toLowerCase().replace(/[^a-z0-9%×]+/g, '');
@@ -279,7 +279,7 @@ function draw(c, s, d, x) {
 
 function writeTake(kit, extra = {}) {
   const key = `${kit.scenes[0].id}@ch`, span = kit.scenes.map(s => s.id);
-  const motion = JSON.parse(readFileSync(motionPath, 'utf8'));
+  const motion = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD);
   // the graph's types kept in step with the desk's table: new parts added (made by hand), channels and params as written
   for (const [type, t] of Object.entries(TYPES)) {
     if (!existsSync(path.join(CODE, `${type}.js`))) continue;
@@ -311,7 +311,7 @@ function writeTake(kit, extra = {}) {
   }
   motion.sequences[key] = seq;
   motion.play = { ...motion.play, ...Object.fromEntries(span.map(id => [id, key])) };
-  writeFileSync(motionPath, JSON.stringify(motion, null, 1));
+  writeGraph(path.join(ROOT, 'storyboards/motion'), BOARD, motion);
   return key;
 }
 

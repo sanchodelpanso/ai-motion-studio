@@ -1,0 +1,19 @@
+{
+ "$name": "print-3d",
+ "about": "An old print lying on the desk: a black-and-white photograph on a white border, or a wartime postcard seen from its back.",
+ "size": [110,80],
+ "params": {
+  "kind": {"kind":"text","default":"photo","about":"photo or postcard"},
+  "photo": {"kind":"text","default":"","about":"a board picture"},
+  "w": {"kind":"number","default":110,"about":"width, mm"},
+  "ratio": {"kind":"number","default":0,"about":"depth over width (0: the kind's own)"},
+  "away": {"kind":"list","default":[260,40],"about":"where out slides it, [dx, dz] mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk"},
+  "cross": {"kind":"number","default":0,"about":"struck out in red pencil"},
+  "out": {"kind":"number","default":0,"about":"slid off the desk"}
+ },
+ "code": {"file":"print-3d.js"},
+ "made": {"by":"hand","at":1794659463414}
+}

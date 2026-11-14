@@ -1,0 +1,27 @@
+{
+ "$name": "listing@desk",
+ "scene": "listing",
+ "length": 21.68,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"camera","type":"camera","about":"Looking down on the desk from a leaning person's height, a little tilted; it pushes in on the lot, pulls back for the prints, comes down to the film.","params":{"orbit":[0,0,-5,0,74,980,30]},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"on":0},"id":"lamp","type":"desk-lamp-3d","about":"The desk lamp above the frame.","params":{"from":[40,1400,-380],"to":[5,0,10],"cone":27,"power":2.4},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"auction","type":"browser-3d","about":"The Moscow auction page, printed and taped to the desk.","at":{"x":0,"y":0,"z":-10,"rot":-0.03490658503988659},"params":{"w":300,"lot":"/scenes/assets/the-blind-photographer-of-berlin/ruined-berlin-street-with-trams-may-1945-mwf1z03c.jpg"}},
+  {"ch":{},"id":"old-berzarin","type":"print-3d","about":"An old portrait print at the far left.","at":{"x":-285,"y":0,"z":-150,"rot":0.2792526803190927},"params":{"photo":"/scenes/assets/the-blind-photographer-of-berlin/col-gen-n-e-berzarin-first-soviet-comman-mwf1z3oq.jpg","w":92,"ratio":1.4}},
+  {"ch":{},"id":"old-banner","type":"print-3d","about":"An old print at the left.","at":{"x":-265,"y":0,"z":140,"rot":-0.19198621771937624},"params":{"photo":"/scenes/assets/the-blind-photographer-of-berlin/victory-banner-sent-to-moscow-20-may-194-mwf1z1d9.jpg","w":120}},
+  {"ch":{},"id":"old-reich","type":"print-3d","about":"An old print at the right, half in the dark.","at":{"x":300,"y":0,"z":165,"rot":0.3316125578789226},"params":{"photo":"/scenes/assets/the-blind-photographer-of-berlin/reichstag-portico-may-1945-mwf1yz06.jpg","w":115}},
+  {"ch":{},"id":"clip-a","type":"clip-3d","about":"A paper clip.","at":{"x":-190,"y":0,"z":-120,"rot":0.6108652381980153}},
+  {"ch":{},"id":"clip-b","type":"clip-3d","about":"A paper clip.","at":{"x":232,"y":0,"z":-150,"rot":-1.0821041362364843}},
+  {"ch":{"in":0},"id":"bondar","type":"tag-3d","about":"Bondar's tag: who was scrolling.","at":{"x":215,"y":0,"z":-98,"rot":0.24434609527920614},"params":{"text":"Arthur Bondar","sub":"documentary photographer · Ukraine","w":96}},
+  {"ch":{"in":0,"out":0,"glow":0},"id":"film","type":"film-3d","about":"The original 35 mm strip, under the page until it slides out.","at":{"x":18,"y":0,"z":128,"rot":-0.05235987755982988},"params":{"frames":5,"photos":["/scenes/assets/the-blind-photographer-of-berlin/ruined-berlin-street-with-trams-may-1945-mwf1z03c.jpg","/scenes/assets/the-blind-photographer-of-berlin/surrender-announced-to-berliners-may-194-mwf1z2i0.jpg","/scenes/assets/the-blind-photographer-of-berlin/reichstag-portico-may-1945-mwf1yz06.jpg","/scenes/assets/the-blind-photographer-of-berlin/victory-banner-sent-to-moscow-20-may-194-mwf1z1d9.jpg","/scenes/assets/the-blind-photographer-of-berlin/col-gen-n-e-berzarin-first-soviet-comman-mwf1z3oq.jpg"],"slide":105}},
+  {"ch":{"in":0},"id":"not-print","type":"print-3d","about":"A print, which the lot is not.","at":{"x":-150,"y":0,"z":98,"rot":-0.15707963267948966},"params":{"photo":"/scenes/assets/the-blind-photographer-of-berlin/surrender-announced-to-berliners-may-194-mwf1z2i0.jpg","w":108,"away":[-330,70]}},
+  {"ch":{"in":0},"id":"not-card","type":"print-3d","about":"A postcard, which the lot is not.","at":{"x":150,"y":0,"z":104,"rot":0.13962634015954636},"params":{"kind":"postcard","w":112,"away":[330,70]}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1794659639295,
+  "notes": "SC01 directed by hand (scripts/berlin-takes.mjs) in the Archive Desk look: the lamp-lit desk, the auction page as a printed card, the lot ringed, prints struck out, the 35 mm strip."
+ }
+}

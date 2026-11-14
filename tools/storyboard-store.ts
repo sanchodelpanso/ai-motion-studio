@@ -1,6 +1,7 @@
 // Storyboards live in storyboards/<id>.json: the plan for a video, imported from a storyboard artifact, plus
 // the production state of each scene's 3D shot. The page, the shot runs and anyone editing the file by hand
 // all go through the same file, so every change is a read-modify-write, one at a time.
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { hashKey, motionPreviewAt, previewKey, previewOf, thumbnailPreview } from '../src/storyboard/board-preview.ts';
@@ -27,7 +28,9 @@ export function storyboardPath(name: string) {
 // What of a board's motion graph its card needs, read again only when the file changes (some are half a megabyte).
 const played = new Map<string, { at: number; play: Record<string, string> | undefined }>();
 async function motionPlayed(name: string) {
-  const file = path.join(STORYBOARDS_DIR, 'motion', `${name}.json`), at = await stat(file).then(i => i.mtimeMs, () => 0);
+  // kept as files (format 2): play is in the folder's project.json
+  const kept = path.join(STORYBOARDS_DIR, 'motion', name, 'project.json'), project = existsSync(kept);
+  const file = project ? kept : path.join(STORYBOARDS_DIR, 'motion', `${name}.json`), at = await stat(file).then(i => i.mtimeMs, () => 0);
   if (!at) return null;
   const had = played.get(name);
   if (had?.at === at) return had;

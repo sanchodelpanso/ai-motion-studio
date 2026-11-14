@@ -1,0 +1,13 @@
+{
+ "$name": "tag-3d",
+ "about": "A kraft luggage tag with an eyelet and string, a name handwritten in ink and a small typed line.",
+ "size": [92,42],
+ "params": {
+  "text": {"kind":"text","default":"","about":"the handwritten name"},
+  "sub": {"kind":"text","default":"","about":"the typed line under it"},
+  "w": {"kind":"number","default":92,"about":"width, mm"}
+ },
+ "channels": {"in":{"kind":"number","default":1,"about":"set down on the desk"}},
+ "code": {"file":"tag-3d.js"},
+ "made": {"by":"hand","at":1794659463414}
+}

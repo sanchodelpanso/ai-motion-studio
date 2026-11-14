@@ -1,0 +1,17 @@
+{
+ "$name": "desk-lamp-3d",
+ "about": "The desk lamp above the frame: one warm spot with a soft edge on the desk, a faint beam in the dark air, dust turning in it. It clicks on with a stutter.",
+ "size": [400,400],
+ "params": {
+  "from": {"kind":"list","default":[60,1100,-380],"about":"the bulb, [x, y, z] mm"},
+  "to": {"kind":"list","default":[0,0,0],"about":"where it points"},
+  "cone": {"kind":"number","default":42,"about":"degrees across"},
+  "power": {"kind":"number","default":3.2,"about":"how bright on the desk"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"0 off, 1 on (driven up, it stutters as it catches)"},
+  "dust": {"kind":"number","default":1,"about":"how much dust shows in the beam"}
+ },
+ "code": {"file":"desk-lamp-3d.js"},
+ "made": {"by":"hand","at":1794659463414}
+}

@@ -1,0 +1,21 @@
+{
+ "$name": "callout",
+ "about": "A callout tag: a thin rounded box on a cream card with a real logo and the name in condensed capitals, flat to the screen, and one thin line to a dot on the point it names.",
+ "size": [60,24],
+ "params": {
+  "logo": {"kind":"asset","default":"","about":"the logo's asset id"},
+  "lw": {"kind":"number","default":1,"about":"the logo's width, in heights (a wide lockup)"},
+  "word": {"kind":"text","default":""},
+  "word2": {"kind":"text","default":"","about":"what it says when alt is on"},
+  "w": {"kind":"number","default":60},
+  "d": {"kind":"number","default":24},
+  "to": {"kind":"list","default":[],"about":"where its leader line ends, [x, y, z] from its middle"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"switched on, 0 → 1"},
+  "grey": {"kind":"number","default":0,"about":"over 0.5 its logo and word grey"},
+  "alt": {"kind":"number","default":0,"about":"over 0.5 it says word2"}
+ },
+ "code": {"file":"callout.js"},
+ "made": {"by":"hand","at":1794509024314}
+}

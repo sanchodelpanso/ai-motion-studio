@@ -1,0 +1,30 @@
+{
+ "$name": "codecard",
+ "about": "A code card: a white paper card with at most six lines of code in large mono, an optional tag (logo and word), lines marked red or green.",
+ "size": [90,50],
+ "params": {
+  "versions": {"kind":"list","default":[],"about":"corrected versions of the lines, chosen by ver"},
+  "tone": {"kind":"text","default":"","about":"every line in this colour (wrong, right)"},
+  "lines": {"kind":"list","default":[]},
+  "tag": {"kind":"text","default":""},
+  "logo": {"kind":"asset","default":""},
+  "size": {"kind":"number","default":7},
+  "w": {"kind":"number","default":0},
+  "result": {
+   "kind": "text",
+   "default": "",
+   "about": "'' none; wrong / right / ink: the last line is the answer, shown when out"
+  }
+ },
+ "channels": {
+  "ver": {"kind":"number","default":0,"about":"which version of the lines (0 lines, n versions[n − 1])"},
+  "fixes": {"kind":"number","default":0,"about":"the first n lines in green (corrections inked)"},
+  "strike": {"kind":"number","default":-1,"about":"a line struck through in red"},
+  "mark": {"kind":"number","default":-1,"about":"a line underlined red"},
+  "fix": {"kind":"number","default":-1,"about":"a line underlined green"},
+  "glow": {"kind":"number","default":-1,"about":"a line lit orange (running now)"},
+  "out": {"kind":"number","default":1,"about":"over 0.5 the answer line shows"}
+ },
+ "code": {"file":"codecard.js"},
+ "made": {"by":"hand","at":1794436413434}
+}

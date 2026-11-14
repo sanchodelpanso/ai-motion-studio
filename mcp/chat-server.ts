@@ -34,7 +34,7 @@ import { DATA_ROOT } from '../tools/paths.ts';
 import { stillsCode } from '../tools/stills-store.ts';
 import { changed, closeFrames, cropPicture, renderStill, sheet, shrinkPictures } from '../tools/sg/frames.ts';
 import { grepBoard } from '../tools/chat/grep.ts';
-import { codeFile, codePath, motionPath, readMotion, spanOf } from '../tools/motion/store.ts';
+import { codeFile, codePath, motionPath, readMotion, readMotionFile, spanOf } from '../tools/motion/store.ts';
 import type { MotionDoc } from '../src/mg/types.ts';
 import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
 import { existsSync as fileThere } from 'node:fs';
@@ -708,7 +708,8 @@ function createServer() {
   // ---------------------------------------------------------------------------------------------------------------
   // The workspace (tools/chat/workspace.ts): the storyboard as files the chat edits with its file tools, then commits.
 
-  const readMaybe = async (f: string) => (fileThere(f) ? await readFile(f, 'utf8') : null);
+  // the board's graph as one text even when it is kept as files (tools/motion/store.ts readMotionFile)
+  const readMaybe = (f: string) => readMotionFile(f);
   /** Motion graph files a commit wrote, as they were and as it left them: one change, put back on undo. */
   const motionFiles = async (b: string, why: string, files: string[], was: (string | null)[]) => {
     const after = await Promise.all(files.map(readMaybe));
@@ -1064,7 +1065,7 @@ function createServer() {
         } else return fail(`${a.action}: picture (img-… of this chat, or "plan 1") and area {x, y, w, h} in percent of it.`);
       }
       if (a.action === 'apply_still' && a.from) { for (const t of motion.stills?.[a.from]?.parts ?? []) if (motion.components[t]?.code) files.push(codePath(b, motion.components[t].code!.file)); for (const o of motion.stills?.[a.from]?.oneoffs ?? []) if (!motion.components[o.type]) files.push(codePath(b, codeFile(o.type))); }
-      const read = async (f: string) => (fileThere(f) ? await readFile(f, 'utf8') : null);
+      const read = (f: string) => readMotionFile(f);
       const was = await Promise.all(files.map(read));
       if (fork) await api('POST', `${boardPath(b)}/motion/fork`, { key: a.key, type: a.type });
       const body: Record<string, unknown> = a.action === 'code' ? { type: a.type, key: a.key, ...(a.code !== undefined ? { code: a.code } : { edits: a.edits }) }

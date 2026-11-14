@@ -1,0 +1,21 @@
+{
+ "$name": "hdd-machine@draft",
+ "scene": "hdd-machine",
+ "length": 19.85,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"camera","type":"camera","about":"One camera through the scene.","params":{"orbit":[22,8,0,36,34,640,24]},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"arm":0},"id":"disk","type":"hard-disk","about":"The hard disk.","params":{"model":"/scenes/models/hard-disk-d793be9b.glb"},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"clock","type":"clock-card","about":"The clock: a hard disk is a year away.","at":{"x":122,"y":0,"z":6,"rot":0.6632251157578452},"params":{"times":[["1","YEAR","10 ms"]]}},
+  {"ch":{"on":0},"id":"l-platter","type":"label","about":"The platter.","at":{"x":-78,"y":40,"z":-52},"params":{"text":"PLATTER","sub":"7,200 TURNS A MINUTE","col":"blue","to":[31,-29,30]}},
+  {"ch":{"on":0},"id":"l-edge","type":"label","about":"The platter's edge.","at":{"x":-92,"y":26,"z":34},"params":{"text":"ITS EDGE","sub":"120 KM/H","to":[41,-15,2]}},
+  {"ch":{"on":0},"id":"l-head","type":"label","about":"The head.","at":{"x":3.5999999999999996,"y":20,"z":18.7},"params":{"text":"HEAD","sub":"5 NM ABOVE THE DISK","size":1.6,"yaw":24,"to":[-9,-8,12]}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1794618181542,
+  "notes": "SC28 drawn by hand (scripts/memory-takes.mjs) as the first slice of the WebGL → Blender → WebGL → Blender loop."
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "$name": "clip-3d",
+ "about": "A steel paper clip lying on the desk.",
+ "size": [32,10],
+ "params": {"len":{"kind":"number","default":32,"about":"length, mm"}},
+ "channels": {},
+ "code": {"file":"clip-3d.js"},
+ "made": {"by":"hand","at":1794659463414}
+}

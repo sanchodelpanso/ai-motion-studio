@@ -1,0 +1,16 @@
+{
+ "$name": "browser-3d",
+ "about": "A 2016 browser window printed on a card, taped to the desk: a Moscow online auction in Russian, its feed of lots, one of them wartime negatives (≈ 500 шт., 120 000 ₽).",
+ "size": [300,198],
+ "params": {
+  "w": {"kind":"number","default":300,"about":"width, mm"},
+  "lot": {"kind":"text","default":"","about":"the negatives lot's thumbnail: a board picture, drawn as a negative"}
+ },
+ "channels": {
+  "scroll": {"kind":"number","default":0,"about":"the feed, in rows (4.45 puts the negatives lot in the middle)"},
+  "pick": {"kind":"number","default":0,"about":"the negatives lot lit, the rest dimmed"},
+  "mark": {"kind":"number","default":0,"about":"its count ringed in red pencil, drawn on"}
+ },
+ "code": {"file":"browser-3d.js"},
+ "made": {"by":"hand","at":1794659463414}
+}

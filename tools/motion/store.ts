@@ -1,8 +1,9 @@
-// The motion graph on disk (MG-15): storyboards/motion/<board>.json and its components' code beside it in
-// storyboards/motion/<board>/, and a sequence's timing solved on the board's voice, the words found as voice sync
-// finds them (tools/voice-sync.ts).
+// The motion graph on disk (MG-15): kept as files in storyboards/motion/<board>/ (format 2, project-files.ts) or, on
+// an older board, as storyboards/motion/<board>.json with its components' code beside it in that folder; and a
+// sequence's timing solved on the board's voice, the words found as voice sync finds them (tools/voice-sync.ts).
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { appendFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { isProject, readProject, writeProject } from './project-files.ts';
 import path from 'node:path';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
 import { componentsSource } from '../../src/mg/flat.ts';
@@ -27,14 +28,26 @@ import { STORYBOARDS_DIR } from '../storyboard-store.ts';
 import { alignFile, boardVoiceDir } from '../voice.ts';
 import { RENDERS_DIR } from '../paths.ts';
 
+/**
+ * Where a board's motion graph is kept. A board moved to files (format 2, tools/motion/project-files.ts) keeps it in
+ * its folder, storyboards/motion/<board>/, with project.json as its index; older boards keep it in one file,
+ * storyboards/motion/<board>.json (motionPath), next to the folder of their parts' code. A board made now is kept as
+ * files from its first write.
+ */
 export const motionPath = (board: string) => path.join(STORYBOARDS_DIR, 'motion', `${board}.json`);
 const codeDir = (board: string) => path.join(STORYBOARDS_DIR, 'motion', board);
+export const projectDir = codeDir;
+/** Is the board's graph kept as files (its folder holds project.json)? */
+export const keptAsFiles = (board: string) => isProject(codeDir(board));
 
 export async function readMotion(board: string): Promise<MotionDoc | null> {
+  // kept as files: a file that does not parse is an error naming it, never "no graph" (a write after would lose it)
+  if (keptAsFiles(board)) return readProject(codeDir(board)) as unknown as MotionDoc | null;
   try { return JSON.parse(await readFile(motionPath(board), 'utf8')) as MotionDoc; } catch { return null; }
 }
 let tmpN = 0;
 export async function writeMotion(board: string, motion: MotionDoc) {
+  if (keptAsFiles(board) || !existsSync(motionPath(board))) { writeProject(codeDir(board), motion as unknown as Record<string, unknown>); return; }
   await mkdir(path.dirname(motionPath(board)), { recursive: true });
   // a name of its own for every write, so two writes of one process never share a temporary file
   const tmp = `${motionPath(board)}.${process.pid}.${++tmpN}.tmp`;
@@ -54,6 +67,25 @@ export function updateMotion<T>(board: string, change: (motion: MotionDoc | null
   });
   updating.set(board, run);
   return run;
+}
+/**
+ * A file of the motion store as a change keeps it, to put back on undo: the board's graph as one JSON text at
+ * motionPath even when it is kept as files (the same text for the same graph), any other file as it is on disk.
+ */
+const graphBoardOf = (file: string) => {
+  const name = path.basename(file, '.json');
+  return path.dirname(path.resolve(file)) === path.join(STORYBOARDS_DIR, 'motion') && file.endsWith('.json') && !name.includes('.') && keptAsFiles(name) ? name : null;
+};
+export async function readMotionFile(file: string): Promise<string | null> {
+  const board = graphBoardOf(file);
+  if (board) { const m = await readMotion(board); return m ? `${JSON.stringify(m, null, 1)}\n` : null; }
+  return existsSync(file) ? readFile(file, 'utf8') : null;
+}
+export async function writeMotionFile(file: string, text: string | null) {
+  const board = graphBoardOf(file);
+  if (board) { if (text !== null) await updateMotion(board, () => undefined, () => JSON.parse(text) as MotionDoc); return; }
+  if (text === null) await rm(file, { force: true });
+  else { await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, text); }
 }
 /** Every op kept on a board's graph, one JSON line each, with what undoes it (MG-15: revisions log ops, not copies). */
 export const opsLogPath = (board: string) => path.join(STORYBOARDS_DIR, 'motion', `${board}.ops.jsonl`);

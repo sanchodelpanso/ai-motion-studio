@@ -1,0 +1,13 @@
+{
+ "$name": "model",
+ "code": {"file":"model.js"},
+ "made": {"by":"hand","at":1794500059461},
+ "about": "The recommendation model as a grid of small weights, a stream of likes flowing in, weights shifting tint.",
+ "size": [170,96],
+ "params": {},
+ "channels": {
+  "flow": {"kind":"number","default":0,"about":"the stream of likes"},
+  "learn": {"kind":"number","default":0,"about":"weights shifted, 0 → 1"},
+  "fire": {"kind":"number","default":0,"about":"over 0.5 every weight lit"}
+ }
+}

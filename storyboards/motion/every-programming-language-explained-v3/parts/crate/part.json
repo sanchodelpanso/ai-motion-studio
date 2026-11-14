@@ -1,0 +1,18 @@
+{
+ "$name": "crate",
+ "code": {"file":"crate.js"},
+ "made": {"by":"hand","at":1794442553797},
+ "about": "Forty-one in C (four cells) beside forty-one in Python (a crate of 28 cells with its paperwork), acting out one add.",
+ "size": [220,110],
+ "params": {},
+ "channels": {
+  "build": {
+   "kind": "number",
+   "default": 6,
+   "about": "built on the words: 1 C, 2 the box, 3 VALUE, 4 KIND, 5 USED BY, 6 the lookup"
+  },
+  "step": {"kind":"number","default":0,"about":"0 → 5: lid, label, lookup, add, new box"},
+  "steps": {"kind":"number","default":0,"about":"the step counter"},
+  "tally": {"kind":"number","default":0,"about":"over 0.5 C 1 STEP · PYTHON 30 STEPS"}
+ }
+}

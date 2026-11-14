@@ -1,0 +1,21 @@
+{
+ "$name": "numeral",
+ "about": "A big numeral printed on the paper (light serif), one small line of capitals under it; the node is its top left corner.",
+ "size": [80,50],
+ "params": {
+  "logos": {"kind":"list","default":[],"about":"logos after the sub line"},
+  "text": {"kind":"text","default":"42"},
+  "suffix": {"kind":"text","default":""},
+  "sub": {"kind":"text","default":""},
+  "tone": {"kind":"text","default":""},
+  "size": {"kind":"number","default":40},
+  "font": {"kind":"text","default":"serif"},
+  "w": {"kind":"number","default":0}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"printed in, 0 → 1"},
+  "value": {"kind":"number","default":-1,"about":"a number shown counting in place of text (with suffix); -1 the text"}
+ },
+ "code": {"file":"numeral.js"},
+ "made": {"by":"hand","at":1794436413434}
+}

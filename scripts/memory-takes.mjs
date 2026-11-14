@@ -6,13 +6,13 @@
 //   node scripts/memory-takes.mjs write [take…]          write the takes into the motion graph and play them
 //   node scripts/memory-takes.mjs frames <take> [t…]      draw a take at moments (seconds into it) → renders/memory/frames
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const BOARD = 'every-type-of-computer-memory-explained';
 const API = process.env.API ?? 'http://127.0.0.1:5845';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const MOTION = path.join(ROOT, 'storyboards/motion', `${BOARD}.json`);
 const OUT = path.join(ROOT, 'renders/memory/frames');
 const LOOK = { library: 'cream-studio', version: 'v1', dim: '3d' };
 
@@ -106,7 +106,7 @@ const call = async (route, body) => {
 };
 
 function write(keys) {
-  const motion = existsSync(MOTION) ? JSON.parse(readFileSync(MOTION, 'utf8')) : { version: 1, look: LOOK, components: {}, sequences: {}, play: {} };
+  const motion = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD) ?? { version: 1, look: LOOK, components: {}, sequences: {}, play: {} };
   motion.look = LOOK;
   for (const [type, def] of Object.entries(TYPES)) motion.components[type] = { ...def, code: { file: `${type}.js` }, made: { by: 'hand', at: motion.components[type]?.made?.at ?? Date.now() } };
   for (const key of keys) {
@@ -115,7 +115,7 @@ function write(keys) {
     motion.play = { ...motion.play, [seq.scene]: key };
     console.log(`${key}: ${seq.instances.length} nodes · ${seq.clips.length} clips · ${seq.length} s`);
   }
-  writeFileSync(MOTION, JSON.stringify(motion, null, 1));
+  writeGraph(path.join(ROOT, 'storyboards/motion'), BOARD, motion);
 }
 
 async function frames(key, times) {

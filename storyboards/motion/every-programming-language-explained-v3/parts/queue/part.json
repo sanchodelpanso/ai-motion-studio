@@ -1,0 +1,14 @@
+{
+ "$name": "queue",
+ "code": {"file":"queue.js"},
+ "made": {"by":"hand","at":1794483122679},
+ "about": "JavaScript's one runner on a small loop and its queue of task cards (SCROLL, TAP, DONE).",
+ "size": [150,54],
+ "params": {"tasks":{"kind":"list","default":[]}},
+ "channels": {
+  "done": {"kind":"number","default":0,"about":"tasks taken"},
+  "away": {"kind":"number","default":0,"about":"over 0.5 the TAP card has left"},
+  "back": {"kind":"number","default":0,"about":"over 0.5 a DONE card has joined the queue"},
+  "lap": {"kind":"number","default":0,"about":"the runner's place, in laps"}
+ }
+}

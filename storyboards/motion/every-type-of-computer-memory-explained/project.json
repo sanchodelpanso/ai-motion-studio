@@ -1,0 +1,8 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"cream-studio","version":"v1","dim":"3d"},
+ "components": {"$files":"parts/*/part.json","order":["hard-disk","clock-card","label"]},
+ "sequences": {"$files":"takes/*/take.json","order":["hdd-machine@draft"]},
+ "play": {"hdd-machine":"hdd-machine@draft"}
+}

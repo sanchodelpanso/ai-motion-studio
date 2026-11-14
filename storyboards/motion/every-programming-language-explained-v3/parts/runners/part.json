@@ -1,0 +1,9 @@
+{
+ "$name": "runners",
+ "code": {"file":"runners.js"},
+ "made": {"by":"hand","at":1794440240319},
+ "about": "Go at the data centre: like dots arriving at a field of tiny runners, each picked up by its own, hundreds at once.",
+ "size": [140,78],
+ "params": {},
+ "channels": {"go":{"kind":"number","default":0,"about":"the wave of dots, 0 → 1.3"}}
+}

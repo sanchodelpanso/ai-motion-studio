@@ -1,0 +1,14 @@
+{
+ "$name": "pixels",
+ "about": "The display's pixel grid as a flat detail: the like's thumb in square pixels, filling from the bottom, or every pixel set in one frame.",
+ "size": [88,88],
+ "params": {"n":{"kind":"number","default":20},"cell":{"kind":"number","default":4}},
+ "channels": {
+  "paint": {"kind":"number","default":0,"about":"one dot painting the pixels one by one, 0 → 1"},
+  "fill": {"kind":"number","default":0,"about":"the thumb filled from the bottom, 0 → 1"},
+  "stamp": {"kind":"number","default":0,"about":"over 0.5 every pixel set at once"},
+  "ok": {"kind":"number","default":0,"about":"over 0.5 a green frame"}
+ },
+ "code": {"file":"pixels.js"},
+ "made": {"by":"hand","at":1794436413434}
+}

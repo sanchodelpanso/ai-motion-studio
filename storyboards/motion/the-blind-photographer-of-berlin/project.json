@@ -1,0 +1,12 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d"]
+ },
+ "sequences": {"$files":"takes/*/take.json","order":["listing@v1","listing@desk"]},
+ "look": {"library":"look-of-the-blind-photographer-of-berlin","version":"v1"},
+ "play": {"listing":"listing@desk"},
+ "look3d": {"library":"archive-desk","version":"v1","dim":"3d"}
+}

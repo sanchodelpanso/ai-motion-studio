@@ -1,0 +1,22 @@
+{
+ "$name": "negative",
+ "about": "35 mm Agfa Isopan negative film cut from the roll. It is a black film base (#1E1A17) with rounded rectangular perforations along both long edges, 8 per frame, and 'AGFA ISOPAN F' plus frame numbers (14, 14A, 15, 15A …) printed small in pale amber along the edges. The unit is one frame: 35 mm tall and 38 mm long, about a fifth of a print's length. A strip of n frames is n units long, laid out left to right. Each frame shows its real archival photo through pic() in black and white, with film grain, never drawn. At lit 0 the frames are dense and dark, the picture barely readable. 'lit' holds it to the light: the frames brighten to a clear black-and-white image with a faint warm glow through the base, and the marked frame gains a thin red #9A3A30 frame line around it. 'cut' is a censor destroying it: a red pencil cross across the frame, then the frame snipped out. The strip casts the highest, softest drop shadow on the desk.",
+ "size": [190,175],
+ "refs": ["style-reference-35-mm-film-strip","archive-look-the-film-strip"],
+ "params": {
+  "frames": {
+   "kind": "list",
+   "default": [],
+   "about": "asset ids of the photos on its frames, left to right; the strip's length is one unit per frame"
+  },
+  "first": {"kind":"number","default":14,"about":"edge number printed under the first frame"},
+  "mark": {"kind":"number","default":-1,"about":"index of the frame outlined in red once lit; -1 none"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0 not drawn; 1 laid on the desk"},
+  "lit": {"kind":"progress","default":0,"about":"0 dark negative; 1 held to the light, frames readable, mark outlined"},
+  "cut": {"kind":"progress","default":0,"about":"0 whole; 1 crossed out in red and cut away"}
+ },
+ "made": {"by":"hand","at":1794583607324},
+ "code": {"file":"negative.js"}
+}

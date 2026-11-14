@@ -115,7 +115,10 @@ function build(p) {
   // card, flat to the screen whatever the camera does, drawn over the parts, one thin ink line from it to a dot on the
   // input it names; the letter in condensed capitals, the value in DM Mono
   const FW = 40, FH = 20, __fQ = new THREE.Quaternion();
-  for (const [fx, fz, nm, ox, oy, oz] of [[-50, -60, 'A', 4, 30, -14], [-56, 63, 'B', -4, 14, 36]]) {
+  // two sets of tags: as in chapter 1, and set in the CPU (channel cpu, chapter 2, comments 210, 211), where A is the near
+  // input, fed by the wire from R1, and B the far one, fed from the instruction's number down from the decoder (x 0)
+  U.flagsC = [];
+  for (const [fx, fz, nm, ox, oy, oz, inCpu] of [[-50, -60, 'A', 4, 30, -14, 0], [-56, 63, 'B', -4, 14, 36, 0], [-56, 63, 'A', 34, 12, 30, 1], [0, -60, 'B', 40, 28, -10, 1]]) {
     const f = new THREE.Group(); f.position.set(fx, 21, fz); g.add(f);
     const over = (m) => { m.material = m.material.clone(); m.material.depthTest = false; m.material.depthWrite = false; m.material.transparent = true; m.renderOrder = 40; m.castShadow = false; m.userData.flat = true; return m; };
     f.add(over(rod([0, 0, 0], [ox, oy, oz], .35, P.ink)));
@@ -137,7 +140,7 @@ function build(p) {
       const pu = (cam.isOrthographicCamera ? 900 * cam.zoom / (cam.top - cam.bottom) : 900 / (2 * Math.max(1e-3, -__fV.applyMatrix4(cam.matrixWorldInverse).z) * Math.tan(cam.fov * Math.PI / 360))) * ws;
       hold.scale.setScalar(26 / (FH * .4 * pu)); hold.updateMatrixWorld(true); f.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); dotM.quaternion.copy(__fQ); dotM.updateMatrixWorld(); };
     face.onBeforeRender = (r, sc, cam) => sync(cam);
-    f.visible = false; U.flags.push({ f, face });
+    f.visible = false; (inCpu ? U.flagsC : U.flags).push({ f, face });
   }
   // the traces: switch → gate (one each), gate → bus → each unit (four lanes), unit → display (four lanes)
   const wIdle = mat(__gWIRE), wHot = glow(P.signal);
@@ -243,9 +246,12 @@ function update(g, p, ch) {
     for (const h of U.hot['out' + u]) h.draw(u === op ? f3 : 0);
   }
   const va = rOn ? rA : Math.round(ch.a ?? -1), vb = rOn ? 1 : Math.round(ch.b ?? -1), vr = rOn ? rA + 1 : Math.round(ch.res ?? -1);
-  [[U.flags[0], va], [U.flags[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99; reink(f.face, { v }); });
+  const inCpu = (ch.cpu ?? 0) > .5, FS = inCpu ? U.flagsC : U.flags;
+  for (const f of inCpu ? U.flags : U.flagsC) f.f.visible = false;
+  [[FS[0], va], [FS[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99; reink(f.face, { v }); });
   reink(U.screen, { v: b > .7 ? vr : -1 });
   const fl = Math.max(0, Math.min(1, ch.flip ?? 0));
   for (const a of U.arrows) { a.visible = fl > .01; a.scale.setScalar(Math.max(.001, ease(fl))); }
-  U.paper.visible = b > .5;
+  // in the CPU diagram no chip-scale dimension lines (comment 211: they overlapped the ALU's name)
+  U.paper.visible = b > .5 && !inCpu;
 }

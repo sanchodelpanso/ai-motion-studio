@@ -8,13 +8,13 @@
 //   node scripts/berlin-takes.mjs frames <take> [t…]    draw a take at moments (seconds into it) → renders/berlin/frames
 //   node scripts/berlin-takes.mjs back                  play the 2D take of scene 1 again (listing@v1)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const BOARD = 'the-blind-photographer-of-berlin';
 const API = process.env.API ?? 'http://127.0.0.1:5845';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const MOTION = path.join(ROOT, 'storyboards/motion', `${BOARD}.json`);
 const OUT = path.join(ROOT, 'renders/berlin/frames');
 const LOOK3D = { library: 'archive-desk', version: 'v1', dim: '3d' };
 const PIC = f => `/scenes/assets/${BOARD}/${f}`;
@@ -141,7 +141,7 @@ const call = async (route, body) => {
 };
 
 function write(keys) {
-  const motion = JSON.parse(readFileSync(MOTION, 'utf8'));
+  const motion = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD);
   motion.look3d = LOOK3D;
   for (const [type, def] of Object.entries(TYPES)) motion.components[type] = { ...def, code: { file: `${type}.js` }, made: { by: 'hand', at: motion.components[type]?.made?.at ?? Date.now() } };
   for (const key of keys) {
@@ -150,7 +150,7 @@ function write(keys) {
     motion.play = { ...motion.play, [seq.scene]: key };
     console.log(`${key}: ${seq.instances.length} nodes · ${seq.clips.length} clips · ${seq.length} s`);
   }
-  writeFileSync(MOTION, JSON.stringify(motion, null, 1));
+  writeGraph(path.join(ROOT, 'storyboards/motion'), BOARD, motion);
 }
 
 async function frames(key, times) {
@@ -167,6 +167,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [cmd, ...args] = process.argv.slice(2);
   if (cmd === 'write') write(args.length ? args : Object.keys(TAKES));
   else if (cmd === 'frames') { const [key, ...ts] = args; await frames(key, ts.length ? ts.map(Number) : [.2, 1.4, 5, 9, 11, 14, 16.8, 18.6, 21]); }
-  else if (cmd === 'back') { const m = JSON.parse(readFileSync(MOTION, 'utf8')); m.play = { ...m.play, listing: 'listing@v1' }; writeFileSync(MOTION, JSON.stringify(m, null, 1)); console.log('listing plays listing@v1'); }
+  else if (cmd === 'back') { const m = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD); m.play = { ...m.play, listing: 'listing@v1' }; writeGraph(path.join(ROOT, 'storyboards/motion'), BOARD, m); console.log('listing plays listing@v1'); }
   else console.log('node scripts/berlin-takes.mjs write [take…] · frames <take> [t…] · back');
 }

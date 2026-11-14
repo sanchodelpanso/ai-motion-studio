@@ -1,0 +1,27 @@
+{
+ "$name": "key-frame-2b-the-dive-through-the-glass",
+ "scene": "seven-languages",
+ "title": "Key frame 2b · The dive through the glass (other opening)",
+ "at": 4,
+ "seq": {
+  "scene": "seven-languages",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[4,4,-30,-28,64,520,14]}},
+   {"id":"phone","type":"phone","about":"The phone.","params":{"explode":[-8,58,-26]},"at":{"y":0,"z":0,"x":0}},
+   {"id":"dot","type":"like","about":"dot","params":{"r":2},"at":{"y":7.6,"z":-30,"x":9}},
+   {"id":"fall","type":"route","about":"The dot's way from the button to the chip.","params":{"points":[[0,0],[0,-6],[28,-34],[28,-20.4]],"col":"signal","r":0.85,"gap":2.4},"at":{"y":2.5,"z":-11.6,"x":-18}},
+   {"id":"t-swift","type":"callout","about":"t-swift","params":{"logo":"swift-logo","word":"Swift","w":44,"d":17,"to":[34,0,4]},"at":{"y":10,"z":-50,"x":-66}},
+   {"id":"t-c","type":"callout","about":"t-c","params":{"logo":"c-logo-2","word":"C","w":32,"d":17,"to":[44,0,0]},"at":{"y":4,"z":-14,"x":-56}}
+  ],
+  "clips": [
+   {"id":"phone-cut","target":"phone","verb":"drive","channel":"cut","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-count","target":"phone","verb":"drive","channel":"count","from":42,"to":42,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-liked","target":"phone","verb":"drive","channel":"liked","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"phone-lit","target":"phone","verb":"drive","channel":"lit","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1794436419427,
+ "ref": "ref-teardown-infographic-switch"
+}

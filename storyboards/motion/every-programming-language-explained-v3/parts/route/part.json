@@ -1,0 +1,20 @@
+{
+ "$name": "route",
+ "about": "A dotted ink line on the paper along points (the like's road from the antenna to an inset), the like's dot riding it.",
+ "size": [100,10],
+ "params": {
+  "points": {"kind":"list","default":[[0,0],[100,0]],"about":"[[x, z], …] from its place"},
+  "col": {"kind":"text","default":"","about":"'' ink, 'signal' orange"},
+  "r": {"kind":"number","default":0.7},
+  "gap": {"kind":"number","default":3.2},
+  "dotR": {"kind":"number","default":2.4}
+ },
+ "channels": {
+  "quiet": {"kind":"number","default":0,"about":"over 0.5 its dots in soft ink (its moment has passed)"},
+  "draw": {"kind":"number","default":1,"about":"how much of the line is drawn, 0 → 1"},
+  "dot": {"kind":"number","default":0,"about":"over 0 the like's dot rides it"},
+  "k": {"kind":"number","default":0,"about":"where the dot is along it, 0 → 1"}
+ },
+ "code": {"file":"route.js"},
+ "made": {"by":"hand","at":1794436413434}
+}

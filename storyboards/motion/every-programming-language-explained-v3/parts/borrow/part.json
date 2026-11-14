@@ -1,0 +1,14 @@
+{
+ "$name": "borrow",
+ "code": {"file":"borrow.js"},
+ "made": {"by":"hand","at":1794440860891},
+ "about": "Rust's rule on the memory row: three thin blue reader lines, or one thick orange writer, a reader stopped short with a red cross, an OWNER tag.",
+ "size": [130,70],
+ "params": {"len":{"kind":"number","default":90}},
+ "channels": {
+  "readers": {"kind":"number","default":0,"about":"three blue reader lines, 0 → 1"},
+  "writer": {"kind":"number","default":0,"about":"one orange writer line, 0 → 1"},
+  "blocked": {"kind":"number","default":0,"about":"over 0.5 a reader stopped short, red cross"},
+  "owner": {"kind":"number","default":0,"about":"over 0.5 the OWNER tag"}
+ }
+}

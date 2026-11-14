@@ -51,7 +51,7 @@ import { ROOT } from './paths.ts';
 import { readLibraryLook } from './look-library-store.ts';
 import { STORYBOARDS_DIR, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { mergeStoryboard, sceneLookOf, type StoryboardDoc } from '../src/storyboard/types.ts';
-import { readMotion } from './motion/store.ts';
+import { readMotion, readMotionFile, writeMotionFile } from './motion/store.ts';
 import type { Regeneration, RegenerationStatus } from '../src/storyboard/regenerate.ts';
 import type { Look2DPaused } from '../src/storyboard/api.ts';
 import { fail, readBody, reply, sameOrigin } from './http.ts';
@@ -547,10 +547,10 @@ export async function undo(c: ChatChange, at?: { scope: string; chat: string }):
     for (const f of [...c.undo.files].reverse()) {
       const file = path.resolve(path.dirname(STORYBOARDS_DIR), f.path);
       if (!file.startsWith(base)) continue;
-      const now = existsSync(file) ? await readFile(file, 'utf8') : null;
+      // the board's graph as one text even when it is kept as files (tools/motion/store.ts)
+      const now = await readMotionFile(file);
       if (now !== await text(f.after)) continue;
-      const was = await text(f.was);
-      if (was === null) await rm(file, { force: true }); else { await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, was); }
+      await writeMotionFile(file, await text(f.was));
     }
   } else if (c.undo.kind === 'theme') {
     const { chapter, was } = c.undo;

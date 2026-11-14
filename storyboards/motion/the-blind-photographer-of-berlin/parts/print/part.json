@@ -1,0 +1,10 @@
+{
+ "$name": "print",
+ "about": "A sepia-toned photographic print of one real archival photo, shown through pic() and never redrawn. It has a scalloped, deckle-edged cream border (#EFE7D4), about 4% of its width, with fine foxing. It lies flat with a soft warm drop shadow (#5A4630 at 35%, down-right) and a slight tilt. Its tones run from deep brown to warm cream, with film grain inside the image.",
+ "size": [400,300],
+ "refs": ["style-reference-archive-collage","archive-look-the-listing"],
+ "params": {"photo":{"kind":"asset","about":"the archival photo it shows"}},
+ "channels": {"in":{"kind":"progress","default":1,"about":"0 not drawn; 1 dropped on the desk and settled"}},
+ "made": {"by":"hand","at":1794583414801},
+ "code": {"file":"print.js"}
+}

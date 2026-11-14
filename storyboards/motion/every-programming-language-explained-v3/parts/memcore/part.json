@@ -1,0 +1,82 @@
+{
+ "$name": "memcore",
+ "about": "Chapter 2's memory and processor, one model for scenes 5–9. A blue memory-module board (four black memory chips, the processor) opens into one linear memory 0x00–0x0F (PROGRAM sage: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D; free rows; DATA charcoal with $likes at 0x0D) and the CPU's block diagram (control unit with program counter, instruction register, decoder and opcode table LOAD ●○ ADD ●● STORE ○● JUMP ○○; registers R0–R3; the ALU slot for the gates node), joined by an address and a data bus to a rail along the memory's edge. Everything that moves rides a wire and lights it. Scene 6: row 0x01 written by hand, one cell of LOAD's row flipped (its address reads 0x0C, the wrong row). Scene 7: the assembler (word slot, card of the four words, gold stamp) left of the memory writes row 0x01; the rows' assembly appears beside them. Scene 8: the list runs on past row 0x8F; JUMP 0x84 in row 0x82 as an arrow in the gutter; two rows inserted at 0x83; the arrow lands on the wrong row; red arrows tangle. Scene 9: another family's control unit as a flat drawing at the upper right, the same eight cells riding a dashed arrow to it and decoding into noise.",
+ "size": [1240,660],
+ "params": {},
+ "channels": {
+  "memhi": {"kind":"progress","default":0,"about":"over 0.5 the memory chips ring coral"},
+  "cpuhi": {"kind":"progress","default":0,"about":"over 0.5 the processor's lid rings coral"},
+  "mopen": {"kind":"progress","default":1,"about":"0 → 1 the memory chips slide off sideways and the memory opens"},
+  "copen": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the processor's lid slides off, the die grows into the block diagram, the board fades into the paper"
+  },
+  "step": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 18 the like's three laps (LOAD, ADD, STORE), six steps each; 18 $likes = 42"
+  },
+  "mc": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 the PROGRAM rows ring as one block; 2 settled: no ring, no lap marks (scene 6 on)"
+  },
+  "many": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 1 the program runs on out of the frame, pushing DATA along, the counter racing; up to 1.6 runs it past row 0x8F (scene 8)"
+  },
+  "phone": {"kind":"progress","default":0,"about":"unused"},
+  "w01": {
+   "kind": "number",
+   "default": 8,
+   "about": "row 0x01's cells present, 0–8: down, they lift out; up, they are pressed in one at a time by hand"
+  },
+  "bad": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 LOAD's last cell flips red, the row is read, the decoder reads LOAD R1 0x0C, 0x0C rides to the wrong row (ringed red), $likes ringed green"
+  },
+  "words": {"kind":"progress","default":0,"about":"0 → 1 the word blocks LOAD, ADD, STORE drop onto the chute"},
+  "asm": {"kind":"progress","default":0,"about":"0 → 1 the assembler rises left of the memory"},
+  "stamp": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0–0.35 ADD hops into the slot; 0.35 its line on the card lights; 0.45–0.62 the stamp presses; 0.6–1 the eight cells hop into row 0x01"
+  },
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 3 rows 0x00, 0x01, 0x02 read in turn, each one's assembly appearing beside it; 3 the words stay"
+  },
+  "jump": {
+   "kind": "progress",
+   "default": 0,
+   "about": "row 0x82 (JUMP 0x84) rings, then 0.2–0.8 a dot runs the gutter arrow to row 0x84, which rings"
+  },
+  "insert": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 0.5 two rows drop in at 0x83 and every row after slides two places down; 0.5 → 1 the moved rows' addresses light one after another"
+  },
+  "wrong": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 0.6 the dot runs the arrow again in red; then 0x84 (now a new row) ringed red, the meant step at 0x86 ringed green"
+  },
+  "knots": {"kind":"progress","default":0,"about":"0 → 1 more red arrows draw across the gutter into a tangle"},
+  "fam": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the other chip family's control unit (a flat drawing turned to the screen) grows in at the upper right"
+  },
+  "xfer": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0–0.3 row 0x01 read and decoded ADD R1 1; 0.3–0.76 its eight cells ride a dashed arrow to the other control unit; 0.75 its switches turn red, its decoder reads noise"
+  }
+ },
+ "code": {"file":"memcore.js"},
+ "made": {"by":"hand","at":1794659262066}
+}

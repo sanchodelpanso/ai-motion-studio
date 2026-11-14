@@ -1,0 +1,17 @@
+{
+ "$name": "clock-card",
+ "about": "The clock: a white card standing on the paper on a bent foot, leaning back, two flap tiles (number and unit) in big black condensed capitals, the real time small at its bottom right. 92 × 50 mm.",
+ "size": [92,26],
+ "params": {
+  "times": {"kind":"list","default":[["1","SECOND","0.3 ns"]],"about":"its readings: [number, unit, real time] each"}
+ },
+ "channels": {
+  "i": {
+   "kind": "number",
+   "default": 0,
+   "about": "which reading (an index into times); between two whole values the tiles flap over to the next"
+  }
+ },
+ "code": {"file":"clock-card.js"},
+ "made": {"by":"hand","at":1794617782015}
+}

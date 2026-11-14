@@ -1,0 +1,28 @@
+{
+ "$name": "compiler",
+ "code": {"file":"compiler.js"},
+ "made": {"by":"hand","at":1794480480435},
+ "about": "The compiler, the C chapter's machine printed on the paper (it stays for the rest of the video): a line in at the left, cut into pieces, hung as a tree, flattened into steps, cells out by two exits; later an EXPAND stage (C++) and a CHECK gate (Rust).",
+ "size": [300,96],
+ "params": {
+  "line": {"kind":"text","default":"likes = likes + 1;"},
+  "tokens": {"kind":"list","default":[]},
+  "steps": {"kind":"list","default":[]},
+  "exits": {"kind":"list","default":[]},
+  "w": {"kind":"number","default":300}
+ },
+ "channels": {
+  "src": {"kind":"number","default":0,"about":"over 0.5 C++'s video.like(); in place of the line"},
+  "dissolve": {"kind":"number","default":-1,"about":"in EXPAND: -1 nothing; 0 the ticks; → 1 the thing dissolved to ADD"},
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 5: the line in, cut, tree, steps, cells out (the stage at work framed orange)"
+  },
+  "extra": {"kind":"number","default":0,"about":"over 0.5 the EXPAND stage (C++)"},
+  "gate": {"kind":"number","default":0,"about":"over 0.5 the CHECK gate (Rust)"},
+  "refuse": {"kind":"number","default":0,"about":"over 0.5 the gate shut, red: nothing leaves"},
+  "pass": {"kind":"number","default":0,"about":"over 0.5 the gate open, green"},
+  "ok": {"kind":"number","default":0,"about":"over 0.5 the exits' cells green"}
+ }
+}

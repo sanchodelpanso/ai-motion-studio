@@ -10,6 +10,7 @@
 //
 // Units are mm on the desk; y is up; the phone lies at the middle, its top toward -z.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -395,7 +396,7 @@ const call = async (route, body) => {
   if (!r.ok) throw new Error(`${route}: ${r.status} ${text.slice(0, 600)}`);
   return JSON.parse(text);
 };
-const motionFile = () => JSON.parse(readFileSync(path.join(ROOT, 'storyboards/motion', `${BOARD}.json`), 'utf8'));
+const motionFile = () => readGraph(path.join(ROOT, 'storyboards/motion'), BOARD);
 /** The types not yet the graph's go with the request as one-offs, their code read from beside the graph. */
 function oneoffsFor(req) {
   const have = motionFile().components ?? {}, used = [...new Set(req.nodes.map(n => n.type))];
@@ -424,9 +425,9 @@ const [cmd, ...names] = process.argv.slice(2);
   else if (cmd === 'probe' || cmd === 'save') { for (const n of pick) await draw(n, cmd === 'save'); }
   else if (cmd === 'types') {
     // the graph's types kept in step with TYPES (about, size, params, channels), their code as it is beside the graph
-    const file = path.join(ROOT, 'storyboards/motion', `${BOARD}.json`), m = motionFile();
+    const m = motionFile();
     for (const [type, t] of Object.entries(TYPES)) if (m.components[type]) m.components[type] = { ...m.components[type], about: t.about, size: t.size, params: t.params, channels: t.channels };
-    writeFileSync(file, JSON.stringify(m, null, 1)); console.log('types in step');
+    writeGraph(path.join(ROOT, 'storyboards/motion'), BOARD, m); console.log('types in step');
   }
   else if (cmd === 'register') {
     // a still holding every type as a one-off, its code then made the graph's (the still is drawn again later in place)
