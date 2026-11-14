@@ -19,8 +19,9 @@ const requests = new Map<string, Activity>();
 const requestLasts = new Map<string, Activity>();
 
 /** Count `work`, answered within a request on `board`, as going on until it settles. It may say what it is doing
- * (`say`: its phase, and the last lines of its log); `more` adds what it works on (its scenes). */
-export async function during<T>(board: string, title: string, work: (say: (line: string) => void) => Promise<T>, more: Partial<Activity> = {}): Promise<T> {
+ * (`say`: its phase, and the last lines of its log), and set its progress once it knows it (`act.progress`); `more`
+ * adds what it works on (its scenes). */
+export async function during<T>(board: string, title: string, work: (say: (line: string) => void, act: Activity) => Promise<T>, more: Partial<Activity> = {}): Promise<T> {
   const started = Date.now(), a: Activity = { id: `${started.toString(36)}${Math.random().toString(36).slice(2, 6)}`, kind: 'request', board, title, started, ...more };
   requests.set(a.id, a);
   const say = (line: string) => { a.phase = line.length > 160 ? `${line.slice(0, 159)}…` : line; a.log = [...(a.log ?? []), line].slice(-8); };
@@ -29,7 +30,7 @@ export async function during<T>(board: string, title: string, work: (say: (line:
     const finished = Date.now();
     requestLasts.set(`${board}\n${title}`, { ...a, finished, seconds: (finished - started) / 1000, ok: !error, ...(error && { error }) });
   };
-  try { const r = await work(say); end(); return r; } catch (e) { end((e as Error).message); throw e; }
+  try { const r = await work(say, a); end(); return r; } catch (e) { end((e as Error).message); throw e; }
 }
 
 export function activityOf(board: string): ActivityStatus {

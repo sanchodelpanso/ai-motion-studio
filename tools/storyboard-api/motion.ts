@@ -645,15 +645,31 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const args = ['--import', 'tsx', 'scripts/model-trip/render-take.ts', board, key, '--from', t.toFixed(4), '--to', (t + 1 / 30).toFixed(4),
       '--engine', engine, '--samples', engine === 'cycles' ? '64' : '48', '--width', '1920', '--exposure', engine === 'cycles' ? '-0.5' : '0', '--out', rel];
     blenderFrame = engine;
+    // counted in the board's activity while it renders (the status bar up top): what it is at, and its samples
+    const name = engine === 'cycles' ? 'Cycles' : 'EEVEE';
     try {
-      const log: string[] = [];
-      const code = await new Promise<number | null>(done => {
+      await during(board, `Rendering a frame in ${name}`, (say, act) => new Promise<void>((done, fail) => {
+        say(`Recording ${key} at ${t.toFixed(2)} s`);
         const p = spawn(process.execPath, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-        p.stdout.on('data', d => log.push(String(d))); p.stderr.on('data', d => log.push(String(d)));
-        p.on('close', done); p.on('error', () => done(-1));
-      });
-      if (code !== 0) return reply(res, 500, { error: `Blender could not render the frame: ${log.join('').slice(-800)}` });
+        const log: string[] = [];
+        let part = '';
+        p.stdout.on('data', d => {
+          log.push(String(d));
+          const lines = (part + d).split('\n'); part = lines.pop() ?? '';
+          for (const l of lines) {
+            const g = /^\[progress\] frame \d+\/\d+ sample (\d+)\/(\d+)/.exec(l);
+            if (g) { if (!act.progress) say(`${name}: rendering`); act.progress = { done: Number(g[1]), of: Number(g[2]), unit: 'samples' }; }
+            else if (l.startsWith('recorded ')) say('Building it in Blender');
+            else if (l.startsWith('[model-trip] keyed')) say(`${name}: rendering`);
+          }
+        });
+        p.stderr.on('data', d => log.push(String(d)));
+        p.on('error', e => fail(e));
+        p.on('close', code => code === 0 ? done() : fail(new Error(`Blender could not render the frame: ${log.join('').slice(-800)}`)));
+      }));   // a request: in the status bar while it renders, no start and end notices (the frame opens by itself)
       return reply(res, 200, { url: `/${rel}/${engine}/0001.png?v=${Date.now()}`, seconds: Math.round((Date.now() - t0) / 100) / 10, t, engine });
+    } catch (e) {
+      return reply(res, 500, { error: (e as Error).message });
     } finally { blenderFrame = null; }
   }
   // The board's map, and where a thing is or what happens at a moment (tools/motion/project-map.ts; `studio map/where/at`)

@@ -30,6 +30,7 @@ const BLENDER = '/Applications/Blender.app/Contents/MacOS/Blender';
 const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) throw new Error(`${path.basename(cmd)} failed: ${(r.stderr || r.stdout).slice(-2000)}`); return r.stdout; };
 
 await mkdir(path.join(dir, 'nodes'), { recursive: true });
+console.log(`[phase] recording ${times.length} frame${times.length === 1 ? '' : 's'}`);
 const t0 = Date.now(), input = await bakeInput(board, key), { page, browser, errors } = await bakePage();
 let rec: { camera: unknown[]; nodes: Record<string, { type: string; model?: string; root?: string; glb?: string; blend?: string; frames: unknown[]; canvases?: Record<string, { i: number; url: string }[]>; sequences?: Record<string, string> }>; times: number[] };
 try {
@@ -67,8 +68,25 @@ if (!skipBlender) {
     await rm(path.join(dir, engine), { recursive: true, force: true });
     const t1 = Date.now();
     const base = ['-b', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure];
-    if (jobs === 1) console.log(run(BLENDER, base).split('\n').filter(l => l.startsWith('[model-trip]')).join('\n'));
-    else {
+    if (jobs === 1) {
+      // Blender's lines as they come: its [model-trip] lines, and its samples as [progress] frame f/F sample s/S
+      // (what the app's status bar shows while one frame renders)
+      const { spawn } = await import('node:child_process');
+      await new Promise<void>((ok, bad) => {
+        const p = spawn(BLENDER, base, { stdio: ['ignore', 'pipe', 'pipe'] });
+        let log = '', part = '';
+        p.stdout.on('data', d => {
+          log += d; const lines = (part + d).split('\n'); part = lines.pop() ?? '';
+          for (const l of lines) {
+            if (l.startsWith('[model-trip]')) console.log(l);
+            const g = /^\[progress\] frame (\d+) sample (\d+)\/(\d+)/.exec(l);   // from blender_take's render_stats hook
+            if (g) console.log(`[progress] frame ${g[1]}/${times.length} sample ${g[2]}/${g[3]}`);
+          }
+        });
+        p.stderr.on('data', d => { log += d; });
+        p.on('close', code => code === 0 ? ok() : bad(new Error(`Blender failed: ${log.split('\n').filter(l => !l.startsWith('[progress]')).join('\n').slice(-2000)}`)));
+      });
+    } else {
       const per = Math.ceil(times.length / jobs), { spawn } = await import('node:child_process');
       await Promise.all(Array.from({ length: jobs }, (_, j) => new Promise<void>((ok, bad) => {
         const s = j * per + 1, e = Math.min(times.length, (j + 1) * per);

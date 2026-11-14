@@ -255,5 +255,16 @@ if START > 1 or END:
 else:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(DIR, f"take-{ENGINE}.blend"))
 t1 = time.time()
+
+
+def progress(stats, *_):
+    """Each render update's samples, for whoever follows the render (render-take passes them to the app's status bar)."""
+    import re
+    m = re.search(r"Sample (\d+)/(\d+)", stats) or re.search(r"Rendering (\d+) / (\d+) samples", stats)
+    if m:
+        print(f"[progress] frame {bpy.context.scene.frame_current} sample {m.group(1)}/{m.group(2)}", flush=True)
+
+
+bpy.app.handlers.render_stats.append(progress)
 bpy.ops.render.render(animation=True)
 say(f"{ENGINE}: rendered {len(REC['times'])} frames at {SAMPLES} samples in {time.time() - t1:.0f} s ({(time.time() - t1) / len(REC['times']):.1f} s a frame)")
