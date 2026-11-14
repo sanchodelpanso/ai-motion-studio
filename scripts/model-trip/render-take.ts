@@ -2,10 +2,13 @@
 // players draw it (the camera; each node's root, opacity and named parts), Blender builds the same world (a model
 // polished in Blender from its .blend, a part drawn by code from its glTF) in the Cream Studio, keys every frame and
 // renders it in Cycles; --webgl draws the same frames in the app's renderer too and lays the two side by side.
-//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--webgl]
+// --engine eevee (or both) renders in EEVEE too; --world desk builds the Archive Desk (the scanned desk under the lamp
+// node's light) instead of the Cream Studio. A canvas that redraws (a page scrolling) is recorded each time it changes
+// and played in Blender as an image sequence.
+//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--webgl]
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, rm, symlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { RENDERS_DIR, ROOT } from '../../tools/paths.ts';
 import { bakeInput, bakePage } from '../world/probe3d.ts';
@@ -15,6 +18,9 @@ const flag = (name: string, d?: string) => { const i = args.indexOf(name); retur
 const bool = (name: string) => { const i = args.indexOf(name); if (i >= 0) args.splice(i, 1); return i >= 0; };
 const from = Number(flag('--from', '0')), to = Number(flag('--to', '4')), fps = Number(flag('--fps', '30'));
 const samples = flag('--samples', '48')!, width = Number(flag('--width', '1920')), webgl = bool('--webgl'), skipBlender = bool('--no-blender');
+// --jobs n runs n Blenders side by side, each on its own stretch of the frames (a small frame leaves the GPU idle
+// while one Blender does its CPU work; each costs a few GB of memory)
+const jobs = Math.max(1, Number(flag('--jobs', '1'))), engineFlag = flag('--engine', 'cycles')!, world = flag('--world', 'studio')!, engines = engineFlag === 'both' ? ['cycles', 'eevee'] : [engineFlag];
 const [board, key] = args;
 if (!board || !key) { console.log('render-take.ts <board> <take> --from s --to s [--fps 30] [--samples 48] [--width 1920] [--webgl] [--no-blender]'); process.exit(1); }
 const dir = path.join(RENDERS_DIR, 'model-trip', board, key.replace(/[@/]/g, '_'));
@@ -24,12 +30,27 @@ const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio:
 
 await mkdir(path.join(dir, 'nodes'), { recursive: true });
 const t0 = Date.now(), input = await bakeInput(board, key), { page, browser, errors } = await bakePage();
-let rec: { camera: unknown[]; nodes: Record<string, { type: string; model?: string; root?: string; glb?: string; blend?: string; frames: unknown[] }>; times: number[] };
+let rec: { camera: unknown[]; nodes: Record<string, { type: string; model?: string; root?: string; glb?: string; blend?: string; frames: unknown[]; canvases?: Record<string, { i: number; url: string }[]>; sequences?: Record<string, string> }>; times: number[] };
 try {
   rec = await page.evaluate(([i, ts]) => window.__world!.record(JSON.parse(i), ts), [JSON.stringify(input), times] as const) as typeof rec;
 } finally { await browser.close(); }
 if (errors.length) console.log('page errors:', errors.slice(0, 3).join(' | '));
+await rm(path.join(dir, 'canvas'), { recursive: true, force: true });
 for (const [id, n] of Object.entries(rec.nodes)) {
+  // each redrawing canvas as an image sequence, one file a frame (a link to the last capture where it did not change)
+  for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
+    const d = path.join(dir, 'canvas', id, mesh), shots: string[] = [];
+    await mkdir(d, { recursive: true });
+    for (const c of caps) {
+      const ext = c.url.startsWith('data:image/png') ? 'png' : 'jpg', f = path.join(d, `cap-${c.i}.${ext}`);
+      await writeFile(f, Buffer.from(c.url.replace(/^data:image\/\w+;base64,/, ''), 'base64')); shots[c.i] = f;
+    }
+    const ext = path.extname(shots.find(Boolean)!);
+    let last = shots.find(Boolean)!;
+    for (let i = 0; i < times.length; i++) { if (shots[i]) last = shots[i]; await symlink(path.basename(last), path.join(d, `${String(i + 1).padStart(4, '0')}${ext}`)); }
+    (n.sequences ??= {})[mesh] = path.relative(dir, path.join(d, `0001${ext}`));
+  }
+  delete n.canvases;
   if (n.glb) { await writeFile(path.join(dir, 'nodes', `${id}.glb`), Buffer.from(n.glb, 'base64')); delete n.glb; }
   if (n.model) {
     const side = path.join(ROOT, n.model.replace(/^\//, '').replace(/\.glb$/, '.json'));
@@ -41,12 +62,27 @@ await writeFile(path.join(dir, 'record.json'), JSON.stringify({ ...rec, fps, boa
 console.log(`recorded ${times.length} frames of ${key} (${Object.keys(rec.nodes).length} nodes) in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
 if (!skipBlender) {
-  await rm(path.join(dir, 'cycles'), { recursive: true, force: true });
-  const t1 = Date.now();
-  const out = run(BLENDER, ['-b', '--factory-startup', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width)]);
-  console.log(out.split('\n').filter(l => l.startsWith('[model-trip]')).join('\n'));
-  run('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(dir, 'cycles', '%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', path.join(dir, 'cycles.mp4')]);
-  console.log(`Cycles: ${times.length} frames in ${((Date.now() - t1) / 1000).toFixed(0)} s → ${path.relative(ROOT, dir)}/cycles.mp4`);
+  for (const engine of engines) {
+    await rm(path.join(dir, engine), { recursive: true, force: true });
+    const t1 = Date.now();
+    const base = ['-b', '--factory-startup', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world];
+    if (jobs === 1) console.log(run(BLENDER, base).split('\n').filter(l => l.startsWith('[model-trip]')).join('\n'));
+    else {
+      const per = Math.ceil(times.length / jobs), { spawn } = await import('node:child_process');
+      await Promise.all(Array.from({ length: jobs }, (_, j) => new Promise<void>((ok, bad) => {
+        const s = j * per + 1, e = Math.min(times.length, (j + 1) * per);
+        const p = spawn(BLENDER, [...base, '--start', String(s), '--end', String(e)], { stdio: ['ignore', 'pipe', 'pipe'] });
+        let log = ''; p.stdout.on('data', d => { log += d; }); p.stderr.on('data', d => { log += d; });
+        p.on('close', code => { if (code === 0) { console.log(log.split('\n').filter(l => l.startsWith('[model-trip]') && l.includes('rendered')).map(l => `${l} (job ${j + 1}: ${s}–${e})`).join('\n')); ok(); } else bad(new Error(`Blender job ${j + 1} failed: ${log.slice(-1500)}`)); });
+      })));
+    }
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(dir, engine, '%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', path.join(dir, `${engine}.mp4`)]);
+    console.log(`${engine}: ${times.length} frames in ${((Date.now() - t1) / 1000).toFixed(0)} s → ${path.relative(ROOT, dir)}/${engine}.mp4`);
+  }
+  if (engines.length > 1) {
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(dir, 'eevee.mp4'), '-i', path.join(dir, 'cycles.mp4'), '-filter_complex', '[0][1]hstack', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', path.join(dir, 'eevee-vs-cycles.mp4')]);
+    console.log(`→ ${path.relative(ROOT, dir)}/eevee-vs-cycles.mp4 (EEVEE left, Cycles right)`);
+  }
 }
 if (webgl) {
   const api = process.env.API ?? 'http://127.0.0.1:5845';

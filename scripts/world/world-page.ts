@@ -284,10 +284,15 @@ async function partExport(id: string, t: number) {
  * drawn by code (not a model with a .blend), its model as glTF (root at identity, names kept). three.js axes.
  */
 async function recordTake(times: number[]) {
-  const nodes: Record<string, { type: string; model?: string; root?: string; glb?: string; frames: { m: number[]; a: number; parts: Record<string, number[]> }[] }> = {}, camera: { m: number[]; fov: number; ortho: number }[] = [];
+  type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number> }[]; canvases?: Record<string, { i: number; url: string }[]> };
+  const nodes: Record<string, Rec> = {}, camera: { m: number[]; fov: number; ortho: number }[] = [];
   const b64 = (u: Uint8Array) => { let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s2); };
   const opacity = (o: THREE.Object3D) => { let a = 0, n = 0; o.traverse(m => { const mesh = m as THREE.Mesh; if (!mesh.isMesh) return; let seen = mesh.visible; for (let p = mesh.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; for (const x of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) { a += seen ? (x.userData.base !== undefined ? x.opacity / (x.userData.base || 1) : x.opacity) : 0; n++; } }); return n ? a / n : 0; };
-  for (const t of times) {
+  // a mesh printed from a canvas that redraws (a page scrolling, a pencil mark going on): its canvas each time it
+  // changes, so Blender plays it as an image sequence (a canvas seen once is its first look in the glTF)
+  const canvasMeshes = (o: THREE.Object3D) => { const out: THREE.Mesh[] = []; o.traverse(n => { const m = n as THREE.Mesh; const map = m.isMesh && !Array.isArray(m.material) ? (m.material as THREE.MeshStandardMaterial).map : null; if (map && (map as THREE.CanvasTexture).isCanvasTexture) out.push(m); }); return out; };
+  const seenVersion = new Map<THREE.Texture, number>();
+  for (const [i, t] of times.entries()) {
     const state = await at(t);
     r!.scene.updateMatrixWorld(true);
     const cam = r!.camera as THREE.PerspectiveCamera & THREE.OrthographicCamera;
@@ -298,7 +303,15 @@ async function recordTake(times: number[]) {
         const model = typeof l.params.model === 'string' && l.params.model ? l.params.model : undefined;
         // the root: what the type marks as its model's root (userData.modelRoot: the GLB's root once it has loaded)
         const root: THREE.Object3D = model ? (o.userData.modelRoot as THREE.Object3D | undefined) ?? o : o;
-        const e = nodes[l.id] ??= { type: l.type, ...(model && { model, root: root.name }), frames: [] };
+        let e = nodes[l.id];
+        if (!e) {
+          e = nodes[l.id] = { type: l.type, params: l.params, ...(model && { model, root: root.name }), frames: [] };
+          // each canvas-printed mesh a name of its own (a print's group and its printed face were both "print", so
+          // their motion was keyed onto one), before the glTF copy is taken
+          if (!model) canvasMeshes(o).forEach((m, k) => { m.name = `canvas-${k}`; });
+        }
+        // a node that shows only later (or has gone) has a frame at every moment, hidden where it is not
+        while (e.frames.length < i) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
         if (!model && !e.glb) {
           const copy = o.clone(true); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = l.id;
           copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) x.opacity = x.userData.base; });
@@ -307,12 +320,23 @@ async function recordTake(times: number[]) {
         }
         const parts: Record<string, number[]> = {};
         root.traverse(n => { if (n === root || !n.name || !n.parent) return; parts[n.name] = n.matrix.elements.slice(); if (!n.matrixAutoUpdate) n.updateMatrix(); });
-        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? opacity(o) : 0, parts });
+        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? opacity(o) : 0, parts, ch: { ...(l as unknown as { ch: Record<string, number> }).ch } });
+        if (!model) for (const m of canvasMeshes(o)) {
+          const mat = m.material as THREE.MeshStandardMaterial, tex = mat.map as THREE.CanvasTexture;
+          if (seenVersion.get(tex) === tex.version) continue;
+          seenVersion.set(tex, tex.version);
+          const see = mat.alphaTest > 0 || mat.transparent, src = tex.image as HTMLCanvasElement;
+          // turned upside down as the glTF exporter turns a flipY texture, so the sequence lies as its first look did
+          const cv = document.createElement('canvas'); cv.width = src.width; cv.height = src.height;
+          const cx = cv.getContext('2d')!; if (tex.flipY) { cx.translate(0, cv.height); cx.scale(1, -1); } cx.drawImage(src, 0, 0);
+          ((e.canvases ??= {})[m.name] ??= []).push({ i, url: see ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', .92) });
+        }
       }
       for (const k of l.children as typeof l[]) walk(k);
     };
     for (const l of state.layers) walk(l as never);
   }
+  for (const e of Object.values(nodes)) while (e.frames.length < times.length) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
   for (const e of Object.values(nodes)) {
     const obj = (e as unknown as { obj?: THREE.Object3D }).obj;
     if (obj) { e.glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(obj, { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer)); delete (e as unknown as { obj?: THREE.Object3D }).obj; }

@@ -3,7 +3,10 @@ The Blender round trip, step 3 (Blender's half): a recorded take (render-take.ts
 rendered in Cycles. A node with a model polished in Blender comes from its .blend (the GLB the app plays is that
 .blend's export, so the parts and their names match); a node drawn by code comes from its glTF. Every frame keys the
 camera, each node's root (world), its named parts (each relative to its parent) and its opacity.
-  blender -b --factory-startup --python scripts/model-trip/blender_take.py -- <dir> [--samples 48] [--width 1920]
+  blender -b --factory-startup --python scripts/model-trip/blender_take.py -- <dir> [--samples 48] [--width 1920] [--engine cycles|eevee] [--world studio|desk]
+--world desk is the Archive Desk (library/looks3d/archive-desk): the take's millimetres as metres / 1000, the scanned
+desk, and the lamp node's light rebuilt as mtlib.desk_lamp, its energy keyed from its "on" channel. A canvas recorded as
+an image sequence (a page that scrolls) plays as one; a node's "glow" channel keys its emission.
 """
 import json
 import math
@@ -20,7 +23,11 @@ import mtlib  # noqa: E402
 argv = sys.argv[sys.argv.index("--") + 1:]
 DIR = os.path.abspath(argv[0])
 opt = lambda name, d: type(d)(argv[argv.index(name) + 1]) if name in argv else d  # noqa: E731
-SAMPLES, WIDTH = opt("--samples", 48), opt("--width", 1920)
+SAMPLES, WIDTH, ENGINE, WORLD = opt("--samples", 48), opt("--width", 1920), opt("--engine", "cycles"), opt("--world", "studio")
+START, END = opt("--start", 1), opt("--end", 0)   # a part of the frames, for renders run side by side (render-take --jobs)
+K = .001 if WORLD == "desk" else 1.0   # the desk's millimetres as Blender's metres
+S = Matrix.Scale(K, 4)
+LAMPS = {"desk-lamp-3d"}   # nodes that are light, rebuilt in Blender rather than imported
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REC = json.load(open(os.path.join(DIR, "record.json")))
 t0 = time.time()
@@ -40,6 +47,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 built = {}
 for nid, n in REC["nodes"].items():
+    if WORLD == "desk" and n["type"] in LAMPS:
+        continue
     before = set(bpy.data.objects)
     if n.get("blend"):
         with bpy.data.libraries.load(os.path.join(ROOT, n["blend"]), link=False) as (src, dst):
@@ -64,14 +73,55 @@ for nid, n in REC["nodes"].items():
                 if slot.material is not None:
                     slot.material = copies.setdefault(slot.material.name, slot.material.copy())
     root = parts.get(n.get("root") or nid) or next(o for o in new if o.parent is None)
-    for o in [root] + [parts[p] for p in parts if p in n["frames"][0]["parts"]]:
+    named = set().union(*[set(f["parts"]) for f in n["frames"]])
+    for o in [root] + [parts[p] for p in parts if p in named]:
         o.rotation_mode = "QUATERNION"
+    # a canvas that redraws plays as its recorded image sequence, wherever its first look was used (colour, emission)
+    for mesh, first in (n.get("sequences") or {}).items():
+        o = parts.get(mesh)
+        if o is None or o.type != "MESH":
+            say(f"{nid}: no mesh {mesh} for its canvas sequence"); continue
+        seq = bpy.data.images.load(os.path.join(DIR, first)); seq.source = "SEQUENCE"
+        for slot in o.material_slots:
+            nodes = slot.material.node_tree.nodes if slot.material and slot.material.use_nodes else []
+            # the canvas is the picture behind Base Color (the paper's normal map must stay the paper's)
+            bsdf = next((x for x in nodes if x.type == "BSDF_PRINCIPLED"), None)
+            def source(sock, depth=0):
+                for l in (sock.links if sock is not None else []):
+                    if l.from_node.type == "TEX_IMAGE":
+                        return l.from_node.image
+                    if depth < 4:
+                        for inp in l.from_node.inputs:
+                            got = source(inp, depth + 1)
+                            if got is not None:
+                                return got
+                return None
+            canvas = source(bsdf.inputs["Base Color"]) if bsdf is not None else None
+            for node in nodes:
+                if node.type == "TEX_IMAGE" and canvas is not None and node.image == canvas:
+                    node.image = seq
+                    node.image_user.frame_duration = len(REC["times"]); node.image_user.frame_start = 1; node.image_user.frame_offset = 0
+                    node.image_user.use_auto_refresh = True
     built[nid] = {"root": root, "parts": parts, "mats": list(copies.values()), "all": new}
 say(f"built {len(built)} nodes: " + ", ".join(f"{k} ({len(v['all'])})" for k, v in built.items()))
 
-mtlib.studio()
 cam = mtlib.orbit_camera([0, 0, 0], 36, 34, 600, 24, WIDTH, round(WIDTH * 9 / 16))
-cam.data.clip_start, cam.data.clip_end = .5, 2e5
+lamp = None
+if WORLD == "desk":
+    # the scanned desk (the look's woodTile, woodTint, its grain across), and the lamp node's light
+    bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
+    desk = bpy.context.object; desk.name = "desk"; desk.rotation_euler[2] = math.pi / 2
+    mtlib.paint(desk, mtlib.library_material("desk-wood", "desk-wood", tile_mm=[1100, 1100], tint="#b39478", bump=.35))
+    ln = next((n for n in REC["nodes"].values() if n["type"] in LAMPS), None)
+    if ln is not None:
+        p = ln.get("params") or {}
+        b = lambda v: (v[0] * K, -v[2] * K, v[1] * K)   # noqa: E731  three.js mm to Blender m
+        lamp = mtlib.desk_lamp(target=b(p.get("to", [0, 0, 0])), at=b(p.get("from", [60, 1100, -380])), power=95 * (p.get("power", 2.4) / 2.4),
+                               kelvin=3100, cone=p.get("cone", 42), blend=1, radius=.05, haze=.05, dust=450, fill=0, dust_glow=.05)
+    cam.data.clip_start, cam.data.clip_end = .01, 100
+else:
+    mtlib.studio()
+    cam.data.clip_start, cam.data.clip_end = .5, 2e5
 fps = REC["fps"]
 scene.render.fps = fps
 scene.frame_start, scene.frame_end = 1, len(REC["times"])
@@ -84,7 +134,9 @@ def key(o, f):
 for i in range(len(REC["times"])):
     f = i + 1
     c = REC["camera"][i]
-    cam.matrix_world = C @ m4(c["m"])   # a camera's own axes are the same in both (it looks down its -z)
+    cm = C @ m4(c["m"])   # a camera's own axes are the same in both (it looks down its -z)
+    cm.translation = cm.translation * K
+    cam.matrix_world = cm
     cam.rotation_mode = "QUATERNION"
     key(cam, f)
     if c["fov"]:
@@ -94,8 +146,20 @@ for i in range(len(REC["times"])):
         st = fr[min(i, len(fr) - 1)] if len(fr) == len(REC["times"]) else None
         if st is None:
             continue
-        b["root"].matrix_world = C @ m4(st["m"]) @ Ci
+        if st["m"] is None:   # not shown yet, or gone
+            for o in b["all"]:
+                o.hide_render = True
+                o.keyframe_insert("hide_render", frame=f)
+            continue
+        b["root"].matrix_world = S @ C @ m4(st["m"]) @ Ci
         key(b["root"], f)
+        glow = (st.get("ch") or {}).get("glow")
+        if glow is not None:
+            for m in b["mats"]:
+                bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
+                if bsdf is not None and bsdf.inputs["Emission Color"].links:
+                    bsdf.inputs["Emission Strength"].default_value = glow * 1.6
+                    bsdf.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
         for name, e in st["parts"].items():
             o = b["parts"].get(name)
             if o is not None and o is not b["root"]:
@@ -111,6 +175,15 @@ for i in range(len(REC["times"])):
                 if bsdf is not None:
                     bsdf.inputs["Alpha"].default_value = a
                     bsdf.inputs["Alpha"].keyframe_insert("default_value", frame=f)
+    # the lamp: its energy from the lamp node's "on", stuttering as the filament catches (as desk-lamp-3d does)
+    if lamp is not None:
+        ln = next(n for n in REC["nodes"].values() if n["type"] in LAMPS)
+        on = max(0, min(1, (ln["frames"][i].get("ch") or {}).get("on", 1)))
+        stutter = 1 - .55 * max(0, math.sin(on * math.pi * 3.2)) * (1 - on) if 0 < on < 1 else 1
+        if "full" not in lamp:
+            lamp["full"] = lamp.data.energy
+        lamp.data.energy = lamp["full"] * (0 if on <= 0 else min(1, on * 1.6) * stutter)
+        lamp.data.keyframe_insert("energy", frame=f)
 # hold every key (no easing between frames: the take already eased them)
 for o in bpy.data.objects:
     ad = o.animation_data
@@ -121,9 +194,31 @@ for o in bpy.data.objects:
 say(f"keyed {len(REC['times'])} frames at {fps} fps in {time.time() - t0:.1f} s")
 
 mtlib.cycles(SAMPLES)
-scene.render.filepath = os.path.join(DIR, "cycles", "")
+# the GPU kept busy between frames: the scene, its BVH and its textures stay on it (a small frame was mostly the CPU
+# building them again), and the denoiser runs there too
+scene.render.use_persistent_data = True
+try:
+    scene.cycles.denoising_use_gpu = True
+except AttributeError:
+    pass
+if WORLD == "desk":
+    scene.view_settings.view_transform = "AgX"; scene.view_settings.look = "AgX - Medium High Contrast"; scene.view_settings.exposure = -.3
+    scene.cycles.volume_step_rate = 4
+if ENGINE == "eevee":
+    scene.render.engine = "BLENDER_EEVEE"
+    ee = scene.eevee
+    for k, v in (("taa_render_samples", max(16, SAMPLES)), ("use_raytracing", True), ("use_shadows", True), ("volumetric_start", .05), ("volumetric_end", 4.0),
+                 ("volumetric_tile_size", "4"), ("volumetric_samples", 96), ("use_volumetric_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 8)):
+        try:
+            setattr(ee, k, v)
+        except (AttributeError, TypeError) as e:
+            say(f"eevee: {k}: {e}")
+scene.render.filepath = os.path.join(DIR, ENGINE, "")
 scene.render.image_settings.file_format = "PNG"
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(DIR, "take.blend"))
+if START > 1 or END:
+    scene.frame_start, scene.frame_end = START, END or len(REC["times"])
+else:
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(DIR, f"take-{ENGINE}.blend"))
 t1 = time.time()
 bpy.ops.render.render(animation=True)
-say(f"rendered {len(REC['times'])} frames at {SAMPLES} samples in {time.time() - t1:.0f} s ({(time.time() - t1) / len(REC['times']):.1f} s a frame)")
+say(f"{ENGINE}: rendered {len(REC['times'])} frames at {SAMPLES} samples in {time.time() - t1:.0f} s ({(time.time() - t1) / len(REC['times']):.1f} s a frame)")

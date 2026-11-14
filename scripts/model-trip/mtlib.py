@@ -271,7 +271,7 @@ def print_material(name, pid, base=None, base_tile_mm=None, bump=.6, rough=.8, t
 # shallow depth of field, as an archive desk at night is lit.
 
 def desk_lamp(target=(0, 0, 0), at=(0.12, 0.42, 1.25), power=320, kelvin=2700, cone=48, blend=.75, radius=.06,
-              haze=.12, dust=500, fill=.03, seed=3):
+              haze=.12, dust=500, fill=.03, seed=3, dust_glow=.4):
     """
     A spot at `at` (metres, Blender axes) aimed at `target`, `cone` degrees wide with a soft edge (blend) and a bulb
     `radius` across; a black world with `haze` (the beam's scatter per metre) and `dust` motes inside the beam; `fill`
@@ -282,9 +282,8 @@ def desk_lamp(target=(0, 0, 0), at=(0.12, 0.42, 1.25), power=320, kelvin=2700, c
     tgt, src = Vector(target), Vector(at)
     data = bpy.data.lights.new("desk-lamp", "SPOT")
     data.energy = power; data.spot_size = math.radians(cone); data.spot_blend = blend; data.shadow_soft_size = radius
-    data.use_nodes = True
-    bb = data.node_tree.nodes.new("ShaderNodeBlackbody"); bb.inputs["Temperature"].default_value = kelvin
-    data.node_tree.links.new(bb.outputs["Color"], data.node_tree.nodes["Emission"].inputs["Color"])
+    # its warmth on the light itself (EEVEE ignores a light's node tree, so a Blackbody node left it white there)
+    data.use_temperature = True; data.temperature = kelvin
     lamp = bpy.data.objects.new("desk-lamp", data); scene.collection.objects.link(lamp)
     lamp.location = src; lamp.rotation_euler = (tgt - src).to_track_quat("-Z", "Y").to_euler()
     # a black room, the air faintly hazed so the beam shows
@@ -309,7 +308,7 @@ def desk_lamp(target=(0, 0, 0), at=(0.12, 0.42, 1.25), power=320, kelvin=2700, c
             bmesh.ops.create_icosphere(bm, subdivisions=1, radius=s, matrix=__import__("mathutils").Matrix.Translation(p))
         me = bpy.data.meshes.new("dust"); bm.to_mesh(me); bm.free()
         d = bpy.data.objects.new("dust", me); scene.collection.objects.link(d)
-        paint(d, principled("dust", base="#f3e6cc", rough=.9, emission="#ffd9a0", emission_strength=.4))
+        paint(d, principled("dust", base="#f3e6cc", rough=.9, emission="#ffd9a0", emission_strength=dust_glow))
     if fill > 0 and scene.camera:
         f = bpy.data.lights.new("fill", "AREA"); f.energy = fill * 100; f.size = 1.5; f.color = (.75, .82, 1)
         fo = bpy.data.objects.new("fill", f); scene.collection.objects.link(fo)
