@@ -159,7 +159,14 @@ for d in X["materials"]:
                     mx.inputs["A"].default_value = base.default_value
                 nt.links.new(at.outputs["Color"], mx.inputs["B"]); nt.links.new(mx.outputs["Result"], base)
             icols += 1 if targets else 0
-say(f"materials: {bumped} bump maps, {additive} additive glows, {icols} instance-coloured")
+# a shape that only casts shadow in the player (the look's window): unseen by the camera and in reflections, its shadow kept
+shadow_only = {d["name"] for d in X["materials"] if d.get("shadowOnly")}
+hidden = 0
+for ob in bpy.data.objects:
+    if ob.type == "MESH" and any(s.material and s.material.name.split(".")[0] in shadow_only for s in ob.material_slots):
+        ob.visible_camera = False; ob.visible_diffuse = False; ob.visible_glossy = False; ob.visible_transmission = False; ob.visible_volume_scatter = False
+        hidden += 1
+say(f"materials: {bumped} bump maps, {additive} additive glows, {icols} instance-coloured, {hidden} shadow-only")
 
 # --- camera -----------------------------------------------------------------------------------------------------------
 cm = X["camera"]

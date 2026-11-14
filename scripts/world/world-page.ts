@@ -18,6 +18,7 @@ import { Renderer3D, compile3D, look3dSource, modelsLoading, modelsReady } from 
 import type { Frames3DInput } from '../../src/mg/render3d-page.ts';
 import { solveTiming } from '../../src/mg/time.ts';
 import { loadAssetImages } from '../../src/storyboard/asset-images.ts';
+import { loadFixedWidths } from '../../src/fonts.ts';
 
 let r: Renderer3D | null = null, input: Frames3DInput | null = null, timing: ReturnType<typeof solveTiming> | null = null;
 const all = () => ({ ...KIT_DEFS, ...input!.defs });
@@ -27,7 +28,7 @@ async function load(i: Frames3DInput) {
   input = i;
   if (i.assets) await loadAssetImages({ assets: i.assets });
   // the fonts parts print with, loaded before anything draws on a canvas (a canvas falls back to Arial otherwise)
-  await Promise.all(['500', '600', '700', '800'].map(w => document.fonts.load(`${w} 20px "Archivo Variable"`))).catch(() => undefined);
+  await Promise.all([...['500', '600', '700', '800'].map(w => document.fonts.load(`${w} 20px "Archivo Variable"`)), loadFixedWidths()]).catch(() => undefined);
   const canvas = document.createElement('canvas');
   canvas.width = i.width ?? 480; canvas.height = i.height ?? 270;
   timing = i.laid && i.solved ? { laid: new Map(i.laid), solved: new Map(i.solved), dropped: [] } : solveTiming(i.seq);
@@ -178,7 +179,7 @@ async function gpuStill(o: GpuOpts) {
 // the camera and the lights go in the sidecar.
 type WorldExtras = {
   t: number;
-  materials: { name: string; kind: string; additive: boolean; color: number[]; opacity: number; bump?: number; bumpScale?: number; instanceColor?: boolean; toneMapped: boolean; doubleSided: boolean }[];
+  materials: { name: string; kind: string; additive: boolean; color: number[]; opacity: number; bump?: number; bumpScale?: number; instanceColor?: boolean; toneMapped: boolean; doubleSided: boolean; shadowOnly?: boolean }[];
   textures: { w: number; h: number; flipY: boolean; repeat: [number, number]; offset: [number, number] }[];
   instanced: { name: string; count: number; colors: boolean; node: string }[];
   camera: { position: number[]; quaternion: number[]; fov: number; aspect: number; near: number; far: number };
@@ -213,7 +214,9 @@ async function worldExport(t: number) {
       c = m.clone(); c.name = n; names.set(m, c);
       const s = m as THREE.MeshStandardMaterial & { bumpMap?: THREE.Texture; bumpScale?: number };
       mats.push({ name: n, kind: (m as THREE.MeshBasicMaterial).isMeshBasicMaterial ? 'unlit' : (m as THREE.MeshLambertMaterial).isMeshLambertMaterial ? 'lambert' : 'lit',
-        additive: m.blending === THREE.AdditiveBlending, color: lin(s.color), opacity: m.opacity, bump: texOf(s.bumpMap), bumpScale: s.bumpScale, instanceColor: instColor, toneMapped: m.toneMapped, doubleSided: m.side === THREE.DoubleSide });
+        additive: m.blending === THREE.AdditiveBlending, color: lin(s.color), opacity: m.opacity, bump: texOf(s.bumpMap), bumpScale: s.bumpScale, instanceColor: instColor, toneMapped: m.toneMapped, doubleSided: m.side === THREE.DoubleSide,
+        // a shape that only casts shadow (the look's window): never drawn, its shadow kept
+        ...(m.colorWrite === false && { shadowOnly: true }) });
     }
     return c;   // (one copy per material, so the glTF has each once)
   };
