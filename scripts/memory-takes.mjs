@@ -254,7 +254,7 @@ const TAKES = {
       track(id, 'at.y', [[tc - .05, 26], [tc + .4, 0, 'eout']]);
     }
     track('times', 'at.a', [[tYear + .6, 0], [tYear + 1.8, 1, 'eio'], [CUT - .001, 1], [CUT, 0]]);
-    drv('disk', 'lid', 0, 2, 2, .01, 'linear');   // its lid off from the start
+    track('disk', 'lid', [[0, 2], [L, 2]]);   // its lid off from the start
     track('disk', 'spin', [[0, 0], [L, 1.5 * L]]);
 
     // ── the wait: the whole ladder, every shape pale; the strip under the core; then they light from the near end ──

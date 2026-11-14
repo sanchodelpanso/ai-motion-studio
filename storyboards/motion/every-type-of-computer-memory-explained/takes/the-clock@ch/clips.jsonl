@@ -10,7 +10,7 @@
 {"id":"tag-disk-ata-k10","target":"tag-disk","verb":"keys","channel":"at.a","keys":[[0,0],[0.497082,0],[0.507888,1,"eout"],[0.597498,1],[0.597525,0]],"start":{"at":0},"length":37.016,"by":"hand","moment":"at-0"}
 {"id":"tag-disk-aty-k11","target":"tag-disk","verb":"keys","channel":"at.y","keys":[[0,26],[0.497082,26],[0.509239,0,"eout"]],"start":{"at":0},"length":37.016,"by":"hand","moment":"at-0"}
 {"id":"times-ata-k12","target":"times","verb":"keys","channel":"at.a","keys":[[0,0],[0.514642,0],[0.547061,1,"eio"],[0.597498,1],[0.597525,0]],"start":{"at":0},"length":37.016,"by":"hand","moment":"at-0"}
-{"id":"disk-lid-d13","target":"disk","verb":"drive","channel":"lid","from":2,"to":2,"start":{"at":0},"length":0.01,"ease":"linear","by":"hand","moment":"at-0.00"}
+{"id":"disk-lid-k13","target":"disk","verb":"keys","channel":"lid","keys":[[0,2],[1,2]],"start":{"at":0},"length":37.016,"by":"hand","moment":"at-0"}
 {"id":"disk-spin-k14","target":"disk","verb":"keys","channel":"spin","keys":[[0,0],[1,55.524]],"start":{"at":0},"length":37.016,"by":"hand","moment":"at-0"}
 {"id":"cache-pale-k15","target":"cache","verb":"keys","channel":"pale","keys":[[0,0],[0.597498,0],[0.597525,1]],"start":{"at":0},"length":37.016,"by":"hand","moment":"at-0"}
 {"id":"ram-pale-k16","target":"ram","verb":"keys","channel":"pale","keys":[[0,0],[0.597498,0],[0.597525,1]],"start":{"at":0},"length":37.016,"by":"hand","moment":"at-0"}

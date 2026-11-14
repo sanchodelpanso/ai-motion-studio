@@ -29,6 +29,9 @@ import { codePart } from '../chat/code-read.ts';
 import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
 import { durationOf, type StoryboardDoc } from '../../src/storyboard/types.ts';
 
+/** The engine of the Blender frame rendering now, if one is (one at a time: each is a whole Blender). */
+let blenderFrame: string | null = null;
+
 /** The take that plays a scene when it spans several scenes (one shot through them), if one does. */
 async function shotOf(board: string, scene: string): Promise<{ key: string; span: string[] } | null> {
   const motion = await readMotion(board), key = motion?.play?.[scene], span = key ? motion?.sequences[key]?.span : undefined;
@@ -61,6 +64,10 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *   POST  /api/storyboards/<name>/motion/<key>/frames     {times?, width?}: a take drawn as the players draw it, at those
  *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}],
  *                                                         warnings?}: warnings name parts drawn with their last good code
+ *   POST  /api/storyboards/<name>/motion/<key>/blender-frame  {t, engine: cycles | eevee}: one frame of a 3D take rendered
+ *                                                         in Blender (scripts/model-trip/render-take.ts, its own folder
+ *                                                         under renders/model-trip/<board>/frames): {url, seconds}; one at
+ *                                                         a time (409 while one renders)
  *   GET   /api/storyboards/<name>/motion/map               the board's map: each scene's take, clips file and parts; each
  *                                                         part's files, functions by line, channels and who drives them;
  *                                                         what holds (shots, spans out of step): {full, short}
@@ -620,6 +627,34 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true });
     const warnings = codeFallbacks(board);
     return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }) })), ...(warnings.length && { warnings }) });
+  }
+  // One frame of a 3D take in Blender, Cycles or EEVEE (the round trip's render-take, one frame long, in a folder of its own)
+  const bf = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/blender-frame$/.exec(url);
+  if (bf) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const board = decodeURIComponent(bf[1]), key = decodeURIComponent(bf[2]), motion = await readMotion(board), seq = motion?.sequences[key];
+    if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
+    if (seq.dim !== '3d') return reply(res, 400, { error: 'Only a 3D take renders in Blender.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { t?: unknown; engine?: unknown };
+    const engine = body.engine === 'cycles' || body.engine === 'eevee' ? body.engine : null;
+    if (typeof body.t !== 'number' || !(body.t >= 0) || !engine) return reply(res, 400, { error: 'Send {t: seconds on the take\'s clock, engine: "cycles" | "eevee"}.' });
+    if (blenderFrame) return reply(res, 409, { error: `A ${blenderFrame} frame is rendering in Blender; wait for it.` });
+    const t = Math.max(0, Math.min(body.t, seq.length - 1 / 30)), t0 = Date.now();
+    const rel = path.join('renders/model-trip', board, 'frames', `${key.replace(/[@/]/g, '_')}-${t.toFixed(2)}s-${engine}`);
+    // the studio's exposure as the chapter renders found it: Cycles reads brighter than the players on white paper, EEVEE not
+    const args = ['--import', 'tsx', 'scripts/model-trip/render-take.ts', board, key, '--from', t.toFixed(4), '--to', (t + 1 / 30).toFixed(4),
+      '--engine', engine, '--samples', engine === 'cycles' ? '64' : '48', '--width', '1920', '--exposure', engine === 'cycles' ? '-0.5' : '0', '--out', rel];
+    blenderFrame = engine;
+    try {
+      const log: string[] = [];
+      const code = await new Promise<number | null>(done => {
+        const p = spawn(process.execPath, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+        p.stdout.on('data', d => log.push(String(d))); p.stderr.on('data', d => log.push(String(d)));
+        p.on('close', done); p.on('error', () => done(-1));
+      });
+      if (code !== 0) return reply(res, 500, { error: `Blender could not render the frame: ${log.join('').slice(-800)}` });
+      return reply(res, 200, { url: `/${rel}/${engine}/0001.png?v=${Date.now()}`, seconds: Math.round((Date.now() - t0) / 100) / 10, t, engine });
+    } finally { blenderFrame = null; }
   }
   // The board's map, and where a thing is or what happens at a moment (tools/motion/project-map.ts; `studio map/where/at`)
   const mp = /^\/api\/storyboards\/([^/]+)\/motion\/(map|where|at)$/.exec(url);

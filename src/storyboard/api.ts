@@ -199,6 +199,9 @@ export const motionApi = {
   view: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion`).then(r => json<MotionView>(r)),
   /** The board's takes in short: each one's scene, the scenes it spans when it is one shot, and those it plays. */
   takes: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/takes`).then(r => json<{ takes: { key: string; scene: string; dim: '2d' | '3d'; span?: string[]; plays: string[] }[] }>(r)),
+  /** One frame of a 3D take rendered in Blender (Cycles or EEVEE); answers once it is drawn (seconds to a minute). */
+  blenderFrame: (board: string, key: string, t: number, engine: 'cycles' | 'eevee') => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(key)}/blender-frame`, send('POST', { t, engine }))
+    .then(r => json<{ url: string; seconds: number; t: number; engine: string }>(r)),
   source: (board: string, scene: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(scene)}/source`).then(r => json<{ source: string; missing: string[] }>(r)),
   /** The sequence agent writes a scene as a new take; answers once it is saved (a minute or two). */
   write: (board: string, scene: string, fresh: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, fresh }))

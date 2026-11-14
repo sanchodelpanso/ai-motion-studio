@@ -5,7 +5,7 @@
 // --engine eevee (or both) renders in EEVEE too; --world desk builds the Archive Desk (the scanned desk under the lamp
 // node's light) instead of the Cream Studio. A canvas that redraws (a page scrolling) is recorded each time it changes
 // and played in Blender as an image sequence.
-//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--webgl]
+//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--out dir] [--webgl]
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, rm, symlink, writeFile } from 'node:fs/promises';
@@ -23,7 +23,8 @@ const samples = flag('--samples', '48')!, width = Number(flag('--width', '1920')
 const exposure = flag('--exposure', '0')!, jobs = Math.max(1, Number(flag('--jobs', '1'))), engineFlag = flag('--engine', 'cycles')!, world = flag('--world', 'studio')!, engines = engineFlag === 'both' ? ['cycles', 'eevee'] : [engineFlag];
 const [board, key] = args;
 if (!board || !key) { console.log('render-take.ts <board> <take> --from s --to s [--fps 30] [--samples 48] [--width 1920] [--webgl] [--no-blender]'); process.exit(1); }
-const dir = path.join(RENDERS_DIR, 'model-trip', board, key.replace(/[@/]/g, '_'));
+// --out: a folder of its own (one frame rendered from the app must not touch a whole take's render)
+const out = flag('--out'), dir = out ? path.resolve(ROOT, out) : path.join(RENDERS_DIR, 'model-trip', board, key.replace(/[@/]/g, '_'));
 const times = Array.from({ length: Math.round((to - from) * fps) }, (_, i) => +(from + i / fps).toFixed(4));
 const BLENDER = '/Applications/Blender.app/Contents/MacOS/Blender';
 const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) throw new Error(`${path.basename(cmd)} failed: ${(r.stderr || r.stdout).slice(-2000)}`); return r.stdout; };

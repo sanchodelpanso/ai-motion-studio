@@ -4149,6 +4149,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .mg-seg { display: flex; gap: 4px; }
 .mg-check { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-caption); }
 .mg-meta { margin-left: auto; color: var(--faint); font: var(--text-label) var(--mono); }
+/* a frame rendered in Blender: as large as the screen allows, over the stage */
+.modal.mg-blender-frame { width: min(1600px, 100%); max-height: 96vh; }
+.mg-blender-frame img { display: block; width: 100%; height: auto; max-height: calc(96vh - 90px); object-fit: contain; border-radius: 8px; background: #000; }
 .mg-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 12px; align-items: start; }
 @media (max-width: 980px) { .mg-main { grid-template-columns: minmax(0, 1fr); } }
 .mg-stage { position: relative; min-width: 0; display: grid; gap: 6px; }
