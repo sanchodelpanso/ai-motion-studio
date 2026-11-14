@@ -163,7 +163,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     // in the folder, a chat's own answer gets the short core of the guide; the rest is written into .studio/guide/
     const compact = project && !agent && !!motion;
     const [base, prompt] = await Promise.all([compact ? projectSystemFor(chat) : systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
-    const topics = project && motion ? await guideTopics(o.scope, motion) : [];
+    const topics = project && motion ? guideTopics(o.scope, motion) : [];
     if (project) { await writeStudio(o.scope, topics); await markBase(o.scope); }
     const ws = files && !project
       ? await checkout(o.scope).catch(err => { o.log?.(`workspace of ${o.scope} not written: ${(err as Error).message}`); return null; }) : null;

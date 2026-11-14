@@ -235,7 +235,8 @@ What each step re-reads, for a chat's own answer in the folder (review loops kee
   video, how to answer), the engine line, web and auto when they apply, the board, the creator's decisions. Then
   `projectGuide` (the folder, an index of the guide's topics, how to work in it) and the short map.
 - The rest of the guide goes to `.studio/guide/` by topic (`guideTopics`: stills, edits, shots, look in a 3D world,
-  plan, app, catalog), cut from the same texts, so there is one copy to maintain. Read when a task calls for one.
+  plan), cut from the same texts, so there is one copy to maintain. Read when a task calls for one. Workflows only:
+  what each tool does is in its own description (no app topic), and other boards are found with find (no catalog).
 - `.studio/README.md` only lists `.studio/`; the guide says to read big files in slices and never to cat a whole
   part, clips file or `.studio/` file (shell output stays in context for every step after).
 - The short map folds scenes no take plays into runs, and parts placed in no played scene into one line.

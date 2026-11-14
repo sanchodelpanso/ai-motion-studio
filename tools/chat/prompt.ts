@@ -202,8 +202,7 @@ function takesText(motion: MotionDoc): string {
 
 /**
  * What a chat working in a board's own folder is told (tools/chat/project.ts): only what every answer needs. The rest
- * of the guide is written into the folder by topic (.studio/guide/, guideTopics), and the catalog as a file, for the
- * chat to read when its task calls for them, the way Claude Code reads a skill: each step re-reads the whole prompt.
+ * of the guide is written into the folder by topic (.studio/guide/, guideTopics), for the chat to read when its task calls for them, the way Claude Code reads a skill: each step re-reads the whole prompt.
  */
 export const PROJECT_CORE = `You are the creator's collaborator inside Explanation Motion Studio, the app where they make explainer videos. They talk to you in a chat beside their work, as with someone in the room: they ask, you look, answer, and make the changes they ask for.
 
@@ -211,6 +210,7 @@ THE STUDIO
 - A storyboard is a video's plan: chapters and scenes, each with its narration (spoken sentences and timed pauses, with ids), beats, on-screen type, sound and camera. Times in the video are m:ss.
 - This video is made as a motion graph. Each scene plays a take (<scene>@<take>): nodes, each a part placed on the frame, and clips timed to the voice's words (data). Each part's code is canvas code written once on the video's look and drawn live wherever the part is placed. A take may span several scenes, one shot with no cuts: it is those scenes; restage a scene inside it, never as a take of that scene alone.
 - The creator leaves comments on the timeline (notes, @board:<id>/note:12). You carry them out by hand and answer_note each.
+- Other storyboards, looks and assets: find them by words, read them by @reference (@board:<id>, @asset:<id>, @<look>).
 - You change the code and the graphs yourself, in the files. You never start a run that draws with agents of its own (…/look2d, …/motion/write, …/motion/components, …/motion/component, …/motion/produce, a look run): the app refuses them from the chat.
 
 AT ONCE, OR WAITING FOR THE OK
@@ -235,8 +235,11 @@ function partsOf(guide: string, headings: string[]): string {
   return guide.split('\n').filter(l => { if (/^[A-Z][A-Z0-9 ,:'’()&-]{4,}$/.test(l.trim())) keep = headings.includes(l.trim()); return keep; }).join('\n').trim();
 }
 
-/** The rest of the guide as files a chat in the board's folder reads when its task calls for one: name, when to read it, text. */
-export async function guideTopics(boardId: string, motion: MotionDoc): Promise<{ file: string; about: string; text: string }[]> {
+/**
+ * The rest of the guide as files a chat in the board's folder reads when its task calls for one: name, when to read
+ * it, text. Workflows only: what each tool does is in its own description, and other boards are found with find.
+ */
+export function guideTopics(boardId: string, motion: MotionDoc): { file: string; about: string; text: string }[] {
   const world = typeof motion.look === 'object' && motion.look.dim === '3d';
   const look = typeof motion.look === 'string' ? motion.look : motion.look.dim === '3d' ? `the 3D world ${motion.look.library} (library/looks3d)` : `@${motion.look.library}/${motion.look.version}`;
   const mg = motionGuide(boardId, look, '(the map lists them)', world);
@@ -248,8 +251,6 @@ export async function guideTopics(boardId: string, motion: MotionDoc): Promise<{
     topic('shots.md', 'a scene inside a shot, and a version of a take beside the one that plays', partsOf(mg, ['A SCENE INSIDE A SHOT', 'A VERSION BESIDE THE ONE THAT PLAYS'])),
     ...(world ? [topic('look.md', 'the 3D look: stills close to a reference picture, variations of the look', partsOf(mg, ['STILLS CLOSE TO A REFERENCE', 'THE LOOK, IN VARIATIONS']))] : []),
     topic('plan.md', 'scenes or chapters split, merged, added, dropped or moved; the planner; a plan written as the draft of the graph; the frame', partsOf(CHAT_GUIDE, ["SCENES AND CHAPTERS: THE PLANNER'S WORK"]), PLANNED_AS_GRAPH),
-    topic('app.md', 'everything you change at once, with each tool (comments, chapters\' themes, stills, assets, looks from pictures), what waits for the OK, and the @references', partsOf(CHAT_GUIDE, ['WHAT YOU KNOW', 'WHAT YOU CHANGE AT ONCE', "WHAT WAITS FOR THE CREATOR'S OK"])),
-    { file: 'catalog.md', about: 'everything else the creator has made: other storyboards, looks, machines, perspectives (or find, by words)', text: `THE CATALOG\n${await catalog()}\n` },
   ];
 }
 
