@@ -39,6 +39,7 @@ import type { MotionDoc } from '../src/mg/types.ts';
 import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
 import { existsSync as fileThere } from 'node:fs';
 import { MAX_DECISION_CHARS, forgetDecision, readDecisions, rememberDecision } from '../tools/chat/decisions.ts';
+import { baseHash, baseVersions, discard, fieldOf, graphOps, hashOf, kindOf, listVersions, planFieldsOf, readBlob, readWorkspaceFile, recordVersion, settle, storeFiles, workspaceDir, workspaceStatus, type FileKind } from '../tools/chat/workspace.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
 const HERE = SCOPE === '_library' ? undefined : SCOPE;
@@ -635,15 +636,9 @@ function createServer() {
     } catch (e) { return fail((e as Error).message); }
   });
 
-  server.registerTool('set_stills', {
-    title: 'Put pictures in a scene\'s Images view',
-    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills; edits, [{find, replace}] on the code the scene\'s stills were drawn from (each find exactly once, copied from that code: the stills tool shows it), drawn again at the same moments and in the same look unless times or look say otherwise: always edits to change stills you drew, never the whole code again; clear: true, no stills for the scene. The look is remembered: once a call draws in one, later calls may leave look out. A drawing of the scene, by hand (edit_drawing) or by a run, is drawn close to its stills, and the 2D animatic shows them for the scene until it is drawn. Saved at once, and the creator can take it back.',
-    inputSchema: z.object({
-      board: boardArg, scene: sceneArg, asset: z.string().max(48).optional(), code: z.string().min(20).max(60_000).optional(),
-      edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).min(1).max(40).optional(), look: z.string().max(80).optional(),
-      times: z.array(z.number().min(0).max(600)).min(1).max(6).optional(), clear: z.boolean().optional(), about: z.string().optional().describe('What the pictures show, kept as their brief: a sentence or two (cut at 400 characters).'),
-    }),
-  }, async ({ board: b, scene, asset, code: whole, edits, look, times, clear, about: told }) => {
+  type StillsArgs = { board: string; scene: string; asset?: string; code?: string; edits?: { find: string; replace: string }[]; look?: string; times?: number[]; clear?: boolean; about?: string };
+  /** set_stills, and a commit of a stills file: the pictures drawn from code (or an asset), placed as the scene's stills. */
+  const setStills = async ({ board: b, scene, asset, code: whole, edits, look, times, clear, about: told }: StillsArgs) => {
     if ([asset, whole, edits, clear].filter(Boolean).length !== 1) return fail('Give one of asset, code, edits or clear: true.');
     const about = told?.trim().slice(0, 400) || undefined;
     try {
@@ -697,6 +692,185 @@ function createServer() {
       if (code) for (const f of frames) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: url(f.file), caption: `${scene} at ${f.t} s`, board: b } });
       return done(text(clear ? `${boardRef(b, scene)} has no stills now.` : `${boardRef(b, scene)} shows ${frames.length} picture${frames.length === 1 ? '' : 's'} in the Images view now, at ${frames.map(f => `${f.t} s`).join(', ')}, and in the 2D animatic while the scene is not drawn. A drawing run of it draws it close to them.`),
         ...seen.map(data => ({ type: 'image' as const, data, mimeType: 'image/jpeg' })));
+    } catch (e) { return fail((e as Error).message); }
+  };
+
+  server.registerTool('set_stills', {
+    title: 'Put pictures in a scene\'s Images view',
+    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills; edits, [{find, replace}] on the code the scene\'s stills were drawn from (each find exactly once, copied from that code: the stills tool shows it), drawn again at the same moments and in the same look unless times or look say otherwise: always edits to change stills you drew, never the whole code again; clear: true, no stills for the scene. The look is remembered: once a call draws in one, later calls may leave look out. A drawing of the scene, by hand (edit_drawing) or by a run, is drawn close to its stills, and the 2D animatic shows them for the scene until it is drawn. Saved at once, and the creator can take it back.',
+    inputSchema: z.object({
+      board: boardArg, scene: sceneArg, asset: z.string().max(48).optional(), code: z.string().min(20).max(60_000).optional(),
+      edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).min(1).max(40).optional(), look: z.string().max(80).optional(),
+      times: z.array(z.number().min(0).max(600)).min(1).max(6).optional(), clear: z.boolean().optional(), about: z.string().optional().describe('What the pictures show, kept as their brief: a sentence or two (cut at 400 characters).'),
+    }),
+  }, setStills);
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // The workspace (tools/chat/workspace.ts): the storyboard as files the chat edits with its file tools, then commits.
+
+  const readMaybe = async (f: string) => (fileThere(f) ? await readFile(f, 'utf8') : null);
+  /** Motion graph files a commit wrote, as they were and as it left them: one change, put back on undo. */
+  const motionFiles = async (b: string, why: string, files: string[], was: (string | null)[]) => {
+    const after = await Promise.all(files.map(readMaybe));
+    const keep = (t: string | null) => (CHAT ? keepText(SCOPE, CHAT, t) : t);
+    const touched = await Promise.all(files.flatMap((f, i) => was[i] === after[i] ? [] : [(async () => ({ path: path.relative(DATA_ROOT, f), was: await keep(was[i]), after: await keep(after[i]) }))()]));
+    if (touched.length) await change(b, why, { kind: 'motion-files', files: touched });
+  };
+  const said = (r: { content: Content[] }) => r.content.flatMap(c => (c.type === 'text' ? [c.text] : [])).join(' ');
+  const pictures = (r: { content: Content[] }) => r.content.filter((c): c is Extract<Content, { type: 'image' }> => c.type === 'image');
+  const dataPictures = (...xs: unknown[]) => xs.filter((x): x is string => typeof x === 'string' && x.startsWith('data:'))
+    .map(x => ({ type: 'image' as const, data: x.replace(/^data:image\/\w+;base64,/, ''), mimeType: x.slice(5, x.indexOf(';')) }));
+  const parse = (f: string, t: string) => { try { return JSON.parse(t) as Record<string, unknown>; } catch (e) { throw new Error(`${f} is not JSON: ${(e as Error).message}`); } };
+
+  /** One changed file applied the way its tool applies it: what came of it, and the pictures to see. */
+  async function applyFile(b: string, k: FileKind, f: string, mine: string, message: string): Promise<{ said: string; images?: Content[] }> {
+    switch (k.kind) {
+      case 'plan': {
+        const doc = await api<StoryboardDoc>('GET', boardPath(b)), s = doc.scenes.find(x => x.id === k.scene);
+        if (!s) throw new Error(`the storyboard has no scene "${k.scene}" (scenes are added, dropped and moved with …/revise, not as files)`);
+        const given = parse(f, mine), fields = planFieldsOf(s), extra = Object.keys(given).filter(x => !fields.includes(x));
+        if (extra.length) throw new Error(`a scene's plan file holds ${fields.join(', ')}; not ${extra.join(', ')}`);
+        const edit = Object.fromEntries(fields.filter(x => x in given && JSON.stringify(given[x]) !== JSON.stringify(fieldOf(s, x))).map(x => [x, given[x]]));
+        if (!Object.keys(edit).length) return { said: 'unchanged' };
+        const before = Object.fromEntries(Object.keys(edit).map(x => [x, fieldOf(s, x)]));
+        const r = await api<{ doc: StoryboardDoc; warnings: string[] }>('POST', `${boardPath(b)}/edit`, { revision: doc.review?.revision ?? 0, scene: k.scene, edit, note: `From the chat: ${message}` });
+        const now = r.doc.scenes.find(x => x.id === k.scene);
+        await change(b, `${boardRef(b, k.scene)}: ${Object.keys(edit).join(', ')} (${message})`, { kind: 'scene', scene: k.scene, edit: before, was: s, ...(now && { after: now }) });
+        return { said: `kept as plan revision ${r.doc.review?.revision} (${Object.keys(edit).join(', ')})${now ? `, the scene runs ${Math.round(durationOf(now) * 10) / 10} s` : ''}${r.warnings.length ? `; warnings: ${r.warnings.join(' ')}` : ''}` };
+      }
+      case 'stills': {
+        const st = (await board(b)).stills?.scenes[k.scene];
+        const r = await setStills({ board: b, scene: k.scene, code: mine, ...(st?.code && st.frames.length && { times: st.frames.map(x => x.t) }), ...(st?.look && { look: st.look }) });
+        if ('isError' in r && r.isError) throw new Error(said(r));
+        return { said: said(r), images: pictures(r) };
+      }
+      case 'type': case 'own-type': {
+        const motion = await readMotion(b);
+        const def = !motion ? undefined : k.kind === 'own-type' ? motion.sequences[k.key]?.components?.[k.type] : motion.components[k.type];
+        if (!def?.code) throw new Error(k.kind === 'own-type' ? `${k.key} has no part "${k.type}" of its own with code: a new part is made with edit_motion local` : `the board has no part "${k.type}" with code: a new part is made with edit_motion local, and a take's own made the board's with POST …/motion/share`);
+        const files = [codePath(b, def.code.file), motionPath(b)], was = await Promise.all(files.map(readMaybe));
+        const r = await api<Record<string, unknown>>('POST', `${boardPath(b)}/motion/code`, { type: k.type, ...(k.kind === 'own-type' && { key: k.key }), code: mine });
+        await motionFiles(b, `${k.type}${k.kind === 'own-type' ? ` of ${k.key}` : ''}: ${message}`, files, was);
+        const warnings = Array.isArray(r.warnings) ? (r.warnings as string[]) : [];
+        return { said: `kept and drawn on its sheet (below)${warnings.length ? `; warnings: ${clip(warnings.join(' · '), 600)}` : ''}`, images: dataPictures(r.specimen, r.compare, r.measuredImage) };
+      }
+      case 'overlay': {
+        const seq = (await readMotion(b))?.sequences[k.key];
+        if (!seq?.overlay) throw new Error(`${k.key} has no overlay: make one with edit_motion overlay`);
+        const files = [codePath(b, seq.overlay.file), motionPath(b)], was = await Promise.all(files.map(readMaybe));
+        await api('POST', `${boardPath(b)}/motion/overlay`, { key: k.key, code: mine });
+        await motionFiles(b, `Overlay of ${k.key}: ${message}`, files, was);
+        return { said: 'kept' };
+      }
+      case 'graph': {
+        const seq = (await readMotion(b))?.sequences[k.key];
+        if (!seq) throw new Error(`there is no take "${k.key}" (a take is written with …/motion/write or copied with edit_motion copy)`);
+        const r = graphOps(seq as unknown as Record<string, unknown>, parse(f, mine));
+        if ('error' in r) throw new Error(r.error);
+        if (!r.ops.length) return { said: 'unchanged' };
+        const files = [motionPath(b)], was = await Promise.all(files.map(readMaybe));
+        await api('POST', `${boardPath(b)}/motion/ops`, { key: k.key, ops: r.ops });
+        await motionFiles(b, `${k.key}: ${message}`, files, was);
+        return { said: `${r.ops.length} change${r.ops.length === 1 ? '' : 's'} to the graph (${[...new Set(r.ops.map(o => String(o.op)))].join(', ')}): look_at it` };
+      }
+      case 'look-style': {
+        await api('POST', `/api/library/looks/${encodeURIComponent(k.look)}/style`, { version: k.version, code: mine });
+        return { said: `the style of ${k.look} ${k.version} kept: every part drawn on it changes (look_at a scene)` };
+      }
+      case 'drawing': {
+        const r = await drawByHand(b, { scene: k.scene, code: mine, change: message });
+        if ('isError' in r && r.isError) throw new Error(said(r));
+        return { said: said(r) };
+      }
+      case 'shared': {
+        const r = await shareByHand(b, { id: k.id, code: mine, change: message });
+        if ('isError' in r && r.isError) throw new Error(said(r));
+        return { said: said(r) };
+      }
+    }
+  }
+
+  const KIND_ORDER: FileKind['kind'][] = ['look-style', 'type', 'own-type', 'overlay', 'graph', 'plan', 'stills', 'shared', 'drawing'];
+
+  /** Commit these files of the workspace: each applied, the ones that took kept as one version. */
+  async function commitFiles(b: string, todo: string[], message: string, reverts?: string) {
+    const versions = await baseVersions(b), store = await storeFiles(b);
+    const kinds = new Map(todo.map(f => [f, kindOf(f, versions)] as const));
+    const order = [...todo].sort((x, y) => KIND_ORDER.indexOf(kinds.get(x)?.kind ?? 'drawing') - KIND_ORDER.indexOf(kinds.get(y)?.kind ?? 'drawing'));
+    const lines: string[] = [], images: Content[] = [], applied: { path: string; before: string | null }[] = [];
+    for (const f of order) {
+      const k = kinds.get(f);
+      if (!k) { lines.push(`- ${f}: not committed: not a file the app reads (README.md lists them)`); continue; }
+      const before = store.files.get(f) ?? null, base = await baseHash(b, f);
+      if (before !== null && base !== undefined && hashOf(before) !== base) {
+        lines.push(`- ${f}: not committed: the app changed it since it was written here. Commit with discard: ["${f}"] to read it as it is now, then make your change again.`);
+        continue;
+      }
+      try {
+        const r = await applyFile(b, k, f, await readWorkspaceFile(b, f), message);
+        if (r.said !== 'unchanged') applied.push({ path: f, before });
+        lines.push(`- ${f}: ${r.said}`);
+        images.push(...(r.images ?? []).slice(0, 4));
+      } catch (e) { lines.push(`- ${f}: not committed, still changed here: ${clip((e as Error).message, 1500)}`); }
+    }
+    const now = applied.length ? await settle(b, applied.map(x => x.path)) : {};
+    // a file applied as "unchanged" (its plan reads the same) takes the app's version as its base too
+    await settle(b, order.filter(f => lines.some(l => l.startsWith(`- ${f}: unchanged`))));
+    const v = applied.length ? await recordVersion(b, { message, ...(CHAT && { chat: CHAT }), ...(reverts && { reverts }), files: applied.map(x => ({ path: x.path, before: x.before, after: now[x.path] ?? null })) }) : null;
+    const left = await workspaceStatus(b), open = [...left.changed, ...left.added];
+    return done(text([
+      v ? `Committed ${v.files.length} file${v.files.length === 1 ? '' : 's'} as version ${v.id}: "${message}".` : 'Nothing was committed.',
+      ...lines,
+      open.length ? `Still changed, not committed: ${open.join(', ')}.` : 'The workspace matches the app.',
+    ].join('\n')), ...images.slice(0, 8));
+  }
+
+  server.registerTool('commit', {
+    title: 'Commit the storyboard\'s files',
+    description: 'Apply what you changed in the storyboard\'s files (your working directory: README.md there lists them) to the app, as one version. Each changed file is applied the way its tool would apply it, and checked the same way: a part\'s code drawn on its sheet, stills drawn again at their moments in their look, a take\'s graph made into ops on it, a plan kept as a revision. A file that fails stays changed in the workspace with the reason: fix it and commit again. files: only these (paths as in the workspace); left out, every changed file. discard: put these files back as the app has them (your changes to them dropped), committing nothing. The creator can take each commit back from the chat; versions lists them and reverts one.',
+    inputSchema: z.object({
+      board: boardArg, message: z.string().min(1).max(400).optional().describe('What the commit does, in a line: the version\'s name.'),
+      files: z.array(z.string().min(1).max(200)).max(80).optional(), discard: z.array(z.string().min(1).max(200)).max(80).optional(),
+    }),
+  }, async ({ board: b, message, files, discard: drop }) => {
+    try {
+      if (drop?.length) return done(text(`Put back as the app has them: ${(await discard(b, drop)).join(', ')}.`));
+      if (!message) return fail('Say what the commit does: message.');
+      const st = await workspaceStatus(b);
+      const todo = [...st.changed, ...st.added].filter(f => !files || files.includes(f));
+      const gone = st.removed.length ? `\nTaken out of the workspace, not applied (nothing is deleted by a commit): ${st.removed.join(', ')}. Put them back with discard.` : '';
+      if (!todo.length) return done(text(`Nothing changed to commit${files ? ' among those files' : ''}.${gone}`));
+      const r = await commitFiles(b, todo, message);
+      if (gone) r.content[0] = text(`${(r.content[0] as { text: string }).text}${gone}`);
+      return r;
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('versions', {
+    title: 'Versions of the storyboard\'s files',
+    description: 'Every commit of the storyboard\'s files is a version. list: the newest (id, when, message, its files); show: one version\'s files, and with path that file before and after it; revert: put back what a version changed (each of its files as it was before it), applied and committed as a new version with the same checks as a commit.',
+    inputSchema: z.object({ board: boardArg, action: z.enum(['list', 'show', 'revert']), id: z.string().max(40).optional(), path: z.string().max(200).optional(), limit: z.number().int().min(1).max(50).optional() }),
+  }, async ({ board: b, action, id, path: file, limit = 12 }) => {
+    try {
+      const all = await listVersions(b);
+      const when = (t: number) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      if (action === 'list') return done(text(all.length ? all.slice(-limit).reverse().map(v => `${v.id} · ${when(v.at)} · ${v.message}${v.reverts ? ` (reverts ${v.reverts})` : ''} · ${v.files.map(f => f.path).join(', ')}`).join('\n') : 'No versions yet: nothing was committed.'));
+      const v = all.find(x => x.id === id);
+      if (!v) return fail(`No version "${id ?? ''}". The newest: ${all.slice(-5).map(x => x.id).join(', ') || 'none'}.`);
+      if (action === 'show') {
+        if (!file) return done(text(`${v.id} · ${when(v.at)} · ${v.message}\n${v.files.map(f => `- ${f.path}${f.before === null ? ' (new)' : ''}`).join('\n')}`));
+        const f = v.files.find(x => x.path === file);
+        if (!f) return fail(`${v.id} did not change ${file}.`);
+        const read = async (h: string | null) => (h ? clip(await readBlob(b, h), 12_000) : '(none)');
+        return done(text(`${file} before ${v.id}:\n\`\`\`\n${await read(f.before)}\n\`\`\`\nafter:\n\`\`\`\n${await read(f.after)}\n\`\`\``));
+      }
+      const st = await workspaceStatus(b), dirty = v.files.map(f => f.path).filter(p => [...st.changed, ...st.added].includes(p));
+      if (dirty.length) return fail(`Changed in the workspace and not committed: ${dirty.join(', ')}. Commit or discard them first.`);
+      const back = v.files.filter(f => f.before !== null), skipped = v.files.filter(f => f.before === null).map(f => f.path);
+      for (const f of back) await writeFile(path.join(workspaceDir(b), f.path), await readBlob(b, f.before!));
+      const r = await commitFiles(b, back.map(f => f.path), `Revert ${v.id}: ${v.message}`, v.id);
+      if (skipped.length) r.content[0] = text(`${(r.content[0] as { text: string }).text}\nNot reverted (they were new in ${v.id}, and a commit deletes nothing): ${skipped.join(', ')}.`);
+      return r;
     } catch (e) { return fail((e as Error).message); }
   });
 
@@ -1260,15 +1434,6 @@ function createServer() {
 }
 
 /** A scene's value of an edit field, as an edit would set it back. */
-function fieldOf(s: StoryScene, k: string): unknown {
-  if (k === 'duration') return Math.round(durationOf(s) * 10) / 10;
-  if (k === 'script') return scriptOf(s);
-  if (k === 'nodes') return s.draft?.nodes ?? [];
-  if (k === 'dim') return s.draft?.dim ?? '2d';
-  if (['beats', 'type', 'sfx', 'motion', 'keep', 'assumes', 'establishes'].includes(k)) return (s as unknown as Record<string, unknown>)[k] ?? [];
-  if (['purpose', 'link', 'composition'].includes(k)) return (s as unknown as Record<string, unknown>)[k] ?? '';
-  return (s as unknown as Record<string, unknown>)[k];
-}
 
 const handle = serveStdio(() => createServer(), { onerror: e => console.error('[chat]', e) });
 const stop = async () => { await closeFrames().catch(() => undefined); await handle.close().catch(() => undefined); process.exit(0); };

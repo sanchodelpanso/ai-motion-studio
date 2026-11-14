@@ -11,12 +11,13 @@ import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatImage, ChatPart, C
 import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
 import { runToolAgent } from '../mcp-agent.ts';
 import { ROOT } from '../paths.ts';
-import { promptFor, systemFor } from './prompt.ts';
+import { promptFor, systemFor, workspaceGuide } from './prompt.ts';
+import { checkout, workspaceDir } from './workspace.ts';
 import { readMotion } from '../motion/store.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
 import { imagesDir, newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 
-export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'ask', 'routes', 'api'];
+export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'ask', 'routes', 'api', 'commit', 'versions'];
 /** A review loop's reviewer (tools/chat/review-loop.ts): it reads, looks and comments on areas of frames, and changes nothing else. */
 export const REVIEWER_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'review_note'];
 /**
@@ -26,7 +27,7 @@ export const REVIEWER_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'att
  */
 export function fixerTools(motion: MotionDoc | null): string[] {
   const world = !!motion && typeof motion.look === 'object' && motion.look.dim === '3d';
-  return ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'edit_scene', 'answer_note', 'routes', 'api',
+  return ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'edit_scene', 'answer_note', 'routes', 'api', 'commit', 'versions',
     ...(motion ? ['edit_motion'] : ['edit_drawing', 'edit_shared']), world ? 'still3d' : 'canvas_guide'];
 }
 // No cap on what one answer spends (removed 2026-11-12 at the creator's ask: a $5 cap cut long passes, like working
@@ -45,6 +46,8 @@ export const chatServer = (scope: string, chat: string, turn: string, tools = CH
   ({ name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${scope}/${chat}/${turn}`, ...(tools !== CHAT_TOOLS && { CS_MOTION_TOOLS: tools.join(',') }) }), tools });
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
+/** A path in a storyboard's workspace, as the workspace names it: "plan/scenes/01-hook.json". */
+const inWorkspace = (p: unknown) => str(p).replace(/^.*\/workspaces\/[^/]+\/files\//, '');
 /** A tool call as the chat shows it: "read @board:…/tokens". */
 export function labelOf(name: string, a: Record<string, unknown>): string {
   const scene = (b: unknown, s: unknown) => `@board:${str(b)}${s ? `/${str(s)}` : ''}`;
@@ -76,6 +79,14 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
     case 'routes': return `read the API${a.filter ? ` (${str(a.filter)})` : ''}`;
     case 'api': return `${str(a.method)} ${str(a.path)}`;
     case 'WebSearch': return `search the web for "${str(a.query)}"`;
+    // the chat's own file tools, on its storyboard's workspace: paths shown as the workspace names them
+    case 'Read': return `read ${inWorkspace(a.file_path)}`;
+    case 'Edit': return `edit ${inWorkspace(a.file_path)}`;
+    case 'Write': return `write ${inWorkspace(a.file_path)}`;
+    case 'Glob': return `list files ${str(a.pattern)}`;
+    case 'Grep': return `search the files for "${str(a.pattern)}"`;
+    case 'commit': return Array.isArray(a.discard) && a.discard.length ? `put back ${(a.discard as unknown[]).length} file${a.discard.length === 1 ? '' : 's'}` : `commit "${str(a.message)}"`;
+    case 'versions': return a.action === 'revert' ? `revert version ${str(a.id)}` : a.action === 'show' ? `show version ${str(a.id)}` : 'list the versions';
     case 'WebFetch': return `read ${str(a.url)}`;
     default: return name;
   }
@@ -132,7 +143,11 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     const e = engineFor(chat, agent);
     // a loop's task on Claude carries its pictures (the creator's, then the frames the loop drew) with its words
     const inline = !!agent && e.engine === 'claude' && !o.run ? await picturesOf(o.scope, o.chat, [...(message.images ?? []), ...(message.frames ?? [])]) : [];
-    const [system, prompt] = await Promise.all([systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
+    const [base, prompt] = await Promise.all([systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
+    // On Claude, a chat on a storyboard (not a review loop's reviewer) works on its files: brought up to the app first.
+    const ws = e.engine === 'claude' && !o.run && agent !== 'reviewer' && o.scope !== '_library'
+      ? await checkout(o.scope).catch(err => { o.log?.(`workspace of ${o.scope} not written: ${(err as Error).message}`); return null; }) : null;
+    const system = ws ? `${base}\n\n${workspaceGuide(o.scope, ws)}` : base;
     const run = o.run ?? (async ({ system, prompt, onEvent, onProgress }) => {
       if (e.engine === 'ollama') {
         const { Client } = await import('@modelcontextprotocol/client');
@@ -147,7 +162,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
         });
         return { text: r.text };
       }
-      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }) });
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }), ...(ws && { workspace: workspaceDir(o.scope) }) });
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });

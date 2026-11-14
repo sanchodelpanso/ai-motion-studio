@@ -103,6 +103,11 @@ export interface CliAgentOptions {
   trace?: TraceTarget;
   /** It may also search the web and read pages, approved ahead (Claude only). */
   research?: boolean;
+  /**
+   * A folder of files the run works on with Claude Code's own file tools (Read, Edit, Write, Grep, Glob), as its working
+   * directory: it may write inside it and nowhere else (the chat's storyboard workspace, tools/chat/workspace.ts).
+   */
+  workspace?: string;
   /** Pictures that come with the prompt, ahead of its words, so it sees them without a tool call (Claude only). */
   images?: { data: string; mime: string }[];
 }
@@ -249,13 +254,16 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
     const stdin = pictures
       ? `${JSON.stringify({ type: 'user', message: { role: 'user', content: [...pictures.map(p => ({ type: 'image', source: { type: 'base64', media_type: p.mime, data: p.data } })), { type: 'text', text: o.prompt }] } })}\n`
       : o.prompt;
-    return await drive(bin, dir, o, started, childEnv(), (finish, resolve, reject) => ({
+    // the run's own file tools, on its workspace alone: Edit(./**) covers every tool that writes, inside the working directory
+    const files = o.workspace ? ['Read', 'Edit', 'Write', 'Glob', 'Grep'] : [], fileRules = o.workspace ? ['Read(./**)', 'Edit(./**)', 'Glob', 'Grep'] : [];
+    const builtins = [...(o.research ? RESEARCH_TOOLS.split(',') : []), ...files].join(',');
+    return await drive(bin, o.workspace ?? dir, o, started, childEnv(), (finish, resolve, reject) => ({
       args: [
         ...prefix, '-p', ...(pictures ? ['--input-format', 'stream-json'] : []), '--output-format', 'stream-json', '--verbose',
         '--model', o.model, '--effort', effort,
         '--system-prompt', `${o.system}${toolNames(o.server)}`,
         '--mcp-config', config, '--strict-mcp-config',
-        '--tools', o.research ? RESEARCH_TOOLS : '', '--allowedTools', ...allowed, ...(o.research ? RESEARCH_TOOLS.split(',') : []),
+        '--tools', builtins, '--allowedTools', ...allowed, ...(o.research ? RESEARCH_TOOLS.split(',') : []), ...fileRules,
         // No user, project or local settings: the user's CLAUDE.md, hooks and plugins stay out of the run.
         '--setting-sources', 'local',
         '--disable-slash-commands', '--no-session-persistence',
