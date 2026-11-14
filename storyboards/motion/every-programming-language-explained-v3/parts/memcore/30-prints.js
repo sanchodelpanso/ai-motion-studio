@@ -16,7 +16,7 @@ function __mMemDraw(c, W, H, s) {
     // scene 7 on: the row's assembly beside its cells, once it has been read (a person can read them)
     if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' });
   }
-  if (s.mc) { c.lineWidth = 5; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7); c.stroke(); }
+  if (s.mc) { c.lineWidth = 4; c.strokeStyle = K.RING; c.beginPath(); c.roundRect(X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7); c.stroke(); }
 }
 // ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
 function __mDataDraw(c, W, H, s) {
@@ -40,30 +40,30 @@ function __mCUDraw(c, W, H, s) {
   const K = __mK, DK = '#141517'; s = s || {};
   txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  calCard(c, 15, 48, 115, 62);
-  if (s.hot === 'pc') { c.beginPath(); c.roundRect(12, 45, 121, 68, 13); c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
-  if (s.pc) txt(c, s.pc, 72, 80, s.pc.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' });
+  // the counter's card flips like a calendar as it steps on (creator, 2026-11-14)
+  flipCard(c, 15, 48, 115, 62, s.pc || '', s.pcPrev, s.pcK, (cc, v) => { if (v) txt(cc, v, 72, 80, v.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); });
+  if (s.hot === 'pc') { c.beginPath(); c.roundRect(11, 44, 123, 70, 14); c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
   txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // the register's dark pane is a block under its cells; the print only rings it
-  if (s.hot === 'ir') { c.beginPath(); c.roundRect(144, 44, 274, 70, 8); c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+  if (s.hot === 'ir') { c.beginPath(); c.roundRect(144, 44, 274, 70, 8); c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
   txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  c.beginPath(); c.roundRect(148, 136, 266, 56, 6); c.fillStyle = DK; c.fill(); if (s.hot === 'dec') { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
-  const f = s.fields || [];
+  c.beginPath(); c.roundRect(148, 136, 266, 56, 6); c.fillStyle = DK; c.fill(); if (s.hot === 'dec') { c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
+  const f = s.fields || [], fp = s.fieldsPrev || [], fk = s.fieldsK || [];
   __mFIELD.forEach(([a, b, col], k) => {
-    if (!f[k]) return;
+    if (!f[k] && !fp[k]) return;
     const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, cx = (x0 + x1) / 2, red = s.red === k;
     c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
-    calCard(c, x0 + 1, 141, x1 - x0 - 2, 46);
+    // each field's card flips like a calendar from the last instruction's to this one's
+    flipCard(c, x0 + 1, 141, x1 - x0 - 2, 46, f[k] || '', fp[k] ?? '', fk[k], (cc, v) => { if (v) txt(cc, v, cx, 165, 24, { font: 'cond', weight: 800, col: red ? K.RED : '#1c1d20', align: 'center', base: 'middle', max: x1 - x0 - 8 }); });
     c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 143.5, x1 - x0 - 16, 3.2, 1.6); c.fill();
-    if (red || s.src === k) { c.beginPath(); c.roundRect(x0 - 2, 138, x1 - x0 + 4, 52, 10); c.lineWidth = 3.5; c.strokeStyle = red ? K.RED : K.LED; c.stroke(); }
-    txt(c, f[k], cx, 165, 24, { font: 'cond', weight: 800, col: red ? K.RED : '#1c1d20', align: 'center', base: 'middle', max: x1 - x0 - 8 });
+    if (red || s.src === k) { c.beginPath(); c.roundRect(x0 - 2, 138, x1 - x0 + 4, 52, 10); c.lineWidth = 3; c.strokeStyle = red ? K.RED : K.RING; c.stroke(); }
   });
   // the opcode table: each code as the two cells it is in the register, never as digits
   txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   c.beginPath(); c.roundRect(436, 48, 132, 142, 6); c.fillStyle = DK; c.fill();
   __mOPC.forEach(([b, w], i) => {
     const y = 66 + i * 34, on = s.op === i;
-    if (on) { c.beginPath(); c.roundRect(440, y - 15, 124, 30, 5); c.fillStyle = 'rgba(236,98,64,0.16)'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = K.LED; c.stroke(); }
+    if (on) { c.beginPath(); c.roundRect(440, y - 15, 124, 30, 5); c.fillStyle = 'rgba(255,255,255,0.07)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = K.RING; c.stroke(); }
     for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(448 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
     txt(c, w, 490, y + 1, 19, { font: 'cond', weight: 800, col: on ? K.LT : '#b9bec6', base: 'middle', track: .06 });
   });
@@ -75,9 +75,10 @@ function __mRegDraw(c, W, H, s) {
     const y = 50 + i * 50, hot = s.hot === i, v = (s.v || [])[i], has = v !== '' && v != null;
     txt(c, 'R' + i, 30, y + 1, 22, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
     // the register in use holds its value on a calendar card; the others are dark windows
-    if (i === 1) calCard(c, 62, y - 19, 162, 38); else { c.beginPath(); c.roundRect(62, y - 19, 162, 38, 6); c.fillStyle = '#141517'; c.fill(); }
-    if (hot) { c.beginPath(); c.roundRect(59, y - 22, 168, 44, 10); c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
-    if (has) txt(c, v, 143, y + 2, 28, { font: 'cond', weight: 800, col: i === 1 ? (hot ? K.LED : '#1c1d20') : '#8a9098', align: 'center', base: 'middle' });
+    // the register in use holds its value on a calendar card that flips as a new value lands; the others are dark windows
+    if (i === 1) flipCard(c, 62, y - 19, 162, 38, has ? v : '', (s.prev || [])[i], (s.k || [])[i], (cc, vv) => { if (vv) txt(cc, vv, 143, y + 2, 28, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); });
+    else { c.beginPath(); c.roundRect(62, y - 19, 162, 38, 6); c.fillStyle = '#141517'; c.fill(); if (has) txt(c, v, 143, y + 2, 28, { font: 'cond', weight: 800, col: '#8a9098', align: 'center', base: 'middle' }); }
+    if (hot) { c.beginPath(); c.roundRect(58, y - 23, 170, 46, 10); c.lineWidth = 3; c.strokeStyle = K.RING; c.stroke(); }
   }
 }
 function __mCPUDraw(c, W, H) {
@@ -109,7 +110,7 @@ function __mCardDraw(c, W, H, s) {
   calCard(c, 0, 0, W, H);
   __mOPC.forEach(([b, w], i) => {
     const y = 18 + i * 24, on = s.hot === i;
-    if (on) { c.beginPath(); c.roundRect(6, y - 11, W - 12, 22, 5); c.fillStyle = 'rgba(236,98,64,0.14)'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = K.LED; c.stroke(); }
+    if (on) { c.beginPath(); c.roundRect(6, y - 11, W - 12, 22, 5); c.fillStyle = 'rgba(30,30,30,0.06)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2a2b2e'; c.stroke(); }
     txt(c, w, 14, y + 1, 17, { font: 'cond', weight: 800, col: '#1c1d20', base: 'middle', track: .06 });
     for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(W - 48 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); }
   });

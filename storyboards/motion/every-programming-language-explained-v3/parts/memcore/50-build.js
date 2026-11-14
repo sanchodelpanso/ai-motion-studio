@@ -42,25 +42,28 @@ function build(p) {
   const soc = new THREE.Group(); soc.position.set(300, 8, -40); brd.add(soc); U.soc = soc;
   // the package's base (substrate and ball pads) sinks into the board as the die becomes the diagram
   U.socBase = new THREE.Group(); soc.add(U.socBase);
-  U.socBase.add(rbox(300, 8, 300, K.SUB, { r: 6, side: K.SUBS }));
+  // (comment 227) a CPU package: a black body with gold gull-wing pins on its four sides
+  U.socBase.add(qfp(300, 300, 8, 24));
   const pads = []; for (let i = 0; i < 17; i++) for (let k = 0; k < 17; k++) { const x = (i - 8) * 16, z = (k - 8) * 16; if (Math.abs(x) < 80 && Math.abs(z) < 62) continue; pads.push([x, z]); }
   const padM = new THREE.InstancedMesh(__shared('mpad', () => new THREE.CylinderGeometry(4.2, 4.2, 2, 10).translate(0, 1, 0)), pinMat(), pads.length), pp = new THREE.Object3D();
-  pads.forEach(([x, z], i) => { pp.position.set(x, 8, z); pp.updateMatrix(); padM.setMatrixAt(i, pp.matrix); }); U.socBase.add(padM);
+  pads.forEach(([x, z], i) => { pp.position.set(x, 10.6, z); pp.updateMatrix(); padM.setMatrixAt(i, pp.matrix); }); U.socBase.add(padM);
   U.die = new THREE.Group(); U.die.position.y = 8; soc.add(U.die);
   U.die.add(rbox(132, 6, 96, K.DIE, { r: 3, side: K.DIES }));
   const dt = ink(130, 94, (c, W, H) => { c.fillStyle = '#3b4346'; [[6, 6, 50, 40], [62, 6, 30, 18], [98, 6, 26, 18], [62, 28, 62, 18], [6, 52, 118, 36]].forEach(r => c.fillRect(...r)); c.fillStyle = '#b89a5e'; for (let x = 3; x < W - 2; x += 4) { c.fillRect(x, 1, 2, 2); c.fillRect(x, H - 3, 2, 2); } }, { ppu: 6, lit: false, state: 1 }); dt.position.y = 6.15; U.die.add(dt);
   U.lid = new THREE.Group(); soc.add(U.lid);
   U.lid.add(rbox(264, 18, 264, K.LID, { r: 8, bevel: 1.2, side: K.LIDS }));
+  // its lid: a thin gold rim inset from the edge, the name engraved, a pin-1 mark (comment 227)
+  for (const [w, d, x, z] of [[236, 3, 0, -116], [236, 3, 0, 116], [3, 236, -116, 0], [3, 236, 116, 0]]) { const b = box(w, .6, d, K.GOLD); b.material = pinMat(); b.position.set(x, 18, z); U.lid.add(b); }
+  { const t = ink(220, 220, (c, W, H) => { txt(c, 'CPU', W / 2, H * .44, 62, { font: 'cond', weight: 700, col: '#7c8086', align: 'center', base: 'middle', track: .2 });
+      txt(c, '64-BIT · 8 CORES', W / 2, H * .64, 15, { font: 'cond', weight: 600, col: '#5f6369', align: 'center', base: 'middle', track: .2 });
+      c.fillStyle = '#4a4d52'; c.beginPath(); c.moveTo(10, 10); c.lineTo(34, 10); c.lineTo(10, 34); c.closePath(); c.fill(); }, { ppu: 4 });
+    t.position.y = 18.1; U.lid.add(t); }
   U.lidRing = ink(260, 260, (c, W, H, s) => { if (s) { c.lineWidth = 6; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(4, 4, W - 8, H - 8, 10); c.stroke(); } }, { ppu: 4, lit: false, state: null }); U.lidRing.position.y = 18.2; U.lid.add(U.lidRing);
   // the memory: four matte black chips in a block, as on the module in the picture; a coral ring round them on "patterns"
   // (comment 224, 2026-11-14) three memory chips in a vertical row, one where each of the memory's three blocks will lie
   // (PROGRAM, the free rows, DATA): opening, each one stretches into its block. No board under them: memory and the
   // processor need not share one, the abstract blocks follow
-  U.mchips = [];
-  for (const [z0, z1] of [[__mZP, __mZF], [__mZF, __mZD], [__mZD, __mZD + __mBD]]) {
-    const z = (z0 + z1) / 2, x = (__mMEM.x0 + __mMEM.x1) / 2, m = rbox(150, 7, 100, K.CHIP, { r: 2, bevel: .8, side: K.CHIPS });
-    m.position.set(x, 8, z); m.userData.x = x; m.userData.z = z; m.userData.w = __mMEM.x1 - __mMEM.x0; m.userData.d = z1 - z0; brd.add(m); U.mchips.push(m);
-  }
+  U.mchips = [];   // (comment 226: now on the memory stick itself, made with the memory below)
   U.mring = __mLine(brd, [[-524, 9, -146], [-236, 9, -146], [-236, 9, 66], [-524, 9, 66], [-524, 9, -146]], K.LED, 2.6); U.mring.forEach(r => { r.visible = false; });
   // ── the memory: one linear list of rows, PROGRAM and DATA apart ──
   const mem = new THREE.Group(); mem.position.set((__mMEM.x0 + __mMEM.x1) / 2, 0, (__mMEM.z0 + __mMEM.z1) / 2); g.add(mem); U.mem = mem;
@@ -69,6 +72,11 @@ function build(p) {
   const blockAt = (z0, z1, top, side, far) => { const b = __mBlock(mw, 10, z1 - z0, top, side, far, false); b.material = [pcbSide(1), pcbTop(240, mw, z1 - z0)]; b.position.set(0, 0, (z0 + z1) / 2 - mz); return b; };
   mem.add(blockAt(__mMEM.z0, __mZP, K.MEM, K.MEMS, true), blockAt(__mZP, __mZF, K.BAND, K.CHS, false));
   U.free = blockAt(__mZF, __mZD, K.MEM, K.MEMS, false); mem.add(U.free);
+  // (comment 226) the memory starts as a memory stick: its PCB with three chips on it, one over each of its blocks
+  // (PROGRAM, the free rows, DATA); opening, the chips lift away and the rows are there under them
+  for (const [z0, z1] of [[__mZP, __mZF], [__mZF, __mZD], [__mZD, __mZD + __mBD]]) {
+    const ch = qfp(310, z1 - z0 - 36, 9, Math.max(6, Math.round((z1 - z0) / 22)), 'DRAM'); ch.position.set(-6, 10, (z0 + z1) / 2 - mz); ch.userData.y = 10; mem.add(ch); U.mchips.push(ch);
+  }
   const pd = __mZD - (__mMEM.z0 + 2);
   U.mtop = ink(mw - 4, pd, __mMemDraw, { ppu: 8, lit: false, state: null }); U.mtop.position.set(0, 10.2, __mMEM.z0 + 2 + pd / 2 - mz); mem.add(U.mtop);
   // DATA: its block, its four rows, its print and the plate's foot, one piece that the growing list can push along
@@ -93,7 +101,7 @@ function build(p) {
     U.mcells.push(row);
   }
   const ring28 = (col) => ink(28, 28, (c, W, H) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 4); c.stroke(); }, { ppu: 10, lit: false, state: 1 });
-  U.flipRings = [6, 7].map(j => { const r = ring28(K.LED); r.position.set(__mMX(j) - mx, 17, __mMZ(__mLIKES) - __mZD - __mBD / 2); r.visible = false; data.add(r); return r; });
+  U.flipRings = [6, 7].map(j => { const r = ring28(K.RING); r.position.set(__mMX(j) - mx, 17, __mMZ(__mLIKES) - __mZD - __mBD / 2); r.visible = false; data.add(r); return r; });
   // scene 6: the flipped cell of LOAD's row, ringed red
   U.badRing = ring28(K.RED); U.badRing.position.set(__mMX(__mBADJ) - mx, 17, __mMZ(0) - mz); U.badRing.visible = false; mem.add(U.badRing);
   // the list running on: the PROGRAM block grows from row 0x04 over the free rows, then on, and its rows fill with cells
@@ -133,12 +141,19 @@ function build(p) {
   U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop);
   // the wires on the die, gold like the buses: they grow with the diagram
   const onDie = (pts) => pts.map(([x, y, z]) => [x - cpu.position.x, y, z - cpu.position.z]);
-  for (const w of [__mWD, __mWD2, __mWA, __mWB, __mWR]) __mLine(cpu, onDie(w), K.BUS, 1.3);
+  for (const w of [__mWD, __mWD2, __mWA, __mWB, __mWR]) __mStrip(cpu, onDie(w), 3);
+  // (comments 229, 230) the decoder's register field to R1: a short flex ribbon of three traces, from under the field across
+  // the gap (over the data bus) onto the registers, down their right edge and into R1; it lights when R1 is chosen
+  { const sel = new THREE.Group(); cpu.add(sel); U.selT = [];
+    const P = onDie([[254, 26.7, -77], [254, 27.4, -36], [254, 26.7, 48], [247, 26.7, 60]]);
+    __mStrip(sel, P, 10, mat('#1f2023'), .5);
+    for (const o of [-2.8, 0, 2.8]) { const Q = P.map(([x, y, z], i) => [x + (i < 3 ? o : 0), y + .45, z + (i === 3 ? o : 0)]); U.selT.push(...__mStrip(sel, Q, 1.2, pinMat(), .3)); } }
   // ── the buses on the paper, and the rail along the memory's edge they join ──
   U.buses = new THREE.Group(); g.add(U.buses);
-  __mLine(U.buses, [[__mRX, 3, __mBUSA - 4], [__mCU.x0, 3, __mBUSA - 4]], K.BUS, 1.6); __mLine(U.buses, [[__mRX, 3, __mBUSA + 4], [__mCU.x0, 3, __mBUSA + 4]], K.BUS, 1.6);
-  for (const o of [-8, 0, 8]) __mLine(U.buses, [[__mRX, 3, __mBUSD + o], [__mCPU.x0 + 2, 3, __mBUSD + o]], K.BUS, 1.6);
-  U.rail = __mRod(K.BUS, 1.8); __mSetRod(U.rail, [__mRX, 3, __mZP], [__mRX, 3, __mMEM.z1 - 8]); U.buses.add(U.rail);
+  __mStrip(U.buses, [[__mRX, 1, __mBUSA - 4], [__mCU.x0, 1, __mBUSA - 4]], 3.4); __mStrip(U.buses, [[__mRX, 1, __mBUSA + 4], [__mCU.x0, 1, __mBUSA + 4]], 3.4);
+  for (const o of [-8, 0, 8]) __mStrip(U.buses, [[__mRX, 1, __mBUSD + o], [__mCPU.x0 + 2, 1, __mBUSD + o]], 3.4);
+  // the rail: one gold trace whose far end follows the list as it grows (its length set in update)
+  U.rail = __mStrip(U.buses, [[__mRX, 1, __mZP], [__mRX, 1, __mMEM.z1 - 8]], 4)[0];
   U.busNames = ink(120, 240, __mPaperDraw, { ppu: 8, lit: false, state: 1 }); U.busNames.position.set(-60, .3, -130); U.buses.add(U.busNames);
   // the whole buses lit (the list running on), and the trails that light behind what rides
   U.lit = { a: __mLine(g, [[__mRX, 4, __mBUSA], [__mCU.x0, 4, __mBUSA]], K.LED, 2.2), d: __mLine(g, [[__mRX, 4, __mBUSD], [__mCPU.x0 + 2, 4, __mBUSD]], K.LED, 2.2) };
@@ -146,6 +161,8 @@ function build(p) {
   U.trX = [__mPool(g, 6, K.LED, 1.9), __mPool(g, 4, K.LED, 1.9), __mPool(g, 6, K.LED, 1.9)];
   U.wR = __mRod(K.GOLD, 2); g.add(U.wR); U.wA = __mRod('#2c54c6', 2); g.add(U.wA);
   // ── things that travel ──
+  // (comment 231) an address the control unit asks for travels as a signal: a small glowing dot, not a card
+  U.sig = new THREE.Mesh(__shared('msig', () => new THREE.SphereGeometry(6, 18, 12)), glow(K.LED)); U.sig.userData.flat = true; U.sig.visible = false; g.add(U.sig);
   const tok = new THREE.Group(); g.add(tok); U.tok = tok;
   tok.add(rbox(74, 10, 46, K.CREAM, { r: 7, bevel: 1, side: K.CREAMS }));
   U.tokTop = ink(72, 44, __mTokDraw, { ppu: 10, lit: false, state: null }); U.tokTop.position.y = 10.2; tok.add(U.tokTop);

@@ -33,7 +33,7 @@ function __mLight(pool, R, at) {
 function __mCell() { return __shared('mcell', () => rbox(22, 5, 22, __mK.OFF, { r: 2, bevel: .6 }).geometry); }
 // a row being read or written: a frame round its address and cells, clear of the cells and of the rail
 function __mRowRing(c, x, z, w, col) {
-  c.beginPath(); c.roundRect(x, z - 16, w, 32, 5); c.lineWidth = 3.5; c.strokeStyle = col || __mK.LED; c.stroke();
+  c.beginPath(); c.roundRect(x, z - 16, w, 32, 5); c.lineWidth = 3; c.strokeStyle = col || __mK.RING; c.stroke();
 }
 // a print facing the camera's side (+z), its top up: names on the front faces of parts
 function __mFront(w, h, draw, ppu) { const m = ink(w, h, draw, { ppu: ppu || 10, lit: false, state: null }); m.rotation.x = Math.PI / 2; return m; }
@@ -42,6 +42,18 @@ function __mSetRod(m, A, B) {
   const L = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]) || 1e-4;
   m.position.set(A[0], A[1], A[2]); m.scale.set(1, L, 1);
   m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3((B[0] - A[0]) / L, (B[1] - A[1]) / L, (B[2] - A[2]) / L));
+}
+// a trace as a PCB has it (comment 229, 2026-11-14): flat metallic gold strips with rounded ends, so its corners and ends
+// are round, lying on what it runs over; mt overrides the gold (a flex ribbon's lit traces)
+function __mStrip(g, pts, w, mt, th) {
+  const out = [], t = th ?? .7, X = new THREE.Vector3(1, 0, 0);
+  for (let i = 1; i < pts.length; i++) {
+    const A = new THREE.Vector3(...pts[i - 1]), B = new THREE.Vector3(...pts[i]), L = A.distanceTo(B); if (L < 1e-3) continue;
+    const m = new THREE.Mesh(__shared(`mstrip${w}_${t}`, () => new ADD.RoundedBoxGeometry(1, t, w, 2, Math.min(w, t) * .45)), mt || pinMat());
+    m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(X, B.clone().sub(A).normalize()); m.scale.set(L + w, 1, 1);
+    m.castShadow = false; m.receiveShadow = true; g.add(m); out.push(m);
+  }
+  return out;
 }
 function __mLine(g, pts, col, r) { const rods = []; for (let i = 1; i < pts.length; i++) { const m = __mRod(col, r); __mSetRod(m, pts[i - 1], pts[i]); g.add(m); rods.push(m); } return rods; }
 function __mPool(g, n, col, r) { const p = []; for (let i = 0; i < n; i++) { const m = __mRod(col, r); m.visible = false; g.add(m); p.push(m); } return p; }

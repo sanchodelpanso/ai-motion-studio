@@ -15,16 +15,16 @@ function update(g, p, ch) {
   U.mring.forEach(r => { r.visible = false; }); reink(U.lidRing, null);
   const lookM = memhi > .5 && mopen < .1 ? 1 : 0, lookC = cpuhi > .5 && copen < .08 ? 1 : 0;
   // (a chip in the air casts no shadow: nothing grey is left on the board behind it)
-  // each chip lifts, then stretches into its block of the memory (PROGRAM, the free rows, DATA), one after another
+  // (comment 226) the memory stick is there from the start; its three chips lift away one after another, tilting a
+  // little, and the rows are under them: the cells rise, the addresses come up
+  U.mem.visible = true; U.mem.scale.set(1, 1, 1);
   U.mchips.forEach((m, k) => {
-    const e = __mE(__mW(mopen, k * .08, .4 + k * .08)), up = Math.sin(Math.min(1, e * 2) * Math.PI) * 10;
-    m.position.set(m.userData.x, 8 + lookM * 4 + up, m.userData.z);
-    m.scale.set(1 + (m.userData.w / 150 - 1) * e, 1 + (10 / 7 - 1) * e, 1 + (m.userData.d / 100 - 1) * e);
-    m.visible = mopen < .62; shade(m, true);
+    const e = __mE(__mW(mopen, k * .09, .42 + k * .09));
+    m.position.y = m.userData.y + lookM * 4 + e * 420; m.rotation.x = -e * .5; m.visible = e < .999; shade(m, e < .05);
   });
-  const memK = __mW(mopen, .6, .95); U.mem.visible = mopen >= .6; U.mem.scale.set(1, 1, 1);
-  // then the cells rise into the rows
-  const cellK = __mE(memK); for (const row of U.mcells) if (row) for (const c of row) c.scale.y = Math.max(.001, cellK);
+  const memK = __mW(mopen, .3, .95);
+  const cellK = __mE(__mW(mopen, .3, .85)); for (const row of U.mcells) if (row) for (const c of row) { c.scale.y = Math.max(.001, cellK); c.visible = cellK > .02; }
+  for (const pr of [U.mtop, U.dtop]) { if (!pr.material.transparent) { pr.material.transparent = true; pr.material.needsUpdate = true; } pr.material.opacity = __mW(mopen, .35, .8); }
   const lidC = __mE(__mW(copen, 0, .3)); U.lid.position.set(lidC * 920, 8 + hop(lidC) * 16 + lookC * 5, 0); U.lid.visible = copen < .3; shade(U.lid, lidC <= 0);
   U.die.position.y = 8 + __mE(__mW(copen, .16, .38)) * 40;
   const cpuK = __mW(copen, .36, .76), ce = __mE(cpuK); grow(U.cpu, cpuK, .22); U.die.visible = cpuK < .05;
@@ -38,17 +38,18 @@ function update(g, p, ch) {
   const L = Math.min(2, Math.floor(step / 6)), s = step - 6 * L, run = step > .001;
   let pc = '', pcHot = false, act = -1, actCol = null, mark = false, irBits = '', irRed = -1, fields = [], fRed = -1, op = -1, hot = null, regHot = -1, src = -1;
   let r1 = '', val = '41', bits13 = __m41, flip = false, pulse = false, done = Math.min(3, Math.floor((step + 1e-6) / 6)), dRings = null;
-  let tok = null, dots = null, litA = false, litD = false, wR = 0, wA = 0;
+  let tok = null, sig = null, dots = null, litA = false, litD = false, wR = 0, wA = 0;
   const lights = [], trains = [];
   const ride = (T, R, k, pool) => { const S = __mSeg(T), at = __mFind(T, S, __mC(k) * S.L); lights.push([pool, R, at]); return at.p; };
-  const quiet = () => { act = -1; mark = false; fields = []; op = -1; hot = null; regHot = -1; src = -1; irBits = ''; tok = null; dots = null; lights.length = 0; trains.length = 0; litA = litD = false; wR = 0; pcHot = false; };
+  const quiet = () => { act = -1; mark = false; fields = []; op = -1; hot = null; regHot = -1; src = -1; irBits = ''; tok = null; sig = null; dots = null; lights.length = 0; trains.length = 0; litA = litD = false; wR = 0; pcHot = false; };
   if (run) {
     // the counter steps on in the second half of a lap's last step: the result stays ringed first
     pc = __mHEX(L + (s >= 5.5 ? 1 : 0)); act = L;
     if (s < 1) {
       // the counter's address rides the address bus and the rail to its row; the row rings as it lands
       pcHot = true; act = s > .92 ? L : -1;
-      if (s > .02) tok = { v: __mHEX(L), at: ride(__mPCT(L), __mPCR(L), __mE(s), U.trA) };
+      // the request leaves the counter's card from its edge, never over its digits
+      if (s > .02) sig = ride(__mPCT(L).slice(1), __mPCR(L).slice(1), __mE(s), U.trA);
       else if (L > 0) regHot = 1;                // between two laps the last result is still ringed
     }
     if (s >= 1) irBits = __mBITS[L];
@@ -60,7 +61,7 @@ function update(g, p, ch) {
     if (s >= 2) { const k = s - 2; fields = [k > .05 ? __mOPS[L][0] : '', k > .4 ? __mOPS[L][1] : '', k > .7 ? __mOPS[L][2] : '']; op = k > .05 ? L : -1; if (s < 3) hot = 'dec'; }
     if (L === 0) {
       // LOAD: 0x0D rides down to DATA, row 0x0D rings; 41 rides up the rail and the data bus into R1
-      if (s >= 3 && s < 4) { wA = 1; wR = 1; mark = s > 3.92; tok = { v: '0x0D', at: ride(__mADT(13), __mPCR(13), __mE(s - 3), U.trA) }; }
+      if (s >= 3 && s < 4) { wA = 1; wR = 1; mark = s > 3.92; sig = ride(__mADT(13), __mPCR(13), __mE(s - 3), U.trA); }
       if (s >= 4 && s < 5) { wR = 1; mark = true; tok = { v: '41', at: ride(__mVALT, __mVALR, __mE(s - 4), U.trD) }; if (s > 4.94) { r1 = '41'; regHot = 1; } }
       if (s >= 5) { r1 = '41'; regHot = 1; }
     } else if (L === 1) {
@@ -72,7 +73,7 @@ function update(g, p, ch) {
     } else {
       // STORE: 0x0D rides down to DATA; 42 rides out of R1, along the data bus and down the rail into row 0x0D
       r1 = '42';
-      if (s >= 3 && s < 4) { wA = 1; wR = 1; mark = s > 3.92; regHot = 1; tok = { v: '0x0D', at: ride(__mADT(13), __mPCR(13), __mE(s - 3), U.trA) }; }
+      if (s >= 3 && s < 4) { wA = 1; wR = 1; mark = s > 3.92; regHot = 1; sig = ride(__mADT(13), __mPCR(13), __mE(s - 3), U.trA); }
       if (s >= 4 && s < 5) { mark = true; regHot = s < 4.3 ? 1 : -1; tok = { v: '42', at: ride(__mVALT.slice().reverse(), __mVALR.slice().reverse(), __mE(s - 4), U.trD) }; if (s > 4.94) { val = '42'; bits13 = __m42; flip = true; pulse = true; } }
       if (s >= 5) { val = '42'; bits13 = __m42; flip = true; pulse = true; }
     }
@@ -96,7 +97,7 @@ function update(g, p, ch) {
     if (bad >= .3 && bad < .5) { act = 0; hot = 'ir'; dots = { k: __mW(bad, .3, .5), bits: __mBADB, from: 0 }; ride(__mDOTT(0, 0), __mDOTR(0), __mE(__mW(bad, .3, .44)), U.trD); }
     if (bad >= .5) { irBits = __mBADB; irRed = __mBADJ; }
     if (bad >= .52) { const k = __mW(bad, .52, .64); fields = [k > .05 ? 'LOAD' : '', k > .4 ? 'R1' : '', k > .7 ? '0x0C' : '']; op = 0; fRed = 2; if (bad < .64) hot = 'dec'; }
-    if (bad >= .64 && bad < .9) tok = { v: '0x0C', at: ride(__mADT(12), __mPCR(12), __mE(__mW(bad, .64, .9)), U.trA) };
+    if (bad >= .64 && bad < .9) sig = ride(__mADT(12), __mPCR(12), __mE(__mW(bad, .64, .9)), U.trA);
     if (bad >= .88) dRings = [[0, K.RED], [1, K.GRN]];
   }
   // ── scene 7: the three rows read in turn, each one's assembly appearing beside its cells ──
@@ -117,10 +118,21 @@ function update(g, p, ch) {
     else irBits = __mBITS[1];
     const k = __mW(xfer, .24, .32); fields = [k > .05 ? 'ADD' : '', k > .4 ? 'R1' : '', k > .7 ? '1' : '']; op = k > .05 ? 1 : -1;
   }
+  // the calendar flips (creator, 2026-11-14): each value card turns over its own stretch of the lap, on the step channel,
+  // so any frame draws the same; the decoder holds the last instruction until the next one is decoded
+  let pcPrev = null, pcK = 0, fieldsPrev = [], fieldsK = [], r1Prev = null, r1K = 0;
+  if (run && !settled) {
+    if (s >= 5.5) { pcPrev = __mHEX(L); pcK = __mW(s, 5.5, 5.98); }
+    const prevOps = L > 0 ? __mOPS[L - 1] : ['', '', ''];
+    if (L > 0 && s < 2 && !fields.length) fields = prevOps.slice();
+    if (s >= 2) { const kk = s - 2; fieldsK = [.05, .38, .66].map(th => __mW(kk, th, th + .3)); fieldsPrev = prevOps.slice(); fields = __mOPS[L].map((v, i) => fieldsK[i] > 0 ? v : prevOps[i]); }
+    if (L === 0 && s >= 4.94) { r1Prev = '0'; r1K = __mW(s, 4.94, 5.4); }
+    if (L === 1 && s >= 4.96) { r1Prev = '41'; r1K = __mW(s, 4.96, 5.42); }
+  }
   reink(U.mtop, { act: act >= 0 && act < 12 ? act : -1, actCol, done, names, prog: 4 + Math.min(8, nx), mc: mc > .5 && !settled && many < .02 });
   reink(U.dtop, { mark, val, pulse, rings: dRings, base: 12 + Math.max(0, nx - 8 + Math.round(extra)) });
-  reink(U.cutop, { pc, hot: pcHot ? 'pc' : hot, fields, op, src, red: fRed });
-  reink(U.rtop, { v: ['0', r1 || '0', '0', '0'], hot: regHot });
+  reink(U.cutop, { pc, pcPrev, pcK, hot: pcHot ? 'pc' : hot, fields, fieldsPrev, fieldsK, op, src, red: fRed });
+  reink(U.rtop, { v: ['0', r1 || '0', '0', '0'], prev: [null, r1Prev, null, null], k: [0, r1K, 0, 0], hot: regHot });
   // ── the rows' cells: LOAD's flipped cell (scene 6), row 0x01 written by hand or by the assembler's stamp (scenes 6, 7) ──
   const sN = 10 * __mW(stamp, .6, 1), mouth = [U.mouth[0] - U.mx, U.mouth[1], U.mouth[2] - U.mz];
   for (let i = 0; i < __mN; i++) {
@@ -142,7 +154,7 @@ function update(g, p, ch) {
   }
   U.badRing.visible = badK > .5 && memK > .99;
   U.data.position.z = U.dataZ + push;
-  __mSetRod(U.rail, [__mRX, 3, __mZP], [__mRX, 3, __mMEM.z1 - 8 + push]);
+  { const z1r = __mMEM.z1 - 8 + push; U.rail.position.set(__mRX, 1, (__mZP + z1r) / 2); U.rail.scale.x = (z1r - __mZP) + 4; }
   U.flipRings.forEach(r => { r.visible = flip && memK > .99; });
   U.ir.forEach((m, j) => { m.visible = irBits.length === 8 && cpuK > .99; if (m.visible) { const red = irRed === j; m.material = mat(red ? K.RED : irBits[j] === '1' ? K.ON : K.OFF); m.scale.y = red ? 1.8 : 1; } });
   U.lit.a.forEach(r => { r.visible = litA && openAll; }); U.lit.d.forEach(r => { r.visible = litD && openAll; });
@@ -154,7 +166,8 @@ function update(g, p, ch) {
     for (const [pool, bits, T, R, tr, k, gap] of trains) __mLight(tr, R, __mTrain(pool, bits, T, k, gap));
   }
   const regField = [__mIRX(2.5), 30, __mCU.z0 + 184], adrField = [__mIRX(5.5), 30, __mCU.z0 + 184];
-  U.wR.visible = wR > 0 && openAll; if (U.wR.visible) __mSetRod(U.wR, regField, [__mRG.x0 + 230, 30, __mRZ(1)]);
+  // the register field's ribbon to R1 lights while R1 is chosen (no diagonal line any more)
+  U.wR.visible = false; void regField; { const on = wR > 0 && openAll, mt = on ? glow(K.LED) : pinMat(); for (const m of U.selT) if (m.material !== mt) m.material = mt; }
   // (the address field's diagonal to the bus is gone: it crossed the program counter, and the address itself rides there)
   U.wA.visible = false; void wA; void adrField;
   U.dots.forEach((d, j) => {
@@ -164,6 +177,7 @@ function update(g, p, ch) {
     const m = dots.bits[j] === '1' ? d.on : d.off; m.visible = true; m.position.set(pt[0], pt[1], pt[2]);
   });
   U.tok.visible = !!tok && openAll; if (U.tok.visible) { U.tok.position.set(tok.at[0], tok.at[1], tok.at[2]); reink(U.tokTop, tok.v); }
+  U.sig.visible = !!sig && openAll; if (U.sig.visible) U.sig.position.set(sig[0], sig[1] - 6, sig[2]);
   // ── the list: its cells (rows after 0x82 slide two places down as two rows are inserted), its band, its addresses ──
   if (Math.abs(U.insK - insK) > 1e-4) {
     U.insK = insK; const t = U.tmp;
@@ -188,13 +202,13 @@ function update(g, p, ch) {
   });
   const rings = [];
   if (jOn) {
-    if (jump > .02 && ins < .02) rings.push([__mJA, K.LED]);
-    if (jump > .9 && ins < .02) rings.push([__mJB, K.LED]);
+    if (jump > .02 && ins < .02) rings.push([__mJA, K.RING]);
+    if (jump > .9 && ins < .02) rings.push([__mJB, K.RING]);
     if (wrong > .62) rings.push([__mJB, K.RED], [__mJB + 2, K.GRN]);
   }
   U.jrings.forEach((r, i) => { const q = rings[i]; r.visible = !!q; if (q) { r.position.z = __mMZ(q[0]); reink(r, q[1]); } });
   // the two rows inserted: one outline round the pair once both are in, so they read as new, until the jump lands on one
-  U.jpair.visible = jOn && newK[1] > .98 && wrong < .02; if (U.jpair.visible) reink(U.jpair, K.LED);
+  U.jpair.visible = jOn && newK[1] > .98 && wrong < .02; if (U.jpair.visible) reink(U.jpair, K.RING);
   let dotAt = null, dotCol = K.LED;
   if (!jOn) { __mArcSet(U.jarc, 0, K.LT); }
   else if (wrong > .001) { const at = __mArcSet(U.jarc, __mW(wrong, 0, .6), K.RED); if (wrong < .6) { dotAt = at && at.p; dotCol = K.RED; } }
