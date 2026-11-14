@@ -321,7 +321,8 @@ function update(g, p, ch, x) {
   [[FS[0], va], [FS[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99; reink(f.face, { v }); });
   reink(U.screen, { v: b > .7 ? vr : -1 });
   const fl = Math.max(0, Math.min(1, ch.flip ?? 0));
-  for (const a of U.arrows) { a.visible = fl > .01; a.scale.setScalar(Math.max(.001, ease(fl))); }
+  // no arrows over the flipped switches (creator, comment 234): the switches themselves show the flip
+  for (const a of U.arrows) a.visible = false; void fl;
   // in the CPU diagram no chip-scale dimension lines (comment 211: they overlapped the ALU's name)
   U.paper.visible = b > .5 && !inCpu;
 }
