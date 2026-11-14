@@ -106,7 +106,9 @@ function update(o, p, ch) {
     const k = eio(ch.lid || 0), up = Math.sin(Math.PI * Math.min(1, k * 1.15)) * 160;
     lid.position.set(0, up - (WALL + .2) * k, -k * (D + 40));
     lid.rotation.set(0, k * .12, 0);
-    lid.visible = (ch.lid || 0) < 1.5;
+    // gone: hidden, and shrunk to nothing too (the Blender round trip records each part's matrix, not whether it shows)
+    const gone = (ch.lid || 0) >= 1.5;
+    lid.visible = !gone; lid.scale.setScalar(gone ? .0001 : 1);
   }
   paleTo(o, ch.pale || 0);
 }

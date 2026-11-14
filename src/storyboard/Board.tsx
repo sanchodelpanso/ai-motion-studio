@@ -1,7 +1,8 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, Camera as CameraIcon, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
+import { Aperture, BookOpen, Camera as CameraIcon, Sparkles, Zap, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
+import { engineTip, useBlenderFrame, type BlenderEngine } from './BlenderFrame.tsx';
 import { takeClock, visualTime } from './voice-timing.ts';
 import { narrationJob } from '../voice/api.ts';
 import { dubSpokenWhole, dubbedBoard, sameMoment } from './dub.ts';
@@ -1013,6 +1014,16 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const commentsTitle = `${tr('Comments on the whole video')} · ${tr('your open ones')}: ${commentsOpen}${reviewersOpen ? ` · ${tr('from reviewers')}: ${reviewersOpen}` : ''}`;
   // The scene's open comments, on its comments button among the board frame's controls.
   const sceneAgentOpen = sceneNotes(doc, index).filter(n => !n.done).length, sceneReviewersOpen = s ? reviewerComments(doc, s.id).filter(f => !f.resolved).length : 0;
+  // The paused frame rendered in Blender, when the scene at the playhead plays a 3D take: its take, and where on the
+  // take's clock the playhead is (a scene of a span starts partway into its take)
+  const blenderFrame = useBlenderFrame();
+  const take3d = (() => { const ms = s ? playedMotionScene(doc.id, s.id) : null; return ms && ms.shown().seq.dim === '3d' ? ms : null; })();
+  const renderFrame = (engine: BlenderEngine) => {
+    if (!take3d || !s) return;
+    setPlaying(false);
+    const at = dubbed ? sameMoment(T.current, dubbed, null) : T.current;
+    void blenderFrame.render(doc.id, take3d.motion, Math.max(0, at - s.start) + (take3d.played.span?.offset ?? 0), engine);
+  };
   /** A comment's moment shown in whichever player shows the scene, paused there. */
   const showMoment = (t: number) => {
     if (scenePlayer) setPlayerSeek(p => ({ at: onPlay(t), k: (p?.k ?? 0) + 1 }));
@@ -1039,6 +1050,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           aria-label={tr('Camera')} data-tooltip={graphBased ? tr('Camera: the scene’s camera from outside, its path and moves, beside what it sees; its moves on a timeline to comment on (C)') : tr('This video has no motion graph: it was made before videos were planned as graphs')}>
           <CameraIcon />
         </button>
+        {(['cycles', 'eevee'] as const).map(e => <button key={e} type="button" className="panel-toggle head-icon" aria-busy={blenderFrame.busy === e} disabled={!take3d || !!blenderFrame.busy} onClick={() => renderFrame(e)}
+          aria-label={e === 'cycles' ? tr('Render in Cycles') : tr('Render in EEVEE')} data-tooltip={take3d ? engineTip(e, blenderFrame.busy) : tr('The scene at the playhead plays no 3D take: only a 3D take renders in Blender')}>
+          {e === 'cycles' ? <Sparkles /> : <Zap />}
+        </button>)}
         {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
           icon={<BookOpen />} />}
         <LookChip iconOnly doc={doc} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
@@ -1058,6 +1073,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic plays the whole video, scene after scene, with its voice, music and effects as the cut has them: the scene navigator, the scene at the playhead in its look with its visual direction around the player, and its beats under it. Render plays each scene’s take, whatever made it (its look, its motion graph or Blender: pick it on the scene’s take rail); Graph shows a motion graph video’s scenes as their nodes’ boxes; Stills shows the stills the chat drew. The comments icon up here opens the whole video’s comments; the one under the player, the scene’s. Timeline opens the cut under the player: View only plays and scrubs it, Edit changes it (drag sentences, pauses, music and effects; ⌘Z undoes), and the Inspector shows the levels and what is selected. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
         </div>}
       </header>
+      {blenderFrame.view}
         <div id="storyboard-details" popover="auto" role="dialog" className="storyboard-details" aria-labelledby="brief-h" onToggle={e => setDetailsOpen(e.newState === 'open')}>
           <div className="side-panel-head"><h2 id="brief-h">{tr('About this storyboard')}</h2><button type="button" className="quiet" aria-label={tr('Close storyboard details')} popoverTarget="storyboard-details" popoverTargetAction="hide"><X className="glyph" /></button></div>
           <div className="side-panel-body">

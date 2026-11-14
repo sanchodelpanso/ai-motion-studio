@@ -7,6 +7,7 @@
 // solves at once while dragging, and sends the change as ops when it is dropped; ⌘Z undoes it.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
+import { ENGINE_NAME, engineTip, useBlenderFrame } from './BlenderFrame.tsx';
 import { cameraOf, evaluate, orbitView3d, REFERENCE_VIEW } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import { keyOps, moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie } from '../mg/edit.ts';
@@ -77,8 +78,6 @@ export default function MotionGraph({ doc, index, onPick, onOpenLook }: { doc: S
   const [camView, setCamView] = useState<Orbit3D | null>(null);
   // The look's knobs beside the stage, and the turn being tried on it (not kept until it is kept).
   const [lookOpen, setLookOpen] = useState(false);
-  // The frame at the playhead rendered in Blender (a 3D take): which engine is drawing it, and the last one drawn
-  const [blender, setBlender] = useState<{ busy?: 'cycles' | 'eevee'; shown?: { url: string; engine: string; t: number; seconds: number } }>({});
   const [lookTry, setLookTry] = useState<LookPatch | null>(null);
 
   const load = useCallback(() => {
@@ -139,24 +138,8 @@ export default function MotionGraph({ doc, index, onPick, onOpenLook }: { doc: S
     addEventListener('keydown', key);
     return () => removeEventListener('keydown', key);
   }, [undo, redo]);
-  useEffect(() => {
-    if (!blender.shown) return;
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setBlender(b => ({ ...b, shown: undefined })); };
-    addEventListener('keydown', esc);
-    return () => removeEventListener('keydown', esc);
-  }, [blender.shown]);
-  /** The frame at the playhead, rendered in Blender by one engine (a whole Blender: seconds to a minute). */
-  const renderInBlender = async (engine: 'cycles' | 'eevee') => {
-    if (!sv || blender.busy) return;
-    setPlaying(false); setBlender(b => ({ ...b, busy: engine }));
-    try {
-      const r = await motionApi.blenderFrame(doc.id, sv.key, t, engine);
-      setBlender({ shown: r });
-    } catch (e) {
-      setBlender(b => ({ ...b, busy: undefined }));
-      setEdit({ note: (e as Error).message, error: true });
-    }
-  };
+  // The frame at the playhead rendered in Blender (a 3D take)
+  const blender = useBlenderFrame(message => setEdit({ note: message, error: true }));
   // The sequence agent: the scene written anew as a take beside it, opened when it is saved.
   const writeTake = (scene: string) => {
     setAgent(a => ({ ...a, busy: true, note: tr('The agent is writing the scene as a graph: about two minutes…'), error: false }));
@@ -435,8 +418,7 @@ export default function MotionGraph({ doc, index, onPick, onOpenLook }: { doc: S
       {sv.seq.dim === '3d' && <button type="button" className={`btn ghost${lookOpen ? ' on' : ''}`} aria-pressed={lookOpen} onClick={() => { setLookOpen(!lookOpen); if (!lookOpen) setMode('render'); else setLookTry(null); }} title={tr('The 3D look\u2019s knobs and palette, tried on the stage')}>{tr('Look')}</button>}
       {sv.seq.dim === '3d' && <div className="mg-seg" role="group" aria-label={tr('This frame in Blender')}>
         {(['cycles', 'eevee'] as const).map(e => <button key={e} type="button" className={`btn ghost${blender.busy === e ? ' on' : ''}`} aria-busy={blender.busy === e} disabled={!!blender.busy}
-          onClick={() => void renderInBlender(e)}
-          title={blender.busy === e ? tr('Rendering this frame in Blender…') : `${tr('Render the frame at the playhead in Blender')}, ${e === 'cycles' ? tr('Cycles (path traced, about half a minute)') : tr('EEVEE (fast, about ten seconds)')}`}>{e === 'cycles' ? 'Cycles' : 'EEVEE'}</button>)}
+          onClick={() => { setPlaying(false); void blender.render(doc.id, sv.key, t, e); }} title={engineTip(e, blender.busy)}>{ENGINE_NAME[e]}</button>)}
       </div>}
       <button type="button" className="btn ghost" onClick={() => { setCompiled(null); load(); }}>{tr('Reload')}</button>
     </div>
@@ -499,16 +481,7 @@ export default function MotionGraph({ doc, index, onPick, onOpenLook }: { doc: S
     <Timeline sv={sv} t={t} playing={playing} selected={selected} clipSel={clipSel} camId={camId} retime={retime} shown={draft}
       onSeek={v => { setPlaying(false); setT(v); }} onPlay={() => setPlaying(p => !p)}
       onSelect={(id, clip) => { setSelected(id); setClipSel(clip ?? null); }} />
-    {blender.shown && <div className="modal-backdrop" onPointerDown={e => { if (e.target === e.currentTarget) setBlender(b => ({ ...b, shown: undefined })); }}>
-      <div className="modal mg-blender-frame" role="dialog" aria-label={tr('The frame rendered in Blender')}>
-        <header>
-          <h2>{blender.shown.engine === 'cycles' ? 'Cycles' : 'EEVEE'} · {blender.shown.t.toFixed(2)} s</h2>
-          <span className="mg-meta">{tr('rendered in')} {blender.shown.seconds} s · <a href={blender.shown.url} target="_blank" rel="noreferrer">{tr('Open full size')}</a></span>
-          <button type="button" className="btn ghost" onClick={() => setBlender(b => ({ ...b, shown: undefined }))} title={tr('Close (Esc)')}>{tr('Close')}</button>
-        </header>
-        <img src={blender.shown.url} alt={tr('The frame at the playhead, rendered in Blender')} />
-      </div>
-    </div>}
+    {blender.view}
   </div>;
 }
 

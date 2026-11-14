@@ -25,5 +25,6 @@ function build(p) {
 
 function update(o, p, ch) {
   const s = ch.slots ?? (p.n ?? 10);
-  o.userData.tiles.forEach((t, i) => { const k = Math.max(0, Math.min(1, s - i)); t.scale.set(1, 1, Math.max(.0001, eio(k))); t.visible = k > 0; });
+  // a tile not out yet is shrunk to nothing as well as hidden (the Blender round trip records matrices, not visibility)
+  o.userData.tiles.forEach((t, i) => { const k = Math.max(0, Math.min(1, s - i)); if (k > 0) t.scale.set(1, 1, eio(k)); else t.scale.setScalar(.0001); t.visible = k > 0; });
 }
