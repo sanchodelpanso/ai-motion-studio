@@ -16,7 +16,7 @@ import { checkout, workspaceDir } from './workspace.ts';
 import { readMotion } from '../motion/store.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
 import { addEffect, imagesDir, keepText, newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
-import { keptAsFiles, markBase, projectGuide, versionChange, versionSince, writeStudio } from './project.ts';
+import { keptAsFiles, markBase, projectGuide, projectMap, versionChange, versionSince, writeStudio } from './project.ts';
 import { projectDir } from '../motion/store.ts';
 import { API_PORT } from '../api-process.ts';
 
@@ -154,7 +154,8 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     if (project) { await writeStudio(o.scope, projectGuide(o.scope)); await markBase(o.scope); }
     const ws = files && !project
       ? await checkout(o.scope).catch(err => { o.log?.(`workspace of ${o.scope} not written: ${(err as Error).message}`); return null; }) : null;
-    const system = project ? `${base}\n\n${projectGuide(o.scope)}` : ws ? `${base}\n\n${workspaceGuide(o.scope, ws)}` : base;
+    const map = project ? (await projectMap(o.scope).catch(() => ({ short: '' }))).short : '';
+    const system = project ? `${base}\n\n${projectGuide(o.scope)}${map ? `\n\n${map}` : ''}` : ws ? `${base}\n\n${workspaceGuide(o.scope, ws)}` : base;
     // its shell: writes in the board's folder alone, the app's own code unread, the API on this computer its one host
     const shell = project ? { denyRead: ['tools', 'src', 'mcp', 'scripts', 'electron', 'tests'].map(d => path.join(ROOT, d)), path: [path.join(ROOT, 'bin'), path.dirname(process.execPath)], env: { STUDIO_BOARD: o.scope, STUDIO_API: `http://127.0.0.1:${API_PORT}` } } : undefined;
     const run = o.run ?? (async ({ system, prompt, onEvent, onProgress }) => {

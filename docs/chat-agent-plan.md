@@ -113,7 +113,7 @@ times it shows) and `studio at in-memory 9.05` (the clips running and every chan
 2. **Done 14 November.** The split: code beside its part or take, memcore in six files, a shot's clips by scene (see *Step 2 as built*).
 3. **Done 14 November.** The chat on the folder: shell, `studio`, `.studio/` references, live files with last good
    build, versions by themselves (see *Step 3 as built*). The guide is not shortened yet.
-4. The map, `where` and `at`.
+4. **Done 14 November.** The map, `where` and `at` (see *Step 4 as built*).
 5. Measure on a copy of v3: the two baseline jobs again. Targets: under 10 minutes and $3 each, no refusals, under
    60 KB read.
 
@@ -188,6 +188,21 @@ The store comes first because every later step is written against where the file
   the sandbox held (12.6 s, $0.24); commit, versions, revert (10.7 s, $0.06 each).
 - **Found by `studio check` on v3:** the shots of chapters 3–11 still name scenes and channels the 15-minute rewrite
   removed (24 problems), and `in-memory@ch` skips `jumps`: the chapters still to be rebuilt.
+
+## Step 4 as built (14 November)
+
+`tools/motion/project-map.ts`, routes `GET …/motion/map`, `POST …/motion/where`, `POST …/motion/at`, and `studio map`,
+`studio where <text>`, `studio at <scene|take> <seconds>`. Each answers on v3 in about 30 ms.
+
+- **The map.** Short form (9 KB on v3) in every chat prompt on a board kept as files: each scene's times, the take it
+  plays, the file its clips are in and the parts it places; each part's code (files, size), channel count and the scenes
+  it plays in; what holds (the shots, spans out of step with the plan, takes that play nowhere, parts on their last
+  good code). The whole (47 KB) in `.studio/MAP.md`: each part's files with every top-level function and constant by
+  line, and for each channel the takes that drive it (or "driven nowhere").
+- **where** greps the board's files and names each hit: a part's file with the takes that place it and the scenes it
+  plays in; a clip line with its window on the voice, on the take's clock and into its scene.
+- **at** gives the clips playing and starting within 1.5 s, and every node's channels and moved transform, at a
+  scene's second (through the take that plays it) or a take's.
 
 ## Open
 

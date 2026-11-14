@@ -16,6 +16,7 @@ import { isWord } from '../../src/mg/time.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
 import { codeFallbacks, codeProblem, componentsOf, logOps, motionPlay, motionSource, motionView, readCode, readMotion, sceneView, spanOf, timingOf, writeMotion } from '../motion/store.ts';
 import { validate } from '../../src/mg/validate.ts';
+import { atMoment, projectMap, whereIs } from '../motion/project-map.ts';
 import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { readApproach } from '../approaches.ts';
 import { listLibraryLooks } from '../look-library-store.ts';
@@ -60,6 +61,13 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *   POST  /api/storyboards/<name>/motion/<key>/frames     {times?, width?}: a take drawn as the players draw it, at those
  *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}],
  *                                                         warnings?}: warnings name parts drawn with their last good code
+ *   GET   /api/storyboards/<name>/motion/map               the board's map: each scene's take, clips file and parts; each
+ *                                                         part's files, functions by line, channels and who drives them;
+ *                                                         what holds (shots, spans out of step): {full, short}
+ *   POST  /api/storyboards/<name>/motion/where             {text}: every place it is in the board's files, each named (a
+ *                                                         part and where it plays, a clip and when): {lines}
+ *   POST  /api/storyboards/<name>/motion/at                {scene, t} (seconds into it) or {take, t}: the clips playing and
+ *                                                         starting, and every node's channels at that moment: {lines}
  *   POST  /api/storyboards/<name>/motion/check             {names?}: what would not build or play, nothing drawn: each
  *                                                         part's code parses (file:line in a part of several files), each
  *                                                         take's graph holds, its words found: {ok, lines}
@@ -612,6 +620,20 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true });
     const warnings = codeFallbacks(board);
     return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }) })), ...(warnings.length && { warnings }) });
+  }
+  // The board's map, and where a thing is or what happens at a moment (tools/motion/project-map.ts; `studio map/where/at`)
+  const mp = /^\/api\/storyboards\/([^/]+)\/motion\/(map|where|at)$/.exec(url);
+  if (mp) {
+    const board = decodeURIComponent(mp[1]);
+    if (mp[2] === 'map') { if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' }); return reply(res, 200, await projectMap(board)); }
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { text?: unknown; scene?: unknown; take?: unknown; t?: unknown };
+    if (mp[2] === 'where') {
+      if (typeof body.text !== 'string' || !body.text.trim()) return reply(res, 400, { error: '{text}: what to find.' });
+      return reply(res, 200, { lines: await whereIs(board, body.text) });
+    }
+    if (typeof body.t !== 'number' || (typeof body.scene !== 'string' && typeof body.take !== 'string')) return reply(res, 400, { error: '{scene, t} (seconds into the scene) or {take, t} (on its clock).' });
+    return reply(res, 200, { lines: await atMoment(board, { ...(typeof body.scene === 'string' && { scene: body.scene }), ...(typeof body.take === 'string' && { take: body.take }), t: body.t }) });
   }
   // What would not build or play, cheaply, nothing drawn (the chat's `studio check`): each part's code parses, each
   // take's graph holds (its nodes' types, its clips' targets and channels, its span), its words found on the voice.

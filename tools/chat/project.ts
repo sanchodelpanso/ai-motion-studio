@@ -9,6 +9,8 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { keptAsFiles, projectDir, readMotion } from '../motion/store.ts';
+import { projectMap } from '../motion/project-map.ts';
+export { projectMap };
 import { readStoryboard } from '../storyboard-store.ts';
 import { fieldOf, hashOf, keepBlob, listVersions, planFieldsOf, readBlob, recordVersion, WORKSPACES_DIR, writeRefs, type WorkspaceVersion } from './workspace.ts';
 import type { KeptText } from '../../src/chat/types.ts';
@@ -94,6 +96,7 @@ export async function writeStudio(board: string, guide: string) {
   await mkdir(path.join(dir, 'plan'), { recursive: true });
   await writeFile(path.join(dir, 'README.md'), guide);
   if (motion) await writeRefs(dir, doc, motion);
+  if (motion) await writeFile(path.join(dir, 'MAP.md'), `${(await projectMap(board)).full}\n`);
   for (const [i, s] of doc.scenes.entries()) {
     const fields = Object.fromEntries(planFieldsOf(s).flatMap(k => { const v = fieldOf(s, k); return v === undefined ? [] : [[k, v]]; }));
     await writeFile(path.join(dir, 'plan', `${String(i + 1).padStart(2, '0')}-${s.id}.json`), `${JSON.stringify({ id: s.id, chapter: s.chapter, ...fields }, null, 1)}\n`);
@@ -116,11 +119,11 @@ Your working directory is @board:${board}'s own folder: the files the app plays 
 - parts/<type>/part.json: a part (about, size, params, channels). Its code beside it: <type>.js, or several .js files joined in name order (10-model.js, 20-helpers.js …) into one scope, so each file sees the others' functions and constants.
 - takes/<key>/take.json: a take (key <scene>@<take>): its length, span, transition, look, its nodes one per line. Its clips one per line in clips.jsonl; a shot's (a take spanning several scenes) in clips/01-<scene>.jsonl … by the scene each starts in. Its own parts' code and its overlay.js beside it.
 - stills/<id>.json: the 3D stills. look/patch.json: the board's turn of the look. project.json: which take each scene plays ("play"), and the order of things.
-- .studio/ (read-only, written before each answer): README.md (this), GRAPH.md (how a take's graph is written), voice/<scene>.txt (each scene's words numbered, with times), plan/NN-<scene>.json (each scene's plan; change it with edit_scene).
+- .studio/ (read-only, written before each answer): README.md (this), MAP.md (the whole map: each part's files and functions by line, which takes drive each channel), GRAPH.md (how a take's graph is written), voice/<scene>.txt (each scene's words numbered, with times), plan/NN-<scene>.json (each scene's plan; change it with edit_scene).
 - .scratch/: yours, for frames, scripts and notes; never part of a version.
 Where the guide above names the files of a workspace, they are here: motion/types/<type>.js and .json are parts/<type>/, motion/graph/<key>.json is takes/<key>/ (take.json and its clips), motion/takes/<key>/<type>.js is takes/<key>/<type>.js, and README.md, GRAPH.md and voice/ are in .studio/. Nothing waits for a commit to reach the app.
 WORKING IN IT
-- Grep before you change a thing: every place it is drawn, named or driven (the clips on a channel: grep '"channel":"step"' takes/).
+- Find before you read: the map below says which take plays a scene, which file holds its clips and which parts it places; studio where <text> finds every place a thing is drawn, named or driven, each named (a part and the scenes it plays in, a clip and when it plays); studio at <scene> <seconds> says what is happening then (the clips playing, every node's channels). Read only the file you change, and only the part of it you need (Read with offset and limit; MAP.md gives functions by line).
 - Change little: a clip is a line, a node is a line, a function sits in one file. Copy, move and rename with the shell (cp, mv); many alike edits with a short node script in .scratch/. Never write a file again whole to change part of it.
 - After changing code: studio check <part> (whether it parses; the file and line when it does not). A part that does not parse plays on with its last good code until it does, so check it, never assume.
 - To see it: studio frames <take> <seconds…> writes JPEGs into .scratch/frames/ (open them with Read), or look_at.

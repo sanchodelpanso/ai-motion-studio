@@ -7,6 +7,11 @@
 //                                                  with its last good code, and said so
 //   studio check [part|take …]                      what would not build or play: every part's code and every take's
 //                                                  graph, or those named; cheap, nothing drawn
+//   studio map                                     the board's map, written again into .studio/MAP.md
+//   studio where <text…>                            every place it is in the board's files, each named (a part and
+//                                                  where it plays, a clip and when on the voice)
+//   studio at <scene|take> <seconds>                what happens then: the clips playing and starting, every node's
+//                                                  channels (a scene's seconds are into it; a take's on its clock)
 //   studio play <scene> <take>                      the take a scene plays
 //   studio promote <take> <part…>                   a take's own parts made the board's (every scene then draws them)
 //   studio api <GET|POST|PUT|PATCH> <path> [json]   any route (studio api GET /api/routes lists them)
@@ -48,6 +53,23 @@ if (cmd === 'frames') {
   const r = await call('POST', `${board}/motion/check`, { names: rest });
   for (const line of r.lines) console.log(line);
   process.exit(r.ok ? 0 : 2);
+} else if (cmd === 'map') {
+  needBoard();
+  const r = await call('GET', `${board}/motion/map`);
+  mkdirSync('.studio', { recursive: true });
+  writeFileSync(path.join('.studio', 'MAP.md'), `${r.full}\n`);
+  console.log(`${r.short}\n\n(the whole map: .studio/MAP.md)`);
+} else if (cmd === 'where') {
+  needBoard();
+  if (!rest.length) { console.error('studio where <text…>'); process.exit(1); }
+  const r = await call('POST', `${board}/motion/where`, { text: rest.join(' ') });
+  console.log(r.lines.length ? r.lines.join('\n') : 'Nowhere.');
+} else if (cmd === 'at') {
+  needBoard();
+  const [what, t] = rest;
+  if (!what || t === undefined) { console.error('studio at <scene|take> <seconds>'); process.exit(1); }
+  const r = await call('POST', `${board}/motion/at`, { ...(what.includes('@') ? { take: what } : { scene: what }), t: Number(t) });
+  console.log(r.lines.join('\n'));
 } else if (cmd === 'play') {
   needBoard();
   const [scene, key] = rest;
@@ -62,6 +84,6 @@ if (cmd === 'frames') {
   const r = await call(method.toUpperCase(), route, json === undefined ? undefined : JSON.parse(json));
   console.log(typeof r === 'string' ? r : JSON.stringify(r, null, 1));
 } else {
-  console.log('studio frames <take> <seconds…> [--width 960] · studio check [part|take …] · studio play <scene> <take> · studio promote <take> <part…> · studio api <METHOD> <path> [json]');
+  console.log('studio frames <take> <seconds…> [--width 960] · studio check [part|take …] · studio map · studio where <text…> · studio at <scene|take> <seconds> · studio play <scene> <take> · studio promote <take> <part…> · studio api <METHOD> <path> [json]');
   process.exit(cmd ? 1 : 0);
 }
