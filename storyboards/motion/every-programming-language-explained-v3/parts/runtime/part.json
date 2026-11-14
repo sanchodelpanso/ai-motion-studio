@@ -1,6 +1,6 @@
 {
  "$name": "runtime",
- "code": {"file":"runtime.js"},
+ "code": {"file":"parts/runtime/runtime.js"},
  "made": {"by":"hand","at":1794509154951},
  "about": "The runtime docked onto the memory table: a rail its whole height with an inspector (the garbage collector) that walks it, ticking rows a note still reaches and crossing out rows nobody reaches.",
  "size": [20,168],

@@ -15,6 +15,6 @@
   "dot": {"kind":"number","default":0,"about":"over 0 the like's dot rides it"},
   "k": {"kind":"number","default":0,"about":"where the dot is along it, 0 → 1"}
  },
- "code": {"file":"route.js"},
+ "code": {"file":"parts/route/route.js"},
  "made": {"by":"hand","at":1794436413434}
 }

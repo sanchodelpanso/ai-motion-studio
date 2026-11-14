@@ -18,5 +18,5 @@
  },
  "channels": {"in":{"kind":"progress","default":1,"about":"0 not drawn; 1 lying on the desk"}},
  "made": {"by":"hand","at":1794583484538},
- "code": {"file":"manila-folder.js"}
+ "code": {"file":"parts/manila-folder/manila-folder.js"}
 }

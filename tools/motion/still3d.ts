@@ -251,6 +251,7 @@ export async function applyStillParts(board: string, asset: string) {
     for (const o of oneoffs) {
       if (motion.components[o.type]) continue;
       const file = codeFile(o.type);
+      await mkdir(path.dirname(codePath(board, file)), { recursive: true });
       await writeFile(codePath(board, file), o.code);
       motion.components[o.type] = { about: o.about, size: o.size ?? [20, 20], params: o.params ?? {}, channels: o.channels ?? { in: { kind: 'number', default: 1, about: 'how far it has come in' } as ChannelSpec }, code: { file }, made: { by: 'hand', at: Date.now() } as never };
       added.push(o.type);

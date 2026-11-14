@@ -1,6 +1,6 @@
 {
  "$name": "gauge",
- "code": {"file":"gauge.js"},
+ "code": {"file":"parts/gauge/gauge.js"},
  "made": {"by":"hand","at":1794481549367},
  "about": "A two-bar gauge: PROGRAM, and PROGRAM + RUNTIME at about twice its height.",
  "size": [70,110],

@@ -16,6 +16,6 @@
   "harm": {"kind":"number","default":0,"about":"over 0.5 its line solid red"},
   "send": {"kind":"number","default":0,"about":"a +1 chip along the line, 0 → 1"}
  },
- "code": {"file":"note.js"},
+ "code": {"file":"parts/note/note.js"},
  "made": {"by":"hand","at":1794436413434}
 }

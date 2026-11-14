@@ -1,6 +1,6 @@
 {
  "$name": "tower",
- "code": {"file":"tower.js"},
+ "code": {"file":"parts/tower/tower.js"},
  "made": {"by":"hand","at":1794566759811},
  "about": "The stack as an exploded tower (the creator's reference, 2026-11-13): a board with the chip at its front corner; machine code (charcoal block), assembly (slate slab), C, C++ and Rust (terracotta blocks side by side), then managed, JS / TS, Python and SQL as clear glass slabs outlined in ink; the GPU a tall slate-blue tower at the far end. 150 × 270 board, long along z; the top floor's top at 138, room for the phone to lie on it.",
  "size": [150,270],

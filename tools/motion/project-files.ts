@@ -5,7 +5,8 @@
 //   project.json                    the graph's small fields; each large one points at where it is kept
 //   parts/<type>/part.json          a part's description (its code stays where its code.file says)
 //   takes/<key>/take.json           a take: everything but its clips
-//   takes/<key>/clips.jsonl         its clips, one per line
+//   takes/<key>/clips.jsonl         its clips, one per line; a shot's (a take spanning several scenes) one file per
+//                                   scene, takes/<key>/clips/01-<scene>.jsonl …, each clip in the scene it starts in
 //   stills/<id>.json                a 3D still
 //   look/patch.json, look/history.jsonl   the board's turn of the look, and the turns it had
 //
@@ -70,14 +71,53 @@ function dirsFor(names: string[]): Map<string, string> {
   return out;
 }
 
+/**
+ * Which scene of a shot each of its clips belongs to, as the store works it out from the voice (tools/motion/store.ts):
+ * the span's scenes with where each starts on the shot's clock, and each clip's scene by id. Without it (a script
+ * writing the graph), a clip stays in the scene file it was in, a new one goes where its start says.
+ */
+export interface ClipScenes { scenes: { scene: string; at: number }[]; of: Map<string, string> }
+export interface WriteContext { clipScenes?: (key: string, seq: Obj) => ClipScenes | null }
+type SceneFile = { scene: string; at: number; file: string };
+
+/** A shot's clips by scene file, or null for a take of one scene (its clips in one clips.jsonl). */
+function clipGroups(key: string, seq: Obj, takeRel: string, ctx?: WriteContext, dir?: string): { scenes: SceneFile[]; groups: Map<string, unknown[]> } | null {
+  const span = Array.isArray(seq.span) ? seq.span.map(String) : [];
+  if (span.length < 2 || !Array.isArray(seq.clips)) return null;
+  const given = ctx?.clipScenes?.(key, seq) ?? null, prev = new Map<string, string>();
+  let offsets = given?.scenes;
+  if (!given && dir) {
+    // as the files have them now: the scenes' starts, and which file each clip is in
+    const was = readText(path.join(dir, takeRel)), ref = was ? (parseIn(takeRel, was) as Obj).clips : null;
+    if (isObj(ref) && Array.isArray(ref.$scenes)) {
+      offsets = (ref.$scenes as SceneFile[]).map(x => ({ scene: x.scene, at: x.at }));
+      for (const x of ref.$scenes as SceneFile[]) for (const c of readLines(path.join(dir, path.dirname(takeRel), x.file)) ?? []) if (isObj(c)) prev.set(String(c.id), x.scene);
+    }
+  }
+  if (!offsets) return null;
+  const at = new Map(offsets.map(o => [o.scene, o.at])), byId = new Map((seq.clips as Obj[]).map(c => [String(c.id), c]));
+  const scenes: SceneFile[] = span.map((sc, i) => ({ scene: sc, at: at.get(sc) ?? 0, file: `clips/${String(i + 1).padStart(2, '0')}-${safeName(sc)}.jsonl` }));
+  const sceneAt = (t: number) => [...scenes].reverse().find(x => x.at <= t + 1e-6)?.scene ?? span[0];
+  const sceneOf = (c: Obj, seen = new Set<string>()): string => {
+    const id = String(c.id), known = given?.of.get(id) ?? prev.get(id);
+    if (known && span.includes(known)) return known;
+    const st = isObj(c.start) ? c.start : {}, ref = typeof st.with === 'string' ? st.with : typeof st.after === 'string' ? st.after : null;
+    if (ref && byId.has(ref) && !seen.has(ref)) return sceneOf(byId.get(ref)!, seen.add(id));
+    return typeof st.at === 'number' ? sceneAt(st.at) : span[0];
+  };
+  const groups = new Map(scenes.map(x => [x.file, [] as unknown[]])), fileOf = new Map(scenes.map(x => [x.scene, x.file]));
+  for (const c of seq.clips as unknown[]) groups.get(isObj(c) ? fileOf.get(sceneOf(c))! : scenes[0].file)!.push(c);
+  return { scenes, groups };
+}
+
 /** The graph as the files that keep it: path (inside the board's folder) → text. */
-export function projectFiles(doc: Obj): Map<string, string> {
+export function projectFiles(doc: Obj, ctx?: WriteContext, dir?: string): Map<string, string> {
   const files = new Map<string, string>(), top: Obj = { $format: FORMAT };
   for (const [k, v] of Object.entries(doc)) {
     if (v === undefined) continue;
     if (k in COLLECTIONS && isObj(v)) {
       const pattern = COLLECTIONS[k], names = Object.keys(v), dirs = dirsFor(names);
-      for (const n of names) files.set(pattern.replace('*', dirs.get(n)!), jsonText(itemFor(k, n, v[n], pattern.replace('*', dirs.get(n)!), files)));
+      for (const n of names) { const rel = pattern.replace('*', dirs.get(n)!); files.set(rel, jsonText(itemFor(k, n, v[n], rel, files, ctx, dir))); }
       top[k] = { $files: pattern, order: names };
     } else if (k in SINGLE) {
       files.set(SINGLE[k], jsonText(v));
@@ -91,12 +131,15 @@ export function projectFiles(doc: Obj): Map<string, string> {
   return files;
 }
 /** One item of a collection as its file holds it: its key first, a take's clips kept beside it. */
-function itemFor(kind: string, name: string, v: unknown, file: string, files: Map<string, string>): Obj {
+function itemFor(kind: string, name: string, v: unknown, file: string, files: Map<string, string>, ctx?: WriteContext, dir?: string): Obj {
   if (!isObj(v)) return { $name: name, $value: v };
-  const out: Obj = { $name: name };
+  const out: Obj = { $name: name }, split = kind === 'sequences' ? clipGroups(name, v, file, ctx, dir) : null;
   for (const [k, x] of Object.entries(v)) {
     if (x === undefined) continue;
-    if (kind === 'sequences' && k in TAKE_LINES && Array.isArray(x)) {
+    if (k === 'clips' && split) {
+      for (const [f, clips] of split.groups) files.set(path.posix.join(path.posix.dirname(file), f), linesText(clips));
+      out[k] = { $scenes: split.scenes };
+    } else if (kind === 'sequences' && k in TAKE_LINES && Array.isArray(x)) {
       files.set(path.posix.join(path.posix.dirname(file), TAKE_LINES[k]), linesText(x));
       out[k] = { $lines: TAKE_LINES[k] };
     } else out[k] = x;
@@ -143,6 +186,11 @@ function resolve(dir: string, v: unknown): unknown {
   if (!isObj(v)) return v;
   if (typeof v.$file === 'string') return parseIn(v.$file, readText(path.join(dir, v.$file)) ?? 'null');
   if (typeof v.$lines === 'string') return readLines(path.join(dir, v.$lines)) ?? [];
+  if (Array.isArray(v.$scenes)) {
+    // a shot's clips, scene file by scene file in its span's order; a file added by hand in clips/ after them
+    const listed = (v.$scenes as SceneFile[]).map(x => x.file), extra = matching(dir, 'clips/*.jsonl').filter(f => !listed.includes(f)).sort();
+    return [...listed, ...extra].flatMap(f => readLines(path.join(dir, f)) ?? []);
+  }
   if (typeof v.$files === 'string') {
     const order = Array.isArray(v.order) ? v.order.map(String) : [], found = new Map<string, unknown>();
     for (const rel of matching(dir, v.$files)) {
@@ -192,7 +240,11 @@ function managed(dir: string): string[] {
   const out: string[] = [];
   for (const pattern of Object.values(COLLECTIONS)) for (const rel of matching(dir, pattern)) {
     out.push(rel);
-    if (pattern.startsWith('takes/')) for (const lines of Object.values(TAKE_LINES)) { const l = path.posix.join(path.posix.dirname(rel), lines); if (existsSync(path.join(dir, l))) out.push(l); }
+    if (pattern.startsWith('takes/')) {
+      const take = path.posix.dirname(rel);
+      for (const lines of Object.values(TAKE_LINES)) { const l = path.posix.join(take, lines); if (existsSync(path.join(dir, l))) out.push(l); }
+      out.push(...matching(path.join(dir, take), 'clips/*.jsonl').map(f => path.posix.join(take, f)));
+    }
   }
   for (const rel of [...Object.values(SINGLE), ...Object.values(LINES)]) if (existsSync(path.join(dir, rel))) out.push(rel);
   return out;
@@ -214,8 +266,8 @@ export function writeGraph(motionDir: string, board: string, doc: Obj) {
 }
 
 /** Writes the graph into a board's folder as files; returns the paths written and taken away. */
-export function writeProject(dir: string, doc: Obj): { wrote: string[]; removed: string[] } {
-  const files = projectFiles(doc), wrote: string[] = [], removed: string[] = [];
+export function writeProject(dir: string, doc: Obj, ctx?: WriteContext): { wrote: string[]; removed: string[] } {
+  const files = projectFiles(doc, ctx, dir), wrote: string[] = [], removed: string[] = [];
   for (const [rel, text] of files) {
     if (rel === PROJECT) continue;
     const file = path.join(dir, rel);
@@ -229,8 +281,8 @@ export function writeProject(dir: string, doc: Obj): { wrote: string[]; removed:
     rmSync(file, { force: true });
     texts.delete(file);
     removed.push(rel);
-    // a take's or a part's folder left empty goes too (one holding anything else stays)
-    try { rmdirSync(path.dirname(file)); } catch { /* not empty */ }
+    // a folder left empty goes too (one holding anything else stays): a shot's clips/, then its take's
+    for (let d = path.dirname(file); d.startsWith(dir) && d !== dir; d = path.dirname(d)) { try { rmdirSync(d); } catch { break; } }
   }
   const project = path.join(dir, PROJECT);
   if (readText(project) !== files.get(PROJECT)) { put(project, files.get(PROJECT)!); wrote.push(PROJECT); }

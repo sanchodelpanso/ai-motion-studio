@@ -26,6 +26,6 @@
    "about": "0 on the drive, 1 lifted off and lying on the paper beside it (toward -z)"
   }
  },
- "code": {"file":"hard-disk.js"},
+ "code": {"file":"parts/hard-disk/hard-disk.js"},
  "made": {"by":"hand","at":1794617782015}
 }

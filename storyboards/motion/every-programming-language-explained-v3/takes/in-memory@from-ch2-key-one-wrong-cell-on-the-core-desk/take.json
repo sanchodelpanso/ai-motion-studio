@@ -78,13 +78,13 @@
    "size": [800,500],
    "params": {"st":{"kind":"list","default":{}}},
    "channels": {"in":{"kind":"number","default":1,"about":"how far it has come in"}},
-   "code": {"file":"in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk/coredesk.js"},
+   "code": {"file":"takes/in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk/coredesk.js"},
    "made": {"by":"hand","at":1794607205704}
   }
  },
  "dim": "3d",
  "look": {"tune":{"ao":0}},
- "overlay": {"file":"in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk/overlay.js"},
+ "overlay": {"file":"takes/in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk/overlay.js"},
  "made": {
   "by": "claude",
   "model": "claude-opus-5-5",

@@ -4,6 +4,6 @@
  "size": [32,10],
  "params": {"len":{"kind":"number","default":32,"about":"length, mm"}},
  "channels": {},
- "code": {"file":"clip-3d.js"},
+ "code": {"file":"parts/clip-3d/clip-3d.js"},
  "made": {"by":"hand","at":1794659463414}
 }

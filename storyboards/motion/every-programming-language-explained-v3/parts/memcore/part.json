@@ -77,6 +77,6 @@
    "about": "0–0.3 row 0x01 read and decoded ADD R1 1; 0.3–0.76 its eight cells ride a dashed arrow to the other control unit; 0.75 its switches turn red, its decoder reads noise"
   }
  },
- "code": {"file":"memcore.js"},
+ "code": {"file":"parts/memcore/"},
  "made": {"by":"hand","at":1794659262066}
 }

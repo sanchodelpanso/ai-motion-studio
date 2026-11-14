@@ -8,6 +8,6 @@
   "lost": {"kind":"number","default":0,"about":"over 0.5 grey: a lost like"},
   "ring": {"kind":"number","default":0,"about":"a pulse: an orange ring opening and fading, once per whole number"}
  },
- "code": {"file":"like.js"},
+ "code": {"file":"parts/like/like.js"},
  "made": {"by":"hand","at":1794476926164}
 }

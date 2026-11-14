@@ -12,7 +12,7 @@ import { checkComponent, writeComponent } from '../tools/motion/component-agent.
 import { closeMgPage } from '../tools/motion/page.ts';
 import { writeSequence } from '../tools/motion/sequence-agent.ts';
 import { shareTypes } from '../tools/motion/share.ts';
-import { codeFile, codePath, componentsOf, readMotion, sheetFile, writeMotion } from '../tools/motion/store.ts';
+import { codeFile, codePath, componentsOf, readCode, readMotion, sheetFile, writeCode, writeMotion } from '../tools/motion/store.ts';
 import { readStoryboard } from '../tools/storyboard-store.ts';
 
 const args = process.argv.slice(2);
@@ -40,8 +40,7 @@ try {
       const seq = structuredClone(from);
       for (const [t, d] of Object.entries(seq.components ?? {})) if (d.code) {
         const file = codeFile(t, key);
-        await mkdir(path.dirname(codePath(board, file)), { recursive: true });
-        await copyFile(codePath(board, d.code.file), codePath(board, file));
+        await writeCode(board, file, await readCode(board, d.code.file));
         d.code = { ...d.code, file };
       }
       motion.sequences[key] = { ...seq, made: { ...seq.made!, notes: `${seq.made?.notes ?? ''} (copied from ${first})`.trim() } };

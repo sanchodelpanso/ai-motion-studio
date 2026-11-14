@@ -8,5 +8,5 @@
   "struck": {"kind":"progress","default":0,"about":"0 clean; 1 red pencil cross fully drawn over the words"}
  },
  "made": {"by":"hand","at":1794583528427},
- "code": {"file":"slip.js"}
+ "code": {"file":"parts/slip/slip.js"}
 }

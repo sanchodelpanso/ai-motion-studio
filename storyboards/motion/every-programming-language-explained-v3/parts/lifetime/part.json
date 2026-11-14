@@ -1,6 +1,6 @@
 {
  "$name": "lifetime",
- "code": {"file":"lifetime.js"},
+ "code": {"file":"parts/lifetime/lifetime.js"},
  "made": {"by":"hand","at":1794440860891},
  "about": "Why a stale note is refused: the block's life and the note's as two bars, the note running past its block, the compiler's words.",
  "size": [200,62],

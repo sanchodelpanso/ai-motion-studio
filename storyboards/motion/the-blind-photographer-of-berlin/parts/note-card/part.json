@@ -5,5 +5,5 @@
  "params": {"top":"NEARLY","big":"≈ 500","bottom":"NEGATIVES"},
  "channels": {"in":{"kind":"number","default":1,"about":"how far it has come in"}},
  "made": {"by":"hand","at":1794583545674},
- "code": {"file":"note-card.js"}
+ "code": {"file":"parts/note-card/note-card.js"}
 }

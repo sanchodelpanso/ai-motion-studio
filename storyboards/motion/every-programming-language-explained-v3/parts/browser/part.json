@@ -1,6 +1,6 @@
 {
  "$name": "browser",
- "code": {"file":"browser.js"},
+ "code": {"file":"parts/browser/browser.js"},
  "made": {"by":"hand","at":1794482879700},
  "about": "A browser card beside the phone: the same YouTube page in a window, and the JavaScript engine inside it reading the text it was sent word by word, counting the loop, stamping it into cells, a speed gauge.",
  "size": [190,120],

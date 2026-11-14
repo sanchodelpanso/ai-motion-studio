@@ -11,6 +11,6 @@
   "pick": {"kind":"number","default":0,"about":"the negatives lot lit, the rest dimmed"},
   "mark": {"kind":"number","default":0,"about":"its count ringed in red pencil, drawn on"}
  },
- "code": {"file":"browser-3d.js"},
+ "code": {"file":"parts/browser-3d/browser-3d.js"},
  "made": {"by":"hand","at":1794659463414}
 }

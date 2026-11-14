@@ -17,5 +17,5 @@
   "typed": {"kind":"progress","default":0,"about":"0 empty search box; 1 the query fully typed, caret after it"}
  },
  "made": {"by":"hand","at":1794583441597},
- "code": {"file":"browser.js"}
+ "code": {"file":"parts/browser/browser.js"}
 }

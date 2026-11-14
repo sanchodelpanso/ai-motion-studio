@@ -32,7 +32,7 @@ import { extractJson } from '../../src/storyboard/generate.ts';
 import { durationOf, frameOf } from '../../src/storyboard/types.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
-import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sayWords, spanOf, timingOf, updateMotion, wordAtIn } from './store.ts';
+import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, overlayFile, readMotion, sayWords, spanOf, timingOf, updateMotion, wordAtIn } from './store.ts';
 import { readDecisions } from '../chat/decisions.ts';
 import { stillCode } from './still3d.ts';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -310,7 +310,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
       await mkdir(path.dirname(codePath(r.board, file)), { recursive: true }); await writeFile(codePath(r.board, file), code);
       own[o.type] = { ...defs[o.type], ...def, size: o.size ?? [20, 20], channels: o.channels ?? defs[o.type]?.channels ?? {}, code: { file }, made: { by: 'hand', at: Date.now() } as never };
     }
-    if (kept.overlay) { const file = `${key}/overlay.js`; await mkdir(path.dirname(codePath(r.board, file)), { recursive: true }); await writeFile(codePath(r.board, file), kept.overlay); overlay = { file }; }
+    if (kept.overlay) { const file = overlayFile(key); await mkdir(path.dirname(codePath(r.board, file)), { recursive: true }); await writeFile(codePath(r.board, file), kept.overlay); overlay = { file }; }
     if (Object.keys(own).length || overlay) log(`It keeps the still's own code: ${[...Object.keys(own), ...(overlay ? ['its canvas layer'] : [])].join(', ')}.`);
   }
   await updateMotion(r.board, () => undefined, latest => {

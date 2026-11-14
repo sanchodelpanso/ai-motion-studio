@@ -12,6 +12,6 @@
    "about": "which reading (an index into times); between two whole values the tiles flap over to the next"
   }
  },
- "code": {"file":"clock-card.js"},
+ "code": {"file":"parts/clock-card/clock-card.js"},
  "made": {"by":"hand","at":1794617782015}
 }

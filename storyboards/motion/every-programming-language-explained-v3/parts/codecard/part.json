@@ -25,6 +25,6 @@
   "glow": {"kind":"number","default":-1,"about":"a line lit orange (running now)"},
   "out": {"kind":"number","default":1,"about":"over 0.5 the answer line shows"}
  },
- "code": {"file":"codecard.js"},
+ "code": {"file":"parts/codecard/codecard.js"},
  "made": {"by":"hand","at":1794436413434}
 }

@@ -843,12 +843,12 @@ test('a version beside the take that plays: a shot copied whole with its own cod
 
   const r = await copyTake('dst-board', shot, 'light');
   assert.equal(r.key, 'two-questions@light');
-  assert.deepEqual(r.files, ['two-questions@light/chip.js', 'two-questions@light/overlay.js']);
+  assert.deepEqual(r.files, ['takes/two-questions@light/chip.js', 'takes/two-questions@light/overlay.js']);
   const motion = (await readMotion('dst-board'))!, copy = motion.sequences['two-questions@light'];
   assert.deepEqual(copy.span, span);
   assert.deepEqual(copy.look, { tune: { light: 1 } });
-  assert.equal(copy.components!.chip.code!.file, 'two-questions@light/chip.js');
-  assert.equal(copy.overlay!.file, 'two-questions@light/overlay.js');
+  assert.equal(copy.components!.chip.code!.file, 'takes/two-questions@light/chip.js');
+  assert.equal(copy.overlay!.file, 'takes/two-questions@light/overlay.js');
   assert.match(copy.made!.notes!, /a copy of two-questions@shot/);
   // its own files are its own: changing the copy's leaves the shot's as it was; the shot plays on
   await writeFile(codePath('dst-board', copy.components!.chip.code!.file), 'export function build() { /* light */ }');

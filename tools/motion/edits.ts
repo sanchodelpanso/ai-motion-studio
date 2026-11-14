@@ -20,7 +20,7 @@ import { checkAnimaticCode } from '../animatic-check.ts';
 import { currentVersion } from '../../src/looks/library.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readLook3d, is3d } from './looks3d.ts';
-import { codeFile, codePath, componentsOf, lookCodeOf, readMotion, sheetFile, writeMotion } from './store.ts';
+import { codeFile, codePath, componentsOf, lookCodeOf, overlayFile, readCode, readMotion, sheetFile, writeCode, writeMotion } from './store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
 import { partCheck } from './component-agent.ts';
 import { checkLines } from './measures.ts';
@@ -55,7 +55,7 @@ export function codeOf(motion: MotionDoc, type: string, key?: string): { file: s
 
 export async function readTypeCode(board: string, type: string, key?: string) {
   const motion = await motionOf(board), c = codeOf(motion, type, key);
-  return { type, ...(key && { key }), file: c.file, local: c.local, made: c.def.made?.by ?? null, about: c.def.about, code: await readFile(codePath(board, c.file), 'utf8') };
+  return { type, ...(key && { key }), file: c.file, local: c.local, made: c.def.made?.by ?? null, about: c.def.about, code: await readCode(board, c.file) };
 }
 
 /** The code `edits` make of `code`: each find (exactly once) replaced. */
@@ -87,7 +87,7 @@ export async function specimen3d(board: string, motion: MotionDoc, type: string,
 
 /** A type's code changed by hand: edits ({find, replace}, each found once) or the whole code, checked, then kept. */
 export async function editTypeCode(board: string, r: { type: string; key?: string; code?: string; edits?: { find: string; replace: string }[] }) {
-  const motion = await motionOf(board), c = codeOf(motion, r.type, r.key), file = codePath(board, c.file), old = await readFile(file, 'utf8');
+  const motion = await motionOf(board), c = codeOf(motion, r.type, r.key), old = await readCode(board, c.file);
   const code = r.code ?? applyEdits(old, r.edits ?? []);
   if (code === old) throw fail(400, 'Nothing changed.');
   const rules = world(motion) ? code3dProblems(code) : codeProblems(code);
@@ -99,7 +99,7 @@ export async function editTypeCode(board: string, r: { type: string; key?: strin
   const broke = flat?.problems.filter(p => p.level === 'error') ?? [];
   if (broke.length) throw fail(422, `Not kept: it does not draw: ${broke.map(p => p.message).join('; ')}`);
   await keepHistory(board, c.file, old);
-  await writeFile(file, code);
+  await writeCode(board, c.file, code);
   const now = await motionOf(board), made = { by: 'hand', at: Date.now() } as never;
   if (c.local) { const q = seqOf(now, r.key!); q.components = { ...q.components, [r.type]: { ...q.components![r.type], made } }; }
   else now.components[r.type] = { ...now.components[r.type], made };
@@ -121,8 +121,8 @@ export async function forkType(board: string, key: string, type: string) {
   if (seq.components?.[type]) throw fail(409, `${key} has its own "${type}" already: edit it (edit_motion code with key).`);
   const file = codeFile(type, key), { code: _code, made: _made, ...rest } = def;
   void _code; void _made;
-  await mkdir(path.dirname(codePath(board, file)), { recursive: true });
-  await writeFile(codePath(board, file), await readFile(codePath(board, def.code.file), 'utf8'));
+  // a part kept in several files comes into the take as one, its files' lines kept in it
+  await writeCode(board, file, await readCode(board, def.code.file));
   seq.components = { ...seq.components, [type]: { ...rest, code: { file }, made: { by: 'hand', at: Date.now() } as never } };
   await writeMotion(board, motion);
   return { key, type, file };
@@ -149,9 +149,10 @@ export async function copyTake(board: string, from: string, take: string) {
   if (motion.sequences[key]) throw fail(409, `${key} exists already: name the copy otherwise.`);
   const copy = structuredClone(seq), files: string[] = [];
   const own = async (file: string) => {
-    const to = `${key}/${file.startsWith(`${from}/`) ? file.slice(from.length + 1) : path.basename(file)}`;
-    await mkdir(path.dirname(codePath(board, to)), { recursive: true });
-    await copyFile(codePath(board, file), codePath(board, to));
+    const folder = file.endsWith('/'), name = path.basename(file.replace(/\/$/, ''));
+    const inside = [`takes/${from}/`, `${from}/`].find(p => file.startsWith(p));
+    const to = `takes/${key}/${inside ? file.slice(inside.length) : `${name}${folder ? '/' : ''}`}`;
+    await writeCode(board, to, await readCode(board, file));
     files.push(to);
     return to;
   };
@@ -200,7 +201,7 @@ export async function addLocalType(board: string, r: {
 export async function setOverlay(board: string, key: string, r: { code?: string; edits?: { find: string; replace: string }[] } | null) {
   const motion = await motionOf(board), seq = seqOf(motion, key);
   if (seq.dim !== '3d') throw fail(400, 'An overlay is for a 3D scene: a 2D scene draws on its canvas with its own types.');
-  const file = seq.overlay?.file ?? `${key}/overlay.js`, at = codePath(board, file), old = existsSync(at) ? await readFile(at, 'utf8') : '';
+  const file = seq.overlay?.file ?? overlayFile(key), at = codePath(board, file), old = existsSync(at) ? await readFile(at, 'utf8') : '';
   if (!r) { if (old) await keepHistory(board, file, old); delete seq.overlay; await writeMotion(board, motion); return { key, overlay: null }; }
   const code = r.code ?? applyEdits(old, r.edits ?? []);
   if (!/\bfunction\s+draw\s*\(/.test(code)) throw fail(400, 'An overlay defines function draw(c, s, d, x): c the frame\'s canvas in frame px (1600 × 900), s seconds into the scene (a span\'s: the whole shot), d its length, x.scenes and x.word(scene, text, nth) its scenes\' times and its words\'.');

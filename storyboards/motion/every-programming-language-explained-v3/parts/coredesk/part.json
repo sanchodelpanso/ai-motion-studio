@@ -24,6 +24,6 @@
   "fam": {"kind":"progress","default":0},
   "xfer": {"kind":"progress","default":0}
  },
- "code": {"file":"coredesk.js"},
+ "code": {"file":"parts/coredesk/coredesk.js"},
  "made": {"by":"hand","at":1794607445932}
 }

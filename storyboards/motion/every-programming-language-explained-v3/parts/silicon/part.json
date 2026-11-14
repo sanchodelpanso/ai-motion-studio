@@ -51,6 +51,6 @@
    "about": "3D → flat: the solid die sinks into the paper while its blueprint drawing comes up through it (Core 1 a live datapath schematic driven by the same channels), 0 → 1; pair it with the camera going square-on"
   }
  },
- "code": {"file":"silicon.js"},
+ "code": {"file":"parts/silicon/silicon.js"},
  "made": {"by":"hand","at":1794566361778}
 }

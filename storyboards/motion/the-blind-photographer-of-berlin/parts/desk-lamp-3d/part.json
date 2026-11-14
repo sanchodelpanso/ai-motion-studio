@@ -12,6 +12,6 @@
   "on": {"kind":"number","default":1,"about":"0 off, 1 on (driven up, it stutters as it catches)"},
   "dust": {"kind":"number","default":1,"about":"how much dust shows in the beam"}
  },
- "code": {"file":"desk-lamp-3d.js"},
+ "code": {"file":"parts/desk-lamp-3d/desk-lamp-3d.js"},
  "made": {"by":"hand","at":1794659463414}
 }

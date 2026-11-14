@@ -13,6 +13,6 @@
   "dead": {"kind":"number","default":0,"about":"over 0.5 the phone crashed: a black screen, a red cross"},
   "next": {"kind":"number","default":0,"about":"the next video sliding in"}
  },
- "code": {"file":"inset.js"},
+ "code": {"file":"parts/inset/inset.js"},
  "made": {"by":"hand","at":1794509143462}
 }

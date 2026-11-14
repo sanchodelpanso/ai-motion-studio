@@ -1,6 +1,6 @@
 {
  "$name": "beam",
- "code": {"file":"beam.js"},
+ "code": {"file":"parts/beam/beam.js"},
  "made": {"by":"hand","at":1794521009288},
  "about": "The like as a piercing line of light: a thin glowing line in the accent colour drawn point to point through the phone's layers (like button → SoC → modem → down to the paper), a bright head where it is being drawn.",
  "size": [10,10],

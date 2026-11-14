@@ -71,11 +71,16 @@
   {"y":0,"id":"mark","type":"like","about":"A marker sliding up the side of the stack.","params":{"r":4},"at":{"y":0,"z":140,"x":-332}},
   {"y":0,"id":"scale","type":"route","about":"The scale beside the stack.","params":{"points":[[0,0],[0,-280]],"r":0.7,"gap":4},"at":{"y":0,"z":140,"x":-332}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"the-tap-again","at":0,"file":"clips/01-the-tap-again.jsonl"},
+   {"scene":"the-same-promise","at":20.19,"file":"clips/02-the-same-promise.jsonl"}
+  ]
+ },
  "made": {
   "by": "hand",
   "at": 1794443836295,
   "notes": "Chapter finale as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "overlay": {"file":"the-tap-again@ch/overlay.js"}
+ "overlay": {"file":"takes/the-tap-again@ch/overlay.js"}
 }

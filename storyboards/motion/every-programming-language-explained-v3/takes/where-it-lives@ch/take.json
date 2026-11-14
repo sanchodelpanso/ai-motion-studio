@@ -67,5 +67,5 @@
   "at": 1794443836224,
   "notes": "Chapter sql as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "overlay": {"file":"where-it-lives@ch/overlay.js"}
+ "overlay": {"file":"takes/where-it-lives@ch/overlay.js"}
 }

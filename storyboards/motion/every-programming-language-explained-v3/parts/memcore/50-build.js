@@ -1,0 +1,177 @@
+function build(p) {
+  const K = __mK, g = new THREE.Group(), U = {};
+  // ── the board after the creator's memory-module picture: blue, gold fingers, tiny parts, the memory chips and the processor ──
+  const brd = new THREE.Group(); g.add(brd); U.brd = brd;
+  const bslab = rbox(1240, 8, 660, K.PCB, { r: 14, bevel: 1.5, side: K.PCBS }); bslab.position.set(-40, 0, -40); brd.add(bslab);
+  bslab.material = bslab.material.map(m => m.clone()); bslab.renderOrder = -1;
+  const bprint = ink(1236, 656, (c) => {
+    const X = (x) => x + 658, Z = (z) => z + 368;
+    c.strokeStyle = K.TRACE; c.lineWidth = 2.2;
+    for (let k = 0; k < 14; k++) { const z = -150 + k * 16; c.beginPath(); c.moveTo(X(-234), Z(z)); c.lineTo(X(-210), Z(z)); c.lineTo(X(-190), Z(z + 10)); c.lineTo(X(150), Z(z + 10)); c.stroke(); }
+    for (let k = 0; k < 10; k++) { const x = 180 + k * 26; c.beginPath(); c.moveTo(X(x), Z(115)); c.lineTo(X(x), Z(190)); c.lineTo(X(x + 40), Z(230)); c.stroke(); }
+    for (let k = 0; k < 8; k++) { const z = -160 + k * 26; c.beginPath(); c.moveTo(X(455), Z(z)); c.lineTo(X(520), Z(z)); c.lineTo(X(550), Z(z - 30)); c.stroke(); }
+    for (let k = 0; k < 9; k++) { const x = -560 + k * 30; c.beginPath(); c.moveTo(X(x), Z(114)); c.lineTo(X(x), Z(150)); c.lineTo(X(x + 22), Z(172)); c.lineTo(X(x + 22), Z(244)); c.stroke(); }
+    c.strokeStyle = K.SILK; c.lineWidth = 2; c.strokeRect(X(-528), Z(-150), 296, 220); c.strokeRect(X(140), Z(-200), 320, 320);
+    txt(c, 'MEMORY', X(-380), Z(96), 18, { font: 'cond', weight: 800, col: K.SILK, align: 'center', base: 'middle', track: .25 });
+    txt(c, 'CPU', X(300), Z(140), 18, { font: 'cond', weight: 800, col: K.SILK, align: 'center', base: 'middle', track: .25 });
+    // the gold contact fingers along the near edge, in two runs either side of the key gap
+    c.fillStyle = K.PAD;
+    for (let x = -632; x < 548; x += 11) { if (x > -170 && x < -128) continue; c.fillRect(X(x), Z(250), 7, 38); }
+    // gold-ringed holes
+    for (const [hx, hz] of [[-636, -346], [556, -346], [-636, 214]]) { c.beginPath(); c.arc(X(hx), Z(hz), 11, 0, Math.PI * 2); c.fillStyle = K.HOLE; c.fill(); c.lineWidth = 5; c.strokeStyle = K.PAD; c.stroke(); }
+  }, { ppu: 3, lit: false, state: 1 }); bprint.position.set(-40, 8.15, -40); brd.add(bprint);
+  U.fade = [bslab, bprint];
+  // the tiny parts: black resistors and tan capacitors, each with two silver ends, in short rows by the chips
+  const parts = [];
+  for (let k = 0; k < 7; k++) parts.push([-556, -122 + k * 26, 0, k % 2]);
+  for (let k = 0; k < 7; k++) parts.push([-500 + k * 40, -172, 1, (k + 1) % 2]);
+  for (let k = 0; k < 6; k++) parts.push([-150 + k * 50, -206, 1, k % 3 === 0 ? 1 : 0]);
+  for (let k = 0; k < 10; k++) parts.push([500 + (k % 2) * 40, 120 + (k >> 1) * 25, 0, (k >> 1) % 2]);
+  for (let k = 0; k < 6; k++) parts.push([-150 + k * 52, 180, 0, (k + 1) % 2]);
+  const bodyM = new THREE.InstancedMesh(__shared('msmdB', () => new THREE.BoxGeometry(10, 3.6, 5.4)), mat('#ffffff').clone(), parts.length);
+  const endM = new THREE.InstancedMesh(__shared('msmdE', () => new THREE.BoxGeometry(2.4, 4, 5.8)), mat(K.SMDE).clone(), parts.length * 2);
+  const po = new THREE.Object3D(), cR = new THREE.Color(K.SMDR), cC = new THREE.Color(K.SMDC);
+  parts.forEach(([x, z, r, kind], i) => {
+    po.rotation.set(0, r ? Math.PI / 2 : 0, 0); po.position.set(x, 9.8, z); po.updateMatrix(); bodyM.setMatrixAt(i, po.matrix); bodyM.setColorAt(i, kind ? cC : cR);
+    for (const e of [-1, 1]) { const dx = r ? 0 : e * 4.6, dz = r ? e * 4.6 : 0; po.position.set(x + dx, 10, z + dz); po.updateMatrix(); endM.setMatrixAt(i * 2 + (e > 0 ? 1 : 0), po.matrix); }
+  });
+  brd.add(bodyM, endM); U.fade.push(bodyM, endM);
+  const soc = new THREE.Group(); soc.position.set(300, 8, -40); brd.add(soc); U.soc = soc;
+  // the package's base (substrate and ball pads) sinks into the board as the die becomes the diagram
+  U.socBase = new THREE.Group(); soc.add(U.socBase);
+  U.socBase.add(rbox(300, 8, 300, K.SUB, { r: 6, side: K.SUBS }));
+  const pads = []; for (let i = 0; i < 17; i++) for (let k = 0; k < 17; k++) { const x = (i - 8) * 16, z = (k - 8) * 16; if (Math.abs(x) < 80 && Math.abs(z) < 62) continue; pads.push([x, z]); }
+  const padM = new THREE.InstancedMesh(__shared('mpad', () => new THREE.CylinderGeometry(4.2, 4.2, 2, 10).translate(0, 1, 0)), mat('#d8b25a'), pads.length), pp = new THREE.Object3D();
+  pads.forEach(([x, z], i) => { pp.position.set(x, 8, z); pp.updateMatrix(); padM.setMatrixAt(i, pp.matrix); }); U.socBase.add(padM);
+  U.die = new THREE.Group(); U.die.position.y = 8; soc.add(U.die);
+  U.die.add(rbox(132, 6, 96, K.DIE, { r: 3, side: K.DIES }));
+  const dt = ink(130, 94, (c, W, H) => { c.fillStyle = '#3b4346'; [[6, 6, 50, 40], [62, 6, 30, 18], [98, 6, 26, 18], [62, 28, 62, 18], [6, 52, 118, 36]].forEach(r => c.fillRect(...r)); c.fillStyle = '#b89a5e'; for (let x = 3; x < W - 2; x += 4) { c.fillRect(x, 1, 2, 2); c.fillRect(x, H - 3, 2, 2); } }, { ppu: 6, lit: false, state: 1 }); dt.position.y = 6.15; U.die.add(dt);
+  U.lid = new THREE.Group(); soc.add(U.lid);
+  U.lid.add(rbox(264, 18, 264, K.LID, { r: 8, bevel: 1.2, side: K.LIDS }));
+  U.lidRing = ink(260, 260, (c, W, H, s) => { if (s) { c.lineWidth = 6; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(4, 4, W - 8, H - 8, 10); c.stroke(); } }, { ppu: 4, lit: false, state: null }); U.lidRing.position.y = 18.2; U.lid.add(U.lidRing);
+  // the memory: four matte black chips in a block, as on the module in the picture; a coral ring round them on "patterns"
+  U.mchips = [];
+  for (const [x, z] of [[-447, -91], [-447, 11], [-313, -91], [-313, 11]]) {
+    const m = rbox(118, 7, 84, K.CHIP, { r: 2, bevel: .8, side: K.CHIPS }); m.position.set(x, 8, z); m.userData.x = x; m.userData.z = z; brd.add(m); U.mchips.push(m);
+  }
+  U.mring = __mLine(brd, [[-524, 9, -146], [-236, 9, -146], [-236, 9, 66], [-524, 9, 66], [-524, 9, -146]], K.LED, 2.6); U.mring.forEach(r => { r.visible = false; });
+  // ── the memory: one linear list of rows, PROGRAM and DATA apart ──
+  const mem = new THREE.Group(); mem.position.set((__mMEM.x0 + __mMEM.x1) / 2, 0, (__mMEM.z0 + __mMEM.z1) / 2); g.add(mem); U.mem = mem;
+  const mw = __mMEM.x1 - __mMEM.x0, md = __mMEM.z1 - __mMEM.z0, mx = mem.position.x, mz = mem.position.z; void md;
+  U.mx = mx; U.mz = mz;
+  const blockAt = (z0, z1, top, side, far) => { const b = __mBlock(mw, 10, z1 - z0, top, side, far, false); b.position.set(0, 0, (z0 + z1) / 2 - mz); return b; };
+  mem.add(blockAt(__mMEM.z0, __mZP, K.MEM, K.MEMS, true), blockAt(__mZP, __mZF, K.BAND, K.SAGES, false));
+  U.free = blockAt(__mZF, __mZD, K.MEM, K.MEMS, false); mem.add(U.free);
+  const pd = __mZD - (__mMEM.z0 + 2);
+  U.mtop = ink(mw - 4, pd, __mMemDraw, { ppu: 8, lit: false, state: null }); U.mtop.position.set(0, 10.2, __mMEM.z0 + 2 + pd / 2 - mz); mem.add(U.mtop);
+  // DATA: its block, its four rows, its print and the plate's foot, one piece that the growing list can push along
+  const data = new THREE.Group(); data.position.set(0, 0, __mZD + __mBD / 2 - mz); mem.add(data); U.data = data; U.dataZ = data.position.z;
+  data.add(__mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false));
+  const foot = __mBlock(mw, 10, __mMEM.z1 - __mZD - __mBD, K.MEM, K.MEMS, false, true); foot.position.z = __mBD / 2 + (__mMEM.z1 - __mZD - __mBD) / 2; data.add(foot);
+  U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);
+  U.mcells = [];
+  for (let i = 0; i < __mN; i++) {
+    if (i >= 4 && i < 12) { U.mcells.push(null); continue; }
+    const row = [];
+    for (let j = 0; j < 8; j++) {
+      const m = new THREE.Mesh(__mCell(), mat(K.OFF));
+      if (i < 4) { m.position.set(__mMX(j) - mx, 10, __mMZ(i) - mz); mem.add(m); }
+      else { m.position.set(__mMX(j) - mx, 10, __mMZ(i) - __mZD - __mBD / 2); data.add(m); }
+      row.push(m);
+    }
+    U.mcells.push(row);
+  }
+  const ring28 = (col) => ink(28, 28, (c, W, H) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 4); c.stroke(); }, { ppu: 10, lit: false, state: 1 });
+  U.flipRings = [6, 7].map(j => { const r = ring28(K.LED); r.position.set(__mMX(j) - mx, 17, __mMZ(__mLIKES) - __mZD - __mBD / 2); r.visible = false; data.add(r); return r; });
+  // scene 6: the flipped cell of LOAD's row, ringed red
+  U.badRing = ring28(K.RED); U.badRing.position.set(__mMX(__mBADJ) - mx, 17, __mMZ(0) - mz); U.badRing.visible = false; mem.add(U.badRing);
+  // the list running on: the PROGRAM block grows from row 0x04 over the free rows, then on, and its rows fill with cells
+  U.xband = __mBlock(mw, 10, 1, K.BAND, K.SAGES, false, false); U.xband.visible = false; g.add(U.xband);
+  U.xcells = new THREE.InstancedMesh(__mCell(), mat('#ffffff'), __mNXC * 8);
+  const tmp = new THREE.Object3D(), cOn = new THREE.Color(K.ON), cOff = new THREE.Color(K.OFF); U.tmp = tmp;
+  for (let k = 0; k < __mNXC; k++) for (let j = 0; j < 8; j++) {
+    const jb = 4 + k === __mJA ? __mJBITS[j] === '1' : ((k * 37 + j * 11 + (k >> 2)) % 5) < 2;
+    tmp.position.set(__mMX(j), 10, __mMZ(4 + k)); tmp.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, tmp.matrix); U.xcells.setColorAt(k * 8 + j, jb ? cOn : cOff);
+  }
+  // (never culled: its bounds are reckoned from the first rows, and scene 8 looks only at the far end of the list)
+  U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells);
+  U.xnums = __mSTR.map((base, i) => { const m = ink(100, __mNUM * __mRP, __mStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-550, 10.2, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; g.add(m); return m; });
+  // scene 8: the jump row's words, the two rows inserted, the rings, the arrows in the gutter and the dot that runs them
+  U.jword = ink(170, 30, (c, W, H, s) => { if (s) txt(c, 'JUMP 0x84', 4, H / 2 + 1, 18, { font: 'mono', weight: 700, col: __mK.INK, base: 'middle' }); }, { ppu: 8, lit: false, state: null });
+  U.jword.position.set(-262 + 85, 10.25, __mMZ(__mJA)); U.jword.visible = false; U.jword.material.depthWrite = false; g.add(U.jword);
+  U.newRows = __mNEW.map((bits) => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(bits[j] === '1' ? K.ON : K.OFF)); m.visible = false; g.add(m); row.push(m); } return row; });
+  U.jpair = ink(460, 70, __mRingDraw, { ppu: 8, lit: false, state: null }); U.jpair.position.set(-602 + 230, 10.3, __mMZ(__mJA + 1) + __mRP / 2); U.jpair.visible = false; U.jpair.material.depthWrite = false; g.add(U.jpair);
+  U.jrings = []; for (let i = 0; i < 5; i++) { const r = ink(460, 36, __mRingDraw, { ppu: 8, lit: false, state: null }); r.position.set(-602 + 230, 10.3, 0); r.visible = false; r.material.depthWrite = false; g.add(r); U.jrings.push(r); }
+  U.jarc = __mArc(g, __mJA, __mJB, __mJW);
+  U.knots = __mKNOTS.map(([a, b, w]) => __mArc(g, a, b, w));
+  U.jdot = new THREE.Mesh(__shared('mjdot', () => new THREE.SphereGeometry(5, 16, 10)), glow(K.LED)); U.jdot.userData.flat = true; U.jdot.visible = false; g.add(U.jdot);
+  // ── the CPU: the die grown into the block diagram ──
+  const cpu = new THREE.Group(); cpu.position.set((__mCPU.x0 + __mCPU.x1) / 2, 0, (__mCPU.z0 + __mCPU.z1) / 2); g.add(cpu); U.cpu = cpu;
+  const cw = __mCPU.x1 - __mCPU.x0, cd = __mCPU.z1 - __mCPU.z0;
+  cpu.add(rbox(cw, 12, cd, K.DIE, { r: 10, bevel: 1.2, side: K.DIES }));
+  U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
+  const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
+  cuG.add(rbox(__mCU.w, 14, __mCU.d, K.SAGE, { r: 6, bevel: 1, side: K.SAGES }));
+  const irw = rbox(266, __mPH, 62, K.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __mCU.w / 2, 14, 48 + 31 + 2 - __mCU.d / 2); cuG.add(irw);
+  U.cutop = ink(__mCU.w - 4, __mCU.d - 4, __mCUDraw, { ppu: 8, lit: false, state: null }); U.cutop.position.y = 14.2; cuG.add(U.cutop);
+  U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
+  const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG);
+  rgG.add(rbox(__mRG.w, 14, __mRG.d, K.CH, { r: 6, bevel: 1, side: K.CHS }));
+  U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop);
+  // the wires on the die, gold like the buses: they grow with the diagram
+  const onDie = (pts) => pts.map(([x, y, z]) => [x - cpu.position.x, y, z - cpu.position.z]);
+  for (const w of [__mWD, __mWD2, __mWA, __mWB, __mWR]) __mLine(cpu, onDie(w), K.BUS, 1.3);
+  // ── the buses on the paper, and the rail along the memory's edge they join ──
+  U.buses = new THREE.Group(); g.add(U.buses);
+  __mLine(U.buses, [[__mRX, 3, __mBUSA - 4], [__mCU.x0, 3, __mBUSA - 4]], K.BUS, 1.6); __mLine(U.buses, [[__mRX, 3, __mBUSA + 4], [__mCU.x0, 3, __mBUSA + 4]], K.BUS, 1.6);
+  for (const o of [-8, 0, 8]) __mLine(U.buses, [[__mRX, 3, __mBUSD + o], [__mCPU.x0 + 2, 3, __mBUSD + o]], K.BUS, 1.6);
+  U.rail = __mRod(K.BUS, 1.8); __mSetRod(U.rail, [__mRX, 3, __mZP], [__mRX, 3, __mMEM.z1 - 8]); U.buses.add(U.rail);
+  U.busNames = ink(120, 240, __mPaperDraw, { ppu: 8, lit: false, state: 1 }); U.busNames.position.set(-60, .3, -130); U.buses.add(U.busNames);
+  // the whole buses lit (the list running on), and the trails that light behind what rides
+  U.lit = { a: __mLine(g, [[__mRX, 4, __mBUSA], [__mCU.x0, 4, __mBUSA]], K.LED, 2.2), d: __mLine(g, [[__mRX, 4, __mBUSD], [__mCPU.x0 + 2, 4, __mBUSD]], K.LED, 2.2) };
+  U.trA = __mPool(g, 4, K.LED, 2.2); U.trD = __mPool(g, 7, K.LED, 2.2);
+  U.trX = [__mPool(g, 6, K.LED, 1.9), __mPool(g, 4, K.LED, 1.9), __mPool(g, 6, K.LED, 1.9)];
+  U.wR = __mRod(K.GOLD, 2); g.add(U.wR); U.wA = __mRod('#6d8396', 2); g.add(U.wA);
+  // ── things that travel ──
+  const tok = new THREE.Group(); g.add(tok); U.tok = tok;
+  tok.add(rbox(74, 10, 46, K.CREAM, { r: 7, bevel: 1, side: K.CREAMS }));
+  U.tokTop = ink(72, 44, __mTokDraw, { ppu: 10, lit: false, state: null }); U.tokTop.position.y = 10.2; tok.add(U.tokTop);
+  U.dots = __mDots(g, 8, 6.5);
+  U.dA = __mDots(g, 5.2, 4.2); U.dB = __mDots(g, 5.2, 4.2); U.dR = __mDots(g, 5.2, 4.2);
+  // ── scene 7: the assembler, left of the memory: a sage machine with a word slot, an upright card, a gold stamp ──
+  const am = new THREE.Group(); am.position.set(__mAS.x, 0, __mAS.z); g.add(am); U.am = am;
+  const mach = new THREE.Group(); am.add(mach); U.mach = mach;
+  mach.add(rbox(170, 34, 130, K.SAGE, { r: 6, bevel: 1, side: K.SAGES }));
+  const slot = rbox(62, 1.6, 36, K.CHS, { r: 2 }); slot.position.set(-45, 34, 25); mach.add(slot);
+  const card = new THREE.Group(); card.position.set(-12, 34, -48); card.rotation.x = -.3; mach.add(card);
+  card.add(rbox(152, 112, 4, K.CREAM, { r: 3, side: K.CREAMS }));
+  U.card = __mFront(146, 106, __mCardDraw, 9); U.card.position.set(0, 56, 2.15); card.add(U.card);
+  const stp = new THREE.Group(); stp.position.set(55, 34, 30); mach.add(stp);
+  stp.add(rbox(42, 8, 42, K.GOLD, { r: 1.5, bevel: .5, side: K.GOLDS }));
+  U.plunger = rbox(28, 18, 28, K.GOLD, { r: 1.2, bevel: .4, side: K.GOLDS }); U.plunger.position.y = 18; stp.add(U.plunger);
+  const af = __mFront(166, 28, (c, W, H) => txt(c, 'ASSEMBLER', W / 2, H / 2 + 1, 17, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .14 })); af.position.set(0, 17, 65.15); mach.add(af);
+  U.chute = rbox(196, 3, 42, K.CREAMS, { r: 2 }); U.chute.position.set(-40, 0, 128); am.add(U.chute);
+  U.blocks = ['LOAD', 'ADD', 'STORE'].map((w, i) => {
+    const q = new THREE.Group(); q.add(rbox(58, 12, 32, K.CREAM, { r: 2, bevel: .6, side: K.CREAMS }));
+    const t = ink(56, 30, (c, W, H) => txt(c, w, W / 2, H / 2 + 1, 16, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .06 }), { ppu: 10, lit: false, state: 1 }); t.position.y = 12.2; q.add(t);
+    q.userData.home = [-105 + i * 64, 3, 128]; q.visible = false; am.add(q); return q;
+  });
+  // the stamp's mouth, where the cells it writes leave from (memcore coordinates)
+  U.mouth = [__mAS.x + 55, 46, __mAS.z + 30];
+  // ── scene 9: the other control unit, a flat drawing always square to the screen, and the dashed arrow to it ──
+  const fam = new THREE.Group(); fam.position.set(__mFAM[0], __mFAM[1], __mFAM[2]); g.add(fam); U.fam = fam;
+  const face = new THREE.Group(); fam.add(face);
+  U.x86 = ink(150, 104, __mX86Draw, { ppu: 14, lit: false, state: null }); U.x86.rotation.x = Math.PI / 2; U.x86.scale.setScalar(__mFAMS); U.x86.castShadow = false; U.x86.userData.flat = true; face.add(U.x86);
+  const q4 = new THREE.Quaternion();
+  U.x86.onBeforeRender = (r, sc, cam) => { fam.updateWorldMatrix(true, false); fam.getWorldQuaternion(q4).invert().multiply(cam.quaternion); face.quaternion.copy(q4); face.updateMatrixWorld(true); };
+  fam.visible = false;
+  const A0 = [__mIRX(3.5), 34, __mIRZ - 26], A1 = [__mFAM[0] - 80 * __mFAMS, __mFAM[1] + 20 * __mFAMS, __mFAM[2] - 18 * __mFAMS];
+  U.dashT = []; for (let i = 0; i <= 28; i++) { const t = i / 28; U.dashT.push([A0[0] + (A1[0] - A0[0]) * t, A0[1] + (A1[1] - A0[1]) * t + Math.sin(Math.PI * t) * 90, A0[2] + (A1[2] - A0[2]) * t]); }
+  U.dash = []; for (let i = 1; i <= 28; i += 2) { const m = __mRod(K.INK, 1.1); __mSetRod(m, U.dashT[i - 1], U.dashT[i]); m.visible = false; g.add(m); U.dash.push(m); }
+  U.dashHd = new THREE.Mesh(__shared('mjhead', () => new THREE.ConeGeometry(4.6, 10, 12)), glow(K.INK)); U.dashHd.userData.flat = true;
+  { const a = U.dashT[27], b = U.dashT[28], L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; U.dashHd.position.set(b[0], b[1], b[2]); U.dashHd.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3((b[0] - a[0]) / L, (b[1] - a[1]) / L, (b[2] - a[2]) / L)); }
+  U.dashHd.visible = false; g.add(U.dashHd);
+  g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = U;
+  return g;
+}

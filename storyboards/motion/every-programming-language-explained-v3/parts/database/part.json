@@ -1,6 +1,6 @@
 {
  "$name": "database",
- "code": {"file":"database.js"},
+ "code": {"file":"parts/database/database.js"},
  "made": {"by":"hand","at":1794483292301},
  "about": "The database: the data-centre inset unfolded into a flat table of videos (thumbnail, title, count; this video's row among them), with a planner above: route A sweeping every row, route B the index tree, three hops; a bracket holds the row.",
  "size": [240,196],

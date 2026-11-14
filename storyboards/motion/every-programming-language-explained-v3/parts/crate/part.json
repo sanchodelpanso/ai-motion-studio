@@ -1,6 +1,6 @@
 {
  "$name": "crate",
- "code": {"file":"crate.js"},
+ "code": {"file":"parts/crate/crate.js"},
  "made": {"by":"hand","at":1794442553797},
  "about": "Forty-one in C (four cells) beside forty-one in Python (a crate of 28 cells with its paperwork), acting out one add.",
  "size": [220,110],

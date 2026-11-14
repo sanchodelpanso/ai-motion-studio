@@ -1,6 +1,6 @@
 {
  "$name": "runners",
- "code": {"file":"runners.js"},
+ "code": {"file":"parts/runners/runners.js"},
  "made": {"by":"hand","at":1794440240319},
  "about": "Go at the data centre: like dots arriving at a field of tiny runners, each picked up by its own, hundreds at once.",
  "size": [140,78],

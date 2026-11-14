@@ -1,6 +1,6 @@
 {
  "$name": "queue",
- "code": {"file":"queue.js"},
+ "code": {"file":"parts/queue/queue.js"},
  "made": {"by":"hand","at":1794483122679},
  "about": "JavaScript's one runner on a small loop and its queue of task cards (SCROLL, TAP, DONE).",
  "size": [150,54],

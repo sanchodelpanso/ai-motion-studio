@@ -72,5 +72,5 @@
   "at": 1794443836247,
   "notes": "Chapter python as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "overlay": {"file":"the-slow-one@ch/overlay.js"}
+ "overlay": {"file":"takes/the-slow-one@ch/overlay.js"}
 }

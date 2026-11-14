@@ -19,6 +19,6 @@
   "drops": {"kind":"number","default":0,"about":"over 0.5 the dropped ticks show as red gaps"},
   "ok": {"kind":"number","default":0,"about":"over 0.5 every tick green"}
  },
- "code": {"file":"strip.js"},
+ "code": {"file":"parts/strip/strip.js"},
  "made": {"by":"hand","at":1794500676796}
 }

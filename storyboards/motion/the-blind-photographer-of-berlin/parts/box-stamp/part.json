@@ -5,5 +5,5 @@
  "params": {"text":"ORIGINAL FILM ONLY","size":22},
  "channels": {"in":{"kind":"number","default":1,"about":"how far it has come in"}},
  "made": {"by":"hand","at":1794583552610},
- "code": {"file":"box-stamp.js"}
+ "code": {"file":"parts/box-stamp/box-stamp.js"}
 }

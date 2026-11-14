@@ -2,8 +2,8 @@
 // an older board, as storyboards/motion/<board>.json with its components' code beside it in that folder; and a
 // sequence's timing solved on the board's voice, the words found as voice sync finds them (tools/voice-sync.ts).
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { isProject, readProject, writeProject } from './project-files.ts';
+import { appendFile, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { isProject, readProject, safeName, writeProject, type ClipScenes } from './project-files.ts';
 import path from 'node:path';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
 import { componentsSource } from '../../src/mg/flat.ts';
@@ -24,7 +24,7 @@ import { alignmentWords } from '../../src/voice/alignment.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { is3d, readLook3d } from './looks3d.ts';
 import { look3dSource, lookPatchSource, type Overlay3D } from '../../src/mg/source3d.ts';
-import { STORYBOARDS_DIR } from '../storyboard-store.ts';
+import { STORYBOARDS_DIR, readStoryboard } from '../storyboard-store.ts';
 import { alignFile, boardVoiceDir } from '../voice.ts';
 import { RENDERS_DIR } from '../paths.ts';
 
@@ -47,7 +47,11 @@ export async function readMotion(board: string): Promise<MotionDoc | null> {
 }
 let tmpN = 0;
 export async function writeMotion(board: string, motion: MotionDoc) {
-  if (keptAsFiles(board) || !existsSync(motionPath(board))) { writeProject(codeDir(board), motion as unknown as Record<string, unknown>); return; }
+  if (keptAsFiles(board) || !existsSync(motionPath(board))) {
+    const doc = await readStoryboard(board).catch(() => null);
+    writeProject(codeDir(board), motion as unknown as Record<string, unknown>, { clipScenes: (key, seq) => (doc ? clipScenesOf(doc, motion, key, seq as unknown as Sequence) : null) });
+    return;
+  }
   await mkdir(path.dirname(motionPath(board)), { recursive: true });
   // a name of its own for every write, so two writes of one process never share a temporary file
   const tmp = `${motionPath(board)}.${process.pid}.${++tmpN}.tmp`;
@@ -69,6 +73,66 @@ export function updateMotion<T>(board: string, change: (motion: MotionDoc | null
   return run;
 }
 /**
+ * Which scene of a shot each clip starts in, for its scene file (project-files.ts): where the voice puts it, or where
+ * its layout does when the shot cannot be timed on the voice; null when the span's scenes cannot be placed (the
+ * shot keeps one clips file then).
+ */
+function clipScenesOf(doc: StoryboardDoc, motion: MotionDoc, key: string, seq: Sequence): ClipScenes | null {
+  try {
+    const scenes = spanOf(doc, seq).map(x => ({ scene: x.scene.id, at: x.at }));
+    let starts: Map<string, [number, number]>;
+    try { starts = timingOf(doc, motion, key).solved; } catch { starts = solveTiming(seq).laid; }
+    const of = new Map<string, string>();
+    for (const c of seq.clips) {
+      const t = starts.get(c.id)?.[0];
+      if (t !== undefined) of.set(c.id, [...scenes].reverse().find(x => x.at <= t + 1e-6)?.scene ?? scenes[0].scene);
+    }
+    return { scenes, of };
+  } catch { return null; }
+}
+
+/**
+ * A part's code. Kept in one file, or in a folder of files (its code.file ends in "/"): the folder's .js files are
+ * joined in name order into the one source the engine compiles, each after a "//# file: <name>" line (a folder of one
+ * file reads as that file, with no such line). Written back, the text is split at those lines into its files again;
+ * a text with none of them replaces the folder's files with one, <folder>.js.
+ */
+export const PART_FILE_LINE = /^\/\/# file: ([\w.@-]+\.js)[ \t]*$/;
+const isFolderFile = (abs: string) => abs.endsWith('/') || abs.endsWith(path.sep) || (existsSync(abs) && statSync(abs).isDirectory());
+async function readFolderCode(dir: string): Promise<string> {
+  const names = (await readdir(dir)).filter(n => n.endsWith('.js') && !n.startsWith('.')).sort();
+  if (!names.length) throw Object.assign(new Error(`${dir} holds no .js files.`), { code: 'ENOENT' });
+  const texts = await Promise.all(names.map(n => readFile(path.join(dir, n), 'utf8')));
+  if (names.length === 1) return texts[0];
+  return names.map((n, i) => `//# file: ${n}\n${texts[i].endsWith('\n') ? texts[i] : `${texts[i]}\n`}`).join('');
+}
+async function writeFolderCode(dir: string, text: string) {
+  const parts = new Map<string, string>(), lines = text.split('\n');
+  let name = '', at: string[] = [];
+  const flush = () => { if (name) parts.set(name, at.join('\n').replace(/\n*$/, '\n')); else if (at.join('').trim()) parts.set('', at.join('\n')); };
+  for (const l of lines) { const m = PART_FILE_LINE.exec(l); if (m) { flush(); name = m[1]; at = []; } else at.push(l); }
+  flush();
+  // no file lines at all: the whole text is one file; text before the first file line goes at the head of that file
+  const one = parts.size === 1 && parts.has('');
+  if (one) { parts.clear(); parts.set(`${path.basename(dir.replace(/[/\\]+$/, ''))}.js`, text); }
+  else if (parts.has('')) { const head = parts.get('')!, first = [...parts.keys()].find(k => k)!; parts.delete(''); parts.set(first, `${head}\n${parts.get(first)}`); }
+  await mkdir(dir, { recursive: true });
+  const have = (await readdir(dir)).filter(n => n.endsWith('.js'));
+  for (const [n, t] of parts) { const f = path.join(dir, n); if (!existsSync(f) || await readFile(f, 'utf8') !== t) await writeFile(f, t); }
+  for (const n of have) if (!parts.has(n)) await rm(path.join(dir, n), { force: true });
+}
+export async function readCode(board: string, file: string): Promise<string> {
+  const abs = codePath(board, file);
+  return isFolderFile(abs) ? readFolderCode(abs) : readFile(abs, 'utf8');
+}
+export async function writeCode(board: string, file: string, text: string) {
+  const abs = codePath(board, file);
+  if (isFolderFile(abs)) return writeFolderCode(abs, text);
+  await mkdir(path.dirname(abs), { recursive: true });
+  await writeFile(abs, text);
+}
+
+/**
  * A file of the motion store as a change keeps it, to put back on undo: the board's graph as one JSON text at
  * motionPath even when it is kept as files (the same text for the same graph), any other file as it is on disk.
  */
@@ -79,11 +143,13 @@ const graphBoardOf = (file: string) => {
 export async function readMotionFile(file: string): Promise<string | null> {
   const board = graphBoardOf(file);
   if (board) { const m = await readMotion(board); return m ? `${JSON.stringify(m, null, 1)}\n` : null; }
+  if (isFolderFile(file)) return readFolderCode(file).catch(() => null);
   return existsSync(file) ? readFile(file, 'utf8') : null;
 }
 export async function writeMotionFile(file: string, text: string | null) {
   const board = graphBoardOf(file);
   if (board) { if (text !== null) await updateMotion(board, () => undefined, () => JSON.parse(text) as MotionDoc); return; }
+  if (isFolderFile(file)) { if (text === null) await rm(file, { recursive: true, force: true }); else await writeFolderCode(file, text); return; }
   if (text === null) await rm(file, { force: true });
   else { await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, text); }
 }
@@ -106,7 +172,7 @@ function sequenceAt(motion: MotionDoc | null, key: string) {
 export async function componentsOf(board: string, motion: MotionDoc): Promise<{ defs: Record<string, ComponentDef>; codes: ComponentCode[] }> {
   const own = Object.entries(motion.components).map(([type, { code, ...def }]) => ({ def: { type, ...def } as ComponentDef, code }));
   const codes = await Promise.all(own.filter(o => o.code).map(async ({ def, code }) =>
-    ({ type: def.type, base: def.extends, uses: code!.uses, code: await readFile(path.join(codeDir(board), code!.file), 'utf8') })));
+    ({ type: def.type, base: def.extends, uses: code!.uses, code: await readCode(board, code!.file) })));
   return { defs: { ...KIT_DEFS, ...Object.fromEntries(own.map(o => [o.def.type, o.def])) }, codes: [...KIT_CODE, ...codes] };
 }
 
@@ -117,7 +183,7 @@ export async function componentsOf(board: string, motion: MotionDoc): Promise<{ 
 export async function codesFor(board: string, motion: MotionDoc, key: string): Promise<ComponentCode[]> {
   const seq = sequenceAt(motion, key), own = seq.components ?? {};
   const local = await Promise.all(Object.entries(own).filter(([, d]) => d.code).map(async ([type, d]) =>
-    ({ type, base: d.extends, uses: d.code!.uses, code: await readFile(path.join(codeDir(board), d.code!.file), 'utf8') })));
+    ({ type, base: d.extends, uses: d.code!.uses, code: await readCode(board, d.code!.file) })));
   // Only the types the sequence places, with what they are built on: a board that mixes 2D and 3D keeps each
   // dimension's code apart (a 2D scene never compiles a 3D type's build, nor a 3D world a 2D type's draw).
   const { defs, codes } = await componentsOf(board, motion), all = resolveDefs(sequenceDefs(defs, seq)), need = new Set<string>();
@@ -125,11 +191,17 @@ export async function codesFor(board: string, motion: MotionDoc, key: string): P
   for (const n of seq.instances) add(n.type);
   return [...codes.filter(k => !(k.type in own) && (k.type in KIT_DEFS || need.has(k.type))), ...local];
 }
-/** Where a type's code is kept: beside the board's motion graph, or in its sequence's folder for a sequence's own type. */
+/**
+ * Where a new type's code is kept, in the board's folder: a board part's in parts/<type>/ (its description's folder,
+ * on a board kept as files), a take's own in takes/<key>/ beside its take. The file a part's code is in is what its
+ * code.file says, so code kept before stays where it is.
+ */
 export function codeFile(type: string, key?: string) {
-  const name = `${type.replace(/^local:/, 'local-').replace(/[^\w.-]+/g, '-')}.js`;
-  return key ? `${key}/${name}` : name;
+  const name = safeName(type);
+  return key ? `takes/${safeName(key)}/${name}.js` : `parts/${name}/${name}.js`;
 }
+/** Where a take's overlay is kept when it has none yet. */
+export const overlayFile = (key: string) => `takes/${safeName(key)}/overlay.js`;
 export const codePath = (board: string, file: string) => path.join(codeDir(board), file);
 
 /** A traced vector's file (tools/motion/vectors.ts): its size as traced, and its shapes in stacking order with the part each is on. */

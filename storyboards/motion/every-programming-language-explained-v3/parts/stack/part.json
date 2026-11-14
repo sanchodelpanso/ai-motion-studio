@@ -14,6 +14,6 @@
   "lit": {"kind":"number","default":-1,"about":"the card at that place in the order framed orange"},
   "dimOthers": {"kind":"number","default":0,"about":"over 0.5 all but the lit card greyed"}
  },
- "code": {"file":"stack.js"},
+ "code": {"file":"parts/stack/stack.js"},
  "made": {"by":"hand","at":1794509099955}
 }

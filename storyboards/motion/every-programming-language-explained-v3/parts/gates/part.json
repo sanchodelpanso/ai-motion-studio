@@ -1,6 +1,6 @@
 {
  "$name": "gates",
- "code": {"file":"gates.js"},
+ "code": {"file":"parts/gates/gates.js"},
  "made": {"by":"hand","at":1794658314980},
  "about": "Core 1's arithmetic unit as a logic-gate cascade (the creator's reference, 2026-11-13): a sage slab in three tiers stepping down along +x, eight input switches (coral on, slate off), cream gates (AND, XOR, AND, OR), gold ADD and SUB units, the RESULT display with orange LED digits, coral traces between them; ink dimension lines and two small schematics on the paper round it. 260 × 130, 30 high.",
  "size": [260,130],

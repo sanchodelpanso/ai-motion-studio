@@ -12,6 +12,6 @@
   "out": {"kind":"number","default":1,"about":"0 hidden under the card, 1 out"},
   "glow": {"kind":"number","default":0,"about":"lit from below, amber"}
  },
- "code": {"file":"film-3d.js"},
+ "code": {"file":"parts/film-3d/film-3d.js"},
  "made": {"by":"hand","at":1794659463414}
 }

@@ -66,5 +66,5 @@
   "at": 1794443836200,
   "notes": "Chapter js as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "overlay": {"file":"ships-as-text@ch/overlay.js"}
+ "overlay": {"file":"takes/ships-as-text@ch/overlay.js"}
 }

@@ -1,6 +1,6 @@
 {
  "$name": "spec",
- "code": {"file":"spec.js"},
+ "code": {"file":"parts/spec/spec.js"},
  "made": {"by":"hand","at":1794439679298},
  "about": "A thing, not numbers: a like's loose neighbours (title, channel, likes, views) tangled on the paper, snapping into one VIDEO spec card with its action like(), and video.like(); under it with the C++ logo.",
  "size": [150,120],

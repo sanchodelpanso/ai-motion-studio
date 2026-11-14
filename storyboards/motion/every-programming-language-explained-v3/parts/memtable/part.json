@@ -19,6 +19,6 @@
   "state": {"kind":"number","default":0,"about":"n > 0: the rows of states[n − 1] put in"},
   "blk": {"kind":"number","default":0,"about":"n > 0: the blocks of blockSets[n − 1]"}
  },
- "code": {"file":"memtable.js"},
+ "code": {"file":"parts/memtable/memtable.js"},
  "made": {"by":"hand","at":1794436413434}
 }

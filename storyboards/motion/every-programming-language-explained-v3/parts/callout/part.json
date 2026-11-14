@@ -16,6 +16,6 @@
   "grey": {"kind":"number","default":0,"about":"over 0.5 its logo and word grey"},
   "alt": {"kind":"number","default":0,"about":"over 0.5 it says word2"}
  },
- "code": {"file":"callout.js"},
+ "code": {"file":"parts/callout/callout.js"},
  "made": {"by":"hand","at":1794509024314}
 }

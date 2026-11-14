@@ -64,6 +64,6 @@
    "about": "0 → 1: three orange radio arcs open out from the modem toward the data centre and fade"
   }
  },
- "code": {"file":"phone.js"},
+ "code": {"file":"parts/phone/phone.js"},
  "made": {"by":"hand","at":1794570524673}
 }

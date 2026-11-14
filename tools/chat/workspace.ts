@@ -14,7 +14,7 @@ import path from 'node:path';
 import { scriptOf } from '../../src/storyboard/graph-plan.ts';
 import { ownCode } from '../../src/storyboard/shared-code.ts';
 import { durationOf, frameOf, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
-import { codePath, lookCodeOf, readMotion, sayWords } from '../motion/store.ts';
+import { codePath, lookCodeOf, readCode, readMotion, sayWords } from '../motion/store.ts';
 import { graphFormat } from '../../src/mg/sequence-prompt.ts';
 import { DATA_ROOT } from '../paths.ts';
 import { readStoryboard } from '../storyboard-store.ts';
@@ -107,7 +107,7 @@ export async function storeFiles(board: string): Promise<StoreFiles> {
   }
   const motion = await readMotion(board).catch(() => null);
   if (motion) {
-    const read = (file: string) => readFile(codePath(board, file), 'utf8').catch(() => null);
+    const read = (file: string) => readCode(board, file).catch(() => null);
     for (const [type, def] of Object.entries(motion.components)) {
       if (def.parts) continue;
       const code = def.code ? await read(def.code.file) : null;
@@ -304,6 +304,8 @@ it again (commit with discard puts it back as the app has it).
 - look/style.js                 the video's look: P, LOOK and the helpers every part draws with. Committed, it is the
                                 video's own look (the library look it came from is never changed). Make it if it is missing.
 - motion/types/<type>.js        a part's code, the board's: every scene that places it
+                                (a part kept in several files reads as one, each file after a "//# file: <name>.js" line:
+                                keep those lines; a new one makes a new file of the part, in name order)
 - motion/types/<type>.json      its description: about, size [w, h], params, channels (about and channels change; a new
                                 part is a new .json and .js, committed together)
 - motion/graph/<scene>@<take>.json a take's graph: instances, clips, length, transition (other fields are read-only);

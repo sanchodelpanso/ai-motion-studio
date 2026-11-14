@@ -34,7 +34,7 @@ import { DATA_ROOT } from '../tools/paths.ts';
 import { stillsCode } from '../tools/stills-store.ts';
 import { changed, closeFrames, cropPicture, renderStill, sheet, shrinkPictures } from '../tools/sg/frames.ts';
 import { grepBoard } from '../tools/chat/grep.ts';
-import { codeFile, codePath, motionPath, readMotion, readMotionFile, spanOf } from '../tools/motion/store.ts';
+import { codeFile, codePath, motionPath, overlayFile, readMotion, readMotionFile, spanOf } from '../tools/motion/store.ts';
 import type { MotionDoc } from '../src/mg/types.ts';
 import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
 import { existsSync as fileThere } from 'node:fs';
@@ -1050,7 +1050,7 @@ function createServer() {
       const own = a.key ? motion.sequences[a.key]?.components?.[a.type ?? ''] : undefined;
       if (a.action === 'code' && a.type) files.push(codePath(b, own?.code?.file ?? motion.components[a.type]?.code?.file ?? codeFile(a.type)));
       if ((a.action === 'fork' || a.action === 'local' || fork) && a.type && a.key) files.push(codePath(b, codeFile(a.type, a.key)));
-      if (a.action === 'overlay' && a.key) files.push(codePath(b, motion.sequences[a.key]?.overlay?.file ?? `${a.key}/overlay.js`));
+      if (a.action === 'overlay' && a.key) files.push(codePath(b, motion.sequences[a.key]?.overlay?.file ?? overlayFile(a.key)));
       if ((a.action === 'vector' || a.action === 'vector_parts') && a.name) files.push(codePath(b, motion.vectors?.[a.name]?.file ?? `vectors/${a.name}.json`));
       if (a.action === 'measure' && a.name) files.push(codePath(b, `measures/${a.name}/measure.json`));
       // a picture of this chat to trace, as base64; "plan <n>" is the storyboard's own

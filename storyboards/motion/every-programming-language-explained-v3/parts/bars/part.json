@@ -1,6 +1,6 @@
 {
  "$name": "bars",
- "code": {"file":"bars.js"},
+ "code": {"file":"parts/bars/bars.js"},
  "made": {"by":"hand","at":1794440860891},
  "about": "Two bars with large numerals, before and after, and one small line under them.",
  "size": [140,120],

@@ -77,5 +77,5 @@
   "at": 1794443836272,
   "notes": "Chapter gpu as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "overlay": {"file":"one-pixel-at-a-time@ch/overlay.js"}
+ "overlay": {"file":"takes/one-pixel-at-a-time@ch/overlay.js"}
 }

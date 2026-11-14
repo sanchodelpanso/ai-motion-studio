@@ -28,7 +28,7 @@
      "many": {"kind":"progress","default":0,"about":"the memory runs on, PC racing"},
      "phone": {"kind":"progress","default":0,"about":"the phone card shows"}
     },
-    "code": {"file":"in-memory@silent/memcore.js"},
+    "code": {"file":"takes/in-memory@silent/memcore.js"},
     "made": {"by":"hand","at":1794617511595}
    }
   },

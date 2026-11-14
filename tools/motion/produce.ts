@@ -30,7 +30,7 @@ import { runLoop } from '../chat/review-loop.ts';
 import { checkComponent, writeComponent } from './component-agent.ts';
 import { missingTypes } from './components-job.ts';
 import { writeSequence } from './sequence-agent.ts';
-import { codePath, componentsOf, motionPath, readMotion, updateMotion, writeMotion } from './store.ts';
+import { codePath, componentsOf, motionPath, readCode, readMotion, updateMotion, writeCode, writeMotion } from './store.ts';
 
 export type ProduceStep = 'look' | 'scenes' | 'lift' | 'review' | 'done';
 export interface ProduceRequest { engine: string; model: string; effort?: string; rounds: number }
@@ -270,7 +270,7 @@ async function lift(board: string, look: { library: string; version: string }, i
   const style = version?.sketch?.style;
   if (!style) return { kept: 'the look has no style' };
   const files = Object.fromEntries(board_.map(c => [c.type, motion.components[c.type].code!.file]));
-  const before = Object.fromEntries(await Promise.all(board_.map(async c => [c.type, await readFile(codePath(board, files[c.type]), 'utf8')] as const)));
+  const before = Object.fromEntries(await Promise.all(board_.map(async c => [c.type, await readCode(board, files[c.type])] as const)));
   const client = engineClient(e.engine, { effort: e.effort, json: false });
   const messages: ChatMessage[] = [{ role: 'system', content: LIFT_SYSTEM }, {
     role: 'user',
@@ -279,7 +279,7 @@ async function lift(board: string, look: { library: string; version: string }, i
   }];
   const putBack = async () => {
     await setStyle(look, style);
-    for (const [type, code] of Object.entries(before)) await writeFile(codePath(board, files[type]), code);
+    for (const [type, code] of Object.entries(before)) await writeCode(board, files[type], code);
   };
   for (let attempt = 0; attempt <= 1; attempt++) {
     if (signal.aborted) throw new Stopped();
@@ -295,9 +295,9 @@ async function lift(board: string, look: { library: string; version: string }, i
     // the old code kept beside the new, as a hand edit is, so each can be put back from its history
     const history = codePath(board, '_history');
     await mkdir(history, { recursive: true });
-    for (const t of changed) await copyFile(codePath(board, files[t]), path.join(history, `${files[t].replace(/[/@]/g, '_')}.${Date.now()}.js`)).catch(() => undefined);
+    for (const t of changed) await writeFile(path.join(history, `${files[t].replace(/[/@]/g, '_')}.${Date.now()}.js`), before[t]).catch(() => undefined);
     await setStyle(look, next);
-    for (const t of changed) await writeFile(codePath(board, files[t]), got.types[t]);
+    for (const t of changed) await writeCode(board, files[t], got.types[t]);
     const broken: string[] = [];
     for (const c of board_) {
       const r = await checkComponent({ board, type: c.type }).catch(err => ({ problems: [{ level: 'error' as const, message: (err as Error).message }] }));

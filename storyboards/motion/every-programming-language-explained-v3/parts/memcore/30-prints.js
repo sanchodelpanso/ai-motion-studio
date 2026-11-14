@@ -1,0 +1,123 @@
+// ── the memory's top print, rows 0x00 … 0x0B (origin at x -638, z -354): names, addresses, the free rows ──
+function __mMemDraw(c, W, H, s) {
+  const K = __mK; s = s || {}; const X = (x) => x + 638, Z = (z) => z + 354, prog = s.prog || 4;
+  txt(c, 'MEMORY', X(-600), Z(-336), 15, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .2 });
+  c.save(); c.translate(X(-620), Z((__mMZ(0) + __mMZ(3)) / 2)); c.rotate(-Math.PI / 2); txt(c, 'PROGRAM', 0, 1, 14, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .2 }); c.restore();
+  for (let i = 0; i < 12; i++) {
+    const z = Z(__mMZ(i));
+    if (s.act === i) __mRowRing(c, X(-602), z, 455, s.actCol);
+    txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: i < prog ? K.INK : K.SOFT, align: 'center', base: 'middle' });
+    if (i >= prog) {
+      // a free row: eight quiet squares, pale, with a thin edge
+      c.fillStyle = 'rgba(38,40,44,0.04)'; c.strokeStyle = 'rgba(38,40,44,0.17)'; c.lineWidth = 1;
+      for (let j = 0; j < 8; j++) { c.beginPath(); c.roundRect(X(__mMX(j)) - 10, z - 10, 20, 20, 3); c.fill(); c.stroke(); }
+    }
+    if (i < 4 && s.done > i) { c.strokeStyle = K.GRN; c.lineWidth = 4; c.beginPath(); c.moveTo(X(-236), z); c.lineTo(X(-229), z + 7); c.lineTo(X(-216), z - 8); c.stroke(); }
+    // scene 7 on: the row's assembly beside its cells, once it has been read (a person can read them)
+    if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.INK, base: 'middle' });
+  }
+  if (s.mc) { c.lineWidth = 5; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7); c.stroke(); }
+}
+// ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
+function __mDataDraw(c, W, H, s) {
+  const K = __mK; s = s || {}; const X = (x) => x + 638, base = s.base || 12;
+  c.save(); c.translate(X(-620), H / 2); c.rotate(-Math.PI / 2); txt(c, 'DATA', 0, 1, 14, { font: 'cond', weight: 800, col: K.CREAM, align: 'center', base: 'middle', track: .2 }); c.restore();
+  for (let k = 0; k < 4; k++) {
+    const z = 16 + k * __mRP;
+    if (s.mark && k === __mLIKES - 12) __mRowRing(c, X(-602), z, 455);
+    txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
+  }
+  // scene 6: the wrong row ringed red, the row it meant ringed green
+  (s.rings || []).forEach(([k, col]) => __mRowRing(c, X(-602), 16 + k * __mRP, 455, col));
+  // the variable as code reads it (comment 205): $likes = 41, its value coral while it changes
+  const z = 16 + (__mLIKES - 12) * __mRP, hot = !!s.pulse;
+  const w = txt(c, '$likes = ', X(-264), z + 1, 16, { font: 'mono', weight: 700, col: K.CREAM, base: 'middle' });
+  txt(c, s.val || '41', X(-264) + w, z + 1, 16, { font: 'mono', weight: 700, col: hot ? K.LED : K.CREAM, base: 'middle' });
+}
+// ── the control unit's top print (origin at its far-left corner) ──
+function __mCUDraw(c, W, H, s) {
+  const K = __mK; s = s || {};
+  txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .18 });
+  txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
+  c.beginPath(); c.roundRect(15, 48, 115, 62, 6); c.fillStyle = K.WIN; c.fill(); if (s.hot === 'pc') { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+  if (s.pc) txt(c, s.pc, 72, 80, s.pc.length > 4 ? 24 : 32, { font: 'mono', weight: 700, col: K.INK, align: 'center', base: 'middle' });
+  txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
+  // the register's dark pane is a block under its cells; the print only rings it
+  if (s.hot === 'ir') { c.beginPath(); c.roundRect(144, 44, 274, 70, 8); c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+  txt(c, 'DECODER', 148, 124, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
+  c.beginPath(); c.roundRect(148, 132, 266, 58, 6); c.fillStyle = K.WIN; c.fill(); if (s.hot === 'dec') { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+  const f = s.fields || [];
+  __mFIELD.forEach(([a, b, col], k) => {
+    if (!f[k]) return;
+    const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, cx = (x0 + x1) / 2, red = s.red === k;
+    c.strokeStyle = col; c.lineWidth = 3.5; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 120); c.lineTo(x1, 120); c.lineTo(x1, 114); c.stroke();
+    c.beginPath(); c.roundRect(x0, 138, x1 - x0, 46, 5); c.fillStyle = red ? K.RED : col; c.globalAlpha = .2; c.fill(); c.globalAlpha = 1;
+    c.lineWidth = red || s.src === k ? 4 : 2; c.strokeStyle = red ? K.RED : s.src === k ? K.LED : col; c.stroke();
+    txt(c, f[k], cx, 162, 24, { font: 'mono', weight: 700, col: red ? K.RED : K.INK, align: 'center', base: 'middle', max: x1 - x0 - 6 });
+  });
+  // the opcode table: each code as the two cells it is in the register, never as digits
+  txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
+  c.beginPath(); c.roundRect(436, 48, 132, 142, 6); c.fillStyle = K.WIN; c.fill();
+  __mOPC.forEach(([b, w], i) => {
+    const y = 66 + i * 34, on = s.op === i;
+    if (on) { c.beginPath(); c.roundRect(440, y - 15, 124, 30, 5); c.fillStyle = 'rgba(224,122,92,0.28)'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = K.ON; c.stroke(); }
+    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(448 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); }
+    txt(c, w, 490, y + 1, 19, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .06 });
+  });
+}
+function __mRegDraw(c, W, H, s) {
+  const K = __mK; s = s || {};
+  txt(c, 'REGISTERS', 12, 18, 15, { font: 'cond', weight: 800, col: K.CREAM, base: 'middle', track: .18 });
+  for (let i = 0; i < 4; i++) {
+    const y = 50 + i * 50, hot = s.hot === i;
+    txt(c, 'R' + i, 30, y + 1, 22, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
+    c.beginPath(); c.roundRect(62, y - 19, 162, 38, 6); c.fillStyle = i === 1 ? K.WIN : '#565c63'; c.fill(); if (hot) { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+    const v = (s.v || [])[i]; if (v !== '' && v != null) txt(c, v, 143, y + 2, 28, { font: 'mono', weight: 700, col: i === 1 ? (hot ? K.LED : K.INK) : '#aeb3b8', align: 'center', base: 'middle' });
+  }
+}
+function __mCPUDraw(c, W, H) {
+  const K = __mK, X = (x) => x - __mCPU.x0, Z = (z) => z - __mCPU.z0;
+  txt(c, 'CPU', W - 18, H - 18, 22, { font: 'cond', weight: 800, col: K.CREAMS, align: 'right', base: 'middle', track: .25 });
+  // the ALU's name above its block, clear of the input tags and of the wires (comment 211)
+  txt(c, 'ALU', X(334), Z(-22), 16, { font: 'cond', weight: 800, col: K.CREAMS, align: 'center', base: 'middle', track: .25 });
+}
+// the buses' names on the paper, each just below its bus and right of the rail, never under a wire (comments 203, 204)
+function __mPaperDraw(c) {
+  const K = __mK;
+  txt(c, 'ADDRESS BUS', 30, 58, 12, { font: 'cond', weight: 800, col: K.SOFT, base: 'middle', track: .06 });
+  txt(c, 'DATA BUS', 30, 226, 12, { font: 'cond', weight: 800, col: K.SOFT, base: 'middle', track: .06 });
+}
+function __mTokDraw(c, W, H, s) { if (s) txt(c, s, W / 2, H / 2 + 1, s.length > 3 ? 25 : 32, { font: 'mono', weight: 700, col: __mK.INK, align: 'center', base: 'middle' }); }
+// the list's addresses below row 0x0B, one strip of 30 rows; h0 … h1 the addresses lit (rows that moved, scene 8)
+function __mStripDraw(base) {
+  return (c, W, H, s) => {
+    s = s || {}; const n = Math.min(__mNUM, s.n || 0);
+    for (let k = 0; k < n; k++) { const r = base + k, hot = s.h1 > s.h0 && r >= s.h0 && r < s.h1; txt(c, __mHEX(r), 50, k * __mRP + __mRP / 2 + 1, 21, { font: 'mono', weight: 700, col: hot ? __mK.LED : __mK.INK, align: 'center', base: 'middle' }); }
+  };
+}
+// a ring printed round a row of the list (scene 8), its colour its state
+function __mRingDraw(c, W, H, s) { if (s) { c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); } }
+// the assembler's card: the four words and their two opcode cells, the same table the decoder holds
+function __mCardDraw(c, W, H, s) {
+  const K = __mK; s = s || {};
+  c.fillStyle = K.WIN; c.fillRect(0, 0, W, H);
+  __mOPC.forEach(([b, w], i) => {
+    const y = 16 + i * 25, on = s.hot === i;
+    if (on) { c.beginPath(); c.roundRect(5, y - 11, W - 10, 22, 4); c.fillStyle = 'rgba(224,122,92,0.28)'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = K.ON; c.stroke(); }
+    txt(c, w, 12, y + 1, 18, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .06 });
+    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(W - 46 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); }
+  });
+}
+// scene 9: another chip family's control unit, a flat filled drawing turned to the screen: the same eight cells come in,
+// its wires cross to its switches in another order, and its decoder reads noise
+function __mX86Draw(c, W, H, s) {
+  s = s || {}; const K = __mK, hit = !!s.hit, bits = __mBITS[1], perm = [3, 6, 0, 5, 1, 7, 2, 4], xs = (j) => 22 + j * 15.1;
+  rr(c, 1, 1, W - 2, H - 2, 5); c.fillStyle = K.WIN; c.fill(); c.lineWidth = 1; c.strokeStyle = K.INK; c.stroke();
+  for (let j = 0; j < 8; j++) { rr(c, xs(j) - 5, 9, 10, 10, 1.5); c.fillStyle = hit ? (bits[j] === '1' ? K.ON : K.OFF) : '#e6dfcc'; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }
+  c.lineWidth = .9;
+  for (let j = 0; j < 8; j++) { const t = perm[j]; c.strokeStyle = hit && bits[j] === '1' ? K.RED : K.INK; c.beginPath(); c.moveTo(xs(j), 20); c.bezierCurveTo(xs(j), 36, xs(t), 40, xs(t), 54); c.stroke(); }
+  for (let t = 0; t < 8; t++) { const j = perm.indexOf(t), on = hit && bits[j] === '1'; rr(c, xs(t) - 5.5, 54, 11, 9, 1.5); c.fillStyle = on ? K.RED : K.OFF; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }
+  rr(c, W / 2 - 34, 68, 68, 16, 3); c.fillStyle = hit ? '#f6d9d2' : '#efe7d4'; c.fill(); c.lineWidth = hit ? 1.4 : .8; c.strokeStyle = hit ? K.RED : K.INK; c.stroke();
+  if (hit) txt(c, '#%&?', W / 2, 76.5, 11, { font: 'mono', weight: 700, col: K.RED, align: 'center', base: 'middle' });
+  txt(c, 'CONTROL UNIT', W / 2, 94, 7, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .1 });
+}

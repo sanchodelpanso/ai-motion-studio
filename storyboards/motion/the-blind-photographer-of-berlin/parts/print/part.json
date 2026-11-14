@@ -6,5 +6,5 @@
  "params": {"photo":{"kind":"asset","about":"the archival photo it shows"}},
  "channels": {"in":{"kind":"progress","default":1,"about":"0 not drawn; 1 dropped on the desk and settled"}},
  "made": {"by":"hand","at":1794583414801},
- "code": {"file":"print.js"}
+ "code": {"file":"parts/print/print.js"}
 }

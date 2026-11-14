@@ -89,7 +89,7 @@
    "size": [800,500],
    "params": {"st":{"kind":"list","default":{}}},
    "channels": {"in":{"kind":"number","default":1,"about":"how far it has come in"}},
-   "code": {"file":"in-memory@from-ch2-key-the-jump-lands-wrong-on-the-core/coredesk.js"},
+   "code": {"file":"takes/in-memory@from-ch2-key-the-jump-lands-wrong-on-the-core/coredesk.js"},
    "made": {"by":"hand","at":1794607190079}
   }
  },

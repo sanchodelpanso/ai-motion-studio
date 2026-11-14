@@ -9,6 +9,6 @@
   "stamp": {"kind":"number","default":0,"about":"over 0.5 every pixel set at once"},
   "ok": {"kind":"number","default":0,"about":"over 0.5 a green frame"}
  },
- "code": {"file":"pixels.js"},
+ "code": {"file":"parts/pixels/pixels.js"},
  "made": {"by":"hand","at":1794436413434}
 }

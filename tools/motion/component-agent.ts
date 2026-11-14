@@ -23,7 +23,7 @@ import { readRef } from '../image-store.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
-import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sheetFile, sheetUrl, updateMotion } from './store.ts';
+import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readCode, readMotion, sheetFile, sheetUrl, updateMotion } from './store.ts';
 import { isPause, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { readDecisions } from '../chat/decisions.ts';
 import { readApproach } from '../approaches.ts';
@@ -217,7 +217,7 @@ async function setup(r: ComponentRequest & { patch?: LookPatch | null; style?: s
  */
 export async function partCheck(r: { board: string; type: string; key?: string; code?: string; patch?: LookPatch | null; style?: string; picture?: Picture & { area?: [number, number, number, number] } }) {
   const s = await setup(r), file = (r.key ? s.motion.sequences[r.key].components![r.type] : s.motion.components[r.type])?.code?.file;
-  const code = r.code ?? (file ? await readFile(codePath(r.board, file), 'utf8') : null);
+  const code = r.code ?? (file ? await readCode(r.board, file) : null);
   if (code === null) throw new Error(`"${r.type}" has no code yet.`);
   const check = s.look3d ? code3dProblems : codeProblems, rules = check(code);
   const sheet = rules.length ? null : await s.draw(code), problems = problemsOf(code, sheet, !!s.look3d);
@@ -326,4 +326,4 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
 }
 
 /** A type's code as it is kept, for the workspace. */
-export async function readComponentCode(board: string, file: string) { return readFile(codePath(board, file), 'utf8'); }
+export async function readComponentCode(board: string, file: string) { return readCode(board, file); }

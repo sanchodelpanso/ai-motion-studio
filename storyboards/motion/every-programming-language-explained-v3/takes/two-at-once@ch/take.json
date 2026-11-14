@@ -73,5 +73,5 @@
   "at": 1794443836175,
   "notes": "Chapter rust as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "overlay": {"file":"two-at-once@ch/overlay.js"}
+ "overlay": {"file":"takes/two-at-once@ch/overlay.js"}
 }

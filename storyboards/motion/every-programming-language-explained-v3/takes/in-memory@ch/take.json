@@ -30,5 +30,5 @@
   "at": 1794443836072,
   "notes": "Chapter machine as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "overlay": {"file":"in-memory@ch/overlay.js"}
+ "overlay": {"file":"takes/in-memory@ch/overlay.js"}
 }

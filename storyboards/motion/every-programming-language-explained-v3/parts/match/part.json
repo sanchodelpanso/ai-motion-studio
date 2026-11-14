@@ -1,6 +1,6 @@
 {
  "$name": "match",
- "code": {"file":"match.js"},
+ "code": {"file":"parts/match/match.js"},
  "made": {"by":"hand","at":1794439679298},
  "about": "Two rows of eight cells, FROM C and FROM C++, that slide together and match cell for cell.",
  "size": [170,70],

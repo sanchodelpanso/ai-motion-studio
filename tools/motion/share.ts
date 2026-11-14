@@ -30,7 +30,9 @@ async function share(motion: MotionDoc | null, key: string, board: string, only?
   for (const t of asked) {
     const { code, ...def } = own[t];
     if (code) {
-      const file = codeFile(t);
+      // a part kept in several files moves as its folder
+      const file = code.file.endsWith('/') ? path.dirname(codeFile(t)) + '/' : codeFile(t);
+      await mkdir(path.dirname(codePath(board, file.replace(/\/$/, ''))), { recursive: true });
       await rename(codePath(board, code.file), codePath(board, file));
       motion.components[t] = { ...def, code: { ...code, file } };
     } else motion.components[t] = def;

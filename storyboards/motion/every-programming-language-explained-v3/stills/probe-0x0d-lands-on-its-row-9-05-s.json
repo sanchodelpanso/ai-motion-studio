@@ -28,7 +28,7 @@
      "many": {"kind":"progress","default":0,"about":"the memory runs on, PC racing"},
      "phone": {"kind":"progress","default":0,"about":"the phone card shows"}
     },
-    "code": {"file":"in-memory@silent/memcore.js"},
+    "code": {"file":"takes/in-memory@silent/memcore.js"},
     "made": {"by":"hand","at":1794656647925}
    },
    "gates": {
@@ -54,7 +54,7 @@
       "about": "0 at rest; while between 0 and 1 the switches race through quick random patterns (faster toward the middle), the lit path jumps between ADD and SUB and RESULT flickers; 1 settles back to the pattern the other channels set"
      }
     },
-    "code": {"file":"in-memory@silent/gates.js"},
+    "code": {"file":"takes/in-memory@silent/gates.js"},
     "made": {"by":"hand","at":1794656104728}
    }
   },

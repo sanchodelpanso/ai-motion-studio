@@ -110,7 +110,7 @@ times it shows) and `studio at in-memory 9.05` (the clips running and every chan
 ## Order
 
 1. **Done 14 November.** The store and the migration of the three boards: no change on screen (see *Step 1 as built*).
-2. The split: memcore by object and scene, clips by scene, joined parts with file-and-line errors.
+2. **Done 14 November.** The split: code beside its part or take, memcore in six files, a shot's clips by scene (see *Step 2 as built*).
 3. The chat on the folder: shell, `studio`, `ref/`, live files with last good build, versions by themselves, the
    shorter guide.
 4. The map, `where` and `at`.
@@ -138,6 +138,30 @@ The store comes first because every later step is written against where the file
   `readGraph`/`writeGraph`.
 - Not moved yet (step 2): parts' code stays where `code.file` says (`<type>.js` at the folder's top, a take's own in
   `<key>/`), the ops log stays `storyboards/motion/<board>.ops.jsonl`, and clips are one file per take, not per scene.
+
+## Step 2 as built (14 November)
+
+- **Code beside what it draws.** A board part's code in `parts/<type>/` with its `part.json`, a take's own code and
+  overlay in `takes/<key>/` beside its `take.json` (`codeFile`, `overlayFile` in `tools/motion/store.ts`). Moved on the
+  three boards by `scripts/migrate-split.ts`: 3, 13 and 62 files, every reference rewritten (stills included) and
+  `_history/` renamed with them; every played take (and v3's `jumps@mem`) drew the same before and after.
+- **Parts in several files.** A part's `code.file` may name a folder (`parts/memcore/`): `readCode` joins its `.js`
+  files in name order, each after a `//# file: <name>.js` line, into the one source the engine compiles; `writeCode`
+  splits a text at those lines back into its files (a text with none becomes one file). Every code reader and writer
+  goes through them (edits, workspace, component and produce jobs, share, chapter copies), and undo keeps the joined
+  text (`readMotionFile`/`writeMotionFile`). An edit through the API lands in the one file it touches.
+- **memcore** (v3's chapter 2 part, 62 KB) is six files: `10-model.js` (8 KB), `20-helpers.js` (6), `30-prints.js`
+  (10), `40-wires.js` (3), `50-build.js` (18), `60-update.js` (17), cut at its top-level boundaries with no code changed
+  (same frame, PSNR ∞). Splitting `build`/`update` further, one file per scene, needs their sections turned into
+  functions sharing state: left for when a scene of chapter 2 is next changed. Scene 5 still plays its take's own
+  older copy (`takes/in-memory@silent/memcore.js`); scenes 6–9 do not play memcore yet.
+- **A shot's clips by scene.** A take spanning several scenes keeps its clips in `takes/<key>/clips/01-<scene>.jsonl` …,
+  each clip in the scene it starts in (on the voice, or by its layout when the shot cannot be timed); `take.json` lists
+  them with each scene's start (`{"$scenes": [{scene, at, file}]}`). Read back they are one list in scene order, which
+  plays the same (clips on a channel are taken in start order). A shot whose span cannot be placed (v3's
+  `in-memory@ch` skips `jumps`) keeps one `clips.jsonl`. One graph op on a shot rewrote one scene file.
+- Not done: an error naming the file and line inside a split part (the joined text has its `//# file:` lines, so the
+  line can be found); the ops log still one file per board.
 
 ## Open
 

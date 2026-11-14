@@ -1,6 +1,6 @@
 {
  "$name": "compiler",
- "code": {"file":"compiler.js"},
+ "code": {"file":"parts/compiler/compiler.js"},
  "made": {"by":"hand","at":1794480480435},
  "about": "The compiler, the C chapter's machine printed on the paper (it stays for the rest of the video): a line in at the left, cut into pieces, hung as a tree, flattened into steps, cells out by two exits; later an EXPAND stage (C++) and a CHECK gate (Rust).",
  "size": [300,96],

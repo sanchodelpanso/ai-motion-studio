@@ -16,6 +16,6 @@
   "on": {"kind":"number","default":1,"about":"printed in, 0 → 1"},
   "value": {"kind":"number","default":-1,"about":"a number shown counting in place of text (with suffix); -1 the text"}
  },
- "code": {"file":"numeral.js"},
+ "code": {"file":"parts/numeral/numeral.js"},
  "made": {"by":"hand","at":1794436413434}
 }

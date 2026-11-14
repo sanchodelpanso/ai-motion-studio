@@ -1,6 +1,6 @@
 {
  "$name": "gpufield",
- "code": {"file":"gpufield.js"},
+ "code": {"file":"parts/gpufield/gpufield.js"},
  "made": {"by":"hand","at":1794443008948},
  "about": "The data centre full of GPUs: the block repeated as a tiled field in flat ink, tagged × 10,000.",
  "size": [200,110],

@@ -22,12 +22,19 @@
   {"y":0,"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay.","at":{"y":0,"z":0,"x":100}},
   {"y":0,"id":"climb","type":"beam","about":"The like, climbing the tower from the chip to the phone.","at":{"y":0,"z":0,"x":0},"params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"the-tap","at":0,"file":"clips/01-the-tap.jsonl"},
+   {"scene":"seven-languages","at":4.067,"file":"clips/02-seven-languages.jsonl"},
+   {"scene":"what-it-reads","at":27.936,"file":"clips/03-what-it-reads.jsonl"},
+   {"scene":"the-question","at":47.582,"file":"clips/04-the-question.jsonl"}
+  ]
+ },
  "made": {
   "by": "hand",
   "at": 1794565634393,
   "notes": "Chapter hook as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
  "looks": {"what-it-reads":{"tune":{"ao":0}},"the-question":{"tune":{"ao":0}}},
- "overlay": {"file":"the-tap@ch/overlay.js"}
+ "overlay": {"file":"takes/the-tap@ch/overlay.js"}
 }

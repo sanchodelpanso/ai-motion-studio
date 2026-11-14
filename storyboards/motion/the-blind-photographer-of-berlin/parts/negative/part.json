@@ -18,5 +18,5 @@
   "cut": {"kind":"progress","default":0,"about":"0 whole; 1 crossed out in red and cut away"}
  },
  "made": {"by":"hand","at":1794583607324},
- "code": {"file":"negative.js"}
+ "code": {"file":"parts/negative/negative.js"}
 }

@@ -11,6 +11,6 @@
   "to": {"kind":"list","default":[],"about":"the point it names, [x, y, z] mm from its place"}
  },
  "channels": {"on":{"kind":"number","default":1,"about":"drawn in, 0 → 1"}},
- "code": {"file":"label.js"},
+ "code": {"file":"parts/label/label.js"},
  "made": {"by":"hand","at":1794617782015}
 }

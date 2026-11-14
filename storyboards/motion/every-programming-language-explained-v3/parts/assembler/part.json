@@ -1,6 +1,6 @@
 {
  "$name": "assembler",
- "code": {"file":"assembler.js"},
+ "code": {"file":"parts/assembler/assembler.js"},
  "made": {"by":"hand","at":1794437955254},
  "about": "The assembler as a working thing printed on the paper: a word slides in, its row in a lookup table lights, eight cells come out.",
  "size": [112,62],

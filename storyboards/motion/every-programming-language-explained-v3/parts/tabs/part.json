@@ -1,6 +1,6 @@
 {
  "$name": "tabs",
- "code": {"file":"tabs.js"},
+ "code": {"file":"parts/tabs/tabs.js"},
  "made": {"by":"hand","at":1794440240319},
  "about": "The managed family's card: Java, C#, Kotlin and Go as logo tabs along its top; below, where they run (Android, a bank, a shopping cart).",
  "size": [170,84],
