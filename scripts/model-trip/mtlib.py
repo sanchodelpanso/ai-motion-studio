@@ -154,3 +154,174 @@ def cycles(samples=128, view="Khronos PBR Neutral", exposure=0.0):
     scene.cycles.use_denoising = True
     scene.view_settings.view_transform = view; scene.view_settings.look = "None"; scene.view_settings.exposure = exposure
     scene.render.image_settings.file_format = "PNG"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Surfaces from the material library (tools/textures/textures.py, tools/interior/fetch.py): real CC0 scans and
+# surfaces generated on this Mac, as materials/<id>/ with colour, normal, roughness (and displacement) maps.
+
+def _library():
+    import os
+    root = os.environ.get("INTERIOR_MATERIALS") or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "interior", "materials")
+    return root
+
+
+def library_entry(mid):
+    """A library material's folder and material.json (following an alias to the scan it names)."""
+    import json, os
+    d = os.path.join(_library(), mid)
+    meta = json.load(open(os.path.join(d, "material.json")))
+    if "alias" in meta:
+        return library_entry(meta["alias"])
+    return d, meta
+
+
+def _image(nt, path, colour):
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(path, check_existing=True)
+    tex.image.colorspace_settings.name = "sRGB" if colour else "Non-Color"
+    return tex
+
+
+def library_material(name, mid, tile_mm=None, tint=None, bump=1.0, rough_scale=1.0):
+    """
+    A library surface laid on an object by its own coordinates in metres, box-projected (so UVs do not matter), one
+    tile `tile_mm` across (the scan's measured size when left out). tint multiplies its colour ('#rrggbb').
+    """
+    import os
+    d, meta = library_entry(mid)
+    tile = (tile_mm or meta.get("tile_mm") or [1000, 1000])
+    tile = [t or 1000 for t in tile]
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
+    coord = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1000 / tile[0], 1000 / tile[1], 1000 / tile[0])
+    nt.links.new(coord.outputs["Object"], mp.inputs["Vector"])
+    maps = meta["maps"]
+    def tex(key, colour):
+        t = _image(nt, os.path.join(d, maps[key]), colour)
+        t.projection = "BOX"; t.projection_blend = .25
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+        return t
+    if "color" in maps:
+        c = tex("color", True)
+        if tint:
+            mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"; mix.inputs["Factor"].default_value = 1
+            nt.links.new(c.outputs["Color"], mix.inputs[6]); mix.inputs[7].default_value = lin(tint)
+            nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(c.outputs["Color"], bsdf.inputs["Base Color"])
+    if "roughness" in maps:
+        r = tex("roughness", False)
+        if rough_scale != 1.0:
+            mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = rough_scale
+            nt.links.new(r.outputs["Color"], mul.inputs[0]); nt.links.new(mul.outputs[0], bsdf.inputs["Roughness"])
+        else:
+            nt.links.new(r.outputs["Color"], bsdf.inputs["Roughness"])
+    if "normal" in maps:
+        n = tex("normal", False); nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = bump
+        nt.links.new(n.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
+def print_material(name, pid, base=None, base_tile_mm=None, bump=.6, rough=.8, tint=None):
+    """
+    A one-off surface (a letter, an envelope, a label, a photo) on an object's UVs, 0..1 across it, over a base
+    material's relief: its colour from the print, its normal and roughness from the base scan. pid is a library id or
+    a path to a picture.
+    """
+    import os
+    if os.path.isabs(pid):
+        path, meta = pid, {}
+    else:
+        d, meta = library_entry(pid)
+        path = os.path.join(d, meta["maps"]["color"])
+    base = base or meta.get("base")
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
+    uv = nt.nodes.new("ShaderNodeTexCoord")
+    c = _image(nt, path, True); c.extension = "CLIP"
+    nt.links.new(uv.outputs["UV"], c.inputs["Vector"])
+    col = c.outputs["Color"]
+    if tint:
+        mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"; mix.inputs["Factor"].default_value = 1
+        nt.links.new(col, mix.inputs[6]); mix.inputs[7].default_value = lin(tint); col = mix.outputs[2]
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = rough
+    if base:
+        bd, bmeta = library_entry(base)
+        tile = base_tile_mm or bmeta.get("tile_mm") or [300, 300]
+        mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1000 / (tile[0] or 300), 1000 / (tile[1] or 300), 1)
+        nt.links.new(uv.outputs["Object"], mp.inputs["Vector"])
+        for key in ("normal", "roughness"):
+            if key not in bmeta["maps"]:
+                continue
+            t = _image(nt, os.path.join(bd, bmeta["maps"][key]), False); t.projection = "BOX"; t.projection_blend = .25
+            nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+            if key == "normal":
+                nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = bump
+                nt.links.new(t.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+            else:
+                nt.links.new(t.outputs["Color"], bsdf.inputs["Roughness"])
+    return m
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The desk lamp: one warm pool of light falling off into black, haze in its beam, dust motes turning in it, and a
+# shallow depth of field, as an archive desk at night is lit.
+
+def desk_lamp(target=(0, 0, 0), at=(0.12, 0.42, 1.25), power=320, kelvin=2700, cone=48, blend=.75, radius=.06,
+              haze=.12, dust=500, fill=.03, seed=3):
+    """
+    A spot at `at` (metres, Blender axes) aimed at `target`, `cone` degrees wide with a soft edge (blend) and a bulb
+    `radius` across; a black world with `haze` (the beam's scatter per metre) and `dust` motes inside the beam; `fill`
+    a faint cool light from the camera's side so the shadows keep a little shape. Returns the spot.
+    """
+    import random
+    scene = bpy.context.scene
+    tgt, src = Vector(target), Vector(at)
+    data = bpy.data.lights.new("desk-lamp", "SPOT")
+    data.energy = power; data.spot_size = math.radians(cone); data.spot_blend = blend; data.shadow_soft_size = radius
+    data.use_nodes = True
+    bb = data.node_tree.nodes.new("ShaderNodeBlackbody"); bb.inputs["Temperature"].default_value = kelvin
+    data.node_tree.links.new(bb.outputs["Color"], data.node_tree.nodes["Emission"].inputs["Color"])
+    lamp = bpy.data.objects.new("desk-lamp", data); scene.collection.objects.link(lamp)
+    lamp.location = src; lamp.rotation_euler = (tgt - src).to_track_quat("-Z", "Y").to_euler()
+    # a black room, the air faintly hazed so the beam shows
+    world = scene.world or bpy.data.worlds.new("world"); scene.world = world; world.use_nodes = True
+    wn = world.node_tree; bg = wn.nodes.get("Background") or wn.nodes.new("ShaderNodeBackground")
+    bg.inputs["Color"].default_value = (0, 0, 0, 1); bg.inputs["Strength"].default_value = 0
+    out = next(n for n in wn.nodes if n.type == "OUTPUT_WORLD")
+    if haze > 0:
+        vol = wn.nodes.new("ShaderNodeVolumeScatter"); vol.inputs["Density"].default_value = haze; vol.inputs["Anisotropy"].default_value = .55
+        wn.links.new(vol.outputs[0], out.inputs["Volume"])
+    # dust: tiny flecks inside the cone, catching the light
+    if dust:
+        import bmesh
+        rnd = random.Random(seed); bm = bmesh.new()
+        axis = (tgt - src).normalized(); half = math.radians(cone) / 2 * .8
+        side = axis.orthogonal().normalized(); up = axis.cross(side)
+        for _ in range(dust):
+            t = rnd.uniform(.25, .92) * (tgt - src).length
+            r = math.tan(half) * t * math.sqrt(rnd.random()); a = rnd.uniform(0, math.tau)
+            p = src + axis * t + side * (r * math.cos(a)) + up * (r * math.sin(a))
+            s = rnd.uniform(.0003, .0011)
+            bmesh.ops.create_icosphere(bm, subdivisions=1, radius=s, matrix=__import__("mathutils").Matrix.Translation(p))
+        me = bpy.data.meshes.new("dust"); bm.to_mesh(me); bm.free()
+        d = bpy.data.objects.new("dust", me); scene.collection.objects.link(d)
+        paint(d, principled("dust", base="#f3e6cc", rough=.9, emission="#ffd9a0", emission_strength=.4))
+    if fill > 0 and scene.camera:
+        f = bpy.data.lights.new("fill", "AREA"); f.energy = fill * 100; f.size = 1.5; f.color = (.75, .82, 1)
+        fo = bpy.data.objects.new("fill", f); scene.collection.objects.link(fo)
+        fo.location = scene.camera.location * 1.3; fo.rotation_euler = (tgt - fo.location).to_track_quat("-Z", "Y").to_euler()
+    return lamp
+
+
+def focus(cam, target, fstop=2.2):
+    """Depth of field on `cam`, sharp at `target` (a point or an object)."""
+    cam.data.dof.use_dof = True
+    if isinstance(target, bpy.types.Object):
+        cam.data.dof.focus_object = target
+    else:
+        cam.data.dof.focus_distance = (Vector(target) - cam.location).length
+    cam.data.dof.aperture_fstop = fstop
