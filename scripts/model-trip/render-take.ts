@@ -5,7 +5,7 @@
 // --engine eevee (or both) renders in EEVEE too; --world desk builds the Archive Desk (the scanned desk under the lamp
 // node's light) instead of the Cream Studio. A canvas that redraws (a page scrolling) is recorded each time it changes
 // and played in Blender as an image sequence.
-//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--webgl]
+//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--webgl]
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, rm, symlink, writeFile } from 'node:fs/promises';
@@ -20,7 +20,7 @@ const from = Number(flag('--from', '0')), to = Number(flag('--to', '4')), fps = 
 const samples = flag('--samples', '48')!, width = Number(flag('--width', '1920')), webgl = bool('--webgl'), skipBlender = bool('--no-blender');
 // --jobs n runs n Blenders side by side, each on its own stretch of the frames (a small frame leaves the GPU idle
 // while one Blender does its CPU work; each costs a few GB of memory)
-const jobs = Math.max(1, Number(flag('--jobs', '1'))), engineFlag = flag('--engine', 'cycles')!, world = flag('--world', 'studio')!, engines = engineFlag === 'both' ? ['cycles', 'eevee'] : [engineFlag];
+const exposure = flag('--exposure', '0')!, jobs = Math.max(1, Number(flag('--jobs', '1'))), engineFlag = flag('--engine', 'cycles')!, world = flag('--world', 'studio')!, engines = engineFlag === 'both' ? ['cycles', 'eevee'] : [engineFlag];
 const [board, key] = args;
 if (!board || !key) { console.log('render-take.ts <board> <take> --from s --to s [--fps 30] [--samples 48] [--width 1920] [--webgl] [--no-blender]'); process.exit(1); }
 const dir = path.join(RENDERS_DIR, 'model-trip', board, key.replace(/[@/]/g, '_'));
@@ -65,7 +65,7 @@ if (!skipBlender) {
   for (const engine of engines) {
     await rm(path.join(dir, engine), { recursive: true, force: true });
     const t1 = Date.now();
-    const base = ['-b', '--factory-startup', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world];
+    const base = ['-b', '--factory-startup', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure];
     if (jobs === 1) console.log(run(BLENDER, base).split('\n').filter(l => l.startsWith('[model-trip]')).join('\n'));
     else {
       const per = Math.ceil(times.length / jobs), { spawn } = await import('node:child_process');

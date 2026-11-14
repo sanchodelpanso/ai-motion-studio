@@ -1,0 +1,35 @@
+{
+ "$name": "the-clock@ch",
+ "scene": "the-clock",
+ "length": 37.016,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"camera","type":"camera","about":"One camera through the chapter.","params":{"orbit":[50,10,-20,20,55,720,18]},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"road","type":"road","about":"The road of memories, the processor at its near end.","params":{"n":10,"step":190,"width":210,"lead":62},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"core","type":"cpu","about":"The processor core, lid off; its coral pulse is one step of work.","at":{"x":0,"y":5,"z":0}},
+  {"ch":{},"id":"clock","type":"clock-card","about":"The clock: one step of the processor is one second on it. It stays for the whole video.","at":{"x":150,"y":0,"z":-80,"rot":0.3490658503988659,"sc":1.15},"params":{"times":[["0.3","NS",""],["1","SECOND","really 0.3 ns"]]}},
+  {"ch":{},"id":"cache","type":"cache-chip","about":"The cache (not named yet).","at":{"x":0,"y":5,"z":-190}},
+  {"ch":{},"id":"ram","type":"ram-pair","about":"Two RAM sticks in their slots.","at":{"x":0,"y":5,"z":-380}},
+  {"ch":{},"id":"vram","type":"gpu-card","about":"A graphics card: its memory is VRAM.","at":{"x":0,"y":5,"z":-570,"a":0}},
+  {"ch":{},"id":"hbm","type":"hbm-package","about":"HBM towers beside a processor.","at":{"x":0,"y":5,"z":-760,"a":0}},
+  {"ch":{},"id":"firmware","type":"bios-chip","about":"The firmware chip and its battery.","at":{"x":0,"y":5,"z":-1140,"a":0}},
+  {"ch":{},"id":"ssd","type":"m2-ssd","about":"An M.2 SSD lying flat.","at":{"x":0,"y":5,"z":-570}},
+  {"ch":{},"id":"disk","type":"hard-disk","about":"A hard disk, lid off, its platter turning.","at":{"x":0,"y":5,"z":-760},"params":{"model":"/scenes/models/hard-disk-d793be9b.glb"}},
+  {"ch":{},"id":"tape","type":"tape-cart","about":"A tape cartridge.","at":{"x":0,"y":5,"z":-1710,"a":0}},
+  {"ch":{},"id":"glass","type":"glass-pane","about":"The tenth place: a pane of glass with nothing behind it.","at":{"x":0,"y":5,"z":-950,"a":0},"params":{"yaw":40}},
+  {"ch":{},"id":"tag-ram","type":"clock-card","about":"RAM: its time on the clock.","at":{"x":178,"y":0,"z":-335,"rot":0.6981317007977318,"sc":1.35,"a":0},"params":{"name":"RAM","times":[["6","MINUTES","really 100 ns"]]}},
+  {"ch":{},"id":"tag-ssd","type":"clock-card","about":"SSD: its time on the clock.","at":{"x":178,"y":0,"z":-525,"rot":0.6981317007977318,"sc":1.35,"a":0},"params":{"name":"SSD","times":[["4","DAYS","really 0.1 ms"]]}},
+  {"ch":{},"id":"tag-disk","type":"clock-card","about":"HARD DISK: its time on the clock.","at":{"x":178,"y":0,"z":-715,"rot":0.6981317007977318,"sc":1.35,"a":0},"params":{"name":"HARD DISK","times":[["1","YEAR","really 10 ms"]]}},
+  {"ch":{},"id":"byte","type":"byte","about":"One byte, fetched.","at":{"x":0,"y":5,"z":-64,"a":0}},
+  {"ch":{},"id":"times","type":"big-number","about":"The slowest is 33 million times the fastest.","at":{"x":-500,"y":0,"z":-550,"a":0},"params":{"text":"33,000,000×","size":160,"yaw":40}},
+  {"ch":{},"id":"strip","type":"time-strip","about":"One moment of the core's life: a sliver working, a long stretch waiting.","at":{"x":40,"y":0,"z":110,"rot":0.3490658503988659,"a":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1794684580241,
+  "notes": "Chapter 1 (The wait) drawn by hand (scripts/memory-takes.mjs): one world, the road of memories, landed on the voice."
+ },
+ "span": ["the-clock","the-gap","the-wait"]
+}

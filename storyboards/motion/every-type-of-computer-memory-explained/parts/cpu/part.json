@@ -1,0 +1,16 @@
+{
+ "$name": "cpu",
+ "about": "The processor core, lid off (110 mm square): a satin charcoal substrate with gold lands and capacitors, the dark silicon die on its underfill, cobalt blocks of logic (four cores and a cache), gold bond pads round the die wired to gold fingers. A coral pulse crosses the die once per beat.",
+ "size": [110,110],
+ "params": {},
+ "channels": {
+  "beat": {
+   "kind": "number",
+   "default": 0,
+   "about": "pulses so far: the fraction is where this one is (it crosses in the first 42% of a beat, then is gone); drive it fast for a flicker, one a second to tick"
+  },
+  "pale": {"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}
+ },
+ "code": {"file":"parts/cpu/cpu.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

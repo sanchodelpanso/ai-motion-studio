@@ -1,0 +1,9 @@
+{
+ "$name": "ram-pair",
+ "about": "Two DDR5 RAM sticks (cobalt boards, eight black chips a side) standing in black slots with white latches on a piece of charcoal motherboard (160 × 76 mm).",
+ "size": [160,76],
+ "params": {},
+ "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},
+ "code": {"file":"parts/ram-pair/ram-pair.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

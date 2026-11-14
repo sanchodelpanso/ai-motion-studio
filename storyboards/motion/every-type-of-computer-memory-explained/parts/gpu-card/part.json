@@ -1,0 +1,9 @@
+{
+ "$name": "gpu-card",
+ "about": "A bare graphics card (a model, 176 × 96 mm): charcoal board, the processor in the middle with eight black memory chips round it (VRAM), power stages, gold contacts and a brushed steel bracket with ports.",
+ "size": [176,96],
+ "params": {},
+ "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},
+ "code": {"file":"parts/gpu-card/gpu-card.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

@@ -1,0 +1,9 @@
+{
+ "$name": "hbm-package",
+ "about": "High-bandwidth memory (a model of one package, 120 × 96 mm): charcoal substrate, silver interposer, the processor die and four towers of eight thin cobalt memory dies beside it.",
+ "size": [120,96],
+ "params": {},
+ "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},
+ "code": {"file":"parts/hbm-package/hbm-package.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

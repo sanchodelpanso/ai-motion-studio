@@ -1,0 +1,9 @@
+{
+ "$name": "cache-chip",
+ "about": "The cache as a shape on the road: a chip package (100 mm) with three dies of static memory stacked in steps (L3, L2, L1), cobalt arrays of identical cells on dark silicon, gold pads round each step.",
+ "size": [100,100],
+ "params": {},
+ "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},
+ "code": {"file":"parts/cache-chip/cache-chip.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

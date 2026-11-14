@@ -1,0 +1,9 @@
+{
+ "$name": "glass-pane",
+ "about": "An empty place: a pane of clear glass (130 × 96 mm, polished edges) standing in a slim brushed aluminium foot, nothing behind it.",
+ "size": [144,16],
+ "params": {"yaw":{"kind":"number","default":40,"about":"the way it faces, degrees"}},
+ "channels": {},
+ "code": {"file":"parts/glass-pane/glass-pane.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

@@ -1,0 +1,18 @@
+{
+ "$name": "road",
+ "about": "The road the memories stand on: a long pale slab of paper board in tiles (one per place), from the processor at the origin away along -z, a thin dashed cobalt line along its far edge.",
+ "size": [210,2400],
+ "params": {
+  "n": {"kind":"number","default":10,"about":"how many places"},
+  "step": {"kind":"number","default":240,"about":"each place's length, mm"},
+  "width": {"kind":"number","default":210,"about":"mm"},
+  "lead": {
+   "kind": "number",
+   "default": 120,
+   "about": "how far the first tile reaches toward the camera from the first place, mm"
+  }
+ },
+ "channels": {"slots":{"kind":"number","default":10,"about":"tiles shown (between whole values the next grows out)"}},
+ "code": {"file":"parts/road/road.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

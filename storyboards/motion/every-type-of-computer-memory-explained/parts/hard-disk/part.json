@@ -23,8 +23,9 @@
   "lid": {
    "kind": "number",
    "default": 0,
-   "about": "0 on the drive, 1 lifted off and lying on the paper beside it (toward -z)"
-  }
+   "about": "0 on the drive, 1 lifted off and lying on the paper beside it (toward -z), 2 gone"
+  },
+  "pale": {"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}
  },
  "code": {"file":"parts/hard-disk/hard-disk.js"},
  "made": {"by":"hand","at":1794617782015}

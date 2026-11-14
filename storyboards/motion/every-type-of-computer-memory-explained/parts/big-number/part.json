@@ -1,0 +1,14 @@
+{
+ "$name": "big-number",
+ "about": "A very large number printed pale into the paper, lying flat, turned to read from the camera.",
+ "size": [1200,300],
+ "params": {
+  "text": {"kind":"text","default":""},
+  "size": {"kind":"number","default":260,"about":"its capitals' height, mm"},
+  "yaw": {"kind":"number","default":40,"about":"the way it reads, degrees (the camera's yaw)"},
+  "col": {"kind":"text","default":"","about":"its colour (pale by default)"}
+ },
+ "channels": {},
+ "code": {"file":"parts/big-number/big-number.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

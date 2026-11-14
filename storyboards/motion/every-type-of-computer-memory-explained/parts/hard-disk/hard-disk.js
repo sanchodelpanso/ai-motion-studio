@@ -108,4 +108,5 @@ function update(o, p, ch) {
     lid.rotation.set(0, k * .12, 0);
     lid.visible = (ch.lid || 0) < 1.5;
   }
+  paleTo(o, ch.pale || 0);
 }

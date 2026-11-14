@@ -6,7 +6,9 @@ camera, each node's root (world), its named parts (each relative to its parent) 
   blender -b --factory-startup --python scripts/model-trip/blender_take.py -- <dir> [--samples 48] [--width 1920] [--engine cycles|eevee] [--world studio|desk]
 --world desk is the Archive Desk (library/looks3d/archive-desk): the take's millimetres as metres / 1000, the scanned
 desk, and the lamp node's light rebuilt as mtlib.desk_lamp, its energy keyed from its "on" channel. A canvas recorded as
-an image sequence (a page that scrolls) plays as one; a node's "glow" channel keys its emission.
+an image sequence (a page that scrolls) plays as one; a node's "glow" channel keys its emission, and its "pale" channel
+(an unlit model, 1, turning to its colours, 0: the memory video's kit paleTo) mixes each of its materials toward a
+matte paper white.
 """
 import json
 import math
@@ -24,6 +26,7 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 DIR = os.path.abspath(argv[0])
 opt = lambda name, d: type(d)(argv[argv.index(name) + 1]) if name in argv else d  # noqa: E731
 SAMPLES, WIDTH, ENGINE, WORLD = opt("--samples", 48), opt("--width", 1920), opt("--engine", "cycles"), opt("--world", "studio")
+EXPOSURE = opt("--exposure", 0.0)   # the studio's exposure, in stops (a take of mostly white paper reads brighter than the players)
 START, END = opt("--start", 1), opt("--end", 0)   # a part of the frames, for renders run side by side (render-take --jobs)
 K = .001 if WORLD == "desk" else 1.0   # the desk's millimetres as Blender's metres
 S = Matrix.Scale(K, 4)
@@ -103,6 +106,27 @@ for nid, n in REC["nodes"].items():
                     node.image_user.frame_duration = len(REC["times"]); node.image_user.frame_start = 1; node.image_user.frame_offset = 0
                     node.image_user.use_auto_refresh = True
     built[nid] = {"root": root, "parts": parts, "mats": list(copies.values()), "all": new}
+    # pale: each material mixed toward matte paper (the same white as the kit's PALE), the mix keyed per frame
+    if any((f.get("ch") or {}).get("pale", 0) > 0 for f in n["frames"]):
+        mixes = []
+        for m in built[nid]["mats"]:
+            nt = m.node_tree if m.use_nodes else None
+            out = next((x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"), None) if nt else None
+            if out is None or not out.inputs["Surface"].links:
+                continue
+            src = out.inputs["Surface"].links[0].from_socket
+            bsdf = next((x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"), None)
+            pale = nt.nodes.new("ShaderNodeBsdfPrincipled")
+            pale.inputs["Base Color"].default_value = mtlib.lin("#f3efe5"); pale.inputs["Roughness"].default_value = .82; pale.inputs["Metallic"].default_value = 0
+            if bsdf is not None:   # a print over its body keeps its own shape when pale
+                if bsdf.inputs["Alpha"].links:
+                    nt.links.new(bsdf.inputs["Alpha"].links[0].from_socket, pale.inputs["Alpha"])
+                else:
+                    pale.inputs["Alpha"].default_value = bsdf.inputs["Alpha"].default_value
+            mix = nt.nodes.new("ShaderNodeMixShader")
+            nt.links.new(src, mix.inputs[1]); nt.links.new(pale.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs["Surface"])
+            mixes.append(mix)
+        built[nid]["pale"] = mixes
 say(f"built {len(built)} nodes: " + ", ".join(f"{k} ({len(v['all'])})" for k, v in built.items()))
 
 cam = mtlib.orbit_camera([0, 0, 0], 36, 34, 600, 24, WIDTH, round(WIDTH * 9 / 16))
@@ -160,6 +184,11 @@ for i in range(len(REC["times"])):
                 if bsdf is not None and bsdf.inputs["Emission Color"].links:
                     bsdf.inputs["Emission Strength"].default_value = glow * 1.6
                     bsdf.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+        if b.get("pale"):
+            pv = max(0.0, min(1.0, (st.get("ch") or {}).get("pale", 0)))
+            for mix in b["pale"]:
+                mix.inputs[0].default_value = pv
+                mix.inputs[0].keyframe_insert("default_value", frame=f)
         for name, e in st["parts"].items():
             o = b["parts"].get(name)
             if o is not None and o is not b["root"]:
@@ -193,7 +222,7 @@ for o in bpy.data.objects:
                 kp.interpolation = "LINEAR"
 say(f"keyed {len(REC['times'])} frames at {fps} fps in {time.time() - t0:.1f} s")
 
-mtlib.cycles(SAMPLES)
+mtlib.cycles(SAMPLES, exposure=EXPOSURE)
 # the GPU kept busy between frames: the scene, its BVH and its textures stay on it (a small frame was mostly the CPU
 # building them again), and the denoiser runs there too
 scene.render.use_persistent_data = True

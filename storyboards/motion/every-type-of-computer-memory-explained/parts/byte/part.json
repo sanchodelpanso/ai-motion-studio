@@ -1,0 +1,9 @@
+{
+ "$name": "byte",
+ "about": "One byte on the move: a coral cube (14 mm, rounded) with a little light of its own.",
+ "size": [14,14],
+ "params": {},
+ "channels": {},
+ "code": {"file":"parts/byte/byte.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

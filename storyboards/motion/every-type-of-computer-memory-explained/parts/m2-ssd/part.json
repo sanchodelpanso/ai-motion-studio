@@ -1,0 +1,9 @@
+{
+ "$name": "m2-ssd",
+ "about": "An M.2 SSD lying flat (80 × 22 mm drawn 1.5×): cobalt board, controller and cache chip by the gold contacts, two flash packages, tiny parts, the screw notch.",
+ "size": [120,33],
+ "params": {},
+ "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},
+ "code": {"file":"parts/m2-ssd/m2-ssd.js"},
+ "made": {"by":"hand","at":1794684253255}
+}

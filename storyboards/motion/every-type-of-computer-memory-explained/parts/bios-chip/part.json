@@ -1,0 +1,9 @@
+{
+ "$name": "bios-chip",
+ "about": "Firmware as a shape on the road: a piece of charcoal motherboard (104 × 80 mm) with its eight-legged firmware chip (four times real size) under a white BIOS sticker, and the coin battery in its holder.",
+ "size": [104,80],
+ "params": {},
+ "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},
+ "code": {"file":"parts/bios-chip/bios-chip.js"},
+ "made": {"by":"hand","at":1794684253255}
+}
