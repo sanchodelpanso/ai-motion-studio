@@ -322,16 +322,21 @@ function update(g, p, ch, x) {
     for (const h of U.hot['mid' + u]) h.draw(u === op ? f2 : 0);
     for (const h of U.hot['out' + u]) h.draw(u === op ? f3 : 0);
   }
-  // the lamps: points every 9 units along the lit length of every lit trace, as many lamps as there is room for, spread
-  // evenly over them; the rest dark (never removed, so no shader is rebuilt mid-shot)
-  { const pts = [];
-    for (const t of U.lit) { if (!(t.k > 0)) continue; let reach = Math.min(1, t.k) * t.L, acc = 0;
+  // the lamps (comment 238): spread evenly along the whole lit length, each at its own fraction of it, so they glide as
+  // the path draws (never hop from point to point), just above the trace so the glow sits on the path; the rest dark
+  // (never removed, so no shader is rebuilt mid-shot)
+  { const lit = [];
+    for (const t of U.lit) { if (!(t.k > 0)) continue; let reach = Math.min(1, t.k) * t.L;
       for (let i = 1; i < t.pts.length && reach > 0; i++) { const a = t.pts[i - 1], b = t.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (l < 1e-4) continue;
-        for (let d = (9 - acc % 9) % 9; d <= Math.min(l, reach); d += 9) { const f = d / l; pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]); }
-        acc += l; reach -= l; } }
-    const n = U.lamps.length, I = TUNE.lampI ?? 230;
-    U.lamps.forEach((l, i) => { if (!pts.length || i >= pts.length) { l.intensity = 0; return; }
-      const p = pts[Math.min(pts.length - 1, Math.floor((i + .5) * pts.length / Math.min(n, pts.length)))]; l.position.set(p[0], p[1] + 4.6, p[2]); l.intensity = I * Math.min(1, pts.length / n * 1.2); }); }
+        const u = Math.min(l, reach); lit.push([a, b, l, u]); reach -= u; } }
+    const total = lit.reduce((n, x) => n + x[3], 0), n = U.lamps.length, I = TUNE.lampI ?? 150, used = n;   // (always all of them: a count that changed would shift every lamp at once)
+    U.lamps.forEach((l, i) => {
+      if (!total || i >= used) { l.intensity = 0; return; }
+      let s = (i + .5) / used * total; let at = lit[lit.length - 1];
+      for (const seg of lit) { if (s <= seg[3]) { at = seg; break; } s -= seg[3]; }
+      const [a, b, len] = at, f = Math.min(1, s / len); l.position.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + 1.8, a[2] + (b[2] - a[2]) * f);
+      l.intensity = I * Math.min(1, total / (n * 14));
+    }); }
   const va = rOn ? rA : Math.round(ch.a ?? -1), vb = rOn ? 1 : Math.round(ch.b ?? -1), vr = rOn ? rA + 1 : Math.round(ch.res ?? -1);
   const inCpu = (ch.cpu ?? 0) > .5, FS = inCpu ? U.flagsC : U.flags;
   for (const f of inCpu ? U.flags : U.flagsC) f.f.visible = false;

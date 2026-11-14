@@ -88,8 +88,7 @@ function build(p) {
   const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material = [pcbSide(1), pcbTop(240, mw, footD)]; foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
   // small black chips on silver legs in the plate's right margin, as on a memory stick (comment 223, image 2)
   // (no small chips in the margin: black on the black board they read as hollow gold squares, comment 245)
-  // plated mounting holes at the stick's corners (its blocks cannot be cut, so the paper shows through a gold ring)
-  for (const x of [__mMEM.x0 + 13, __mMEM.x1 - 13]) { const h0 = __mHole(5); h0.position.set(x - mx, 10, (__mMEM.z0 + __mZP) / 2 - mz); mem.add(h0); const h1 = __mHole(5); h1.position.set(x - mx, 10, __mBD / 2 - 8); data.add(h1); }
+  // (no plated holes on the stick's corners: at the distance it is seen from they read as white specks, comment 247)
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
   const mf = pcbFingers(mw - 40, 46, footD - 1.5, .7); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);

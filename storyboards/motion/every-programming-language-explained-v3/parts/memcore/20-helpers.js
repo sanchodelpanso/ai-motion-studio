@@ -11,8 +11,9 @@ function __mBlock(w, h, d, top, side, far, near) {
 }
 // a plated mounting hole on a board made of blocks (they cannot be cut): a gold ring and the paper showing through
 function __mHole(r) {
-  const g = new THREE.Group(), ring = new THREE.Mesh(new THREE.RingGeometry(r, r * 1.45, 28), pinMat()); ring.rotation.x = -Math.PI / 2; ring.position.y = .05; g.add(ring);
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 28), mat(P.paper)); disc.rotation.x = -Math.PI / 2; disc.position.y = .04; g.add(disc);
+  // above the board's print (it lies at 0.2: under it the two fought and flickered, comment 247)
+  const g = new THREE.Group(), ring = new THREE.Mesh(new THREE.RingGeometry(r, r * 1.45, 28), pinMat()); ring.rotation.x = -Math.PI / 2; ring.position.y = .5; g.add(ring);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 28), mat(P.paper)); disc.rotation.x = -Math.PI / 2; disc.position.y = .45; g.add(disc);
   return g;
 }
 function __mC(v) { return Math.max(0, Math.min(1, v)); }
