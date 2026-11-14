@@ -16,8 +16,9 @@ const __gSwZ = (i) => -52.5 + i * 15, __gSWX = -104;
 const __gGATES = [['AND', -40, -42], ['XOR', -20, -14], ['AND', -40, 14], ['OR', -20, 42]];
 const __gUNITS = [['ADD', 82, -26], ['SUB', 82, 26]];
 const __gDISP = 124;
-const __gON = '#e07a5c', __gONHi = '#f3a07f', __gOFF = '#7d8895', __gOFFHi = '#a3adb8', __gWIRE = '#dd8f73';
-const __gSAGE = '#86937a', __gSAGESide = '#5f6854', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#c9a24e', __gGOLDSide = '#a2803a';
+// studio finish (creator, 2026-11-14): a switch at rest is cobalt, the slab charcoal
+const __gON = '#ec6240', __gONHi = '#ff8a68', __gOFF = '#2c54c6', __gOFFHi = '#4d74e0', __gWIRE = '#dd8f73';
+const __gSAGE = '#33373d', __gSAGESide = '#26292e', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#c9a24e', __gGOLDSide = '#a2803a';
 // a 2D route [[x, z], …] over the tiers: its height follows each tier's top, dropping down the step where it crosses one
 function __gLift(pts, dy) {
   const out = [], y = (x) => __gTop(x) + dy;

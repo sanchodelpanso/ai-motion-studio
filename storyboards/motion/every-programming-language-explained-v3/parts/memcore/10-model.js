@@ -45,9 +45,10 @@
 // blocks side by side, each its own colour all the way down (head, PROGRAM sage, the free rows, DATA charcoal, foot);
 // the instruction register's dark pane is a block the cells stand on; the free rows are quiet pale squares in the
 // print, not blocks.
-const __mK = { ON: '#e07a5c', OFF: '#7d8895', SAGE: '#86937a', SAGES: '#5f6854', CH: '#3b4046', CHS: '#272b30', CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: '#fbf6ea', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', LED: '#ff6a3d', PALE: '#f2b9a2', INK: '#26282c', SOFT: '#6b6f74', MEM: '#d3ccba', MEMS: '#b3ab97', SLATE: '#5b6b7a',
+// studio finish (creator, 2026-11-14): a bit at rest is cobalt, the panels cream ceramic, DATA a charcoal band
+const __mK = { ON: '#ec6240', OFF: '#2c54c6', SAGE: '#efe9dc', SAGES: '#d6cdb8', CH: '#3b4046', CHS: '#272b30', CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: '#fbf6ea', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', LED: '#ff6a3d', PALE: '#f2b9a2', INK: '#26282c', SOFT: '#6b6f74', MEM: '#d3ccba', MEMS: '#b3ab97', SLATE: '#5b6b7a',
   PCB: '#4a69bd', PCBS: '#33509a', TRACE: '#6a88d3', PAD: '#d8b866', HOLE: '#efe6d1', CHIP: '#28292c', CHIPS: '#18191b', SMDR: '#2b2d31', SMDC: '#c4a374', SMDE: '#c9cdd2', BUS: '#b9a26a',
-  SUB: '#20262a', SUBS: '#14181b', LID: '#1b1d21', LIDS: '#101114', DIE: '#33393c', DIES: '#24292b', SILK: '#eef1f8', BAND: '#8e9a82', IRW: '#2f3438' };
+  SUB: '#20262a', SUBS: '#14181b', LID: '#1b1d21', LIDS: '#101114', DIE: '#33393c', DIES: '#24292b', SILK: '#eef1f8', BAND: '#3b4046', IRW: '#2f3438' };
 const __mN = 16, __mNX = 90, __mNXC = 150, __mRP = 34, __mNUM = 30;
 const __mBITS = ['10011101', '11010001', '01011101', '10101110', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000111', '00101001', '01011000', '00000000'];
 const __m41 = '00101001', __m42 = '00101010', __m1 = '00000001', __mLIKES = 13;
@@ -82,4 +83,4 @@ const __mRG = { x0: 20, z0: -40, w: 240, d: 240 }, __mRZ = (i) => __mRG.z0 + 50 
 const __mALU = [430, 0, 75];
 // the buses: address at z -230, data at z -55, both from the rail along the memory's edge (x -104) to the CPU
 const __mBUSA = -230, __mBUSD = -55, __mRX = -104;
-const __mFIELD = [[0, 2, '#e07a5c'], [2, 4, '#c9a24e'], [4, 8, '#6d8396']];
+const __mFIELD = [[0, 2, '#ec6240'], [2, 4, '#c9a24e'], [4, 8, '#2c54c6']];
