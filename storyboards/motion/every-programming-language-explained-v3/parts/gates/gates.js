@@ -179,13 +179,16 @@ function build(p) {
         // the slow swing (the look's labelSwing): on a circular arc round the ring, the leader keeping its length
         const vx = home.dot(__fR), vy = home.dot(__fU), [nx, ny] = labelSwing(vx, vy, pf, U.t, seed);
         tag.position.copy(home).addScaledVector(__fR, nx - vx).addScaledVector(__fU, ny - vy);
-        const L = tag.position.length(); lead.position.set(0, 0, 0); lead.scale.set(1, Math.max(1e-4, L), 1); if (L > 1e-6) lead.quaternion.setFromUnitVectors(__fY, __fD.copy(tag.position).normalize()); lead.updateMatrixWorld(); }
+        // the leader and its ring keep their width on the screen however close the camera is (comment 233): about 1.4 px
+        // across, the ring about 4.4 px round
+        const th = .7 / pf / .35, L = tag.position.length(); lead.position.set(0, 0, 0); lead.scale.set(th, Math.max(1e-4, L), th); dotM.scale.setScalar(4.4 / pf / 1.6); if (L > 1e-6) lead.quaternion.setFromUnitVectors(__fY, __fD.copy(tag.position).normalize()); lead.updateMatrixWorld(); }
       tag.updateWorldMatrix(true, false); tag.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); hold.quaternion.copy(__fQ);
       // the letter 26 frame px tall in every frame, as the callouts' names are
       tag.getWorldPosition(__fV); const ws = tag.getWorldScale(new THREE.Vector3()).x || 1;
       const pu = (cam.isOrthographicCamera ? 900 * cam.zoom / (cam.top - cam.bottom) : 900 / (2 * Math.max(1e-3, -__fV.applyMatrix4(cam.matrixWorldInverse).z) * Math.tan(cam.fov * Math.PI / 360))) * ws;
       hold.scale.setScalar(26 / (FH * .4 * pu)); hold.updateMatrixWorld(true); f.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); dotM.quaternion.copy(__fQ); dotM.updateMatrixWorld(); };
-    face.onBeforeRender = (r, sc, cam) => sync(cam);
+    // every piece brings it up to date before it is drawn, whichever is drawn first
+    for (const m of [face, lead, dotM]) m.onBeforeRender = (r, sc, cam) => sync(cam);
     f.visible = false; (inCpu ? U.flagsC : U.flags).push({ f, face });
   }
   // the traces: switch → gate (one each), gate → bus → each unit (four lanes), unit → display (four lanes)
