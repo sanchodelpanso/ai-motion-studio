@@ -196,9 +196,9 @@ function update(g, p, ch) {
   // the two rows inserted: one outline round the pair once both are in, so they read as new, until the jump lands on one
   U.jpair.visible = jOn && newK[1] > .98 && wrong < .02; if (U.jpair.visible) reink(U.jpair, K.LED);
   let dotAt = null, dotCol = K.LED;
-  if (!jOn) { __mArcSet(U.jarc, 0, K.INK); }
+  if (!jOn) { __mArcSet(U.jarc, 0, K.LT); }
   else if (wrong > .001) { const at = __mArcSet(U.jarc, __mW(wrong, 0, .6), K.RED); if (wrong < .6) { dotAt = at && at.p; dotCol = K.RED; } }
-  else if (jump >= .8) __mArcSet(U.jarc, 1, ins > .02 ? K.INK : K.LED);
+  else if (jump >= .8) __mArcSet(U.jarc, 1, ins > .02 ? K.LT : K.LED);
   else { const k = __mW(jump, .2, .8), at = __mArcSet(U.jarc, k, K.LED); if (k > 0 && k < 1) dotAt = at && at.p; }
   U.jdot.visible = !!dotAt; if (dotAt) { U.jdot.position.set(dotAt[0], dotAt[1] + 2, dotAt[2]); U.jdot.material = glow(dotCol); }
   U.knots.forEach((A, j) => __mArcSet(A, jOn ? __mW(knots, j * .15, j * .15 + .45) : 0, K.RED));

@@ -108,7 +108,7 @@ function build(p) {
   U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells);
   U.xnums = __mSTR.map((base, i) => { const m = ink(100, __mNUM * __mRP, __mStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-550, 10.2, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; g.add(m); return m; });
   // scene 8: the jump row's words, the two rows inserted, the rings, the arrows in the gutter and the dot that runs them
-  U.jword = ink(170, 30, (c, W, H, s) => { if (s) txt(c, 'JUMP 0x84', 4, H / 2 + 1, 18, { font: 'mono', weight: 700, col: __mK.INK, base: 'middle' }); }, { ppu: 8, lit: false, state: null });
+  U.jword = ink(170, 30, (c, W, H, s) => { if (s) txt(c, 'JUMP 0x84', 4, H / 2 + 1, 18, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }); }, { ppu: 8, lit: false, state: null });
   U.jword.position.set(-262 + 85, 10.25, __mMZ(__mJA)); U.jword.visible = false; U.jword.material.depthWrite = false; g.add(U.jword);
   U.newRows = __mNEW.map((bits) => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(bits[j] === '1' ? K.ON : K.OFF)); m.visible = false; g.add(m); row.push(m); } return row; });
   U.jpair = ink(460, 70, __mRingDraw, { ppu: 8, lit: false, state: null }); U.jpair.position.set(-602 + 230, 10.3, __mMZ(__mJA + 1) + __mRP / 2); U.jpair.visible = false; U.jpair.material.depthWrite = false; g.add(U.jpair);
@@ -151,22 +151,23 @@ function build(p) {
   U.tokTop = ink(72, 44, __mTokDraw, { ppu: 10, lit: false, state: null }); U.tokTop.position.y = 10.2; tok.add(U.tokTop);
   U.dots = __mDots(g, 8, 6.5);
   U.dA = __mDots(g, 5.2, 4.2); U.dB = __mDots(g, 5.2, 4.2); U.dR = __mDots(g, 5.2, 4.2);
-  // ── scene 7: the assembler, left of the memory: a sage machine with a word slot, an upright card, a gold stamp ──
+  // ── scene 7: the assembler, left of the memory, in the video's art direction (2026-11-14): a premium black machine
+  // with a word slot, an upright white card (its table), a gold stamp, its name on a calendar card ──
   const am = new THREE.Group(); am.position.set(__mAS.x, 0, __mAS.z); g.add(am); U.am = am;
   const mach = new THREE.Group(); am.add(mach); U.mach = mach;
-  mach.add(rbox(170, 34, 130, K.SAGE, { r: 6, bevel: 1, side: K.SAGES }));
-  const slot = rbox(62, 1.6, 36, K.CHS, { r: 2 }); slot.position.set(-45, 34, 25); mach.add(slot);
+  mach.add(rbox(170, 34, 130, '#1f2023', { r: 6, bevel: 1.6, side: '#17181a' }));
+  const slot = rbox(62, 1.6, 36, '#0e0f10', { r: 2 }); slot.position.set(-45, 34, 25); mach.add(slot);
   const card = new THREE.Group(); card.position.set(-12, 34, -48); card.rotation.x = -.3; mach.add(card);
-  card.add(rbox(152, 112, 4, K.CREAM, { r: 3, side: K.CREAMS }));
+  card.add(rbox(152, 112, 5, '#f4f2ec', { r: 6, side: '#dcd9d0' }));
   U.card = __mFront(146, 106, __mCardDraw, 9); U.card.position.set(0, 56, 2.15); card.add(U.card);
   const stp = new THREE.Group(); stp.position.set(55, 34, 30); mach.add(stp);
-  stp.add(rbox(42, 8, 42, K.GOLD, { r: 1.5, bevel: .5, side: K.GOLDS }));
-  U.plunger = rbox(28, 18, 28, K.GOLD, { r: 1.2, bevel: .4, side: K.GOLDS }); U.plunger.position.y = 18; stp.add(U.plunger);
-  const af = __mFront(166, 28, (c, W, H) => txt(c, 'ASSEMBLER', W / 2, H / 2 + 1, 17, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .14 })); af.position.set(0, 17, 65.15); mach.add(af);
-  U.chute = rbox(196, 3, 42, K.CREAMS, { r: 2 }); U.chute.position.set(-40, 0, 128); am.add(U.chute);
+  { const sb = rbox(42, 8, 42, K.GOLD, { r: 1.5, bevel: .5 }); sb.material = pinMat(); stp.add(sb); }
+  U.plunger = rbox(28, 18, 28, K.GOLD, { r: 1.2, bevel: .4 }); U.plunger.material = pinMat(); U.plunger.position.y = 18; stp.add(U.plunger);
+  const af = __mFront(166, 28, (c, W, H) => { calCard(c, 30, 3, W - 60, H - 6); txt(c, 'ASSEMBLER', W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .12 }); }); af.position.set(0, 17, 65.15); mach.add(af);
+  U.chute = rbox(196, 3, 42, '#26272b', { r: 2, bevel: .6 }); U.chute.position.set(-40, 0, 128); am.add(U.chute);
   U.blocks = ['LOAD', 'ADD', 'STORE'].map((w, i) => {
-    const q = new THREE.Group(); q.add(rbox(58, 12, 32, K.CREAM, { r: 2, bevel: .6, side: K.CREAMS }));
-    const t = ink(56, 30, (c, W, H) => txt(c, w, W / 2, H / 2 + 1, 16, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .06 }), { ppu: 10, lit: false, state: 1 }); t.position.y = 12.2; q.add(t);
+    const q = new THREE.Group(); q.add(rbox(58, 12, 32, '#f4f2ec', { r: 4, bevel: 1, side: '#dcd9d0' }));
+    const t = ink(56, 30, (c, W, H) => { calCard(c, 1, 1, W - 2, H - 2); txt(c, w, W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .06 }); }, { ppu: 10, lit: false, state: 1 }); t.position.y = 12.2; q.add(t);
     q.userData.home = [-105 + i * 64, 3, 128]; q.visible = false; am.add(q); return q;
   });
   // the stamp's mouth, where the cells it writes leave from (memcore coordinates)

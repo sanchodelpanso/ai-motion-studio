@@ -1,0 +1,34 @@
+{
+ "$name": "by-hand@library",
+ "scene": "by-hand",
+ "length": 73.68100000000001,
+ "dim": "3d",
+ "span": ["by-hand","assembly","jumps","two-walls"],
+ "look": {"tune":{"ao":0}},
+ "instances": [
+  {"id":"camera","type":"camera","about":"The library tour: the whole desk, then each object of scenes 6–9 in turn, each held while it runs through its states.","at":{"x":0,"y":0},"params":{"orbit":[820,0,820,16,56,4400,14]}},
+  {"id":"memcore","type":"memcore","about":"A blue circuit board after the creator's memory-module picture (four matte black memory chips, tiny parts with silver ends, gold contact fingers, gold-ringed holes) with the processor beside the chips. The chips slide off sideways and the memory opens into one linear memory 0x00–0x0F (PROGRAM rows, free rows, DATA rows; 0x0D the variable $likes = 41). The processor's lid slides off sideways, out of the frame; its die rises and grows into a block diagram, and the board then thins and fades into the paper under the two parts: CONTROL UNIT (program counter, instruction register, decoder splitting opcode / register / address, opcode table drawn as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none the number of its row), REGISTERS R0–R3, the ALU slot holding chapter 1's gate cascade, gold wires on the die. Address and data buses on the paper join a rail along the memory's edge. Everything that moves rides a wire and lights it: an address rides the address bus and the rail to its own row (0x0D down to DATA); a row's cells ride as dots up the rail and along the data bus to the instruction register; a value rides the data bus the same way. Laps: LOAD R1 ← $likes, ADD R1 + 1 (41's cells run from R1 into the ALU's A, the instruction's 1 into B, 42's cells run from RESULT back into R1, which keeps 41 until then), STORE R1 → $likes, each result held ringed before the counter steps on. On \"machine\" the PROGRAM rows ring as one block; on \"Every\" PROGRAM runs on: the free rows fill with instructions and the sage list grows out of the bottom of the frame, pushing DATA along below it.","means":"Machine code: a list of patterns in memory, each a tiny step: fetch, decode, do, next.","at":{"x":900,"y":0,"z":900,"a":1}},
+  {"id":"gates","type":"gates","about":"Chapter 1's logic-gate cascade, now the ALU inside the CPU's block diagram: it rises into its slot as the die opens; on lap 2 R1's 41 arrives as bits along the wire into A (the near input) and the instruction's 1 down from the decoder into B (the far input), the tags show A 41 and B 1, the path opens to ADD and RESULT reads 42; the tags go off once 42 is back in R1.","means":"The adder from chapter 1 is the CPU's ALU.","at":{"x":1330,"y":12,"z":975,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"phone","type":"phone","about":"The phone, lying over the tower, off-camera in this scene. It opens where the scene before left it (y 141) and settles down onto the tower to y 97.19 over the first seconds, while the camera is on the core desk. It stays liked, with count 42.","params":{"spread":60,"title":"","channel":""},"at":{"x":100,"y":141,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay, off-camera in this scene, in the still's state.","at":{"x":100,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"inset","type":"inset","about":"The phone drawing: liked at 42, then the like on another video, then crashed.","at":{"x":1124,"y":0,"z":446,"sc":1.4,"rot":0,"rx":0,"rz":0,"a":1},"params":{"w":72}},
+  {"id":"l-mem","type":"callout","about":"The library's name for this stop: Memory · row by hand.","at":{"x":520,"y":60,"z":520,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Memory · row by hand","word2":"","w":190,"d":30}},
+  {"id":"l-bad","type":"callout","about":"The library's name for this stop: A wrong cell.","at":{"x":520,"y":60,"z":500,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"A wrong cell","word2":"","w":130,"d":30}},
+  {"id":"l-asm","type":"callout","about":"The library's name for this stop: Word blocks · assembler · stamp.","at":{"x":90,"y":220,"z":560,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Word blocks · assembler · stamp","word2":"","w":260,"d":30}},
+  {"id":"l-jump","type":"callout","about":"The library's name for this stop: Jumps · inserted rows · knots.","at":{"x":420,"y":60,"z":4700,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Jumps · inserted rows · knots","word2":"","w":250,"d":30}},
+  {"id":"l-fam","type":"callout","about":"The library's name for this stop: Another chip family.","at":{"x":1720,"y":215,"z":470,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Another chip family","word2":"","w":190,"d":30}},
+  {"id":"l-phone","type":"callout","about":"The library's name for this stop: Phone drawing.","at":{"x":1290,"y":40,"z":470,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Phone drawing","word2":"","w":150,"d":30}},
+  {"id":"l-stack","type":"callout","about":"The library's name for this stop: The stack.","at":{"x":100,"y":330,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"The stack","word2":"","w":120,"d":30}},
+  {"id":"t-arm","type":"callout","about":"The arm tag.","at":{"x":1300,"y":140,"z":600,"sc":3.5,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"arm-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[0,-110,60]}},
+  {"id":"t-intel","type":"callout","about":"The intel tag.","at":{"x":1720,"y":440,"z":540,"sc":3.5,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"intel-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[0,-100,0]}}
+ ],
+ "clips": {
+  "$scenes": [
+   {"scene":"by-hand","at":0,"file":"clips/01-by-hand.jsonl"},
+   {"scene":"assembly","at":14.243,"file":"clips/02-assembly.jsonl"},
+   {"scene":"jumps","at":34.414,"file":"clips/03-jumps.jsonl"},
+   {"scene":"two-walls","at":54.246,"file":"clips/04-two-walls.jsonl"}
+  ]
+ },
+ "made": "by hand: the object library for scenes 6–9"
+}

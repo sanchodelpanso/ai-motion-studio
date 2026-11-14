@@ -104,25 +104,28 @@ function __mStripDraw(base) {
 function __mRingDraw(c, W, H, s) { if (s) { c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); } }
 // the assembler's card: the four words and their two opcode cells, the same table the decoder holds
 function __mCardDraw(c, W, H, s) {
+  // the assembler's table on its white card: each word and the two cells it becomes (2026-11-14: the art direction)
   const K = __mK; s = s || {};
-  c.fillStyle = K.WIN; c.fillRect(0, 0, W, H);
+  calCard(c, 0, 0, W, H);
   __mOPC.forEach(([b, w], i) => {
-    const y = 16 + i * 25, on = s.hot === i;
-    if (on) { c.beginPath(); c.roundRect(5, y - 11, W - 10, 22, 4); c.fillStyle = 'rgba(224,122,92,0.28)'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = K.ON; c.stroke(); }
-    txt(c, w, 12, y + 1, 18, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .06 });
-    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(W - 46 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); }
+    const y = 18 + i * 24, on = s.hot === i;
+    if (on) { c.beginPath(); c.roundRect(6, y - 11, W - 12, 22, 5); c.fillStyle = 'rgba(236,98,64,0.14)'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = K.LED; c.stroke(); }
+    txt(c, w, 14, y + 1, 17, { font: 'cond', weight: 800, col: '#1c1d20', base: 'middle', track: .06 });
+    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(W - 48 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); }
   });
 }
 // scene 9: another chip family's control unit, a flat filled drawing turned to the screen: the same eight cells come in,
 // its wires cross to its switches in another order, and its decoder reads noise
 function __mX86Draw(c, W, H, s) {
-  s = s || {}; const K = __mK, hit = !!s.hit, bits = __mBITS[1], perm = [3, 6, 0, 5, 1, 7, 2, 4], xs = (j) => 22 + j * 15.1;
-  rr(c, 1, 1, W - 2, H - 2, 5); c.fillStyle = K.WIN; c.fill(); c.lineWidth = 1; c.strokeStyle = K.INK; c.stroke();
-  for (let j = 0; j < 8; j++) { rr(c, xs(j) - 5, 9, 10, 10, 1.5); c.fillStyle = hit ? (bits[j] === '1' ? K.ON : K.OFF) : '#e6dfcc'; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }
+  // drawn as this video's control unit is now (2026-11-14): a dark panel, light names, cells blue and black
+  s = s || {}; const K = __mK, hit = !!s.hit, bits = __mBITS[1], perm = [3, 6, 0, 5, 1, 7, 2, 4], xs = (j) => 22 + j * 15.1, RIM = 'rgba(255,255,255,.3)';
+  rr(c, 1, 1, W - 2, H - 2, 6); c.fillStyle = '#232428'; c.fill(); c.lineWidth = 1; c.strokeStyle = '#3a3c41'; c.stroke();
+  for (let j = 0; j < 8; j++) { rr(c, xs(j) - 5, 9, 10, 10, 1.5); c.fillStyle = hit ? (bits[j] === '1' ? K.ON : K.OFF) : '#141517'; c.fill(); c.lineWidth = .6; c.strokeStyle = RIM; c.stroke(); }
   c.lineWidth = .9;
-  for (let j = 0; j < 8; j++) { const t = perm[j]; c.strokeStyle = hit && bits[j] === '1' ? K.RED : K.INK; c.beginPath(); c.moveTo(xs(j), 20); c.bezierCurveTo(xs(j), 36, xs(t), 40, xs(t), 54); c.stroke(); }
-  for (let t = 0; t < 8; t++) { const j = perm.indexOf(t), on = hit && bits[j] === '1'; rr(c, xs(t) - 5.5, 54, 11, 9, 1.5); c.fillStyle = on ? K.RED : K.OFF; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }
-  rr(c, W / 2 - 34, 68, 68, 16, 3); c.fillStyle = hit ? '#f6d9d2' : '#efe7d4'; c.fill(); c.lineWidth = hit ? 1.4 : .8; c.strokeStyle = hit ? K.RED : K.INK; c.stroke();
-  if (hit) txt(c, '#%&?', W / 2, 76.5, 11, { font: 'mono', weight: 700, col: K.RED, align: 'center', base: 'middle' });
-  txt(c, 'CONTROL UNIT', W / 2, 94, 7, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .1 });
+  for (let j = 0; j < 8; j++) { const t = perm[j]; c.strokeStyle = hit && bits[j] === '1' ? K.RED : '#7d828a'; c.beginPath(); c.moveTo(xs(j), 20); c.bezierCurveTo(xs(j), 36, xs(t), 40, xs(t), 54); c.stroke(); }
+  for (let t = 0; t < 8; t++) { const j = perm.indexOf(t), on = hit && bits[j] === '1'; rr(c, xs(t) - 5.5, 54, 11, 9, 1.5); c.fillStyle = on ? K.RED : K.OFF; c.fill(); c.lineWidth = .6; c.strokeStyle = RIM; c.stroke(); }
+  if (hit) { calCard(c, W / 2 - 34, 67, 68, 18); txt(c, '#%&?', W / 2, 76.5, 11, { font: 'mono', weight: 700, col: K.RED, align: 'center', base: 'middle' }); }
+  else { rr(c, W / 2 - 34, 68, 68, 16, 3); c.fillStyle = '#141517'; c.fill(); }
+  txt(c, 'CONTROL UNIT', W / 2, 94, 7, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .1 });
 }
+

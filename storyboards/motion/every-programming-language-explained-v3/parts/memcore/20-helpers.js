@@ -67,8 +67,8 @@ function __mTrain(pool, bits, T, k, gap) {
 // back into row b, its head at the cells' left edge
 function __mArcPts(a, b, w) { const za = __mMZ(a), zb = __mMZ(b), y = 12.5; return [[__mGX - 2, y, za], [__mGX - w, y, za], [__mGX - w, y, zb], [__mGX - 9, y, zb]]; }
 function __mArc(g, a, b, w) {
-  const T = __mArcPts(a, b, w), pool = __mPool(g, 3, __mK.INK, 1.9);
-  const hd = new THREE.Mesh(__shared('mjhead', () => new THREE.ConeGeometry(4.6, 10, 12)), glow(__mK.INK)); hd.rotation.z = -Math.PI / 2; hd.position.set(__mGX - 4.5, 12.5, __mMZ(b)); hd.userData.flat = true; hd.visible = false; g.add(hd);
+  const T = __mArcPts(a, b, w), pool = __mPool(g, 3, __mK.LT, 1.9);
+  const hd = new THREE.Mesh(__shared('mjhead', () => new THREE.ConeGeometry(4.6, 10, 12)), glow(__mK.LT)); hd.rotation.z = -Math.PI / 2; hd.position.set(__mGX - 4.5, 12.5, __mMZ(b)); hd.userData.flat = true; hd.visible = false; g.add(hd);
   return { T, S: __mSeg(T), pool, hd };
 }
 function __mArcSet(A, k, col) {

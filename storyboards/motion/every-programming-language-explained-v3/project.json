@@ -7,7 +7,7 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["the-tap@ch","in-memory@ch","one-line@ch","things-not-numbers@ch","a-second-program@ch","two-at-once@ch","ships-as-text@ch","where-it-lives@ch","the-slow-one@ch","one-pixel-at-a-time@ch","the-tap-again@ch","in-memory@desk","in-memory@from-core-desk-part-test-lap-1-the-bits-ride","in-memory@from-ch2-key-the-jump-lands-wrong-on-the-core","in-memory@from-ch2-key-assembly-on-the-core-desk","in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk","by-hand@desk","assembly@desk","jumps@desk","two-walls@desk","in-memory@silent","jumps@mem"]
+  "order": ["the-tap@ch","in-memory@ch","one-line@ch","things-not-numbers@ch","a-second-program@ch","two-at-once@ch","ships-as-text@ch","where-it-lives@ch","the-slow-one@ch","one-pixel-at-a-time@ch","the-tap-again@ch","in-memory@desk","in-memory@from-core-desk-part-test-lap-1-the-bits-ride","in-memory@from-ch2-key-the-jump-lands-wrong-on-the-core","in-memory@from-ch2-key-assembly-on-the-core-desk","in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk","by-hand@desk","assembly@desk","jumps@desk","two-walls@desk","in-memory@silent","jumps@mem","by-hand@library"]
  },
  "look": {"library":"teardown","version":"v1","dim":"3d"},
  "stills": {
@@ -20,10 +20,10 @@
   "what-it-reads": "the-tap@ch",
   "the-question": "the-tap@ch",
   "in-memory": "in-memory@silent",
-  "by-hand": "by-hand@desk",
-  "assembly": "assembly@desk",
-  "jumps": "jumps@desk",
-  "two-walls": "two-walls@desk"
+  "by-hand": "by-hand@library",
+  "assembly": "by-hand@library",
+  "jumps": "by-hand@library",
+  "two-walls": "by-hand@library"
  },
  "lookPatch": {"$file":"look/patch.json"},
  "lookHistory": {"$lines":"look/history.jsonl"}
