@@ -105,9 +105,9 @@ function build(p) {
     U.mcells.push(row);
   }
   const ring28 = (col) => ink(28, 28, (c, W, H) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 4); c.stroke(); }, { ppu: 10, lit: false, state: 1 });
-  // the two cells about to change, lit softly from inside rather than ringed (comment 252)
-  const glow40 = () => ink(40, 40, (c, W, H) => zoneLight(c, 7, 7, W - 14, H - 14, 4, 1), { ppu: 10, lit: false, state: 1 });
-  U.flipRings = [6, 7].map(j => { const r = glow40(); r.position.set(__mMX(j) - mx, 17, __mMZ(__mLIKES) - __mZD - __mBD / 2); r.visible = false; data.add(r); return r; });
+  // the two cells about to change, ringed thin (zoneRing)
+  const ringThin = () => ink(28, 28, (c, W, H) => zoneRing(c, 2, 2, W - 4, H - 4, 4), { ppu: 10, lit: false, state: 1 });
+  U.flipRings = [6, 7].map(j => { const r = ringThin(); r.position.set(__mMX(j) - mx, 17, __mMZ(__mLIKES) - __mZD - __mBD / 2); r.visible = false; data.add(r); return r; });
   // scene 6: the flipped cell of LOAD's row, ringed red
   U.badRing = ring28(K.RED); U.badRing.position.set(__mMX(__mBADJ) - mx, 17, __mMZ(0) - mz); U.badRing.visible = false; mem.add(U.badRing);
   // the list running on: the PROGRAM block grows from row 0x04 over the free rows, then on, and its rows fill with cells

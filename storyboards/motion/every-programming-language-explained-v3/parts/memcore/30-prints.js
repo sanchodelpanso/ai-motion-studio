@@ -16,7 +16,7 @@ function __mMemDraw(c, W, H, s) {
     // scene 7 on: the row's assembly beside its cells, once it has been read (a person can read them)
     if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' });
   }
-  if (s.mc) zoneLight(c, X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7, .8);
+  if (s.mc) zoneRing(c, X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7);
 }
 // ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
 function __mDataDraw(c, W, H, s) {
@@ -41,11 +41,11 @@ function __mCUDraw(c, W, H, s) {
   const K = __mK; s = s || {};
   txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  // (a zone a signal reaches lights softly from inside, never a white outline: comment 252)
+  // (a zone a signal reaches is ringed with a thin light outline: light: 1)
   tape(c, 15, 48, 115, 62, s.pc || '', s.pcPrev, s.pcK, (cc, v) => { if (v) txt(cc, v, 72, 80, v.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' }); }, { r: 10, light: s.hot === 'pc' ? 1 : 0 });
   txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // the register's dark pane is a block under its cells; the print only rings it
-  if (s.hot === 'ir') zoneLight(c, 146, 46, 270, 66, 8, 1);
+  if (s.hot === 'ir') zoneRing(c, 146, 46, 270, 66, 8, 2);
   txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   const f = s.fields || [], fp = s.fieldsPrev || [], fk = s.fieldsK || [];
   __mFIELD.forEach(([a, b, col], k) => {
@@ -62,7 +62,7 @@ function __mCUDraw(c, W, H, s) {
   well(c, 436, 48, 132, 142, { r: 8 });
   __mOPC.forEach(([b, w], i) => {
     const y = 66 + i * 34, on = s.op === i;
-    if (on) zoneLight(c, 441, y - 14, 122, 28, 5, 1);
+    if (on) zoneRing(c, 441, y - 14, 122, 28, 5);
     for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(448 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
     txt(c, w, 490, y + 1, 19, { font: 'cond', weight: 800, col: on ? K.LT : '#b9bec6', base: 'middle', track: .06 });
   });
@@ -99,7 +99,7 @@ function __mStripDraw(base) {
   };
 }
 // a ring printed round a row of the list (scene 8), its colour its state
-function __mRingDraw(c, W, H, s) { if (!s) return; if (s === __mK.RING) { zoneLight(c, 4, 4, W - 8, H - 8, 5, 1); return; } c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); }
+function __mRingDraw(c, W, H, s) { if (!s) return; if (s === __mK.RING) { zoneRing(c, 3, 3, W - 6, H - 6, 5); return; } c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); }
 // the assembler's card: the four words and their two opcode cells, the same table the decoder holds
 function __mCardDraw(c, W, H, s) {
   // the assembler's table on its white card: each word and the two cells it becomes (2026-11-14: the art direction)
