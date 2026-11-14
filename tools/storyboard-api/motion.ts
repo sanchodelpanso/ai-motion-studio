@@ -9,7 +9,7 @@ import { produceAlive, produceFile, produceProblem, readProduce } from '../motio
 import { componentRunning, partCheck, writeComponent } from '../motion/component-agent.ts';
 import { listVectors, removeVector, setVectorParts, traceRequest } from '../motion/vectors.ts';
 import { checkLines, listMeasures, measureRequest, removeMeasure } from '../motion/measures.ts';
-import { sequenceRunning, writeSequence } from '../motion/sequence-agent.ts';
+import { sequenceRunning, writeSequence, writeTakeByHand } from '../motion/sequence-agent.ts';
 import { shareTypes } from '../motion/share.ts';
 import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
 import { isWord } from '../../src/mg/time.ts';
@@ -21,7 +21,7 @@ import { listLibraryLooks } from '../look-library-store.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
 import { applyStillParts, makeStill, stillCode, type StillRequest } from '../motion/still3d.ts';
 import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
-import { addLocalType, applyLook, copyTake, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
+import { addLocalType, applyLook, copyTake, newBoardType, ownLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
 import { during } from '../activity.ts';
 import { codePart } from '../chat/code-read.ts';
 import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
@@ -115,6 +115,15 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         turn of its look (2D or 3D), drawn everywhere; own copies the look's
  *                                                         helpers into the turn's code, so edits there change how every part
  *                                                         drawn with them looks (a 2D turn is kept only if every part draws)
+ *   POST  /api/storyboards/<name>/motion/look/own         {code?, from?: {library, version?}, name?, notes?}: the video's own 2D
+ *                                                         look (its style as code the board keeps, never the library's):
+ *                                                         from code, a library look's style, or (neither) the look the parts
+ *                                                         draw on now with the board's turn folded in; kept only if every part
+ *                                                         still draws on it; the video then plays in it
+ *   POST  /api/storyboards/<name>/motion/take             {key: "<scene>@<take>", graph}: a take written by hand, checked as the
+ *                                                         agent's are (validation, words, timing), kept and not played
+ *   POST  /api/storyboards/<name>/motion/type/new         {type, about, code, size?, params?, channels?}: a board type made by
+ *                                                         hand, kept only if it draws on its specimen sheet
  *   POST  /api/storyboards/<name>/motion/type             {type, key?, about?, channels?}: a type's description, what its code
  *                                                         is written from (its code is not written again by this), and
  *                                                         channels added to it for clips to drive (key: a take's own copy)
@@ -313,6 +322,32 @@ export const motionRoutes: Routes = async (req, res, url) => {
       if (!Object.keys(play).length) delete motion.play;
       await writeMotion(board, motion);
       return reply(res, 200, { play });
+    });
+  }
+  // The video's own look, a take and a board type, all made by hand (the chat's commit of its files)
+  const hand = /^\/api\/storyboards\/([^/]+)\/motion\/(look\/own|take|type\/new)$/.exec(url);
+  if (hand) {
+    const board = decodeURIComponent(hand[1]);
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
+    const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
+    return inTurn(board, async () => {
+      try {
+        if (hand[2] === 'look/own') {
+          const from = b.from && typeof b.from === 'object' && str((b.from as { library?: unknown }).library) ? { library: (b.from as { library: string }).library, ...(str((b.from as { version?: unknown }).version) && { version: (b.from as { version: string }).version }) } : undefined;
+          if (b.code !== undefined && typeof b.code !== 'string') return reply(res, 400, { error: '{code?, from?: {library, version?}, name?, notes?}.' });
+          return reply(res, 200, await ownLook(board, { ...(typeof b.code === 'string' && { code: b.code }), ...(from && { from }), ...(str(b.name) && { name: str(b.name) }), ...(typeof b.notes === 'string' && { notes: b.notes }) }));
+        }
+        if (hand[2] === 'take') {
+          if (!str(b.key) || !b.graph || typeof b.graph !== 'object') return reply(res, 400, { error: '{key: "<scene>@<take>", graph: {length?, instances, clips, transition?}}.' });
+          return reply(res, 200, await writeTakeByHand(board, b.key as string, b.graph as never));
+        }
+        if (!str(b.type) || !str(b.about) || typeof b.code !== 'string') return reply(res, 400, { error: '{type, about, code, size?: [w, h], params?, channels?}.' });
+        return reply(res, 200, await newBoardType(board, b as never));
+      } catch (e) {
+        const err = e as Error & { status?: number };
+        return reply(res, err.status ?? 500, { error: err.message });
+      }
     });
   }
   const o = /^\/api\/storyboards\/([^/]+)\/motion\/ops$/.exec(url);

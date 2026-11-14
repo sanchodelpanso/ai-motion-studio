@@ -39,7 +39,7 @@ import type { MotionDoc } from '../src/mg/types.ts';
 import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
 import { existsSync as fileThere } from 'node:fs';
 import { MAX_DECISION_CHARS, forgetDecision, readDecisions, rememberDecision } from '../tools/chat/decisions.ts';
-import { baseHash, baseVersions, discard, fieldOf, graphOps, hashOf, kindOf, listVersions, planFieldsOf, readBlob, readWorkspaceFile, recordVersion, settle, storeFiles, workspaceDir, workspaceStatus, type FileKind } from '../tools/chat/workspace.ts';
+import { baseHash, discard, fieldOf, graphOps, hashOf, kindOf, listVersions, planFieldsOf, readBlob, readWorkspaceFile, recordVersion, settle, storeFiles, workspaceDir, workspaceStatus, type FileKind } from '../tools/chat/workspace.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
 const HERE = SCOPE === '_library' ? undefined : SCOPE;
@@ -720,6 +720,7 @@ function createServer() {
   const pictures = (r: { content: Content[] }) => r.content.filter((c): c is Extract<Content, { type: 'image' }> => c.type === 'image');
   const dataPictures = (...xs: unknown[]) => xs.filter((x): x is string => typeof x === 'string' && x.startsWith('data:'))
     .map(x => ({ type: 'image' as const, data: x.replace(/^data:image\/\w+;base64,/, ''), mimeType: x.slice(5, x.indexOf(';')) }));
+  const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
   const parse = (f: string, t: string) => { try { return JSON.parse(t) as Record<string, unknown>; } catch (e) { throw new Error(`${f} is not JSON: ${(e as Error).message}`); } };
 
   /** One changed file applied the way its tool applies it: what came of it, and the pictures to see. */
@@ -746,6 +747,15 @@ function createServer() {
       }
       case 'type': case 'own-type': {
         const motion = await readMotion(b);
+        if (motion && k.kind === 'type' && !motion.components[k.type]) {
+          // a new part: its description from its .json beside it
+          const spec = await readWorkspaceFile(b, `motion/types/${k.type}.json`).then(t => parse(`motion/types/${k.type}.json`, t), () => null);
+          if (!spec || typeof spec.about !== 'string' || !spec.about.trim()) throw new Error(`a new part needs motion/types/${k.type}.json beside it: {"about": what it is and how it moves, "size": [w, h], "params": {…}, "channels": {…}}`);
+          const files = [motionPath(b)], was = await Promise.all(files.map(readMaybe));
+          const r = await api<Record<string, unknown>>('POST', `${boardPath(b)}/motion/type/new`, { type: k.type, about: spec.about, code: mine, ...(Array.isArray(spec.size) && { size: spec.size }), ...(isObj(spec.params) ? { params: spec.params } : {}), ...(isObj(spec.channels) && Object.keys(spec.channels).length ? { channels: spec.channels } : {}) });
+          await motionFiles(b, `New part ${k.type}: ${message}`, [...files, codePath(b, String(r.file))], [...was, null]);
+          return { said: `a new part of the video, drawn on its sheet (below)`, images: dataPictures(r.specimen) };
+        }
         const def = !motion ? undefined : k.kind === 'own-type' ? motion.sequences[k.key]?.components?.[k.type] : motion.components[k.type];
         if (!def?.code) throw new Error(k.kind === 'own-type' ? `${k.key} has no part "${k.type}" of its own with code: a new part is made with edit_motion local` : `the board has no part "${k.type}" with code: a new part is made with edit_motion local, and a take's own made the board's with POST …/motion/share`);
         const files = [codePath(b, def.code.file), motionPath(b)], was = await Promise.all(files.map(readMaybe));
@@ -753,6 +763,28 @@ function createServer() {
         await motionFiles(b, `${k.type}${k.kind === 'own-type' ? ` of ${k.key}` : ''}: ${message}`, files, was);
         const warnings = Array.isArray(r.warnings) ? (r.warnings as string[]) : [];
         return { said: `kept and drawn on its sheet (below)${warnings.length ? `; warnings: ${clip(warnings.join(' · '), 600)}` : ''}`, images: dataPictures(r.specimen, r.compare, r.measuredImage) };
+      }
+      case 'type-def': {
+        const def = (await readMotion(b))?.components[k.type];
+        if (!def) throw new Error(`there is no part "${k.type}" yet: commit motion/types/${k.type}.js with it, and the two make the part`);
+        const given = parse(f, mine);
+        if (JSON.stringify(given.size) !== JSON.stringify(def.size) || JSON.stringify(given.params ?? {}) !== JSON.stringify(def.params ?? {})) throw new Error('a part\'s size and params stay as they are (every node of it is placed by them): put them back, and make a new part for another shape');
+        const was = (def.channels ?? {}) as Record<string, unknown>, now = (given.channels ?? {}) as Record<string, unknown>;
+        const gone = Object.keys(was).filter(c => !(c in now));
+        if (gone.length) throw new Error(`a channel is not taken off a part (clips may drive it): put back ${gone.join(', ')}`);
+        const channels = Object.fromEntries(Object.entries(now).filter(([c, v]) => JSON.stringify(v) !== JSON.stringify(was[c])));
+        const about = typeof given.about === 'string' && given.about.trim() !== def.about ? given.about.trim() : undefined;
+        if (!about && !Object.keys(channels).length) return { said: 'unchanged' };
+        const files = [motionPath(b)], before = await Promise.all(files.map(readMaybe));
+        await api('POST', `${boardPath(b)}/motion/type`, { type: k.type, ...(about && { about }), ...(Object.keys(channels).length && { channels }) });
+        await motionFiles(b, `${k.type}'s description: ${message}`, files, before);
+        return { said: `kept (${[about && 'about', Object.keys(channels).length && `channels ${Object.keys(channels).join(', ')}`].filter(Boolean).join(', ')}): its code reads the new channels once you write them in` };
+      }
+      case 'look': {
+        const files = [motionPath(b)], was = await Promise.all(files.map(readMaybe));
+        const r = await api<{ made?: boolean; startedFrom?: string; foldedTurn?: boolean; warnings?: string[] }>('POST', `${boardPath(b)}/motion/look/own`, { code: mine });
+        await motionFiles(b, `The video's look: ${message}`, files, was);
+        return { said: `${r.made ? `the video's own look now${r.startedFrom ? ` (started from ${r.startedFrom}, which stays as it is)` : ''}` : 'the video\'s look changed'}: every part still draws on it${r.warnings?.length ? `; warnings: ${clip(r.warnings.join(' · '), 400)}` : ''}` };
       }
       case 'overlay': {
         const seq = (await readMotion(b))?.sequences[k.key];
@@ -764,7 +796,13 @@ function createServer() {
       }
       case 'graph': {
         const seq = (await readMotion(b))?.sequences[k.key];
-        if (!seq) throw new Error(`there is no take "${k.key}" (a take is written with …/motion/write or copied with edit_motion copy)`);
+        if (!seq) {
+          // a new take of its scene, written by hand
+          const files = [motionPath(b)], was = await Promise.all(files.map(readMaybe));
+          const r = await api<{ warnings?: string[] }>('POST', `${boardPath(b)}/motion/take`, { key: k.key, graph: parse(f, mine) });
+          await motionFiles(b, `New take ${k.key}: ${message}`, files, was);
+          return { said: `a new take, kept and not played (look_at it with key "${k.key}"; it plays with POST …/motion/play {scene, key})${r.warnings?.length ? `; warnings: ${clip(r.warnings.join(' · '), 800)}` : ''}` };
+        }
         const r = graphOps(seq as unknown as Record<string, unknown>, parse(f, mine));
         if ('error' in r) throw new Error(r.error);
         if (!r.ops.length) return { said: 'unchanged' };
@@ -772,10 +810,6 @@ function createServer() {
         await api('POST', `${boardPath(b)}/motion/ops`, { key: k.key, ops: r.ops });
         await motionFiles(b, `${k.key}: ${message}`, files, was);
         return { said: `${r.ops.length} change${r.ops.length === 1 ? '' : 's'} to the graph (${[...new Set(r.ops.map(o => String(o.op)))].join(', ')}): look_at it` };
-      }
-      case 'look-style': {
-        await api('POST', `/api/library/looks/${encodeURIComponent(k.look)}/style`, { version: k.version, code: mine });
-        return { said: `the style of ${k.look} ${k.version} kept: every part drawn on it changes (look_at a scene)` };
       }
       case 'drawing': {
         const r = await drawByHand(b, { scene: k.scene, code: mine, change: message });
@@ -790,12 +824,12 @@ function createServer() {
     }
   }
 
-  const KIND_ORDER: FileKind['kind'][] = ['look-style', 'type', 'own-type', 'overlay', 'graph', 'plan', 'stills', 'shared', 'drawing'];
+  const KIND_ORDER: FileKind['kind'][] = ['look', 'type', 'type-def', 'own-type', 'overlay', 'graph', 'plan', 'stills', 'shared', 'drawing'];
 
   /** Commit these files of the workspace: each applied, the ones that took kept as one version. */
   async function commitFiles(b: string, todo: string[], message: string, reverts?: string) {
-    const versions = await baseVersions(b), store = await storeFiles(b);
-    const kinds = new Map(todo.map(f => [f, kindOf(f, versions)] as const));
+    const store = await storeFiles(b);
+    const kinds = new Map(todo.map(f => [f, kindOf(f)] as const));
     const order = [...todo].sort((x, y) => KIND_ORDER.indexOf(kinds.get(x)?.kind ?? 'drawing') - KIND_ORDER.indexOf(kinds.get(y)?.kind ?? 'drawing'));
     const lines: string[] = [], images: Content[] = [], applied: { path: string; before: string | null }[] = [];
     for (const f of order) {
@@ -933,7 +967,7 @@ function createServer() {
 
   server.registerTool('still3d', {
     title: 'Build a 3D still',
-    description: 'On a storyboard made as a 3D world: a still of one moment of a scene, built from the video\'s own parts (no code, no model): its nodes placed in world units with their params and channel values, and a camera, drawn in the video\'s 3D look as the players draw it. It is saved as a picture asset of the storyboard, shown to the creator in the chat and returned to you: look at it, and build it again (replace) until it reads. The parts and their params and channels: api GET /api/storyboards/<board>/motion (defs); how a take places them: api GET …/motion/<key>/summary (a shot\'s scenes one at a time with ?scene=<id>, a node whole with ?node=<id>). from: {key, at} starts it from a take frozen at that moment (seconds on its clock): its whole world, its camera and its look as the video shows them then, your nodes added or put in place of its nodes of the same id, camera optional; a scene that plays inside a shot (a take spanning several scenes) is always stilled that way. It is for pictures, not for reading code: the look\'s code reads with read @<look>, a type\'s with api GET …/motion/code?type= (a long one comes as an outline: then &find= or &lines=). When the creator picks one, set_stills with its asset makes it the scene\'s still; then api POST …/motion/write {scene, take, still: <asset>} writes the scene from it, keeping its staging at its moment, except for a scene inside a shot, which is restaged in the shot itself (never a take of it alone).',
+    description: 'On a storyboard made as a 3D world: a still of one moment of a scene, built from the video\'s own parts (no code, no model): its nodes placed in world units with their params and channel values, and a camera, drawn in the video\'s 3D look as the players draw it. It is saved as a picture asset of the storyboard, shown to the creator in the chat and returned to you: look at it, and build it again (replace) until it reads. The parts and their params and channels: api GET /api/storyboards/<board>/motion (defs); how a take places them: api GET …/motion/<key>/summary (a shot\'s scenes one at a time with ?scene=<id>, a node whole with ?node=<id>). from: {key, at} starts it from a take frozen at that moment (seconds on its clock): its whole world, its camera and its look as the video shows them then, your nodes added or put in place of its nodes of the same id, camera optional; a scene that plays inside a shot (a take spanning several scenes) is always stilled that way. It is for pictures, not for reading code: the look\'s code reads with read @<look>, a type\'s with api GET …/motion/code?type= (a long one comes as an outline: then &find= or &lines=). When the creator picks one, set_stills with its asset makes it the scene\'s still; then write the take yourself, a graph file (motion/graph/<scene>@<take>.json) with the still\'s nodes and camera at its moment, except for a scene inside a shot, which is restaged in the shot itself (never a take of it alone).',
     inputSchema: z.object({
       board: boardArg, scene: sceneArg, title: z.string().min(1).max(80), about: z.string().min(1).max(400).describe('What moment it shows and how it explains the idea.'),
       at: z.number().min(0).max(600).optional().describe('The moment of the scene it shows, in seconds.'),
@@ -968,7 +1002,7 @@ function createServer() {
       const own = [...(r.parts ?? []).map(t => `its own ${t}`), ...(r.oneoffs ?? []).map(t => `one-off ${t}`)];
       const pick = r.shot
         ? `set_stills {scene: "${scene}", asset: "${r.asset}"}, then restage ${scene} in ${r.shot.key}, the shot it plays in (${r.shot.scenes} scenes, no cuts): its parts by hand (edit_motion code on the board's types${r.parts?.length ? `, or edit_motion apply_still {from: "${r.asset}"} for the parts this still reshaped` : ''}), ops on ${r.shot.key}'s clips on the scene's words, its overlay. Never a take of ${scene} alone: it would cut the shot and lose its world and look.${from ? '' : ` This still was built on an empty stage: build it again from the shot (from: {key: "${r.shot.key}", at}) so it shows the shot's world.`}`
-        : `set_stills {scene: "${scene}", asset: "${r.asset}"}, then api POST /api/storyboards/${b}/motion/write {"scene": "${scene}", "take": "<v1, v2…>", "still": "${r.asset}", and this chat's engine fields} (the take keeps its staging and its own code)${r.parts?.length ? `, or edit_motion apply_still {from: "${r.asset}"} to make its parts the video's` : ''}`;
+        : `set_stills {scene: "${scene}", asset: "${r.asset}"}, then the take written by you: motion/graph/${scene}@<v1, v2…>.json with this still's nodes and camera, committed${r.parts?.length ? `, and edit_motion apply_still {from: "${r.asset}"} to make its parts the video's` : ''}`;
       return done(text(`Built in the video's 3D look and saved as asset ${r.asset} of ${boardRef(b)}${own.length ? `, with ${own.join(', ')}` : ''}. The creator sees it in the chat.${r.compare ? ' Beside it, the reference it is compared with: say how close it comes and what is still off, and build it again (replace) to get closer.' : ''} When they pick it: ${pick}${look ? `, or edit_motion apply_look {from: "${r.asset}"} for its look` : ''}.`),
         { type: 'image', data: (r.compare ?? r.jpeg).replace(/^data:image\/\w+;base64,/, ''), mimeType: 'image/jpeg' });
     } catch (e) { return fail((e as Error).message); }
@@ -1348,6 +1382,8 @@ function createServer() {
     }),
   }, async ({ method, path: p, body: given, title, why, fromScratch, fromPlan }) => {
     const body = flatEngine(given);
+    const refused = agentRun(method, p, body);
+    if (refused) return fail(refused);
     if (method === 'GET') {
       try {
         const r = await api('GET', p), out = typeof r === 'string' ? r : JSON.stringify(r);
@@ -1434,6 +1470,22 @@ function createServer() {
 }
 
 /** A scene's value of an edit field, as an edit would set it back. */
+
+/**
+ * Requests that would hand drawing to agents of their own (a take written by the sequence agent, parts by the component
+ * job, scenes by a 2D run, a look's style or showcase by a look run): the chat makes these by changing code itself, in
+ * its files, with the stills and the conversation in hand. The creator starts such runs from the app, not the chat.
+ */
+export function agentRun(method: string, p: string, body: unknown): string | null {
+  if (method !== 'POST') return null;
+  const bare = p.split('?')[0], b = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
+  const files = 'Change the code yourself, in your files: a take is motion/graph/<scene>@<take>.json (a new file is a new take), a part motion/types/<type>.js with its .json, the look look/style.js; then commit. Port what your stills draw from their code (stills/<scene>.js), never have it written again.';
+  if (/^\/api\/storyboards\/[^/]+\/motion\/(write|write-many|components|component|produce)$/.test(bare)) return `Not the chat's to start: ${bare.split('/').pop() === 'write' || bare.endsWith('write-many') ? 'the sequence agent writing a take' : bare.endsWith('produce') ? 'the whole video produced by agents' : 'the component job writing parts'} works without your stills' code or this conversation. ${files}`;
+  if (/^\/api\/storyboards\/[^/]+\/look2d(\/resume)?$/.test(bare)) return 'Not the chat\'s to start: a 2D run draws scenes with agents of its own. Draw and fix scenes by hand (scenes/<scene>.js and shared/<id>.js in your files, or edit_drawing), then commit; the creator starts runs from the app.';
+  if (/^\/api\/library\/looks\/[^/]+\/(sketch|propose|add|teach|palettes|build3d)$/.test(bare)) return `Not the chat's to start: a look run draws a style and a showcase with agents of its own. The video's look is code you write: look/style.js in your files (P, LOOK and the helpers its parts draw with, from your stills' code), committed as the video's own look.`;
+  if (/^\/api\/library\/looks$/.test(bare) && (b.board !== undefined || b.mix !== undefined || b.deck !== undefined)) return 'Not the chat\'s to start: a new library look is written by a run of its own. The video\'s look is code you write: look/style.js in your files, committed as the video\'s own look (or POST …/motion/look/own {from: {library, version}} to start it from a library look).';
+  return null;
+}
 
 const handle = serveStdio(() => createServer(), { onerror: e => console.error('[chat]', e) });
 const stop = async () => { await closeFrames().catch(() => undefined); await handle.close().catch(() => undefined); process.exit(0); };

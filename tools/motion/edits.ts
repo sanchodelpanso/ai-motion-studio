@@ -15,7 +15,10 @@ import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
 import { validate } from '../../src/mg/validate.ts';
 import { KIT_DEFS } from '../../src/mg/kit.ts';
 import type { ChannelSpec, ComponentDef, Instance, LookPatch, MotionDoc, ParamSpec, Value } from '../../src/mg/types.ts';
-import { readStoryboard } from '../storyboard-store.ts';
+import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
+import { checkAnimaticCode } from '../animatic-check.ts';
+import { currentVersion } from '../../src/looks/library.ts';
+import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readLook3d, is3d } from './looks3d.ts';
 import { codeFile, codePath, componentsOf, lookCodeOf, readMotion, sheetFile, writeMotion } from './store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
@@ -349,4 +352,89 @@ export async function restoreTypeCode(board: string, r: { type: string; key?: st
   const file = path.join(codePath(board, '_history'), `${c.file.replace(/[/@]/g, '_')}.${r.at}.js`);
   if (!existsSync(file)) throw fail(404, `No version of "${r.type}" kept at ${r.at}.`);
   return editTypeCode(board, { type: r.type, key: r.key, code: await readFile(file, 'utf8') });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The video's own look: its style as code the board keeps (Look2D "video"), not a library look's. It starts as a
+// library look's style, as the look the parts draw on now (a library look with the board's turn folded in), or as
+// code the chat wrote (the helpers of its stills); it grows as scenes are made, and the library is never touched.
+
+export const OWN_LOOK = 'video';
+
+/** The parts a 2D look must still draw: every board type with code, and every take's own. */
+function typesToDraw(motion: MotionDoc): { type: string; key?: string }[] {
+  const out: { type: string; key?: string }[] = Object.entries(motion.components).filter(([, d]) => d.code && !d.parts).map(([type]) => ({ type }));
+  for (const [key, q] of Object.entries(motion.sequences)) for (const [type, d] of Object.entries(q.components ?? {})) if (d.code && q.dim !== '3d') out.push({ type, key });
+  return out;
+}
+
+export async function ownLook(board: string, r: { code?: string; from?: { library: string; version?: string }; name?: string; notes?: string }) {
+  const motion = await motionOf(board);
+  if (is3d(motion)) throw fail(400, 'A 3D world keeps its library look and turns it with apply_look: the video\'s own look is for 2D.');
+  const doc = await readStoryboard(board), was = doc.looks2d?.find(l => l.id === OWN_LOOK);
+  let code = r.code;
+  if (code === undefined && r.from) {
+    const lib = await readLibraryLook(r.from.library).catch(() => null);
+    if (!lib) throw fail(404, `No library look "${r.from.library}".`);
+    const v = r.from.version ? versionOf(lib, r.from.version) : currentVersion(lib);
+    code = v.sketch?.style;
+    if (!code) throw fail(400, `${lib.name} ${v.id} has no style drawn to start from.`);
+  }
+  // the look as the parts draw on it now: a library look's style with the board's turn, or the board's own
+  if (code === undefined) code = (await lookCodeOf(doc, motion).catch(() => { throw fail(400, 'The video has no look to start from yet: give code (its P, LOOK and helpers) or from: {library, version?}.'); })).style;
+  if (!code.trim()) throw fail(400, 'The look\'s code is empty.');
+  const own = checkAnimaticCode(code, null, 'cut', 6, [0, 1.7, 5]);
+  if (own.errors.length) throw fail(422, `Not kept: the look's code does not run: ${own.errors.slice(0, 3).join(' ')}`);
+  const broken: string[] = [];
+  for (const t of typesToDraw(motion)) {
+    const got = await partCheck({ board, type: t.type, ...(t.key && { key: t.key }), style: code }).catch(e => ({ problems: [{ level: 'error' as const, message: (e as Error).message }] }));
+    const err = got.problems.find(p => p.level === 'error');
+    if (err) broken.push(`${t.type}${t.key ? ` of ${t.key}` : ''}: ${err.message}`);
+  }
+  if (broken.length) throw fail(422, `Not kept: on that look these parts no longer draw: ${broken.slice(0, 6).join('; ')}`);
+  const from = typeof motion.look === 'object' && 'library' in motion.look ? { look: (motion.look as { library: string }).library, version: (motion.look as { version: string }).version } : was?.library;
+  await updateStoryboard(board, d => {
+    if (!d) throw fail(404, `No storyboard "${board}".`);
+    const prev = d.looks2d?.find(l => l.id === OWN_LOOK);
+    const next = {
+      id: OWN_LOOK, name: r.name ?? prev?.name ?? 'The video\'s look', notes: r.notes ?? prev?.notes ?? '', refs: prev?.refs ?? [], scenes: prev?.scenes ?? {},
+      at: Date.now(), engine: 'hand', model: 'hand',
+      ...(from && { library: from }), style: code!,
+      ...(prev && prev.style !== code && { earlierStyles: [{ style: prev.style, at: Date.now(), thing: 'look', change: 'changed by hand' }, ...(prev.earlierStyles ?? [])].slice(0, 12) }),
+    };
+    return { ...d, looks2d: [...(d.looks2d ?? []).filter(l => l.id !== OWN_LOOK), next] };
+  });
+  // the turn of a library look is in the code now: the board's own look carries it
+  const now = await motionOf(board), folded = typeof now.look !== 'string' && !!now.lookPatch;
+  now.look = OWN_LOOK;
+  if (folded) delete now.lookPatch;
+  await writeMotion(board, now);
+  return { look: OWN_LOOK, chars: code.length, made: !was, ...(from && { startedFrom: `${from.look} ${from.version}` }), ...(folded && { foldedTurn: true }), ...(own.warnings.length && { warnings: own.warnings.slice(0, 6) }) };
+}
+
+/** A board type made by hand: its description and code, checked on its specimen sheet before it is kept. */
+export async function newBoardType(board: string, r: { type: string; about: string; code: string; size?: [number, number]; params?: Record<string, ParamSpec>; channels?: Record<string, ChannelSpec> }) {
+  const motion = await motionOf(board);
+  if (!/^[a-z][\w-]*$/.test(r.type)) throw fail(400, 'A type name is lowercase letters, digits and dashes ("manila-folder").');
+  if (motion.components[r.type] || r.type in KIT_DEFS) throw fail(409, `The video has a type "${r.type}" already: change its code instead.`);
+  const rules = world(motion) ? code3dProblems(r.code) : codeProblems(r.code);
+  if (rules.length) throw fail(422, `Not kept: ${rules.join(' ')}`);
+  const def = { about: r.about, size: r.size ?? [200, 200] as [number, number], params: r.params ?? {}, channels: r.channels ?? { in: { kind: 'number', default: 1, about: 'how far it has come in' } as ChannelSpec } };
+  if (world(motion)) { const shown = await specimen3d(board, motion, r.type, r.code, def); if (shown.errors.length) throw fail(422, `Not kept: it does not build: ${shown.errors.join('; ')}`); }
+  const file = codeFile(r.type);
+  await mkdir(path.dirname(codePath(board, file)), { recursive: true });
+  await writeFile(codePath(board, file), r.code);
+  motion.components[r.type] = { ...def, code: { file }, made: { by: 'hand', at: Date.now() } as never } as never;
+  await writeMotion(board, motion);
+  if (world(motion)) return { type: r.type, file };
+  const got = await partCheck({ board, type: r.type }).catch(e => ({ problems: [{ level: 'error' as const, message: (e as Error).message }], sheet: null }));
+  const err = got.problems.filter(p => p.level === 'error');
+  if (err.length) {
+    const back = await motionOf(board);
+    delete back.components[r.type];
+    await writeMotion(board, back);
+    await rm(codePath(board, file), { force: true });
+    throw fail(422, `Not kept: it does not draw: ${err.map(p => p.message).join('; ')}`);
+  }
+  return { type: r.type, file, specimen: got.sheet?.sheet ?? null, warnings: got.problems.map(p => p.message) };
 }

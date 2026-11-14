@@ -116,7 +116,7 @@ async function lookPictures(doc: StoryboardDoc, motion: MotionDoc): Promise<Pict
  * Everything a type's code is written and drawn from: its definition, the nodes that place it, the look, its base, the
  * creator's pictures. patch: the board's turn of the look to draw with instead of the one it has (null: none).
  */
-async function setup(r: ComponentRequest & { patch?: LookPatch | null }) {
+async function setup(r: ComponentRequest & { patch?: LookPatch | null; style?: string }) {
   const doc = await readStoryboard(r.board), saved = await readMotion(r.board);
   if (!saved) throw new Error('This storyboard has no motion graph.');
   const motion: MotionDoc = r.patch === undefined ? saved : { ...saved, lookPatch: r.patch ?? undefined };
@@ -132,7 +132,8 @@ async function setup(r: ComponentRequest & { patch?: LookPatch | null }) {
   // a type placed in 3D worlds of a board that mixes 2D and 3D is built in the board's 3D look
   const in3d = r.key ? seq!.dim === '3d' : uses.length > 0 && uses.every(u => motion.sequences[u.scene]?.dim === '3d');
   const world = is3d(motion) ? (motion.look as { library: string }).library : in3d ? motion.look3d?.library : undefined;
-  const lookCode = await lookCodeOf(doc, motion, in3d ? '3d' : undefined), look3d = world ? await readLook3d(world) : null;
+  // a style given (a look about to be the video's own) is drawn on in place of the look's, in 2D
+  const lookCode = r.style !== undefined && !world ? { ...await lookCodeOf(doc, motion).catch(() => ({ shared: {} as Record<string, string> })), style: r.style } : await lookCodeOf(doc, motion, in3d ? '3d' : undefined), look3d = world ? await readLook3d(world) : null;
   const look = look3d ? { name: look3d.name, notes: look3d.notes, style: look3d.style } : typeof motion.look === 'string'
     ? { name: doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look, notes: doc.looks2d?.find(l => l.id === motion.look)?.notes, style: lookCode.style }
     : await (async () => { const lib = await readLibraryLook((motion.look as { library: string }).library), v = versionOf(lib, (motion.look as { version: string }).version); return { name: lib.name, notes: v.notes, style: lookCode.style }; })();
@@ -214,7 +215,7 @@ async function setup(r: ComponentRequest & { patch?: LookPatch | null }) {
  * picture (where its ref line says it is in them, or a picture given). code: the code to draw (its kept code when left
  * out); patch: a turn of the look to draw it with instead of the board's.
  */
-export async function partCheck(r: { board: string; type: string; key?: string; code?: string; patch?: LookPatch | null; picture?: Picture & { area?: [number, number, number, number] } }) {
+export async function partCheck(r: { board: string; type: string; key?: string; code?: string; patch?: LookPatch | null; style?: string; picture?: Picture & { area?: [number, number, number, number] } }) {
   const s = await setup(r), file = (r.key ? s.motion.sequences[r.key].components![r.type] : s.motion.components[r.type])?.code?.file;
   const code = r.code ?? (file ? await readFile(codePath(r.board, file), 'utf8') : null);
   if (code === null) throw new Error(`"${r.type}" has no code yet.`);

@@ -11,12 +11,11 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { appendFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { currentVersion } from '../../src/looks/library.ts';
 import { scriptOf } from '../../src/storyboard/graph-plan.ts';
 import { ownCode } from '../../src/storyboard/shared-code.ts';
-import { durationOf, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
-import { readLibraryLook } from '../look-library-store.ts';
-import { codePath, readMotion } from '../motion/store.ts';
+import { durationOf, frameOf, type StoryboardDoc, type StoryScene } from '../../src/storyboard/types.ts';
+import { codePath, lookCodeOf, readMotion, sayWords } from '../motion/store.ts';
+import { graphFormat } from '../../src/mg/sequence-prompt.ts';
 import { DATA_ROOT } from '../paths.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 
@@ -53,26 +52,31 @@ export type FileKind =
   | { kind: 'plan'; scene: string }
   | { kind: 'stills'; scene: string }
   | { kind: 'type'; type: string }
+  | { kind: 'type-def'; type: string }
   | { kind: 'own-type'; key: string; type: string }
   | { kind: 'overlay'; key: string }
   | { kind: 'graph'; key: string }
-  | { kind: 'look-style'; look: string; version: string }
+  | { kind: 'look' }
   | { kind: 'drawing'; scene: string }
   | { kind: 'shared'; id: string };
 
-export function kindOf(file: string, versions: Record<string, string> = {}): FileKind | null {
+export function kindOf(file: string): FileKind | null {
   let m: RegExpExecArray | null;
   if ((m = /^plan\/scenes\/\d+-(.+)\.json$/.exec(file))) return { kind: 'plan', scene: m[1] };
   if ((m = /^stills\/([^/]+)\.js$/.exec(file))) return { kind: 'stills', scene: m[1] };
   if ((m = /^motion\/types\/([^/]+)\.js$/.exec(file))) return { kind: 'type', type: m[1] };
+  if ((m = /^motion\/types\/([^/]+)\.json$/.exec(file))) return { kind: 'type-def', type: m[1] };
   if ((m = /^motion\/takes\/([^/]+)\/overlay\.js$/.exec(file))) return { kind: 'overlay', key: m[1] };
   if ((m = /^motion\/takes\/([^/]+)\/([^/]+)\.js$/.exec(file))) return { kind: 'own-type', key: m[1], type: m[2] };
   if ((m = /^motion\/graph\/([^/]+)\.json$/.exec(file))) return { kind: 'graph', key: m[1] };
-  if ((m = /^look\/([^/]+)\.style\.js$/.exec(file))) return versions[m[1]] ? { kind: 'look-style', look: m[1], version: versions[m[1]] } : null;
+  if (file === 'look/style.js') return { kind: 'look' };
   if ((m = /^scenes\/([^/]+)\.js$/.exec(file))) return { kind: 'drawing', scene: m[1] };
   if ((m = /^shared\/([^/]+)\.js$/.exec(file))) return { kind: 'shared', id: m[1] };
   return null;
 }
+
+/** What a board type's description file holds: what its code is written to, and what a clip can drive on it. */
+export const typeDefText = (d: { about?: string; size?: unknown; params?: unknown; channels?: unknown }) => json({ about: d.about ?? '', size: d.size, params: d.params ?? {}, channels: d.channels ?? {} });
 
 /** A take's graph as its file holds it: everything but its own types (their code is files of their own). */
 export function graphText(seq: Record<string, unknown>): string {
@@ -105,8 +109,10 @@ export async function storeFiles(board: string): Promise<StoreFiles> {
   if (motion) {
     const read = (file: string) => readFile(codePath(board, file), 'utf8').catch(() => null);
     for (const [type, def] of Object.entries(motion.components)) {
+      if (def.parts) continue;
       const code = def.code ? await read(def.code.file) : null;
       if (code !== null) files.set(`motion/types/${type}.js`, code);
+      files.set(`motion/types/${type}.json`, typeDefText(def));
     }
     for (const [key, seq] of Object.entries(motion.sequences)) {
       files.set(`motion/graph/${key}.json`, graphText(seq as unknown as Record<string, unknown>));
@@ -117,10 +123,11 @@ export async function storeFiles(board: string): Promise<StoreFiles> {
       const overlay = seq.overlay ? await read(seq.overlay.file) : null;
       if (overlay !== null) files.set(`motion/takes/${key}/overlay.js`, overlay);
     }
-    if (typeof motion.look === 'object' && motion.look.dim !== '3d' && 'library' in motion.look) {
-      const { library, version } = motion.look as { library: string; version: string };
-      const lib = await readLibraryLook(library).catch(() => null), v = lib && (lib.versions.find(x => x.id === version) ?? currentVersion(lib));
-      if (v?.sketch?.style) { files.set(`look/${library}.style.js`, v.sketch.style); versions[library] = v.id; }
+    // the video's look as its parts draw on it (a library look's style with the board's turn, or the board's own): a
+    // commit of it makes it the video's own look, and the library look is never changed
+    if (!(typeof motion.look === 'object' && motion.look.dim === '3d')) {
+      const style = await lookCodeOf(doc, motion).then(l => l.style, () => null);
+      if (style) files.set('look/style.js', style);
     }
   }
   // a canvas look (a storyboard drawn as scenes of code): the video's look, its scenes each with shared copies folded
@@ -146,8 +153,8 @@ interface Base { files: Record<string, string>; versions: Record<string, string>
 const readBase = async (board: string): Promise<Base> => ({ files: {}, versions: {}, ...JSON.parse(await readFile(baseFile(board), 'utf8').catch(() => '{}')) as Partial<Base> });
 const writeBase = async (board: string, b: Base) => { await mkdir(metaDir(board), { recursive: true }); await writeFile(baseFile(board), JSON.stringify(b)); };
 
-/** Files the workspace holds that are not the app's: its guide. */
-const OWN = new Set(['README.md']);
+/** Files the workspace holds that are not the app's, written at each checkout and never committed: guides and the voice's words. */
+const own = (f: string) => f === 'README.md' || f === 'GRAPH.md' || f.startsWith('voice/');
 
 export interface Status {
   /** Changed since the app's version was written there (or last committed). */
@@ -161,7 +168,7 @@ export interface Status {
 /** What the chat changed and has not committed. */
 export async function workspaceStatus(board: string): Promise<Status> {
   const dir = workspaceDir(board), base = await readBase(board), out: Status = { changed: [], added: [], removed: [] };
-  const there = new Set((await walk(dir)).filter(f => !OWN.has(f)));
+  const there = new Set((await walk(dir)).filter(f => !own(f)));
   for (const f of there) {
     const known = base.files[f];
     if (known === undefined) out.added.push(f);
@@ -194,7 +201,18 @@ export async function checkout(board: string): Promise<Status & { conflicts: str
     next.files[f] = hashOf(text);
   }
   for (const f of Object.keys(base.files)) if (!store.files.has(f) && !dirty.has(f)) await rm(path.join(dir, f), { force: true });
-  await writeFile(path.join(dir, 'README.md'), guide(await readStoryboard(board)));
+  const doc = await readStoryboard(board), motion = await readMotion(board).catch(() => null);
+  await writeFile(path.join(dir, 'README.md'), guide(doc));
+  // read-only: how a graph is written, and each scene's words numbered as clips start on them, with their times
+  if (motion) {
+    await writeFile(path.join(dir, 'GRAPH.md'), `# How a take's graph is written (motion/graph/<scene>@<take>.json)\n\nA file: {"length": seconds, "instances": [nodes, the camera first], "clips": [...], "transition"?: {...}}. Its types are the board's (motion/types) and the kit's below.\n\n${graphFormat(frameOf(doc), typeof motion.look === 'object' && motion.look.dim === '3d' ? '3d' : undefined)}`);
+    await rm(path.join(dir, 'voice'), { recursive: true, force: true });
+    await mkdir(path.join(dir, 'voice'), { recursive: true });
+    for (const s of doc.scenes) {
+      const parts = sayWords(doc, s.id);
+      await writeFile(path.join(dir, 'voice', `${s.id}.txt`), `${s.id}: ${s.title} (${Math.round(durationOf(s) * 100) / 100} s)${s.voiceTiming ? '' : ' (not voiced yet: words have no times, clips are solved onto the voice once it is made)'}\n${parts.map(p => p.pause ? `- ${p.id} (${p.start.toFixed(2)}–${p.end.toFixed(2)} s): pause ${p.pause}` : `- part ${p.id} (${p.start.toFixed(2)}–${p.end.toFixed(2)} s): "${p.say ?? ''}"\n  ${p.words.map(w => `${w.i} ${w.text}${w.t != null ? ` @${w.t.toFixed(2)}` : ''}`).join(' · ')}`).join('\n')}\n`);
+    }
+  }
   await writeBase(board, next);
   return { ...st, conflicts, dir };
 }
@@ -274,6 +292,7 @@ function guide(doc: StoryboardDoc): string {
   return `# ${doc.title}: the storyboard as files
 
 Change these with your file tools (Read, Edit, Write, Grep, Glob), then call commit with a message.
+GRAPH.md says how a take's graph is written, voice/<scene>.txt each scene's words as clips start on them: both read-only.
 Nothing here reaches the app until you commit. A commit applies each changed file the way its tool would:
 code is checked and drawn before it is kept, stills are drawn again, plans are kept as a revision. A file
 that fails stays changed here, with the reason, for you to fix and commit again. Every commit is a version
@@ -282,15 +301,20 @@ it again (commit with discard puts it back as the app has it).
 
 - plan/scenes/NN-<scene>.json   a scene's plan: only the fields it holds, as edit_scene takes them
 - stills/<scene>.js             the code a scene's stills are drawn from, draw(c, s, d), at the same moments
-- motion/graph/<take>.json      a take's graph: instances, clips, length, transition (other fields are read-only)
+- look/style.js                 the video's look: P, LOOK and the helpers every part draws with. Committed, it is the
+                                video's own look (the library look it came from is never changed). Make it if it is missing.
 - motion/types/<type>.js        a part's code, the board's: every scene that places it
+- motion/types/<type>.json      its description: about, size [w, h], params, channels (about and channels change; a new
+                                part is a new .json and .js, committed together)
+- motion/graph/<scene>@<take>.json a take's graph: instances, clips, length, transition (other fields are read-only);
+                                a new file is a new take of that scene, checked and kept, not played
 - motion/takes/<take>/<type>.js a take's own copy of a part
 - motion/takes/<take>/overlay.js a 3D take's overlay
-- look/<look>.style.js          the video's look's style (its helpers, P, LOOK): every part drawn on it
 - scenes/<scene>.js             a scene's drawing in the video's canvas look (shared copies folded to one line)
 - shared/<id>.js                code several scenes share
 
-New parts, takes, scenes and assets are made with the tools (edit_motion local, motion/write, …), not as new files.
+What the video draws more than once goes in look/style.js (a helper) or a board part, written once: never copied into
+each scene. Scenes, assets and pictures are made with the tools, not as files.
 `;
 }
 

@@ -330,3 +330,34 @@ async function drawFrames(doc: StoryboardDoc, motion: MotionDoc, seq: Sequence, 
   return frames.filter(f => !f.error && f.jpeg);
 }
 
+/**
+ * A take written by hand (the chat's graph file): checked as the agent's takes are (validation, every word start on
+ * the word it names, the timing solved on the voice), then kept, not played. Its types are the board's: a new one is
+ * made first (POST …/motion/type/new).
+ */
+export async function writeTakeByHand(board: string, key: string, given: Partial<Sequence>) {
+  const bad = (status: number, message: string) => Object.assign(new Error(message), { status });
+  const doc = await readStoryboard(board), motion = await readMotion(board);
+  if (!motion) throw bad(404, 'This storyboard has no motion graph: pick its look first.');
+  const m = /^([^@/]+)@([a-z0-9][\w-]{0,30})$/i.exec(key);
+  if (!m) throw bad(400, `A take is named "<scene>@<take>" ("listing@v2"), not "${key}".`);
+  if (motion.sequences[key]) throw bad(409, `${key} exists: change it in its own file.`);
+  const scene = doc.scenes.find(s => s.id === m[1]);
+  if (!scene) throw bad(404, `No scene "${m[1]}".`);
+  if (given.scene && given.scene !== scene.id) throw bad(400, `${key} is a take of ${scene.id}, but its graph says scene "${given.scene}".`);
+  const shot = Object.entries(motion.sequences).find(([, q]) => (q.span?.length ?? 0) > 1 && q.span!.includes(scene.id));
+  if (shot) throw bad(409, `${scene.id} plays inside ${shot[0]}, one shot through several scenes: restage it in that take's file.`);
+  const { components: _c, made: _m, overlay: _o, ...rest } = given as Sequence;
+  void _c; void _m; void _o;
+  const seq: Sequence = { ...rest, scene: scene.id, length: typeof rest.length === 'number' ? rest.length : durationOf(scene), instances: rest.instances ?? [], clips: rest.clips ?? [] };
+  const { defs } = await componentsOf(board, motion);
+  const problems = problemsOf(seq, defs, sayWords(doc, scene.id), wordAtIn(doc, scene.id), durationOf(scene), {});
+  const errors = problems.filter(p => p.level === 'error');
+  if (errors.length) throw bad(422, `Not kept: ${errors.slice(0, 12).map(p => `${p.where}: ${p.message}`).join('; ')}`);
+  await updateMotion(board, () => undefined, latest => {
+    const out = latest ?? motion;
+    out.sequences[key] = { ...seq, made: { by: 'hand', at: Date.now() } as never };
+    return out;
+  });
+  return { key, plays: false, ...(problems.length && { warnings: problems.map(p => `${p.where}: ${p.message}`) }) };
+}

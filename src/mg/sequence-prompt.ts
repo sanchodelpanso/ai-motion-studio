@@ -113,6 +113,21 @@ The camera is a node too, placed by angles round what it looks at: { "id": "came
 An isometric camera (orthographic: no perspective, parallel edges stay parallel) takes an eighth number, how many world units the picture shows from top to bottom: [target…, yaw, pitch, distance, lens, height]; coming closer is that height shrinking (the distance then only keeps the eye clear of the world: about 200). Keep one kind of camera through the scene: every key with the eighth number if the camera has it.
 Keys move nodes too: "at.x", "at.y", "at.z", "at.rot", "at.rx", "at.rz", "at.sc", "at.a": a whole node turns, tips, grows and fades this way, with no code; what changes inside it (a lid opening, a part sliding out, one shape becoming another) is a channel of its type.`;
 
+export const CLIP_RULES = `Clips make things happen. Each: { "id", "target" (a node id, "camera" for the camera), "verb", "start", "length" (seconds), "ease"?, "moment", "by": "model" }.
+- verb "enter" (drives "in" 0 → 1), "exit" (1 → 0), "drive" (a channel: "channel", "from"?, "to"?, 0 → 1 by default; leave "from" out to carry on from where it is), "keys" (a property: "channel" "at.x", "at.y", "at.sc", "at.rot" or "at.a", or "view" on the camera, or one of the node's type's own channels for a curve through its values, a head's tilt over a gesture; "keys": [[fraction of the clip, value, ease into it?], …], e.g. [[0, 800], [1, 422, "eio"]]).
+- ease: linear (the default), ein, eout, eio, expo, bout.
+- start, one of: { "at": seconds } · { "with": "<clip id>", "offset"?: seconds } · { "after": "<clip id>", "gap"?: seconds } · a word: { "part": "<part id>", "word": <its number above>, "said": "<the word exactly as listed>", "by": "model", "at": <seconds> }.
+- A moment is clips that happen together and move together: give each the same "moment" name. The first clip of each moment starts on the word it should land on; the moment's other clips start with or after clips of the same moment. A word start's "at" is where you lay it out, about 0.15 s before the word's time above.`;
+
+/**
+ * The graph's format as a person writing it by hand reads it (the chat's workspace, GRAPH.md): the frame and its
+ * nodes, the kit's types, how clips start and move. The same words the sequence agent is given.
+ */
+export function graphFormat(frame: [number, number], dim?: '3d'): string {
+  const kit = Object.values(KIT_DEFS).filter(k => (dim === '3d' ? SCREEN_KIT.has(k.type) : k.type !== 'camera')).map(k => defLine(k.type, k)).join('\n');
+  return `${dim === '3d' ? GRAPH_3D : graph2d(frame)}\nKit types, drawn by the engine (no code to write):\n${kit}\ntag, flow and focus point at other nodes by id ("to": "chart", or "chart.top": ${ANCHORS.join(', ')}).\n\n${CLIP_RULES.replace(/"by": "model"/g, '"by": "hand"').replace('its number above', 'its number in voice/<scene>.txt').replace('the word exactly as listed', 'the word exactly as voice/<scene>.txt lists it').replace('the word\'s time above', 'the word\'s time there')}\n- Timing like a good explainer: entrances 0.3–0.8 s, moves 0.6–1.2 s, a hold after each change so it reads.\n`;
+}
+
 const defLine = (type: string, d: Omit<ComponentDef, 'type'>) =>
   `- ${type}: ${d.about} Size ${d.size.join(' × ')}. Params: ${Object.entries(d.params ?? {}).map(([k, p]) => `${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})`).join(', ') || 'none'}. Channels: ${Object.entries(d.channels).map(([k, c]) => `${k} (${c.kind}, rests at ${c.default}: ${c.about})`).join('; ') || 'none'}.`;
 
@@ -177,11 +192,7 @@ ${own.length ? `Types the video already has (reuse them, with these exact params
 - A type may extend another ("extends": "<type>": a variant with more params or channels), or be made of parts ("parts": [nodes of other types inside it, each with "wire": { "<part channel>": "<its channel>" }]) when it is several things that always go together.
 - Name types by what they are ("memory-row", "op-arrow"), never by the scene.${own.length ? '\n- Never define a type with the name of one the video already has: to vary one, extend it under a new name.' : ''}
 
-Clips make things happen. Each: { "id", "target" (a node id, "camera" for the camera), "verb", "start", "length" (seconds), "ease"?, "moment", "by": "model" }.
-- verb "enter" (drives "in" 0 → 1), "exit" (1 → 0), "drive" (a channel: "channel", "from"?, "to"?, 0 → 1 by default; leave "from" out to carry on from where it is), "keys" (a property: "channel" "at.x", "at.y", "at.sc", "at.rot" or "at.a", or "view" on the camera, or one of the node's type's own channels for a curve through its values, a head's tilt over a gesture; "keys": [[fraction of the clip, value, ease into it?], …], e.g. [[0, 800], [1, 422, "eio"]]).
-- ease: linear (the default), ein, eout, eio, expo, bout.
-- start, one of: { "at": seconds } · { "with": "<clip id>", "offset"?: seconds } · { "after": "<clip id>", "gap"?: seconds } · a word: { "part": "<part id>", "word": <its number above>, "said": "<the word exactly as listed>", "by": "model", "at": <seconds> }.
-- A moment is clips that happen together and move together: give each the same "moment" name. The first clip of each moment starts on the word it should land on; the moment's other clips start with or after clips of the same moment. A word start's "at" is where you lay it out, about 0.15 s before the word's time above.
+${CLIP_RULES}
 ${silent ? `- Lay the whole scene out over its ${d} s, in seconds: nothing past ${d} s, and something always moving (the camera at least), so no frame stands still.` : `- Every event the narration names lands on its word. Lay the whole scene out on the voice's times: nothing past ${d} s, nothing still for long while the voice talks about it, and things on screen before the narration names them only when the storyboard says so.`}
 - Timing like a good explainer: entrances 0.3–0.8 s, moves 0.6–1.2 s, a hold after each change so it reads.
 
