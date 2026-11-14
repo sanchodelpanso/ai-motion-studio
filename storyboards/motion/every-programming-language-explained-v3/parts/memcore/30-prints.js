@@ -42,7 +42,8 @@ function __mCUDraw(c, W, H, s) {
   txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // (a zone a signal reaches is ringed with a thin light outline: light: 1)
-  tape(c, 15, 48, 115, 62, s.pc || '', s.pcPrev, s.pcK, (cc, v) => { if (v) txt(cc, v, 72, 80, v.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' }); }, { r: 10, light: s.hot === 'pc' ? 1 : 0 });
+  // (a value's zone has a white floor and black ink: comments 254-256)
+  tape(c, 15, 48, 115, 62, s.pc || '', s.pcPrev, s.pcK, (cc, v) => { if (v) txt(cc, v, 72, 80, v.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); }, { r: 10, light: s.hot === 'pc' ? 1 : 0, paper: true });
   txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // the register's dark pane is a block under its cells; the print only rings it
   if (s.hot === 'ir') zoneRing(c, 146, 46, 270, 66, 8, 2);
@@ -53,7 +54,7 @@ function __mCUDraw(c, W, H, s) {
     const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, cx = (x0 + x1) / 2, red = s.red === k;
     c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
     // each field its own zone, its tape scrolling from the last instruction's value to this one's
-    tape(c, x0 + 1, 141, x1 - x0 - 2, 46, f[k] || '', fp[k] ?? '', fk[k], (cc, v) => { if (v) txt(cc, v, cx, 165, 24, { font: 'cond', weight: 800, col: red ? K.RED : K.LT, align: 'center', base: 'middle', max: x1 - x0 - 8 }); }, { r: 8, light: !red && (s.hot === 'dec' || s.src === k) ? 1 : 0 });
+    tape(c, x0 + 1, 141, x1 - x0 - 2, 46, f[k] || '', fp[k] ?? '', fk[k], (cc, v) => { if (v) txt(cc, v, cx, 165, 24, { font: 'cond', weight: 800, col: red ? K.RED : '#1c1d20', align: 'center', base: 'middle', max: x1 - x0 - 8 }); }, { r: 8, light: !red && (s.hot === 'dec' || s.src === k) ? 1 : 0, paper: true });
     c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 135.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
     if (red) { c.beginPath(); c.roundRect(x0 - 2, 138, x1 - x0 + 4, 52, 10); c.lineWidth = 3; c.strokeStyle = K.RED; c.stroke(); }
   });
@@ -74,8 +75,8 @@ function __mRegDraw(c, W, H, s) {
     const y = 50 + i * 50, hot = s.hot === i, v = (s.v || [])[i], has = v !== '' && v != null;
     txt(c, 'R' + i, 30, y + 1, 22, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
     // each register a zone pressed into the panel, its value on a tape that scrolls top to bottom as a new one lands; the
-    // one in use reads brightest
-    tape(c, 62, y - 19, 162, 38, has ? v : '', (s.prev || [])[i], (s.k || [])[i], (cc, vv) => { if (vv) txt(cc, vv, 143, y + 2, 28, { font: 'cond', weight: 800, col: i === 1 ? K.LT : '#8a9098', align: 'center', base: 'middle' }); }, { r: 7, light: hot ? 1 : 0 });
+    // one in use white with black ink (comment 256), the others dark
+    tape(c, 62, y - 19, 162, 38, has ? v : '', (s.prev || [])[i], (s.k || [])[i], (cc, vv) => { if (vv) txt(cc, vv, 143, y + 2, 28, { font: 'cond', weight: 800, col: i === 1 ? '#1c1d20' : '#8a9098', align: 'center', base: 'middle' }); }, { r: 7, light: hot ? 1 : 0, paper: i === 1 });
   }
 }
 function __mCPUDraw(c, W, H) {

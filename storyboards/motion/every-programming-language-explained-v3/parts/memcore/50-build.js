@@ -90,7 +90,8 @@ function build(p) {
   // (no small chips in the margin: black on the black board they read as hollow gold squares, comment 245)
   // (no plated holes on the stick's corners: at the distance it is seen from they read as white specks, comment 247)
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
-  const mf = pcbFingers(mw - 40, 46, footD - 1.5, .7); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
+  // (at the board's very edge, a strip as deep as before; the board below the last row is plain, comment 253)
+  const fd = 6.5, mf = pcbFingers(mw - 40, 46, fd, .7); mf.position.set(0, 10, __mBD / 2 + footD - fd / 2 - .75); data.add(mf);
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);
   U.mcells = [];
   for (let i = 0; i < __mN; i++) {

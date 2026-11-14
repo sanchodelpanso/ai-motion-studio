@@ -72,7 +72,7 @@ const __mFAM = [820, 60, -360], __mFAMS = 2.4;
 const __mSTR = [12, 42, 72, 102, 132];
 // memory: plate x -640 … -120, rows from z -300; columns: region strip -640…-600, address -600…-500, cells, var -262…-150
 const __mMX = (j) => -476 + j * 28, __mMZ = (i) => -300 + i * __mRP;
-const __mMEM = { x0: -640, x1: -120, z0: -356, z1: 235 };
+const __mMEM = { x0: -640, x1: -120, z0: -356, z1: 255 };   // (z1: room below the last row before the fingers, comment 253)
 // the plate's blocks along z: head -356 … -317, PROGRAM -317 … -181 (rows 0–3), free -181 … 91 (rows 4–11), DATA 91 … 227 (rows 12–15), foot 227 … 235
 const __mZP = -317, __mZF = -181, __mZD = 91, __mBD = 4 * __mRP, __mPH = 4;
 // a block of the plate: a box with no face where the next block touches it (far: its -z end shows, near: its +z end shows),
