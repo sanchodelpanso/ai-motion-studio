@@ -54,8 +54,8 @@ function build(p) {
   U.lid.add(rbox(264, 18, 264, K.LID, { r: 8, bevel: 1.2, side: K.LIDS }));
   // its lid: a thin gold rim inset from the edge, the name engraved, a pin-1 mark (comment 227)
   for (const [w, d, x, z] of [[236, 3, 0, -116], [236, 3, 0, 116], [3, 236, -116, 0], [3, 236, 116, 0]]) { const b = box(w, .6, d, K.GOLD); b.material = pinMat(); b.position.set(x, 18, z); U.lid.add(b); }
-  { const t = ink(220, 220, (c, W, H) => { txt(c, 'CPU', W / 2, H * .44, 62, { font: 'cond', weight: 700, col: '#7c8086', align: 'center', base: 'middle', track: .2 });
-      txt(c, '64-BIT · 8 CORES', W / 2, H * .64, 15, { font: 'cond', weight: 600, col: '#5f6369', align: 'center', base: 'middle', track: .2 });
+  { const t = ink(220, 220, (c, W, H) => { txt(c, 'CPU', W / 2, H * .5, 62, { font: 'cond', weight: 700, col: '#7c8086', align: 'center', base: 'middle', track: .2 });
+      // (no spec line under it: unreadable, and no chip codes, the creator's decision; reviewer comments 241, 246)
       c.fillStyle = '#4a4d52'; c.beginPath(); c.moveTo(10, 10); c.lineTo(34, 10); c.lineTo(10, 34); c.closePath(); c.fill(); }, { ppu: 4 });
     t.position.y = 18.1; U.lid.add(t); }
   U.lidRing = ink(260, 260, (c, W, H, s) => { if (s) { c.lineWidth = 6; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(4, 4, W - 8, H - 8, 10); c.stroke(); } }, { ppu: 4, lit: false, state: null }); U.lidRing.position.y = 18.2; U.lid.add(U.lidRing);
@@ -74,8 +74,11 @@ function build(p) {
   U.free = blockAt(__mZF, __mZD, K.MEM, K.MEMS, false); mem.add(U.free);
   // (comment 226) the memory starts as a memory stick: its PCB with three chips on it, one over each of its blocks
   // (PROGRAM, the free rows, DATA); opening, the chips lift away and the rows are there under them
+  // (comments 243, 245) as a real stick has them: three identical chips in one column with even gaps, legs on their long
+  // sides only at one pitch, one label size; each its own materials so it can fade as it lifts
   for (const [z0, z1] of [[__mZP, __mZF], [__mZF, __mZD], [__mZD, __mZD + __mBD]]) {
-    const ch = qfp(310, z1 - z0 - 36, 9, Math.max(6, Math.round((z1 - z0) / 22)), 'DRAM'); ch.position.set(-6, 10, (z0 + z1) / 2 - mz); ch.userData.y = 10; mem.add(ch); U.mchips.push(ch);
+    const ch = qfp(250, 84, 9, 0, 'DRAM', null, { two: true, pitch: 16 }); ch.position.set(-6, 10, (z0 + z1) / 2 - mz); ch.userData.y = 10; mem.add(ch); U.mchips.push(ch);
+    ch.traverse(o => { if (o.isMesh) { o.material = (Array.isArray(o.material) ? o.material : [o.material]).map(x => { const c = x.clone(); c.transparent = true; return c; }); if (o.material.length === 1) o.material = o.material[0]; } });
   }
   const pd = __mZD - (__mMEM.z0 + 2);
   U.mtop = ink(mw - 4, pd, __mMemDraw, { ppu: 8, lit: false, state: null }); U.mtop.position.set(0, 10.2, __mMEM.z0 + 2 + pd / 2 - mz); mem.add(U.mtop);
@@ -84,7 +87,7 @@ function build(p) {
   const dblk = __mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false); dblk.material = [pcbSide(1), pcbTop(240, mw, __mBD)]; data.add(dblk);
   const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material = [pcbSide(1), pcbTop(240, mw, footD)]; foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
   // small black chips on silver legs in the plate's right margin, as on a memory stick (comment 223, image 2)
-  for (const cz of [-150, -70, 10]) { const ch = qfp(26, 26, 5, 6); ch.position.set(-182 - mx, 10, cz - mz); mem.add(ch); }
+  // (no small chips in the margin: black on the black board they read as hollow gold squares, comment 245)
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
   const mf = pcbFingers(mw - 40, 46, footD - 1.5, .7); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);

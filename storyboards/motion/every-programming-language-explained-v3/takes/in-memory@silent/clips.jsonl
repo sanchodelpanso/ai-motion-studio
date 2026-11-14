@@ -35,7 +35,7 @@
 {"id":"g-in","target":"gates","verb":"keys","channel":"at.a","keys":[[0,0],[1,1]],"start":{"with":"copen","offset":1.75},"length":0.25,"moment":"g-in","by":"hand"}
 {"id":"g-y","target":"gates","verb":"keys","channel":"at.y","keys":[[0,18.5],[0.214,16.1],[0.5,13.3],[0.786,12.3],[1,12]],"start":{"with":"copen","offset":1.75},"length":0.7,"moment":"g-y","by":"hand"}
 {"id":"g-build","target":"gates","verb":"drive","channel":"build","from":0,"to":1,"start":{"with":"copen","offset":1.75},"length":0.8,"ease":"eout","moment":"g-build","by":"hand"}
-{"id":"cam-mem","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[860,0,860,8,42,2700,14]],[1,[893,0,872,6.5,46,3150,14],"eio"]],"start":{"with":"mopen","offset":0},"length":1.9,"moment":"cam-mem","by":"hand"}
+{"id":"cam-mem","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[850,0,860,8,42,3080,14]],[1,[893,0,872,6.5,46,3150,14],"eio"]],"start":{"with":"mopen","offset":0},"length":1.9,"moment":"cam-mem","by":"hand"}
 {"id":"cam-out","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[893,0,872,6.5,46,3150,14]],[1,[985,0,880,4,52,3700,14],"eio"]],"start":{"with":"copen","offset":0},"length":2.45,"moment":"cam-out","by":"hand"}
 {"id":"l1-0","target":"memcore","verb":"drive","channel":"step","from":0,"to":1,"start":{"part":"p0502","word":2,"said":"fetches","by":"hand","lead":0.15},"length":0.65,"ease":"linear","moment":"l1-0","by":"hand"}
 {"id":"l1-1","target":"memcore","verb":"drive","channel":"step","from":1,"to":2,"start":{"part":"p0502","word":3,"said":"one","by":"hand","lead":0},"length":0.85,"ease":"linear","moment":"l1-1","by":"hand"}

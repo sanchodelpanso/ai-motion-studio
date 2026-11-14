@@ -18,13 +18,16 @@ function update(g, p, ch) {
   // (comment 226) the memory stick is there from the start; its three chips lift away one after another, tilting a
   // little, and the rows are under them: the cells rise, the addresses come up
   U.mem.visible = true; U.mem.scale.set(1, 1, 1);
+  // (comment 244) each chip rises straight up off its own block, a short way, and fades, top to bottom, one after another;
+  // its block's rows show under it as it clears (PROGRAM's under the first, DATA's under the third)
+  const chipK = (k) => __mE(__mW(mopen, k * .22, .34 + k * .22));
   U.mchips.forEach((m, k) => {
-    const e = __mE(__mW(mopen, k * .09, .42 + k * .09));
-    m.position.y = m.userData.y + lookM * 4 + e * 420; m.rotation.x = -e * .5; m.visible = e < .999; shade(m, e < .05);
+    const e = chipK(k); m.position.y = m.userData.y + lookM * 4 + e * 60; m.rotation.x = 0; m.visible = e < .999; shade(m, e < .05);
+    m.traverse(o => { if (o.isMesh) for (const x of Array.isArray(o.material) ? o.material : [o.material]) x.opacity = 1 - __mW(e, .35, 1); });
   });
   const memK = __mW(mopen, .3, .95);
-  const cellK = __mE(__mW(mopen, .3, .85)); for (const row of U.mcells) if (row) for (const c of row) { c.scale.y = Math.max(.001, cellK); c.visible = cellK > .02; }
-  for (const pr of [U.mtop, U.dtop]) { if (!pr.material.transparent) { pr.material.transparent = true; pr.material.needsUpdate = true; } pr.material.opacity = __mW(mopen, .35, .8); }
+  U.mcells.forEach((row, i) => { if (!row) return; const k = __mE(__mW(chipK(i < 4 ? 0 : 2), .25, .9)); for (const c of row) { c.scale.y = Math.max(.001, k); c.visible = k > .02; } });
+  [[U.mtop, chipK(0)], [U.dtop, chipK(2)]].forEach(([pr, k]) => { if (!pr.material.transparent) { pr.material.transparent = true; pr.material.needsUpdate = true; } pr.material.opacity = __mW(k, .2, .8); });
   const lidC = __mE(__mW(copen, 0, .3)); U.lid.position.set(lidC * 920, 8 + hop(lidC) * 16 + lookC * 5, 0); U.lid.visible = copen < .3; shade(U.lid, lidC <= 0);
   U.die.position.y = 8 + __mE(__mW(copen, .16, .38)) * 40;
   const cpuK = __mW(copen, .36, .76), ce = __mE(cpuK); grow(U.cpu, cpuK, .22); U.die.visible = cpuK < .05;
