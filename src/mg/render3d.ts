@@ -333,6 +333,12 @@ function fade(o: THREE.Object3D, a: number) {
   o.traverse(m => {
     const mesh = m as THREE.Mesh;
     if (!mesh.isMesh) return;
+    // a shadow map has no half shadows: a thing fading out kept its whole shadow on the paper under next to nothing
+    // (2026-11-15), so it casts only while more than a third of it shows; and takes none then either, since a VSM shadow
+    // map draws what takes shadows into it as well
+    if (mesh.userData.castBase === undefined) { mesh.userData.castBase = mesh.castShadow; mesh.userData.takeBase = mesh.receiveShadow; }
+    mesh.castShadow = mesh.userData.castBase && a > 0.35;
+    mesh.receiveShadow = mesh.userData.takeBase && a > 0.35;
     const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map(mat => {
       const own = mat.userData.owner === mesh.uuid ? mat : Object.assign(mat.clone(), { userData: { ...mat.userData, owner: mesh.uuid } });
       // its own opacity and see-through as they were before any fade, so a print's clear background stays clear at a = 1

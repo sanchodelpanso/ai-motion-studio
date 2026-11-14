@@ -67,3 +67,27 @@ export function settledMoments(doc: StoryboardDoc, seq: Sequence, most = 6): num
   if (!all.length) return [d * .2, d * .6, d * .95].map(t => Math.round(t * 10) / 10);
   return all.length <= most ? all : Array.from({ length: most }, (_, k) => all[Math.round(k * (all.length - 1) / (most - 1))]);
 }
+
+/**
+ * The moments halfway through what a viewer sees change: each entrance and exit, each fade or grow in and out (at.a,
+ * at.sc keys). Settled moments never show them, and that is where a fading label tears or a part passes through another
+ * (2026-11-15: a reviewer passed a strip whose text broke up as it faded out). At most `most`, spread through the take.
+ */
+export function changingMoments(doc: StoryboardDoc, seq: Sequence, most = 12): number[] {
+  const { duration: d, wordAt } = takeVoice(doc, seq);
+  const timing = solveTiming(seq, { duration: d, wordAt }), out: number[] = [];
+  for (const c of seq.clips) {
+    const w = timing.solved.get(c.id);
+    if (!w || w[1] - w[0] < .05) continue;
+    if (c.verb === 'enter' || c.verb === 'exit') out.push((w[0] + w[1]) / 2);
+    else if (c.verb === 'keys' && (c.channel === 'at.a' || c.channel === 'at.sc') && c.keys) {
+      for (let i = 1; i < c.keys.length; i++) {
+        const [f0, v0] = c.keys[i - 1], [f1, v1] = c.keys[i];
+        if (typeof v0 === 'number' && typeof v1 === 'number' && Math.abs(v1 - v0) > .1) out.push(w[0] + (w[1] - w[0]) * (f0 + f1) / 2);
+      }
+    }
+  }
+  const all = [...new Set(out.filter(t => t > 0 && t < d).map(t => Math.round(t * 10) / 10))].sort((a, b) => a - b)
+    .filter((t, i, a) => !i || t - a[i - 1] >= .4);
+  return all.length <= most ? all : Array.from({ length: most }, (_, k) => all[Math.round(k * (all.length - 1) / (most - 1))]);
+}

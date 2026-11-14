@@ -18,9 +18,10 @@ function build(p) {
   const work = named(new THREE.Group(), 'working'); work.position.set(x0 - .2, HH / 2, 0); root.add(work);
   const wm = rbox(WORK, HH + .6, D + .6, new THREE.MeshStandardMaterial({ color: P.coral, emissive: P.coral, emissiveIntensity: 1.8, roughness: .35 }), { r: 2.5, seg: 4 });
   wm.position.x = WORK / 2; work.add(wm);
-  // a label printed flat on the platform on the band's near side, in row 1 (just under the band) or row 2
+  // a label printed flat on the platform on the band's near side, in row 1 (just under the band) or row 2; lifted .8 off
+  // the plate (at .12 it fought the plate for depth and lost at 1600 px wide)
   const label = (name, text, x, w, row) => {
-    const g = named(new THREE.Group(), name); g.position.set(x, .12, D / 2 + (LH + 2) * (row - .5) + 1); root.add(g);
+    const g = named(new THREE.Group(), name); g.position.set(x, .8, D / 2 + (LH + 2) * (row - .5) + 1); root.add(g);
     const m = print(w, LH, (c, W, H) => {
       c.strokeStyle = INK; c.fillStyle = INK; c.lineWidth = 1.1; c.lineCap = 'round';
       const tw = textWidth(text, PX, 'bold', 1.2), m = H / 2, say = (u, align) => drawText(c, text, u, m, PX, 'bold', { align, mid: true, track: 1.2 });
@@ -30,7 +31,9 @@ function build(p) {
         say(W / 2, 'center');
       } else { c.beginPath(); c.moveTo(.6, m - 9); c.lineTo(.6, m + 9); c.stroke(); say(5, 'left'); }
     }, { ppu: 10, y: 0, rough: .8 });
-    m.position.x = w / 2; g.add(m); return g;
+    // drawn after the band and the plate: as the node fades, everything turns see-through and is sorted by distance,
+    // and a plate drawn after the labels (they lie a hair above it) tore their letters (2026-11-15)
+    m.position.x = w / 2; m.renderOrder = 3; g.add(m); return g;
   };
   const lw = label('label-working', 'WORKING', x0, 140, 1), lt = label('label-waiting', 'WAITING', x0 + WORK + 3, L - WORK - 3, 2);
   o.userData.k = { work, lw, lt };
