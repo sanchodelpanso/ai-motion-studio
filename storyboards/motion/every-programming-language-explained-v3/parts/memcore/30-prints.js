@@ -16,8 +16,6 @@ function __mMemDraw(c, W, H, s) {
     // scene 7 on: the row's assembly beside its cells, once it has been read (a person can read them)
     if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' });
   }
-  // a silkscreen outline round PROGRAM (the same black board under PROGRAM and DATA, 2026-11-14)
-  c.strokeStyle = 'rgba(214,218,224,.38)'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(X(-628), Z(__mMZ(0) - 19), W - 24, prog * __mRP + 4, 6); c.stroke();
   if (s.mc) { c.lineWidth = 5; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7); c.stroke(); }
 }
 // ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
@@ -29,7 +27,6 @@ function __mDataDraw(c, W, H, s) {
     if (s.mark && k === __mLIKES - 12) __mRowRing(c, X(-602), z, 455);
     txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
   }
-  c.strokeStyle = 'rgba(214,218,224,.38)'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(X(-628), 16 - 19, W - 24, 4 * __mRP + 4, 6); c.stroke();
   // scene 6: the wrong row ringed red, the row it meant ringed green
   (s.rings || []).forEach(([k, col]) => __mRowRing(c, X(-602), 16 + k * __mRP, 455, col));
   // the variable as code reads it (comment 205): $likes = 41, its value coral while it changes
@@ -39,43 +36,48 @@ function __mDataDraw(c, W, H, s) {
 }
 // ── the control unit's top print (origin at its far-left corner) ──
 function __mCUDraw(c, W, H, s) {
-  const K = __mK; s = s || {};
-  txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .18 });
-  txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
-  c.beginPath(); c.roundRect(15, 48, 115, 62, 6); c.fillStyle = K.WIN; c.fill(); if (s.hot === 'pc') { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
-  if (s.pc) txt(c, s.pc, 72, 80, s.pc.length > 4 ? 24 : 32, { font: 'mono', weight: 700, col: K.INK, align: 'center', base: 'middle' });
-  txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
+  // a dark panel, light names, values on flip-calendar cards (comment 225, 2026-11-14: the CPU in the video's art direction)
+  const K = __mK, DK = '#141517'; s = s || {};
+  txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
+  txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
+  calCard(c, 15, 48, 115, 62);
+  if (s.hot === 'pc') { c.beginPath(); c.roundRect(12, 45, 121, 68, 13); c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+  if (s.pc) txt(c, s.pc, 72, 80, s.pc.length > 4 ? 24 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' });
+  txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // the register's dark pane is a block under its cells; the print only rings it
   if (s.hot === 'ir') { c.beginPath(); c.roundRect(144, 44, 274, 70, 8); c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
-  txt(c, 'DECODER', 148, 124, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
-  c.beginPath(); c.roundRect(148, 132, 266, 58, 6); c.fillStyle = K.WIN; c.fill(); if (s.hot === 'dec') { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+  txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
+  c.beginPath(); c.roundRect(148, 136, 266, 56, 6); c.fillStyle = DK; c.fill(); if (s.hot === 'dec') { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
   const f = s.fields || [];
   __mFIELD.forEach(([a, b, col], k) => {
     if (!f[k]) return;
     const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, cx = (x0 + x1) / 2, red = s.red === k;
-    c.strokeStyle = col; c.lineWidth = 3.5; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 120); c.lineTo(x1, 120); c.lineTo(x1, 114); c.stroke();
-    c.beginPath(); c.roundRect(x0, 138, x1 - x0, 46, 5); c.fillStyle = red ? K.RED : col; c.globalAlpha = .2; c.fill(); c.globalAlpha = 1;
-    c.lineWidth = red || s.src === k ? 4 : 2; c.strokeStyle = red ? K.RED : s.src === k ? K.LED : col; c.stroke();
-    txt(c, f[k], cx, 162, 24, { font: 'mono', weight: 700, col: red ? K.RED : K.INK, align: 'center', base: 'middle', max: x1 - x0 - 6 });
+    c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
+    calCard(c, x0 + 1, 141, x1 - x0 - 2, 46);
+    c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 143.5, x1 - x0 - 16, 3.2, 1.6); c.fill();
+    if (red || s.src === k) { c.beginPath(); c.roundRect(x0 - 2, 138, x1 - x0 + 4, 52, 10); c.lineWidth = 3.5; c.strokeStyle = red ? K.RED : K.LED; c.stroke(); }
+    txt(c, f[k], cx, 165, 24, { font: 'cond', weight: 800, col: red ? K.RED : '#1c1d20', align: 'center', base: 'middle', max: x1 - x0 - 8 });
   });
   // the opcode table: each code as the two cells it is in the register, never as digits
-  txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .1 });
-  c.beginPath(); c.roundRect(436, 48, 132, 142, 6); c.fillStyle = K.WIN; c.fill();
+  txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
+  c.beginPath(); c.roundRect(436, 48, 132, 142, 6); c.fillStyle = DK; c.fill();
   __mOPC.forEach(([b, w], i) => {
     const y = 66 + i * 34, on = s.op === i;
-    if (on) { c.beginPath(); c.roundRect(440, y - 15, 124, 30, 5); c.fillStyle = 'rgba(224,122,92,0.28)'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = K.ON; c.stroke(); }
-    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(448 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); }
-    txt(c, w, 490, y + 1, 19, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .06 });
+    if (on) { c.beginPath(); c.roundRect(440, y - 15, 124, 30, 5); c.fillStyle = 'rgba(236,98,64,0.16)'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = K.LED; c.stroke(); }
+    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(448 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
+    txt(c, w, 490, y + 1, 19, { font: 'cond', weight: 800, col: on ? K.LT : '#b9bec6', base: 'middle', track: .06 });
   });
 }
 function __mRegDraw(c, W, H, s) {
   const K = __mK; s = s || {};
-  txt(c, 'REGISTERS', 12, 18, 15, { font: 'cond', weight: 800, col: K.CREAM, base: 'middle', track: .18 });
+  txt(c, 'REGISTERS', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   for (let i = 0; i < 4; i++) {
-    const y = 50 + i * 50, hot = s.hot === i;
-    txt(c, 'R' + i, 30, y + 1, 22, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
-    c.beginPath(); c.roundRect(62, y - 19, 162, 38, 6); c.fillStyle = i === 1 ? K.WIN : '#565c63'; c.fill(); if (hot) { c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
-    const v = (s.v || [])[i]; if (v !== '' && v != null) txt(c, v, 143, y + 2, 28, { font: 'mono', weight: 700, col: i === 1 ? (hot ? K.LED : K.INK) : '#aeb3b8', align: 'center', base: 'middle' });
+    const y = 50 + i * 50, hot = s.hot === i, v = (s.v || [])[i], has = v !== '' && v != null;
+    txt(c, 'R' + i, 30, y + 1, 22, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
+    // the register in use holds its value on a calendar card; the others are dark windows
+    if (i === 1) calCard(c, 62, y - 19, 162, 38); else { c.beginPath(); c.roundRect(62, y - 19, 162, 38, 6); c.fillStyle = '#141517'; c.fill(); }
+    if (hot) { c.beginPath(); c.roundRect(59, y - 22, 168, 44, 10); c.lineWidth = 4; c.strokeStyle = K.LED; c.stroke(); }
+    if (has) txt(c, v, 143, y + 2, 28, { font: 'cond', weight: 800, col: i === 1 ? (hot ? K.LED : '#1c1d20') : '#8a9098', align: 'center', base: 'middle' });
   }
 }
 function __mCPUDraw(c, W, H) {
@@ -90,7 +92,7 @@ function __mPaperDraw(c) {
   txt(c, 'ADDRESS BUS', 30, 58, 12, { font: 'cond', weight: 800, col: K.SOFT, base: 'middle', track: .06 });
   txt(c, 'DATA BUS', 30, 226, 12, { font: 'cond', weight: 800, col: K.SOFT, base: 'middle', track: .06 });
 }
-function __mTokDraw(c, W, H, s) { if (s) txt(c, s, W / 2, H / 2 + 1, s.length > 3 ? 25 : 32, { font: 'mono', weight: 700, col: __mK.INK, align: 'center', base: 'middle' }); }
+function __mTokDraw(c, W, H, s) { if (s) { calCard(c, 2, 2, W - 4, H - 4); txt(c, s, W / 2, H / 2 + 1, s.length > 3 ? 25 : 32, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); } }
 // the list's addresses below row 0x0B, one strip of 30 rows; h0 … h1 the addresses lit (rows that moved, scene 8)
 function __mStripDraw(base) {
   return (c, W, H, s) => {

@@ -37,6 +37,8 @@ function build(p) {
     for (const e of [-1, 1]) { const dx = r ? 0 : e * 4.6, dz = r ? e * 4.6 : 0; po.position.set(x + dx, 10, z + dz); po.updateMatrix(); endM.setMatrixAt(i * 2 + (e > 0 ? 1 : 0), po.matrix); }
   });
   brd.add(bodyM, endM); U.fade.push(bodyM, endM);
+  // the board itself is gone (comment 224): its slab, print and parts are kept hidden, the chips stand on the paper
+  for (const m of U.fade) m.visible = false; brd.position.y = -8;
   const soc = new THREE.Group(); soc.position.set(300, 8, -40); brd.add(soc); U.soc = soc;
   // the package's base (substrate and ball pads) sinks into the board as the die becomes the diagram
   U.socBase = new THREE.Group(); soc.add(U.socBase);
@@ -51,9 +53,13 @@ function build(p) {
   U.lid.add(rbox(264, 18, 264, K.LID, { r: 8, bevel: 1.2, side: K.LIDS }));
   U.lidRing = ink(260, 260, (c, W, H, s) => { if (s) { c.lineWidth = 6; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(4, 4, W - 8, H - 8, 10); c.stroke(); } }, { ppu: 4, lit: false, state: null }); U.lidRing.position.y = 18.2; U.lid.add(U.lidRing);
   // the memory: four matte black chips in a block, as on the module in the picture; a coral ring round them on "patterns"
+  // (comment 224, 2026-11-14) three memory chips in a vertical row, one where each of the memory's three blocks will lie
+  // (PROGRAM, the free rows, DATA): opening, each one stretches into its block. No board under them: memory and the
+  // processor need not share one, the abstract blocks follow
   U.mchips = [];
-  for (const [x, z] of [[-447, -91], [-447, 11], [-313, -91], [-313, 11]]) {
-    const m = rbox(118, 7, 84, K.CHIP, { r: 2, bevel: .8, side: K.CHIPS }); m.position.set(x, 8, z); m.userData.x = x; m.userData.z = z; brd.add(m); U.mchips.push(m);
+  for (const [z0, z1] of [[__mZP, __mZF], [__mZF, __mZD], [__mZD, __mZD + __mBD]]) {
+    const z = (z0 + z1) / 2, x = (__mMEM.x0 + __mMEM.x1) / 2, m = rbox(150, 7, 100, K.CHIP, { r: 2, bevel: .8, side: K.CHIPS });
+    m.position.set(x, 8, z); m.userData.x = x; m.userData.z = z; m.userData.w = __mMEM.x1 - __mMEM.x0; m.userData.d = z1 - z0; brd.add(m); U.mchips.push(m);
   }
   U.mring = __mLine(brd, [[-524, 9, -146], [-236, 9, -146], [-236, 9, 66], [-524, 9, 66], [-524, 9, -146]], K.LED, 2.6); U.mring.forEach(r => { r.visible = false; });
   // ── the memory: one linear list of rows, PROGRAM and DATA apart ──
@@ -118,12 +124,12 @@ function build(p) {
   const cf = pcbFingers(cw * .62, 34, 12, .7); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
   U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
-  cuG.add(rbox(__mCU.w, 14, __mCU.d, K.SAGE, { r: 6, bevel: 1, side: K.SAGES }));
+  cuG.add(rbox(__mCU.w, 14, __mCU.d, '#232428', { r: 6, bevel: 1.2, side: '#18191b' }));
   const irw = rbox(266, __mPH, 62, K.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __mCU.w / 2, 14, 48 + 31 + 2 - __mCU.d / 2); cuG.add(irw);
   U.cutop = ink(__mCU.w - 4, __mCU.d - 4, __mCUDraw, { ppu: 8, lit: false, state: null }); U.cutop.position.y = 14.2; cuG.add(U.cutop);
   U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
   const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG);
-  rgG.add(rbox(__mRG.w, 14, __mRG.d, K.CH, { r: 6, bevel: 1, side: K.CHS }));
+  rgG.add(rbox(__mRG.w, 14, __mRG.d, '#232428', { r: 6, bevel: 1.2, side: '#18191b' }));
   U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop);
   // the wires on the die, gold like the buses: they grow with the diagram
   const onDie = (pts) => pts.map(([x, y, z]) => [x - cpu.position.x, y, z - cpu.position.z]);

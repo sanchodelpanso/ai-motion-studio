@@ -11,20 +11,28 @@ function update(g, p, ch) {
   const shade = (o, on) => { if (o.userData.shade !== on) { o.userData.shade = on; o.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = on; }); } };
   const hop = (k) => Math.sin(Math.min(1, k * 5) * Math.PI / 2);
   // ── opening: the memory chips and the processor's lid lift a little and slide off sideways, out of the frame ──
-  U.mring.forEach(r => { r.visible = memhi > .5 && mopen < .1; }); reink(U.lidRing, cpuhi > .5 && copen < .08 ? 1 : null);
+  // no outlines (comment 224): a part being looked at lifts a little instead
+  U.mring.forEach(r => { r.visible = false; }); reink(U.lidRing, null);
+  const lookM = memhi > .5 && mopen < .1 ? 1 : 0, lookC = cpuhi > .5 && copen < .08 ? 1 : 0;
   // (a chip in the air casts no shadow: nothing grey is left on the board behind it)
-  U.mchips.forEach((m, k) => { const e = __mE(__mW(mopen, (k >> 1) * .06, .32 + (k >> 1) * .06)); m.position.set(m.userData.x - e * 780, 8 + hop(e) * 14, m.userData.z); m.visible = e < .999; shade(m, e <= 0); });
-  const memK = __mW(mopen, .3, .96); grow(U.mem, memK, .3, .3);
-  const lidC = __mE(__mW(copen, 0, .3)); U.lid.position.set(lidC * 920, 8 + hop(lidC) * 16, 0); U.lid.visible = copen < .3; shade(U.lid, lidC <= 0);
+  // each chip lifts, then stretches into its block of the memory (PROGRAM, the free rows, DATA), one after another
+  U.mchips.forEach((m, k) => {
+    const e = __mE(__mW(mopen, k * .08, .4 + k * .08)), up = Math.sin(Math.min(1, e * 2) * Math.PI) * 10;
+    m.position.set(m.userData.x, 8 + lookM * 4 + up, m.userData.z);
+    m.scale.set(1 + (m.userData.w / 150 - 1) * e, 1 + (10 / 7 - 1) * e, 1 + (m.userData.d / 100 - 1) * e);
+    m.visible = mopen < .62; shade(m, true);
+  });
+  const memK = __mW(mopen, .6, .95); U.mem.visible = mopen >= .6; U.mem.scale.set(1, 1, 1);
+  // then the cells rise into the rows
+  const cellK = __mE(memK); for (const row of U.mcells) if (row) for (const c of row) c.scale.y = Math.max(.001, cellK);
+  const lidC = __mE(__mW(copen, 0, .3)); U.lid.position.set(lidC * 920, 8 + hop(lidC) * 16 + lookC * 5, 0); U.lid.visible = copen < .3; shade(U.lid, lidC <= 0);
   U.die.position.y = 8 + __mE(__mW(copen, .16, .38)) * 40;
   const cpuK = __mW(copen, .36, .76), ce = __mE(cpuK); grow(U.cpu, cpuK, .22); U.die.visible = cpuK < .05;
   const sb = __mE(__mW(copen, .36, .56)); U.socBase.position.y = -13 * sb; U.socBase.visible = sb < .8;
   // the board thins into the paper and fades under the two parts, which ride down on it
-  const fk = __mE(__mW(copen, .55, 1)), thin = 1 - .97 * fk, lift = fk >= 1 ? 0 : 8 * thin;
-  U.brd.scale.y = thin; U.brd.visible = fk < .995;
-  U.fade.forEach(m => { for (const mt of (Array.isArray(m.material) ? m.material : [m.material])) { const tr = fk > 0 || !!mt.map; if (mt.transparent !== tr) { mt.transparent = tr; mt.needsUpdate = true; } mt.opacity = 1 - fk; } });
-  U.mem.position.y = lift; U.cpu.position.y = lift + (1 - ce) * 48;
-  const openAll = memK > .98 && cpuK > .98 && fk > .9;
+  // (no board to thin away any more: the parts stand on the paper)
+  U.mem.position.y = 0; U.cpu.position.y = (1 - ce) * 48;
+  const openAll = memK > .98 && cpuK > .98;
   U.buses.visible = openAll;
   // ── the laps ──
   const L = Math.min(2, Math.floor(step / 6)), s = step - 6 * L, run = step > .001;
