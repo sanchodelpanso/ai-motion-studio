@@ -2,6 +2,9 @@
 // pictures) and its scene read back (probe: how big it is, what changes frame to frame) or drawn again by three's
 // WebGPU renderer (gpu: plain, or with screen-space GI). Served by the studio's dev server like mg-render.html; driven by
 // scripts/world/*.ts through Playwright.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource/jetbrains-mono/400.css';
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import * as WGPU from 'three/webgpu';
@@ -23,6 +26,8 @@ async function load(i: Frames3DInput) {
   r?.dispose();
   input = i;
   if (i.assets) await loadAssetImages({ assets: i.assets });
+  // the fonts parts print with, loaded before anything draws on a canvas (a canvas falls back to Arial otherwise)
+  await Promise.all(['500', '600', '700', '800'].map(w => document.fonts.load(`${w} 20px "Archivo Variable"`))).catch(() => undefined);
   const canvas = document.createElement('canvas');
   canvas.width = i.width ?? 480; canvas.height = i.height ?? 270;
   timing = i.laid && i.solved ? { laid: new Map(i.laid), solved: new Map(i.solved), dropped: [] } : solveTiming(i.seq);
@@ -255,7 +260,67 @@ async function worldExport(t: number) {
   return { extras, pngs, glb: b64(new Uint8Array(glb)), matrices: b64(new Uint8Array(new Float32Array(matrices).buffer)), colors: b64(new Uint8Array(new Float32Array(colors).buffer)) };
 }
 
-declare global { interface Window { __world?: { ready: boolean; probe(i: Frames3DInput, times: number[]): Promise<unknown>; gpu(i: Frames3DInput, t: number, runs: GpuOpts[]): Promise<unknown>; world(i: Frames3DInput, t: number): Promise<unknown> } } }
+/**
+ * One node's model for the Blender round trip (scripts/model-trip): the object its type built (or what the type marks
+ * as its model, userData.modelRoot: the part a GLB in params.model replaces), at its rest pose, as glTF with its
+ * hierarchy, names and pivots kept, so Blender polishes the same parts the type moves.
+ */
+async function partExport(id: string, t: number) {
+  await at(t);
+  const o = r!.objectOf(id);
+  if (!o) throw new Error(`No node "${id}" is shown at ${t} s.`);
+  const root = (o.userData.modelRoot as THREE.Object3D | undefined) ?? o, copy = root.clone(true);
+  copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1);
+  copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) { x.opacity = x.userData.base; x.transparent = !!x.userData.clear || !!x.userData.seeThrough; } });
+  const names: string[] = []; copy.traverse(n => { if (n.name) names.push(n.name); });
+  const glb = await new GLTFExporter().parseAsync(copy, { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer;
+  const u = new Uint8Array(glb); let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000));
+  return { glb: btoa(s2), names, scale: root === o ? 1 : root.getWorldScale(new THREE.Vector3()).x / o.getWorldScale(new THREE.Vector3()).x };
+}
+
+/**
+ * A take recorded for Blender (scripts/model-trip/render-take.ts): at each moment, the camera, and for each node its
+ * root's world matrix, its opacity and its named parts' matrices (each relative to its parent); and once, for a node
+ * drawn by code (not a model with a .blend), its model as glTF (root at identity, names kept). three.js axes.
+ */
+async function recordTake(times: number[]) {
+  const nodes: Record<string, { type: string; model?: string; root?: string; glb?: string; frames: { m: number[]; a: number; parts: Record<string, number[]> }[] }> = {}, camera: { m: number[]; fov: number; ortho: number }[] = [];
+  const b64 = (u: Uint8Array) => { let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s2); };
+  const opacity = (o: THREE.Object3D) => { let a = 0, n = 0; o.traverse(m => { const mesh = m as THREE.Mesh; if (!mesh.isMesh) return; let seen = mesh.visible; for (let p = mesh.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; for (const x of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) { a += seen ? (x.userData.base !== undefined ? x.opacity / (x.userData.base || 1) : x.opacity) : 0; n++; } }); return n ? a / n : 0; };
+  for (const t of times) {
+    const state = await at(t);
+    r!.scene.updateMatrixWorld(true);
+    const cam = r!.camera as THREE.PerspectiveCamera & THREE.OrthographicCamera;
+    camera.push({ m: cam.matrixWorld.elements.slice(), fov: cam.isPerspectiveCamera ? cam.fov : 0, ortho: cam.isOrthographicCamera ? cam.top - cam.bottom : 0 });
+    const walk = (l: { id: string; type: string; params: Record<string, unknown>; children: unknown[] }) => {
+      const o = r!.objectOf(l.id);
+      if (o && l.type !== 'camera' && l.type !== 'group') {
+        const model = typeof l.params.model === 'string' && l.params.model ? l.params.model : undefined;
+        // the root: what the type marks as its model's root (userData.modelRoot: the GLB's root once it has loaded)
+        const root: THREE.Object3D = model ? (o.userData.modelRoot as THREE.Object3D | undefined) ?? o : o;
+        const e = nodes[l.id] ??= { type: l.type, ...(model && { model, root: root.name }), frames: [] };
+        if (!model && !e.glb) {
+          const copy = o.clone(true); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = l.id;
+          copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) x.opacity = x.userData.base; });
+          e.glb = '';   // (filled below, after the frames: a code node's model is its first look)
+          (e as unknown as { obj: THREE.Object3D }).obj = copy;
+        }
+        const parts: Record<string, number[]> = {};
+        root.traverse(n => { if (n === root || !n.name || !n.parent) return; parts[n.name] = n.matrix.elements.slice(); if (!n.matrixAutoUpdate) n.updateMatrix(); });
+        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? opacity(o) : 0, parts });
+      }
+      for (const k of l.children as typeof l[]) walk(k);
+    };
+    for (const l of state.layers) walk(l as never);
+  }
+  for (const e of Object.values(nodes)) {
+    const obj = (e as unknown as { obj?: THREE.Object3D }).obj;
+    if (obj) { e.glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(obj, { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer)); delete (e as unknown as { obj?: THREE.Object3D }).obj; }
+  }
+  return { camera, nodes, times };
+}
+
+declare global { interface Window { __world?: { ready: boolean; probe(i: Frames3DInput, times: number[]): Promise<unknown>; gpu(i: Frames3DInput, t: number, runs: GpuOpts[]): Promise<unknown>; world(i: Frames3DInput, t: number): Promise<unknown>; part(i: Frames3DInput, t: number, id: string): Promise<unknown>; record(i: Frames3DInput, times: number[]): Promise<unknown> } } }
 window.__world = {
   ready: true,
   async probe(i, times) {
@@ -268,6 +333,14 @@ window.__world = {
       out.push({ ...stats(t), changes: await changes(t, 1 / 30) });
     }
     return out;
+  },
+  async record(i, times) {
+    await load(i);
+    return recordTake(times);
+  },
+  async part(i, t, id) {
+    await load(i);
+    return partExport(id, t);
   },
   async world(i, t) {
     await load(i);

@@ -1,0 +1,832 @@
+{
+ "version": 1,
+ "look": {
+  "library": "cream-studio",
+  "version": "v1",
+  "dim": "3d"
+ },
+ "components": {
+  "hard-disk": {
+   "about": "A 3.5-inch hard disk (147 × 101.6 mm, 17.5 high) with its lid able to lift off and lie beside it: cast charcoal case, mirror platter with its written band, clamp and six screws, an arm with a slider at its tip, the coral voice coil between steel magnets, the parking ramp, flex cable, connector and air filter. Its moving parts are named (lid, platter, arm) for the Blender round trip; params.model swaps in the polished GLB.",
+   "size": [
+    147,
+    102
+   ],
+   "params": {
+    "model": {
+     "kind": "text",
+     "default": "",
+     "about": "a GLB of the drive polished in Blender (\"/scenes/models/<name>.glb\"); empty: the code-built drive"
+    }
+   },
+   "channels": {
+    "spin": {
+     "kind": "number",
+     "default": 0,
+     "about": "the platter's turn, in whole turns (drive it on: about 1–2 turns a second reads as spinning)"
+    },
+    "arm": {
+     "kind": "number",
+     "default": 1,
+     "about": "0 parked on the ramp at the platter's edge, 1 the head over the written band"
+    },
+    "lid": {
+     "kind": "number",
+     "default": 0,
+     "about": "0 on the drive, 1 lifted off and lying on the paper beside it (toward -z)"
+    }
+   },
+   "code": {
+    "file": "hard-disk.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794617782015
+   }
+  },
+  "clock-card": {
+   "about": "The clock: a white card standing on the paper on a bent foot, leaning back, two flap tiles (number and unit) in big black condensed capitals, the real time small at its bottom right. 92 × 50 mm.",
+   "size": [
+    92,
+    26
+   ],
+   "params": {
+    "times": {
+     "kind": "list",
+     "default": [
+      [
+       "1",
+       "SECOND",
+       "0.3 ns"
+      ]
+     ],
+     "about": "its readings: [number, unit, real time] each"
+    }
+   },
+   "channels": {
+    "i": {
+     "kind": "number",
+     "default": 0,
+     "about": "which reading (an index into times); between two whole values the tiles flap over to the next"
+    }
+   },
+   "code": {
+    "file": "clock-card.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794617782015
+   }
+  },
+  "label": {
+   "about": "A small white label card standing in the world, a thin dark rule round it, its name in condensed capitals and an optional second line in coral or cobalt; faces the camera's yaw; a thin ink leader from its foot to the point it names, ending in a coral dot.",
+   "size": [
+    40,
+    10
+   ],
+   "params": {
+    "text": {
+     "kind": "text",
+     "default": ""
+    },
+    "sub": {
+     "kind": "text",
+     "default": "",
+     "about": "the second, smaller line"
+    },
+    "col": {
+     "kind": "text",
+     "default": "",
+     "about": "the second line's colour: '' coral, 'blue' cobalt"
+    },
+    "size": {
+     "kind": "number",
+     "default": 4.6,
+     "about": "its capitals' height, mm"
+    },
+    "yaw": {
+     "kind": "number",
+     "default": 38,
+     "about": "the way it faces, degrees (the camera's yaw)"
+    },
+    "to": {
+     "kind": "list",
+     "default": [],
+     "about": "the point it names, [x, y, z] mm from its place"
+    }
+   },
+   "channels": {
+    "on": {
+     "kind": "number",
+     "default": 1,
+     "about": "drawn in, 0 → 1"
+    }
+   },
+   "code": {
+    "file": "label.js"
+   },
+   "made": {
+    "by": "hand",
+    "at": 1794617782015
+   }
+  }
+ },
+ "sequences": {
+  "hdd-machine@draft": {
+   "scene": "hdd-machine",
+   "length": 19.85,
+   "dim": "3d",
+   "transition": {
+    "kind": "cut",
+    "length": 0
+   },
+   "instances": [
+    {
+     "ch": {},
+     "id": "camera",
+     "type": "camera",
+     "about": "One camera through the scene.",
+     "params": {
+      "orbit": [
+       22,
+       8,
+       0,
+       36,
+       34,
+       640,
+       24
+      ]
+     },
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "ch": {
+      "arm": 0
+     },
+     "id": "disk",
+     "type": "hard-disk",
+     "about": "The hard disk.",
+     "params": {
+      "model": "/scenes/models/hard-disk-d793be9b.glb"
+     },
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "ch": {},
+     "id": "clock",
+     "type": "clock-card",
+     "about": "The clock: a hard disk is a year away.",
+     "at": {
+      "x": 122,
+      "y": 0,
+      "z": 6,
+      "rot": 0.6632251157578452
+     },
+     "params": {
+      "times": [
+       [
+        "1",
+        "YEAR",
+        "10 ms"
+       ]
+      ]
+     }
+    },
+    {
+     "ch": {
+      "on": 0
+     },
+     "id": "l-platter",
+     "type": "label",
+     "about": "The platter.",
+     "at": {
+      "x": -78,
+      "y": 40,
+      "z": -52
+     },
+     "params": {
+      "text": "PLATTER",
+      "sub": "7,200 TURNS A MINUTE",
+      "col": "blue",
+      "to": [
+       31,
+       -29,
+       30
+      ]
+     }
+    },
+    {
+     "ch": {
+      "on": 0
+     },
+     "id": "l-edge",
+     "type": "label",
+     "about": "The platter's edge.",
+     "at": {
+      "x": -92,
+      "y": 26,
+      "z": 34
+     },
+     "params": {
+      "text": "ITS EDGE",
+      "sub": "120 KM/H",
+      "to": [
+       41,
+       -15,
+       2
+      ]
+     }
+    },
+    {
+     "ch": {
+      "on": 0
+     },
+     "id": "l-head",
+     "type": "label",
+     "about": "The head.",
+     "at": {
+      "x": 3.5999999999999996,
+      "y": 20,
+      "z": 18.7
+     },
+     "params": {
+      "text": "HEAD",
+      "sub": "5 NM ABOVE THE DISK",
+      "size": 1.6,
+      "yaw": 24,
+      "to": [
+       -9,
+       -8,
+       12
+      ]
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "disk-lid-1",
+     "target": "disk",
+     "verb": "drive",
+     "channel": "lid",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 0.25
+     },
+     "length": 1.6,
+     "ease": "eio",
+     "by": "hand",
+     "moment": "at-0.25"
+    },
+    {
+     "id": "disk-spin-2",
+     "target": "disk",
+     "verb": "keys",
+     "channel": "spin",
+     "keys": [
+      [
+       0,
+       0,
+       "linear"
+      ],
+      [
+       0.0143,
+       0.018,
+       "linear"
+      ],
+      [
+       0.0287,
+       0.0721,
+       "linear"
+      ],
+      [
+       0.043,
+       0.1623,
+       "linear"
+      ],
+      [
+       0.0573,
+       0.2885,
+       "linear"
+      ],
+      [
+       0.0716,
+       0.4507,
+       "linear"
+      ],
+      [
+       0.086,
+       0.649,
+       "linear"
+      ],
+      [
+       0.1003,
+       0.8834,
+       "linear"
+      ],
+      [
+       0.1146,
+       1.1538,
+       "linear"
+      ],
+      [
+       0.1289,
+       1.4603,
+       "linear"
+      ],
+      [
+       0.1433,
+       1.8029,
+       "linear"
+      ],
+      [
+       0.1576,
+       2.175,
+       "linear"
+      ],
+      [
+       0.1719,
+       2.55,
+       "linear"
+      ],
+      [
+       0.1862,
+       2.925,
+       "linear"
+      ],
+      [
+       0.2006,
+       3.3,
+       "linear"
+      ],
+      [
+       0.2149,
+       3.675,
+       "linear"
+      ],
+      [
+       0.2292,
+       4.05,
+       "linear"
+      ],
+      [
+       0.2436,
+       4.425,
+       "linear"
+      ],
+      [
+       0.2579,
+       4.8,
+       "linear"
+      ],
+      [
+       0.2722,
+       5.175,
+       "linear"
+      ],
+      [
+       0.2865,
+       5.55,
+       "linear"
+      ],
+      [
+       0.3009,
+       5.925,
+       "linear"
+      ],
+      [
+       0.3152,
+       6.3,
+       "linear"
+      ],
+      [
+       0.3295,
+       6.675,
+       "linear"
+      ],
+      [
+       0.3438,
+       7.05,
+       "linear"
+      ],
+      [
+       0.3582,
+       7.425,
+       "linear"
+      ],
+      [
+       0.3725,
+       7.8,
+       "linear"
+      ],
+      [
+       0.3868,
+       8.175,
+       "linear"
+      ],
+      [
+       0.4011,
+       8.55,
+       "linear"
+      ],
+      [
+       0.4155,
+       8.925,
+       "linear"
+      ],
+      [
+       0.4298,
+       9.3,
+       "linear"
+      ],
+      [
+       0.4441,
+       9.675,
+       "linear"
+      ],
+      [
+       0.4585,
+       10.05,
+       "linear"
+      ],
+      [
+       0.4728,
+       10.425,
+       "linear"
+      ],
+      [
+       0.4871,
+       10.8,
+       "linear"
+      ],
+      [
+       0.5014,
+       11.175,
+       "linear"
+      ],
+      [
+       0.5158,
+       11.55,
+       "linear"
+      ],
+      [
+       0.5301,
+       11.925,
+       "linear"
+      ],
+      [
+       0.5444,
+       12.3,
+       "linear"
+      ],
+      [
+       0.5587,
+       12.675,
+       "linear"
+      ],
+      [
+       0.5731,
+       13.05,
+       "linear"
+      ],
+      [
+       0.5874,
+       13.425,
+       "linear"
+      ],
+      [
+       0.6017,
+       13.8,
+       "linear"
+      ],
+      [
+       0.616,
+       14.175,
+       "linear"
+      ],
+      [
+       0.6304,
+       14.55,
+       "linear"
+      ],
+      [
+       0.6447,
+       14.925,
+       "linear"
+      ],
+      [
+       0.659,
+       15.3,
+       "linear"
+      ],
+      [
+       0.6734,
+       15.675,
+       "linear"
+      ],
+      [
+       0.6877,
+       16.05,
+       "linear"
+      ],
+      [
+       0.702,
+       16.425,
+       "linear"
+      ],
+      [
+       0.7163,
+       16.8,
+       "linear"
+      ],
+      [
+       0.7307,
+       17.175,
+       "linear"
+      ],
+      [
+       0.745,
+       17.55,
+       "linear"
+      ],
+      [
+       0.7593,
+       17.925,
+       "linear"
+      ],
+      [
+       0.7736,
+       18.3,
+       "linear"
+      ],
+      [
+       0.788,
+       18.675,
+       "linear"
+      ],
+      [
+       0.8023,
+       19.05,
+       "linear"
+      ],
+      [
+       0.8166,
+       19.425,
+       "linear"
+      ],
+      [
+       0.8309,
+       19.8,
+       "linear"
+      ],
+      [
+       0.8453,
+       20.175,
+       "linear"
+      ],
+      [
+       0.8596,
+       20.55,
+       "linear"
+      ],
+      [
+       0.8739,
+       20.925,
+       "linear"
+      ],
+      [
+       0.8883,
+       21.3,
+       "linear"
+      ],
+      [
+       0.9026,
+       21.675,
+       "linear"
+      ],
+      [
+       0.9169,
+       22.05,
+       "linear"
+      ],
+      [
+       0.9312,
+       22.425,
+       "linear"
+      ],
+      [
+       0.9456,
+       22.8,
+       "linear"
+      ],
+      [
+       0.9599,
+       23.175,
+       "linear"
+      ],
+      [
+       0.9742,
+       23.55,
+       "linear"
+      ],
+      [
+       0.9885,
+       23.925,
+       "linear"
+      ]
+     ],
+     "start": {
+      "at": 2.4
+     },
+     "length": 17.45,
+     "by": "hand",
+     "moment": "at-2.40"
+    },
+    {
+     "id": "l-platter-on-3",
+     "target": "l-platter",
+     "verb": "drive",
+     "channel": "on",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 3
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "by": "hand",
+     "moment": "at-3.00"
+    },
+    {
+     "id": "disk-arm-4",
+     "target": "disk",
+     "verb": "drive",
+     "channel": "arm",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 5.2
+     },
+     "length": 1.1,
+     "ease": "eio",
+     "by": "hand",
+     "moment": "at-5.20"
+    },
+    {
+     "id": "l-edge-on-5",
+     "target": "l-edge",
+     "verb": "drive",
+     "channel": "on",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 7.4
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "by": "hand",
+     "moment": "at-7.40"
+    },
+    {
+     "id": "l-platter-on-6",
+     "target": "l-platter",
+     "verb": "drive",
+     "channel": "on",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "at": 9.9
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "by": "hand",
+     "moment": "at-9.90"
+    },
+    {
+     "id": "l-edge-on-7",
+     "target": "l-edge",
+     "verb": "drive",
+     "channel": "on",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "at": 9.9
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "by": "hand",
+     "moment": "at-9.90"
+    },
+    {
+     "id": "camera-orbit-8",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "orbit",
+     "keys": [
+      [
+       0,
+       [
+        22,
+        8,
+        0,
+        36,
+        34,
+        640,
+        24
+       ]
+      ],
+      [
+       0.12,
+       [
+        18,
+        8,
+        0,
+        38,
+        36,
+        600,
+        24
+       ],
+       "eio"
+      ],
+      [
+       0.5,
+       [
+        4,
+        8,
+        4,
+        42,
+        33,
+        520,
+        24
+       ],
+       "eio"
+      ],
+      [
+       0.62,
+       [
+        -1.4000000000000004,
+        11,
+        26.7,
+        30,
+        24,
+        150,
+        22
+       ],
+       "eio"
+      ],
+      [
+       1,
+       [
+        -1.4000000000000004,
+        11,
+        26.7,
+        24,
+        20,
+        128,
+        22
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "at": 0
+     },
+     "length": 19.85,
+     "by": "hand",
+     "moment": "at-0.00"
+    },
+    {
+     "id": "l-head-on-9",
+     "target": "l-head",
+     "verb": "drive",
+     "channel": "on",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 11.2
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "by": "hand",
+     "moment": "at-11.20"
+    }
+   ],
+   "made": {
+    "by": "hand",
+    "at": 1794618181542,
+    "notes": "SC28 drawn by hand (scripts/memory-takes.mjs) as the first slice of the WebGL → Blender → WebGL → Blender loop."
+   }
+  }
+ },
+ "play": {
+  "hdd-machine": "hdd-machine@draft"
+ }
+}

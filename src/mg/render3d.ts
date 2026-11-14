@@ -9,6 +9,12 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { anchorOf } from './evaluate.ts';
 import { paintFlat, type CompiledComponents } from './flat.ts';
 import { POINTING, SCREEN_KIT } from './kit.ts';
@@ -91,7 +97,9 @@ export async function modelsReady() {
 export const modelsLoading = () => loading.size > 0;
 /** Told each time a model lands in a world, so a still player draws again. */
 export const onModelLanded = (l: () => void) => { landed.add(l); return () => { landed.delete(l); }; };
-export const compile3D = (source: string) => new Function('THREE', 'LINES', 'MODELS', source)(THREE, LINES, MODELS) as Compiled3D;
+/** Three.js add-ons a look's code reaches as ADD (rounded boxes, a studio room's reflections, a composer with ambient occlusion). */
+const ADD = { RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, GTAOPass, OutputPass };
+export const compile3D = (source: string) => new Function('THREE', 'LINES', 'MODELS', 'ADD', source)(THREE, LINES, MODELS, ADD) as Compiled3D;
 
 interface Built { obj: THREE.Object3D; key: string; alpha: number }
 /**
