@@ -179,34 +179,29 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Your\": Cream paper, soft light. One processor core lies on it, lid off: a charcoal die, blue blocks of logic, fine gold bond pads round its edge. A coral pulse crosses the core so fast it is only a flicker; a small white tag beside it reads 0.3 NS.",
-        "4.8s On \"slow\": The flicker slows until it is one pulse crossing the core, then stopping, once a second. The tag turns over like a flap display and reads 1 SECOND, with \"really 0.3 ns\" small under it. This tag is the clock: it stays for the whole video."
+        "0.0s On \"Your\": Cream paper, soft light. One processor core lies on it, lid off: a charcoal die, blue blocks of logic, fine gold bond pads round its edge. A coral pulse crosses the core so fast it is only a flicker; a small white tag beside it reads 1/3 NANOSECOND, with 0.3 ns small under it.",
+        "4.8s On \"slow\": The flicker slows until it is one pulse crossing the core, then stopping, once a second. The tag turns over like a flap display and reads 1 SECOND, with \"0.3 ns\" small under it. This tag is the clock: it stays for the whole video."
       ],
       "beats": [
         [
           0,
-          "On \"Your\": Cream paper, soft light. One processor core lies on it, lid off: a charcoal die, blue blocks of logic, fine gold bond pads round its edge. A coral pulse crosses the core so fast it is only a flicker; a small white tag beside it reads 0.3 NS.",
+          "On \"Your\": Cream paper, soft light. One processor core lies on it, lid off: a charcoal die, blue blocks of logic, fine gold bond pads round its edge. A coral pulse crosses the core so fast it is only a flicker; a small white tag beside it reads 1/3 NANOSECOND, with 0.3 ns small under it.",
           {
             "part": "p0101"
           }
         ],
         [
-          4.842,
-          "On \"slow\": The flicker slows until it is one pulse crossing the core, then stopping, once a second. The tag turns over like a flap display and reads 1 SECOND, with \"really 0.3 ns\" small under it. This tag is the clock: it stays for the whole video.",
+          4.8,
+          "On \"slow\": The flicker slows until it is one pulse crossing the core, then stopping, once a second. The tag turns over like a flap display and reads 1 SECOND, with \"0.3 ns\" small under it. This tag is the clock: it stays for the whole video.",
           {
             "part": "p0102"
           }
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "0.3 NS",
-        "1 SECOND",
-        "really 0.3 ns"
-      ],
+      "onScreen": [],
       "composition": "The core fills the middle third; the clock tag at its upper right, large enough to read on a phone. Nothing else on the paper.",
       "purpose": "Sets the one ruler of the video: a clock on which one step of the processor takes one second.",
-      "assumes": [],
       "establishes": [
         "One step of work takes about 0.3 ns",
         "The clock: one step = 1 second"
@@ -274,49 +269,44 @@
         }
       ],
       "visuals": [
-        "0.0s On \"memory\": The core turns out to stand at the near end of a long pale road running away to the upper right. A coral cube, one byte, sets off down it. The camera passes the cache (not yet named) and reaches two RAM sticks standing in their slots: a tag lands, RAM · 6 MINUTES.",
-        "4.0s On \"SSD\": Further up the road, an M.2 SSD lying flat: SSD · 4 DAYS.",
-        "6.3s On \"hard\": At the far end, a hard disk with its lid off, the platter turning: HARD DISK · 1 YEAR. Each tag carries its real time small under it (100 ns, 0.1 ms, 10 ms).",
-        "8.4s Wide on the whole road. Behind it, very large and pale in the paper: 33,000,000×."
+        "0.0s On \"memory\": the core stands at the near end of a long pale road running to the upper right. A coral cube, one byte, sets off. The camera travels up the road past the cache to a close-up of two RAM sticks: a tag lands, headed RAM, 6 MINUTES, 100 ns under it.",
+        "4.0s On \"SSD\": the camera travels on to a close-up of an M.2 SSD lying flat: its tag, SSD · 4 DAYS, 0.1 ms.",
+        "6.3s On \"hard\": a close-up of a hard disk at the far end, lid off, platter turning: HARD DISK · 1 YEAR, 10 ms. Each tag carries its memory's name over the time and its real time readable under it.",
+        "8.4s The camera pulls back wide on the whole road, the three tags beside their objects. In the upper-left paper, large and pale but readable: 33,000,000×."
       ],
       "beats": [
         [
           0,
-          "On \"memory\": The core turns out to stand at the near end of a long pale road running away to the upper right. A coral cube, one byte, sets off down it. The camera passes the cache (not yet named) and reaches two RAM sticks standing in their slots: a tag lands, RAM · 6 MINUTES.",
+          "On \"memory\": the core stands at the near end of a long pale road running to the upper right. A coral cube, one byte, sets off. The camera travels up the road past the cache to a close-up of two RAM sticks: a tag lands, headed RAM, 6 MINUTES, 100 ns under it.",
           {
             "part": "p0201"
           }
         ],
         [
-          4.019,
-          "On \"SSD\": Further up the road, an M.2 SSD lying flat: SSD · 4 DAYS.",
+          4,
+          "On \"SSD\": the camera travels on to a close-up of an M.2 SSD lying flat: its tag, SSD · 4 DAYS, 0.1 ms.",
           {
             "part": "p0202"
           }
         ],
         [
-          6.29,
-          "On \"hard\": At the far end, a hard disk with its lid off, the platter turning: HARD DISK · 1 YEAR. Each tag carries its real time small under it (100 ns, 0.1 ms, 10 ms).",
+          6.3,
+          "On \"hard\": a close-up of a hard disk at the far end, lid off, platter turning: HARD DISK · 1 YEAR, 10 ms. Each tag carries its memory's name over the time and its real time readable under it.",
           {
             "part": "p0203"
           }
         ],
         [
-          8.37,
-          "Wide on the whole road. Behind it, very large and pale in the paper: 33,000,000×.",
+          8.4,
+          "The camera pulls back wide on the whole road, the three tags beside their objects. In the upper-left paper, large and pale but readable: 33,000,000×.",
           {
             "part": "p0204"
           }
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "RAM · 6 MINUTES",
-        "SSD · 4 DAYS",
-        "HARD DISK · 1 YEAR",
-        "33,000,000×"
-      ],
-      "composition": "The road runs from lower left to upper right; tags sit in the empty lower-right; the big number in the empty upper-left, behind everything.",
+      "onScreen": [],
+      "composition": "The road runs from lower left to upper right. The camera travels up it in close-ups (RAM, then SSD, then the hard disk), each stop with its tag beside it on the right of the road, then pulls back wide: the three tags stand in a column on the right of the road, each level with its object, with clear gaps, 1 YEAR as large as the others. The big number 33,000,000× sits wholly in the empty upper-left paper, clear of the road.",
       "purpose": "The hook: on a human clock the distances between memories are absurd.",
       "assumes": [
         "The clock"
@@ -393,38 +383,35 @@
         }
       ],
       "visuals": [
-        "0.0s On \"So\": The core again. Under it a strip fills like a timeline of one moment of its life: a thin coral sliver (working), then a long pale stretch (waiting). The pulse on the core sits still.",
-        "4.5s On \"shorten\": Pull back along the road. Nine shapes stand along it as pale, unlit models: only their outlines read. From the near end they light one after another, in colour. Between the RAM sticks and the SSD, a tenth place stays empty: a faint pane of glass with nothing behind it.",
-        "13.2s On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge; the glass pane catches the light and stays empty."
+        "0.0s On \"So\": The core again. Directly under it, on the platform and as wide as it, a white band tilted toward us: a thin coral sliver marked WORKING, then a long pale stretch bracketed WAITING. The pulse on the core sits still.",
+        "4.5s On \"shorten\": Pull back high and behind the stairs, the models in view the whole way. Nine shapes stand along the road as pale, unlit models; from the near end they light one after another. Between RAM and SSD a tenth place stays empty: a faint pane of glass.",
+        "13.2s On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge, the bottom step with the tape and its tag (6K YEARS) wholly in frame; the glass pane catches the light and stays empty."
       ],
       "beats": [
         [
           0,
-          "On \"So\": The core again. Under it a strip fills like a timeline of one moment of its life: a thin coral sliver (working), then a long pale stretch (waiting). The pulse on the core sits still.",
+          "On \"So\": The core again. Directly under it, on the platform and as wide as it, a white band tilted toward us: a thin coral sliver marked WORKING, then a long pale stretch bracketed WAITING. The pulse on the core sits still.",
           {
             "part": "p0301"
           }
         ],
         [
-          4.544,
-          "On \"shorten\": Pull back along the road. Nine shapes stand along it as pale, unlit models: only their outlines read. From the near end they light one after another, in colour. Between the RAM sticks and the SSD, a tenth place stays empty: a faint pane of glass with nothing behind it.",
+          4.5,
+          "On \"shorten\": Pull back high and behind the stairs, the models in view the whole way. Nine shapes stand along the road as pale, unlit models; from the near end they light one after another. Between RAM and SSD a tenth place stays empty: a faint pane of glass.",
           {
             "part": "p0302"
           }
         ],
         [
-          13.209,
-          "On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge; the glass pane catches the light and stays empty.",
+          13.2,
+          "On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge, the bottom step with the tape and its tag (6K YEARS) wholly in frame; the glass pane catches the light and stays empty.",
           {
             "part": "p0303"
           }
         ]
       ],
       "motion": [],
-      "onScreen": [
-        "WORKING",
-        "WAITING"
-      ],
+      "onScreen": [],
       "composition": "The strip sits directly under the core, as wide as the core. For the pull back, the road as in the scene before, the nine shapes evenly spaced, the glass pane between RAM and SSD.",
       "purpose": "Names the problem (waiting) and the promise (ten kinds, all of them).",
       "assumes": [
@@ -4113,5 +4100,284 @@
     "script": "",
     "voice": "af_heart",
     "speed": 0.82
+  },
+  "sequence": {
+    "notes": [
+      {
+        "id": "mwgzdq6ylhok",
+        "n": 1,
+        "start": 21.59,
+        "end": 22.12,
+        "text": "[layout] The big number runs into the hard disk: its last digits \"000×\" are hidden behind the disk and the road's far end, so it reads \"33 000 00…\". It is also mid-grey on cream and blurred. Put it wholly in the empty upper-left paper, ending well before the road (about x 5–42%, y 8–22%), or set it higher above the disk, so all of \"33,000,000×\" can be read. Keep it pale, but dark enough to read at a glance.\n[Area: x 15–61%, y 8–28% of the frame; covers road \"road\", hard-disk \"disk\", clock-card \"tag-ssd\", byte \"byte\", big-number \"times\"]",
+        "at": 1794695530714,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794695788572,
+          "reply": "I moved the big number to the left of the road and made it smaller (size 38, at x −360, z −826). In the wide view it sits wholly in the upper-left paper (about x 5–38%, y 5–20%), clear of the road and the disk. I set its ink darker (still pale) and its text to \"33,000,000×\"."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794695837435,
+            "text": "At 9 and 10.9 s the number sits wholly in the upper-left paper, clear of the road and the disk. It is pale but readable, and all digits plus the × show. At this size its commas render almost like dots (\"33.000.000×\"), but it still reads at a glance.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgzdschyv54",
+        "n": 2,
+        "start": 21.59,
+        "end": 22.12,
+        "text": "[layout] The three tags are stacked in one column against the road's right edge and overlap: 4 DAYS sits on the top of 6 MINUTES, and 1 YEAR is half hidden behind 4 DAYS. 1 YEAR is also the smallest card and blurred by the depth of field, though it is the payoff. Spread them into the empty lower-right as the plan asks, each level with its own object, with clear gaps between them. Keep 1 YEAR sharp and at least as large as the others.\n[Area: x 56–74%, y 14–57% of the frame; covers road \"road\", clock-card \"clock\", hard-disk \"disk\", clock-card \"tag-ram\", clock-card \"tag-ssd\", clock-card \"tag-disk\", big-number \"times\"]",
+        "at": 1794695533505,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794695790373,
+          "reply": "The wide view is now a higher, longer-lens framing (pitch 38°, lens 20). The three tags stand apart in a column on the right of the road, each level with its object, with clear gaps and no overlap. I scaled 1 YEAR up (1.4) and SSD (1.2) so they read as large as 6 MINUTES, and all three are sharp."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794695838487,
+            "text": "At 9 and 10.9 s the three tags stand in a column right of the road, each level with its object, with clear gaps and no overlap. 1 YEAR is sharp and as large as the others.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgzdue1anrm",
+        "n": 3,
+        "start": 17.59,
+        "end": 18.59,
+        "text": "[content] The tags give only the time (\"6 MINUTES\", \"4 DAYS\", \"1 YEAR\"). They never say which memory each belongs to. The plan's on-screen type is RAM · 6 MINUTES, SSD · 4 DAYS, HARD DISK · 1 YEAR. Add the memory's name to each card, above the time or before it. The real times under them (100 ns, 0.1 ms, 10 ms) are also too small to read: make them big enough to read at this size.\n[Area: x 56–74%, y 22–57% of the frame; covers road \"road\", clock-card \"clock\", hard-disk \"disk\", clock-card \"tag-ram\", clock-card \"tag-ssd\"]",
+        "at": 1794695536153,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794695785318,
+          "reply": "Every time tag now carries its memory's name in bold capitals in a band over the tiles (RAM, SSD, HARD DISK; and CACHE, VRAM, HBM, FIRMWARE, TAPE later in the shot). The real time under it (100 ns, 0.1 ms, 10 ms) is about twice as big and set darker, and reads clearly in the close-ups. I changed this in the clock-card part, so the 1 SECOND card shows its 0.3 ns bigger too."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794695833632,
+            "text": "Checked the close-ups at 3.6, 6.0 and 8.0 s and the wide view at 9 and 10.9 s. Each card is headed RAM, SSD or HARD DISK over its time, and 100 ns, 0.1 ms and 10 ms read clearly in the close-ups. In the wide view they are still small but legible.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgzdwivxpez",
+        "n": 4,
+        "start": 17.59,
+        "end": 18.59,
+        "text": "[motion] The camera holds almost the same view through the whole scene. When \"SSD\" and \"hard disk\" are spoken, the SSD is a thin blurred strip (about 12% × 3% of the frame) and the disk is a small blurred slab, so the viewer never sees what is being named. As the plan says, travel up the road and reach each stop on its word: RAM on \"memory\", SSD on \"SSD\", disk on \"hard\" (lid off, platter turning), each sharp and readable. Then pull back to the wide view of the whole road for the 33,000,000×.\n[Area: x 41–62%, y 15–35% of the frame; covers road \"road\", m2-ssd \"ssd\", hard-disk \"disk\", clock-card \"tag-ram\", clock-card \"tag-ssd\", byte \"byte\"]",
+        "at": 1794695538919,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794695786952,
+          "reply": "The camera now travels up the road. It reaches a close-up of the RAM on \"memory\", the SSD on \"SSD\" and the disk (lid off, platter turning) on \"hard\", holding on each until its tag lands. After \"year\" it pulls back to the wide view of the whole road for the 33,000,000×."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794695835836,
+            "text": "Looked at 1.2, 2.5, 3.6, 4.5, 5.2, 6.0, 6.9, 8.0, 9.0 and 10.9 s. The camera moves from the core to a sharp close-up of the RAM, where its tag lands by 3.6 s. It then moves on to the SSD (4.5–6 s, tag by 6 s) and to the open disk (6.9–8 s, tag by 8 s), then pulls back wide by 9 s. Each object is sharp and large when it is named.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgznb9x9nhn",
+        "n": 5,
+        "start": 0.2,
+        "end": 1.2,
+        "text": "[text] The card reads \"0.3 NS\". Capital NS is not the unit, and a viewer won't read it as nanoseconds. The same card later writes it \"0.3 ns\". Write the unit lowercase, \"0.3 ns\", or spell it out in the big tile (\"NANOSECOND\", with ⅓ or 0.3 in the small tile) so it matches the narration, \"a third of a nanosecond\".\n[Area: x 56–88%, y 38–62% of the frame; covers road \"road\", clock-card \"clock\"]",
+        "at": 1794695977941,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794696398582,
+          "reply": "The card now reads \"1/3\" in the number tile and \"NANOSECOND\" in the big tile, with \"0.3 ns\" small underneath. This matches \"a third of a nanosecond\". The card's display font has no lowercase letters, which is why the unit couldn't simply be written \"ns\" in the big tile."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794696433451,
+            "text": "At 0.2 s the card reads \"1/3 | NANOSECOND\" with \"0.3 ns\" small underneath. The unit is now lowercase and matches the narration, \"a third of a nanosecond\".",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgzncz5odfl",
+        "n": 6,
+        "start": 21.59,
+        "end": 22.12,
+        "text": "[text] The big number shows \"33.000.000×\", with periods. The last fix said it was set to \"33,000,000×\", but periods are what draws. This is an English video, so the separators must be commas: \"33,000,000×\". Check how the big-number part writes its text (its font or number formatting may be swapping them).\n[Area: x 5–39%, y 3–18% of the frame; covers road \"road\", big-number \"times\"]",
+        "at": 1794695980145,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794696400224,
+          "reply": "The text was already \"33,000,000×\". The number's baseline sat exactly on the paper, so the commas' tails were buried and only their dots showed. The big-number part now stands a little above the paper and draws each comma with a longer tail, so it reads 33,000,000×."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794696433575,
+            "text": "At 10.9 s the big number reads \"33,000,000×\". The commas show their tails and no longer look like periods.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgznf71qse4",
+        "n": 7,
+        "start": 26.62,
+        "end": 27.62,
+        "text": "[content] The working/waiting strip is a thin rod lying on the bare floor, left of and below the platform, far from the core. Its \"WORK\" and \"WAIT\" labels are a few pixels high and can't be read. The plan wants the strip directly under the core and as wide as it, on the platform: a short coral sliver marked WORKING, then a long pale stretch marked WAITING. Make it a flat band thick enough to see, with labels as large as the \"0.3 ns\" on the clock card.\n[Area: x 19–64%, y 80–90% of the frame; covers road \"road\", cache-chip \"cache\", time-strip \"strip\"]",
+        "at": 1794695983021,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794696401929,
+          "reply": "The strip now sits on the platform directly under the core, about as wide as it. It's a white band on a thin plate, tilted up toward the camera so it doesn't flatten to a line. The coral sliver is marked WORKING, and under it a long bracket reads WAITING, both lettered as large as the \"0.3 ns\" on the clock card. The time-strip part was rebuilt and given a tilt setting."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794696435141,
+            "text": "At 4.5 s the strip is a tilted band on the platform, directly in front of and under the core, about as wide as it. It has a coral sliver at the left, WORKING beneath that, and a long bracket marked WAITING. Both labels are easy to read.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgznhfjhvjq",
+        "n": 8,
+        "start": 30.12,
+        "end": 31.12,
+        "text": "[motion] Halfway through the pull-back, the camera swings low and close beside the staircase. Blank white step walls and their shadow fill about two thirds of the frame, and the models are small in the top right, so for about a second nothing reads. Keep the pull-back high and behind the stairs so the line of models stays in view the whole way, moving straight from the 6.5 s view to the 9.5 s one without the low swing.\n[Area: x 15–100%, y 0–100% of the frame; covers road \"road\", cache-chip \"cache\", ram-pair \"ram\", gpu-card \"vram\", hbm-package \"hbm\"]",
+        "at": 1794695985919,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794696403380,
+          "reply": "The camera now moves straight from the 6.5 s view to the 9.5 s one, with a raised point at 8 s so it stays above the stairs as they rise. The low, close swing is gone: the core and the line of models stay in view the whole way."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794696436882,
+            "text": "I looked at 6.5, 7.3, 8, 8.7 and 9.5 s. The pull-back stays high and behind the stairs, and the core and the line of models stay in view the whole way. The low, close swing is gone. Around 7.3–8.7 s the top frame edge briefly cuts off the \"1 SECOND\" card. It's minor and passes during the move.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgznjkwxfsi",
+        "n": 9,
+        "start": 36.97,
+        "end": 37.02,
+        "text": "[text] The TAPE tag's number tile shows squashed, unreadable glyphs before \"YEARS\". The other eight tags all show one clear digit. Give it a short value that fits the tile at the same digit size as the others (e.g. \"1K\" or a single figure with the unit word carrying the rest), so it reads like \"1 YEAR\" next to it.\n[Area: x 74–83%, y 79–91% of the frame; covers road \"road\", hard-disk \"disk\", tape-cart \"tape\", clock-card \"tag-disk\", clock-card \"tag-tape\"]",
+        "at": 1794695988704,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794696404938,
+          "reply": "The TAPE tag now reads \"6K YEARS\", which keeps the value the narration says, six thousand years. Its number tile is a bit wider (a new numw setting on the clock card), so \"6K\" stands at the same digit size as the other tags."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794696438211,
+            "text": "At 14.9 s the TAPE tag reads \"6K YEARS\", with the digits the same size as on the other tags. It's no longer squashed, and the value matches the narration.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwgznlorusfy",
+        "n": 10,
+        "start": 36.97,
+        "end": 37.02,
+        "text": "[layout] In the closing wide view, the bottom frame edge cuts off the tape cartridge and its step. The tape is the end of the line (\"from a core to a tape cartridge\"). Frame the stairs so the whole bottom step, with the tape and its tag, sits inside the frame with a margin. There is empty paper top right to move into: shift the view down and right a little, or pull back slightly.\n[Area: x 70–88%, y 84–100% of the frame; covers road \"road\", hard-disk \"disk\", tape-cart \"tape\", clock-card \"tag-tape\"]",
+        "at": 1794695991435,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794696406275,
+          "reply": "In the closing wide view the camera pulls back slightly and its aim moves down the stairs. The whole bottom step, with the tape and its tag, now sits inside the frame with a margin, and the clock card at the top still shows."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794696439287,
+            "text": "At 14.9 s the whole bottom step, the tape cartridge and its tag all sit inside the frame with a margin below. The clock card at the top of the stairs is still in view.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwh175ymksqd",
+        "n": 11,
+        "start": 18.042,
+        "end": 18.083,
+        "text": "ghost shadow from something is not visible\n[Area: x 29–38%, y 42–64% of the frame; frame 433 at 24 fps; covers hard-disk \"disk\"; take the-clock@ch]",
+        "at": 1794698583790,
+        "done": {
+          "at": 1794699899274,
+          "reply": "It was a shadow-map artifact, not a real object: VSM shadows bled a band out past the disk's walls. The look now uses PCF shadows, which cast only what is there; the band is gone and the rest of the light looks the same."
+        }
+      },
+      {
+        "id": "mwh1d2tn6oji",
+        "n": 12,
+        "start": 9.958,
+        "end": 10,
+        "text": "use flip like animation as this item intended used in real world\n[Area: x 64–97%, y 36–68% of the frame; frame 239 at 24 fps; covers road \"road\", clock-card \"clock\"; take the-clock@ch]",
+        "at": 1794698859659,
+        "done": {
+          "at": 1794699899274,
+          "reply": "The card now flips like a real split-flap: each tile is cut at the hinge, the top flap falls forward (slow off the hinge, fast at the end, a small bounce) showing the old top, its back lands with the new bottom, and the new top waits behind it."
+        }
+      },
+      {
+        "id": "mwh1jg4tbdhq",
+        "n": 13,
+        "start": 29.667,
+        "end": 29.708,
+        "text": "components on top of ladder planes moving with jittering\n[Area: x 25–64%, y 15–53% of the frame; frame 712 at 24 fps; covers road \"road\", cpu \"core\", cache-chip \"cache\", ram-pair \"ram\"; take the-clock@ch]",
+        "at": 1794699156845,
+        "done": {
+          "at": 1794699899274,
+          "reply": "The parts on the stairs followed keys sampled every 0.32 s joined by straight lines while the steps rose on a smooth curve, so they drifted and kinked. Each part now rises on its step's own eased curve; they stay within 0.003 of their step."
+        }
+      },
+      {
+        "id": "mwh1jv01g9kj",
+        "n": 14,
+        "start": 34.333,
+        "end": 34.375,
+        "text": "what is this component why no label\n[Area: x 45–52%, y 45–55% of the frame; frame 824 at 24 fps; covers road \"road\", hbm-package \"hbm\", bios-chip \"firmware\", glass-pane \"glass\"; take the-clock@ch]",
+        "at": 1794699176113,
+        "done": {
+          "at": 1794699899274,
+          "reply": "It is the empty place for the tenth kind, virtual memory, which the 'virtual' scene names later. It now has a tag like the others that teases it: TENTH, with ? ??? for its time."
+        }
+      },
+      {
+        "id": "mwh1ko6g0vbf",
+        "n": 15,
+        "start": 36.75,
+        "end": 36.792,
+        "text": "tape shoudl be more regognazible\n[Area: x 68–78%, y 81–92% of the frame; frame 882 at 24 fps; covers road \"road\", hard-disk \"disk\", tape-cart \"tape\", clock-card \"tag-tape\"; take the-clock@ch]",
+        "at": 1794699213928,
+        "done": {
+          "at": 1794699899274,
+          "reply": "The cartridge now has a smoked window on top over the brown wound reel and its white hub, a small curl of brown leader tape out of its door onto the step, and an LTO barcode label (000042L9)."
+        }
+      }
+    ],
+    "lastNote": 15
+  },
+  "review": {
+    "findings": [],
+    "revision": 3
   }
 }
