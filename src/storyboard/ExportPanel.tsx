@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
+import { exportFrameSheets, sheetsApi, type SheetsExport, type SheetsProgress } from './frame-sheets.ts';
 import { drawnInLook } from './sketches/index.ts';
 import { show3d } from './features.ts';
 import { activeTake, fpsOf, frameOf, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
@@ -46,8 +47,8 @@ interface Settings {
   subtitles: boolean;
   music: boolean;
   effects: boolean;
-  /** The whole video, the scene open in the board, or a run of scenes picked below. */
-  range: 'all' | 'scene' | 'scenes';
+  /** The whole video, a chapter (the open scene's, or one picked below), the scene open in the board, or a run of scenes picked below. */
+  range: 'all' | 'chapter' | 'scene' | 'scenes';
   /** Blur what moves, as a film camera does: several samples a frame, so slower to export. */
   motionBlur: boolean;
   /** A copy to share for review: scene, title, time and narration drawn on every frame. */
@@ -87,19 +88,35 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   const controller = useRef<AbortController | null>(null);
   /** The first and last scene of a 'scenes' range, both included; it starts at the scene open in the board. */
   const [span, setSpan] = useState<[number, number]>([index, index]);
+  /** The chapter of a 'chapter' range: it starts at the open scene's. */
+  const [chapter, setChapter] = useState(doc.scenes[index]?.chapter ?? '');
+  /** Key-frame sheets for a review (frame-sheets.ts): the run going, its exports, and the one shown. */
+  const [sheets, setSheets] = useState<{ progress: SheetsProgress | null } | null>(null);
+  const [sheetsError, setSheetsError] = useState('');
+  const [sheetsList, setSheetsList] = useState<SheetsExport[]>([]);
+  const [sheetsShown, setSheetsShown] = useState<SheetsExport | null>(null);
+  const sheetsController = useRef<AbortController | null>(null);
 
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* a convenience */ } }, [settings]);
   // A Short's exports are listed with it, in the Shorts workspace.
   const reload = () => videoApi.list(doc.id).then(f => setFiles(f.filter(x => !x.name.startsWith(`${doc.id}-short-`)))).catch(() => undefined);
-  useEffect(() => { reload(); }, [doc.id]);
-  useEffect(() => () => controller.current?.abort(), []);
+  const reloadSheets = () => sheetsApi.list(doc.id).then(setSheetsList).catch(() => undefined);
+  useEffect(() => { reload(); reloadSheets(); }, [doc.id]);
+  useEffect(() => () => { controller.current?.abort(); sheetsController.current?.abort(); }, []);
 
   const set = (change: Partial<Settings>) => setSettings(s => ({ ...s, ...change }));
   const size = shaped(SIZES.find(s => s.id === settings.size) ?? SIZES[2], doc);
   const scene = doc.scenes[index], produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const last = doc.scenes.length - 1;
   const first = Math.min(span[0], last), final = Math.min(Math.max(span[1], first), last);
-  const [from, to] = settings.range === 'scene' ? [scene.start, scene.end] : settings.range === 'scenes' ? [doc.scenes[first].start, doc.scenes[final].end] : [0, doc.duration];
+  const chapters = doc.chapters.filter(c => doc.scenes.some(s => s.chapter === c.id));
+  const chapterId = chapters.some(c => c.id === chapter) ? chapter : scene.chapter;
+  /** The range as scenes, first and last included. */
+  const [a, b] = settings.range === 'scene' ? [index, index] : settings.range === 'scenes' ? [first, final]
+    : settings.range === 'chapter' ? [doc.scenes.findIndex(s => s.chapter === chapterId), doc.scenes.findLastIndex(s => s.chapter === chapterId)] : [0, last];
+  const [from, to] = settings.range === 'all' ? [0, doc.duration] : [doc.scenes[a].start, doc.scenes[b].end];
+  /** The range in a file name: the board, then the stretch. */
+  const stretch = settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : settings.range === 'scenes' ? `${doc.id}-${pad2(first + 1)}-${pad2(final + 1)}` : settings.range === 'chapter' ? `${doc.id}-ch-${chapterId}` : doc.id;
   const hasTrack = dub ? dub.spoken : voiceTrackMatches(doc, voice?.manifest, { settings: false });
   const withVoice = settings.voice && hasTrack;
   const hasMusic = !!sound?.manifest?.music;
@@ -110,7 +127,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   // A Blender draft is rendered small: scaled up into a bigger export it goes soft.
   const drafts = takes.filter(t => t && (t.width < size.width || t.height < size.height)).length;
   const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice || withMusic || withEffects ? (settings.quality === 'low' ? 96_000 : 192_000) : 0)) / 8 * (to - from);
-  const busy = !!running;
+  const busy = !!running || !!sheets;
 
   const run = async (mode: Mode) => {
     setErrors(e => ({ ...e, [mode]: '' }));
@@ -125,7 +142,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: mode === '3d', subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
         // The mode stays last before the date: the file list reads it from there.
-        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : settings.range === 'scenes' ? `${doc.id}-${pad2(first + 1)}-${pad2(final + 1)}` : doc.id}${dub ? `-${dub.id}` : ''}${settings.review ? '-review' : ''}-${named}`,
+        label: `${stretch}${dub ? `-${dub.id}` : ''}${settings.review ? '-review' : ''}-${named}`,
         ...(dub && { dub: dub.id }),
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
@@ -138,6 +155,39 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
       setRunning(null);
       controller.current = null;
     }
+  };
+
+  const runSheets = async () => {
+    setSheetsError('');
+    const abort = new AbortController();
+    sheetsController.current = abort;
+    setSheets({ progress: null });
+    try {
+      // drawn as the 2D video is: in the look it is produced in, when it has one and it is wanted
+      const flat = settings.look2d && produced ? drawnInLook(doc, produced, { video: true }) : doc;
+      const made = await exportFrameSheets(flat, { first: a, last: b, label: `${stretch}${dub ? `-${dub.id}` : ''}`, ...(dub && { dub: dub.id }) },
+        { signal: abort.signal, onProgress: progress => setSheets({ progress }) });
+      setSheetsShown(made);
+      reloadSheets();
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setSheetsError((e as Error).message);
+    } finally {
+      setSheets(null);
+      sheetsController.current = null;
+    }
+  };
+  const reveal = (x: SheetsExport) => sheetsApi.reveal(x.name).catch(e => alert((e as Error).message));
+  const removeSheets = async (x: SheetsExport) => {
+    if (!confirm(`Delete ${x.name}?`)) return;
+    try {
+      await sheetsApi.remove(x.name);
+      if (sheetsShown?.name === x.name) setSheetsShown(null);
+      reloadSheets();
+    } catch (e) { alert((e as Error).message); }
+  };
+  const sheetsSummary = (x: SheetsExport) => {
+    const n = x.files.filter(f => f.name.endsWith('.jpg')).length;
+    return `${n} ${n === 1 ? tr('sheet') : tr('sheets')} · ${mb(x.files.reduce((t, f) => t + f.bytes, 0))} · ${new Date(x.created).toLocaleString(lang)}`;
   };
 
   const remove = async (f: VideoFile) => {
@@ -247,9 +297,18 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
             <span className="field-label">{tr('Range')}</span>
             <div className="seg-btns" role="radiogroup" aria-label={tr('Range')}>
               <button role="radio" aria-checked={settings.range === 'all'} disabled={busy} onClick={() => set({ range: 'all' })}>{tr('Whole video ·')} {timecode(doc.duration)}</button>
+              <button role="radio" aria-checked={settings.range === 'chapter'} disabled={busy} onClick={() => set({ range: 'chapter' })}>{tr('Chapter')}</button>
               <button role="radio" aria-checked={settings.range === 'scene'} disabled={busy} onClick={() => set({ range: 'scene' })}>{tr('Scene')} {pad2(index + 1)} · {scene.end - scene.start} s</button>
               <button role="radio" aria-checked={settings.range === 'scenes'} disabled={busy} onClick={() => set({ range: 'scenes' })}>{tr('Scenes')}</button>
             </div>
+            {settings.range === 'chapter' && (
+              <div className="export-span">
+                <select aria-label={tr('Chapter')} value={chapterId} disabled={busy} onChange={e => setChapter(e.target.value)}>
+                  {chapters.map((c, i) => <option key={c.id} value={c.id}>{i + 1}. {c.title}</option>)}
+                </select>
+                <span className="hint">{tr('scenes')} {pad2(a + 1)}–{pad2(b + 1)} · {timecode(to - from)}</span>
+              </div>
+            )}
             {settings.range === 'scenes' && (
               <div className="export-span">
                 {/* Moving one end past the other moves the other with it, so the range is never empty. */}
@@ -278,6 +337,48 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
           <p className="hint">{SECTION['2d'].about}</p>
           {lookCheck}
           {exportButton('2d', false)}
+        </div>
+
+        <div className="export-mode" id="export-sheets">
+          <h3>{tr('Key frames for a review')}</h3>
+          <p className="hint">{tr('One image per scene in the range: up to 16 frames where the picture changes, one where it holds still, each with its time. The narration goes beside them as narration.txt, naming the frames on screen while each line plays. Hand both to another model for a visual review. Drawn as the 2D video is.')}</p>
+          <div className="actions">
+            {sheets
+              ? <button className="go stop" onClick={() => sheetsController.current?.abort()}>{tr('Cancel')}</button>
+              : <button className="go" onClick={runSheets} disabled={busy} title={running ? tr('Another export is running') : undefined}>{tr('Export key frames')} · {b - a + 1} {b === a ? tr('scene') : tr('scenes')}</button>}
+            <span className="hint">{tr('JPEG per scene + narration.txt')} · {timecode(from)}–{timecode(to)}</span>
+          </div>
+          {sheets?.progress && (
+            <div className="progress" role="status">
+              <div className="bar"><i style={{ width: `${(sheets.progress.scene - (sheets.progress.phase === 'sampling' ? 1 : 0.5)) / sheets.progress.scenes * 100}%` }} /></div>
+              <span className="hint">{tr('Scene')} {sheets.progress.scene} {tr('of')} {sheets.progress.scenes} · {sheets.progress.id} · {sheets.progress.phase === 'sampling' ? tr('finding where it changes') : tr('drawing its sheet')}</span>
+            </div>
+          )}
+          {sheetsError && <p className="error">{sheetsError}</p>}
+          {sheetsShown && (
+            <div className="sheets-out">
+              <div className="actions">
+                <button className="go" onClick={() => reveal(sheetsShown)}>{tr('Open folder')}</button>
+                {sheetsShown.files.filter(f => f.name.endsWith('.txt')).map(f => <a key={f.name} href={f.url} target="_blank" rel="noreferrer">{f.name}</a>)}
+                <span className="hint mono">{tr('renders/frame-sheets/')}{sheetsShown.name} · {sheetsSummary(sheetsShown)}</span>
+              </div>
+              <ul className="sheet-thumbs">{sheetsShown.files.filter(f => f.name.endsWith('.jpg')).map(f => (
+                <li key={f.name}><a href={f.url} target="_blank" rel="noreferrer" title={f.name}><img src={f.url} alt={f.name} loading="lazy" /></a></li>
+              ))}</ul>
+            </div>
+          )}
+          {!!sheetsList.length && (
+            <details className="runs">
+              <summary>{tr('Key frame exports (')}{sheetsList.length})</summary>
+              <ol className="video-list">{sheetsList.map(x => (
+                <li key={x.name} className={sheetsShown?.name === x.name ? 'on' : undefined}>
+                  <button type="button" className="quiet" onClick={() => setSheetsShown(x)} aria-pressed={sheetsShown?.name === x.name}>{sheetsShown?.name === x.name ? tr('Shown') : tr('Show')}</button>
+                  <span className="mono">{x.name}</span> <span className="when">{sheetsSummary(x)}</span>
+                  <span className="row-actions"><button type="button" className="quiet" onClick={() => reveal(x)}>{tr('Open folder')}</button><button type="button" className="quiet" onClick={() => removeSheets(x)} disabled={busy}>{tr('Delete')}</button></span>
+                </li>
+              ))}</ol>
+            </details>
+          )}
         </div>
 
         {show3d() && <div className="export-mode" id="export-3d">

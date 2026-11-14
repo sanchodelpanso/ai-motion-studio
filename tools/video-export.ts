@@ -83,6 +83,12 @@ export async function scriptCues(board: string, cut: Awaited<ReturnType<typeof c
 const voiced = (cut: Awaited<ReturnType<typeof currentProgram>>, segments?: VideoRequest['segments']) => cut.dub ? dubSpokenWhole(cut.play, cut.dub, cut.voice)
   : segments?.length ? voiceTrackMatchesIn(cut.doc, cut.voice, segments) : voiceTrackMatches(cut.doc, cut.voice, { settings: false });
 
+/** The narration as the cut speaks it, on the video's own times (a dub's, with `dub`); null while the voice-over is not current. */
+export async function voicedCues(board: string, dub?: string): Promise<Cue[] | null> {
+  const cut = await currentProgram(board, undefined, dub).catch(() => null);
+  return cut && cut.program.clips.length && voiced(cut) ? scriptCues(board, cut, 0, cut.play.duration) : null;
+}
+
 /** How long a video runs: its stretches end to end, or from–to. */
 const lengthOf = (r: VideoRequest) => r.segments?.length ? r.segments.reduce((n, g) => n + g.to - g.from, 0) : r.to - r.from;
 

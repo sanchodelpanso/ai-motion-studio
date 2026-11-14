@@ -5,7 +5,8 @@ import type { Plugin } from 'vite';
 import type { VideoRequest } from '../src/voice/api.ts';
 import { serveFile } from './serve-file.ts';
 import { appendVideo, cancelVideo, finishVideo, listVideos, startVideo, VIDEO_DIR } from './video-export.ts';
-import { readBody, reply, sameOrigin } from './http.ts';
+import { listSheets, removeSheets, revealSheets, saveSheetFile, sheetPath, startSheets } from './frame-sheets.ts';
+import { readBinaryBody, readBody, reply, sameOrigin } from './http.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const FILE = /^[a-z0-9][a-z0-9_.-]{0,120}\.(mp4|srt)$/;
@@ -19,6 +20,13 @@ const FILE = /^[a-z0-9][a-z0-9_.-]{0,120}\.(mp4|srt)$/;
  *   GET  /api/video/files?board=<name>  exported videos, newest first
  *   GET  /api/video/file/<name>         an exported .mp4 or .srt from renders/video/
  *   DELETE /api/video/file/<name>.mp4   delete an exported video, and its .srt
+ * Key-frame sheets for a visual review (tools/frame-sheets.ts): the page draws them, this side keeps them.
+ *   POST /api/video/sheets/start                {board, label, dub?} → {folder, cues} (cues null without a current voice-over)
+ *   GET  /api/video/sheets?board=<name>         its exports, newest first
+ *   PUT  /api/video/sheets/<folder>/<file>      a sheet (.jpg) or the narration (.txt), written whole
+ *   GET  /api/video/sheets/<folder>/<file>
+ *   POST /api/video/sheets/<folder>/reveal      open the folder in the Finder
+ *   DELETE /api/video/sheets/<folder>
  */
 export function videoApi(): Plugin {
   return {
@@ -29,6 +37,28 @@ export function videoApi(): Plugin {
         if (!url.startsWith('/api/video/')) return next();
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {
+          if (url === '/api/video/sheets/start' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: unknown; label?: unknown; dub?: unknown };
+            if (typeof body.board !== 'string' || !BOARD.test(body.board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            return reply(res, 200, await startSheets(body.board, typeof body.label === 'string' ? body.label : body.board, typeof body.dub === 'string' ? body.dub : undefined));
+          }
+          if (url === '/api/video/sheets' && req.method === 'GET') {
+            const board = new URLSearchParams(query ?? '').get('board') ?? '';
+            return reply(res, 200, BOARD.test(board) ? await listSheets(board) : []);
+          }
+          const sheets = /^\/api\/video\/sheets\/([^/]+)(?:\/([^/]+))?$/.exec(url);
+          if (sheets) {
+            const folder = decodeURIComponent(sheets[1]), file = sheets[2] && decodeURIComponent(sheets[2]);
+            if (!file && req.method === 'DELETE') { await removeSheets(folder); return reply(res, 200, { ok: true }); }
+            if (file === 'reveal' && req.method === 'POST') { revealSheets(folder); return reply(res, 200, { ok: true }); }
+            if (file && req.method === 'PUT') return reply(res, 200, await saveSheetFile(folder, file, await readBinaryBody(req, 30_000_000)));
+            if (file && (req.method === 'GET' || req.method === 'HEAD')) {
+              const full = sheetPath(folder, file);
+              if (!existsSync(full)) return reply(res, 404, { error: 'No such sheet.' });
+              return await serveFile(req, res, full, file.endsWith('.jpg') ? 'image/jpeg' : 'text/plain; charset=utf-8');
+            }
+            return reply(res, 404, { error: 'Not found' });
+          }
           if (url === '/api/video/start' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as Partial<VideoRequest>;
             if (typeof body.board !== 'string' || !BOARD.test(body.board)) return reply(res, 400, { error: 'Say which storyboard.' });

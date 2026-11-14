@@ -469,6 +469,9 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .export-mode .check { justify-self: start; }
 .sb .video-out { display: grid; gap: 10px; }
 .sb .video-out video { width: 100%; max-width: 860px; border-radius: 8px; background: #000; aspect-ratio: var(--frame-aspect, 16 / 9); }
+.sb .sheets-out { display: grid; gap: 10px; }
+.sb .sheet-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-width: 860px; }
+.sb .sheet-thumbs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 6px; background: var(--panel2); }
 .sb a.go { text-decoration: none; color: var(--ground); display: inline-block; }
 .sb .seg-btns button:disabled, .sb .icon-btn:disabled, .sb .go:disabled, .sb .quiet:disabled { opacity: .45; cursor: default; }
 
