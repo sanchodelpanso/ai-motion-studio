@@ -105,7 +105,9 @@ function build(p) {
     U.mcells.push(row);
   }
   const ring28 = (col) => ink(28, 28, (c, W, H) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 4); c.stroke(); }, { ppu: 10, lit: false, state: 1 });
-  U.flipRings = [6, 7].map(j => { const r = ring28(K.RING); r.position.set(__mMX(j) - mx, 17, __mMZ(__mLIKES) - __mZD - __mBD / 2); r.visible = false; data.add(r); return r; });
+  // the two cells about to change, lit softly from inside rather than ringed (comment 252)
+  const glow40 = () => ink(40, 40, (c, W, H) => zoneLight(c, 7, 7, W - 14, H - 14, 4, 1), { ppu: 10, lit: false, state: 1 });
+  U.flipRings = [6, 7].map(j => { const r = glow40(); r.position.set(__mMX(j) - mx, 17, __mMZ(__mLIKES) - __mZD - __mBD / 2); r.visible = false; data.add(r); return r; });
   // scene 6: the flipped cell of LOAD's row, ringed red
   U.badRing = ring28(K.RED); U.badRing.position.set(__mMX(__mBADJ) - mx, 17, __mMZ(0) - mz); U.badRing.visible = false; mem.add(U.badRing);
   // the list running on: the PROGRAM block grows from row 0x04 over the free rows, then on, and its rows fill with cells
@@ -147,6 +149,8 @@ function build(p) {
   // the wires on the die, gold like the buses: they grow with the diagram
   const onDie = (pts) => pts.map(([x, y, z]) => [x - cpu.position.x, y, z - cpu.position.z]);
   for (const w of [__mWD, __mWD2, __mWA, __mWB, __mWR]) __mStrip(cpu, onDie(w), 3);
+  // (comment 250, 2026-11-15) off the registers' edge: down the board beside them, onto their face between R0 and R1, into
+  // R1 from above at its right end, clear of R1's wires to and from the ALU (they leave its right end at z 52 and 70)
   // (comments 229, 230) the decoder's register field to R1: a short flex ribbon of three traces, from under the field across
   // the gap (over the data bus) onto the registers, down their right edge and into R1; it lights when R1 is chosen
   // (comment 235) as three gold traces on the board: from under the field to the control unit's front, down its face to
@@ -154,7 +158,7 @@ function build(p) {
   { const sel = new THREE.Group(); cpu.add(sel); U.selT = []; U.selP = [];
     const yT = 26.4, yP = 12.4, zCU = -69.6, zRG = -40.4;
     for (const o of [-3, 0, 3]) {
-      const x = 254 + o, a = onDie([[x, yT, -78], [x, yT, zCU], [x, yP, zCU], [x, yP, -61]]), b = onDie([[x, yP, -49], [x, yP, zRG], [x, yT, zRG], [x, yT, 56 + o], [247, yT, 56 + o]]);
+      const x = 277 + o, zt = 37 + o, a = onDie([[x, yT, -78], [x, yT, zCU], [x, yP, zCU], [x, yP, -61]]), b = onDie([[x, yP, -49], [x, yP, zt], [260.6, yP, zt], [260.6, yT, zt], [237 + o, yT, zt], [237 + o, yT, 45]]);
       U.selT.push(...__mPath(sel, a, 1.5), ...__mPath(sel, b, 1.5)); U.selP.push(a, b);
       for (const z of [-61, -49]) { const v = cyl(1.9, .5, K.GOLD, 16); v.material = pinMat(); const [vx, , vz] = onDie([[x, 0, z]])[0]; v.position.set(vx, yP - .1, vz); sel.add(v); }
     } }

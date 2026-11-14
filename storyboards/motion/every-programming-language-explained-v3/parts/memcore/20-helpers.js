@@ -40,7 +40,9 @@ function __mLight(pool, R, at) {
 function __mCell() { return __shared('mcell', () => rbox(22, 5, 22, __mK.OFF, { r: 2, bevel: .6 }).geometry); }
 // a row being read or written: a frame round its address and cells, clear of the cells and of the rail
 function __mRowRing(c, x, z, w, col) {
-  c.beginPath(); c.roundRect(x, z - 16, w, 32, 5); c.lineWidth = 3; c.strokeStyle = col || __mK.RING; c.stroke();
+  // the highlight (no colour given) is a soft light from inside the row (comment 252); a state's colour (right, wrong) stays a ring
+  if (!col || col === __mK.RING) { zoneLight(c, x, z - 16, w, 32, 5, 1); return; }
+  c.beginPath(); c.roundRect(x, z - 16, w, 32, 5); c.lineWidth = 3; c.strokeStyle = col; c.stroke();
 }
 // a print facing the camera's side (+z), its top up: names on the front faces of parts
 function __mFront(w, h, draw, ppu) { const m = ink(w, h, draw, { ppu: ppu || 10, lit: false, state: null }); m.rotation.x = Math.PI / 2; return m; }
