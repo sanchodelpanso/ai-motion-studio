@@ -13,7 +13,8 @@ function update(g, p, ch) {
   // ── opening: the memory chips and the processor's lid lift a little and slide off sideways, out of the frame ──
   // no outlines (comment 224): a part being looked at lifts a little instead
   U.mring.forEach(r => { r.visible = false; }); reink(U.lidRing, null);
-  const lookM = memhi > .5 && mopen < .1 ? 1 : 0, lookC = cpuhi > .5 && copen < .08 ? 1 : 0;
+  // (comment 248) the lift eases off as the part opens, never on or off in one frame
+  const lookM = __mC(memhi) * (1 - __mE(__mW(mopen, 0, .12))), lookC = __mC(cpuhi) * (1 - __mE(__mW(copen, 0, .1)));
   // (a chip in the air casts no shadow: nothing grey is left on the board behind it)
   // (comment 226) the memory stick is there from the start; its three chips lift away one after another, tilting a
   // little, and the rows are under them: the cells rise, the addresses come up
