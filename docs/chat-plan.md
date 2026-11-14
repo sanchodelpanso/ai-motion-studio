@@ -43,7 +43,8 @@ things, get it done. Built on 17 October 2026.
 | `sketch` | at once, can be taken back | a concept still drawn with canvas code in the storyboard's look, saved as an asset (`illustration`, PNG) so a scene can `pic()` it. The chat shows it, and its code is kept in the chat's folder |
 | `set_stills` | at once, can be taken back | what a scene shows in the Images view: a sketch of the chat's held for the scene, pictures drawn from sketch code at each beat (saved as JPEGs in the board's stills folder), or none (`POST …/stills/place`). Take back puts the scene's earlier stills back; their files are kept for that. The first change in an answer saves the stills shown before it as a version (`POST …/stills/versions/save`, which the chat may also call at once), to show again from the Images view |
 | `api` POST to a route ending in `/cancel`, `/stop` or `/pause` | at once | stopping a run: it spends nothing |
-| `api` POST/PUT/PATCH/DELETE | **waits for the creator's OK** | anything else: runs that spend (drawing, connecting, voice, asset search, regeneration, export) and deletes. The request must be a route the docs name. Approving it runs it in the API process, and what came back is noted in the chat |
+| `api` POST/PUT/PATCH/DELETE | **waits for the creator's OK** | anything else: runs that spend (voice, asset search, regeneration, export) and deletes. The request must be a route the docs name. Approving it runs it in the API process, and what came back is noted in the chat. Runs that draw with agents of their own are refused outright (see *No drawing agents* below) |
+| `commit`, `versions` | at once, can be taken back | the storyboard's files applied to the app, and the versions they make (see *The storyboard as files* below) |
 
 **Scenes and chapters** (splitting, merging, adding, dropping or moving scenes; adding, splitting, merging, renaming or
 reordering chapters) are the planner's work, not `edit_scene`'s. The chat writes the planner a brief and asks for
@@ -65,10 +66,50 @@ Every small change is listed under its answer with **Take back**. Each request w
 to `POST /api/chat/<scope>/<chat>/run`, which runs it at once in the API process; only deleting (`DELETE`, or a
 route ending in `/delete` or `/remove`) still waits. A 2D run a request starts, approved or run by itself, is
 followed to its end from the chat's `runs.json`, so a restarted API follows it on, and its end is noted in the
-chat once no answer is being written. In a chat that runs by itself, that note also wakes a new answer, which reads
-what happened since its last one and takes the next step: asked for a whole chapter, it draws the chapter's scenes
-in one run, then connects the cuts, then reports. It stops when it starts nothing more, or after 12 answers since
+chat once no answer is being written (the chat no longer starts drawing runs; the creator's, a plan revision, a
+voice and a look drawing are followed). In a chat that runs by itself, that note also wakes a new answer, which reads
+what happened since its last one and takes the next step. It stops when it starts nothing more, or after 12 answers since
 the creator's last message.
+
+## The storyboard as files (14 November 2026)
+
+A chat on Claude works on its storyboard the way Claude Code works on a repository: as files it reads and edits, then
+commits. Before each answer `tools/chat/workspace.ts` writes the board out to `renders/workspaces/<board>/files/`
+(files the chat changed and did not commit are left as they are), and the Claude CLI runs with that folder as its
+working directory and its own file tools (`Read`, `Edit`, `Write`, `Glob`, `Grep`; `Edit(./**)` lets it write inside
+the folder and nowhere else).
+
+| File | What it is | A commit of it |
+|---|---|---|
+| `plan/scenes/NN-<scene>.json` | a scene's plan, the fields `edit_scene` takes | a plan revision (`POST …/edit`) |
+| `stills/<scene>.js` | the code the scene's stills are drawn from | the stills drawn again at their moments and in their look |
+| `look/style.js` | the video's look as its parts draw on it (P, LOOK, helpers) | the video's own look (`POST …/motion/look/own`); a library look it started from is never changed |
+| `motion/types/<type>.js` + `.json` | a board part's code and description | code checked on its specimen sheet (`…/motion/code`); a new pair is a new part (`…/motion/type/new`); the .json's about and channels via `…/motion/type` |
+| `motion/graph/<scene>@<take>.json` | a take's graph (instances, clips, length, transition) | diffed into ops (`…/motion/ops`); a new file is a new take (`…/motion/take`, checked like the sequence agent's) |
+| `motion/takes/<take>/<type>.js`, `overlay.js` | a take's own part, a 3D take's overlay | as `edit_motion` code and overlay |
+| `scenes/<scene>.js`, `shared/<id>.js` | a canvas look's scenes and shared code | as `edit_drawing` and `edit_shared` |
+| `README.md`, `GRAPH.md`, `voice/<scene>.txt` | the guide, the graph format, each scene's numbered words with times | read-only, never committed |
+
+`commit {message}` applies each changed file through the same routes and checks the old tools used. A file that
+fails stays changed with the reason; one the app changed since it was written is refused; `discard` puts files back.
+Each applied file is also a chat change (Take back works as before), and the commit is a version in
+`renders/workspaces/<board>/meta/` (`versions.jsonl`, texts in `blobs/`): `versions` lists, shows and reverts them.
+The old tools stay for what a file cannot do: fork, copy, vector, measure, stills from an asset, 3D stills.
+
+## No drawing agents (14 November 2026)
+
+The chat changes code directly; it never hands a scene, a part or a look to agents that work without its stills and
+the conversation. `agentRun` in `mcp/chat-server.ts` refuses, from the `api` tool, `…/motion/write`, `write-many`,
+`components`, `component` and `produce`, 2D runs (`…/look2d`, `…/look2d/resume`) and look runs (`/api/library/looks`
+with board/mix/deck, and `…/sketch`, `propose`, `add`, `teach`, `palettes`, `build3d`). The creator can still start
+any of them from the app. The guide's flow for a scene is: a still in code → the look's helpers, the parts and the
+graph written in the files in one pass, ported from the still's code → commit → look_at beside the stills → play.
+What the video draws more than once goes into `look/style.js` or a board part once, so later scenes reuse it.
+
+Why: on *The Blind Photographer of Berlin* scene 1 (13 November) about $12 of $25 went on work thrown away: the
+stills were rewritten as sketches for a look run, the look's 21-minute showcase, and a component job whose parts
+drifted from the stills because it got only one-line descriptions of them. Porting the stills' code by hand worked
+the first time.
 
 ## How a turn runs
 
