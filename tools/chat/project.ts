@@ -3,8 +3,9 @@
 // folder), no copy and no translation (docs/chat-agent-plan.md, step 3). What it changes is live at once; the app's
 // versions keep it: the folder as it was when a turn began, and what the turn changed, however it changed it.
 //
-//   .studio/   read-only, written before each turn: README.md (the folder and the commands), GRAPH.md, voice/<scene>.txt,
-//              plan/NN-<scene>.json (each scene's plan as edit_scene takes it)
+//   .studio/   read-only, written before each turn: README.md (what is in it), MAP.md, GRAPH.md, voice/<scene>.txt,
+//              plan/NN-<scene>.json (each scene's plan as edit_scene takes it), guide/<topic>.md (the rest of the guide
+//              by topic, prompt.ts guideTopics: read when a task calls for one, so the prompt each step re-reads is short)
 //   .scratch/  the chat's own: frames, probes, scripts; never part of a version
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -89,12 +90,22 @@ export async function revertVersion(board: string, id: string, chat?: string): P
 /** The parts and takes some files of the folder belong to, by name (for a check of what a change touched). */
 export const namesOf = (paths: string[]) => [...new Set(paths.flatMap(p => { const m = /^(parts|takes)\/([^/]+)\//.exec(p); return m ? [m[2]] : []; }))];
 
-/** The read-only files of .studio/, written before a turn (the plan as each scene's fields; the graph format; the words). */
-export async function writeStudio(board: string, guide: string) {
+export type GuideTopic = { file: string; about: string; text: string };
+
+/** The read-only files of .studio/, written before a turn (the plan as each scene's fields; the graph format; the words; the guide by topic). */
+export async function writeStudio(board: string, topics: GuideTopic[]) {
   const dir = path.join(projectDir(board), '.studio'), doc = await readStoryboard(board), motion = await readMotion(board);
   await rm(dir, { recursive: true, force: true });
   await mkdir(path.join(dir, 'plan'), { recursive: true });
-  await writeFile(path.join(dir, 'README.md'), guide);
+  await mkdir(path.join(dir, 'guide'), { recursive: true });
+  for (const t of topics) await writeFile(path.join(dir, 'guide', t.file), t.text);
+  await writeFile(path.join(dir, 'README.md'), `Read-only, written again before each answer (your instructions say how to work in the folder; this only lists it):
+- MAP.md: every part, its files and functions by line, which takes drive each channel; studio map writes it again
+- GRAPH.md: how a take's graph is written
+- voice/<scene>.txt: each scene's words, numbered, with times
+- plan/NN-<scene>.json: each scene's plan (change it with edit_scene)
+- guide/: ${topics.map(t => t.file).join(', ')}
+`);
   if (motion) await writeRefs(dir, doc, motion);
   if (motion) await writeFile(path.join(dir, 'MAP.md'), `${(await projectMap(board)).full}\n`);
   for (const [i, s] of doc.scenes.entries()) {
@@ -112,18 +123,20 @@ export async function versionChange(board: string, v: WorkspaceVersion, keep: (t
   return { what: `${v.message} (version ${v.id}: ${shown})`, undo: { kind: 'motion-files' as const, files } };
 }
 
-/** What a chat working in the board's folder is told, after the rest of its guide (and written as .studio/README.md). */
-export function projectGuide(board: string): string {
+/** What a chat working in the board's folder is told, after the core of the guide (prompt.ts projectSystemFor). */
+export function projectGuide(board: string, topics: GuideTopic[]): string {
   return `THE BOARD'S FOLDER
 Your working directory is @board:${board}'s own folder: the files the app plays from. What you change is in the video at once (open pages redraw it); there is no copy and nothing to apply.
 - parts/<type>/part.json: a part (about, size, params, channels). Its code beside it: <type>.js, or several .js files joined in name order (10-model.js, 20-helpers.js …) into one scope, so each file sees the others' functions and constants.
 - takes/<key>/take.json: a take (key <scene>@<take>): its length, span, transition, look, its nodes one per line. Its clips one per line in clips.jsonl; a shot's (a take spanning several scenes) in clips/01-<scene>.jsonl … by the scene each starts in. Its own parts' code and its overlay.js beside it.
 - stills/<id>.json: the 3D stills. look/patch.json: the board's turn of the look. project.json: which take each scene plays ("play"), and the order of things.
-- .studio/ (read-only, written before each answer): README.md (this), MAP.md (the whole map: each part's files and functions by line, which takes drive each channel), GRAPH.md (how a take's graph is written), voice/<scene>.txt (each scene's words numbered, with times), plan/NN-<scene>.json (each scene's plan; change it with edit_scene).
+- .studio/ (read-only, written before each answer): MAP.md (the whole map), GRAPH.md (how a take's graph is written), voice/<scene>.txt (each scene's words numbered, with times), plan/NN-<scene>.json (each scene's plan; change it with edit_scene), guide/ (below).
 - .scratch/: yours, for frames, scripts and notes; never part of a version.
-Where the guide above names the files of a workspace, they are here: motion/types/<type>.js and .json are parts/<type>/, motion/graph/<key>.json is takes/<key>/ (take.json and its clips), motion/takes/<key>/<type>.js is takes/<key>/<type>.js, and README.md, GRAPH.md and voice/ are in .studio/. Nothing waits for a commit to reach the app.
+THE GUIDE BY TOPIC (.studio/guide/): read the one a task calls for before you start it, once per answer.
+${topics.map(t => `- ${t.file}: ${t.about}`).join('\n')}
 WORKING IN IT
-- Find before you read: the map below says which take plays a scene, which file holds its clips and which parts it places; studio where <text> finds every place a thing is drawn, named or driven, each named (a part and the scenes it plays in, a clip and when it plays); studio at <scene> <seconds> says what is happening then (the clips playing, every node's channels). Read only the file you change, and only the part of it you need (Read with offset and limit; MAP.md gives functions by line).
+- Find before you read: the map below says which take plays a scene, which file holds its clips and which parts it places; studio where <text> finds every place a thing is drawn, named or driven, each named (a part and the scenes it plays in, a clip and when it plays); studio at <scene> <seconds> says what is happening then (the clips playing, every node's channels).
+- Read only what you change: a file over a couple of hundred lines in slices (Read with offset and limit; MAP.md gives functions by line, grep -n finds the rest). What a shell command prints stays in the conversation for every step after it: never cat a whole part, a whole clips file or a file of .studio/; grep, head or sed -n a range instead.
 - Change little: a clip is a line, a node is a line, a function sits in one file. Copy, move and rename with the shell (cp, mv); many alike edits with a short node script in .scratch/. Never write a file again whole to change part of it.
 - After changing code: studio check <part> (whether it parses; the file and line when it does not). A part that does not parse plays on with its last good code until it does, so check it, never assume.
 - To see it: studio frames <take> <seconds…> writes JPEGs into .scratch/frames/ (open them with Read), or look_at.

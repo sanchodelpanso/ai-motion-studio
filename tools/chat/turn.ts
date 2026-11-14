@@ -11,7 +11,7 @@ import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatImage, ChatPart, C
 import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
 import { runToolAgent } from '../mcp-agent.ts';
 import { ROOT } from '../paths.ts';
-import { promptFor, systemFor, workspaceGuide } from './prompt.ts';
+import { guideTopics, projectSystemFor, promptFor, systemFor, workspaceGuide } from './prompt.ts';
 import { checkout, workspaceDir } from './workspace.ts';
 import { readMotion } from '../motion/store.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
@@ -32,6 +32,15 @@ export function fixerTools(motion: MotionDoc | null): string[] {
   const world = !!motion && typeof motion.look === 'object' && motion.look.dim === '3d';
   return ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'edit_scene', 'answer_note', 'routes', 'api', 'commit', 'versions',
     ...(motion ? ['edit_motion'] : ['edit_drawing', 'edit_shared']), world ? 'still3d' : 'canvas_guide'];
+}
+/**
+ * A chat in a board's own folder (tools/chat/project.ts): its file tools and shell do what grep and the canvas tools
+ * (sketches, scenes drawn as canvas code, shared canvas code) did; still3d only in a 3D world. Each tool's definition
+ * is re-read at every step, so the ones it cannot use are not sent.
+ */
+export function projectTools(motion: MotionDoc | null): string[] {
+  const world = !!motion && typeof motion.look === 'object' && motion.look.dim === '3d';
+  return CHAT_TOOLS.filter(t => !['grep', 'canvas_guide', 'sketch', 'edit_drawing', 'edit_shared'].includes(t) && (t !== 'still3d' || world));
 }
 // No cap on what one answer spends (removed 2026-11-12 at the creator's ask: a $5 cap cut long passes, like working
 // through a video's comments, into answers that each stopped for "go on"). CLAUDE_MAX_BUDGET_USD still caps it if set.
@@ -142,20 +151,24 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     if (!message) throw new Error('The chat has no message to answer.');
     // a review loop's message is for one of its agents: the reviewer has only the tools that look and comment, the
     // fixer those that change what its board is made of
-    const agent = message.agent, tools = agent === 'reviewer' ? REVIEWER_TOOLS : agent === 'fixer' ? fixerTools(await readMotion(o.scope).catch(() => null)) : CHAT_TOOLS;
-    const e = engineFor(chat, agent);
-    // a loop's task on Claude carries its pictures (the creator's, then the frames the loop drew) with its words
-    const inline = !!agent && e.engine === 'claude' && !o.run ? await picturesOf(o.scope, o.chat, [...(message.images ?? []), ...(message.frames ?? [])]) : [];
-    const [base, prompt] = await Promise.all([systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
+    const agent = message.agent, e = engineFor(chat, agent);
     // On Claude, a chat on a storyboard (not a review loop's reviewer) works on its files. A board kept as files: in its
     // own folder, live, with a shell (tools/chat/project.ts); an older board: a workspace copy, brought up to the app first.
     const files = e.engine === 'claude' && !o.run && agent !== 'reviewer' && o.scope !== '_library';
     project = files && keptAsFiles(o.scope);
-    if (project) { await writeStudio(o.scope, projectGuide(o.scope)); await markBase(o.scope); }
+    const motion = project || agent === 'fixer' ? await readMotion(o.scope).catch(() => null) : null;
+    const tools = agent === 'reviewer' ? REVIEWER_TOOLS : agent === 'fixer' ? fixerTools(motion) : project ? projectTools(motion) : CHAT_TOOLS;
+    // a loop's task on Claude carries its pictures (the creator's, then the frames the loop drew) with its words
+    const inline = !!agent && e.engine === 'claude' && !o.run ? await picturesOf(o.scope, o.chat, [...(message.images ?? []), ...(message.frames ?? [])]) : [];
+    // in the folder, a chat's own answer gets the short core of the guide; the rest is written into .studio/guide/
+    const compact = project && !agent && !!motion;
+    const [base, prompt] = await Promise.all([compact ? projectSystemFor(chat) : systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
+    const topics = project && motion ? await guideTopics(o.scope, motion) : [];
+    if (project) { await writeStudio(o.scope, topics); await markBase(o.scope); }
     const ws = files && !project
       ? await checkout(o.scope).catch(err => { o.log?.(`workspace of ${o.scope} not written: ${(err as Error).message}`); return null; }) : null;
     const map = project ? (await projectMap(o.scope).catch(() => ({ short: '' }))).short : '';
-    const system = project ? `${base}\n\n${projectGuide(o.scope)}${map ? `\n\n${map}` : ''}` : ws ? `${base}\n\n${workspaceGuide(o.scope, ws)}` : base;
+    const system = project ? `${base}\n\n${projectGuide(o.scope, topics)}${map ? `\n\n${map}` : ''}` : ws ? `${base}\n\n${workspaceGuide(o.scope, ws)}` : base;
     // its shell: writes in the board's folder alone, the app's own code unread, the API on this computer its one host
     const shell = project ? { denyRead: ['tools', 'src', 'mcp', 'scripts', 'electron', 'tests'].map(d => path.join(ROOT, d)), path: [path.join(ROOT, 'bin'), path.dirname(process.execPath)], env: { STUDIO_BOARD: o.scope, STUDIO_API: `http://127.0.0.1:${API_PORT}` } } : undefined;
     const run = o.run ?? (async ({ system, prompt, onEvent, onProgress }) => {

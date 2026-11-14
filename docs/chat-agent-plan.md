@@ -227,6 +227,25 @@ and a whole clips file). About ten of the twenty minutes were two stretches of t
 first edit. Next levers: scene 5 on the split board part; the system prompt cut to what a chat in the folder needs; no
 README repeating it; reads by slice.
 
+## Step 5: the short prompt (14 November)
+
+What each step re-reads, for a chat's own answer in the folder (review loops keep their guide):
+
+- `projectSystemFor` (tools/chat/prompt.ts): `PROJECT_CORE` (the studio, what is at once and what waits, the whole
+  video, how to answer), the engine line, web and auto when they apply, the board, the creator's decisions. Then
+  `projectGuide` (the folder, an index of the guide's topics, how to work in it) and the short map.
+- The rest of the guide goes to `.studio/guide/` by topic (`guideTopics`: stills, edits, shots, look in a 3D world,
+  plan, app, catalog), cut from the same texts, so there is one copy to maintain. Read when a task calls for one.
+- `.studio/README.md` only lists `.studio/`; the guide says to read big files in slices and never to cat a whole
+  part, clips file or `.studio/` file (shell output stays in context for every step after).
+- The short map folds scenes no take plays into runs, and parts placed in no played scene into one line.
+- `projectTools` (tools/chat/turn.ts): no grep, canvas_guide, sketch, edit_drawing or edit_shared (the files and
+  the shell do their work; the canvas ones are for boards drawn as canvas code); still3d only in a 3D world.
+
+On v3 (zz-bench-a): system prompt 84k → 27.6k characters (decisions 14.8k of it, the core 6k, the folder 4.5k, the
+map 4.2k); tool definitions 50k → 41k; first-step context 63.0k → 36.9k tokens. A test turn (Sonnet, "which take
+plays scene 6, how to make a camera clip 2 s") answered right in 2 steps, grepping the topic file.
+
 ## Open
 
 - The sandbox on Windows (the packaged app there is untested as it is).

@@ -103,6 +103,10 @@ itself, live, with a sandboxed shell and the `studio` command (`bin/studio.mjs`:
 reading `.studio/` (its guide, the graph format, the words, the plan) and keeping its own things in `.scratch/`. What an
 answer changes is kept as a version when it ends, with Take back; `commit` keeps one mid-answer. A part whose code
 does not parse plays on with its last good code. `tools/chat/project.ts`; details in docs/chat-agent-plan.md, step 3.
+Its system prompt is short (`projectSystemFor`, `PROJECT_CORE` in tools/chat/prompt.ts): the rest of the guide and the
+catalog are files in `.studio/guide/`, read by topic (`guideTopics`), and the tools it cannot use are not sent
+(`projectTools`). A rule every answer needs goes in the core; a workflow goes in its topic (docs/chat-agent-plan.md,
+step 5).
 
 ## No drawing agents (14 November 2026)
 

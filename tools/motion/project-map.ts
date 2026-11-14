@@ -44,7 +44,7 @@ async function codeFiles(board: string, file: string): Promise<{ rel: string; by
 export async function projectMap(board: string): Promise<{ full: string; short: string }> {
   const doc = await readStoryboard(board), motion = await readMotion(board);
   if (!motion) return { full: 'No motion graph yet.', short: '' };
-  const play = motion.play ?? {}, scenes: string[] = [], facts: string[] = [];
+  const play = motion.play ?? {}, scenes: string[] = [], facts: string[] = [], stale: string[] = [];
   for (const s of doc.scenes) {
     const key = play[s.id], seq = key ? motion.sequences[key] : undefined;
     const parts = seq ? [...new Set(seq.instances.map(n => n.type).filter(t => t !== 'camera'))] : [];
@@ -63,7 +63,7 @@ export async function projectMap(board: string): Promise<{ full: string; short: 
     }
     if (seq.span && seq.span.length > 1) {
       const st = starts(doc, seq);
-      if (!st) facts.push(`${key} spans ${seq.span.join(', ')}, which do not follow each other in the video now: it cannot play as one shot until its span (take.json) follows the plan.`);
+      if (!st) (seq.span.some(id => play[id] === key) ? facts : stale).push(`${key} spans ${seq.span.join(', ')}, which do not follow each other in the video now: it cannot play as one shot until its span (take.json) follows the plan.`);
       else if (seq.span.some(id => play[id] === key)) facts.push(`Scenes ${nn(doc, seq.span[0])}–${nn(doc, seq.span.at(-1)!)} (${seq.span.join(', ')}) are one shot, ${key}: change them in takes/${key}/, never as a take of one of them alone.`);
     }
   }
@@ -79,8 +79,20 @@ export async function projectMap(board: string): Promise<{ full: string; short: 
     partsFull.push(`## ${type}\n${d.about}\nCode: ${files.map(f => `${f.rel} (${kb(f.bytes)}): ${f.names.join(' ')}`).join('\n      ') || 'none (made of parts)'}\nChannels: ${chans.map(c => { const by = drives?.get(c); return `${c}${by ? ` (${[...by].map(([k, n]) => `${k} ${n}`).join(', ')})` : ' (driven nowhere)'}`; }).join('; ') || 'none'}\nPlaced in: ${takes.join(', ') || 'nothing'}`);
   }
   const head = `# ${doc.title}: the map\nscene · when · the take it plays · its clips file · the parts in it`;
-  const short = [`THE MAP (.studio/MAP.md has each part's files, functions by line, and which takes drive each channel; studio map writes it again)`, ...scenes, '', 'part · its code · channels · where', ...partsShort, ...(facts.length ? ['', ...facts] : [])].join('\n');
-  const full = [head, ...scenes, '', ...(facts.length ? ['# What holds', ...facts.map(f => `- ${f}`), ''] : []), '# Parts', ...partsFull].join('\n');
+  // the prompt's form: scenes no take plays folded into runs, parts placed in no played scene into one line
+  const scenesShort: string[] = [];
+  for (let i = 0; i < doc.scenes.length;) {
+    if (play[doc.scenes[i].id] && motion.sequences[play[doc.scenes[i].id]]) { scenesShort.push(scenes[i]); i++; continue; }
+    let j = i; while (j + 1 < doc.scenes.length && !(play[doc.scenes[j + 1].id] && motion.sequences[play[doc.scenes[j + 1].id]])) j++;
+    scenesShort.push(i === j ? scenes[i] : `${nn(doc, doc.scenes[i].id)}–${nn(doc, doc.scenes[j].id)} ${doc.scenes.slice(i, j + 1).map(s => s.id).join(', ')} · no take plays them`);
+    i = j + 1;
+  }
+  const offStage = partsShort.filter(l => !l.includes('plays in scenes')).map(l => l.split(' · ')[0]);
+  const short = [`THE MAP (.studio/MAP.md has every part, its files and functions by line, and which takes drive each channel; studio map writes it again)`, ...scenesShort, '',
+    'part in a played scene · its code · channels · where', ...partsShort.filter(l => l.includes('plays in scenes')),
+    ...(offStage.length ? [`In no played scene (${offStage.length}): ${offStage.join(', ')}.`] : []), ...(facts.length ? ['', ...facts] : []),
+    ...(stale.length ? [`${stale.length} takes that play nowhere have spans that no longer follow the plan (MAP.md).`] : [])].join('\n');
+  const full = [head, ...scenes, '', ...(facts.length + stale.length ? ['# What holds', ...[...facts, ...stale].map(f => `- ${f}`), ''] : []), '# Parts', ...partsFull].join('\n');
   return { full, short };
 }
 

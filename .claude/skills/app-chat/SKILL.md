@@ -17,6 +17,7 @@ spending tokens only on work that stays. Full description: `docs/chat-plan.md`.
 | Its tools (MCP server, one per turn) | `mcp/chat-server.ts` |
 | The storyboard as files, versions | `tools/chat/workspace.ts` |
 | A board kept as files: the chat in its folder, `.studio/`, turn versions | `tools/chat/project.ts`; `bin/studio.mjs` (its shell command) |
+| Its short prompt and the guide by topic (`.studio/guide/`), its tool set | `PROJECT_CORE`, `projectSystemFor`, `guideTopics` in `tools/chat/prompt.ts`; `projectTools` in `tools/chat/turn.ts` |
 | Chat routes, run-following and waking | `tools/vite-chat.ts` (`followRun`, `watch`) |
 | Claude CLI flags (tools, permissions, cwd) | `tools/cli-agent.ts` (`runClaudeAgent`, `workspace` option) |
 | A chat's history | `renders/chats/<board>/<chat>.json`, `<chat>/turns.log` (time, $ per turn), `<chat>/effects-*.jsonl` |
