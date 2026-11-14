@@ -265,6 +265,23 @@ async function worldExport(t: number) {
  * as its model, userData.modelRoot: the part a GLB in params.model replaces), at its rest pose, as glTF with its
  * hierarchy, names and pivots kept, so Blender polishes the same parts the type moves.
  */
+/**
+ * What the glTF exporter is handed, made finite: a part can carry NaN (an instance placed from an undefined value, a
+ * vertex of a zero-sized shape) that the players simply never draw, but the exporter writes as null bounds and Blender
+ * then refuses the whole file. Instances with a NaN matrix are shrunk to nothing (as unseen as in the players), NaN in
+ * an attribute becomes 0. Run after recording, so the players' own geometry changing does not matter.
+ */
+function finite(root: THREE.Object3D) {
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0), m = new THREE.Matrix4();
+  root.traverse(n => {
+    const im = n as THREE.InstancedMesh;
+    if (im.isInstancedMesh) for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m); if (m.elements.some(v => !Number.isFinite(v))) im.setMatrixAt(i, zero); }
+    const g = (n as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+    if (g?.attributes) for (const a of Object.values(g.attributes)) { const arr = (a as THREE.BufferAttribute).array as Float32Array; if (arr && arr.some?.(v => !Number.isFinite(v))) { for (let i = 0; i < arr.length; i++) if (!Number.isFinite(arr[i])) arr[i] = 0; (a as THREE.BufferAttribute).needsUpdate = true; } }
+  });
+  return root;
+}
+
 async function partExport(id: string, t: number) {
   await at(t);
   const o = r!.objectOf(id);
@@ -273,7 +290,7 @@ async function partExport(id: string, t: number) {
   copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1);
   copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) { x.opacity = x.userData.base; x.transparent = !!x.userData.clear || !!x.userData.seeThrough; } });
   const names: string[] = []; copy.traverse(n => { if (n.name) names.push(n.name); });
-  const glb = await new GLTFExporter().parseAsync(copy, { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer;
+  const glb = await new GLTFExporter().parseAsync(finite(copy), { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer;
   const u = new Uint8Array(glb); let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000));
   return { glb: btoa(s2), names, scale: root === o ? 1 : root.getWorldScale(new THREE.Vector3()).x / o.getWorldScale(new THREE.Vector3()).x };
 }
@@ -339,7 +356,7 @@ async function recordTake(times: number[]) {
   for (const e of Object.values(nodes)) while (e.frames.length < times.length) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
   for (const e of Object.values(nodes)) {
     const obj = (e as unknown as { obj?: THREE.Object3D }).obj;
-    if (obj) { e.glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(obj, { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer)); delete (e as unknown as { obj?: THREE.Object3D }).obj; }
+    if (obj) { e.glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(finite(obj), { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer)); delete (e as unknown as { obj?: THREE.Object3D }).obj; }
   }
   return { camera, nodes, times };
 }

@@ -64,8 +64,14 @@ for nid, n in REC["nodes"].items():
             else:
                 scene.collection.objects.link(o)
     else:
-        bpy.ops.import_scene.gltf(filepath=os.path.join(DIR, "nodes", f"{nid}.glb"))
+        try:
+            bpy.ops.import_scene.gltf(filepath=os.path.join(DIR, "nodes", f"{nid}.glb"))
+        except RuntimeError as e:   # one part Blender cannot read leaves the rest of the frame to render
+            say(f"{nid}: its glTF did not import, left out ({str(e).splitlines()[0][:160]})")
+            continue
     new = [o for o in bpy.data.objects if o not in before]
+    if not new:
+        continue
     parts, copies = {}, {}
     for o in new:
         name = o.get("part", o.name)

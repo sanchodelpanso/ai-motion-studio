@@ -66,7 +66,7 @@ if (!skipBlender) {
   for (const engine of engines) {
     await rm(path.join(dir, engine), { recursive: true, force: true });
     const t1 = Date.now();
-    const base = ['-b', '--factory-startup', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure];
+    const base = ['-b', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure];
     if (jobs === 1) console.log(run(BLENDER, base).split('\n').filter(l => l.startsWith('[model-trip]')).join('\n'));
     else {
       const per = Math.ceil(times.length / jobs), { spawn } = await import('node:child_process');
