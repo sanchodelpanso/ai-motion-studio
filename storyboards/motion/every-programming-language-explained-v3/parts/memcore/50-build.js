@@ -68,6 +68,12 @@ function build(p) {
   const data = new THREE.Group(); data.position.set(0, 0, __mZD + __mBD / 2 - mz); mem.add(data); U.data = data; U.dataZ = data.position.z;
   const dblk = __mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false); dblk.material[0] = __mPcbSide(1); data.add(dblk);
   const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material[0] = __mPcbSide(1); foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
+  // small black chips on silver legs in the plate's right margin, as on a memory stick (comment 223, image 2)
+  for (const cz of [-150, -70, 10]) {
+    const ch = new THREE.Group(); ch.position.set(-182 - mx, 10, cz - mz); mem.add(ch);
+    const body = rbox(30, 5, 20, '#1b1d20', { r: 1, bevel: .6 }); body.position.y = 2.4; ch.add(body);
+    for (const sd of [-1, 1]) for (let j = 0; j < 5; j++) { const lg = box(2.2, 2.4, 4.2, '#c9ccd1'); lg.position.set(-10 + j * 5, 0, sd * 11.2); ch.add(lg); }
+  }
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
   const mf = __mFingers(mw - 40, 46, 6.2, footD - 1.5); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);

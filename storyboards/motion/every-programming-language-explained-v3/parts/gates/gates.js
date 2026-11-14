@@ -46,8 +46,17 @@ const __gRelief = () => __shared('gRelief', () => {
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 70, 1 / 70); t.anisotropy = 8;
   return t;
 });
-const __gSlabM = () => [__gSAGE, __gSAGESide].map(col => __shared('gSlab' + col, () => new THREE.MeshStandardMaterial({ color: col, roughness: .34, metalness: .2, envMapIntensity: 1.5, bumpMap: __gRelief(), bumpScale: 2.6 })));
-const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f2f6f8', roughness: .1, metalness: 0, transparent: true, opacity: .26, envMapIntensity: 1.8, depthWrite: false }));
+const __gSlabM = () => __shared('gSlabTop', () => new THREE.MeshPhysicalMaterial({ color: __gSAGE, roughness: .42, metalness: .12, clearcoat: .55, clearcoatRoughness: .3, envMapIntensity: 1.5, bumpMap: __gRelief(), bumpScale: 1.1 }));
+// a PCB's edge (comment 223: "like image 2"): the board's layers seen from the side, dark laminate with two thin copper
+// planes; rep is the side's height in units (an extruded tier's side runs its v in units)
+const __gPcbSide = (rep) => __shared('gPcbSide' + rep, () => {
+  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 64; const c = cv.getContext('2d');
+  c.fillStyle = '#202327'; c.fillRect(0, 0, 4, 64); c.fillStyle = '#3a3f45'; c.fillRect(0, 0, 4, 4); c.fillStyle = '#9a7650'; c.fillRect(0, 18, 4, 2); c.fillRect(0, 42, 4, 2);
+  c.fillStyle = '#2a2e33'; c.fillRect(0, 26, 4, 10); c.fillStyle = '#16181b'; c.fillRect(0, 60, 4, 4);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 1 / rep);
+  return new THREE.MeshPhysicalMaterial({ map: t, roughness: .5, metalness: .1, clearcoat: .4, clearcoatRoughness: .35, envMapIntensity: 1.2 });
+});
+const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f7fafb', roughness: .06, metalness: 0, transparent: true, opacity: .13, envMapIntensity: 2.2, depthWrite: false }));
 const __gChipM = () => __shared('gChipM', () => new THREE.MeshStandardMaterial({ color: '#1b1d20', roughness: .38, metalness: .1, envMapIntensity: 1.3 }));
 // a 2D route [[x, z], …] over the tiers: its height follows each tier's top, dropping down the step where it crosses one
 function __gLift(pts, dy) {
@@ -92,7 +101,10 @@ function build(p) {
   const g = new THREE.Group(), U = { tiers: [], sw: [], gates: [], units: [], flags: [], idle: [], hot: {}, arrows: [] };
   // the slab: three tiers, each a block from the paper to its top
   for (const [x0, x1, h] of __gTIERS) {
-    const t = rbox(x1 - x0, h, __gW, __gSAGE, { r: 1.2, bevel: .5, side: __gSAGESide }); t.material = __gSlabM(); t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
+    const t = rbox(x1 - x0, h, __gW, __gSAGE, { r: 1.2, bevel: .5, side: __gSAGESide }); t.material = [__gSlabM(), __gPcbSide(h)]; t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
+    // gold fingers along the tier's near edge, as on a memory stick
+    const fm = mat('#c8ad78'), nf = Math.round((x1 - x0 - 8) / 4.4);
+    for (let i = 0; i < nf; i++) { const f = box(3.3, .4, 5.5, '#c8ad78'); f.material = fm; f.castShadow = false; f.position.set(x0 + 4 + (i + .5) * (x1 - x0 - 8) / nf - (x0 + x1) / 2, h, __gW / 2 - 4.2); t.add(f); }
   }
   // the switches (comment 217): a glass container on a charcoal plinth, its core coral and glowing when on, cobalt when
   // off; ON or OFF printed on the plinth's face toward the flow
@@ -103,7 +115,8 @@ function build(p) {
     const s = new THREE.Group(); s.position.set(__gSWX, 30, __gSwZ(i)); g.add(s);
     const plinth = rbox(11.5, 2.6, 12, '#2a2d32', { r: 1.2, bevel: .4 }); s.add(plinth);
     const glass = new THREE.Mesh(glassG, __gGlassM()); glass.position.y = 2.6; glass.userData.flat = true; glass.renderOrder = 5; s.add(glass);
-    const baseOn = new THREE.Mesh(coreG, glow(__gON)), baseOff = new THREE.Mesh(coreG, mat(__gOFF));
+    // off is the glass alone, empty (comment 222)
+    const baseOn = new THREE.Mesh(coreG, glow(__gON)), baseOff = new THREE.Group();
     for (const m of [baseOn, baseOff]) { m.position.y = 3.6; s.add(m); }
     const halo = new THREE.Mesh(__shared('gHalo', () => new THREE.CylinderGeometry(4.5, 4.5, 9.6, 28).translate(0, 4.8, 0)), glow(__gONHi, .45)); halo.position.y = 2.8; halo.userData.flat = true; baseOn.add(halo); halo.position.set(0, -.8, 0);
     const rock = new THREE.Group(), rOn = new THREE.Group(), rOff = new THREE.Group(); s.add(rock); rock.add(rOn, rOff);
@@ -111,14 +124,15 @@ function build(p) {
     for (const f of [fOn, fOff]) { f.position.set(5.81, 1.3, 0); s.add(f); }
     U.sw.push({ s, baseOn, baseOff, rock, rOn, rOff, fOn, fOff });
   }
-  // the gates: cream blocks with a round front toward the flow, their kind printed on top
-  const dShape = (() => { const s = new THREE.Shape(); s.moveTo(-11, -8); s.lineTo(3, -8); s.absarc(3, 0, 8, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-11, 8); s.lineTo(-11, -8); return s; })();
-  const dGeo = __shared('gGate', () => { const e = new THREE.ExtrudeGeometry(dShape, { depth: 8.4, bevelEnabled: true, bevelThickness: .5, bevelSize: .5, bevelSegments: 2, curveSegments: 16 }); e.rotateX(-Math.PI / 2); e.translate(0, .5, 0); return e; });
+  // the gates (comment 223: the ALU's colours as image 2): small black chips on silver legs, their kind printed light on top
+  const legG0 = __shared('gLeg', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(3.4, 0); s.lineTo(3.4, .7); s.lineTo(.7, .7); s.lineTo(.7, 3.2); s.lineTo(0, 3.2); s.lineTo(0, 0);
+    const e = new THREE.ExtrudeGeometry(s, { depth: 1.5, bevelEnabled: false }); e.translate(0, 0, -.75); return e; });
   for (const [kind, x, z] of __gGATES) {
     const q = new THREE.Group(); q.position.set(x, __gTop(x), z); g.add(q);
-    const body = new THREE.Mesh(dGeo, [mat(__gCREAM), mat(__gCREAMSide)]); q.add(body);
-    const top = ink(20, 12, (c, w, h) => txt(c, kind, w / 2 - 1.5, h / 2 + .3, 5.2, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .06 }), { ppu: 30 });
-    top.position.y = 9.45; q.add(top);
+    const body = rbox(22, 5, 14, '#1b1d20', { r: .9, bevel: .5 }); body.material = __gChipM(); body.position.y = 2.2; q.add(body);
+    for (const side of [-1, 1]) for (let j = 0; j < 5; j++) { const leg = new THREE.Mesh(legG0, mat('#c9ccd1')); leg.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; leg.position.set(-7.2 + j * 3.6, 0, side * 6.8); q.add(leg); }
+    const top = ink(18, 11, (c, w, h) => txt(c, kind, w / 2, h / 2 + .3, 4.8, { font: 'cond', weight: 700, col: '#c9cdd3', align: 'center', base: 'middle', track: .12 }), { ppu: 30 });
+    top.position.y = 7.25; q.add(top);
     U.gates.push(q);
   }
   // the units (comment 216): small black chips on metal legs, ADD and SUB printed light on top; a coral ring round the
@@ -145,7 +159,7 @@ function build(p) {
   disp.add(rbox(12, 26, 112, '#2f3337', { r: 1.4, bevel: .5, side: '#24272a' }));
   const screen = __gFace(104, 20, (c, w, h, s) => {
     c.fillStyle = '#17191b'; rr(c, 0, 0, w, h, 1.6); c.fill();
-    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: '#ff7b4f', base: 'middle', track: .12 });
+    txt(c, 'RESULT', 5, h / 2 + .4, 7.2, { font: 'cond', weight: 800, col: s && s.v >= 0 ? '#ff7b4f' : '#5a3326', base: 'middle', track: .12 });
     // the digits' recess: the unlit segments faint, the value bright
     c.fillStyle = '#0d0e0f'; rr(c, w - 44, 2.5, 40, h - 5, 1.2); c.fill();
     txt(c, '88', w - 6, h / 2 + .6, 15, { font: 'mono', weight: 500, col: '#3a221b', align: 'right', base: 'middle' });
@@ -172,9 +186,9 @@ function build(p) {
     const hold = new THREE.Group(); tag.add(hold);
     const face = ink(FW, FH, (c, w, h, s) => {
       const BH = h * .84, y0 = (h - BH) / 2;
-      rr(c, 1, y0, w - 2, BH, BH * .16); c.fillStyle = P.card; c.fill(); c.lineWidth = Math.max(.35, h * .035); c.strokeStyle = P.ink; c.stroke();
-      txt(c, nm, 5, h / 2 + .3, h * .4, { font: 'cond', weight: 700, col: P.ink, base: 'middle', track: .04 });
-      txt(c, s && s.v >= 0 ? String(s.v) : '', w - 5, h / 2 + .6, h * .5, { font: 'mono', weight: 500, col: P.ink, align: 'right', base: 'middle' });
+      calCard(c, 1.5, y0, w - 3, BH);
+      txt(c, nm, 5.5, h / 2 + .3, h * .42, { font: 'cond', weight: 800, col: '#1c1d20', base: 'middle', track: .03 });
+      txt(c, s && s.v >= 0 ? String(s.v) : '', w - 5.5, h / 2 + .6, h * .5, { font: 'cond', weight: 800, col: '#1c1d20', align: 'right', base: 'middle' });
     }, { ppu: 24, lit: false, flat: false, state: { v: -1 } });
     face.material.depthTest = false; face.material.depthWrite = false; face.material.transparent = true; face.renderOrder = 41; face.castShadow = false; face.userData.flat = true;
     face.rotation.x = Math.PI / 2; hold.add(face);

@@ -1,5 +1,5 @@
-// A callout tag (creator, 2026-11-13, their second picture: "text labels with lines like C++, Swift"): a thin rounded
-// box on a cream card holding a real logo in its colours and the name in condensed capitals, flat to the screen whatever
+// A callout tag (creator, 2026-11-13, their second picture: "text labels with lines like C++, Swift"; since 2026-11-14 a
+// flip-calendar card, the look's calCard) holding a real logo in its colours and the name in condensed capitals, flat to the screen whatever
 // the camera does and the same size in every frame, drawn over the parts; one thin dark line leaves the box's edge
 // nearest the part and goes straight to the point it names (to: [x, y, z] from the tag's middle; none when left out),
 // ending in a small solid dot. A word with no logo (Assembly) is the box and the name alone. px: the name's height in
@@ -27,13 +27,11 @@ function build(p) {
     const inner = (hasLogo ? LW : 0) + (hasLogo && wd ? GAP : 0) + tw;
     const bw = Math.min(cw - 1, Math.max(BH, inner + 2 * PAD)), x0 = (cw - bw) / 2, y0 = (cd - BH) / 2;
     box.w = bw; box.h = BH;
-    c.save(); c.globalAlpha = grey ? .78 : 1;
-    rr(c, x0, y0, bw, BH, BH * .16); c.fillStyle = P.card; c.fill();
-    c.lineWidth = Math.max(.35, d * .035); c.strokeStyle = ink2; c.stroke();
-    c.restore();
+    // a flip-calendar card (creator, 2026-11-14): the look's calCard
+    calCard(c, x0, y0, bw, BH, { grey });
     let x = x0 + (bw - inner) / 2;
     if (hasLogo) { logo(c, id, x, (cd - LH) / 2, LW, LH, grey ? P.inkFaint : undefined); x += LW + GAP; }
-    if (wd) txt(c, wd, x, cd / 2 + TS * .04, TS, { font: 'cond', weight: 700, col: ink2, base: 'middle', track: .04, max: cw - 2 * PAD });
+    if (wd) txt(c, wd, x, cd / 2 + TS * .04, TS, { font: 'cond', weight: 800, col: grey ? P.inkFaint : '#1c1d20', base: 'middle', track: .03, max: cw - 2 * PAD });
   };
   const body = ink(w, d, draw, { ppu: 24, lit: false, flat: false, state: { grey: false, alt: false } });
   body.material.depthTest = false; body.material.depthWrite = false; body.renderOrder = 41;

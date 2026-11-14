@@ -20,8 +20,8 @@ function __mPcbSide(rep) {
 }
 // gold edge fingers along a board's edge, as on a memory stick: n pads w wide, d deep, a notch gap after the first ~40%
 function __mFingers(len, n, w, d) {
-  const grp = new THREE.Group(), m = mat('#d4af5e'), pitch = len / n, notch = Math.round(n * .4);
-  for (let i = 0; i < n; i++) { if (i === notch) continue; const f = box(w, .7, d, '#d4af5e'); f.material = m; f.position.x = -len / 2 + (i + .5) * pitch; f.castShadow = false; grp.add(f); }
+  const grp = new THREE.Group(), m = mat('#c8ad78'), pitch = len / n, notch = Math.round(n * .4);
+  for (let i = 0; i < n; i++) { if (i === notch) continue; const f = box(w, .7, d, '#c8ad78'); f.material = m; f.position.x = -len / 2 + (i + .5) * pitch; f.castShadow = false; grp.add(f); }
   return grp;
 }
 function __mC(v) { return Math.max(0, Math.min(1, v)); }
