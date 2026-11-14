@@ -19,8 +19,8 @@
   {"id":"l-fam","type":"callout","about":"The library's name for this stop: Another chip family.","at":{"x":1720,"y":215,"z":470,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Another chip family","word2":"","w":190,"d":30}},
   {"id":"l-phone","type":"callout","about":"The library's name for this stop: Phone drawing.","at":{"x":1290,"y":40,"z":470,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Phone drawing","word2":"","w":150,"d":30}},
   {"id":"l-stack","type":"callout","about":"The library's name for this stop: The stack.","at":{"x":100,"y":330,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"The stack","word2":"","w":120,"d":30}},
-  {"id":"t-arm","type":"callout","about":"The arm tag.","at":{"x":1300,"y":140,"z":600,"sc":3.5,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"arm-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[0,-110,60]}},
-  {"id":"t-intel","type":"callout","about":"The intel tag.","at":{"x":1720,"y":440,"z":540,"sc":3.5,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"intel-logo","word":"","word2":"","lw":1,"w":43,"d":30,"to":[0,-100,0]}}
+  {"id":"t-arm","type":"callout","about":"The arm tag.","at":{"x":1300,"y":140,"z":600,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"arm-logo","word":"Arm","word2":"","lw":1,"w":60,"d":30,"to":[0,-110,60]}},
+  {"id":"t-intel","type":"callout","about":"The intel tag.","at":{"x":1720,"y":440,"z":540,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"intel-logo","word":"Intel","word2":"","lw":1,"w":70,"d":30,"to":[0,-100,0]}}
  ],
  "clips": {
   "$scenes": [

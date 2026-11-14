@@ -159,13 +159,15 @@ function build(p) {
     const hold = new THREE.Group(); tag.add(hold);
     const face = ink(FW, FH, (c, w, h, s) => {
       const BH = h * .84, y0 = (h - BH) / 2;
-      calCard(c, 1.5, y0, w - 3, BH);
-      txt(c, nm, 5.5, h / 2 + .3, h * .42, { font: 'cond', weight: 800, col: '#1c1d20', base: 'middle', track: .03 });
-      txt(c, s && s.v >= 0 ? String(s.v) : '', w - 5.5, h / 2 + .6, h * .5, { font: 'cond', weight: 800, col: '#1c1d20', align: 'right', base: 'middle' });
+      tagLabel(c, 1.5, y0, w - 3, BH);
+      txt(c, nm, 5.5, h / 2 + .3, h * .42, { font: 'cond', weight: 500, col: TAG_INK, base: 'middle', track: .02 });
+      txt(c, s && s.v >= 0 ? String(s.v) : '', w - 5.5, h / 2 + .6, h * .5, { font: 'cond', weight: 500, col: TAG_INK, align: 'right', base: 'middle' });
     }, { ppu: 24, lit: false, flat: false, state: { v: -1 } });
     face.material.depthTest = false; face.material.depthWrite = false; face.material.transparent = true; face.renderOrder = 41; face.castShadow = false; face.userData.flat = true;
     face.rotation.x = Math.PI / 2; hold.add(face);
-    const dotM = over(new THREE.Mesh(new THREE.CircleGeometry(1.6, 20), glow(P.ink))); f.add(dotM);
+    // the leader's end: a small hollow ring (the creator's label picture)
+    const dotM = over(new THREE.Mesh(__shared('gRing', () => new THREE.RingGeometry(1.0, 1.6, 28)), new THREE.MeshBasicMaterial({ color: '#34363a' }))); f.add(dotM);
+    { const fill = over(new THREE.Mesh(__shared('gRingIn', () => new THREE.CircleGeometry(1.02, 28)), new THREE.MeshBasicMaterial({ color: '#f6f4ee' }))); fill.renderOrder = 41; dotM.add(fill); }
     const __fV = new THREE.Vector3();
     const sync = (cam) => { tag.updateWorldMatrix(true, false); tag.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); hold.quaternion.copy(__fQ);
       // the letter 26 frame px tall in every frame, as the callouts' names are

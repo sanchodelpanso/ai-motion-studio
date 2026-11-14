@@ -20,18 +20,22 @@ function build(p) {
   const box = { w: BH, h: BH };
   const draw = (c, cw, cd, s) => {
     const grey = s && s.grey, ink2 = grey ? P.inkFaint : P.ink;
-    const wd = (s && s.alt && p.word2 ? String(p.word2) : word).toUpperCase();
+    const wd = (s && s.alt && p.word2 ? String(p.word2) : word).toUpperCase(), sub = p.sub ? String(p.sub).toUpperCase() : '';
     const hasLogo = !!id && id !== 'asm-logo';
     // measured first (drawn clear), so the box fits its contents and sits in the tag's middle
-    const tw = wd ? txt(c, wd, 0, -999, TS, { font: 'cond', weight: 700, col: 'rgba(0,0,0,0)', track: .04 }) : 0;
+    // a second line (sub, in smaller capitals) makes the box taller and both lines smaller, as the creator's label does
+    const H2 = sub ? Math.min(cd - 1, BH * 1.18) : BH, T1 = sub ? TS * .78 : TS, T2 = TS * .56;
+    const tw = Math.max(wd ? txt(c, wd, 0, -999, T1, { font: 'cond', weight: 500, col: 'rgba(0,0,0,0)', track: .02 }) : 0, sub ? txt(c, sub, 0, -999, T2, { font: 'cond', weight: 500, col: 'rgba(0,0,0,0)', track: .02 }) : 0);
     const inner = (hasLogo ? LW : 0) + (hasLogo && wd ? GAP : 0) + tw;
-    const bw = Math.min(cw - 1, Math.max(BH, inner + 2 * PAD)), x0 = (cw - bw) / 2, y0 = (cd - BH) / 2;
-    box.w = bw; box.h = BH;
-    // a flip-calendar card (creator, 2026-11-14): the look's calCard
-    calCard(c, x0, y0, bw, BH, { grey });
+    const bw = Math.min(cw - 1, Math.max(H2, inner + 2 * PAD)), x0 = (cw - bw) / 2, y0 = (cd - H2) / 2;
+    box.w = bw; box.h = H2;
+    // a text label as the creator's picture draws it (2026-11-14): the look's tagLabel
+    tagLabel(c, x0, y0, bw, H2, { grey });
     let x = x0 + (bw - inner) / 2;
     if (hasLogo) { logo(c, id, x, (cd - LH) / 2, LW, LH, grey ? P.inkFaint : undefined); x += LW + GAP; }
-    if (wd) txt(c, wd, x, cd / 2 + TS * .04, TS, { font: 'cond', weight: 800, col: grey ? P.inkFaint : '#1c1d20', base: 'middle', track: .03, max: cw - 2 * PAD });
+    const ink2b = grey ? P.inkFaint : TAG_INK;
+    if (wd) txt(c, wd, x, sub ? y0 + H2 * .36 : cd / 2 + T1 * .04, T1, { font: 'cond', weight: 500, col: ink2b, base: 'middle', track: .02, max: cw - 2 * PAD });
+    if (sub) txt(c, sub, x, y0 + H2 * .72, T2, { font: 'cond', weight: 500, col: ink2b, base: 'middle', track: .02, max: cw - 2 * PAD });
   };
   const body = ink(w, d, draw, { ppu: 24, lit: false, flat: false, state: { grey: false, alt: false } });
   body.material.depthTest = false; body.material.depthWrite = false; body.renderOrder = 41;
@@ -41,8 +45,9 @@ function build(p) {
   const U = { face, body, to, f: 0, px: Number(p.px) || 26 };
   if (to) {
     U.l2 = __cOver(rod([0, 0, 0], [0, 1, 0], .22, P.ink));
-    // the end: a small solid dot on the part, facing the screen
-    U.end = __cOver(new THREE.Mesh(new THREE.CircleGeometry(1, 20), glow(P.ink)));
+    // the end: a small hollow ring on the part, facing the screen (the creator's label picture)
+    U.end = __cOver(new THREE.Mesh(__shared('cRing', () => new THREE.RingGeometry(.62, 1, 28)), new THREE.MeshBasicMaterial({ color: '#34363a' })));
+    const fill = __cOver(new THREE.Mesh(__shared('cRingIn', () => new THREE.CircleGeometry(.64, 28)), new THREE.MeshBasicMaterial({ color: '#f6f4ee' }))); fill.renderOrder = 41; U.end.add(fill);
     g.add(U.l2, U.end);
   }
   const A = new THREE.Vector3(), E = new THREE.Vector3(), O = new THREE.Vector3();
@@ -61,7 +66,7 @@ function build(p) {
     const k = Math.min(hw / Math.max(1e-6, Math.abs(dir.dot(__cR))), hh / Math.max(1e-6, Math.abs(dir.dot(__cU))));
     A.copy(dir).multiplyScalar(k + 3 / pu); E.copy(to);
     __cSeg(U.l2, A, E, U.f, th); U.l2.visible = U.f > 0;
-    U.end.position.copy(to); U.end.quaternion.copy(cam.quaternion); U.end.scale.setScalar(3.6 / pu); U.end.updateMatrixWorld(); U.end.visible = U.f > .97;
+    U.end.position.copy(to); U.end.quaternion.copy(cam.quaternion); U.end.scale.setScalar(4.4 / pu); U.end.updateMatrixWorld(); U.end.visible = U.f > .97;
   };
   for (const m of [body, U.l2, U.end]) if (m) m.onBeforeRender = (r, sc, cam) => sync(cam);
   g.userData = U;
@@ -74,6 +79,6 @@ function update(g, p, ch) {
   u.body.material.opacity = Math.max(0, Math.min(1, k * 1.6));
   u.f = Math.max(0, Math.min(1, (k - .35) / .6));
   const q = (ch.grey ?? 0) > .5;
-  if (u.l2) { u.l2.material.opacity = q ? .45 : 1; u.end.material.opacity = q ? .45 : 1; }
+  if (u.l2) { u.l2.material.opacity = q ? .45 : 1; u.end.material.opacity = q ? .45 : 1; u.end.children[0].material.opacity = q ? .45 : 1; }
   reink(u.body, { grey: q, alt: (ch.alt ?? 0) > .5 });
 }
