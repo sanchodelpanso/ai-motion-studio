@@ -1,12 +1,12 @@
 {
  "$name": "the-clock@ch",
  "scene": "the-clock",
- "length": 37.016,
+ "length": 37.14,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"ch":{},"id":"camera","type":"camera","about":"One camera through the chapter.","params":{"orbit":[78,16,-34,16,20,480,30]},"at":{"x":0,"y":0,"z":0}},
-  {"ch":{},"id":"road","type":"road","about":"The road of memories, the processor at its near end; it lifts into the memory ladder.","params":{"n":10,"step":190,"width":290,"lead":110,"riser":56},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"road","type":"road","about":"The road of memories, the processor at its near end; it lifts into the memory ladder.","params":{"n":9,"step":190,"width":290,"lead":110,"riser":56},"at":{"x":0,"y":0,"z":0}},
   {"ch":{},"id":"core","type":"cpu","about":"The processor, its coral pulse one step of work.","at":{"x":0,"y":6,"z":0}},
   {"ch":{},"id":"clock","type":"clock-card","about":"The clock: one step of the processor is one second on it.","at":{"x":214,"y":0,"z":22,"rot":0.2792526803190927,"sc":1.1},"params":{"times":[["1/3","NANOSECOND","0.3 ns"],["1","SECOND","0.3 ns"]]}},
   {"ch":{},"id":"cache","type":"cache-chip","about":"The cache.","at":{"x":0,"y":6,"z":-190,"a":0}},
@@ -17,7 +17,6 @@
   {"ch":{},"id":"ssd","type":"m2-ssd","about":"An M.2 SSD.","at":{"x":0,"y":6,"z":-540}},
   {"ch":{},"id":"disk","type":"hard-disk","about":"A hard disk, lid off, its platter turning.","at":{"x":0,"y":6,"z":-840},"params":{"model":"/scenes/models/hard-disk-d793be9b.glb"}},
   {"ch":{},"id":"tape","type":"tape-cart","about":"A tape cartridge.","at":{"x":0,"y":6,"z":-1710,"a":0}},
-  {"ch":{},"id":"glass","type":"glass-pane","about":"The sixth step: a pane of glass with nothing behind it.","at":{"x":32,"y":6,"z":-962,"a":0},"params":{"yaw":135}},
   {"ch":{},"id":"tag-cache","type":"clock-card","about":"cache: its time on the clock.","at":{"x":224,"y":0,"z":-164,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"CACHE","times":[["3","SECONDS","1 ns"]]}},
   {"ch":{},"id":"tag-ram","type":"clock-card","about":"ram: its time on the clock.","at":{"x":224,"y":0,"z":-244,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"RAM","times":[["6","MINUTES","100 ns"]]}},
   {"ch":{},"id":"tag-vram","type":"clock-card","about":"vram: its time on the clock.","at":{"x":224,"y":0,"z":-544,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"VRAM","times":[["6","MINUTES","100 ns"]]}},
@@ -26,7 +25,6 @@
   {"ch":{},"id":"tag-ssd","type":"clock-card","about":"ssd: its time on the clock.","at":{"x":224,"y":0,"z":-514,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"SSD","times":[["4","DAYS","0.1 ms"]]}},
   {"ch":{},"id":"tag-disk","type":"clock-card","about":"disk: its time on the clock.","at":{"x":224,"y":0,"z":-814,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"HARD DISK","times":[["1","YEAR","10 ms"]]}},
   {"ch":{},"id":"tag-tape","type":"clock-card","about":"tape: its time on the clock.","at":{"x":224,"y":0,"z":-1684,"rot":0.2792526803190927,"sc":1.05,"a":0},"params":{"name":"TAPE","numw":0.44,"times":[["6K","YEARS","60 s"]]}},
-  {"ch":{},"id":"tag-glass","type":"clock-card","about":"the empty place: the tenth kind, named only later (virtual memory).","at":{"x":-92,"y":6,"z":-952,"rot":2.2689280275926285,"sc":1.3,"a":0},"params":{"name":"TENTH","times":[["?","???",""]]}},
   {"ch":{},"id":"byte","type":"byte","about":"One byte, fetched.","at":{"x":-20,"y":6,"z":-40,"a":0}},
   {"ch":{},"id":"times","type":"big-number","about":"The slowest is 33 million times the fastest.","at":{"x":-360,"y":0,"z":-826,"a":0},"params":{"text":"33,000,000×","size":38,"yaw":14,"col":"rgba(58,53,46,.88)"}},
   {"ch":{},"id":"strip","type":"time-strip","about":"One moment of the processor's life: a sliver working, a long stretch waiting.","at":{"x":111,"y":6.9,"z":-25,"rot":1.5707963267948966,"sc":0.62,"a":0},"params":{"tilt":0}}

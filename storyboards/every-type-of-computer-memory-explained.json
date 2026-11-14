@@ -4,10 +4,10 @@
   "plan": "graph",
   "approach": "full-3d",
   "title": "Every Type of Computer Memory Explained",
-  "kicker": "15 minutes · one clock, ten kinds of memory, from a loop of transistors to a kilometre of tape",
-  "lede": "Slow a computer down until one step of its work takes one second. On that clock, RAM is six minutes away, the SSD four days, a hard disk a year. Ten kinds of memory exist to shorten that wait. Each is shown the same way: where it lives, how it physically holds one bit, its time on the clock and what it costs. Halfway, the plug is pulled, and the ladder splits into the memories that forget and the ones that remember.",
+  "kicker": "15 minutes · one clock, nine kinds of memory, from a loop of transistors to a kilometre of tape",
+  "lede": "Slow a computer down until one step of its work takes one second. On that clock, RAM is six minutes away, the SSD four days, a hard disk a year. Nine kinds of memory exist to shorten that wait. Each is shown the same way: where it lives, how it physically holds one bit, its time on the clock and what it costs. Halfway, the plug is pulled, and the ladder splits into the memories that forget and the ones that remember.",
   "source": "Planned by hand on 2026-11-13 from the creator's direction: an \"Every X Explained\" video in the model look (cream paper, cobalt, coral, charcoal; detailed hardware), compact per kind, with one thread through all of it.",
-  "duration": 607.915,
+  "duration": 608.771,
   "legend": [
     {
       "color": "#E2553A",
@@ -191,7 +191,7 @@
           }
         ],
         [
-          4.8,
+          4.842,
           "On \"slow\": The flicker slows until it is one pulse crossing the core, then stopping, once a second. The tag turns over like a flap display and reads 1 SECOND, with \"0.3 ns\" small under it. This tag is the clock: it stays for the whole video.",
           {
             "part": "p0102"
@@ -283,21 +283,21 @@
           }
         ],
         [
-          4,
+          4.019,
           "On \"SSD\": the camera travels on to a close-up of an M.2 SSD lying flat: its tag, SSD · 4 DAYS, 0.1 ms.",
           {
             "part": "p0202"
           }
         ],
         [
-          6.3,
+          6.29,
           "On \"hard\": a close-up of a hard disk at the far end, lid off, platter turning: HARD DISK · 1 YEAR, 10 ms. Each tag carries its memory's name over the time and its real time readable under it.",
           {
             "part": "p0203"
           }
         ],
         [
-          8.4,
+          8.37,
           "The camera pulls back wide on the whole road, the three tags beside their objects. In the upper-left paper, large and pale but readable: 33,000,000×.",
           {
             "part": "p0204"
@@ -359,7 +359,7 @@
       "title": "Mostly, it waits",
       "short": "Waiting",
       "start": 22.118,
-      "end": 37.016,
+      "end": 37.14,
       "category": "hook",
       "chapter": "hook",
       "camera": {
@@ -375,7 +375,7 @@
         },
         {
           "id": "p0302",
-          "say": "And nearly everything inside a computer is there to shorten that wait: ten different kinds of memory, each one a different bargain."
+          "say": "And nearly everything inside a computer is there to shorten that wait: nine different kinds of memory, each one a different bargain."
         },
         {
           "id": "p0303",
@@ -383,28 +383,28 @@
         }
       ],
       "visuals": [
-        "0.0s On \"So\": The core again. Directly under it, on the platform and as wide as it, a white band tilted toward us: a thin coral sliver marked WORKING, then a long pale stretch bracketed WAITING. The pulse on the core sits still.",
-        "4.5s On \"shorten\": Pull back high and behind the stairs, the models in view the whole way. Nine shapes stand along the road as pale, unlit models; from the near end they light one after another. Between RAM and SSD a tenth place stays empty: a faint pane of glass.",
-        "13.2s On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge, the bottom step with the tape and its tag (6K YEARS) wholly in frame; the glass pane catches the light and stays empty."
+        "0.0s On \"So\": The core again. Directly under it, flat on the platform along its near edge, a white band: a thin coral sliver marked WORKING at its start, then a long pale stretch bracketed WAITING under it. The pulse on the core sits still.",
+        "4.5s On \"shorten\": Pull back high and behind the stairs, the models in view the whole way. Nine shapes stand along the road as pale, unlit models; from the near end they light one after another.",
+        "13.3s On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge, the bottom step with the tape and its tag (6K YEARS) wholly in frame."
       ],
       "beats": [
         [
           0,
-          "On \"So\": The core again. Directly under it, on the platform and as wide as it, a white band tilted toward us: a thin coral sliver marked WORKING, then a long pale stretch bracketed WAITING. The pulse on the core sits still.",
+          "On \"So\": The core again. Directly under it, flat on the platform along its near edge, a white band: a thin coral sliver marked WORKING at its start, then a long pale stretch bracketed WAITING under it. The pulse on the core sits still.",
           {
             "part": "p0301"
           }
         ],
         [
-          4.5,
-          "On \"shorten\": Pull back high and behind the stairs, the models in view the whole way. Nine shapes stand along the road as pale, unlit models; from the near end they light one after another. Between RAM and SSD a tenth place stays empty: a faint pane of glass.",
+          4.544,
+          "On \"shorten\": Pull back high and behind the stairs, the models in view the whole way. Nine shapes stand along the road as pale, unlit models; from the near end they light one after another.",
           {
             "part": "p0302"
           }
         ],
         [
-          13.2,
-          "On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge, the bottom step with the tape and its tag (6K YEARS) wholly in frame; the glass pane catches the light and stays empty.",
+          13.333,
+          "On \"Here's\": Nine lit, a full line of hardware from a core to a tape cartridge, the bottom step with the tape and its tag (6K YEARS) wholly in frame.",
           {
             "part": "p0303"
           }
@@ -412,24 +412,24 @@
       ],
       "motion": [],
       "onScreen": [],
-      "composition": "The strip sits directly under the core, as wide as the core. For the pull back, the road as in the scene before, the nine shapes evenly spaced, the glass pane between RAM and SSD.",
-      "purpose": "Names the problem (waiting) and the promise (ten kinds, all of them).",
+      "composition": "The strip lies flat along the core's near edge, as long as the core. For the pull back, the road as in the scene before becomes nine steps, one shape on each, evenly spaced.",
+      "purpose": "Names the problem (waiting) and the promise (nine kinds, all of them).",
       "assumes": [
         "The gap"
       ],
       "establishes": [
         "A processor mostly waits for memory",
-        "There are ten kinds of memory to see"
+        "There are nine kinds of memory to see"
       ],
-      "link": "Why ten? Why not one?",
+      "link": "Why nine? Why not one?",
       "keep": [
         "The working sliver is much thinner than the waiting stretch",
-        "Nine shapes of hardware and one empty glass pane"
+        "Nine shapes of hardware, one on each step"
       ],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p0301\",\"say\":\"So most of the time, your processor isn't working. It's waiting.\"},{\"id\":\"p0302\",\"say\":\"And nearly everything inside a computer is there to shorten that wait: ten different kinds of memory, each one a different bargain.\"},{\"id\":\"p0303\",\"say\":\"Here's every one.\"}]",
-        "duration": 14.898,
+        "signature": "[{\"id\":\"p0301\",\"say\":\"So most of the time, your processor isn't working. It's waiting.\"},{\"id\":\"p0302\",\"say\":\"And nearly everything inside a computer is there to shorten that wait: nine different kinds of memory, each one a different bargain.\"},{\"id\":\"p0303\",\"say\":\"Here's every one.\"}]",
+        "duration": 15.022,
         "parts": [
           {
             "id": "p0301",
@@ -439,12 +439,12 @@
           {
             "id": "p0302",
             "start": 4.544,
-            "end": 13.029
+            "end": 13.153
           },
           {
             "id": "p0303",
-            "start": 13.209,
-            "end": 14.548
+            "start": 13.333,
+            "end": 14.672
           }
         ]
       },
@@ -454,8 +454,8 @@
       "id": "light",
       "title": "Nine centimetres",
       "short": "Light",
-      "start": 37.016,
-      "end": 56.378,
+      "start": 37.14,
+      "end": 56.502,
       "category": "ladder",
       "chapter": "ladder",
       "camera": {
@@ -553,8 +553,8 @@
       "id": "the-ladder",
       "title": "A little instant, a lot far away",
       "short": "The ladder",
-      "start": 56.378,
-      "end": 84.81,
+      "start": 56.502,
+      "end": 84.934,
       "category": "ladder",
       "chapter": "ladder",
       "hero": true,
@@ -670,8 +670,8 @@
       "id": "registers-where",
       "title": "Inside the core",
       "short": "Registers",
-      "start": 84.81,
-      "end": 104.289,
+      "start": 84.934,
+      "end": 104.413,
       "category": "registers",
       "chapter": "registers",
       "camera": {
@@ -785,8 +785,8 @@
       "id": "registers-how",
       "title": "A loop that holds itself",
       "short": "The loop",
-      "start": 104.289,
-      "end": 121.502,
+      "start": 104.413,
+      "end": 121.626,
       "category": "registers",
       "chapter": "registers",
       "camera": {
@@ -899,8 +899,8 @@
       "id": "cache-idea",
       "title": "What you just used",
       "short": "The bet",
-      "start": 121.502,
-      "end": 142.985,
+      "start": 121.626,
+      "end": 143.109,
       "category": "cache",
       "chapter": "cache",
       "camera": {
@@ -996,8 +996,8 @@
       "id": "cache-levels",
       "title": "Three sizes",
       "short": "L1 · L2 · L3",
-      "start": 142.985,
-      "end": 158.125,
+      "start": 143.109,
+      "end": 158.249,
       "category": "cache",
       "chapter": "cache",
       "hero": true,
@@ -1133,8 +1133,8 @@
       "id": "cache-sram",
       "title": "Six transistors a bit",
       "short": "SRAM",
-      "start": 158.125,
-      "end": 173.432,
+      "start": 158.249,
+      "end": 173.556,
       "category": "cache",
       "chapter": "cache",
       "camera": {
@@ -1215,8 +1215,8 @@
       "id": "cache-miss",
       "title": "A miss",
       "short": "The miss",
-      "start": 173.432,
-      "end": 198.095,
+      "start": 173.556,
+      "end": 198.219,
       "category": "cache",
       "chapter": "cache",
       "camera": {
@@ -1342,8 +1342,8 @@
       "id": "ram-where",
       "title": "Where programs live",
       "short": "RAM",
-      "start": 198.095,
-      "end": 216.089,
+      "start": 198.219,
+      "end": 216.213,
       "category": "ram",
       "chapter": "ram",
       "camera": {
@@ -1446,8 +1446,8 @@
       "id": "ram-bucket",
       "title": "One bucket, one bit",
       "short": "The bucket",
-      "start": 216.089,
-      "end": 230.471,
+      "start": 216.213,
+      "end": 230.595,
       "category": "ram",
       "chapter": "ram",
       "hero": true,
@@ -1549,8 +1549,8 @@
       "id": "ram-leak",
       "title": "The buckets leak",
       "short": "The leak",
-      "start": 230.471,
-      "end": 248.619,
+      "start": 230.595,
+      "end": 248.743,
       "category": "ram",
       "chapter": "ram",
       "camera": {
@@ -1649,8 +1649,8 @@
       "id": "ram-card",
       "title": "Only while it is fed",
       "short": "RAM · card",
-      "start": 248.619,
-      "end": 263.9,
+      "start": 248.743,
+      "end": 264.024,
       "category": "ram",
       "chapter": "ram",
       "camera": {
@@ -1749,8 +1749,8 @@
       "id": "vram",
       "title": "RAM for pictures",
       "short": "VRAM",
-      "start": 263.9,
-      "end": 303.848,
+      "start": 264.024,
+      "end": 303.972,
       "category": "vram",
       "chapter": "vram",
       "camera": {
@@ -1902,8 +1902,8 @@
       "id": "hbm-problem",
       "title": "Waiting on memory",
       "short": "The AI problem",
-      "start": 303.848,
-      "end": 327.918,
+      "start": 303.972,
+      "end": 328.042,
       "category": "hbm",
       "chapter": "hbm",
       "camera": {
@@ -2018,8 +2018,8 @@
       "id": "hbm-stack",
       "title": "Memory went up",
       "short": "HBM",
-      "start": 327.918,
-      "end": 345.658,
+      "start": 328.042,
+      "end": 345.782,
       "category": "hbm",
       "chapter": "hbm",
       "hero": true,
@@ -2131,8 +2131,8 @@
       "id": "hbm-card",
       "title": "The scarcest memory",
       "short": "HBM · card",
-      "start": 345.658,
-      "end": 362.351,
+      "start": 345.782,
+      "end": 362.475,
       "category": "hbm",
       "chapter": "hbm",
       "camera": {
@@ -2233,8 +2233,8 @@
       "id": "power-cut",
       "title": "Pull the plug",
       "short": "Power off",
-      "start": 362.351,
-      "end": 376.139,
+      "start": 362.475,
+      "end": 376.263,
       "category": "power",
       "chapter": "power",
       "hero": true,
@@ -2350,8 +2350,8 @@
       "id": "rom",
       "title": "Wired in at the factory",
       "short": "ROM",
-      "start": 376.139,
-      "end": 393.859,
+      "start": 376.263,
+      "end": 393.983,
       "category": "firmware",
       "chapter": "firmware",
       "camera": {
@@ -2449,8 +2449,8 @@
       "id": "eprom",
       "title": "A window in the lid",
       "short": "Erasable",
-      "start": 393.859,
-      "end": 403.354,
+      "start": 393.983,
+      "end": 403.478,
       "category": "firmware",
       "chapter": "firmware",
       "camera": {
@@ -2543,8 +2543,8 @@
       "id": "firmware",
       "title": "The first memory awake",
       "short": "Firmware",
-      "start": 403.354,
-      "end": 425.689,
+      "start": 403.478,
+      "end": 425.813,
       "category": "firmware",
       "chapter": "firmware",
       "camera": {
@@ -2643,8 +2643,8 @@
       "id": "flash-cell",
       "title": "An island for electrons",
       "short": "The trap",
-      "start": 425.689,
-      "end": 444.679,
+      "start": 425.813,
+      "end": 444.803,
       "category": "flash",
       "chapter": "flash",
       "hero": true,
@@ -2745,8 +2745,8 @@
       "id": "flash-levels",
       "title": "Three bits in one cell, 200 layers high",
       "short": "Levels and layers",
-      "start": 444.679,
-      "end": 457.101,
+      "start": 444.803,
+      "end": 457.225,
       "category": "flash",
       "chapter": "flash",
       "camera": {
@@ -2829,8 +2829,8 @@
       "id": "flash-wear",
       "title": "Every write wears the wall",
       "short": "Wear",
-      "start": 457.101,
-      "end": 469.395,
+      "start": 457.225,
+      "end": 469.519,
       "category": "flash",
       "chapter": "flash",
       "camera": {
@@ -2909,8 +2909,8 @@
       "id": "ssd-card",
       "title": "No moving parts",
       "short": "SSD · card",
-      "start": 469.395,
-      "end": 483.668,
+      "start": 469.519,
+      "end": 483.792,
       "category": "flash",
       "chapter": "flash",
       "camera": {
@@ -3014,8 +3014,8 @@
       "id": "hdd-machine",
       "title": "A machine that remembers",
       "short": "The hard disk",
-      "start": 483.668,
-      "end": 502.505,
+      "start": 483.792,
+      "end": 502.629,
       "category": "hdd",
       "chapter": "hdd",
       "hero": true,
@@ -3123,8 +3123,8 @@
       "id": "hdd-bits",
       "title": "A patch of magnetism",
       "short": "Magnetic bits",
-      "start": 502.505,
-      "end": 513.144,
+      "start": 502.629,
+      "end": 513.268,
       "category": "hdd",
       "chapter": "hdd",
       "camera": {
@@ -3204,8 +3204,8 @@
       "id": "hdd-card",
       "title": "The year",
       "short": "HDD · card",
-      "start": 513.144,
-      "end": 525.053,
+      "start": 513.268,
+      "end": 525.177,
       "category": "hdd",
       "chapter": "hdd",
       "camera": {
@@ -3293,8 +3293,8 @@
       "id": "tape",
       "title": "A kilometre in your hand",
       "short": "Tape",
-      "start": 525.053,
-      "end": 548.391,
+      "start": 525.177,
+      "end": 548.515,
       "category": "tape",
       "chapter": "tape",
       "hero": true,
@@ -3411,10 +3411,10 @@
     },
     {
       "id": "virtual",
-      "title": "The one that is not there",
+      "title": "A trick on top of the nine",
       "short": "Virtual memory",
-      "start": 548.391,
-      "end": 567.398,
+      "start": 548.515,
+      "end": 568.254,
       "category": "virtual",
       "chapter": "virtual",
       "camera": {
@@ -3434,13 +3434,13 @@
         },
         {
           "id": "p3203",
-          "say": "That's the tenth kind. Virtual memory: the one that isn't really there."
+          "say": "That's virtual memory: not another kind of memory, but a trick played with the nine."
         }
       ],
       "visuals": [
         "0.0s On \"Nine\": The whole ladder, nine cards standing. In front of it, three programs, each a card with its real logo (Chrome, Blender, VS Code), facing away from the ladder.",
         "3.8s On \"endless-looking\": Each card has its own neat, unbroken grid of page tiles, numbered from 0, as if it owned all the memory there is. The camera orbits to the side: each grid is a hollow frame. Thin leader lines run from its tiles to where they really are, most to the RAM step, a few down to the SSD step; tiles hop between the two steps without the grids changing at all.",
-        "14.0s On \"tenth\": The empty glass pane from the opening stands up in front of the ladder, over the RAM and SSD steps, as a translucent lens card: through it the two steps read as one giant step. VIRTUAL MEMORY · 6 MINUTES ↔ 4 DAYS."
+        "14.0s On \"virtual\": A translucent glass lens card rises in front of the ladder, over the RAM and SSD steps: through it the two steps read as one giant step. VIRTUAL MEMORY · 6 MINUTES ↔ 4 DAYS."
       ],
       "beats": [
         [
@@ -3459,7 +3459,7 @@
         ],
         [
           14.009,
-          "On \"tenth\": The empty glass pane from the opening stands up in front of the ladder, over the RAM and SSD steps, as a translucent lens card: through it the two steps read as one giant step. VIRTUAL MEMORY · 6 MINUTES ↔ 4 DAYS.",
+          "On \"virtual\": A translucent glass lens card rises in front of the ladder, over the RAM and SSD steps: through it the two steps read as one giant step. VIRTUAL MEMORY · 6 MINUTES ↔ 4 DAYS.",
           {
             "part": "p3203"
           }
@@ -3471,7 +3471,7 @@
         "VIRTUAL MEMORY · 6 MINUTES ↔ 4 DAYS"
       ],
       "composition": "The three grids across the lower third; the ladder behind them; the leader lines fan up from one to the other. The lens card covers the RAM and SSD steps only, never takes a step of its own.",
-      "purpose": "The tenth kind: the single simple memory a program is shown, mapped onto the real ladder.",
+      "purpose": "Not a tenth kind: the single simple memory a program is shown, mapped by the system onto the real ladder.",
       "assumes": [
         "The nine cards"
       ],
@@ -3483,12 +3483,12 @@
       "link": "Usually you never notice it.",
       "keep": [
         "The grids stay unbroken while the pages move",
-        "The tenth card is glass, over RAM and SSD, on no step"
+        "The virtual-memory card is glass, over RAM and SSD, on no step"
       ],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p3201\",\"say\":\"Nine kinds of memory. And a program sees none of them.\"},{\"id\":\"p3202\",\"say\":\"The operating system hands every program one simple, endless-looking memory, and quietly moves the real data up and down the ladder behind it.\"},{\"id\":\"p3203\",\"say\":\"That's the tenth kind. Virtual memory: the one that isn't really there.\"}]",
-        "duration": 19.007,
+        "signature": "[{\"id\":\"p3201\",\"say\":\"Nine kinds of memory. And a program sees none of them.\"},{\"id\":\"p3202\",\"say\":\"The operating system hands every program one simple, endless-looking memory, and quietly moves the real data up and down the ladder behind it.\"},{\"id\":\"p3203\",\"say\":\"That's virtual memory: not another kind of memory, but a trick played with the nine.\"}]",
+        "duration": 19.739,
         "parts": [
           {
             "id": "p3201",
@@ -3503,7 +3503,7 @@
           {
             "id": "p3203",
             "start": 14.009,
-            "end": 18.657
+            "end": 19.389
           }
         ]
       },
@@ -3513,8 +3513,8 @@
       "id": "swap",
       "title": "Six minutes becomes four days",
       "short": "The freeze",
-      "start": 567.398,
-      "end": 583.954,
+      "start": 568.254,
+      "end": 584.81,
       "category": "virtual",
       "chapter": "virtual",
       "camera": {
@@ -3630,8 +3630,8 @@
       "id": "the-whole-ladder",
       "title": "Every memory in a computer",
       "short": "The whole ladder",
-      "start": 583.954,
-      "end": 607.915,
+      "start": 584.81,
+      "end": 608.771,
       "category": "close",
       "chapter": "close",
       "hero": true,
@@ -3717,7 +3717,7 @@
         "1 SECOND"
       ],
       "composition": "The ladder as in \"the-ladder\", now full. The byte and its clock tag are the only things moving.",
-      "purpose": "The close: all ten kinds in one picture, the four ways of holding a bit, and the opening clock again.",
+      "purpose": "The close: all nine kinds and the trick on top in one picture, the four ways of holding a bit, and the opening clock again.",
       "assumes": [
         "All nine cards and the lens"
       ],
@@ -3858,9 +3858,8 @@
     {
       "id": "lens",
       "name": "Virtual memory lens",
-      "means": "a pane of translucent glass: empty in the opening, then the tenth card standing over the RAM and SSD steps, making them read as one step",
+      "means": "a pane of translucent glass: the virtual-memory card, first seen in the \"virtual\" scene, standing over the RAM and SSD steps, making them read as one step",
       "states": [
-        "empty pane",
         "lens card"
       ]
     },
@@ -4038,7 +4037,7 @@
   },
   "brief": {
     "topic": "Every type of computer memory, explained on one clock: slow the computer until one step takes one second, then show each memory (registers, cache, RAM, VRAM, HBM, ROM and firmware, flash and SSDs, hard disks, tape, virtual memory) by where it lives, how it physically holds one bit, its time on that clock and what it costs.",
-    "objective": "The viewer can name the ten kinds of memory, say how each one physically holds a bit, and explain why a computer needs all of them instead of one.",
+    "objective": "The viewer can name the nine kinds of memory, say how each one physically holds a bit, and explain why a computer needs all of them instead of one.",
     "minutes": 15,
     "language": "English",
     "hook": {
@@ -4232,8 +4231,8 @@
       {
         "id": "mwgznf71qse4",
         "n": 7,
-        "start": 26.62,
-        "end": 27.62,
+        "start": 26.66,
+        "end": 27.67,
         "text": "[content] The working/waiting strip is a thin rod lying on the bare floor, left of and below the platform, far from the core. Its \"WORK\" and \"WAIT\" labels are a few pixels high and can't be read. The plan wants the strip directly under the core and as wide as it, on the platform: a short coral sliver marked WORKING, then a long pale stretch marked WAITING. Make it a flat band thick enough to see, with labels as large as the \"0.3 ns\" on the clock card.\n[Area: x 19–64%, y 80–90% of the frame; covers road \"road\", cache-chip \"cache\", time-strip \"strip\"]",
         "at": 1794695983021,
         "by": "Reviewer",
@@ -4253,8 +4252,8 @@
       {
         "id": "mwgznhfjhvjq",
         "n": 8,
-        "start": 30.12,
-        "end": 31.12,
+        "start": 30.19,
+        "end": 31.19,
         "text": "[motion] Halfway through the pull-back, the camera swings low and close beside the staircase. Blank white step walls and their shadow fill about two thirds of the frame, and the models are small in the top right, so for about a second nothing reads. Keep the pull-back high and behind the stairs so the line of models stays in view the whole way, moving straight from the 6.5 s view to the 9.5 s one without the low swing.\n[Area: x 15–100%, y 0–100% of the frame; covers road \"road\", cache-chip \"cache\", ram-pair \"ram\", gpu-card \"vram\", hbm-package \"hbm\"]",
         "at": 1794695985919,
         "by": "Reviewer",
@@ -4274,8 +4273,8 @@
       {
         "id": "mwgznjkwxfsi",
         "n": 9,
-        "start": 36.97,
-        "end": 37.02,
+        "start": 37.09,
+        "end": 37.14,
         "text": "[text] The TAPE tag's number tile shows squashed, unreadable glyphs before \"YEARS\". The other eight tags all show one clear digit. Give it a short value that fits the tile at the same digit size as the others (e.g. \"1K\" or a single figure with the unit word carrying the rest), so it reads like \"1 YEAR\" next to it.\n[Area: x 74–83%, y 79–91% of the frame; covers road \"road\", hard-disk \"disk\", tape-cart \"tape\", clock-card \"tag-disk\", clock-card \"tag-tape\"]",
         "at": 1794695988704,
         "by": "Reviewer",
@@ -4295,8 +4294,8 @@
       {
         "id": "mwgznlorusfy",
         "n": 10,
-        "start": 36.97,
-        "end": 37.02,
+        "start": 37.09,
+        "end": 37.14,
         "text": "[layout] In the closing wide view, the bottom frame edge cuts off the tape cartridge and its step. The tape is the end of the line (\"from a core to a tape cartridge\"). Frame the stairs so the whole bottom step, with the tape and its tag, sits inside the frame with a margin. There is empty paper top right to move into: shift the view down and right a little, or pull back slightly.\n[Area: x 70–88%, y 84–100% of the frame; covers road \"road\", hard-disk \"disk\", tape-cart \"tape\", clock-card \"tag-tape\"]",
         "at": 1794695991435,
         "by": "Reviewer",
@@ -4340,8 +4339,8 @@
       {
         "id": "mwh1jg4tbdhq",
         "n": 13,
-        "start": 29.667,
-        "end": 29.708,
+        "start": 29.73,
+        "end": 29.77,
         "text": "components on top of ladder planes moving with jittering\n[Area: x 25–64%, y 15–53% of the frame; frame 712 at 24 fps; covers road \"road\", cpu \"core\", cache-chip \"cache\", ram-pair \"ram\"; take the-clock@ch]",
         "at": 1794699156845,
         "done": {
@@ -4352,8 +4351,8 @@
       {
         "id": "mwh1jv01g9kj",
         "n": 14,
-        "start": 34.333,
-        "end": 34.375,
+        "start": 34.43,
+        "end": 34.48,
         "text": "what is this component why no label\n[Area: x 45–52%, y 45–55% of the frame; frame 824 at 24 fps; covers road \"road\", hbm-package \"hbm\", bios-chip \"firmware\", glass-pane \"glass\"; take the-clock@ch]",
         "at": 1794699176113,
         "done": {
@@ -4364,8 +4363,8 @@
       {
         "id": "mwh1ko6g0vbf",
         "n": 15,
-        "start": 36.75,
-        "end": 36.792,
+        "start": 36.87,
+        "end": 36.91,
         "text": "tape shoudl be more regognazible\n[Area: x 68–78%, y 81–92% of the frame; frame 882 at 24 fps; covers road \"road\", hard-disk \"disk\", tape-cart \"tape\", clock-card \"tag-tape\"; take the-clock@ch]",
         "at": 1794699213928,
         "done": {
