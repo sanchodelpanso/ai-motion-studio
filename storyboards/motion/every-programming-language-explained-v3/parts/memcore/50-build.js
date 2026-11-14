@@ -59,15 +59,17 @@ function build(p) {
   const mem = new THREE.Group(); mem.position.set((__mMEM.x0 + __mMEM.x1) / 2, 0, (__mMEM.z0 + __mMEM.z1) / 2); g.add(mem); U.mem = mem;
   const mw = __mMEM.x1 - __mMEM.x0, md = __mMEM.z1 - __mMEM.z0, mx = mem.position.x, mz = mem.position.z; void md;
   U.mx = mx; U.mz = mz;
-  const blockAt = (z0, z1, top, side, far) => { const b = __mBlock(mw, 10, z1 - z0, top, side, far, false); b.position.set(0, 0, (z0 + z1) / 2 - mz); return b; };
+  const blockAt = (z0, z1, top, side, far) => { const b = __mBlock(mw, 10, z1 - z0, top, side, far, false); b.material[0] = __mPcbSide(1); b.position.set(0, 0, (z0 + z1) / 2 - mz); return b; };
   mem.add(blockAt(__mMEM.z0, __mZP, K.MEM, K.MEMS, true), blockAt(__mZP, __mZF, K.BAND, K.CHS, false));
   U.free = blockAt(__mZF, __mZD, K.MEM, K.MEMS, false); mem.add(U.free);
   const pd = __mZD - (__mMEM.z0 + 2);
   U.mtop = ink(mw - 4, pd, __mMemDraw, { ppu: 8, lit: false, state: null }); U.mtop.position.set(0, 10.2, __mMEM.z0 + 2 + pd / 2 - mz); mem.add(U.mtop);
   // DATA: its block, its four rows, its print and the plate's foot, one piece that the growing list can push along
   const data = new THREE.Group(); data.position.set(0, 0, __mZD + __mBD / 2 - mz); mem.add(data); U.data = data; U.dataZ = data.position.z;
-  data.add(__mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false));
-  const foot = __mBlock(mw, 10, __mMEM.z1 - __mZD - __mBD, K.MEM, K.MEMS, false, true); foot.position.z = __mBD / 2 + (__mMEM.z1 - __mZD - __mBD) / 2; data.add(foot);
+  const dblk = __mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false); dblk.material[0] = __mPcbSide(1); data.add(dblk);
+  const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material[0] = __mPcbSide(1); foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
+  // the memory's near edge: gold fingers, as on a memory stick (comment 220)
+  const mf = __mFingers(mw - 40, 46, 6.2, footD - 1.5); mf.position.set(0, 10, __mBD / 2 + footD / 2); data.add(mf);
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);
   U.mcells = [];
   for (let i = 0; i < __mN; i++) {
@@ -108,7 +110,9 @@ function build(p) {
   // ── the CPU: the die grown into the block diagram ──
   const cpu = new THREE.Group(); cpu.position.set((__mCPU.x0 + __mCPU.x1) / 2, 0, (__mCPU.z0 + __mCPU.z1) / 2); g.add(cpu); U.cpu = cpu;
   const cw = __mCPU.x1 - __mCPU.x0, cd = __mCPU.z1 - __mCPU.z0;
-  cpu.add(rbox(cw, 12, cd, K.DIE, { r: 10, bevel: 1.2, side: K.DIES }));
+  const plate = rbox(cw, 12, cd, K.DIE, { r: 10, bevel: 1.2, side: K.DIES }); plate.material = [plate.material[0], __mPcbSide(12)]; cpu.add(plate);
+  // the board's near edge: gold fingers (comment 220)
+  const cf = __mFingers(cw * .62, 34, 6.4, 12); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
   U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
   cuG.add(rbox(__mCU.w, 14, __mCU.d, K.SAGE, { r: 6, bevel: 1, side: K.SAGES }));

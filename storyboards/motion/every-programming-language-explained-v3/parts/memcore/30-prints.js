@@ -1,20 +1,20 @@
 // ── the memory's top print, rows 0x00 … 0x0B (origin at x -638, z -354): names, addresses, the free rows ──
 function __mMemDraw(c, W, H, s) {
   const K = __mK; s = s || {}; const X = (x) => x + 638, Z = (z) => z + 354, prog = s.prog || 4;
-  txt(c, 'MEMORY', X(-600), Z(-336), 15, { font: 'cond', weight: 800, col: K.INK, base: 'middle', track: .2 });
-  c.save(); c.translate(X(-620), Z((__mMZ(0) + __mMZ(3)) / 2)); c.rotate(-Math.PI / 2); txt(c, 'PROGRAM', 0, 1, 14, { font: 'cond', weight: 800, col: K.INK, align: 'center', base: 'middle', track: .2 }); c.restore();
+  txt(c, 'MEMORY', X(-600), Z(-336), 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .2 });
+  c.save(); c.translate(X(-620), Z((__mMZ(0) + __mMZ(3)) / 2)); c.rotate(-Math.PI / 2); txt(c, 'PROGRAM', 0, 1, 14, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .2 }); c.restore();
   for (let i = 0; i < 12; i++) {
     const z = Z(__mMZ(i));
     if (s.act === i) __mRowRing(c, X(-602), z, 455, s.actCol);
-    txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: i < prog ? K.INK : K.SOFT, align: 'center', base: 'middle' });
+    txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: i < prog ? K.LT : K.LTS, align: 'center', base: 'middle' });
     if (i >= prog) {
       // a free row: eight quiet squares, pale, with a thin edge
-      c.fillStyle = 'rgba(38,40,44,0.04)'; c.strokeStyle = 'rgba(38,40,44,0.17)'; c.lineWidth = 1;
+      c.fillStyle = 'rgba(255,255,255,0.03)'; c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1;
       for (let j = 0; j < 8; j++) { c.beginPath(); c.roundRect(X(__mMX(j)) - 10, z - 10, 20, 20, 3); c.fill(); c.stroke(); }
     }
     if (i < 4 && s.done > i) { c.strokeStyle = K.GRN; c.lineWidth = 4; c.beginPath(); c.moveTo(X(-236), z); c.lineTo(X(-229), z + 7); c.lineTo(X(-216), z - 8); c.stroke(); }
     // scene 7 on: the row's assembly beside its cells, once it has been read (a person can read them)
-    if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.INK, base: 'middle' });
+    if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' });
   }
   if (s.mc) { c.lineWidth = 5; c.strokeStyle = K.LED; c.beginPath(); c.roundRect(X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7); c.stroke(); }
 }
@@ -92,7 +92,7 @@ function __mTokDraw(c, W, H, s) { if (s) txt(c, s, W / 2, H / 2 + 1, s.length > 
 function __mStripDraw(base) {
   return (c, W, H, s) => {
     s = s || {}; const n = Math.min(__mNUM, s.n || 0);
-    for (let k = 0; k < n; k++) { const r = base + k, hot = s.h1 > s.h0 && r >= s.h0 && r < s.h1; txt(c, __mHEX(r), 50, k * __mRP + __mRP / 2 + 1, 21, { font: 'mono', weight: 700, col: hot ? __mK.LED : __mK.INK, align: 'center', base: 'middle' }); }
+    for (let k = 0; k < n; k++) { const r = base + k, hot = s.h1 > s.h0 && r >= s.h0 && r < s.h1; txt(c, __mHEX(r), 50, k * __mRP + __mRP / 2 + 1, 21, { font: 'mono', weight: 700, col: hot ? __mK.LED : __mK.LT, align: 'center', base: 'middle' }); }
   };
 }
 // a ring printed round a row of the list (scene 8), its colour its state

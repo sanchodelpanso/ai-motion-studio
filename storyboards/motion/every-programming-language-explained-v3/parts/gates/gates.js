@@ -17,8 +17,38 @@ const __gGATES = [['AND', -40, -42], ['XOR', -20, -14], ['AND', -40, 14], ['OR',
 const __gUNITS = [['ADD', 82, -26], ['SUB', 82, 26]];
 const __gDISP = 124;
 // studio finish (creator, 2026-11-14): a switch at rest is cobalt, the slab charcoal
-const __gON = '#ec6240', __gONHi = '#ff8a68', __gOFF = '#2c54c6', __gOFFHi = '#4d74e0', __gWIRE = '#dd8f73';
-const __gSAGE = '#33373d', __gSAGESide = '#26292e', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
+const __gON = '#ec6240', __gONHi = '#ff8a68', __gOFF = '#2c54c6', __gOFFHi = '#4d74e0', __gWIRE = '#8a6450';
+const __gSAGE = '#25282d', __gSAGESide = '#1d2024', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
+// the slab's relief (comment 215, the creator's dark chip picture): raised circuit lines, pads and block outlines, as
+// a bump map tiled every 90 units over every face; the slab dark and satin so it takes the studio's reflections
+const __gRelief = () => __shared('gRelief', () => {
+  const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const c = cv.getContext('2d'), r = rng(215), q = (v) => Math.round(v / 8) * 8;
+  c.fillStyle = '#7a7a7a'; c.fillRect(0, 0, N, N); c.lineCap = 'butt'; c.lineJoin = 'miter';
+  // chip outlines: a raised rim, a recessed field, a row of pads along two sides
+  for (let i = 0; i < 7; i++) { const w = q(48 + r() * 96), h = q(40 + r() * 72), x = q(r() * (N - w)), y = q(r() * (N - h));
+    c.fillStyle = '#5e5e5e'; c.fillRect(x, y, w, h); c.strokeStyle = '#c4c4c4'; c.lineWidth = 4; c.strokeRect(x + 2, y + 2, w - 4, h - 4);
+    c.fillStyle = '#a8a8a8'; c.fillRect(x + 10, y + 10, w - 20, h - 20); c.fillStyle = '#5e5e5e'; c.fillRect(x + 13, y + 13, w - 26, h - 26);
+    for (let k = 8; k < w - 8; k += 8) { c.fillStyle = '#d0d0d0'; c.fillRect(x + k, y - 7, 4, 6); c.fillRect(x + k, y + h + 1, 4, 6); } }
+  // track bundles: three to six parallel runs, orthogonal with one 45° jog, a via at each end
+  for (let i = 0; i < 26; i++) {
+    const n = 3 + Math.floor(r() * 4), x0 = q(r() * N), y0 = q(r() * N), L1 = q(30 + r() * 120), L2 = q(30 + r() * 140), J = q(16 + r() * 32), hz = r() > .5;
+    c.strokeStyle = '#cfcfcf'; c.lineWidth = 3;
+    for (let k = 0; k < n; k++) { const o = k * 7; c.beginPath();
+      if (hz) { c.moveTo(x0, y0 + o); c.lineTo(x0 + L1 + o, y0 + o); c.lineTo(x0 + L1 + o + J, y0 + o + J); c.lineTo(x0 + L1 + o + J + L2, y0 + o + J); }
+      else { c.moveTo(x0 + o, y0); c.lineTo(x0 + o, y0 + L1 + o); c.lineTo(x0 + o + J, y0 + L1 + o + J); c.lineTo(x0 + o + J, y0 + L1 + o + J + L2); }
+      c.stroke();
+      const ex = hz ? x0 + L1 + o + J + L2 : x0 + o + J, ey = hz ? y0 + o + J : y0 + L1 + o + J + L2;
+      c.fillStyle = '#dedede'; c.beginPath(); c.arc(ex, ey, 3.2, 0, Math.PI * 2); c.fill(); }
+  }
+  // small parts: raised rectangles in rows
+  for (let i = 0; i < 40; i++) { const x = q(r() * N), y = q(r() * N), v = r() > .5; c.fillStyle = '#c0c0c0'; c.fillRect(x, y, v ? 5 : 11, v ? 11 : 5); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 70, 1 / 70); t.anisotropy = 8;
+  return t;
+});
+const __gSlabM = () => [__gSAGE, __gSAGESide].map(col => __shared('gSlab' + col, () => new THREE.MeshStandardMaterial({ color: col, roughness: .34, metalness: .2, envMapIntensity: 1.5, bumpMap: __gRelief(), bumpScale: 2.6 })));
+const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f2f6f8', roughness: .1, metalness: 0, transparent: true, opacity: .26, envMapIntensity: 1.8, depthWrite: false }));
+const __gChipM = () => __shared('gChipM', () => new THREE.MeshStandardMaterial({ color: '#1b1d20', roughness: .38, metalness: .1, envMapIntensity: 1.3 }));
 // a 2D route [[x, z], …] over the tiers: its height follows each tier's top, dropping down the step where it crosses one
 function __gLift(pts, dy) {
   const out = [], y = (x) => __gTop(x) + dy;
@@ -62,17 +92,23 @@ function build(p) {
   const g = new THREE.Group(), U = { tiers: [], sw: [], gates: [], units: [], flags: [], idle: [], hot: {}, arrows: [] };
   // the slab: three tiers, each a block from the paper to its top
   for (const [x0, x1, h] of __gTIERS) {
-    const t = rbox(x1 - x0, h, __gW, __gSAGE, { r: 1.2, bevel: .5, side: __gSAGESide }); t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
+    const t = rbox(x1 - x0, h, __gW, __gSAGE, { r: 1.2, bevel: .5, side: __gSAGESide }); t.material = __gSlabM(); t.position.x = (x0 + x1) / 2; g.add(t); U.tiers.push(t);
   }
-  // the switches: a block (coral on, slate off) with a rocker, ON or OFF printed on the face toward the flow
-  const label = (s) => (c, w, h) => { txt(c, s, w / 2, h / 2 + .2, h * .62, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .06 }); };
+  // the switches (comment 217): a glass container on a charcoal plinth, its core coral and glowing when on, cobalt when
+  // off; ON or OFF printed on the plinth's face toward the flow
+  const label = (s) => (c, w, h) => { txt(c, s, w / 2, h / 2 + .2, h * .66, { font: 'cond', weight: 800, col: '#d9dde2', align: 'center', base: 'middle', track: .06 }); };
+  const glassG = __shared('gGlass', () => new THREE.CylinderGeometry(4.7, 4.7, 10, 32).translate(0, 5, 0));
+  const coreG = __shared('gCore', () => new THREE.CylinderGeometry(3.5, 3.5, 7.6, 28).translate(0, 3.8, 0));
   for (let i = 0; i < 8; i++) {
     const s = new THREE.Group(); s.position.set(__gSWX, 30, __gSwZ(i)); g.add(s);
-    const baseOn = rbox(11, 6, 12, __gON, { r: 1, bevel: .4 }), baseOff = rbox(11, 6, 12, __gOFF, { r: 1, bevel: .4 });
-    const rock = new THREE.Group(); rock.position.y = 6; s.add(baseOn, baseOff, rock);
-    const rOn = box(5.5, 2.6, 9, __gONHi), rOff = box(5.5, 2.6, 9, __gOFFHi); rock.add(rOn, rOff);
-    const fOn = __gFace(11, 4.4, label('ON')), fOff = __gFace(11, 4.4, label('OFF'));
-    for (const f of [fOn, fOff]) { f.position.set(5.56, 3, 0); s.add(f); }
+    const plinth = rbox(11.5, 2.6, 12, '#2a2d32', { r: 1.2, bevel: .4 }); s.add(plinth);
+    const glass = new THREE.Mesh(glassG, __gGlassM()); glass.position.y = 2.6; glass.userData.flat = true; glass.renderOrder = 5; s.add(glass);
+    const baseOn = new THREE.Mesh(coreG, glow(__gON)), baseOff = new THREE.Mesh(coreG, mat(__gOFF));
+    for (const m of [baseOn, baseOff]) { m.position.y = 3.6; s.add(m); }
+    const halo = new THREE.Mesh(__shared('gHalo', () => new THREE.CylinderGeometry(4.5, 4.5, 9.6, 28).translate(0, 4.8, 0)), glow(__gONHi, .45)); halo.position.y = 2.8; halo.userData.flat = true; baseOn.add(halo); halo.position.set(0, -.8, 0);
+    const rock = new THREE.Group(), rOn = new THREE.Group(), rOff = new THREE.Group(); s.add(rock); rock.add(rOn, rOff);
+    const fOn = __gFace(11, 2.2, label('ON')), fOff = __gFace(11, 2.2, label('OFF'));
+    for (const f of [fOn, fOff]) { f.position.set(5.81, 1.3, 0); s.add(f); }
     U.sw.push({ s, baseOn, baseOff, rock, rOn, rOff, fOn, fOff });
   }
   // the gates: cream blocks with a round front toward the flow, their kind printed on top
@@ -85,13 +121,20 @@ function build(p) {
     top.position.y = 9.45; q.add(top);
     U.gates.push(q);
   }
-  // the units: gold blocks with a step on top, ADD and SUB printed; a coral ring round the one the path opens
+  // the units (comment 216): small black chips on metal legs, ADD and SUB printed light on top; a coral ring round the
+  // one the path opens
+  const legG = __shared('gLeg', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(3.4, 0); s.lineTo(3.4, .7); s.lineTo(.7, .7); s.lineTo(.7, 3.2); s.lineTo(0, 3.2); s.lineTo(0, 0);
+    const e = new THREE.ExtrudeGeometry(s, { depth: 1.5, bevelEnabled: false }); e.translate(0, 0, -.75); return e; });
+  const legM = mat('#c9ccd1');
   for (const [kind, x, z] of __gUNITS) {
     const q = new THREE.Group(); q.position.set(x, __gTop(x), z); g.add(q);
-    q.add(rbox(26, 9, 20, __gGOLD, { r: 1.4, bevel: .5, side: __gGOLDSide }));
-    const step = rbox(10, 3, 14, __gGOLD, { r: 1, bevel: .3, side: __gGOLDSide }); step.position.set(8, 9, 0); q.add(step);
-    const top = ink(14, 16, (c, w, h) => txt(c, kind, w / 2, h / 2 + .3, 5.4, { font: 'cond', weight: 800, col: P.ink, align: 'center', base: 'middle', track: .06 }), { ppu: 30 });
-    top.position.set(-5, 9.05, 0); q.add(top);
+    const body = rbox(24, 5, 15, '#1b1d20', { r: .9, bevel: .5 }); body.material = __gChipM(); body.position.y = 2.2; q.add(body);
+    for (const side of [-1, 1]) for (let j = 0; j < 6; j++) {
+      const leg = new THREE.Mesh(legG, legM); leg.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; leg.position.set(-9 + j * 3.6, 0, side * 7.3); q.add(leg);
+    }
+    const top = ink(18, 11, (c, w, h) => { txt(c, kind, w / 2, h / 2 - .6, 4.6, { font: 'cond', weight: 700, col: '#c9cdd3', align: 'center', base: 'middle', track: .12 });
+      txt(c, kind === 'ADD' ? 'ALU-A8' : 'ALU-S8', w / 2, h / 2 + 3.4, 1.9, { font: 'mono', weight: 500, col: '#8a8f96', align: 'center', base: 'middle' }); }, { ppu: 30 });
+    top.position.set(0, 7.25, 0); q.add(top);
     const ring = new THREE.Group(), hw = 15.5, hd = 12.5;
     for (const [a, b] of [[[-hw, .5, -hd], [hw, .5, -hd]], [[hw, .5, -hd], [hw, .5, hd]], [[hw, .5, hd], [-hw, .5, hd]], [[-hw, .5, hd], [-hw, .5, -hd]]]) ring.add(rod(a, b, .55, P.signal));
     ring.visible = false; q.add(ring);
@@ -119,7 +162,9 @@ function build(p) {
   // two sets of tags: as in chapter 1, and set in the CPU (channel cpu, chapter 2, comments 210, 211), where A is the near
   // input, fed by the wire from R1, and B the far one, fed from the instruction's number down from the decoder (x 0)
   U.flagsC = [];
-  for (const [fx, fz, nm, ox, oy, oz, inCpu] of [[-50, -60, 'A', 4, 30, -14, 0], [-56, 63, 'B', -4, 14, 36, 0], [-56, 63, 'A', 34, 12, 30, 1], [0, -60, 'B', 40, 28, -10, 1]]) {
+  // chapter 1 (comment 218): each dot on the input lanes it names, A on those into the first pair of gates, B on those into
+  // the second
+  for (const [fx, fz, nm, ox, oy, oz, inCpu] of [[-58, -45, 'A', 4, 30, -14, 0], [-58, 11, 'B', -4, 16, 34, 0], [-56, 63, 'A', 34, 12, 30, 1], [0, -60, 'B', 40, 28, -10, 1]]) {
     const f = new THREE.Group(); f.position.set(fx, 21, fz); g.add(f);
     const over = (m) => { m.material = m.material.clone(); m.material.depthTest = false; m.material.depthWrite = false; m.material.transparent = true; m.renderOrder = 40; m.castShadow = false; m.userData.flat = true; return m; };
     f.add(over(rod([0, 0, 0], [ox, oy, oz], .35, P.ink)));

@@ -22,31 +22,31 @@ const ROUTES = {
 };
 // the datapath's footprints in a core (x, z, w, d), kept clear of the micro detail
 const DP_KEEP = [[0, 27, 56, 12], [-14, 6, 22, 15], [14, 6, 22, 15], [-14, -12, 24, 12], [14, -12, 24, 12], [0, -29, 38, 15], [-13.2, 17, 3, 10], [13.2, 17, 3, 10], [0, -3.4, 32, 3], [0, -20, 32, 4]];
-// the die in the video's charcoal-slate (creator, 2026-11-13), its type in the look's ink
+// the die dark inside, black on black (creator, comment 214, 2026-11-14; charcoal-slate before), its type in the look's ink
 const NAVY = '#26282c', WHITE = '#f3f5f9', DIM = '#c3ccd9', WIRE = '#98a2a6';
 function build(p) {
   const g = new THREE.Group();
-  g.add(rbox(DW, DT, DD, '#33393c', { r: 2, side: '#24292b' }));
+  g.add(rbox(DW, DT, DD, '#1e2124', { r: 2, side: '#16181b' }));
   const floor = ink(DW, DD, (c, w, d) => {
     const X = x => x + w / 2, Z = z => z + d / 2, r = rng(9);
-    c.fillStyle = '#373e41'; c.fillRect(0, 0, w, d);
+    c.fillStyle = '#1d2023'; c.fillRect(0, 0, w, d);
     // a faint sheen across the wafer, as silicon catches light
-    const sh = c.createLinearGradient(0, 0, w, d); sh.addColorStop(0, 'rgba(120,150,190,.06)'); sh.addColorStop(.5, 'rgba(150,120,190,.04)'); sh.addColorStop(1, 'rgba(110,170,170,.06)'); c.fillStyle = sh; c.fillRect(0, 0, w, d);
+    const sh = c.createLinearGradient(0, 0, w, d); sh.addColorStop(0, 'rgba(255,255,255,.03)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(255,255,255,.02)'); c.fillStyle = sh; c.fillRect(0, 0, w, d);
     // the pad ring and the seal ring
-    c.fillStyle = '#b89a5e'; for (let x = 6; x < w - 4; x += 4.2) { c.fillRect(x, 2.2, 2.2, 2.2); c.fillRect(x, d - 4.4, 2.2, 2.2); } for (let z = 8; z < d - 6; z += 4.2) { c.fillRect(2.2, z, 2.2, 2.2); c.fillRect(w - 4.4, z, 2.2, 2.2); }
-    c.strokeStyle = 'rgba(160,175,200,.35)'; c.lineWidth = .35; c.strokeRect(5.6, 5.6, w - 11.2, d - 11.2);
+    c.fillStyle = '#5d5a52'; for (let x = 6; x < w - 4; x += 4.2) { c.fillRect(x, 2.2, 2.2, 2.2); c.fillRect(x, d - 4.4, 2.2, 2.2); } for (let z = 8; z < d - 6; z += 4.2) { c.fillRect(2.2, z, 2.2, 2.2); c.fillRect(w - 4.4, z, 2.2, 2.2); }
+    c.strokeStyle = 'rgba(120,126,134,.4)'; c.lineWidth = .35; c.strokeRect(5.6, 5.6, w - 11.2, d - 11.2);
     // logic: dense rows of standard cells
     const rows = (x0, z0, x1, z1, col, step) => { c.fillStyle = col; for (let z = z0 + .4; z < z1 - .4; z += step) { let x = x0 + .4; while (x < x1 - .6) { const len = .8 + r() * 3.2; c.fillRect(X(x), Z(z), Math.min(len, x1 - .4 - x), step * .62); x += len + .25; } } };
-    const block = (x, z, bw, bd, base, cell, step) => { c.fillStyle = base; c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw, bd); rows(x - bw / 2, z - bd / 2, x + bw / 2, z + bd / 2, cell, step); c.strokeStyle = 'rgba(170,185,210,.28)'; c.lineWidth = .3; c.strokeRect(X(x - bw / 2), Z(z - bd / 2), bw, bd); };
-    block(C1.x, C1.z, CW, CDp, '#3b4346', '#454e52', 1.3); block(C2.x, C2.z, CW, CDp, '#3b4346', '#454e52', 1.3);
-    for (const [x, z] of [[52, 23], [88, 23], [52, 59], [88, 59]]) block(x, z, 32, 33, '#3b4346', '#454e52', 1.1);
+    const block = (x, z, bw, bd, base, cell, step) => { c.fillStyle = base; c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw, bd); rows(x - bw / 2, z - bd / 2, x + bw / 2, z + bd / 2, cell, step); c.strokeStyle = 'rgba(120,126,134,.35)'; c.lineWidth = .3; c.strokeRect(X(x - bw / 2), Z(z - bd / 2), bw, bd); };
+    block(C1.x, C1.z, CW, CDp, '#26292d', '#33373c', 1.3); block(C2.x, C2.z, CW, CDp, '#26292d', '#33373c', 1.3);
+    for (const [x, z] of [[52, 23], [88, 23], [52, 59], [88, 59]]) block(x, z, 32, 33, '#26292d', '#33373c', 1.1);
     // the cache: SRAM arrays, a fine regular grid
-    c.fillStyle = '#3e474b'; c.fillRect(X(-106), Z(-7), 212, 9);
-    c.strokeStyle = 'rgba(120,140,175,.55)'; c.lineWidth = .14; for (let x = -106; x <= 106; x += .9) { c.beginPath(); c.moveTo(X(x), Z(-7)); c.lineTo(X(x), Z(2)); c.stroke(); } for (let z = -7; z <= 2; z += .9) { c.beginPath(); c.moveTo(X(-106), Z(z)); c.lineTo(X(106), Z(z)); c.stroke(); }
+    c.fillStyle = '#2a2e32'; c.fillRect(X(-106), Z(-7), 212, 9);
+    c.strokeStyle = 'rgba(105,110,118,.5)'; c.lineWidth = .14; for (let x = -106; x <= 106; x += .9) { c.beginPath(); c.moveTo(X(x), Z(-7)); c.lineTo(X(x), Z(2)); c.stroke(); } for (let z = -7; z <= 2; z += .9) { c.beginPath(); c.moveTo(X(-106), Z(z)); c.lineTo(X(106), Z(z)); c.stroke(); }
     // the GPU's ground and the rest: a few macro blocks with their own textures
-    c.fillStyle = '#353b3e'; c.fillRect(X(GPU.x0), Z(GPU.z0), GPU.x1 - GPU.x0, GPU.z1 - GPU.z0);
-    block(74, -44, 64, 64, '#3a4245', '#434b4f', 1.6);
-    for (const [x, z, bw, bd] of [[59, -59, 22, 22], [88, -59, 24, 22]]) { c.fillStyle = '#414a4e'; c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw, bd); c.strokeStyle = 'rgba(140,150,155,.5)'; c.lineWidth = .14; for (let k = 0; k < bw; k += .8) { c.beginPath(); c.moveTo(X(x - bw / 2 + k), Z(z - bd / 2)); c.lineTo(X(x - bw / 2 + k), Z(z + bd / 2)); c.stroke(); } }
+    c.fillStyle = '#222528'; c.fillRect(X(GPU.x0), Z(GPU.z0), GPU.x1 - GPU.x0, GPU.z1 - GPU.z0);
+    block(74, -44, 64, 64, '#25282c', '#30343a', 1.6);
+    for (const [x, z, bw, bd] of [[59, -59, 22, 22], [88, -59, 24, 22]]) { c.fillStyle = '#2b2f33'; c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw, bd); c.strokeStyle = 'rgba(140,150,155,.5)'; c.lineWidth = .14; for (let k = 0; k < bw; k += .8) { c.beginPath(); c.moveTo(X(x - bw / 2 + k), Z(z - bd / 2)); c.lineTo(X(x - bw / 2 + k), Z(z + bd / 2)); c.stroke(); } }
   }, { ppu: 12 });
   floor.position.y = DT + .02; g.add(floor);
   // the GPU: one large block of tiny identical cores, instanced, each its own colour
@@ -62,7 +62,7 @@ function build(p) {
   const micro = new THREE.Group(); g.add(micro);
   const microMats = [];
   const mmat = (col, op = 1) => { const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(col), flatShading: true, roughness: .45, metalness: .35, transparent: true, opacity: op }); microMats.push([m, op]); return m; };
-  const cellMat = mmat('#4a5357'), m1 = mmat('#a77d5a'), m2 = mmat('#a3abb0'), viaMat = mmat('#d0b27a');
+  const cellMat = mmat('#2f3338'), m1 = mmat('#7a5c45'), m2 = mmat('#5f656c'), viaMat = mmat('#8a7a5c');
   // Core 1 keeps no datapath on it (its ALU is the gate cascade, reviewer 2026-11-13): its micro detail runs right across
   const kept = (cx, cz, x, z, pad) => cx !== C1.x && DP_KEEP.some(([kx, kz, kw, kd]) => Math.abs(x - (cx + kx)) < kw / 2 + pad && Math.abs(z - (cz + kz)) < kd / 2 + pad);
   for (const cr of [C1, C2]) {
@@ -88,8 +88,8 @@ function build(p) {
   // Core 1's plates are never shown: one idea, one picture (the ALU is the gate cascade, reached through the die)
   dp1.grp.visible = false;
   // the four small cores' activity lights: dark at rest, ticking while busy
-  const smallOn = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), fog: false }), smallOff = mat('#465054'), smallSide = mat('#363d40'), small = [];
-  [[52, 23], [88, 23], [52, 59], [88, 59]].forEach(([x, z], ci) => { for (let i = 0; i < 4; i++) { const m = rbox(4.2, .9, 4.2, '#465054', { r: .5, side: '#363d40' }); m.position.set(x - 9.6 + i * 6.4, DT, z + 10); g.add(m); small.push({ m, ci, i }); } });
+  const smallOn = new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), fog: false }), smallOff = mat('#2b2f34'), smallSide = mat('#1f2226'), small = [];
+  [[52, 23], [88, 23], [52, 59], [88, 59]].forEach(([x, z], ci) => { for (let i = 0; i < 4; i++) { const m = rbox(4.2, .9, 4.2, '#2b2f34', { r: .5, side: '#1f2226' }); m.position.set(x - 9.6 + i * 6.4, DT, z + 10); g.add(m); small.push({ m, ci, i }); } });
   // the core names, printed beside them (pale on the dark die)
   const names = new THREE.Group(); g.add(names);
   for (const [cx, label] of [[C1.x, 'CORE 1'], [C2.x, 'CORE 2']]) { const t = printed(30, 7, label, { color: '#dfe6f1', size: 5, weight: 700, font: '"Roboto Condensed", sans-serif' }); t.position.set(cx, DT + .06, C1.z + CDp / 2 + 4); names.add(t); }
@@ -218,9 +218,9 @@ function update(g, p, ch) {
   const wave = Math.max(0, Math.min(1, ch.gpu ?? 0)), stamp = (ch.stamp ?? 0) > .5, ok = (ch.ok ?? 0) > .5;
   u.cells.forEach((cl, i) => {
     const litK = stamp ? 1 : Math.max(0, Math.min(1, (wave * (u.n.cols + 8) - cl.i - (cl.k % 3) * .4) / 6));
-    u.col.set('#465054').lerp(new THREE.Color('#7a8488'), Math.max(0, Math.min(1, raw.faint ?? 0))).lerp(new THREE.Color(ok ? P.right : P.signal), litK);
+    u.col.set('#2b2f34').lerp(new THREE.Color('#4a5056'), Math.max(0, Math.min(1, raw.faint ?? 0))).lerp(new THREE.Color(ok ? P.right : P.signal), litK);
     const pr = Math.max(0, Math.min(1, Number.isFinite(raw.pair) ? raw.pair : 0));
-    if (pr > .01 && cl.k === 7 && (cl.i === 17 || cl.i === 18)) u.col.set(pr >= .98 ? P.wrong : '#465054');
+    if (pr > .01 && cl.k === 7 && (cl.i === 17 || cl.i === 18)) u.col.set(pr >= .98 ? P.wrong : '#2b2f34');
     u.tiny.setColorAt(i, u.col);
   });
   if (u.tiny.instanceColor) u.tiny.instanceColor.needsUpdate = true;

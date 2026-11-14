@@ -9,6 +9,21 @@ function __mBlock(w, h, d, top, side, far, near) {
   g.setIndex(keep);
   return new THREE.Mesh(g, [mat(side || top), mat(top)]);
 }
+// a PCB's edge (comment 220): the board's layers seen from the side, dark laminate with two thin copper planes; v runs
+// up the side (0 … 1 on a box, in units on an extruded plate: rep says how many units the texture spans)
+function __mPcbSide(rep) {
+  const tex = __shared('mpcbTex', () => { const cv = document.createElement('canvas'); cv.width = 4; cv.height = 64; const c = cv.getContext('2d');
+    c.fillStyle = '#23272b'; c.fillRect(0, 0, 4, 64); c.fillStyle = '#3d4248'; c.fillRect(0, 0, 4, 5); c.fillStyle = '#9a7650'; c.fillRect(0, 20, 4, 2); c.fillRect(0, 44, 4, 2);
+    c.fillStyle = '#2d3136'; c.fillRect(0, 28, 4, 8); c.fillStyle = '#171a1d'; c.fillRect(0, 60, 4, 4);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
+  return __shared('mpcbSide' + rep, () => { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(1, 1 / rep); return new THREE.MeshStandardMaterial({ map: t, roughness: .5, metalness: .1, envMapIntensity: 1 }); });
+}
+// gold edge fingers along a board's edge, as on a memory stick: n pads w wide, d deep, a notch gap after the first ~40%
+function __mFingers(len, n, w, d) {
+  const grp = new THREE.Group(), m = mat('#d4af5e'), pitch = len / n, notch = Math.round(n * .4);
+  for (let i = 0; i < n; i++) { if (i === notch) continue; const f = box(w, .7, d, '#d4af5e'); f.material = m; f.position.x = -len / 2 + (i + .5) * pitch; f.castShadow = false; grp.add(f); }
+  return grp;
+}
 function __mC(v) { return Math.max(0, Math.min(1, v)); }
 function __mW(v, a, b) { return __mC((v - a) / (b - a)); }
 function __mE(k) { const t = __mC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

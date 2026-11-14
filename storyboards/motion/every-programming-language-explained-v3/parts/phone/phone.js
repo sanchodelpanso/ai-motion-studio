@@ -207,26 +207,26 @@ function build(p) {
   const padG = new THREE.CylinderGeometry(.36, .36, .16, 10); padG.translate(0, .08, 0);
   const PITCH = 1.3, NG = 17, pads = [], inDie = (i, k) => Math.abs(i - (NG - 1) / 2) < 4.9 && Math.abs(k - (NG - 1) / 2) < 3.8;
   for (let i = 0; i < NG; i++) for (let k = 0; k < NG; k++) if (!inDie(i, k)) pads.push([(i - (NG - 1) / 2) * PITCH, (k - (NG - 1) / 2) * PITCH]);
-  const padM = new THREE.InstancedMesh(padG, mat('#d8b25a'), pads.length), po = new THREE.Object3D();
+  const padM = new THREE.InstancedMesh(padG, mat('#6f7378'), pads.length), po = new THREE.Object3D();
   pads.forEach(([x, z], i) => { po.position.set(x, .7, z); po.updateMatrix(); padM.setMatrixAt(i, po.matrix); });
   chip.add(padM);
   // the die: 11 × 8, the silicon part's own proportions (a take stands that part in its place for the zoom)
-  const die = rbox(11, .55, 8, '#33393c', { r: .2, side: '#24292b' }); die.position.y = .7; chip.add(die);
+  const die = rbox(11, .55, 8, '#1e2124', { r: .2, side: '#16181b' }); die.position.y = .7; chip.add(die);
   const dieTop = ink(10.8, 7.8, (c, w, d) => {
     // the silicon part's floor plan at the die's size (220 × 160 → w × d): so the swap to the part is never seen
     const k = w / 220, X = (x) => (x + 110) * k, Z = (z) => (z + 80) * k;
-    c.fillStyle = '#373e41'; c.fillRect(0, 0, w, d);
-    c.fillStyle = '#b89a5e'; for (let x = .3; x < w - .2; x += .21) { c.fillRect(x, .1, .11, .11); c.fillRect(x, d - .21, .11, .11); }
-    c.fillStyle = '#3b4346'; for (const [x, z, bw, bd] of [[-74, 37, 64, 70], [-4, 37, 64, 70], [52, 23, 32, 33], [88, 23, 32, 33], [52, 59, 32, 33], [88, 59, 32, 33], [74, -44, 64, 64]]) c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw * k, bd * k);
-    c.fillStyle = '#3e474b'; c.fillRect(X(-106), Z(-7), 212 * k, 9 * k);
-    c.fillStyle = '#465054'; for (let i = 0; i < 36; i++) for (let j = 0; j < 16; j++) c.fillRect(X(-104 + i * 3.83), Z(-74 + j * 3.75), 2.6 * k, 2.6 * k);
+    c.fillStyle = '#1d2023'; c.fillRect(0, 0, w, d);
+    c.fillStyle = '#5d5a52'; for (let x = .3; x < w - .2; x += .21) { c.fillRect(x, .1, .11, .11); c.fillRect(x, d - .21, .11, .11); }
+    c.fillStyle = '#26292d'; for (const [x, z, bw, bd] of [[-74, 37, 64, 70], [-4, 37, 64, 70], [52, 23, 32, 33], [88, 23, 32, 33], [52, 59, 32, 33], [88, 59, 32, 33], [74, -44, 64, 64]]) c.fillRect(X(x - bw / 2), Z(z - bd / 2), bw * k, bd * k);
+    c.fillStyle = '#2a2e32'; c.fillRect(X(-106), Z(-7), 212 * k, 9 * k);
+    c.fillStyle = '#2b2f34'; for (let i = 0; i < 36; i++) for (let j = 0; j < 16; j++) c.fillRect(X(-104 + i * 3.83), Z(-74 + j * 3.75), 2.6 * k, 2.6 * k);
   }, { ppu: 60 });
   dieTop.position.y = .57; die.add(dieTop);
   const memMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#1b1d21'), flatShading: true, roughness: .55, metalness: .1 });
   const mem = new THREE.Group(); mem.position.y = 1.5; chip.add(mem);
   const memBody = rbox(22, 1.5, 22, '#1b1d21', { r: .6, side: '#101114' }); memBody.material = [memMat, mat('#101114')]; memBody.position.y = .3; mem.add(memBody);
   const pin1 = cyl(.8, .05, '#34373d', 14); pin1.position.set(-8.6, 1.82, -8.6); mem.add(pin1);
-  const ballG = new THREE.SphereGeometry(.34, 8, 6), balls = new THREE.InstancedMesh(ballG, mat('#d8b25a'), pads.length);
+  const ballG = new THREE.SphereGeometry(.34, 8, 6), balls = new THREE.InstancedMesh(ballG, mat('#6f7378'), pads.length);
   pads.forEach(([x, z], i) => { po.position.set(x * 22 / 23, .1, z * 22 / 23); po.updateMatrix(); balls.setMatrixAt(i, po.matrix); });
   mem.add(balls);
   // the columns: every fourth pad, a faint gold shaft from its pad up to the package's ball (scaled to the lift)

@@ -45,10 +45,11 @@
 // blocks side by side, each its own colour all the way down (head, PROGRAM sage, the free rows, DATA charcoal, foot);
 // the instruction register's dark pane is a block the cells stand on; the free rows are quiet pale squares in the
 // print, not blocks.
-// studio finish (creator, 2026-11-14): a bit at rest is cobalt, the panels cream ceramic, DATA a charcoal band
-const __mK = { ON: '#ec6240', OFF: '#2c54c6', SAGE: '#efe9dc', SAGES: '#d6cdb8', CH: '#3b4046', CHS: '#272b30', CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: '#fbf6ea', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', LED: '#ff6a3d', PALE: '#f2b9a2', INK: '#26282c', SOFT: '#6b6f74', MEM: '#d3ccba', MEMS: '#b3ab97', SLATE: '#5b6b7a',
-  PCB: '#4a69bd', PCBS: '#33509a', TRACE: '#6a88d3', PAD: '#d8b866', HOLE: '#efe6d1', CHIP: '#28292c', CHIPS: '#18191b', SMDR: '#2b2d31', SMDC: '#c4a374', SMDE: '#c9cdd2', BUS: '#b9a26a',
-  SUB: '#20262a', SUBS: '#14181b', LID: '#1b1d21', LIDS: '#101114', DIE: '#33393c', DIES: '#24292b', SILK: '#eef1f8', BAND: '#3b4046', IRW: '#2f3438' };
+// studio finish (creator, 2026-11-14): a bit at rest is cobalt, the panels cream ceramic; the memory a dark board with raised
+// cells and light type (comment 219), PCB edges and gold fingers (comment 220)
+const __mK = { ON: '#ec6240', OFF: '#2c54c6', LT: '#e6e8ec', LTS: '#8a9098', SAGE: '#efe9dc', SAGES: '#d6cdb8', CH: '#3b4046', CHS: '#272b30', CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: '#fbf6ea', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', LED: '#ff6a3d', PALE: '#f2b9a2', INK: '#26282c', SOFT: '#6b6f74', MEM: '#2a2d32', MEMS: '#1c1f23', SLATE: '#5b6b7a',
+  PCB: '#2547b0', PCBS: '#1a3482', TRACE: '#3d62cc', PAD: '#d8b866', HOLE: '#efe6d1', CHIP: '#28292c', CHIPS: '#18191b', SMDR: '#2b2d31', SMDC: '#c4a374', SMDE: '#c9cdd2', BUS: '#b9a26a',
+  SUB: '#20262a', SUBS: '#14181b', LID: '#1b1d21', LIDS: '#101114', DIE: '#33393c', DIES: '#24292b', SILK: '#eef1f8', BAND: '#363a40', IRW: '#2f3438' };
 const __mN = 16, __mNX = 90, __mNXC = 150, __mRP = 34, __mNUM = 30;
 const __mBITS = ['10011101', '11010001', '01011101', '10101110', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000111', '00101001', '01011000', '00000000'];
 const __m41 = '00101001', __m42 = '00101010', __m1 = '00000001', __mLIKES = 13;
