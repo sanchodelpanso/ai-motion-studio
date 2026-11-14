@@ -3,16 +3,53 @@
   "world": "sunlit",
   "paper": "#ece8df",
   "pale": "#efe7d8",
-  "key": { "yaw": -100, "pitch": 38, "strength": 3.2, "angle": 7, "color": "#fffbf4" },
-  "room": { "color": "#f6ead8", "strength": 0.6 },
-  "softboxes": { "key": [0.5, 0.6], "overhead": [0.25, 1.0], "strip": 0 },
+  "key": {
+    "yaw": -100,
+    "pitch": 38,
+    "strength": 3.2,
+    "angle": 7,
+    "color": "#fffbf4"
+  },
+  "room": {
+    "color": "#f6ead8",
+    "strength": 0.6
+  },
+  "softboxes": {
+    "key": [
+      0.5,
+      0.6
+    ],
+    "overhead": [
+      0.25,
+      1.0
+    ],
+    "strip": 0
+  },
   "grain": 0.12,
-  "exposure": { "cycles": 0, "eevee": 0 },
+  "exposure": {
+    "cycles": 0,
+    "eevee": 0
+  },
   "view": "Khronos PBR Neutral",
   "view_look": "None",
-  "dof": { "fstop": 0.05, "y": 5, "screen_y": -0.35 },
+  "dof": {
+    "fstop": 0.05,
+    "y": 5,
+    "screen_y": -0.35
+  },
   "finish": {
-    "bloom": { "strength": 0.4, "threshold": 1.0, "size": 0.6 },
-    "vignette": { "strength": 0.45, "color": "#8a6a44", "size": 1.0, "blur": 0.22, "x": 0.56, "y": 0.58 }
+    "bloom": {
+      "strength": 0.4,
+      "threshold": 1.5,
+      "size": 0.6
+    },
+    "vignette": {
+      "strength": 0.45,
+      "color": "#8a6a44",
+      "size": 1.0,
+      "blur": 0.22,
+      "x": 0.56,
+      "y": 0.58
+    }
   }
 }

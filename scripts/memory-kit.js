@@ -162,7 +162,7 @@ Object.assign(P, { paper: '#ece8df', paperFar: '#efe6d4', card: '#f7f5f0', cardS
 Object.assign(TUNE, {
   exposure: 1.12, key: 3.2, keyColor: '#fffbf4', keyYaw: -100, keyPitch: 38, shadowSoft: 9,
   room: .6, roomColor: '#f6ead8', softKey: .5, softKeySize: .6, softTop: .25, softTopSize: 1,
-  ao: .55, aoRadius: 4, bloom: .45, bloomRadius: .45, bloomThreshold: .95,
+  ao: .55, aoRadius: 4, bloom: .45, bloomRadius: .45, bloomThreshold: 1.5,
   vignette: .45, vignetteColor: '#8a6a44', vignetteX: .56, vignetteY: .42, dof: 1, aperture: .000012, maxBlur: .006, focusK: 1, focusY: -.35,
 });
 const __B = { comp: null, size: [0, 0], seen: new WeakSet() };

@@ -33,7 +33,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794694981652,
+  "at": 1794695104468,
   "notes": "Chapter 1 (The wait) drawn by hand (scripts/memory-takes.mjs) on the creator's road and ladder pictures: one world, landed on the voice."
  },
  "span": ["the-clock","the-gap","the-wait"]

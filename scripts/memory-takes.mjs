@@ -163,7 +163,7 @@ const TAKES = {
     const k = kit('hdd-machine', 19.85), HEAD = [-5.4, 11, 30.7], DISK = [-21, 10, 0];
     k.node({ id: 'camera', type: 'camera', about: 'One camera through the scene.', params: { orbit: O([22, 8, 0], 36, 34, 640) } });
     k.node({ id: 'disk', type: 'hard-disk', about: 'The hard disk.', params: { model: model('hard-disk') }, ch: { arm: 0 } });
-    k.node({ id: 'clock', type: 'clock-card', about: 'The clock: a hard disk is a year away.', at: { x: 122, z: 6, rot: 38 * Math.PI / 180 }, params: { times: [['1', 'YEAR', '10 ms']] } });
+    k.node({ id: 'clock', type: 'clock-card', about: 'The clock: a hard disk is a year away.', at: { x: 146, z: 24, rot: 38 * Math.PI / 180 }, params: { times: [['1', 'YEAR', '10 ms']] } });
     k.node({ id: 'l-platter', type: 'label', about: 'The platter.', at: { x: -78, y: 40, z: -52 }, params: { text: 'PLATTER', sub: '7,200 TURNS A MINUTE', col: 'blue', to: [DISK[0] - 26 + 78, 11 - 40, DISK[2] - 22 + 52] }, ch: { on: 0 } });
     k.node({ id: 'l-edge', type: 'label', about: 'The platter\'s edge.', at: { x: -92, y: 26, z: 34 }, params: { text: 'ITS EDGE', sub: '120 KM/H', to: [DISK[0] - 30 + 92, 11 - 26, DISK[2] + 36 - 34] }, ch: { on: 0 } });
     k.node({ id: 'l-head', type: 'label', about: 'The head.', at: { x: HEAD[0] + 9, y: HEAD[1] + 9, z: HEAD[2] - 12 }, params: { text: 'HEAD', sub: '5 NM ABOVE THE DISK', size: 1.6, yaw: 24, to: [-9, -8, 12] }, ch: { on: 0 } });

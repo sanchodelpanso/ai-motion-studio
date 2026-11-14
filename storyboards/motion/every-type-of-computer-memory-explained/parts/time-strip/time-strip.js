@@ -9,7 +9,7 @@ function build(p) {
   root.add(named(rbox(L, HH, D, mat('#f6f4ef', { rough: .55, env: .6 }), { r: 3.4, seg: 5 }), 'bar'));
   const x0 = -L / 2;
   const work = named(new THREE.Group(), 'working'); work.position.set(x0 - .2, -.2, 0); root.add(work);
-  const wm = rbox(WORK, HH + .4, D + .4, new THREE.MeshStandardMaterial({ color: P.coral, emissive: P.coral, emissiveIntensity: .9, roughness: .35 }), { r: 3.5, seg: 5 });
+  const wm = rbox(WORK, HH + .4, D + .4, new THREE.MeshStandardMaterial({ color: P.coral, emissive: P.coral, emissiveIntensity: 1.8, roughness: .35 }), { r: 3.5, seg: 5 });
   wm.position.x = WORK / 2; work.add(wm);
   const label = (name, text, x, w) => {
     const g = named(new THREE.Group(), name); g.position.set(x, .12, D / 2 + 9); root.add(g);
