@@ -1,12 +1,13 @@
 {
  "$name": "big-number",
- "about": "A very large number printed pale into the paper, lying flat, turned to read from the camera.",
+ "about": "A very large number in thin, wide-set capitals (the reference pictures' titles), standing upright on the paper turned to the camera, or lying printed in it.",
  "size": [1200,300],
  "params": {
   "text": {"kind":"text","default":""},
   "size": {"kind":"number","default":260,"about":"its capitals' height, mm"},
-  "yaw": {"kind":"number","default":40,"about":"the way it reads, degrees (the camera's yaw)"},
-  "col": {"kind":"text","default":"","about":"its colour (pale by default)"}
+  "yaw": {"kind":"number","default":40,"about":"the way it faces, degrees (the camera's yaw)"},
+  "col": {"kind":"text","default":"","about":"its ink (a thin dark ink by default)"},
+  "flat": {"kind":"boolean","default":false,"about":"lying printed in the paper instead of standing"}
  },
  "channels": {},
  "code": {"file":"parts/big-number/big-number.js"},

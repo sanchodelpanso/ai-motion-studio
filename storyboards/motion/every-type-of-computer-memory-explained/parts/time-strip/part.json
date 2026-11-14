@@ -1,11 +1,11 @@
 {
  "$name": "time-strip",
- "about": "One moment of a processor's life as a strip on a white card (150 × 34 mm): a groove filled by a thin coral sliver (WORKING) then a long warm-grey stretch (WAITING), each named in print under it.",
- "size": [150,34],
+ "about": "One moment of a processor's life (the reference picture's bar): a long white bar lying on the paper (300 × 12 mm, a pill 7 high) with a coral sliver at its start; printed on the paper under it, WORK under the sliver and a long bracket with WAIT along the rest.",
+ "size": [300,24],
  "params": {},
  "channels": {
-  "work": {"kind":"number","default":1,"about":"the working sliver filled, 0 → 1"},
-  "wait": {"kind":"number","default":1,"about":"the waiting stretch filled, 0 → 1"}
+  "work": {"kind":"number","default":1,"about":"the coral sliver filled, 0 → 1 (WORK with it)"},
+  "wait": {"kind":"number","default":1,"about":"the WAIT bracket drawn out, 0 → 1"}
  },
  "code": {"file":"parts/time-strip/time-strip.js"},
  "made": {"by":"hand","at":1794684253255}

@@ -18,7 +18,6 @@ import { Renderer3D, compile3D, look3dSource, modelsLoading, modelsReady } from 
 import type { Frames3DInput } from '../../src/mg/render3d-page.ts';
 import { solveTiming } from '../../src/mg/time.ts';
 import { loadAssetImages } from '../../src/storyboard/asset-images.ts';
-import { loadFixedWidths } from '../../src/fonts.ts';
 
 let r: Renderer3D | null = null, input: Frames3DInput | null = null, timing: ReturnType<typeof solveTiming> | null = null;
 const all = () => ({ ...KIT_DEFS, ...input!.defs });
@@ -28,7 +27,7 @@ async function load(i: Frames3DInput) {
   input = i;
   if (i.assets) await loadAssetImages({ assets: i.assets });
   // the fonts parts print with, loaded before anything draws on a canvas (a canvas falls back to Arial otherwise)
-  await Promise.all([...['500', '600', '700', '800'].map(w => document.fonts.load(`${w} 20px "Archivo Variable"`)), loadFixedWidths()]).catch(() => undefined);
+  await Promise.all(['500', '600', '700', '800'].map(w => document.fonts.load(`${w} 20px "Archivo Variable"`))).catch(() => undefined);
   const canvas = document.createElement('canvas');
   canvas.width = i.width ?? 480; canvas.height = i.height ?? 270;
   timing = i.laid && i.solved ? { laid: new Map(i.laid), solved: new Map(i.solved), dropped: [] } : solveTiming(i.seq);
@@ -305,7 +304,7 @@ async function partExport(id: string, t: number) {
  */
 async function recordTake(times: number[]) {
   type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number>; hid?: number[] }[]; canvases?: Record<string, { i: number; url: string }[]> };
-  const nodes: Record<string, Rec> = {}, camera: { m: number[]; fov: number; ortho: number }[] = [];
+  const nodes: Record<string, Rec> = {}, camera: { m: number[]; fov: number; ortho: number; focus?: number }[] = [];
   const b64 = (u: Uint8Array) => { let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s2); };
   // (kept for reference: the old average, no longer used)
   const opacity = (o: THREE.Object3D) => { let a = 0, n = 0; o.traverse(m => { const mesh = m as THREE.Mesh; if (!mesh.isMesh) return; let seen = mesh.visible; for (let p = mesh.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; for (const x of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) { a += seen ? (x.userData.base !== undefined ? x.opacity / (x.userData.base || 1) : x.opacity) : 0; n++; } }); return n ? a / n : 0; };
@@ -317,7 +316,8 @@ async function recordTake(times: number[]) {
     const state = await at(t);
     r!.scene.updateMatrixWorld(true);
     const cam = r!.camera as THREE.PerspectiveCamera & THREE.OrthographicCamera;
-    camera.push({ m: cam.matrixWorld.elements.slice(), fov: cam.isPerspectiveCamera ? cam.fov : 0, ortho: cam.isOrthographicCamera ? cam.top - cam.bottom : 0 });
+    // (focus: where the look's depth of field was sharp on this frame, mm along the view, when it has one)
+    camera.push({ m: cam.matrixWorld.elements.slice(), fov: cam.isPerspectiveCamera ? cam.fov : 0, ortho: cam.isOrthographicCamera ? cam.top - cam.bottom : 0, ...(typeof cam.userData.focus === 'number' && { focus: cam.userData.focus }) });
     const walk = (l: { id: string; type: string; params: Record<string, unknown>; children: unknown[] }) => {
       const o = r!.objectOf(l.id);
       if (o && l.type !== 'camera' && l.type !== 'group') {

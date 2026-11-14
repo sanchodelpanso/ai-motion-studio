@@ -1,56 +1,95 @@
-// The clock: a white card standing on the paper on a bent foot, leaning back a little, its face two flap tiles (the
-// number, the unit) in big black condensed capitals with a split line and hinge pins, the real time small at its
-// bottom right. params.times lists its readings ([number, unit, real time]); channel i picks one, and between two whole
-// values the tiles flap over from one reading to the next. params.name, when given, heads the card in small capitals
-// (a memory's time tag: RAM over 6 MINUTES); the card grows to hold it.
-const W = 92, T = 2.4, LEAN = .2, NAME_H = 12;
-let H = 50, NAME = '';
+// The clock (the creator's reference cards): one white sheet (110 × 62 mm, 2.4 thick) standing on its own foot, the
+// sheet bent back at the bottom and lying flat behind (the bend and foot one piece), the card leaning back a little; on
+// its face two flap tiles raised a little (the number, the unit), each split across its middle with a hinge clip at
+// each side, the reading in big dark extra-condensed capitals; the real time small under the unit at the bottom right
+// (params.name, when given, small at the bottom left). params.times lists its readings ([number, unit, real time]);
+// channel i picks one, and between two whole values the tiles flap over to the next. Parts named for the Blender round trip.
+const W = 110, H = 62, T = 2.4, LEAN = .19, FOOT = 26, BEND = 4, R = 4.5;
+const M = 6, BOTTOM = 13, GAP = 3, NUMW = .29;   // the face: margins, the strip under the tiles, the gap between them, the number's share
+const TH = H - M - BOTTOM, TD = 1.4;              // the tiles: height, how far they stand off the card
 
-function face(x, w, h, a, b, f) {
-  const top = NAME ? NAME_H : 0;
-  x.clearRect(0, 0, w, h);
-  x.fillStyle = P.card; x.beginPath(); x.roundRect(0, 0, w, h, 3.5); x.fill();
-  x.strokeStyle = 'rgba(34,37,42,.12)'; x.lineWidth = .3; x.stroke();
-  if (NAME) { x.fillStyle = P.ink; font(x, 800, 7.6, 'semi-condensed', 1.1); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText(NAME, 5, 10.4); }
-  x.save(); x.translate(0, top); tiles(x, w, h - top, a, b, f); x.restore();
+function sheet() { return mat(P.card || '#f7f5f0', { rough: .5, env: .6 }); }
+// the card's outline: square at the bottom (it runs on into the bend), its top corners rounded
+function cardShape() {
+  const s = new THREE.Shape(), w = W / 2;
+  s.moveTo(-w, 0); s.lineTo(w, 0); s.lineTo(w, H - R); s.quadraticCurveTo(w, H, w - R, H); s.lineTo(-w + R, H); s.quadraticCurveTo(-w, H, -w, H - R); s.lineTo(-w, 0);
+  return s;
 }
+// the bend and the foot as one profile (z along, y up), the sheet's front face outside the bend
+function footShape() {
+  const s = new THREE.Shape(), cz = -BEND, cy = BEND, ro = BEND, ri = BEND - T, n = 14;
+  s.moveTo(-BEND - FOOT, 0); s.lineTo(cz, 0);
+  for (let i = 1; i <= n; i++) { const a = -Math.PI / 2 + (Math.PI / 2 + LEAN) * i / n; s.lineTo(cz + ro * Math.cos(a), cy + ro * Math.sin(a)); }
+  for (let i = n; i >= 0; i--) { const a = -Math.PI / 2 + (Math.PI / 2 + LEAN) * i / n; s.lineTo(cz + ri * Math.cos(a), cy + ri * Math.sin(a)); }
+  s.lineTo(-BEND - FOOT, T); s.lineTo(-BEND - FOOT, 0);
+  return s;
+}
+const tileRects = () => { const iw = W - 2 * M, nw = iw * NUMW; return [[-W / 2 + M, nw], [-W / 2 + M + nw + GAP, iw - nw - GAP]]; };   // [left x, width]
 
-function tiles(x, w, h, a, b, f) {
-  const tiles = [[4, 6, h - 16], [4 + h - 16 + 2.5, 6, w - (h - 16) - 10.5]];
-  const show = f < .5 ? a : b, k = f < .5 ? 1 - 2 * f : 2 * f - 1;
-  tiles.forEach(([tx, ty, tw], i) => {
-    const th = h - 16, text = String((show || [])[i] ?? '');
-    const g = x.createLinearGradient(0, ty, 0, ty + th); g.addColorStop(0, '#fdfcf8'); g.addColorStop(.5, '#f1eee6'); g.addColorStop(.5, '#e9e5dc'); g.addColorStop(1, '#f6f3ec');
-    x.fillStyle = g; x.beginPath(); x.roundRect(tx, ty, tw, th, 1.6); x.fill();
-    x.strokeStyle = 'rgba(34,37,42,.18)'; x.lineWidth = .25; x.stroke();
-    x.save(); x.translate(tx + tw / 2, ty + th / 2); x.scale(1, Math.max(.02, k));
-    let px = th * .78; x.font = `800 ${px}px ${FONT}`; x.fontStretch = 'condensed';
-    while (x.measureText(text).width > tw - 3 && px > 4) { px -= .5; x.font = `800 ${px}px ${FONT}`; }
-    x.fillStyle = P.ink; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 0, px * .04);
-    x.restore();
-    x.fillStyle = 'rgba(34,37,42,.55)'; x.fillRect(tx, ty + th / 2 - .15, tw, .3);
-    for (const sx of [tx - .6, tx + tw - .9]) { x.fillStyle = '#b9b4a8'; x.beginPath(); x.roundRect(sx, ty + th / 2 - 1.6, 1.5, 3.2, .5); x.fill(); }
-  });
-  const small = String((f < .5 ? a : b)?.[2] ?? '');
-  if (small) { x.font = `600 5.2px ${FONT}`; x.fontStretch = 'semi-condensed'; x.fillStyle = P.inkSoft; x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillText(small, w - 5, h - 3.6); }
+function tileFace(x, w, h, a, b, f, i) {
+  x.clearRect(0, 0, w, h);
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fbfaf7'); g.addColorStop(.49, '#f1efea'); g.addColorStop(.51, '#e9e6e0'); g.addColorStop(1, '#f4f2ee');
+  x.fillStyle = g; x.beginPath(); x.roundRect(.15, .15, w - .3, h - .3, 2.4); x.fill();
+  const show = f < .5 ? a : b, k = f < .5 ? 1 - 2 * f : 2 * f - 1, text = String((show || [])[i] ?? '');
+  x.save(); x.translate(w / 2, h / 2); x.scale(1, Math.max(.02, k));
+  // the capitals about two thirds of the tile high, smaller when a long word must fit (outlines: the kit's drawText)
+  const F = glyphFace('display'), cap = F ? F.cap / F.upm : .7;
+  let px = h * .66 / cap;
+  while (textWidth(text, px, 'display', px * .01) > w - 6 && px > 4) px -= .4;
+  x.fillStyle = '#262628'; drawText(x, text, 0, 0, px, 'display', { align: 'center', mid: true, track: px * .01 });
+  x.restore();
+  // the split across the middle, a hairline in shadow with a light line under it
+  x.fillStyle = 'rgba(30,30,32,.55)'; x.fillRect(0, h / 2 - .14, w, .28);
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(0, h / 2 + .14, w, .2);
+}
+function small(x, w, h, a, b, f, name) {
+  x.clearRect(0, 0, w, h);
+  const r = String((f < .5 ? a : b)?.[2] ?? '');
+  x.fillStyle = '#3a3a3d';
+  if (r) drawText(x, r, w - .5, h / 2, 5.6, 'text', { align: 'right', mid: true, track: .12 });
+  if (name) drawText(x, name, .5, h / 2, 5.2, 'bold', { mid: true, track: .6 });
 }
 
 function build(p) {
-  NAME = String(p.name || ''); H = 50 + (NAME ? NAME_H : 0);
-  const o = new THREE.Group(), card = named(new THREE.Group(), 'card');
-  card.rotation.x = -LEAN; card.position.z = -2; o.add(card);
-  card.add(named(at(rbox(W, H, T, P.card, { r: 1.2, rough: .55 }), 0, 0, -T / 2), 'card-body'));
+  const o = new THREE.Group(), name = String(p.name || '');
   const times = Array.isArray(p.times) ? p.times : [['1', 'SECOND', '0.3 ns']];
-  const fm = named(printFront(W, H, (x, w, h) => face(x, w, h, times[0], times[0], 0), { ppu: 14, rough: .5 }), 'card-face');
-  fm.position.z = .05; card.add(fm);
-  // the foot: a thin bent plate the card stands on
-  o.add(named(at(rbox(W * .92, 1.2, 26, P.card, { r: .5, rough: .55 }), 0, 0, -10), 'card-foot'));
-  o.userData.face = fm; o.userData.times = times; o.userData.drawn = ''; o.userData.name = NAME;
+  // the bend and foot: the profile drawn in (z, y), extruded across the card's width
+  const fg = new THREE.ExtrudeGeometry(footShape(), { depth: W, bevelEnabled: false, curveSegments: 4 });
+  fg.rotateY(-Math.PI / 2); fg.translate(W / 2, 0, 0);
+  const foot = named(new THREE.Mesh(fg, sheet()), 'card-foot'); foot.castShadow = foot.receiveShadow = true; o.add(foot);
+  // the card: from where the bend ends, leaning back
+  const card = named(new THREE.Group(), 'card');
+  card.position.set(0, BEND + BEND * Math.sin(LEAN), -BEND + BEND * Math.cos(LEAN)); card.rotation.x = -LEAN; o.add(card);
+  const cg = new THREE.ExtrudeGeometry(cardShape(), { depth: T - .6, bevelEnabled: true, bevelThickness: .3, bevelSize: .3, bevelSegments: 2, curveSegments: 12 });
+  cg.translate(0, 0, -T + .3);
+  const body = named(new THREE.Mesh(cg, sheet()), 'card-body'); body.castShadow = body.receiveShadow = true; card.add(body);
+  // the tiles, raised off the face, each with its print and a hinge clip at each side of its split
+  const faces = [];
+  tileRects().forEach(([tx, tw], i) => {
+    const s = new THREE.Shape(); rrect(s, 0, -TH, tw, 0, 2.4);   // (rrect draws in (x, -z): y from 0 up to TH)
+    const tg = new THREE.ExtrudeGeometry(s, { depth: TD - .4, bevelEnabled: true, bevelThickness: .2, bevelSize: .2, bevelSegments: 2, curveSegments: 10 });
+    const tile = named(new THREE.Mesh(tg, mat('#f2f0eb', { rough: .45, env: .6 })), `tile-${i + 1}`);
+    tile.position.set(tx, BOTTOM, .2); tile.castShadow = tile.receiveShadow = true; card.add(tile);
+    const face = named(printFront(tw - .2, TH - .2, (x, w, h) => tileFace(x, w, h, times[0], times[0], 0, i), { ppu: 16, rough: .45 }), `tile-face-${i + 1}`);
+    face.position.set(tx + tw / 2, BOTTOM + TH / 2, TD + .25); card.add(face); faces.push(face);
+    for (const cx of [tx - .6, tx + tw + .6]) {
+      const clip = named(rbox(2.2, 5.2, 2.2, mat('#e7e4de', { rough: .4, env: .7 }), { r: .7 }), `clip-${i + 1}`);
+      clip.position.set(cx, BOTTOM + TH / 2 - 2.6, 1.1); card.add(clip);
+    }
+  });
+  // the small line under the tiles
+  const sm = named(printFront(W - 2 * M, 8, (x, w, h) => small(x, w, h, times[0], times[0], 0, name), { ppu: 18, rough: .5 }), 'card-small');
+  sm.position.set(0, BOTTOM / 2 - .4, .06); card.add(sm);
+  o.userData.k = { faces, sm, times, name, drawn: '' };
   return o;
 }
 
 function update(o, p, ch) {
-  const times = o.userData.times, n = times.length, i = Math.max(0, Math.min(n - 1, ch.i || 0));
+  const k = o.userData.k, n = k.times.length, i = Math.max(0, Math.min(n - 1, ch.i || 0));
   const lo = Math.floor(i), f = i - lo, hi = Math.min(n - 1, lo + 1), key = `${lo}|${f.toFixed(3)}`;
-  if (o.userData.drawn !== key) { NAME = o.userData.name; o.userData.face.userData.redraw((x, w, h) => face(x, w, h, times[lo], times[hi], hi === lo ? 0 : f)); o.userData.drawn = key; }
+  if (k.drawn === key) return;
+  const a = k.times[lo], b = k.times[hi], ff = hi === lo ? 0 : f;
+  k.faces.forEach((m, j) => m.userData.redraw((x, w, h) => tileFace(x, w, h, a, b, ff, j)));
+  k.sm.userData.redraw((x, w, h) => small(x, w, h, a, b, ff, k.name));
+  k.drawn = key;
 }

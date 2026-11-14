@@ -1,103 +1,100 @@
-// The processor core, lid off (110 mm square, a model of one): a satin charcoal substrate with gold lands and rows of
-// capacitors, the dark silicon die on its underfill, cobalt blocks of logic on the die (four cores and a cache), a ring
-// of gold bond pads round its edge wired to gold fingers on the substrate. A coral pulse crosses the die once per
-// beat (channel beat counts them: drive it fast and it is only a flicker, at one a second it crosses and stops).
-// Parts are named for the Blender round trip (pulse, pulse-trail-1/2 move); pale turns it to an unlit model.
-const SW = 110, ST = 3.2, DW = 52, DD = 40, DH = 1.3, UF = .5, DIE_Y = ST + UF, TOP = DIE_Y + DH, BLK = .45;
+// The processor (the creator's reference, 120 mm square): a satin charcoal tray, its rim notched at the sides, holding a
+// cobalt circuit board printed with fine traces; gold contact fingers in groups along each edge, each wired in by a thin
+// gold trace; four raised cobalt cores, each on its dark pad, round a small black chip in the middle; small black parts
+// and tiny passives between. A coral pulse of light crosses the cores once per beat (channel beat counts them: driven
+// fast it is a flicker, at one a second it crosses and stops). Parts are named for the Blender round trip (pulse,
+// pulse-trail-1/2 move); pale turns it to an unlit model.
+const FW = 120, RIM = 7, RIM_H = 5.2, BASE = 2.2, PCB_T = 1.6, PCB_Y = BASE, TOP = PCB_Y + PCB_T;
+const CORE = 24, CORE_H = 3.4, PAD = 27, PAD_H = 1.1, CC = 18;   // the cores: size, height, their pads, centres at ±CC
 const RUN = .42;   // the part of a beat the pulse spends crossing; the rest it is gone
+const BOARD = '#2b50b8', CORE_COL = '#3a60d0';
 
-function corePrint(x, w, d) {
-  // standard-cell rows and a few wide buses, lighter cobalt on cobalt
-  x.fillStyle = 'rgba(190,210,255,.16)';
-  for (let z = .6; z < d - .4; z += .7) x.fillRect(.5, z, w - 1, .22);
-  x.fillStyle = 'rgba(220,232,255,.28)';
-  for (const f of [.3, .62]) x.fillRect(.5, d * f, w - 1, .5);
-  x.fillRect(w * .5, .5, .45, d - 1);
+// the tray's outline with its notches: two on the near and far sides, one in the middle of the left and right
+function trayShape() {
+  const s = new THREE.Shape(), h = FW / 2, r = 5, nw = 6, nd = 3.4;
+  // drawn in (x, -z) as rrect does: start at the far-left corner, going round clockwise as seen from above
+  s.moveTo(-h + r, h);
+  for (const x of [-h / 2, h / 2]) { s.lineTo(x - nw, h); s.lineTo(x - nw, h - nd); s.lineTo(x + nw, h - nd); s.lineTo(x + nw, h); }
+  s.lineTo(h - r, h); s.quadraticCurveTo(h, h, h, h - r);
+  s.lineTo(h, nw); s.lineTo(h - nd, nw); s.lineTo(h - nd, -nw); s.lineTo(h, -nw);
+  s.lineTo(h, -h + r); s.quadraticCurveTo(h, -h, h - r, -h);
+  for (const x of [h / 2, -h / 2]) { s.lineTo(x + nw, -h); s.lineTo(x + nw, -h + nd); s.lineTo(x - nw, -h + nd); s.lineTo(x - nw, -h); }
+  s.lineTo(-h + r, -h); s.quadraticCurveTo(-h, -h, -h, -h + r);
+  s.lineTo(-h, -nw); s.lineTo(-h + nd, -nw); s.lineTo(-h + nd, nw); s.lineTo(-h, nw);
+  s.lineTo(-h, h - r); s.quadraticCurveTo(-h, h, -h + r, h);
+  return s;
 }
-function cachePrint(x, w, d) {
-  // SRAM arrays: a fine grid of identical cells in blocks
-  for (let bx = 0; bx < 2; bx++) for (let bz = 0; bz < 4; bz++) {
-    const x0 = .6 + bx * (w - 1.2) / 2, z0 = .6 + bz * (d - 1.2) / 4, W = (w - 1.2) / 2 - .5, D = (d - 1.2) / 4 - .5;
-    x.fillStyle = 'rgba(160,190,255,.18)'; x.fillRect(x0, z0, W, D);
-    x.fillStyle = 'rgba(225,235,255,.22)';
-    for (let i = x0 + .35; i < x0 + W; i += .5) x.fillRect(i, z0, .12, D);
-    for (let j = z0 + .35; j < z0 + D; j += .5) x.fillRect(x0, j, W, .12);
+
+// the fingers: groups along each edge as [x, z, along-x?]; and where each one's trace runs in to
+function fingers() {
+  const out = [], P2 = 3.1, e = FW / 2 - RIM - 4.5;
+  const row = (n, c, fixed, alongX, sign) => { for (let i = 0; i < n; i++) { const u = c + (i - (n - 1) / 2) * P2; out.push(alongX ? { x: u, z: sign * fixed, ax: true, s: sign } : { x: sign * fixed, z: u, ax: false, s: sign }); } };
+  row(11, -26, e, true, -1); row(11, 24, e, true, -1);
+  row(13, -25, e, true, 1); row(13, 24, e, true, 1);
+  row(8, -26, e, false, -1); row(8, 18, e, false, -1);
+  row(8, -22, e, false, 1); row(8, 22, e, false, 1);
+  return out;
+}
+
+function boardPrint(x, w, d) {
+  // fine lighter traces and vias in the solder mask, then the gold traces from each finger in toward the cores
+  const R = rng(7), cx = w / 2, cz = d / 2;
+  traces(x, w, d, 11, 'rgba(160,190,255,.2)');
+  x.strokeStyle = 'rgba(170,198,255,.22)'; x.lineWidth = .3;
+  for (const r of [42, 46]) { x.beginPath(); x.roundRect(cx - r, cz - r, 2 * r, 2 * r, 6); x.stroke(); }
+  x.lineCap = 'round'; x.strokeStyle = 'rgba(214,176,92,.9)'; x.lineWidth = .32;
+  for (const f of fingers()) {
+    const fx = cx + f.x, fz = cz + f.z, inX = f.ax ? 0 : -f.s, inZ = f.ax ? -f.s : 0;
+    const a = [fx + inX * 4, fz + inZ * 4], mid = [fx + inX * (8 + R() * 3), fz + inZ * (8 + R() * 3)];
+    const b = [mid[0] + inX * 4 + (f.ax ? (cx - fx) * .12 : 0), mid[1] + inZ * 4 + (f.ax ? 0 : (cz - fz) * .12)];
+    x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(mid[0], mid[1]); x.lineTo(b[0], b[1]); x.stroke();
+    x.fillStyle = 'rgba(214,176,92,.9)'; x.beginPath(); x.arc(b[0], b[1], .45, 0, 7); x.fill();
   }
 }
 
 function build(p) {
   const o = new THREE.Group(), root = named(new THREE.Group(), 'cpu'); o.add(root);
-  // the substrate: satin charcoal, its gold lands round the edge and a gold pin-1 triangle
-  root.add(named(rbox(SW, ST, SW, mat('#3a3f47', { rough: .48, env: .7 }), { r: 1.2 }), 'substrate'));
-  root.add(named(print(SW - 2, SW - 2, (x, w, d) => {
-    x.fillStyle = 'rgba(217,180,90,.55)';
-    for (let i = 3; i < w - 3; i += 2.2) for (let j = 3; j < d - 3; j += 2.2) {
-      const inner = Math.abs(i - w / 2) < 38 && Math.abs(j - d / 2) < 34;
-      if (!inner) { x.beginPath(); x.arc(i, j, .45, 0, 7); x.fill(); }
-    }
-    x.fillStyle = P.gold; x.beginPath(); x.moveTo(2, 2); x.lineTo(9, 2); x.lineTo(2, 9); x.fill();
-  }, { ppu: 7, y: ST + .015, rough: .35 }), 'substrate-lands'));
-  // capacitors in rows along each side, outside the wire fingers
-  const caps = [], ends = [];
-  for (let s = 0; s < 4; s++) for (let i = 0; i < 14; i++) {
-    const u = -33 + i * 5.1, v = 44, ry = s % 2 ? 0 : Math.PI / 2;
-    const [x, z] = [[u, v], [v, u], [u, -v], [-v, u]][s];
-    caps.push([x, ST, z, 1.1, .7, 1.3, ry]);
-    for (const e of [-1, 1]) ends.push([x + Math.sin(ry) * e * .85, ST, z + Math.cos(ry) * e * .85, 1.14, .72, .42, ry]);
+  const char = mat('#2b2c30', { rough: .5, env: .6 });
+  // the tray: its notched outline extruded, the board's well cut out of it, and its floor under the board
+  const tray = trayShape(), well = new THREE.Path(); rrect(well, -FW / 2 + RIM, -FW / 2 + RIM, FW / 2 - RIM, FW / 2 - RIM, 2.5); tray.holes.push(well);
+  root.add(named(extrude(tray, RIM_H, char, .7, { seg: 2, curve: 10 }), 'tray'));
+  root.add(named(rbox(FW - 2 * RIM + 1, BASE, FW - 2 * RIM + 1, char, { r: .5 }), 'tray-floor'));
+  // the board, its traces printed on it
+  const bw = FW - 2 * RIM - .8;
+  root.add(named(at(rbox(bw, PCB_T, bw, mat(BOARD, { rough: .42, env: .8 }), { r: .4 }), 0, PCB_Y, 0), 'board'));
+  root.add(named(print(bw - .4, bw - .4, boardPrint, { ppu: 14, y: TOP + .015, rough: .4 }), 'board-print'));
+  // gold fingers
+  const fs = fingers().map(f => f.ax ? [f.x, TOP, f.z, 1.9, .22, 6.5] : [f.x, TOP, f.z, 6.5, .22, 1.9]);
+  root.add(named(boxes(fs, GOLD()), 'fingers'));
+  // the cores on their pads, the chip in the middle
+  const cores = named(new THREE.Group(), 'cores'); root.add(cores);
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    cores.add(at(rbox(PAD, PAD_H, PAD, mat('#24262a', { rough: .55 }), { r: .4 }), sx * CC, TOP, sz * CC));
+    cores.add(at(rbox(CORE, CORE_H, CORE, mat(CORE_COL, { rough: .34, env: .8 }), { r: .6 }), sx * CC, TOP + PAD_H, sz * CC));
   }
-  root.add(named(group(boxes(caps, mat('#b09a76', { rough: .6 })), boxes(ends, SOLDER())), 'capacitors'));
-  // the underfill and the die: dark silicon with a sheen
-  root.add(named(at(rbox(DW + 4, UF + .2, DD + 4, mat('#2b2620', { rough: .7 }), { r: .3 }), 0, ST - .1, 0), 'underfill'));
-  root.add(named(at(rbox(DW, DH, DD, mat('#1c1f25', { rough: .2, metal: .45, env: 1.1 }), { r: .25 }), 0, DIE_Y, 0), 'die'));
-  // blocks of logic: four cores and a cache, cobalt, each printed with its cells
-  const coreM = print(13.6, 16.4, corePrint, { ppu: 40, y: 0, rough: .4 }).material, cacheM = print(14.2, 34.4, cachePrint, { ppu: 40, y: 0, rough: .4 }).material;
-  const blocks = named(new THREE.Group(), 'logic'); root.add(blocks);
-  const block = (cx, cz, w, d, col, printMat, name) => {
-    const b = named(new THREE.Group(), name);
-    b.add(rbox(w, BLK, d, mat(col, { rough: .38, env: .7 }), { r: .2 }));
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(w - .4, d - .4), printMat); face.rotation.x = -Math.PI / 2; face.position.y = BLK + .01; face.userData.flat = true; b.add(face);
-    b.position.set(cx, TOP, cz); blocks.add(b);
-  };
-  block(-16.6, -9.2, 13.6, 16.4, P.blue, coreM, 'core-1'); block(-16.6, 9.2, 13.6, 16.4, P.blue, coreM, 'core-2');
-  block(-1.6, -9.2, 13.6, 16.4, P.blue, coreM, 'core-3'); block(-1.6, 9.2, 13.6, 16.4, P.blue, coreM, 'core-4');
-  block(15.4, 0, 14.2, 34.4, P.blueDeep, cacheM, 'cache');
-  // bond pads round the die's edge, each wired to a gold finger fanned out on the substrate
-  const pads = [], fingers = [], wires = [], PITCH = 1.5;
-  const wire = (a, b) => {
-    const mid = a.clone().lerp(b, .35); mid.y = TOP + 2.2;
-    wires.push([new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 10, .09, 4, false), null]);
-  };
-  const side = (n, along, fixed, isX) => {
-    for (let i = 0; i < n; i++) {
-      const u = (i - (n - 1) / 2) * PITCH;
-      for (const sg of [-1, 1]) {
-        const px = isX ? u : sg * fixed, pz = isX ? sg * fixed : u;
-        pads.push([px, TOP, pz, .8, .06, .8]);
-        const fx = isX ? u * 1.28 : sg * (fixed + 7.5), fz = isX ? sg * (fixed + 7.5) : u * 1.28;
-        fingers.push([fx, ST, fz, isX ? .7 : 2.4, .05, isX ? 2.4 : .7, Math.atan2(isX ? u * .28 : 0, 7.5) * (isX ? -sg : 0)]);
-        wire(new THREE.Vector3(px, TOP + .05, pz), new THREE.Vector3(fx, ST + .05, fz - (isX ? sg * .8 : 0)));
-      }
-    }
-  };
-  side(Math.floor((DW - 4) / PITCH), DW, DD / 2 - 1, true);
-  side(Math.floor((DD - 4) / PITCH), DD, DW / 2 - 1, false);
-  root.add(named(boxes(pads, GOLD()), 'bond-pads'));
-  root.add(named(boxes(fingers, GOLD()), 'bond-fingers'));
-  const wm = new THREE.Mesh(merged(wires), metal('#e2c27a', .18)); wm.castShadow = false; wm.receiveShadow = true;
-  root.add(named(wm, 'bond-wires'));
-  // the pulse: a coral bar of light across the die, two fainter ones behind it
-  const glowMat = (k) => new THREE.MeshStandardMaterial({ color: P.coral, emissive: P.coral, emissiveIntensity: 1.8 * k, roughness: .4 });
-  const bar = (name, k) => { const b = named(new THREE.Group(), name); const m = rbox(2.2, .7, DD - 6, glowMat(k), { r: .3 }); m.castShadow = false; b.add(m); b.position.y = TOP + BLK + .05; root.add(b); return b; };
+  const cc = named(chip(11, 9, 2.2, { mark: false, col: '#1d1f23' }), 'centre-chip'); cc.position.y = TOP; root.add(cc);
+  // small black parts and tiny passives between the cores and the fingers
+  const R = rng(5), ics = [];
+  for (const [x, z, w, d] of [[0, -18, 5, 3.4], [0, 18, 5, 3.4], [-18, 0, 3.4, 5], [18, 0, 3.4, 5], [-6, -6, 2.4, 1.6], [6, 7, 2.4, 1.6], [-36, 36, 4, 2.6], [36, -36, 4, 2.6], [37, 34, 2.6, 4], [-37, -33, 2.6, 4]]) ics.push([x, TOP, z, w, .9, d]);
+  for (let i = 0; i < 14; i++) { const a = R() * Math.PI * 2, r = 37 + R() * 4; ics.push([Math.cos(a) * r, TOP, Math.sin(a) * r, 1.6, .7, 1]); }
+  root.add(named(boxes(ics, mat('#1f2125', { rough: .5 })), 'parts'));
+  // (in the strips between the cores and the fingers, never under a core)
+  root.add(named(group(passives(12, -40, -42, 40, -34, 9, TOP, .8), passives(12, -40, 34, 40, 42, 10, TOP, .8), passives(9, -42, -30, -34, 30, 11, TOP, .8), passives(9, 34, -30, 42, 30, 12, TOP, .8)), 'passives'));
+  // the pulse: a coral bar of light across the cores, two fainter ones behind it
+  const glowMat = (k) => new THREE.MeshStandardMaterial({ color: P.coral, emissive: P.coral, emissiveIntensity: 3.2 * k, roughness: .4 });
+  const PY = TOP + PAD_H + CORE_H + .15;
+  const bar = (name, k) => { const b = named(new THREE.Group(), name); const m = rbox(2.4, .8, CC * 2 + CORE, glowMat(k), { r: .35 }); m.castShadow = false; b.add(m); b.position.y = PY; root.add(b); return b; };
   o.userData.pulse = [bar('pulse', 1), bar('pulse-trail-1', .55), bar('pulse-trail-2', .25)];
+  o.userData.PY = PY;
   return o;
 }
 
 function update(o, p, ch) {
-  const b = Math.max(0, ch.beat || 0), f = b - Math.floor(b);
+  const b = Math.max(0, ch.beat || 0), f = b - Math.floor(b), x0 = -CC - CORE / 2 + 1.5, x1 = CC + CORE / 2 - 1.5;
   o.userData.pulse.forEach((m, i) => {
     const g = f - i * .045, cross = Math.max(0, Math.min(1, g / RUN));
     const s = g > 0 && g < RUN ? Math.pow(Math.sin(Math.PI * cross), .6) * (1 - i * .25) : 0;
-    m.position.set(-DW / 2 + 3 + (DW - 6) * eio(cross), TOP + BLK + .05, 0);
+    m.position.set(x0 + (x1 - x0) * eio(cross), o.userData.PY, 0);
     m.scale.set(Math.max(.001, s), Math.max(.001, s), 1);
   });
   paleTo(o, ch.pale || 0);

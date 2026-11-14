@@ -324,3 +324,122 @@ def focus(cam, target, fstop=2.2):
     else:
         cam.data.dof.focus_distance = (Vector(target) - cam.location).length
     cam.data.dof.aperture_fstop = fstop
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# A board's own studio (storyboards/motion/<board>/look/blender.json, world "sunlit"): warm paper under one low warm
+# sun from the upper left, its soft shadows long across the paper, the room's warm light in the shadows, softboxes only
+# polished metal sees, and the picture finished as a photograph: a soft bloom on what glows, the corners falling off.
+
+def sunlit(cfg):
+    """The world a board's look/blender.json describes (every key optional): paper, key {yaw, pitch, strength, angle,
+    color}, room {color, strength}, softbox, grain. Returns the floor."""
+    scene = bpy.context.scene
+    for o in [o for o in scene.objects if o.get("studio")]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.ops.mesh.primitive_plane_add(size=cfg.get("floor_size", 1e5), location=(0, 0, 0))
+    fl = bpy.context.active_object; fl.name = "studio-floor"; fl["studio"] = 1
+    paper = principled("studio-paper", base=cfg.get("paper", "#e6dbc6"), rough=cfg.get("paper_rough", .9))
+    grain = cfg.get("grain", .12)
+    if grain > 0:   # the paper's tooth: a fine noise in its relief, millimetres across
+        nt = paper.node_tree; bsdf = nt.nodes["Principled BSDF"]
+        coord = nt.nodes.new("ShaderNodeTexCoord")
+        noise = nt.nodes.new("ShaderNodeTexNoise"); noise.inputs["Scale"].default_value = cfg.get("grain_scale", .9); noise.inputs["Detail"].default_value = 6
+        nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = grain; bump.inputs["Distance"].default_value = .05
+        nt.links.new(noise.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    fl.data.materials.append(paper)
+    k = cfg.get("key", {})
+    y, p = math.radians(k.get("yaw", -125)), math.radians(k.get("pitch", 36))
+    d = to_b((math.sin(y) * math.cos(p), math.sin(p), math.cos(y) * math.cos(p)))
+    data = bpy.data.lights.new("studio-key", "SUN"); data.energy = k.get("strength", 3.5); data.color = lin(k.get("color", "#fff0dc"))[:3]
+    data.angle = math.radians(k.get("angle", 7))
+    key = bpy.data.objects.new("studio-key", data); key["studio"] = 1; scene.collection.objects.link(key)
+    key.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    # softboxes for polished metal to reflect, never seen and casting no shadow (as studio())
+    span, sb = 4000, cfg.get("softboxes", {})
+    for name, yaw_, pitch_, size, strength in (("studio-softbox", k.get("yaw", -125), k.get("pitch", 36) + 10, 1.1, sb.get("key", 1.6)),
+                                               ("studio-overhead", 0, 84, 1.5, sb.get("overhead", .8)), ("studio-strip", 216, 30, .5, sb.get("strip", 0))):
+        if isinstance(strength, (list, tuple)):   # [strength, size as a share of its distance]
+            strength, size = strength
+        if not strength:
+            continue
+        y2, p2 = math.radians(yaw_), math.radians(pitch_)
+        c = to_b((math.sin(y2) * math.cos(p2) * span, math.sin(p2) * span, math.cos(y2) * math.cos(p2) * span))
+        bpy.ops.mesh.primitive_plane_add(size=span * size, location=c)
+        pnl = bpy.context.active_object; pnl.name = name; pnl["studio"] = 1
+        pnl.rotation_euler = (-c).to_track_quat("Z", "Y").to_euler()
+        if name == "studio-strip":
+            pnl.scale = (.35, 1.6, 1)
+        m = bpy.data.materials.new(name); m.use_nodes = True
+        nt = m.node_tree; nt.nodes.clear()
+        em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength; em.inputs["Color"].default_value = lin("#fff4e6")
+        out = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs["Surface"])
+        pnl.data.materials.append(m)
+        pnl.visible_camera = False; pnl.visible_shadow = False; pnl.visible_diffuse = False
+    r = cfg.get("room", {})
+    w = scene.world or bpy.data.worlds.new("studio-world"); scene.world = w
+    w.use_nodes = True
+    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+    bg.inputs["Color"].default_value = lin(r.get("color", "#efe0c6")); bg.inputs["Strength"].default_value = r.get("strength", .55)
+    return fl
+
+
+def finish(cfg):
+    """The picture finished as a photograph (cfg: bloom {strength, threshold, size}, vignette {strength, color, size}):
+    Blender 5's compositor as a node group of the scene."""
+    scene = bpy.context.scene
+    b, v = cfg.get("bloom", {}), cfg.get("vignette", {})
+    ng = bpy.data.node_groups.new("finish", "CompositorNodeTree")
+    ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    rl = ng.nodes.new("CompositorNodeRLayers"); out = ng.nodes.new("NodeGroupOutput")
+    img = rl.outputs["Image"]
+    if b.get("strength", .35) > 0:
+        g = ng.nodes.new("CompositorNodeGlare")
+        g.inputs["Type"].default_value = "Bloom"; g.inputs["Quality"].default_value = "High"
+        g.inputs["Threshold"].default_value = b.get("threshold", 1.0); g.inputs["Strength"].default_value = b.get("strength", .35)
+        g.inputs["Size"].default_value = b.get("size", .6)
+        ng.links.new(img, g.inputs["Image"]); img = g.outputs["Image"]
+    if v.get("strength", .35) > 0:
+        # an ellipse about the frame's size, blurred wide (a share of the frame's width, so any size renders the same):
+        # 1 in the middle, falling toward the corners
+        e = ng.nodes.new("CompositorNodeEllipseMask")
+        e.inputs["Size"].default_value = (v.get("size", 1.0), v.get("size", 1.0) * .9)
+        e.inputs["Position"].default_value = (v.get("x", .56), v.get("y", .56))
+        px = v.get("blur", .22) * scene.render.resolution_x
+        bl = ng.nodes.new("CompositorNodeBlur"); bl.inputs["Size"].default_value = (px, px)
+        ng.links.new(e.outputs["Mask"], bl.inputs["Image"])
+        # the corners tinted toward a warm brown (a multiply of strength) rather than grey
+        tint = ng.nodes.new("ShaderNodeMix"); tint.data_type = "RGBA"; tint.blend_type = "MIX"
+        tint.inputs["Factor"].default_value = v.get("strength", .35)
+        tint.inputs[6].default_value = (1, 1, 1, 1); tint.inputs[7].default_value = lin(v.get("color", "#8a6a44"))
+        inv = ng.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+        ng.links.new(bl.outputs["Image"], inv.inputs[1])
+        fac = ng.nodes.new("ShaderNodeMath"); fac.operation = "MULTIPLY"; fac.inputs[1].default_value = v.get("strength", .35)
+        ng.links.new(inv.outputs[0], fac.inputs[0]); ng.links.new(fac.outputs[0], tint.inputs["Factor"])
+        mul = ng.nodes.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"; mul.inputs["Factor"].default_value = 1
+        ng.links.new(img, mul.inputs[6]); ng.links.new(tint.outputs[2], mul.inputs[7]); img = mul.outputs[2]
+    ng.links.new(img, out.inputs[0])
+    scene.compositing_node_group = ng
+    scene.render.use_compositing = True
+    try:   # Blender 5 still asks for it (deprecated, gone in 6)
+        scene.use_nodes = True
+    except AttributeError:
+        pass
+    return ng
+
+
+def focus_floor(cam, frame, y=5.0, fstop=None, screen_y=0.0):
+    """Depth of field keyed on `frame`: sharp where the ray through the frame's point (0, screen_y) (-1 bottom … 1 top)
+    meets the paper (Blender z = y), its distance measured along the view (as the WebGL look's focus)."""
+    if fstop is None:
+        return
+    cam.data.dof.use_dof = True
+    cam.data.dof.aperture_fstop = fstop
+    m = cam.matrix_world
+    rot, eye = m.to_3x3(), m.translation
+    fwd = (rot @ Vector((0, 0, -1))).normalized()
+    ray = (rot @ Vector((0, screen_y * math.tan(cam.data.angle / 2), -1))).normalized()
+    t = (y - eye.z) / ray.z if ray.z < -1e-4 else 1500.0
+    cam.data.dof.focus_distance = max(1.0, t * ray.dot(fwd))
+    cam.data.dof.keyframe_insert("focus_distance", frame=frame)

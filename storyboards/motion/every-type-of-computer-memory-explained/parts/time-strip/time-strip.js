@@ -1,29 +1,37 @@
-// One moment of a processor's life as a strip lying on the paper (150 × 34 mm white card): a groove filled by a thin
-// coral sliver (working) and then a long warm-grey stretch (waiting), each named in print under it as it fills.
-// Channels: work and wait fill them (0 → 1); the node's opacity draws the card in. Parts named for the Blender round trip.
-const W = 150, D = 34, T = 3, GW = 136, GD = 9, WORK = 5, GZ = -6;
+// One moment of a processor's life (the creator's reference): a long white bar lying on the paper (300 × 12 mm, a pill
+// 7 high) with a coral sliver at its start (working); printed on the paper under it, WORK under the sliver and a long
+// bracket with WAIT along the rest. Channels: work fills the sliver, wait draws the bracket out (0 → 1); the node's
+// opacity draws it in. Parts named for the Blender round trip.
+const L = 300, D = 12, HH = 7, WORK = 15, INK = '#45423d';
 
 function build(p) {
   const o = new THREE.Group(), root = named(new THREE.Group(), 'strip'); o.add(root);
-  root.add(named(rbox(W, T, D, mat(P.card, { rough: .6 }), { r: 1.2 }), 'card'));
-  root.add(named(at(rbox(GW + 2, .5, GD + 2, mat(P.paperLo, { rough: .8 }), { r: .6 }), 0, T - .3, GZ), 'groove'));
-  const x0 = -GW / 2;
-  const bar = (name, len, col) => { const g = named(new THREE.Group(), name); g.position.set(x0, T, GZ); const m = rbox(len, 1.6, GD, mat(col, { rough: .45 }), { r: .5 }); m.position.x = len / 2; g.add(m); root.add(g); return g; };
-  const work = bar('working', WORK, P.coral), wait = bar('waiting', GW - WORK - 1, '#bdb5a3');
-  wait.position.x = x0 + WORK + 1;
-  const word = (name, text, col, x, align) => {
-    const g = named(new THREE.Group(), name); g.position.set(x, T + .02, GZ + 12); root.add(g);
-    const m = print(60, 10, (c, w, d) => { c.fillStyle = col; font(c, 700, 7, 'semi-condensed', 1.1); c.textAlign = align; c.textBaseline = 'middle'; c.fillText(text, align === 'left' ? 1 : w / 2, d / 2); }, { ppu: 24, y: 0, rough: .6 });
-    m.position.x = align === 'left' ? 30 : 0; g.add(m); return g;
+  root.add(named(rbox(L, HH, D, mat('#f6f4ef', { rough: .55, env: .6 }), { r: 3.4, seg: 5 }), 'bar'));
+  const x0 = -L / 2;
+  const work = named(new THREE.Group(), 'working'); work.position.set(x0 - .2, -.2, 0); root.add(work);
+  const wm = rbox(WORK, HH + .4, D + .4, new THREE.MeshStandardMaterial({ color: P.coral, emissive: P.coral, emissiveIntensity: .9, roughness: .35 }), { r: 3.5, seg: 5 });
+  wm.position.x = WORK / 2; work.add(wm);
+  const label = (name, text, x, w) => {
+    const g = named(new THREE.Group(), name); g.position.set(x, .12, D / 2 + 9); root.add(g);
+    const m = print(w, 12, (c, W, H) => {
+      c.strokeStyle = INK; c.fillStyle = INK; c.lineWidth = .35; c.lineCap = 'round';
+      const tw = textWidth(text, 6, 'bold', 1.2), say = (u, align) => drawText(c, text, u, 6, 6, 'bold', { align, mid: true, track: 1.2 });
+      if (w > 60) {   // the bracket: a line each side of the word, a tick at each end
+        c.beginPath(); c.moveTo(.5, 3); c.lineTo(.5, 9); c.moveTo(W - .5, 3); c.lineTo(W - .5, 9);
+        c.moveTo(.5, 6); c.lineTo(W / 2 - tw / 2 - 3, 6); c.moveTo(W / 2 + tw / 2 + 3, 6); c.lineTo(W - .5, 6); c.stroke();
+        say(W / 2, 'center');
+      } else { c.beginPath(); c.moveTo(.5, 3); c.lineTo(.5, 9); c.stroke(); say(3, 'left'); }
+    }, { ppu: 16, y: 0, rough: .8 });
+    m.position.x = w / 2; g.add(m); return g;
   };
-  const lw = word('label-working', 'WORKING', P.coral, x0 - 1, 'left'), lt = word('label-waiting', 'WAITING', P.ink, x0 + WORK + 1 + (GW - WORK) / 2, 'center');
-  o.userData.k = { work, wait, lw, lt };
+  const lw = label('label-working', 'WORK', x0, 40), lt = label('label-waiting', 'WAIT', x0 + WORK + 4, L - WORK - 4);
+  o.userData.k = { work, lw, lt };
   return o;
 }
 
 function update(o, p, ch) {
-  const { work, wait, lw, lt } = o.userData.k, a = Math.max(0, Math.min(1, ch.work ?? 1)), b = Math.max(0, Math.min(1, ch.wait ?? 1));
-  work.scale.set(Math.max(.001, a), 1, 1); wait.scale.set(Math.max(.001, b), 1, 1);
-  const pop = (g, k) => { const s = Math.max(.001, ease(Math.min(1, k * 2.5))); g.scale.setScalar(s); };
-  pop(lw, a); pop(lt, b);
+  const { work, lw, lt } = o.userData.k, a = Math.max(0, Math.min(1, ch.work ?? 1)), b = Math.max(0, Math.min(1, ch.wait ?? 1));
+  work.scale.set(Math.max(.001, a), 1, 1);
+  lw.scale.set(1, 1, Math.max(.001, ease(Math.min(1, a * 2))));
+  lt.scale.set(Math.max(.001, eio(b)), 1, 1);
 }

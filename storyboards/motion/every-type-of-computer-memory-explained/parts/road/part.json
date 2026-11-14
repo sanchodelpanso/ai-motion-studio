@@ -1,18 +1,30 @@
 {
  "$name": "road",
- "about": "The road the memories stand on: a long pale slab of paper board in tiles (one per place), from the processor at the origin away along -z, a thin dashed cobalt line along its far edge.",
- "size": [210,2400],
+ "about": "The road the memories stand on (the creator's road picture): one long white board, 6 mm thick, from the processor at the origin away along -z, a technical drawing printed faint on it (long lines, a jogging line, a dashed line, each place's tick, number and dimension); laid as one tile per place with no seam. It lifts into the memory ladder: each tile a step, the near end highest.",
+ "size": [240,2400],
  "params": {
   "n": {"kind":"number","default":10,"about":"how many places"},
   "step": {"kind":"number","default":240,"about":"each place's length, mm"},
-  "width": {"kind":"number","default":210,"about":"mm"},
+  "width": {"kind":"number","default":240,"about":"mm"},
   "lead": {
    "kind": "number",
    "default": 120,
    "about": "how far the first tile reaches toward the camera from the first place, mm"
+  },
+  "riser": {
+   "kind": "number",
+   "default": 52,
+   "about": "one step's height on the ladder, mm (the first place stands n - 1 of them high)"
   }
  },
- "channels": {"slots":{"kind":"number","default":10,"about":"tiles shown (between whole values the next grows out)"}},
+ "channels": {
+  "slots": {"kind":"number","default":10,"about":"tiles shown (between whole values the next grows out)"},
+  "rise": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 the flat road, 1 the ladder (the steps go up one after another from the near end; liftOf in its code is a place's height)"
+  }
+ },
  "code": {"file":"parts/road/road.js"},
  "made": {"by":"hand","at":1794684253255}
 }

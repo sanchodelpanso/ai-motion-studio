@@ -15,6 +15,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { anchorOf } from './evaluate.ts';
 import { paintFlat, type CompiledComponents } from './flat.ts';
 import { POINTING, SCREEN_KIT } from './kit.ts';
@@ -97,8 +100,11 @@ export async function modelsReady() {
 export const modelsLoading = () => loading.size > 0;
 /** Told each time a model lands in a world, so a still player draws again. */
 export const onModelLanded = (l: () => void) => { landed.add(l); return () => { landed.delete(l); }; };
-/** Three.js add-ons a look's code reaches as ADD (rounded boxes, a studio room's reflections, a composer with ambient occlusion). */
-const ADD = { RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, GTAOPass, OutputPass };
+/**
+ * Three.js add-ons a look's code reaches as ADD (rounded boxes, a studio room's reflections, a composer with ambient
+ * occlusion, and a photograph's finish: bloom on what glows, depth of field, a pass of its own shader such as a vignette).
+ */
+const ADD = { RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, GTAOPass, OutputPass, UnrealBloomPass, BokehPass, ShaderPass };
 export const compile3D = (source: string) => new Function('THREE', 'LINES', 'MODELS', 'ADD', source)(THREE, LINES, MODELS, ADD) as Compiled3D;
 
 interface Built { obj: THREE.Object3D; key: string; alpha: number }
@@ -194,6 +200,8 @@ export class Renderer3D {
     else if (Math.abs(f.y) > .9999) this.camera.up.set(0, 0, -1);
     else this.camera.up.set(0, 1, 0);
     this.camera.lookAt(v[3], v[4], v[5]);
+    // what it looks at, for a look's render to focus on (a depth of field sharp on the subject)
+    this.camera.userData.target = [v[3], v[4], v[5]];
     this.camera.updateProjectionMatrix();
     this.camera.updateMatrixWorld();
   }

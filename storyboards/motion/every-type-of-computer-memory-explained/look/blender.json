@@ -1,0 +1,18 @@
+{
+  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it; the WebGL look is the same in scripts/memory-kit.js): the creator's memory-video references, warm cream paper under one low warm-white sun from the left (long soft shadows to the right), the room's warm light in the shadows, softboxes only polished metal sees, a soft bloom on what glows, corners falling off to warm brown, focus where the players' look focused (the camera's target).",
+  "world": "sunlit",
+  "paper": "#ece8df",
+  "pale": "#efe7d8",
+  "key": { "yaw": -100, "pitch": 38, "strength": 3.2, "angle": 7, "color": "#fffbf4" },
+  "room": { "color": "#f6ead8", "strength": 0.6 },
+  "softboxes": { "key": [0.5, 0.6], "overhead": [0.25, 1.0], "strip": 0 },
+  "grain": 0.12,
+  "exposure": { "cycles": 0, "eevee": 0 },
+  "view": "Khronos PBR Neutral",
+  "view_look": "None",
+  "dof": { "fstop": 0.05, "y": 5, "screen_y": -0.35 },
+  "finish": {
+    "bloom": { "strength": 0.4, "threshold": 1.0, "size": 0.6 },
+    "vignette": { "strength": 0.45, "color": "#8a6a44", "size": 1.0, "blur": 0.22, "x": 0.56, "y": 0.58 }
+  }
+}

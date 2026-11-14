@@ -33,6 +33,11 @@ S = Matrix.Scale(K, 4)
 LAMPS = {"desk-lamp-3d"}   # nodes that are light, rebuilt in Blender rather than imported
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REC = json.load(open(os.path.join(DIR, "record.json")))
+# the board's own studio, when it has one (storyboards/motion/<board>/look/blender.json): its world, light, exposure and
+# finish, so a board whose look is turned from the library's renders in Blender the way it plays
+_lookfile = os.environ.get("BLENDER_LOOK") or os.path.join(ROOT, "storyboards", "motion", REC.get("board", ""), "look", "blender.json")
+LOOK = json.load(open(_lookfile)) if WORLD == "studio" and os.path.exists(_lookfile) else {}
+PALE = LOOK.get("pale", "#f3efe5")
 t0 = time.time()
 C = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 Ci = C.inverted()
@@ -133,7 +138,7 @@ for nid, n in REC["nodes"].items():
             src = out.inputs["Surface"].links[0].from_socket
             bsdf = next((x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"), None)
             pale = nt.nodes.new("ShaderNodeBsdfPrincipled")
-            pale.inputs["Base Color"].default_value = mtlib.lin("#f3efe5"); pale.inputs["Roughness"].default_value = .82; pale.inputs["Metallic"].default_value = 0
+            pale.inputs["Base Color"].default_value = mtlib.lin(PALE); pale.inputs["Roughness"].default_value = .82; pale.inputs["Metallic"].default_value = 0
             if bsdf is not None:   # a print over its body keeps its own shape when pale
                 if bsdf.inputs["Alpha"].links:
                     nt.links.new(bsdf.inputs["Alpha"].links[0].from_socket, pale.inputs["Alpha"])
@@ -159,6 +164,10 @@ if WORLD == "desk":
         lamp = mtlib.desk_lamp(target=b(p.get("to", [0, 0, 0])), at=b(p.get("from", [60, 1100, -380])), power=95 * (p.get("power", 2.4) / 2.4),
                                kelvin=3100, cone=p.get("cone", 42), blend=1, radius=.05, haze=.05, dust=450, fill=0, dust_glow=.05)
     cam.data.clip_start, cam.data.clip_end = .01, 100
+elif LOOK.get("world") == "sunlit":
+    mtlib.sunlit(LOOK)
+    cam.data.clip_start, cam.data.clip_end = .5, 2e5
+    say(f"the board's own studio ({os.path.relpath(_lookfile, ROOT)})")
 else:
     mtlib.studio()
     cam.data.clip_start, cam.data.clip_end = .5, 2e5
@@ -181,6 +190,11 @@ for i in range(len(REC["times"])):
     key(cam, f)
     if c["fov"]:
         cam.data.sensor_fit = "VERTICAL"; cam.data.angle = math.radians(c["fov"]); cam.data.keyframe_insert("lens", frame=f)
+    if LOOK.get("dof") and c.get("focus") and LOOK["dof"].get("fstop"):   # sharp where the players' look was sharp
+        cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = LOOK["dof"]["fstop"]
+        cam.data.dof.focus_distance = c["focus"] * K; cam.data.dof.keyframe_insert("focus_distance", frame=f)
+    elif LOOK.get("dof"):   # else where the frame's lower part meets the paper, the rest falling soft
+        mtlib.focus_floor(cam, f, y=LOOK["dof"].get("y", 5.0), fstop=LOOK["dof"].get("fstop"), screen_y=LOOK["dof"].get("screen_y", 0.0))
     for nid, b in built.items():
         fr = REC["nodes"][nid]["frames"]
         st = fr[min(i, len(fr) - 1)] if len(fr) == len(REC["times"]) else None
@@ -256,7 +270,13 @@ for o in bpy.data.objects:
                 kp.interpolation = "LINEAR"
 say(f"keyed {len(REC['times'])} frames at {fps} fps in {time.time() - t0:.1f} s")
 
+if LOOK:   # the board's exposure for this engine and its view (the --exposure flag is the library studio's)
+    EXPOSURE = (LOOK.get("exposure") or {}).get(ENGINE, EXPOSURE)
 mtlib.cycles(SAMPLES, exposure=EXPOSURE)
+if LOOK.get("view"):
+    scene.view_settings.view_transform = LOOK["view"]; scene.view_settings.look = LOOK.get("view_look", "None")
+if LOOK.get("finish"):
+    mtlib.finish(LOOK["finish"])
 # the GPU kept busy between frames: the scene, its BVH and its textures stay on it (a small frame was mostly the CPU
 # building them again), and the denoiser runs there too
 scene.render.use_persistent_data = True

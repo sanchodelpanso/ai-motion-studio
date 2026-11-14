@@ -1,16 +1,15 @@
-// A very large number printed pale into the paper, lying flat and turned to read from the camera (params.yaw): its
-// capitals params.size mm high, in a shade only a little darker than the paper (drawn in by the node's opacity).
+// A very large number in the creator's reference titles' type (thin, wide-set capitals): params.size mm high in a thin
+// dark ink, standing upright on the paper like letters cut free of a sheet and turned to the camera (params.yaw,
+// degrees), or with params.flat lying printed in the paper. Drawn in by the node's opacity; type as outlines (the kit's
+// drawText, face wide).
 function build(p) {
   const o = new THREE.Group(), text = String(p.text ?? ''), size = p.size ?? 260;
-  const m = document.createElement('canvas').getContext('2d');
-  m.font = `800 ${size}px ${FONT}`; m.fontStretch = 'condensed'; m.letterSpacing = `${-size * .02}px`;
-  const w = m.measureText(text).width + size * .3, d = size * 1.3;
-  const pr = named(print(w, d, (x, W, D) => {
-    x.fillStyle = p.col || '#d9ccb0'; x.font = `800 ${size}px ${FONT}`; x.fontStretch = 'condensed'; x.letterSpacing = `${-size * .02}px`;
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, W / 2, D / 2 + size * .04);
-  }, { ppu: Math.min(2, 2400 / w), y: .3, rough: .9 }), 'number');
-  pr.rotation.z = (p.yaw ?? 40) * Math.PI / 180;
-  o.add(pr);
+  const F = glyphFace('wide'), em = size / (F ? F.cap / F.upm : .7), track = size * .08;
+  const w = textWidth(text, em, 'wide', track) + size * .6, d = size * 1.6;
+  const draw = (x, W, D) => { x.fillStyle = p.col || 'rgba(46,42,37,.9)'; drawText(x, text, W / 2, D / 2, em, 'wide', { align: 'center', mid: true, track }); };
+  const ppu = Math.min(2.4, 2800 / w);
+  if (p.flat) { const pr = named(print(w, d, draw, { ppu, y: .3, rough: .9 }), 'number'); pr.rotation.z = (p.yaw ?? 40) * Math.PI / 180; o.add(pr); return o; }
+  const g = named(new THREE.Group(), 'number'); g.rotation.y = (p.yaw ?? 0) * Math.PI / 180; o.add(g);
+  const pr = printFront(w, d, draw, { ppu, rough: .9 }); pr.position.y = d / 2 - size * .3; pr.castShadow = true; g.add(pr);
   return o;
 }
-

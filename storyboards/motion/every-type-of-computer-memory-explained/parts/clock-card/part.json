@@ -1,7 +1,7 @@
 {
  "$name": "clock-card",
- "about": "The clock: a white card standing on the paper on a bent foot, leaning back, two flap tiles (number and unit) in big black condensed capitals, the real time small at its bottom right. 92 × 50 mm.",
- "size": [92,26],
+ "about": "The clock (the reference cards): one white sheet, 110 × 62 mm, bent back at the bottom into its own foot and leaning back a little; two flap tiles raised on its face (number, unit), each split across its middle with a hinge clip at each side, the reading in big dark extra-condensed capitals; the real time small at the bottom right (a name, when given, small at the bottom left).",
+ "size": [110,30],
  "params": {
   "times": {"kind":"list","default":[["1","SECOND","0.3 ns"]],"about":"its readings: [number, unit, real time] each"},
   "name": {"kind":"text","default":"","about":"heads the card in small capitals (a memory's time tag: RAM)"}

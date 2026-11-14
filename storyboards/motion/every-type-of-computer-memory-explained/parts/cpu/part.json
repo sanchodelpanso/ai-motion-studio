@@ -1,7 +1,7 @@
 {
  "$name": "cpu",
- "about": "The processor core, lid off (110 mm square): a satin charcoal substrate with gold lands and capacitors, the dark silicon die on its underfill, cobalt blocks of logic (four cores and a cache), gold bond pads round the die wired to gold fingers. A coral pulse crosses the die once per beat.",
- "size": [110,110],
+ "about": "The processor (the reference picture, 120 mm square): a satin charcoal tray notched at its sides holding a cobalt circuit board with fine traces; gold contact fingers in groups along each edge, each wired in by a gold trace; four raised cobalt cores on dark pads round a small black chip; small black parts and passives. A glowing coral pulse crosses the cores once per beat.",
+ "size": [120,120],
  "params": {},
  "channels": {
   "beat": {

@@ -31,14 +31,14 @@ export const TYPES = {
     },
   },
   'clock-card': {
-    about: 'The clock: a white card standing on the paper on a bent foot, leaning back, two flap tiles (number and unit) in big black condensed capitals, the real time small at its bottom right. 92 × 50 mm.',
-    size: [92, 26],
+    about: 'The clock (the reference cards): one white sheet, 110 × 62 mm, bent back at the bottom into its own foot and leaning back a little; two flap tiles raised on its face (number, unit), each split across its middle with a hinge clip at each side, the reading in big dark extra-condensed capitals; the real time small at the bottom right (a name, when given, small at the bottom left).',
+    size: [110, 30],
     params: { times: { kind: 'list', default: [['1', 'SECOND', '0.3 ns']], about: 'its readings: [number, unit, real time] each' }, name: { kind: 'text', default: '', about: 'heads the card in small capitals (a memory\'s time tag: RAM)' } },
     channels: { i: num(0, 'which reading (an index into times); between two whole values the tiles flap over to the next') },
   },
   cpu: {
-    about: 'The processor core, lid off (110 mm square): a satin charcoal substrate with gold lands and capacitors, the dark silicon die on its underfill, cobalt blocks of logic (four cores and a cache), gold bond pads round the die wired to gold fingers. A coral pulse crosses the die once per beat.',
-    size: [110, 110], params: {},
+    about: 'The processor (the reference picture, 120 mm square): a satin charcoal tray notched at its sides holding a cobalt circuit board with fine traces; gold contact fingers in groups along each edge, each wired in by a gold trace; four raised cobalt cores on dark pads round a small black chip; small black parts and passives. A glowing coral pulse crosses the cores once per beat.',
+    size: [120, 120], params: {},
     channels: { beat: num(0, 'pulses so far: the fraction is where this one is (it crosses in the first 42% of a beat, then is gone); drive it fast for a flicker, one a second to tick'), pale: num(0, '1 an unlit pale model, 0 in its colours') },
   },
   'cache-chip': {
@@ -74,23 +74,23 @@ export const TYPES = {
     size: [102, 105], params: {}, channels: { pale: num(0, '1 an unlit pale model, 0 in its colours') },
   },
   road: {
-    about: 'The road the memories stand on: a long pale slab of paper board in tiles (one per place), from the processor at the origin away along -z, a thin dashed cobalt line along its far edge.',
-    size: [210, 2400],
-    params: { n: num(10, 'how many places'), step: num(240, 'each place\'s length, mm'), width: num(210, 'mm'), lead: num(120, 'how far the first tile reaches toward the camera from the first place, mm') },
-    channels: { slots: num(10, 'tiles shown (between whole values the next grows out)') },
+    about: 'The road the memories stand on (the creator\'s road picture): one long white board, 6 mm thick, from the processor at the origin away along -z, a technical drawing printed faint on it (long lines, a jogging line, a dashed line, each place\'s tick, number and dimension); laid as one tile per place with no seam. It lifts into the memory ladder: each tile a step, the near end highest.',
+    size: [240, 2400],
+    params: { n: num(10, 'how many places'), step: num(240, 'each place\'s length, mm'), width: num(240, 'mm'), lead: num(120, 'how far the first tile reaches toward the camera from the first place, mm'), riser: num(52, 'one step\'s height on the ladder, mm (the first place stands n - 1 of them high)') },
+    channels: { slots: num(10, 'tiles shown (between whole values the next grows out)'), rise: num(0, '0 the flat road, 1 the ladder (the steps go up one after another from the near end; liftOf in its code is a place\'s height)') },
   },
   byte: {
-    about: 'One byte on the move: a coral cube (14 mm, rounded) with a little light of its own.',
+    about: 'One byte on the move: a coral cube (14 mm, rounded) like coloured resin, light through it and a glow of its own that blooms a little.',
     size: [14, 14], params: {}, channels: {},
   },
   'time-strip': {
-    about: 'One moment of a processor\'s life as a strip on a white card (150 × 34 mm): a groove filled by a thin coral sliver (WORKING) then a long warm-grey stretch (WAITING), each named in print under it.',
-    size: [150, 34], params: {},
-    channels: { work: num(1, 'the working sliver filled, 0 → 1'), wait: num(1, 'the waiting stretch filled, 0 → 1') },
+    about: 'One moment of a processor\'s life (the reference picture\'s bar): a long white bar lying on the paper (300 × 12 mm, a pill 7 high) with a coral sliver at its start; printed on the paper under it, WORK under the sliver and a long bracket with WAIT along the rest.',
+    size: [300, 24], params: {},
+    channels: { work: num(1, 'the coral sliver filled, 0 → 1 (WORK with it)'), wait: num(1, 'the WAIT bracket drawn out, 0 → 1') },
   },
   'big-number': {
-    about: 'A very large number printed pale into the paper, lying flat, turned to read from the camera.',
-    size: [1200, 300], params: { text: { kind: 'text', default: '' }, size: num(260, 'its capitals\' height, mm'), yaw: num(40, 'the way it reads, degrees (the camera\'s yaw)'), col: { kind: 'text', default: '', about: 'its colour (pale by default)' } },
+    about: 'A very large number in thin, wide-set capitals (the reference pictures\' titles), standing upright on the paper turned to the camera, or lying printed in it.',
+    size: [1200, 300], params: { text: { kind: 'text', default: '' }, size: num(260, 'its capitals\' height, mm'), yaw: num(40, 'the way it faces, degrees (the camera\'s yaw)'), col: { kind: 'text', default: '', about: 'its ink (a thin dark ink by default)' }, flat: { kind: 'boolean', default: false, about: 'lying printed in the paper instead of standing' } },
     channels: {},
   },
   label: {
@@ -187,23 +187,27 @@ const TAKES = {
     return k.seq('SC28 drawn by hand (scripts/memory-takes.mjs) as the first slice of the WebGL → Blender → WebGL → Blender loop.');
   },
 
-  // Chapter 1 · The wait (the-clock, the-gap, the-wait: 37 s on the voice) as one shot. The road of memories runs from
-  // the processor at the origin away along -z, one place every 190 mm. In the gap it holds five (core, cache, RAM, SSD,
-  // hard disk, as the key frame); from the cut it is the whole ladder in order (core, cache, RAM, VRAM, HBM, an empty
-  // glass place, firmware, SSD, hard disk, tape). Close on the core while its pulse slows to one a second and the clock
-  // flips to 1 SECOND; a pull back up the road with the byte to RAM, the SSD and the hard disk as their times land; wide
-  // with 33,000,000× in the paper; a cut back to the core (mostly waiting); a pull back over the whole road as its nine
-  // shapes light one after another from the near end, the glass place left empty.
+  // Chapter 1 · The wait (the-clock, the-gap, the-wait: 37 s on the voice) as one shot, staged on the creator's reference
+  // pictures. The road (the road picture): a long white board from the processor away along -z, a place every 190 mm,
+  // the clock cards standing on the paper at its right. The-clock: low and close on the processor, the clock card at its
+  // right, the road soft behind; the pulse slows to one a second and the card flips to 1 SECOND. The-gap: the camera
+  // rises over the road as the byte runs up it to RAM, the SSD and the hard disk, each card arriving with its time;
+  // 33,000,000× thin in the paper beside the road in the pause. The-wait (after a cut): the processor seen from the
+  // road's far end, the strip of its life (WORK a sliver, WAIT the rest); then the road lifts into the ladder (the ladder
+  // picture): ten steps falling away from the processor, each with its memory and its card (the glass place empty),
+  // each memory taking its colours as its step arrives, the camera pulling back until the whole ladder fits.
   'the-clock@ch': () => {
     const C = chapterKit('hook'), L = C.length, k = kit('the-clock', L), cue = C.cue;
-    const SP = 190, Z = (i) => -i * SP, RY = 5, CUT = C.sceneAt('the-wait')[0], G0 = C.sceneAt('the-gap')[0], deg = (a) => a * Math.PI / 180;
+    const SP = 190, N = 10, RISER = 56, STAGGER = .08, WIDTH = 290, TOP = 6, Z = (i) => -i * SP, deg = (a) => a * Math.PI / 180;
+    const CUT = C.sceneAt('the-wait')[0];
+    const eio = (x) => { const e = Math.max(0, Math.min(1, x)); return e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2; };
+    // the road's own liftOf (parts/road/road.js): how high place i stands at rise r
+    const lift = (r, i) => { const s = Math.max(0, Math.min(1, r * (1 + STAGGER * (N - 1)) - STAGGER * i)); return RISER * (N - 1 - i) * eio(s); };
     let n = 0;
     const mom = (c) => typeof c === 'number' ? { start: { at: +c.toFixed(3) }, moment: `at-${c.toFixed(2)}` } : c;
     /** A channel driven at a cue (a word: cue(…)) or a moment in seconds. */
     const drv = (target, channel, c, from, to, length = .6, ease = 'eio') => { const s = mom(c); k.clips.push({ id: `${target}-${channel.replace(/\W/g, '')}-d${++n}`, target, verb: 'drive', channel, from, to, start: s.start, length: +length.toFixed(3), ease, by: 'hand', moment: s.moment }); };
-    /** Keys on a property from a cue, at fractions of their length. */
-    const keysAt = (target, channel, c, length, keys) => { const s = mom(c); k.clips.push({ id: `${target}-${channel.replace(/\W/g, '')}-c${++n}`, target, verb: 'keys', channel, keys, start: s.start, length: +length.toFixed(3), by: 'hand', moment: s.moment }); };
-    /** A property keyed through the whole shot at moments in seconds: [[t, value, ease into it?], …]. */
+    /** A property keyed through the whole shot at moments in seconds: [[t, value, ease into it?], …]; all share moment at-0. */
     const track = (target, channel, pts) => {
       if (pts[0][0] > 0) pts = [[0, pts[0][1]], ...pts];
       let last = 0;
@@ -212,28 +216,33 @@ const TAKES = {
     };
     const T = (scene, word, nth = 0) => cue(scene, word, nth).t;
     const tSlow = T('the-clock', 'slow'), tSec = T('the-clock', 'second'), tOn = T('the-gap', 'On'), tMemory = T('the-gap', 'memory'), tMinutes = T('the-gap', 'minutes');
-    const tSSD = T('the-gap', 'SSD'), tDays = T('the-gap', 'days'), tHard = T('the-gap', 'hard'), tYear = T('the-gap', 'year'), tAnd = T('the-wait', 'And'), tBargain = T('the-wait', 'bargain');
+    const tSSD = T('the-gap', 'SSD'), tDays = T('the-gap', 'days'), tHard = T('the-gap', 'hard'), tYear = T('the-gap', 'year');
+    const tAnd = T('the-wait', 'And'), tTen = T('the-wait', 'ten'), tBargain = T('the-wait', 'bargain'), tHeres = T('the-wait', "Here's");
 
     // ── the world ──
-    const C1 = O([50, 10, -20], 20, 55, 720, 18);
-    k.node({ id: 'camera', type: 'camera', about: 'One camera through the chapter.', params: { orbit: C1 } });
-    k.node({ id: 'road', type: 'road', about: 'The road of memories, the processor at its near end.', params: { n: 10, step: SP, width: 210, lead: 62 } });
-    k.node({ id: 'core', type: 'cpu', about: 'The processor core, lid off; its coral pulse is one step of work.', at: { y: RY } });
-    k.node({ id: 'clock', type: 'clock-card', about: 'The clock: one step of the processor is one second on it. It stays for the whole video.', at: { x: 150, z: -80, rot: deg(20), sc: 1.15 }, params: { times: [['0.3', 'NS', ''], ['1', 'SECOND', 'really 0.3 ns']] } });
-    // the shapes: [id, part, place in the gap (or null: not there yet), place from the cut, about]
-    const SHAPES = [
-      ['cache', 'cache-chip', 1, 1, 'The cache (not named yet).'], ['ram', 'ram-pair', 2, 2, 'Two RAM sticks in their slots.'],
-      ['vram', 'gpu-card', null, 3, 'A graphics card: its memory is VRAM.'], ['hbm', 'hbm-package', null, 4, 'HBM towers beside a processor.'],
-      ['firmware', 'bios-chip', null, 6, 'The firmware chip and its battery.'], ['ssd', 'm2-ssd', 3, 7, 'An M.2 SSD lying flat.'],
-      ['disk', 'hard-disk', 4, 8, 'A hard disk, lid off, its platter turning.'], ['tape', 'tape-cart', null, 9, 'A tape cartridge.'],
-    ];
-    for (const [id, type, gap, all, about] of SHAPES) k.node({ id, type, about, at: { y: RY, z: Z(gap ?? all), ...(gap === null && { a: 0 }) }, ...(id === 'disk' && { params: { model: model('hard-disk') } }) });
-    k.node({ id: 'glass', type: 'glass-pane', about: 'The tenth place: a pane of glass with nothing behind it.', at: { y: RY, z: Z(5), a: 0 }, params: { yaw: 40 } });
-    const TAGS = [['tag-ram', 'RAM', ['6', 'MINUTES', 'really 100 ns'], 2, tMinutes], ['tag-ssd', 'SSD', ['4', 'DAYS', 'really 0.1 ms'], 3, tDays], ['tag-disk', 'HARD DISK', ['1', 'YEAR', 'really 10 ms'], 4, tYear]];
-    for (const [id, name, reading, i] of TAGS) k.node({ id, type: 'clock-card', about: `${name}: its time on the clock.`, at: { x: 178, y: 0, z: Z(i) + 45, rot: deg(40), sc: 1.35, a: 0 }, params: { name, times: [reading] } });
-    k.node({ id: 'byte', type: 'byte', about: 'One byte, fetched.', at: { y: RY, z: -64, a: 0 } });
-    k.node({ id: 'times', type: 'big-number', about: 'The slowest is 33 million times the fastest.', at: { x: -500, y: 0, z: -550, a: 0 }, params: { text: '33,000,000×', size: 160, yaw: 40 } });
-    k.node({ id: 'strip', type: 'time-strip', about: 'One moment of the core\'s life: a sliver working, a long stretch waiting.', at: { x: 40, y: 0, z: 110, rot: deg(20), a: 0 } });
+    // after the cut every memory has its place on the ladder (the index), its card at the back of its step
+    const ALL = ['core', 'cache', 'ram', 'vram', 'hbm', 'glass', 'firmware', 'ssd', 'disk', 'tape'], at = (id) => ALL.indexOf(id);
+    // the gap: RAM, the SSD and the hard disk spread up the road (z, mm), each card on the paper at the road's right,
+    // nearer the camera than the road (the camera stands on that side, the road going away to the upper right)
+    const G = { ram: -270, ssd: -540, disk: -840 }, GX = 192, GDZ = 26;
+    const GAP_YAW = deg(16), LAD_YAW = deg(130), DEV_X = 32, DEV_DZ = -12, CARD_X = -92, CARD_DZ = 50, DEV_SC = 1.35;
+    const CG = O([78, 16, -34], 16, 20, 480, 30);
+    k.node({ id: 'camera', type: 'camera', about: 'One camera through the chapter.', params: { orbit: CG } });
+    k.node({ id: 'road', type: 'road', about: 'The road of memories, the processor at its near end; it lifts into the memory ladder.', params: { n: N, step: SP, width: WIDTH, lead: 110, riser: RISER } });
+    k.node({ id: 'core', type: 'cpu', about: 'The processor, its coral pulse one step of work.', at: { y: TOP } });
+    k.node({ id: 'clock', type: 'clock-card', about: 'The clock: one step of the processor is one second on it.', at: { x: 178, z: 22, rot: GAP_YAW, sc: 1.1 }, params: { times: [['0.3', 'NS', ''], ['1', 'SECOND', '0.3 ns']] } });
+    const SHAPES = [['cache', 'cache-chip', 'The cache.'], ['ram', 'ram-pair', 'Two RAM sticks in their slots.'], ['vram', 'gpu-card', 'A graphics card: its memory is VRAM.'], ['hbm', 'hbm-package', 'HBM towers beside a processor.'],
+      ['firmware', 'bios-chip', 'The firmware chip and its battery.'], ['ssd', 'm2-ssd', 'An M.2 SSD.'], ['disk', 'hard-disk', 'A hard disk, lid off, its platter turning.'], ['tape', 'tape-cart', 'A tape cartridge.']];
+    const gz = (id) => G[id] ?? Z(at(id));
+    for (const [id, type, about] of SHAPES) k.node({ id, type, about, at: { y: TOP, z: gz(id), ...(G[id] === undefined && { a: 0 }) }, ...(id === 'disk' && { params: { model: model('hard-disk') } }) });
+    k.node({ id: 'glass', type: 'glass-pane', about: 'The sixth step: a pane of glass with nothing behind it.', at: { x: DEV_X, y: TOP, z: Z(5) + DEV_DZ, a: 0 }, params: { yaw: 135 } });
+    // the cards: RAM, the SSD and the hard disk in the gap and on the ladder; the rest on the ladder only
+    const TAGS = [['tag-cache', 'cache', ['3', 'SECONDS', '1 ns']], ['tag-ram', 'ram', ['6', 'MINUTES', '100 ns']], ['tag-vram', 'vram', ['6', 'MINUTES', '100 ns']], ['tag-hbm', 'hbm', ['6', 'MINUTES', '100 ns']],
+      ['tag-firmware', 'firmware', ['3', 'HOURS', '3 µs']], ['tag-ssd', 'ssd', ['4', 'DAYS', '0.1 ms']], ['tag-disk', 'disk', ['1', 'YEAR', '10 ms']], ['tag-tape', 'tape', ['6,000', 'YEARS', '60 s']]];
+    for (const [id, of, reading] of TAGS) k.node({ id, type: 'clock-card', about: `${of}: its time on the clock.`, at: { x: GX, y: 0, z: gz(of) + GDZ, rot: GAP_YAW, sc: 1.05, a: 0 }, params: { times: [reading] } });
+    k.node({ id: 'byte', type: 'byte', about: 'One byte, fetched.', at: { x: -20, y: TOP, z: -40, a: 0 } });
+    k.node({ id: 'times', type: 'big-number', about: 'The slowest is 33 million times the fastest.', at: { x: -230, y: 0, z: -900, a: 0 }, params: { text: '33 000 000×', size: 66, yaw: 12, col: 'rgba(52,48,42,.78)' } });
+    k.node({ id: 'strip', type: 'time-strip', about: 'One moment of the processor\'s life: a sliver working, a long stretch waiting.', at: { x: 216, y: 0, z: -112, rot: LAD_YAW, sc: .78, a: 0 } });
 
     // ── the clock: a flicker that slows to one pulse a second, the card flipping to 1 SECOND ──
     const tOne = tSec - .2, rate = (t) => t < tSlow ? 12 : t < tOne ? 12 * Math.pow(1 / 12, (t - tSlow) / (tOne - tSlow)) : 1, beat = [];
@@ -243,43 +252,57 @@ const TAKES = {
     track('core', 'beat', beat);
     drv('clock', 'i', cue('the-clock', 'second', 0, -.15), 0, 1, .55, 'linear');
 
-    // ── the gap: the road out to the hard disk, the byte up it, the tags landing on their times, the number in the pause ──
-    track('road', 'slots', [[CUT - .001, 5], [CUT, 10]]);
+    // ── the gap: the byte up the road, each card arriving with its time as it gets there, the number in the pause ──
     track('byte', 'at.a', [[tOn, 0], [tOn + .35, 1, 'eout'], [CUT - .001, 1], [CUT, 0]]);
-    track('byte', 'at.z', [[tOn + .45, -64], [tMemory - .05, Z(2) + 50, 'eio'], [tMinutes + .3, Z(2) + 50], [tSSD, Z(3) + 31, 'eio'], [tDays + .25, Z(3) + 31], [tHard, Z(4) + 63, 'eio']]);
-    const leave = { 'tag-ram': tMinutes + .4, 'tag-ssd': tDays + .3 }, back = { 'tag-ram': tYear + 1.0, 'tag-ssd': tYear + 1.15 };
-    for (const [id, , , , tc] of TAGS) {
-      // a tag stands in front of the next stop's close-up: it steps aside while the camera is there, back for the wide
-      track(id, 'at.a', [[tc - .05, 0], [tc + .35, 1, 'eout'], ...(leave[id] ? [[leave[id], 1], [leave[id] + .3, 0, 'eio'], [back[id], 0], [back[id] + .5, 1, 'eio']] : []), [CUT - .001, 1], [CUT, 0]]);
-      track(id, 'at.y', [[tc - .05, 26], [tc + .4, 0, 'eout']]);
-    }
+    track('byte', 'at.z', [[tOn + .45, -40], [tMemory - .05, G.ram + 62, 'eio'], [tMinutes + .3, G.ram + 62], [tSSD, G.ssd + 40, 'eio'], [tDays + .25, G.ssd + 40], [tHard, G.disk + 70, 'eio']]);
+    const ARRIVE = { ram: tMinutes, ssd: tDays, disk: tYear };   // when each gap card arrives (its time spoken)
     track('times', 'at.a', [[tYear + .6, 0], [tYear + 1.8, 1, 'eio'], [CUT - .001, 1], [CUT, 0]]);
-    track('disk', 'lid', [[0, 2], [L, 2]]);   // its lid off from the start
+    drv('disk', 'lid', 0, 2, 2, .01, 'linear');   // its lid off from the start
     track('disk', 'spin', [[0, 0], [L, 1.5 * L]]);
 
-    // ── the wait: the whole ladder, every shape pale; the strip under the core; then they light from the near end ──
-    for (const [id, , gap, all] of SHAPES) {
-      if (gap === null) track(id, 'at.a', [[CUT - .001, 0], [CUT, 1]]);
-      else { track(id, 'pale', [[CUT - .001, 0], [CUT, 1]]); if (gap !== all) track(id, 'at.z', [[CUT - .001, Z(gap)], [CUT, Z(all)]]); }
+    // ── the wait: everything at its ladder place (a cut), the strip; the road lifting into the ladder ──
+    const R0 = tAnd + .35, R1 = tBargain + .3;                       // the rise, linear in time (each step eases itself)
+    const stepDone = (i) => R0 + (R1 - R0) * (1 + STAGGER * i) / (1 + STAGGER * (N - 1));   // when place i's step has arrived
+    track('road', 'rise', [[R0, 0], [R1, 1]]);
+    // what stands on place i rides its step: its height keyed through the rise
+    const ride = (i, base = TOP) => { const pts = [[R0, base]]; for (let s = 1; s <= 24; s++) { const t = R0 + (R1 - R0) * s / 24; pts.push([t, +(base + lift(s / 24, i)).toFixed(2)]); } return pts; };
+    const moveAtCut = (id, ch, from, to) => track(id, ch, [[CUT - .001, from], [CUT, to]]);
+    track('core', 'at.y', ride(0)); moveAtCut('core', 'at.x', 0, 20); moveAtCut('core', 'at.sc', 1, 1.15);
+    for (const [id] of SHAPES) {
+      const i = at(id), inGap = G[id] !== undefined;
+      moveAtCut(id, 'at.x', 0, DEV_X); moveAtCut(id, 'at.z', gz(id), Z(i) + DEV_DZ); moveAtCut(id, 'at.sc', 1, DEV_SC);
+      if (!inGap) track(id, 'at.a', [[CUT - .001, 0], [CUT, 1]]);
+      track(id, 'pale', [[CUT - .001, 0], [CUT, 1], [stepDone(i) - .25, 1], [stepDone(i) + .35, 0, 'eio']]);
+      track(id, 'at.y', ride(i));
     }
-    track('strip', 'at.a', [[CUT, 0], [CUT + .45, 1, 'eout'], [tAnd + .2, 1], [tAnd + .8, 0, 'eio']]);
+    track('glass', 'at.a', [[stepDone(5) - .3, 0], [stepDone(5) + .5, 1, 'eio']]);
+    track('glass', 'at.y', ride(5));
+    // the cards to the back of their steps, turned to the ladder's camera; each arrives with its step
+    for (const [id, of] of [['clock', 'core'], ...TAGS.map(([id, of]) => [id, of])]) {
+      const i = at(of), tc = ARRIVE[of], clock = id === 'clock';
+      const gx = clock ? 178 : GX, gzz = clock ? 22 : gz(of) + GDZ;
+      moveAtCut(id, 'at.x', gx, CARD_X); moveAtCut(id, 'at.z', gzz, Z(i) + CARD_DZ); moveAtCut(id, 'at.rot', GAP_YAW, LAD_YAW); moveAtCut(id, 'at.sc', clock ? 1.1 : 1.05, 1.3);
+      // on the paper in the gap (a gap card rising into place as its time is spoken), on its step from the cut
+      const up = ride(i);
+      track(id, 'at.y', tc !== undefined ? [[tc - .1, -14], [tc + .45, 0, 'eout'], [CUT - .001, 0], [CUT, TOP], ...up] : [[CUT - .001, 0], [CUT, TOP], ...up]);
+      const onStep = [[stepDone(i) - .2, 0], [stepDone(i) + .3, 1, 'eout']];
+      if (!clock) track(id, 'at.a', tc !== undefined ? [[tc - .1, 0], [tc + .3, 1, 'eout'], [CUT - .001, 1], [CUT, 0], ...onStep] : onStep);
+    }
+    track('strip', 'at.a', [[CUT, 0], [CUT + .45, 1, 'eout'], [tAnd, 1], [tAnd + .6, 0, 'eio']]);
     drv('strip', 'work', cue('the-wait', 'working'), 0, 1, .35);
     drv('strip', 'wait', cue('the-wait', 'waiting'), 0, 1, 1.6, 'eout');
-    const order = ['cache', 'ram', 'vram', 'hbm', 'glass', 'firmware', 'ssd', 'disk', 'tape'], dt = (tBargain + .3 - T('the-wait', 'ten')) / (order.length - 1);
-    order.forEach((id, i) => id === 'glass' ? keysAt('glass', 'at.a', cue('the-wait', 'ten', 0, i * dt), .9, [[0, 0], [1, 1, 'eio']]) : drv(id, 'pale', cue('the-wait', 'ten', 0, i * dt), 1, 0, .5));
 
     // ── the camera ──
-    const C1b = O([50, 10, -20], 20, 55, 680, 18);
-    const W1 = O([-50, 0, -400], 40, 31, 2300, 18), W1b = O([-50, 0, -400], 40, 31, 2240, 18);
-    const C3 = O([55, 8, 40], 20, 42, 720, 18), C3b = O([55, 8, 40], 20, 42, 680, 18), W2 = O([10, 0, -860], 40, 30, 3400, 18), W2b = O([10, 0, -860], 40, 30, 3320, 18);
+    const CGb = O([74, 14, -30], 15, 19, 440, 30);
+    const W1 = O([78, 10, -210], 12, 21, 770, 32), W1b = O([80, 10, -240], 11, 20, 745, 32);
+    const C3 = O([150, 0, -140], 130, 30, 820, 24), C3b = O([90, 60, -70], 129, 31, 840, 24);
+    const W2 = O([-50, 245, -900], 128, 35, 3050, 25), W2b = O([-50, 245, -900], 130, 34, 2950, 25);
     track('camera', 'orbit', [
-      [0, C1], [tSec + .4, C1b, 'eio'], [G0 + .05, C1b],
-      [tOn + .9, O([20, 10, -170], 32, 36, 1050, 18), 'eio'], [tMemory + .1, O([45, 12, -370], 40, 30, 820, 18), 'eio'], [tMinutes + .4, O([50, 12, -385], 40, 30, 790, 18), 'eio'],
-      [tSSD + .15, O([46, 8, -560], 40, 30, 760, 18), 'eio'], [tDays + .3, O([48, 8, -570], 40, 30, 740, 18), 'eio'],
-      [tHard + .2, O([52, 10, -745], 40, 30, 820, 18), 'eio'], [tYear + .35, O([54, 10, -755], 40, 30, 800, 18), 'eio'],
-      [tYear + 1.7, W1, 'eio'], [CUT - .001, W1b], [CUT, C3], [tAnd, C3b, 'eio'], [tBargain + .3, W2, 'eio'], [L, W2b, 'eio'],
+      [0, CG], [tSec + .4, CGb, 'eio'], [tOn, CGb],
+      [tMinutes + .2, W1, 'eio'], [tYear + 1.8, W1b, 'eio'], [CUT - .001, W1b],
+      [CUT, C3], [R0, C3b, 'eio'], [tHeres, W2, 'eio'], [L, W2b, 'eio'],
     ]);
-    const seq = k.seq('Chapter 1 (The wait) drawn by hand (scripts/memory-takes.mjs): one world, the road of memories, landed on the voice.');
+    const seq = k.seq('Chapter 1 (The wait) drawn by hand (scripts/memory-takes.mjs) on the creator\'s road and ladder pictures: one world, landed on the voice.');
     return { ...seq, span: C.scenes.map(s => s.id) };
   },
 };
@@ -296,7 +319,9 @@ function write(keys) {
   const motion = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD) ?? { version: 1, look: LOOK, components: {}, sequences: {}, play: {} };
   motion.look = LOOK;
   // the board's own kit, run after the look's code so every part sees it
-  motion.lookPatch = { ...motion.lookPatch, code: readFileSync(path.join(ROOT, 'scripts/memory-kit.js'), 'utf8') };
+  // (its type as outlines first: scripts/memory/glyphs.json, Archivo baked at fixed instances)
+  const glyphs = readFileSync(path.join(ROOT, 'scripts/memory/glyphs.json'), 'utf8').trim();
+  motion.lookPatch = { ...motion.lookPatch, code: `const GLYPHS = ${glyphs};\n${readFileSync(path.join(ROOT, 'scripts/memory-kit.js'), 'utf8')}` };
   for (const [type, def] of Object.entries(TYPES)) motion.components[type] = { ...def, code: { file: `parts/${type}/${type}.js` }, made: { by: 'hand', at: motion.components[type]?.made?.at ?? Date.now() } };
   for (const key of keys) {
     const seq = TAKES[key]();
