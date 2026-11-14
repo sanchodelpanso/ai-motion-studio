@@ -67,3 +67,4 @@
 {"id":"mc","target":"memcore","verb":"drive","channel":"mc","from":0,"to":1,"start":{"part":"p0504","word":2,"said":"machine","by":"hand","lead":0.1},"length":0.45,"ease":"eout","moment":"mc","by":"hand"}
 {"id":"cam-pull","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[985,0,880,4,52,3700,14]],[1,[975,0,1000,4,62,4700,14],"eio"]],"start":{"part":"p0505","word":0,"said":"Every","by":"hand","lead":0.05},"length":3.2,"moment":"cam-pull","by":"hand"}
 {"id":"many","target":"memcore","verb":"drive","channel":"many","from":0,"to":1,"start":{"part":"p0505","word":0,"said":"Every","by":"hand","lead":0},"length":3.2,"ease":"ein","moment":"many","by":"hand"}
+{"id":"g-cpu","target":"gates","verb":"drive","channel":"cpu","from":1,"to":1,"start":{"at":0},"length":0.01,"ease":"linear","by":"hand"}

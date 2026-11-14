@@ -24,60 +24,6 @@
   {"id":"silicon","type":"silicon","about":"The die's detail view, folded away inside the chip (opacity 0, tiny), off-camera.","params":{"patterns":["10110010","10011010"],"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"x":96.25,"y":107.1,"z":-27.10000000000001,"sc":0.05,"rot":0,"rx":1.5708,"rz":0,"a":0}}
  ],
  "clips": {"$lines":"clips.jsonl"},
- "components": {
-  "memcore": {
-   "type": "memcore",
-   "about": "Chapter 2: the SoC and a memory chip on the logic board, opened into one linear memory (PROGRAM / DATA, hex addresses, the variable likes) and a textbook CPU block diagram (control unit with PC, IR, decoder and opcode table; registers; ALU slot); the like's three laps on buses.",
-   "size": [1400,700],
-   "params": {},
-   "channels": {
-    "memhi": {"kind":"progress","default":0,"about":"the memory chip rings"},
-    "cpuhi": {"kind":"progress","default":0,"about":"the SoC rings"},
-    "mopen": {"kind":"progress","default":1,"about":"the memory chip opens into the linear memory"},
-    "copen": {
-     "kind": "progress",
-     "default": 1,
-     "about": "the SoC comes apart (lid, die) and the die grows into the block diagram; the board sinks"
-    },
-    "step": {
-     "kind": "number",
-     "default": 0,
-     "about": "0 → 18: three laps of six (address out, cells in, decode fields, operand, value, PC next)"
-    },
-    "mc": {"kind":"progress","default":0,"about":"MACHINE CODE card: likes = likes + 1"},
-    "many": {"kind":"progress","default":0,"about":"the memory runs on, PC racing"},
-    "phone": {"kind":"progress","default":0,"about":"the phone card shows"}
-   },
-   "code": {"file":"takes/in-memory@silent/memcore.js"},
-   "made": {"by":"hand","at":1794656704585}
-  },
-  "gates": {
-   "about": "Core 1's arithmetic unit as a logic-gate cascade (the creator's reference, 2026-11-13): a sage slab in three tiers stepping down along +x, eight input switches (coral on, slate off), cream gates (AND, XOR, AND, OR), gold ADD and SUB units, the RESULT display with orange LED digits, coral traces between them; ink dimension lines and two small schematics on the paper round it. 260 × 130, 30 high.",
-   "size": [260,130],
-   "params": {},
-   "channels": {
-    "build": {"kind":"number","default":1,"about":"0 → 1 the tiers rise, the parts drop in, the traces draw"},
-    "path": {
-     "kind": "number",
-     "default": 0,
-     "about": "the open path 0 → 3, lit orange as it travels: switches → gates, gates → the chosen unit, unit → RESULT"
-    },
-    "a": {"kind":"number","default":-1,"about":"the value on flag A (-1 none)"},
-    "b": {"kind":"number","default":-1,"about":"the value on flag B (-1 none)"},
-    "res": {"kind":"number","default":-1,"about":"RESULT's digits (-1 none)"},
-    "op": {"kind":"number","default":0,"about":"0 ADD, 1 SUB: the unit the path opens into"},
-    "pat": {"kind":"number","default":0,"about":"0 → 1 switches 2 and 4 flip (the pattern that turns add into subtract)"},
-    "flip": {"kind":"number","default":0,"about":"0 → 1 curved coral arrows over the two switches that flip"},
-    "rattle": {
-     "kind": "progress",
-     "default": 0,
-     "about": "0 at rest; while between 0 and 1 the switches race through quick random patterns (faster toward the middle), the lit path jumps between ADD and SUB and RESULT flickers; 1 settles back to the pattern the other channels set"
-    }
-   },
-   "code": {"file":"takes/in-memory@silent/gates.js"},
-   "made": {"by":"hand","at":1794656104728}
-  }
- },
  "made": {
   "by": "hand",
   "at": 1794615380661,
