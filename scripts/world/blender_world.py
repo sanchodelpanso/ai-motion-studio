@@ -162,10 +162,18 @@ for d in X["materials"]:
 # a shape that only casts shadow in the player (the look's window): unseen by the camera and in reflections, its shadow kept
 shadow_only = {d["name"] for d in X["materials"] if d.get("shadowOnly")}
 hidden = 0
+slats = []
 for ob in bpy.data.objects:
     if ob.type == "MESH" and any(s.material and s.material.name.split(".")[0] in shadow_only for s in ob.material_slots):
         ob.visible_camera = False; ob.visible_diffuse = False; ob.visible_glossy = False; ob.visible_transmission = False; ob.visible_volume_scatter = False
-        hidden += 1
+        hidden += 1; slats.append(ob)
+# (an opaque material of their own: the importer makes an unlit one see-through to every ray but the camera's, and shadow
+# rays went straight through the slats)
+if slats:
+    blocker = bpy.data.materials.new("window-slat")
+    for ob in slats:
+        for s in ob.material_slots:
+            s.material = blocker
 say(f"materials: {bumped} bump maps, {additive} additive glows, {icols} instance-coloured, {hidden} shadow-only")
 
 # --- camera -----------------------------------------------------------------------------------------------------------
@@ -186,14 +194,36 @@ scene.render.resolution_y = S.get("height", round(scene.render.resolution_x * fh
 
 # --- light ------------------------------------------------------------------------------------------------------------
 dirs = [l for l in X["lights"] if l["type"] == "DirectionalLight"]
-key = max(dirs, key=lambda l: l["intensity"]) if dirs else None
-for l in dirs:
-    lamp = bpy.data.lights.new("key" if l is key else "fill", "SUN")
-    lamp.energy = l["intensity"] * S["sun"]; lamp.color = l["color"]
-    lamp.angle = math.radians(S["key_angle"] if l is key else 6.0)
+named = any(l.get("name") for l in dirs)
+# the key: the light the look names so, else the strongest
+key = next((l for l in dirs if l.get("name") == "key"), None) or (max(dirs, key=lambda l: l["intensity"]) if dirs and not named else None)
+# The window's slats shade only the window light in the player (the keys' shadows begin past them): here the keys ignore
+# them (Cycles shadow linking, the slats excluded from their blockers), and the window light is two suns, the part a
+# shadow takes away (shadow.intensity) shaded by everything, the rest by everything but the slats, so it comes out as
+# three.js's mix(1, shadow, intensity). Its sun is as wide as the player's blur: some 80 across, 2700 below the slats.
+open_sky = None
+if slats:
+    open_sky = bpy.data.collections.new("window-slats")
+    for ob in slats:
+        open_sky.objects.link(ob)
+    for co in open_sky.collection_objects:
+        co.light_linking.link_state = "EXCLUDE"
+def sun(name, l, energy, angle, blocked_by_slats):
+    lamp = bpy.data.lights.new(name, "SUN")
+    lamp.energy = energy; lamp.color = l["color"]; lamp.angle = math.radians(angle)
     lamp.use_shadow = bool(l["castShadow"])
     ob = bpy.data.objects.new(lamp.name, lamp); scene.collection.objects.link(ob)
     ob.rotation_euler = vec(l["direction"]).to_track_quat("-Z", "Y").to_euler()
+    if open_sky and not blocked_by_slats:
+        ob.light_linking.blocker_collection = open_sky
+for l in dirs:
+    e = l["intensity"] * S["sun"]
+    if l.get("name") == "window":
+        si = max(0.0, min(1.0, l.get("shadowIntensity", 1)))
+        if si > 0: sun("window", l, e * si, 1.7, True)
+        if si < 1: sun("window-open", l, e * (1 - si), 1.7, False)
+    else:
+        sun("key" if l is key else (l.get("name") or "fill"), l, e, S["key_angle"] if l is key else 6.0, False)
 
 world = bpy.data.worlds.new("world"); scene.world = world; world.use_nodes = True
 wn = world.node_tree.nodes; wl = world.node_tree.links

@@ -182,7 +182,9 @@ type WorldExtras = {
   textures: { w: number; h: number; flipY: boolean; repeat: [number, number]; offset: [number, number] }[];
   instanced: { name: string; count: number; colors: boolean; node: string }[];
   camera: { position: number[]; quaternion: number[]; fov: number; aspect: number; near: number; far: number };
-  lights: { type: string; color: number[]; intensity: number; direction: number[] | null; ground: number[] | null; castShadow: boolean }[];
+  // (name: what the look calls it, e.g. 'window' for the light only the window's slats shade; shadowIntensity: how much of
+  // it a shadow takes away, three.js's shadow.intensity)
+  lights: { type: string; name: string; color: number[]; intensity: number; direction: number[] | null; ground: number[] | null; castShadow: boolean; shadowIntensity: number }[];
   background: number[] | null; environmentIntensity: number; exposure: number; toneMapping: number;
 };
 async function worldExport(t: number) {
@@ -249,7 +251,8 @@ async function worldExport(t: number) {
   scene.traverse(o => {
     const l = o as THREE.Light; if (!l.isLight) return;
     const dl = l as THREE.DirectionalLight;
-    lights.push({ type: l.type, color: lin(l.color), intensity: l.intensity, castShadow: l.castShadow, ground: (l as THREE.HemisphereLight).isHemisphereLight ? lin((l as THREE.HemisphereLight).groundColor) : null,
+    lights.push({ type: l.type, name: l.name, color: lin(l.color), intensity: l.intensity, castShadow: l.castShadow, shadowIntensity: (l as THREE.DirectionalLight).shadow?.intensity ?? 1,
+      ground: (l as THREE.HemisphereLight).isHemisphereLight ? lin((l as THREE.HemisphereLight).groundColor) : null,
       direction: dl.isDirectionalLight ? new THREE.Vector3().subVectors(dl.target.getWorldPosition(new THREE.Vector3()), dl.getWorldPosition(new THREE.Vector3())).normalize().toArray() : null });
   });
   const extras: WorldExtras = {
