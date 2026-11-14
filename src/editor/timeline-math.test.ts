@@ -41,12 +41,14 @@ test('the ruler steps from minutes to single frames as it zooms in, labelling fr
   assert.equal(stepFrames(1, 1), 25 / 24);
 });
 
-test('the Frames lane shows every frame once one is wide enough, else runs of frames that keep their starts as it zooms', () => {
+test('the Frames lane shows every frame once one is wide enough, else runs of frames that nest as it zooms', () => {
   assert.equal(stripStep(2304, 82), 1, '96 px a frame: each frame its own picture');
   assert.equal(stripStep(1968, 82), 1);
   assert.equal(stripStep(1000, 82), 2);
-  assert.equal(stripStep(100, 82), 24);
+  assert.equal(stripStep(100, 82), 32);
   assert.equal(stripStep(2, 82), 1024, 'a long video fitted to the width');
+  // powers of two: every level's frames are among the next closer level's, so zooming in or out reuses pictures
+  for (const pps of [3, 30, 300]) assert.equal(stripStep(pps, 82) % stripStep(pps * 2, 82), 0);
   assert.equal(frameAt(1), 24);
   assert.equal(frameAt(25 / 24 - 1e-9), 25, 'a hair before a frame\'s start is that frame');
   assert.equal(frameAt(1.03), 24);

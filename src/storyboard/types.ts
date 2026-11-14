@@ -1650,6 +1650,22 @@ export const FRAMES = [
 ] as const;
 /** The frame rates a board can be made at, the ones the export renders at. */
 export const FPS_CHOICES = [24, 30, 60] as const;
+/** The frames a comment on the timeline is about, both included: from the frame its start is in to the last one starting before its end. */
+export function noteFrames(n: { start: number; end: number }, fps: number): { first: number; last: number } {
+  // times are kept to the ms, so a frame's start may sit a hair before it: a twentieth of a frame either way is slack
+  const first = Math.max(0, Math.floor(n.start * fps + 0.05));
+  return { first, last: Math.max(first, Math.ceil(n.end * fps - 0.05) - 1) };
+}
+/**
+ * The frames to look at to judge a comment's frames, at most `max`: every one of a short range (a single frame with
+ * the frames either side, so its motion shows), else `max` spread evenly from the first to the last.
+ */
+export function noteLookFrames({ first, last }: { first: number; last: number }, max = 12): number[] {
+  if (first === last) return [first - 1, first, first + 1].filter(f => f >= 0);
+  const count = last - first + 1;
+  if (count <= max) return Array.from({ length: count }, (_, k) => first + k);
+  return [...new Set(Array.from({ length: max }, (_, k) => first + Math.round(k * (count - 1) / (max - 1))))];
+}
 /** The rate a board is made at when it names none (StoryboardDoc.fps). */
 export const DEFAULT_FPS = 24;
 /** A board's frames a second: its own, or 24. */

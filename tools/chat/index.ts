@@ -11,7 +11,7 @@ import { GROUPS, PERSPECTIVE_LIST, perspectiveOf, perspectiveRef, type Perspecti
 import type { Machine } from '../../src/machine/types.ts';
 import { assetRef, boardRef, noteRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
 import { timeText } from '../../src/chat/types.ts';
-import { beatsOf, isPause, noteImages, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { beatsOf, fpsOf, isPause, noteFrames, noteImages, noteLookFrames, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { clipSeconds } from '../../src/storyboard/assets.ts';
 import { shownThings } from '../../src/storyboard/look-helpers.ts';
 import { lookThings } from '../../src/storyboard/look-things.ts';
@@ -169,22 +169,27 @@ function describeScene(doc: StoryboardDoc, s: StoryScene): string {
   ].filter(Boolean).join('\n');
 }
 
-/** A timeline comment as the chat reads it: its number, id, where it lies, what it asks, and how it stands. */
-const noteLine = (n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number]) =>
-  `- Comment ${n.n} (id ${n.id}, ${timeText(n.start)}–${timeText(n.end)}${noteImages(n).length ? `, with the picture${noteImages(n).length > 1 ? 's' : ''} ${noteImages(n).join(', ')}` : ''}): ${clip(line(n.text), 600)}\n  ${n.done ? `Done: ${n.done.reply ?? 'marked done'}` : n.declined ? `Declined by the last fix run (still open): ${n.declined.reason}` : 'Open: no fix run has addressed it yet.'}`;
+/** The frames a comment is about, as the chat says them: "frame 149" or "frames 149–163", at the board's rate. */
+const framesText = (n: { start: number; end: number }, fps: number) => { const f = noteFrames(n, fps); return `${f.first === f.last ? `frame ${f.first}` : `frames ${f.first}–${f.last}`} at ${fps} fps`; };
+/** A timeline comment as the chat reads it: its number, id, where it lies (in time and frames), what it asks, and how it stands. */
+const noteLine = (n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number], fps: number) =>
+  `- Comment ${n.n} (id ${n.id}, ${timeText(n.start)}–${timeText(n.end)}, ${framesText(n, fps)}${noteImages(n).length ? `, with the picture${noteImages(n).length > 1 ? 's' : ''} ${noteImages(n).join(', ')}` : ''}): ${clip(line(n.text), 600)}\n  ${n.done ? `Done: ${n.done.reply ?? 'marked done'}` : n.declined ? `Declined by the last fix run (still open): ${n.declined.reason}` : 'Open: no fix run has addressed it yet.'}`;
 
 /** A timeline comment by its number: what it asks and how it stands, the scene it is on and the moment in it to look at. */
 function describeNote(doc: StoryboardDoc, n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number]): string {
   const s = doc.scenes.find(x => n.start >= x.start && n.start < x.end) ?? doc.scenes.find(x => n.start < x.end && n.end > x.start);
-  const into = s ? Math.round((n.start - s.start) * 10) / 10 : 0;
-  return [`## ${noteRef(doc.id, n.n)}: a comment on ${s ? `${boardRef(doc.id, s.id)} "${s.title}", ${into} s into it` : `"${doc.title}"`}`, noteLine(n),
-    s ? `To see that moment as drawn: look_at {board: "${doc.id}", scene: "${s.id}", times: [${into}]}. The [Area: …] at the end of its words is the part of the frame it is about.` : ''].filter(Boolean).join('\n');
+  const into = s ? Math.round((n.start - s.start) * 10) / 10 : 0, fps = fpsOf(doc), r3 = (v: number) => Math.round(v * 1000) / 1000;
+  // its frames as moments into the scene it starts on (look_at sees one scene), each frame drawn at its start
+  const looks = s ? noteLookFrames(noteFrames(n, fps)).map(f => r3(f / fps - s.start)).filter(t => t >= 0 && t < s.end - s.start) : [];
+  const { first, last } = noteFrames(n, fps), past = s && n.end > s.end + 1e-3;
+  return [`## ${noteRef(doc.id, n.n)}: a comment on ${s ? `${boardRef(doc.id, s.id)} "${s.title}", ${into} s into it` : `"${doc.title}"`}`, noteLine(n, fps),
+    s ? `To see ${first === last ? 'that frame (and the ones either side, for its motion)' : looks.length === last - first + 1 ? 'every one of its frames' : `its frames (${looks.length} of the ${last - first + 1}, spread evenly)`} as drawn: look_at {board: "${doc.id}", scene: "${s.id}", times: [${looks.join(', ')}]}${past ? `; it runs on past the scene's end into the next one, so look there too` : ''}. Compare them frame to frame: what jumps, flickers or moves the wrong way between them is what it is about. The [Area: …] at the end of its words is the part of the frame it is about.` : ''].filter(Boolean).join('\n');
 }
 
 /** The comments on the video's timeline over a scene and the cut into it, newest last, with what fix runs made of them. */
 function timelineComments(doc: StoryboardDoc, s: StoryScene): string {
   const notes = (doc.sequence?.notes ?? []).filter(n => n.start < s.end && n.end > s.start - 0.5).sort((a, b) => a.n - b.n).slice(-12);
-  return notes.length ? `Comments on its drawing (the timeline), with what fix runs made of them:\n${notes.map(noteLine).join('\n')}` : '';
+  return notes.length ? `Comments on its drawing (the timeline), with what fix runs made of them:\n${notes.map(n => noteLine(n, fpsOf(doc))).join('\n')}` : '';
 }
 
 /**
@@ -251,7 +256,7 @@ function describeRange(doc: StoryboardDoc, from: number, to: number): string {
       s.type?.filter(b => inside(b[0])).length ? `On screen here: ${s.type.filter(b => inside(b[0])).map(b => cue(s, b, true)).join(' · ')}` : '');
   }
   const notes = (doc.sequence?.notes ?? []).filter(n => n.end >= from && n.start <= end).sort((a, b) => a.n - b.n).slice(-12);
-  if (notes.length) out.push('', `Comments on the timeline over it:\n${notes.map(noteLine).join('\n')}`);
+  if (notes.length) out.push('', `Comments on the timeline over it:\n${notes.map(n => noteLine(n, fpsOf(doc))).join('\n')}`);
   return out.filter(Boolean).join('\n');
 }
 

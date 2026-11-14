@@ -954,14 +954,28 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     await attachAreaImages(files);
   };
   const closeInspect = () => { cancelArea(); setSelectArea(false); setHoverObject(null); };
+  /**
+   * The frames an area note is about: the range marked on the timeline (I and O) when the playhead is in it, else the
+   * frame at the playhead; first and last frame, both included (O marks to the end of its frame, so the frame it is pressed on is in).
+   */
+  const areaFrames = () => {
+    const fps = fpsOf(doc), t = T.current, frame = (v: number) => Math.max(0, Math.floor(v * fps + 1e-6));
+    const r = readUI<[number, number] | null>(doc.id, 'editor.range', null, v => v === null || (Array.isArray(v) && v.length === 2));
+    if (r && t >= r[0] - 1 / fps && t <= r[1] + 1 / fps) { const first = frame(r[0]); return { fps, first, last: Math.max(first, Math.ceil(r[1] * fps - 1e-6) - 1), marked: true }; }
+    return { fps, first: frame(t), last: frame(t), marked: false };
+  };
   const addAreaNote = async () => {
     if (!marquee || (!areaText.trim() && !areaImages.length) || areaImageBusy) return;
-    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r2 = (v: number) => Math.round(v * 100) / 100;
-    const [x, y, w, h] = marqueeBounds(marquee).map(v => Math.round(v * 100)), at = dubbed ? sameMoment(T.current, dubbed, null) : T.current;
+    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r3 = (v: number) => Math.round(v * 1000) / 1000;
+    const { fps, first, last } = areaFrames(), video = (v: number) => dubbed ? sameMoment(v, dubbed, null) : v;
+    const [x, y, w, h] = marqueeBounds(marquee).map(v => Math.round(v * 100));
     const parts = shownObjects.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
     const take = playedMotionScene(doc.id, doc.scenes[index]?.id ?? '')?.motion;
-    const text = `${areaText.trim() || tr('See the attached image.')}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}${take ? `; take ${take}` : ''}]`;
-    await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(doc.duration, at + 1)), text, ...(areaImages.length && { images: areaImages }), at: Date.now() }] } });
+    const frames = first === last ? `frame ${first}` : `frames ${first}–${last}`;
+    const text = `${areaText.trim() || tr('See the attached image.')}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame; ${frames} at ${fps} fps${parts.length ? `; covers ${parts.join(', ')}` : ''}${take ? `; take ${take}` : ''}]`;
+    // frame-exact: from the first frame's start to the last frame's end
+    const start = r3(video(first / fps)), end = r3(Math.min(doc.duration, Math.max(video((last + 1) / fps), start + 0.001)));
+    await onPatch({ notes: { add: [{ id, start, end, text, ...(areaImages.length && { images: areaImages }), at: Date.now() }] } });
     cancelArea(); setSelectedNote(id);
   };
 
@@ -1307,7 +1321,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   onPaste={e => { e.stopPropagation(); void pasteAreaImage(e); }} onDragOver={e => e.preventDefault()}
                   onDrop={e => { e.preventDefault(); void attachAreaImages(imagesIn(e.dataTransfer.files)); }}>
                   <h3>{tr('Request change to area')}</h3>
-                  <p className="hint">{tr('Saved as an edit note at')} {timecode(T.current)}{tr(', with the area and the objects in it.')}</p>
+                  <p className="hint">{(() => {
+                    const f = areaFrames(), tc = (n: number) => frameTimecode(n / f.fps, true, f.fps);
+                    return f.first === f.last
+                      ? `${tr('Saved as an edit note on frame')} ${f.first} (${tc(f.first)}), ${tr('with the area and the objects in it. Mark frames with I and O on the timeline to comment on a range.')}`
+                      : `${tr('Saved as an edit note on the frames marked')} ${f.first}–${f.last} (${tc(f.first)}–${tc(f.last)}, ${f.last - f.first + 1} ${tr('frames')}), ${tr('with the area and the objects in it.')}`;
+                  })()}</p>
                   <textarea autoFocus placeholder={tr('e.g. make the box red')} value={areaText} onChange={e => setAreaText(e.target.value)} onKeyDown={e => {
                     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addAreaNote(); }
                     if (e.key === 'Escape') cancelArea();
@@ -1356,7 +1375,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               </button>
               {/* the area comment, as a scene drawn in canvas code has it: drag a box over the frame, say what to change */}
               <button className="icon" aria-pressed={selectArea} onClick={() => { if (selectArea) closeInspect(); else { setSelectArea(true); setPlaying(false); } invalidate(); }}
-                title={tr('Select an area of the frame and comment on it: saved as an edit note at this moment, with the area and what is in it')} aria-label={tr('Comment on an area')}>
+                title={tr('Select an area of the frame and comment on it: saved as an edit note on this frame, or on the frames marked with I and O on the timeline, with the area and what is in it')} aria-label={tr('Comment on an area')}>
                 <SquareDashed />
               </button>
               <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>

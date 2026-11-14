@@ -8,7 +8,7 @@ import { boardVoiceScript, narrationClipId, narrationScript, narrationText, pars
 import { formatClips, parseVoiceScript } from '../voice/script.ts';
 import { beatSpots, beatsWith, landingWords } from './edit.ts';
 import { callsHelper, helperOf, spliceHelper, styleForScene, topFunctions } from './look-helpers.ts';
-import { carryProduction, checkStoryboard, fpsOf, mergeStoryboard, isPause, narrationParts, notesFollowScenes, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc, type StoryScene } from './types.ts';
+import { carryProduction, checkStoryboard, fpsOf, mergeStoryboard, noteFrames, noteLookFrames, isPause, narrationParts, notesFollowScenes, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc, type StoryScene } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
 const stored = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')) as StoryboardDoc;
@@ -475,4 +475,17 @@ test('a board is made at 24 frames a second unless it names 30 or 60, and a patc
   assert.deepEqual(checkStoryboard(at30).errors, checkStoryboard(arrays).errors);
   assert.ok(checkStoryboard({ ...arrays, fps: 23 }).errors.some(e => /fps must be one of 24, 30, 60/.test(e)));
   assert.equal(fpsOf({ fps: 23 }), 24, 'a rate it cannot be is read as 24');
+});
+
+test('a comment on frames knows them exactly, and the agent looks at each of a short range, or 12 spread over a long one', () => {
+  // frames 149–163 at 24 fps, saved from the first frame's start to the last one's end
+  assert.deepEqual(noteFrames({ start: 149 / 24, end: 164 / 24 }, 24), { first: 149, last: 163 });
+  assert.deepEqual(noteFrames({ start: 6.208, end: 6.25 }, 24), { first: 149, last: 149 }, 'one frame, times rounded to the ms');
+  assert.deepEqual(noteFrames({ start: 2, end: 3 }, 24), { first: 48, last: 71 }, 'an older note of a second');
+  assert.deepEqual(noteLookFrames({ first: 149, last: 149 }), [148, 149, 150], 'one frame and those either side');
+  assert.deepEqual(noteLookFrames({ first: 0, last: 0 }), [0, 1]);
+  assert.equal(noteLookFrames({ first: 149, last: 160 }).length, 12, 'every one of 12');
+  const long = noteLookFrames({ first: 48, last: 71 });
+  assert.equal(long.length, 12);
+  assert.deepEqual([long[0], long.at(-1)], [48, 71], 'from the first to the last');
 });

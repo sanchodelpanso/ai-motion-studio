@@ -304,7 +304,10 @@ test('a comment on the timeline by its number: described with its scene and mome
   const read = await describeRef(findChatRefs('@board:note-board/note:12')[0]);
   assert.match(read, new RegExp(`^## @board:note-board/note:12: a comment on @board:note-board/${s.id} "[^"]+", 1.5 s into it`));
   assert.match(read, /Comment 12 \(id mvnote12, .*\): Make the arrow red \[Area: x 10–30%/);
-  assert.match(read, new RegExp(`look_at \\{board: "note-board", scene: "${s.id}", times: \\[1.5\\]\\}`));
+  // its frames (a second of them: 24 at 24 fps), 12 spread evenly from its first, given in its frames' words
+  assert.match(read, /frames \d+–\d+ at 24 fps/);
+  assert.match(read, new RegExp(`look_at \\{board: "note-board", scene: "${s.id}", times: \\[1.5, [\\d., ]+\\]\\}`));
+  assert.match(read, /12 of the 24, spread evenly/);
   assert.match(await describeRef(findChatRefs('@board:note-board/note:3')[0]), /has no comment 3 on its timeline/);
 });
 

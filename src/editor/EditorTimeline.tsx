@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from 'react';
 import { MessageSquare, Scissors, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
-import { fpsOf, frameOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
+import { fpsOf, frameOf, isPause, openNotes, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
 import type { SceneStatus } from '../storyboard/Navigation.tsx';
 import { narrationClipId, narrationScript, voiceSource } from '../storyboard/narration.ts';
 import { readUI, writeUI } from '../storyboard/ui-state.tsx';
@@ -190,7 +190,9 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
     // The ones in view are asked for first, then half a screen either side; each run's stretch is outlined faintly.
     if (picture && strip.current) {
       const [FW, FH] = frameOf(picture), pw = Math.max(8, Math.round(PICTURE * FW / FH)), top = TOP.frames + PAD;
-      strip.current.set(picture, Math.round(pw * dpr), Math.round(PICTURE * dpr), fps);
+      // kept at 1.5× at most: sharp enough at this size, and a third of the memory of 2× for many more pictures cached
+      const sharp = Math.min(dpr, 1.5);
+      strip.current.set(picture, Math.round(pw * sharp), Math.round(PICTURE * sharp), fps);
       const n = stripStep(zoom, pw + 2 * PAD, fps), last = Math.max(0, Math.ceil(program.duration * fps) - 1), cell = n / fps * zoom;
       const first = (t: number) => Math.min(last, Math.floor(frameAt(Math.max(0, t), fps) / n) * n);
       const shown: number[] = [], around: number[] = [];
@@ -200,13 +202,21 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
       for (let f = first(t0) - n; f >= 0 && (f + n) / fps >= t0 - reach; f -= n) around.push(f);
       ctx.fillStyle = alpha(C.muted, 0.12);
       for (const f of shown) {
-        const at = x(f / fps), room = Math.min(pw, cell - PAD), image = strip.current.get(f);
+        const at = x(f / fps), room = Math.min(pw, cell - PAD), image = strip.current.get(f, n);
         if (room <= 0) continue;
         ctx.fillRect(Math.round(at), TOP.frames, 1, PICTURE + 2 * PAD);
-        if (image) ctx.drawImage(image, 0, 0, Math.min(image.width, Math.round(room * dpr)), image.height, at + PAD, top, room, PICTURE);
+        if (image) ctx.drawImage(image, 0, 0, Math.min(image.width, Math.round(room * image.width / pw)), image.height, at + PAD, top, room, PICTURE);
         else ctx.fillRect(at + PAD, top, room, PICTURE);
       }
       strip.current.want([...shown, ...around], shown);
+      // the frames open comments are about (an area note on frames marked I–O): tinted, with a bar under them
+      const warn = color('--warning', '#f2a33c');
+      for (const note of openNotes(live.current.doc)) {
+        if (note.end < t0 || note.start > t1) continue;
+        const a = x(note.start), b = Math.max(a + 2, x(note.end));
+        ctx.fillStyle = alpha(warn, 0.14); ctx.fillRect(a, TOP.frames, b - a, PICTURE + 2 * PAD);
+        ctx.fillStyle = warn; ctx.fillRect(a, TOP.frames + PICTURE + 2 * PAD - 3, b - a, 3);
+      }
     }
 
     ctx.fillStyle = alpha(C.muted, 0.18);
@@ -370,7 +380,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
       }
       else if (e.key === 'n' && !live.current.readOnly) toggleSnap();
       else if (e.key === 'm' && !live.current.readOnly) onEdit([{ op: 'marker', marker: { id: `k${Date.now().toString(36)}`, t: ms3(time()) } }]);
-      else if (e.key === 'i' || e.key === 'o') setRange(r => { const t = time(), [a, b] = r ?? [0, d]; const next: [number, number] = e.key === 'i' ? [t, Math.max(t, b)] : [Math.min(a, t), t]; return next[1] - next[0] < 1e-3 ? null : next; });
+      // I and O mark whole frames, both taken in, as an editor's do: I from the start of the frame at the playhead, O to its end
+      else if (e.key === 'i' || e.key === 'o') setRange(r => { const fps = live.current.fps, f = frameAt(time(), fps), t = Math.min(d, (e.key === 'o' ? f + 1 : f) / fps), [a, b] = r ?? [0, d]; const next: [number, number] = e.key === 'i' ? [t, Math.max(t, b)] : [Math.min(a, t), t]; return next[1] - next[0] < 1e-3 ? null : next; });
       else if (e.key === 'x') setRange(null);
       else return;
       e.preventDefault();

@@ -14,14 +14,15 @@ export const scrollFor = (t: number, x: number, pps: number) => Math.max(0, t * 
 export const zoomFromSlider = (v: number, fit: number, fps = DEFAULT_FPS) => fit * (Math.max(maxZoom(fps), fit) / fit) ** Math.min(1, Math.max(0, v));
 export const sliderFromZoom = (pps: number, fit: number, fps = DEFAULT_FPS) => maxZoom(fps) <= fit ? 0 : Math.log(pps / fit) / Math.log(maxZoom(fps) / fit);
 
-/** The frames each picture on the Frames lane stands for, smallest first: whole frames, then runs that keep their start frames as the zoom changes. */
-const STRIP_STEPS = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048, 3072, 4096, 6144, 8192, 12288, 16384];
 /**
- * How many frames each picture on the Frames lane stands for at a zoom of `pps`, from its first: the fewest whose
- * stretch is at least `room` px wide (a picture's width and a gap), so 1 once a frame is that wide: every frame its own.
+ * How many frames each picture on the Frames lane stands for at a zoom of `pps`, from its first: the fewest, a power
+ * of two, whose stretch is at least `room` px wide (a picture's width and a gap), so 1 once a frame is that wide: every
+ * frame its own. Powers of two nest: every level's frames are among a closer level's, so zooming reuses pictures.
  */
 export function stripStep(pps: number, room: number, fps = DEFAULT_FPS): number {
-  return STRIP_STEPS.find(n => n / fps * pps >= room) ?? STRIP_STEPS[STRIP_STEPS.length - 1];
+  let n = 1;
+  while (n < 1 << 15 && n / fps * pps < room) n *= 2;
+  return n;
 }
 /** The frame a time is in: the one that starts at or before it (a hair before a frame's start counts as that frame). */
 export const frameAt = (t: number, fps = DEFAULT_FPS) => Math.max(0, Math.floor(t * fps + 1e-6));
