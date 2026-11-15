@@ -68,7 +68,7 @@ import { changedSinceDrawn } from './staleness.ts';
 import { SceneCommentsButton, noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { api as devApi } from './dev-server.ts';
-import { activeTake, chapterStart, durationOf, fpsOf, frameOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
+import { activeTake, chapterStart, durationOf, fpsOf, frameOf, framesWords, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 /** A dub's cut is never edited, so it never hands back a voice-over. */
@@ -401,6 +401,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   }), [doc, lookStatuses, drafted]);
   const [selectArea, setSelectArea] = useState(false);
   const [marquee, setMarquee] = useState<{ x0: number, y0: number, x1: number, y1: number } | null>(null);
+  /** The frames picked on the timeline to comment on (its C mode), until the comment is sent or let go. */
+  const [commentFrames, setCommentFrames] = useState<number[] | null>(null);
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [areaText, setAreaText] = useState('');
   // A picture with the area comment (a reference to match, a sketch of the change), uploaded as it is attached.
@@ -921,7 +923,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const boxStyle = ([x, y, w, h]: FrameNode['bounds']): CSSProperties => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
   const overlaps = ([ax, ay, aw, ah]: FrameNode['bounds'], [bx, by, bw, bh]: FrameNode['bounds']) => ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
   const shownObjects = marquee && !(marquee.x0 === marquee.x1 && marquee.y0 === marquee.y1) ? frameObjects.filter(o => overlaps(o.bounds, marqueeBounds(marquee))) : frameObjects;
-  const cancelArea = () => { setShowAreaDialog(false); setMarquee(null); setAreaText(''); setAreaImages([]); setAreaImageBusy(false); setAreaImageError(''); };
+  const cancelArea = () => { setCommentFrames(null); setShowAreaDialog(false); setMarquee(null); setAreaText(''); setAreaImages([]); setAreaImageBusy(false); setAreaImageError(''); };
   const saveEditedNote = async () => {
     if (!editingNote || areaImageBusy) return;
     const was = (doc.sequence?.notes ?? []).find(n => n.id === editingNote.id);
@@ -958,20 +960,22 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
    * The frames an area note is about: the range marked on the timeline (I and O) when the playhead is in it, else the
    * frame at the playhead; first and last frame, both included (O marks to the end of its frame, so the frame it is pressed on is in).
    */
-  const areaFrames = () => {
+  const areaFrames = (): { fps: number; first: number; last: number; list?: number[] } => {
     const fps = fpsOf(doc), t = T.current, frame = (v: number) => Math.max(0, Math.floor(v * fps + 1e-6));
+    // picked on the timeline (C): those, in a row or apart
+    if (commentFrames?.length) return { fps, first: commentFrames[0], last: commentFrames[commentFrames.length - 1], list: commentFrames };
     const r = readUI<[number, number] | null>(doc.id, 'editor.range', null, v => v === null || (Array.isArray(v) && v.length === 2));
-    if (r && t >= r[0] - 1 / fps && t <= r[1] + 1 / fps) { const first = frame(r[0]); return { fps, first, last: Math.max(first, Math.ceil(r[1] * fps - 1e-6) - 1), marked: true }; }
-    return { fps, first: frame(t), last: frame(t), marked: false };
+    if (r && t >= r[0] - 1 / fps && t <= r[1] + 1 / fps) { const first = frame(r[0]); return { fps, first, last: Math.max(first, Math.ceil(r[1] * fps - 1e-6) - 1) }; }
+    return { fps, first: frame(t), last: frame(t) };
   };
   const addAreaNote = async () => {
     if (!marquee || (!areaText.trim() && !areaImages.length) || areaImageBusy) return;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r3 = (v: number) => Math.round(v * 1000) / 1000;
-    const { fps, first, last } = areaFrames(), video = (v: number) => dubbed ? sameMoment(v, dubbed, null) : v;
+    const { fps, first, last, list } = areaFrames(), video = (v: number) => dubbed ? sameMoment(v, dubbed, null) : v;
     const [x, y, w, h] = marqueeBounds(marquee).map(v => Math.round(v * 100));
     const parts = shownObjects.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
     const take = playedMotionScene(doc.id, doc.scenes[index]?.id ?? '')?.motion;
-    const frames = first === last ? `frame ${first}` : `frames ${first}–${last}`;
+    const frames = framesWords(list ?? Array.from({ length: last - first + 1 }, (_, j) => first + j));
     const text = `${areaText.trim() || tr('See the attached image.')}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame; ${frames} at ${fps} fps${parts.length ? `; covers ${parts.join(', ')}` : ''}${take ? `; take ${take}` : ''}]`;
     // frame-exact: from the first frame's start to the last frame's end
     const start = r3(video(first / fps)), end = r3(Math.min(doc.duration, Math.max(video((last + 1) / fps), start + 0.001)));
@@ -1275,7 +1279,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               {otherTake && <button type="button" className="frame-take-switch" onClick={() => playBlender(index, false)} title={tr('Play the scene’s other take in the render instead of its Blender take')}>
                 {hasGraph ? tr('Play its motion graph') : tr('Play its drawing')}</button>}
 
-              {selectArea && !marquee && <div className="frame-tag sides">{tr('Drag over the frame to select an area')}</div>}
+              {selectArea && !marquee && <div className="frame-tag sides">{commentFrames ? `${tr('Drag over the part of the picture that is wrong in')} ${framesWords(commentFrames)}` : tr('Drag over the frame to select an area')}</div>}
               {notesOnVideo && !selectArea && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
                 .map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}>
                   {/* its label takes the mouse (the box does not): a double click opens the comment to edit */}
@@ -1323,9 +1327,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   <h3>{tr('Request change to area')}</h3>
                   <p className="hint">{(() => {
                     const f = areaFrames(), tc = (n: number) => frameTimecode(n / f.fps, true, f.fps);
+                    if (f.list && f.list.length > 1 && f.last - f.first !== f.list.length - 1)
+                      return `${tr('Saved as an edit note on the frames picked')} ${f.list.join(', ')} (${f.list.length} ${tr('frames')}, ${tc(f.first)}–${tc(f.last)}), ${tr('with the area and the objects in it.')}`;
                     return f.first === f.last
                       ? `${tr('Saved as an edit note on frame')} ${f.first} (${tc(f.first)}), ${tr('with the area and the objects in it. Mark frames with I and O on the timeline to comment on a range.')}`
-                      : `${tr('Saved as an edit note on the frames marked')} ${f.first}–${f.last} (${tc(f.first)}–${tc(f.last)}, ${f.last - f.first + 1} ${tr('frames')}), ${tr('with the area and the objects in it.')}`;
+                      : `${f.list ? tr('Saved as an edit note on the frames picked') : tr('Saved as an edit note on the frames marked')} ${f.first}–${f.last} (${tc(f.first)}–${tc(f.last)}, ${f.last - f.first + 1} ${tr('frames')}), ${tr('with the area and the objects in it.')}`;
                   })()}</p>
                   <textarea autoFocus placeholder={tr('e.g. make the box red')} value={areaText} onChange={e => setAreaText(e.target.value)} onKeyDown={e => {
                     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addAreaNote(); }
@@ -1388,7 +1394,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </section>
         </div>
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
-      <EditorTimeline doc={cut.doc} picture={lookDoc ?? play} onPicturesDrawn={invalidate} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
+      <EditorTimeline doc={cut.doc} picture={lookDoc ?? play} onPicturesDrawn={invalidate}
+        onCommentFrames={frames => { setCommentFrames(frames); seek(frames[0] / fpsOf(play)); setPlaying(false); setMarquee(null); setShowAreaDialog(false); setSelectArea(true); invalidate(); }} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}

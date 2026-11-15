@@ -5,7 +5,7 @@
 // the visible stretch only and only when something changes; scenes, cues and clips are elements over it, each with its
 // name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from 'react';
-import { MessageSquare, Scissors, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { MessageSquare, MessageSquarePlus, Scissors, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { fpsOf, frameOf, isPause, openNotes, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
 import type { SceneStatus } from '../storyboard/Navigation.tsx';
@@ -68,12 +68,17 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onShorten, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
+export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onShorten, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   /** The board as the player draws it (in the look it plays in, its pictures and graphs in hand): the Frames lane's pictures. Left out, the lane folds. */
   picture?: StoryboardDoc | null;
   /** The Frames lane has drawn every picture it wanted: the scenes' worlds were last posed for one, so the player draws its frame again. */
   onPicturesDrawn?(): void;
+  /**
+   * Frames picked to comment on (C, then a drag over them, or ⌘-clicks and Enter), in order: the page has the area of
+   * the picture marked and the comment written. Left out, there is no frame-comment mode.
+   */
+  onCommentFrames?(frames: number[]): void;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
   /** A sentence taken out of the narration (⇧⌫ on a selected clip; it asks first); left out while it cannot be. */
@@ -129,6 +134,20 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
     return by;
   }, [doc.review]);
   const [aim, setAim] = useState<{ clip: string; seconds: number } | null>(null);
+  /** Frame-comment mode (C): a drag over the lanes picks a run of frames, ⌘-click one frame at a time; and the frames picked. */
+  const [picking, setPicking] = useState(false);
+  const [picked, setPickedState] = useState<number[]>([]);
+  const pickedNow = useRef<number[]>([]);
+  const setPicked = useCallback((next: number[]) => { pickedNow.current = next; setPickedState(next); }, []);
+  const pickFrom = useRef<number | null>(null);
+  const commentFrames = useRef(onCommentFrames);
+  commentFrames.current = onCommentFrames;
+  const stopPicking = useCallback(() => { setPicking(false); setPicked([]); pickFrom.current = null; }, [setPicked]);
+  const sendPicked = useCallback((frames: number[]) => {
+    if (!frames.length) return;
+    commentFrames.current?.([...new Set(frames)].sort((a, b) => a - b));
+    stopPicking();
+  }, [stopPicking]);
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
   const words = zoom >= WORDS && !!analysis;
   const lanes = useMemo(() => laneLayout({ frames: picture === undefined, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words),
@@ -160,8 +179,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
     });
   }, []);
   useEffect(() => () => cancelAnimationFrame(viewFrame.current), []);
-  const live = useRef({ zoom, fps, doc, picture, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence });
-  live.current = { zoom, fps, doc, picture, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence };
+  const live = useRef({ zoom, fps, doc, picture, picking, picked, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence });
+  live.current = { zoom, fps, doc, picture, picking, picked, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence };
 
   // ---- drawing, on demand ----
   const frame = useRef(0);
@@ -209,6 +228,16 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
         else ctx.fillRect(at + PAD, top, room, PICTURE);
       }
       strip.current.want([...shown, ...around], shown);
+      // the frames picked to comment on: outlined in cyan across the lane
+      if (live.current.picked.length) {
+        const cyan = C.cyan, wf = Math.max(2, zoom / fps);
+        for (const f of live.current.picked) {
+          const a = x(f / fps);
+          if (a + wf < 0 || a > w) continue;
+          ctx.fillStyle = alpha(cyan, 0.28); ctx.fillRect(a, TOP.frames, wf, PICTURE + 2 * PAD);
+          ctx.fillStyle = cyan; ctx.fillRect(a, TOP.frames, wf, 2); ctx.fillRect(a, TOP.frames + PICTURE + 2 * PAD - 2, wf, 2);
+        }
+      }
       // the frames open comments are about (an area note on frames marked I–O): tinted, with a bar under them
       const warn = color('--warning', '#f2a33c');
       for (const note of openNotes(live.current.doc)) {
@@ -286,7 +315,7 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
   const assets = useAssetGeneration();
   const picturesDrawn = useRef(onPicturesDrawn);
   picturesDrawn.current = onPicturesDrawn;
-  useEffect(requestDraw, [doc, picture, program, analysis, lanes, assets, requestDraw]);
+  useEffect(requestDraw, [doc, picture, picked, program, analysis, lanes, assets, requestDraw]);
   useEffect(() => {
     const s = new FrameStrip(requestDraw, () => picturesDrawn.current?.());
     strip.current = s;
@@ -371,7 +400,12 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && (e.target.closest('input, textarea, select') || e.target.isContentEditable))) return;
       const { zoom, program } = live.current;
-      if (e.key === '+' || e.key === '=') zoomTo(zoom * 2);
+      if (e.code === 'KeyC' && !e.shiftKey && commentFrames.current && !(live.current.selected?.kind === 'clip' && !live.current.readOnly)) {
+        if (live.current.picking) stopPicking(); else setPicking(true);
+      }
+      else if (e.key === 'Escape' && live.current.picking) stopPicking();
+      else if (e.key === 'Enter' && live.current.picking && live.current.picked.length) sendPicked(live.current.picked);
+      else if (e.key === '+' || e.key === '=') zoomTo(zoom * 2);
       else if (e.key === '-' || e.key === '_') zoomTo(zoom / 2);
       else if (e.key === 'z') fitAll();
       else if (e.key === 'Z') {
@@ -388,7 +422,7 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [zoomTo, zoomToSpan, fitAll, time, toggleSnap, onEdit, d]);
+  }, [zoomTo, zoomToSpan, fitAll, time, toggleSnap, onEdit, d, stopPicking, sendPicked]);
 
   // While playing, the view turns the page when the playhead reaches its edge; a seek out of view brings it back.
   useEffect(() => {
@@ -603,6 +637,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
       </span>
       <button type="button" className="quiet" onClick={fitAll} title={tr('Fit the whole video (Z)')}>{tr('Fit')}</button>
       <button type="button" className="quiet" onClick={() => { const s = program.scenes[index]; if (s) zoomToSpan(s.start, s.end); }} title={tr('Zoom to the scene at the playhead (⇧Z)')}>{tr('Scene')}</button>
+      {onCommentFrames && <button type="button" className="quiet" aria-pressed={picking} aria-label={tr('Comment on frames (C)')} onClick={() => picking ? stopPicking() : setPicking(true)}
+        title={tr('Comment on frames (C): drag over the frames, or ⌘-click each and press Enter; then mark the area on the picture and say what is wrong. Esc leaves.')}><MessageSquarePlus className="glyph" /></button>}
       {!readOnly && <button type="button" className="quiet" aria-pressed={snap} onClick={toggleSnap} title={tr('Snap edges to scenes, words, cues and the playhead while dragging (N; hold Shift to drag freely)')}>{tr('Snap')}</button>}
       <span className="hint editor-scale" title={tr('Frames a second: set on the Plan page, beside the frame')}>{zoom / fps >= 20 ? `${tr('1 frame')} = ${Math.round(zoom / fps)} px` : `${tr('1 s')} = ${zoom >= 10 ? Math.round(zoom) : zoom.toFixed(1)} px`} · {fps} {tr('fps')}</span>
       {readOnly
@@ -610,13 +646,40 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, program, analysi
         : <span className="hint editor-keys" title={tr('Space play · J K L shuttle · < > speed · ← → a frame (⇧ a second) · ↑ ↓ cuts and markers · M marker · I O range (X clears) · + − Z zoom · click a still stretch on Motion, drag its edges in and Apply to cut it (Enter applies, Escape lets go) · [ ] shorten or lengthen what is selected · , . nudge it a frame · Delete reset · ⌘Z undo · N snapping')}>{tr('⌘-scroll or pinch to zoom · ← → frames · ↑ ↓ cuts · hover for every key')}</span>}
       {trail}
     </div>
-    <div className="editor-stage" style={{ '--names': `${NAMES}px` } as CSSProperties}>
+    <div className={`editor-stage${picking ? ' picking' : ''}`} style={{ '--names': `${NAMES}px` } as CSSProperties}>
+      {picking && <div className="editor-pick-tag" aria-live="polite">{picked.length
+        ? `${picked.length} ${picked.length === 1 ? tr('frame') : tr('frames')} · ${tr('Enter: comment on them · Esc')}`
+        : tr('Comment on frames: drag over them, or ⌘-click each · Esc')}</div>}
       <div className="editor-names" aria-hidden="true">
         {lanes.list.map(l => <div key={l.id} className={l.empty ? 'folded' : undefined} style={{ height: l.height, marginBottom: GAP }} title={l.empty ? emptyWhy[l.id] : l.id === 'frames' ? tr('The picture at each moment; zoomed all the way in, every frame. Double-click the lane to zoom in to frames.') : undefined}>{l.label && <>{tr(l.label)}{!l.empty && <small>{counts[l.id]}</small>}</>}</div>)}
       </div>
       <canvas ref={canvas} className="editor-canvas" aria-hidden="true" />
       <div className="editor-viewport" ref={viewport} tabIndex={0} aria-label={tr('Timeline: click or drag to move the playhead')} onScroll={() => { requestDraw(); remember(); noteScroll(); }}>
         <div className="editor-content" style={{ width: d * zoom, height: HEIGHT, '--wave': `${lanes.wave}px` } as CSSProperties} data-duration={d}
+          onPointerDownCapture={e => {
+            // frame-comment mode: a drag picks a run of frames, ⌘-click adds or drops one; nothing under it is grabbed
+            if (!picking || e.button !== 0) return;
+            e.stopPropagation(); e.preventDefault();
+            e.currentTarget.setPointerCapture(e.pointerId);
+            const f = frameAt(timeAt(e), fps);
+            if (e.metaKey || e.ctrlKey) { pickFrom.current = null; const p = pickedNow.current; setPicked(p.includes(f) ? p.filter(x => x !== f) : [...p, f]); }
+            else { pickFrom.current = f; setPicked([f]); }
+            onSeek(f / fps);
+          }}
+          onPointerMoveCapture={e => {
+            if (!picking || pickFrom.current === null || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+            e.stopPropagation();
+            const f = frameAt(timeAt(e), fps), a = Math.min(f, pickFrom.current), b = Math.max(f, pickFrom.current);
+            setPicked(Array.from({ length: b - a + 1 }, (_, k) => a + k));
+            onSeek(f / fps);
+          }}
+          onPointerUpCapture={e => {
+            // a run dragged (or one frame clicked) goes to the comment at once; ⌘-clicked frames wait for Enter
+            if (!picking || pickFrom.current === null) return;
+            e.stopPropagation();
+            pickFrom.current = null;
+            sendPicked(pickedNow.current);
+          }}
           onPointerDown={e => { if (e.button !== 0) return; e.currentTarget.setPointerCapture(e.pointerId); onSeek(frameTimeAt(e)); }}
           onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) onSeek(frameTimeAt(e)); }}
           onDoubleClick={e => {

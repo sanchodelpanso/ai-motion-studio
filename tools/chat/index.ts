@@ -11,7 +11,7 @@ import { GROUPS, PERSPECTIVE_LIST, perspectiveOf, perspectiveRef, type Perspecti
 import type { Machine } from '../../src/machine/types.ts';
 import { assetRef, boardRef, noteRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
 import { timeText } from '../../src/chat/types.ts';
-import { beatsOf, fpsOf, isPause, noteFrames, noteImages, noteLookFrames, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { beatsOf, fpsOf, framesWords, isPause, noteFrameList, noteFrames, noteImages, noteLookFrames, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { clipSeconds } from '../../src/storyboard/assets.ts';
 import { shownThings } from '../../src/storyboard/look-helpers.ts';
 import { lookThings } from '../../src/storyboard/look-things.ts';
@@ -170,7 +170,7 @@ function describeScene(doc: StoryboardDoc, s: StoryScene): string {
 }
 
 /** The frames a comment is about, as the chat says them: "frame 149" or "frames 149–163", at the board's rate. */
-const framesText = (n: { start: number; end: number }, fps: number) => { const f = noteFrames(n, fps); return `${f.first === f.last ? `frame ${f.first}` : `frames ${f.first}–${f.last}`} at ${fps} fps`; };
+const framesText = (n: { start: number; end: number; text: string }, fps: number) => { const f = noteFrames(n, fps), list = noteFrameList(n.text); return `${list ? framesWords(list) : f.first === f.last ? `frame ${f.first}` : `frames ${f.first}–${f.last}`} at ${fps} fps`; };
 /** A timeline comment as the chat reads it: its number, id, where it lies (in time and frames), what it asks, and how it stands. */
 const noteLine = (n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number], fps: number) =>
   `- Comment ${n.n} (id ${n.id}, ${timeText(n.start)}–${timeText(n.end)}, ${framesText(n, fps)}${noteImages(n).length ? `, with the picture${noteImages(n).length > 1 ? 's' : ''} ${noteImages(n).join(', ')}` : ''}): ${clip(line(n.text), 600)}\n  ${n.done ? `Done: ${n.done.reply ?? 'marked done'}` : n.declined ? `Declined by the last fix run (still open): ${n.declined.reason}` : 'Open: no fix run has addressed it yet.'}`;
@@ -180,10 +180,11 @@ function describeNote(doc: StoryboardDoc, n: NonNullable<NonNullable<StoryboardD
   const s = doc.scenes.find(x => n.start >= x.start && n.start < x.end) ?? doc.scenes.find(x => n.start < x.end && n.end > x.start);
   const into = s ? Math.round((n.start - s.start) * 10) / 10 : 0, fps = fpsOf(doc), r3 = (v: number) => Math.round(v * 1000) / 1000;
   // its frames as moments into the scene it starts on (look_at sees one scene), each frame drawn at its start
-  const looks = s ? noteLookFrames(noteFrames(n, fps)).map(f => r3(f / fps - s.start)).filter(t => t >= 0 && t < s.end - s.start) : [];
+  const list = noteFrameList(n.text);
+  const looks = s ? noteLookFrames({ ...noteFrames(n, fps), list }).map(f => r3(f / fps - s.start)).filter(t => t >= 0 && t < s.end - s.start) : [];
   const { first, last } = noteFrames(n, fps), past = s && n.end > s.end + 1e-3;
   return [`## ${noteRef(doc.id, n.n)}: a comment on ${s ? `${boardRef(doc.id, s.id)} "${s.title}", ${into} s into it` : `"${doc.title}"`}`, noteLine(n, fps),
-    s ? `To see ${first === last ? 'that frame (and the ones either side, for its motion)' : looks.length === last - first + 1 ? 'every one of its frames' : `its frames (${looks.length} of the ${last - first + 1}, spread evenly)`} as drawn: look_at {board: "${doc.id}", scene: "${s.id}", times: [${looks.join(', ')}]}${past ? `; it runs on past the scene's end into the next one, so look there too` : ''}. Compare them frame to frame: what jumps, flickers or moves the wrong way between them is what it is about. The [Area: …] at the end of its words is the part of the frame it is about.` : ''].filter(Boolean).join('\n');
+    s ? `To see ${list ? (looks.length === list.length ? 'each of the frames it names' : `the frames it names (${looks.length} of the ${list.length}, spread evenly)`) : first === last ? 'that frame (and the ones either side, for its motion)' : looks.length === last - first + 1 ? 'every one of its frames' : `its frames (${looks.length} of the ${last - first + 1}, spread evenly)`} as drawn: look_at {board: "${doc.id}", scene: "${s.id}", times: [${looks.join(', ')}]}${past ? `; it runs on past the scene's end into the next one, so look there too` : ''}. Compare them frame to frame: what jumps, flickers or moves the wrong way between them is what it is about. The [Area: …] at the end of its words is the part of the frame it is about.` : ''].filter(Boolean).join('\n');
 }
 
 /** The comments on the video's timeline over a scene and the cut into it, newest last, with what fix runs made of them. */

@@ -1656,11 +1656,25 @@ export function noteFrames(n: { start: number; end: number }, fps: number): { fi
   const first = Math.max(0, Math.floor(n.start * fps + 0.05));
   return { first, last: Math.max(first, Math.ceil(n.end * fps - 0.05) - 1) };
 }
+/** The frames a comment names one by one ("frames 146, 148, 152 at 24 fps" in its [Area: …] line: frames ⌘-clicked apart), or null. */
+export function noteFrameList(text: string): number[] | null {
+  const m = /frames (\d+(?:, \d+)+) at \d+ fps/.exec(text);
+  return m ? m[1].split(', ').map(Number) : null;
+}
+/** Frames as a note says them: "frame 149", "frames 146–152", or one by one when they are not all in a row. */
+export function framesWords(frames: number[]): string {
+  const f = [...new Set(frames)].sort((a, b) => a - b);
+  if (f.length === 1) return `frame ${f[0]}`;
+  return f[f.length - 1] - f[0] === f.length - 1 ? `frames ${f[0]}–${f[f.length - 1]}` : `frames ${f.join(', ')}`;
+}
+/** Up to `max` of `frames`, spread evenly from the first to the last. */
+const spread = (frames: number[], max: number) => frames.length <= max ? frames : [...new Set(Array.from({ length: max }, (_, k) => frames[Math.round(k * (frames.length - 1) / (max - 1))]))];
 /**
  * The frames to look at to judge a comment's frames, at most `max`: every one of a short range (a single frame with
  * the frames either side, so its motion shows), else `max` spread evenly from the first to the last.
  */
-export function noteLookFrames({ first, last }: { first: number; last: number }, max = 12): number[] {
+export function noteLookFrames({ first, last, list }: { first: number; last: number; list?: number[] | null }, max = 12): number[] {
+  if (list?.length) return spread([...new Set(list)].sort((a, b) => a - b), max);
   if (first === last) return [first - 1, first, first + 1].filter(f => f >= 0);
   const count = last - first + 1;
   if (count <= max) return Array.from({ length: count }, (_, k) => first + k);
