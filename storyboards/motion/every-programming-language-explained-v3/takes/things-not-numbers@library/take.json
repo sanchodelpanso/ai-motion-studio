@@ -22,10 +22,10 @@
     "orbit": [
      -1410,
      0,
-     314,
+     318,
      0,
-     72,
-     1230,
+     89,
+     1520,
      14
     ]
    }
@@ -75,7 +75,7 @@
      ],
      [
       720,
-      262
+      275
      ]
     ]
    }
@@ -85,7 +85,7 @@
    "type": "cppstage",
    "about": "The C++ front stage, docked at the C card's left edge.",
    "at": {
-    "x": -900,
+    "x": -920,
     "y": 0,
     "z": 300,
     "sc": 1,
@@ -97,25 +97,43 @@
    "params": {
     "from": [
      [
-      -520,
+      -500,
       136
      ],
      [
-      -270,
+      -250,
       136
      ],
      [
-      -270,
+      -250,
       -35
      ]
     ],
     "to": [
      [
-      260,
+      280,
       23
      ]
     ],
-    "slideFrom": 1600
+    "slideFrom": 620,
+    "from2": [
+     [
+      -470,
+      162
+     ],
+     [
+      -250,
+      162
+     ],
+     [
+      -250,
+      136
+     ]
+    ],
+    "slideDir": [
+     0,
+     -1
+    ]
    }
   },
   {
@@ -175,9 +193,9 @@
    "type": "callout",
    "about": "Chrome: a browser.",
    "at": {
-    "x": -5,
-    "y": 232,
-    "z": 182,
+    "x": 34,
+    "y": 272,
+    "z": 37,
     "sc": 1,
     "rot": 0,
     "rx": 0,
@@ -190,7 +208,12 @@
     "word": "Chrome",
     "w": 130,
     "d": 34,
-    "px": 30
+    "px": 30,
+    "to": [
+     108.2,
+     -211,
+     -16
+    ]
    }
   },
   {
@@ -198,9 +221,9 @@
    "type": "callout",
    "about": "Unreal Engine: a game engine.",
    "at": {
-    "x": 100,
-    "y": 232,
-    "z": 0,
+    "x": 34,
+    "y": 217,
+    "z": 37,
     "sc": 1,
     "rot": 0,
     "rx": 0,
@@ -213,7 +236,12 @@
     "word": "Unreal Engine",
     "w": 180,
     "d": 34,
-    "px": 30
+    "px": 30,
+    "to": [
+     108.2,
+     -160,
+     -20
+    ]
    }
   },
   {
@@ -221,9 +249,9 @@
    "type": "callout",
    "about": "YouTube's servers.",
    "at": {
-    "x": 205,
-    "y": 232,
-    "z": -182,
+    "x": 34,
+    "y": 162,
+    "z": 37,
     "sc": 1,
     "rot": 0,
     "rx": 0,
@@ -236,7 +264,12 @@
     "word": "",
     "w": 150,
     "d": 34,
-    "px": 30
+    "px": 30,
+    "to": [
+     108.2,
+     -109,
+     -16
+    ]
    }
   },
   {
@@ -244,9 +277,9 @@
    "type": "note",
    "about": "Chapter 3's stale note, red, at the foot of the C++ card.",
    "at": {
-    "x": 215,
+    "x": 330,
     "y": 0,
-    "z": -205,
+    "z": -330,
     "sc": 1,
     "rot": 0,
     "rx": 0,
@@ -256,9 +289,9 @@
    "params": {
     "address": "0x408",
     "to": [
-     -72.69999999999999,
-     64.5,
-     225
+     -187.8,
+     53,
+     307
     ],
     "from": [
      900,
@@ -271,9 +304,9 @@
    "type": "stackcard",
    "about": "C++'s card on the stack.",
    "at": {
-    "x": 257,
-    "y": 117,
-    "z": -199,
+    "x": 300,
+    "y": 38,
+    "z": -175,
     "sc": 1,
     "rot": 0,
     "rx": 0,
@@ -285,14 +318,14 @@
     "word": "C++",
     "gives": "Zero-cost objects",
     "costs": "C's memory traps",
-    "w": 220,
-    "d": 70,
+    "w": 300,
+    "d": 96,
     "to": [
-     -114.69999999999999,
-     -54,
-     181
+     -157.6,
+     12,
+     151
     ],
-    "px": 28
+    "px": 44
    }
   }
  ],
@@ -324,5 +357,39 @@
    }
   ]
  },
- "made": "by hand: chapter 4's object library (2026-11-15), shown for comments before the chapter's take is assembled"
+ "made": "by hand: chapter 4's object library (2026-11-15), shown for comments before the chapter's take is assembled",
+ "look": {
+  "tune": {
+   "winOpen": [
+    [
+     22,
+     178,
+     -520,
+     330,
+     55
+    ],
+    [
+     -160,
+     1900,
+     420,
+     1330,
+     170
+    ],
+    [
+     150,
+     800,
+     4600,
+     5120,
+     110
+    ],
+    [
+     -1760,
+     430,
+     60,
+     640,
+     170
+    ]
+   ]
+  }
+ }
 }

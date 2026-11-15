@@ -1,7 +1,7 @@
 {"id": "cam-match", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [720, 0, 615, 0, 70, 1100, 14], "eio"]], "start": {"at": 44.524}, "length": 1.6, "by": "hand"}
-{"id": "cam-stencil", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [60, 0, 760, 0, 68, 2200, 14], "eio"]], "start": {"at": 46.924}, "length": 1.9, "by": "hand"}
-{"id": "st-in", "target": "stencil", "verb": "drive", "channel": "in", "from": 0, "to": 1, "start": {"at": 47.924}, "length": 1.5, "ease": "eio", "by": "hand"}
-{"id": "st-wire", "target": "stencil", "verb": "drive", "channel": "wire", "from": 0, "to": 1, "start": {"at": 49.324}, "length": 0.8, "ease": "eio", "by": "hand"}
-{"id": "st-s1", "target": "stencil", "verb": "drive", "channel": "stamp", "from": 0, "to": 1, "start": {"at": 52.224}, "length": 1.3, "ease": "eio", "by": "hand"}
-{"id": "st-s2", "target": "stencil", "verb": "drive", "channel": "stamp", "from": 1, "to": 2, "start": {"at": 53.624}, "length": 1.3, "ease": "eio", "by": "hand"}
-{"id": "st-s3", "target": "stencil", "verb": "drive", "channel": "stamp", "from": 2, "to": 3, "start": {"at": 55.024}, "length": 1.3, "ease": "eio", "by": "hand"}
+{"id": "cam-stencil", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-20, 0, 650, 0, 68, 2300, 14], "eio"]], "start": {"scene": "templates", "part": "p1702", "word": 0, "said": "You"}, "length": 1.6, "by": "hand"}
+{"id": "st-in", "target": "stencil", "verb": "drive", "channel": "in", "from": 0, "to": 1, "start": {"scene": "templates", "part": "p1702", "word": 0, "said": "You", "lead": 0.3}, "length": 0.8, "ease": "eio", "by": "hand"}
+{"id": "st-wire", "target": "stencil", "verb": "drive", "channel": "wire", "from": 0, "to": 1, "start": {"scene": "templates", "part": "p1702", "word": 4, "said": "stencils"}, "length": 0.8, "ease": "eio", "by": "hand"}
+{"id": "st-s1", "target": "stencil", "verb": "drive", "channel": "stamp", "from": 0, "to": 1, "start": {"scene": "templates", "part": "p1702", "word": 11, "said": "videos,"}, "length": 1.3, "ease": "eio", "by": "hand"}
+{"id": "st-s2", "target": "stencil", "verb": "drive", "channel": "stamp", "from": 1, "to": 2, "start": {"scene": "templates", "part": "p1702", "word": 15, "said": "comments,"}, "length": 1.3, "ease": "eio", "by": "hand"}
+{"id": "st-s3", "target": "stencil", "verb": "drive", "channel": "stamp", "from": 2, "to": 3, "start": {"scene": "templates", "part": "p1702", "word": 20, "said": "pixels,"}, "length": 1.3, "ease": "eio", "by": "hand"}

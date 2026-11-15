@@ -19,7 +19,8 @@ function build(p) {
   const g = new THREE.Group(), w = Number(p.w) || 200, d = Number(p.d) || 64, id = String(p.logo || ''), name = String(p.word || '').toUpperCase();
   const gives = String(p.gives || '').toUpperCase(), costs = String(p.costs || '').toUpperCase();
   // the card's measures in its units: the name's size (TS), the lines' size, the padding
-  const TS = d * .2, LS = d * .14, PAD = d * .14, LH = d * .24;
+  // (comment 345) its two lines read at 400 px: nearly the name's size
+  const TS = d * .2, LS = d * .165, PAD = d * .13, LH = d * .24;
   const box = { w, h: d };
   const draw = (c, cw, cd, s) => {
     s = s || {};

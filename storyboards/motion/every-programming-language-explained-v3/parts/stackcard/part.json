@@ -1,22 +1,23 @@
 {
  "$name": "stackcard",
  "about": "A language's card on the stack (chapter 4 on; any floor can use it: C, C++, Rust, …): the callout tag's label (the look's tagLabel, flat to the screen, the same size in every frame, swinging slowly on its leader as every label does) holding the language's real logo and its name in condensed capitals, and under them what the language gives, in green with a tick, and what it costs, in red with a cross. One thin dark line from the box's edge nearest its floor straight to the point it names, ending in a small ring.",
- "size": [200, 64],
+ "size": [200,64],
  "params": {
-  "logo": {"kind": "asset", "default": "", "about": "the language's logo"},
-  "lw": {"kind": "number", "default": 1, "about": "the logo's width, in heights"},
-  "word": {"kind": "text", "default": "", "about": "the language's name"},
-  "gives": {"kind": "text", "default": "", "about": "what it gives (green, a tick)"},
-  "costs": {"kind": "text", "default": "", "about": "what it costs (red, a cross)"},
-  "w": {"kind": "number", "default": 200}, "d": {"kind": "number", "default": 64},
-  "to": {"kind": "list", "default": [], "about": "where its leader ends, [x, y, z] from its middle (its floor)"},
-  "px": {"kind": "number", "default": 26, "about": "the name's height in frame px"}
+  "logo": {"kind":"asset","default":"","about":"the language's logo"},
+  "lw": {"kind":"number","default":1,"about":"the logo's width, in heights"},
+  "word": {"kind":"text","default":"","about":"the language's name"},
+  "gives": {"kind":"text","default":"","about":"what it gives (green, a tick)"},
+  "costs": {"kind":"text","default":"","about":"what it costs (red, a cross)"},
+  "w": {"kind":"number","default":200},
+  "d": {"kind":"number","default":64},
+  "to": {"kind":"list","default":[],"about":"where its leader ends, [x, y, z] from its middle (its floor)"},
+  "px": {"kind":"number","default":26,"about":"the name's height in frame px"}
  },
  "channels": {
-  "on": {"kind": "number", "default": 1, "about": "switched on, 0 → 1 (the box, then its line)"},
-  "gives": {"kind": "progress", "default": 1, "about": "0 → 1 the green line comes in: its tick drawn, then its words"},
-  "costs": {"kind": "progress", "default": 1, "about": "0 → 1 the red line comes in: its cross drawn, then its words"}
+  "on": {"kind":"number","default":1,"about":"switched on, 0 → 1 (the box, then its line)"},
+  "gives": {"kind":"progress","default":1,"about":"0 → 1 the green line comes in: its tick drawn, then its words"},
+  "costs": {"kind":"progress","default":1,"about":"0 → 1 the red line comes in: its cross drawn, then its words"}
  },
- "code": {"file": "parts/stackcard/stackcard.js"},
- "made": {"by": "hand", "at": 1794762000000}
+ "code": {"file":"parts/stackcard/stackcard.js"},
+ "made": {"by":"hand","at":1794762000000}
 }

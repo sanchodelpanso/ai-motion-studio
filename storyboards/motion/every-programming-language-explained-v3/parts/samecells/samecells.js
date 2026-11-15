@@ -12,21 +12,18 @@ function __scE(k) { const t = __scC(k); return t < .5 ? 4 * t * t * t : 1 - Math
 // the labels on the paper, left of the panes, and the green outline and tick round both once they match
 function __scPrint(c, W, H, s) {
   s = s || {}; const cx = W / 2, cy = H / 2, off = s.off ?? __scGAP;
-  txt(c, 'FROM C', cx - __scPW / 2 - 12, cy - off / 2 + 1, 13, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 });
-  txt(c, 'FROM C++', cx - __scPW / 2 - 12, cy + off / 2 + 1, 13, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 });
+  txt(c, 'FROM C', cx - __scPW / 2 - 12, cy - off / 2 + 1, 18, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 });
+  txt(c, 'FROM C++', cx - __scPW / 2 - 12, cy + off / 2 + 1, 18, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 });
   const ok = __scC(s.ok || 0); if (ok <= 0) return;
   // round both panes, drawn from the top-left corner clockwise, then the tick beside its right end
   const x0 = cx - __scPW / 2 - 6, y0 = cy - off / 2 - __scPD / 2 - 6, w = __scPW + 12, h = off + __scPD + 12, L = 2 * (w + h);
-  let u = __scWn(ok, 0, .75) * L;
-  c.save(); c.strokeStyle = __scK.GRN; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x0, y0);
-  let px = x0, py = y0;
-  for (const [qx, qy] of [[x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h], [x0, y0]]) { const d = Math.hypot(qx - px, qy - py); if (u >= d) { c.lineTo(qx, qy); u -= d; px = qx; py = qy; } else { c.lineTo(px + (qx - px) * u / d, py + (qy - py) * u / d); break; } }
-  c.stroke();
-  const t = __scWn(ok, .75, 1);
+  // (comment 334) no box drawn round them: green is a state, said by the tick alone
+  void L; c.save(); c.strokeStyle = __scK.GRN;
+  const t = __scWn(ok, .3, 1);
   if (t > 0) {
-    const tx = x0 + w + 14, ty = cy, pts = [[tx, ty], [tx + 6, ty + 6], [tx + 17, ty - 7]], L1 = Math.hypot(6, 6), L2 = Math.hypot(11, 13);
-    let v = t * (L1 + L2); c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(...pts[0]);
-    if (v <= L1) c.lineTo(tx + 6 * v / L1, ty + 6 * v / L1); else { c.lineTo(...pts[1]); v -= L1; c.lineTo(pts[1][0] + 11 * v / L2, pts[1][1] - 13 * v / L2); }
+    const tx = x0 + w + 10, ty = cy, pts = [[tx, ty], [tx + 9, ty + 9], [tx + 26, ty - 11]], L1 = Math.hypot(9, 9), L2 = Math.hypot(17, 20);
+    let v = t * (L1 + L2); c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(...pts[0]);
+    if (v <= L1) c.lineTo(tx + 9 * v / L1, ty + 9 * v / L1); else { c.lineTo(...pts[1]); v -= L1; c.lineTo(pts[1][0] + 17 * v / L2, pts[1][1] - 20 * v / L2); }
     c.stroke();
   }
   c.restore();
