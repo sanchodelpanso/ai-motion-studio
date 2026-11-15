@@ -1,6 +1,6 @@
 {
  "$name": "cpu2",
- "about": "Scene 9's other chip family (the data centre's): a CPU built as the phone's is (the same black board, control unit with pockets, registers), wired differently: gold traces cross from its instruction register's cells to its decoder, and its opcode table pairs the same four words with other cells (LOAD ○●, ADD ●○, STORE ○○, JUMP ●●); a plain chip as its ALU. A long gold bus joins it to the memory's rail, so the phone's row can ride to it; its decoder then reads noise, in red. 600 × 510, as the phone's CPU.",
+ "about": "Scene 9's other chip family (the data centre's): a CPU built as the phone's is (the same black board, control unit with pockets, registers), wired differently: its opcode table pairs the same four words with other cells (LOAD ○●, ADD ●○, STORE ○○, JUMP ●●); a plain chip as its ALU. A long gold bus joins it to the memory's rail, so the phone's row can ride to it; its decoder then reads noise, in red. 600 × 510, as the phone's CPU.",
  "size": [600,510],
  "params": {
   "path": {
@@ -24,7 +24,7 @@
   "decode": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the crossed traces light one after another, the decoder's fields read noise, filled red (no outline)"
+   "about": "0 → 1 the decoder's fields read noise (from .48), filled red (no outline); its JUMP row is marked"
   },
   "alarm": {"kind":"number","default":0,"about":"0 → n the alert's red (noise fields, the JUMP row read wrong) blinks once per whole step, bright at each whole number"}
  },

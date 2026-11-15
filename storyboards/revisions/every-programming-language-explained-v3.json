@@ -20414,6 +20414,104 @@
           ]
         }
       ]
+    },
+    {
+      "n": 75,
+      "parent": 74,
+      "at": 1794750413427,
+      "author": "creator",
+      "note": "Comments 288, 289: no crossed traces on the x86 CPU; its alarm cells filled red and blinking",
+      "scenes": [
+        "two-walls"
+      ],
+      "changes": [
+        {
+          "scene": "two-walls",
+          "field": "visuals",
+          "before": [
+            "0.1s The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out.",
+            "2.5s On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip).",
+            "4.3s On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: gold traces cross from its instruction register to its decoder, its opcode table pairs words with other cells.",
+            "6.9s A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag).",
+            "8.5s On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●).",
+            "10.7s On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus the other's crossed traces light one by one; on \"gibberish\" its decoder reads noise, #%&?, in red, and its JUMP row (●●) rings red.",
+            "14.3s On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+          ],
+          "after": [
+            "0.1s The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out.",
+            "2.5s On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip).",
+            "4.3s On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: its opcode table pairs the same words with other cells.",
+            "6.9s A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag).",
+            "8.5s On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●).",
+            "10.7s On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking like an alarm.",
+            "14.3s On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+          ]
+        },
+        {
+          "scene": "two-walls",
+          "field": "beats",
+          "before": [
+            [
+              0.1,
+              "The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out."
+            ],
+            [
+              2.5,
+              "On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip)."
+            ],
+            [
+              4.3,
+              "On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: gold traces cross from its instruction register to its decoder, its opcode table pairs words with other cells."
+            ],
+            [
+              6.9,
+              "A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag)."
+            ],
+            [
+              8.5,
+              "On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●)."
+            ],
+            [
+              10.7,
+              "On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus the other's crossed traces light one by one; on \"gibberish\" its decoder reads noise, #%&?, in red, and its JUMP row (●●) rings red."
+            ],
+            [
+              14.3,
+              "On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+            ]
+          ],
+          "after": [
+            [
+              0.1,
+              "The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out."
+            ],
+            [
+              2.5,
+              "On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip)."
+            ],
+            [
+              4.3,
+              "On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: its opcode table pairs the same words with other cells."
+            ],
+            [
+              6.9,
+              "A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag)."
+            ],
+            [
+              8.5,
+              "On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●)."
+            ],
+            [
+              10.7,
+              "On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking like an alarm."
+            ],
+            [
+              14.3,
+              "On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

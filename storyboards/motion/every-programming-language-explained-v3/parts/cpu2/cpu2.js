@@ -1,13 +1,12 @@
 // Another chip family's processor (scene 9; the creator's storyboards, 2026-11-15: "chip family A / chip family B", "wire
 // their switches differently"): built as the phone's CPU is in memcore (the same black board, the same control unit with
-// pockets cut into it, the same registers), so the two read as the same kind of thing, but wired differently: from its
-// instruction register's eight cells gold traces CROSS on their way to the decoder (where the phone's run straight down
-// into their fields), and its opcode table pairs the same four words with other cells (LOAD ○●, ADD ●○, STORE ○○,
-// JUMP ●●). Its ALU is a plain chip. Fed by a long gold bus from the memory's rail (path: the ride, from the rail at the
+// pockets cut into it, the same registers), so the two read as the same kind of thing, but wired differently: its
+// opcode table pairs the same four words with other cells (LOAD ○●, ADD ●○, STORE ○○, JUMP ●●); no crossed traces
+// (comment 288). Its ALU is a plain chip. Fed by a long gold bus from the memory's rail (path: the ride, from the rail at the
 // row read; its first two points lie on the memory's own rail, the rest is this part's bus), so the phone's row 0x01
 // can ride to it. rise 0 → 1 it grows up in place; hi 0 → 1 its opcode table outlined (comment 284: its JUMP row rings red when decode lands); feed 0 → 1
-// the row's cells ride the bus and fill its register left to right; decode 0 → 1 the crossed traces light one by one
-// and its decoder reads noise, in red. alarm 0 → n (comment 286, the creator: no red outline, the cells' white turned
+// the row's cells ride the bus and fill its register left to right; decode 0 → 1 its decoder reads noise
+// (from .48), in red. alarm 0 → n (comment 286, the creator: no red outline, the cells' white turned
 // red and blinking, like an alert): the noise fields and the JUMP row read wrong are filled red, white words on them,
 // blinking once per whole step of alarm (bright at each whole number).
 const __xK = { ON: '#2c54c6', OFF: '#060607', OFFP: '#4e4e4e', LT: '#e6e8ec', LTS: '#8a9098', DIM: '#b9bec6', RED: '#d0402c', LED: '#ff6a3d', GOLD: '#c9a24e', IRW: '#2f3438', CREAMS: '#d9ccad' };
@@ -38,7 +37,7 @@ function __xCUDraw(c, W, H, s) {
   txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
   txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
   txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
-  // the fields' colour bars, as the phone's decoder has them (its brackets are the crossed traces, built)
+  // the fields' colour bars, as the phone's decoder has them
   __xFIELD.forEach(([a, b, col], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, q = P2['f' + k];
     c.fillStyle = s.red ? __xK.RED : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill(); });
   if (s.hi > .01) { const q = P2.op; c.save(); c.globalAlpha = Math.min(1, s.hi); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
@@ -51,7 +50,9 @@ function __xOpDraw(c, W, H, s) {
     // (comment 284) a row read wrong is marked red: the phone's ADD cells (●●) are this family's JUMP; (comment 286) filled
     // red and blinking, never outlined
     if (on && s.a > .01) { c.save(); c.globalAlpha = Math.min(1, s.a); if (s.red) { c.beginPath(); c.roundRect(5, y - 14, W - 10, 28, 5); c.fillStyle = __xAlarm(s.bl ?? 1); c.fill(); } else zoneRing(c, 5, y - 14, W - 10, 28, 5); c.restore(); }
-    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(12 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? __xK.ON : __xK.OFFP; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
+    // (comment 289, the creator: "blue on red is not matching") on the red fill the cells are white (a 1) or hollow (a 0)
+    const onRed = on && s.red && s.a > .5;
+    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(12 + j * 18, y - 7, 14, 14, 3); c.fillStyle = onRed ? (b[j] === '1' ? '#ffffff' : 'rgba(255,255,255,.18)') : b[j] === '1' ? __xK.ON : __xK.OFFP; c.fill(); c.lineWidth = 1; c.strokeStyle = onRed ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.28)'; c.stroke(); }
     txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on && s.a > .5 ? (s.red ? '#ffffff' : __xK.LT) : __xK.DIM, base: 'middle', track: .06 });
   });
 }
@@ -120,15 +121,8 @@ function build(p) {
   U.cutop = ink(__xCU.w - 4, __xCU.d - 4, __xCUDraw, { ppu: 8, lit: false, state: null }); U.cutop.position.y = 14.2; U.cutop.material.depthWrite = false; cuG.add(U.cutop);
   const cellG = __shared('xcell', () => rbox(22, 5, 22, '#060607', { r: 2, bevel: .6 }).geometry);
   U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(cellG, mat(__xK.OFF)); m.position.set(__xPX(__xIRU(j)) - __xCU.x, 18, __xPZ(80) - __xCU.z); m.visible = false; cuG.add(m); U.ir.push(m); }
-  // the crossed traces: from under each cell of the register down to the place in the decoder another wiring sends it
-  U.cross = []; U.crossG = [];
-  const gm = glow(__xK.LED).clone(); gm.transparent = true; gm.depthWrite = false; U.crossM = gm;
-  for (let j = 0; j < 8; j++) {
-    const xa = __xPX(__xIRU(j)) - __xCU.x, xb = __xPX(__xIRU(__xPERM[j])) - __xCU.x, za = __xPZ(114) - __xCU.z, zb = __xPZ(131) - __xCU.z, y = 14.35 + (j % 2) * .45;
-    const pts = [[xa, y, za], [xa, y, za + 2], [xb, y, zb - 2], [xb, y, zb]];
-    __xPath(cuG, pts, 2.2);
-    const tw = __xPath(cuG, pts.map(q => [q[0], q[1] + .5, q[2]]), 2.6, gm); tw.forEach(m => { m.userData.flat = true; m.visible = false; }); U.crossG.push(tw);
-  }
+  // (comment 288, the creator: "not informative, remove it") no crossed traces between the register and the decoder:
+  // the opcode table carries the different wiring (the phone's ADD cells ●● are this family's JUMP)
   // the registers, idle
   const rgG = new THREE.Group(); rgG.position.set(__xRG.x, 12, __xRG.z); body.add(rgG);
   const rgBox = pocketBox(__xRG.w, 14, __xRG.d, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets: __xRGPockets() }); rgG.add(rgBox);
@@ -155,15 +149,13 @@ function update(g, p, ch) {
   U.lamp.intensity = feed > 0 && feed < .8 && at ? (TUNE.lampIm ?? 1300) : 0; if (at) U.lamp.position.set(at[0], at[1] + 10, at[2]);
   // the register's cells fill left to right as the ride reaches it
   U.ir.forEach((m, j) => { const k = __xE(__xW(feed, .74 + j * .03, .8 + j * .03)); m.visible = k > .002; if (m.visible) { m.material = mat(__xBITS[j] === '1' ? __xK.ON : __xK.OFF); m.scale.y = Math.max(.001, k); } });
-  // the crossed traces light one after another, then the decoder reads noise
-  U.crossM.opacity = 1 - __xW(dec, .85, 1);
-  U.crossG.forEach((tw, j) => { const on = dec > j * .055 + .02 && dec < .995; for (const m of tw) m.visible = on; });
+  // the decoder reads noise
   const noise = dec > .48, nk = __xW(dec, .48, .62);
   const vals = noise ? ['#%&?', '??', '#?'] : ['', '', ''];
   const bl = Math.round((.5 + .5 * Math.cos(2 * Math.PI * (ch.alarm ?? 0))) * 10) / 10;
   for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: vals[k], prev: '', k: nk < 1 ? Math.round(nk * 20) / 20 : 0, face: noise ? __xAlarm(bl) : null, size: 20, col: noise ? '#ffffff' : null });
   reink(U.pk.pc, { v: feed > .02 ? '0x01' : '', paper: feed > .02, size: 27 });
-  // (comment 284) no row of this table is ringed until the crossed traces land: then its JUMP row (●●, the cells the phone
+  // (comment 284) no row of this table is marked until the decoder reads noise: then its JUMP row (●●, the cells the phone
   // reads as ADD) rings red, as the decoder reads noise
   { const jr = __xW(dec, .6, .75); reink(U.pk.op, { op: jr > .01 ? 3 : -1, a: Math.round(jr * 10) / 10, red: jr > .01, bl }); }
   reink(U.cutop, { hi: Math.round(hi * 10) / 10, red: Math.round(__xW(dec, .6, .75) * 10) / 10, pc: feed > .02 && feed < .3 ? 1 : 0 });
