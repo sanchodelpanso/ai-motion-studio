@@ -42,7 +42,6 @@
 {"id": "cc-on-0", "target": "cpp-card", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
 {"id": "cc-g-0", "target": "cpp-card", "verb": "drive", "channel": "gives", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
 {"id": "cc-c-0", "target": "cpp-card", "verb": "drive", "channel": "costs", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-loose", "target": "video", "verb": "drive", "channel": "loose", "from": 0, "to": 1, "start": {"at": 0.0}, "length": 1.6, "ease": "eio", "by": "hand"}
 {"id": "v-g0-0", "target": "video", "verb": "drive", "channel": "g0", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
 {"id": "v-g1-0", "target": "video", "verb": "drive", "channel": "g1", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
 {"id": "v-g2-0", "target": "video", "verb": "drive", "channel": "g2", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
@@ -60,3 +59,8 @@
 {"id": "v-method", "target": "video", "verb": "drive", "channel": "method", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 7, "said": "together"}, "length": 0.8, "ease": "eio", "by": "hand"}
 {"id": "v-call", "target": "video", "verb": "drive", "channel": "call", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 8, "said": "into"}, "length": 2.9, "ease": "eio", "by": "hand"}
 {"id": "cam-push", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-1410, 0, 318, 0, 89, 1300, 14], "eio"]], "start": {"scene": "things-not-numbers", "part": "p1503", "word": 0, "said": "C++"}, "length": 2.0, "by": "hand"}
+{"id": "cam-open", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-1410, 0, 318, 0, 89, 1520, 14], "eio"]], "start": {"at": 0.2}, "length": 2.6, "by": "hand"}
+{"id": "cc3-off", "target": "c-card", "verb": "drive", "channel": "on", "from": 1, "to": 0, "start": {"at": 0.25}, "length": 0.5, "ease": "eio", "by": "hand"}
+{"id": "cm3-off", "target": "c-ms", "verb": "drive", "channel": "on", "from": 1, "to": 0, "start": {"at": 0.3}, "length": 0.5, "ease": "eio", "by": "hand"}
+{"id": "ch3-off", "target": "c-chrome", "verb": "drive", "channel": "on", "from": 1, "to": 0, "start": {"at": 0.35}, "length": 0.5, "ease": "eio", "by": "hand"}
+{"id": "v-loose", "target": "video", "verb": "drive", "channel": "loose", "from": 0, "to": 1, "start": {"at": 1.5}, "length": 1.6, "ease": "eio", "by": "hand"}

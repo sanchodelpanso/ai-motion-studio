@@ -1,4 +1,4 @@
-{"id": "cam-logos", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [159, 150, -137, 75, 28, 1450, 14], "eio"]], "start": {"at": 61.607}, "length": 2, "by": "hand"}
+{"id": "cam-logos", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [159, 185, -137, 75, 28, 1550, 14], "eio"]], "start": {"at": 61.607}, "length": 2, "by": "hand"}
 {"id": "lg1", "target": "lg-chrome", "verb": "drive", "channel": "on", "from": 0, "to": 1, "start": {"at": 65.507}, "length": 0.5, "ease": "eio", "by": "hand"}
 {"id": "lg2", "target": "lg-unreal", "verb": "drive", "channel": "on", "from": 0, "to": 1, "start": {"at": 67.007}, "length": 0.5, "ease": "eio", "by": "hand"}
 {"id": "lg3", "target": "lg-youtube", "verb": "drive", "channel": "on", "from": 0, "to": 1, "start": {"at": 69.007}, "length": 0.5, "ease": "eio", "by": "hand"}
