@@ -34,50 +34,53 @@ function __mDataDraw(c, W, H, s) {
   const w = txt(c, '$likes = ', X(-264), z + 1, 16, { font: 'mono', weight: 700, col: K.CREAM, base: 'middle' });
   txt(c, s.val || '41', X(-264) + w, z + 1, 16, { font: 'mono', weight: 700, col: hot ? K.LED : K.CREAM, base: 'middle' });
 }
-// ── the control unit's top print (origin at its far-left corner) ──
+// ── the control unit's and the registers' pockets (creator, 2026-11-15: the memory cells' boxes the other way round, cut
+// into the panel), in their top prints' units: each value on a tape on its pocket's floor (tapeDraw), the opcode table on
+// its own pocket's floor ──
+function __mCUPockets() {
+  return [{ key: 'pc', x: 15, y: 48, w: 115, h: 62, r: 10 },
+    ...__mFIELD.map(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13; return { key: 'f' + k, x: x0 + 1, y: 141, w: x1 - x0 - 2, h: 46, r: 8 }; }),
+    { key: 'op', x: 436, y: 48, w: 132, h: 142, r: 8 }];
+}
+function __mRGPockets() { return [0, 1, 2, 3].map(i => ({ key: 'r' + i, x: 62, y: 31 + i * 50, w: 162, h: 38, r: 7 })); }
+// ── the control unit's top print (origin at its far-left corner): its names, the decoder's brackets, the rings round
+// what a signal reaches; the values are on their pockets' floors ──
 function __mCUDraw(c, W, H, s) {
-  // a dark panel, light names, each value in a zone pressed into the panel, on a tape that scrolls top to bottom as the
-  // value changes (creator, 2026-11-15: no calendar cards, no black fills, only shades)
-  const K = __mK; s = s || {};
+  const K = __mK, P = Object.fromEntries(__mCUPockets().map(p => [p.key, p])); s = s || {};
   txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  // (a zone a signal reaches is ringed with a thin light outline: light: 1)
-  // (a value's zone has a white floor and black ink: comments 254-256)
-  tape(c, 15, 48, 115, 62, s.pc || '', s.pcPrev, s.pcK, (cc, v) => { if (v) txt(cc, v, 72, 80, v.length > 4 ? 20 : 27, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle' }); }, { r: 10, light: s.hot === 'pc' ? 1 : 0, paper: true });
+  if (s.hot === 'pc') zoneRing(c, P.pc.x, P.pc.y, P.pc.w, P.pc.h, P.pc.r, 3);
   txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // the register's dark pane is a block under its cells; the print only rings it
   if (s.hot === 'ir') zoneRing(c, 146, 46, 270, 66, 8, 2);
   txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  const f = s.fields || [], fp = s.fieldsPrev || [], fk = s.fieldsK || [];
   __mFIELD.forEach(([a, b, col], k) => {
-    if (!f[k] && !fp[k]) return;
-    const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, cx = (x0 + x1) / 2, red = s.red === k;
+    const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, red = s.red === k, q = P['f' + k];
     c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
-    // each field its own zone, its tape scrolling from the last instruction's value to this one's
-    tape(c, x0 + 1, 141, x1 - x0 - 2, 46, f[k] || '', fp[k] ?? '', fk[k], (cc, v) => { if (v) txt(cc, v, cx, 165, 20, { font: 'cond', weight: 800, col: red ? K.RED : '#1c1d20', align: 'center', base: 'middle', max: x1 - x0 - 18 }); }, { r: 8, light: !red && (s.hot === 'dec' || s.src === k) ? 1 : 0, paper: true });
-    c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 135.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
-    if (red) { c.beginPath(); c.roundRect(x0 - 2, 138, x1 - x0 + 4, 52, 10); c.lineWidth = 3; c.strokeStyle = K.RED; c.stroke(); }
+    c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
+    if (red) { c.beginPath(); c.roundRect(q.x - 3, q.y - 3, q.w + 6, q.h + 6, q.r + 3); c.lineWidth = 3; c.strokeStyle = K.RED; c.stroke(); }
+    else if (s.hot === 'dec' || s.src === k) zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3);
   });
-  // the opcode table: each code as the two cells it is in the register, never as digits
   txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  well(c, 436, 48, 132, 142, { r: 8 });
+}
+// the opcode table on its pocket's floor (origin the pocket's far-left corner): each code as the two cells it is in the
+// register, never as digits; the chosen one ringed
+function __mOpDraw(c, W, H, s) {
+  const K = __mK; s = s || {};
   __mOPC.forEach(([b, w], i) => {
-    const y = 66 + i * 34, on = s.op === i;
-    if (on) zoneRing(c, 441, y - 14, 122, 28, 5);
-    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(448 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
-    txt(c, w, 490, y + 1, 19, { font: 'cond', weight: 800, col: on ? K.LT : '#b9bec6', base: 'middle', track: .06 });
+    const y = 18 + i * 34, on = s.op === i;
+    if (on) zoneRing(c, 5, y - 14, W - 10, 28, 5);
+    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(12 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
+    txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on ? K.LT : '#b9bec6', base: 'middle', track: .06 });
   });
 }
 function __mRegDraw(c, W, H, s) {
   const K = __mK; s = s || {};
   txt(c, 'REGISTERS', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
-  for (let i = 0; i < 4; i++) {
-    const y = 50 + i * 50, hot = s.hot === i, v = (s.v || [])[i], has = v !== '' && v != null;
-    txt(c, 'R' + i, 30, y + 1, 22, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
-    // each register a zone pressed into the panel, its value on a tape that scrolls top to bottom as a new one lands; the
-    // one in use white with black ink (comment 256), the others dark
-    tape(c, 62, y - 19, 162, 38, has ? v : '', (s.prev || [])[i], (s.k || [])[i], (cc, vv) => { if (vv) txt(cc, vv, 143, y + 2, 22, { font: 'cond', weight: 800, col: i === 1 ? '#1c1d20' : '#8a9098', align: 'center', base: 'middle' }); }, { r: 7, light: hot ? 1 : 0, paper: i === 1 });
-  }
+  __mRGPockets().forEach((q, i) => {
+    txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, 22, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
+    if (s.hot === i) zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3);
+  });
 }
 function __mCPUDraw(c, W, H) {
   const K = __mK, X = (x) => x - __mCPU.x0, Z = (z) => z - __mCPU.z0;

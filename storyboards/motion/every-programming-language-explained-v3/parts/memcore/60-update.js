@@ -135,8 +135,13 @@ function update(g, p, ch) {
   }
   reink(U.mtop, { act: act >= 0 && act < 12 ? act : -1, actCol, done, names, prog: 4 + Math.min(8, nx), mc: mc > .5 && !settled && many < .02 });
   reink(U.dtop, { mark, val, pulse, rings: dRings, base: 12 + Math.max(0, nx - 8 + Math.round(extra)) });
-  reink(U.cutop, { pc, pcPrev, pcK, hot: pcHot ? 'pc' : hot, fields, fieldsPrev, fieldsK, op, src, red: fRed });
-  reink(U.rtop, { v: ['0', r1 || '0', '0', '0'], prev: [null, r1Prev, null, null], k: [0, r1K, 0, 0], hot: regHot });
+  reink(U.cutop, { hot: pcHot ? 'pc' : hot, src, red: fRed });
+  reink(U.rtop, { hot: regHot });
+  // the values on their pockets' tapes: a live value white with black ink, an idle register dark; a change slides the tape
+  reink(U.pk.pc, { v: pc || '', prev: pcPrev, k: pcK, paper: true, size: (pc || '').length > 4 ? 20 : 27 });
+  for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: (fields || [])[k] || '', prev: (fieldsPrev || [])[k] ?? '', k: (fieldsK || [])[k] || 0, paper: true, size: 20, col: fRed === k ? K.RED : null });
+  reink(U.pk.op, { op });
+  for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: true, size: 22 } : { v: '0', size: 22 });
   // ── the rows' cells: LOAD's flipped cell (scene 6), row 0x01 written by hand or by the assembler's stamp (scenes 6, 7) ──
   const sN = 10 * __mW(stamp, .6, 1), mouth = [U.mouth[0] - U.mx, U.mouth[1], U.mouth[2] - U.mz];
   for (let i = 0; i < __mN; i++) {

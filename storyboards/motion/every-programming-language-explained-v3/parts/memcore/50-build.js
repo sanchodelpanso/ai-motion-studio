@@ -161,13 +161,19 @@ function build(p) {
     pl('ind', U0 * 1.15, 530, -45, true); pl('ind', U0 * 1.15, 547, -45, true);
     pl('cap', U0 * .7, 566, -49, true); pl('res', U0 * .7, 576, -49, true); }
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
-  cuG.add(rbox(__mCU.w, 14, __mCU.d, '#232428', { r: 6, bevel: 1.2, side: '#18191b' }));
+  // (2026-11-15) its values in pockets cut into it, the memory cells' boxes the other way round: a tape on each floor
+  const cuBox = pocketBox(__mCU.w, 14, __mCU.d, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets: __mCUPockets() }); cuG.add(cuBox);
+  U.pk = {};
+  for (const q of __mCUPockets()) U.pk[q.key] = q.key === 'op' ? pocketInk(cuBox, q, __mOpDraw, { gap: 0 }) : pocketInk(cuBox, q, tapeDraw, { gap: 3 });
   const irw = rbox(266, __mPH, 62, K.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __mCU.w / 2, 14, 48 + 31 + 2 - __mCU.d / 2); cuG.add(irw);
   U.cutop = ink(__mCU.w - 4, __mCU.d - 4, __mCUDraw, { ppu: 8, lit: false, state: null }); U.cutop.position.y = 14.2; cuG.add(U.cutop);
+  // (the panel's print writes no depth: clear over the pockets, it hid the tapes on their floors below it)
+  U.cutop.material.depthWrite = false;
   U.ir = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mIRX(j) - __mCU.x0 - __mCU.w / 2, 14 + __mPH, __mIRZ - __mCU.z0 - __mCU.d / 2); m.visible = false; cuG.add(m); U.ir.push(m); }
   const rgG = new THREE.Group(); rgG.position.set(__mRG.x0 + __mRG.w / 2 - cpu.position.x, 12, __mRG.z0 + __mRG.d / 2 - cpu.position.z); cpu.add(rgG);
-  rgG.add(rbox(__mRG.w, 14, __mRG.d, '#232428', { r: 6, bevel: 1.2, side: '#18191b' }));
-  U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop);
+  const rgBox = pocketBox(__mRG.w, 14, __mRG.d, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets: __mRGPockets() }); rgG.add(rgBox);
+  for (const q of __mRGPockets()) U.pk[q.key] = pocketInk(rgBox, q, tapeDraw, { gap: 3 });
+  U.rtop = ink(__mRG.w - 4, __mRG.d - 4, __mRegDraw, { ppu: 8, lit: false, state: null }); U.rtop.position.y = 14.2; rgG.add(U.rtop); U.rtop.material.depthWrite = false;
   // the wires on the die, gold like the buses: they grow with the diagram
   const onDie = (pts) => pts.map(([x, y, z]) => [x - cpu.position.x, y, z - cpu.position.z]);
   for (const w of [__mWD, __mWD2, __mWA, __mWB, __mWR]) __mStrip(cpu, onDie(w), 3);
@@ -180,7 +186,7 @@ function build(p) {
   { const sel = new THREE.Group(); cpu.add(sel); U.selT = []; U.selP = [];
     const yT = 26.4, yP = 12.4, zCU = -69.6, zRG = -40.4;
     for (const o of [-3, 0, 3]) {
-      const x = 277 + o, zt = 37 + o, a = onDie([[x, yT, -78], [x, yT, zCU], [x, yP, zCU], [x, yP, -61]]), b = onDie([[x, yP, -49], [x, yP, zt], [260.6, yP, zt], [260.6, yT, zt], [237 + o, yT, zt], [237 + o, yT, 45]]);
+      const x = 277 + o, zt = 37 + o, a = onDie([[x, yT, -78], [x, yT, zCU], [x, yP, zCU], [x, yP, -61]]), b = onDie([[x, yP, -49], [x, yP, zt], [260.6, yP, zt], [260.6, yT, zt], [237 + o, yT, zt], [237 + o, yT, 42]]);
       U.selT.push(...__mPath(sel, a, 1.5), ...__mPath(sel, b, 1.5)); U.selP.push(a, b);
       for (const z of [-61, -49]) { const v = cyl(1.9, .5, K.GOLD, 16); v.material = pinMat(); const [vx, , vz] = onDie([[x, 0, z]])[0]; v.position.set(vx, yP - .1, vz); sel.add(v); }
     } }
