@@ -65,12 +65,12 @@ S('more-than-ever', 'More memory than ever, and not enough', 'The paradox', 'hoo
 S('intel-crash', 'Twenty-nine percent in a day', 'Intel', 'hook', {
   hero: true,
   camera: ['An Intel processor and the line of its share price; then an old memory chip beside it', TABLE, 'Travels along the paper from the kit to the processor; pushes in on the old chip at the end', 'Travels along the table; no cut'],
-  say: ['And one Friday in October, the same shortage erased almost twenty-nine percent of Intel in a day: its worst since 1974.', "Intel doesn't make RAM. It quit in 1985.", "So where is all the memory going? And why can't anyone just make more?", 'The second answer starts with why Intel quit.'],
+  say: ['And one Friday in October, the same shortage erased almost twenty-nine percent of Intel in a day: its worst since 1974.', "Intel doesn't make RAM. It quit in 1985.", "So where is all the memory going? And why can't anyone just make more?", 'To see why no one builds more, look at why Intel quit.'],
   see: [
     [0, 'The camera travels along the paper to a modern Intel processor, the Intel logo on a boxed tag beside it. A thin line is drawn on the paper like a share chart: it runs level, then drops off a cliff. A flap tag on the line turns to −28.6%, with 30 OCT 2026 under it.', 'erased'],
     [1, 'Next to the processor lies a much older chip: purple ceramic, a gold lid, two rows of gold legs, the old Intel logo. Its tag: 1985.', 'quit'],
     [2, 'Wide for a moment: far to the right, the pile of wafers from the opening is still sliding away into the distance; in the middle of the table stands the oven, its door shut.', 'where'],
-    [3, 'The camera pushes in on the old chip until it fills the frame.', 'second'],
+    [3, 'The camera pushes in on the old chip until it fills the frame.', 'look'],
   ],
   onScreen: ['INTEL −28.6% · 30 OCT 2026', '1985'],
   composition: 'The processor and the falling line fill the frame; the old chip sits small at their side until the push in.',
@@ -230,15 +230,15 @@ S('two-of-ten', 'Two trays of ten, then three', 'Two of ten', 'ai', {
   camera: ['The rack of ten trays and the models in front of it', TABLE, 'Holds square on the rack', 'Stays on the rack'],
   say: ['Today, about two of every ten trays on Earth are baked into HBM. Next year: three.', { pause: 'A third tray begins to turn coral.', seconds: 1 }, "And AI doesn't stop there. Every one of those racks needs ordinary memory too, by the terabyte."],
   see: [
-    [0, 'The rack of ten. Two trays turn coral, a small AI chip standing under them. A third begins to turn, tagged 2027.', 'two'],
-    [2, 'The trays tagged for servers grow from three to four, a small data-centre rack standing under them. What is left: two trays for phones, one for PCs, one for everything else. The models under the lost trays stand dark.', 'ordinary'],
+    [0, 'The rack of ten. Two trays lift out of the lanes that led to phones and to PCs, one from each, and turn coral; a small AI chip stands under them. A third begins to turn, tagged 2027.', 'two'],
+    [2, 'One more tray leaves the phones for the servers, which now hold four, a small data-centre rack standing under them. What is left: two trays for phones, one for PCs, one for everything else. The models under the lost trays stand dark.', 'ordinary'],
   ],
   onScreen: ['2026 · 2 OF 10', '2027 · 3 OF 10'],
   composition: 'The ten trays in one row across the frame; the coral ones at the right, nearest the AI side of the table.',
   purpose: 'The scale of the shift, on the ten trays: AI now takes most of them.',
   assumes: ['Three for one'], establishes: ['About 20% of wafers go to HBM now, about 30% next year', 'AI servers also take ordinary memory', 'Phones and PCs are left with fewer trays'],
   link: 'Why would the makers let that happen?',
-  keep: ['Now: HBM 2, servers 4, phones 2, PCs 1, everything else 1', 'The total is still ten'],
+  keep: ['Now: HBM 2, servers 4, phones 2, PCs 1, everything else 1', 'Phones lose two trays and PCs one: two go to HBM, one to servers', 'The total is still ten'],
 });
 
 // ───────────────────────────── THE CHOICE ─────────────────────────────
@@ -273,17 +273,17 @@ S('the-filing', 'A risk worth warning investors about', 'The filing', 'choice', 
 });
 S('altman', 'Quite terrible', 'The quote', 'choice', {
   camera: ['A photograph of Sam Altman as a print, and a home PC beside it', TABLE, 'Holds; a small move from the print to the PC', 'The camera slides from the page to a print lying next to it'],
-  say: ['Three days later, the head of OpenAI, Sam Altman, was talking about people who run AI on their own computers.', "Quote: from a global allocation perspective, it's quite terrible to have everybody have a bunch of the world's limited supply of D-RAM sitting in their own computer, being used five percent of the time."],
+  say: ['Three days later, the head of OpenAI, Sam Altman, was on a podcast, talking about people who run AI on their own computers.', "Quote: from a global allocation perspective, it's quite terrible to have everybody have a bunch of the world's limited supply of D-RAM sitting in their own computer, being used five percent of the time."],
   see: [
     [0, 'A real photograph of Sam Altman lies on the paper as a print, a tag beside it: CHEEKY PINT · 29 OCT 2026.'],
-    [1, 'Beside the print, a home PC with its side open, its two sticks of RAM lit cobalt; a small gauge over them sits at 5%. On a white card, only the words that matter, in quotation marks: “quite terrible” … “5% of the time”.', 'quite'],
+    [1, 'Beside the print, a home PC with its side open, its two sticks of RAM lit cobalt; a small gauge over them sits at 5%. Further along the paper, the memory of one server with a gauge of its own, full. Nothing moves between the two. On a white card, only the words that matter, in quotation marks: “quite terrible” … “5% of the time”.', 'quite'],
   ],
   onScreen: ['CHEEKY PINT · 29 OCT 2026', '“quite terrible”', '“5% of the time”', '5%'],
-  composition: 'The print at the left, the open PC at the right, the white card between them.',
+  composition: 'The print at the left, the open PC and then the server memory to the right, each with its gauge; the white card between the print and the PC.',
   purpose: 'The view from the AI side, in its own words: memory in home computers is poorly used.',
   assumes: ['Memory is scarce'], establishes: ['Sam Altman called memory sitting in people\'s own computers a "quite terrible" use of a limited supply'],
   link: 'The makers had already acted on the same arithmetic.',
-  keep: ['A real photograph', 'The quoted words are exact', 'He was speaking about running AI models on home computers'],
+  keep: ['A real photograph', 'The quoted words are exact', 'He was speaking about running AI models on home computers', 'Two gauges only: nothing is shown being taken out of the PC'],
 });
 S('the-trays-move', 'The trays moved', 'Crucial', 'choice', {
   hero: true,
@@ -304,19 +304,19 @@ S('the-trays-move', 'The trays moved', 'Crucial', 'choice', {
 
 // ───────────────────────────── IT REACHES YOU ─────────────────────────────
 S('price-not-volume', 'The same trays, sold for more', 'The price', 'you', {
-  camera: ['The kit of RAM and its price tag; then two stacks of coins; then two racks of trays', TABLE, 'Travels left along the table to the kit; a move across to the coins; tilts down to the racks', 'Travels along the table; no cut'],
+  camera: ['The kit of RAM and its price tag; then the rack of ten trays with a stack of coins behind it', TABLE, 'Travels left along the table to the kit; moves to the rack of trays and holds there', 'Travels along the table; no cut'],
   say: ['And when the trays for ordinary memory run short, the price does what prices do.', 'In a single year, the money flowing to memory makers grew almost five times over, to nearly two hundred billion dollars in one quarter.', 'Almost none of that is more memory. It is the same trays, sold for more.'],
   see: [
     [0, 'The kit of RAM from the opening, its price tag turning upward again: $108, $200, $320, $450.'],
-    [1, 'Two stacks of gold coins on the paper: a short one tagged Q3 2025, and beside it one nearly five times as tall, tagged Q3 2026 · $200 BILLION. Between them: +369%.', 'five'],
-    [2, 'Under the two stacks, two racks of trays: ten then, and barely more than ten now.', 'same'],
+    [1, 'The rack of ten trays, held still in the frame. Behind it stands a short stack of gold coins tagged Q3 2025. The stack climbs to nearly five times its height, its tag turning to Q3 2026 · $200 BILLION; beside it: +369%.', 'five'],
+    [2, 'While the coins climbed, the rack barely changed: the same ten trays, and a sliver of an eleventh.', 'same'],
   ],
   onScreen: ['$450', 'Q3 2025', 'Q3 2026 · $200 BILLION', '+369%'],
-  composition: 'The two coin stacks side by side, the tall one nearly reaching the top of the frame; the two near-equal racks directly under them.',
+  composition: 'The rack of trays across the lower half of the frame, unmoving; the coin stack rising behind it to the top of the frame.',
   purpose: 'The price mechanism, with the money shown: revenue is up almost fivefold while output barely moved.',
   assumes: ['Fewer trays for ordinary memory'], establishes: ['Memory makers\' revenue rose 369% in a year to nearly $200 billion a quarter', 'Almost all of it is price, not volume'],
   link: 'And memory is in more than PCs.',
-  keep: ['The coin stacks are 1 to about 4.7', 'The racks of trays are nearly equal'],
+  keep: ['The coin stack grows to about 4.7 times its height', 'The rack stays in frame the whole time and gains only a sliver'],
 });
 S('it-is-in-everything', 'Memory is in everything', 'Everything', 'you', {
   camera: ['A row of opened devices on the paper', TABLE, 'Travels along the row, pausing at each price tag', 'The camera moves along the front of the table to the devices'],
@@ -325,20 +325,20 @@ S('it-is-in-everything', 'Memory is in everything', 'Everything', 'you', {
     [0, 'A row of devices on the paper, each opened like a model kit: a laptop, a phone, a Switch 2, an Xbox, a graphics card. In every one, the memory chips glow cobalt.'],
     [1, 'The price tag by the Switch 2 turns from $449.99 to $499.99, the Nintendo logo on its boxed tag.', 'Switch'],
     [2, 'The tag by the Xbox turns up by $150, to $799.99.', 'Xbox'],
-    [3, 'Six phones stand in a line. One fades to an outline. A tag: −16.7% · 2026.', 'six'],
+    [3, 'Six phones stand in a line. One turns coral, then fades to an outline. A tag: −16.7% · 2026.', 'six'],
   ],
   onScreen: ['$449.99 → $499.99', '+$150 · $799.99', '−16.7% · 2026'],
   composition: 'The devices evenly spaced in one row, their lids lifted off beside them; price tags stand in front of each.',
   purpose: 'The shortage reaches everyday things, with named, dated examples.',
   assumes: ['Memory prices rose'], establishes: ['The Switch 2 rose $50, with memory named as the biggest reason', 'The Xbox rose up to $150', 'Phone shipments are falling 16.7% in 2026, a record'],
   link: 'And one more product.',
-  keep: ['The memory chips glow in every device', 'One phone of six fades'],
+  keep: ['The memory chips glow in every device', 'One phone of six turns coral and fades'],
 });
 S('fewer-pcs', 'Fewer PCs', 'PCs', 'you', {
   camera: ['A shelf of laptops, then a row of ten', TABLE, 'Travels along the row toward the Intel processor at its end', 'Continues along the row of devices'],
   say: ['And then, PCs. When a laptop costs more, fewer people buy one.', 'Intel itself expects the PC market to shrink twelve percent this year, and ten percent next.'],
   see: [
-    [0, 'A shelf of laptops, their price tags all turning upward.'],
+    [0, 'A shelf of laptops, their price tags all turning upward. The nearest is opened like a model kit: beside its cobalt memory chips sits its processor, the Intel logo on it.'],
     [1, 'Ten laptops in a row. One fades, and part of a second: −12% · 2026. Then another: −10% · 2027. The camera drifts along the row toward the Intel processor waiting at its end.', 'twelve'],
   ],
   onScreen: ['−12% · 2026', '−10% · 2027'],
@@ -346,7 +346,7 @@ S('fewer-pcs', 'Fewer PCs', 'PCs', 'you', {
   purpose: 'The bridge back to the opening riddle: dearer PCs mean fewer PCs.',
   assumes: ['Devices got dearer'], establishes: ['Intel expects the PC market to shrink 12% in 2026 and 10% in 2027'],
   link: 'Which brings us back to Intel.',
-  keep: ['The row ends at the Intel processor of the opening'],
+  keep: ['The opened laptop shows an Intel processor beside its memory', 'The row ends at the Intel processor of the opening'],
 });
 
 // ───────────────────────────── BACK TO INTEL ─────────────────────────────
@@ -482,20 +482,20 @@ S('the-trays', 'Where the memory went', 'The answer', 'close', {
 });
 S('as-is-tradition', 'As is tradition', 'Tradition', 'close', {
   hero: true,
-  camera: ['The Intel processor, an empty tray, and the old memory chip', TABLE, 'A slow push; holds', 'The camera travels to the left end of the table, where it began'],
-  say: ['And on that same podcast, one more idea came up for where new memory could come from.', 'Intel could get back into the memory game.', { pause: 'The old Intel memory chip slides back onto the table.', seconds: 1.2 }, 'As is tradition.'],
+  camera: ['The row of ovens, the dashed outline of a fifth beside them, an empty tray, and the old memory chip', TABLE, 'A slow push toward the dashed outline; holds', 'The camera travels back from the kit of RAM to the ovens'],
+  say: ['And on that same podcast, one more idea came up for where new memory could come from.', 'Intel could get back into the memory game.', { pause: 'The old Intel memory chip slides back across the table.', seconds: 1.2 }, 'As is tradition.'],
   see: [
     [0, 'The podcast tag once more: CHEEKY PINT · 29 OCT 2026.'],
-    [1, 'The Intel processor on the paper, and an empty tray lying in front of it.', 'memory'],
-    [2, 'The old purple memory chip from 1985 slides back onto the table and stops beside the empty tray.'],
-    [3, 'Hold on the chip, the empty tray and, small behind them, the price tag at $450.'],
+    [1, 'Beside the ovens, next to the unfinished frame, the dashed outline of a fifth oven appears on the paper. On it stands a boxed tag with the Intel logo, and a flap tag that turns over to a question mark. An empty tray lies in front of it.', 'memory'],
+    [2, 'From the far left of the table, where it went over the edge in 1985, the old purple memory chip slides back across the paper and stops beside the empty tray.'],
+    [3, 'Hold on the chip, the empty tray and the dashed outline; small behind them, the price tag at $450.'],
   ],
-  onScreen: ['CHEEKY PINT · 29 OCT 2026', '1985'],
-  composition: 'The empty tray in the centre, the old chip to its left, the processor to its right; the price tag small in the distance.',
+  onScreen: ['CHEEKY PINT · 29 OCT 2026', '?', '1985'],
+  composition: 'The dashed outline of the fifth oven at the centre, the empty tray in front of it, the old chip arriving from the left; the price tag small in the distance.',
   purpose: 'The bookend: the story that began with Intel leaving memory ends with the suggestion that it return.',
   assumes: ['Intel left memory in 1985'], establishes: ['On the same podcast it was suggested Intel could return to memory: "as is tradition"'],
   link: 'Ends the video on the chip it began with.',
-  keep: ['The words "as is tradition" are from the podcast', 'The 1985 chip is the last thing to move'],
+  keep: ['The words "as is tradition" are from the podcast', 'The fifth oven is only a dashed outline with a question mark: nothing has been announced', 'The 1985 chip is the last thing to move'],
 });
 
 // ───────────────────────────── the board ─────────────────────────────
@@ -554,7 +554,7 @@ const doc = {
       { title: 'Three for one', text: 'three-for-one: the balance, one cobalt tray against three coral ones for the same block of memory.' },
       { title: 'The trays moved', text: 'the-trays-move: the Crucial box on its shelf, the logo turning face down, the conveyor swinging to the racks.' },
       { title: 'The answer', text: 'the-trays: the whole table in one picture, the trays leaving the rack, the kit bidding against the racks.' },
-      { title: 'As is tradition', text: 'as-is-tradition: the 1985 chip sliding back beside an empty tray.' },
+      { title: 'As is tradition', text: 'as-is-tradition: the dashed outline of a fifth oven with Intel\'s logo and a question mark, and the 1985 chip sliding back beside an empty tray.' },
     ],
     continuity: [
       'One table, one layout, all video: 1985 at the left, the ovens and the rack of ten trays in the middle, the AI racks at the right, the kit of RAM and the devices along the front. The camera travels between them; no instant cuts.',
