@@ -280,15 +280,17 @@ function update(g, p, ch) {
   // the two rows inserted: one outline round the pair once both are in, so they read as new, until the jump lands on one
   // (comments 272, 273) one closed outline round both rows and their addresses, under the arrow; it eases in and, as the
   // jump turns wrong, eases out over about six frames
+  // (2026-11-15 review) in gold, a colour of its own: the rings round the jump and the step it means are light, wrong is red
   { const pa = __mW(newK[1], .9, 1) * (1 - __mW(wrong, 0, .14)) * markA; U.jpair.visible = jOn && pa > .01;
-    if (U.jpair.visible) { reink(U.jpair, K.RING); const mt = U.jpair.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = pa; U.jpair.position.y = 11.6; U.jpair.renderOrder = 3; } }
-  let dotAt = null, dotCol = K.LED;
+    if (U.jpair.visible) { reink(U.jpair, K.GOLD); const mt = U.jpair.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = pa; U.jpair.position.y = 11.6; U.jpair.renderOrder = 3; } }
+  // (2026-11-15 review) the jump that works runs light, as its rings are: coral sat too near the red of the jump that fails
+  let dotAt = null, dotCol = K.LT;
   if (!jOn) { __mArcSet(U.jarc, 0, K.LT); }
   // (comment 272) the jump that lands wrong is this arrow: it stays whole and turns red over a few frames, a red dot then runs
   // along it and lands on 0x84, which takes its red outline
   else if (wrong > .001) { __mArcSet(U.jarc, 1, __mMix(K.LT, K.RED, Math.round(__mE(__mW(wrong, 0, .12)) * 12) / 12)); if (wrong > .1 && wrong < .6) { const at = __mFind(U.jarc.T, U.jarc.S, __mW(wrong, .1, .6) * U.jarc.S.L); dotAt = at && at.p; dotCol = K.RED; } }
-  else if (jump >= .8) __mArcSet(U.jarc, 1, ins > .02 ? K.LT : K.LED);
-  else { const k = __mW(jump, .2, .8), at = __mArcSet(U.jarc, k, K.LED); if (k > 0 && k < 1) dotAt = at && at.p; }
+  else if (jump >= .8) __mArcSet(U.jarc, 1, K.LT);
+  else { const k = __mW(jump, .2, .8), at = __mArcSet(U.jarc, k, K.LT); if (k > 0 && k < 1) dotAt = at && at.p; }
   U.jdot.visible = !!dotAt; if (dotAt) { U.jdot.position.set(dotAt[0], dotAt[1] + 2, dotAt[2]); U.jdot.material = glow(dotCol); }
   U.knots.forEach((A, j) => { __mArcSet(A, jOn ? __mW(knots, j * .15, j * .15 + .45) : 0, K.RED); __mArcFade(A, markA); });
   __mArcFade(U.jarc, markA); if (markA < .999) U.jdot.visible = false;
