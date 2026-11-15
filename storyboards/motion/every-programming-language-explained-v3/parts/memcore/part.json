@@ -1,6 +1,6 @@
 {
  "$name": "memcore",
- "about": "Chapter 2's memory and processor, one model for scenes 5–9. A blue memory-module board (four black memory chips, the processor) opens into one linear memory 0x00–0x0F (PROGRAM sage: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D; free rows; DATA charcoal with $likes at 0x0D) and the CPU's block diagram (control unit with program counter, instruction register, decoder and opcode table LOAD ●○ ADD ●● STORE ○● JUMP ○○; registers R0–R3; the ALU slot for the gates node), joined by an address and a data bus to a rail along the memory's edge. Everything that moves rides a wire and lights it. Scene 6: row 0x01 written by hand, one cell of LOAD's row flipped (its address reads 0x0C, the wrong row). Scene 7: the assembler (word slot, card of the four words, gold stamp) left of the memory writes row 0x01; the rows' assembly appears beside them. Scene 8: the list runs on past row 0x8F; JUMP 0x84 in row 0x82 as an arrow in the gutter; two rows inserted at 0x83; the arrow lands on the wrong row; red arrows tangle. Scene 9: another family's control unit as a flat drawing at the upper right, the same eight cells riding a dashed arrow to it and decoding into noise.",
+ "about": "Chapter 2's memory and processor, one model for scenes 5–9. A memory stick opens into one linear memory 0x00–0x0F (PROGRAM: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E; free rows; DATA with $likes at 0x0D) and the processor into the CPU's block diagram (control unit with program counter, instruction register, decoder and opcode table LOAD ●○ ADD ●● STORE ○● JUMP ○○; registers R0–R3; the ALU slot for the gates node), joined by an address and a data bus to a rail along the memory's edge. Everything that moves rides a wire and lights it. Scene 6: row 0x01 written cell by cell (with the coding sheet, part codesheet), then the pencil's slip turns one cell of LOAD's row over (its address reads 0x0F, the wrong row). Scene 7: each row's nickname beside it; row 0x01 written by the assembler (part asmpanel). Scene 8: the list runs on as a readable listing; JUMP 0x84 in row 0x7C as an arrow in the gutter; two rows inserted at 0x80; the arrow lands on the wrong row; the other jumps tangle in red. Scene 9: the opcode table outlined; row 0x01 read once more as the other family's processor (part cpu2) reads the same cells.",
  "size": [1240,660],
  "params": {},
  "channels": {
@@ -25,56 +25,93 @@
   "many": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 1 the program runs on out of the frame, pushing DATA along, the counter racing; up to 1.6 runs it past row 0x8F (scene 8)"
+   "about": "0 → 1 the program runs on out of the frame, pushing DATA along, the counter racing; up to 1.6 runs it past row 0x93 (scene 8)"
   },
   "phone": {"kind":"progress","default":0,"about":"unused"},
   "w01": {
    "kind": "number",
    "default": 8,
-   "about": "row 0x01's cells present, 0–8: down, they lift out; up, they are pressed in one at a time by hand"
+   "about": "row 0x01's cells present, 0–8: down, they lift out; up, they drop in one at a time (scene 6 as the pencil fills the coding sheet's squares, scene 7 as the assembler writes them)"
   },
   "bad": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 LOAD's last cell flips red, the row is read, the decoder reads LOAD R1 0x0C, 0x0C rides to the wrong row (ringed red), $likes ringed green"
+   "about": "0 → 1 the cell of LOAD's row the pencil slipped on lifts, turns over and lands the other side up (a 0 become a 1: its address 0x0D now reads 0x0F), ringed red; 1 → 0 it turns back"
   },
-  "words": {"kind":"progress","default":0,"about":"0 → 1 the word blocks LOAD, ADD, STORE drop onto the chute"},
-  "asm": {"kind":"progress","default":0,"about":"0 → 1 the assembler rises left of the memory"},
+  "badrun": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 that row is read: its cells (the wrong one red) ride into the register, the decoder reads LOAD R1 0x0F (0x0F red), 0x0F rides to the last DATA row, ringed red, while $likes is ringed green"
+  },
+  "words": {
+   "kind": "progress",
+   "default": 0,
+   "about": "unused since 2026-11-15 (kept for the stored library take; the assembler is the part asmpanel, the other chip family cpu2)"
+  },
+  "asm": {
+   "kind": "progress",
+   "default": 0,
+   "about": "unused since 2026-11-15 (kept for the stored library take; the assembler is the part asmpanel, the other chip family cpu2)"
+  },
   "stamp": {
    "kind": "progress",
    "default": 0,
-   "about": "0–0.35 ADD hops into the slot; 0.35 its line on the card lights; 0.45–0.62 the stamp presses; 0.6–1 the eight cells hop into row 0x01"
+   "about": "unused since 2026-11-15 (kept for the stored library take; the assembler is the part asmpanel, the other chip family cpu2)"
   },
   "run": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 3 rows 0x00, 0x01, 0x02 read in turn, each one's assembly appearing beside it; 3 the words stay"
+   "about": "unused since 2026-11-15 (kept for the stored library take; the assembler is the part asmpanel, the other chip family cpu2)"
   },
   "jump": {
    "kind": "progress",
    "default": 0,
-   "about": "row 0x82 (JUMP 0x84) rings, then 0.2–0.8 a dot runs the gutter arrow to row 0x84, which rings"
+   "about": "row 0x7C (JUMP 0x84) rings, then 0.2–0.8 a dot runs the gutter arrow down eight rows to row 0x84 (STORE R1 0x0D), which rings"
   },
   "insert": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 0.5 two rows drop in at 0x83 and every row after slides two places down; 0.5 → 1 the moved rows' addresses light one after another"
+   "about": "0 → 0.5 two new rows slide in at 0x80 and every row from there slides two places down past the fixed addresses (STORE R1 0x0D's ring going with it to 0x86); 0.5 → 1 the moved rows' addresses light one after another"
   },
   "wrong": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 0.6 the dot runs the arrow again in red; then 0x84 (now a new row) ringed red, the meant step at 0x86 ringed green"
+   "about": "0 → 0.6 the dot runs the arrow again in red; then 0x84 (now ADD R3 7) ringed red, the meant step, now at 0x86, ringed green"
   },
-  "knots": {"kind":"progress","default":0,"about":"0 → 1 more red arrows draw across the gutter into a tangle"},
+  "knots": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the list's other jumps draw red across the gutter, crossing into a tangle"
+  },
   "fam": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the other chip family's control unit (a flat drawing turned to the screen) grows in at the upper right"
+   "about": "unused since 2026-11-15 (kept for the stored library take; the assembler is the part asmpanel, the other chip family cpu2)"
   },
   "xfer": {
    "kind": "progress",
    "default": 0,
-   "about": "0–0.3 row 0x01 read and decoded ADD R1 1; 0.3–0.76 its eight cells ride a dashed arrow to the other control unit; 0.75 its switches turn red, its decoder reads noise"
+   "about": "0 → 0.5 row 0x01's cells ride the rail and the data bus into the register; 0.5 → 0.75 decoded ADD R1 1 (scene 9, beside the other family's part cpu2 reading the same cells)"
+  },
+  "nick": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 4 each PROGRAM row's assembly typed in beside its cells, its nickname (LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E)"
+  },
+  "hirow": {
+   "kind": "number",
+   "default": -1,
+   "about": "one PROGRAM row outlined, 0 … 3 (-1 none; half a step off fades it): a line on the coding sheet and the row it became"
+  },
+  "lw": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 every row of the list shows its assembly beside its cells (scene 8: a long listing of loads, adds, stores and jumps)"
+  },
+  "ophi": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the opcode table outlined and its ADD row ringed (scene 9: the nicknames belong to this chip's table)"
   }
  },
  "code": {"file":"parts/memcore/"},

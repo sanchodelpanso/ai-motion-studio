@@ -1,0 +1,41 @@
+{
+ "$name": "codesheet",
+ "about": "Scenes 6–7's coding sheet: a printed form on the desk beside the memory, rows 0x00–0x07 as far apart as the memory's (placed at z 728 its row 0x00 lies level with the memory's), eight squares a row (a 1 filled in pencil, a 0 empty), and a black pencil that writes on it by itself. Scene 6 fills row 0x01 square by square (the memory's cells drop in with it), fills the free rows fast for 'thousands of rows', then slips: a square of row 0x00 filled by mistake and circled red. Scene 7 rubs out the squares and writes each row as a short line of assembly instead.",
+ "size": [250,360],
+ "params": {},
+ "channels": {
+  "write": {
+   "kind": "number",
+   "default": 8,
+   "about": "row 0x01's squares filled, 0 → 8, one at a time by the pencil (its work is the channel's middle 80%: in from the hover, the squares, back)"
+  },
+  "fill": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the free rows 0x04–0x07 fill fast, the pencil racing along them; 1 → 0 they empty"
+  },
+  "slip": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the pencil goes to row 0x00's seventh square, fills it (it should stay empty), lifts; the square circled red"
+  },
+  "erase": {"kind":"progress","default":0,"about":"0 → 1 the squares of rows 0x00–0x03 rub out, one row after another"},
+  "words": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 4 the pencil writes rows 0x00–0x03 as words: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E (its work the middle 80%)"
+  },
+  "hi": {
+   "kind": "number",
+   "default": -1,
+   "about": "the line ringed with a thin ink outline: 0 … 3 (-1 none); half a step off fades it"
+  },
+  "pen": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 the pencil lies on the sheet's lower left, 1 up and writing where the channel at work puts its point"
+  }
+ },
+ "code": {"file":"parts/codesheet/codesheet.js"},
+ "made": {"by":"hand","at":1794715200000}
+}

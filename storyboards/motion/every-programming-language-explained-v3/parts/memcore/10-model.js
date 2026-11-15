@@ -25,20 +25,22 @@
 // stays ringed and PC steps on), mc 0 → 1 (the PROGRAM rows ring as one block; 2: settled, no ring, no lap marks),
 // many 0 → 1 (PROGRAM runs on: the free rows fill and the list grows out toward the viewer, pushing DATA along, PC racing;
 // up to 1.6 runs it on past row 0x8F), phone (unused, comment 213).
-// Scene 6: w01 8 → 0 → 8 (row 0x01's cells lift out, then are pressed back in one at a time, by hand); bad 0 → 1 (one
-// cell of LOAD's row flips red: the row is read, the decoder reads LOAD R1 0x0C, 0x0C rides to the wrong row, ringed
-// red, while $likes is ringed green).
-// Scene 7: words (the word blocks LOAD, ADD, STORE drop onto a chute), asm (the assembler rises left of the memory:
-// a word slot, an upright card of the four words and their opcode cells, a gold stamp), stamp 0 → 1 (ADD hops into the
-// slot, its line on the card lights, the stamp presses, the eight cells hop one by one into row 0x01), run 0 → 3 (the
-// three rows are read in turn, each one's words appearing beside its cells; 3: the words stay).
-// Scene 8: jump (row 0x82, JUMP 0x84, rings; a dot runs the arrow in the gutter to row 0x84, which rings), insert 0 → .5
-// (two new rows drop in at 0x83 and every row after them slides two places down past the fixed addresses) .5 → 1 (the
-// addresses of the moved rows light one after another), wrong (the dot runs the arrow again, red: 0x84 is now a new
-// row, ringed red; the step it meant, now at 0x86, ringed green), knots (more red arrows draw across the gutter).
-// Scene 9: fam (another chip family's control unit, a flat drawing turned to the screen, grows in at the upper right),
-// xfer (row 0x01 is read and decoded ADD R1 1; its eight cells ride a dashed arrow to the other control unit, where they
-// land on other switches, which turn red, and its decoder reads noise).
+// Scene 6 (rebuilt 2026-11-15 from the creator's storyboards): w01 8 → 0 → 8 (row 0x01's cells lift out, then are
+// pressed back in one at a time, as the pencil fills the coding sheet's squares: part codesheet); bad 0 → 1 (one cell of
+// LOAD's row flips over, a 0 turned to a 1, ringed red: its address 0x0D now reads 0x0F); badrun 0 → 1 (the row is
+// read, the decoder reads LOAD R1 0x0F, 0x0F red, and 0x0F rides to the wrong row, ringed red, while $likes is ringed
+// green).
+// Scene 7: nick 0 → 4 (each PROGRAM row's assembly appears beside its cells, its nickname); hirow 0 … 3 (that row
+// outlined, -1 none, the fraction fading it: a line on the sheet and its row, one step each). The assembler is the
+// part asmpanel; it writes row 0x01 through w01.
+// Scene 8: lw 0 → 1 (every row of the list shows its assembly beside its cells, a long listing); many up to 1.6 runs
+// it past row 0x93; jump (row 0x7C, JUMP 0x84, rings; a dot runs the arrow in the gutter down to row 0x84, STORE R1
+// 0x0D, which rings), insert 0 → .5 (two new rows slide in at 0x80 and every row after them slides two places down past
+// the fixed addresses, STORE R1 0x0D's ring going with it to 0x86) .5 → 1 (the addresses of the moved rows light one
+// after another), wrong (the dot runs the arrow again, red: 0x84 now holds ADD R3 7, ringed red; the step it meant, now
+// at 0x86, ringed green), knots (the list's other jumps draw red across the gutter, crossing).
+// Scene 9: ophi 0 → 1 (the opcode table and its ADD row ringed: the nicknames belong to this chip's table); xfer
+// (row 0x01 read and decoded once more, ADD R1 1; the other family's processor is the part cpu2, fed from the rail).
 //
 // Nothing filled is printed under a raised block (the look's prints are pulled toward the camera and would scratch
 // it), and no thin slab lies on another face (they would flicker at this distance): the memory's plate is made of
@@ -58,17 +60,32 @@ const __m41 = '00101001', __m42 = '00101010', __m1 = '00000001', __mLIKES = 13;
 const __mOPS = [['LOAD', 'R1', '0x0D'], ['ADD', 'R1', '1'], ['STORE', 'R1', '0x0D']];
 const __mOPC = [['10', 'LOAD'], ['11', 'ADD'], ['01', 'STORE'], ['00', 'JUMP']];
 const __mHEX = (n, w) => '0x' + n.toString(16).toUpperCase().padStart(w || 2, '0');
-// scene 6: LOAD's last address cell flipped, so its address 0x0D (1101) reads 0x0C (1100), the row above $likes
-const __mBADJ = 7, __mBADB = '10011100';
-// scene 7: the three rows in assembly, as the assembler reads them
-const __mWORDS = ['LOAD R1 0x0D', 'ADD R1 1', 'STORE R1 0x0D'];
-// scene 8: JUMP 0x84 in row 0x82; two new rows inserted at 0x83; the gutter's arrows end at the cells' left edge
-const __mJA = 0x82, __mJB = 0x84, __mJBITS = '00000100', __mNEW = ['01101001', '10010110'];
-const __mJW = 20, __mKNOTS = [[0x80, 0x88, 31], [0x87, 0x81, 12], [0x83, 0x8B, 25], [0x89, 0x85, 6]];
+// scene 6: the pencil's slip fills LOAD's seventh cell (a 0), so its address 0x0D (1101) reads 0x0F (1111), the last DATA row
+const __mBADJ = 6, __mBADB = '10011111', __mBADROW = 15;
+// scene 7: the PROGRAM rows in assembly, their nicknames (the coding sheet writes the same lines)
+const __mWORDS = ['LOAD R1 0x0D', 'ADD R1 1', 'STORE R1 0x0D', 'LOAD R2 0x0E'];
+// an instruction's eight cells: 2 opcode, 2 register, 4 address or number; a JUMP's six after its opcode are its target's low six
+const __mOPB = { LOAD: '10', ADD: '11', STORE: '01', JUMP: '00' };
+function __mBitsOf(w) {
+  const [op, a, b] = String(w).split(' ');
+  if (op === 'JUMP') return '00' + (parseInt(a, 16) & 63).toString(2).padStart(6, '0');
+  const n = (String(b).startsWith('0x') ? parseInt(b, 16) : Number(b)) & 15;
+  return __mOPB[op] + (Number(String(a).slice(1)) & 3).toString(2).padStart(2, '0') + n.toString(2).padStart(4, '0');
+}
+// scene 8: the list's rows (row 0x04 on) as a program: a few jumps among loads, adds and stores; JUMP 0x84 in row 0x7C
+// over eight rows to STORE R1 0x0D; two new rows inserted at 0x80 push everything from there two rows down
+const __mJA = 0x7C, __mJB = 0x84, __mINS = 0x80, __mNEWW = ['STORE R2 0x09', 'LOAD R1 0x06'];
+const __mSPEC = { 0x78: 'JUMP 0x86', 0x7C: 'JUMP 0x84', 0x81: 'JUMP 0x7A', 0x82: 'ADD R3 7', 0x84: 'STORE R1 0x0D', 0x85: 'JUMP 0x8B', 0x89: 'JUMP 0x82' };
+function __mRowWord(r) {
+  if (r < 4) return __mWORDS[r];
+  if (__mSPEC[r]) return __mSPEC[r];
+  const h = Math.imul(r + 17, 2654435761) >>> 0, ops = ['LOAD', 'ADD', 'STORE', 'ADD', 'LOAD', 'STORE', 'LOAD'], op = ops[h % 7], reg = 'R' + ((h >>> 4) & 3), n = (h >>> 8) & 15;
+  return op === 'ADD' ? `ADD ${reg} ${(n % 9) + 1}` : `${op} ${reg} 0x${n.toString(16).toUpperCase().padStart(2, '0')}`;
+}
+// the gutter's arrows (scene 8): the main jump, then the other jumps where they sit once the rows have moved (source,
+// the row number its JUMP still names, reach); their heads end at the cells' left edge
+const __mJW = 22, __mKNOTS = [[0x78, 0x86, 32], [0x83, 0x7A, 10], [0x87, 0x8B, 27], [0x8B, 0x82, 16]];
 const __mGX = -489;
-// scene 7: the assembler stands left of the memory, level with the PROGRAM rows; scene 9: the other control unit
-const __mAS = { x: -830, z: -240 };
-const __mFAM = [820, 60, -360], __mFAMS = 2.4;
 // the list's address labels below row 0x0B, in strips of 30 rows
 const __mSTR = [12, 42, 72, 102, 132];
 // memory: plate x -640 … -120, rows from z -300; columns: region strip -640…-600, address -600…-500, cells, var -262…-150

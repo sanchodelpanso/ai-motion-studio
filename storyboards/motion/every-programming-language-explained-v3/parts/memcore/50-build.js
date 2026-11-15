@@ -128,17 +128,19 @@ function build(p) {
   U.xcells = new THREE.InstancedMesh(__mCell(), xm, __mNXC * 8);
   const tmp = new THREE.Object3D(), cOn = new THREE.Color(K.ON), cOff = new THREE.Color((TUNE.remap && TUNE.remap[K.OFF.toLowerCase()]) || K.OFF); U.tmp = tmp;
   for (let k = 0; k < __mNXC; k++) for (let j = 0; j < 8; j++) {
-    const jb = 4 + k === __mJA ? __mJBITS[j] === '1' : ((k * 37 + j * 11 + (k >> 2)) % 5) < 2;
+    const jb = __mBitsOf(__mRowWord(4 + k))[j] === '1';
     tmp.position.set(__mMX(j), 10, __mMZ(4 + k)); tmp.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, tmp.matrix); U.xcells.setColorAt(k * 8 + j, jb ? cOn : cOff);
   }
   // (never culled: its bounds are reckoned from the first rows, and scene 8 looks only at the far end of the list)
   U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells);
   U.xnums = __mSTR.map((base, i) => { const m = ink(100, __mNUM * __mRP, __mStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-550, 10.2, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; g.add(m); return m; });
-  // scene 8: the jump row's words, the two rows inserted, the rings, the arrows in the gutter and the dot that runs them
-  U.jword = ink(170, 30, (c, W, H, s) => { if (s) txt(c, 'JUMP 0x84', 4, H / 2 + 1, 18, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }); }, { ppu: 8, lit: false, state: null });
-  U.jword.position.set(-262 + 85, 10.25, __mMZ(__mJA)); U.jword.visible = false; U.jword.material.depthWrite = false; g.add(U.jword);
-  U.newRows = __mNEW.map((bits) => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(bits[j] === '1' ? K.ON : K.OFF)); m.visible = false; g.add(m); row.push(m); } return row; });
-  U.jpair = ink(460, 70, __mRingDraw, { ppu: 8, lit: false, state: null }); U.jpair.position.set(-602 + 230, 10.3, __mMZ(__mJA + 1) + __mRP / 2); U.jpair.visible = false; U.jpair.material.depthWrite = false; g.add(U.jpair);
+  // scene 8: the list's assembly (strips of 30 rows; from row 0x80 on, the tail, which moves when two rows go in there),
+  // the two rows inserted (cells and words), the rings, the arrows in the gutter and the dot that runs them
+  U.xwords = __mSTR.slice(0, 4).map((base, i) => { const m = ink(150, __mNUM * __mRP, __mWordStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-264 + 75, 10.25, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; m.material.depthWrite = false; g.add(m); return m; });
+  U.xtail = ink(150, 24 * __mRP, __mTailDraw, { ppu: 6, lit: false, state: { n: 0 } }); U.xtail.position.set(-264 + 75, 10.25, __mMZ(__mINS) - __mRP / 2 + 12 * __mRP); U.xtail.visible = false; U.xtail.material.depthWrite = false; g.add(U.xtail); U.xtailZ = U.xtail.position.z;
+  U.newRows = __mNEWW.map((w) => { const bits = __mBitsOf(w), row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(bits[j] === '1' ? K.ON : K.OFF)); m.visible = false; g.add(m); row.push(m); } return row; });
+  U.newW = __mNEWW.map((w, r) => { const m = ink(150, __mRP, (c) => txt(c, w, 2, __mRP / 2 + 1, 17, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }), { ppu: 8, lit: false, state: 1 }); m.position.set(-264 + 75, 10.3, __mMZ(__mINS + r)); m.visible = false; m.material.depthWrite = false; g.add(m); return m; });
+  U.jpair = ink(460, 70, __mRingDraw, { ppu: 8, lit: false, state: null }); U.jpair.position.set(-602 + 230, 10.3, __mMZ(__mINS) + __mRP / 2); U.jpair.visible = false; U.jpair.material.depthWrite = false; g.add(U.jpair);
   U.jrings = []; for (let i = 0; i < 5; i++) { const r = ink(460, 36, __mRingDraw, { ppu: 8, lit: false, state: null }); r.position.set(-602 + 230, 10.3, 0); r.visible = false; r.material.depthWrite = false; g.add(r); U.jrings.push(r); }
   U.jarc = __mArc(g, __mJA, __mJB, __mJW);
   U.knots = __mKNOTS.map(([a, b, w]) => __mArc(g, a, b, w));
@@ -215,40 +217,6 @@ function build(p) {
   U.tokTop = ink(72, 44, __mTokDraw, { ppu: 10, lit: false, state: null }); U.tokTop.position.y = 10.2; tok.add(U.tokTop);
   U.dots = __mDots(g, 8, 6.5);
   U.dA = __mDots(g, 5.2, 4.2); U.dB = __mDots(g, 5.2, 4.2); U.dR = __mDots(g, 5.2, 4.2);
-  // ── scene 7: the assembler, left of the memory, in the video's art direction (2026-11-14): a premium black machine
-  // with a word slot, an upright white card (its table), a gold stamp, its name on a calendar card ──
-  const am = new THREE.Group(); am.position.set(__mAS.x, 0, __mAS.z); g.add(am); U.am = am;
-  const mach = new THREE.Group(); am.add(mach); U.mach = mach;
-  mach.add(rbox(170, 34, 130, '#1f2023', { r: 6, bevel: 1.6, side: '#17181a' }));
-  const slot = rbox(62, 1.6, 36, '#0e0f10', { r: 2 }); slot.position.set(-45, 34, 25); mach.add(slot);
-  const card = new THREE.Group(); card.position.set(-12, 34, -48); card.rotation.x = -.3; mach.add(card);
-  card.add(rbox(152, 112, 5, '#f4f2ec', { r: 6, side: '#dcd9d0' }));
-  U.card = __mFront(146, 106, __mCardDraw, 9); U.card.position.set(0, 56, 2.15); card.add(U.card);
-  const stp = new THREE.Group(); stp.position.set(55, 34, 30); mach.add(stp);
-  { const sb = rbox(42, 8, 42, K.GOLD, { r: 1.5, bevel: .5 }); sb.material = pinMat(); stp.add(sb); }
-  U.plunger = rbox(28, 18, 28, K.GOLD, { r: 1.2, bevel: .4 }); U.plunger.material = pinMat(); U.plunger.position.y = 18; stp.add(U.plunger);
-  const af = __mFront(166, 28, (c, W, H) => { flatCard(c, 30, 3, W - 60, H - 6); txt(c, 'ASSEMBLER', W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .12 }); }); af.position.set(0, 17, 65.15); mach.add(af);
-  U.chute = rbox(196, 3, 42, '#26272b', { r: 2, bevel: .6 }); U.chute.position.set(-40, 0, 128); am.add(U.chute);
-  U.blocks = ['LOAD', 'ADD', 'STORE'].map((w, i) => {
-    const q = new THREE.Group(); q.add(rbox(58, 12, 32, '#f4f2ec', { r: 4, bevel: 1, side: '#dcd9d0' }));
-    const t = ink(56, 30, (c, W, H) => { flatCard(c, 1, 1, W - 2, H - 2); txt(c, w, W / 2, H / 2 + 1, 15, { font: 'cond', weight: 800, col: '#1c1d20', align: 'center', base: 'middle', track: .06 }); }, { ppu: 10, lit: false, state: 1 }); t.position.y = 12.2; q.add(t);
-    q.userData.home = [-105 + i * 64, 3, 128]; q.visible = false; am.add(q); return q;
-  });
-  // the stamp's mouth, where the cells it writes leave from (memcore coordinates)
-  U.mouth = [__mAS.x + 55, 46, __mAS.z + 30];
-  // ── scene 9: the other control unit, a flat drawing always square to the screen, and the dashed arrow to it ──
-  const fam = new THREE.Group(); fam.position.set(__mFAM[0], __mFAM[1], __mFAM[2]); g.add(fam); U.fam = fam;
-  const face = new THREE.Group(); fam.add(face);
-  U.x86 = ink(150, 104, __mX86Draw, { ppu: 14, lit: false, state: null }); U.x86.rotation.x = Math.PI / 2; U.x86.scale.setScalar(__mFAMS); U.x86.castShadow = false; U.x86.userData.flat = true; face.add(U.x86);
-  const q4 = new THREE.Quaternion();
-  U.x86.onBeforeRender = (r, sc, cam) => { fam.updateWorldMatrix(true, false); fam.getWorldQuaternion(q4).invert().multiply(cam.quaternion); face.quaternion.copy(q4); face.updateMatrixWorld(true); };
-  fam.visible = false;
-  const A0 = [__mIRX(3.5), 34, __mIRZ - 26], A1 = [__mFAM[0] - 80 * __mFAMS, __mFAM[1] + 20 * __mFAMS, __mFAM[2] - 18 * __mFAMS];
-  U.dashT = []; for (let i = 0; i <= 28; i++) { const t = i / 28; U.dashT.push([A0[0] + (A1[0] - A0[0]) * t, A0[1] + (A1[1] - A0[1]) * t + Math.sin(Math.PI * t) * 90, A0[2] + (A1[2] - A0[2]) * t]); }
-  U.dash = []; for (let i = 1; i <= 28; i += 2) { const m = __mRod(K.INK, 1.1); __mSetRod(m, U.dashT[i - 1], U.dashT[i]); m.visible = false; g.add(m); U.dash.push(m); }
-  U.dashHd = new THREE.Mesh(__shared('mjhead', () => new THREE.ConeGeometry(4.6, 10, 12)), glow(K.INK)); U.dashHd.userData.flat = true;
-  { const a = U.dashT[27], b = U.dashT[28], L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; U.dashHd.position.set(b[0], b[1], b[2]); U.dashHd.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3((b[0] - a[0]) / L, (b[1] - a[1]) / L, (b[2] - a[2]) / L)); }
-  U.dashHd.visible = false; g.add(U.dashHd);
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = U;
   return g;

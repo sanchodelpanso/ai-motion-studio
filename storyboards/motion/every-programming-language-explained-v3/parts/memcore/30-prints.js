@@ -1,3 +1,5 @@
+// a ring at its alpha (comment 260: outlines fade in and out, never on or off in one frame)
+function __mFade(c, a, f) { a = a == null ? 1 : a; if (a <= .01) return; c.save(); c.globalAlpha = Math.min(1, a); f(); c.restore(); }
 // ── the memory's top print, rows 0x00 … 0x0B (origin at x -638, z -354): names, addresses, the free rows ──
 function __mMemDraw(c, W, H, s) {
   const K = __mK; s = s || {}; const X = (x) => x + 638, Z = (z) => z + 354, prog = s.prog || 4;
@@ -5,7 +7,7 @@ function __mMemDraw(c, W, H, s) {
   c.save(); c.translate(X(-620), Z((__mMZ(0) + __mMZ(3)) / 2)); c.rotate(-Math.PI / 2); txt(c, 'PROGRAM', 0, 1, 14, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .2 }); c.restore();
   for (let i = 0; i < 12; i++) {
     const z = Z(__mMZ(i));
-    if (s.act === i) __mRowRing(c, X(-602), z, 455, s.actCol);
+    if (s.act === i) __mFade(c, s.actA, () => __mRowRing(c, X(-602), z, 455, s.actCol));
     txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: i < prog ? K.LT : K.LTS, align: 'center', base: 'middle' });
     if (i >= prog) {
       // a free row: eight quiet squares, pale, with a thin edge
@@ -13,8 +15,12 @@ function __mMemDraw(c, W, H, s) {
       for (let j = 0; j < 8; j++) { c.beginPath(); c.roundRect(X(__mMX(j)) - 10, z - 10, 20, 20, 3); c.fill(); c.stroke(); }
     }
     if (i < 4 && s.done > i) { c.strokeStyle = K.GRN; c.lineWidth = 4; c.beginPath(); c.moveTo(X(-236), z); c.lineTo(X(-229), z + 7); c.lineTo(X(-216), z - 8); c.stroke(); }
-    // scene 7 on: the row's assembly beside its cells, once it has been read (a person can read them)
-    if (i < 3 && (s.names || 0) > i) txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' });
+    // scene 7 on: the PROGRAM row's assembly beside its cells, typed in as it gets its nickname (nick: how far)
+    if (i < 4 && (s.nick || 0) > i) { const r = Math.min(1, (s.nick - i) / .8); c.save(); c.beginPath(); c.rect(X(-264), z - 15, 150 * r, 30); c.clip(); txt(c, __mWORDS[i], X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' }); c.restore(); }
+    // scene 8: the list's rows filling the free rows show their assembly too (lw)
+    if (i >= 4 && i < prog && (s.lw || 0) > .01) __mFade(c, s.lw, () => txt(c, __mRowWord(i), X(-262), z + 1, 17, { font: 'mono', weight: 700, col: K.LT, base: 'middle' }));
+    // scene 7: one row outlined at a time (a line on the sheet and the row it became)
+    if (s.hr === i) __mFade(c, s.hrA, () => __mRowRing(c, X(-602), z, 455));
   }
   if (s.mc) zoneRing(c, X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7);
 }
@@ -24,15 +30,16 @@ function __mDataDraw(c, W, H, s) {
   c.save(); c.translate(X(-620), H / 2); c.rotate(-Math.PI / 2); txt(c, 'DATA', 0, 1, 14, { font: 'cond', weight: 800, col: K.CREAM, align: 'center', base: 'middle', track: .2 }); c.restore();
   for (let k = 0; k < 4; k++) {
     const z = 16 + k * __mRP;
-    if (s.mark && k === __mLIKES - 12) __mRowRing(c, X(-602), z, 455);
+    if (s.mark && k === __mLIKES - 12) __mFade(c, s.markA, () => __mRowRing(c, X(-602), z, 455));
     txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
   }
   // scene 6: the wrong row ringed red, the row it meant ringed green
   (s.rings || []).forEach(([k, col]) => __mRowRing(c, X(-602), 16 + k * __mRP, 455, col));
-  // the variable as code reads it (comment 205): $likes = 41, its value coral while it changes
-  const z = 16 + (__mLIKES - 12) * __mRP, hot = !!s.pulse;
+  // the variable as code reads it (comment 205): $likes = 41, always in the label's light ink (comment 262: no coral or
+  // red when the store lands; the row's light outline marks it)
+  const z = 16 + (__mLIKES - 12) * __mRP;
   const w = txt(c, '$likes = ', X(-264), z + 1, 16, { font: 'mono', weight: 700, col: K.CREAM, base: 'middle' });
-  txt(c, s.val || '41', X(-264) + w, z + 1, 16, { font: 'mono', weight: 700, col: hot ? K.LED : K.CREAM, base: 'middle' });
+  txt(c, s.val || '41', X(-264) + w, z + 1, 16, { font: 'mono', weight: 700, col: K.CREAM, base: 'middle' });
 }
 // ── the control unit's and the registers' pockets (creator, 2026-11-15: the memory cells' boxes the other way round, cut
 // into the panel), in their top prints' units: each value on a tape on its pocket's floor (tapeDraw), the opcode table on
@@ -49,19 +56,22 @@ function __mCUDraw(c, W, H, s) {
   const K = __mK, P = Object.fromEntries(__mCUPockets().map(p => [p.key, p])); s = s || {};
   txt(c, 'CONTROL UNIT', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   txt(c, 'PROGRAM COUNTER', 15, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
-  if (s.hot === 'pc') zoneRing(c, P.pc.x, P.pc.y, P.pc.w, P.pc.h, P.pc.r, 3);
+  const ra = s.a || null, pcA = ra ? ra.pc : s.hot === 'pc' ? 1 : 0, irA = ra ? ra.ir : s.hot === 'ir' ? 1 : 0, decA = ra ? ra.dec : s.hot === 'dec' ? 1 : 0, srcA = ra ? ra.src : 1;
+  __mFade(c, pcA, () => zoneRing(c, P.pc.x, P.pc.y, P.pc.w, P.pc.h, P.pc.r, 3));
   txt(c, 'INSTRUCTION REGISTER', 148, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   // the register's dark pane is a block under its cells; the print only rings it
-  if (s.hot === 'ir') zoneRing(c, 146, 46, 270, 66, 8, 2);
+  __mFade(c, irA, () => zoneRing(c, 146, 46, 270, 66, 8, 2));
   txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   __mFIELD.forEach(([a, b, col], k) => {
     const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, red = s.red === k, q = P['f' + k];
     c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
     c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
     if (red) { c.beginPath(); c.roundRect(q.x - 3, q.y - 3, q.w + 6, q.h + 6, q.r + 3); c.lineWidth = 3; c.strokeStyle = K.RED; c.stroke(); }
-    else if (s.hot === 'dec' || s.src === k) zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3);
+    else __mFade(c, Math.max(decA, s.src === k ? srcA : 0), () => zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3));
   });
   txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
+  // scene 9: the opcode table outlined (the nicknames belong to this chip's table)
+  if (s.ophi > .01) __mFade(c, s.ophi, () => zoneRing(c, P.op.x, P.op.y, P.op.w, P.op.h, P.op.r, 3));
 }
 // the opcode table on its pocket's floor (origin the pocket's far-left corner): each code as the two cells it is in the
 // register, never as digits; the chosen one ringed
@@ -79,7 +89,7 @@ function __mRegDraw(c, W, H, s) {
   txt(c, 'REGISTERS', 12, 18, 15, { font: 'cond', weight: 800, col: K.LT, base: 'middle', track: .18 });
   __mRGPockets().forEach((q, i) => {
     txt(c, 'R' + i, 30, q.y + q.h / 2 + 1, 22, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle' });
-    if (s.hot === i) zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3);
+    if (s.hot === i) __mFade(c, s.a, () => zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3));
   });
 }
 function __mCPUDraw(c, W, H) {
@@ -102,32 +112,20 @@ function __mStripDraw(base) {
     for (let k = 0; k < n; k++) { const r = base + k, hot = s.h1 > s.h0 && r >= s.h0 && r < s.h1; txt(c, __mHEX(r), 50, k * __mRP + __mRP / 2 + 1, 21, { font: 'mono', weight: 700, col: hot ? __mK.LED : __mK.LT, align: 'center', base: 'middle' }); }
   };
 }
+// the list's assembly beside its cells (scene 8), one strip of 30 rows; rows from 0x80 on are the tail's (they move when
+// two rows are inserted there)
+function __mWordStripDraw(base) {
+  return (c, W, H, s) => {
+    s = s || {}; const n = Math.min(__mNUM, s.n || 0);
+    for (let k = 0; k < n; k++) { const r = base + k; if (r >= __mINS) break; txt(c, __mRowWord(r), 2, k * __mRP + __mRP / 2 + 1, 17, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }); }
+  };
+}
+// the tail: the list from row 0x80 on, as it was written before the two rows went in, n rows of it
+function __mTailDraw(c, W, H, s) {
+  s = s || {}; const n = Math.min(24, s.n || 0);
+  for (let k = 0; k < n; k++) txt(c, __mRowWord(__mINS + k), 2, k * __mRP + __mRP / 2 + 1, 17, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' });
+}
+// the two rows inserted, their assembly
+function __mNewDraw(c) { __mNEWW.forEach((w, r) => txt(c, w, 2, r * __mRP + __mRP / 2 + 1, 17, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' })); }
 // a ring printed round a row of the list (scene 8), its colour its state
 function __mRingDraw(c, W, H, s) { if (!s) return; if (s === __mK.RING) { zoneRing(c, 3, 3, W - 6, H - 6, 5); return; } c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 5); c.lineWidth = 3.5; c.strokeStyle = s; c.stroke(); }
-// the assembler's card: the four words and their two opcode cells, the same table the decoder holds
-function __mCardDraw(c, W, H, s) {
-  // the assembler's table on its white card: each word and the two cells it becomes (2026-11-14: the art direction)
-  const K = __mK; s = s || {};
-  flatCard(c, 0, 0, W, H);
-  __mOPC.forEach(([b, w], i) => {
-    const y = 18 + i * 24, on = s.hot === i;
-    if (on) { c.beginPath(); c.roundRect(6, y - 11, W - 12, 22, 5); c.fillStyle = 'rgba(30,30,30,0.06)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2a2b2e'; c.stroke(); }
-    txt(c, w, 14, y + 1, 17, { font: 'cond', weight: 800, col: '#1c1d20', base: 'middle', track: .06 });
-    for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(W - 48 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? K.ON : K.OFF; c.fill(); }
-  });
-}
-// scene 9: another chip family's control unit, a flat filled drawing turned to the screen: the same eight cells come in,
-// its wires cross to its switches in another order, and its decoder reads noise
-function __mX86Draw(c, W, H, s) {
-  // drawn as this video's control unit is now (2026-11-14): a dark panel, light names, cells blue and black
-  s = s || {}; const K = __mK, hit = !!s.hit, bits = __mBITS[1], perm = [3, 6, 0, 5, 1, 7, 2, 4], xs = (j) => 22 + j * 15.1, RIM = 'rgba(255,255,255,.3)';
-  rr(c, 1, 1, W - 2, H - 2, 6); c.fillStyle = '#232428'; c.fill(); c.lineWidth = 1; c.strokeStyle = '#3a3c41'; c.stroke();
-  for (let j = 0; j < 8; j++) { rr(c, xs(j) - 5, 9, 10, 10, 1.5); c.fillStyle = hit ? (bits[j] === '1' ? K.ON : K.OFF) : '#141517'; c.fill(); c.lineWidth = .6; c.strokeStyle = RIM; c.stroke(); }
-  c.lineWidth = .9;
-  for (let j = 0; j < 8; j++) { const t = perm[j]; c.strokeStyle = hit && bits[j] === '1' ? K.RED : '#7d828a'; c.beginPath(); c.moveTo(xs(j), 20); c.bezierCurveTo(xs(j), 36, xs(t), 40, xs(t), 54); c.stroke(); }
-  for (let t = 0; t < 8; t++) { const j = perm.indexOf(t), on = hit && bits[j] === '1'; rr(c, xs(t) - 5.5, 54, 11, 9, 1.5); c.fillStyle = on ? K.RED : K.OFF; c.fill(); c.lineWidth = .6; c.strokeStyle = RIM; c.stroke(); }
-  // its decoder's read-out, a zone pressed into the panel as this video's are
-  well(c, W / 2 - 34, 67, 68, 18, { r: 3 }); if (hit) txt(c, '#%&?', W / 2, 76.5, 11, { font: 'mono', weight: 700, col: K.RED, align: 'center', base: 'middle' });
-  txt(c, 'CONTROL UNIT', W / 2, 94, 7, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .1 });
-}
-

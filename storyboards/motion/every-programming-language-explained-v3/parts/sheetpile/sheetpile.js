@@ -1,0 +1,47 @@
+// The hand-written pages one like takes (creator's storyboards, 2026-11-15: "your one like takes a few thousand rows"):
+// coding sheets like the one being written, landing one on another into a tall untidy pile. n 0 → 1: from nothing to
+// 140 sheets (about 4,000 rows at 30 a page), the newest still dropping into place; the top sheet shows its rows filled.
+const __pN = 140, __pT = .95, __pW = 250, __pD = 360;
+function __pTop(c, W, D) {
+  txt(c, 'CODING SHEET', 14, 22, 12, { font: 'cond', weight: 700, col: '#6f695d', base: 'middle', track: .22 });
+  c.strokeStyle = '#d3ccbc'; c.lineWidth = .9; c.beginPath(); c.moveTo(10, 33); c.lineTo(W - 10, 33); c.stroke();
+  const r = rng(77);
+  for (let i = 0; i < 9; i++) {
+    const y = 52 + i * 34;
+    c.strokeStyle = '#e6e0d3'; c.lineWidth = .8; c.beginPath(); c.moveTo(10, y + 17); c.lineTo(W - 10, y + 17); c.stroke();
+    for (let j = 0; j < 8; j++) {
+      const x = 66 + 22 * j; c.strokeStyle = '#9b9384'; c.lineWidth = 1.1; c.beginPath(); c.roundRect(x - 8.5, y - 8.5, 17, 17, 1.5); c.stroke();
+      if (r() < .45) { c.fillStyle = 'rgba(31,32,35,.95)'; c.fillRect(x - 7.4, y - 7.4, 14.8, 14.8); }
+    }
+  }
+}
+function build(p) {
+  const g = new THREE.Group(), U = {};
+  const geo = __shared('pileSheet', () => new THREE.BoxGeometry(__pW, __pT, __pD).translate(0, __pT / 2, 0));
+  U.inst = new THREE.InstancedMesh(geo, mat('#ffffff').clone(), __pN); U.inst.castShadow = true; U.inst.receiveShadow = true;
+  const r = rng(4021), o = new THREE.Object3D(), cols = ['#f2ede2', '#e9e2d4', '#efe9dd', '#e4dccc'];
+  U.pose = [];
+  for (let i = 0; i < __pN; i++) { U.pose.push([(r() - .5) * 9, (r() - .5) * 9, (r() - .5) * .07]); U.inst.setColorAt(i, new THREE.Color(cols[Math.floor(r() * 4)])); }
+  U.o = o; U.inst.count = 0; U.inst.frustumCulled = false; g.add(U.inst);
+  U.top = ink(__pW - 2, __pD - 2, __pTop, { ppu: 5, lit: true, state: 1 }); U.top.visible = false; g.add(U.top);
+  U.last = -1;
+  g.userData = U;
+  return g;
+}
+function update(g, p, ch) {
+  const U = g.userData, n = Math.max(0, Math.min(1, ch.n ?? 0)) * __pN, full = Math.floor(n), f = n - full;
+  const cnt = Math.min(__pN, full + (f > .001 ? 1 : 0)), key = Math.round(n * 50);
+  if (key !== U.last) {
+    U.last = key;
+    for (let i = 0; i < cnt; i++) {
+      const [dx, dz, a] = U.pose[i], drop = i === full ? (1 - f * f) * 46 : 0;
+      U.o.position.set(dx, i * __pT + drop, dz); U.o.rotation.set(0, a, 0); U.o.updateMatrix(); U.inst.setMatrixAt(i, U.o.matrix);
+    }
+    U.inst.count = cnt; U.inst.instanceMatrix.needsUpdate = true; if (U.inst.instanceColor) U.inst.instanceColor.needsUpdate = true;
+  }
+  U.inst.visible = cnt > 0;
+  // the print on whichever sheet lies on top, settled
+  const topI = Math.max(0, full - 1);
+  U.top.visible = full >= 1;
+  if (U.top.visible) { const [dx, dz, a] = U.pose[topI]; U.top.position.set(dx, (topI + 1) * __pT + .05, dz); U.top.rotation.y = a; }
+}
