@@ -108,6 +108,50 @@ const ADD = { RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, G
 export const compile3D = (source: string) => new Function('THREE', 'LINES', 'MODELS', 'ADD', source)(THREE, LINES, MODELS, ADD) as Compiled3D;
 
 interface Built { obj: THREE.Object3D; key: string; alpha: number }
+
+/**
+ * The 'dispose' listeners a renderer hung on what it drew. Three.js hangs one on every geometry, material, texture and
+ * render target a renderer draws, and the listener holds the whole renderer: its context, its canvas, the objects of
+ * its last frame. What is shared is never disposed (three's own DFG_LUT that every standard material samples, a look's
+ * shared materials and geometries, the texture files), so renderer.dispose() let nothing go: every world built since
+ * the page opened stayed, one more for each 3D take fetched again after a save, until the page counted ~10 GB of
+ * canvases and spent seven cores collecting garbage that never freed. Each renderer notes the listeners added while it
+ * draws, and takes them off when it is let go.
+ */
+type Held = [WeakRef<THREE.EventDispatcher>, (e: unknown) => void][];
+type Listening = (type: string, listener: (e: unknown) => void) => void;
+const noting: { into: Held | null } = ((globalThis as { __disposeListeners?: { into: Held | null } }).__disposeListeners ??= (() => {
+  // installed once a page, not again on each hot update of this module
+  const h: { into: Held | null } = { into: null }, proto = THREE.EventDispatcher.prototype as unknown as { addEventListener: Listening };
+  const add = proto.addEventListener;
+  proto.addEventListener = function (this: THREE.EventDispatcher, type, listener) {
+    if (h.into && type === 'dispose') h.into.push([new WeakRef(this), listener]);
+    return add.call(this, type, listener);
+  };
+  return h;
+})());
+function noteListeners(renderer: THREE.WebGLRenderer, held: Held) {
+  let prune = 512;
+  const r = renderer as unknown as Record<string, (...a: unknown[]) => unknown>;
+  for (const k of ['render', 'compile', 'setRenderTarget', 'initTexture', 'initRenderTarget']) {
+    const f = r[k];
+    if (typeof f !== 'function') continue;
+    r[k] = function (this: unknown, ...a: unknown[]) {
+      const was = noting.into;
+      noting.into = held;
+      try { return f.apply(this, a); }
+      finally {
+        noting.into = was;
+        // parts built and let go while the world plays leave notes of things gone
+        if (held.length > prune) { const alive = held.filter(([t]) => t.deref()); held.length = 0; held.push(...alive); prune = Math.max(512, held.length * 2); }
+      }
+    };
+  }
+}
+const takeOff = (held: Held) => { for (const [t, fn] of held) t.deref()?.removeEventListener('dispose', fn); held.length = 0; };
+/** A world dropped without dispose() (a still renderer of a look no longer used) lets go of its listeners and context. */
+const dropped = new FinalizationRegistry<{ renderer: THREE.WebGLRenderer; held: Held }>(({ renderer, held }) => { takeOff(held); renderer.dispose(); renderer.forceContextLoss(); });
+
 /**
  * How sharp a world is drawn. Its canvas is the size of the canvas it is laid into (the player's pixels, an export's
  * frame), never wider than `max`; when `supersample` times that still fits in `max`, it is drawn that many times larger
@@ -128,6 +172,8 @@ export class Renderer3D {
   /** The camera the last frame was drawn with. */
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera = this.perspective;
   private built = new Map<string, Built>();
+  /** The 'dispose' listeners its renderer hung on what it drew, taken off when it is let go (see noteListeners). */
+  private readonly held: Held = [];
 
   /** The frame in frame px, [width, height] (StoryboardDoc.frame): what draw lays the world into and rectOf measures in. */
   readonly framePx: [number, number];
@@ -135,6 +181,8 @@ export class Renderer3D {
   constructor(readonly canvas: HTMLCanvasElement, private compiled: Compiled3D, frame: [number, number] = [1600, 900]) {
     this.framePx = frame;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    noteListeners(this.renderer, this.held);
+    dropped.register(this, { renderer: this.renderer, held: this.held }, this);
     this.renderer.setSize(canvas.width, canvas.height, false);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;   // soft already (PCFSoftShadowMap is deprecated since r182)
@@ -336,6 +384,8 @@ export class Renderer3D {
     for (const b of this.built.values()) dispose(b.obj);
     this.built.clear();
     this.renderer.dispose();
+    takeOff(this.held);
+    dropped.unregister(this);
   }
 }
 
