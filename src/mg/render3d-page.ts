@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import type { SpecimenResult } from './render-page.ts';
 import { Renderer3D, compile3D, look3dSource, modelsLoading, modelsReady } from './render3d.ts';
 import type { Overlay3D } from './source3d.ts';
+import { planOf, type Plan3D } from './plan3d.ts';
 import { solveTiming } from './time.ts';
 import { loadAssetImages } from '../storyboard/asset-images.ts';
 import type { StoryAsset } from '../storyboard/types.ts';
@@ -22,17 +23,19 @@ export interface Frames3DInput {
   overlay?: Overlay3D;
   /** Also say where each node shows in each frame (frame px). */
   rects?: boolean;
+  /** Also the plan from straight above of each frame (plan3d.ts): parts' footprints, overlaps, overhangs, measured. */
+  plan?: boolean;
   /** The frame in frame px, [width, height] (StoryboardDoc.frame): 1600 × 900 when left out. */
   frame?: [number, number];
 }
-export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number] }[] }
+export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number] }[]; plan?: Plan3D }
 /** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
 export interface Specimen3DInput { style: string; codes: ComponentCode[]; type: string; def: ComponentDef; samples: { label: string; params: Record<string, Value> }[] }
 declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]>; specimens(input: Specimen3DInput): Promise<SpecimenResult> } } }
 
 window.__mg3d = {
   ready: true,
-  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, frame = [1600, 900] }) {
+  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, plan, frame = [1600, 900] }) {
     if (assets) await loadAssetImages({ assets });
     const canvas = document.createElement('canvas'), out = document.createElement('canvas');
     canvas.width = out.width = width; canvas.height = out.height = height;
@@ -52,7 +55,9 @@ window.__mg3d = {
           if (modelsLoading()) { await modelsReady(); c.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0); r.draw(c, state); }
           r.renderer.getContext().finish();
           const ms = performance.now() - a;
-          shots.push({ t, ms, jpeg: out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }) });
+          let planned: Plan3D | undefined;
+          if (plan) try { planned = planOf(r); } catch (e) { planned = { jpeg: '', text: `The plan from above failed: ${(e as Error).message}` }; }
+          shots.push({ t, ms, jpeg: out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }), ...(planned && { plan: planned }) });
         } catch (e) { shots.push({ t, ms: 0, jpeg: '', error: (e as Error).message }); }
       }
       return shots;

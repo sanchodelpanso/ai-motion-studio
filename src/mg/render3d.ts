@@ -318,6 +318,17 @@ export class Renderer3D {
     return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), hit) ? [hit.x, hit.z] : null;
   }
 
+  /** Each node the last frame placed and shows, with what it built: for the plan from above (plan3d.ts). */
+  shown(): { id: string; type: string; obj: THREE.Object3D }[] {
+    const out: { id: string; type: string; obj: THREE.Object3D }[] = [];
+    for (const [id, b] of this.built) {
+      let seen = !!b.obj.parent;
+      for (let o: THREE.Object3D | null = b.obj; o && seen; o = o.parent) seen = o.visible;
+      if (seen) out.push({ id, type: b.key.slice(0, b.key.indexOf('|')), obj: b.obj });
+    }
+    return out;
+  }
+
   /** The object built for a node, once a frame has placed it. */
   objectOf(id: string): THREE.Object3D | undefined { return this.built.get(id)?.obj; }
 

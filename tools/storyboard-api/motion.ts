@@ -63,7 +63,9 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         returned as {probe: <its value as text>}, nothing saved
  *   POST  /api/storyboards/<name>/motion/<key>/frames     {times?, width?}: a take drawn as the players draw it, at those
  *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}],
- *                                                         warnings?}: warnings name parts drawn with their last good code
+ *                                                         warnings?}: warnings name parts drawn with their last good code;
+ *                                                         rects: true adds each node's place, plan: true (3D) the plan
+ *                                                         from straight above, {jpeg, text} (src/mg/plan3d.ts)
  *   POST  /api/storyboards/<name>/motion/<key>/blender-frame  {t, engine: cycles | eevee}: one frame of a 3D take rendered
  *                                                         in Blender (scripts/model-trip/render-take.ts, its own folder
  *                                                         under renders/model-trip/<board>/frames): {url, seconds}; one at
@@ -621,12 +623,12 @@ export const motionRoutes: Routes = async (req, res, url) => {
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     const board = decodeURIComponent(fr[1]), key = decodeURIComponent(fr[2]), doc = await readStoryboard(board), motion = await readMotion(board), seq = motion?.sequences[key];
     if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
-    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown; plan?: unknown };
     const times = Array.isArray(body.times) && body.times.length ? body.times.filter((t): t is number => typeof t === 'number' && t >= 0).slice(0, 12) : settledMoments(doc, seq);
     const width = typeof body.width === 'number' ? Math.max(320, Math.min(1600, body.width)) : 960;
-    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true });
+    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true });
     const warnings = codeFallbacks(board);
-    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }) })), ...(warnings.length && { warnings }) });
+    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }) })), ...(warnings.length && { warnings }) });
   }
   // One frame of a 3D take in Blender, Cycles or EEVEE (the round trip's render-take, one frame long, in a folder of its own)
   const bf = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/blender-frame$/.exec(url);
