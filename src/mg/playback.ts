@@ -12,7 +12,8 @@ import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
 import { Renderer3D, compile3D, onModelLanded } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
-import type { ComponentDef, MotionPart, Sequence } from './types.ts';
+import type { ComponentDef, LookPatch, MotionPart, Sequence } from './types.ts';
+import { lookPatchSource } from './source3d.ts';
 import { paintPlaceholder } from './placeholder.ts';
 import { paintWireframe, paintWorld3d } from './wireframe.ts';
 
@@ -60,9 +61,32 @@ const listeners = new Set<() => void>();
 export const motionGeneration = () => generation;
 export function onMotionPlayback(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
 
+/**
+ * A turn of the 3D look tried on a board's scenes and not kept (the player's light knobs): its knobs and palette run
+ * after the look's code, before anything is built, in every 3D take of the board. Null goes back to the look as kept.
+ */
+const trials = new Map<string, LookPatch>();
+const tried = (board: string | undefined, source: string) => {
+  const patch = board ? trials.get(board) : undefined, at = source.lastIndexOf('return { components: __components');
+  return patch && at >= 0 ? source.slice(0, at) + lookPatchSource(patch) + source.slice(at) : source;
+};
+export function setLookTrial(board: string, patch: LookPatch | null) {
+  if (patch) trials.set(board, patch); else if (!trials.delete(board)) return;
+  const had = boards.get(board);
+  if (!had || had === 'loading') return;
+  // each 3D take compiled again with it (its world is built anew when next drawn); 2D takes have no light to turn
+  for (const [id, sc] of had.scenes) {
+    if (sc.played.seq.dim !== '3d') continue;
+    try { const next = motionScene3d(sc.played, board); sc.release?.(); had.scenes.set(id, next); }
+    catch (e) { console.warn(`[motion graph] ${sc.played.key} does not compile with the look tried: ${(e as Error).message}`); }
+  }
+  generation++;
+  listeners.forEach(fn => fn());
+}
+
 /** A take as a scene the players draw: each frame is its graph evaluated at that second on the voice. */
-export function motionScene(p: PlayedScene): MotionScene {
-  if (p.seq.dim === '3d') return motionScene3d(p);
+export function motionScene(p: PlayedScene, board?: string): MotionScene {
+  if (p.seq.dim === '3d') return motionScene3d(p, board);
   const made = compileComponents(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
   let now = { seq: p.seq, timing };
   const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), made, {
@@ -91,8 +115,8 @@ const MAX_WORLDS = 6;
  * A 3D take as a scene the players draw (MG-19): its world built and drawn by Three.js on a canvas of its own, which
  * each frame is laid into the player's frame, its labels over it, opening on its transition in (opening).
  */
-function motionScene3d(p: PlayedScene): MotionScene {
-  const compiled = compile3D(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
+function motionScene3d(p: PlayedScene, board?: string): MotionScene {
+  const compiled = compile3D(tried(board, p.source)), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
   const frame: [number, number] = p.frame ?? [1600, 900];
   // Its world is built when it is first drawn, and let go when other worlds have been drawn since: a browser keeps
   // only about 16 WebGL contexts, and a video of many 3D scenes would lose its first worlds to its last.
@@ -151,7 +175,7 @@ async function fetchPlayback(board: string, since: number) {
     const res = await fetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`);
     const body = res.ok ? await res.json() as { scenes: PlayedScene[] } : { scenes: [] };
     for (const p of body.scenes) {
-      try { scenes.set(p.scene, motionScene(p)); } catch (e) { console.warn(`[motion graph] ${p.key} does not compile: ${(e as Error).message}`); }
+      try { scenes.set(p.scene, motionScene(p, board)); } catch (e) { console.warn(`[motion graph] ${p.key} does not compile: ${(e as Error).message}`); }
     }
   } catch { /* no API here: the scenes play as before */ }
   const before = boards.get(board);
