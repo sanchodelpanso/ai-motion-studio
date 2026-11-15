@@ -23,6 +23,7 @@ import { listLibraryLooks } from '../look-library-store.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
 import { applyStillParts, makeStill, stillCode, type StillRequest } from '../motion/still3d.ts';
 import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
+import { scanJumps } from '../motion/pops.ts';
 import { addLocalType, applyLook, copyTake, newBoardType, ownLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
 import { during } from '../activity.ts';
 import { codePart } from '../chat/code-read.ts';
@@ -66,6 +67,9 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         warnings?}: warnings name parts drawn with their last good code;
  *                                                         rects: true adds each node's place, plan: true (3D) the plan
  *                                                         from straight above, {jpeg, text} (src/mg/plan3d.ts)
+ *   POST  /api/storyboards/<name>/motion/<key>/jumps      {scene?}: where that scene of the take jumps (part of the frame
+ *                                                         changing within one frame at a point of its graph): {points,
+ *                                                         jumps: [{t, box, nodes, causes, size}], sheet, text}
  *   POST  /api/storyboards/<name>/motion/<key>/blender-frame  {t, engine: cycles | eevee}: one frame of a 3D take rendered
  *                                                         in Blender (scripts/model-trip/render-take.ts, its own folder
  *                                                         under renders/model-trip/<board>/frames): {url, seconds}; one at
@@ -629,6 +633,18 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true });
     const warnings = codeFallbacks(board);
     return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }) })), ...(warnings.length && { warnings }) });
+  }
+  // Where a scene of a take jumps: part of the frame changing within one frame at a point of its graph (motion/pops.ts)
+  const ju = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/jumps$/.exec(url);
+  if (ju) {
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const board = decodeURIComponent(ju[1]), key = decodeURIComponent(ju[2]), doc = await readStoryboard(board), motion = await readMotion(board), seq = motion?.sequences[key];
+    if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
+    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown };
+    const scene = typeof body.scene === 'string' ? body.scene : seq.scene;
+    if (!(seq.span ?? [seq.scene]).includes(scene)) return reply(res, 400, { error: `${key} does not play ${scene}.` });
+    const { defs } = await componentsOf(board, motion);
+    return reply(res, 200, await scanJumps(doc, motion, key, defs, scene));
   }
   // One frame of a 3D take in Blender, Cycles or EEVEE (the round trip's render-take, one frame long, in a folder of its own)
   const bf = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/blender-frame$/.exec(url);

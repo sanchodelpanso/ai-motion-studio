@@ -454,13 +454,14 @@ function createServer() {
       stretch: z.object({ from: z.number().min(0).max(600), to: z.number().min(0).max(600), count: z.number().int().min(2).max(MAX_LOOK).optional() }).optional(),
       cut: z.boolean().optional(), look: z.string().max(80).optional(),
       key: z.string().max(120).optional().describe('On a storyboard made as a motion graph: the take to look at ("<scene>@<take>"); left out, the take the scene plays in the video.'),
+      jumps: z.boolean().optional().describe('On a motion graph, instead of the frames: where the scene jumps, measured at every point of its graph where something starts, ends, lands on a key or crosses a whole number (a jump: part of the frame changing within one frame, 1/24 s, while the frames either side hold still: something popping in or out, a value snapping), each with what happens in the graph there, and a sheet of each as the frame before and the frame after. Still stretches and smooth transitions are skipped: they are not jumps.'),
       plan: z.boolean().optional().describe('On a 3D take, instead of the frames: the plan from straight above at those moments (at most 4; left out, its last settled one): each part\'s own shape from above, its footprint outlined and named, what parts stand on shaded by height, red where parts overlap, orange where a part runs past the edge of what it stands on; with the same measured in words, and the room each crowded surface needs for what stands on it set apart. For whether things fit and keep clear of each other, which the camera\'s frames hide.'),
       part: z.string().max(80).optional().describe('On a motion graph, instead of the scene: one of its parts (a type) on its specimen sheet, and held up to the creator\'s picture: beside the area of it the part\'s "// ref:" line names (or ref), at the same height, then laid over it, under a grid of tenths, with the main colours of each and their hex. key: a take\'s own copy of it.'),
       ref: z.object({ image: z.string().regex(/^img-[a-z0-9-]{4,40}$/), area: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), w: z.number().min(0.5).max(100), h: z.number().min(0.5).max(100) }).optional() }).optional()
         .describe('With part: the picture to hold it up to instead (one of this chat\'s, img-…, such as a comment\'s "How it should look"), and the area of it in percent (whole when left out).'),
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan }) => {
+  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan, jumps }) => {
     try {
       if (part) {
         let picture: { b64: string; mime: string; name: string; area?: number[] } | undefined;
@@ -491,6 +492,11 @@ function createServer() {
           const { settledMoments } = await import('../tools/motion/frames.ts');
           const mine = settledMoments(doc, seq, 48).filter(t => t >= off && t < off + d).map(t => r1(t - off));
           at = mine.length > 6 ? Array.from({ length: 6 }, (_v: unknown, k: number) => mine[Math.round(k * (mine.length - 1) / 5)]) : mine.length ? mine : [d * 0.2, d * 0.6, d * 0.95].map(r1);
+        }
+        if (jumps) {
+          const got = await api<{ text: string; sheet: string | null }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/jumps`, { scene });
+          const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}.\n${got.text}`;
+          return done(text(said), ...(got.sheet ? [{ type: 'image' as const, data: got.sheet.replace(/^data:image\/\w+;base64,/, ''), mimeType: 'image/jpeg' }] : []));
         }
         if (plan) {
           if (seq.dim !== '3d') return fail(`${take} is a 2D take: the plan from above is for 3D takes.`);
