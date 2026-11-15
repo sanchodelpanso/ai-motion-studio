@@ -1,0 +1,22 @@
+{
+  "name": "Programming Languages v3",
+  "about": "Every Programming Language Explained, v3 (One Like): the studio finish of 2026-11-14 on the teardown look. One black PCB for every board, a bit at rest cobalt, coral the like and what happens now, teal the network; key light -55/36.",
+  "look": "teardown",
+  "tokens": {
+    "role": {
+      "paper": { "color": "#ece7dc" },
+      "case": { "color": "graphite.500" },
+      "panel": { "color": "graphite.700" },
+      "on": { "color": "coral.500", "material": "glow" },
+      "bit1": { "color": "cobalt.550" },
+      "boardMemory": { "color": "graphite.900", "material": "pcb" }
+    },
+    "material": {
+      "satin": { "kind": "standard", "rough": 0.42, "metal": 0.04, "env": 0 },
+      "satinDark": { "kind": "physical", "rough": 0.46, "metal": 0.12, "clearcoat": 0.55, "clearcoatRough": 0.32, "env": 0 },
+      "glow": { "kind": "standard", "rough": 0.38, "metal": 0, "env": 0, "emissive": 0.45 }
+    },
+    "type": { "font": "roboto" },
+    "light": { "keyYaw": -55, "keyPitch": 36, "key": 3.0, "keyColor": "#fffaf0", "room": "#f3ead9", "roomK": 0.55, "paper": "#ece7dc" }
+  }
+}

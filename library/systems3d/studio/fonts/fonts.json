@@ -1,0 +1,65 @@
+{
+  "about": "The type the system can draw, each font as four faces: label (tags, names on parts: capitals, medium), strong (a chip's marking, a word that must carry), numeral (values, clocks, big figures: tabular), code (lines of code). bake.py turns each into ../glyphs/<font>.json. The font files are open (OFL) and not kept here: Google Fonts' repository (github.com/google/fonts, ofl/<family>) and the app's @fontsource packages.",
+  "fonts": {
+    "mona": {
+      "name": "Mona Sans + JetBrains Mono",
+      "about": "GitHub's grotesque with a width axis: semi-condensed for labels, condensed heavy for figures. Modern, precise, premium hardware.",
+      "faces": {
+        "label": { "file": "MonaSans[wdth,wght].ttf", "at": { "wdth": 87.5, "wght": 500 } },
+        "strong": { "file": "MonaSans[wdth,wght].ttf", "at": { "wdth": 87.5, "wght": 700 } },
+        "numeral": { "file": "MonaSans[wdth,wght].ttf", "at": { "wdth": 75, "wght": 800 } },
+        "code": { "file": "JetBrainsMono[wght].ttf", "at": { "wght": 500 } }
+      }
+    },
+    "plex": {
+      "name": "IBM Plex Sans + Plex Mono",
+      "about": "IBM's engineering family at its condensed width: a technical manual's voice, with a mono of the same family.",
+      "faces": {
+        "label": { "file": "IBMPlexSans[wdth,wght].ttf", "at": { "wdth": 85, "wght": 500 } },
+        "strong": { "file": "IBMPlexSans[wdth,wght].ttf", "at": { "wdth": 85, "wght": 700 } },
+        "numeral": { "file": "IBMPlexSans[wdth,wght].ttf", "at": { "wdth": 85, "wght": 700 } },
+        "code": { "file": "IBMPlexMono-Medium.ttf" }
+      }
+    },
+    "barlow": {
+      "name": "Barlow + JetBrains Mono",
+      "about": "A DIN-like grotesque (road signs, panel lettering): semi-condensed labels, condensed bold figures. Industrial, the lettering on real hardware.",
+      "faces": {
+        "label": { "file": "BarlowSemiCondensed-Medium.ttf" },
+        "strong": { "file": "BarlowSemiCondensed-Bold.ttf" },
+        "numeral": { "file": "BarlowCondensed-Bold.ttf" },
+        "code": { "file": "JetBrainsMono[wght].ttf", "at": { "wght": 500 } }
+      }
+    },
+    "inter": {
+      "name": "Inter Tight + Geist Mono",
+      "about": "Swiss neutral, tightly spaced, close to the system type of phones and laptops; Geist Mono for code.",
+      "faces": {
+        "label": { "file": "InterTight[wght].ttf", "at": { "wght": 500 } },
+        "strong": { "file": "InterTight[wght].ttf", "at": { "wght": 700 } },
+        "numeral": { "file": "InterTight[wght].ttf", "at": { "wght": 700 } },
+        "code": { "file": "GeistMono[wght].ttf", "at": { "wght": 500 } }
+      }
+    },
+    "archivo": {
+      "name": "Archivo + DM Mono (memory video now)",
+      "about": "What the memory video draws today (scripts/memory/glyphs.py): Archivo semi-condensed, extra-condensed heavy figures.",
+      "faces": {
+        "label": { "file": "archivo-latin-wdth-normal.woff2", "at": { "wdth": 87.5, "wght": 500 } },
+        "strong": { "file": "archivo-latin-wdth-normal.woff2", "at": { "wdth": 87.5, "wght": 700 } },
+        "numeral": { "file": "archivo-latin-wdth-normal.woff2", "at": { "wdth": 62.5, "wght": 800 } },
+        "code": { "file": "dm-mono-latin-500-normal.woff2" }
+      }
+    },
+    "roboto": {
+      "name": "Roboto Condensed + DM Mono (v3 now)",
+      "about": "What Programming Languages v3 draws today (web fonts through canvas): Roboto Condensed, DM Mono.",
+      "faces": {
+        "label": { "file": "roboto-condensed-latin-500-normal.woff2" },
+        "strong": { "file": "roboto-condensed-latin-700-normal.woff2" },
+        "numeral": { "file": "roboto-condensed-latin-800-normal.woff2" },
+        "code": { "file": "dm-mono-latin-500-normal.woff2" }
+      }
+    }
+  }
+}

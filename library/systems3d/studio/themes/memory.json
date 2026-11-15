@@ -1,0 +1,24 @@
+{
+  "name": "Computer Memory",
+  "about": "Every Type of Computer Memory Explained on the cream-studio look: cobalt means memory itself (memory boards cobalt, logic boards charcoal), coral the bit, charge and data on the move, a one coral and a zero dark; one low warm key from the left (-100/38), warm room, vignette.",
+  "look": "cream-studio",
+  "tokens": {
+    "role": {
+      "paper": { "color": "#ece8df" },
+      "card": { "color": "#f7f5f0", "material": "ceramic" },
+      "ink": { "color": "ink.900" },
+      "on": { "color": "#ef5c42", "material": "glow" },
+      "boardMemory": { "color": "cobalt.500", "material": "pcb" },
+      "memory": { "color": "cobalt.500" },
+      "bit1": { "color": "#ef5c42", "material": "glow" },
+      "contact": { "color": "#d6b25e", "material": "gold" }
+    },
+    "material": {
+      "satin": { "kind": "standard", "rough": 0.5, "metal": 0.02, "env": 0.6 },
+      "satinDark": { "kind": "physical", "rough": 0.5, "metal": 0.1, "clearcoat": 0.45, "clearcoatRough": 0.35, "env": 0.8 },
+      "pcb": { "kind": "physical", "rough": 0.4, "metal": 0.1, "clearcoat": 0.4, "clearcoatRough": 0.3, "env": 0.8, "bump": 0.9, "tile": 120 }
+    },
+    "type": { "font": "archivo" },
+    "light": { "keyYaw": -100, "keyPitch": 38, "key": 3.2, "keyColor": "#fffbf4", "room": "#f6ead8", "roomK": 0.6, "paper": "#ece8df" }
+  }
+}

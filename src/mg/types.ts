@@ -72,6 +72,9 @@ export interface VectorDef { file: string; from: string; area?: [number, number,
  * outlines in the part's own units, kept in dir; type: the part drawn from it, held up to the same regions when it changes.
  */
 export interface MeasureDef { dir: string; from: string; area?: [number, number, number, number]; type?: string; box: [number, number]; size: [number, number]; regions: number; at: number }
+/** A 3D design system a 3D look is used with (library/systems3d/<id>, tools/motion/systems3d.ts) and the video's theme of it. */
+export interface SystemRef { id: string; theme?: string }
+
 export interface LookPatch { palette?: Record<string, string>; tune?: Record<string, number | string>; code?: string }
 
 /** Who wrote something (an agent's take, a type's code), when, and what its model calls used: tokens, and the estimate at API prices. */
@@ -232,12 +235,12 @@ export interface MotionDoc {
    * The look the components' code is written in: one of the board's (its looks2d id), a library look at a version, or a
    * 3D look (dim "3d": library/looks3d/<library>), whose scenes are 3D worlds.
    */
-  look: string | { library: string; version: string; dim?: '3d' };
+  look: string | { library: string; version: string; dim?: '3d'; system?: SystemRef };
   /**
    * The 3D look its 3D scenes are made in, on a board whose approach mixes 2D and 3D (MG-20): `look` is then its 2D
    * look, and a sequence with dim "3d" is drawn in this one.
    */
-  look3d?: { library: string; version: string; dim: '3d' };
+  look3d?: { library: string; version: string; dim: '3d'; system?: SystemRef };
   /** The components its scenes place: their vocabulary, and their code in the look once the component job wrote it. */
   components: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] }; made?: Made }>;
   sequences: Record<string, Sequence>;

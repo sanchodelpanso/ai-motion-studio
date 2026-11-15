@@ -1,0 +1,34 @@
+{
+  "about": "The system's catalogue (its Storybook): each page a component in this folder, drawn on the paper of each theme's own video in that video's look and light (scripts/system-catalogue.ts), never written into either board. Cameras: orbit [target x, y, z, yaw°, pitch°, distance, lens°].",
+  "themes": {
+    "v3": {
+      "board": "every-programming-language-explained-v3"
+    },
+    "memory": {
+      "board": "every-type-of-computer-memory-explained"
+    }
+  },
+  "pages": {
+    "ds-materials": {
+      "about": "materials and colours by role",
+      "orbit": [-30, 0, 0, 12, 52, 690, 24]
+    },
+    "ds-hardware": {
+      "about": "boards, chips, small parts, gold",
+      "orbit": [10, 0, 0, 22, 44, 560, 24]
+    },
+    "ds-info": {
+      "about": "tags, readouts, bits, highlight",
+      "orbit": [-25, 10, 0, 18, 42, 500, 24]
+    },
+    "ds-states": {
+      "about": "rest, pale, show, glow, ghost, alert",
+      "orbit": [20, 0, 8, 10, 44, 720, 24]
+    },
+    "ds-type": {
+      "about": "every baked font in the four faces",
+      "orbit": [0, 0, 0, 0, 89, 740, 24],
+      "fonts": ["mona", "plex", "barlow", "inter", "archivo", "roboto"]
+    }
+  }
+}
