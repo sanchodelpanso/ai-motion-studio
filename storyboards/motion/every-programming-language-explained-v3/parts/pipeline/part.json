@@ -1,0 +1,20 @@
+{
+ "$name": "pipeline",
+ "about": "Chapter 7's frozen data and pipeline (scene 31): the logos of JavaScript, Rust and Swift with HASKELL; a box and two runners, one changing it in place and the other tripping on it (red, a cross); the list of likes in a frame locking with a small padlock; three stages FILTER → MAP → SUM taking a fresh copy through to one result while the list never changes.",
+ "size": [620,240],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"1 → 0 everything fades away together"},
+  "logos": {"kind":"progress","default":0,"about":"0 → 1 the logos and HASKELL come in"},
+  "trip": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the box and two runners: one changes it, the other trips (red, a cross)"
+  },
+  "lock": {"kind":"progress","default":0,"about":"0 → 1 the list comes in and its padlock closes"},
+  "pipe": {"kind":"progress","default":0,"about":"0 → 1 the three stages come up"},
+  "flow": {"kind":"progress","default":0,"about":"0 → 1 a fresh copy rides through the stages and the result comes out"}
+ },
+ "code": {"file":"parts/pipeline/pipeline.js"},
+ "made": {"by":"hand","at":1794820300000}
+}

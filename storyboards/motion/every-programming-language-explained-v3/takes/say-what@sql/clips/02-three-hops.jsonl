@@ -1,0 +1,9 @@
+{"id":"db-wake","target":"db","verb":"drive","channel":"wake","from":0,"to":1,"start":{"scene":"three-hops","part":"p3301","word":6,"said":"C++,","lead":0.6,"at":21.426},"length":5,"ease":"eio","by":"hand"}
+{"id":"db-hops","target":"db","verb":"drive","channel":"hops","from":0,"to":3,"start":{"scene":"three-hops","part":"p3302","word":9,"said":"hops","at":28.65},"length":3.6,"ease":"linear","by":"hand"}
+{"id":"db-lock","target":"db","verb":"drive","channel":"lock","from":0,"to":1,"start":{"scene":"three-hops","part":"p3302","word":21,"said":"locking","at":33.537},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"db-pass","target":"db","verb":"drive","channel":"pass","from":0,"to":2,"start":{"scene":"three-hops","part":"p3302","word":28,"said":"two","at":36.04},"length":1.6,"ease":"linear","by":"hand"}
+{"id":"db-done","target":"db","verb":"drive","channel":"done","from":0,"to":1,"start":{"scene":"three-hops","part":"p3302","word":31,"said":"collide.","at":37.042},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"cam-stack8","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[159,185,-137,75,28,1550,14],"eio"]],"start":{"scene":"three-hops","part":"p3303","word":1,"said":"declared","at":38.124},"length":2,"by":"hand"}
+{"id":"sq-on","target":"sql-card","verb":"drive","channel":"on","from":0,"to":1,"start":{"after":"cam-stack8","gap":-0.6},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"sq-gives","target":"sql-card","verb":"drive","channel":"gives","from":0,"to":1,"start":{"after":"sq-on","gap":0.1},"length":0.7,"ease":"eio","by":"hand"}
+{"id":"sq-costs","target":"sql-card","verb":"drive","channel":"costs","from":0,"to":1,"start":{"after":"sq-gives","gap":0.1},"length":0.7,"ease":"eio","by":"hand"}

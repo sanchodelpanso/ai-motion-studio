@@ -1,0 +1,256 @@
+{
+ "$name": "ships-as-text@js",
+ "scene": "ships-as-text",
+ "span": [
+  "ships-as-text",
+  "hot-loop",
+  "four-eleven",
+  "pipelines"
+ ],
+ "length": 91.128,
+ "dim": "3d",
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
+ "look": {
+  "tune": {
+   "ao": 0
+  }
+ },
+ "carry": {
+  "from": "two-at-once@rust",
+  "ids": [
+   "memcore",
+   "gates",
+   "cpu2",
+   "compiler",
+   "tower",
+   "phone",
+   "sheet",
+   "bc",
+   "dc",
+   "go",
+   "rust-card",
+   "gate",
+   "rc"
+  ]
+ },
+ "clips": {
+  "$scenes": [
+   {
+    "scene": "ships-as-text",
+    "at": 0,
+    "file": "clips/01-ships-as-text.jsonl"
+   },
+   {
+    "scene": "hot-loop",
+    "at": 20.66,
+    "file": "clips/02-hot-loop.jsonl"
+   },
+   {
+    "scene": "four-eleven",
+    "at": 47.296,
+    "file": "clips/03-four-eleven.jsonl"
+   },
+   {
+    "scene": "pipelines",
+    "at": 70.268,
+    "file": "clips/04-pipelines.jsonl"
+   }
+  ]
+ },
+ "made": "by hand: chapter 7 (JavaScript and TypeScript) as one shot from the previous chapter's last frame (2026-11-15)",
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "One camera through chapter 7 (JavaScript and TypeScript).",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     159,
+     185,
+     -137,
+     75,
+     28,
+     1550,
+     14
+    ]
+   }
+  },
+  {
+   "id": "jsb",
+   "type": "jsbrowser",
+   "about": "Scenes 28\u201329: the browser card beside the phone, its JavaScript engine, and the dotted line from the rack.",
+   "at": {
+    "x": -380,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "route": [
+     [
+      770,
+      -60
+     ],
+     [
+      770,
+      160
+     ],
+     [
+      560,
+      160
+     ],
+     [
+      110,
+      160
+     ],
+     [
+      110,
+      128
+     ]
+    ],
+    "stop": 2
+   }
+  },
+  {
+   "id": "jq",
+   "type": "jsqueue",
+   "about": "Scene 29: JavaScript's one runner and its queue, above the browser card.",
+   "at": {
+    "x": -440,
+    "y": 0,
+    "z": -270,
+    "sc": 1.5,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "out": [
+     [
+      150,
+      -20
+     ],
+     [
+      380,
+      -20
+     ],
+     [
+      640,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "id": "jc",
+   "type": "jscard",
+   "about": "Scene 30: the JavaScript card, 41 as text, and TypeScript's stencil.",
+   "at": {
+    "x": -380,
+    "y": 0,
+    "z": -520,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "pages": [
+     [
+      "let likes = \"41\";",
+      "likes = likes + 1;"
+     ],
+     [
+      "let likes: number = \"41\";",
+      "likes = likes + 1;"
+     ],
+     [
+      "let likes: number = 41;",
+      "likes = likes + 1;"
+     ],
+     [
+      "let likes = 41;",
+      "likes = likes + 1;"
+     ]
+    ],
+    "answers": [
+     [
+      "\"411\"",
+      "wrong"
+     ],
+     null,
+     [
+      "42",
+      "right"
+     ],
+     [
+      "42",
+      "right"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pp",
+   "type": "pipeline",
+   "about": "Scene 31: frozen data and a pipeline of pure functions, FILTER \u2192 MAP \u2192 SUM.",
+   "at": {
+    "x": -200,
+    "y": 0,
+    "z": -820,
+    "sc": 1.3,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "js-card",
+   "type": "stackcard",
+   "about": "Scene 31: the JS / TS floor's card on the stack, as chapter 7 leaves it.",
+   "at": {
+    "x": 60,
+    "y": 235,
+    "z": -260,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "javascript-logo",
+    "lw": 1,
+    "logos": [
+     "typescript-logo"
+    ],
+    "word": "JS / TS",
+    "gives": "Runs anywhere, at once",
+    "costs": "Types checked late",
+    "w": 340,
+    "d": 96,
+    "to": [
+     85.3,
+     -136,
+     230
+    ],
+    "px": 44
+   }
+  }
+ ]
+}

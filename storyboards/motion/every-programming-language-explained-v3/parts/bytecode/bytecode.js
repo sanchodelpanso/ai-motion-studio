@@ -83,7 +83,9 @@ function build(p) {
     const top = ink(__bcPW - 4, __bcPD - 4, __bcRunTop(__bcCHIP[r].name), { ppu: 8, lit: false, state: {} }); top.position.y = 8 + 10 + .2; top.material.depthWrite = false; body.add(top);
     const cellG = __shared('kcell', () => rbox(14, 4, 14, '#060607', { r: 2, bevel: .6 }).geometry);
     const cells = [...__bcCHIP[r].bits].map((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __bcK.ON : __bcK.OFF)); m.position.set(-__bcPW / 2 + 22 + j * 18, 18.4, -__bcPD / 2 + 2 + 89); m.visible = false; body.add(m); return m; });
-    return { R, body, pk, top, cells };
+    // (chapter 6) off: a dark strike laid across the board, its panel dimmed
+    const strike = rbox(__bcRW + 40, 3, 16, '#1a1b1e', { r: 1.5, side: '#101113' }); strike.position.set(0, 21, 0); strike.rotation.y = -.42; strike.visible = false; body.add(strike);
+    return { R, body, pk, top, cells, strike };
   });
   // the traces: from beside the tiles along the paper to each runtime's near edge
   const sx = 48 * 3 + 6, sz = 0;
@@ -115,6 +117,7 @@ function update(g, p, ch) {
     reink(R.pk.out, { v: '42', k: Q(v), live: 1, grn: Q(gr), size: 16 });
     reink(R.top, { tick: Q(W(turn, .82, 1)) });
   });
+  { const off = C(ch.off ?? 0); U.runs.forEach(R => { const k = E(off); R.strike.visible = k > .01; R.strike.scale.set(Math.max(.001, k), 1, 1); R.top.material.opacity = 1 - .55 * k; R.top.material.transparent = true; }); }
   const at = fronts.filter(Boolean).pop() || null;
   U.lamp.intensity = at ? (TUNE.lampIm ?? 1300) * Math.min(1, ride * 6) : 0; if (at) U.lamp.position.set(at[0], at[1] + 10, at[2]);
 }

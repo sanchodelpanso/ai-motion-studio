@@ -1,0 +1,16 @@
+{
+ "$name": "finaldot",
+ "about": "Chapter 11's whole road (scene 39): one orange dot of light, the same size on screen at any distance, running station to station across the whole desk with a thin glowing trail behind it, so the like's road reads as one line from the display to the rack.",
+ "size": [2000,1600],
+ "params": {
+  "stations": {"kind":"list","default":[],"about":"the stations, [[x, y, z], …] from the node"},
+  "via": {"kind":"object","default":{},"about":"{leg: [[x, y, z], …]} the corners between a station and the next"}
+ },
+ "channels": {
+  "at": {"kind":"number","default":0,"about":"where the dot is: a station's number, or between two"},
+  "trail": {"kind":"progress","default":0,"about":"0 → 1 the trail and the dot fade away"},
+  "on": {"kind":"progress","default":1,"about":"over 0.5 shown"}
+ },
+ "code": {"file":"parts/finaldot/finaldot.js"},
+ "made": {"by":"hand","at":1794860000000}
+}

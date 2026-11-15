@@ -1,0 +1,15 @@
+{
+ "$name": "pyrace",
+ "about": "Chapter 9's paradox (scene 34): two lanes counting to a million, C's bar across at once, Python's creeping, 50× SLOWER under them; a podium beside them, Python's logo on the top step (JavaScript, Java below), #1 MOST POPULAR.",
+ "size": [1000,260],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"present"},
+  "run": {"kind":"progress","default":0,"about":"0 → 1 the race: C done at once, Python reaches 2%"},
+  "num": {"kind":"progress","default":0,"about":"0 → 1 50× SLOWER"},
+  "pod": {"kind":"progress","default":0,"about":"0 → 1 the podium's steps rise, #1 MOST POPULAR"},
+  "fade": {"kind":"progress","default":0,"about":"0 → 1 the whole part fades away together"}
+ },
+ "code": {"file":"parts/pyrace/pyrace.js"},
+ "made": {"by":"hand","at":1794840000000}
+}

@@ -20,11 +20,11 @@ function __fsDraw(c, W, H, s) {
     const x = xR - (n - i) * __fsSP; if (x < xL - 6) continue;
     // (a new tick comes in at the right end growing from nothing as it moves, never popping in)
     const a = __fsC((x - xL) / 18) * __fsC((xR - x) / __fsSP + .1);
-    if (i === gap) {
+    if (i === gap || (s.miss >= 0 && i >= s.miss)) {
       c.save(); c.globalAlpha = a; c.strokeStyle = __fsK.RED; c.lineWidth = 2.6; c.beginPath(); c.roundRect(x - 5.5, yT - 3, 11, yB - yT + 6, 3); c.stroke(); c.restore();
       continue;
     }
-    c.save(); c.globalAlpha = a; c.fillStyle = __fsK.INK; c.beginPath(); c.roundRect(x - 2.6, yT, 5.2, yB - yT, 2); c.fill(); c.restore();
+    c.save(); c.globalAlpha = a; c.fillStyle = (s.ok || 0) > .5 ? '#2fa266' : __fsK.INK; c.beginPath(); c.roundRect(x - 2.6, yT, 5.2, yB - yT, 2); c.fill(); c.restore();
   }
   c.restore();
   // the dropped frame's name under its slot, and the collector's grey bar over it
@@ -40,7 +40,8 @@ function __fsDraw(c, W, H, s) {
 }
 function build(p) {
   const g = new THREE.Group(), U = {};
-  const stand = new THREE.Group(); stand.rotation.x = Math.PI / 2; g.add(stand); U.stand = stand;
+  // (flat: lying on the paper, for a camera square over it)
+  const stand = new THREE.Group(); stand.rotation.x = p.flat ? 0 : Math.PI / 2; g.add(stand); U.stand = stand; U.flat = !!p.flat;
   const cd = card(__fsW, __fsH, __fsDraw, { t: 2.4, col: __fsK.CARD, side: __fsK.SIDE, r: 4, ppu: 6, state: {} });
   stand.add(cd); U.print = cd.userData.print; U.card = cd;
   g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
@@ -50,7 +51,7 @@ function build(p) {
 function update(g, p, ch) {
   const U = g.userData, on = __fsE(ch.on ?? 1);
   g.visible = on > .002;
-  U.stand.position.y = -40 * (1 - on); U.stand.scale.setScalar(Math.max(.001, .6 + .4 * on));
+  U.stand.position.y = U.flat ? 0 : -40 * (1 - on); U.stand.scale.setScalar(Math.max(.001, .6 + .4 * on));
   const n = Math.max(0, (ch.run ?? 0) * __fsRATE);
-  reink(U.print, { n: Math.round(n * 12) / 12, gap: Math.round(ch.gap ?? -1), gc: Math.round(__fsC(ch.gc ?? 0) * 20) / 20 });
+  reink(U.print, { n: Math.round(n * 12) / 12, gap: Math.round(ch.gap ?? -1), gc: Math.round(__fsC(ch.gc ?? 0) * 20) / 20, miss: Math.round(ch.miss ?? -1), ok: (ch.ok ?? 0) > .5 ? 1 : 0 });
 }

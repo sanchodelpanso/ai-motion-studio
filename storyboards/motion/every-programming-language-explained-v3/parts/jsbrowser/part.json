@@ -1,0 +1,32 @@
+{
+ "$name": "jsbrowser",
+ "about": "Chapter 7's browser and its JavaScript engine (scenes 28–29): a cream card beside the phone, a browser window with the same YouTube page on its left half, the JavaScript engine on its right: the page's code as it arrived, a reading head walking it, the line that runs over and over counting its runs, HOT, stamped into machine cells as a speed gauge swings up. A dotted line runs on the paper from the rack past the phone to the card; the shipped app (cells, tiles) rides it to the phone, the page's text to the card.",
+ "size": [420,250],
+ "params": {
+  "route": {
+   "kind": "list",
+   "default": [],
+   "about": "the dotted line's corners, [[x, z], …] from the node, from the rack to the card"
+  },
+  "stop": {"kind":"number","default":3,"about":"the corner where the phone is (the shipped app stops there)"}
+ },
+ "channels": {
+  "line": {"kind":"progress","default":1,"about":"0 → 1 the dotted line draws from the rack"},
+  "ship": {"kind":"progress","default":0,"about":"0 → 1 cells, then tiles, ride the line to the phone"},
+  "card": {"kind":"progress","default":1,"about":"0 → 1 the card grows in from its corner"},
+  "text": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a slip of text rides the line to the card, then the code appears line by line"
+  },
+  "read": {"kind":"progress","default":0,"about":"0 → 1 the reading head walks the code word by word"},
+  "hot": {"kind":"progress","default":0,"about":"0 → 1 the last line's run count climbs, it warms, HOT"},
+  "stamp": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 machine cells stamped under the hot line, the speed needle swings up"
+  }
+ },
+ "code": {"file":"parts/jsbrowser/jsbrowser.js"},
+ "made": {"by":"hand","at":1794820000000}
+}

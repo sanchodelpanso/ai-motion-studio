@@ -26,6 +26,11 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 each runtime's eight cells fill in its own chip's pattern, then 42 slides in and turns green, ticked"
+  },
+  "off": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 6) 0 → 1 both runtimes switched off: a dark strike drawn across each, its panel dimmed"
   }
  },
  "code": {"file":"parts/bytecode/bytecode.js"},

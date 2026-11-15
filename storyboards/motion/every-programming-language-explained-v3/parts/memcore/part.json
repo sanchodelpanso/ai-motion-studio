@@ -189,7 +189,13 @@
    "kind": "progress",
    "default": 0,
    "about": "(chapter 5) 0 → 1 the stranger's data drops into rows 0x10–0x11 (once swept): it is given other rows"
-  }
+  },
+  "likes": {
+   "kind": "number",
+   "default": -1,
+   "about": "(chapter 6) ≥ 0: the count $likes shows, its cells and label (-1: as the laps left it)"
+  },
+  "likesred": {"kind":"progress","default":0,"about":"(chapter 6) over 0.5 the $likes row ringed red (a like lost)"}
  },
  "code": {"file":"parts/memcore/"},
  "made": {"by":"hand","at":1794659262066}

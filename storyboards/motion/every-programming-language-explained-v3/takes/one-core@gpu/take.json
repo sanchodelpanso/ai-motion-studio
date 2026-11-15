@@ -1,0 +1,28 @@
+{
+ "$name": "one-core@gpu",
+ "scene": "one-core",
+ "span": ["one-core","all-at-once"],
+ "length": 52.074,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "look": {"tune":{"ao":0}},
+ "carry": {
+  "from": "slow-yet-first@py",
+  "ids": ["memcore","gates","cpu2","compiler","tower","phone","sheet","bc","dc","go","rc","gate","jsb","jq","jc","pp","db","race","crate","steer","py-card"]
+ },
+ "clips": {
+  "$scenes": [
+   {"scene":"one-core","at":0,"file":"clips/01-one-core.jsonl"},
+   {"scene":"all-at-once","at":20.952,"file":"clips/02-all-at-once.jsonl"}
+  ]
+ },
+ "made": "by hand: chapter 10 (the GPU) as one shot from the previous chapter's last frame (2026-11-15)",
+ "instances": [
+  {"id":"camera","type":"camera","about":"One camera through chapter 10 (the GPU).","at":{"x":0,"y":0},"params":{"orbit":[159,185,-137,75,28,1550,14]}},
+  {"id":"die","type":"silicon","about":"Chapter 10: the phone processor's die as a detail on the paper, Core 1 and the GPU's tiny cores.","at":{"x":-560,"y":0,"z":-1400,"sc":2.4,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"px","type":"pxgrid","about":"Chapter 10: the display's pixels beside the die, the like's thumb in them.","at":{"x":-20,"y":0,"z":-1400,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"reach":0.06}},
+  {"id":"fs10","type":"fstrip","about":"Chapter 10: the frame strip lying on the paper above the pixels.","at":{"x":-20,"y":0,"z":-1650,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"flat":true}},
+  {"id":"shader","type":"shadercard","about":"Scene 38: a shader card, the math for one pixel.","at":{"x":-1030,"y":0,"z":-1400,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{}},
+  {"id":"gpu-card","type":"stackcard","about":"Scene 38: the GPU's card beside the stack, as chapter 10 leaves it.","at":{"x":60,"y":235,"z":-260,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","word":"GPU","gives":"All at once","costs":"One rule for all","w":300,"d":96,"to":[63,-185,146],"px":44}}
+ ]
+}

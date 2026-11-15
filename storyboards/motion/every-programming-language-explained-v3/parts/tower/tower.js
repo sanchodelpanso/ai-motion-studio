@@ -92,7 +92,8 @@ function build(p) {
   // the GPU: a tall slate-blue tower at the far end, a column of vents and its name standing on its face
   const gpu = new THREE.Group(); gpu.position.set(0, 4, -114); g.add(gpu);
   const gb = new THREE.Group(); gpu.add(gb);
-  gb.add(rbox(46, 92, 26, '#7c8ca0', { r: 2, bevel: .6, side: '#647489' }));
+  { const gbody = rbox(46, 92, 26, '#7c8ca0', { r: 2, bevel: .6, side: '#647489' }); gb.add(gbody); U.gpuMats = (Array.isArray(gbody.material) ? gbody.material : [gbody.material]).map(m => { const c = m.clone(); return c; }); gbody.material = Array.isArray(gbody.material) ? U.gpuMats : U.gpuMats[0]; U.gpuBase = U.gpuMats.map(m => m.color.clone()); }
+  U.gpuLamp = new THREE.PointLight('#9fc4ff', 0, 160, 2); U.gpuLamp.castShadow = false; U.gpuLamp.position.set(40, 60, 0); gb.add(U.gpuLamp);
   for (let i = 0; i < 6; i++) { const v = box(.6, 6, 14, '#3c4654'); v.position.set(23.1, 10 + i * 10, -3); gb.add(v); }
   const gn = __tFace(14, 60, (c, w, h) => { c.save(); c.translate(w / 2, h / 2); c.rotate(-Math.PI / 2); txt(c, 'GPU', 0, .4, 9, { font: 'cond', weight: 800, col: '#efe8d4', align: 'center', base: 'middle', track: .14 }); c.restore(); });
   gn.position.set(23.15, 48, 7.5); gb.add(gn);
@@ -109,7 +110,9 @@ function update(g, p, ch, x) {
     it.o.position.y = it.y + (1 - __tBackOut(k)) * it.drop;
     if (!it.drop) it.o.scale.setScalar(Math.max(.001, .85 + .15 * ease(k)));
   });
-  for (const r of U.rings) r.ring.visible = lit >= r.at;
+  // (chapter 9 on) hi, hi2: a floor's ring by its place (0 machine code … 5 Python, 6 SQL), as the like's climb rings them
+  const hi = Math.round(ch.hi ?? -1), hi2 = Math.round(ch.hi2 ?? -1);
+  U.rings.forEach((r, i) => { r.ring.visible = lit >= r.at || i === hi || i === hi2; });
   if (U.cRing) U.cRing.visible = (ch.next ?? 0) > .5 && !U.rings[2].ring.visible;
   const hit = Math.max(0, Math.min(1, ch.hit ?? 0));
   if (U.cHit) { U.cHit.visible = hit > .002 && hit < .998; const sc = 1 + .15 * ease(hit), op = (1 - hit) * Math.min(1, hit * 6); U.cHit.scale.set(sc, 1, sc); U.cHit.position.y = 5 * ease(hit); U.cHit.traverse(m => { if (m.isMesh) m.material.opacity = op; }); }
@@ -118,4 +121,7 @@ function update(g, p, ch, x) {
   const fl = Math.max(0, Math.min(1, ch.fault ?? 0));
   if (U.cppMats) { const t = Number(x?.t ?? 0), k = fl * (.72 + .28 * Math.cos(t * Math.PI * 2 / 1.4)), red = new THREE.Color('#c4323b'); U.cppMats.forEach(q => { q.m.color.copy(q.base).lerp(red, Math.round(k * 24) / 24); }); }
   const gk = Math.max(0, Math.min(1, ch.gpu ?? 1)); U.gpu.visible = gk > .001; U.gpu.scale.y = Math.max(.001, ease(gk));
+  // (chapter 9) gpulit 0 → 1: the GPU takes a faint cool light (its face lightens, a soft lamp beside it)
+  const gl = Math.max(0, Math.min(1, ch.gpulit ?? 0)), lc = new THREE.Color('#dce9ff');
+  U.gpuMats.forEach((m, i) => { m.color.copy(U.gpuBase[i]).lerp(lc, Math.round(gl * .55 * 24) / 24); if (m.emissive) m.emissive.set('#3a5a8c').multiplyScalar(gl * .35); }); U.gpuLamp.intensity = (TUNE.lampIm ?? 1300) * .35 * gl;
 }

@@ -1,0 +1,24 @@
+{
+ "$name": "cores2",
+ "about": "Chapter 6's two cores at once (scene 24): two small cores of the black PCB kit on the paper left of chapter 2's memory, CORE 1 (orange) and CORE 2 (blue), each with one register on a tape, a gold trace from each to the left end of the $likes row. Both read 41, both add one, both write 42; left of them, in red, two like dots (one gone grey) and TAPS 2 · LIKES +1.",
+ "size": [480,260],
+ "params": {"to":{"kind":"list","default":[318,0],"about":"[x, z] from the node: the left end of the $likes row"}},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the cores slide in from the left (1 → 0 out the same way)"},
+  "tint": {"kind":"progress","default":0,"about":"0 → 1 Core 1's orange and Core 2's blue outline come up"},
+  "read": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a light runs from the row to each core, 41 lands in both registers"
+  },
+  "add": {"kind":"progress","default":0,"about":"0 → 1 both registers turn 41 → 42"},
+  "write": {"kind":"progress","default":0,"about":"0 → 1 a light runs from each core to the row"},
+  "lost": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the result: two like dots, one gone grey, TAPS 2 · LIKES +1 in red"
+  }
+ },
+ "code": {"file":"parts/cores2/cores2.js"},
+ "made": {"by":"hand","at":1794810000000}
+}

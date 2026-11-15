@@ -27,6 +27,13 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 (scene 18) the C++ block's own face turns red and blinks slowly: the stale note brought it down"
-  }
+  },
+  "hi": {
+   "kind": "number",
+   "default": -1,
+   "about": "(chapter 9 on) a floor's coral ring by its place: 0 machine code, 1 assembly, 2 C / C++ / Rust, 3 managed, 4 JS / TS, 5 Python, 6 SQL (-1 none)"
+  },
+  "hi2": {"kind":"number","default":-1,"about":"a second floor's ring, as hi"},
+  "gpulit": {"kind":"progress","default":0,"about":"(chapter 9) 0 → 1 the GPU takes a faint cool light"}
  }
 }

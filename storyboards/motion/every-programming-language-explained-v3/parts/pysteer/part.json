@@ -1,0 +1,19 @@
+{
+ "$name": "pysteer",
+ "about": "Chapter 9's steering wheel (scene 36): a Python card (likes = load(\"likes\"), model.train(likes)) by the rack; a thick pale line from it along the paper past the stack to a heavy slab (NumPy and PyTorch, WRITTEN IN C / C++) whose cells run at full speed; a grid of model weights shifting tint as likes flow in from the slab.",
+ "size": [800,260],
+ "params": {
+  "card": {"kind":"list","default":[400,-60],"about":"the card's [x, z] from the slab"},
+  "grid": {"kind":"list","default":[-300,0],"about":"the grid's [x, z] from the slab"}
+ },
+ "channels": {
+  "card": {"kind":"progress","default":0,"about":"0 → 1 the card comes in"},
+  "line": {"kind":"progress","default":0,"about":"0 → 1 the line draws from the card to the slab"},
+  "busy": {"kind":"progress","default":0,"about":"over 0.5 the slab's cells run at full speed"},
+  "learn": {"kind":"progress","default":0,"about":"0 → 1 likes flow into the grid, its weights shift tint"},
+  "fade": {"kind":"progress","default":0,"about":"0 → 1 the whole part fades away together"},
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the slab and the grid come up"}
+ },
+ "code": {"file":"parts/pysteer/pysteer.js"},
+ "made": {"by":"hand","at":1794840200000}
+}

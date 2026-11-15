@@ -99,6 +99,9 @@ function update(g, p, ch, x) {
     if (s >= 5.5) { pcHot = true; ra.pc = up(5.5, 5.7) * (L === 2 ? dn(5.8, 6) : 1); }
   }
   if (step >= 18) { val = '42'; bits13 = __m42; flip = mc < .3; pulse = mc < .3; done = 3; pcHot = false; if (ra) ra.pc = 0; }
+  // (chapter 6) likes ≥ 0: the count $likes shows (cells and label), whatever the laps did; likesred over 0.5 its row ringed red
+  { const lv = v('likes', -1); if (lv >= 0) { const n = Math.round(lv); val = String(n); bits13 = (n & 255).toString(2).padStart(8, '0'); flip = false; pulse = false; } }
+  if (v('likesred') > .5) dRings = [[__mLIKES - 12, K.RED]];
   // settled (scene 6 on): the laps are over, nothing of them stays ringed
   if (settled) { done = 0; act = -1; regHot = -1; pcHot = false; mark = false; ra = null; }
   let head = run ? L : null;

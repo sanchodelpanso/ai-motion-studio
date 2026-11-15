@@ -1,0 +1,19 @@
+{
+ "$name": "bigbars",
+ "about": "Chapter 6's two bars with big numerals (scene 27): blocks standing on the paper, 2019 red and 2024 green, their heights the share of Android's memory-safety bugs (76% → 24%), each numeral large on its bar's front; the line and years on the paper in front; the logos of Android, Linux and Windows.",
+ "size": [320,260],
+ "params": {
+  "a": {"kind":"number","default":76,"about":"the first value"},
+  "b": {"kind":"number","default":24,"about":"the second value"},
+  "from": {"kind":"text","default":"2019","about":"the first bar's year"},
+  "to": {"kind":"text","default":"2024","about":"the second bar's year"},
+  "sub": {"kind":"text","default":"ANDROID MEMORY-SAFETY BUGS","about":"the line under them"}
+ },
+ "channels": {
+  "grow": {"kind":"progress","default":1,"about":"0 → 1 the first bar rises, then the second"},
+  "logos": {"kind":"progress","default":1,"about":"0 → 1 the three systems' logos come in"},
+  "on": {"kind":"progress","default":1,"about":"1 → 0 the bars go"}
+ },
+ "code": {"file":"parts/bigbars/bigbars.js"},
+ "made": {"by":"hand","at":1794810300000}
+}

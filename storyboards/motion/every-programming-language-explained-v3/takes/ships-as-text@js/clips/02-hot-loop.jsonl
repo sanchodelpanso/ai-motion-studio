@@ -1,0 +1,10 @@
+{"id":"jsb-hot","target":"jsb","verb":"drive","channel":"hot","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2901","word":19,"said":"running","at":27.557},"length":2.6,"ease":"eio","by":"hand"}
+{"id":"jsb-stamp","target":"jsb","verb":"drive","channel":"stamp","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2901","word":24,"said":"compiles","at":29.319},"length":1.6,"ease":"eio","by":"hand"}
+{"id":"cam-queue","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-370,0,-260,0,52,1300,14],"eio"]],"start":{"scene":"hot-loop","part":"p2902","word":0,"said":"And","at":33.823},"length":1.8,"by":"hand"}
+{"id":"jq-on","target":"jq","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2902","word":6,"said":"one","lead":0.6,"at":35.515},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"jq-t1","target":"jq","verb":"drive","channel":"take","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2902","word":7,"said":"thing","at":36.125},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"jq-t2","target":"jq","verb":"drive","channel":"take","from":1,"to":2,"start":{"scene":"hot-loop","part":"p2902","word":16,"said":"fires","at":39.689},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"jq-t3","target":"jq","verb":"drive","channel":"take","from":2,"to":3,"start":{"scene":"hot-loop","part":"p2902","word":20,"said":"goes","at":41.25},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"jq-back","target":"jq","verb":"drive","channel":"back","from":0,"to":1,"start":{"scene":"hot-loop","part":"p2902","word":30,"said":"reply","at":44.834},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"jq-t4","target":"jq","verb":"drive","channel":"take","from":3,"to":4,"start":{"after":"jq-back","gap":0.2},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"cam-js","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-380,0,-470,0,54,1300,14],"eio"]],"start":{"scene":"four-eleven","part":"p3001","word":0,"said":"The","at":47.226},"length":2,"by":"hand"}
