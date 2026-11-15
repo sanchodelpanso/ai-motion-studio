@@ -112,7 +112,11 @@ function update(g, p, ch, x) {
   });
   // (chapter 9 on) hi, hi2: a floor's ring by its place (0 machine code … 5 Python, 6 SQL), as the like's climb rings them
   const hi = Math.round(ch.hi ?? -1), hi2 = Math.round(ch.hi2 ?? -1);
-  U.rings.forEach((r, i) => { r.ring.visible = lit >= r.at || i === hi || i === hi2; });
+  const hiA = Math.max(0, Math.min(1, ch.hiA ?? 1));
+  U.rings.forEach((r, i) => { const byLit = lit >= r.at, byHi = i === hi || i === hi2; r.ring.visible = byLit || (byHi && hiA > .01);
+    // (a highlight ring fades in and out with hiA; the like's own climb rings stay solid)
+    if (!r.mats) { r.mats = []; r.ring.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; r.mats.push(o.material); } }); }
+    const a = byLit ? 1 : Math.round(hiA * 20) / 20; r.mats.forEach(m => { m.opacity = a; }); });
   if (U.cRing) U.cRing.visible = (ch.next ?? 0) > .5 && !U.rings[2].ring.visible;
   const hit = Math.max(0, Math.min(1, ch.hit ?? 0));
   if (U.cHit) { U.cHit.visible = hit > .002 && hit < .998; const sc = 1 + .15 * ease(hit), op = (1 - hit) * Math.min(1, hit * 6); U.cHit.scale.set(sc, 1, sc); U.cHit.position.y = 5 * ease(hit); U.cHit.traverse(m => { if (m.isMesh) m.material.opacity = op; }); }

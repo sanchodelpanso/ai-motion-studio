@@ -14,7 +14,7 @@
 {"id":"s-df","target":"die","verb":"drive","channel":"focus","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-dt","target":"die","verb":"drive","channel":"tint1","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-dg","target":"die","verb":"drive","channel":"gpu","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
-{"id":"s-dn","target":"die","verb":"drive","channel":"gpuName","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"s-dn","target":"t-gpu10","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-ds","target":"die","verb":"drive","channel":"stamp","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-dk","target":"die","verb":"drive","channel":"ok","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-dfl","target":"die","verb":"drive","channel":"flat","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
@@ -26,5 +26,5 @@
 {"id":"px-on","target":"px","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"one-core","part":"p3703","word":6,"said":"burst","at":11.576},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"px-num","target":"px","verb":"drive","channel":"num","from":0,"to":1,"start":{"scene":"one-core","part":"p3703","word":11,"said":"three","at":13.758},"length":0.5,"ease":"eio","by":"hand"}
 {"id":"px-paint","target":"px","verb":"drive","channel":"paint","from":0,"to":1,"start":{"scene":"one-core","part":"p3704","word":0,"said":"Make","at":17.12},"length":3.6,"ease":"linear","by":"hand"}
-{"id":"fs-on10","target":"fs10","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"one-core","part":"p3704","word":0,"said":"Make","lead":0.3,"at":16.97},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"fs-on10","target":"fs10","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"one-core","part":"p3704","word":0,"said":"Make","lead":0.9,"at":16.37},"length":1.2,"ease":"eio","by":"hand"}
 {"id":"fs-run10","target":"fs10","verb":"drive","channel":"run","from":0,"to":36,"start":{"scene":"one-core","part":"p3704","word":0,"said":"Make","at":17.12},"length":36,"ease":"linear","by":"hand"}

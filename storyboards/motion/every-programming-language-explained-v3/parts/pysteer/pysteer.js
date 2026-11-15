@@ -16,7 +16,8 @@ function __psMix(a, b, k) { const h = (x) => [1, 3, 5].map(i => parseInt(x.slice
 function __psFade(g, U, k) {
   if (k <= .0005 && !U.fd) { g.visible = g.visible !== false; return; }
   if (!U.fd) { U.fd = true; const one = (m) => { const c = m.clone(); c.transparent = true; c.userData = { ...(c.userData || {}), op0: m.opacity ?? 1 }; return c; }; g.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); }); }
-  g.traverse(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.userData.op0 == null) { m.transparent = true; m.userData.op0 = 1; } m.opacity = Math.min(m.opacity, m.userData.op0) * (1 - k); }); });
+  // (each material's base: what update set this frame, or its own opacity if update left it; never the fade's own last value)
+  g.traverse(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.userData.op0 == null) { m.transparent = true; m.userData.op0 = 1; } const base = m.userData.fx != null && Math.abs(m.opacity - m.userData.fx) < 1e-6 ? m.userData.op0 : m.opacity; if (m.userData.fx == null || base !== m.userData.op0) m.userData.op0 = base; m.opacity = base * (1 - k); m.userData.fx = m.opacity; }); });
   if (k > .998) g.visible = false;
 }
 function build(p) {

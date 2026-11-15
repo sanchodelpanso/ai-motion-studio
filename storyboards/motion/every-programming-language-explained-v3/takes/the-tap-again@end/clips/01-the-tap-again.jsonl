@@ -1,4 +1,5 @@
 {"id":"s-road","target":"road","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"s-hiA","target":"tower","verb":"drive","channel":"hiA","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-roadat","target":"road","verb":"drive","channel":"at","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-trail","target":"road","verb":"drive","channel":"trail","from":0,"to":0,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
 {"id":"s-hi","target":"tower","verb":"drive","channel":"hi","from":-1,"to":-1,"start":{"at":0.05},"length":0.02,"ease":"linear","by":"hand"}
@@ -47,3 +48,4 @@
 {"id":"off-f-tenth","target":"f-tenth","verb":"drive","channel":"on","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":20.162},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"road-fade","target":"road","verb":"drive","channel":"trail","from":0,"to":1,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":20.162},"length":1,"ease":"eio","by":"hand"}
 {"id":"db-fold","target":"db","verb":"drive","channel":"open","from":1,"to":0,"start":{"scene":"the-same-promise","part":"p4001","word":0,"said":"Every","at":20.162},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"hiA-flash","target":"tower","verb":"keys","channel":"hiA","keys":[[0,0],[0.01,0,"linear"],[0.0279,1,"linear"],[0.1071,1,"linear"],[0.1307,0,"linear"],[0.135,0,"linear"],[0.1529,1,"linear"],[0.2179,1,"linear"],[0.2414,0,"linear"],[0.2457,0,"linear"],[0.2636,1,"linear"],[0.4086,1,"linear"],[0.4321,0,"linear"],[0.4364,0,"linear"],[0.4543,1,"linear"],[0.5536,1,"linear"],[0.5771,0,"linear"],[0.5814,0,"linear"],[0.5993,1,"linear"],[0.6207,1,"linear"],[0.6443,0,"linear"],[0.6486,0,"linear"],[0.6664,1,"linear"],[0.7936,1,"linear"],[0.8171,0,"linear"],[0.8214,0,"linear"],[0.8393,1,"linear"],[0.9543,1,"linear"],[0.9779,0,"linear"],[1,0,"linear"]],"start":{"at":2},"length":14,"by":"hand"}

@@ -1,6 +1,6 @@
 {"id":"die-faint","target":"die","verb":"drive","channel":"faint","from":0,"to":1,"start":{"scene":"all-at-once","part":"p3801","word":7,"said":"processor:","at":22.925},"length":0.8,"ease":"eio","by":"hand"}
 {"id":"die-gpu","target":"die","verb":"drive","channel":"gpu","from":0,"to":1,"start":{"scene":"all-at-once","part":"p3801","word":9,"said":"GPU,","at":24.408},"length":2,"ease":"eio","by":"hand"}
-{"id":"die-name","target":"die","verb":"drive","channel":"gpuName","from":0,"to":1,"start":{"scene":"all-at-once","part":"p3801","word":10,"said":"thousands","at":25.67},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"die-name","target":"t-gpu10","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"all-at-once","part":"p3801","word":10,"said":"thousands","at":25.67},"length":0.6,"ease":"eio","by":"hand"}
 {"id":"cam-shader","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-700,0,-1400,0,74,2450,14],"eio"]],"start":{"scene":"all-at-once","part":"p3802","word":0,"said":"With","at":29.376},"length":1.8,"by":"hand"}
 {"id":"sh-on","target":"shader","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"all-at-once","part":"p3802","word":12,"said":"one","lead":0.8,"at":33.629},"length":1,"ease":"eio","by":"hand"}
 {"id":"sh-lines","target":"shader","verb":"drive","channel":"lines","from":0,"to":4,"start":{"scene":"all-at-once","part":"p3802","word":12,"said":"one","at":34.279},"length":1.6,"ease":"eio","by":"hand"}
