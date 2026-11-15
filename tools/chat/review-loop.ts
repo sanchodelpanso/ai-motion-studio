@@ -100,7 +100,8 @@ const allMoments = (doc: StoryboardDoc, motion: MotionDoc | null, s: StoryScene,
  * objects, all in frames it had; then parts crowding their clock cards on steps too narrow for both, which the
  * camera's frames hid: the plan from above measures it).
  */
-const LOOK_FOR = `In every frame, also look for these, which are easy to pass over: a thing standing half off an edge, floating above what it stands on, or sunk into it; two things passing through each other, or one covering what is being named; text that is broken, torn, clipped or unreadable, in the frames halfway through a fade or a move as much as in the settled ones; each label or tag beside the thing it names (say which tag stands by which thing: a tag one place off is wrong); a thing cut off by the frame's edge while it matters. Judge what you see in the frame, never what a plan or a fixer says is there.
+const LOOK_FOR = `In every frame, also look for these, which are easy to pass over: a thing standing half off an edge, floating above what it stands on, or sunk into it; two things passing through each other, or one covering what is being named; text that is broken, torn, clipped or unreadable, in the frames halfway through a fade or a move as much as in the settled ones; each label or tag beside the thing it names (say which tag stands by which thing: a tag one place off is wrong); a thing cut off by the frame's edge while it matters; an outline or a box round something that runs through it (its edge crossing the words or cells it goes round), a leader or arrow running through a word. Judge what you see in the frame, never what a plan or a fixer says is there.
+Each frame of a 3D scene also comes with its words measured ("Its words, measured"): a line running through a word, two words printed over each other, a word cut by the frame's edge. A frame 960 px wide hides these (a thin light line through a light word reads as part of the letter): each one measured is a comment at its moment and place unless it is meant (a long list running past the edge on purpose, a word leaving with its card as the camera moves on). For small type, thin lines and edges, look closer: look_at with area draws that part of the frame finer.
 A 3D scene also comes with its plan from straight above (look_at plan: true draws one at any moment): each part's footprint named, red where two parts overlap, orange where a part runs past the edge of what it stands on, with the same measured in words. Seen through the camera, with depth of field, two things crowding one place read as one standing behind the other: trust the plan for whether things fit. Each overlap or overhang it measures is a comment unless it is meant (a part set into another); where a surface is too small for what stands on it, say so in one comment on it with how much larger it must be, from its line in the plan, rather than asking to nudge parts that cannot fit.
 Each scene also comes with its jumps (look_at jumps: true): every place where part of the frame changes within one frame while the frames either side hold still, measured at each point of the graph where something starts, ends or lands, with what the graph does there and a sheet of each as the frame before and the frame after. A viewer sees each as a pop; settled frames never show it. Each jump not meant (meant: a cut, a value snapping on the word that says it) is a comment at its moment and area: what appears, vanishes or snaps at once, and how it should come or go instead (travel and arrive, fade or grow over several frames, fill one by one).`;
 
@@ -159,7 +160,7 @@ function aimOf(loop: ChatLoop, shown = false): string[] {
  * look_at said of them), and what it is still to look at itself.
  */
 const framesPart = (frames: string[]) => [`THE FRAMES WITH THIS MESSAGE (drawn as look_at draws them; judge these first):`, ...frames,
-  `look_at only for what these do not show: through a stretch wherever things move, the cut into a scene (cut: true), a closer look at a detail, a part held up to the creator's picture.`];
+  `look_at only for what these do not show: through a stretch wherever things move, the cut into a scene (cut: true), a close-up of a detail (area: that part of the frame drawn finer), a part held up to the creator's picture. Your looks are counted (${LOOKS.review} in a review, ${LOOKS.check} in a check) and the same look is never drawn twice: decide from what you have seen rather than looking again.`];
 
 /** Which take draws a scene in this loop, in words: the one that plays it, or the loop's own version. */
 const drawnBy = (motion: MotionDoc | null, s: StoryScene, take: NonNullable<ReturnType<typeof takeOf>>) => `${motion?.play?.[s.id] === take.key ? 'played by' : 'drawn by the version'} ${take.key}`;
@@ -216,11 +217,15 @@ export function reviewTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: C
 /** A check of the fixer's work: the reviewer's comments of one part it answered, with what it said. */
 /** The moments a check looks at: each comment's on its scene (one across every scene: none of its own). */
 /** With `motion`: also each of those scenes halfway through its changes, where the fixes are looked over for what they broke. */
-export function checkMoments(doc: StoryboardDoc, notes: EditNote[], motion?: MotionDoc | null, version?: string): { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean }[] {
-  const by = new Map<string, { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean }>();
+export function checkMoments(doc: StoryboardDoc, notes: EditNote[], motion?: MotionDoc | null, version?: string): Wanted[] {
+  const by = new Map<string, Wanted>();
   for (const n of notes.filter(x => !accepted(x) && !across(x))) {
-    const s = sceneOf(doc, n);
-    if (s) (by.get(s.id) ?? by.set(s.id, { scene: s, times: [] }).get(s.id)!).times.push(r1(n.start - s.start));
+    const s = sceneOf(doc, n); if (!s) continue;
+    const w = by.get(s.id) ?? by.set(s.id, { scene: s, times: [] }).get(s.id)!, t = r1(n.start - s.start);
+    w.times.push(t);
+    // a close-up of the area it names, at its moment: what it asked about, drawn fine enough to judge (a 3D take's)
+    const area = closeUpOf(n.text);
+    if (area && motion && takeOf(doc, motion, s, version)) (w.zooms ??= []).push({ t, area, n: n.n });
   }
   // the plan from above at the last comment's moment, before the changes' moments join them
   if (motion) for (const w of by.values()) { w.plan = planAt(doc, motion, w.scene, version, Math.max(...w.times)); w.jumps = !!takeOf(doc, motion, w.scene, version); w.times.push(...changesOf(doc, motion, w.scene, version)); }
@@ -234,6 +239,7 @@ export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[],
     ...judged.map(n => `- Comment ${n.n} on ${where(doc, n)}: "${clip(n.text, 700)}". ${stands(n)}.`),
     ...aimOf(loop, !!frames), ...versionOf(loop, 'reviewer'), ...(frames?.length ? framesPart(frames) : []),
     ...(loop.brief || loop.refs?.length ? [`Accept a comment only when that area now looks like the creator's picture beside it, not because its words are met: for a part, look_at with part and ref (the picture's area) shows how much its silhouette overlaps the picture's. A thing still built unlike the picture is opened again as a redraw.`] : []),
+    `Judge each comment first from its frames with this message: where it names an area, its close-up shows that area drawn finer, and its words are measured. look_at only where these leave it open.`,
     `Then look over every frame with this message (the comments' moments, and halfway through each scene's changes) for what the fixes broke or brought in, above all in what the fixer changed or made: each fault a new comment (review_note add). A fault you see is commented, not let pass as small or brief.`, LOOK_FOR,
     last ? `This is the last check: a comment you open again, or leave new, stays open for the creator. Say for each what is still wrong.` : ''].filter(Boolean).join('\n');
 }
@@ -260,16 +266,29 @@ class Stopped extends Error { constructor() { super('Stopped.'); this.name = 'Ab
 /** What look_at showed of a scene: its words (when it was drawn, where each node shows) and its pictures. */
 export interface Shown { text: string; images: { data: string; mime: string }[] }
 /** Draws a scene at moments into it as look_at does (the loop's version, when it has one, as look_at takes it). */
-export type Looker = (a: { board: string; scene: string; times: number[]; plan?: boolean; jumps?: boolean }) => Promise<Shown>;
-/** The most moments drawn of one scene up front: look_at's own most. */
-const LOOK_MOST = 12;
+export type Looker = (a: { board: string; scene: string; times: number[]; plan?: boolean; jumps?: boolean; area?: Area }) => Promise<Shown>;
+/** What a reviewer's task draws of one scene up front: its moments, the plan from above, its jumps, and close-ups. */
+export interface Wanted { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean; zooms?: { t: number; area: Area; n: number }[] }
+/** An area of the frame in percent. */
+export interface Area { x: number; y: number; w: number; h: number }
+/** The area a comment names ("[Area: x 25–77%, y 37–50% …]"), widened a little and to at least a fifth of the frame: its close-up. */
+export function closeUpOf(text: string): Area | undefined {
+  const m = /\[Area: x (\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)%, y (\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)%/.exec(text); if (!m) return undefined;
+  const [x0, x1, y0, y1] = m.slice(1, 5).map(Number), span = (a: number, b: number) => { const c = (a + b) / 2, h = Math.max(20, b - a + 8) / 2; const lo = Math.max(0, Math.min(100 - 2 * h, c - h)); return [Math.round(lo), Math.round(Math.min(100, 2 * h))]; };
+  const [x, w] = span(x0, x1), [y, h] = span(y0, y1);
+  return { x, y, w, h };
+}
+/** A reviewer's own looks in one turn, as look_at counts them (mcp/chat-server.ts LOOK_BUDGET). */
+const LOOKS = { review: 24, check: 12 };
+/** The most moments drawn of one scene up front: look_at's own most; the most close-ups of one scene. */
+const LOOK_MOST = 12, ZOOM_MOST = 6;
 
 /** look_at itself, from the chat's own tool server with that tool alone: the frames are drawn as the reviewer would draw them. */
 export async function toolLooker(board: string, chat: string): Promise<{ look: Looker; close(): Promise<void> }> {
   const { Client } = await import('@modelcontextprotocol/client');
   const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio');
   const client = new Client({ name: 'cs-motion-review-loop', version: '0.1.0' });
-  const transport = new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', 'mcp/chat-server.ts'], cwd: ROOT, stderr: 'ignore', env: { ...process.env, CS_MOTION_CHAT: `${board}/${chat}/${newId()}`, CS_MOTION_TOOLS: 'look_at' } as Record<string, string> });
+  const transport = new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', 'mcp/chat-server.ts'], cwd: ROOT, stderr: 'ignore', env: { ...process.env, CS_MOTION_CHAT: `${board}/${chat}/${newId()}`, CS_MOTION_TOOLS: 'look_at', CS_MOTION_LOOKER: '1' } as Record<string, string> });
   await client.connect(transport);
   return {
     async look(a) {
@@ -286,7 +305,7 @@ export async function toolLooker(board: string, chat: string): Promise<{ look: L
  * Frames for a reviewer's task, drawn up front: each scene at its moments, kept in the chat's images (so the chat keeps
  * what the reviewer saw), with a line for each naming its pictures and what look_at said of them.
  */
-export async function drawFrames(board: string, chat: string, look: Looker, wanted: { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean }[]): Promise<{ lines: string[]; frames: ChatImage[] }> {
+export async function drawFrames(board: string, chat: string, look: Looker, wanted: Wanted[]): Promise<{ lines: string[]; frames: ChatImage[] }> {
   const dir = imagesDir(board, chat), lines: string[] = [], frames: ChatImage[] = [];
   await mkdir(dir, { recursive: true });
   for (const w of wanted) {
@@ -334,6 +353,19 @@ export async function drawFrames(board: string, chat: string, look: Looker, want
         lines.push(`- ${frames.length >= first ? `frame picture ${first}, its jumps` : 'its jumps (no picture)'}: ${clip(shown.text, 3000)}`);
       } catch (e) { lines.push(`- @board:${board}/${w.scene.id}: its jumps were not measured (${clip((e as Error).message, 300)}): look_at it with jumps: true.`); }
     }
+    // each comment's area as a close-up at its moment, drawn finer: small type and thin lines the whole frame hides
+    for (const z of (w.zooms ?? []).slice(0, ZOOM_MOST)) {
+      try {
+        const shown = await look({ board, scene: w.scene.id, times: [z.t], area: z.area });
+        const first = frames.length + 1;
+        for (const img of shown.images) {
+          const id = `img-${newId()}`, file = `${id}.jpg`;
+          await writeFile(path.join(dir, file), Buffer.from(img.data, 'base64'));
+          frames.push({ id, file, mime: img.mime, name: `${w.scene.id} close-up at ${z.t} s (comment ${z.n})` });
+        }
+        if (frames.length >= first) lines.push(`- frame picture ${first}, a close-up for comment ${z.n}: @board:${board}/${w.scene.id} at ${z.t} s, x ${z.area.x}–${z.area.x + z.area.w}%, y ${z.area.y}–${z.area.y + z.area.h}% of the frame, drawn finer.`);
+      } catch (e) { lines.push(`- @board:${board}/${w.scene.id}: the close-up for comment ${z.n} was not drawn (${clip((e as Error).message, 200)}): look_at it with area.`); }
+    }
   }
   return { lines, frames };
 }
@@ -351,7 +383,7 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
   const server: { opened?: Awaited<ReturnType<typeof toolLooker>> } = {};
   const looker: Looker = async a => (look ?? (server.opened ??= await toolLooker(board, chat)).look)(a);
   /** The frames for one reviewer task, or none when they are not drawn up front (the reviewer calls look_at). */
-  const framesFor = async (wanted: { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean }[]) => {
+  const framesFor = async (wanted: Wanted[]) => {
     if (!upFront || !wanted.length) return undefined;
     const got = await drawFrames(board, chat, looker, wanted);
     log(`drew ${got.frames.length} frame pictures of ${wanted.length} scene${wanted.length === 1 ? '' : 's'} for the reviewer`);

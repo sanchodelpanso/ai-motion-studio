@@ -68,7 +68,11 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         moments (left out, where its moments settle): {frames: [{t, jpeg}],
  *                                                         warnings?}: warnings name parts drawn with their last good code;
  *                                                         rects: true adds each node's place, plan: true (3D) the plan
- *                                                         from straight above, {jpeg, text} (src/mg/plan3d.ts)
+ *                                                         from straight above, {jpeg, text} (src/mg/plan3d.ts),
+ *                                                         crossings: true (3D) each frame's words measured: lines
+ *                                                         through them, words over words, words cut by the edge
+ *                                                         (src/mg/crossings.ts); area: [x, y, w, h] (percent of
+ *                                                         the frame, 3D) only that area, drawn finer (a close-up)
  *   POST  /api/storyboards/<name>/motion/<key>/jumps      {scene?}: where that scene of the take jumps (part of the frame
  *                                                         changing within one frame at a point of its graph): {points,
  *                                                         jumps: [{t, box, nodes, causes, size}], sheet, text}
@@ -635,12 +639,15 @@ export const motionRoutes: Routes = async (req, res, url) => {
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     const board = decodeURIComponent(fr[1]), key = decodeURIComponent(fr[2]), doc = await readStoryboard(board), motion = await readMotion(board), seq = motion?.sequences[key];
     if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
-    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown; plan?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { times?: unknown; width?: unknown; rects?: unknown; plan?: unknown; crossings?: unknown; area?: unknown };
     const times = Array.isArray(body.times) && body.times.length ? body.times.filter((t): t is number => typeof t === 'number' && t >= 0).slice(0, 12) : settledMoments(doc, seq);
-    const width = typeof body.width === 'number' ? Math.max(320, Math.min(1600, body.width)) : 960;
-    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true });
+    // a close-up: the area drawn about 1100 px across (the whole frame up to 3200 wide for it), the rest cut away
+    const area = Array.isArray(body.area) && body.area.length === 4 && body.area.every(v => typeof v === 'number' && Number.isFinite(v)) ? (body.area as number[]) : null;
+    const crop = area && seq.dim === '3d' ? ((a: number[]) => { const x = Math.max(0, Math.min(99, a[0])), y = Math.max(0, Math.min(99, a[1])), w = Math.max(1, Math.min(100 - x, a[2])), h = Math.max(1, Math.min(100 - y, a[3])); return [x / 100, y / 100, w / 100, h / 100] as [number, number, number, number]; })(area) : undefined;
+    const width = crop ? Math.max(960, Math.min(3200, Math.round(1100 / crop[2]))) : typeof body.width === 'number' ? Math.max(320, Math.min(1600, body.width)) : 960;
+    const { defs } = await componentsOf(board, motion), frames = await drawSequenceFrames(doc, motion, seq, defs, times, { width, rects: body.rects === true, plan: body.plan === true, crossings: body.crossings === true, crop });
     const warnings = codeFallbacks(board);
-    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }) })), ...(warnings.length && { warnings }) });
+    return reply(res, 200, { key, frames: frames.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }), ...(f.crossings && { crossings: f.crossings }) })), ...(crop && { area: crop.map(v => Math.round(v * 1000) / 10) }), ...(warnings.length && { warnings }) });
   }
   // Where a scene of a take jumps: part of the frame changing within one frame at a point of its graph (motion/pops.ts)
   const ju = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/jumps$/.exec(url);

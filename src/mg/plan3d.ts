@@ -64,7 +64,11 @@ function measure(obj: THREE.Object3D, meshes: THREE.Mesh[]) {
     const im = m as THREE.InstancedMesh;
     let b: THREE.Box3 | null;
     if (im.isInstancedMesh) { im.computeBoundingBox(); b = im.boundingBox; } else { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b = m.geometry.boundingBox; }
-    if (b && !b.isEmpty()) local.union(b.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld)));
+    if (!b || b.isEmpty()) continue;
+    // a mesh placed with a broken matrix (a zero-length rod's NaN turn, an endless plane) is left out: one non-finite
+    // corner made the whole plan NaN wide, and createImageData threw on it
+    const w = b.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld));
+    if ([w.min.x, w.min.y, w.min.z, w.max.x, w.max.y, w.max.z].every(Number.isFinite)) local.union(w);
   }
   if (local.isEmpty()) return null;
   const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(i => new THREE.Vector3(i & 1 ? local.max.x : local.min.x, i & 2 ? local.max.y : local.min.y, i & 4 ? local.max.z : local.min.z).applyMatrix4(obj.matrixWorld));
@@ -165,6 +169,7 @@ export function planOf(r: Renderer3D): Plan3D {
   const pad = L * 0.05, wx = all[2] - all[0] + 2 * pad, wz = all[3] - all[1] + 2 * pad, across = wx >= wz;
   const long = across ? wx : wz, short = across ? wz : wx, s = Math.min(1500 / long, 640 / short);
   const W = Math.max(64, Math.round(long * s)), H = Math.max(64, Math.round(short * s));
+  if (!Number.isFinite(W) || !Number.isFinite(H)) return { jpeg: '', text: `Plan from above: the parts' extent could not be measured (${[long, short].map(v => Math.round(v)).join(' × ')} units).` };
   const y0 = Math.min(...parts.map(p => p.y0)), y1 = Math.max(...parts.map(p => p.y1)), span = Math.max(y1 - y0, 1e-3);
   const cam = new THREE.OrthographicCamera(-long / 2, long / 2, short / 2, -short / 2, 0.01, span + L);
   const cx = (all[0] + all[2]) / 2, cz = (all[1] + all[3]) / 2;

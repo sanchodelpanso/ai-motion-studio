@@ -217,6 +217,9 @@ const ready = (doc: StoryboardDoc) => readyAssets(doc);
 /** look_at: the most frames one look takes, how many a stretch takes by default, how far into a scene its cut is
  *  looked through, and how wide each frame of a contact sheet is. */
 const MAX_LOOK = 12, STRETCH_COUNT = 6, CUT_SPAN = 2.5, SHEET_FRAME = 640;
+/** A review loop's looks in one turn (look_at calls): enough to look through what moves and take close-ups, not to
+ *  stare (one check made 63, at the same moments again and again); repeats are not counted, they are refused. */
+const LOOK_BUDGET = { review: 24, check: 12, fix: 60 } as const, LOOKED = new Map<string, number>();
 
 async function draw(doc: StoryboardDoc, style: string, code: string, d: number, times: number[]) {
   const { source } = animaticSource(style, code, 'cut');
@@ -448,11 +451,13 @@ function createServer() {
 
   server.registerTool('look_at', {
     title: 'Look at a scene as drawn',
-    description: `See a scene of a storyboard as it is drawn, at moments into it (times: seconds into the scene, at most ${MAX_LOOK}), or through a stretch of it (stretch: {from, to, count?}, count frames evenly from from to to, ${STRETCH_COUNT} when left out): motion lives between beats, so look through the stretches where things move, appear or change, not only at the beats. cut: true also shows the last frame of the scene before, first, and says how much of the picture differs across the cut; with no times or stretch it looks through the first ${CUT_SPAN} s, where the cut plays out. More than four frames come as one contact sheet. Without look it is drawn in the look it plays in; look names another 2D look of the board (its id) to see it in that one.`,
+    description: `See a scene of a storyboard as it is drawn, at moments into it (times: seconds into the scene, at most ${MAX_LOOK}), or through a stretch of it (stretch: {from, to, count?}, count frames evenly from from to to, ${STRETCH_COUNT} when left out): motion lives between beats, so look through the stretches where things move, appear or change, not only at the beats. cut: true also shows the last frame of the scene before, first, and says how much of the picture differs across the cut; with no times or stretch it looks through the first ${CUT_SPAN} s, where the cut plays out. More than four frames come as one contact sheet. Without look it is drawn in the look it plays in; look names another 2D look of the board (its id) to see it in that one. On a 3D motion graph each frame also comes with its words measured: a line running through a word, two words printed over each other, a word cut by the frame's edge. area {x, y, w, h} (percent of the frame) is a close-up: only that area, drawn finer (about 1100 px across), for small type, thin lines and edges the whole frame shows too small to judge. A review's looks are counted: ${LOOK_BUDGET.review} in a review, ${LOOK_BUDGET.check} in a check; the same look again is not drawn again.`,
     inputSchema: z.object({
       board: boardArg, scene: sceneArg, times: z.array(z.number().min(0).max(600)).max(MAX_LOOK).optional(),
       stretch: z.object({ from: z.number().min(0).max(600), to: z.number().min(0).max(600), count: z.number().int().min(2).max(MAX_LOOK).optional() }).optional(),
       cut: z.boolean().optional(), look: z.string().max(80).optional(),
+      area: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), w: z.number().min(2).max(100), h: z.number().min(2).max(100) }).optional()
+        .describe('On a 3D motion graph: a close-up of this area of the frame (percent), drawn finer, at most 4 moments.'),
       key: z.string().max(120).optional().describe('On a storyboard made as a motion graph: the take to look at ("<scene>@<take>"); left out, the take the scene plays in the video.'),
       jumps: z.boolean().optional().describe('On a motion graph, instead of the frames: where the scene jumps, measured at every point of its graph where something starts, ends, lands on a key or crosses a whole number (a jump: part of the frame changing within one frame, 1/24 s, while the frames either side hold still: something popping in or out, a value snapping), each with what happens in the graph there, and a sheet of each as the frame before and the frame after. Still stretches and smooth transitions are skipped: they are not jumps.'),
       plan: z.boolean().optional().describe('On a 3D take, instead of the frames: the plan from straight above at those moments (at most 4; left out, its last settled one): each part\'s own shape from above, its footprint outlined and named, what parts stand on shaded by height, red where parts overlap, orange where a part runs past the edge of what it stands on; with the same measured in words, and the room each crowded surface needs for what stands on it set apart. For whether things fit and keep clear of each other, which the camera\'s frames hide.'),
@@ -461,8 +466,19 @@ function createServer() {
         .describe('With part: the picture to hold it up to instead (one of this chat\'s, img-…, such as a comment\'s "How it should look"), and the area of it in percent (whole when left out).'),
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan, jumps }) => {
+  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan, jumps, area }) => {
     try {
+      // a review's looks, counted and never drawn twice (a check once spent 29 minutes on 63 looks, the same moments again
+      // and again, judging nothing): the same look again says where it was; past the budget, judge from what was seen
+      if (!part && process.env.CS_MOTION_LOOKER !== '1') {
+        const step = CHAT ? (await readChat(SCOPE, CHAT).catch(() => null))?.loop : undefined, most = step?.status === 'running' ? LOOK_BUDGET[step.step === 'check' ? 'check' : step.step === 'review' ? 'review' : 'fix'] : undefined;
+        // (a reviewer changes nothing, so the same look shows the same: a fixer or a chat looks again after each change)
+        const judging = step?.status === 'running' && step.step !== 'fix';
+        const sig = JSON.stringify([b, scene, key ?? '', times ?? null, stretch ?? null, !!cut, look ?? '', !!plan, !!jumps, area ?? null]), was = LOOKED.get(sig);
+        if (judging && was) return done(text(`This look was drawn already in this turn (look ${was}): it is above. Judge from it, or look at other moments or a close-up (area).`));
+        if (most !== undefined && LOOKED.size >= most) return fail(`This ${step!.step}'s ${most} looks are spent. Judge from the frames you have: a fault you saw is a comment, a comment you could not settle stays open with what you saw.`);
+        if (!was) LOOKED.set(sig, LOOKED.size + 1);
+      }
       if (part) {
         let picture: { b64: string; mime: string; name: string; area?: number[] } | undefined;
         if (ref) {
@@ -508,11 +524,16 @@ function createServer() {
           const said = got.frames.map(f => `${boardRef(b, scene)}, take ${take}, at ${Math.round((f.t - off) * 100) / 100} s into the scene${f.error ? `: it failed to draw: ${f.error}` : ''}.\n${f.plan?.text ?? '(no plan)'}`).join('\n\n');
           return done(text(said), ...got.frames.flatMap(f => (f.plan?.jpeg ? [{ type: 'image' as const, data: f.plan.jpeg.replace(/^data:image\/\w+;base64,/, ''), mimeType: 'image/jpeg' }] : [])));
         }
-        const drawn = await api<{ frames: { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: number[] }[] }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { ...(at?.length && { times: at.map(t => Math.round((t + off) * 100) / 100) }), width: 960, rects: true });
+        if (area && seq.dim !== '3d') return fail(`${take} is a 2D take: a close-up (area) is for 3D takes; look at it whole.`);
+        const zoom = area ? (at ?? []).slice(0, 4) : at;
+        if (area && !zoom?.length) return fail('A close-up needs its moments: times (at most 4).');
+        const drawn = await api<{ frames: { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: number[] }[]; crossings?: string[] }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { ...(zoom?.length && { times: zoom.map(t => Math.round((t + off) * 100) / 100) }), width: 960, rects: !area, crossings: seq.dim === '3d', ...(area && { area: [area.x, area.y, area.w, area.h] }) });
         const got = { frames: drawn.frames.map(f => ({ ...f, t: Math.round((f.t - off) * 100) / 100 })) };
         const ok = got.frames.filter(f => f.jpeg && !f.error), broken = got.frames.flatMap(f => f.error ?? []);
-        const where = whereNodes(got.frames);
-        const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}, drawn in its look at ${got.frames.map(f => f.t).join(', ')} s into the scene${off ? ` (${off} s later on the shot's clock: ${take} starts with ${seq.span![0]})` : ''}.${broken.length ? ` It failed to draw: ${broken.join('; ')}` : ''}\nWhere each node shows (in percent of the frame${got.frames.length > 1 ? '; where it moves, at each moment' : ''}):\n${where || '(none)'}\nA change to it: ops on its graph (api POST …/motion/ops) for places, text and timing; edit_motion for code, a scene's own copy of a part, a one-off part, an overlay or the look; or a new take.`;
+        const where = area ? '' : whereNodes(got.frames);
+        // its words, measured in each frame (a line through a word, words over words, a word cut by the edge)
+        const words = seq.dim === '3d' ? got.frames.filter(f => !f.error).map(f => `${f.t} s: ${f.crossings?.length ? f.crossings.join('; ') : 'none'}`).join('\n') : '';
+        const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}, drawn in its look at ${got.frames.map(f => f.t).join(', ')} s into the scene${off ? ` (${off} s later on the shot's clock: ${take} starts with ${seq.span![0]})` : ''}${area ? `, a close-up of x ${area.x}–${area.x + area.w}%, y ${area.y}–${area.y + area.h}% of the frame` : ''}.${broken.length ? ` It failed to draw: ${broken.join('; ')}` : ''}${area ? '' : `\nWhere each node shows (in percent of the frame${got.frames.length > 1 ? '; where it moves, at each moment' : ''}):\n${where || '(none)'}`}${words ? `\nIts words, measured in the whole frame (a line through a word, words over words, a word cut by the frame's edge):\n${words}` : ''}\nA change to it: ops on its graph (api POST …/motion/ops) for places, text and timing; edit_motion for code, a scene's own copy of a part, a one-off part, an overlay or the look; or a new take.`;
         const shown = ok.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, ''));
         if (shown.length <= 4) return done(text(said), ...shown.map(f => ({ type: 'image' as const, data: f, mimeType: 'image/jpeg' })));
         const rows = Array.from({ length: Math.ceil(shown.length / 3) }, (_, r) => ({ label: ok.slice(r * 3, r * 3 + 3).map(f => `${f.t} s`).join('   ·   '), frames: shown.slice(r * 3, r * 3 + 3) }));

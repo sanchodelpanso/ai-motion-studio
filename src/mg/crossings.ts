@@ -1,0 +1,227 @@
+// Words crossed, printed over each other or cut by the frame's edge in a 3D frame, measured. A reviewer looking at a
+// frame 960 px wide passes a thin light line through a light word as part of the letter: the v3 review (2026-11-15)
+// let row outlines cut "0x09", "0x06" and "0x0D" through two rounds. So while a take is drawn for tools, every canvas
+// records the words it prints (their glyph boxes, cut to its clip) and the lines it strokes; after a frame, each print's
+// records are carried through its plane into the picture (frame px) and checked against each other.
+import * as THREE from 'three';
+
+type Pt = [number, number];
+type Box = [number, number, number, number];
+interface Word { s: string; q: Pt[]; a: number }
+interface Seg { a: Pt; b: Pt; al: number }
+interface Rec { words: Word[]; segs: Seg[] }
+interface St { path: [Pt, Pt][]; start: Pt | null; cur: Pt | null; clip: Box | null; stack: (Box | null)[] }
+
+const recs = new WeakMap<object, Rec>();
+const sts = new WeakMap<object, St>();
+let on = false, installed = false;
+
+/** Record what canvases print from now on (true), or stop (false). */
+export function recordPrints(v: boolean) { install(); on = v; }
+/** Forget what a canvas printed (one drawn over again, frame after frame, without clearing). */
+export function forgetPrints(canvas: object) { recs.delete(canvas); }
+
+type Ctx = CanvasRenderingContext2D;
+const st = (c: Ctx) => { let s = sts.get(c); if (!s) sts.set(c, s = { path: [], start: null, cur: null, clip: null, stack: [] }); return s; };
+const rec = (c: Ctx) => { let r = recs.get(c.canvas); if (!r) recs.set(c.canvas, r = { words: [], segs: [] }); return r; };
+const tp = (c: Ctx, x: number, y: number): Pt => { const m = c.getTransform(); return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]; };
+const boxOf = (ps: Pt[]): Box => [Math.min(...ps.map(p => p[0])), Math.min(...ps.map(p => p[1])), Math.max(...ps.map(p => p[0])), Math.max(...ps.map(p => p[1]))];
+const meet = (a: Box, b: Box): Box | null => { const r: Box = [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])]; return r[0] < r[2] && r[1] < r[3] ? r : null; };
+
+/** How opaque a fill or stroke is: the global alpha times the style's own (rgba, #rrggbbaa). */
+function alphaOf(c: Ctx, style: unknown) {
+  let a = c.globalAlpha;
+  if (typeof style === 'string') {
+    const m = /rgba?\(([^)]+)\)/.exec(style);
+    if (m) { const p = m[1].split(/[\s,/]+/).filter(Boolean); if (p.length >= 4) a *= parseFloat(p[3]) * (p[3].endsWith('%') ? .01 : 1); }
+    else if (/^#[0-9a-f]{8}$/i.test(style)) a *= parseInt(style.slice(7), 16) / 255;
+  }
+  return a;
+}
+
+/** A segment cut to a box (Liang–Barsky), or null when none of it is inside. */
+function clipSeg(p: Pt, q: Pt, b: Box): [Pt, Pt] | null {
+  let t0 = 0, t1 = 1;
+  const dx = q[0] - p[0], dy = q[1] - p[1];
+  for (const [pp, qq] of [[-dx, p[0] - b[0]], [dx, b[2] - p[0]], [-dy, p[1] - b[1]], [dy, b[3] - p[1]]] as [number, number][]) {
+    if (pp === 0) { if (qq < 0) return null; continue; }
+    const r = qq / pp;
+    if (pp < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+  }
+  return [[p[0] + t0 * dx, p[1] + t0 * dy], [p[0] + t1 * dx, p[1] + t1 * dy]];
+}
+
+function word(c: Ctx, str: unknown, x: number, y: number, maxW?: number) {
+  const s = String(str ?? ''); if (!s.trim()) return;
+  const al = alphaOf(c, c.fillStyle); if (al < .2) return;
+  const m = c.measureText(s);
+  let L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight;
+  const A = m.actualBoundingBoxAscent, D = m.actualBoundingBoxDescent;
+  if (maxW && m.width > maxW) { const k = maxW / m.width; L *= k; R *= k; }
+  const h = A + D; if (!(h > 0) || !(L + R > 0)) return;
+  // inset: a line that only grazes a word's edge does not run through it
+  const i = Math.min(h * .14, (L + R) * .08);
+  let q = ([[x - L + i, y - A + i], [x + R - i, y - A + i], [x + R - i, y + D - i], [x - L + i, y + D - i]] as Pt[]).map(([a, b]) => tp(c, a, b));
+  const clip = st(c).clip;
+  if (clip) {
+    const b = boxOf(q), cut = meet(b, clip);
+    if (!cut) return;   // clipped away: not printed
+    // cut by its clip (a tape's window): what shows, kept clear of the window's own edge, where its outline runs
+    if (cut[0] > b[0] + .5 || cut[1] > b[1] + .5 || cut[2] < b[2] - .5 || cut[3] < b[3] - .5) {
+      const e = 1.5; if (cut[2] - cut[0] <= 2 * e || cut[3] - cut[1] <= 2 * e) return;
+      q = [[cut[0] + e, cut[1] + e], [cut[2] - e, cut[1] + e], [cut[2] - e, cut[3] - e], [cut[0] + e, cut[3] - e]];
+    }
+  }
+  rec(c).words.push({ s, q, a: al });
+}
+
+function install() {
+  if (installed || typeof CanvasRenderingContext2D === 'undefined') return;
+  installed = true;
+  const P = CanvasRenderingContext2D.prototype as unknown as Record<string, (...a: unknown[]) => unknown>;
+  const wrap = (name: string, f: (c: Ctx, a: number[] & unknown[]) => void) => {
+    const o = P[name]; if (typeof o !== 'function') return;
+    P[name] = function (this: Ctx, ...a: unknown[]) { if (on) try { f(this, a as number[] & unknown[]); } catch { /* measuring never breaks drawing */ } return o.apply(this, a); };
+  };
+  const to = (c: Ctx, x: number, y: number) => { const s = st(c), p = tp(c, x, y); if (s.cur) s.path.push([s.cur, p]); else s.start = p; s.cur = p; };
+  const edges = (c: Ctx, x: number, y: number, w: number, h: number, r = 0) => {
+    const s = st(c), k = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+    // a rounded corner as its chord: close enough to say whether a word is crossed
+    const ps = ([[x + k, y], [x + w - k, y], [x + w, y + k], [x + w, y + h - k], [x + w - k, y + h], [x + k, y + h], [x, y + h - k], [x, y + k]] as Pt[]).map(([a, b]) => tp(c, a, b));
+    for (let j = 0; j < ps.length; j++) s.path.push([ps[j], ps[(j + 1) % ps.length]]);
+    s.start = s.cur = tp(c, x, y);
+  };
+  wrap('beginPath', c => { const s = st(c); s.path = []; s.start = s.cur = null; });
+  wrap('moveTo', (c, [x, y]) => { const s = st(c); s.start = s.cur = tp(c, x, y); });
+  wrap('lineTo', (c, [x, y]) => to(c, x, y));
+  wrap('quadraticCurveTo', (c, a) => to(c, a[2], a[3]));
+  wrap('bezierCurveTo', (c, a) => to(c, a[4], a[5]));
+  wrap('arcTo', (c, a) => to(c, a[0], a[1]));
+  wrap('arc', (c, [x, y, r, , a1]) => { const s = st(c); s.cur = tp(c, x + r * Math.cos(a1), y + r * Math.sin(a1)); s.start ??= s.cur; });
+  wrap('ellipse', (c, [x, y, rx, ry, rot, , a1]) => { const s = st(c), e = a1 ?? 0; s.cur = tp(c, x + rx * Math.cos(e + (rot || 0)), y + ry * Math.sin(e + (rot || 0))); s.start ??= s.cur; });
+  wrap('closePath', c => { const s = st(c); if (s.cur && s.start) s.path.push([s.cur, s.start]); s.cur = s.start; });
+  wrap('rect', (c, [x, y, w, h]) => edges(c, x, y, w, h));
+  wrap('roundRect', (c, a) => { const r = a[4] as unknown; edges(c, a[0], a[1], a[2], a[3], typeof r === 'number' ? r : Array.isArray(r) ? Number(r[0]) || 0 : 0); });
+  wrap('stroke', (c, a) => {
+    if (a.length) return;   // a Path2D: its points are not readable
+    const s = st(c), al = alphaOf(c, c.strokeStyle); if (al < .2) return;
+    const R = rec(c);
+    for (const [p, q] of s.path) { const k = s.clip ? clipSeg(p, q, s.clip) : [p, q] as [Pt, Pt]; if (k) R.segs.push({ a: k[0], b: k[1], al }); }
+  });
+  wrap('strokeRect', (c, [x, y, w, h]) => {
+    const al = alphaOf(c, c.strokeStyle); if (al < .2) return;
+    const ps = ([[x, y], [x + w, y], [x + w, y + h], [x, y + h]] as Pt[]).map(([a, b]) => tp(c, a, b)), R = rec(c), clip = st(c).clip;
+    for (let j = 0; j < 4; j++) { const k = clip ? clipSeg(ps[j], ps[(j + 1) % 4], clip) : [ps[j], ps[(j + 1) % 4]] as [Pt, Pt]; if (k) R.segs.push({ a: k[0], b: k[1], al }); }
+  });
+  wrap('fillText', (c, a) => word(c, a[0], a[1], a[2], a[3]));
+  wrap('strokeText', (c, a) => word(c, a[0], a[1], a[2], a[3]));
+  wrap('clearRect', (c, [x, y, w, h]) => {
+    const b = boxOf([tp(c, x, y), tp(c, x + w, y + h)]);
+    if (b[0] <= 0 && b[1] <= 0 && b[2] >= c.canvas.width && b[3] >= c.canvas.height) recs.set(c.canvas, { words: [], segs: [] });
+  });
+  wrap('save', c => { const s = st(c); s.stack.push(s.clip); });
+  wrap('restore', c => { const s = st(c); if (s.stack.length) s.clip = s.stack.pop()!; });
+  wrap('clip', (c, a) => {
+    if (a.length && typeof a[0] === 'object') return;
+    const s = st(c), ps = s.path.flat(); if (!ps.length) return;
+    const b = boxOf(ps); s.clip = s.clip ? (meet(s.clip, b) ?? [0, 0, 0, 0]) : b;
+  });
+}
+
+// ---- after a frame: the records carried into the picture and checked
+
+interface Seen { s: string; q: Pt[]; by: string; mesh: THREE.Mesh | null; canvas: object }
+interface Line { a: Pt; b: Pt; by: string; mesh: THREE.Mesh | null; canvas: object }
+
+const cross = (p: Pt, q: Pt, r: Pt, s: Pt) => {
+  const d = (q[0] - p[0]) * (s[1] - r[1]) - (q[1] - p[1]) * (s[0] - r[0]); if (d === 0) return false;
+  const t = ((r[0] - p[0]) * (s[1] - r[1]) - (r[1] - p[1]) * (s[0] - r[0])) / d, u = ((r[0] - p[0]) * (q[1] - p[1]) - (r[1] - p[1]) * (q[0] - p[0])) / d;
+  return t >= 0 && t <= 1 && u >= 0 && u <= 1;
+};
+const inside = (p: Pt, q: Pt[]) => { let k = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { if ((q[i][1] > p[1]) !== (q[j][1] > p[1]) && p[0] < (q[j][0] - q[i][0]) * (p[1] - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) k = !k; } return k; };
+const through = (l: Line, q: Pt[]) => inside(l.a, q) || inside(l.b, q) || q.some((p, i) => cross(l.a, l.b, p, q[(i + 1) % q.length]));
+const mid = (q: Pt[]): Pt => [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length];
+
+/**
+ * What the frame the renderer drew last shows wrong in its words, in words (at most `most`): a line running through a
+ * word, two words printed over each other, a word cut by the frame's edge. `overlay` is the 2D canvas the frame was
+ * drawn on (its labels and overlay code print there), `scale` its px to frame px.
+ */
+export function crossingsOf(r: { scene: THREE.Scene; camera: THREE.Camera; shown(): { id: string; obj: THREE.Object3D }[] }, frame: [number, number], overlay?: { canvas: object; scale: number }, most = 10): string[] {
+  const [FW, FH] = frame;
+  const owner = new Map<THREE.Object3D, string>(); for (const x of r.shown()) owner.set(x.obj, x.id);
+  const ownerOf = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) { const id = owner.get(p); if (id) return id; } return 'the world'; };
+  const seen = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true; };
+  const words: Seen[] = [], lines: Line[] = [];
+  r.scene.updateMatrixWorld(); r.camera.updateMatrixWorld();
+  const v = new THREE.Vector3();
+  const toFrame = (w: THREE.Vector3): Pt | null => { v.copy(w).project(r.camera); return v.z < -1 || v.z > 1 ? null : [(v.x + 1) / 2 * FW, (1 - v.y) / 2 * FH]; };
+  r.scene.traverse(o => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh) return;
+    const mat = (Array.isArray(m.material) ? m.material : [m.material]).find(x => { const img = (x as THREE.MeshBasicMaterial).map?.image as object | undefined; return !!img && recs.has(img); }) as THREE.MeshBasicMaterial | undefined;
+    if (!mat || !seen(m)) return;
+    const op = mat.opacity ?? 1, cv = mat.map!.image as HTMLCanvasElement, rc = recs.get(cv)!;
+    if (op < .3 || (!rc.words.length && !rc.segs.length)) return;
+    const uv = m.geometry.attributes.uv, pos = m.geometry.attributes.position; if (!uv || !pos) return;
+    const corner = (u: number, w: number) => { let best = 0, bd = Infinity; for (let i = 0; i < uv.count; i++) { const d = Math.abs(uv.getX(i) - u) + Math.abs(uv.getY(i) - w); if (d < bd) { bd = d; best = i; } } return new THREE.Vector3().fromBufferAttribute(pos, best).applyMatrix4(m.matrixWorld); };
+    const P00 = corner(0, 0), U = corner(1, 0).sub(P00), V = corner(0, 1).sub(P00), flip = mat.map!.flipY !== false;
+    const at = ([x, y]: Pt) => toFrame(P00.clone().addScaledVector(U, x / cv.width).addScaledVector(V, flip ? 1 - y / cv.height : y / cv.height));
+    const by = ownerOf(m);
+    for (const w of rc.words) { if (w.a * op < .3) continue; const q = w.q.map(at); if (q.every(Boolean)) words.push({ s: w.s, q: q as Pt[], by, mesh: m, canvas: cv }); }
+    for (const s of rc.segs) { if (s.al * op < .3) continue; const a = at(s.a), b = at(s.b); if (a && b && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1.5) lines.push({ a, b, by, mesh: m, canvas: cv }); }
+  });
+  const flat = overlay && recs.get(overlay.canvas);
+  if (flat) {
+    const k = overlay.scale, f = ([x, y]: Pt): Pt => [x * k, y * k];
+    for (const w of flat.words) if (w.a >= .3) words.push({ s: w.s, q: w.q.map(f), by: 'the overlay', mesh: null, canvas: overlay.canvas });
+    for (const s of flat.segs) if (s.al >= .3) lines.push({ a: f(s.a), b: f(s.b), by: 'the overlay', mesh: null, canvas: overlay.canvas });
+  }
+
+  // hidden: something solid stands between the camera and that point of the print (prints themselves never hide)
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const hidden = (p: Pt, mesh: THREE.Mesh | null) => {
+    if (!mesh) return false;
+    ndc.set(p[0] / FW * 2 - 1, 1 - p[1] / FH * 2); ray.setFromCamera(ndc, r.camera);
+    const own = ray.intersectObject(mesh, false)[0]; if (!own) return false;
+    const first = ray.intersectObject(r.scene, true).find(h => {
+      const o = h.object as THREE.Mesh; if (!o.isMesh || o === mesh || o.userData.ink || o.userData.flat || !seen(o)) return false;
+      const mt = (Array.isArray(o.material) ? o.material[0] : o.material) as THREE.Material; return !(mt.transparent && mt.opacity < .6);
+    });
+    return !!first && first.distance < own.distance - 1;
+  };
+  const pct = (p: Pt) => `x ${Math.round(p[0] / FW * 100)}%, y ${Math.round(p[1] / FH * 100)}%`;
+  const out: string[] = [], said = new Set<string>();
+  const say = (key: string, line: string) => { if (!said.has(key) && out.length < most) { said.add(key); out.push(line); } };
+  const onFrame = (q: Pt[]) => { const b = boxOf(q); return b[2] > 0 && b[0] < FW && b[3] > 0 && b[1] < FH; };
+
+  for (const w of words) {
+    if (!onFrame(w.q)) continue;
+    // cut by the frame's edge: part of the word in, part out
+    const b = boxOf(w.q), wd = b[2] - b[0], ht = b[3] - b[1];
+    const inX = (Math.min(b[2], FW) - Math.max(b[0], 0)) / wd, inY = (Math.min(b[3], FH) - Math.max(b[1], 0)) / ht;
+    if ((inX < .95 && inX > .08) || (inY < .95 && inY > .08)) {
+      const edge = b[0] < 0 ? 'left' : b[2] > FW ? 'right' : b[1] < 0 ? 'top' : 'bottom', p: Pt = [Math.max(0, Math.min(FW, (b[0] + b[2]) / 2)), Math.max(0, Math.min(FH, (b[1] + b[3]) / 2))];
+      if (!hidden([Math.max(1, Math.min(FW - 1, p[0])), Math.max(1, Math.min(FH - 1, p[1]))], w.mesh)) say(`edge|${w.s}|${w.by}`, `"${w.s}" (${w.by}) is cut by the frame's ${edge} edge`);
+    }
+    // a line through it
+    for (const l of lines) {
+      if (!through(l, w.q)) continue;
+      const p = mid(w.q);
+      if (hidden(p, w.mesh) || hidden(p, l.mesh)) continue;
+      say(`line|${w.s}|${w.by}|${l.by}`, `a line drawn by ${l.by} runs through "${w.s}" (${w.by}'s word) at ${pct(p)}`);
+      break;
+    }
+  }
+  // two words over each other, from different prints
+  for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) {
+    const a = words[i], b = words[j]; if (a.canvas === b.canvas) continue;
+    const A = boxOf(a.q), B = boxOf(b.q), o = meet(A, B); if (!o || !onFrame(a.q)) continue;
+    const share = ((o[2] - o[0]) * (o[3] - o[1])) / Math.min((A[2] - A[0]) * (A[3] - A[1]), (B[2] - B[0]) * (B[3] - B[1]));
+    if (share < .3) continue;
+    const p: Pt = [(o[0] + o[2]) / 2, (o[1] + o[3]) / 2];
+    if (hidden(p, a.mesh) || hidden(p, b.mesh)) continue;
+    say(`over|${a.s}|${b.s}`, a.s === b.s ? `"${a.s}" is printed twice in one place (${a.by}, ${b.by}) at ${pct(p)}` : `"${a.s}" (${a.by}) and "${b.s}" (${b.by}) print over each other at ${pct(p)}`);
+  }
+  return out;
+}
