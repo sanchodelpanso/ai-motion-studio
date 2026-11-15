@@ -12326,7 +12326,11 @@
         "start": 161.833,
         "end": 161.875,
         "text": "revise thiis part looks not informative maybe we remove iit completly\n[Area: x 64–82%, y 32–38% of the frame; frame 3884 at 24 fps; covers memcore \"memcore\", cpu2 \"cpu2\"; take by-hand@ch]",
-        "at": 1794750120837
+        "at": 1794750120837,
+        "done": {
+          "at": 1794750454735,
+          "reply": "Removed: no crossed traces between the x86's instruction register and its decoder any more, and DECODER reads clean. The opcode table carries the different wiring (the phone's ADD cells ●● are this chip's JUMP). Scene 9's plan beats updated."
+        }
       },
       {
         "id": "mwhvw9n7yi4c",
@@ -12334,7 +12338,11 @@
         "start": 161.833,
         "end": 161.875,
         "text": "this blue on red is not mathing at all\n[Area: x 83–92%, y 36–43% of the frame; frame 3884 at 24 fps; covers memcore \"memcore\", cpu2 \"cpu2\"; take by-hand@ch]",
-        "at": 1794750143443
+        "at": 1794750143443,
+        "done": {
+          "at": 1794750454735,
+          "reply": "On the red JUMP row the opcode cells are now white (a 1) or hollow (a 0), with a light edge; no blue on red. Blue stays on every row that is not marked."
+        }
       }
     ],
     "lastNote": 289
