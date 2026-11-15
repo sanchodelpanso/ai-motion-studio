@@ -15,7 +15,7 @@ import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
 import { validate } from '../../src/mg/validate.ts';
 import { KIT_DEFS } from '../../src/mg/kit.ts';
 import type { ChannelSpec, ComponentDef, Instance, LookPatch, MotionDoc, ParamSpec, Value } from '../../src/mg/types.ts';
-import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
+import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { checkAnimaticCode } from '../animatic-check.ts';
 import { currentVersion } from '../../src/looks/library.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
@@ -24,6 +24,11 @@ import { codeFile, codePath, componentsOf, lookCodeOf, overlayFile, readCode, re
 import { mgPageAlive, readyMgPage } from './page.ts';
 import { partCheck } from './component-agent.ts';
 import { checkLines } from './measures.ts';
+import { record as recordCopy } from './lineage.ts';
+
+const MOTION_DIR = path.join(STORYBOARDS_DIR, 'motion');
+/** A copy kept in the board's lineage, so the original's later changes are said and can be merged into it (never fails the copy). */
+const traced = (board: string, l: Parameters<typeof recordCopy>[2]) => { try { recordCopy(MOTION_DIR, board, l); } catch { /* a board not kept as files: nothing to trace */ } };
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const world = (m: MotionDoc) => is3d(m) || !!m.look3d;
@@ -125,6 +130,7 @@ export async function forkType(board: string, key: string, type: string) {
   await writeCode(board, file, await readCode(board, def.code.file));
   seq.components = { ...seq.components, [type]: { ...rest, code: { file }, made: { by: 'hand', at: Date.now() } as never } };
   await writeMotion(board, motion);
+  traced(board, { kind: 'fork', source: codePath(board, def.code.file), copy: codePath(board, file), by: 'motion/fork', note: `${type} into ${key}` });
   return { key, type, file };
 }
 
@@ -147,13 +153,13 @@ export async function copyTake(board: string, from: string, take: string) {
   if (!/^[a-z0-9][\w-]{0,39}$/i.test(take)) throw fail(400, 'A take\'s name is letters, digits and dashes ("light", "v2").');
   const key = `${seq.scene}@${take}`;
   if (motion.sequences[key]) throw fail(409, `${key} exists already: name the copy otherwise.`);
-  const copy = structuredClone(seq), files: string[] = [];
+  const copy = structuredClone(seq), files: string[] = [], pairs: [string, string][] = [];
   const own = async (file: string) => {
     const folder = file.endsWith('/'), name = path.basename(file.replace(/\/$/, ''));
     const inside = [`takes/${from}/`, `${from}/`].find(p => file.startsWith(p));
     const to = `takes/${key}/${inside ? file.slice(inside.length) : `${name}${folder ? '/' : ''}`}`;
     await writeCode(board, to, await readCode(board, file));
-    files.push(to);
+    files.push(to); pairs.push([file, to]);
     return to;
   };
   for (const [type, d] of Object.entries(copy.components ?? {})) {
@@ -166,6 +172,8 @@ export async function copyTake(board: string, from: string, take: string) {
   copy.made = { by: 'hand', at: Date.now(), notes: `a copy of ${from}` };
   motion.sequences[key] = copy;
   await writeMotion(board, motion);
+  traced(board, { kind: 'take-copy', source: codePath(board, `takes/${from}`), copy: codePath(board, `takes/${key}`), by: 'motion/copy', note: `${from} copied as ${key}` });
+  for (const [a, b] of pairs) traced(board, { kind: 'take-copy', source: codePath(board, a), copy: codePath(board, b), by: 'motion/copy' });
   return { key, from, files, ...(copy.span && copy.span.length > 1 && { span: copy.span }), plays: false };
 }
 

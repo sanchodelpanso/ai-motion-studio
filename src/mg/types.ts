@@ -39,6 +39,15 @@ export interface Sequence {
   span?: string[];
   /** A span's turns of the look for some of its scenes, by scene id, on top of `look` (a shot that pulls far back needs its fog further off). */
   looks?: Record<string, LookPatch>;
+  /**
+   * It opens on another take's last frame (tools/motion/project-files.ts): the nodes named in `ids` ("tag-*" for all
+   * starting so, "camera" for its view) come from where take `from` leaves them, each channel held at its end value
+   * until the take's own clips move it; `params` over a carried node's. Kept as files, they are put in when read
+   * (marked `carried`) and never written into this take, so a change to `from` reaches it.
+   */
+  carry?: { from: string; ids: string[]; params?: Record<string, Record<string, Value>> };
+  /** Why its carry could not be put in (set when read). */
+  carryProblem?: string;
 }
 
 /**
@@ -79,6 +88,8 @@ export interface Instance {
   means?: string;
   /** Where it draws, [x, y, w, h] in its own px from its origin, when not its type's size round the origin. */
   box?: [number, number, number, number];
+  /** Put in from another take's last frame by the take's carry ("<take>#<fingerprint>"): changed, it becomes the take's own. */
+  carried?: string;
 }
 
 /**
@@ -120,6 +131,8 @@ export interface Clip {
   moment?: string;
   /** Who set its timing. */
   by: 'hand' | 'model';
+  /** A hold put in by the take's carry ("<take>#<fingerprint>"), never written to its files. */
+  carried?: string;
 }
 
 /** A word of the narration a moment lands on (VS-05). `at` is where the layout put it, for the order and when the word is lost. */

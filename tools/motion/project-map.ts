@@ -10,6 +10,8 @@ import { solveTiming, type Timing } from '../../src/mg/time.ts';
 import type { MotionDoc, Sequence } from '../../src/mg/types.ts';
 import type { StoryboardDoc } from '../../src/storyboard/types.ts';
 import { readStoryboard } from '../storyboard-store.ts';
+import { MOTION_DIR, cutJumps } from './continuity.ts';
+import { status as copyStatus } from './lineage.ts';
 import { codeFallbacks, componentsOf, projectDir, readMotion, spanOf, timingOf } from './store.ts';
 
 const mmss = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
@@ -70,6 +72,11 @@ export async function projectMap(board: string): Promise<{ full: string; short: 
   const played = new Set(Object.values(play)), idle = Object.keys(motion.sequences).filter(k => !played.has(k));
   if (idle.length) facts.push(`Takes that play nowhere (versions, drafts): ${idle.join(', ')}.`);
   for (const f of codeFallbacks(board)) facts.push(`Part ${f}.`);
+  // continuity: takes that carry from others, cuts where something on screen jumps, copies behind their originals
+  for (const [key, q] of Object.entries(motion.sequences)) if (q.carry) facts.push(`${key} opens on ${q.carry.from}'s last frame (carry: ${q.carry.ids.length} nodes not in its file); change those nodes in ${q.carry.from}.`);
+  try { for (const j of (await cutJumps(board, doc, motion)).jumps) facts.push(`Cut ${j.label}: ${j.nodes.map(n => `${n.id} (${n.what.slice(0, 2).join('; ')})`).slice(0, 4).join(', ')}${j.nodes.length > 4 ? ` and ${j.nodes.length - 4} more` : ''} jump${j.nodes.length === 1 ? 's' : ''} (studio deps).`); } catch { /* a take that does not evaluate is said elsewhere */ }
+  const behind = copyStatus(MOTION_DIR, board).filter(l => l.state === 'behind' || l.state === 'diverged');
+  if (behind.length) facts.push(`Copies whose original changed since: ${behind.map(l => `${l.copy.split('/').slice(-2).join('/')} (${l.id}, ${l.state})`).join(', ')}: studio deps diff/apply.`);
   const partsShort: string[] = [], partsFull: string[] = [];
   for (const [type, d] of Object.entries(motion.components)) {
     const files = d.code ? await codeFiles(board, d.code.file) : [], size = files.reduce((n, f) => n + f.bytes, 0);

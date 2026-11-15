@@ -264,7 +264,10 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
     const shell = o.shell && o.workspace ? o.shell : null;
     const builtins = [...(o.research ? RESEARCH_TOOLS.split(',') : []), ...files, ...(shell ? ['Bash'] : [])].join(',');
     // the shell's sandbox: writes in the working directory alone, the app's code unread, the local API the only host
-    const sandbox = shell ? ['--settings', JSON.stringify({ sandbox: { enabled: true, autoAllowBashIfSandboxed: true, allowUnsandboxedCommands: false, filesystem: { denyRead: shell.denyRead }, network: { allowLocalBinding: true, allowedDomains: ['127.0.0.1', 'localhost'] } } })] : [];
+    // and after each file edit, what depends on that file (copies, takes carrying from it) comes back to the run as context
+    // (studio deps hook: silent when nothing does), so a change to an original reaches its copies in the same answer
+    const depsHook = { PostToolUse: [{ matcher: 'Edit|Write|MultiEdit', hooks: [{ type: 'command', command: 'studio deps hook', timeout: 10 }] }] };
+    const sandbox = shell ? ['--settings', JSON.stringify({ sandbox: { enabled: true, autoAllowBashIfSandboxed: true, allowUnsandboxedCommands: false, filesystem: { denyRead: shell.denyRead }, network: { allowLocalBinding: true, allowedDomains: ['127.0.0.1', 'localhost'] } }, hooks: depsHook })] : [];
     const env = childEnv();
     if (shell) { env.PATH = [...shell.path, env.PATH ?? ''].join(path.delimiter); Object.assign(env, shell.env ?? {}); }
     return await drive(bin, o.workspace ?? dir, o, started, env, (finish, resolve, reject) => ({

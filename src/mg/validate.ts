@@ -54,6 +54,7 @@ function keysProblem(keys: unknown): string {
 export function validate(seq: Sequence, board: Record<string, ComponentDef>): Problem[] {
   const out: Problem[] = [], err = (where: string, message: string) => out.push({ level: 'error', where, message });
   const raw = sequenceDefs(board, seq), defs = resolveDefs(raw), all = { ...KIT_DEFS, ...raw };
+  if (seq.carryProblem) out.push({ level: 'warning', where: 'carry', message: seq.carryProblem });
   for (const type of Object.keys(seq.components ?? {})) {
     if (type in KIT_DEFS) err(`component ${type}`, 'is a kit component: name the scene\'s own type differently.');
     const d = raw[type];

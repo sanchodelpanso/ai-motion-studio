@@ -14,6 +14,14 @@
 //                                                  channels (a scene's seconds are into it; a take's on its clock)
 //   studio play <scene> <take>                      the take a scene plays
 //   studio promote <take> <part…>                   a take's own parts made the board's (every scene then draws them)
+//   studio deps                                     what the board depends on: copies and what changed in their
+//                                                  originals since, live links (carry, extends), jumps at cuts
+//   studio deps diff|apply|ack|drop <id>            a copy: its original's change since / merged into it / taken as
+//                                                  seen / no longer followed
+//   studio deps add <original> <copy> [note…]       record a copy made by hand (paths from the board's folder)
+//   studio deps touched <file>                      what depends on a file just changed
+//   studio deps hook                                the same for an edit hook (PostToolUse JSON on stdin; the board
+//                                                  from the file's path when STUDIO_BOARD is not set); silent if none
 //   studio api <GET|POST|PUT|PATCH> <path> [json]   any route (studio api GET /api/routes lists them)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -78,12 +86,44 @@ if (cmd === 'frames') {
   needBoard();
   const [key, ...types] = rest;
   console.log(JSON.stringify(await call('POST', `${board}/motion/share`, { key, types })));
+} else if (cmd === 'deps') {
+  const [sub, ...args] = rest;
+  if (sub === 'hook') {
+    // never in the way of an edit: no board, no API, nothing depending on it: say nothing
+    try {
+      let input = ''; for await (const c of process.stdin) input += c;
+      const j = JSON.parse(input || '{}'), file = j.tool_input?.file_path ?? j.tool_input?.notebook_path;
+      const m = file && /(?:^|[\\/])storyboards[\\/]motion[\\/]([^\\/]+)[\\/]/.exec(file), b = BOARD || m?.[1];
+      if (!file || !b) process.exit(0);
+      const r = await fetch(`${API}/api/storyboards/${encodeURIComponent(b)}/motion/deps`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'touched', file }), signal: AbortSignal.timeout(4000) });
+      const lines = r.ok ? (await r.json()).lines ?? [] : [];
+      if (lines.length) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: `This file has dependents on board ${b}; check each before you finish:\n- ${lines.join('\n- ')}` } }));
+    } catch { /* silent */ }
+    process.exit(0);
+  }
+  needBoard();
+  const route = `${board}/motion/deps`;
+  if (!sub) { const r = await call('GET', route); console.log(r.lines.join('\n')); process.exit(r.links.some(l => ['behind', 'diverged'].includes(l.state)) || r.jumps.length ? 2 : 0); }
+  if (['diff', 'apply', 'ack', 'drop'].includes(sub)) {
+    if (!args[0]) { console.error(`studio deps ${sub} <id>`); process.exit(1); }
+    const r = await call('POST', route, { action: sub, id: args[0] });
+    if (sub === 'diff') console.log(r.text);
+    else if (sub === 'apply') { console.log(r.wrote ? `${r.link}: brought over (${r.state}).` : r.conflicts ? `${r.link}: ${r.conflicts} conflicts, nothing written. The merge with its markers:\n${r.merged}\nSettle them in the copy by hand, then studio deps ack ${r.link}.` : `${r.link}: nothing to bring over (${r.state}).`); process.exit(r.conflicts ? 2 : 0); }
+    else console.log(JSON.stringify(r));
+  } else if (sub === 'add') {
+    const [source, copy, ...note] = args;
+    if (!source || !copy) { console.error('studio deps add <original> <copy> [note…]'); process.exit(1); }
+    console.log(JSON.stringify(await call('POST', route, { action: 'add', source, copy, ...(note.length && { note: note.join(' ') }) })));
+  } else if (sub === 'touched') {
+    const r = await call('POST', route, { action: 'touched', file: args[0] });
+    console.log(r.lines.length ? r.lines.join('\n') : 'Nothing depends on it.');
+  } else { console.error('studio deps [diff|apply|ack|drop <id> | add <original> <copy> | touched <file>]'); process.exit(1); }
 } else if (cmd === 'api') {
   const [method, route, json] = rest;
   if (!method || !route) { console.error('studio api <GET|POST|PUT|PATCH> <path> [json]'); process.exit(1); }
   const r = await call(method.toUpperCase(), route, json === undefined ? undefined : JSON.parse(json));
   console.log(typeof r === 'string' ? r : JSON.stringify(r, null, 1));
 } else {
-  console.log('studio frames <take> <seconds…> [--width 960] · studio check [part|take …] · studio map · studio where <text…> · studio at <scene|take> <seconds> · studio play <scene> <take> · studio promote <take> <part…> · studio api <METHOD> <path> [json]');
+  console.log('studio frames <take> <seconds…> [--width 960] · studio check [part|take …] · studio map · studio where <text…> · studio at <scene|take> <seconds> · studio play <scene> <take> · studio promote <take> <part…> · studio deps [diff|apply|ack|drop <id> | add <original> <copy> | touched <file>] · studio api <METHOD> <path> [json]');
   process.exit(cmd ? 1 : 0);
 }

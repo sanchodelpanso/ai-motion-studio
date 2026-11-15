@@ -14,9 +14,13 @@
 // for a collection (each file names its own key as "$name"), {"$file": …} for one value, {"$lines": …} for a list
 // kept one entry per line. Reading puts each back where it stood, so the graph comes back exactly as it was written.
 //
+// A take may open on another take's last frame (carry, below): what it carries is not kept in its files but put in
+// when the graph is read, from where the other take ends now, and taken out again when it is written.
+//
 // Pure and dependency-free (node: built-ins only), so the store (tools/motion/store.ts) and plain node scripts
 // (scripts/*.mjs) read and write the same files the same way.
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 export const PROJECT = 'project.json';
@@ -113,6 +117,7 @@ function clipGroups(key: string, seq: Obj, takeRel: string, ctx?: WriteContext, 
 /** The graph as the files that keep it: path (inside the board's folder) → text. */
 export function projectFiles(doc: Obj, ctx?: WriteContext, dir?: string): Map<string, string> {
   const files = new Map<string, string>(), top: Obj = { $format: FORMAT };
+  doc = uncarried(doc);
   for (const [k, v] of Object.entries(doc)) {
     if (v === undefined) continue;
     if (k in COLLECTIONS && isObj(v)) {
@@ -221,7 +226,7 @@ export function readProject(dir: string): Obj | null {
   if (!isObj(top)) throw Object.assign(new Error(`${path.join(dir, PROJECT)} is not an object.`), { status: 500 });
   const doc: Obj = {};
   for (const [k, v] of Object.entries(top)) if (k !== '$format') doc[k] = resolve(dir, v);
-  return doc;
+  return carried(doc);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -287,4 +292,138 @@ export function writeProject(dir: string, doc: Obj, ctx?: WriteContext): { wrote
   const project = path.join(dir, PROJECT);
   if (readText(project) !== files.get(PROJECT)) { put(project, files.get(PROJECT)!); wrote.push(PROJECT); }
   return { wrote, removed };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Carry: a take that opens on another take's last frame. Its take.json says
+//   "carry": {"from": "ladder@ch", "ids": ["road", "core", "tag-*", "arrow", "camera"], "params": {"clock": {…}}}
+// and those nodes are not kept in it. Reading puts each one in as the other take leaves it at its end (its place,
+// params with `params` over them, the camera's view) and holds every channel the other take drove at its end value
+// from the start (clips "carry~<id>~<channel>", before the take's own, so its own clips take over where they start; a
+// key of null starts from the carried value). A node the take keeps itself (same id in its instances) is its own and
+// only its channels are held. Writing takes carried nodes and holds out again; one changed since it was put in (the
+// take restaged it) is kept as the take's own. So a change to the take before reaches this one the next time it is read.
+
+export interface Carry { from: string; ids: string[]; params?: Record<string, Obj> }
+const CARRY = 'carry~';
+const canon = (v: unknown): string => (Array.isArray(v) ? `[${v.map(canon).join(',')}]` : isObj(v) ? `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}` : JSON.stringify(v) ?? 'null');
+/** The same for the same value whatever order its keys come in (an editor that writes a node back may reorder them). */
+const fingerprint = (v: unknown) => createHash('sha1').update(canon(v)).digest('hex').slice(0, 10);
+const idMatch = (ids: string[], id: string) => ids.some(p => (p.endsWith('*') ? id.startsWith(p.slice(0, -1)) : p === id));
+const channelOfClip = (c: Obj) => (c.verb === 'enter' || c.verb === 'exit' ? 'in' : String(c.channel ?? ''));
+
+/** Each clip's [start, end] in the take's layout seconds (a word's start is where the layout put it). */
+function laidWindows(clips: Obj[]): Map<string, [number, number]> {
+  const byId = new Map(clips.map(c => [String(c.id), c])), out = new Map<string, [number, number]>();
+  const win = (c: Obj, seen: Set<string>): [number, number] => {
+    const id = String(c.id), had = out.get(id);
+    if (had) return had;
+    const st = isObj(c.start) ? c.start : {}, len = Number(c.length) || 0;
+    let t0 = 0;
+    const ref = (k: string) => { const r = byId.get(String(st[k])); return r && !seen.has(String(r.id)) ? win(r, new Set([...seen, id])) : null; };
+    if (typeof st.with === 'string') t0 = (ref('with')?.[0] ?? 0) + (Number(st.offset) || 0);
+    else if (typeof st.after === 'string') t0 = (ref('after')?.[1] ?? 0) + (Number(st.gap) || 0);
+    else if (typeof st.at === 'number') t0 = st.at;
+    const w: [number, number] = [t0, t0 + len];
+    out.set(id, w);
+    return w;
+  };
+  for (const c of clips) win(c, new Set());
+  return out;
+}
+
+/** The value a clip leaves its property at when it is over (undefined: it says nothing). */
+function clipEnd(c: Obj): unknown {
+  if (c.verb === 'keys') { const keys = Array.isArray(c.keys) ? c.keys as unknown[][] : []; for (let i = keys.length - 1; i >= 0; i--) if (keys[i]?.[1] != null) return keys[i][1]; return undefined; }
+  if (c.verb === 'drive') return c.to ?? 1;
+  if (c.verb === 'enter') return c.to ?? 1;
+  if (c.verb === 'exit') return c.to ?? 0;
+  return undefined;
+}
+
+/**
+ * Every node of a take as its last frame has it: its place (at, with each at.* clip's last value), params (a
+ * camera's view among them) and the channels its clips drove, at their end values. For a take kept as files, read
+ * (with its own carry put in) by readGraph / readMotion.
+ */
+export function endState(seq: Obj): Record<string, { node: Obj; ch: Record<string, unknown> }> {
+  const insts = (Array.isArray(seq.instances) ? seq.instances : []) as Obj[], clips = (Array.isArray(seq.clips) ? seq.clips : []) as Obj[];
+  const out: Record<string, { node: Obj; ch: Record<string, unknown> }> = {};
+  for (const n of insts) out[String(n.id)] = { node: { ...n, at: { ...(n.at as Obj) }, params: { ...(n.params as Obj ?? {}) } }, ch: {} };
+  const camera = insts.find(n => n.type === 'camera')?.id ?? 'camera', win = laidWindows(clips);
+  const groups = new Map<string, Obj[]>();
+  for (const c of clips) { const k = `${c.target}|${channelOfClip(c)}`; groups.set(k, [...groups.get(k) ?? [], c]); }
+  for (const [k, list] of groups) {
+    const [target, channel] = k.split('|'), o = out[target];
+    if (!o) continue;
+    // the take's own clips decide; a hold carried in only when none of its own drives that channel
+    const own = list.filter(c => !String(c.id).startsWith(CARRY)), pool = own.length ? own : list;
+    let best: Obj | null = null, bestEnd = -Infinity;
+    pool.forEach(c => { const e = win.get(String(c.id))?.[1] ?? 0; if (e >= bestEnd) { best = c; bestEnd = e; } });
+    const v = best ? clipEnd(best) : undefined;
+    if (v === undefined) continue;
+    if (channel.startsWith('at.')) (o.node.at as Obj)[channel.slice(3)] = v;
+    else if (target === camera) (o.node.params as Obj)[channel] = v;
+    else o.ch[channel] = v;
+  }
+  return out;
+}
+
+/** The graph with every take's carry put in (takes in any order; a carry from a take that carries is resolved first). */
+export function carried(doc: Obj): Obj {
+  const seqs = isObj(doc.sequences) ? doc.sequences as Record<string, Obj> : null;
+  if (!seqs || !Object.values(seqs).some(q => isObj(q) && isObj(q.carry))) return doc;
+  const done = new Set<string>(), busy = new Set<string>();
+  const resolveTake = (key: string) => {
+    const seq = seqs[key];
+    if (done.has(key) || !isObj(seq) || !isObj(seq.carry)) { done.add(key); return; }
+    if (busy.has(key)) throw Object.assign(new Error(`Takes carry from each other in a ring: ${[...busy, key].join(' → ')}.`), { status: 500 });
+    busy.add(key);
+    const carry = seq.carry as unknown as Carry, from = String(carry.from ?? ''), src = seqs[from];
+    if (!isObj(src)) { busy.delete(key); done.add(key); seq.carryProblem = `carries from "${from}", which is not a take of this board`; return; }
+    resolveTake(from);
+    const end = endState(src), ids = Array.isArray(carry.ids) ? carry.ids.map(String) : [];
+    const insts = (Array.isArray(seq.instances) ? seq.instances : []) as Obj[], own = new Set(insts.map(n => String(n.id)));
+    const added: Obj[] = [], holds: Obj[] = [];
+    for (const n of (src.instances as Obj[] ?? [])) {
+      const id = String(n.id);
+      if (!idMatch(ids, id) || !end[id]) continue;
+      const e = end[id];
+      if (!own.has(id)) {
+        const { carried: _c, ...node } = e.node; void _c;
+        const params = { ...(node.params as Obj), ...(carry.params?.[id] ?? {}) }, inst: Obj = { ...node, params };
+        if (!Object.keys(params).length) delete inst.params;
+        added.push({ ...inst, carried: `${from}#${fingerprint(inst)}` });
+      }
+      if (n.type === 'camera') continue;
+      for (const [chn, v] of Object.entries(e.ch)) {
+        const clip: Obj = { id: `${CARRY}${id}~${chn}`, target: id, verb: 'keys', channel: chn, keys: [[0, v], [1, v]], start: { at: 0 }, length: Number(seq.length) || 1, by: 'hand' };
+        holds.push({ ...clip, carried: `${from}#${fingerprint(clip)}` });
+      }
+    }
+    // carried nodes first (they are the world the take opens in), then its own; holds before its own clips
+    seq.instances = [...added, ...insts];
+    seq.clips = [...holds, ...((Array.isArray(seq.clips) ? seq.clips : []) as Obj[])];
+    busy.delete(key); done.add(key);
+  };
+  for (const key of Object.keys(seqs)) resolveTake(key);
+  return doc;
+}
+
+/** The graph as its files keep it: carried nodes and holds out of every take, those the take changed since kept as its own. */
+export function uncarried(doc: Obj): Obj {
+  const seqs = isObj(doc.sequences) ? doc.sequences as Record<string, Obj> : null;
+  if (!seqs) return doc;
+  const same = (x: Obj) => { const { carried: mark, ...rest } = x; const h = String(mark ?? '').split('#')[1]; return !!h && fingerprint(rest) === h; };
+  let changed = false;
+  const out: Record<string, Obj> = {};
+  for (const [key, seq] of Object.entries(seqs)) {
+    if (!isObj(seq) || !((seq.instances as Obj[] ?? []).some(n => n?.carried) || (seq.clips as Obj[] ?? []).some(c => c?.carried) || 'carryProblem' in seq)) { out[key] = seq; continue; }
+    changed = true;
+    const { carryProblem: _p, ...q } = seq; void _p;
+    q.instances = (seq.instances as Obj[]).flatMap(n => (!n.carried ? [n] : same(n) ? [] : [(({ carried: _m, ...r }) => r)(n)]));
+    q.clips = (seq.clips as Obj[]).flatMap(c => (!c.carried ? [c] : same(c) ? [] : [(({ carried: _m, ...r }) => ({ ...r, id: String(r.id).replace(CARRY, 'held-').replace(/~/g, '-') }))(c)]));
+    out[key] = q;
+  }
+  return changed ? { ...doc, sequences: out } : doc;
 }

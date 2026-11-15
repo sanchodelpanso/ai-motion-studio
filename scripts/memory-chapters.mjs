@@ -7,7 +7,8 @@
 //   node scripts/memory-chapters.mjs write [take…]       write takes (and the new parts' descriptions) and play them
 //   node scripts/memory-chapters.mjs frames <take> [t…]   draw a take at moments (seconds into it) → renders/memory/frames
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
+import { endState, readGraph, writeGraph } from '../tools/motion/project-files.ts';
+import { guardGenerated, wroteGenerated } from '../tools/motion/lineage.ts';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -107,8 +108,9 @@ function chapter(id) {
     clips.push({ id: `${target}-${channel.replace(/\W/g, '')}-k${++n}`, target, verb: 'keys', channel, keys, start: { at: 0 }, length: L, by: 'hand', moment: 'at-0' });
   };
   const drv = (target, channel, t, from, to, length = .6, ease = 'eio') => clips.push({ id: `${target}-${channel.replace(/\W/g, '')}-d${++n}`, target, verb: 'drive', channel, from, to, start: { at: +t.toFixed(3) }, length: +length.toFixed(3), ease, by: 'hand', moment: `at-${t.toFixed(2)}` });
-  const seq = (notes) => ({ scene: scenes[0].id, length: L, dim: '3d', transition: { kind: 'cut', length: 0 }, instances, clips, made: { by: 'hand', at: Date.now(), notes }, span: scenes.map(s => s.id) });
-  return { scenes, L, T, sceneAt, node, track, drv, seq, instances };
+  const api = { scenes, L, T, sceneAt, node, track, drv, instances, carry: null };
+  api.seq = (notes) => ({ scene: scenes[0].id, length: L, dim: '3d', transition: { kind: 'cut', length: 0 }, ...(api.carry && { carry: api.carry }), instances, clips, made: { by: 'hand', at: Date.now(), notes }, span: scenes.map(s => s.id) });
+  return api;
 }
 const O = (t, yaw, pitch, dist, lens = 24) => [...t, yaw, pitch, dist, lens];
 const model = (name) => { try { return JSON.parse(readFileSync(path.join(ROOT, 'blender/models', name, 'latest.json'), 'utf8')).glb; } catch { return ''; } };
@@ -139,44 +141,21 @@ function ladder(C, o = {}) {
 }
 
 /**
- * Every node of a take as it stands at the take's end: its at, params and channels with each clip's last value held
- * (keys: the last key; a drive: its `to`). The next chapter starts from this, so a hand edit to the take before it
- * carries over instead of a second copy of the layout drifting.
- */
-function endOf(key) {
-  const seq = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD).sequences[key];
-  if (!seq) throw new Error(`no take ${key} on ${BOARD}`);
-  const out = Object.fromEntries(seq.instances.map(n => [n.id, { ...n, at: { ...n.at }, params: { ...n.params }, ch: {} }]));
-  const clips = [...seq.clips].sort((a, b) => (a.start?.at ?? 0) - (b.start?.at ?? 0));
-  for (const c of clips) {
-    const n = out[c.target], v = c.verb === 'keys' ? c.keys.at(-1)[1] : c.verb === 'drive' ? c.to ?? 1 : c.verb === 'exit' ? 0 : c.verb === 'enter' ? 1 : undefined;
-    if (!n || v === undefined) continue;
-    if (c.channel.startsWith('at.')) n.at[c.channel.slice(3)] = v;
-    else if (n.type === 'camera') n.params[c.channel] = v;
-    else n.ch[c.channel] = v;
-  }
-  return out;
-}
-
-/**
- * The ladder exactly as take `from` leaves it: road (its params and rise), each memory and its card, the arrow, all
- * where that take's last frame has them, every channel held at its end value through this chapter (a node's `ch` is no
- * rest value, so each is a held track). Returns the ids as ladder() does, plus `end` (the whole end state, the camera
- * in it) so a chapter can aim at where things really stand.
+ * The ladder as take `from` leaves it, carried (Sequence.carry): road, each memory and its card, the arrow and the
+ * camera are not written into this take; the app puts them in from where `from` ends whenever it reads the graph,
+ * every channel held at its end value until this take's own clips move it. So a hand edit to `from` reaches this
+ * chapter by itself. Returns the ids as ladder() does, plus `end` (each node as `from` ends: at, params, ch) for
+ * aiming at where things stand.
  */
 function carryLadder(C, from, o = {}) {
-  const end = endOf(from), ids = {}, hold = new Set(o.hold ?? []);
-  const place = (id) => {
-    const n = end[id];
-    if (!n) throw new Error(`${from} has no ${id}: the ladder there is not the one this expects`);
-    const { ch, ...rest } = n;
-    C.node({ ...rest, ch: {}, ...(o.params?.[id] && { params: { ...rest.params, ...o.params[id] } }) });
-    for (const [k, v] of Object.entries(ch)) if (!hold.has(`${id}.${k}`)) C.track(id, k, [[0, v], [C.L, v]]);
-  };
-  place('road');
-  LADDER.items.forEach(([id], i) => { const tag = id === 'core' ? 'clock' : `tag-${id}`; place(id); place(tag); ids[id] = { item: id, tag, i }; });
-  if (end.arrow) place('arrow');
-  ids.end = end;
+  const src = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD).sequences[from];
+  if (!src) throw new Error(`no take ${from} on ${BOARD}`);
+  const end = endState(src), ids = {};
+  const carried = ['camera', 'road', ...LADDER.items.flatMap(([id]) => [id, id === 'core' ? 'clock' : `tag-${id}`]), ...(end.arrow ? ['arrow'] : [])];
+  for (const id of carried) if (!end[id]) throw new Error(`${from} has no ${id}: the ladder there is not the one this expects`);
+  C.carry = { from, ids: carried, ...(o.params && { params: o.params }) };
+  LADDER.items.forEach(([id], i) => { ids[id] = { item: id, tag: id === 'core' ? 'clock' : `tag-${id}`, i }; });
+  ids.end = Object.fromEntries(Object.entries(end).map(([k, v]) => [k, { ...v.node, ch: v.ch }]));
   return ids;
 }
 
@@ -331,9 +310,8 @@ const TAKES = {
 
     // the ladder exactly as chapter 2's last frame leaves it (read from ladder@ch, so its hand edits carry over): the top
     // step lit, the rest pale and their cards dim, the arrow faint along its foot; the camera where chapter 2's stops
-    const ids = ladder(C, { from: 'ladder@ch', hold: ['clock.i', 'core.beat', 'disk.spin'], params: { clock: { times: [['1', 'SECOND', '0.3 ns'], ['1', 'SECOND', '0.3 ns', 'REGISTERS', '100 BYTES']] } } });
+    const ids = ladder(C, { from: 'ladder@ch', params: { clock: { times: [['1', 'SECOND', '0.3 ns'], ['1', 'SECOND', '0.3 ns', 'REGISTERS', '100 BYTES']] } } });
     const E = ids.end, L0 = E.camera.params.orbit;
-    node({ id: 'camera', type: 'camera', about: 'One camera through the chapter.', params: { orbit: L0 } });
     const spin0 = E.disk.ch.spin ?? 0; track('disk', 'spin', [[0, spin0], [Lc, spin0 + 1.5 * Lc]]);
     track('clock', 'i', [[tSecond - .45, 0], [tSecond + .1, 1, 'linear']]);
     track('core', 'beat', [[0, 0], [Lc, 0]]);
@@ -403,13 +381,14 @@ const TAKES = {
 };
 
 // ── writing and drawing ──
-// Takes restaged by hand in their files after this script wrote them: writing them again would throw those edits away
-// (FORCE=1 to do it anyway). Later chapters read where these end (ladder(C, { from })) instead of copying them.
-const HAND_EDITED = new Set(['ladder@ch']);
+// Each take this script writes is a "generated" link in the board's lineage (tools/motion/lineage.ts): one edited by
+// hand since is refused (FORCE=1 to write it anyway), so a hand edit is never thrown away. Later chapters read where
+// a take ends (ladder(C, { from }), Sequence.carry) instead of copying it.
+const SCRIPT = path.join(ROOT, 'scripts/memory-chapters.mjs');
 function write(keys) {
-  const blocked = keys.filter(k => HAND_EDITED.has(k));
-  if (blocked.length && !process.env.FORCE) throw new Error(`${blocked.join(', ')} edited by hand in its files since this script wrote it; writing it would lose those edits (FORCE=1 to overwrite)`);
-  const dir = path.join(ROOT, 'storyboards/motion'), motion = readGraph(dir, BOARD);
+  const dir = path.join(ROOT, 'storyboards/motion');
+  for (const k of keys) if (!k.startsWith('lab@')) guardGenerated(dir, BOARD, k, !!process.env.FORCE);
+  const motion = readGraph(dir, BOARD);
   // a part's description here is its first draft: what was added to it by hand since (a param, a channel) is kept
   for (const [type, def] of Object.entries(TYPES)) if (existsSync(path.join(dir, BOARD, 'parts', type, `${type}.js`))) {
     const was = motion.components[type] ?? {};
@@ -422,6 +401,7 @@ function write(keys) {
     console.log(`${key}: ${seq.instances.length} nodes · ${seq.clips.length} clips · ${seq.length} s`);
   }
   writeGraph(dir, BOARD, motion);
+  for (const k of keys) if (!k.startsWith('lab@')) wroteGenerated(dir, BOARD, k, SCRIPT);
 }
 async function frames(key, times) {
   const r = await fetch(`${API}/api/storyboards/${BOARD}/motion/${encodeURIComponent(key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times, width: Number(process.env.WIDTH ?? 1600) }) });

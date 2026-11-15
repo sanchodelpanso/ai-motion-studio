@@ -17,6 +17,8 @@ import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
 import { codeFallbacks, codeProblem, componentsOf, logOps, motionPlay, motionSource, motionView, readCode, readMotion, sceneView, spanOf, timingOf, writeMotion } from '../motion/store.ts';
 import { validate } from '../../src/mg/validate.ts';
 import { atMoment, projectMap, whereIs } from '../motion/project-map.ts';
+import { MOTION_DIR, depsReport } from '../motion/continuity.ts';
+import { ack as ackCopy, apply as applyCopy, dependentsOf, diff as diffCopy, drop as dropCopy, record as recordCopy } from '../motion/lineage.ts';
 import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { readApproach } from '../approaches.ts';
 import { listLibraryLooks } from '../look-library-store.ts';
@@ -77,6 +79,12 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *   GET   /api/storyboards/<name>/motion/map               the board's map: each scene's take, clips file and parts; each
  *                                                         part's files, functions by line, channels and who drives them;
  *                                                         what holds (shots, spans out of step): {full, short}
+ *   GET   /api/storyboards/<name>/motion/deps              what the board depends on: copies (lineage.json) and what changed
+ *                                                         in their originals since, live links (carry, extends, a take's own
+ *                                                         copy of a part), things that jump at a cut between takes: {lines,
+ *                                                         links, jumps}; POST {action: diff | apply | ack | drop, id}, {action:
+ *                                                         add, source, copy, note?} (record a copy made by hand), {action:
+ *                                                         touched, file} (what depends on a file just changed: {lines})
  *   POST  /api/storyboards/<name>/motion/where             {text}: every place it is in the board's files, each named (a
  *                                                         part and where it plays, a clip and when): {lines}
  *   POST  /api/storyboards/<name>/motion/at                {scene, t} (seconds into it) or {take, t}: the clips playing and
@@ -689,6 +697,33 @@ export const motionRoutes: Routes = async (req, res, url) => {
     } catch (e) {
       return reply(res, 500, { error: (e as Error).message });
     } finally { blenderFrame = null; }
+  }
+  // What the board depends on (tools/motion/continuity.ts, lineage.ts; `studio deps`): copies and what changed since,
+  // live links (carry, extends, a take's own copy of a part), and things that jump at a cut between takes
+  const dp = /^\/api\/storyboards\/([^/]+)\/motion\/deps$/.exec(url);
+  if (dp) {
+    const board = decodeURIComponent(dp[1]);
+    try {
+      if (req.method === 'GET') { const r = await depsReport(board); return reply(res, 200, { lines: r.lines, links: r.links.map(l => ({ id: l.id, kind: l.kind, source: l.source, copy: l.copy, state: l.state })), jumps: r.jumps }); }
+      if (req.method !== 'POST') return reply(res, 405, { error: 'GET the report; POST {action: diff | apply | ack | drop, id} | {action: add, source, copy, note?} | {action: touched, file}.' });
+      const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>, id = typeof b.id === 'string' ? b.id : '';
+      switch (b.action) {
+        case 'diff': return reply(res, 200, { text: diffCopy(MOTION_DIR, board, id) });
+        case 'apply': return reply(res, 200, applyCopy(MOTION_DIR, board, id));
+        case 'ack': return reply(res, 200, ackCopy(MOTION_DIR, board, id));
+        case 'drop': return reply(res, 200, dropCopy(MOTION_DIR, board, id));
+        case 'add': {
+          if (typeof b.source !== 'string' || typeof b.copy !== 'string') return reply(res, 400, { error: '{action: add, source, copy, note?}: paths from the board\'s folder (or the data folder\'s, from storyboards/).' });
+          const rel = (p: string) => (p.startsWith('storyboards/') || p.startsWith('renders/') ? path.join(MOTION_DIR, '..', '..', p) : p);
+          return reply(res, 200, recordCopy(MOTION_DIR, board, { kind: 'copy', source: rel(b.source), copy: rel(b.copy), by: 'hand', ...(typeof b.note === 'string' && { note: b.note }) }));
+        }
+        case 'touched': {
+          if (typeof b.file !== 'string') return reply(res, 400, { error: '{action: touched, file}.' });
+          return reply(res, 200, { lines: dependentsOf(MOTION_DIR, board, b.file, (await readMotion(board)) as never) });
+        }
+        default: return reply(res, 400, { error: 'action: diff | apply | ack | drop | add | touched.' });
+      }
+    } catch (e) { return reply(res, (e as { status?: number }).status ?? 500, { error: (e as Error).message }); }
   }
   // The board's map, and where a thing is or what happens at a moment (tools/motion/project-map.ts; `studio map/where/at`)
   const mp = /^\/api\/storyboards\/([^/]+)\/motion\/(map|where|at)$/.exec(url);

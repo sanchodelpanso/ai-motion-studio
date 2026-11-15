@@ -1,0 +1,8 @@
+{
+ "$about": "What was copied from what (tools/motion/lineage.ts): studio deps lists what changed since.",
+ "links": [
+  {"id":"generated-8d149d39","kind":"generated","source":"scripts/memory-chapters.mjs","copy":"storyboards/motion/every-type-of-computer-memory-explained/takes/registers@ch","by":"memory-chapters.mjs","at":1794739578048,"base":"fdf901a7ca68","mine":"0673ee8d57c2"},
+  {"id":"generated-788323b8","kind":"generated","source":"scripts/memory-chapters.mjs","copy":"storyboards/motion/every-type-of-computer-memory-explained/takes/ladder@ch","by":"memory-chapters.mjs","at":1794739608534,"note":"restaged by hand 2026-11-15 (riser 75, landings, widths)","base":"fdf901a7ca68","mine":null},
+  {"id":"generated-ebf3b251","kind":"generated","source":"scripts/memory-takes.mjs","copy":"storyboards/motion/every-type-of-computer-memory-explained/takes/the-clock@ch","by":"memory-takes.mjs","at":1794739608536,"note":"hand edits since; never run memory-takes.mjs write","base":"522b3f14d053","mine":null}
+ ]
+}
