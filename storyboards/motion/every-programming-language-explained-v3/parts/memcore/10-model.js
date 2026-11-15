@@ -58,7 +58,7 @@ const __mN = 16, __mNX = 90, __mNXC = 150, __mRP = 34, __mNUM = 30;
 // a row's words beside its cells (DM Mono, __mWS units: the longest, "STORE R2 0x09", runs from x -262 to about -137),
 // and every outline round a row from x __mRX0 to __mRX1: round its address, its cells and its words, clear of the
 // plate's edge at -120 (an outline must never cross the words it goes round)
-const __mWS = 16, __mRX0 = -590, __mRX1 = -130;
+const __mWS = 15, __mRX0 = -590, __mRX1 = -130;
 const __mBITS = ['10011101', '11010001', '01011101', '10101110', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000111', '00101001', '01011000', '00000000'];
 const __m41 = '00101001', __m42 = '00101010', __m1 = '00000001', __mLIKES = 13;
 const __mOPS = [['LOAD', 'R1', '0x0D'], ['ADD', 'R1', '1'], ['STORE', 'R1', '0x0D']];
@@ -71,15 +71,19 @@ const __mWORDS = ['LOAD R1 0x0D', 'ADD R1 1', 'STORE R1 0x0D', 'LOAD R2 0x0E'];
 // an instruction's eight cells: 2 opcode, 2 register, 4 address or number; a JUMP's six after its opcode are its target's low six
 const __mOPB = { LOAD: '10', ADD: '11', STORE: '01', JUMP: '00' };
 function __mBitsOf(w) {
-  const [op, a, b] = String(w).split(' ');
+  // (comment 283) the one conditional jump (IF 0 JUMP 0x84) keeps JUMP's cells: the opcode table stays as it is
+  const [op, a, b] = String(w).replace(/^IF 0 /, '').split(' ');
   if (op === 'JUMP') return '00' + (parseInt(a, 16) & 63).toString(2).padStart(6, '0');
   const n = (String(b).startsWith('0x') ? parseInt(b, 16) : Number(b)) & 15;
   return __mOPB[op] + (Number(String(a).slice(1)) & 3).toString(2).padStart(2, '0') + n.toString(2).padStart(4, '0');
 }
-// scene 8: the list's rows (row 0x04 on) as a program: a few jumps among loads, adds and stores; JUMP 0x84 in row 0x7C
+// scene 8: the list's rows (row 0x04 on) as a program: a few jumps among loads, adds and stores; IF 0 JUMP 0x84 in row 0x7C (comment 283: an if needs a conditional jump)
 // over eight rows to STORE R1 0x0D; two new rows inserted at 0x80 push everything from there two rows down
 const __mJA = 0x7C, __mJB = 0x84, __mINS = 0x80, __mNEWW = ['STORE R2 0x09', 'LOAD R1 0x06'];
-const __mSPEC = { 0x78: 'JUMP 0x86', 0x7C: 'JUMP 0x84', 0x81: 'JUMP 0x7A', 0x82: 'ADD R3 7', 0x84: 'STORE R1 0x0D', 0x85: 'JUMP 0x8B', 0x89: 'JUMP 0x82' };
+const __mSPEC = { 0x78: 'JUMP 0x86', 0x7C: 'IF 0 JUMP 0x84', 0x81: 'JUMP 0x7A', 0x82: 'ADD R3 7', 0x84: 'STORE R1 0x0D', 0x85: 'JUMP 0x8B', 0x89: 'JUMP 0x82' };
+// (comments 296, 306) every row's word one size, the long IF 0 JUMP 0x84 too: the column is set a hair smaller (15) so the
+// longest still ends clear of the row's outline
+const __mWsz = (w) => { void w; return __mWS; };
 function __mRowWord(r) {
   if (r < 4) return __mWORDS[r];
   if (__mSPEC[r]) return __mSPEC[r];

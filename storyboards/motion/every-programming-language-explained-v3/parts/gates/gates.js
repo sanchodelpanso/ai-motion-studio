@@ -21,7 +21,7 @@ const __gON = '#ec6240', __gONHi = '#ff8a68', __gOFF = '#2c54c6', __gOFFHi = '#4
 const __gSAGE = '#25282d', __gSAGESide = '#1d2024', __gCREAM = '#f1e9d3', __gCREAMSide = '#d9ccad', __gGOLD = '#bf9a55', __gGOLDSide = '#977a45';
 // the slab is the look's black PCB (pcbTop, pcbSide, pcbFingers, pcbParts: one board for every scene, the creator's
 // third ask, 2026-11-14); the lit path's light falls on the glossy black under it (__gSpill)
-const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f7fafb', roughness: .06, metalness: 0, transparent: true, opacity: .13, envMapIntensity: 2.2, depthWrite: false }));
+const __gGlassM = () => __shared('gGlassM', () => new THREE.MeshStandardMaterial({ color: '#f7fafb', roughness: .04, metalness: 0, transparent: true, opacity: .045, envMapIntensity: .7, depthWrite: false }));
 // a 2D route [[x, z], …] over the tiers: its height follows each tier's top, dropping down the step where it crosses one
 function __gLift(pts, dy) {
   const out = [], y = (x) => __gTop(x) + dy;
@@ -102,12 +102,19 @@ function build(p) {
   const coreG = __shared('gCore', () => new THREE.CylinderGeometry(3.5, 3.5, 7.6, 28).translate(0, 3.8, 0));
   for (let i = 0; i < 8; i++) {
     const s = new THREE.Group(); s.position.set(__gSWX, 30, __gSwZ(i)); g.add(s);
-    const plinth = rbox(11.5, 2.6, 12, '#2a2d32', { r: 1.2, bevel: .4 }); s.add(plinth);
+    const plinth = rbox(11.5, 2.6, 12, '#121316', { r: 1.2, bevel: .4 }); s.add(plinth); // (comment 292: near black, so the glass over it shows black, not a grey body)
     const glass = new THREE.Mesh(glassG, __gGlassM()); glass.position.y = 2.6; glass.userData.flat = true; glass.renderOrder = 5; s.add(glass);
+    // (comment 292) clear glass: barely a body, the black board through it; a bright rim on its top edge and one
+    // specular streak down its side toward the key, so it reads as glass and not as a grey rod
+    if (!U.rimM) { U.rimM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .75, depthWrite: false }); U.streakM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide }); }
+    const rim = new THREE.Mesh(__shared('gRim', () => new THREE.TorusGeometry(4.7, .2, 6, 40)), U.rimM); rim.rotation.x = -Math.PI / 2; rim.position.y = 12.6; rim.userData.flat = true; rim.renderOrder = 6; s.add(rim);
+    const rimB = new THREE.Mesh(__shared('gRimB', () => new THREE.TorusGeometry(4.7, .14, 6, 40)), U.rimM); rimB.rotation.x = -Math.PI / 2; rimB.position.y = 2.75; rimB.userData.flat = true; rimB.renderOrder = 6; s.add(rimB);
+    const streak = new THREE.Mesh(__shared('gStreak', () => new THREE.CylinderGeometry(4.78, 4.78, 8.4, 8, 1, true, -.95, .32).translate(0, 7.6, 0)), U.streakM); streak.userData.flat = true; streak.renderOrder = 6; s.add(streak);
     // off is the glass alone, empty (comment 222)
-    const baseOn = new THREE.Mesh(coreG, glow(__gON)), baseOff = new THREE.Group();
+    if (!U.coreM) { U.coreM = glow(__gON).clone(); U.coreM.transparent = true; U.haloM = glow(__gONHi, .45).clone(); }
+    const baseOn = new THREE.Mesh(coreG, U.coreM), baseOff = new THREE.Group();
     for (const m of [baseOn, baseOff]) { m.position.y = 3.6; s.add(m); }
-    const halo = new THREE.Mesh(__shared('gHalo', () => new THREE.CylinderGeometry(4.5, 4.5, 9.6, 28).translate(0, 4.8, 0)), glow(__gONHi, .45)); halo.position.y = 2.8; halo.userData.flat = true; baseOn.add(halo); halo.position.set(0, -.8, 0);
+    const halo = new THREE.Mesh(__shared('gHalo', () => new THREE.CylinderGeometry(4.5, 4.5, 9.6, 28).translate(0, 4.8, 0)), U.haloM); halo.position.y = 2.8; halo.userData.flat = true; baseOn.add(halo); halo.position.set(0, -.8, 0);
     const rock = new THREE.Group(), rOn = new THREE.Group(), rOff = new THREE.Group(); s.add(rock); rock.add(rOn, rOff);
     const fOn = __gFace(11, 2.2, label('ON')), fOff = __gFace(11, 2.2, label('OFF'));
     for (const f of [fOn, fOff]) { f.position.set(5.81, 1.3, 0); s.add(f); }
@@ -193,13 +200,13 @@ function build(p) {
       // the letter 26 frame px tall in every frame, as the callouts' names are
       tag.getWorldPosition(__fV); const ws = tag.getWorldScale(new THREE.Vector3()).x || 1;
       const pu = (cam.isOrthographicCamera ? 900 * cam.zoom / (cam.top - cam.bottom) : 900 / (2 * Math.max(1e-3, -__fV.applyMatrix4(cam.matrixWorldInverse).z) * Math.tan(cam.fov * Math.PI / 360))) * ws;
-      hold.scale.setScalar(26 / (FH * .4 * pu)); hold.updateMatrixWorld(true); f.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); dotM.quaternion.copy(__fQ); dotM.updateMatrixWorld(); };
+      hold.scale.setScalar(26 / (FH * .4 * pu) * (tag.userData.k ?? 1)); hold.updateMatrixWorld(true); f.getWorldQuaternion(__fQ).invert().multiply(cam.quaternion); dotM.quaternion.copy(__fQ); dotM.updateMatrixWorld(); };
     // every piece brings it up to date before it is drawn, whichever is drawn first
     for (const m of [face, lead, dotM]) m.onBeforeRender = (r, sc, cam) => sync(cam);
-    f.visible = false; (inCpu ? U.flagsC : U.flags).push({ f, face });
+    f.visible = false; (inCpu ? U.flagsC : U.flags).push({ f, face, tag, fade: [[face.material, 1], [lead.material, 1], [dotM.material, 1], ...dotM.children.map(m => [m.material, 1])] });
   }
   // the traces: switch → gate (one each), gate → bus → each unit (four lanes), unit → display (four lanes)
-  const wIdle = mat(__gWIRE), wHot = glow(P.signal);
+  const wIdle = mat(__gWIRE), wHot = glow(P.signal).clone(); wHot.transparent = true; U.hotM = wHot;
   const route = (key, pts) => {
     const idle = __gTrace(__gLift(pts, .18), .9, .3, wIdle); g.add(idle.g); idle.draw(1); U.idle.push(idle);
     const hot = __gTrace(__gLift(pts, .42), 1.05, .32, wHot); g.add(hot.g); hot.draw(0); (U.hot[key] = U.hot[key] || []).push(hot);
@@ -302,22 +309,29 @@ function update(g, p, ch, x) {
   const path = rOn ? 3 : Math.max(0, Math.min(3, ch.path ?? 0)), op = rOn ? 0 : (ch.op ?? 0) > .5 ? 1 : 0, pat = Math.max(0, Math.min(1, ch.pat ?? 0));
   const swv = (i) => rOn ? (rA >> (7 - i)) & 1 : __gP0[i] + (__gP1[i] - __gP0[i]) * pat;
   const f1 = Math.min(1, path), f2 = Math.max(0, Math.min(1, path - 1)), f3 = Math.max(0, Math.min(1, path - 2));
+  // (comment 259) lit 1 → 0 fades the ALU's glow out: the switches' cores to empty glass, the lit traces back to gold
+  const litK = rOn ? 1 : (Number.isFinite(ch.lit) ? Math.max(0, Math.min(1, ch.lit)) : 1);
+  if (U.coreM) { U.coreM.opacity = litK; U.haloM.opacity = .45 * litK; U.coreM.depthWrite = litK > .99; }
+  if (U.hotM) U.hotM.opacity = litK;
   U.sw.forEach((s, i) => {
     const k = win(.38 + i * .03, .62 + i * .03); s.s.visible = k > .001; s.s.position.y = 30 + (1 - ease(k)) * 16;
     const v = swv(i), on = v > .5;
-    s.baseOn.visible = s.rOn.visible = s.fOn.visible = on; s.baseOff.visible = s.rOff.visible = s.fOff.visible = !on;
-    s.rock.rotation.z = (v * 2 - 1) * .38;
+    s.baseOn.visible = on && litK > .002; s.rOn.visible = s.fOn.visible = on && litK > .5; s.baseOff.visible = s.rOff.visible = s.fOff.visible = !(on && litK > .5);
+    s.rock.rotation.z = (v * litK * 2 - 1) * .38;
   });
   U.gates.forEach((q, i) => { const k = win(.3 + i * .04, .55 + i * .04); q.visible = k > .001; q.scale.setScalar(Math.max(.001, .6 + .4 * ease(k))); });
   U.units.forEach((u, i) => {
     const k = win(.42 + i * .04, .66 + i * .04); u.q.visible = k > .001; u.q.scale.setScalar(Math.max(.001, .6 + .4 * ease(k)));
-    u.ring.visible = f2 > .55 && op === i;
+    u.ring.visible = f2 > .55 && op === i && litK > .002;
+    if (!u.ring.userData.own) { u.ring.userData.own = true; u.ring.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; } }); }
+    u.ring.traverse(m => { if (m.isMesh) m.material.opacity = litK; });
   });
   const dk = win(.46, .7); U.disp.scale.y = Math.max(.001, ease(dk)); U.disp.visible = dk > .001;
   const tk = win(.6, 1);
   for (const t of U.idle) t.draw(tk);
   // the open path: the traces of the switches that are on, then the lanes to the chosen unit, then on to RESULT
   for (let i = 0; i < 8; i++) { const v = swv(i); for (const h of U.hot['in' + i]) h.draw(v > .5 ? f1 : 0); }
+  for (const t of U.lit) t.g.visible = litK > .002;
   for (const u of [0, 1]) {
     for (const h of U.hot['mid' + u]) h.draw(u === op ? f2 : 0);
     for (const h of U.hot['out' + u]) h.draw(u === op ? f3 : 0);
@@ -335,12 +349,15 @@ function update(g, p, ch, x) {
       let s = (i + .5) / used * total; let at = lit[lit.length - 1];
       for (const seg of lit) { if (s <= seg[3]) { at = seg; break; } s -= seg[3]; }
       const [a, b, len] = at, f = Math.min(1, s / len); l.position.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + 1.8, a[2] + (b[2] - a[2]) * f);
-      l.intensity = I * Math.min(1, total / (n * 14));
+      l.intensity = I * Math.min(1, total / (n * 14)) * litK;
     }); }
   const va = rOn ? rA : Math.round(ch.a ?? -1), vb = rOn ? 1 : Math.round(ch.b ?? -1), vr = rOn ? rA + 1 : Math.round(ch.res ?? -1);
   const inCpu = (ch.cpu ?? 0) > .5, FS = inCpu ? U.flagsC : U.flags;
   for (const f of inCpu ? U.flags : U.flagsC) f.f.visible = false;
-  [[FS[0], va], [FS[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99; reink(f.face, { v }); });
+  // (comment 261) tags 0 → 1 fades A and B in (and back out), each growing a little as it comes, on its slow swing
+  const tg = rOn ? 1 : (Number.isFinite(ch.tags) ? Math.max(0, Math.min(1, ch.tags)) : 1), te = ease(tg);
+  [[FS[0], va], [FS[1], vb]].forEach(([f, v]) => { f.f.visible = v >= 0 && b > .99 && tg > .002; reink(f.face, { v }); f.tag.userData.k = .82 + .18 * te;
+    for (const [m, o] of f.fade) { m.transparent = true; m.opacity = o * te; } });
   reink(U.screen, { v: b > .7 ? vr : -1 });
   const fl = Math.max(0, Math.min(1, ch.flip ?? 0));
   // no arrows over the flipped switches (creator, comment 234): the switches themselves show the flip

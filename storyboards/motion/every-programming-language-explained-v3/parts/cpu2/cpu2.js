@@ -70,9 +70,18 @@ function __xPath(g, pts, w, mt) {
     const up = vertical ? flat.clone() : Y.clone(), side = new THREE.Vector3().crossVectors(d, up).normalize(); up.crossVectors(side, d).normalize();
     const m = new THREE.Mesh(__shared(`xpath${w}`, () => new ADD.RoundedBoxGeometry(1, .6, w, 2, Math.min(w, .6) * .45)), mt || pinMat());
     M.makeBasis(d, up, side); m.quaternion.setFromRotationMatrix(M); m.position.copy(A).add(B).multiplyScalar(.5); m.scale.set(L + w, 1, 1);
-    m.castShadow = false; m.receiveShadow = true; g.add(m); out.push(m);
+    m.castShadow = false; m.receiveShadow = true; m.userData.seg = { A, d, L, w }; g.add(m); out.push(m);
   }
   return out;
+}
+// a trace drawn out to k (0 → 1 of its length) from its first point: each run laid as far as the trace has got
+function __xDraw(segs, k) {
+  const T = segs.reduce((a, m) => a + m.userData.seg.L, 0); let u = __xC(k) * T;
+  for (const m of segs) {
+    const { A, d, L, w } = m.userData.seg, f = __xC(u / L); u -= L;
+    m.visible = f > .002; if (!m.visible) continue;
+    m.scale.x = f * L + w; m.position.copy(A).addScaledVector(d, f * L / 2);
+  }
 }
 // a lit ride: glowing rods along a path, lit from its start to how far the ride has got, fading as it lands
 function __xRide(g, pts, r) {
@@ -133,7 +142,8 @@ function build(p) {
   // the internal data bus along the board, as the phone's CPU has it
   __xPath(body, [[-299, 12.6, -20], [111, 12.6, -20]], 3);
   // the bus from the memory's rail: three gold traces on the paper (the rail itself is the memory's)
-  for (const o of [-8, 0, 8]) __xPath(body, __xOffset(path.slice(1).map(q => [q[0], 1, q[2]]), o), 3.4);
+  // (comment 318) on the paper, not on the board: drawn out from the rail as the board comes, never scaled with it
+  U.bus = [-8, 0, 8].map(o => __xPath(g, __xOffset(path.slice(1).map(q => [q[0], 1, q[2]]), o), 3.4));
   // the ride: from the rail at the row read, along the bus, onto the board, up into the register
   const ridePts = [...path.map(q => [q[0], 1.6, q[2]]), [-299, 12.6, -20], [111, 12.6, -20], [111, 12.6, -36], [111, 26.6, -36], [111, 26.6, -118]];
   U.ride = __xRide(body, ridePts, 2.2);
@@ -144,7 +154,10 @@ function build(p) {
 }
 function update(g, p, ch) {
   const U = g.userData, rise = __xC(ch.rise ?? 1), hi = __xC(ch.hi ?? 0), feed = __xC(ch.feed ?? 0), dec = __xC(ch.decode ?? 0);
-  { const e = __xE(rise); U.body.scale.set(.45 + .55 * e, Math.max(.001, e), .45 + .55 * e); g.visible = rise > .002; }
+  // (comment 318: it popped in whole, its print flat at 45% size on the first frame) the bus draws out from the memory's
+  // rail over the first half of rise, then the board grows up from nothing where it stands, its top printed as it grows
+  { const e = __xE(__xW(rise, .38, 1)); U.body.scale.setScalar(Math.max(.001, e)); U.body.visible = e > .004; g.visible = rise > .002;
+    U.bus.forEach(t => __xDraw(t, __xE(__xW(rise, 0, .55)))); }
   const at = __xLight(U.ride, __xE(__xW(feed, 0, .78)), 1 - __xW(feed, .8, 1));
   U.lamp.intensity = feed > 0 && feed < .8 && at ? (TUNE.lampIm ?? 1300) : 0; if (at) U.lamp.position.set(at[0], at[1] + 10, at[2]);
   // the register's cells fill left to right as the ride reaches it

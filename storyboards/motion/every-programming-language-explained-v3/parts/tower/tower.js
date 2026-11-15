@@ -8,10 +8,11 @@
 // rises; lit: how high the like has climbed (mm over the paper): each floor it has passed gets a coral ring round its
 // top. Long along z (168) like the phone lying above it; the top floor's top is at 138.
 const __tL = 168, __tW = 90;
+// (comment 297) the C / C++ / Rust floor a muted brick, never the accent's hue: the coral ring is the only coral on it
 const __tFLOORS = [
   { y: 4, h: 22, kind: 'solid', col: '#3b4044', side: '#2c3034', names: ['MACHINE CODE'], ink: '#efe8d4' },
   { y: 32, h: 10, kind: 'solid', col: '#545d64', side: '#40484e', names: ['ASSEMBLY'], ink: '#efe8d4', w: 78, l: 150 },
-  { y: 48, h: 18, kind: 'row', col: '#b96d54', side: '#955540', names: ['C', 'C++', 'RUST'], ink: '#fbf3e6', w: 84 },
+  { y: 48, h: 18, kind: 'row', col: '#93604f', side: '#744a3d', names: ['C', 'C++', 'RUST'], ink: '#fbf3e6', w: 84 },
   { y: 74, h: 10, kind: 'glass', names: ['MANAGED'] },
   { y: 92, h: 10, kind: 'glass', names: ['JS / TS'] },
   { y: 110, h: 10, kind: 'glass', names: ['PYTHON'] },
@@ -65,6 +66,8 @@ function build(p) {
       f.names.forEach((nm, i) => {
         const z = (1 - i) * (bl + 2), b = rbox(w, f.h, bl, f.col, { r: 2, bevel: .6, side: f.side }); b.position.z = z; o.add(b);
         const n = __tFace(bl * .8, f.h * .8, __tName(nm, f.ink, f.h * .5)); n.position.set(w / 2 + .08, f.h / 2, z); o.add(n);
+        // (comment 285) the C block's own ring (next): the next floor up from assembly, alone
+        if (i === 0) { const cr = __tRing(w, bl, f.h + .4, P.signal); cr.position.z = z; cr.visible = false; o.add(cr); U.cRing = cr; }
       });
     } else {
       const glass = new THREE.Mesh(new THREE.BoxGeometry(w, f.h, l).translate(0, f.h / 2, 0), new THREE.MeshStandardMaterial({ color: new THREE.Color('#fbf8ef'), transparent: true, opacity: .34, depthWrite: false, roughness: .35, metalness: 0 }));
@@ -74,7 +77,8 @@ function build(p) {
       const nm0 = f.names[0], sz = f.h * .86;
       const n = __tFace(l * .8, f.h, (c, cw, chh) => {
         c.save(); c.font = `800 ${sz}px ${TYPE.cond}`; const tw = c.measureText(nm0).width + nm0.length * sz * .1; c.restore();
-        c.fillStyle = 'rgba(251,248,239,.9)'; rr(c, cw / 2 - tw / 2 - 2.4, chh / 2 - sz * .46, tw + 4.8, sz * .92, .8); c.fill();
+        // (comment 298) an opaque cream patch, so every glass floor's name reads the same over whatever lies behind it
+        c.fillStyle = '#fbf8ef'; rr(c, cw / 2 - tw / 2 - 2.4, chh / 2 - sz * .46, tw + 4.8, sz * .92, .8); c.fill();
         __tName(nm0, P.ink, sz)(c, cw, chh);
       }); n.position.set(w / 2 + .12, f.h / 2 - .9, 0); n.traverse(m => { m.renderOrder = 3; }); o.add(n);
     }
@@ -102,5 +106,6 @@ function update(g, p, ch) {
     if (!it.drop) it.o.scale.setScalar(Math.max(.001, .85 + .15 * ease(k)));
   });
   for (const r of U.rings) r.ring.visible = lit >= r.at;
+  if (U.cRing) U.cRing.visible = (ch.next ?? 0) > .5 && !U.rings[2].ring.visible;
   const gk = Math.max(0, Math.min(1, ch.gpu ?? 1)); U.gpu.visible = gk > .001; U.gpu.scale.y = Math.max(.001, ease(gk));
 }

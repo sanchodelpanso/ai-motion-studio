@@ -1,6 +1,6 @@
 {
  "$name": "memcore",
- "about": "Chapter 2's memory and processor, one model for scenes 5–9. A memory stick opens into one linear memory 0x00–0x0F (PROGRAM: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E; free rows; DATA with $likes at 0x0D) and the processor into the CPU's block diagram (control unit with program counter, instruction register, decoder and opcode table LOAD ●○ ADD ●● STORE ○● JUMP ○○; registers R0–R3; the ALU slot for the gates node), joined by an address and a data bus to a rail along the memory's edge. Everything that moves rides a wire and lights it. Scene 6: row 0x01 written cell by cell (with the coding sheet, part codesheet), then the pencil's slip turns one cell of LOAD's row over (its address reads 0x0F, the wrong row). Scene 7: each row's nickname beside it; row 0x01 written by the assembler (part asmpanel). Scene 8: the list runs on as a readable listing; JUMP 0x84 in row 0x7C as an arrow in the gutter; two rows inserted at 0x80; the arrow lands on the wrong row; the other jumps tangle in red. Scene 9: the opcode table outlined; row 0x01 read once more as the other family's processor (part cpu2) reads the same cells.",
+ "about": "Chapter 2's memory and processor, one model for scenes 5–9. A memory stick opens into one linear memory 0x00–0x0F (PROGRAM: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E; free rows; DATA with $likes at 0x0D, which never moves: a long program skips it and runs on from 0x10) and the processor into the CPU's block diagram (control unit with program counter, instruction register, decoder and opcode table LOAD ●○ ADD ●● STORE ○● JUMP ○○; registers R0–R3; the ALU slot for the gates node), joined by an address and a data bus to a rail along the memory's edge. Everything that moves rides a wire and lights it. Scene 6: row 0x01 written cell by cell (with the coding sheet, part codesheet), then the pencil's slip turns one cell of LOAD's row over (its address reads 0x0F, the wrong row). Scene 7: each row's nickname beside it; row 0x01 written by the assembler (part asmpanel). Scene 8: the list runs on as a readable listing; JUMP 0x84 in row 0x7C as an arrow in the gutter; two rows inserted at 0x80; the arrow lands on the wrong row; the other jumps tangle in red. Scene 9: the opcode table outlined; row 0x01 read once more as the other family's processor (part cpu2) reads the same cells.",
  "size": [1240,660],
  "params": {},
  "channels": {
@@ -25,7 +25,7 @@
   "many": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 1 the program runs on out of the frame, pushing DATA along, the counter racing; up to 1.6 runs it past row 0x93 (scene 8)"
+   "about": "0 → 1 the program runs on: the free rows fill, then it skips DATA (which stays at 0x0C–0x0F, $likes labelled) and runs on from 0x10 out of the frame, pushing only the plate's foot, the counter racing; up to 1.6 runs it past row 0x93 (scene 8)"
   },
   "phone": {"kind":"progress","default":0,"about":"unused"},
   "w01": {
@@ -66,7 +66,7 @@
   "jump": {
    "kind": "progress",
    "default": 0,
-   "about": "row 0x7C (JUMP 0x84) rings, then 0.2–0.8 a dot runs the gutter arrow down eight rows to row 0x84 (STORE R1 0x0D), which rings"
+   "about": "row 0x7C (IF 0 JUMP 0x84) rings, then 0.2–0.8 a dot runs the gutter arrow down eight rows to row 0x84 (STORE R1 0x0D), which rings"
   },
   "insert": {
    "kind": "progress",
@@ -117,6 +117,16 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 (scene 9) the running list stops and the phone's CPU clears to wait at row 0x01: the counter's tape slides to 0x01, the register's cells drain, the decoder's tapes slide out, the lit buses fade"
+  },
+  "lift": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the list's cells (rows 0x04 on) rise off the plate together, as row 0x01's do when lifted out; at 1 they are gone (scene 6: the memory cleared to be written by hand)"
+  },
+  "still": {
+   "kind": "progress",
+   "default": 0,
+   "about": "over 0.5 the list stands as written, whatever its length: counter and buses quiet (scene 6: rows written by the pencil, not run)"
   }
  },
  "code": {"file":"parts/memcore/"},

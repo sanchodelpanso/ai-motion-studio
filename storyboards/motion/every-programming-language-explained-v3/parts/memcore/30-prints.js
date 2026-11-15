@@ -18,11 +18,14 @@ function __mMemDraw(c, W, H, s) {
     // scene 7 on: the PROGRAM row's assembly beside its cells, typed in as it gets its nickname (nick: how far)
     if (i < 4 && (s.nick || 0) > i) { const r = Math.min(1, (s.nick - i) / .8); c.save(); c.beginPath(); c.rect(X(-264), z - 15, 150 * r, 30); c.clip(); txt(c, __mWORDS[i], X(-262), z + 1, __mWS, { font: 'mono', weight: 700, col: K.LT, base: 'middle' }); c.restore(); }
     // scene 8: the list's rows filling the free rows show their assembly too (lw)
-    if (i >= 4 && i < prog && (s.lw || 0) > .01) __mFade(c, s.lw, () => txt(c, __mRowWord(i), X(-262), z + 1, __mWS, { font: 'mono', weight: 700, col: K.LT, base: 'middle' }));
+    // (comment 313) typed in one row after another as lw runs 0 → 1, never several rows in one frame
+    if (i >= 4 && i < prog && (s.lw || 0) > .01) { const r = __mC((s.lw || 0) * 8 - (i - 4)); if (r > .01) { c.save(); c.beginPath(); c.rect(X(-264), z - 15, 200 * r, 30); c.clip(); txt(c, __mRowWord(i), X(-262), z + 1, __mWsz(__mRowWord(i)), { font: 'mono', weight: 700, col: K.LT, base: 'middle' }); c.restore(); } }
     // scene 7: one row outlined at a time (a line on the sheet and the row it became)
     if (s.hr === i) __mFade(c, s.hrA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0));
   }
   if (s.mc) zoneRing(c, X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7);
+  // (comment 281) row 0x00's four address cells outlined: the address the slipped cell made
+  if (s.adr) __mFade(c, s.adr, () => zoneRing(c, X(__mMX(4)) - 14, Z(__mMZ(0)) - 14, __mMX(7) - __mMX(4) + 28, 28, 4));
 }
 // ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
 function __mDataDraw(c, W, H, s) {
@@ -46,7 +49,9 @@ function __mDataDraw(c, W, H, s) {
 // its own pocket's floor ──
 function __mCUPockets() {
   return [{ key: 'pc', x: 15, y: 48, w: 115, h: 62, r: 10 },
-    ...__mFIELD.map(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13; return { key: 'f' + k, x: x0 + 1, y: 141, w: x1 - x0 - 2, h: 46, r: 8 }; }),
+    ...__mFIELD.map(([a, b], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, wl = k === 0 ? 26 : 0; return { key: 'f' + k, x: x0 + 1 - wl, y: 141, w: x1 - x0 - 2 + wl, h: 46, r: 8 }; }),
+    // (comment 299) the opcode's pocket reaches 26 further left, into the free panel under the counter, so STORE fits
+    // centred with the same gap round it as R1's
     { key: 'op', x: 436, y: 48, w: 132, h: 142, r: 8 }];
 }
 function __mRGPockets() { return [0, 1, 2, 3].map(i => ({ key: 'r' + i, x: 62, y: 31 + i * 50, w: 162, h: 38, r: 7 })); }
@@ -64,8 +69,10 @@ function __mCUDraw(c, W, H, s) {
   txt(c, 'DECODER', 148, 128, 11, { font: 'cond', weight: 800, col: K.LTS, base: 'middle', track: .1 });
   __mFIELD.forEach(([a, b, col], k) => {
     const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, red = s.red === k, q = P['f' + k];
-    c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
-    c.fillStyle = red ? K.RED : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
+    // (comment 290) the brackets and their underlines in one neutral light ink: no coral, mustard or cobalt meanings
+    const ink = 'rgba(239,236,228,.6)'; void col;
+    c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 114); c.lineTo(x0, 119); c.lineTo(x1, 119); c.lineTo(x1, 114); c.stroke();
+    c.fillStyle = red ? K.RED : ink; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
     if (red) { c.beginPath(); c.roundRect(q.x - 3, q.y - 3, q.w + 6, q.h + 6, q.r + 3); c.lineWidth = 3; c.strokeStyle = K.RED; c.stroke(); }
     else __mFade(c, Math.max(decA, s.src === k ? srcA : 0), () => zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3));
   });
@@ -113,7 +120,7 @@ function __mStripDraw(base) {
     s = s || {}; const n = Math.min(__mNUM, s.n || 0), ik = s.ik || 0, rp = s.rp || 0, I = __mINS, R = __mRP;
     const lab = (t, y, a) => { if (!(a > .002)) return; c.save(); c.globalAlpha = Math.min(1, a); txt(c, t, 50, y + 1, 21, { font: 'mono', weight: 700, col: __mK.LT, align: 'center', base: 'middle' }); c.restore(); };
     c.save(); c.beginPath(); c.rect(0, 0, W, n * R); c.clip();
-    for (let k = 0; k < n; k++) { const r = base + k; if (r < I || ik < .001) lab(__mHEX(r), k * R + R / 2, 1); }
+    for (let k = 0; k < n; k++) { const r = base + k; if (r >= 12 && r < 16) continue; if (r < I || ik < .001) lab(__mHEX(r), k * R + R / 2, 1); }
     if (ik >= .001) {
       for (let q = 0; q < 2; q++) { const r = I + q; if (r >= base && r < base + n) lab(__mHEX(r), (r - base) * R + R / 2, (s.nk || [1, 1])[q]); }
       for (let o = Math.max(I, base - 2); o < base + n; o++) {
@@ -131,13 +138,13 @@ function __mStripDraw(base) {
 function __mWordStripDraw(base) {
   return (c, W, H, s) => {
     s = s || {}; const n = Math.min(__mNUM, s.n || 0);
-    for (let k = 0; k < n; k++) { const r = base + k; if (r >= __mINS) break; txt(c, __mRowWord(r), 2, k * __mRP + __mRP / 2 + 1, __mWS, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }); }
+    for (let k = 0; k < n; k++) { const r = base + k; if (r >= __mINS) break; if (r >= 12 && r < 16) continue; txt(c, __mRowWord(r), 2, k * __mRP + __mRP / 2 + 1, __mWsz(__mRowWord(r)), { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' }); }
   };
 }
 // the tail: the list from row 0x80 on, as it was written before the two rows went in, n rows of it
 function __mTailDraw(c, W, H, s) {
   s = s || {}; const n = Math.min(24, s.n || 0);
-  for (let k = 0; k < n; k++) txt(c, __mRowWord(__mINS + k), 2, k * __mRP + __mRP / 2 + 1, __mWS, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' });
+  for (let k = 0; k < n; k++) txt(c, __mRowWord(__mINS + k), 2, k * __mRP + __mRP / 2 + 1, __mWsz(__mRowWord(__mINS + k)), { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' });
 }
 // the two rows inserted, their assembly
 function __mNewDraw(c) { __mNEWW.forEach((w, r) => txt(c, w, 2, r * __mRP + __mRP / 2 + 1, __mWS, { font: 'mono', weight: 700, col: __mK.LT, base: 'middle' })); }

@@ -87,7 +87,10 @@ function update(g, p, ch) {
   // it grows up in place, as the CPU's diagram does in scene 5 (the paper hides nothing under it: no rising through it)
   // the last third of the way it also shrinks to its middle, leads and all, so it comes and goes as a whole: never a
   // half-size panel there one frame and gone the next
-  const e = __aE(rise), k = __aE(Math.min(1, rise / .3)); U.body.scale.set((.5 + .5 * e) * k, Math.max(.001, e), (.5 + .5 * e) * k); g.visible = rise > .002;
+  // (comment 312) one scale for all three axes, quickest at the very end: it sinks away whole to nothing, never a flat
+  // black speck left on the paper and never a one-frame vanish
+  // (comment 312: an ease-out left it a dark speck on its last frame) a smoothstep: tiny long before it is gone, both ways
+  const s = rise * rise * (3 - 2 * rise); U.body.scale.set(Math.max(.001, s), Math.max(.001, s), Math.max(.001, s)); g.visible = s > .004;
   const word = String(p.word || 'ADD R1 1'), op = Number.isFinite(Number(p.op)) ? Number(p.op) : 1;
   // IN: the line rides in from the edge (0 → .45), the tape slides to it (.4 → .75)
   const tk = __aW(read, .4, .75);

@@ -16,15 +16,18 @@ const __sWORDS = ['LOAD R1 0x0D', 'ADD R1 1', 'STORE R1 0x0D', 'LOAD R2 0x0E'];
 const __sSLIP = [0, 6];
 // the free rows filled fast for "thousands of rows": any pattern, fixed
 const __sFREE = ['01101001', '11100100', '00110111', '10010110'];
-const __sGR = '#1f2023', __sRED = '#d0402c';
+const __sGR = '#1f2023', __sRED = '#d0402c', __sBLUE = '#2c54c6';   // (comment 294) a 1 in blue pencil, as a 1 is a blue cell in memory
 function __sC(v) { return Math.max(0, Math.min(1, v)); }
 function __sE(k) { const t = __sC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 // a square filled in pencil: a dark fill a hair off the printed box, as a hand fills it
 function __sFill(c, x, y, a, seed) {
   if (a <= .01) return;
   const r = rng(seed), j = () => (r() - .5) * 1.4;
-  c.save(); c.globalAlpha = c.globalAlpha * Math.min(1, a) * .96; c.fillStyle = __sGR;
+  c.save(); c.globalAlpha = c.globalAlpha * Math.min(1, a) * .92; c.fillStyle = __sBLUE;
   c.beginPath(); c.moveTo(x - 7.4 + j(), y - 7.6 + j()); c.lineTo(x + 7.6 + j(), y - 7.3 + j()); c.lineTo(x + 7.3 + j(), y + 7.6 + j()); c.lineTo(x - 7.5 + j(), y + 7.4 + j()); c.closePath(); c.fill();
+  // a little uneven, as a pencil fill is: a few lighter diagonal strokes over it
+  c.clip(); c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = .9;
+  for (let k = -3; k <= 3; k++) { const o = k * 4.2 + j(); c.beginPath(); c.moveTo(x - 9 + o, y + 9); c.lineTo(x + 9 + o, y - 9); c.stroke(); }
   c.restore();
 }
 function __sDraw(c, W, D, s) {
@@ -70,7 +73,7 @@ function __sDraw(c, W, D, s) {
 function __sPencil() {
   // tip at the origin, its axis along +y: graphite point, the sharpened wood, a black hexagonal body, a gold ferrule, the eraser
   const g = new THREE.Group(), add = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
-  add(__shared('pnPt', () => new THREE.CylinderGeometry(1.15, .08, 4.5, 12).translate(0, 2.25, 0)), mat('#2b2b2e'), 0);
+  add(__shared('pnPt', () => new THREE.CylinderGeometry(1.15, .08, 4.5, 12).translate(0, 2.25, 0)), mat('#2c54c6'), 0);   // (comment 294) a blue lead
   add(__shared('pnWd', () => new THREE.CylinderGeometry(4.3, 1.15, 17, 6).translate(0, 8.5, 0)), mat('#d6b48a'), 4.5);
   add(__shared('pnBd', () => new THREE.CylinderGeometry(4.3, 4.3, 112, 6).translate(0, 56, 0)), mat('#26272b'), 21.5);
   add(__shared('pnFr', () => new THREE.CylinderGeometry(4.5, 4.5, 9, 18).translate(0, 4.5, 0)), pinMat(), 133.5);

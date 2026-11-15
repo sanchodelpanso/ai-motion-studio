@@ -12,6 +12,11 @@
    "kind": "number",
    "default": -1,
    "about": "how high the like has climbed (mm over the paper): floors passed get a coral ring round their top"
+  },
+  "next": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the C block alone gets a coral ring round its top: the next floor up from assembly"
   }
  }
 }

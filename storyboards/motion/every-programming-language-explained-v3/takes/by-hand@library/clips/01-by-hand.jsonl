@@ -7,6 +7,7 @@
 {"id":"gates-build-0","target":"gates","verb":"drive","channel":"build","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"gates-cpu-0","target":"gates","verb":"drive","channel":"cpu","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"gates-path-0","target":"gates","verb":"drive","channel":"path","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"gates-lit-0","target":"gates","verb":"drive","channel":"lit","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"gates-a-0","target":"gates","verb":"drive","channel":"a","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"gates-b-0","target":"gates","verb":"drive","channel":"b","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
 {"id":"gates-res-0","target":"gates","verb":"drive","channel":"res","from":-1,"to":-1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}

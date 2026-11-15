@@ -12,12 +12,12 @@
   {"id":"gates","type":"gates","about":"Chapter 1's gate cascade, the CPU's ALU, at rest.","at":{"x":1330,"y":12,"z":975,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
   {"id":"phone","type":"phone","about":"The phone lying on the tower, liked at 42 (seen as the camera reaches the stack at the end).","at":{"x":100,"y":141,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"spread":60,"title":"","channel":""}},
   {"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lies; its MACHINE CODE and ASSEMBLY floors ring at the end of scene 9.","at":{"x":100,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"sheet","type":"codesheet","about":"The first programmers' coding sheet: slides in beside the memory (its row 0x00 level with the memory's); the pencil fills row 0x01, the free rows, then slips (6); slides left, its squares rub out and the pencil writes the rows as words (7).","at":{"x":105,"y":0,"z":728,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
+  {"id":"sheet","type":"codesheet","about":"The first programmers' coding sheet: slides in beside the memory (its row 0x00 level with the memory's); the pencil fills row 0x01, the free rows, then slips (6); slides left, its squares rub out and the pencil writes the rows as words (7).","at":{"x":45,"y":0,"z":728,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
   {"id":"pile","type":"sheetpile","about":"The pile of hand-written pages one like takes (6).","at":{"x":-170,"y":0,"z":340,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
   {"id":"rows-tag","type":"callout","about":"How many rows the pile holds.","at":{"x":90,"y":140,"z":430,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"4,000 rows","word2":"","w":120,"d":30,"to":[-180,-5,-90]}},
   {"id":"phone6","type":"phone","about":"The phone, lying on the paper below the sheet, beside the memory's DATA rows (the opening's model, comment 287): liked at 42 (6, \"your one like\"), then the like on another video, then it crashes.","at":{"x":120,"y":0,"z":1075,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"spread":60,"title":"","channel":""}},
   {"id":"asm","type":"asmpanel","about":"The assembler between the sheet and the memory (7): ADD R1 1 rides in, its row in the table rings, the cells ride out into row 0x01.","at":{"x":40,"y":0,"z":649,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"word":"ADD R1 1","op":1,"to":[220,0,-15]}},
-  {"id":"asm-tag","type":"callout","about":"ASSEMBLY, on the sheet's lines (7).","at":{"x":-260,"y":40,"z":470,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Assembly","word2":"","w":100,"d":30,"to":[-10,-39,128]}},
+  {"id":"asm-tag","type":"callout","about":"ASSEMBLY, on the sheet's lines (7).","at":{"x":-260,"y":40,"z":470,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Assembly","word2":"","w":100,"d":30,"to":[50,-39,128]}},
   {"id":"mc-tag","type":"callout","about":"MACHINE CODE, on the memory's rows (scene 5's tag; off in 6, on again with ASSEMBLY in 7).","at":{"x":520,"y":12,"z":475,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"","lw":1,"word":"Machine code","word2":"","w":120,"d":30,"to":[0,-2,113]}},
   {"id":"cpu2","type":"cpu2","about":"The other chip family's processor (the data centre's), right of the phone's CPU, joined to the memory's rail by a long bus under it (9).","at":{"x":1940,"y":0,"z":865,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
   {"id":"t-arm","type":"callout","about":"The phone's chip family.","at":{"x":1080,"y":34,"z":590,"sc":1,"rot":0,"rx":0,"rz":0,"a":1},"params":{"logo":"arm-logo","lw":1.6,"word":"Arm","sub":"phone","word2":"","w":110,"d":34,"to":[0,-8,50],"px":36}},
@@ -28,7 +28,7 @@
    {"scene":"by-hand","at":0,"file":"clips/01-by-hand.jsonl"},
    {"scene":"assembly","at":14.244,"file":"clips/02-assembly.jsonl"},
    {"scene":"jumps","at":34.415,"file":"clips/03-jumps.jsonl"},
-   {"scene":"two-walls","at":54.243,"file":"clips/04-two-walls.jsonl"}
+   {"scene":"two-walls","at":54.34,"file":"clips/04-two-walls.jsonl"}
   ]
  },
  "made": "by hand: scenes 6–9 from the creator's storyboards (2026-11-15), in scene 5's world"

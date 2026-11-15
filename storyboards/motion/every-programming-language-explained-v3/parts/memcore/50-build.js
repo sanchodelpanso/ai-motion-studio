@@ -70,14 +70,20 @@ function build(p) {
   const mw = __mMEM.x1 - __mMEM.x0, md = __mMEM.z1 - __mMEM.z0, mx = mem.position.x, mz = mem.position.z; void md;
   U.mx = mx; U.mz = mz;
   const blockAt = (z0, z1, top, side, far) => { const b = __mBlock(mw, 10, z1 - z0, top, side, far, false); b.material = [pcbSide(1), pcbTop(240, mw, z1 - z0)]; b.position.set(0, 0, (z0 + z1) / 2 - mz); return b; };
-  mem.add(blockAt(__mMEM.z0, __mZP, K.MEM, K.MEMS, true), blockAt(__mZP, __mZF, K.BAND, K.CHS, false));
+  // (comment 291) the plate's far end is the kit's board (pcbBoard): rounded corners and two plated mounting holes in its
+  // margins; it runs on 20 under the next block, a little lower, so the blocks join with no seam
+  { const tD = __mZP - __mMEM.z0 + 20, top = pcbBoard(mw, 9.4, tD, { r: 14, tile: 240, holes: [[-mw / 2 + 14, -tD / 2 + 13, 4.2], [mw / 2 - 14, -tD / 2 + 13, 4.2]] });
+    top.position.z = __mMEM.z0 + tD / 2 - mz; mem.add(top); }
+  mem.add(blockAt(__mZP, __mZF, K.BAND, K.CHS, false));
   U.free = blockAt(__mZF, __mZD, K.MEM, K.MEMS, false); mem.add(U.free);
   // (comment 226) the memory starts as a memory stick: its PCB with three chips on it, one over each of its blocks
   // (PROGRAM, the free rows, DATA); opening, the chips lift away and the rows are there under them
   // (comments 243, 245) as a real stick has them: three identical chips in one column with even gaps, legs on their long
   // sides only at one pitch, one label size; each its own materials so it can fade as it lifts
   for (const [z0, z1] of [[__mZP, __mZF], [__mZF, __mZD], [__mZD, __mZD + __mBD]]) {
-    const ch = qfp(250, 84, 9, 0, 'DRAM', null, { two: true, pitch: 16 }); ch.position.set(-6, 10, (z0 + z1) / 2 - mz); ch.userData.y = 10; mem.add(ch); U.mchips.push(ch);
+    // (comment 293) blank packages: no print on them; (comment 300) a thin package, so the gull-wing legs of both long sides
+    // show from the camera, each reaching the board
+    const ch = qfp(250, 72, 6, 0, null, null, { two: true, pitch: 16 }); ch.position.set(-6, 10, (z0 + z1) / 2 - mz); ch.userData.y = 10; mem.add(ch); U.mchips.push(ch);
     ch.traverse(o => { if (o.isMesh) { o.material = (Array.isArray(o.material) ? o.material : [o.material]).map(x => { const c = x.clone(); c.transparent = true; return c; }); if (o.material.length === 1) o.material = o.material[0]; } });
   }
   const pd = __mZD - (__mMEM.z0 + 2);
@@ -85,18 +91,22 @@ function build(p) {
   // DATA: its block, its four rows, its print and the plate's foot, one piece that the growing list can push along
   const data = new THREE.Group(); data.position.set(0, 0, __mZD + __mBD / 2 - mz); mem.add(data); U.data = data; U.dataZ = data.position.z;
   const dblk = __mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false); dblk.material = [pcbSide(1), pcbTop(240, mw, __mBD)]; data.add(dblk);
-  const footD = __mMEM.z1 - __mZD - __mBD, foot = __mBlock(mw, 10, footD, K.MEM, K.MEMS, false, true); foot.material = [pcbSide(1), pcbTop(240, mw, footD)]; foot.position.z = __mBD / 2 + footD / 2; data.add(foot);
+  // (comment 279) the plate's foot is its own piece: the growing list pushes it along, DATA stays at 0x0C–0x0F
+  const footG = new THREE.Group(); footG.position.copy(data.position); mem.add(footG); U.foot = footG;
+  const footD = __mMEM.z1 - __mZD - __mBD, foot = pcbBoard(mw, 9.4, footD + 20, { r: 14, tile: 240, notches: [[-47, 1, 5]], holes: [[-mw / 2 + 14, -(footD + 20) / 2 + 10, 4.2]] }); foot.position.z = __mBD / 2 + footD / 2 - 10; footG.add(foot);
+  // (comment 291) the plate's near end is the kit's board too: rounded corners, a plated hole in its left margin and a
+  // plated half-moon notch in its near edge, in the fingers' key gap
   // small black chips on silver legs in the plate's right margin, as on a memory stick (comment 223, image 2)
   // (no small chips in the margin: black on the black board they read as hollow gold squares, comment 245)
   // (no plated holes on the stick's corners: at the distance it is seen from they read as white specks, comment 247)
   // the memory's near edge: gold fingers, as on a memory stick (comment 220)
   // (at the board's very edge, a strip as deep as before; the board below the last row is plain, comment 253)
-  const fd = 6.5, mf = pcbFingers(mw - 40, 46, fd, .7); mf.position.set(0, 10, __mBD / 2 + footD - fd / 2 - .75); data.add(mf);
+  const fd = 6.5, mf = pcbFingers(mw - 40, 46, fd, .7); mf.position.set(0, 9.4, __mBD / 2 + footD - fd / 2 - .75); footG.add(mf);
   // (TUNE.smd, a take's own turn: small parts as on a real board, the creator's close-ups, 2026-11-15) two capacitors in
   // the left margin by the last free rows, three under the last row's right end
   if (TUNE.smd) {
     for (const z of [56, 76]) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.position.set(-616 - mx, 10, z - mz); mem.add(sp); }
-    for (let i = 0; i < 3; i++) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.rotation.y = Math.PI / 2; sp.position.set(-236 + i * 16 - mx, 10, __mBD / 2 + 10); data.add(sp); }
+    for (let i = 0; i < 3; i++) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.rotation.y = Math.PI / 2; sp.position.set(-236 + i * 16 - mx, 9.4, __mBD / 2 + 10); footG.add(sp); }
   }
   U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop); U.dtop.material.depthWrite = false;
   U.mcells = [];
@@ -119,6 +129,8 @@ function build(p) {
   U.badRing = ring28(K.RED); U.badRing.position.set(__mMX(__mBADJ) - mx, 17, __mMZ(0) - mz); U.badRing.visible = false; mem.add(U.badRing);
   // the list running on: the PROGRAM block grows from row 0x04 over the free rows, then on, and its rows fill with cells
   U.xband = __mBlock(mw, 10, 1, K.BAND, K.CHS, false, false); U.xband.material = [pcbSide(1), pcbTop(240, mw, 300)]; U.xband.visible = false; g.add(U.xband);
+  // and on past DATA, from row 0x10 (comment 279)
+  U.xband2 = __mBlock(mw, 10, 1, K.BAND, K.CHS, false, false); U.xband2.material = [pcbSide(1), pcbTop(240, mw, 300)]; U.xband2.visible = false; g.add(U.xband2);
   // (a take that makes the bits glow, TUNE.glowBlue: the list's blue cells glow too, from their own instance colour, and
   // its off cells take the take's colour swap like the rows' cells)
   let xm = mat('#ffffff');
@@ -129,10 +141,10 @@ function build(p) {
   const tmp = new THREE.Object3D(), cOn = new THREE.Color(K.ON), cOff = new THREE.Color((TUNE.remap && TUNE.remap[K.OFF.toLowerCase()]) || K.OFF); U.tmp = tmp;
   for (let k = 0; k < __mNXC; k++) for (let j = 0; j < 8; j++) {
     const jb = __mBitsOf(__mRowWord(4 + k))[j] === '1';
-    tmp.position.set(__mMX(j), 10, __mMZ(4 + k)); tmp.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, tmp.matrix); U.xcells.setColorAt(k * 8 + j, jb ? cOn : cOff);
+    tmp.position.set(__mMX(j), 10, __mMZ(4 + k)); tmp.scale.setScalar(k >= 8 && k < 12 ? 0 : 1); tmp.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, tmp.matrix); U.xcells.setColorAt(k * 8 + j, jb ? cOn : cOff);
   }
   // (never culled: its bounds are reckoned from the first rows, and scene 8 looks only at the far end of the list)
-  U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells);
+  tmp.scale.setScalar(1); U.xcells.count = 0; U.xcells.frustumCulled = false; U.insK = 0; g.add(U.xcells);
   U.xnums = __mSTR.map((base, i) => { const m = ink(100, __mNUM * __mRP, __mStripDraw(base), { ppu: i ? 5 : 6, lit: false, state: { n: 0 } }); m.position.set(-550, 10.2, __mMZ(base) - __mRP / 2 + __mNUM * __mRP / 2); m.visible = false; g.add(m); return m; });
   // scene 8: the list's assembly (strips of 30 rows; from row 0x80 on, the tail, which moves when two rows go in there),
   // the two rows inserted (cells and words), the rings, the arrows in the gutter and the dot that runs them
@@ -204,7 +216,7 @@ function build(p) {
   U.busNames = ink(120, 240, __mPaperDraw, { ppu: 8, lit: false, state: 1 }); U.busNames.position.set(-60, .3, -130); U.buses.add(U.busNames);
   // the whole buses lit (the list running on), and the trails that light behind what rides
   U.lit = { a: __mLine(g, [[__mRX, 1.6, __mBUSA], [__mCU.x0, 1.6, __mBUSA]], K.LED, 2.2), d: __mLine(g, [[__mRX, 1.6, __mBUSD], [__mCPU.x0 + 2, 1.6, __mBUSD]], K.LED, 2.2) };
-  U.trA = __mPool(g, 4, K.LED, 2.2); U.trD = __mPool(g, 7, K.LED, 2.2);
+  U.trA = __mPool(g, 6, K.LED, 2.2); U.trD = __mPool(g, 7, K.LED, 2.2);
   U.trX = [__mPool(g, 6, K.LED, 1.9), __mPool(g, 4, K.LED, 1.9), __mPool(g, 6, K.LED, 1.9)];
   U.wR = __mRod(K.GOLD, 2); g.add(U.wR); U.wA = __mRod('#2c54c6', 2); g.add(U.wA);
   // ── things that travel ──

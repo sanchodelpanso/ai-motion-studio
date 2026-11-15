@@ -17,7 +17,7 @@ function __pTop(c, W, D) {
     c.strokeStyle = '#e6e0d3'; c.lineWidth = .8; c.beginPath(); c.moveTo(10, y + 17); c.lineTo(W - 10, y + 17); c.stroke();
     for (let j = 0; j < 8; j++) {
       const x = 66 + 22 * j; c.strokeStyle = '#9b9384'; c.lineWidth = 1.1; c.beginPath(); c.roundRect(x - 8.5, y - 8.5, 17, 17, 1.5); c.stroke();
-      if (r() < .45) { c.fillStyle = 'rgba(31,32,35,.95)'; c.fillRect(x - 7.4, y - 7.4, 14.8, 14.8); }
+      if (r() < .45) { c.fillStyle = 'rgba(44,84,198,.92)'; c.fillRect(x - 7.4, y - 7.4, 14.8, 14.8); }   // (comment 294) blue pencil, as the sheet
     }
   }
 }

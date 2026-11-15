@@ -699,10 +699,10 @@
         }
       ],
       "visuals": [
-        "0.2s On \"patterns\": on the blue board (the creator's memory-module picture) the four memory chips ring and slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s.",
+        "0.2s On \"patterns\": on the black memory board (the kit's PCB: rounded corners, plated holes, a notch) the three blank memory chips slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s.",
         "3.3s On \"processor\": its lid slides off, the die grows into the diagram: control unit (opcodes as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none its row's number), registers R0–R3, chapter 1's gates as the ALU. In the pause the board fades; the buses appear, joining a rail along the memory.",
         "5.9s On \"fetches\": Lap 1, LOAD. 0x00 rides the address bus and rail to its row; its cells ride as dots to the register; on \"does\" LOAD R1 0x0D; on \"say,\" 0x0D rides down to row 0x0D in DATA, 41 rides the data bus into R1, ringed; the counter steps to 0x01. Buses light behind what rides.",
-        "10.6s In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down from the decoder into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out.",
+        "10.6s In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out (15.0–16.7 s).",
         "15.9s On \"Fetch,\": Lap 3, STORE. Row 0x02 is fetched, STORE R1 0x0D is decoded; in the pause 0x0D rides down the rail to row 0x0D, 42 rides out of R1, along the data bus and down the rail into $likes, its two changed cells flip, ringed, and $likes = 42 (about 19.5 s). It holds.",
         "21.1s On \"machine\": The PROGRAM rows ring coral as one block and the MACHINE CODE tag (the name in an outlined box, a thin line to the rows) comes on above the memory; it holds through the pause.",
         "23.1s On \"Every\": one camera move, rising and pulling back: tag, memory and CPU in frame. The free rows fill down to 0x0B, then the list skips DATA (fixed at 0x0C–0x0F, $likes = 42 labelled, never written over) and runs on from 0x10 out of the frame; the counter races."
@@ -710,7 +710,7 @@
       "beats": [
         [
           0.2,
-          "On \"patterns\": on the blue board (the creator's memory-module picture) the four memory chips ring and slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s."
+          "On \"patterns\": on the black memory board (the kit's PCB: rounded corners, plated holes, a notch) the three blank memory chips slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s."
         ],
         [
           3.3,
@@ -722,7 +722,7 @@
         ],
         [
           10.6,
-          "In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down from the decoder into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out."
+          "In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out (15.0–16.7 s)."
         ],
         [
           15.9,
@@ -741,7 +741,7 @@
       "onScreen": [
         "MACHINE CODE"
       ],
-      "composition": "A blue circuit board after the creator's memory-module picture, the memory chips (left) and the CPU (right), opens into the desk: one linear memory at the left (PROGRAM sage on top, quiet free rows, DATA charcoal below, every cell a clean block, $likes = 41 at 0x0D), the CPU's block diagram at the right (control unit above, registers lower left, the gate cascade as the ALU lower right, gold wires between them), the address and data buses on the paper between them joining a rail along the memory's edge, their names just below each bus. Everything that moves rides a wire and lights it. One thing lit coral at a time. Isometric three-quarter, long lens; the camera eases back once with the memory and once with the CPU, holds through lap 1, moves in on the CPU for the ADD and back out for the STORE, and pulls back centred on \"Every\" with the MACHINE CODE tag, the memory and the CPU inside the frame.",
+      "composition": "The black memory board (the kit's PCB) with its three blank chips (left) and the CPU (right) opens into the desk: one linear memory at the left (PROGRAM sage on top, quiet free rows, DATA charcoal below, every cell a clean block, $likes = 41 at 0x0D), the CPU's block diagram at the right (control unit above, registers lower left, the gate cascade as the ALU lower right, gold wires between them), the address and data buses on the paper between them joining a rail along the memory's edge, their names just below each bus. Everything that moves rides a wire and lights it. One thing lit coral at a time. Isometric three-quarter, long lens; the camera eases back once with the memory and once with the CPU, holds through lap 1, moves in on the CPU for the ADD and back out for the STORE, and pulls back centred on \"Every\" with the MACHINE CODE tag, the memory and the CPU inside the frame.",
       "purpose": "Machine code is a list of patterns in memory, taken one row at a time.",
       "assumes": [
         "A pattern opens a path"
@@ -843,28 +843,28 @@
         }
       ],
       "visuals": [
-        "0.0s From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in pencil. The camera comes in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F.",
-        "0.9s Row 0x01 is empty on the sheet, and its eight cells lift out of the memory; with them every row of the list from 0x04 on rises off the plate and is gone: the memory cleared to be written by hand.",
-        "1.0s On \"wrote\": a black pencil stands up by itself (no hand) and fills row 0x01's squares one at a time, cell after cell; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one.",
+        "0.0s From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in blue pencil. The camera eases in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F.",
+        "0.3s Row 0x01 is empty on the sheet, and its eight cells rise and shrink out of the memory; every row of the list from 0x04 on lifts off the plate as a wave, last row first, while the plate's end slides up: the memory cleared to be written by hand.",
+        "1.0s On \"wrote\": a pencil with a blue lead stands up by itself (no hand) and fills row 0x01's squares one at a time in blue; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one.",
         "4.6s On \"Written\": the pencil races down the page's free rows and memory rows 0x04–0x08 fill as it writes (counter and buses quiet); the camera pulls back; finished pages land one on another into a tall pile behind the sheet: the pile carries the length.",
         "5.9s On \"your\" the phone drawing appears below the sheet, liked at 42; on \"thousand\" a tag on the pile, whole inside the frame to the right of it: 4,000 ROWS.",
         "7.6s The sheet stays full, all eight rows written; the camera comes in on rows 0x00 of the sheet and the memory (rows 0x00–0x08 written, DATA in place). Nothing empties.",
-        "8.4s On \"Flip\": the pencil fills row 0x00's seventh square of the full page, one that should stay empty, and the square is circled red; in memory that cell lifts, turns over and lands blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down.",
+        "8.4s On \"Flip\": the pencil fills row 0x00's seventh square, one that should stay empty, circled red; in memory that cell turns over in its own socket and shows blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down.",
         "10.5s On \"and\": the camera pulls back to the whole memory; row 0x00 is read and its four address cells outlined; the address bus lights and the signal runs down the rail into row 0x0F, ringed red where it lands. No ring on 0x0D.",
         "11.9s On the landing the phone drawing shows the like on another video, red; on \"crashes\" it goes black with a red cross."
       ],
       "beats": [
         [
           0,
-          "From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in pencil. The camera comes in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F."
+          "From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in blue pencil. The camera eases in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F."
         ],
         [
-          0.9,
-          "Row 0x01 is empty on the sheet, and its eight cells lift out of the memory; with them every row of the list from 0x04 on rises off the plate and is gone: the memory cleared to be written by hand."
+          0.3,
+          "Row 0x01 is empty on the sheet, and its eight cells rise and shrink out of the memory; every row of the list from 0x04 on lifts off the plate as a wave, last row first, while the plate's end slides up: the memory cleared to be written by hand."
         ],
         [
           1,
-          "On \"wrote\": a black pencil stands up by itself (no hand) and fills row 0x01's squares one at a time, cell after cell; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one."
+          "On \"wrote\": a pencil with a blue lead stands up by itself (no hand) and fills row 0x01's squares one at a time in blue; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one."
         ],
         [
           4.6,
@@ -880,7 +880,7 @@
         ],
         [
           8.4,
-          "On \"Flip\": the pencil fills row 0x00's seventh square of the full page, one that should stay empty, and the square is circled red; in memory that cell lifts, turns over and lands blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down."
+          "On \"Flip\": the pencil fills row 0x00's seventh square, one that should stay empty, circled red; in memory that cell turns over in its own socket and shows blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down."
         ],
         [
           10.5,
@@ -1216,18 +1216,18 @@
         }
       ],
       "visuals": [
-        "0.1s The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out.",
+        "0.1s The knots, outlines and listing words fade out as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape to 0x01, register cells shrink away left to right, decoder tapes slide out.",
         "2.5s On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip).",
         "4.3s On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: its opcode table pairs the same words with other cells.",
         "6.9s A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag).",
         "8.5s On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●).",
-        "10.7s On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking like an alarm.",
-        "14.3s On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+        "10.7s On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking.",
+        "14.3s On \"We\": the tags go off; one even move to the stack (about 2 s, rising and pulling back), the phone on top, settled by \"once\"; on \"once\" MACHINE CODE rings coral, on \"and\" ASSEMBLY; they hold; on \"machine\" the C block alone rings: the next floor up."
       ],
       "beats": [
         [
           0.1,
-          "The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out."
+          "The knots, outlines and listing words fade out as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape to 0x01, register cells shrink away left to right, decoder tapes slide out."
         ],
         [
           2.5,
@@ -1247,11 +1247,11 @@
         ],
         [
           10.7,
-          "On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking like an alarm."
+          "On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking."
         ],
         [
           14.3,
-          "On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+          "On \"We\": the tags go off; one even move to the stack (about 2 s, rising and pulling back), the phone on top, settled by \"once\"; on \"once\" MACHINE CODE rings coral, on \"and\" ASSEMBLY; they hold; on \"machine\" the C block alone rings: the next floor up."
         ]
       ],
       "motion": [],
@@ -12343,13 +12343,606 @@
           "at": 1794750454735,
           "reply": "On the red JUMP row the opcode cells are now white (a 1) or hollow (a 0), with a light edge; no blue on red. Blue stays on every row that is not marked."
         }
+      },
+      {
+        "id": "mwhw9cbs6ayf",
+        "n": 290,
+        "start": 93.17,
+        "end": 93.22,
+        "text": "[Art director] [colour] The decoder's field brackets and underlines under the instruction register are coral, mustard and cobalt. Coral is only for what glows (signals, the like), cobalt means a 1 cell, and mustard isn't in the palette, so each bracket borrows another thing's meaning. Draw all three brackets and their underlines in one neutral light ink (the zoneRing cream #efece4 at about 60%, the same thin width). The shape already shows which field is which. Fix it on the memcore part so every scene showing the CPU changes. cpu2 keeps its red brackets for the gibberish moment.\n[Area: x 54–70%, y 27–32% of the frame; covers memcore \"memcore\", gates \"gates\"]",
+        "at": 1794750753448,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751967658,
+          "reply": "On memcore, all three decoder brackets and their underlines are now drawn in one neutral light ink (#efece4 at 60%), at the same width. A field still turns red when it is wrong. cpu2's red brackets are untouched."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752988384,
+            "text": "At 26.5 s (and at 14.3 s) all three decoder brackets and their underlines are one neutral light ink at the same thin width. No coral, mustard or cobalt is left.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9ekvgijx",
+        "n": 291,
+        "start": 77.41,
+        "end": 78.41,
+        "text": "[Art director] [material] The memory board is a plain box with sharp corners and no mounting holes or notches, unlike the CPU board beside it, which has rounded corners and a plated half-moon notch. Per the ONE BLACK PCB rule, build the memory plate with the kit's pcbBoard(): rounded corners, two or three plated mounting holes (a gold ring with the paper showing through) in the margins, and one half-moon notch on its bottom edge. The DRAM board at 0.2 s needs the same treatment.\n[Area: x 1–41%, y 18–73% of the frame; covers memcore \"memcore\"]",
+        "at": 1794750756367,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751738782,
+          "reply": "The memory plate's far and near ends are now the kit's pcbBoard: rounded corners, plated mounting holes in the top two corners and the bottom-left margin, and a plated half-moon notch in the near edge at the fingers' key gap. This shows both as the stick at 0.2 s and as the opened memory."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752986768,
+            "text": "At 10.7 s and 0.2 s the memory plate now has rounded corners, plated holes in the top corners and a half-moon notch in the near edge at the fingers' key gap. It matches the CPU board's kit edges.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9giyduu5",
+        "n": 292,
+        "start": 81.01,
+        "end": 82.01,
+        "text": "[Art director] [material] The ALU's off input switches read as solid grey plastic rods. Decision 0009 (comment 222) says an off switch is empty clear glass. Make the off containers clear: low-opacity glass that shows the black board through it, a bright rim highlight and specular streak from the key, and no grey body fill. Only the on switches should have a coral core.\n[Area: x 49–54%, y 36–62% of the frame; covers gates \"gates\"]",
+        "at": 1794750758890,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751841051,
+          "reply": "The grey body was each switch's plinth top showing through the glass. The plinth is near black now, and the glass is almost fully clear (opacity .045, softer reflections), with a bright rim at its top and base and a specular streak down the side toward the key. Off switches read as empty glass over black; only on switches show the coral core."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752987130,
+            "text": "Close-up at 14.3 s: the off switches read as empty clear glass over the black board, with light rims and no grey body. Only the on switches show the coral core.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9ihy87sx",
+        "n": 293,
+        "start": 66.91,
+        "end": 67.91,
+        "text": "[Art director] [text] The three memory chips are printed \"DRAM\". The decisions forbid chip codes and allow only the names the narration uses, and the voice says \"memory\" / \"a chip\". Remove the DRAM print and leave the packages blank. A dashed line also runs across the board just above the third chip: remove it.\n[Area: x 12–38%, y 22–64% of the frame; covers memcore \"memcore\"]",
+        "at": 1794750761446,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751740322,
+          "reply": "The three memory chips are blank packages now, with no DRAM print. The dashed line above the third chip was its far row of legs floating loose; those legs now meet the package (see 300), so the line is gone."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752986741,
+            "text": "Close-up at 0.2 s: all three packages are blank black with no DRAM print. The dashes at each chip's far edge are now its far row of legs sitting on the package edge, not a loose line across the board.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9kr6esi2",
+        "n": 294,
+        "start": 98.02,
+        "end": 99.02,
+        "text": "[Art director] [colour] On the coding sheet a filled black square means 1, but on the memory beside it a black cell means 0 and a 1 is blue. Row 0x00 is the same pattern in both and reads inverted. Fill the sheet's 1s in cobalt (a blue-pencil fill, #2c54c6, a little uneven like a pencil mark, with the pencil's lead blue to match) and keep 0s as empty boxes. Then each sheet row matches its memory row. Do the same on the sheet pile's pages.\n[Area: x 5–38%, y 22–82% of the frame; covers memcore \"memcore\", codesheet \"sheet\"]",
+        "at": 1794750764370,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752262624,
+          "reply": "The sheet's 1s are filled in blue pencil (#2c54c6, a slightly uneven fill with faint strokes), the pencil's lead is blue, and 0s stay empty boxes, so each sheet row now matches its memory row. The pile's pages use the same blue fills. The words written in scene 7 keep dark pencil."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752989845,
+            "text": "At 4.8 s the sheet's 1s are blue-pencil fills, the 0s are empty boxes and the pencil lead is blue. Sheet rows 0x00–0x03 now read the same way as the memory rows beside them.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9mlk0k3x",
+        "n": 295,
+        "start": 140.44,
+        "end": 141.44,
+        "text": "[Art director] [colour] The inserted rows 0x80–0x81 are ringed in amber/mustard, a colour that isn't in the palette (gold is only for metal). Ring them with the standard thin highlight (zoneRing, cream #efece4, 1.4 wide) like the 0x7C and 0x84 rings. The rows sliding in already says \"new\".\n[Area: x 24–79%, y 47–60% of the frame; covers memcore \"memcore\"]",
+        "at": 1794750766760,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752646062,
+          "reply": "The outline round the inserted rows 0x80–0x81 is now the standard thin light zoneRing (#efece4, 1.4 wide), the same as the 0x7C and 0x84 rings, instead of gold."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752992303,
+            "text": "At 12.8 s the ring round the inserted rows 0x80–0x81 is the same thin cream zoneRing as the 0x84 ring. No amber is left.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9ofp1h8e",
+        "n": 296,
+        "start": 131.93,
+        "end": 132.93,
+        "text": "[Art director] [text] \"IF 0 JUMP 0x84\" is set noticeably smaller than every other mnemonic in the column, and it's the one line the narration names. Set it at the same size as the others (shrink the column's type a little if it must fit) so the key row doesn't read as the least important.\n[Area: x 60–78%, y 17–23% of the frame; covers memcore \"memcore\"]",
+        "at": 1794750769141,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752643646,
+          "reply": "\"IF 0 JUMP 0x84\" is now set at the same size as every other mnemonic. The whole column went from 16 to 15 so the longest word still ends clear of the row's outline (memcore __mWsz is one size for all)."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752991078,
+            "text": "At 4.3 s and 12.8 s \"IF 0 JUMP 0x84\" is set at the same size as every other mnemonic in the column, and it ends clear of the row.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9ql96ubb",
+        "n": 297,
+        "start": 164.46,
+        "end": 165.46,
+        "text": "[Art director] [colour] The C / C++ / Rust floor renders as saturated orange, the same hue as the coral rings of the like climbing. It reads as glowing accent, and the rule is never to fill a part with the accent. Pull the terracotta down to a muted brick (around #9c5a43, lower saturation, darker) so the thin coral ring is the only coral on the tower.\n[Area: x 32–70%, y 48–72% of the frame; covers tower \"tower\"]",
+        "at": 1794750771933,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752859988,
+          "reply": "The C / C++ / Rust floor is now a muted brick (#93604f, side #744a3d), darker and less saturated, so the thin coral ring is the only coral on the tower. This is on the tower part, so every scene showing the stack has it."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752993584,
+            "text": "At 16.9 s the C / C++ / Rust floor reads as a muted brick: darker sides, and a top face that stays terracotta in the key light. The thin coral ring round the machine-code floor is now clearly the only coral on the tower.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhw9s5cenmn",
+        "n": 298,
+        "start": 164.46,
+        "end": 165.46,
+        "text": "[Art director] [style] The MANAGED floor name sits on a dark patch with cream letters, but SQL, PYTHON and JS / TS on the same kind of glass floor sit on white patches with dark letters. Draw MANAGED the same way as the other glass floors.\n[Area: x 44–57%, y 51–58% of the frame; covers tower \"tower\"]",
+        "at": 1794750773952,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752861570,
+          "reply": "Every glass floor's name now sits on an opaque cream patch with dark letters; it was 90% cream, so what lay behind could tint it. MANAGED reads the same as JS / TS, PYTHON and SQL from every angle of the move (checked at 16.9 and 18.5 s)."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794752994598,
+            "text": "At 16.9 s MANAGED sits on an opaque cream patch with dark letters, the same as JS / TS, PYTHON and SQL.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhweb0uxw21",
+        "n": 299,
+        "start": 84.01,
+        "end": 85.01,
+        "text": "[Staging] [text] The decoder's first pocket is too narrow for STORE. The word is squeezed edge to edge, sits high, and its top is clipped by the pocket's rim, where ADD and LOAD sit centred. Make the opcode tape (and its pocket) wide enough for STORE with the same gap round it as R1, or set the opcode word smaller on every tape so STORE fits centred.\n[Area: x 55–61%, y 38–45% of the frame; covers memcore \"memcore\", gates \"gates\"]",
+        "at": 1794750985038,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751967632,
+          "reply": "The decoder's opcode pocket (and its tape) is 26 units wider now, reaching into the free panel under the program counter. STORE sits centred with the same gap round it as R1, and LOAD and ADD stay centred too. This is on memcore, so every scene showing the CPU has it."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753100184,
+            "text": "Checked the close-up at 17.3 s. The opcode pocket is wider, STORE fits whole with a gap on both sides like R1, and the rim no longer clips it.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwecwccrbg",
+        "n": 300,
+        "start": 66.91,
+        "end": 67.91,
+        "text": "[Staging] [artifact] The three DRAM chips aren't built the same. The top two have gold legs only along their near edge. The bottom one has its far row drawn as a flat dashed gold line that floats off its far edge and doesn't touch the chip or the board. Give all three chips the same gull-wing legs along both long sides, each leg running from the package down to the board, the way the qfp kit builds them.\n[Area: x 12–38%, y 24–68% of the frame; covers memcore \"memcore\"]",
+        "at": 1794750987468,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751741521,
+          "reply": "All three chips are now the same thin qfp package with gull-wing legs along both long sides. They sit on the board instead of hovering 4 units above it, so every leg runs from the package down to the board and the far rows show attached."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753100155,
+            "text": "Checked the close-up at 0.2 s. All three chips are now the same package, with legs along both long sides. The far row's tips meet the package's far edge on the board, and nothing floats.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhweeo3phro",
+        "n": 301,
+        "start": 95.42,
+        "end": 96.42,
+        "text": "[Staging] [layout] The coding sheet's top-right corner goes behind the memory board's raised left edge, so the heading reads \"CODING SHEE\". Move the sheet (with its pencil) about 40 units −x, away from the memory, so its whole right edge and heading stay clear of the board from this camera.\n[Area: x 30–42%, y 18–28% of the frame; covers memcore \"memcore\", codesheet \"sheet\"]",
+        "at": 1794750989763,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752259221,
+          "reply": "The coding sheet and its pencil sit 60 units further −x (at.x 105 → 45, and its slide-in and slide-out keys moved to match). Its right edge and the CODING SHEET heading are clear of the memory's edge, and the push-in's end framing moved 30 left to keep the sheet in frame."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753101662,
+            "text": "Checked by-hand at 2.2 s and the plan. The sheet's right edge is well clear of the memory board's edge and nothing overlaps. The memory no longer covers the heading. The pencil, which is writing, crosses the end of it only for a moment.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwegt2avkh",
+        "n": 302,
+        "start": 116.26,
+        "end": 117.26,
+        "text": "[Staging] [layout] The assembler panel lies over the coding sheet's right edge. Its left side and gold input bar cover the last cells of rows 0x04–0x07, and in the close-up at jumps 0.5 s it covers the sheet's top-right corner. In the plan the panel's footprint starts inside the sheet. Leave a clear strip of paper between them, about 30 units: move the sheet −x (this goes with the by-hand comment) rather than the panel, which already sits close to the memory.\n[Area: x 23–29%, y 33–75% of the frame; covers memcore \"memcore\", codesheet \"sheet\", asmpanel \"asm\"]",
+        "at": 1794750992534,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752260919,
+          "reply": "The sheet moved 60 −x (not the assembler), so its right edge (x −164) now leaves about 34 units of clear paper before the assembler's left edge (x −130). Rows 0x04–0x07 and the sheet's top-right corner are uncovered at assembly 8.8 s and in the close-up at jumps 0.5 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753105436,
+            "text": "Checked 8.8 s, its close-up and the plan at 18.3 s. A clear strip of paper runs between the sheet's right edge and the assembler. Rows 0x04–0x07 and the sheet's corner are uncovered.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhweiwhahsg",
+        "n": 303,
+        "start": 108.06,
+        "end": 109.06,
+        "text": "[Staging] [artifact] When the wrong cell in row 0x00 is put right, it leaves its socket. At 0.6 s a small blue cell floats above the row at the board's top edge, and the socket below it is empty. At 0.8 s the dark cell comes back in raised and overlaps the next cell. The cell should change in place, staying in its own socket at the row's pitch the whole time and never sliding off the row or over a neighbour.\n[Area: x 60–68%, y 2–10% of the frame; covers memcore \"memcore\"]",
+        "at": 1794750995249,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752321423,
+          "reply": "On memcore, the wrong cell of row 0x00 now turns over in its own socket: its face narrows to an edge and widens again the other side up, at the row's pitch the whole time. It no longer lifts 24 units off the row or lands raised over its neighbour. The slip in scene 6 turns in place the same way."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753102862,
+            "text": "Checked the close-up at 0.6 s. The cell narrows in its own socket at the row's pitch. Nothing lifts off the row or lies over a neighbour.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwekhp4716",
+        "n": 304,
+        "start": 108.06,
+        "end": 109.06,
+        "text": "[Staging] [artifact] Once the crashed phone has gone, a small black speck stays on the paper where it lay (about x 14%, y 88%). Nothing should be left there: remove whatever piece of the phone, or its shadow, outlives its exit.\n[Area: x 12–16%, y 85–90% of the frame]",
+        "at": 1794750997309,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752319814,
+          "reply": "The speck was the phone held at scale 0.001 near the end of a linear shrink. It now shrinks to exactly 0, easing in, so nothing of it, and no shadow, is left on the paper after 0.8 s."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753104118,
+            "text": "Checked 0.6 s and the stretch 0.8–2.6 s. The phone is whole at 0.6 s, and from 0.8 s on the paper where it lay is clean: no speck and no shadow.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwem4rvkok",
+        "n": 305,
+        "start": 125.76,
+        "end": 126.76,
+        "text": "[Staging] [layout] \"$likes = 42\" is cut by the frame's right edge, and from 8.8 s on it sits right against that edge. Frame the hold a little wider, or move the camera slightly +x, so the memory's right column (the row words and $likes = 42) ends inside the frame with a margin.\n[Area: x 88–100%, y 76–81% of the frame]",
+        "at": 1794750999435,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752455593,
+          "reply": "The assembler hold (camera-orbit-101's end) is framed a little wider (distance 2850 → 3000) and 45 further +x. The memory's row words and \"$likes = 42\" now end inside the frame with a margin from 8.8 s through the hold, and the move back on \"but\" (camera-orbit-114) starts from the new framing with no kink."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753106861,
+            "text": "Checked 8.8 s, 18.3 s and the hold from 9.5 to 17.5 s. \"$likes = 42\" and the row words now end inside the frame with a margin. The bus labels the new framing cuts are a separate comment.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwenvr1imz",
+        "n": 306,
+        "start": 131.93,
+        "end": 132.93,
+        "text": "[Staging] [text] The row word \"IF 0 JUMP 0x84\" (row 0x7C) is set smaller than every other row word, because it's been shrunk to fit. Words in this role should be one size on every row. Set it at the same size as \"STORE R2 0x00\" and its neighbours: there's room to the board's right edge.\n[Area: x 61–77%, y 17–22% of the frame; covers memcore \"memcore\"]",
+        "at": 1794751001703,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752645005,
+          "reply": "Row words are one size on every row now, row 0x7C's \"IF 0 JUMP 0x84\" included, matching \"STORE R2 0x00\" and its neighbours. The column is set a hair smaller (15) so the longest fits inside the row's outline."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753107973,
+            "text": "Checked the close-up at jumps 4.3 s. \"IF 0 JUMP 0x84\" is now the same size as every other row word, and it ends inside the row.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwil9688eo",
+        "n": 307,
+        "start": 66.71,
+        "end": 167,
+        "text": "[Motion] [motion] Across chapter 2, the camera's travelling moves run in about 0.3–0.8 s, with long holds on either side: in-memory 15.6–16.2, by-hand 0.9–1.45, assembly 3.85–4.4, jumps 0.8–1.05 and two-walls 15.1–15.9. Each one reads as a whip that the eye can't follow. A move between two subjects should take at least 1.2–2 s, start on the word that names it, and ease in and out evenly instead of piling its distance into the middle. A second pattern: parts that leave by shrinking (the phone in assembly at 0.55, the assembler in jumps at 0.8) hang as a dark speck for a few frames and then blink out. Scale them all the way to nothing, or fade out the last part of the shrink.\n[Across every scene the loop reviews]",
+        "at": 1794751184922,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751469139,
+          "reply": "Every camera move in chapter 2 (in-memory@silent, by-hand@ch) now eases evenly: a sine curve, with zooms spread over distance in log steps, instead of a cubic curve that crowded the travel into the middle. The flagged moves are longer: in-memory pull-back 2.0 s, by-hand opener 2.6 s, assembly pan 2.0 s, jumps zoom 2.0 s, two-walls move to the stack 3.2 s. The other short ones went from 1.0–1.2 s t"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753244821,
+            "text": "Checked the moves I flagged in their frames. The assembly pan from memory to coding sheet (3.4–5.4) now travels over about 1.6–2 s, and its halfway frames read (4.2: memory sliding right, sheet coming in). The jumps zoom (0–1.4) eases from sheet and assembler onto the memory without a lurch. The two-walls move to the stack (14.4–16.2) has a readable middle at 15.6 (memory corner, tower far off) and settles on the tower by 16.2. The camera-key jumps the check measures are steps along these eased moves, not snaps, and there are no cuts. Exits: the assembler in jumps now shrinks to a few pixels by 0.80 and is gone at 0.81, so no dark speck hangs. The phone in assembly leaves the frame while it shrinks.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwinj9trwl",
+        "n": 308,
+        "start": 82.55,
+        "end": 83.55,
+        "text": "[Motion] [motion] After the ADD lap, the camera eases out from close on the CPU to the whole desk in about 0.6 s (15.6 → 16.2). It lurches at 15.65 and again at 15.88, and the memory swings in from the left in a few frames. Start the ease-out as the counter steps (about 15.0) and run it over about 1.5 s, settling by about 16.6 so the STORE fetch on \"Fetch,\" plays on a still wide view.\n[Area: x 10–100%, y 0–90% of the frame; covers memcore \"memcore\", gates \"gates\"]",
+        "at": 1794751187877,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794751913806,
+          "reply": "cam-back now starts at 15.0 s, as the counter steps, and runs 1.7 s on one even smoothstep, its distance changing geometrically so the zoom reads even. It settles by 16.7 s, so \"Fetch,\" plays on a still wide view. The jump check finds no camera jump between 15 and 17 s any more."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753394378,
+            "text": "The jump list no longer shows any camera jump between 15 and 17 s. At 15.8 the frame is a steady point partway through a slow ease-out from the CPU, and the memory no longer swings in within a few frames.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwiqb4cnux",
+        "n": 309,
+        "start": 94.32,
+        "end": 95.32,
+        "text": "[Motion] [motion] From 0.1 to 0.85 s the camera barely moves. Then, in about 0.5 s (0.9 → 1.45), it rushes in from the whole desk to the sheet and the top rows: the CPU shoots off the right edge while about 60 rows vanish and the board's end steps up in jumps (memcore w01 crossing whole numbers, measured at 1.04–1.38 s). Ease the push-in over about 0.2–2.2 s. Lift the rows from 0x04 on off the plate as a wave over about 1 s, and slide the board's end up smoothly rather than in row-sized steps, so the pencil starts row 0x01 on a settled view.\n[Area: x 0–100%, y 0–100% of the frame; covers memcore \"memcore\", gates \"gates\", codesheet \"sheet\", sheetpile \"pile\"]",
+        "at": 1794751191472,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752257548,
+          "reply": "The push-in (camera-orbit-66) now runs 0.2–2.2 s on one even ease, its distance changing geometrically. The list's rows from 0x04 on lift and shrink away as a wave over 0.3–1.4 s, the last row first, while the plate's end slides up smoothly (memcore: the list's length follows lift instead of snapping when lift ends). Row 0x01's cells shrink as they rise over 0.35–1.25 s rather than popping, and th"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753396269,
+            "text": "At 1.1 s the push-in is partway along and moving steadily. Rows 0x04 and below shrink away as a wave instead of vanishing, and the board's end no longer steps. Only small leftover camera shifts show around 1.2–1.5 s in the jump list, which is normal for a camera on the move.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwisa9mhqp",
+        "n": 310,
+        "start": 108.01,
+        "end": 109.01,
+        "text": "[Motion] [motion] The crashed phone collapses from full size at 0.5 s to a black speck at 0.6 s (about two frames). The speck then sits on the paper at about x 14%, y 88% before blinking out. Let the phone shrink away over about 0.6 s, from about 0.2 to 0.8 s, all the way to nothing, with no speck left on the paper.\n[Area: x 8–22%, y 68–100% of the frame]",
+        "at": 1794751194033,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752318548,
+          "reply": "The crashed phone now shrinks over 0.2–0.8 s (phone6 at.sc 1.7 → 0, easing in) all the way to nothing. It still reads as a phone at 0.7 s and is gone by 0.8 s, with no collapse in two frames."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753397591,
+            "text": "The phone is still full size at 0.4 s and slightly smaller at 0.5 s, so it shrinks over time instead of collapsing in two frames. The jump list shows no speck or pop of the phone at 0.8 s.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwiugd2m4q",
+        "n": 311,
+        "start": 111.46,
+        "end": 112.46,
+        "text": "[Motion] [motion] The camera's move from the memory to the coding sheet runs from 3.85 to 4.4 s: the frame crosses the whole memory in about half a second and lands on the sheet as a whip pan, with a jolt measured at 3.89. Start it on \"Instead\" (3.6 s) and ease it over about 1.3 s, so it lands on the sheet as the squares start to rub out.\n[Area: x 0–100%, y 0–100% of the frame; covers memcore \"memcore\"]",
+        "at": 1794751196845,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752453949,
+          "reply": "The move to the sheet (camera-orbit-96) starts on \"Instead\" (3.6 s) and runs 1.6 s on an even ease, pulling back as it travels so it no longer whips across the memory. It lands on the sheet by about 5.2 s, and the rub-out of the squares (sheet-erase-95) now starts at 4.75 s as it arrives, finishing before \"you\" starts the words."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753398995,
+            "text": "I looked through 3.6–5.3 s. The move now starts on \"Instead\", crosses the memory over about 1 s with an ease at each end, and settles on the sheet by about 5.1 s, just as the rub-out runs. It no longer whips across.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwiwm7jmce",
+        "n": 312,
+        "start": 128.43,
+        "end": 129.43,
+        "text": "[Motion] [motion] The assembler panel shrinks from full size (0.5 s) to a small black speck. At 0.8 s the speck hangs alone on the bare paper, and it pops out at 1.0 s (asm-rise ends). Let the assembler sink away over about 0.6 s to nothing, or slide it off with the sheet, so it is wholly gone with no speck and no one-frame vanish.\n[Area: x 36–44%, y 31–39% of the frame; covers asmpanel \"asm\"]",
+        "at": 1794751199647,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753402073,
+            "text": "The sink is better: the panel shrinks whole, from about 45% of the frame's width at 0.47 s to about 16% at 0.69 s. But at 0.8 s a dark speck about 6 px across still sits alone on the bare paper at x 38%, y 39%, and it is gone on the next frame. The ease is \"quickest at the very end\", so the last big drop happens in about two frames and leaves this speck. Ease the panel out instead, so it is already tiny by about 0.7 s, and hide it once its scale reaches 0, so no speck is left at 0.8 s. Also check its wire, which pokes out to the right at 0.69 s, shrinks with it.",
+            "verdict": "reopened"
+          }
+        ],
+        "done": {
+          "at": 1794757454963,
+          "reply": "The assembler shrinks on a smoothstep now (asmpanel): it is a few pixels across a frame before it goes, never a speck left hanging; the same curve as it grows in."
+        }
+      },
+      {
+        "id": "mwhwiyogr2bn",
+        "n": 313,
+        "start": 128.6,
+        "end": 129.6,
+        "text": "[Motion] [motion] The camera swings from the coding sheet to the memory in about 0.25 s (0.8 → 1.05). At the same moment row 0x0B snaps from empty to written and the listing's words widen the board's right edge (memcore lw ends at 1 s). Ease the swing over about 1.2 s from the scene's start. Let the listing's new rows write in one after another as the camera arrives, never several in one frame.\n[Area: x 0–100%, y 0–100% of the frame; covers memcore \"memcore\", sheetpile \"pile\"]",
+        "at": 1794751202320,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752642389,
+          "reply": "The swing from the sheet to the memory (camera-orbit-120's first move) now starts at the scene's start and runs 1.6 s on an even ease, pulling back a little as it travels; the dive down the list after it keeps its timing. The list now grows from 0.97 s, so rows 0x04–0x0B fill one after another as the camera arrives. The listing's words type in row by row (memcore lw: each row its own share, over 1"
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753403747,
+            "text": "I looked through 0–1.6 s. The swing from the sheet to the memory now runs evenly from the scene's start and settles at about 1.4 s. The listing's rows write one after another (0x04 at 1.15 s, 0x05 at 1.37 s, 0x06–0x07 at 1.61 s), never several in one frame.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwj0xznr8g",
+        "n": 314,
+        "start": 149.98,
+        "end": 150.98,
+        "text": "[Motion] [motion] As the CPU clears, the instruction register's eight cells break for a few frames (about 2.4 s) into striped, torn shards, some half drawn diagonally. By 2.6 s they are gone. Clear them cleanly: each cell sinks into the register's floor or scales down, left to right, over about 0.4 s, or fades with real transparency. They should never be drawn as hatched slivers.\n[Area: x 40–65%, y 18–30% of the frame; covers gates \"gates\"]",
+        "at": 1794751205255,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752705848,
+          "reply": "As the CPU clears, each instruction-register cell now shrinks whole into its place, left to right, over 0.5 s (memcore-clr-148 lengthened, made linear). Before, the cells were flattened into the pane, where they fought its face and broke into hatched slivers. No shards are left."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753405181,
+            "text": "At 2.4 s the instruction register's cells shrink whole into their places, left to right: the leftmost is already small and the right ones are still full. There are no hatched or torn slivers.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhwj37e0chm",
+        "n": 315,
+        "start": 163.06,
+        "end": 164.06,
+        "text": "[Motion] [motion] The move to the stack is planned on \"We\" (14.3 s), but almost all of it happens between 15.1 and 15.9: from the two CPUs, across empty paper, to the tower in under a second. At 15.5 the frame is a swoop of bare paper with the memory tilted at the bottom and the tower's base cut off at the top. Spread the move across about 14.3–16.3 s with an even ease, rising and pulling back, so the tower is settled and readable before \"way\" rings the MACHINE CODE floor.\n[Area: x 0–100%, y 0–100% of the frame; covers memcore \"memcore\", tower \"tower\", sheetpile \"pile\", cpu2 \"cpu2\"]",
+        "at": 1794751208186,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794752858619,
+          "reply": "The move to the stack (camera-orbit-145) now runs from \"We\" (14.3 s) to 16.3 s on one even ease, pulling back as it travels instead of piling its travel into 15.1–15.9. The tower is settled by about 16.2 s. So that the rings land on a still tower, MACHINE CODE now rings on \"once\", ASSEMBLY on \"and\" and the C block on \"machine\". The scene's plan beat is updated to match."
+        },
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753408569,
+            "text": "I looked through 14.3–16.4 s. The move now starts on \"We\" and spreads its travel over about 14.6–16.1 s with an ease at each end. Bare paper at 15.5 s is only a moment partway through the travel. The tower is settled by 16.1 s, before MACHINE CODE rings at 16.4 s.",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "id": "mwhxnx2x4duu",
+        "n": 316,
+        "start": 125.76,
+        "end": 126.76,
+        "text": "[Staging] [layout] [Staging] The ASSEMBLY tag's leader now ends on a word. Since the sheet moved 60 units −x, the tag's ring sits on the \"x\" of \"0x0D\" in row 0x00 (\"LOAD R1 0x0D\"), and the leader runs down into it. The ring should land on clear paper in row 0x00, just right of \"0x0D\", with the tag moved along so the leader stays straight and clear of the CODING SHEET heading. Move the tag's anchor with the sheet, from 14.8 s through the hold.\n[Area: x 9–18%, y 30–45% of the frame; covers memcore \"memcore\", codesheet \"sheet\", sheetpile \"pile\", callout \"asm-tag\"]",
+        "at": 1794753113145,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794757454963,
+          "reply": "The ASSEMBLY tag ring now lands on clear paper right of \"LOAD R1 0x0D\" on the sheet (callout to.x −10 → 50), its leader crossing no word."
+        }
+      },
+      {
+        "id": "mwhxnz4p81n7",
+        "n": 317,
+        "start": 119.63,
+        "end": 120.63,
+        "text": "[Staging] [layout] [Staging] The wider, +x framing of the assembler hold now cuts the bus labels at the right edge: \"ADDRESS BU…\" and \"DATA BU…\" show half-words from 8.8 s through 18.3 s. Choose one framing: wide enough that both labels end inside the frame, or set so the rail sits at the right edge and the labels are fully out of frame. Either way, keep the margin after \"$likes = 42\".\n[Area: x 93–100%, y 45–71% of the frame; covers memcore \"memcore\"]",
+        "at": 1794753115801,
+        "by": "Reviewer",
+        "done": {
+          "at": 1794757454963,
+          "reply": "The assembler hold frames wider and a touch right (camera-orbit-101 ends at x 250, distance 3400, one even ease): the sheet whole with a margin, both bus labels whole, $likes = 42 inside; only the phone CPU’s edge shows at the right."
+        }
+      },
+      {
+        "id": "mwhxqtbpt91q",
+        "n": 318,
+        "start": 153.69,
+        "end": 154.69,
+        "text": "[Motion] [motion] The second chip family's CPU board (cpu2), with the trace that joins it, pops in whole within one frame (6.08: bare paper, 6.13: the full board at the right). The creator's rule for this desk is that things appear by growing in place. Grow cpu2 up from its footprint on the paper over about 0.5–0.7 s, starting on the word that names the other chip, and draw its connecting trace out from the ARM board as it grows instead of switching it on.\n[Area: x 60–86%, y 33–59% of the frame; covers memcore \"memcore\", cpu2 \"cpu2\"]",
+        "at": 1794753248245,
+        "by": "Reviewer",
+        "replies": [
+          {
+            "by": "Reviewer",
+            "at": 1794753407074,
+            "text": "Not fixed, and the fixer did not answer it. The jump at 6.11 s still shows bare paper at x 60–86%, y 33–59% on one frame and the whole x86 CPU board (cpu2) with its trace on the next. Grow cpu2 up from its footprint over about 0.5–0.7 s, starting on the word that names the other chip, and draw its connecting trace out from the ARM board as the board grows.",
+            "verdict": "reopened"
+          }
+        ],
+        "done": {
+          "at": 1794757454963,
+          "reply": "cpu2 no longer pops in. Its bus to the memory is drawn on the paper, out from the rail over the first half of rise, then the board grows up from nothing where it stands (uniform scale from 0, from rise .38); its print never shows flat at 45% size. The jump at 6.11 s is gone from the measurement."
+        }
       }
     ],
-    "lastNote": 289
+    "lastNote": 318
   },
   "review": {
     "findings": [],
-    "revision": 75
+    "revision": 79
   },
   "stills": {
     "model": "chat",

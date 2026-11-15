@@ -26,7 +26,11 @@
    "default": 0,
    "about": "0 → 1 the decoder's fields read noise (from .48), filled red (no outline); its JUMP row is marked"
   },
-  "alarm": {"kind":"number","default":0,"about":"0 → n the alert's red (noise fields, the JUMP row read wrong) blinks once per whole step, bright at each whole number"}
+  "alarm": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → n the alert's red (noise fields, the JUMP row read wrong) blinks once per whole step, bright at each whole number"
+  }
  },
  "code": {"file":"parts/cpu2/cpu2.js"},
  "made": {"by":"hand","at":1794715200000}

@@ -20512,6 +20512,338 @@
           ]
         }
       ]
+    },
+    {
+      "n": 76,
+      "parent": 75,
+      "at": 1794752851112,
+      "author": "creator",
+      "note": "From the chat: Comment 315: the move to the stack runs 14.3–16.3 s, so the floor rings come once the tower has settled.",
+      "scenes": [
+        "two-walls"
+      ],
+      "changes": [
+        {
+          "scene": "two-walls",
+          "field": "visuals",
+          "before": [
+            "0.1s The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out.",
+            "2.5s On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip).",
+            "4.3s On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: its opcode table pairs the same words with other cells.",
+            "6.9s A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag).",
+            "8.5s On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●).",
+            "10.7s On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking like an alarm.",
+            "14.3s On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+          ],
+          "after": [
+            "0.1s The knots, outlines and listing words fade out as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape to 0x01, register cells shrink away left to right, decoder tapes slide out.",
+            "2.5s On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip).",
+            "4.3s On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: its opcode table pairs the same words with other cells.",
+            "6.9s A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag).",
+            "8.5s On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●).",
+            "10.7s On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking.",
+            "14.3s On \"We\": the tags go off; one even move to the stack (about 2 s, rising and pulling back), the phone on top, settled by \"once\"; on \"once\" MACHINE CODE rings coral, on \"and\" ASSEMBLY; they hold; on \"machine\" the C block alone rings: the next floor up."
+          ]
+        },
+        {
+          "scene": "two-walls",
+          "field": "beats",
+          "before": [
+            [
+              0.1,
+              "The knots, the red and green outlines and the listing's words fade out together as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape slides to 0x01, register cells drain, decoder tapes slide out."
+            ],
+            [
+              2.5,
+              "On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip)."
+            ],
+            [
+              4.3,
+              "On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: its opcode table pairs the same words with other cells."
+            ],
+            [
+              6.9,
+              "A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag)."
+            ],
+            [
+              8.5,
+              "On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●)."
+            ],
+            [
+              10.7,
+              "On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking like an alarm."
+            ],
+            [
+              14.3,
+              "On \"We\": the tags go off and the camera moves to the stack, the phone on top; on \"way\" the MACHINE CODE floor rings coral, on \"write\" ASSEMBLY; they hold, and on \"once\" the C block alone rings: the next floor up."
+            ]
+          ],
+          "after": [
+            [
+              0.1,
+              "The knots, outlines and listing words fade out as whole shapes; the rows stay as scene 8 left them; the camera glides up to the CPU, which clears as it arrives: counter tape to 0x01, register cells shrink away left to right, decoder tapes slide out."
+            ],
+            [
+              2.5,
+              "On \"one\": a tag comes on over the control unit: the Arm logo, ARM, PHONE. On \"family\" the opcode table is outlined, its ADD row ringed (ADD is ●● on this chip)."
+            ],
+            [
+              4.3,
+              "On \"Your\": the camera pulls back to frame both boards whole; on \"processors\" another chip family's CPU grows up beside it, built the same way but wired differently: its opcode table pairs the same words with other cells."
+            ],
+            [
+              6.9,
+              "A long gold bus joins it to the memory's rail under the phone's CPU. On \"data\" its tag: the Intel logo, x86, DATA CENTRE (both chip-family tags at the size of the MACHINE CODE tag)."
+            ],
+            [
+              8.5,
+              "On \"wire\": its opcode table is outlined, no row ringed (ADD is ●○ there, JUMP ●●)."
+            ],
+            [
+              10.7,
+              "On \"so\": row 0x01 is read by both: the phone's CPU decodes ADD R1 1; along the long bus it reaches the other; on \"gibberish\" its decoder reads noise, #%&?, and its JUMP row (●●) is marked: both filled red with white words, blinking."
+            ],
+            [
+              14.3,
+              "On \"We\": the tags go off; one even move to the stack (about 2 s, rising and pulling back), the phone on top, settled by \"once\"; on \"once\" MACHINE CODE rings coral, on \"and\" ASSEMBLY; they hold; on \"machine\" the C block alone rings: the next floor up."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 77,
+      "parent": 76,
+      "at": 1794752876736,
+      "author": "creator",
+      "note": "From the chat: Comments 294, 303, 309: blue-pencil 1s, the rows lift off as a wave, the slipped cell turns in its own socket.",
+      "scenes": [
+        "by-hand"
+      ],
+      "changes": [
+        {
+          "scene": "by-hand",
+          "field": "visuals",
+          "before": [
+            "0.0s From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in pencil. The camera comes in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F.",
+            "0.9s Row 0x01 is empty on the sheet, and its eight cells lift out of the memory; with them every row of the list from 0x04 on rises off the plate and is gone: the memory cleared to be written by hand.",
+            "1.0s On \"wrote\": a black pencil stands up by itself (no hand) and fills row 0x01's squares one at a time, cell after cell; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one.",
+            "4.6s On \"Written\": the pencil races down the page's free rows and memory rows 0x04–0x08 fill as it writes (counter and buses quiet); the camera pulls back; finished pages land one on another into a tall pile behind the sheet: the pile carries the length.",
+            "5.9s On \"your\" the phone drawing appears below the sheet, liked at 42; on \"thousand\" a tag on the pile, whole inside the frame to the right of it: 4,000 ROWS.",
+            "7.6s The sheet stays full, all eight rows written; the camera comes in on rows 0x00 of the sheet and the memory (rows 0x00–0x08 written, DATA in place). Nothing empties.",
+            "8.4s On \"Flip\": the pencil fills row 0x00's seventh square of the full page, one that should stay empty, and the square is circled red; in memory that cell lifts, turns over and lands blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down.",
+            "10.5s On \"and\": the camera pulls back to the whole memory; row 0x00 is read and its four address cells outlined; the address bus lights and the signal runs down the rail into row 0x0F, ringed red where it lands. No ring on 0x0D.",
+            "11.9s On the landing the phone drawing shows the like on another video, red; on \"crashes\" it goes black with a red cross."
+          ],
+          "after": [
+            "0.0s From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in blue pencil. The camera eases in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F.",
+            "0.3s Row 0x01 is empty on the sheet, and its eight cells rise and shrink out of the memory; every row of the list from 0x04 on lifts off the plate as a wave, last row first, while the plate's end slides up: the memory cleared to be written by hand.",
+            "1.0s On \"wrote\": a pencil with a blue lead stands up by itself (no hand) and fills row 0x01's squares one at a time in blue; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one.",
+            "4.6s On \"Written\": the pencil races down the page's free rows and memory rows 0x04–0x08 fill as it writes (counter and buses quiet); the camera pulls back; finished pages land one on another into a tall pile behind the sheet: the pile carries the length.",
+            "5.9s On \"your\" the phone drawing appears below the sheet, liked at 42; on \"thousand\" a tag on the pile, whole inside the frame to the right of it: 4,000 ROWS.",
+            "7.6s The sheet stays full, all eight rows written; the camera comes in on rows 0x00 of the sheet and the memory (rows 0x00–0x08 written, DATA in place). Nothing empties.",
+            "8.4s On \"Flip\": the pencil fills row 0x00's seventh square, one that should stay empty, circled red; in memory that cell turns over in its own socket and shows blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down.",
+            "10.5s On \"and\": the camera pulls back to the whole memory; row 0x00 is read and its four address cells outlined; the address bus lights and the signal runs down the rail into row 0x0F, ringed red where it lands. No ring on 0x0D.",
+            "11.9s On the landing the phone drawing shows the like on another video, red; on \"crashes\" it goes black with a red cross."
+          ]
+        },
+        {
+          "scene": "by-hand",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in pencil. The camera comes in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F."
+            ],
+            [
+              0.9,
+              "Row 0x01 is empty on the sheet, and its eight cells lift out of the memory; with them every row of the list from 0x04 on rises off the plate and is gone: the memory cleared to be written by hand."
+            ],
+            [
+              1,
+              "On \"wrote\": a black pencil stands up by itself (no hand) and fills row 0x01's squares one at a time, cell after cell; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one."
+            ],
+            [
+              4.6,
+              "On \"Written\": the pencil races down the page's free rows and memory rows 0x04–0x08 fill as it writes (counter and buses quiet); the camera pulls back; finished pages land one on another into a tall pile behind the sheet: the pile carries the length."
+            ],
+            [
+              5.9,
+              "On \"your\" the phone drawing appears below the sheet, liked at 42; on \"thousand\" a tag on the pile, whole inside the frame to the right of it: 4,000 ROWS."
+            ],
+            [
+              7.6,
+              "The sheet stays full, all eight rows written; the camera comes in on rows 0x00 of the sheet and the memory (rows 0x00–0x08 written, DATA in place). Nothing empties."
+            ],
+            [
+              8.4,
+              "On \"Flip\": the pencil fills row 0x00's seventh square of the full page, one that should stay empty, and the square is circled red; in memory that cell lifts, turns over and lands blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down."
+            ],
+            [
+              10.5,
+              "On \"and\": the camera pulls back to the whole memory; row 0x00 is read and its four address cells outlined; the address bus lights and the signal runs down the rail into row 0x0F, ringed red where it lands. No ring on 0x0D."
+            ],
+            [
+              11.9,
+              "On the landing the phone drawing shows the like on another video, red; on \"crashes\" it goes black with a red cross."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "From scene 5's last frame (the list running on past DATA) the MACHINE CODE tag goes off; a coding sheet slides in beside the memory, rows level with the memory's, a 1 filled in blue pencil. The camera eases in on the sheet and the memory's top rows. DATA and $likes = 42 stay at 0x0C–0x0F."
+            ],
+            [
+              0.3,
+              "Row 0x01 is empty on the sheet, and its eight cells rise and shrink out of the memory; every row of the list from 0x04 on lifts off the plate as a wave, last row first, while the plate's end slides up: the memory cleared to be written by hand."
+            ],
+            [
+              1,
+              "On \"wrote\": a pencil with a blue lead stands up by itself (no hand) and fills row 0x01's squares one at a time in blue; with each square the memory's cell drops into row 0x01, blue for a filled square, black for an empty one."
+            ],
+            [
+              4.6,
+              "On \"Written\": the pencil races down the page's free rows and memory rows 0x04–0x08 fill as it writes (counter and buses quiet); the camera pulls back; finished pages land one on another into a tall pile behind the sheet: the pile carries the length."
+            ],
+            [
+              5.9,
+              "On \"your\" the phone drawing appears below the sheet, liked at 42; on \"thousand\" a tag on the pile, whole inside the frame to the right of it: 4,000 ROWS."
+            ],
+            [
+              7.6,
+              "The sheet stays full, all eight rows written; the camera comes in on rows 0x00 of the sheet and the memory (rows 0x00–0x08 written, DATA in place). Nothing empties."
+            ],
+            [
+              8.4,
+              "On \"Flip\": the pencil fills row 0x00's seventh square, one that should stay empty, circled red; in memory that cell turns over in its own socket and shows blue, ringed red (LOAD's address 0x0D now reads 0x0F). The pencil lies down."
+            ],
+            [
+              10.5,
+              "On \"and\": the camera pulls back to the whole memory; row 0x00 is read and its four address cells outlined; the address bus lights and the signal runs down the rail into row 0x0F, ringed red where it lands. No ring on 0x0D."
+            ],
+            [
+              11.9,
+              "On the landing the phone drawing shows the like on another video, red; on \"crashes\" it goes black with a red cross."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 78,
+      "parent": 77,
+      "at": 1794752902391,
+      "author": "creator",
+      "note": "From the chat: Comments 291, 293, 300: the opening is the black memory board (kit edges) with three blank chips, not a blue board with four.",
+      "scenes": [
+        "in-memory"
+      ],
+      "changes": [
+        {
+          "scene": "in-memory",
+          "field": "visuals",
+          "before": [
+            "0.2s On \"patterns\": on the blue board (the creator's memory-module picture) the four memory chips ring and slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s.",
+            "3.3s On \"processor\": its lid slides off, the die grows into the diagram: control unit (opcodes as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none its row's number), registers R0–R3, chapter 1's gates as the ALU. In the pause the board fades; the buses appear, joining a rail along the memory.",
+            "5.9s On \"fetches\": Lap 1, LOAD. 0x00 rides the address bus and rail to its row; its cells ride as dots to the register; on \"does\" LOAD R1 0x0D; on \"say,\" 0x0D rides down to row 0x0D in DATA, 41 rides the data bus into R1, ringed; the counter steps to 0x01. Buses light behind what rides.",
+            "10.6s In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down from the decoder into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out.",
+            "15.9s On \"Fetch,\": Lap 3, STORE. Row 0x02 is fetched, STORE R1 0x0D is decoded; in the pause 0x0D rides down the rail to row 0x0D, 42 rides out of R1, along the data bus and down the rail into $likes, its two changed cells flip, ringed, and $likes = 42 (about 19.5 s). It holds.",
+            "21.1s On \"machine\": The PROGRAM rows ring coral as one block and the MACHINE CODE tag (the name in an outlined box, a thin line to the rows) comes on above the memory; it holds through the pause.",
+            "23.1s On \"Every\": one camera move, rising and pulling back: tag, memory and CPU in frame. The free rows fill down to 0x0B, then the list skips DATA (fixed at 0x0C–0x0F, $likes = 42 labelled, never written over) and runs on from 0x10 out of the frame; the counter races."
+          ],
+          "after": [
+            "0.2s On \"patterns\": on the black memory board (the kit's PCB: rounded corners, plated holes, a notch) the three blank memory chips slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s.",
+            "3.3s On \"processor\": its lid slides off, the die grows into the diagram: control unit (opcodes as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none its row's number), registers R0–R3, chapter 1's gates as the ALU. In the pause the board fades; the buses appear, joining a rail along the memory.",
+            "5.9s On \"fetches\": Lap 1, LOAD. 0x00 rides the address bus and rail to its row; its cells ride as dots to the register; on \"does\" LOAD R1 0x0D; on \"say,\" 0x0D rides down to row 0x0D in DATA, 41 rides the data bus into R1, ringed; the counter steps to 0x01. Buses light behind what rides.",
+            "10.6s In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out (15.0–16.7 s).",
+            "15.9s On \"Fetch,\": Lap 3, STORE. Row 0x02 is fetched, STORE R1 0x0D is decoded; in the pause 0x0D rides down the rail to row 0x0D, 42 rides out of R1, along the data bus and down the rail into $likes, its two changed cells flip, ringed, and $likes = 42 (about 19.5 s). It holds.",
+            "21.1s On \"machine\": The PROGRAM rows ring coral as one block and the MACHINE CODE tag (the name in an outlined box, a thin line to the rows) comes on above the memory; it holds through the pause.",
+            "23.1s On \"Every\": one camera move, rising and pulling back: tag, memory and CPU in frame. The free rows fill down to 0x0B, then the list skips DATA (fixed at 0x0C–0x0F, $likes = 42 labelled, never written over) and runs on from 0x10 out of the frame; the counter races."
+          ]
+        },
+        {
+          "scene": "in-memory",
+          "field": "beats",
+          "before": [
+            [
+              0.2,
+              "On \"patterns\": on the blue board (the creator's memory-module picture) the four memory chips ring and slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s."
+            ],
+            [
+              3.3,
+              "On \"processor\": its lid slides off, the die grows into the diagram: control unit (opcodes as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none its row's number), registers R0–R3, chapter 1's gates as the ALU. In the pause the board fades; the buses appear, joining a rail along the memory."
+            ],
+            [
+              5.9,
+              "On \"fetches\": Lap 1, LOAD. 0x00 rides the address bus and rail to its row; its cells ride as dots to the register; on \"does\" LOAD R1 0x0D; on \"say,\" 0x0D rides down to row 0x0D in DATA, 41 rides the data bus into R1, ringed; the counter steps to 0x01. Buses light behind what rides."
+            ],
+            [
+              10.6,
+              "In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down from the decoder into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out."
+            ],
+            [
+              15.9,
+              "On \"Fetch,\": Lap 3, STORE. Row 0x02 is fetched, STORE R1 0x0D is decoded; in the pause 0x0D rides down the rail to row 0x0D, 42 rides out of R1, along the data bus and down the rail into $likes, its two changed cells flip, ringed, and $likes = 42 (about 19.5 s). It holds."
+            ],
+            [
+              21.1,
+              "On \"machine\": The PROGRAM rows ring coral as one block and the MACHINE CODE tag (the name in an outlined box, a thin line to the rows) comes on above the memory; it holds through the pause."
+            ],
+            [
+              23.1,
+              "On \"Every\": one camera move, rising and pulling back: tag, memory and CPU in frame. The free rows fill down to 0x0B, then the list skips DATA (fixed at 0x0C–0x0F, $likes = 42 labelled, never written over) and runs on from 0x10 out of the frame; the counter races."
+            ]
+          ],
+          "after": [
+            [
+              0.2,
+              "On \"patterns\": on the black memory board (the kit's PCB: rounded corners, plated holes, a notch) the three blank memory chips slide off sideways; the memory opens: 0x00–0x0F, PROGRAM sage, free rows, DATA charcoal with $likes = 41 at 0x0D. The camera eases back; all of it in frame by 2.3 s."
+            ],
+            [
+              3.3,
+              "On \"processor\": its lid slides off, the die grows into the diagram: control unit (opcodes as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none its row's number), registers R0–R3, chapter 1's gates as the ALU. In the pause the board fades; the buses appear, joining a rail along the memory."
+            ],
+            [
+              5.9,
+              "On \"fetches\": Lap 1, LOAD. 0x00 rides the address bus and rail to its row; its cells ride as dots to the register; on \"does\" LOAD R1 0x0D; on \"say,\" 0x0D rides down to row 0x0D in DATA, 41 rides the data bus into R1, ringed; the counter steps to 0x01. Buses light behind what rides."
+            ],
+            [
+              10.6,
+              "In the pause: Lap 2, ADD. Row 0x01 fetched, ADD R1 1 decoded; the camera moves in on the CPU. 41's cells run from R1 into A (R1 keeps 41), the 1 runs down into B; A 41, B 1, the path lights; 42's cells run back into R1, ringed; the counter steps, the camera eases out (15.0–16.7 s)."
+            ],
+            [
+              15.9,
+              "On \"Fetch,\": Lap 3, STORE. Row 0x02 is fetched, STORE R1 0x0D is decoded; in the pause 0x0D rides down the rail to row 0x0D, 42 rides out of R1, along the data bus and down the rail into $likes, its two changed cells flip, ringed, and $likes = 42 (about 19.5 s). It holds."
+            ],
+            [
+              21.1,
+              "On \"machine\": The PROGRAM rows ring coral as one block and the MACHINE CODE tag (the name in an outlined box, a thin line to the rows) comes on above the memory; it holds through the pause."
+            ],
+            [
+              23.1,
+              "On \"Every\": one camera move, rising and pulling back: tag, memory and CPU in frame. The free rows fill down to 0x0B, then the list skips DATA (fixed at 0x0C–0x0F, $likes = 42 labelled, never written over) and runs on from 0x10 out of the frame; the counter races."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 79,
+      "parent": 78,
+      "at": 1794752909774,
+      "author": "creator",
+      "note": "From the chat: Comments 291, 293: the composition names the black memory board with three blank chips.",
+      "scenes": [
+        "in-memory"
+      ],
+      "changes": [
+        {
+          "scene": "in-memory",
+          "field": "composition",
+          "before": "A blue circuit board after the creator's memory-module picture, the memory chips (left) and the CPU (right), opens into the desk: one linear memory at the left (PROGRAM sage on top, quiet free rows, DATA charcoal below, every cell a clean block, $likes = 41 at 0x0D), the CPU's block diagram at the right (control unit above, registers lower left, the gate cascade as the ALU lower right, gold wires between them), the address and data buses on the paper between them joining a rail along the memory's edge, their names just below each bus. Everything that moves rides a wire and lights it. One thing lit coral at a time. Isometric three-quarter, long lens; the camera eases back once with the memory and once with the CPU, holds through lap 1, moves in on the CPU for the ADD and back out for the STORE, and pulls back centred on \"Every\" with the MACHINE CODE tag, the memory and the CPU inside the frame.",
+          "after": "The black memory board (the kit's PCB) with its three blank chips (left) and the CPU (right) opens into the desk: one linear memory at the left (PROGRAM sage on top, quiet free rows, DATA charcoal below, every cell a clean block, $likes = 41 at 0x0D), the CPU's block diagram at the right (control unit above, registers lower left, the gate cascade as the ALU lower right, gold wires between them), the address and data buses on the paper between them joining a rail along the memory's edge, their names just below each bus. Everything that moves rides a wire and lights it. One thing lit coral at a time. Isometric three-quarter, long lens; the camera eases back once with the memory and once with the CPU, holds through lap 1, moves in on the CPU for the ADD and back out for the STORE, and pulls back centred on \"Every\" with the MACHINE CODE tag, the memory and the CPU inside the frame."
+        }
+      ]
     }
   ]
 }

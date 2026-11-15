@@ -27,6 +27,16 @@
    "kind": "progress",
    "default": 0,
    "about": "over 0.5 set in chapter 2's CPU as its ALU: no dimension lines, tag A on the near input (fed from R1), B on the far one (fed from the decoder)"
+  },
+  "lit": {
+   "kind": "number",
+   "default": 1,
+   "about": "1 the glow as the other channels set it; 0 dark: the switches empty glass, the lit traces back to gold, the lamps out (fades between)"
+  },
+  "tags": {
+   "kind": "number",
+   "default": 1,
+   "about": "0 → 1 the A and B tags fade in, growing a little; 1 → 0 they fade out (their values from a and b)"
   }
  }
 }
