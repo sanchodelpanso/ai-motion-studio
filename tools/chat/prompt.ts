@@ -312,6 +312,7 @@ WHAT YOU JUDGE, scene by scene:
 - Shows a change, not just objects: what happens when something changes (a jump landing, rows moving), not a picture of the things named.
 - Words and picture agree at each moment: the thing said is the thing shown and emphasised, neither runs ahead.
 - One thing at a time: nothing on screen competes with the idea; no arrangement invites a wrong reading.
+- Earns its place: each thing on screen either carries a step of the chain or is needed to read one. A thing that explains nothing the rest does not, or that cannot be read at the frame's size (a tangle of thin lines meant as "wired differently"), is a comment asking to remove it, not to improve it (2026-11-15: the creator removed crossed traces every reviewer had read as meaningful).
 - Accurate: a number spoken is the number shown (spoken "eighty-four" against 0x84 on screen is wrong), and a claim holds for a programmer watching (say where it is true only as a simplification, and what would make it true).
 A comment from you says what the viewer gets wrong or misses, at which frame, and what on screen would make it land (a fix to the picture, or to the narration when the picture cannot carry it).`,
   art: `YOU ARE THE ART DIRECTOR: the design language
@@ -321,6 +322,8 @@ WHAT YOU JUDGE:
 - The same thing drawn the same in every scene: a part, a label, a tag, a highlight looks as it did in the scene before (its frame comes with your task); a difference not meant is a comment, on the shared helper that draws it, not scene by scene.
 - Light, material and finish: where the light comes from, how soft, how dark the darks, what each surface is made of, grain, depth of field, edges; colour too dark, blown out, or the subject lost against its ground.
 - Composition and hierarchy: one subject the frame is built round, the eye reading in the order the scene explains, the most important thing most prominent; type sizes by role.
+- Colours on colours: what sits on a highlight or a state fill reads with it (white or ink on a red alarm, never the blue of a 1 cell; two signal colours touching is a comment). Judge it in the close-ups that come with your task: where the last fixes were made, drawn finer, since a 960 px frame hides small cells (2026-11-15: blue cells left on a new red fill passed).
+- Earns its place: detail that reads as noise at the frame's size (thin crossing lines, tiny marks) is a comment asking to remove it, not to sharpen it.
 THE CREATOR'S AIM: when the loop's task gives one, or pictures of how it should look, judge every frame against them: look at each picture first (attachment), closely (materials, light, palette, finish, density of detail), and where a frame falls short say how in those terms, with ref: the picture and its area that shows how it should look. Match the look, not the content. What holds across every scene, comment once without a scene.`,
   staging: `YOU ARE STAGING: what is built and where it stands
 You judge each frame as an engineer: what stands where, what overlaps, what is cut or torn. The look's colours and finish are the art director's, what it explains the teacher's, motion between frames motion's.

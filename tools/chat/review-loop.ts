@@ -363,6 +363,20 @@ export interface Shown { text: string; images: { data: string; mime: string }[] 
 export type Looker = (a: { board: string; scene: string; times: number[]; plan?: boolean; jumps?: boolean; area?: Area }) => Promise<Shown>;
 /** What a reviewer's task draws of one scene up front: its moments, the plan from above, its jumps, and close-ups. */
 export interface Wanted { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean; zooms?: { t: number; area: Area; n: number }[] }
+/** How far back a comment's fix counts as recent for the art director's close-ups: two days before the loop started. */
+const RECENT = 48 * 3600e3;
+/**
+ * The art director's close-ups in its first review: where comments on the scene were fixed lately (in the two days
+ * before the loop started), newest first, at their moments: what changed is judged drawn finer (2026-11-15: blue cells
+ * left on a new red fill passed in 960 px frames, where they were 8 px across).
+ */
+export function withFixed(doc: StoryboardDoc, motion: MotionDoc | null, w: Wanted, loop: Pick<ChatLoop, 'started' | 'take'>): Wanted {
+  if (!motion || !takeOf(doc, motion, w.scene, loop.take)) return w;
+  const fixed = (doc.sequence?.notes ?? []).filter(n => n.done && n.done.at >= loop.started - RECENT && n.done.at <= loop.started && !across(n) && sceneOf(doc, n)?.id === w.scene.id)
+    .sort((a, b) => b.done!.at - a.done!.at);
+  const zooms = fixed.flatMap(n => { const area = closeUpOf(n.text); return area ? [{ t: r1(n.start - w.scene.start), area, n: n.n }] : []; }).slice(0, ZOOM_MOST);
+  return zooms.length ? { ...w, zooms: [...(w.zooms ?? []), ...zooms] } : w;
+}
 /** An area of the frame in percent. */
 export interface Area { x: number; y: number; w: number; h: number }
 /** The area a comment names ("[Area: x 25–77%, y 37–50% …]"), widened a little and to at least a fifth of the frame: its close-up. */
@@ -520,7 +534,7 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
     }
     for (const [k, g] of groups.entries()) {
       loop = (await setLoop({ on: `${SPECIALIST_LABEL[spec]} on ${g.label}` })).loop!;
-      const now = await readStoryboard(board), wanted = g.scenes.map(s => wantedFor(spec, now, motion, s, loop!.take));
+      const now = await readStoryboard(board), wanted = g.scenes.map(s => { const w = wantedFor(spec, now, motion, s, loop!.take); return spec === 'art' ? withFixed(now, motion, w, loop!) : w; });
       const shown = await framesFor(spec === 'art' ? [...wanted, ...neighbours(now, motion, g, loop.take)] : wanted);
       let silent: string | undefined;
       if (spec === 'teacher' && shown?.frames.length) { await ask('reviewer', silentTask(wanted, shown.frames.length), shown.frames, spec); silent = await lastAnswer(); }
