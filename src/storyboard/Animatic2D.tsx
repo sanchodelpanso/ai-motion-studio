@@ -599,7 +599,7 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
  * own words, and what the scene must keep that a comment most often runs into. The open ones are listed; the closed
  * and the rejected are a tab away each. `whole` lists the whole video's, in its order, each with the scene it is on.
  */
-export function SceneComments({ doc, index, whole = false, run, onPatch, onReplace, onSeek, status: asked, onStatus }: {
+export function SceneComments({ doc, index, whole = false, run, onPatch, onReplace, onSeek, status: asked, onStatus, selected, onSelect, onEditArea, areaEditing }: {
   doc: StoryboardDoc; index: number; run: Look2DRun; onPatch(patch: StoryboardPatch): unknown;
   /** Every comment on the video (its comments panel from the top bar), else the scene at `index`'s. */
   whole?: boolean;
@@ -610,6 +610,12 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
   /** Which comments are listed by how they stand (open when not given), and switching it. */
   status?: CommentStatus;
   onStatus?(status: CommentStatus): void;
+  /** The comment picked (its frames highlighted on the timeline), and picking one: a click on its card. */
+  selected?: string | null;
+  onSelect?(note: EditNote): void;
+  /** Redraw a comment's area on the picture; and the comment whose area is being redrawn. */
+  onEditArea?(note: EditNote): void;
+  areaEditing?: string | null;
 }) {
   const choice = useEngine({ tools: false });
   const { job, last, start, cancel } = run;
@@ -786,9 +792,11 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
       : status === 'open' ? tr('No open comments on this scene.') : status === 'closed' ? tr('No closed comments on this scene.') : tr('No rejected comments on this scene.')}</p>}
     {listed.map(n => {
       const state = noteState(n), area = noteArea(n.text), home = doc.scenes[homeOf(n)], held = sceneHeld(n);
-      return <article key={n.id} className={`note-card ${state}`}>
+      // a click on the card (not on its buttons, links or fields) picks it: its frames show on the timeline
+      return <article key={n.id} className={`note-card ${state}${selected === n.id ? ' selected' : ''}`} aria-current={selected === n.id || undefined}
+        onClick={e => { if (onSelect && !(e.target as HTMLElement).closest('button, a, textarea, input, label')) onSelect(n); }}>
         <header>
-          <button type="button" className="link" onClick={() => onSeek?.(n)} title={tr('Show this moment in the player')}>{whole ? `${tr('SC')} ${pad2(homeOf(n) + 1)} · ` : ''}{tr('Note')} {n.n} · {at(n)}{n.by ? ` · ${tr(n.by)}` : ''}</button>
+          <button type="button" className="link" onClick={() => { onSelect?.(n); onSeek?.(n); }} title={tr('Show this moment in the player')}>{whole ? `${tr('SC')} ${pad2(homeOf(n) + 1)} · ` : ''}{tr('Note')} {n.n} · {at(n)}{n.by ? ` · ${tr(n.by)}` : ''}</button>
           <span className={`status-pill ${state === 'done' ? 'ready' : state === 'declined' ? 'warning' : 'rendering'}`}>{state === 'done' ? (n.done!.run !== undefined ? tr('Applied') : tr('Done')) : state === 'declined' ? tr('Not applied') : tr('Open')}</span>
         </header>
         {editing?.id === n.id ? (
@@ -833,6 +841,8 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
             {look && <button className="go" disabled={!!notesHeld([n]) || !choice.ready} title={notesHeld([n]) || undefined} onClick={() => apply([n])}>{state === 'declined' ? tr('Apply again') : tr('Apply in 2D')}</button>}
             <button className="quiet" disabled={!!held} onClick={() => { setEditing({ id: n.id, text: noteWords(n.text), images: noteImages(n) }); setEditingError(''); }}>{tr('Edit')}</button>
             <button className="quiet" disabled={!!held} onClick={() => change(n.id, { done: { at: Date.now() } })}>{tr('Mark done')}</button>
+            {onEditArea && <button className="quiet" aria-pressed={areaEditing === n.id} disabled={!!held} onClick={() => { onSelect?.(n); onEditArea(n); }}
+              title={tr('Redraw the part of the picture this comment is about: drag over the picture, then Save')}>{tr('Edit area')}</button>}
           </> : <button className="quiet" onClick={() => change(n.id, { done: null })}>{tr('Reopen')}</button>}
           {editing?.id !== n.id && <button className="quiet" onClick={() => void copyRef(n)} title={`${tr('Copy its reference, to paste into a chat')}: ${noteRef(doc.id, n.n)}`}>
             {copiedRef === n.id ? <><Check className="glyph" /> {tr('Copied')}</> : <><Copy className="glyph" /> {tr('Copy reference')}</>}</button>}

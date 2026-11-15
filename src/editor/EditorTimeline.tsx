@@ -68,7 +68,7 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onShorten, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
+export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames, focusFrames, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onShorten, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   /** The board as the player draws it (in the look it plays in, its pictures and graphs in hand): the Frames lane's pictures. Left out, the lane folds. */
   picture?: StoryboardDoc | null;
@@ -79,6 +79,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
    * the picture marked and the comment written. Left out, there is no frame-comment mode.
    */
   onCommentFrames?(frames: number[]): void;
+  /** The frames of the comment picked in the comments panel: outlined on the Frames lane, scrolled into view when picked. */
+  focusFrames?: number[] | null;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
   /** A sentence taken out of the narration (⇧⌫ on a selected clip; it asks first); left out while it cannot be. */
@@ -179,8 +181,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
     });
   }, []);
   useEffect(() => () => cancelAnimationFrame(viewFrame.current), []);
-  const live = useRef({ zoom, fps, doc, picture, picking, picked, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence });
-  live.current = { zoom, fps, doc, picture, picking, picked, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence };
+  const live = useRef({ zoom, fps, doc, picture, picking, picked, focusFrames, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence });
+  live.current = { zoom, fps, doc, picture, picking, picked, focusFrames, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence };
 
   // ---- drawing, on demand ----
   const frame = useRef(0);
@@ -228,10 +230,11 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
         else ctx.fillRect(at + PAD, top, room, PICTURE);
       }
       strip.current.want([...shown, ...around], shown);
-      // the frames picked to comment on: outlined in cyan across the lane
-      if (live.current.picked.length) {
+      // the frames picked to comment on, and those of the comment picked in the comments panel: outlined in cyan
+      const outlined = live.current.picked.length ? live.current.picked : live.current.focusFrames ?? [];
+      if (outlined.length) {
         const cyan = C.cyan, wf = Math.max(2, zoom / fps);
-        for (const f of live.current.picked) {
+        for (const f of outlined) {
           const a = x(f / fps);
           if (a + wf < 0 || a > w) continue;
           ctx.fillStyle = alpha(cyan, 0.28); ctx.fillRect(a, TOP.frames, wf, PICTURE + 2 * PAD);
@@ -315,7 +318,14 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
   const assets = useAssetGeneration();
   const picturesDrawn = useRef(onPicturesDrawn);
   picturesDrawn.current = onPicturesDrawn;
-  useEffect(requestDraw, [doc, picture, picked, program, analysis, lanes, assets, requestDraw]);
+  // a comment picked: its frames brought into view when they are out of it
+  useEffect(() => {
+    const vp = viewport.current, f = focusFrames?.[0];
+    if (!vp || f === undefined) return;
+    const { zoom, fps, width } = live.current, at = f / fps * zoom - vp.scrollLeft, end = ((focusFrames![focusFrames!.length - 1] + 1) / fps) * zoom - vp.scrollLeft;
+    if (at < 0 || end > width) vp.scrollLeft = scrollFor(f / fps, width * 0.25, zoom);
+  }, [focusFrames]);
+  useEffect(requestDraw, [doc, picture, picked, focusFrames, program, analysis, lanes, assets, requestDraw]);
   useEffect(() => {
     const s = new FrameStrip(requestDraw, () => picturesDrawn.current?.());
     strip.current = s;

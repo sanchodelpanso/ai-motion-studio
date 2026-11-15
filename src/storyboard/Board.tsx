@@ -68,7 +68,7 @@ import { changedSinceDrawn } from './staleness.ts';
 import { SceneCommentsButton, noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
 import { api as devApi } from './dev-server.ts';
-import { activeTake, chapterStart, durationOf, fpsOf, frameOf, framesWords, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
+import { activeTake, chapterStart, durationOf, fpsOf, frameOf, framesWords, noteFrameList, noteFrames, type EditNote, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 /** A dub's cut is never edited, so it never hands back a voice-over. */
@@ -403,6 +403,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [marquee, setMarquee] = useState<{ x0: number, y0: number, x1: number, y1: number } | null>(null);
   /** The frames picked on the timeline to comment on (its C mode), until the comment is sent or let go. */
   const [commentFrames, setCommentFrames] = useState<number[] | null>(null);
+  /** A comment's area being redrawn on the picture (Edit area on its card): the box as it stands, in frame fractions. */
+  const [areaEdit, setAreaEdit] = useState<{ id: string; box: { x0: number; y0: number; x1: number; y1: number }; was?: { x0: number; y0: number; x1: number; y1: number } } | null>(null);
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [areaText, setAreaText] = useState('');
   // A picture with the area comment (a reference to match, a sketch of the change), uploaded as it is attached.
@@ -589,7 +591,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // Inspect: the object hovered in its list, outlined in a 3D scene by the box round what shows of it (drawn each frame)
   const hoverScene = doc.scenes[index]?.id ?? '', hover3d = selectArea && !!hoverObject && graphs.get(hoverScene)?.shown().seq.dim === '3d';
   live.current.hoverNode = hover3d ? hoverObject!.label : null;
-  live.current.areasShown = notesOnVideo && !selectArea && openNotes(doc).some(n => !!noteArea(n.text));
+  live.current.areasShown = notesOnVideo && !selectArea && !areaEdit && openNotes(doc).some(n => !!noteArea(n.text));
   live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
@@ -923,6 +925,34 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const boxStyle = ([x, y, w, h]: FrameNode['bounds']): CSSProperties => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
   const overlaps = ([ax, ay, aw, ah]: FrameNode['bounds'], [bx, by, bw, bh]: FrameNode['bounds']) => ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
   const shownObjects = marquee && !(marquee.x0 === marquee.x1 && marquee.y0 === marquee.y1) ? frameObjects.filter(o => overlaps(o.bounds, marqueeBounds(marquee))) : frameObjects;
+  /** The frames the comment picked in the comments panel is about: highlighted on the timeline. */
+  const selectedFrames = useMemo(() => {
+    const n = (doc.sequence?.notes ?? []).find(x => x.id === selectedNote);
+    if (!n) return null;
+    const list = noteFrameList(n.text);
+    if (list) return list;
+    const { first, last } = noteFrames(n, fpsOf(doc));
+    return Array.from({ length: Math.min(last - first + 1, 24 * 60) }, (_, k) => first + k);
+  }, [doc, selectedNote]);
+  /** A comment picked in the comments panel: its frames show on the timeline and the player goes to its first. */
+  const selectNote = (n: EditNote) => { setSelectedNote(n.id); setPlaying(false); const fps = fpsOf(doc); seek(onPlay((noteFrameList(n.text)?.[0] ?? noteFrames(n, fps).first) / fps)); };
+  /** Edit area on a comment's card: its area (the whole frame when it has none) shown on the picture, to be dragged anew. */
+  const editNoteArea = (n: EditNote) => {
+    closeInspect();
+    const a = noteArea(n.text) ?? [0, 0, 1, 1];
+    setAreaEdit({ id: n.id, box: { x0: a[0], y0: a[1], x1: a[0] + a[2], y1: a[1] + a[3] } });
+    invalidate();
+  };
+  const saveNoteArea = async () => {
+    const n = areaEdit && (doc.sequence?.notes ?? []).find(x => x.id === areaEdit.id);
+    if (!n || !areaEdit) return;
+    const [x, y, w, h] = marqueeBounds(areaEdit.box).map(v => Math.round(v * 100)), area = `[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame`;
+    const was = /\[Area: x \d+–\d+%, y \d+–\d+% of the frame/;
+    // the objects the old area covered no longer stand: left out
+    const text = was.test(n.text) ? n.text.replace(was, area).replace(/; covers [^;\]]*/, '') : `${n.text.trim()}\n${area}]`;
+    await onPatch({ notes: { change: { [n.id]: { text } } } });
+    setAreaEdit(null);
+  };
   const cancelArea = () => { setCommentFrames(null); setShowAreaDialog(false); setMarquee(null); setAreaText(''); setAreaImages([]); setAreaImageBusy(false); setAreaImageError(''); };
   const saveEditedNote = async () => {
     if (!editingNote || areaImageBusy) return;
@@ -1172,7 +1202,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           {editing && dockInspector && <SidePanel id="editor-inspector" kicker={tr('Timeline')} title={tr('Inspector')} docked open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>{inspectorBody}</SidePanel>}
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
             <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
-              agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
+              agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} selected={selectedNote} onSelect={n => setSelectedNote(n.id)} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
               reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => setPlayerSeek(p => ({ at: onPlay(at), k: (p?.k ?? 0) + 1 }))} />} />
           </SidePanel>
           <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'scene'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
@@ -1182,7 +1212,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </>}
         {frameShown && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
           <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
-            agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} onPatch={onPatch} onReplace={onReplace} onSeek={n => { setPlaying(false); seek(onPlay(n.start)); }} />}
+            agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} selected={selectedNote} onSelect={selectNote} onEditArea={editNoteArea} areaEditing={areaEdit?.id ?? null} onPatch={onPatch} onReplace={onReplace} onSeek={n => { setPlaying(false); seek(onPlay(n.start)); }} />}
             reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => { setPlaying(false); seek(onPlay(at)); }} />} />
         </SidePanel>}
         <div className="review-workspace board-player" hidden={!frameShown}>
@@ -1245,8 +1275,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   })}
                 </div>
               </div>
-              <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}`} data-inspect={selectArea || undefined}
+              <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}`} data-inspect={selectArea || !!areaEdit || undefined}
               onPointerDown={e => {
+                if (areaEdit && !(e.target as HTMLElement).closest('.area-edit-bar')) {
+                  // a comment's area redrawn: a new box from here (a click alone keeps the one there was)
+                  e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId);
+                  const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                  setAreaEdit(a => a && { ...a, was: a.box, box: { x0: x, y0: y, x1: x, y1: y } });
+                  return;
+                }
                 if (!selectArea) return;
                 e.preventDefault();
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -1256,12 +1293,22 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 setShowAreaDialog(false); setHoverObject(null);
               }}
               onPointerMove={e => {
+                if (areaEdit && e.currentTarget.hasPointerCapture(e.pointerId)) {
+                  const r = e.currentTarget.getBoundingClientRect(), clip = (v: number) => Math.max(0, Math.min(1, v));
+                  setAreaEdit(a => a && { ...a, box: { ...a.box, x1: clip((e.clientX - r.left) / r.width), y1: clip((e.clientY - r.top) / r.height) } });
+                  return;
+                }
                 if (!selectArea || !e.currentTarget.hasPointerCapture(e.pointerId) || !marquee) return;
                 const rect = e.currentTarget.getBoundingClientRect();
                 const x = (e.clientX - rect.left) / rect.width, y = (e.clientY - rect.top) / rect.height;
                 setMarquee({ ...marquee, x1: Math.max(0, Math.min(1, x)), y1: Math.max(0, Math.min(1, y)) });
               }}
               onPointerUp={e => {
+                if (areaEdit && e.currentTarget.hasPointerCapture(e.pointerId)) {
+                  e.currentTarget.releasePointerCapture(e.pointerId);
+                  setAreaEdit(a => a && (Math.abs(a.box.x1 - a.box.x0) > 0.02 && Math.abs(a.box.y1 - a.box.y0) > 0.02 ? { id: a.id, box: a.box } : { id: a.id, box: a.was ?? a.box }));
+                  return;
+                }
                 if (!selectArea || !e.currentTarget.hasPointerCapture(e.pointerId) || !marquee) return;
                 e.currentTarget.releasePointerCapture(e.pointerId);
                 if (Math.abs(marquee.x1 - marquee.x0) > 0.02 && Math.abs(marquee.y1 - marquee.y0) > 0.02) {
@@ -1281,7 +1328,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 {hasGraph ? tr('Play its motion graph') : tr('Play its drawing')}</button>}
 
               {selectArea && !marquee && <div className="frame-tag sides">{commentFrames ? `${tr('Drag over the part of the picture that is wrong in')} ${framesWords(commentFrames)}` : tr('Drag over the frame to select an area')}</div>}
-              {notesOnVideo && !selectArea && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
+              {notesOnVideo && !selectArea && !areaEdit && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
                 .map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}>
                   {/* its label takes the mouse (the box does not): a double click opens the comment to edit */}
                   <span style={{ pointerEvents: 'auto', cursor: 'pointer' }} title={`${noteWords(n.text)}\n${tr('Double-click to edit')}`}
@@ -1307,6 +1354,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 </div>
               )}
               {selectArea && marquee && <div className="inspect-marquee" style={boxStyle(marqueeBounds(marquee))} />}
+              {areaEdit && <div className="inspect-marquee" style={boxStyle(marqueeBounds(areaEdit.box))} />}
+              {areaEdit && <div className="area-edit-bar" role="group" aria-label={tr('Edit the comment\'s area')} onPointerDown={e => e.stopPropagation()}>
+                <span>{tr('Note')} {(doc.sequence?.notes ?? []).find(x => x.id === areaEdit.id)?.n} · {tr('drag over the picture to redraw its area')}</span>
+                <button type="button" className="quiet" onClick={() => setAreaEdit(null)}>{tr('Cancel')}</button>
+                <button type="button" className="go" onClick={() => void saveNoteArea()}>{tr('Save area')}</button>
+              </div>}
               {selectArea && hoverObject && !hover3d && <div className="inspect-hover" style={boxStyle(hoverObject.bounds)} />}
             </div>
               {selectArea && !playing && (
@@ -1394,7 +1447,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </section>
         </div>
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
-      <EditorTimeline doc={cut.doc} picture={lookDoc ?? play} onPicturesDrawn={invalidate}
+      <EditorTimeline doc={cut.doc} picture={lookDoc ?? play} onPicturesDrawn={invalidate} focusFrames={selectedFrames}
         onCommentFrames={frames => { setCommentFrames(frames); seek(frames[0] / fpsOf(play)); setPlaying(false); setMarquee(null); setShowAreaDialog(false); setSelectArea(true); invalidate(); }} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
@@ -1439,7 +1492,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       </SidePanel>}
       {workspace === 'animatic' && <SidePanel id="video-comments-panel" kicker={tr('2D animatic')} title={`${tr('Comments')} · ${tr('Whole video')}`} open={animaticPanel === 'video-comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
         <CommentTabs agentCount={commentsOpen} reviewerCount={reviewersOpen}
-          agent={<SceneComments doc={doc} index={index} whole run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => showMoment(n.start)} />}
+          agent={<SceneComments doc={doc} index={index} whole run={look2d} selected={selectedNote} onSelect={n => setSelectedNote(n.id)} onPatch={onPatch} onReplace={onReplace} onSeek={n => showMoment(n.start)} />}
           reviewers={<ReviewerComments doc={doc} index={index} whole onPatch={onPatch} onSeek={showMoment} />} />
       </SidePanel>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="build-panel" kicker={tr('2D animatic')} title={tr('Build')} open={animaticPanel === 'build'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
