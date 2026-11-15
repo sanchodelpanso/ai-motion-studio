@@ -1,5 +1,5 @@
 // The chat's routes (tools/vite-chat.ts), for the page.
-import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatScheduled, ChatSummary, ChatTurn, LoopScope, PageContext } from './types.ts';
+import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatScheduled, ChatSummary, ChatTurn, LoopScope, PageContext, Specialist } from './types.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
 
 async function json<T>(res: Response): Promise<T> {
@@ -27,7 +27,7 @@ export const chatApi = {
    * (tools/chat/review-loop.ts), against the creator's aim and pictures (data: URLs) when given; take: one version of
    * its scenes, changed alone, rather than the takes that play.
    */
-  reviewLoop: (scope: string, o: { scope: LoopScope; chapter?: string; scene?: string; brief?: string; images?: { data: string; name?: string }[]; rounds?: number; engine: ChatEngine; reviewer?: ChatEngine; take?: string }) =>
+  reviewLoop: (scope: string, o: { scope: LoopScope; chapter?: string; scene?: string; brief?: string; images?: { data: string; name?: string }[]; rounds?: number; engine: ChatEngine; reviewer?: ChatEngine; take?: string; specialists?: Specialist[] }) =>
     post<{ chat: Chat }>(at(scope, 'review-loop'), o),
   stop: (scope: string, chat: string) => post(at(scope, chat, 'stop')),
   engine: (scope: string, chat: string, engine: ChatEngine) => post<Chat>(at(scope, chat, 'engine'), { engine }),

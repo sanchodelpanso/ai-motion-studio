@@ -9,12 +9,20 @@ import { useEffect, useRef, useState, type ClipboardEvent } from 'react';
 import { CLAUDE_MODELS } from '../agents/claude.ts';
 import { chatApi } from '../chat/api.ts';
 import { openChat } from '../chat/context.ts';
-import { LOOP_REFS, LOOP_ROUNDS, MAX_IMAGE_BYTES, MAX_LOOP_BRIEF, type LoopScope } from '../chat/types.ts';
+import { LOOP_REFS, LOOP_ROUNDS, MAX_IMAGE_BYTES, MAX_LOOP_BRIEF, SPECIALIST_LABEL, SPECIALISTS, type LoopScope, type Specialist } from '../chat/types.ts';
 import { tr } from '../i18n/index.ts';
 import { useMotionPlayback } from '../mg/playback.ts';
 import { motionApi } from './api.ts';
 import { useEngine } from './engine.tsx';
 import { pad2, sceneLookOf, type StoryboardDoc } from './types.ts';
+
+/** What each of the reviewer's specialists judges, as its checkbox's tooltip. */
+const SPEC_TIP: Record<Specialist, string> = {
+  teacher: 'Does it explain without sound: a silent read of the frames first, then cause and effect, words against picture, accuracy. Looks first; the others wait until its comments are settled.',
+  art: 'The design language: one colour one meaning, palette and finish, the same thing drawn the same in every scene, your pictures.',
+  staging: 'What stands where: overlaps (the plan from above), floating, clipped or torn words, tags off their things, artifacts.',
+  motion: 'Between frames: pops, camera cuts that jump in one frame, holds, timing on the words.',
+};
 
 interface Picture { data: string; name?: string }
 const readData = (blob: Blob) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
@@ -46,6 +54,8 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
   const [brief, setBrief] = useState('');
   const [pictures, setPictures] = useState<Picture[]>([]);
   const [rounds, setRounds] = useState(LOOP_ROUNDS);
+  // which of the reviewer's specialists look (the teacher first, the others once its comments are settled)
+  const [specs, setSpecs] = useState<Specialist[]>([...SPECIALISTS]);
   // the reviewer's own Claude model: it looks and judges, so a stronger one than the fixer's can pay for itself in rounds
   const [reviewerModel, setReviewerModel] = useState('claude-fable-5-2');
   // the takes it can work on instead of those that play: one version, changed alone
@@ -74,15 +84,16 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
   const its = picked ? picked.span ?? [picked.scene] : [];
   // how many answers it may take at most: a whole video goes chapter by chapter, after a first look when it has an aim
   const parts = scope === 'video' ? (picked ? new Set(doc.scenes.filter(s => its.includes(s.id)).map(s => s.chapter)).size : drawnChapters) : 1, survey = scope === 'video' && (!!brief.trim() || !!pictures.length) ? 1 : 0;
-  const most = survey + parts + 2 * rounds * (parts + (scope === 'video' ? 1 : 0));
+  // each specialist reviews and checks on its own (the teacher twice in its review: its silent read first)
+  const most = survey + specs.length * parts + (specs.includes('teacher') ? parts : 0) + rounds * (parts + specs.length * (parts + (scope === 'video' ? 1 : 0)));
   const why = !choice.ready ? tr('Pick an engine that is connected first') : !choice.vision ? tr('The engine picked cannot look at pictures')
-    : scope === 'video' && !drawn.length && !picked ? tr('No scene of the video is drawn yet') : '';
+    : scope === 'video' && !drawn.length && !picked ? tr('No scene of the video is drawn yet') : !specs.length ? tr('Pick at least one reviewer') : '';
   const go = async () => {
     setBusy(true); setError('');
     try {
       const { chat } = await chatApi.reviewLoop(doc.id, {
         scope, ...(scope === 'chapter' && { chapter }), ...(scope === 'scene' && { scene }), ...(picked && { take: picked.key }), ...(brief.trim() && { brief: brief.trim() }),
-        ...(pictures.length && { images: pictures }), rounds, engine: { engine: choice.engine, model: choice.model || 'opus', ...(choice.effort && { effort: choice.effort }) },
+        ...(pictures.length && { images: pictures }), rounds, ...(specs.length < SPECIALISTS.length && { specialists: specs }), engine: { engine: choice.engine, model: choice.model || 'opus', ...(choice.effort && { effort: choice.effort }) },
         ...(choice.engine === 'claude' && reviewerModel && { reviewer: { engine: 'claude', model: reviewerModel, ...(choice.effort && { effort: choice.effort }) } }),
       });
       openChat(chat.id);
@@ -96,7 +107,7 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
       <div><p className="scene-block-label">{tr('Review loop')}</p><h2 id="review-loop-h">{tr('Review & improve')}</h2></div>
       <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={busy} onClick={() => dialog.current?.close()}><X className="glyph" /></button>
     </div>
-    <p className="scene-subtle">{tr('A reviewer looks at the important frames and comments on areas of them, against your aim and pictures when you give them; a fixer carries the comments out; the reviewer checks the fixes and opens again what is still wrong. Every change can be taken back from the chat.')}</p>
+    <p className="scene-subtle">{tr('Reviewers look at the important frames, each for its own kind of fault, and comment on areas of them, against your aim and pictures when you give them; a fixer carries the comments out; each reviewer checks the fixes to its comments and opens again what is still wrong. Every change can be taken back from the chat.')}</p>
     <fieldset className="review-loop-scope">
       <legend className="field-label">{tr('What it reviews')}</legend>
       <label className="check"><input type="radio" name="loop-scope" checked={scope === 'scene'} disabled={busy} onChange={() => setScope('scene')} /><span>{tr('One scene')}</span>
@@ -134,6 +145,12 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
       <span className="field-label">{tr('Rounds of fixes')}</span>
       <select value={rounds} disabled={busy} onChange={e => setRounds(Number(e.target.value))}>{Array.from({ length: LOOP_ROUNDS }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select>
     </label>
+    <fieldset className="review-loop-scope review-loop-specs">
+      <legend className="field-label">{tr('Reviewers')}</legend>
+      {SPECIALISTS.map(sp => <label key={sp} className="check" title={tr(SPEC_TIP[sp])}>
+        <input type="checkbox" checked={specs.includes(sp)} disabled={busy} onChange={e => setSpecs(v => SPECIALISTS.filter(x => (x === sp ? e.target.checked : v.includes(x))))} />
+        <span>{tr(SPECIALIST_LABEL[sp])}</span></label>)}
+    </fieldset>
     <label className="review-loop-rounds" title={tr('The reviewer sees each scene\'s important frames with its task, then judges them; the fixer works on the engine picked above.')}>
       <span className="field-label">{tr('Reviewer')}</span>
       <select value={choice.engine === 'claude' ? reviewerModel : ''} disabled={busy || choice.engine !== 'claude'} onChange={e => setReviewerModel(e.target.value)}>

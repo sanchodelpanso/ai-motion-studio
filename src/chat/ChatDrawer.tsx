@@ -20,7 +20,7 @@ import { chatApi, type ChatState } from './api.ts';
 import { onChatInsert, onChatInsertAsked, onOpenChat, onOpenChatAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
-import { LIBRARY_SCOPE, answersText, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatQuestion, type ChatScheduled, type ChatSummary, type ChatTurn, type ChatLoop, type LoopAgent, type PageContext } from './types.ts';
+import { LIBRARY_SCOPE, answersText, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatQuestion, type ChatScheduled, type ChatSummary, type ChatTurn, type ChatLoop, type LoopAgent, type PageContext, SPECIALIST_LABEL } from './types.ts';
 import './chat.css';
 import { lang } from '../i18n/index.ts';
 
@@ -464,7 +464,7 @@ function Message({ m, here, pictures, files, approvals, changes, asked, onApprov
   if (m.role === 'note') return <p className="chat-note">{inline(m.text, here)}</p>;
   // a review loop's task for one of its agents: folded to its first line
   if (m.role === 'user' && m.agent) return <details className="chat-loop-task">
-    <summary><span className="chat-agent">Review loop → {AGENT_LABEL[m.agent]}</span> {inline(m.text.split('\n')[0], here)}</summary>
+    <summary><span className="chat-agent">Review loop → {agentName(m)}</span> {inline(m.text.split('\n')[0], here)}</summary>
     <Markdown text={m.text.split('\n').slice(1).join('\n')} here={here} />
   </details>;
   if (m.role === 'user') return <div className="chat-msg chat-user">
@@ -477,7 +477,7 @@ function Message({ m, here, pictures, files, approvals, changes, asked, onApprov
   </div>;
   const dollars = showDollars();
   return <div className="chat-msg chat-assistant">
-    {m.agent && <p className="chat-agent">{AGENT_LABEL[m.agent]}</p>}
+    {m.agent && <p className="chat-agent">{agentName(m)}</p>}
     {!!m.parts?.length && <Steps parts={m.parts} here={here} />}
     {m.text ? <Markdown text={m.text} here={here} /> : !m.error && <p className="chat-hint">No answer.</p>}
     {m.error && <p className="chat-error">{m.error}</p>}
@@ -596,11 +596,13 @@ function LoopAim({ loop, pictures }: { loop: ChatLoop; pictures: string }) {
 
 /** The review loop's agents as the chat names them. */
 const AGENT_LABEL: Record<LoopAgent, string> = { reviewer: 'Reviewer', fixer: 'Fixer' };
+/** A message's agent as the chat names it: a reviewer's task or answer by its specialist. */
+const agentName = (m: Pick<ChatMessage, 'agent' | 'specialist'>) => (m.agent === 'reviewer' && m.specialist ? `Reviewer · ${SPECIALIST_LABEL[m.specialist]}` : m.agent ? AGENT_LABEL[m.agent] : '');
 
 /** How a review loop stands: its round and who works now, or how it ended. */
 function LoopLine({ loop }: { loop: ChatLoop }) {
   const round = loop.round > loop.max ? 'last check' : `round ${loop.round} of ${loop.max}`;
-  const now = `${loop.step === 'fix' ? 'the fixer carries out the comments' : loop.step === 'review' ? 'the reviewer looks at the frames' : 'the reviewer checks the fixes'}${loop.on ? ` on ${loop.on}` : ''}`;
+  const now = `${loop.step === 'fix' ? 'the fixer carries out the comments' : loop.step === 'review' ? 'the reviewers look at the frames' : 'the reviewers check the fixes'}${loop.on ? ` on ${loop.on}` : ''}`;
   const ended = { accepted: 'done: nothing left open', rounds: `out of rounds: what is open is yours`, stopped: 'stopped', failed: `failed${loop.error ? `: ${loop.error}` : ''}` } as const;
   return <p className={`chat-loop-line ${loop.status}`}>Review loop · {loop.status === 'running' ? `${round} · ${now}` : ended[loop.status]}</p>;
 }

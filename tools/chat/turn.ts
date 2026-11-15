@@ -7,7 +7,7 @@ import { appendFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { AgentEvent, AgentProgress } from '../../src/agents/agent-events.ts';
-import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatImage, ChatPart, ChatQuestion, ChatTurn, LoopAgent } from '../../src/chat/types.ts';
+import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatImage, ChatPart, ChatQuestion, ChatTurn, LoopAgent, Specialist } from '../../src/chat/types.ts';
 import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
 import { runToolAgent } from '../mcp-agent.ts';
 import { ROOT } from '../paths.ts';
@@ -54,8 +54,8 @@ async function picturesOf(scope: string, chat: string, images: ChatImage[]): Pro
   return read.filter((x): x is { data: string; mime: string } => !!x);
 }
 
-export const chatServer = (scope: string, chat: string, turn: string, tools = CHAT_TOOLS): McpServerSpec =>
-  ({ name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${scope}/${chat}/${turn}`, ...(tools !== CHAT_TOOLS && { CS_MOTION_TOOLS: tools.join(',') }) }), tools });
+export const chatServer = (scope: string, chat: string, turn: string, tools = CHAT_TOOLS, specialist?: Specialist): McpServerSpec =>
+  ({ name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${scope}/${chat}/${turn}`, ...(tools !== CHAT_TOOLS && { CS_MOTION_TOOLS: tools.join(',') }), ...(specialist && { CS_MOTION_SPECIALIST: specialist }) }), tools });
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 /** A path in a storyboard's workspace, as the workspace names it: "plan/scenes/01-hook.json". */
@@ -162,7 +162,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
     const inline = !!agent && e.engine === 'claude' && !o.run ? await picturesOf(o.scope, o.chat, [...(message.images ?? []), ...(message.frames ?? [])]) : [];
     // in the folder, a chat's own answer gets the short core of the guide; the rest is written into .studio/guide/
     const compact = project && !agent && !!motion;
-    const [base, prompt] = await Promise.all([compact ? projectSystemFor(chat) : systemFor(chat, agent), promptFor(chat, message, inline.length > 0)]);
+    const [base, prompt] = await Promise.all([compact ? projectSystemFor(chat) : systemFor(chat, agent, message.specialist), promptFor(chat, message, inline.length > 0)]);
     const topics = project && motion ? guideTopics(o.scope, motion) : [];
     if (project) { await writeStudio(o.scope, topics); await markBase(o.scope); }
     const ws = files && !project
@@ -185,7 +185,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
         });
         return { text: r.text };
       }
-      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools), research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }), ...(project ? { workspace: projectDir(o.scope), shell } : ws ? { workspace: workspaceDir(o.scope) } : {}) });
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn, tools, message.specialist), research: e.engine === 'claude' && !agent, signal: o.signal, onEvent, onProgress, ...(inline.length && { images: inline }), ...(project ? { workspace: projectDir(o.scope), shell } : ws ? { workspace: workspaceDir(o.scope) } : {}) });
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });
@@ -221,7 +221,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
   const seconds = Math.round((Date.now() - started) / 100) / 10;
   await updateChat(o.scope, o.chat, c => ({
     ...c, updated: Date.now(), cost: Math.round((c.cost + (cost ?? 0)) * 10_000) / 10_000,
-    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: engineFor(c, message?.agent),...(cost !== undefined && { cost }), seconds, ...(error && { error }), ...(message?.agent && { agent: message.agent }), ...(questions?.length && { questions }) }],
+    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: engineFor(c, message?.agent),...(cost !== undefined && { cost }), seconds, ...(error && { error }), ...(message?.agent && { agent: message.agent }), ...(message?.specialist && { specialist: message.specialist }), ...(questions?.length && { questions }) }],
     approvals: [...c.approvals, ...approvals.filter(a => !c.approvals.some(x => x.id === a.id))],
     changes: [...c.changes, ...changes.filter(x => !c.changes.some(y => y.id === x.id))],
   }));

@@ -97,6 +97,8 @@ export interface ChatMessage {
   error?: string;
   /** In a review loop's chat: the agent a message of the loop's is for (its task), or the agent that answered. */
   agent?: LoopAgent;
+  /** A reviewer's task or answer: which of the loop's specialists it is (Specialist). */
+  specialist?: Specialist;
   /**
    * A reviewer's task: the frames the loop drew for it (kept in the chat's images, in order), which go with the task
    * itself so it sees them without a call; what each shows is in the task's words.
@@ -133,6 +135,20 @@ export function answersText(questions: ChatQuestion[], picked: Record<string, st
 
 /** The two agents of a review loop: one looks at the frames and comments on areas of them, the other carries the comments out. */
 export type LoopAgent = 'reviewer' | 'fixer';
+/**
+ * The reviewer's specialists (2026-11-15), each a turn of its own with its own frames and eyes, and each judging only its
+ * own comments: the teacher (does the scene explain, without sound: the cause and effect it shows, words against
+ * picture, accuracy), the art director (the design language: one colour one meaning, the palette and finish, the same
+ * thing drawn the same in every scene, the creator's pictures), staging (in 3D and in the frame: overlaps, floating,
+ * clipped or torn words, tags off their things) and motion (between frames: pops, camera cuts, holds, time to read).
+ * The teacher looks first; the others start once none of its comments is open (no polish on a scene that does not explain).
+ */
+export const SPECIALISTS = ['teacher', 'art', 'staging', 'motion'] as const;
+export type Specialist = typeof SPECIALISTS[number];
+export const SPECIALIST_LABEL: Record<Specialist, string> = { teacher: 'Teacher', art: 'Art director', staging: 'Staging', motion: 'Motion' };
+/** The tag a specialist's comments begin with ("[Teacher] …"), which says whose it is to check. */
+export const specialistTag = (s: Specialist) => `[${SPECIALIST_LABEL[s]}]`;
+export const specialistOf = (text: string): Specialist | undefined => SPECIALISTS.find(s => text.startsWith(specialistTag(s)));
 /** How many times the fixer works through the reviewer's comments at most; the reviewer checks once after the last. */
 export const LOOP_ROUNDS = 3;
 
@@ -165,6 +181,10 @@ export interface ChatLoop {
   brief?: string;
   /** The pictures the creator gave as the target, kept in the chat's images. */
   refs?: ChatImage[];
+  /** The specialists that review, in the order they look (SPECIALISTS); left out, all four. */
+  specialists?: Specialist[];
+  /** The specialists that have made their first review; the others review in a round still to come. */
+  reviewed?: Specialist[];
   /** The reviewer's own engine (it looks and judges, so it may be a stronger model than the fixer's); left out, the chat's. */
   reviewer?: ChatEngine;
   /** What it works on now, for the line under the chat: "chapter 2 of 9, Machine code and assembly". */

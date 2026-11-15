@@ -32,7 +32,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
-import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_CLIP_BYTES, MAX_FILE_BYTES, isAnimatedPicture, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, MAX_SCHEDULE_MS, MAX_SEND_BYTES, LOOP_REFS, LOOP_ROUNDS, MAX_LOOP_BRIEF, SCOPE, alwaysAsks, titleOf, whenText, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatScheduled, type ChatTurn, type ChatUndo, type KeptText, type LoopScope, type PageContext } from '../src/chat/types.ts';
+import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_CLIP_BYTES, MAX_FILE_BYTES, isAnimatedPicture, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, MAX_SCHEDULE_MS, MAX_SEND_BYTES, LOOP_REFS, LOOP_ROUNDS, MAX_LOOP_BRIEF, SCOPE, SPECIALISTS, alwaysAsks, titleOf, whenText, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatScheduled, type ChatTurn, type ChatUndo, type KeptText, type LoopScope, type PageContext } from '../src/chat/types.ts';
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
@@ -625,7 +625,7 @@ export function chatApi(): Plugin {
           }
           if (m[2] === 'review-loop' && !m[3] && req.method === 'POST') {
             if (scope === LIBRARY_SCOPE) throw fail(400, 'A review loop is on a storyboard.');
-            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { scope?: unknown; chapter?: unknown; scene?: unknown; brief?: unknown; images?: unknown; rounds?: unknown; engine?: unknown; reviewer?: unknown; take?: unknown };
+            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { scope?: unknown; chapter?: unknown; scene?: unknown; brief?: unknown; images?: unknown; rounds?: unknown; engine?: unknown; reviewer?: unknown; take?: unknown; specialists?: unknown };
             const kind: LoopScope = b.scope === 'video' || b.scope === 'scene' ? b.scope : 'chapter';
             const doc = await readStoryboard(scope), motion = await readMotion(scope).catch(() => null);
             const brief = typeof b.brief === 'string' ? b.brief.trim() : '';
@@ -665,9 +665,12 @@ export function chatApi(): Plugin {
             const reviewer = b.reviewer === undefined ? undefined : engineOf(b.reviewer);
             if (b.reviewer !== undefined && !reviewer) throw fail(400, 'reviewer is an engine: {engine, model, effort?}.');
             if (reviewer) usable(reviewer);
+            // which of the reviewer's specialists look (the teacher first; left out, all four)
+            const specialists = b.specialists === undefined ? undefined : Array.isArray(b.specialists) && b.specialists.length && b.specialists.every((x: unknown) => (SPECIALISTS as readonly unknown[]).includes(x)) ? SPECIALISTS.filter(x => (b.specialists as unknown[]).includes(x)) : null;
+            if (specialists === null) throw fail(400, `specialists is a list of ${SPECIALISTS.join(', ')}.`);
             const chat: Chat = {
               id, scope, title: `Review & improve · ${title}`, at: now, updated: now, engine, messages: [], approvals: [], changes: [], cost: 0, auto: true,
-              loop: { kind: 'review', scope: kind, ...(chapter && { chapter }), scenes, ...(take && { take }), ...(brief && { brief }), ...(refs.length && { refs }), ...(reviewer && { reviewer }), round: 1, max: rounds, step: 'review', status: 'running', started: now },
+              loop: { kind: 'review', scope: kind, ...(chapter && { chapter }), scenes, ...(take && { take }), ...(brief && { brief }), ...(refs.length && { refs }), ...(reviewer && { reviewer }), ...(specialists && { specialists }), round: 1, max: rounds, step: 'review', status: 'running', started: now },
             };
             await writeChat(chat);
             const pid = await startLoop(scope, chat.id);

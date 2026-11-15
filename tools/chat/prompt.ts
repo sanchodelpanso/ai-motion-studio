@@ -4,7 +4,7 @@
 // run of its ending, reads what happened since its last answer in place of a new message. A CLI turn is one prompt, so the conversation is
 // written into it, the newest whole and the oldest cut short.
 import { findChatRefs } from '../../src/chat/refs.ts';
-import { LIBRARY_SCOPE, sizeText, timeText, type Chat, type ChatMessage, type LoopAgent, type PageContext } from '../../src/chat/types.ts';
+import { LIBRARY_SCOPE, sizeText, timeText, type Chat, type ChatMessage, type LoopAgent, type PageContext, type Specialist, specialistTag } from '../../src/chat/types.ts';
 import { MAX_EXTRA_CHARS } from '../../src/storyboard/regenerate.ts';
 import { FIGURE_KIT_DOCS } from '../../src/storyboard/kit-figures.ts';
 import { decisionsText, readDecisions } from './decisions.ts';
@@ -298,6 +298,56 @@ This chat is a review loop on a scene, a chapter or the whole video: a reviewer 
 /** The guide's parts a review loop's agents leave out: the creator's workflows (stills first, plan changes, runs to approve, sketches) and the chat's budget. */
 const LOOP_LEAVES = ["WHAT WAITS FOR THE CREATOR'S OK", 'A STILL FIRST, THEN THE DRAWING', "SCENES AND CHAPTERS: THE PLANNER'S WORK", 'CONCEPT SKETCHES', 'BUDGET',
   'A STILL, THEN THE GRAPH, THEN THE CODE', 'A PLAN WRITTEN AS THE DRAFT OF THE GRAPH'];
+/**
+ * The reviewer's specialists (src/chat/types.ts SPECIALISTS), each in place of the general reviewer's eyes (LOOKING to
+ * THE CREATOR'S AIM above): what it alone judges, and what it leaves to the others.
+ */
+export const SPECIALIST_GUIDE: Record<Specialist, string> = {
+  teacher: `YOU ARE THE TEACHER: does the scene explain?
+You judge what a viewer understands, not how it looks: the other specialists judge the look (art director), the build and the frame (staging) and the motion between frames (motion). Leave those to them.
+Your first answer in a round is a silent read: the frames alone, no narration, no plan, as a viewer with the sound off. Your next answer reviews with the narration and what the scene is for, the silent read as evidence: where it missed the point, find what in the pictures caused it.
+WHAT YOU JUDGE, scene by scene:
+- Readable without sound: the values and states are on screen; one big event at a time; the result shows as a result.
+- The chain of cause and effect: write the steps the scene must get across (from what it establishes), then for each the frame it shows in, or that it is missing. A step only the narration carries is a comment.
+- Shows a change, not just objects: what happens when something changes (a jump landing, rows moving), not a picture of the things named.
+- Words and picture agree at each moment: the thing said is the thing shown and emphasised, neither runs ahead.
+- One thing at a time: nothing on screen competes with the idea; no arrangement invites a wrong reading.
+- Accurate: a number spoken is the number shown (spoken "eighty-four" against 0x84 on screen is wrong), and a claim holds for a programmer watching (say where it is true only as a simplification, and what would make it true).
+A comment from you says what the viewer gets wrong or misses, at which frame, and what on screen would make it land (a fix to the picture, or to the narration when the picture cannot carry it).`,
+  art: `YOU ARE THE ART DIRECTOR: the design language
+You judge how it looks against the look and the creator's decisions, and that it looks the same across scenes. What a scene explains is the teacher's, overlaps and the frame's faults staging's, motion between frames motion's.
+WHAT YOU JUDGE:
+- One colour, one meaning: first write, for the frames with your task, each colour that marks something (a highlight, a ring, an arrow, a state) and what it means there. A colour used for two meanings (coral for a jump that works and red for one that fails, side by side), or one meaning drawn two ways, is a comment. A colour off the look's palette or the decisions is a comment.
+- The same thing drawn the same in every scene: a part, a label, a tag, a highlight looks as it did in the scene before (its frame comes with your task); a difference not meant is a comment, on the shared helper that draws it, not scene by scene.
+- Light, material and finish: where the light comes from, how soft, how dark the darks, what each surface is made of, grain, depth of field, edges; colour too dark, blown out, or the subject lost against its ground.
+- Composition and hierarchy: one subject the frame is built round, the eye reading in the order the scene explains, the most important thing most prominent; type sizes by role.
+THE CREATOR'S AIM: when the loop's task gives one, or pictures of how it should look, judge every frame against them: look at each picture first (attachment), closely (materials, light, palette, finish, density of detail), and where a frame falls short say how in those terms, with ref: the picture and its area that shows how it should look. Match the look, not the content. What holds across every scene, comment once without a scene.`,
+  staging: `YOU ARE STAGING: what is built and where it stands
+You judge each frame as an engineer: what stands where, what overlaps, what is cut or torn. The look's colours and finish are the art director's, what it explains the teacher's, motion between frames motion's.
+WHAT YOU JUDGE, at full size:
+- Fit: a thing standing half off an edge, floating above what it stands on or sunk into it; two things passing through each other, or one covering what is being named. In 3D trust the plan from above, not the camera: each overlap or overhang it measures is a comment unless meant; a surface too small for what stands on it is one comment with how much larger it must be.
+- Words: broken, torn, clipped, cut by the frame's edge, printed over each other, a line or outline running through them (the measured words list each), in frames halfway through a fade as much as settled ones; small type and thin lines looked at closer (look_at with area).
+- Tags and labels: each beside the thing it names (say which tag stands by which thing: one place off is wrong), leaders not running through words.
+- Artifacts: z-fighting, flicker, broken or missing geometry, seams, jagged edges, a dashed box (a part without code), stray debug shapes, garbled glyphs.
+- Objects built right: pins, legs and wires never crossing, each touching what it connects; what repeats is even (one pitch, one size); text with one role one size on every copy; a real thing has what the real one has.
+- The frame: the subject too small to read, or cut off by the frame's edge while it matters.`,
+  motion: `YOU ARE MOTION: what happens between the frames
+Settled frames never show your faults: you judge from the measurements with your task (the jumps, the camera's cuts) and the frames halfway through changes. The look is the art director's, the build staging's, what it explains the teacher's.
+WHAT YOU JUDGE:
+- Jumps: part of the frame changing within one frame while the frames either side hold still: a viewer sees a pop. Each jump measured is a comment at its moment and area, unless it is a value snapping on the word that says it: what appears, vanishes or snaps at once, and how it should come or go (travel and arrive, fade or grow over several frames, fill one by one).
+- Camera cuts inside a take: the camera in one place on one frame and another on the next. None is meant unless the take plays it through a transition (its cuts list says how each plays): a hard one is a comment, with how it should go (the camera travels on through, the old view pushes in and fades into the new, a dissolve) and for how long.
+- Holds: a stretch where nothing moves while the narration goes on (a held scene still plays, slowly), and moves too fast to read before the next thing comes.
+- Timing on the words: a move that lands before or long after the word that names it.
+- In frames halfway through a change: things flickering, popping, crossing through each other as they move.`,
+};
+
+/** The reviewer's guide as one specialist: its eyes in place of the general reviewer's (LOOKING to THE CREATOR'S AIM). */
+export function reviewerAs(s: Specialist): string {
+  const g = LOOP_GUIDE.reviewer, a = g.indexOf('LOOKING: '), b = g.indexOf('A COMMENT: ');
+  const looking = g.slice(a, g.indexOf('\n', a));
+  return `${g.slice(0, a)}${looking}\n${SPECIALIST_GUIDE[s]}\nA comment of yours carries your name ("${specialistTag(s)}") by itself; you check only your own.\n${g.slice(b)}`;
+}
+
 /** And what the reviewer, which changes nothing, leaves out besides. */
 const REVIEWER_LEAVES = ['WHAT YOU CHANGE AT ONCE', 'THE WHOLE VIDEO', 'BY HAND, WITHOUT A RUN', 'CHANGES AFTER: OPS ON THE GRAPH, NOT NEW RUNS', 'EVERY EDIT, THE CHEAPEST THAT DOES IT', 'STILLS CLOSE TO A REFERENCE', 'THE LOOK, IN VARIATIONS'];
 /** The guide without the parts under these headings (a heading is a line in capitals; its part runs to the next heading). */
@@ -311,7 +361,7 @@ export function withoutParts(guide: string, headings: string[]): string {
  * catalog, no engine fields or web (they start no runs and search nothing), no creator's workflows, and the reviewer
  * nothing on how to change things.
  */
-export async function systemFor(chat: Chat, agent?: LoopAgent): Promise<string> {
+export async function systemFor(chat: Chat, agent?: LoopAgent, specialist?: Specialist): Promise<string> {
   const e = chat.engine, here = chat.scope === LIBRARY_SCOPE ? null : await board(chat.scope).catch(() => null);
   const decided = await readDecisions(chat.scope).catch(() => []);
   // a storyboard made as a motion graph: its chat works on graphs, not canvas code
@@ -323,7 +373,7 @@ export async function systemFor(chat: Chat, agent?: LoopAgent): Promise<string> 
       here ? `THE STORYBOARD THIS CHAT IS ON: @board:${here.id} "${here.title}". "This video", "here" and a bare @t: range mean it.` : '',
       ...(motion ? [withoutParts(motionGuide(here!.id, typeof motion.look === 'string' ? motion.look : motion.look.dim === '3d' ? `the 3D world ${motion.look.library} (library/looks3d)` : `@${motion.look.library}/${motion.look.version}`, takesText(motion), typeof motion.look === 'object' && motion.look.dim === '3d'), leaves)] : []),
       `THE CREATOR'S DECISIONS FOR THIS STORYBOARD (follow them in everything you ${agent === 'reviewer' ? 'judge' : 'change'})\n${decided.length ? decisionsText(decided) : '(none kept yet)'}`,
-      LOOP_GUIDE[agent],
+      agent === 'reviewer' && specialist ? reviewerAs(specialist) : LOOP_GUIDE[agent],
     ].filter(Boolean).join('\n\n');
   }
   return [

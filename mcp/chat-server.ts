@@ -20,7 +20,7 @@ import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, NOTE_RE
 import { currentVersion } from '../src/looks/library.ts';
 import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
-import { alwaysAsks, MAX_OPTIONS, MAX_QUESTIONS, pastTake, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
+import { alwaysAsks, MAX_OPTIONS, MAX_QUESTIONS, pastTake, SPECIALIST_LABEL, SPECIALISTS, specialistOf, specialistTag, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo, type Specialist } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
 import { READ_BUDGET, codePart, codeWindow } from '../tools/chat/code-read.ts';
@@ -43,6 +43,8 @@ import { MAX_DECISION_CHARS, forgetDecision, readDecisions, rememberDecision } f
 import { baseHash, discard, fieldOf, graphOps, hashOf, kindOf, listVersions, planFieldsOf, readBlob, readWorkspaceFile, recordVersion, settle, storeFiles, workspaceDir, workspaceStatus, type FileKind } from '../tools/chat/workspace.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
+/** A review loop's specialist answering in this turn: its comments carry its tag, and it judges only its own. */
+const SPECIALIST = (SPECIALISTS as readonly string[]).includes(process.env.CS_MOTION_SPECIALIST ?? '') ? process.env.CS_MOTION_SPECIALIST as Specialist : undefined;
 const HERE = SCOPE === '_library' ? undefined : SCOPE;
 /**
  * The take a review loop on one version works on (ChatLoop.take), read once: every change this chat makes stays inside
@@ -1292,6 +1294,8 @@ function createServer() {
         const n = noteOf(doc, note);
         if (!n) return fail(`No comment ${note} on ${boardRef(b)}'s timeline.`);
         if (n.by !== NOTE_REVIEWER) return fail(`Comment ${n.n} is the creator's: only your own comments are judged.`);
+        const whose = specialistOf(n.text);
+        if (SPECIALIST && whose && whose !== SPECIALIST) return fail(`Comment ${n.n} is the ${SPECIALIST_LABEL[whose]}'s: only your own comments are judged.`);
         const now = Date.now(), reply = { by: NOTE_REVIEWER, at: now, text: words, verdict: action === 'accept' ? 'accepted' as const : 'reopened' as const };
         // accepted: settled, the fixer's reason kept when it left the comment as it was; reopened: open for the next round
         const settle = action === 'accept' ? (n.done ? {} : { done: { at: now, reply: n.declined ? `Left as it was: ${n.declined.reason}` : 'Accepted by the reviewer.' }, declined: null }) : { done: null, declined: null };
@@ -1342,7 +1346,7 @@ function createServer() {
       }
       // (the area last: the player reads it off the end)
       const version = await takeOfLoop();
-      const lines = [`${kind ? `[${kind}] ` : ''}${words.trim()}`,
+      const lines = [`${SPECIALIST ? `${specialistTag(SPECIALIST)} ` : ''}${kind ? `[${kind}] ` : ''}${words.trim()}`,
         ...(picked ? [`[Reference: ${picked}, ${ref!.area ? 'cut from' : 'the whole of'} ${ref!.image}]`] : []),
         ...(version ? [`[Take: ${version}]`] : []),
         box ? `[Area: x ${box.x}–${box.x + box.w}%, y ${box.y}–${box.y + box.h}% of the frame${covers.length ? `; covers ${covers.join(', ')}` : ''}]` : '[Across every scene the loop reviews]'];

@@ -10,6 +10,7 @@ import type { Page } from 'playwright';
 import type { StoryboardDoc } from '../../src/storyboard/types.ts';
 import { durationOf, frameOf } from '../../src/storyboard/types.ts';
 import { solveTiming } from '../../src/mg/time.ts';
+import { cameraCuts } from '../../src/mg/camcuts.ts';
 import type { ComponentDef, MotionDoc } from '../../src/mg/types.ts';
 import { drawSequenceFrames, type DrawnFrame } from './frames.ts';
 import { readyMgPage } from './page.ts';
@@ -113,8 +114,11 @@ export async function scanJumps(doc: StoryboardDoc, motion: MotionDoc, key: stri
   if (!seq || !scene) throw new Error(`No take ${key} of ${sceneId}.`);
   const off = (seq.span?.length ?? 0) > 1 ? spanOf(doc, seq).find(x => x.scene.id === sceneId)?.at ?? 0 : 0, d = durationOf(scene);
   let points = graphPoints(doc, seq, off, off + d);
+  // the camera's cuts in this stretch, from the graph (2026-11-15, memory note 28): each hard one a jump of the whole frame
+  const { duration: vd, wordAt } = takeVoice(doc, seq), cuts = cameraCuts(seq, solveTiming(seq, { duration: vd, wordAt })).filter(c => c.t >= off && c.t < off + d);
+  const cutText = `Camera cuts (the camera in one place on one frame and another on the next, read from the graph): ${cuts.length ? cuts.map((c, k) => `cut ${k + 1} at ${r2(c.t - off)} s (${c.clip}), ${c.play && c.play.kind !== 'cut' && c.play.length > 0 ? `plays as ${c.play.kind} over ${c.play.length} s` : 'HARD: one frame to the next'}`).join('; ') : 'none'}.`;
   if (points.length > MOST_POINTS) points = Array.from({ length: MOST_POINTS }, (_, k) => points[Math.round(k * (points.length - 1) / (MOST_POINTS - 1))]);
-  if (!points.length) return { points: 0, jumps: [], sheet: null, text: 'Jumps: the graph changes nothing at once in this scene (no clip starts, ends or keys in it).' };
+  if (!points.length) return { points: 0, jumps: [], sheet: null, text: `Jumps: the graph changes nothing at once in this scene (no clip starts, ends or keys in it).\n${cutText}` };
   // four frames a point: before the frame before, the frame before, the frame after, after the frame after
   const at = new Map<number, number>(), times: number[] = [];
   const idx = (t: number) => { const k = Math.round(t * 1000) / 1000; if (!at.has(k)) { at.set(k, times.length); times.push(k); } return at.get(k)!; };
@@ -170,6 +174,6 @@ export async function scanJumps(doc: StoryboardDoc, motion: MotionDoc, key: stri
   const text = [`Jumps (measured at the ${points.length} points of the graph in this scene where something starts, ends, lands on a key or crosses a whole number; a jump: part of the frame changes within one frame, 1/24 s, while the frames either side hold still): ${jumps.length ? `${jumps.length} found.` : 'none.'}`,
     ...shown.map(line),
     ...(jumps.length > MOST_SHOWN ? [`Smaller ones (no picture; look_at those moments to see them): ${jumps.slice(MOST_SHOWN, MOST_SHOWN + 12).sort((a, b) => a.t - b.t).map(j => `${j.t} s (x ${j.box[0]}–${j.box[1]}%, y ${j.box[2]}–${j.box[3]}%${j.nodes.length ? `, ${j.nodes[0]}` : ''})`).join(', ')}${jumps.length > MOST_SHOWN + 12 ? `, and ${jumps.length - MOST_SHOWN - 12} more` : ''}.`] : []),
-    ...(shown.length ? [`The sheet shows each of the first ${shown.length} as the frame before and the frame after, its area outlined in red.`] : [])].join('\n');
+    ...(shown.length ? [`The sheet shows each of the first ${shown.length} as the frame before and the frame after, its area outlined in red.`] : []), cutText].join('\n');
   return { points: points.length, jumps, sheet, text };
 }
