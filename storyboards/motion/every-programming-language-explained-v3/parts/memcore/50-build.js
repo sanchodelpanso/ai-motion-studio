@@ -119,8 +119,14 @@ function build(p) {
   U.badRing = ring28(K.RED); U.badRing.position.set(__mMX(__mBADJ) - mx, 17, __mMZ(0) - mz); U.badRing.visible = false; mem.add(U.badRing);
   // the list running on: the PROGRAM block grows from row 0x04 over the free rows, then on, and its rows fill with cells
   U.xband = __mBlock(mw, 10, 1, K.BAND, K.CHS, false, false); U.xband.material = [pcbSide(1), pcbTop(240, mw, 300)]; U.xband.visible = false; g.add(U.xband);
-  U.xcells = new THREE.InstancedMesh(__mCell(), mat('#ffffff'), __mNXC * 8);
-  const tmp = new THREE.Object3D(), cOn = new THREE.Color(K.ON), cOff = new THREE.Color(K.OFF); U.tmp = tmp;
+  // (a take that makes the bits glow, TUNE.glowBlue: the list's blue cells glow too, from their own instance colour, and
+  // its off cells take the take's colour swap like the rows' cells)
+  let xm = mat('#ffffff');
+  if (TUNE.glowBlue) { const gk = TUNE.hotGlow ?? .45; xm = xm.clone(); xm.userData.glowBlue = gk;
+    xm.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\n if (vColor.b > .1 && vColor.b > vColor.r * 2.0) totalEmissiveRadiance += vColor.rgb * ' + gk.toFixed(3) + ';\n#endif'); };
+    xm.customProgramCacheKey = () => 'xcellsGlow' + gk; }
+  U.xcells = new THREE.InstancedMesh(__mCell(), xm, __mNXC * 8);
+  const tmp = new THREE.Object3D(), cOn = new THREE.Color(K.ON), cOff = new THREE.Color((TUNE.remap && TUNE.remap[K.OFF.toLowerCase()]) || K.OFF); U.tmp = tmp;
   for (let k = 0; k < __mNXC; k++) for (let j = 0; j < 8; j++) {
     const jb = 4 + k === __mJA ? __mJBITS[j] === '1' : ((k * 37 + j * 11 + (k >> 2)) % 5) < 2;
     tmp.position.set(__mMX(j), 10, __mMZ(4 + k)); tmp.updateMatrix(); U.xcells.setMatrixAt(k * 8 + j, tmp.matrix); U.xcells.setColorAt(k * 8 + j, jb ? cOn : cOff);
@@ -145,10 +151,15 @@ function build(p) {
   // the board's near edge: gold fingers (comment 220)
   const cf = pcbFingers(cw * .62, 34, 12, .7); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
   U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
-  // (TUNE.smd) a cluster of small parts on the board below the ALU, clear of its wires (R1's result runs along z 186)
-  if (TUNE.smd) { const pl = (k, x, z, rot) => { const sp = smdPart(k, TUNE.smdUnit ?? 7); if (rot) sp.rotation.y = Math.PI / 2; sp.position.set(x - cpu.position.x, 12, z - cpu.position.z); cpu.add(sp); };
-    for (const x of [462, 478, 494]) pl('cap', x, 166, true);
-    for (const z of [158, 174]) pl('res', 526, z, false); }
+  // (TUNE.smd; comment 257) a cluster of small parts just below the opcode table, right of the data bus's end and clear of
+  // the decoder's number wire (x 430), as the creator's close-up: two pairs of tiny resistors, three capacitors stacked,
+  // two bigger black parts standing across
+  if (TUNE.smd) { const U0 = TUNE.smdUnit ?? 7, pl = (k, u, x, z, rot) => { const sp = smdPart(k, u); if (rot) sp.rotation.y = Math.PI / 2; sp.position.set(x - cpu.position.x, 12, z - cpu.position.z); cpu.add(sp); };
+    for (const z of [-50, -41]) pl('res', U0 * .7, 474, z, false);
+    for (const z of [-50, -41]) pl('res', U0 * .8, 490, z, false);
+    for (const z of [-54, -45, -36]) pl('cap', U0 * .85, 509, z, false);
+    pl('ind', U0 * 1.15, 530, -45, true); pl('ind', U0 * 1.15, 547, -45, true);
+    pl('cap', U0 * .7, 566, -49, true); pl('res', U0 * .7, 576, -49, true); }
   const cuG = new THREE.Group(); cuG.position.set(__mCU.x0 + __mCU.w / 2 - cpu.position.x, 12, __mCU.z0 + __mCU.d / 2 - cpu.position.z); cpu.add(cuG);
   cuG.add(rbox(__mCU.w, 14, __mCU.d, '#232428', { r: 6, bevel: 1.2, side: '#18191b' }));
   const irw = rbox(266, __mPH, 62, K.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __mCU.w / 2, 14, 48 + 31 + 2 - __mCU.d / 2); cuG.add(irw);

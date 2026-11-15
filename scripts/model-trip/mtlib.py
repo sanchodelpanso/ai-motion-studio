@@ -348,6 +348,8 @@ def sunlit(cfg):
         nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
         bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = grain; bump.inputs["Distance"].default_value = .05
         nt.links.new(noise.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    if cfg.get("plaster") or cfg.get("pool"):
+        _floor_paint(paper, cfg)
     fl.data.materials.append(paper)
     k = cfg.get("key", {})
     y, p = math.radians(k.get("yaw", -125)), math.radians(k.get("pitch", 36))
@@ -382,7 +384,62 @@ def sunlit(cfg):
     w.use_nodes = True
     bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
     bg.inputs["Color"].default_value = lin(r.get("color", "#efe0c6")); bg.inputs["Strength"].default_value = r.get("strength", .55)
+    if r.get("glossy"):   # what glossy surfaces see of the room, brighter than the light it gives (the WebGL look's studio
+        # environment: a dark satin board reflects a lit room there, and came out black here)
+        nt = w.node_tree; out = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
+        g = nt.nodes.new("ShaderNodeBackground"); g.inputs["Color"].default_value = lin(r.get("glossy_color", "#f2ece4")); g.inputs["Strength"].default_value = r["glossy"]
+        lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Glossy Ray"], mx.inputs["Fac"]); nt.links.new(bg.outputs[0], mx.inputs[1]); nt.links.new(g.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
     return fl
+
+
+def _floor_paint(paper, cfg):
+    """The floor painted as the WebGL look paints its desk, in the world: plaster's cloudy mottle, fine trowel marks and
+    small dark pores (cfg.plaster, 0 … 1), and the window's pool (cfg.pool {rect: [x0, x1, z0, z1] in three.js units,
+    soft, shade, k}): full colour inside the rectangle, falling softly to colour × shade outside, by k."""
+    nt = paper.node_tree; N, L = nt.nodes, nt.links; bsdf = N["Principled BSDF"]
+    coord = N.new("ShaderNodeTexCoord")
+    col = N.new("ShaderNodeRGB"); col.outputs[0].default_value = lin(cfg.get("paper", "#e6dbc6")); out = col.outputs[0]
+    def mul(a, b):
+        m = N.new("ShaderNodeMix"); m.data_type = "RGBA"; m.blend_type = "MULTIPLY"; m.inputs["Factor"].default_value = 1
+        L.new(a, m.inputs[6]); L.new(b, m.inputs[7]); return m.outputs[2]
+    def gray(sock_val):   # a float socket as a grey colour
+        c = N.new("ShaderNodeCombineColor"); [L.new(sock_val, c.inputs[i]) for i in range(3)]; return c.outputs[0]
+    def math(op, a, b=None, v=None):
+        m = N.new("ShaderNodeMath"); m.operation = op
+        (L.new(a, m.inputs[0]) if not isinstance(a, (int, float)) else m.inputs[0].__setattr__("default_value", a))
+        if b is not None:
+            (L.new(b, m.inputs[1]) if not isinstance(b, (int, float)) else m.inputs[1].__setattr__("default_value", b))
+        return m.outputs[0]
+    pl = cfg.get("plaster", 0)
+    if pl:
+        n1 = N.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 1 / 340; n1.inputs["Detail"].default_value = 5; L.new(coord.outputs["Object"], n1.inputs["Vector"])
+        n2 = N.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 1 / 46; n2.inputs["Detail"].default_value = 4; L.new(coord.outputs["Object"], n2.inputs["Vector"])
+        m = math("ADD", math("MULTIPLY", math("SUBTRACT", n1.outputs["Fac"], .5), .32 * pl), math("MULTIPLY", math("SUBTRACT", n2.outputs["Fac"], .5), .12 * pl))
+        out = mul(out, gray(math("ADD", m, 1.0)))
+        vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 1 / 3.0; L.new(coord.outputs["Object"], vo.inputs["Vector"])
+        sep = N.new("ShaderNodeSeparateColor"); L.new(vo.outputs["Color"], sep.inputs[0])
+        pore = math("MULTIPLY", math("GREATER_THAN", sep.outputs[0], .986), math("LESS_THAN", vo.outputs["Distance"], .3))
+        out = mul(out, gray(math("SUBTRACT", 1.0, math("MULTIPLY", pore, .55 * pl))))
+    pool = cfg.get("pool")
+    if pool:
+        x0, x1, z0, z1 = pool["rect"]; s = pool.get("soft", 300)
+        sx = N.new("ShaderNodeSeparateXYZ"); L.new(coord.outputs["Object"], sx.inputs[0])
+        def edge(v, a, b, rising):   # a smooth step across [a, b]
+            mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; L.new(v, mr.inputs["Value"])
+            mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = (a, b)
+            mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = ((0, 1) if rising else (1, 0)); return mr.outputs["Result"]
+        # (three.js x is Blender x; three.js z is Blender -y)
+        zb = math("MULTIPLY", sx.outputs["Y"], -1.0)
+        lit = math("MULTIPLY", math("MULTIPLY", edge(sx.outputs["X"], x0 - s, x0 + s, True), edge(sx.outputs["X"], x1 - s, x1 + s, False)),
+                   math("MULTIPLY", edge(zb, z0 - s, z0 + s, True), edge(zb, z1 - s, z1 + s, False)))
+        sh = N.new("ShaderNodeRGB"); sh.outputs[0].default_value = lin(pool.get("shade", "#5c5248"))
+        dark = mul(out, sh.outputs[0])
+        mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"
+        L.new(math("SUBTRACT", 1.0, math("MULTIPLY", math("SUBTRACT", 1.0, lit), pool.get("k", .85))), mx.inputs["Factor"])
+        L.new(dark, mx.inputs[6]); L.new(out, mx.inputs[7]); out = mx.outputs[2]
+    L.new(out, bsdf.inputs["Base Color"])
 
 
 def finish(cfg):

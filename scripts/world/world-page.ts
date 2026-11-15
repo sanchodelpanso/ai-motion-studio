@@ -305,6 +305,36 @@ async function partExport(id: string, t: number) {
  * root's world matrix, its opacity and its named parts' matrices (each relative to its parent); and once, for a node
  * drawn by code (not a model with a .blend), its model as glTF (root at identity, names kept). three.js axes.
  */
+/**
+ * An instanced mesh coloured per instance (the memory list's cells) split into one instanced mesh per colour, each with
+ * its material in that colour: Blender's glTF importer drops instance colours, and every cell came out white. A
+ * material marked userData.glowBlue (a take that makes the bits glow) gives its blue copies that glow as emission. Each
+ * copy keeps the mesh's number (userData.vis), so Blender hides them together.
+ */
+function splitByInstanceColour(root: THREE.Object3D) {
+  const found: THREE.InstancedMesh[] = [];
+  root.traverse(n => { const im = n as THREE.InstancedMesh; if (im.isInstancedMesh && im.instanceColor && im.count > 0) found.push(im); });
+  const c = new THREE.Color(), m4 = new THREE.Matrix4();
+  for (const im of found) {
+    const groups = new Map<string, number[]>();
+    for (let i = 0; i < im.count; i++) { im.getColorAt(i, c); const k = c.getHexString(); if (!groups.has(k)) groups.set(k, []); groups.get(k)!.push(i); }
+    for (const [hex, idx] of groups) {
+      const tint = new THREE.Color('#' + hex), recolour = (x: THREE.Material) => {
+        const y = x.clone() as THREE.MeshStandardMaterial; if (y.color) y.color.multiply(tint);
+        const glow = x.userData.glowBlue as number | undefined;
+        if (glow && y.emissive && tint.b > .1 && tint.b > tint.r * 2) { y.emissive.copy(tint); y.emissiveIntensity = glow; }
+        return y;
+      };
+      const part = new THREE.InstancedMesh(im.geometry, Array.isArray(im.material) ? im.material.map(recolour) : recolour(im.material), idx.length);
+      idx.forEach((i, k) => { im.getMatrixAt(i, m4); part.setMatrixAt(k, m4); });
+      part.position.copy(im.position); part.quaternion.copy(im.quaternion); part.scale.copy(im.scale);
+      part.name = im.name; part.userData = { ...im.userData }; part.castShadow = im.castShadow; part.receiveShadow = im.receiveShadow;
+      im.parent!.add(part);
+    }
+    im.removeFromParent();
+  }
+}
+
 async function recordTake(times: number[]) {
   type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number>; hid?: number[] }[]; canvases?: Record<string, { i: number; url: string }[]> };
   const nodes: Record<string, Rec> = {}, camera: { m: number[]; fov: number; ortho: number; focus?: number }[] = [];
@@ -343,6 +373,7 @@ async function recordTake(times: number[]) {
           // copy shows them all), and the player's preview lamps left out: Cycles lights from the glowing traces themselves
           { let k = 0; copy.traverse(n => { if ((n as THREE.Mesh).isMesh) n.userData.vis = k++; });
             const lights: THREE.Object3D[] = []; copy.traverse(n => { if ((n as THREE.Light).isLight) lights.push(n); }); lights.forEach(n => n.removeFromParent()); }
+          splitByInstanceColour(copy);
           const own: THREE.Mesh[] = []; o.traverse(n => { if ((n as THREE.Mesh).isMesh) own.push(n as THREE.Mesh); }); (e as unknown as { meshes: THREE.Mesh[] }).meshes = own;
           e.glb = '';   // (filled below, after the frames: a code node's model is its first look)
           (e as unknown as { obj: THREE.Object3D }).obj = copy;

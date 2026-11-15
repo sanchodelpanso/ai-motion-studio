@@ -35,7 +35,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REC = json.load(open(os.path.join(DIR, "record.json")))
 # the board's own studio, when it has one (storyboards/motion/<board>/look/blender.json): its world, light, exposure and
 # finish, so a board whose look is turned from the library's renders in Blender the way it plays
-_lookfile = os.environ.get("BLENDER_LOOK") or os.path.join(ROOT, "storyboards", "motion", REC.get("board", ""), "look", "blender.json")
+# (a take with a look turn of its own has its own studio too, takes/<key>/blender.json: the board's dark take, say)
+_takefile = os.path.join(ROOT, "storyboards", "motion", REC.get("board", ""), "takes", REC.get("key", "") or "-", "blender.json")
+_lookfile = os.environ.get("BLENDER_LOOK") or (_takefile if os.path.exists(_takefile) else os.path.join(ROOT, "storyboards", "motion", REC.get("board", ""), "look", "blender.json"))
 LOOK = json.load(open(_lookfile)) if WORLD == "studio" and os.path.exists(_lookfile) else {}
 PALE = LOOK.get("pale", "#f3efe5")
 t0 = time.time()
@@ -120,12 +122,19 @@ for nid, n in REC["nodes"].items():
     vis = {}
     for o in new:
         if "vis" in o.keys():
-            vis[int(o["vis"])] = o
+            vis.setdefault(int(o["vis"]), []).append(o)   # (several: a mesh the recorder split by its instances' colours)
     # each material's own alpha, so a fade multiplies it (glass stays glass, a solid board stays solid at a = 1)
     for m in copies.values():
         bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
         if bsdf is not None:
             m["base_alpha"] = bsdf.inputs["Alpha"].default_value
+    # what glows as bright as it does in the player (its bloom there): a studio's emission factor on every glowing material
+    eb = LOOK.get("emission", 1.0)
+    if eb != 1.0:
+        for m in copies.values():
+            bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
+            if bsdf is not None and (bsdf.inputs["Emission Color"].links or max(bsdf.inputs["Emission Color"].default_value[:3]) > 1e-3):
+                bsdf.inputs["Emission Strength"].default_value *= eb
     built[nid] = {"root": root, "parts": parts, "mats": list(copies.values()), "all": new, "vis": vis}
     # pale: each material mixed toward matte paper (the same white as the kit's PALE), the mix keyed per frame
     if any((f.get("ch") or {}).get("pale", 0) > 0 for f in n["frames"]):
@@ -188,6 +197,12 @@ for i in range(len(REC["times"])):
     cam.matrix_world = cm
     cam.rotation_mode = "QUATERNION"
     key(cam, f)
+    if WORLD != "desk":   # the clip range kept to the view's depth, so prints laid a hair over a board do not fight it in
+        # EEVEE's depth buffer (0.5 … 200 000 lost labels 0.2 over the memory 3 000 away): from where the view meets the paper
+        eye, fwd = cm.translation, (cm.to_3x3() @ mtlib.Vector((0, 0, -1))).normalized()
+        dist = (-eye.z / fwd.z) if fwd.z < -1e-3 else eye.length
+        cam.data.clip_start, cam.data.clip_end = max(.05, dist * .01), max(2000.0, dist * 25)
+        cam.data.keyframe_insert("clip_start", frame=f); cam.data.keyframe_insert("clip_end", frame=f)
     if c["fov"]:
         cam.data.sensor_fit = "VERTICAL"; cam.data.angle = math.radians(c["fov"]); cam.data.keyframe_insert("lens", frame=f)
     if LOOK.get("dof") and c.get("focus") and LOOK["dof"].get("fstop"):   # sharp where the players' look was sharp
@@ -226,15 +241,16 @@ for i in range(len(REC["times"])):
                 key(o, f)
         a = st["a"]
         hidden = set(st.get("hid") or [])
-        vis_objs = set(b["vis"].values())
+        vis_objs = {o for os_ in b["vis"].values() for o in os_}
         for o in b["all"]:
             if o in vis_objs:
                 continue
             o.hide_render = a < .01
             o.keyframe_insert("hide_render", frame=f)
-        for k, o in b["vis"].items():
-            o.hide_render = a < .01 or k in hidden
-            o.keyframe_insert("hide_render", frame=f)
+        for k, os_ in b["vis"].items():
+            for o in os_:
+                o.hide_render = a < .01 or k in hidden
+                o.keyframe_insert("hide_render", frame=f)
         if any(s["a"] < .999 for s in fr):
             for m in b["mats"]:
                 bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None

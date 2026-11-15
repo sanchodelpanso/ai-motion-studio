@@ -1,0 +1,62 @@
+{
+  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it), matched to its WebGL look (look/patch.json): cream paper, one warm-white key from the left and behind (TUNE.sunYaw -55, sunPitch 36), the window's light painted on the paper in the world over the memory, processor and gates, a soft bloom on what glows. A take with a turn of its own has its own file beside it (takes/<key>/blender.json).",
+  "world": "sunlit",
+  "paper": "#ece7dc",
+  "pale": "#efe7d8",
+  "key": {
+    "yaw": -55,
+    "pitch": 36,
+    "strength": 3.0,
+    "angle": 5,
+    "color": "#fffaf0"
+  },
+  "room": {
+    "color": "#f3ead9",
+    "strength": 0.55,
+    "glossy": 0.9,
+    "glossy_color": "#f2ece4"
+  },
+  "softboxes": {
+    "key": [
+      0.5,
+      0.6
+    ],
+    "overhead": [
+      0.25,
+      1.0
+    ],
+    "strip": 0
+  },
+  "grain": 0.08,
+  "pool": {
+    "rect": [
+      -160,
+      1900,
+      420,
+      1330
+    ],
+    "soft": 170,
+    "shade": "#cfc3b0",
+    "k": 0.5
+  },
+  "emission": 1.5,
+  "exposure": {
+    "cycles": 0,
+    "eevee": 0
+  },
+  "view": "Khronos PBR Neutral",
+  "view_look": "None",
+  "finish": {
+    "bloom": {
+      "strength": 0.3,
+      "threshold": 1.0,
+      "size": 0.6
+    },
+    "vignette": {
+      "strength": 0.25,
+      "color": "#8a6a44",
+      "size": 1.0,
+      "blur": 0.22
+    }
+  }
+}
