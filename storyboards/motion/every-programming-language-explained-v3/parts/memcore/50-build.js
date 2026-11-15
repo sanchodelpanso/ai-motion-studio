@@ -121,6 +121,16 @@ function build(p) {
     }
     U.mcells.push(row);
   }
+  // ── chapter 3, scene 12: C's scratchpad and lockers on the same memory ──
+  // the scratchpad's cells: the free rows 0x04–0x0B, written by a running function, each cell in its own socket
+  U.scells = [];
+  for (let i = 4; i < 12; i++) { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mMX(j) - mx, 10, __mMZ(i) - mz); m.visible = false; mem.add(m); row.push(m); } U.scells.push(row); }
+  // the lockers: past DATA the plate runs on (lock), growing out of DATA's near edge and pushing the foot along, as the
+  // list did in scene 8: rows 0x10, 0x11, a fold, rows 0x406 … 0x40C, its print revealed row by row as the plate passes
+  { const lkG = new THREE.Group(); lkG.position.set(0, 0, __mZD + __mBD - mz); lkG.visible = false; mem.add(lkG); U.lkG = lkG;
+    U.lkBlk = __mBlock(mw, 10, 1, K.MEM, K.MEMS, false, false); U.lkBlk.material = [pcbSide(1), pcbTop(240, mw, __mLKD)]; lkG.add(U.lkBlk);
+    U.lktop = ink(mw - 4, __mLKD, __mLockDraw, { ppu: 8, lit: false, state: null }); U.lktop.position.set(0, 10.2, __mLKD / 2); U.lktop.material.depthWrite = false; lkG.add(U.lktop);
+    U.lkCells = [0, 1, 2, 3].map(r => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mMX(j) - mx, 10, __mLKZ(__mLK0 + r)); m.visible = false; lkG.add(m); row.push(m); } return row; }); }
   const ring28 = (col) => ink(28, 28, (c, W, H) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 4); c.stroke(); }, { ppu: 10, lit: false, state: 1 });
   // the two cells about to change, ringed thin (zoneRing)
   const ringThin = () => ink(28, 28, (c, W, H) => zoneRing(c, 2, 2, W - 4, H - 4, 4), { ppu: 10, lit: false, state: 1 });

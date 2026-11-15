@@ -65,9 +65,13 @@ function build(p) {
       const bl = (l - 4) / 3;
       f.names.forEach((nm, i) => {
         const z = (1 - i) * (bl + 2), b = rbox(w, f.h, bl, f.col, { r: 2, bevel: .6, side: f.side }); b.position.z = z; o.add(b);
+        // (scene 18, comment 328) the C++ block's own materials, so its face can turn red when the stale note brings it down
+        if (i === 1) { U.cppMats = []; b.traverse(m => { if (!m.isMesh) return; const all = (Array.isArray(m.material) ? m.material : [m.material]).map(x => x.clone()); m.material = all.length === 1 ? all[0] : all; (all.length > 1 ? all.slice(1) : all).forEach(x => { if (x.color) U.cppMats.push({ m: x, base: x.color.clone() }); }); }); }
         const n = __tFace(bl * .8, f.h * .8, __tName(nm, f.ink, f.h * .5)); n.position.set(w / 2 + .08, f.h / 2, z); o.add(n);
         // (comment 285) the C block's own ring (next): the next floor up from assembly, alone
         if (i === 0) { const cr = __tRing(w, bl, f.h + .4, P.signal); cr.position.z = z; cr.visible = false; o.add(cr); U.cRing = cr; }
+        // (scene 11) hit: a ring of the same light leaving the C block's top edge, rising, spreading a little and fading (clear of the name on its face), on its own see-through copy
+        if (i === 0) { const hr = __tRing(w, bl, f.h + .4, P.signal); hr.position.z = z; hr.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; m.material.depthWrite = false; m.castShadow = false; m.userData.flat = true; } }); hr.visible = false; o.add(hr); U.cHit = hr; }
       });
     } else {
       const glass = new THREE.Mesh(new THREE.BoxGeometry(w, f.h, l).translate(0, f.h / 2, 0), new THREE.MeshStandardMaterial({ color: new THREE.Color('#fbf8ef'), transparent: true, opacity: .34, depthWrite: false, roughness: .35, metalness: 0 }));
@@ -97,7 +101,7 @@ function build(p) {
   g.userData = U;
   return g;
 }
-function update(g, p, ch) {
+function update(g, p, ch, x) {
   const U = g.userData, built = Math.max(0, ch.built ?? 8), lit = ch.lit ?? -1;
   U.items.forEach((it, i) => {
     const k = Math.max(0, Math.min(1, (built - i) / .9));
@@ -107,5 +111,11 @@ function update(g, p, ch) {
   });
   for (const r of U.rings) r.ring.visible = lit >= r.at;
   if (U.cRing) U.cRing.visible = (ch.next ?? 0) > .5 && !U.rings[2].ring.visible;
+  const hit = Math.max(0, Math.min(1, ch.hit ?? 0));
+  if (U.cHit) { U.cHit.visible = hit > .002 && hit < .998; const sc = 1 + .15 * ease(hit), op = (1 - hit) * Math.min(1, hit * 6); U.cHit.scale.set(sc, 1, sc); U.cHit.position.y = 5 * ease(hit); U.cHit.traverse(m => { if (m.isMesh) m.material.opacity = op; }); }
+  // fault 0 → 1: the C++ block's own face turns red and blinks slowly (the stale note brought it down); (comment 337) its
+  // sides only, a muted red: its top lies under the glass floors, which showed the red through them as a glow
+  const fl = Math.max(0, Math.min(1, ch.fault ?? 0));
+  if (U.cppMats) { const t = Number(x?.t ?? 0), k = fl * (.72 + .28 * Math.cos(t * Math.PI * 2 / 1.4)), red = new THREE.Color('#c4323b'); U.cppMats.forEach(q => { q.m.color.copy(q.base).lerp(red, Math.round(k * 24) / 24); }); }
   const gk = Math.max(0, Math.min(1, ch.gpu ?? 1)); U.gpu.visible = gk > .001; U.gpu.scale.y = Math.max(.001, ease(gk));
 }

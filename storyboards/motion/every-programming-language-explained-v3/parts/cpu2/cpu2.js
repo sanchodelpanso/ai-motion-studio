@@ -9,9 +9,14 @@
 // (from .48), in red. alarm 0 → n (comment 286, the creator: no red outline, the cells' white turned
 // red and blinking, like an alert): the noise fields and the JUMP row read wrong are filled red, white words on them,
 // blinking once per whole step of alarm (bright at each whole number).
+// Chapter 3 (scene 10): link 0 → 1 a gold trace draws out from its far edge (where the compiler's X86 exit ends) across
+// the board and up onto the control unit, beside the instruction register; good 0 → 1 the compiler's row for this family
+// (ADD R1 1 in its own cells, ●○ 01 0001) rides in along it, each register cell is written again (the one that differs
+// turns over), the decoder's red tapes slide out below as green ones slide in from above (ADD, R1, 1: right), the JUMP
+// row's red eases off and its ADD row (●○) is outlined.
 const __xK = { ON: '#2c54c6', OFF: '#060607', OFFP: '#4e4e4e', LT: '#e6e8ec', LTS: '#8a9098', DIM: '#b9bec6', RED: '#d0402c', LED: '#ff6a3d', GOLD: '#c9a24e', IRW: '#2f3438', CREAMS: '#d9ccad' };
 const __xOPC = [['01', 'LOAD'], ['10', 'ADD'], ['00', 'STORE'], ['11', 'JUMP']];
-const __xBITS = '11010001', __xPERM = [3, 6, 0, 5, 1, 7, 2, 4];
+const __xBITS = '11010001', __xGOOD = '10010001', __xGRN = '#3f9a5a', __xENTRY = -144, __xPERM = [3, 6, 0, 5, 1, 7, 2, 4];
 const __xFIELD = [[0, 2, '#ec6240'], [2, 4, '#c9a24e'], [4, 8, '#2c54c6']];
 // the control unit's panel: 580 × 200 at (10, -135); its print units from its far-left corner (+2 inset)
 const __xCU = { x: 10, z: -135, w: 580, d: 200 }, __xRG = { x: -160, z: 115, w: 240, d: 240 };
@@ -39,22 +44,33 @@ function __xCUDraw(c, W, H, s) {
   txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
   // the fields' colour bars, as the phone's decoder has them
   __xFIELD.forEach(([a, b, col], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, q = P2['f' + k];
-    c.fillStyle = s.red ? __xK.RED : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill(); });
+    c.fillStyle = s.red ? __xMix(col, __xK.RED, Math.min(1, +s.red)) : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill(); });
   if (s.hi > .01) { const q = P2.op; c.save(); c.globalAlpha = Math.min(1, s.hi); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
   if (s.pc > .01) { const q = P2.pc; c.save(); c.globalAlpha = Math.min(1, s.pc); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
 }
 function __xOpDraw(c, W, H, s) {
   s = s || {};
   __xOPC.forEach(([b, w], i) => {
-    const y = 18 + i * 34, on = s.op === i;
+    const y = 18 + i * 34, on = s.op === i, on2 = s.op2 === i && s.a2 > .01;
+    if (on2) { c.save(); c.globalAlpha = Math.min(1, s.a2); zoneRing(c, 5, y - 14, W - 10, 28, 5); c.restore(); }
     // (comment 284) a row read wrong is marked red: the phone's ADD cells (●●) are this family's JUMP; (comment 286) filled
     // red and blinking, never outlined
     if (on && s.a > .01) { c.save(); c.globalAlpha = Math.min(1, s.a); if (s.red) { c.beginPath(); c.roundRect(5, y - 14, W - 10, 28, 5); c.fillStyle = __xAlarm(s.bl ?? 1); c.fill(); } else zoneRing(c, 5, y - 14, W - 10, 28, 5); c.restore(); }
     // (comment 289, the creator: "blue on red is not matching") on the red fill the cells are white (a 1) or hollow (a 0)
     const onRed = on && s.red && s.a > .5;
     for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(12 + j * 18, y - 7, 14, 14, 3); c.fillStyle = onRed ? (b[j] === '1' ? '#ffffff' : 'rgba(255,255,255,.18)') : b[j] === '1' ? __xK.ON : __xK.OFFP; c.fill(); c.lineWidth = 1; c.strokeStyle = onRed ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.28)'; c.stroke(); }
-    txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on && s.a > .5 ? (s.red ? '#ffffff' : __xK.LT) : __xK.DIM, base: 'middle', track: .06 });
+    txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on && s.a > .5 ? (s.red ? '#ffffff' : __xK.LT) : on2 && s.a2 > .5 ? __xK.LT : __xK.DIM, base: 'middle', track: .06 });
   });
+}
+// a tape that changes face with its value (good): the old value on its face slides out below, the new on its own face
+// in from above, a translate (the look's tapeDraw, two faces)
+function __xTape2(c, W, H, s) {
+  s = s || {}; const r = Math.min(W, H) * .2, k = s.k || 0, e = k * k * (3 - 2 * k);
+  c.save(); rr(c, 0, 0, W, H, r); c.clip();
+  const put = (v, face, col, dy) => { c.fillStyle = face; c.fillRect(0, dy, W, H); if (v) txt(c, v, W / 2, H / 2 + 1 + dy, s.size ?? H * .55, { font: 'cond', weight: 800, col, align: 'center', base: 'middle', max: W - 10 }); };
+  put(s.prev, s.faceP, '#ffffff', H * e); put(s.v, s.face, '#ffffff', H * e - H);
+  c.restore();
+  c.save(); rr(c, 0, 0, W, H, r); c.lineWidth = Math.max(.35, H * .03); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); c.restore();
 }
 function __xRegDraw(c) {
   txt(c, 'REGISTERS', 12, 18, 15, { font: 'cond', weight: 800, col: __xK.LT, base: 'middle', track: .18 });
@@ -125,7 +141,7 @@ function build(p) {
   const cuG = new THREE.Group(); cuG.position.set(__xCU.x, 12, __xCU.z); body.add(cuG);
   const cuBox = pocketBox(__xCU.w, 14, __xCU.d, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets: __xCUPockets() }); cuG.add(cuBox);
   U.pk = {};
-  for (const q of __xCUPockets()) U.pk[q.key] = q.key === 'op' ? pocketInk(cuBox, q, __xOpDraw, { gap: 0 }) : pocketInk(cuBox, q, tapeDraw, { gap: 3 });
+  for (const q of __xCUPockets()) U.pk[q.key] = q.key === 'op' ? pocketInk(cuBox, q, __xOpDraw, { gap: 0 }) : pocketInk(cuBox, q, (c, W, H, st) => (st && st.two ? __xTape2 : tapeDraw)(c, W, H, st), { gap: 3 });
   const irw = rbox(266, 4, 62, __xK.IRW, { r: 5, bevel: .6 }); irw.position.set(148 + 133 + 2 - __xCU.w / 2, 14, 48 + 31 + 2 - __xCU.d / 2); cuG.add(irw);
   U.cutop = ink(__xCU.w - 4, __xCU.d - 4, __xCUDraw, { ppu: 8, lit: false, state: null }); U.cutop.position.y = 14.2; U.cutop.material.depthWrite = false; cuG.add(U.cutop);
   const cellG = __shared('xcell', () => rbox(22, 5, 22, '#060607', { r: 2, bevel: .6 }).geometry);
@@ -147,6 +163,12 @@ function build(p) {
   // the ride: from the rail at the row read, along the bus, onto the board, up into the register
   const ridePts = [...path.map(q => [q[0], 1.6, q[2]]), [-299, 12.6, -20], [111, 12.6, -20], [111, 12.6, -36], [111, 26.6, -36], [111, 26.6, -118]];
   U.ride = __xRide(body, ridePts, 2.2);
+  // (chapter 3) the entry from the compiler's X86 exit: from the far edge along the board, up the control unit's back
+  // face and onto it, in the gap between the program counter's pocket and the register's pane (drawn out by link)
+  const ex = Number.isFinite(Number(p.entry)) ? Number(p.entry) : __xENTRY;
+  const ePts = [[ex, 12.6, -255], [ex, 12.6, -235.4], [ex, 26.6, -235.4], [ex, 26.6, -154]];
+  U.entry = __xPath(body, ePts, 3); U.entry.forEach(m => { m.visible = false; });
+  U.eRide = __xRide(body, ePts, 2.2);
   U.lamp = new THREE.PointLight(__xK.LED, 0, 95, 2); U.lamp.castShadow = false; body.add(U.lamp);
   body.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = U;
@@ -158,18 +180,30 @@ function update(g, p, ch) {
   // rail over the first half of rise, then the board grows up from nothing where it stands, its top printed as it grows
   { const e = __xE(__xW(rise, .38, 1)); U.body.scale.setScalar(Math.max(.001, e)); U.body.visible = e > .004; g.visible = rise > .002;
     U.bus.forEach(t => __xDraw(t, __xE(__xW(rise, 0, .55)))); }
-  const at = __xLight(U.ride, __xE(__xW(feed, 0, .78)), 1 - __xW(feed, .8, 1));
-  U.lamp.intensity = feed > 0 && feed < .8 && at ? (TUNE.lampIm ?? 1300) : 0; if (at) U.lamp.position.set(at[0], at[1] + 10, at[2]);
+  const link = __xC(ch.link ?? 0), good = __xC(ch.good ?? 0);
+  __xDraw(U.entry, __xE(link));
+  const at0 = __xLight(U.ride, __xE(__xW(feed, 0, .78)), 1 - __xW(feed, .8, 1));
+  const at1 = __xLight(U.eRide, __xE(__xW(good, 0, .4)), 1 - __xW(good, .44, .6));
+  const at = feed > 0 && feed < .8 ? at0 : good > 0 && good < .44 ? at1 : null;
+  U.lamp.intensity = at ? (TUNE.lampIm ?? 1300) : 0; if (at) U.lamp.position.set(at[0], at[1] + 10, at[2]);
   // the register's cells fill left to right as the ride reaches it
   U.ir.forEach((m, j) => { const k = __xE(__xW(feed, .74 + j * .03, .8 + j * .03)); m.visible = k > .002; if (m.visible) { m.material = mat(__xBITS[j] === '1' ? __xK.ON : __xK.OFF); m.scale.y = Math.max(.001, k); } });
+  // (good) each cell written again in turn, left to right: a small rise as it takes the new value (the one that differs
+  // turns over at the top), never emptied
+  if (good > .38) U.ir.forEach((m, j) => { const k = __xW(good, .38 + j * .025, .46 + j * .025), b = k >= .5 ? __xGOOD : __xBITS; m.visible = true; m.material = mat(b[j] === '1' ? __xK.ON : __xK.OFF); m.scale.y = 1 + .7 * Math.sin(Math.PI * k); });
   // the decoder reads noise
   const noise = dec > .48, nk = __xW(dec, .48, .62);
   const vals = noise ? ['#%&?', '??', '#?'] : ['', '', ''];
   const bl = Math.round((.5 + .5 * Math.cos(2 * Math.PI * (ch.alarm ?? 0))) * 10) / 10;
-  for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: vals[k], prev: '', k: nk < 1 ? Math.round(nk * 20) / 20 : 0, face: noise ? __xAlarm(bl) : null, size: 20, col: noise ? '#ffffff' : null });
+  // (good) the noise slides out below, the right fields slide in from above, green
+  const gv = ['ADD', 'R1', '1'], gk = [0, 1, 2].map(i => Math.round(__xW(good, .5 + i * .1, .64 + i * .1) * 20) / 20);
+  for (let k = 0; k < 3; k++) {
+    if (good > .5 && noise) { reink(U.pk['f' + k], gk[k] >= 1 ? { v: gv[k], face: __xGRN, size: 20, col: '#ffffff' } : { two: 1, prev: vals[k], v: gv[k], k: gk[k], faceP: __xAlarm(bl), face: __xGRN, size: 20 }); continue; }
+    reink(U.pk['f' + k], { v: vals[k], prev: '', k: nk < 1 ? Math.round(nk * 20) / 20 : 0, face: noise ? __xAlarm(bl) : null, size: 20, col: noise ? '#ffffff' : null });
+  }
   reink(U.pk.pc, { v: feed > .02 ? '0x01' : '', paper: feed > .02, size: 27 });
   // (comment 284) no row of this table is marked until the decoder reads noise: then its JUMP row (●●, the cells the phone
   // reads as ADD) rings red, as the decoder reads noise
-  { const jr = __xW(dec, .6, .75); reink(U.pk.op, { op: jr > .01 ? 3 : -1, a: Math.round(jr * 10) / 10, red: jr > .01, bl }); }
-  reink(U.cutop, { hi: Math.round(hi * 10) / 10, red: Math.round(__xW(dec, .6, .75) * 10) / 10, pc: feed > .02 && feed < .3 ? 1 : 0 });
+  { const jr = __xW(dec, .6, .75) * (1 - __xW(good, .55, .7)), a2 = __xW(good, .62, .77); reink(U.pk.op, { op: jr > .01 ? 3 : -1, a: Math.round(jr * 10) / 10, red: jr > .01, bl, op2: a2 > .01 ? 1 : -1, a2: Math.round(a2 * 10) / 10 }); }
+  reink(U.cutop, { hi: Math.round(hi * 10) / 10, red: Math.round(__xW(dec, .6, .75) * (1 - __xW(good, .55, .75)) * 10) / 10, pc: feed > .02 && feed < .3 ? 1 : 0 });
 }

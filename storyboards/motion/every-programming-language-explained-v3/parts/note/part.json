@@ -1,20 +1,49 @@
 {
  "$name": "note",
- "about": "The note: a pointer, a slip of paper with an address and a line to the block it points at; dashed when stale, red when it does harm; a +1 chip can travel along it.",
- "size": [44,22],
+ "about": "The note: a pointer, one picture kept all video. A slip of paper lying on the desk (a plain flat face) with the address large in DM Mono, POINTER above it once named (ptr), and one thin line from its edge to the row it points at, ending in a small hollow ring: dark ink with a cream halo, the same width on screen at any distance. on: it slides in along the paper from outside the frame, then its line draws; stale: the line dashed; harm: solid red, the address red; kept: green; send: a pulse of the like's light runs along the line; count: a badge.",
+ "size": [170,92],
  "params": {
-  "address": {"kind":"text","default":"45"},
-  "to": {"kind":"list","default":[80,0],"about":"[x, z] from its middle where its line ends"},
-  "w": {"kind":"number","default":72},
-  "d": {"kind":"number","default":36},
-  "turn": {"kind":"number","default":0.06,"about":"how far the slip is turned (radians)"}
+  "address": {"kind":"text","default":"0x408"},
+  "to": {
+   "kind": "list",
+   "default": [-200,10,0],
+   "about": "[x, y, z] from its middle where its line ends (on the row it points at); [x, z] lies on the paper"
+  },
+  "from": {"kind":"list","default":[700,0],"about":"[x, z] from its place where it slides in from (outside the frame)"},
+  "w": {"kind":"number","default":170},
+  "d": {"kind":"number","default":92},
+  "turn": {"kind":"number","default":0.05,"about":"how far the slip is turned once settled (radians)"},
+  "via": {
+   "kind": "list",
+   "default": [],
+   "about": "[x, z] from its place: a waypoint its slide curves through (the curve's control point), to round a board's corner; empty: straight"
+  },
+  "turn0": {
+   "kind": "number",
+   "default": "",
+   "about": "its turn where its slide starts (radians): a copy starting under the note it copies takes that note's turn; empty: turn + .22"
+  }
  },
  "channels": {
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 it slides in along the paper from `from`, settling with a small turn (to .75), then its line draws to the row"
+  },
+  "ptr": {"kind":"progress","default":0,"about":"0 → 1 POINTER printed above the address"},
   "kept": {"kind":"number","default":0,"about":"over 0.5 its line green: the collector found the block reachable"},
   "count": {"kind":"number","default":-1,"about":"Swift's count of the notes reaching the block, a badge (-1 none)"},
-  "stale": {"kind":"number","default":0,"about":"over 0.5 its line dashed"},
-  "harm": {"kind":"number","default":0,"about":"over 0.5 its line solid red"},
-  "send": {"kind":"number","default":0,"about":"a +1 chip along the line, 0 → 1"}
+  "stale": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the solid line hands over to dashes over the clip's frames (the locker it points at was handed back)"
+  },
+  "harm": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the line hands over to solid red (from dashes or ink), its address red past .5"
+  },
+  "send": {"kind":"number","default":0,"about":"0 → 1 a pulse of the like's light runs along its line to the row"}
  },
  "code": {"file":"parts/note/note.js"},
  "made": {"by":"hand","at":1794436413434}

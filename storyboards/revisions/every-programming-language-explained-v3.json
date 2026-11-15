@@ -20844,6 +20844,832 @@
           "after": "The black memory board (the kit's PCB) with its three blank chips (left) and the CPU (right) opens into the desk: one linear memory at the left (PROGRAM sage on top, quiet free rows, DATA charcoal below, every cell a clean block, $likes = 41 at 0x0D), the CPU's block diagram at the right (control unit above, registers lower left, the gate cascade as the ALU lower right, gold wires between them), the address and data buses on the paper between them joining a rail along the memory's edge, their names just below each bus. Everything that moves rides a wire and lights it. One thing lit coral at a time. Isometric three-quarter, long lens; the camera eases back once with the memory and once with the CPU, holds through lap 1, moves in on the CPU for the ADD and back out for the STORE, and pulls back centred on \"Every\" with the MACHINE CODE tag, the memory and the CPU inside the frame."
         }
       ]
+    },
+    {
+      "n": 80,
+      "parent": 79,
+      "at": 1794763560559,
+      "author": "creator",
+      "note": "From the chat: Brought in line with the take write-once@ch as staged: the compiler is now the PCB-kit machine behind the memory and both processors, fed by the C card, with ARM and X86 banks and exits.",
+      "scenes": [
+        "write-once"
+      ],
+      "changes": [
+        {
+          "scene": "write-once",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"nineteen\": A callout flat to the screen: the C logo, Bell Labs, 1972.",
+            "5.5s On \"once,\": A C card in front of the phone: likes = likes + 1;",
+            "9.6s On \"compiler\": The compiler prints on the paper as a flat mechanism: the line enters at the left, is cut into pieces, hung as a tree, flattened into steps.",
+            "13.7s On \"exact\": Two exits: one writes Arm cells into chapter 2's memory, its PROGRAM rows 0x00–0x02 (LOAD, ADD, STORE), read by the phone's CPU; the other feeds x86 cells along the paper to the other family's control unit, scene 9's flat drawing, whose decoder now reads ADD R1 1, green, not noise."
+          ],
+          "after": [
+            "0.0s Chapter 2's last frame, the stack with C ringed. On \"nineteen\": a C tag (logo, BELL LABS · 1972) swings in beside the tower's C block; the camera pushes in slowly.",
+            "4.5s On \"offered\": the camera crosses the desk to where the C card grows in place; on \"Write\" the line types itself, likes = likes + 1; on \"algebra\" it is outlined.",
+            "10.9s On \"compiler\": the compiler grows in place against the card's edge, its two exits drawing out along the paper. On \"breaks\": ticks cut the line, it rides in and = lands; on \"tree\" likes, +, likes, 1 land down lit branches.",
+            "14.2s On \"outputs\": LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D land on the STEPS tapes in turn; on \"exact switch patterns\" the X86 and ARM banks fill with different cells, row by row.",
+            "16.4s On \"for whatever chip\": the camera pulls back over the memory and both CPUs. ARM rows ride down to the memory (PROGRAM rows ringed in turn); the X86 row rides to the other CPU, its red noise sliding out as green ADD R1 1 slides in."
+          ]
+        },
+        {
+          "scene": "write-once",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"nineteen\": A callout flat to the screen: the C logo, Bell Labs, 1972.",
+              {
+                "part": "p1001"
+              }
+            ],
+            [
+              5.506,
+              "On \"once,\": A C card in front of the phone: likes = likes + 1;",
+              {
+                "part": "p1002"
+              }
+            ],
+            [
+              9.615,
+              "On \"compiler\": The compiler prints on the paper as a flat mechanism: the line enters at the left, is cut into pieces, hung as a tree, flattened into steps.",
+              {
+                "part": "p1003"
+              }
+            ],
+            [
+              13.714,
+              "On \"exact\": Two exits: one writes Arm cells into chapter 2's memory, its PROGRAM rows 0x00–0x02 (LOAD, ADD, STORE), read by the phone's CPU; the other feeds x86 cells along the paper to the other family's control unit, scene 9's flat drawing, whose decoder now reads ADD R1 1, green, not noise.",
+              {
+                "part": "p1003"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Chapter 2's last frame, the stack with C ringed. On \"nineteen\": a C tag (logo, BELL LABS · 1972) swings in beside the tower's C block; the camera pushes in slowly."
+            ],
+            [
+              4.5,
+              "On \"offered\": the camera crosses the desk to where the C card grows in place; on \"Write\" the line types itself, likes = likes + 1; on \"algebra\" it is outlined."
+            ],
+            [
+              10.9,
+              "On \"compiler\": the compiler grows in place against the card's edge, its two exits drawing out along the paper. On \"breaks\": ticks cut the line, it rides in and = lands; on \"tree\" likes, +, likes, 1 land down lit branches."
+            ],
+            [
+              14.2,
+              "On \"outputs\": LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D land on the STEPS tapes in turn; on \"exact switch patterns\" the X86 and ARM banks fill with different cells, row by row."
+            ],
+            [
+              16.4,
+              "On \"for whatever chip\": the camera pulls back over the memory and both CPUs. ARM rows ride down to the memory (PROGRAM rows ringed in turn); the X86 row rides to the other CPU, its red noise sliding out as green ADD R1 1 slides in."
+            ]
+          ]
+        },
+        {
+          "scene": "write-once",
+          "field": "composition",
+          "before": "The compiler across the front of the desk, square to the camera, its stages large; the card at its left, the exits running off right.",
+          "after": "The stack first; then the C card large; the card and the compiler's tree; the steps and the two banks large; finally the compiler's banks at the top, the memory and both processors below, the X86 exit running across to the right."
+        },
+        {
+          "scene": "write-once",
+          "field": "assumes",
+          "before": [
+            "Two chip families: the phone's CPU and the other family's control unit drawn flat beside chapter 2's memory (scene 9)",
+            "Chapter 2's memory: PROGRAM rows 0x00–0x02, $likes at 0x0D"
+          ],
+          "after": [
+            "The stack (tower) with C ringed, as chapter 2 ends",
+            "Chapter 2's memory and CPU (PROGRAM 0x00–0x02, $likes at 0x0D) and the other family's processor, whose decoder read noise (scene 9)"
+          ]
+        },
+        {
+          "scene": "write-once",
+          "field": "establishes",
+          "before": [
+            "C (1972, Bell Labs)",
+            "The compiler: line → pieces → tree → steps → cells, one exit per chip family"
+          ],
+          "after": [
+            "C (1972, Bell Labs)",
+            "The C card",
+            "The compiler: line → tree → steps → cells, one bank and exit per chip family (ARM to the memory, X86 to the other processor)"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 81,
+      "parent": 80,
+      "at": 1794766312990,
+      "author": "creator",
+      "note": "From the chat: Scene 11 staged by hand in write-once@ch: the plan now says what it shows (the touch drops into the C floor of the stack, not the opened phone; Linux, Windows and macOS as named, no Android).",
+      "scenes": [
+        "under-your-thumb"
+      ],
+      "changes": [
+        {
+          "scene": "under-your-thumb",
+          "field": "visuals",
+          "before": [
+            "1.6s On \"core\": On the standing display layer, the touch trace lights where the like was pressed and runs onto the logic board, into the lowest software layer: a callout, Kernel · written in C.",
+            "9.1s On \"Linux,\": The logos of Linux, Windows, Apple and Android line up under the kernel callout, one on each name.",
+            "12.6s On \"nothing\": The camera turns to chapter 2's memory and CPU, the memory's hex addresses square enough to read.",
+            "16.0s On \"memory.\": The hex addresses down the memory's left light one after another, 0x00 to 0x0F: every row has a plain address; $likes at 0x0D holds the like count, 42."
+          ],
+          "after": [
+            "0.1s On \"C\": the camera leaves the memory and both processors and travels back to the stack, the phone lying on its top (2 s); the ARM and X86 tags fade with the move.",
+            "6.0s On \"thumb\": two coral rings spread from the like button on the phone's screen; a pulse of the like's light drops from it through the glass floors into the C block, which sends up a coral ring.",
+            "7.8s On \"written\": a KERNEL tag with C's logo swings in, its leader on the C block's face.",
+            "10.1s On \"Linux,\", \"Windows,\" and \"macOS.\": their tags stack above KERNEL, one on each name, by their logos.",
+            "13.6s On \"fast,\": the tags fade as the camera travels (2.4 s) to chapter 2's memory and CPU, both whole in the frame.",
+            "16.6s On \"memory.\": a thin light outline steps down the memory's hex addresses, 0x00 to 0x0F, lighting each one it passes (the free rows' dim ones too); $likes = 42 stays at 0x0D."
+          ]
+        },
+        {
+          "scene": "under-your-thumb",
+          "field": "beats",
+          "before": [
+            [
+              1.6,
+              "On \"core\": On the standing display layer, the touch trace lights where the like was pressed and runs onto the logic board, into the lowest software layer: a callout, Kernel · written in C."
+            ],
+            [
+              9.1,
+              "On \"Linux,\": The logos of Linux, Windows, Apple and Android line up under the kernel callout, one on each name."
+            ],
+            [
+              12.6,
+              "On \"nothing\": The camera turns to chapter 2's memory and CPU, the memory's hex addresses square enough to read."
+            ],
+            [
+              16,
+              "On \"memory.\": The hex addresses down the memory's left light one after another, 0x00 to 0x0F: every row has a plain address; $likes at 0x0D holds the like count, 42."
+            ]
+          ],
+          "after": [
+            [
+              0.1,
+              "On \"C\": the camera leaves the memory and both processors and travels back to the stack, the phone lying on its top (2 s); the ARM and X86 tags fade with the move."
+            ],
+            [
+              6,
+              "On \"thumb\": two coral rings spread from the like button on the phone's screen; a pulse of the like's light drops from it through the glass floors into the C block, which sends up a coral ring."
+            ],
+            [
+              7.8,
+              "On \"written\": a KERNEL tag with C's logo swings in, its leader on the C block's face."
+            ],
+            [
+              10.1,
+              "On \"Linux,\", \"Windows,\" and \"macOS.\": their tags stack above KERNEL, one on each name, by their logos."
+            ],
+            [
+              13.6,
+              "On \"fast,\": the tags fade as the camera travels (2.4 s) to chapter 2's memory and CPU, both whole in the frame."
+            ],
+            [
+              16.6,
+              "On \"memory.\": a thin light outline steps down the memory's hex addresses, 0x00 to 0x0F, lighting each one it passes (the free rows' dim ones too); $likes = 42 stays at 0x0D."
+            ]
+          ]
+        },
+        {
+          "scene": "under-your-thumb",
+          "field": "composition",
+          "before": "The display and board layers large with the callout in the open paper beside them; the logos in one row, flat to the screen. At the end, chapter 2's memory fills the frame, its hex addresses large enough to read on a phone.",
+          "after": "The stack centre-left with the phone lying on its top; the tags stacked in the open paper to its left (LINUX, WINDOWS, MACOS, then KERNEL at the foot, pointing at the C block); the compiler's words kept out of the frame. At the end, chapter 2's memory and CPU whole in the frame, the memory's addresses lit."
+        },
+        {
+          "scene": "under-your-thumb",
+          "field": "assumes",
+          "before": [
+            "C",
+            "The phone's layers",
+            "Chapter 2's memory and CPU (hex addresses, $likes at 0x0D)"
+          ],
+          "after": [
+            "C",
+            "The stack, the phone lying on its top (chapter 2's end)",
+            "Chapter 2's memory and CPU (hex addresses, $likes at 0x0D)"
+          ]
+        },
+        {
+          "scene": "under-your-thumb",
+          "field": "establishes",
+          "before": [
+            "Operating system kernels are written in C",
+            "C hides nothing, including memory"
+          ],
+          "after": [
+            "Operating system kernels are written in C: your phone's, Linux, Windows, macOS",
+            "C hides nothing, including memory: every row has a plain address"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "parent": 81,
+      "at": 1794767507693,
+      "author": "creator",
+      "note": "From the chat: Bring scene 12's plan in line with how it is staged in write-once@ch.",
+      "scenes": [
+        "scratchpad-lockers"
+      ],
+      "changes": [
+        {
+          "scene": "scratchpad-lockers",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"scratchpad\": Chapter 2's memory: the free rows under PROGRAM, 0x04–0x0B, marked SCRATCHPAD on their block; below DATA the list runs on, its long run marked LOCKERS.",
+            "4.1s On \"wipes\": The tap's working values ride the data bus and rail into the scratchpad rows, their cells coral; as the step ends every cell drops to slate; the like would vanish with them.",
+            "14.1s On \"locker,\": The program asks for a locker: past a fold in the list, rows from 0x408 slide into view and ring coral, and the like's cells ride the bus and rail into them.",
+            "16.7s On \"note\": A paper note, a pointer, slides out onto the open paper with 0x408 written on it, a thin pale line from it to row 0x408."
+          ],
+          "after": [
+            "0.0s Chapter 2's memory and CPU, whole, as scene 11 leaves them. On \"runs\": the function's working values land in the free rows 0x04–0x0B one row after another, each a coral signal from the registers along the data bus and down the rail, the row's cells dropping in (0x06 holds 42).",
+            "2.5s On \"scratchpad\": SCRATCHPAD names the free rows in the region strip and a thin light outline goes round them.",
+            "5.2s On \"wipes\": the step ends: the counter's tape slides 0x01 → 0x02 and the scratchpad's cells shrink into their sockets, top to bottom; the outline eases off on \"step\".",
+            "8.5s On \"So\": the camera pulls back and down to take in the paper below the memory; on \"like\" R1 (42) is outlined.",
+            "12.1s On \"long-term\": past DATA the plate runs on, pushing its foot and the rail along: rows 0x10, 0x11, a fold, rows 0x406–0x40C; LOCKERS names the run.",
+            "14.5s On \"ask\": an address signal rides the address bus and down the rail to row 0x408; on \"locker,\" rows 0x408–0x40B are outlined; the like rides the data bus and the rail into them: 42, 0, 0, 0; R1's outline eases off.",
+            "16.8s On \"hands\": a paper note slides in along the paper from the right, 0x408 on it, and settles below the CPU; its thin line draws to row 0x408, ending in a small ring.",
+            "18.5s On \"address\": the row's own address 0x408 is outlined, the same address as the note's."
+          ]
+        },
+        {
+          "scene": "scratchpad-lockers",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"scratchpad\": Chapter 2's memory: the free rows under PROGRAM, 0x04–0x0B, marked SCRATCHPAD on their block; below DATA the list runs on, its long run marked LOCKERS."
+            ],
+            [
+              4.1,
+              "On \"wipes\": The tap's working values ride the data bus and rail into the scratchpad rows, their cells coral; as the step ends every cell drops to slate; the like would vanish with them."
+            ],
+            [
+              14.099,
+              "On \"locker,\": The program asks for a locker: past a fold in the list, rows from 0x408 slide into view and ring coral, and the like's cells ride the bus and rail into them."
+            ],
+            [
+              16.699,
+              "On \"note\": A paper note, a pointer, slides out onto the open paper with 0x408 written on it, a thin pale line from it to row 0x408."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Chapter 2's memory and CPU, whole, as scene 11 leaves them. On \"runs\": the function's working values land in the free rows 0x04–0x0B one row after another, each a coral signal from the registers along the data bus and down the rail, the row's cells dropping in (0x06 holds 42)."
+            ],
+            [
+              2.5,
+              "On \"scratchpad\": SCRATCHPAD names the free rows in the region strip and a thin light outline goes round them."
+            ],
+            [
+              5.2,
+              "On \"wipes\": the step ends: the counter's tape slides 0x01 → 0x02 and the scratchpad's cells shrink into their sockets, top to bottom; the outline eases off on \"step\"."
+            ],
+            [
+              8.5,
+              "On \"So\": the camera pulls back and down to take in the paper below the memory; on \"like\" R1 (42) is outlined."
+            ],
+            [
+              12.1,
+              "On \"long-term\": past DATA the plate runs on, pushing its foot and the rail along: rows 0x10, 0x11, a fold, rows 0x406–0x40C; LOCKERS names the run."
+            ],
+            [
+              14.5,
+              "On \"ask\": an address signal rides the address bus and down the rail to row 0x408; on \"locker,\" rows 0x408–0x40B are outlined; the like rides the data bus and the rail into them: 42, 0, 0, 0; R1's outline eases off."
+            ],
+            [
+              16.8,
+              "On \"hands\": a paper note slides in along the paper from the right, 0x408 on it, and settles below the CPU; its thin line draws to row 0x408, ending in a small ring."
+            ],
+            [
+              18.5,
+              "On \"address\": the row's own address 0x408 is outlined, the same address as the note's."
+            ]
+          ]
+        },
+        {
+          "scene": "scratchpad-lockers",
+          "field": "composition",
+          "before": "Chapter 2's memory fills two thirds of the frame, the camera square enough to its hex addresses for them to read; the note on the open paper at its right, its address large.",
+          "after": "The whole machine on the desk: the memory (rows 0x00–0x0F, then the lockers past the fold) at the left, the CPU at the upper right, the note large on the open paper below the CPU, its line across to row 0x408. Opens on scene 11's view of the memory and the CPU; one move down on \"So\"."
+        },
+        {
+          "scene": "scratchpad-lockers",
+          "field": "assumes",
+          "before": [
+            "Chapter 2's memory and CPU (one list of rows of eight cells, hex addresses, PROGRAM, DATA with $likes at 0x0D, the bus rail along its edge)"
+          ],
+          "after": [
+            "Chapter 2's memory and CPU (one list of rows of eight cells, hex addresses, PROGRAM, DATA with $likes = 42 at 0x0D, the rail along its edge, the address and data buses), the program counter at 0x01, R1 holding 42"
+          ]
+        },
+        {
+          "scene": "scratchpad-lockers",
+          "field": "establishes",
+          "before": [
+            "Scratchpad rows (0x04–0x0B) wipe when a step ends",
+            "A locker is asked for (rows from 0x408); a note (pointer) holds its address"
+          ],
+          "after": [
+            "The free rows 0x04–0x0B are the SCRATCHPAD: filled while a function runs, wiped when the step ends (the counter now at 0x02)",
+            "Past DATA the memory runs on to the LOCKERS (0x10, 0x11, a fold, 0x406–0x40C)",
+            "The like's locker is rows 0x408–0x40B, holding 42, 0, 0, 0",
+            "The note (part note) lies on the paper below the CPU with 0x408 on it, its line to row 0x408; the address 0x408 outlined"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "parent": 82,
+      "at": 1794770696517,
+      "author": "creator",
+      "note": "From the chat: Scene 13 staged in write-once@ch: the plan now says what it shows (two copies, the drain, three dashed lines, no code card).",
+      "scenes": [
+        "the-note"
+      ],
+      "changes": [
+        {
+          "scene": "the-note",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"pointer,\": The note on the open paper, 0x408 on it and POINTER printed on the note itself, its thin line to row 0x408 of chapter 2's memory.",
+            "4.6s Copies of the note slide to two places on the paper; the locker's rows never move.",
+            "9.3s On \"back.\": The C card's second line, free(like);, lights; the cells of the rows from 0x408 drop to slate, blank.",
+            "12.4s On \"Wait,\": The note is still on the paper, its line to 0x408 now dashed."
+          ],
+          "after": [
+            "0.0s On \"That note\": the camera eases in on the lockers and the note (chapter 2's memory at the left, the note at its right level with row 0x408, the address 0x408 still outlined); on \"pointer,\" POINTER prints on the note above 0x408.",
+            "3.2s On \"fast\": a pulse of the like's light runs along the note's thin line to row 0x408.",
+            "5.7s On \"blocks\": the locker's four rows 0x408–0x40B are outlined: the data, which stays where it is.",
+            "7.2s On \"pass\" and \"tiny note\": two copies slide out from under the note to the paper below it, each drawing its own thin line to 0x408; the locker's rows never move.",
+            "10.1s On \"locker,\": the four rows outlined again; on \"hand it back\" their cells drain into their sockets row by row, blank like the free rows round them.",
+            "12.5s On \"Wait,\": the three lines turn dashed, the note's first; on \"look at the desk\" the camera eases back a little: the notes still lie on the paper, pointing at a locker that is no longer yours."
+          ]
+        },
+        {
+          "scene": "the-note",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"pointer,\": The note on the open paper, 0x408 on it and POINTER printed on the note itself, its thin line to row 0x408 of chapter 2's memory."
+            ],
+            [
+              4.599,
+              "Copies of the note slide to two places on the paper; the locker's rows never move."
+            ],
+            [
+              9.298,
+              "On \"back.\": The C card's second line, free(like);, lights; the cells of the rows from 0x408 drop to slate, blank."
+            ],
+            [
+              12.398,
+              "On \"Wait,\": The note is still on the paper, its line to 0x408 now dashed."
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"That note\": the camera eases in on the lockers and the note (chapter 2's memory at the left, the note at its right level with row 0x408, the address 0x408 still outlined); on \"pointer,\" POINTER prints on the note above 0x408."
+            ],
+            [
+              3.2,
+              "On \"fast\": a pulse of the like's light runs along the note's thin line to row 0x408."
+            ],
+            [
+              5.7,
+              "On \"blocks\": the locker's four rows 0x408–0x40B are outlined: the data, which stays where it is."
+            ],
+            [
+              7.2,
+              "On \"pass\" and \"tiny note\": two copies slide out from under the note to the paper below it, each drawing its own thin line to 0x408; the locker's rows never move."
+            ],
+            [
+              10.1,
+              "On \"locker,\": the four rows outlined again; on \"hand it back\" their cells drain into their sockets row by row, blank like the free rows round them."
+            ],
+            [
+              12.5,
+              "On \"Wait,\": the three lines turn dashed, the note's first; on \"look at the desk\" the camera eases back a little: the notes still lie on the paper, pointing at a locker that is no longer yours."
+            ]
+          ]
+        },
+        {
+          "scene": "the-note",
+          "field": "composition",
+          "before": "The note large in the open paper, chapter 2's memory at the left with the rows from 0x408 in view; the dashed line between them is the picture.",
+          "after": "One close view all scene: the memory's lockers (0x406–0x40C, LOCKERS) at the left, the note at their right level with 0x408, the two copies on the open paper below; its top edge falls between rows and below the CPU's registers so no word is cut. No code card: handing back is shown by the locker's cells draining."
+        },
+        {
+          "scene": "the-note",
+          "field": "assumes",
+          "before": [
+            "The locker (rows from 0x408 of chapter 2's memory) and its note"
+          ],
+          "after": [
+            "The locker (rows 0x408–0x40B of chapter 2's memory, holding the like: 42, 0, 0, 0) and its note with its line to 0x408 (scene 12)"
+          ]
+        },
+        {
+          "scene": "the-note",
+          "field": "establishes",
+          "before": [
+            "A pointer is passed instead of the data",
+            "free gives the locker back; the note stays"
+          ],
+          "after": [
+            "A pointer is passed instead of the data: three notes, one locker",
+            "Handing back blanks the locker; every note stays on the paper, its line dashed"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 84,
+      "parent": 83,
+      "at": 1794770790155,
+      "author": "creator",
+      "note": "From the chat: Review round (comments 319–322): the red web replaced by a stray write the loose count suffers, the dot lands on 41, equal tags, header video : Video.",
+      "scenes": [
+        "things-not-numbers"
+      ],
+      "changes": [
+        {
+          "scene": "things-not-numbers",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"millions\": Loose values drift round the like on the paper: 41, \"Cat video\", 184 s, a channel name.",
+            "4.7s On \"belongs\": They tangle; the lines between them cross red.",
+            "13.3s On \"C++\": A crisp blueprint frame draws round them, class Video: title, duration and count 41 inside, the action like() on its edge, the C++ logo.",
+            "16.9s On \"object.\": video.like(); prints under it; like() lights orange."
+          ],
+          "after": [
+            "0.0s On \"millions\": Loose values drift round the like's dot on the paper, four tags of one width: \"Cat video\", a channel name, 184 s, 41.",
+            "4.7s On \"like\": the like's dot travels to the 41 tag and sinks into it: the count it belongs to.",
+            "11.2s On \"rules\": a stray signal runs in from beyond the frame to the loose 41 tag and writes a wrong value: 41 slides to -3, the tag's own face red, blinking slowly. Nothing stops it.",
+            "13.3s On \"C++\": A crisp blueprint frame draws round them, video : Video (one object of the Video class) with the C++ logo; the tags slide into its slots, the count set right as it lands (-3 slides back to 41, green); the action like() rises on its edge, the only way left to change the count.",
+            "16.9s On \"object.\": video.like(); prints under it; like() lights orange; the count slides 41 → 42."
+          ]
+        },
+        {
+          "scene": "things-not-numbers",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"millions\": Loose values drift round the like on the paper: 41, \"Cat video\", 184 s, a channel name.",
+              {
+                "part": "p1501"
+              }
+            ],
+            [
+              4.68,
+              "On \"belongs\": They tangle; the lines between them cross red.",
+              {
+                "part": "p1502"
+              }
+            ],
+            [
+              13.3,
+              "On \"C++\": A crisp blueprint frame draws round them, class Video: title, duration and count 41 inside, the action like() on its edge, the C++ logo.",
+              {
+                "part": "p1503"
+              }
+            ],
+            [
+              16.922,
+              "On \"object.\": video.like(); prints under it; like() lights orange.",
+              {
+                "part": "p1503"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"millions\": Loose values drift round the like's dot on the paper, four tags of one width: \"Cat video\", a channel name, 184 s, 41."
+            ],
+            [
+              4.7,
+              "On \"like\": the like's dot travels to the 41 tag and sinks into it: the count it belongs to."
+            ],
+            [
+              11.2,
+              "On \"rules\": a stray signal runs in from beyond the frame to the loose 41 tag and writes a wrong value: 41 slides to -3, the tag's own face red, blinking slowly. Nothing stops it."
+            ],
+            [
+              13.3,
+              "On \"C++\": A crisp blueprint frame draws round them, video : Video (one object of the Video class) with the C++ logo; the tags slide into its slots, the count set right as it lands (-3 slides back to 41, green); the action like() rises on its edge, the only way left to change the count."
+            ],
+            [
+              16.9,
+              "On \"object.\": video.like(); prints under it; like() lights orange; the count slides 41 → 42."
+            ]
+          ]
+        },
+        {
+          "scene": "things-not-numbers",
+          "field": "onScreen",
+          "before": [
+            "class Video",
+            "title",
+            "duration",
+            "count 41",
+            "like()",
+            "video.like();"
+          ],
+          "after": [
+            "video : Video"
+          ]
+        },
+        {
+          "scene": "things-not-numbers",
+          "field": "type",
+          "before": [],
+          "after": [
+            [
+              13.3,
+              "video : Video"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 85,
+      "parent": 84,
+      "at": 1794770793508,
+      "author": "creator",
+      "note": "From the chat: Review round (comment 323): a forbidden line is refused at CHECK before video.like(); passes.",
+      "scenes": [
+        "it-evaporates"
+      ],
+      "changes": [
+        {
+          "scene": "it-evaporates",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"trick\": The compiler gains a front stage for C++; video.like(); enters it.",
+            "4.1s On \"checks\": A check against the class's rules: ticks beside count and like().",
+            "11.7s On \"away.\": The call unfolds into plain C, add(&video.count, 1); the blueprint frame dissolves.",
+            "14.1s On \"exact\": Out of the exits drop the same eight cells of ADD R1 1, row 0x01's pattern in chapter 2's memory; two rows, FROM C and FROM C++, slide together and match cell for cell, green.",
+            "19.4s On \"never\": A small Video card beside them turns to a dashed outline."
+          ],
+          "after": [
+            "0.0s On \"trick\": The compiler gains a front stage for C++; under the card, a forbidden line video.count = 0; is typed below video.like();.",
+            "4.1s On \"checks\": video.count = 0; rides into the stage and is checked against the count's rule: refused, its own tape red and blinking slowly, a red cross on the rule. On \"except\": video.like(); slides in over it and passes, ticks green beside count and like().",
+            "11.7s On \"away.\": The call unfolds into plain C, add(&video.count, 1); the blueprint frame dissolves.",
+            "14.1s On \"exact\": Out of the exits drop the same eight cells of ADD R1 1, row 0x01's pattern in chapter 2's memory; two rows, FROM C and FROM C++, slide together and match cell for cell, green.",
+            "19.4s On \"never\": A small Video card beside them turns to a dashed outline."
+          ]
+        },
+        {
+          "scene": "it-evaporates",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"trick\": The compiler gains a front stage for C++; video.like(); enters it.",
+              {
+                "part": "p1601"
+              }
+            ],
+            [
+              4.104,
+              "On \"checks\": A check against the class's rules: ticks beside count and like().",
+              {
+                "part": "p1602"
+              }
+            ],
+            [
+              11.69,
+              "On \"away.\": The call unfolds into plain C, add(&video.count, 1); the blueprint frame dissolves.",
+              {
+                "part": "p1603"
+              }
+            ],
+            [
+              14.146,
+              "On \"exact\": Out of the exits drop the same eight cells of ADD R1 1, row 0x01's pattern in chapter 2's memory; two rows, FROM C and FROM C++, slide together and match cell for cell, green.",
+              {
+                "part": "p1604"
+              }
+            ],
+            [
+              19.428,
+              "On \"never\": A small Video card beside them turns to a dashed outline.",
+              {
+                "part": "p1605"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"trick\": The compiler gains a front stage for C++; under the card, a forbidden line video.count = 0; is typed below video.like();."
+            ],
+            [
+              4.1,
+              "On \"checks\": video.count = 0; rides into the stage and is checked against the count's rule: refused, its own tape red and blinking slowly, a red cross on the rule. On \"except\": video.like(); slides in over it and passes, ticks green beside count and like()."
+            ],
+            [
+              11.7,
+              "On \"away.\": The call unfolds into plain C, add(&video.count, 1); the blueprint frame dissolves."
+            ],
+            [
+              14.1,
+              "On \"exact\": Out of the exits drop the same eight cells of ADD R1 1, row 0x01's pattern in chapter 2's memory; two rows, FROM C and FROM C++, slide together and match cell for cell, green."
+            ],
+            [
+              19.4,
+              "On \"never\": A small Video card beside them turns to a dashed outline."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 86,
+      "parent": 85,
+      "at": 1794770800065,
+      "author": "creator",
+      "note": "From the chat: Review round (comments 327–329): leaders to C++, the note's line clear of the name, the stale note brings the block down on screen.",
+      "scenes": [
+        "engines"
+      ],
+      "changes": [
+        {
+          "scene": "engines",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"browsers,\": Logos light one by one: Chrome, Unreal Engine, YouTube.",
+            "10.1s On \"underneath,\": The red stale note from C slides back into view at the foot of the C++ card.",
+            "12.6s On \"stale\": The C++ card fills on the stack: zero-cost objects in green, still C's memory traps in red."
+          ],
+          "after": [
+            "0.0s On \"browsers,\": Logos light one by one, stacked left of the tower: Chrome, Unreal Engine, YouTube, each with its thin leader ending on the C++ block's face.",
+            "10.1s On \"underneath,\": The red stale note from C slides back into view at the foot of the C++ card, its line ending at the C++ block's edge beside its name.",
+            "12.6s On \"stale\": The C++ card fills on the stack: zero-cost objects in green, still C's memory traps in red.",
+            "16.9s On \"bring the whole thing down\": a signal runs along the stale note's line into the C++ block; the block's own face turns red and blinks slowly through the pause."
+          ]
+        },
+        {
+          "scene": "engines",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"browsers,\": Logos light one by one: Chrome, Unreal Engine, YouTube.",
+              {
+                "part": "p1801"
+              }
+            ],
+            [
+              10.148,
+              "On \"underneath,\": The red stale note from C slides back into view at the foot of the C++ card.",
+              {
+                "part": "p1802"
+              }
+            ],
+            [
+              12.604,
+              "On \"stale\": The C++ card fills on the stack: zero-cost objects in green, still C's memory traps in red.",
+              {
+                "part": "p1803"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"browsers,\": Logos light one by one, stacked left of the tower: Chrome, Unreal Engine, YouTube, each with its thin leader ending on the C++ block's face."
+            ],
+            [
+              10.1,
+              "On \"underneath,\": The red stale note from C slides back into view at the foot of the C++ card, its line ending at the C++ block's edge beside its name."
+            ],
+            [
+              12.6,
+              "On \"stale\": The C++ card fills on the stack: zero-cost objects in green, still C's memory traps in red."
+            ],
+            [
+              16.9,
+              "On \"bring the whole thing down\": a signal runs along the stale note's line into the C++ block; the block's own face turns red and blinks slowly through the pause."
+            ]
+          ]
+        },
+        {
+          "scene": "engines",
+          "field": "onScreen",
+          "before": [
+            "C++ · zero-cost objects · C's memory traps"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 87,
+      "parent": 86,
+      "at": 1794770804337,
+      "author": "creator",
+      "note": "From the chat: Review round (comments 324–326): the stencil fills per type, the rows come out of the compiler, names readable and clear of the traces.",
+      "scenes": [
+        "templates"
+      ],
+      "changes": [
+        {
+          "scene": "templates",
+          "field": "visuals",
+          "before": [
+            "0.0s On \"zero-cost\": A flat heading: ZERO-COST.",
+            "3.6s On \"stencils\": A stencil card, List<T>, lies on the paper.",
+            "8.0s On \"videos,\": It stamps out a tight row of memory for List<Video>, then List<Comment>, then List<Pixel>, each packed its own way, no wrapper round them.",
+            "12.4s On \"ships.\": Each row drops out of the compiler's exits as its own cells."
+          ],
+          "after": [
+            "0.0s On \"zero-cost\": the FROM C / FROM C++ rows match, green.",
+            "3.6s On \"stencils\": A stencil card, List<T>, slides in below the compiler; a trace runs from it up into the compiler, and a trunk hangs off the compiler's ARM exit with a branch to each row.",
+            "6.5s On \"videos,\", \"comments,\", \"pixels,\": the slot slides T → Video → Comment → Pixel; each time a signal runs card → compiler → ARM exit → a row, which drops in as machine code, its name above its left end.",
+            "12.4s On \"ships.\": the three rows hold, each packed its own way, no wrapper round them; the slot keeps Pixel."
+          ]
+        },
+        {
+          "scene": "templates",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On \"zero-cost\": A flat heading: ZERO-COST.",
+              {
+                "part": "p1701"
+              }
+            ],
+            [
+              3.634,
+              "On \"stencils\": A stencil card, List<T>, lies on the paper.",
+              {
+                "part": "p1702"
+              }
+            ],
+            [
+              8,
+              "On \"videos,\": It stamps out a tight row of memory for List<Video>, then List<Comment>, then List<Pixel>, each packed its own way, no wrapper round them.",
+              {
+                "part": "p1702"
+              }
+            ],
+            [
+              12.367,
+              "On \"ships.\": Each row drops out of the compiler's exits as its own cells.",
+              {
+                "part": "p1702"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On \"zero-cost\": the FROM C / FROM C++ rows match, green."
+            ],
+            [
+              3.6,
+              "On \"stencils\": A stencil card, List<T>, slides in below the compiler; a trace runs from it up into the compiler, and a trunk hangs off the compiler's ARM exit with a branch to each row."
+            ],
+            [
+              6.5,
+              "On \"videos,\", \"comments,\", \"pixels,\": the slot slides T → Video → Comment → Pixel; each time a signal runs card → compiler → ARM exit → a row, which drops in as machine code, its name above its left end."
+            ],
+            [
+              12.4,
+              "On \"ships.\": the three rows hold, each packed its own way, no wrapper round them; the slot keeps Pixel."
+            ]
+          ]
+        },
+        {
+          "scene": "templates",
+          "field": "onScreen",
+          "before": [
+            "ZERO-COST",
+            "List<T>",
+            "List<Video>",
+            "List<Comment>",
+            "List<Pixel>"
+          ],
+          "after": []
+        }
+      ]
     }
   ]
 }

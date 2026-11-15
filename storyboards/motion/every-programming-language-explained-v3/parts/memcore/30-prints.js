@@ -1,5 +1,9 @@
 // a ring at its alpha (comment 260: outlines fade in and out, never on or off in one frame)
 function __mFade(c, a, f) { a = a == null ? 1 : a; if (a <= .01) return; c.save(); c.globalAlpha = Math.min(1, a); f(); c.restore(); }
+// (scene 11) the hex addresses lit one after another (addr 0 → 1): row i lit once the step has passed it, a thin light
+// outline round its address alone (sized from the four digits, clear of PROGRAM and the cells) while the step is on it
+function __mAdr(addr, i) { const a = (addr || 0) * 17 - .5; return { lit: __mC(a - i), ring: (addr || 0) > 0 && addr < 1 ? __mC(1 - Math.abs(a - i - .5) * 1.2) : 0 }; }
+function __mAdrRing(c, x, z, k) { if (k > .01) __mFade(c, k, () => zoneRing(c, x - 35, z - 14, 70, 28, 5)); }
 // ── the memory's top print, rows 0x00 … 0x0B (origin at x -638, z -354): names, addresses, the free rows ──
 function __mMemDraw(c, W, H, s) {
   const K = __mK; s = s || {}; const X = (x) => x + 638, Z = (z) => z + 354, prog = s.prog || 4;
@@ -8,7 +12,9 @@ function __mMemDraw(c, W, H, s) {
   for (let i = 0; i < 12; i++) {
     const z = Z(__mMZ(i));
     if (s.act === i) __mFade(c, s.actA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0, s.actCol));
-    txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: i < prog ? K.LT : K.LTS, align: 'center', base: 'middle' });
+    const ad = __mAdr(s.addr, i);
+    txt(c, __mHEX(i), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: i < prog ? K.LT : __mMix(K.LTS, K.LT, ad.lit), align: 'center', base: 'middle' });
+    __mAdrRing(c, X(-550), z, ad.ring);
     if (i >= prog) {
       // a free row: eight quiet squares, pale, with a thin edge
       c.fillStyle = 'rgba(255,255,255,0.03)'; c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1;
@@ -24,8 +30,37 @@ function __mMemDraw(c, W, H, s) {
     if (s.hr === i) __mFade(c, s.hrA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0));
   }
   if (s.mc) zoneRing(c, X(-638), Z(__mMZ(0) - 18), W - 4, 4 * __mRP + 2, 7);
+  // chapter 3, scene 12: the free rows named SCRATCHPAD in the region strip (sp), and outlined as one block (sphi)
+  if ((s.sp || 0) > .01) __mFade(c, s.sp, () => { c.save(); c.translate(X(-620), Z((__mMZ(4) + __mMZ(11)) / 2)); c.rotate(-Math.PI / 2); txt(c, 'SCRATCHPAD', 0, 1, 14, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .2 }); c.restore(); });
+  if ((s.sphi || 0) > .01) __mFade(c, s.sphi, () => zoneRing(c, X(__mRX0), Z(__mMZ(4) - 16), __mRX1 - __mRX0, 7 * __mRP + 32, 6));
   // (comment 281) row 0x00's four address cells outlined: the address the slipped cell made
   if (s.adr) __mFade(c, s.adr, () => zoneRing(c, X(__mMX(4)) - 14, Z(__mMZ(0)) - 14, __mMX(7) - __mMX(4) + 28, 28, 4));
+}
+// ── chapter 3, scene 12: the lockers' print (origin at x -638 and DATA's near edge): the run past DATA, its fold, its
+// name; n how far the plate has grown (each row shows once the plate is under it), hi the like's locker outlined (rows
+// 0x408–0x40B), adr its address outlined, name LOCKERS ──
+function __mLockDraw(c, W, H, s) {
+  const K = __mK; s = s || {}; const X = (x) => x + 638, n = s.n || 0, rowA = (z) => __mC((n - z - 4) / 14);
+  if ((s.name || 0) > .01) __mFade(c, s.name, () => { c.save(); c.translate(X(-620), (2 * __mRP + __mLKF + __mLKD) / 2); c.rotate(-Math.PI / 2); txt(c, 'LOCKERS', 0, 1, 14, { font: 'cond', weight: 800, col: K.LT, align: 'center', base: 'middle', track: .2 }); c.restore(); });
+  __mLKA.forEach((a, k) => {
+    const z = __mLKZ(k), al = rowA(z); if (al <= .01) return;
+    __mFade(c, al, () => {
+      if (a == null) {
+        // the fold: a break across the plate, as a drawing marks a stretch left out
+        c.strokeStyle = 'rgba(255,255,255,0.32)'; c.lineWidth = 1.6;
+        for (const dz of [-5, 5]) { c.beginPath(); for (let x = X(-636), i = 0; x <= X(-124); x += 9, i++) { const y = z + dz + (i % 2 ? 4 : -4); if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
+        return;
+      }
+      txt(c, __mHEX(a, a > 255 ? 3 : 2), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.LT, align: 'center', base: 'middle' });
+      // an empty row: eight quiet squares, as the free rows have them
+      c.fillStyle = 'rgba(255,255,255,0.03)'; c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1;
+      for (let j = 0; j < 8; j++) { c.beginPath(); c.roundRect(X(__mMX(j)) - 10, z - 10, 20, 20, 3); c.fill(); c.stroke(); }
+    });
+  });
+  // the like's locker, its four rows outlined (round their addresses and cells, clear of both)
+  if ((s.hi || 0) > .01) __mFade(c, s.hi, () => zoneRing(c, X(__mRX0), __mLKZ(__mLK0) - 16, __mRX1 - __mRX0, 3 * __mRP + 32, 6));
+  // its address alone outlined (the address the note carries), sized from the five characters
+  if ((s.adr || 0) > .01) __mFade(c, s.adr, () => zoneRing(c, X(-550) - 42, __mLKZ(__mLK0) - 14, 84, 28, 5));
 }
 // ── the DATA block's print (origin at x -638, the block's far edge + 1): its name, its addresses, the variable $likes ──
 function __mDataDraw(c, W, H, s) {
@@ -35,6 +70,7 @@ function __mDataDraw(c, W, H, s) {
     const z = 16 + k * __mRP;
     if (s.mark && k === __mLIKES - 12) __mFade(c, s.markA, () => __mRowRing(c, X(__mRX0), z, __mRX1 - __mRX0));
     txt(c, __mHEX(base + k), X(-550), z + 1, 21, { font: 'mono', weight: 700, col: K.CREAM, align: 'center', base: 'middle' });
+    __mAdrRing(c, X(-550), z, __mAdr(s.addr, base + k).ring);
   }
   // scene 6: the wrong row ringed red, the row it meant ringed green
   (s.rings || []).forEach(([k, col]) => __mRowRing(c, X(__mRX0), 16 + k * __mRP, __mRX1 - __mRX0, col));

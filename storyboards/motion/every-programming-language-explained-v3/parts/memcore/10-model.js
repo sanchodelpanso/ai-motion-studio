@@ -112,3 +112,15 @@ const __mALU = [430, 0, 75];
 // the buses: address at z -230, data at z -55, both from the rail along the memory's edge (x -104) to the CPU
 const __mBUSA = -230, __mBUSD = -55, __mRX = -104;
 const __mFIELD = [[0, 2, '#ec6240'], [2, 4, '#c9a24e'], [4, 8, '#2c54c6']];
+// chapter 3 (scene 12): a C function's scratchpad, the free rows 0x04–0x0B, holds its working values while it runs (the
+// tap's 41, its 1, its 42 among them) and is wiped the instant the step ends
+const __mSCR = ['00101001', '00000001', '00101010', '00001101', '01100100', '00010011', '10000000', '00000111'];
+// the lockers past DATA (the creator's decision, 2026-11-14: "the lockers run on below DATA, your like's locker at 0x408"):
+// rows 0x10, 0x11, a fold (a stretch skipped), rows 0x406 … 0x40C; the like's locker is the four rows 0x408–0x40B (an int)
+const __mLKA = [0x10, 0x11, null, 0x406, 0x407, 0x408, 0x409, 0x40A, 0x40B, 0x40C], __mLKF = 26, __mLKD = 338, __mLK0 = 5;
+// a lockers row's z from DATA's near edge (k: its place in __mLKA; the fold, k 2, a gap of __mLKF of its own)
+const __mLKZ = (k) => k < 2 ? 17 + k * __mRP : k === 2 ? 2 * __mRP + __mLKF / 2 : 2 * __mRP + __mLKF + 17 + (k - 3) * __mRP;
+// the like's 42 as an int in its four rows (little-endian, as the phone's chip stores it: 42, 0, 0, 0)
+const __mLKB = ['00101010', '00000000', '00000000', '00000000'];
+// (scene 14) someone else's data, given the same locker once it was handed back: a pattern of its own in all four rows
+const __mLKS = ['11010110', '01101001', '10011100', '00111010'];

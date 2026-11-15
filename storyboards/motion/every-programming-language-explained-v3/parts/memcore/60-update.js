@@ -1,4 +1,4 @@
-function update(g, p, ch) {
+function update(g, p, ch, x) {
   const U = g.userData, K = __mK;
   const v = (n, d) => Number.isFinite(ch[n]) ? ch[n] : (d ?? 0);
   const memhi = v('memhi'), cpuhi = v('cpuhi'), mopen = __mC(v('mopen', 1)), copen = __mC(v('copen', 1));
@@ -171,11 +171,31 @@ function update(g, p, ch) {
   }
   if (xferK) { fieldsPrev = ['', '', '']; fieldsK = xferK; litFade = 0; }
   else if (xfer > .002) litFade = 0;
+  // ── chapter 3, scene 12: a C function's scratchpad (scr) and the lockers past DATA (lock, lk) ──
+  // scr 0 → 1: the function's working values land in the free rows one row after another, each a signal from the
+  // registers along the data bus and down the rail to its row; 1 → 2: the step ends (the counter steps on to 0x02) and
+  // the rows are wiped, top to bottom, each cell shrinking whole into its socket
+  const scr = Math.max(0, Math.min(2, v('scr')));
+  const toRow = (z) => [[150, 13, __mRG.z0], [150, 13, __mBUSD], [16, 13, __mBUSD], [-4, 1.6, __mBUSD], [__mRX, 1.6, __mBUSD], [__mRX, 1.6, z]];
+  if (scr > .001 && scr < 1) for (let r = 0; r < 8; r++) { const a = r * .115; if (scr > a && scr < a + .1) { const R = toRow(__mMZ(4 + r)); ride(R, R, __mE(__mW(scr, a, a + .07)), U.trD, 1 - __mW(scr, a + .07, a + .1)); } }
+  if (scr > 1) { const k = __mW(scr, 1, 1.12); if (k < 1) { pcPrev = '0x01'; pcK = k; } else pcPrev = null; pc = '0x02'; }
+  // lock 0 → 1: the plate runs on past DATA (rows 0x10, 0x11, a fold, 0x406 … 0x40C), pushing its foot and the rail along
+  const lock = __mC(v('lock')), lkPush = __mLKD * __mE(__mW(lock, 0, .8));
+  // lk 0 → 1: the program asks for a locker: an address rides the address bus and the rail down to row 0x408; 1 → 2: the
+  // like is written into it (a signal along the data bus and the rail, then its four rows' cells drop in: 42, 0, 0, 0);
+  // 2 → 3: handed back (free), its cells drain, row by row; (scene 14) 3 → 4: the locker given to someone else, their
+  // data dropping into its four rows; 4 → 5: your like written to it all the same (a signal from R1 along the data bus
+  // and the rail), its first row's cells turning over to 42 in their sockets: a stranger's data overwritten
+  const lk = Math.max(0, Math.min(5, v('lk'))), z408 = __mZD + __mBD + __mLKZ(__mLK0);
+  if (lk > .001 && lk < 1) { const R = [[16, 1.6, __mBUSA], [-24, 1.6, __mBUSA], [__mRX, 1.6, __mBUSA], [__mRX, 1.6, z408]]; ride(R, R, __mE(__mW(lk, 0, .75)), U.trA, 1 - __mW(lk, .8, 1)); }
+  if (lk > 1 && lk < 2) { const R = toRow(z408); ride(R, R, __mE(__mW(lk, 1, 1.5)), U.trD, 1 - __mW(lk, 1.7, 1.95)); }
+  if (lk > 4 && lk < 4.7) { const R = toRow(z408); ride(R, R, __mE(__mW(lk, 4, 4.45)), U.trD, 1 - __mW(lk, 4.5, 4.7)); }
   const qa = (x) => Math.round(__mC(x) * 20) / 20;
-  reink(U.mtop, { act: act >= 0 && act < 12 ? act : -1, actA: ra ? qa(ra.act) : 1, actCol, done, nick: Math.round(nick * 25) / 25, lw: Math.round(lw * 96) / 96, hr: hrA > .01 ? hrI : -1, hrA: qa(hrA), prog: 4 + Math.min(8, nx), mc: mc > .5 && !settled && many < .02, adr: qa(adrA) });
-  reink(U.dtop, { mark, markA: ra ? qa(ra.mark) : 1, val, pulse, rings: dRings, base: 12 });
+  reink(U.mtop, { act: act >= 0 && act < 12 ? act : -1, actA: ra ? qa(ra.act) : 1, actCol, done, nick: Math.round(nick * 25) / 25, lw: Math.round(lw * 96) / 96, hr: hrA > .01 ? hrI : -1, hrA: qa(hrA), prog: 4 + Math.min(8, nx), mc: mc > .5 && !settled && many < .02, adr: qa(adrA), addr: Math.round(__mC(v('addr')) * 170) / 170, sp: qa(v('sp')), sphi: qa(v('sphi')) });
+  reink(U.dtop, { mark, markA: ra ? qa(ra.mark) : 1, val, pulse, rings: dRings, base: 12, addr: Math.round(__mC(v('addr')) * 170) / 170 });
   reink(U.cutop, ra ? { src, red: fRed, a: { pc: pcHot ? qa(ra.pc) : 0, ir: hot === 'ir' ? qa(ra.ir) : 0, dec: hot === 'dec' ? qa(ra.dec) : 0, src: qa(ra.src) } } : { hot: pcHot ? 'pc' : hot, src, red: fRed, ophi: qa(ophi) });
-  reink(U.rtop, { hot: regHot, a: ra ? qa(ra.reg) : 1 });
+  // (scene 12) r1hi: R1, the register holding your like (42), outlined while it needs a place to stay
+  { const r1hi = v('r1hi'); reink(U.rtop, r1hi > .01 && regHot < 0 ? { hot: 1, a: qa(r1hi) } : { hot: regHot, a: ra ? qa(ra.reg) : 1 }); }
   // the values on their pockets' tapes: a live value white with black ink, an idle register dark; a change slides the tape
   reink(U.pk.pc, { v: pc || '', prev: pcPrev, k: pcK, paper: true, size: (pc || '').length > 4 ? 20 : 27 });
   for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: (fields || [])[k] || '', prev: (fieldsPrev || [])[k] ?? '', k: (fieldsK || [])[k] || 0, paper: true, size: 20, col: fRed === k ? K.RED : null });
@@ -211,8 +231,44 @@ function update(g, p, ch) {
     }
   }
   U.badRing.visible = bad > .8 && memK > .99;
-  U.data.position.z = U.dataZ; U.foot.position.z = U.dataZ + push;
-  { const z1r = __mMEM.z1 - 8 + push; U.rail.position.set(__mRX, 1, (__mZP + z1r) / 2); U.rail.scale.x = (z1r - __mZP) + 4; }
+  // the scratchpad's cells: each drops into its socket as its row's value lands (scr 0 → 1); wiped (1 → 2), each shrinks
+  // whole into its socket, the rows top to bottom
+  U.scells.forEach((row, r) => row.forEach((m, j) => {
+    const a = r * .115 + .06 + j * .007, hf = scr <= 1 ? __mW(scr, a, a + .05) : 1 - __mE(__mW(scr - 1, .12 + r * .05 + j * .02, .42 + r * .05 + j * .02));
+    m.visible = hf > .002 && memK > .99; if (!m.visible) return;
+    m.material = mat(__mSCR[r][j] === '1' ? K.ON : K.OFF);
+    if (scr <= 1) { const e = __mE(hf), sk = Math.max(.001, .15 + .85 * e); m.position.y = 10 + (1 - e) * 22; m.scale.set(sk, sk, sk); }
+    else { m.position.y = 10; m.scale.set(hf, hf, hf); }
+  }));
+  // the lockers: the plate grown out of DATA's near edge, its rows shown as it passes under them; the like's four rows'
+  // cells dropping in (lk 1.5 → 2) and draining (lk 2 → 3)
+  U.lkG.visible = lock > .002 && memK > .99;
+  if (U.lkG.visible) {
+    U.lkBlk.scale.z = Math.max(.001, lkPush); U.lkBlk.position.z = lkPush / 2;
+    reink(U.lktop, { n: Math.round(lkPush), name: qa(__mW(lock, .6, 1)), hi: qa(v('lkhi')), adr: qa(v('lkadr')) });
+    // (scene 14) lkbad 0 → 1: the overwritten row's cells turn red and blink slowly (the alert is the row itself)
+    const lkbad = __mC(v('lkbad')), tt = Number(x?.t ?? 0), blink = Math.round((.5 - .5 * Math.cos(tt * Math.PI * 2 / 1.4)) * 8) / 8;
+    U.lkCells.forEach((row, r) => row.forEach((m, j) => {
+      if (lk > 3) {
+        // someone else's data drops in, cell by cell; then the first row turns over to the like's 42, cell by cell
+        const a = 3.45 + r * .07 + j * .015, hf = __mW(lk, a, a + .18);
+        m.visible = hf > .002; if (!m.visible) return;
+        let bits = __mLKS[r], sz = 1;
+        if (r === 0 && lk > 4.5) { const th = __mE(__mW(lk, 4.5 + j * .05, 4.65 + j * .05)) * Math.PI; if (th > Math.PI / 2) bits = __mLKB[0]; sz = Math.max(.04, Math.abs(Math.cos(th))); }
+        const one = bits[j] === '1', hot = r === 0 && lk >= 4.99 && lkbad > .01 && one;
+        m.material = mat(hot ? __mMix(K.ON, __mMix(K.RED, '#8f1f28', blink), Math.round(lkbad * 12) / 12) : one ? K.ON : K.OFF);
+        const e = __mE(hf), sk = Math.max(.001, .15 + .85 * e); m.position.y = 10 + (1 - e) * 22; m.scale.set(sk, sk, sk * sz);
+        return;
+      }
+      const a = 1.5 + r * .07 + j * .015, hf = lk <= 2 ? __mW(lk, a, a + .18) : 1 - __mE(__mW(lk - 2, .1 + r * .08 + j * .02, .4 + r * .08 + j * .02));
+      m.visible = hf > .002; if (!m.visible) return;
+      m.material = mat(__mLKB[r][j] === '1' ? K.ON : K.OFF);
+      if (lk <= 2) { const e = __mE(hf), sk = Math.max(.001, .15 + .85 * e); m.position.y = 10 + (1 - e) * 22; m.scale.set(sk, sk, sk); }
+      else { m.position.y = 10; m.scale.set(hf, hf, hf); }
+    }));
+  }
+  U.data.position.z = U.dataZ; U.foot.position.z = U.dataZ + push + lkPush;
+  { const z1r = __mMEM.z1 - 8 + push + lkPush; U.rail.position.set(__mRX, 1, (__mZP + z1r) / 2); U.rail.scale.x = (z1r - __mZP) + 4; }
   U.flipRings.forEach(r => { r.visible = flip && memK > .99; });
   U.ir.forEach((m, j) => {
     const fk = irFill ? __mE(irFill[j]) : 1, pv = irPrev && irPrev.length === 8;
@@ -236,7 +292,9 @@ function update(g, p, ch) {
   }
   const regField = [__mIRX(2.5), 30, __mCU.z0 + 184], adrField = [__mIRX(5.5), 30, __mCU.z0 + 184];
   // the lamps: points every 28 units along every lit path (and the register traces while lit), spread over the pool
-  { const pts = [], walk = (R, at, fd) => { if (!at || !(fd > .002)) return; for (let j = 0; j <= Math.min(at.i, R.length - 2); j++) { const A = R[j], B = j < at.i ? R[j + 1] : __mLerp(R[j], R[j + 1], at.f), l = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]); for (let d = 0; d <= l; d += 28) { const p = __mLerp(A, B, l ? d / l : 0); p.fd = fd; pts.push(p); } } };
+  // (v3 scene 14) a ride's light comes up over its first 60 units of travel: at full strength from its first frame, the
+  // lamps lit the parts round where it starts in one frame
+  { const pts = [], walk = (R, at, fd) => { if (!at || !(fd > .002)) return; const segs = []; let run = 0; for (let j = 0; j <= Math.min(at.i, R.length - 2); j++) { const A = R[j], B = j < at.i ? R[j + 1] : __mLerp(R[j], R[j + 1], at.f), l = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]); segs.push([A, B, l]); run += l; } const up = fd * Math.min(1, run / 60); for (const [A, B, l] of segs) for (let d = 0; d <= l; d += 28) { const p = __mLerp(A, B, l ? d / l : 0); p.fd = up; pts.push(p); } };
     if (openAll) for (const [, R, at, fd] of lights) walk(R, at, fd ?? 1);
     if (openAll && wR > 0) for (const P of U.selP) walk(P.map(([x, y, z]) => [x + U.cpu.position.x, y + U.cpu.position.y, z + U.cpu.position.z]), { i: P.length - 2, f: 1 }, wR);
     const n = U.lamps.length, I = TUNE.lampIm ?? 1300;

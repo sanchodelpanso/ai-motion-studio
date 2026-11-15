@@ -28,11 +28,11 @@ function build(p) {
     const mw = (t, z) => (t ? txt(c, t, 0, -999, z, { font: 'cond', weight: 500, col: 'rgba(0,0,0,0)', track: .02 }) : 0);
     const hasLogo = !!id, LW = LH * (Number(p.lw) || 1), row1 = (hasLogo ? LW + PAD * .6 : 0) + mw(name, TS), mark = LS * 1.4;
     const inner = Math.max(row1, mark + mw(gives, LS), mark + mw(costs, LS));
-    const bw = Math.min(cw - 1, inner + 2 * PAD), bh = cd - 2, x0 = (cw - bw) / 2, y0 = 1;
+    const bw = Math.min(cw - 1, inner + 2 * PAD), bh = (gives ? 1 : .8) * (cd - 2), x0 = (cw - bw) / 2, y0 = (cd - bh) / 2;
     box.w = bw; box.h = bh;
     tagLabel(c, x0, y0, bw, bh, {});
     // the name row
-    let x = x0 + PAD; const yN = y0 + bh * .27;
+    let x = x0 + PAD; const yN = y0 + bh * (gives ? .27 : .32);
     if (hasLogo) { logo(c, id, x, yN - LH / 2, LW, LH); x += LW + PAD * .6; }
     txt(c, name, x, yN + TS * .04, TS, { font: 'cond', weight: 600, col: TAG_INK, base: 'middle', track: .02 });
     // the two lines, each its mark drawn first, then its words
@@ -45,8 +45,9 @@ function build(p) {
       c.stroke(); c.restore();
       if (wa > 0) { c.save(); c.globalAlpha = Math.min(1, wa); txt(c, t, mx + mark, y + LS * .04, LS, { font: 'cond', weight: 600, col, base: 'middle', track: .03 }); c.restore(); }
     };
-    line(gives, y0 + bh * .58, __skGRN, s.gives || 0, true);
-    line(costs, y0 + bh * .82, __skRED, s.costs || 0, false);
+    // (one line only, when it gives nothing to say: under the name, no blank row left for the other)
+    if (gives) line(gives, y0 + bh * .58, __skGRN, s.gives || 0, true);
+    line(costs, y0 + bh * (gives ? .82 : .7), __skRED, s.costs || 0, false);
   };
   const body = ink(w, d, draw, { ppu: 24, lit: false, flat: false, state: {} });
   body.material.depthTest = false; body.material.depthWrite = false; body.renderOrder = 41;

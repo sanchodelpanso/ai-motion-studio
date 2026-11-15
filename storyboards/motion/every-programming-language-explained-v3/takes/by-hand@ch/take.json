@@ -28,7 +28,7 @@
    {"scene":"by-hand","at":0,"file":"clips/01-by-hand.jsonl"},
    {"scene":"assembly","at":14.244,"file":"clips/02-assembly.jsonl"},
    {"scene":"jumps","at":34.415,"file":"clips/03-jumps.jsonl"},
-   {"scene":"two-walls","at":54.34,"file":"clips/04-two-walls.jsonl"}
+   {"scene":"two-walls","at":54.341,"file":"clips/04-two-walls.jsonl"}
   ]
  },
  "made": "by hand: scenes 6–9 from the creator's storyboards (2026-11-15), in scene 5's world"
