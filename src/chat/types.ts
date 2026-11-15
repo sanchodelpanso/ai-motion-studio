@@ -185,6 +185,9 @@ export interface ChatLoop {
   specialists?: Specialist[];
   /** The specialists that have made their first review; the others review in a round still to come. */
   reviewed?: Specialist[];
+  /** The round each specialist made its first review in: its rounds (max of them, fixes and their check) count from there,
+   *  so a specialist that reviews after the teacher's comments are settled still gets its fixes. */
+  reviewedIn?: Partial<Record<Specialist, number>>;
   /** The reviewer's own engine (it looks and judges, so it may be a stronger model than the fixer's); left out, the chat's. */
   reviewer?: ChatEngine;
   /** What it works on now, for the line under the chat: "chapter 2 of 9, Machine code and assembly". */

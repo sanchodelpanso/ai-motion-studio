@@ -525,7 +525,7 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
   loop = (await setLoop({ pid: process.pid, status: 'running' })).loop!;
   const specs = specsOf(loop);
   /** One specialist's first review of every part: its own frames, the teacher's silent read first, the art director's survey of a whole video. */
-  const firstReview = async (spec: Specialist) => {
+  const firstReview = async (spec: Specialist, round: number) => {
     const doc = await readStoryboard(board), motion = await readMotion(board).catch(() => null), groups = groupsOf(doc, loop!);
     if (spec === 'art' && surveys(loop!, groups)) {
       loop = (await setLoop({ on: `${SPECIALIST_LABEL[spec]} on ${scopeLabel(doc, loop!)}` })).loop!;
@@ -540,8 +540,13 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       if (spec === 'teacher' && shown?.frames.length) { await ask('reviewer', silentTask(wanted, shown.frames.length), shown.frames, spec); silent = await lastAnswer(); }
       await ask('reviewer', reviewTask(now, motion, loop, g, { k: k + 1, n: groups.length, across: loopNotes(now, loop).filter(across) }, shown?.lines, spec, silent), shown?.frames, spec);
     }
-    loop = (await setLoop({ reviewed: [...new Set([...(loop!.reviewed ?? []), spec])] })).loop!;
+    loop = (await setLoop({ reviewed: [...new Set([...(loop!.reviewed ?? []), spec])], reviewedIn: { ...(loop!.reviewedIn ?? {}), [spec]: round } })).loop!;
   };
+  // a specialist's rounds are spent once its last check has run: max rounds of fixes from the round of its first review
+  // (a loop from before the record: from round 1)
+  const spent = (spec: Specialist, round: number) => round >= (loop!.reviewedIn?.[spec] ?? 1) + loop!.max;
+  // never more rounds than every specialist reviewing in turn and taking all of its own
+  const roundsMost = loop.max + specs.length * (loop.max + 1) + 1;
   try {
     for (let round = loop.round; ; round++) {
       loop = (await setLoop({ round, step: round === 1 ? 'review' : 'check' })).loop!;
@@ -550,7 +555,8 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       for (const spec of specs) {
         if (!(loop.reviewed ?? []).includes(spec)) continue;
         for (const g of parts) {
-          const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => ownerOf(n, specs) === spec && inGroup(now, g, n) && !settled(n));
+          const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => ownerOf(n, specs) === spec && inGroup(now, g, n) && !settled(n) && !!(n.done || n.declined));
+          // (only what the fixer answered since: a comment opened again after its specialist's rounds were spent waits for the creator, not another look)
           if (!mine.length) continue;
           loop = (await setLoop({ on: `${SPECIALIST_LABEL[spec]} on ${g.label}` })).loop!;
           const motion = await readMotion(board).catch(() => null), shown = await framesFor(checkMoments(now, mine, motion, loop!.take, spec));
@@ -559,23 +565,28 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       }
       // then the first review of each specialist whose turn has come: the teacher first, the others once none of its comments is open
       for (const spec of specs) {
-        if ((loop.reviewed ?? []).includes(spec) || waitsOnTeacher(spec, specs, loopNotes(await readStoryboard(board), loop), loop.reviewed ?? [])) continue;
-        await firstReview(spec);
+        if ((loop.reviewed ?? []).includes(spec)) continue;
+        if (waitsOnTeacher(spec, specs, loopNotes(await readStoryboard(board), loop), loop.reviewed ?? []) && !spent('teacher', round)) continue;
+        await firstReview(spec, round);
       }
       const after = await readStoryboard(board), notes = loopNotes(after, loop), open = notes.filter(n => !n.done && !forCreator(n)), theirs = notes.filter(forCreator);
-      const waiting = specs.filter(sp => !(loop!.reviewed ?? []).includes(sp)), next = afterReview(open.length, round, loop.max);
+      // each specialist's comments are fixed in its own rounds, counted from its first review: one that reviewed late
+      // (after the teacher's comments were settled) still gets its fixes and their check (2026-11-15: a 1-round loop
+      // ended right after the art director, staging and motion first looked, handing all 27 of their comments over)
+      const fixable = open.filter(n => !spent(ownerOf(n, specs), round));
+      const waiting = specs.filter(sp => !(loop!.reviewed ?? []).includes(sp)), next = !open.length ? 'accepted' : fixable.length ? 'fix' : 'rounds';
       const unjudged = notes.filter(n => n.done && !accepted(n));
       const yours = theirs.length ? ` Waiting for you: ${theirs.map(n => `comment ${n.n}`).join(', ')} (only you can settle ${theirs.length === 1 ? 'it' : 'them'}).` : '';
       if (next === 'accepted' && !waiting.length) return await end('accepted', (notes.length
         ? `Review loop done: nothing is open (${notes.length} comment${notes.length === 1 ? '' : 's'} from ${specs.map(sp => SPECIALIST_LABEL[sp]).join(', ')} in ${round - 1} round${round === 2 ? '' : 's'}${unjudged.length ? `; not judged by their specialist: ${unjudged.map(n => `comment ${n.n}`).join(', ')}, marked done by the fixer` : ', every fix accepted'}).`
         : 'Review loop done: no specialist found anything to change.') + yours);
-      if (next === 'rounds' || (round > loop.max && waiting.length)) return await end('rounds', `Review loop out of rounds after ${loop.max}: ${open.length} of the ${notes.length} comments stay open for you${open.length ? ` (${open.map(n => `comment ${n.n}`).join(', ')})` : ''}${waiting.length ? `; ${waiting.map(sp => SPECIALIST_LABEL[sp]).join(', ')} did not get to review (waiting on the Teacher's comments)` : ''}.${yours}`);
-      // nothing to fix, and specialists still to come: they review in the next round
-      if (!open.length) continue;
+      if ((next === 'rounds' && !waiting.length) || round > roundsMost) return await end('rounds', `Review loop out of rounds after ${loop.max}: ${open.length} of the ${notes.length} comments stay open for you${open.length ? ` (${open.map(n => `comment ${n.n}`).join(', ')})` : ''}${waiting.length ? `; ${waiting.map(sp => SPECIALIST_LABEL[sp]).join(', ')} did not get to review (waiting on the Teacher's comments)` : ''}.${yours}`);
+      // nothing this round's fixer may take, and specialists still to come: they review in the next round
+      if (!fixable.length) continue;
       loop = (await setLoop({ step: 'fix' })).loop!;
       // what holds across every scene is fixed first, once, then each part's own
       for (const g of parts) {
-        const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => !n.done && !forCreator(n) && inGroup(now, g, n));
+        const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => !n.done && !forCreator(n) && inGroup(now, g, n) && !spent(ownerOf(n, specs), round));
         if (!mine.length) continue;
         loop = (await setLoop({ on: g.label })).loop!;
         await ask('fixer', fixTask(now, await readMotion(board).catch(() => null), loop, mine, g));
