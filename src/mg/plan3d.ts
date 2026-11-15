@@ -147,11 +147,17 @@ export function planOf(r: Renderer3D): Plan3D {
     const poly = clip(a.poly, b.poly);
     if (poly.length >= 3 && area(poly) > T * T * 4) over.push({ a, b, poly });
   }
-  // a part past the edge of what it stands on: how far beyond each side of that surface
+  // a part past the edge of what it stands on: how far beyond each side of that surface, where nothing of the same
+  // height carries on there (tiles of a flat road laid end to end are one surface to stand on)
+  const carries = (p: Part, x: number, z: number) => {
+    ray.set(new THREE.Vector3(x, p.y1 + T, z), down);
+    return ray.intersectObjects(others.get(p)!, false).some(h => Math.abs(h.point.y - p.on!.y) <= T * 1.5);
+  };
   const past = parts.flatMap(p => {
     if (!p.on) return [];
-    const [sx0, sz0, sx1, sz1] = p.on.box, [x0, z0, x1, z1] = p.box;
-    const sides = ([['-x', sx0 - x0], ['+x', x1 - sx1], ['-z', sz0 - z0], ['+z', z1 - sz1]] as [string, number][]).filter(([, d]) => d > T);
+    const [sx0, sz0, sx1, sz1] = p.on.box, [x0, z0, x1, z1] = p.box, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+    const sides = ([['-x', sx0 - x0, sx0 - (sx0 - x0) / 2, mz], ['+x', x1 - sx1, sx1 + (x1 - sx1) / 2, mz], ['-z', sz0 - z0, mx, sz0 - (sz0 - z0) / 2], ['+z', z1 - sz1, mx, sz1 + (z1 - sz1) / 2]] as [string, number, number, number][])
+      .filter(([, d, x, z]) => d > T && !carries(p, x, z)).map(([sd, d]) => [sd, d] as [string, number]);
     return sides.length ? [{ p, sides }] : [];
   });
 
@@ -264,7 +270,7 @@ export function planOf(r: Renderer3D): Plan3D {
   for (const sfc of crowded) {
     const ps = sfc.parts, sw = sfc.box[2] - sfc.box[0], sd = sfc.box[3] - sfc.box[1];
     const ex = ps.map(p => p.box[2] - p.box[0]), ez = ps.map(p => p.box[3] - p.box[1]), sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
-    const head = `${sfc.name}, ${f(sw)} × ${f(sd)} (x × z), under ${ps.map(name).join(', ')}`;
+    const head = `${sfc.name}, x ${f(sfc.box[0])}…${f(sfc.box[2])}, z ${f(sfc.box[1])}…${f(sfc.box[3])} (${f(sw)} × ${f(sd)}), under ${ps.map(p => `${name(p)} at x ${f(p.box[0])}…${f(p.box[2])}, z ${f(p.box[1])}…${f(p.box[3])}`).join(', ')}`;
     if (ps.length > 4) { lines.push(`${head}: they take ${f(Math.max(...ps.map(p => p.box[2])) - Math.min(...ps.map(p => p.box[0])))} × ${f(Math.max(...ps.map(p => p.box[3])) - Math.min(...ps.map(p => p.box[1])))} together.`); continue; }
     const gaps = GAP * (ps.length - 1) + 2 * GAP;
     const alongX: P2 = [sum(ex) + gaps, Math.max(...ez) + 2 * GAP], alongZ: P2 = [Math.max(...ex) + 2 * GAP, sum(ez) + gaps];
@@ -272,6 +278,7 @@ export function planOf(r: Renderer3D): Plan3D {
     lines.push(`${head}: set apart, ${f(GAP)} round each, they need ${f(alongX[0])} × ${f(alongX[1])} side by side on x (${more(alongX)}), ${f(alongZ[0])} × ${f(alongZ[1])} one behind another on z (${more(alongZ)}).`);
   }
   if (lines.length === 1) lines.push(`Nothing overlaps, and every part stands within what it stands on (${surfaces.size} surface${surfaces.size === 1 ? '' : 's'}).`);
+  else if (!crowded.length) lines.push(`Every surface holds what stands on it (${surfaces.size}).`);
   else if (surfaces.size > crowded.length) lines.push(`The other ${surfaces.size - crowded.length} surface${surfaces.size - crowded.length === 1 ? '' : 's'} hold what stands on them.`);
   return { jpeg: canvas.toDataURL('image/jpeg', 0.9), text: lines.join('\n') };
 }
