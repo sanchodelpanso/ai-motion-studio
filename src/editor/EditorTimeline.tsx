@@ -647,9 +647,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
       {trail}
     </div>
     <div className={`editor-stage${picking ? ' picking' : ''}`} style={{ '--names': `${NAMES}px` } as CSSProperties}>
-      {picking && <div className="editor-pick-tag" aria-live="polite">{picked.length
-        ? `${picked.length} ${picked.length === 1 ? tr('frame') : tr('frames')} · ${tr('Enter: comment on them · Esc')}`
-        : tr('Comment on frames: drag over them, or ⌘-click each · Esc')}</div>}
+      {picking && !picked.length && <div className="editor-pick-tag" style={{ top: TOP.frames + laneHeight('frames') + 4, left: NAMES + 4 }} aria-live="polite">
+        {tr('Comment on frames: drag over them, or ⌘-click each · Esc')}</div>}
       <div className="editor-names" aria-hidden="true">
         {lanes.list.map(l => <div key={l.id} className={l.empty ? 'folded' : undefined} style={{ height: l.height, marginBottom: GAP }} title={l.empty ? emptyWhy[l.id] : l.id === 'frames' ? tr('The picture at each moment; zoomed all the way in, every frame. Double-click the lane to zoom in to frames.') : undefined}>{l.label && <>{tr(l.label)}{!l.empty && <small>{counts[l.id]}</small>}</>}</div>)}
       </div>
@@ -658,20 +657,18 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
         <div className="editor-content" style={{ width: d * zoom, height: HEIGHT, '--wave': `${lanes.wave}px` } as CSSProperties} data-duration={d}
           onPointerDownCapture={e => {
             // frame-comment mode: a drag picks a run of frames, ⌘-click adds or drops one; nothing under it is grabbed
-            if (!picking || e.button !== 0) return;
+            if (!picking || e.button !== 0 || (e.target as HTMLElement).closest('.editor-pick-tag')) return;
             e.stopPropagation(); e.preventDefault();
             e.currentTarget.setPointerCapture(e.pointerId);
             const f = frameAt(timeAt(e), fps);
             if (e.metaKey || e.ctrlKey) { pickFrom.current = null; const p = pickedNow.current; setPicked(p.includes(f) ? p.filter(x => x !== f) : [...p, f]); }
             else { pickFrom.current = f; setPicked([f]); }
-            onSeek(f / fps);
           }}
           onPointerMoveCapture={e => {
             if (!picking || pickFrom.current === null || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
             e.stopPropagation();
             const f = frameAt(timeAt(e), fps), a = Math.min(f, pickFrom.current), b = Math.max(f, pickFrom.current);
             setPicked(Array.from({ length: b - a + 1 }, (_, k) => a + k));
-            onSeek(f / fps);
           }}
           onPointerUpCapture={e => {
             // a run dragged (or one frame clicked) goes to the comment at once; ⌘-clicked frames wait for Enter
@@ -687,6 +684,12 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
             const y = e.clientY - e.currentTarget.getBoundingClientRect().top;
             if (picture && y >= TOP.frames && y < TOP.frames + laneHeight('frames')) zoomTo(maxZoom(fps), e.clientX - viewport.current!.getBoundingClientRect().left);
           }}>
+          {picking && picked.length > 0 && <div className="editor-pick-tag" style={{ top: TOP.frames + laneHeight('frames') + 4, left: pct(Math.min(...picked) / fps) }}
+            onPointerDown={e => e.stopPropagation()} aria-live="polite">
+            <span>{picked.length} {picked.length === 1 ? tr('frame') : tr('frames')}</span>
+            <button type="button" onClick={() => sendPicked(pickedNow.current)} title={tr('Comment on the frames picked (Enter)')}>{tr('Comment')}</button>
+            <span className="dim">Esc</span>
+          </div>}
           {range && <div className="editor-range" style={span(range[0], range[1])} title={`${tr('Range')} ${timecodeTenths(range[0])}–${timecodeTenths(range[1])} (${(range[1] - range[0]).toFixed(2)} s) · ${tr('X clears it')}`} />}
           {(doc.edit?.markers ?? []).map(m => <i key={m.id} className={`editor-marker${selected?.kind === 'marker' && selected.id === m.id ? ' selected' : ''}`} style={{ left: pct(m.t) }} role={readOnly ? undefined : 'button'} tabIndex={readOnly ? undefined : -1}
             aria-label={`${tr('Marker')} ${m.text ?? ''}`} title={`${m.text || tr('Marker')} · ${timecodeTenths(m.t)}${how(tr('Drag to move it; Delete takes it away.'))}`}

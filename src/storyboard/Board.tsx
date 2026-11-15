@@ -969,10 +969,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     return { fps, first: frame(t), last: frame(t) };
   };
   const addAreaNote = async () => {
-    if (!marquee || (!areaText.trim() && !areaImages.length) || areaImageBusy) return;
+    const area = marquee ?? (commentFrames ? { x0: 0, y0: 0, x1: 1, y1: 1 } : null);
+    if (!area || (!areaText.trim() && !areaImages.length) || areaImageBusy) return;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r3 = (v: number) => Math.round(v * 1000) / 1000;
     const { fps, first, last, list } = areaFrames(), video = (v: number) => dubbed ? sameMoment(v, dubbed, null) : v;
-    const [x, y, w, h] = marqueeBounds(marquee).map(v => Math.round(v * 100));
+    const [x, y, w, h] = marqueeBounds(area).map(v => Math.round(v * 100));
     const parts = shownObjects.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
     const take = playedMotionScene(doc.id, doc.scenes[index]?.id ?? '')?.motion;
     const frames = framesWords(list ?? Array.from({ length: last - first + 1 }, (_, j) => first + j));
@@ -1187,7 +1188,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <div className="review-workspace board-player" hidden={!frameShown}>
         <section className="stage">
           <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onPaste={selectArea ? e => void pasteAreaImage(e) : undefined} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
-            <div className={`frame-fit${shownView === 'camera' ? ' camera-split' : ''}`}>
+            <div className={`frame-fit${shownView === 'camera' ? ' camera-split' : ''}${selectArea && !playing ? ' inspecting' : ''}`}>
               {/* the Camera view's left pane: the camera's path seen from outside; drag moves it, ⌘-drag turns it, scroll zooms, double-click resets */}
               <div className="camera-outside" hidden={shownView !== 'camera'}
                 onWheel={e => { const o = live.current.orbit; o.zoom = Math.max(.1, Math.min(20, o.zoom * Math.exp(-e.deltaY * .0015))); invalidate(); }}
@@ -1255,7 +1256,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                 setShowAreaDialog(false); setHoverObject(null);
               }}
               onPointerMove={e => {
-                if (!selectArea || !e.currentTarget.hasPointerCapture(e.pointerId) || !marquee || showAreaDialog) return;
+                if (!selectArea || !e.currentTarget.hasPointerCapture(e.pointerId) || !marquee) return;
                 const rect = e.currentTarget.getBoundingClientRect();
                 const x = (e.clientX - rect.left) / rect.width, y = (e.clientY - rect.top) / rect.height;
                 setMarquee({ ...marquee, x1: Math.max(0, Math.min(1, x)), y1: Math.max(0, Math.min(1, y)) });
@@ -1307,24 +1308,16 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               )}
               {selectArea && marquee && <div className="inspect-marquee" style={boxStyle(marqueeBounds(marquee))} />}
               {selectArea && hoverObject && !hover3d && <div className="inspect-hover" style={boxStyle(hoverObject.bounds)} />}
+            </div>
               {selectArea && !playing && (
-                <div className="inspect-list" onPointerDown={e => e.stopPropagation()}>
-                  <div className="inspect-head">
-                    <h3>{marquee ? tr('Objects in area') : tr('Frame objects')}</h3>
-                    <button className="quiet" onClick={closeInspect}>{tr('Close')}</button>
-                  </div>
-                  {shownObjects.length === 0 ? <p className="hint">{frameObjects.length ? tr('Nothing in this area.') : tr('No objects found. Only generated 2D scenes report them.')}</p> : shownObjects.map((obj, k) => (
-                    <div key={k} className={`inspect-item${hoverObject === obj ? ' on' : ''}`} onMouseEnter={() => setHoverObject(obj)} onMouseLeave={() => setHoverObject(null)}>
-                      <span className="inspect-type">{obj.type}</span> {obj.label}
-                    </div>
-                  ))}
-                </div>
-              )}
-              {selectArea && showAreaDialog && marquee && (
-                <div className="inspect-dialog" role="dialog" aria-label={tr('Request change to area')} onPointerDown={e => e.stopPropagation()}
+                <aside className="inspect-list" aria-label={tr('Comment on the frame')} onPointerDown={e => e.stopPropagation()}
                   onPaste={e => { e.stopPropagation(); void pasteAreaImage(e); }} onDragOver={e => e.preventDefault()}
                   onDrop={e => { e.preventDefault(); void attachAreaImages(imagesIn(e.dataTransfer.files)); }}>
-                  <h3>{tr('Request change to area')}</h3>
+                  <div className="inspect-head">
+                    <h3>{commentFrames ? tr('Comment on frames') : showAreaDialog ? tr('Comment on area') : marquee ? tr('Objects in area') : tr('Frame objects')}</h3>
+                    <button className="quiet" onClick={closeInspect}>{tr('Close')}</button>
+                  </div>
+                  {(showAreaDialog || commentFrames) && <div className="inspect-form" role="group" aria-label={tr('Comment')}>
                   <p className="hint">{(() => {
                     const f = areaFrames(), tc = (n: number) => frameTimecode(n / f.fps, true, f.fps);
                     if (f.list && f.list.length > 1 && f.last - f.first !== f.list.length - 1)
@@ -1333,7 +1326,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                       ? `${tr('Saved as an edit note on frame')} ${f.first} (${tc(f.first)}), ${tr('with the area and the objects in it. Mark frames with I and O on the timeline to comment on a range.')}`
                       : `${f.list ? tr('Saved as an edit note on the frames picked') : tr('Saved as an edit note on the frames marked')} ${f.first}–${f.last} (${tc(f.first)}–${tc(f.last)}, ${f.last - f.first + 1} ${tr('frames')}), ${tr('with the area and the objects in it.')}`;
                   })()}</p>
-                  <textarea autoFocus placeholder={tr('e.g. make the box red')} value={areaText} onChange={e => setAreaText(e.target.value)} onKeyDown={e => {
+                  <textarea autoFocus placeholder={commentFrames ? tr('What is wrong in these frames? Drag over the picture to mark where (the whole frame when not marked).') : tr('e.g. make the box red')} value={areaText} onChange={e => setAreaText(e.target.value)} onKeyDown={e => {
                     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addAreaNote(); }
                     if (e.key === 'Escape') cancelArea();
                   }} />
@@ -1342,9 +1335,16 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                     <button className="quiet" onClick={cancelArea}>{tr('Cancel')}</button>
                     <button className="go" disabled={(!areaText.trim() && !areaImages.length) || areaImageBusy} onClick={addAreaNote}>{tr('Send note')}</button>
                   </div>
-                </div>
+                  </div>}
+                  {(showAreaDialog || commentFrames) && <h4 className="inspect-sub">{marquee ? tr('Objects in area') : tr('Frame objects')}</h4>}
+                  {shownObjects.length === 0 ? <p className="hint">{frameObjects.length ? tr('Nothing in this area.') : tr('No objects found. Only generated 2D scenes report them.')}</p> : shownObjects.map((obj, k) => (
+                    <div key={k} className={`inspect-item${hoverObject === obj ? ' on' : ''}`} onMouseEnter={() => setHoverObject(obj)} onMouseLeave={() => setHoverObject(null)}>
+                      <span className="inspect-type">{obj.type}</span> {obj.label}
+                    </div>
+                  ))}
+                </aside>
               )}
-            </div></div>
+            </div>
             {shownView === 'camera' && s && <CameraComments ms={graphs.get(s.id) ?? null} scene={s.id} start={play.scenes[index]?.start ?? 0} onFrame={onFrame} time={currentTime} range={cameraRange} onRange={setCameraRange}
               commenting={cameraCommenting} onCommenting={setCameraCommenting}
               onSeek={t => { setPlaying(false); seek((play.scenes[index]?.start ?? 0) + t); }}
