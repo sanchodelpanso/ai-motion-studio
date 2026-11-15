@@ -24,6 +24,14 @@ export interface Sequence {
   dim?: '3d';
   /** How it opens from the scene before (MG-11): a transition and its length; left out, the storyboard's camera note's. */
   transition?: { kind: Transition; length: number; at?: [number, number]; scale?: number };
+  /**
+   * How the camera's cuts inside a 3D take play (2026-11-15, memory note 28: a camera that jumps to a new place in one
+   * frame reads as a glitch): a cut is two keys of the camera under two frames apart that differ (src/mg/camcuts.ts).
+   * The i-th entry plays the i-th cut, past the list's end its last: "zoom" dives into `at` of the frame before the cut
+   * (the middle when left out) as the new view grows out of it, "dissolve" crosses over, "fade" dips through black.
+   * Left out, every cut is hard: one frame to the next.
+   */
+  cuts?: { kind: Transition; length: number; at?: [number, number]; scale?: number }[];
   /** Who wrote it, when, and what it cost, for a take an agent wrote; from "draft": completed from the planner's draft (MG-20). */
   made?: Made & { notes?: string; from?: 'draft' };
   /** A 3D scene's own turn of the look, on top of the board's (palette, knobs, code): a hero shot darker, a rim brighter. */

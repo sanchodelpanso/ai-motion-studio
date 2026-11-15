@@ -1,6 +1,7 @@
 // A page with no interface that draws 3D sequences for tools (MG-19's proof): Playwright opens mg3d-render.html and
 // calls window.__mg3d.frames with a 3D look's style, its components' code, a sequence and the moments to draw; each
 // comes back as a JPEG, with how long it took to draw.
+import { cameraCuts, cutPlaying, throughCut } from './camcuts.ts';
 import { evaluate } from './evaluate.ts';
 import { KIT_DEFS } from './kit.ts';
 import * as THREE from 'three';
@@ -48,7 +49,7 @@ window.__mg3d = {
     canvas.width = out.width = width; canvas.height = out.height = height;
     const timing = laid && solved ? { laid: new Map(laid), solved: new Map(solved), dropped: [] } : solveTiming(seq);
     const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes, labels, overlay)), frame), all = { ...KIT_DEFS, ...defs };
-    const c = out.getContext('2d')!;
+    const c = out.getContext('2d')!, cuts = cameraCuts(seq, timing);
     await document.fonts?.ready;
     try {
       const shots: Frame3D[] = [];
@@ -59,8 +60,17 @@ window.__mg3d = {
           c.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0);
           forgetPrints(out);
           const state = evaluate(seq, t, { timing, defs: all });
-          r.draw(c, state);
-          if (modelsLoading()) { await modelsReady(); c.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0); r.draw(c, state); }
+          // a camera cut inside the take plays through its transition (Sequence.cuts): the last frame in the old place under it
+          const cut = cutPlaying(cuts, t), paint = (k: CanvasRenderingContext2D) => r.draw(k, state);
+          const draw = () => {
+            if (!cut) { paint(c); return; }
+            const img = document.createElement('canvas'); [img.width, img.height] = frame;
+            r.draw(img.getContext('2d')!, evaluate(seq, cut.from, { timing, defs: all }));
+            const sky = r.scene.background as { getHexString?(): string } | null;
+            throughCut(c, cut, t - cut.t, img, paint, sky?.getHexString ? `#${sky.getHexString()}` : '#000', frame);
+          };
+          draw();
+          if (modelsLoading()) { await modelsReady(); c.setTransform(width / frame[0], 0, 0, height / frame[1], 0, 0); draw(); }
           r.renderer.getContext().finish();
           const ms = performance.now() - a;
           let planned: Plan3D | undefined;

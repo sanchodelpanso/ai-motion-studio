@@ -115,6 +115,9 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
     err('transition', 'dives "at" [x, y]: the point of the scene before\'s last frame, in frame px.');
   else if (seq.transition && seq.transition.scale !== undefined && !(seq.transition.scale > 1 && seq.transition.scale <= 40))
     err('transition', 'zooms by a "scale" from 1 to 40.');
+  if (seq.cuts !== undefined && (!Array.isArray(seq.cuts) || seq.cuts.some(c => !c || !(TRANSITIONS as readonly string[]).includes(c.kind) || !(c.length >= 0 && c.length <= 3)
+    || (c.at !== undefined && !(Array.isArray(c.at) && c.at.length === 2 && c.at.every(v => typeof v === 'number'))) || (c.scale !== undefined && !(c.scale > 1 && c.scale <= 40)))))
+    err('cuts', `is ${JSON.stringify(seq.cuts)}: how each camera cut plays, in order, each {kind: ${TRANSITIONS.join(' | ')}, length: 0–3 s, at?: [x, y], scale?: 1–40}.`);
   if (seq.span && (!Array.isArray(seq.span) || seq.span[0] !== seq.scene || new Set(seq.span).size !== seq.span.length || seq.span.some(id => typeof id !== 'string')))
     err('span', `is ${JSON.stringify(seq.span)}: the scenes the take plays through, each once, the first its scene ("${seq.scene}").`);
   if (seq.looks && Object.keys(seq.looks).some(id => !seq.span?.includes(id))) err('looks', 'turns the look for a scene the take does not play through (span).');

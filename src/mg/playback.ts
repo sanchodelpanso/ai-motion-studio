@@ -9,6 +9,7 @@ import { transitionLength, type AnimaticScene, type SceneTransition } from '../s
 import { onServerEvent } from '../storyboard/dev-server.ts';
 import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
+import { cameraCuts, cutPlaying, opening, throughCut, type CameraCut } from './camcuts.ts';
 import { compileComponents, paintFlat } from './flat.ts';
 import { Renderer3D, compile3D, onModelLanded } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
@@ -140,11 +141,26 @@ function motionScene3d(p: PlayedScene, board?: string): MotionScene {
   const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world().draw(c, last); };
   // the look's sky, round the scene while a zoom grows it out of the scene before
   const ground = () => { const sky = world().scene.background as { getHexString?(): string } | null; return sky?.getHexString ? `#${sky.getHexString()}` : '#000'; };
+  // the camera's cuts inside the take, each through its transition (Sequence.cuts): the last frame in the old place
+  // drawn once, held while the new view grows out of it
+  let cutsOf: { of: typeof now; cuts: CameraCut[] } | null = null, held: { of: typeof now; t: number; img: HTMLCanvasElement } | null = null;
+  const cuts = () => (cutsOf?.of === now ? cutsOf.cuts : (cutsOf = { of: now, cuts: cameraCuts(now.seq, now.timing) }).cuts);
+  const before = (cut: CameraCut) => {
+    if (held?.of === now && held.t === cut.from) return held.img;
+    const img = document.createElement('canvas'); [img.width, img.height] = frame;
+    world().draw(img.getContext('2d')!, evaluate(now.seq, cut.from, { timing: now.timing, defs: p.defs }));
+    held = { of: now, t: cut.from, img };
+    return img;
+  };
   return {
     motion: p.key, played: p, timing: sceneTiming(timing, off), inFor: p.transition ? transitionLength(p.transition) : 0,
     shown: () => now,
     preview: seq => { now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing }; generation++; },
-    frame: (c, s, _d, prev) => opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground(), frame),
+    frame: (c, s, _d, prev) => {
+      const cut = p.transition && s < transitionLength(p.transition) ? undefined : cutPlaying(cuts(), s + off);
+      if (cut) return throughCut(c, cut, s + off - cut.t, before(cut), k => paint(k, s), ground(), frame);
+      opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground(), frame);
+    },
     draw: (c, s) => paint(c, s),
     nodes: () => (last && r ? r.nodes(last) : []),
     world,
@@ -237,28 +253,4 @@ export function paintGraph(c: CanvasRenderingContext2D, board: string, sceneId: 
   return true;
 }
 
-const eio = (p: number) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-/**
- * A 3D scene's opening, given the scene before's last frame (prev): a cut; a fade from black; a zoom diving into a
- * point of the scene before (it grows about that point and fades as this scene grows out of it to fill the frame);
- * and every other kind as a dissolve from the scene before (from black without one).
- */
-export function opening(c: CanvasRenderingContext2D, t: SceneTransition | undefined, s: number, prev: CanvasImageSource | null, paint: (c: CanvasRenderingContext2D) => void, ground = '#000', [W, H]: [number, number] = [1600, 900]) {
-  const kind = !t ? 'cut' : typeof t === 'object' ? t.kind : t, len = t ? transitionLength(t) : 0, u = len > 0 ? clamp01(s / len) : 1;
-  if (kind === 'cut' || u >= 1) { paint(c); return; }
-  const e = eio(u);
-  if (kind === 'zoom') {
-    const [px, py] = (typeof t === 'object' && t.at) || [W / 2, H / 2], z = (typeof t === 'object' && t.scale) || 6;
-    const cx = px + (W / 2 - px) * e, cy = py + (H / 2 - py) * e;
-    c.save(); c.fillStyle = ground; c.fillRect(0, 0, W, H); c.restore();
-    c.save(); const k = Math.pow(z, e - 1); c.translate(cx, cy); c.scale(k, k); c.translate(-W / 2, -H / 2); paint(c); c.restore();
-    if (prev) { c.save(); c.globalAlpha = 1 - clamp01((e - .3) / .55); const k = Math.pow(z, e); c.translate(cx, cy); c.scale(k, k); c.translate(-px, -py); c.drawImage(prev, 0, 0, W, H); c.restore(); }
-    return;
-  }
-  paint(c);
-  c.save();
-  if (prev && kind !== 'fade') { c.globalAlpha = 1 - e; c.drawImage(prev, 0, 0, W, H); }
-  else { c.globalAlpha = 1 - u; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); }
-  c.restore();
-}
+export { opening } from './camcuts.ts';

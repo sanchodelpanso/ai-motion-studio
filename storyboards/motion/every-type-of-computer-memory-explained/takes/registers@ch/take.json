@@ -4,6 +4,7 @@
  "length": 36.692,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
+ "cuts": [{"kind":"zoom","length":0.9,"scale":8},{"kind":"zoom","length":0.8,"scale":8},{"kind":"dissolve","length":0.6},{"kind":"dissolve","length":0.7}],
  "carry": {
   "from": "ladder@ch",
   "ids": ["camera","road","core","clock","cache","tag-cache","ram","tag-ram","vram","tag-vram","hbm","tag-hbm","firmware","tag-firmware","ssd","tag-ssd","disk","tag-disk","tape","tag-tape","arrow"],

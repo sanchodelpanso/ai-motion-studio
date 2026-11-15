@@ -19,6 +19,8 @@ const OUT = path.join(ROOT, 'renders/memory/frames');
 const deg = (a) => a * Math.PI / 180;
 const num = (d, about) => ({ kind: 'number', default: d, about });
 const text = (d, about) => ({ kind: 'text', default: d, about });
+// chapter 3's camera cuts, in order (Sequence.cuts): into the core, into a bit, back to the trays, back to the ladder
+const CUTS3 = [{ kind: 'zoom', length: 0.9, scale: 8 }, { kind: 'zoom', length: 0.8, scale: 8 }, { kind: 'dissolve', length: 0.6 }, { kind: 'dissolve', length: 0.7 }];
 
 // ── the new parts (their code: storyboards/motion/<board>/parts/<type>/<type>.js) ──
 export const TYPES = {
@@ -364,7 +366,11 @@ const TAKES = {
       [tNothing - .14, R5], [tClockOn - .15, R5],
       [tClockOn - .14, LT0], [Lc, LT1, 'eio'],
     ]);
-    return C.seq('Chapter 3 (Registers) drawn by hand (scripts/memory-chapters.mjs): into the core, the register file and an add, one latching bit, the first card.');
+    // the camera's four cuts each through a transition, never one frame to the next (memory note 28): diving into the
+    // core and into one register's bit, the new view growing out of the old; crossing back to the trays and the ladder
+    const seq = C.seq('Chapter 3 (Registers) drawn by hand (scripts/memory-chapters.mjs): into the core, the register file and an add, one latching bit, the first card.');
+    seq.cuts = CUTS3;
+    return seq;
   },
 
   // A bench to look at new parts on, in the board's own light (never played).
