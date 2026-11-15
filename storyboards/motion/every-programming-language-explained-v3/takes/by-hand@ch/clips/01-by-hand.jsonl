@@ -73,8 +73,7 @@
 {"id":"memcore-many-73","target":"memcore","verb":"drive","channel":"many","from":0,"to":1,"start":{"scene":"by-hand","part":"p0602","word":1,"said":"that","lead":-0.1,"by":"hand","at":5.066},"length":2.4,"ease":"ein","by":"hand"}
 {"id":"inset-at.sc-74","target":"inset","verb":"keys","channel":"at.sc","keys":[[0,0.001],[1,1.7,"eout"]],"start":{"scene":"by-hand","part":"p0602","word":3,"said":"your","lead":0.05,"by":"hand","at":5.859},"length":0.4,"by":"hand"}
 {"id":"rows-tag-on-75","target":"rows-tag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"by-hand","part":"p0602","word":9,"said":"thousand","lead":0.05,"by":"hand","at":7.022},"length":0.4,"ease":"eout","by":"hand"}
-{"id":"memcore-many-77","target":"memcore","verb":"drive","channel":"many","from":1,"to":0,"start":{"at":7.6},"length":0.9,"ease":"eio","by":"hand"}
-{"id":"sheet-fill-76","target":"sheet","verb":"drive","channel":"fill","from":1,"to":0,"start":{"at":7.75},"length":0.45,"ease":"linear","by":"hand"}
+{"id":"memcore-many-77","target":"memcore","verb":"drive","channel":"many","from":1,"to":0.05561,"start":{"at":8.95},"length":1.35,"ease":"eio"}
 {"id":"camera-orbit-79","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[330,0,660,-4,56,1500,14],"eio"]],"start":{"at":7.85},"length":1,"by":"hand"}
 {"id":"rows-tag-on-78","target":"rows-tag","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":8.05},"length":0.3,"ease":"eio","by":"hand"}
 {"id":"sheet-slip-80","target":"sheet","verb":"drive","channel":"slip","from":0,"to":1,"start":{"scene":"by-hand","part":"p0603","word":0,"said":"Flip","lead":0,"by":"hand","at":8.435},"length":1.5,"ease":"linear","by":"hand"}

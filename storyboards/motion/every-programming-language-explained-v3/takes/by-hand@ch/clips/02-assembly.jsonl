@@ -10,7 +10,7 @@
 {"id":"sheet-erase-95","target":"sheet","verb":"drive","channel":"erase","from":0,"to":1,"start":{"scene":"assembly","part":"p0702","word":0,"said":"Instead","lead":-0.05,"by":"hand","at":18.137},"length":0.9,"ease":"linear","by":"hand"}
 {"id":"sheet-pen-97","target":"sheet","verb":"drive","channel":"pen","from":0,"to":1,"start":{"scene":"assembly","part":"p0702","word":3,"said":"cells,","lead":0,"by":"hand","at":18.75},"length":0.45,"ease":"eio","by":"hand"}
 {"id":"sheet-words-98","target":"sheet","verb":"drive","channel":"words","from":0,"to":4,"start":{"scene":"assembly","part":"p0702","word":4,"said":"you","lead":0,"by":"hand","at":19.574},"length":3.851,"ease":"linear","by":"hand"}
-{"id":"camera-orbit-101","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[115,0,680,-2,56,2350,14],"eio"]],"start":{"scene":"assembly","part":"p0703","word":0,"said":"A","lead":0.15,"by":"hand","at":21.612},"length":1.2,"by":"hand"}
+{"id":"camera-orbit-101","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[185,0,690,-2,56,2850,14],"eio"]],"start":{"scene":"assembly","part":"p0703","word":0,"said":"A","lead":0.15},"length":1.2}
 {"id":"asm-rise-100","target":"asm","verb":"drive","channel":"rise","from":0,"to":1,"start":{"scene":"assembly","part":"p0703","word":1,"said":"tiny","lead":-0.1,"by":"hand","at":22.003},"length":1.1,"ease":"eio","by":"hand"}
 {"id":"sheet-pen-99","target":"sheet","verb":"drive","channel":"pen","from":1,"to":0,"start":{"at":23.04},"length":0.45,"ease":"eio","by":"hand"}
 {"id":"memcore-w01-102","target":"memcore","verb":"drive","channel":"w01","from":8,"to":0,"start":{"scene":"assembly","part":"p0703","word":4,"said":"assembler,","lead":0,"by":"hand","at":23.208},"length":0.5,"ease":"linear","by":"hand"}
@@ -22,7 +22,6 @@
 {"id":"sheet-hi-108","target":"sheet","verb":"keys","channel":"hi","keys":[[0,1],[1,1.5]],"start":{"scene":"assembly","part":"p0703","word":17,"said":"you.","lead":0,"by":"hand","at":26.981},"length":0.3,"by":"hand"}
 {"id":"asm-tag-on-109","target":"asm-tag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"assembly","part":"p0704","word":1,"said":"assembly,","lead":0,"by":"hand","at":27.843},"length":0.4,"ease":"eout","by":"hand"}
 {"id":"mc-tag-on-110","target":"mc-tag","verb":"drive","channel":"on","from":0,"to":1,"start":{"scene":"assembly","part":"p0704","word":1,"said":"assembly,","lead":-0.15,"by":"hand","at":27.993},"length":0.4,"ease":"eout","by":"hand"}
-{"id":"camera-orbit-113","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[215,0,690,-2,56,2450,14],"eio"]],"start":{"at":29.561},"length":1,"by":"hand"}
 {"id":"sheet-hi-111","target":"sheet","verb":"keys","channel":"hi","keys":[[0,0.5],[0.08,0],[0.2,0],[0.28,1],[0.42,1],[0.5,2],[0.64,2],[0.72,3],[0.9,3],[1,3.5]],"start":{"at":30.061},"length":2.3,"by":"hand"}
 {"id":"memcore-hirow-112","target":"memcore","verb":"keys","channel":"hirow","keys":[[0,0.5],[0.08,0],[0.2,0],[0.28,1],[0.42,1],[0.5,2],[0.64,2],[0.72,3],[0.9,3],[1,3.5]],"start":{"at":30.061},"length":2.3,"by":"hand"}
 {"id":"camera-orbit-114","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-215,0,690,-4,56,1250,14],"eio"]],"start":{"scene":"assembly","part":"p0704","word":11,"said":"but","lead":0,"by":"hand","at":32.259},"length":1.6,"by":"hand"}

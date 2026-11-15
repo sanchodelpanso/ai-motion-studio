@@ -5,7 +5,7 @@ function update(g, p, ch) {
   const step = Math.max(0, Math.min(18, v('step'))), mc = Math.max(0, Math.min(2, v('mc'))), many = Math.max(0, Math.min(1.6, v('many')));
   const w01 = Math.max(0, Math.min(8, v('w01', 8))), bad = __mC(v('bad')), badrun = __mC(v('badrun')), nick = Math.max(0, Math.min(4, v('nick'))), hirow = v('hirow', -1);
   const lw = __mC(v('lw')), jump = __mC(v('jump')), ins = __mC(v('insert')), wrong = __mC(v('wrong')), knots = __mC(v('knots'));
-  const ophi = __mC(v('ophi')), xfer = __mC(v('xfer'));
+  const ophi = __mC(v('ophi')), xfer = __mC(v('xfer')), clr = __mC(v('clr'));
   const settled = mc > 1.5;
   const grow = (o, k, from, y0) => { o.visible = k > .002; const e = __mE(k); o.scale.set(Math.max(.001, from + (1 - from) * e), Math.max(.001, (y0 || 0) + (1 - (y0 || 0)) * e), Math.max(.001, from + (1 - from) * e)); };
   const shade = (o, on) => { if (o.userData.shade !== on) { o.userData.shade = on; o.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = on; }); } };
@@ -23,8 +23,9 @@ function update(g, p, ch) {
   // its block's rows show under it as it clears (PROGRAM's under the first, DATA's under the third)
   const chipK = (k) => __mE(__mW(mopen, k * .22, .34 + k * .22));
   U.mchips.forEach((m, k) => {
-    const e = chipK(k); m.position.y = m.userData.y + lookM * 4 + e * 60; m.rotation.x = 0; m.visible = e < .999; shade(m, e < .05);
-    m.traverse(o => { if (o.isMesh) for (const x of Array.isArray(o.material) ? o.material : [o.material]) x.opacity = 1 - __mW(e, .35, 1); });
+    // (comment 265) each chip slides off the board's left edge sideways as a solid part, uncovering its rows; never fades
+    const e = chipK(k); m.position.x = -6 - e * 760; m.position.y = m.userData.y + lookM * 4 + hop(e) * 6; m.rotation.x = 0; m.visible = e < .999; shade(m, e < .05);
+    m.traverse(o => { if (o.isMesh) for (const x of Array.isArray(o.material) ? o.material : [o.material]) x.opacity = 1; });
   });
   const memK = __mW(mopen, .3, .95);
   U.mcells.forEach((row, i) => { if (!row) return; const k = __mE(__mW(chipK(i < 4 ? 0 : 2), .25, .9)); for (const c of row) { c.scale.y = Math.max(.001, k); c.visible = k > .02; } });
@@ -46,7 +47,7 @@ function update(g, p, ch) {
   // (comments 260, 261) nothing lit or ringed comes or goes in one frame: each ring has an alpha on the step channel (ra),
   // the register's cells fill left to right as the signal reaches it (irFill), and every ride lands before its step ends,
   // its lit path then fading out (the 4th field of a light) over the step's last stretch
-  let ra = null, irFill = null;
+  let ra = null, irFill = null, irPrev = null;
   const lights = [], trains = [];
   const ride = (T, R, k, pool, fade) => { const S = __mSeg(T), at = __mFind(T, S, __mC(k) * S.L); lights.push([pool, R, at, fade ?? 1]); return at.p; };
   const quiet = () => { act = -1; mark = false; fields = []; op = -1; hot = null; regHot = -1; src = -1; irBits = ''; tok = null; sig = null; dots = null; lights.length = 0; trains.length = 0; litA = litD = false; wR = 0; pcHot = false; ra = null; irFill = null; };
@@ -56,7 +57,7 @@ function update(g, p, ch) {
     // the counter steps on in the second half of a lap's last step: the result stays ringed first
     pc = __mHEX(L + (s >= 5.5 ? 1 : 0)); act = L;
     // the row being worked on: ringed as its address lands, the ring easing off as the counter steps on (the last stays)
-    ra.act = s < 1 ? up(.78, .98) : L < 2 ? dn(5.5, 5.9) : 1;
+    ra.act = s < 1 ? up(.78, .98) : L < 2 ? dn(5.5, 5.9) : dn(5.6, 6);   // (comment 267) the last eases off too as its lap ends
     if (s < 1) {
       // the counter's address rides the address bus and the rail to its row; the row rings as it lands
       pcHot = true; act = s > .78 ? L : -1; ra.pc = (L === 0 ? up(0, .2) : 1) * dn(.8, 1);
@@ -65,6 +66,9 @@ function update(g, p, ch) {
       if (L > 0) { regHot = 1; ra.reg = dn(.02, .25); }   // between two laps the last result is still ringed, then eases off
     }
     if (s >= 1) irBits = __mBITS[L];
+    // (comment 266) the last lap's cells stay in the register until this row's cells replace them, one by one
+    else if (L > 0) irBits = __mBITS[L - 1];
+    if (L > 0 && s >= 1 && s < 2) irPrev = __mBITS[L - 1];
     if (s >= 1 && s < 2) {
       // the row's cells ride the data bus into the register; its cells fill left to right as the signal reaches it,
       // then the lit path fades
@@ -101,7 +105,10 @@ function update(g, p, ch) {
   // ── the list runs on ── (scene 8 inserts two rows: the list is two rows longer from then on)
   const insK = __mE(__mW(ins, 0, .3)), mf = many * __mNX, nx = Math.min(__mNXC, Math.floor(mf + 1e-6));
   const extra = mf > .01 ? 2 * insK : 0, push = (Math.max(0, mf - 8) + extra) * __mRP;
-  if (many > .002) {
+  // (comment 268) many = 5/90 is the list at rest after the sheet is written (rows 0x00–0x08, the last row below the push-in's
+  // frame so nothing visibly empties), DATA in place: the machine then stands as it does with no list running
+  const mRest = many > .002 && Math.abs(mf - 5) < .05;
+  if (many > .002 && !mRest && clr < .999) {
     head = 3 + mf; pc = __mHEX(Math.min(255, Math.round(head))); quiet(); irBits = __mBITS[Math.floor(head * 1.7) % 4];
     flip = false; pulse = false; litA = litD = true; wA = 0;
   }
@@ -117,6 +124,7 @@ function update(g, p, ch) {
   // scene 7: the PROGRAM rows' nicknames typed in beside them; one row outlined at a time
   const hrI = Math.round(hirow), hrA = hrI >= 0 && hrI < 4 ? __mC(1 - Math.abs(hirow - hrI) * 2) : 0;
   // ── scene 9: row 0x01 read and decoded once more (the other family reads the same cells: part cpu2) ──
+  let xferK = null;
   if (xfer > .002) {
     quiet(); pc = '0x01';
     // 0 → .5 the row's cells ride the rail and the data bus into the register (filling it left to right), .5 → .75 decoded
@@ -125,6 +133,7 @@ function update(g, p, ch) {
     if (f < 1) { hot = 'ir'; pcHot = f < .3; dots = { k: f, bits: __mBITS[1], from: 1 }; ride(__mDOTT(0, 1), __mDOTR(1), __mE(__mW(f, 0, .78)), U.trD, 1 - __mW(f, .8, 1)); irBits = __mBITS[1]; irFill = [0, 1, 2, 3, 4, 5, 6, 7].map(j => __mW(f, .78 + j * .025, .82 + j * .025)); }
     else irBits = __mBITS[1];
     const k = __mW(xfer, .5, .75); fields = [k > .05 ? 'ADD' : '', k > .4 ? 'R1' : '', k > .7 ? '1' : '']; op = k > .05 ? 1 : -1; if (k > 0 && k < 1) hot = 'dec';
+    xferK = [.05, .38, .66].map(th => __mW(k, th, th + .3));
   }
   // the calendar flips (creator, 2026-11-14): each value card turns over its own stretch of the lap, on the step channel,
   // so any frame draws the same; the decoder holds the last instruction until the next one is decoded
@@ -137,6 +146,17 @@ function update(g, p, ch) {
     if (L === 0 && s >= 4.94) { r1Prev = '0'; r1K = __mW(s, 4.94, 5.4); }
     if (L === 1 && s >= 4.96) { r1Prev = '41'; r1K = __mW(s, 4.96, 5.42); }
   }
+  // (comment 276) scene 9: the phone's CPU clears as it does everything else, before the opcode table is outlined: the
+  // counter's tape slides to 0x01, the register's cells drain, the decoder's tapes slide out, the lit buses fade
+  let irDrain = 1, litFade = 1;
+  if (clr > .002 && xfer <= .002) {
+    const k = __mE(clr);
+    if (k < .999) { pcPrev = pc || __mHEX(3); pcK = k; fieldsPrev = (fields && fields.length ? fields : ['', '', '']).slice(); fieldsK = [k, k, k]; irDrain = 1 - k; litFade = 1 - k; }
+    else { pcPrev = null; irBits = ''; litFade = 0; }
+    pc = '0x01'; fields = ['', '', '']; act = -1; hot = null; op = -1; pcHot = false; tok = null; sig = null; dots = null; lights.length = 0; trains.length = 0;
+  }
+  if (xferK) { fieldsPrev = ['', '', '']; fieldsK = xferK; litFade = 0; }
+  else if (xfer > .002) litFade = 0;
   const qa = (x) => Math.round(__mC(x) * 20) / 20;
   reink(U.mtop, { act: act >= 0 && act < 12 ? act : -1, actA: ra ? qa(ra.act) : 1, actCol, done, nick: Math.round(nick * 25) / 25, lw: qa(lw), hr: hrA > .01 ? hrI : -1, hrA: qa(hrA), prog: 4 + Math.min(8, nx), mc: mc > .5 && !settled && many < .02 });
   reink(U.dtop, { mark, markA: ra ? qa(ra.mark) : 1, val, pulse, rings: dRings, base: 12 + Math.max(0, nx - 8 + Math.round(extra)) });
@@ -177,12 +197,18 @@ function update(g, p, ch) {
   U.data.position.z = U.dataZ + push;
   { const z1r = __mMEM.z1 - 8 + push; U.rail.position.set(__mRX, 1, (__mZP + z1r) / 2); U.rail.scale.x = (z1r - __mZP) + 4; }
   U.flipRings.forEach(r => { r.visible = flip && memK > .99; });
-  U.ir.forEach((m, j) => { const fk = irFill ? __mE(irFill[j]) : 1; m.visible = irBits.length === 8 && cpuK > .99 && fk > .002; if (m.visible) { const red = irRed === j; m.material = mat(red ? K.RED : irBits[j] === '1' ? K.ON : K.OFF); m.scale.y = (red ? 1.8 : 1) * Math.max(.001, fk); } });
-  U.lit.a.forEach(r => { r.visible = litA && openAll; }); U.lit.d.forEach(r => { r.visible = litD && openAll; });
+  U.ir.forEach((m, j) => {
+    const fk = irFill ? __mE(irFill[j]) : 1, pv = irPrev && irPrev.length === 8;
+    // a cell being rewritten keeps its old value until the new one lands on it (a small rise as it turns), never empty
+    m.visible = irBits.length === 8 && cpuK > .99 && (pv || fk > .002) && irDrain > .002;
+    if (m.visible) { const red = irRed === j, b = pv && fk < .5 ? irPrev[j] : irBits[j]; m.material = mat(red ? K.RED : b === '1' ? K.ON : K.OFF); m.scale.y = (red ? 1.8 : 1) * (pv ? 1 + .6 * Math.sin(Math.PI * fk) : Math.max(.001, fk)) * Math.max(.001, irDrain); }
+  });
+  U.lit.a.forEach(r => { r.visible = litA && openAll && litFade > .002; }); U.lit.d.forEach(r => { r.visible = litD && openAll && litFade > .002; });
   // the trails: every pool dark, then each ride lights its wire up to where it has got
   // each pool its own copy of the glow, so a lit path can fade (comment 261) without touching any other glow
   const fadePool = (pool, f) => { if (!pool.mt) { pool.mt = pool[0].material.clone(); pool.mt.transparent = true; pool.mt.depthWrite = false; pool.forEach(m => { m.material = pool.mt; }); } pool.mt.opacity = __mC(f); };
   for (const pool of [U.trA, U.trD, ...U.trX]) { __mLight(pool, [], null); fadePool(pool, 1); }
+  fadePool(U.lit.a, litFade); fadePool(U.lit.d, litFade);
   for (const d of [...U.dA, ...U.dB, ...U.dR]) d.on.visible = d.off.visible = false;
   if (openAll) {
     for (const [pool, R, at, fd] of lights) { __mLight(pool, R, at); fadePool(pool, fd ?? 1); }
@@ -224,7 +250,9 @@ function update(g, p, ch) {
   U.xband.visible = mf > .01; if (U.xband.visible) { U.xband.scale.z = Lb; U.xband.position.set(U.mem.position.x, 0, __mZF + Lb / 2); }
   U.free.visible = fl > .5; if (U.free.visible) { U.free.scale.z = fl / (__mZD - __mZF); U.free.position.z = (front + __mZD) / 2 - U.mem.position.z; }
   const rows = 4 + nx + (extra > 1 ? 2 : 0), rip = __mW(ins, .5, .95), h0 = __mINS + 2, hotTo = wrong < .02 && rip > 0 ? h0 + Math.ceil(rip * 14) : 0;
-  U.xnums.forEach((m, i) => { const base = __mSTR[i], n = Math.max(0, Math.min(__mNUM, rows - base)); m.visible = n > 0; if (n > 0) reink(m, { n, h0, h1: hotTo }); });
+  { const nkq = [0, 1].map(r => Math.round(__mE(__mW(ins, .2 + r * .06, .44 + r * .06)) * 20) / 20), ikq = Math.round(insK * 40) / 40, rpq = Math.round(rip * 80) / 80;
+    U.xnums.forEach((m, i) => { const base = __mSTR[i], n = Math.max(0, Math.min(__mNUM, rows - base)); m.visible = n > 0; if (n > 0) reink(m, { n, ik: ikq, rp: rpq, nk: nkq }); }); }
+  void h0; void hotTo;
   // the list's words (scene 8): the strips above the insertion point stay, the tail from 0x80 on moves with its rows
   const listed = 4 + nx;
   const wop = (m, on) => { m.visible = on; if (on) { if (!m.material.transparent) m.material.transparent = true; m.material.opacity = lw; } };
@@ -243,18 +271,26 @@ function update(g, p, ch) {
   if (jOn) {
     if (jump > .02 && ins < .02 && wrong < .02) rings.push([__mJA, K.RING]);
     // the step the jump means: ringed as the dot lands, its ring going with it as the rows move
-    if (jump > .9 && wrong < .62) rings.push([__mJB + 2 * insK, K.RING]);
-    if (wrong > .62) rings.push([__mJB, K.RED], [__mJB + 2, K.GRN]);
+    if (jump > .9 && wrong < .7) rings.push([__mJB + 2 * insK, K.RING, 1 - __mW(wrong, .6, .7)]);
+    if (wrong > .6) { const ra2 = __mW(wrong, .6, .7); rings.push([__mJB, K.RED, ra2], [__mJB + 2, K.GRN, ra2]); }
   }
-  U.jrings.forEach((r, i) => { const q = rings[i]; r.visible = !!q; if (q) { r.position.z = __mMZ(q[0]); reink(r, q[1]); } });
+  // (comment 275) the jump's marks (arrows, outlines) are the listing's: they fade out with its words, as whole shapes
+  const markA = lw;
+  U.jrings.forEach((r, i) => { const q = rings[i]; if (q) q[2] = (q[2] ?? 1) * markA; r.visible = !!q && (q[2] ?? 1) > .01; if (r.visible) { r.position.z = __mMZ(q[0]); reink(r, q[1]); const mt = r.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = q[2] ?? 1; } });
   // the two rows inserted: one outline round the pair once both are in, so they read as new, until the jump lands on one
-  U.jpair.visible = jOn && newK[1] > .98 && wrong < .02; if (U.jpair.visible) reink(U.jpair, K.RING);
+  // (comments 272, 273) one closed outline round both rows and their addresses, under the arrow; it eases in and, as the
+  // jump turns wrong, eases out over about six frames
+  { const pa = __mW(newK[1], .9, 1) * (1 - __mW(wrong, 0, .14)) * markA; U.jpair.visible = jOn && pa > .01;
+    if (U.jpair.visible) { reink(U.jpair, K.RING); const mt = U.jpair.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity = pa; U.jpair.position.y = 11.6; U.jpair.renderOrder = 3; } }
   let dotAt = null, dotCol = K.LED;
   if (!jOn) { __mArcSet(U.jarc, 0, K.LT); }
-  else if (wrong > .001) { const at = __mArcSet(U.jarc, __mW(wrong, 0, .6), K.RED); if (wrong < .6) { dotAt = at && at.p; dotCol = K.RED; } }
+  // (comment 272) the jump that lands wrong is this arrow: it stays whole and turns red over a few frames, a red dot then runs
+  // along it and lands on 0x84, which takes its red outline
+  else if (wrong > .001) { __mArcSet(U.jarc, 1, __mMix(K.LT, K.RED, Math.round(__mE(__mW(wrong, 0, .12)) * 12) / 12)); if (wrong > .1 && wrong < .6) { const at = __mFind(U.jarc.T, U.jarc.S, __mW(wrong, .1, .6) * U.jarc.S.L); dotAt = at && at.p; dotCol = K.RED; } }
   else if (jump >= .8) __mArcSet(U.jarc, 1, ins > .02 ? K.LT : K.LED);
   else { const k = __mW(jump, .2, .8), at = __mArcSet(U.jarc, k, K.LED); if (k > 0 && k < 1) dotAt = at && at.p; }
   U.jdot.visible = !!dotAt; if (dotAt) { U.jdot.position.set(dotAt[0], dotAt[1] + 2, dotAt[2]); U.jdot.material = glow(dotCol); }
-  U.knots.forEach((A, j) => __mArcSet(A, jOn ? __mW(knots, j * .15, j * .15 + .45) : 0, K.RED));
+  U.knots.forEach((A, j) => { __mArcSet(A, jOn ? __mW(knots, j * .15, j * .15 + .45) : 0, K.RED); __mArcFade(A, markA); });
+  __mArcFade(U.jarc, markA); if (markA < .999) U.jdot.visible = false;
   void head;
 }

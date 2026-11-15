@@ -55,6 +55,10 @@ const __mK = { ON: '#2c54c6', OFF: '#060607', OFFP: '#4e4e4e', LT: '#e6e8ec', LT
   PCB: '#2a2d32', PCBS: '#1d2024', TRACE: '#3c4047', PAD: '#d8b866', HOLE: '#efe6d1', CHIP: '#28292c', CHIPS: '#18191b', SMDR: '#2b2d31', SMDC: '#c4a374', SMDE: '#cfb27a', BUS: '#b9a26a',
   SUB: '#20262a', SUBS: '#14181b', LID: '#1b1d21', LIDS: '#101114', DIE: '#33393c', DIES: '#24292b', SILK: '#eef1f8', BAND: '#45494f', IRW: '#2f3438' };
 const __mN = 16, __mNX = 90, __mNXC = 150, __mRP = 34, __mNUM = 30;
+// a row's words beside its cells (DM Mono, __mWS units: the longest, "STORE R2 0x09", runs from x -262 to about -137),
+// and every outline round a row from x __mRX0 to __mRX1: round its address, its cells and its words, clear of the
+// plate's edge at -120 (an outline must never cross the words it goes round)
+const __mWS = 16, __mRX0 = -590, __mRX1 = -130;
 const __mBITS = ['10011101', '11010001', '01011101', '10101110', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000000', '00000111', '00101001', '01011000', '00000000'];
 const __m41 = '00101001', __m42 = '00101010', __m1 = '00000001', __mLIKES = 13;
 const __mOPS = [['LOAD', 'R1', '0x0D'], ['ADD', 'R1', '1'], ['STORE', 'R1', '0x0D']];

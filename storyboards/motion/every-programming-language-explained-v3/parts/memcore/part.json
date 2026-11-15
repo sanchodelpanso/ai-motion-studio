@@ -112,6 +112,11 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 the opcode table outlined and its ADD row ringed (scene 9: the nicknames belong to this chip's table)"
+  },
+  "clr": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 (scene 9) the running list stops and the phone's CPU clears to wait at row 0x01: the counter's tape slides to 0x01, the register's cells drain, the decoder's tapes slide out, the lit buses fade"
   }
  },
  "code": {"file":"parts/memcore/"},

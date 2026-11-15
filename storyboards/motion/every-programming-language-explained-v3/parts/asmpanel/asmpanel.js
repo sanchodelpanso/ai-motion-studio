@@ -85,7 +85,9 @@ function build(p) {
 function update(g, p, ch) {
   const U = g.userData, rise = __aC(ch.rise ?? 1), read = __aC(ch.read ?? 0), look = __aC(ch.look ?? 0), out = __aC(ch.out ?? 0);
   // it grows up in place, as the CPU's diagram does in scene 5 (the paper hides nothing under it: no rising through it)
-  const e = __aE(rise); U.body.scale.set(.5 + .5 * e, Math.max(.001, e), .5 + .5 * e); g.visible = rise > .002;
+  // the last third of the way it also shrinks to its middle, leads and all, so it comes and goes as a whole: never a
+  // half-size panel there one frame and gone the next
+  const e = __aE(rise), k = __aE(Math.min(1, rise / .3)); U.body.scale.set((.5 + .5 * e) * k, Math.max(.001, e), (.5 + .5 * e) * k); g.visible = rise > .002;
   const word = String(p.word || 'ADD R1 1'), op = Number.isFinite(Number(p.op)) ? Number(p.op) : 1;
   // IN: the line rides in from the edge (0 → .45), the tape slides to it (.4 → .75)
   const tk = __aW(read, .4, .75);

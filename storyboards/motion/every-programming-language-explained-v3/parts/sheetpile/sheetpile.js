@@ -2,6 +2,12 @@
 // coding sheets like the one being written, landing one on another into a tall untidy pile. n 0 → 1: from nothing to
 // 140 sheets (about 4,000 rows at 30 a page), the newest still dropping into place; the top sheet shows its rows filled.
 const __pN = 140, __pT = .95, __pW = 250, __pD = 360;
+// (comment 270) how high a sheet starts its fall: above the frame's top edge where the pile stands (by-hand 5–8 s), so
+// each sheet falls in from outside it, never appearing in mid-air
+const __pH = 220;
+// only the first sheets fall where they can be seen falling: later they come faster than a frame (n eases in, about 100 a
+// second at the end), and a sheet caught at a new height every frame strobes; those land in place, the pile rising
+const __pFALL = 4;
 function __pTop(c, W, D) {
   txt(c, 'CODING SHEET', 14, 22, 12, { font: 'cond', weight: 700, col: '#6f695d', base: 'middle', track: .22 });
   c.strokeStyle = '#d3ccbc'; c.lineWidth = .9; c.beginPath(); c.moveTo(10, 33); c.lineTo(W - 10, 33); c.stroke();
@@ -21,9 +27,13 @@ function build(p) {
   U.inst = new THREE.InstancedMesh(geo, mat('#ffffff').clone(), __pN); U.inst.castShadow = true; U.inst.receiveShadow = true;
   const r = rng(4021), o = new THREE.Object3D(), cols = ['#f2ede2', '#e9e2d4', '#efe9dd', '#e4dccc'];
   U.pose = [];
-  for (let i = 0; i < __pN; i++) { U.pose.push([(r() - .5) * 9, (r() - .5) * 9, (r() - .5) * .07]); U.inst.setColorAt(i, new THREE.Color(cols[Math.floor(r() * 4)])); }
+  // untidy, but drifting from sheet to sheet rather than at random: the top sheet changes many times a second as the pile
+  // grows, and a random offset each time would make its print jitter
+  for (let i = 0; i < __pN; i++) { U.pose.push([4 * Math.sin(i * .045 + .4) + (r() - .5) * 1.6, 4 * Math.sin(i * .031 + 2.1) + (r() - .5) * 1.6, .03 * Math.sin(i * .05 + 1) + (r() - .5) * .01]); U.inst.setColorAt(i, new THREE.Color(cols[Math.floor(r() * 4)])); }
   U.o = o; U.inst.count = 0; U.inst.frustumCulled = false; g.add(U.inst);
   U.top = ink(__pW - 2, __pD - 2, __pTop, { ppu: 5, lit: true, state: 1 }); U.top.visible = false; g.add(U.top);
+  // (comment 270) the sheet still dropping carries the same written rows, so every sheet lands written and the top is never blank
+  U.drop = ink(__pW - 2, __pD - 2, __pTop, { ppu: 5, lit: true, state: 1 }); U.drop.visible = false; g.add(U.drop);
   U.last = -1;
   g.userData = U;
   return g;
@@ -34,7 +44,7 @@ function update(g, p, ch) {
   if (key !== U.last) {
     U.last = key;
     for (let i = 0; i < cnt; i++) {
-      const [dx, dz, a] = U.pose[i], drop = i === full ? (1 - f * f) * 46 : 0;
+      const [dx, dz, a] = U.pose[i], drop = i === full && i < __pFALL ? (1 - f * f) * __pH : 0;
       U.o.position.set(dx, i * __pT + drop, dz); U.o.rotation.set(0, a, 0); U.o.updateMatrix(); U.inst.setMatrixAt(i, U.o.matrix);
     }
     U.inst.count = cnt; U.inst.instanceMatrix.needsUpdate = true; if (U.inst.instanceColor) U.inst.instanceColor.needsUpdate = true;
@@ -44,4 +54,7 @@ function update(g, p, ch) {
   const topI = Math.max(0, full - 1);
   U.top.visible = full >= 1;
   if (U.top.visible) { const [dx, dz, a] = U.pose[topI]; U.top.position.set(dx, (topI + 1) * __pT + .05, dz); U.top.rotation.y = a; }
+  U.drop.visible = f > .001 && full < __pN;
+  const fall = full < __pFALL ? (1 - f * f) * __pH : 0;
+  if (U.drop.visible) { const [dx, dz, a] = U.pose[full]; U.drop.position.set(dx, (full + 1) * __pT + .05 + fall, dz); U.drop.rotation.y = a; }
 }

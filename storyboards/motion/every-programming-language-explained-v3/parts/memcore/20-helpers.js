@@ -114,3 +114,11 @@ function __mArcSet(A, k, col) {
   A.hd.visible = k > .985; A.hd.material = glow(col);
   return at;
 }
+
+// two hex colours mixed, k 0 → 1 (a colour turning, never switching in one frame)
+function __mMix(a, b, k) { const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), m = (s) => Math.round(((A >> s) & 255) * (1 - k) + ((B >> s) & 255) * k); return '#' + ((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1); }
+// a jump arrow faded as one shape (its rods and head on see-through copies of their glow)
+function __mArcFade(A, a) {
+  if (a >= .999) return; A.fc = A.fc || {};
+  for (const m of [...A.pool, A.hd]) { const b = m.material; if (b.userData && b.userData.fadeOf) continue; let f = A.fc[b.uuid]; if (!f) { f = b.clone(); f.transparent = true; f.depthWrite = false; f.userData = { fadeOf: b.uuid }; A.fc[b.uuid] = f; } f.opacity = Math.max(0, a); m.material = f; }
+}
