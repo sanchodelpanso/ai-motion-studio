@@ -1,0 +1,47 @@
+{
+ "$name": "classcard",
+ "about": "Chapter 4's Video object (scene 15). Loose values lie on the paper round the like's dot as paper tags (as the C card is paper): the title, the channel, the duration, the count. They drift, then tangle, red lines crossing between them. A blueprint is drawn on the paper round them: class Video with the C++ logo, a slot per field (title, channel, duration, count), each tag sliding into its slot; the action like() rises out of the card's right edge beside the count, the like's dot riding into it. video.like(); is typed under the card: like() lights coral, a signal runs from it to the count's slot, and the count's tag slides 41 → 42 like a tape (the count changes only through like()). In scene 16 the blueprint evaporates: tags, tab and print fade until only a dashed outline of the card is left.",
+ "size": [300,220],
+ "params": {
+  "title": {"kind":"text","default":"Cat video","about":"the title's tag"},
+  "channel": {"kind":"text","default":"VisuPlain","about":"the channel's tag"},
+  "duration": {"kind":"text","default":"184 s","about":"the duration's tag"},
+  "count": {"kind":"text","default":"41","about":"the count's tag (like() adds one)"}
+ },
+ "channels": {
+  "loose": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the tags slide in from beyond the frame, each from its own side, to their loose places"
+  },
+  "drift": {
+   "kind": "number",
+   "default": 0,
+   "about": "seconds of the tags' slow wander while loose (drive it linearly with the clock)"
+  },
+  "tangle": {"kind":"progress","default":0,"about":"0 → 1 red lines draw between the loose tags, crossing"},
+  "frame": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the blueprint draws round them: its outline, then class Video and the C++ logo, then the labels and slots"
+  },
+  "gather": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the tags slide into their slots (the tangle fades) and the dot rides to like()"
+  },
+  "method": {"kind":"progress","default":1,"about":"0 → 1 the like() tab rises out of the paper at the card's right edge"},
+  "call": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 video.like(); typed under the card (to .4), a signal to like() (.4–.55), like() lit (.5–.95), a signal to the count (.62–.8), the count slides 41 → 42 (.8–.95)"
+  },
+  "gone": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 compiled away: tags, tab and the call fade, the blueprint thins to a dashed outline"
+  }
+ },
+ "code": {"file":"parts/classcard/classcard.js"},
+ "made": {"by":"hand","at":1794756000000}
+}

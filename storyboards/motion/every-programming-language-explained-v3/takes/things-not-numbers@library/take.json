@@ -1,0 +1,127 @@
+{
+ "$name": "things-not-numbers@library",
+ "scene": "things-not-numbers",
+ "length": 81.329,
+ "dim": "3d",
+ "span": [
+  "things-not-numbers",
+  "it-evaporates",
+  "templates",
+  "engines"
+ ],
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "Chapter 4's object library: each new object in turn, held while it runs through its states.",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     -1410,
+     0,
+     314,
+     0,
+     72,
+     1230,
+     14
+    ]
+   }
+  },
+  {
+   "id": "video",
+   "type": "classcard",
+   "about": "The Video object: loose values, the tangle, the blueprint, like() and the call.",
+   "at": {
+    "x": -1420,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "compiler",
+   "type": "compiler",
+   "about": "Chapter 3's compiler, where it stands.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "lines": [
+     "add(&video.count, 1);"
+    ]
+   }
+  },
+  {
+   "id": "stage",
+   "type": "cppstage",
+   "about": "The C++ front stage, docked at the C card's left edge.",
+   "at": {
+    "x": -900,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "from": [
+     [
+      -520,
+      136
+     ],
+     [
+      -270,
+      136
+     ],
+     [
+      -270,
+      -35
+     ]
+    ],
+    "to": [
+     [
+      260,
+      23
+     ]
+    ],
+    "slideFrom": 1600
+   }
+  }
+ ],
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
+ "clips": {
+  "$scenes": [
+   {
+    "scene": "things-not-numbers",
+    "at": 0,
+    "file": "clips/01-things-not-numbers.jsonl"
+   },
+   {
+    "scene": "it-evaporates",
+    "at": 20.895,
+    "file": "clips/02-it-evaporates.jsonl"
+   }
+  ]
+ },
+ "made": "by hand: chapter 4's object library (2026-11-15), shown for comments before the chapter's take is assembled"
+}

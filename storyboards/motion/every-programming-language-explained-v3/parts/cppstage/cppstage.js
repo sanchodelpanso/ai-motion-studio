@@ -1,0 +1,158 @@
+// The C++ front stage (chapter 4, scene 16 "The blueprint evaporates"), in the video's black PCB kit as the compiler
+// is: the stage that turns C++ into plain C before the compiler's own stages (as C++ began: a front end that wrote C).
+// It docks against the compiler's C card: its out trace ends on the card's left edge. Its one panel has pockets, as the
+// CPU's and the compiler's have: CALL, where the call read off the paper lands on a tape (video.like();); CHECK, the
+// class's rules, each a tape and a tick cell (count: only through like(); like(): allowed), ticked green one after
+// another; AS C, the call unfolded into plain C (add(&video.count, 1);). Data never flies: every move is a signal lit
+// along a gold trace, the value shown where it lands (a tape sliding in, a tick drawn).
+// in 0 → 1 the board slides in along the desk from beyond the frame's left edge to where it stands; wire 0 → 1 its
+// traces on the paper draw out (the input from `from`, the output to `to`); read 0 → 1 the call rides in and lands on
+// CALL; check 0 → 1 the rides to the rules and their ticks, one after the other; unfold 0 → 1 the ride to AS C and its
+// tape (CALL and CHECK go idle); out 0 → 1 the plain C rides out along the output to the C card.
+const __vsK = { LT: '#e6e8ec', LTS: '#8a9098', LED: '#ff6a3d', GRN: '#2fbf71', PAPER: '#e0dfdb', TAPE: '#2a2c30' };
+const __vsW = 460, __vsD = 200, __vsPW = 430, __vsPD = 180, __vsTOP = 20.1;
+const __vsU = (u) => -__vsPW / 2 + 2 + u, __vsV = (v) => -__vsPD / 2 + 2 + v;
+// pockets in print units: CALL, the two rules and their ticks, AS C
+const __vsCALL = { x: 18, y: 38, w: 176, h: 30 }, __vsRULES = [{ x: 18, y: 96, w: 140, h: 28, v: 'count', why: 'only via like()' }, { x: 18, y: 134, w: 140, h: 28, v: 'like()', why: '' }];
+const __vsTICK = (r) => ({ x: r.x + r.w + 8, y: r.y, w: 28, h: r.h }), __vsASC = { x: 220, y: 96, w: 196, h: 30 };
+const __vsCALLV = 'video.like();', __vsASCV = 'add(&video.count, 1);';
+function __vsC(v) { return Math.max(0, Math.min(1, v)); }
+function __vsWn(v, a, b) { return __vsC((v - a) / (b - a)); }
+function __vsE(k) { const t = __vsC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function __vsQ(v) { return Math.round(__vsC(v) * 20) / 20; }
+function __vsMix(a, b, k) { const h = (x) => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * __vsC(k)).toString(16).padStart(2, '0')).join(''); }
+const __vsP = (u, v, y) => [__vsU(u), y ?? __vsTOP, __vsV(v)];
+// a trace lying on what it crosses (as the compiler's)
+function __vsPath(g, pts, w) {
+  const Y = new THREE.Vector3(0, 1, 0), M = new THREE.Matrix4(); let flat = new THREE.Vector3(1, 0, 0); const out = [];
+  for (let i = 1; i < pts.length; i++) {
+    const A = new THREE.Vector3(...pts[i - 1]), B = new THREE.Vector3(...pts[i]), L = A.distanceTo(B); if (L < 1e-3) continue;
+    const d = B.clone().sub(A).normalize(), vertical = Math.abs(d.y) > .7;
+    if (!vertical) flat = new THREE.Vector3(d.x, 0, d.z).normalize();
+    const up = vertical ? flat.clone() : Y.clone(), side = new THREE.Vector3().crossVectors(d, up).normalize(); up.crossVectors(side, d).normalize();
+    const m = new THREE.Mesh(__shared(`vspath${w}`, () => new ADD.RoundedBoxGeometry(1, .6, w, 2, Math.min(w, .6) * .45)), pinMat());
+    M.makeBasis(d, up, side); m.quaternion.setFromRotationMatrix(M); m.position.copy(A).add(B).multiplyScalar(.5); m.scale.set(L + w, 1, 1);
+    m.castShadow = false; m.receiveShadow = true; m.userData.seg = { A, d, L, w }; g.add(m); out.push(m);
+  }
+  return out;
+}
+function __vsDraw(segs, k) {
+  const T = segs.reduce((a, m) => a + m.userData.seg.L, 0); let u = __vsC(k) * T;
+  for (const m of segs) { const { A, d, L, w } = m.userData.seg, f = __vsC(u / L); u -= L; m.visible = f > .002; if (!m.visible) continue; m.scale.x = f * L + w; m.position.copy(A).addScaledVector(d, f * L / 2); }
+}
+function __vsRide(g, pts) {
+  const lens = []; let L = 0; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); lens.push(l); L += l; }
+  const mt = glow(__vsK.LED).clone(); mt.transparent = true; mt.depthWrite = false;
+  const rods = pts.slice(1).map(() => { const m = new THREE.Mesh(__shared('vsrod', () => new THREE.CylinderGeometry(1.8, 1.8, 1, 6).translate(0, .5, 0)), mt); m.visible = false; m.userData.flat = true; m.castShadow = false; g.add(m); return m; });
+  return { pts: pts.map(p => [p[0], p[1] + .7, p[2]]), lens, L, rods, mt };
+}
+function __vsLight(R, k, fade) {
+  let u = __vsC(k) * R.L, at = null; R.mt.opacity = __vsC(fade);
+  R.rods.forEach((m, i) => {
+    const A = R.pts[i], B0 = R.pts[i + 1], l = R.lens[i];
+    if (k <= 0 || fade <= .002 || u <= 0) { m.visible = false; return; }
+    const f = Math.min(1, u / Math.max(1e-6, l)), B = [A[0] + (B0[0] - A[0]) * f, A[1] + (B0[1] - A[1]) * f, A[2] + (B0[2] - A[2]) * f]; u -= l;
+    const d = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]); m.visible = d > .4;
+    if (m.visible) { m.position.set(A[0], A[1], A[2]); m.scale.set(1, d, 1); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3((B[0] - A[0]) / d, (B[1] - A[1]) / d, (B[2] - A[2]) / d)); }
+    at = f < 1 ? (at || B) : B0;
+  });
+  return k > 0 && k < 1 && fade > .002 ? at : null;
+}
+// a tape on a pocket's floor: white with black ink while live, dark with grey ink when idle; a value slides in from above
+function __vsTape(c, W, H, s) {
+  s = s || {}; const r = Math.min(W, H) * .2, k = s.k ?? 1, lv = s.live || 0;
+  const face = __vsMix(__vsK.TAPE, __vsK.PAPER, lv), col = __vsMix('#8a9098', '#1c1d20', lv);
+  c.save(); rr(c, 0, 0, W, H, r); c.fillStyle = face; c.fill(); c.clip();
+  const put = (v, dy) => { if (v) txt(c, v, W / 2, H / 2 + 1 + dy, s.size ?? 14, { font: 'mono', weight: 500, col, align: 'center', base: 'middle' }); };
+  if (k >= 1) put(s.v, 0); else if (k > 0) { const e = k * k * (3 - 2 * k); put(s.v, H * e - H); }
+  c.restore();
+  c.save(); rr(c, 0, 0, W, H, r); c.lineWidth = Math.max(.35, H * .03); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); c.restore();
+}
+// a tick cell: dark, its green check drawn on stroke by stroke (k 0 → 1)
+function __vsTick(c, W, H, s) {
+  s = s || {}; const k = __vsC(s.k || 0);
+  c.save(); rr(c, 0, 0, W, H, 5); c.fillStyle = '#1e2023'; c.fill(); c.restore();
+  if (k <= 0) return;
+  const pts = [[W * .26, H * .52], [W * .44, H * .7], [W * .76, H * .32]], L1 = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), L2 = Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1]);
+  let u = k * (L1 + L2);
+  c.save(); c.strokeStyle = __vsK.GRN; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(...pts[0]);
+  if (u <= L1) c.lineTo(pts[0][0] + (pts[1][0] - pts[0][0]) * u / L1, pts[0][1] + (pts[1][1] - pts[0][1]) * u / L1);
+  else { c.lineTo(...pts[1]); u -= L1; c.lineTo(pts[1][0] + (pts[2][0] - pts[1][0]) * u / L2, pts[1][1] + (pts[2][1] - pts[1][1]) * u / L2); }
+  c.stroke(); c.restore();
+}
+function __vsTop(c) {
+  logo(c, 'c-logo', 12, 6, 22, 22);
+  txt(c, 'C++', 40, 18, 15, { font: 'cond', weight: 800, col: __vsK.LT, base: 'middle', track: .18 });
+  const lab = (s, u, v) => txt(c, s, u, v, 11, { font: 'cond', weight: 800, col: __vsK.LTS, base: 'middle', track: .1 });
+  lab('CALL', __vsCALL.x + __vsCALL.w + 10, __vsCALL.y + __vsCALL.h / 2); lab('CHECK', 18, 86); lab('AS C', __vsASC.x, 86);
+}
+function build(p) {
+  const g = new THREE.Group(), U = {};
+  const body = new THREE.Group(); g.add(body); U.body = body;
+  body.add(pcbBoard(__vsW, 8, __vsD, { r: 10, tile: 200, notches: [[80, 1, 7], [-120, -1, 7]] }));
+  const pockets = [{ key: 'call', ...__vsCALL, r: 7 }, ...__vsRULES.flatMap((r, i) => [{ key: 'r' + i, x: r.x, y: r.y, w: r.w, h: r.h, r: 7 }, { key: 'k' + i, ...__vsTICK(r), r: 6 }]), { key: 'asc', ...__vsASC, r: 7 }];
+  const panel = pocketBox(__vsPW, 12, __vsPD, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
+  U.pk = {}; for (const q of pockets) U.pk[q.key] = pocketInk(panel, q, q.key[0] === 'k' ? __vsTick : __vsTape, { gap: 3 });
+  const top = ink(__vsPW - 4, __vsPD - 4, __vsTop, { ppu: 8, lit: false, state: 1 }); top.position.y = 8 + 12 + .2; top.material.depthWrite = false; body.add(top);
+  // the reading edge (left) and the writing edge (right): gold contact strips, as the compiler's
+  const eZ = __vsV(__vsCALL.y + __vsCALL.h / 2), oZ = __vsV(__vsASC.y + __vsASC.h / 2);
+  for (const [x, z] of [[-__vsW / 2 + 1, eZ], [__vsW / 2 - 1, oZ]]) { const bar = rbox(10, 2.4, 60, '#121315', { r: 1.5 }); bar.position.set(x, 8, z); body.add(bar); const st = box(4, .6, 54, '#c9a24e'); st.material = pinMat(); st.position.set(x, 10.4, z); body.add(st); }
+  // traces on the panel: entry → CALL; CALL → the rules; the rules → AS C; AS C → the writing edge
+  const xl = -__vsW / 2 + 1, xr = __vsW / 2 - 1, bus = __vsU(__vsCALL.x - 8 + 2);
+  const pIn = [[xl, 10.9, eZ], [xl + 10, 8.6, eZ], [xl + 10.4, 8.6, eZ], [xl + 10.4, __vsTOP, eZ], __vsP(__vsCALL.x, __vsCALL.y + __vsCALL.h / 2)];
+  __vsPath(body, pIn.slice(1), 3);
+  const cBus = __vsU(__vsCALL.x + 82), pR = __vsRULES.map(r => { const v = r.y + r.h / 2; return [__vsP(__vsCALL.x + 82, __vsCALL.y + __vsCALL.h), [cBus, __vsTOP, __vsV(r.y)]]; });
+  __vsPath(body, [__vsP(__vsCALL.x + 82, __vsCALL.y + __vsCALL.h), [cBus, __vsTOP, __vsV(__vsRULES[0].y)]], 3);
+  __vsPath(body, [[cBus, __vsTOP, __vsV(__vsRULES[0].y + __vsRULES[0].h)], [cBus, __vsTOP, __vsV(__vsRULES[1].y)]], 3);
+  const tR = __vsTICK(__vsRULES[0]), xB = __vsU(tR.x + tR.w + 12 + 150);
+  void bus;
+  const ascL = __vsU(__vsASC.x), ascV = __vsASC.y + __vsASC.h / 2;
+  const pU = [__vsP(tR.x + tR.w, __vsRULES[0].y + __vsRULES[0].h / 2), [__vsU(__vsASC.x - 12), __vsTOP, __vsV(__vsRULES[0].y + __vsRULES[0].h / 2)], [__vsU(__vsASC.x - 12), __vsTOP, __vsV(ascV)], [ascL, __vsTOP, __vsV(ascV)]];
+  void xB;
+  __vsPath(body, pU, 3);
+  const pO = [__vsP(__vsASC.x + __vsASC.w, ascV), [xr - 10.4, __vsTOP, oZ], [xr - 10.4, 8.6, oZ], [xr - 10, 8.6, oZ], [xr, 10.9, oZ]];
+  __vsPath(body, pO, 3);
+  // on the paper: the input from `from` to the reading edge; the output from the writing edge to `to`
+  const pts = (v, d) => { const q = Array.isArray(v) && v.length ? (Array.isArray(v[0]) ? v : [v]) : d; return q.map(([x, z]) => [Number(x), .5, Number(z)]); };
+  const from = pts(p.from, [[-__vsW / 2 - 120, eZ]]), to = pts(p.to, [[__vsW / 2 + 30, oZ]]);
+  const fin = [...from, [xl - .4, .5, eZ], [xl - .4, 8.6, eZ]], fout = [[xr + .4, 8.6, oZ], [xr + .4, .5, oZ], ...to];
+  U.wIn = __vsPath(g, fin, 3.4); U.wOut = __vsPath(g, fout, 3.4); [...U.wIn, ...U.wOut].forEach(m => { m.castShadow = false; });
+  // the rides (on the board's group, so they slide in with it)
+  U.rIn = __vsRide(body, [...fin.map(q => [q[0], q[1], q[2]]), ...pIn.slice(1)]);
+  U.rR = [__vsRide(body, [__vsP(__vsCALL.x + 82, __vsCALL.y + __vsCALL.h), [cBus, __vsTOP, __vsV(__vsRULES[0].y)]]), __vsRide(body, [__vsP(__vsCALL.x + 82, __vsCALL.y + __vsCALL.h), [cBus, __vsTOP, __vsV(__vsRULES[1].y)]])];
+  U.rU = __vsRide(body, pU);
+  U.rO = __vsRide(body, [...pO, ...fout.slice(1)]);
+  U.lamp = new THREE.PointLight(__vsK.LED, 0, 95, 2); U.lamp.castShadow = false; g.add(U.lamp);
+  g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
+  [...U.wIn, ...U.wOut].forEach(m => { m.castShadow = false; });
+  void pR;
+  g.userData = U;
+  return g;
+}
+function update(g, p, ch) {
+  const U = g.userData, C = __vsC, W = __vsWn, E = __vsE, Q = __vsQ;
+  const inK = C(ch.in ?? 1), wire = C(ch.wire ?? 1), read = C(ch.read ?? 0), check = C(ch.check ?? 0), unfold = C(ch.unfold ?? 0), out = C(ch.out ?? 0);
+  // in along the desk from beyond the frame's left edge (the traces on the paper wait until it stands)
+  const slide = E(inK), off = -(Number(p.slideFrom) || 900) * (1 - slide);
+  U.body.position.x = off; U.body.visible = inK > .001;
+  const stands = inK > .999;
+  __vsDraw(U.wIn, stands ? E(W(wire, 0, .5)) : 0); __vsDraw(U.wOut, stands ? E(W(wire, .4, 1)) : 0);
+  // the tapes: CALL lands as the input ride reaches it; the rules as their rides do, each ticked; AS C as the unfold lands
+  const callK = W(read, .7, .95), idle = 1 - W(unfold, .7, 1);
+  reink(U.pk.call, { v: __vsCALLV, k: Q(callK), live: callK > 0 ? Q(idle) : 0, size: 14 });
+  __vsRULES.forEach((r, i) => {
+    const a = i * .5, land = W(check, a + .2, a + .32), tick = W(check, a + .32, a + .45);
+    reink(U.pk['r' + i], { v: r.v, k: Q(land), live: land > 0 ? Q(idle) : 0, size: 14 });
+    reink(U.pk['k' + i], { k: Q(tick) });
+  });
+  const ascK = W(unfold, .55, .85);
+  reink(U.pk.asc, { v: __vsASCV, k: Q(ascK), live: ascK > 0 ? Q(1 - W(out, .9, 1)) : 0, size: 13 });
+  // the rides
+  const fronts = [];
+  fronts.push(__vsLight(U.rIn, E(W(read, 0, .72)), 1 - W(read, .9, 1)));
+  U.rR.forEach((R, i) => { const a = i * .5; fronts.push(__vsLight(R, E(W(check, a, a + .22)), 1 - W(check, a + .25, a + .4))); });
+  fronts.push(__vsLight(U.rU, E(W(unfold, 0, .58)), 1 - W(unfold, .7, .9)));
+  fronts.push(__vsLight(U.rO, E(W(out, 0, .85)), 1 - W(out, .88, 1)));
+  const at = fronts.filter(Boolean).pop() || null;
+  U.lamp.intensity = at ? (TUNE.lampIm ?? 1300) : 0; if (at) U.lamp.position.set(at[0] + U.body.position.x, at[1] + 10, at[2]);
+}
