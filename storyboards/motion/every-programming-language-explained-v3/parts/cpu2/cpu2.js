@@ -5,9 +5,11 @@
 // into their fields), and its opcode table pairs the same four words with other cells (LOAD ○●, ADD ●○, STORE ○○,
 // JUMP ●●). Its ALU is a plain chip. Fed by a long gold bus from the memory's rail (path: the ride, from the rail at the
 // row read; its first two points lie on the memory's own rail, the rest is this part's bus), so the phone's row 0x01
-// can ride to it. rise 0 → 1 it grows up in place; hi 0 → 1 its opcode table and its ADD row ringed; feed 0 → 1
+// can ride to it. rise 0 → 1 it grows up in place; hi 0 → 1 its opcode table outlined (comment 284: its JUMP row rings red when decode lands); feed 0 → 1
 // the row's cells ride the bus and fill its register left to right; decode 0 → 1 the crossed traces light one by one
-// and its decoder reads noise, in red.
+// and its decoder reads noise, in red. alarm 0 → n (comment 286, the creator: no red outline, the cells' white turned
+// red and blinking, like an alert): the noise fields and the JUMP row read wrong are filled red, white words on them,
+// blinking once per whole step of alarm (bright at each whole number).
 const __xK = { ON: '#2c54c6', OFF: '#060607', OFFP: '#4e4e4e', LT: '#e6e8ec', LTS: '#8a9098', DIM: '#b9bec6', RED: '#d0402c', LED: '#ff6a3d', GOLD: '#c9a24e', IRW: '#2f3438', CREAMS: '#d9ccad' };
 const __xOPC = [['01', 'LOAD'], ['10', 'ADD'], ['00', 'STORE'], ['11', 'JUMP']];
 const __xBITS = '11010001', __xPERM = [3, 6, 0, 5, 1, 7, 2, 4];
@@ -19,6 +21,9 @@ const __xIRU = (j) => 165 + j * 32;
 function __xC(v) { return Math.max(0, Math.min(1, v)); }
 function __xW(v, a, b) { return __xC((v - a) / (b - a)); }
 function __xE(k) { const t = __xC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function __xMix(a, b, k) { const h = (x) => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * __xC(k)).toString(16).padStart(2, '0')).join(''); }
+// the alert's red at blink b (1 bright, 0 its deep low)
+function __xAlarm(b) { return __xMix('#5a1a12', __xK.RED, .25 + .75 * b); }
 function __xLerp(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
 function __xCUPockets() {
   return [{ key: 'pc', x: 15, y: 48, w: 115, h: 62, r: 10 },
@@ -35,8 +40,7 @@ function __xCUDraw(c, W, H, s) {
   txt(c, 'OPCODES', 440, 40, 11, { font: 'cond', weight: 800, col: __xK.LTS, base: 'middle', track: .1 });
   // the fields' colour bars, as the phone's decoder has them (its brackets are the crossed traces, built)
   __xFIELD.forEach(([a, b, col], k) => { const x0 = 165 + a * 32 - 13, x1 = 165 + (b - 1) * 32 + 13, q = P2['f' + k];
-    c.fillStyle = s.red ? __xK.RED : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill();
-    if (s.red > .01) { c.save(); c.globalAlpha = Math.min(1, s.red); c.beginPath(); c.roundRect(q.x - 3, q.y - 3, q.w + 6, q.h + 6, q.r + 3); c.lineWidth = 3; c.strokeStyle = __xK.RED; c.stroke(); c.restore(); } });
+    c.fillStyle = s.red ? __xK.RED : col; c.beginPath(); c.roundRect(x0 + 8, 134.5, x1 - x0 - 16, 2.8, 1.4); c.fill(); });
   if (s.hi > .01) { const q = P2.op; c.save(); c.globalAlpha = Math.min(1, s.hi); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
   if (s.pc > .01) { const q = P2.pc; c.save(); c.globalAlpha = Math.min(1, s.pc); zoneRing(c, q.x, q.y, q.w, q.h, q.r, 3); c.restore(); }
 }
@@ -44,9 +48,11 @@ function __xOpDraw(c, W, H, s) {
   s = s || {};
   __xOPC.forEach(([b, w], i) => {
     const y = 18 + i * 34, on = s.op === i;
-    if (on && s.a > .01) { c.save(); c.globalAlpha = Math.min(1, s.a); zoneRing(c, 5, y - 14, W - 10, 28, 5); c.restore(); }
+    // (comment 284) a row read wrong is marked red: the phone's ADD cells (●●) are this family's JUMP; (comment 286) filled
+    // red and blinking, never outlined
+    if (on && s.a > .01) { c.save(); c.globalAlpha = Math.min(1, s.a); if (s.red) { c.beginPath(); c.roundRect(5, y - 14, W - 10, 28, 5); c.fillStyle = __xAlarm(s.bl ?? 1); c.fill(); } else zoneRing(c, 5, y - 14, W - 10, 28, 5); c.restore(); }
     for (let j = 0; j < 2; j++) { c.beginPath(); c.roundRect(12 + j * 18, y - 7, 14, 14, 3); c.fillStyle = b[j] === '1' ? __xK.ON : __xK.OFFP; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.28)'; c.stroke(); }
-    txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on && s.a > .5 ? __xK.LT : __xK.DIM, base: 'middle', track: .06 });
+    txt(c, w, 54, y + 1, 19, { font: 'cond', weight: 800, col: on && s.a > .5 ? (s.red ? '#ffffff' : __xK.LT) : __xK.DIM, base: 'middle', track: .06 });
   });
 }
 function __xRegDraw(c) {
@@ -154,8 +160,11 @@ function update(g, p, ch) {
   U.crossG.forEach((tw, j) => { const on = dec > j * .055 + .02 && dec < .995; for (const m of tw) m.visible = on; });
   const noise = dec > .48, nk = __xW(dec, .48, .62);
   const vals = noise ? ['#%&?', '??', '#?'] : ['', '', ''];
-  for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: vals[k], prev: '', k: nk < 1 ? Math.round(nk * 20) / 20 : 0, paper: noise, size: 20, col: noise ? __xK.RED : null });
+  const bl = Math.round((.5 + .5 * Math.cos(2 * Math.PI * (ch.alarm ?? 0))) * 10) / 10;
+  for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: vals[k], prev: '', k: nk < 1 ? Math.round(nk * 20) / 20 : 0, face: noise ? __xAlarm(bl) : null, size: 20, col: noise ? '#ffffff' : null });
   reink(U.pk.pc, { v: feed > .02 ? '0x01' : '', paper: feed > .02, size: 27 });
-  reink(U.pk.op, { op: hi > .01 ? 1 : -1, a: Math.round(hi * 10) / 10 });
+  // (comment 284) no row of this table is ringed until the crossed traces land: then its JUMP row (●●, the cells the phone
+  // reads as ADD) rings red, as the decoder reads noise
+  { const jr = __xW(dec, .6, .75); reink(U.pk.op, { op: jr > .01 ? 3 : -1, a: Math.round(jr * 10) / 10, red: jr > .01, bl }); }
   reink(U.cutop, { hi: Math.round(hi * 10) / 10, red: Math.round(__xW(dec, .6, .75) * 10) / 10, pc: feed > .02 && feed < .3 ? 1 : 0 });
 }

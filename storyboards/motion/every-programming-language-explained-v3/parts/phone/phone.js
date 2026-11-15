@@ -258,7 +258,7 @@ function build(p) {
   const D = lay.display;
   const disp = rbox(W - 5, 1, L - 5, P.screenSide, { r: R - 2, side: P.screenSide }); disp.position.y = BASE.display; D.add(disp);
   // the page lies just above the bezel's top, overlapping its inner edge a hair: no sliver of the bezel's inner wall shows
-  const page = ink(W - 6, L - 6, (c, w, d, s) => videoPage(c, w, d, s), { ppu: 14, lit: false, state: pageState(p, {}) });
+  const page = ink(W - 6, L - 6, (c, w, d, s) => { if (s.dead >= 1) __phoneDead(c, w, d, 1, s); else { videoPage(c, w, d, __phonePage(s)); if (s.dead > 0) __phoneDead(c, w, d, s.dead, s); } }, { ppu: 14, lit: false, state: pageState(p, {}) });
   page.position.y = BASE.display + 1.03; D.add(page);
   // the bezel fills out to the frame's inner wall (W - 4): no gap between them to see down into
   const rim = plateRing(W - 4, L - 4, R - 2, 1.8, 1.55, P.bezel); rim.position.y = BASE.display + .05;   // a clear step over the screen: one even ink line, never a broken one D.add(rim);
@@ -267,7 +267,42 @@ function build(p) {
   return g;
 }
 function pageState(p, ch) {
-  return { title: p.title || '', channel: p.channel || '', count: Math.round(ch.count ?? 41), liked: (ch.liked ?? 0) > .5 ? 1 : 0, tone: (ch.tone ?? 0) > 1.5 ? 'right' : (ch.tone ?? 0) > .5 ? 'wrong' : '', next: Math.round((ch.next ?? 0) * 10) / 10, ripple: Math.round(Math.max(0, Math.min(1, ch.ripple ?? 0)) * 20) / 20 };
+  return { title: p.title || '', channel: p.channel || '', count: Math.round(ch.count ?? 41), liked: (ch.liked ?? 0) > .5 ? 1 : 0, tone: (ch.tone ?? 0) > 1.5 ? 'right' : (ch.tone ?? 0) > .5 ? 'wrong' : '', next: Math.round((ch.next ?? 0) * 10) / 10, ripple: Math.round(Math.max(0, Math.min(1, ch.ripple ?? 0)) * 20) / 20,
+    other: (ch.other ?? 0) > .5 ? 1 : 0, dead: Math.round(Math.max(0, Math.min(1, ch.dead ?? 0)) * 25) / 25 };
+}
+// other: the like landed on a different video (its title, the count red), as the inset drew it (scene 6, comment 287)
+function __phonePage(s) { return s.other ? { ...s, title: 'Ten Cats Who Learned', title2: 'To Use a Toaster', tone: 'wrong' } : s; }
+// dead 0 → 1, the phone crashing (comment 287: "make crash look more aesthetic"): to .45 the frozen page tears, bands of it
+// sliding sideways with a red and a cyan fringe; to .75 the picture folds into one bright line across the middle and goes
+// out; then black glass with its faint sheen, and a thin red alert ring with its "!" fading in at the middle.
+function __phoneDead(c, w, h, k, s) {
+  const ppu = Math.abs(c.getTransform().a) || 14, r = .12 * w;
+  const shot = () => { const o = document.createElement('canvas'); o.width = Math.ceil(w * ppu); o.height = Math.ceil(h * ppu); const oc = o.getContext('2d'); oc.scale(ppu, ppu); videoPage(oc, w, h, __phonePage(s)); return o; };
+  c.save(); rr(c, 0, 0, w, h, r); c.clip();
+  if (k < .45) {
+    const g = k / .45, src = shot(), rnd = rng(1 + Math.round(k * 25) * 7), amp = Math.sin(Math.PI * Math.min(1, g * 1.4)) * w * .22;
+    for (let i = 0; i < 9; i++) {
+      const y = rnd() * h, bh = (2 + rnd() * 9) * (1 + g), dx = (rnd() - .5) * 2 * amp;
+      c.drawImage(src, 0, y * ppu, w * ppu, bh * ppu, dx, y, w, bh);
+      c.fillStyle = 'rgba(255,70,50,.55)'; c.fillRect(dx - .6, y, w, .5);
+      c.fillStyle = 'rgba(70,210,255,.45)'; c.fillRect(dx + .6, y + bh - .5, w, .5);
+    }
+    c.fillStyle = `rgba(0,0,0,${(g * .55).toFixed(2)})`; c.fillRect(0, 0, w, h);
+  } else {
+    c.fillStyle = '#050506'; c.fillRect(0, 0, w, h);
+    if (k < .75) {
+      const q = (k - .45) / .3, src = shot(), sy = Math.max(.004, (1 - q) * (1 - q)), lh = h * sy, lw = w * (q < .7 ? 1 : 1 - (q - .7) / .3 * .9);
+      c.globalAlpha = 1 - q * .6; c.drawImage(src, (w - lw) / 2, h / 2 - lh / 2, lw, lh);
+      c.globalAlpha = Math.min(1, q * 1.6); c.fillStyle = '#f4f6ff'; c.fillRect((w - lw) / 2, h / 2 - Math.max(.35, lh * .5) / 2, lw, Math.max(.35, lh * .5)); c.globalAlpha = 1;
+    } else {
+      const a = Math.min(1, (k - .75) / .2), cx = w / 2, cy = h * .46, rad = w * .11;
+      const sheen = c.createLinearGradient(0, 0, w, h); sheen.addColorStop(0, 'rgba(255,255,255,.07)'); sheen.addColorStop(.45, 'rgba(255,255,255,0)'); c.fillStyle = sheen; c.fillRect(0, 0, w, h);
+      c.globalAlpha = a; c.strokeStyle = P.wrong; c.lineWidth = w * .018; c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = P.wrong; rr(c, cx - w * .011, cy - rad * .52, w * .022, rad * .66, w * .011); c.fill();
+      c.beginPath(); c.arc(cx, cy + rad * .42, w * .014, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+    }
+  }
+  c.restore();
 }
 // where one layer is for open (scripts/v3-desk.mjs mirrors this in phonePoint)
 function layerPose(k, open, spread) {

@@ -24,8 +24,9 @@
   "decode": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the crossed traces light one after another, the decoder's fields read noise in red, ringed red"
-  }
+   "about": "0 → 1 the crossed traces light one after another, the decoder's fields read noise, filled red (no outline)"
+  },
+  "alarm": {"kind":"number","default":0,"about":"0 → n the alert's red (noise fields, the JUMP row read wrong) blinks once per whole step, bright at each whole number"}
  },
  "code": {"file":"parts/cpu2/cpu2.js"},
  "made": {"by":"hand","at":1794715200000}

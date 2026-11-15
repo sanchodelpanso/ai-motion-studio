@@ -58,6 +58,8 @@
    "about": "the SoC's lifted top package turns see-through, 0 → 1, so a camera zooming in on the die looks past it"
   },
   "pulseBack": {"kind":"progress","default":0,"about":"0 → 1: orange pulses run out from the 5G modem along the back layer"},
+  "other": {"kind":"number","default":0,"about":"over 0.5 the like landed on a different video: its title, the count red"},
+  "dead": {"kind":"progress","default":0,"about":"0 → 1 the phone crashing: the page tears in sliding bands, folds into a bright line and goes out; black glass with a red alert ring"},
   "radio": {
    "kind": "progress",
    "default": 0,
