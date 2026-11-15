@@ -81,7 +81,7 @@ function build(p) {
     ch.traverse(o => { if (o.isMesh) { o.material = (Array.isArray(o.material) ? o.material : [o.material]).map(x => { const c = x.clone(); c.transparent = true; return c; }); if (o.material.length === 1) o.material = o.material[0]; } });
   }
   const pd = __mZD - (__mMEM.z0 + 2);
-  U.mtop = ink(mw - 4, pd, __mMemDraw, { ppu: 8, lit: false, state: null }); U.mtop.position.set(0, 10.2, __mMEM.z0 + 2 + pd / 2 - mz); mem.add(U.mtop);
+  U.mtop = ink(mw - 4, pd, __mMemDraw, { ppu: 8, lit: false, state: null }); U.mtop.position.set(0, 10.2, __mMEM.z0 + 2 + pd / 2 - mz); mem.add(U.mtop); U.mtop.material.depthWrite = false;
   // DATA: its block, its four rows, its print and the plate's foot, one piece that the growing list can push along
   const data = new THREE.Group(); data.position.set(0, 0, __mZD + __mBD / 2 - mz); mem.add(data); U.data = data; U.dataZ = data.position.z;
   const dblk = __mBlock(mw, 10, __mBD, K.CH, K.CHS, false, false); dblk.material = [pcbSide(1), pcbTop(240, mw, __mBD)]; data.add(dblk);
@@ -98,7 +98,7 @@ function build(p) {
     for (const z of [56, 76]) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.position.set(-616 - mx, 10, z - mz); mem.add(sp); }
     for (let i = 0; i < 3; i++) { const sp = smdPart('cap', TUNE.smdUnit ?? 7); sp.rotation.y = Math.PI / 2; sp.position.set(-236 + i * 16 - mx, 10, __mBD / 2 + 10); data.add(sp); }
   }
-  U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop);
+  U.dtop = ink(mw - 4, __mBD - 2, __mDataDraw, { ppu: 6, lit: false, state: null }); U.dtop.position.y = 10.2; data.add(U.dtop); U.dtop.material.depthWrite = false;
   U.mcells = [];
   for (let i = 0; i < __mN; i++) {
     if (i >= 4 && i < 12) { U.mcells.push(null); continue; }
@@ -151,6 +151,9 @@ function build(p) {
   // the board's near edge: gold fingers (comment 220)
   const cf = pcbFingers(cw * .62, 34, 12, .7); cf.position.set(-cw * .17, 12, cd / 2 - 9); cpu.add(cf);
   U.ctop = ink(cw - 4, cd - 4, __mCPUDraw, { ppu: 6, lit: false, state: 1 }); U.ctop.position.y = 12.2; cpu.add(U.ctop);
+  // (the boards' prints write no depth: clear over the board, they hid what lies on it below them, the small parts' contact
+  // shadows and the pockets' tapes)
+  U.ctop.material.depthWrite = false;
   // (TUNE.smd; comment 257) a cluster of small parts just below the opcode table, right of the data bus's end and clear of
   // the decoder's number wire (x 430), as the creator's close-up: two pairs of tiny resistors, three capacitors stacked,
   // two bigger black parts standing across

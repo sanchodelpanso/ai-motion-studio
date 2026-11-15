@@ -122,7 +122,9 @@ for nid, n in REC["nodes"].items():
     vis = {}
     for o in new:
         if "vis" in o.keys():
-            vis.setdefault(int(o["vis"]), []).append(o)   # (several: a mesh the recorder split by its instances' colours)
+            # (several: a mesh the recorder split by its instances' colours; and an instanced mesh comes in as an empty with a
+            # child per instance, which hiding the empty does not hide: its meshes go with its number)
+            vis.setdefault(int(o["vis"]), []).extend([o] + ([c for c in o.children_recursive if c.type == "MESH"] if o.type == "EMPTY" else []))
     # each material's own alpha, so a fade multiplies it (glass stays glass, a solid board stays solid at a = 1)
     for m in copies.values():
         bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
