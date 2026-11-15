@@ -1153,8 +1153,12 @@ export interface EditNote {
 
 /** The reviewer of a chapter's review loop (tools/chat/review-loop.ts), as its notes and replies name it. */
 export const NOTE_REVIEWER = 'Reviewer';
-/** A word on an edit note after it was written: the reviewer accepting a fix, or opening the note again with what is still wrong. */
-export interface NoteReply { by: string; at: number; text: string; verdict?: 'accepted' | 'reopened' }
+/**
+ * A word on an edit note after it was written: the reviewer accepting a fix, opening the note again with what is still
+ * wrong, or handing it to the creator (`creator`: right, but only they can settle it, a re-voice or against one of
+ * their decisions; it stays open for them and holds up no one in the loop).
+ */
+export interface NoteReply { by: string; at: number; text: string; verdict?: 'accepted' | 'reopened' | 'creator' }
 
 export interface VoiceSettings {
   /** Missing on older boards means Kokoro. */

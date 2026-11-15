@@ -832,7 +832,7 @@ export function SceneComments({ doc, index, whole = false, run, onPatch, onRepla
           </li>)}</ul></details>}
         </div>}
         {state === 'done' && n.done!.reply && <p className="note-reply"><b>{tr('What changed')}:</b> {n.done!.reply}</p>}
-        {n.replies?.map((r, k) => <p key={k} className="note-reply"><b>{tr(r.by)}{r.verdict ? ` · ${r.verdict === 'accepted' ? tr('accepted') : tr('opened again')}` : ''}:</b> {r.text}</p>)}
+        {n.replies?.map((r, k) => <p key={k} className="note-reply"><b>{tr(r.by)}{r.verdict ? ` · ${r.verdict === 'accepted' ? tr('accepted') : r.verdict === 'creator' ? tr('for you') : tr('opened again')}` : ''}:</b> {r.text}</p>)}
         <div className="actions">
           {editing?.id === n.id ? <>
             <button className="go" disabled={(!editing.text.trim() && !editing.images.length) || editingUploading} onClick={() => save(n)}>{tr('Save')}</button>

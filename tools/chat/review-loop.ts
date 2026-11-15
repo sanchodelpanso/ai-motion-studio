@@ -118,9 +118,9 @@ const LOOK_FOR = `${STAGING_LOOK}\n${MOTION_LOOK}`;
 export const specsOf = (loop: Pick<ChatLoop, 'specialists'>): Specialist[] => (loop.specialists?.length ? SPECIALISTS.filter(s => loop.specialists!.includes(s)) : [...SPECIALISTS]);
 /** Whose a comment is to check: its tag's specialist; one without a tag (a loop from before them) staging's, or the first's. */
 export const ownerOf = (n: EditNote, specs: Specialist[]): Specialist => { const s = specialistOf(n.text); return s && specs.includes(s) ? s : specs.includes('staging') ? 'staging' : specs[0]; };
-/** What a specialist's first review waits on: the teacher's comments, until each is accepted (no polish on a scene that does not explain). */
+/** What a specialist's first review waits on: the teacher's comments, until each is accepted or handed to the creator (no polish on a scene that does not explain). */
 export const waitsOnTeacher = (spec: Specialist, specs: Specialist[], notes: EditNote[], reviewed: Specialist[]) =>
-  spec !== 'teacher' && specs.includes('teacher') && (!reviewed.includes('teacher') || notes.some(n => ownerOf(n, specs) === 'teacher' && !accepted(n)));
+  spec !== 'teacher' && specs.includes('teacher') && (!reviewed.includes('teacher') || notes.some(n => ownerOf(n, specs) === 'teacher' && !settled(n)));
 
 /** A specialist as the task speaks to it. */
 const YOU: Record<Specialist, string> = { teacher: 'the Teacher', art: 'the Art director', staging: 'the Staging reviewer', motion: 'the Motion reviewer' };
@@ -191,6 +191,14 @@ const stands = (n: EditNote) => (n.done ? `the fixer: done, "${clip(n.done.reply
 const lastReopen = (n: EditNote) => [...(n.replies ?? [])].reverse().find(r => r.verdict === 'reopened');
 /** The reviewer accepted it as it stands now: after it was last marked done. */
 export const accepted = (n: EditNote) => !!n.done && !!n.replies?.some(r => r.verdict === 'accepted' && r.at >= n.done!.at);
+/**
+ * The reviewer handed it to the creator (review_note creator): still open, but only the creator can settle it (a
+ * re-voice, or against one of their decisions), so no fixer works on it again and no specialist waits on it (2026-11-15:
+ * one re-voice comment kept the Art director, Staging and Motion from ever reviewing chapter 2).
+ */
+export const forCreator = (n: EditNote) => !n.done && [...(n.replies ?? [])].reverse().find(r => r.verdict)?.verdict === 'creator';
+/** Nothing more for the loop to do on it: accepted, or waiting for the creator. */
+export const settled = (n: EditNote) => accepted(n) || forCreator(n);
 /** The picture the reviewer gave with a comment, by the id the fixer looks at it by (review_note keeps it as refs/review-<id>). */
 const refOf = (n: EditNote) => (n.images ?? (n.image ? [n.image] : [])).map(p => /review-(img-[a-z0-9-]+)\.\w+$/.exec(p)?.[1]).find(Boolean);
 
@@ -297,7 +305,7 @@ export function reviewTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: C
 /** With `motion`: also each of those scenes halfway through its changes, where the fixes are looked over for what they broke. */
 export function checkMoments(doc: StoryboardDoc, notes: EditNote[], motion?: MotionDoc | null, version?: string, spec?: Specialist): Wanted[] {
   const by = new Map<string, Wanted>();
-  for (const n of notes.filter(x => !accepted(x) && !across(x))) {
+  for (const n of notes.filter(x => !settled(x) && !across(x))) {
     const s = sceneOf(doc, n); if (!s) continue;
     const w = by.get(s.id) ?? by.set(s.id, { scene: s, times: [] }).get(s.id)!, t = r1(n.start - s.start);
     w.times.push(t);
@@ -317,8 +325,8 @@ export function checkMoments(doc: StoryboardDoc, notes: EditNote[], motion?: Mot
 
 /** `frames`: the scenes as they are now at the comments' moments, drawn up front, which come with the task. */
 export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[], group?: LoopGroup, frames?: string[], spec?: Specialist, motion?: MotionDoc | null): string {
-  const judged = notes.filter(n => !accepted(n)), last = loop.round > loop.max;
-  return [`Check ${loop.round - 1} of ${loop.max}${group ? ` on ${group.label}` : ''}: the fixer has worked through your comments. Check ${judged.length === 1 ? 'it' : `each of the ${judged.length}`} against the scene as it is now (${frames ? 'the frames with this message, at its moment' : 'look_at at its moment'}${group?.all ? '; a comment across every scene, on several scenes, one of each chapter at least' : ''}), and judge ${judged.length === 1 ? 'it' : 'each'} with review_note (accept or reopen):`,
+  const judged = notes.filter(n => !settled(n)), last = loop.round > loop.max;
+  return [`Check ${loop.round - 1} of ${loop.max}${group ? ` on ${group.label}` : ''}: the fixer has worked through your comments. Check ${judged.length === 1 ? 'it' : `each of the ${judged.length}`} against the scene as it is now (${frames ? 'the frames with this message, at its moment' : 'look_at at its moment'}${group?.all ? '; a comment across every scene, on several scenes, one of each chapter at least' : ''}), and judge ${judged.length === 1 ? 'it' : 'each'} with review_note (accept, reopen, or creator: still wrong, but only the creator can settle it, as a re-voice or a change against one of their decisions the fixer rightly left):`,
     ...judged.map(n => `- Comment ${n.n} on ${where(doc, n)}: "${clip(n.text, 700)}". ${stands(n)}.`),
     ...(!spec || spec === 'art' ? aimOf(loop, !!frames) : []), ...versionOf(loop, 'reviewer'), ...(frames?.length ? framesPart(frames) : []),
     ...((loop.brief || loop.refs?.length) && (!spec || spec === 'art') ? [`Accept a comment only when that area now looks like the creator's picture beside it, not because its words are met: for a part, look_at with part and ref (the picture's area) shows how much its silhouette overlaps the picture's. A thing still built unlike the picture is opened again as a redraw.`] : []),
@@ -528,7 +536,7 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       for (const spec of specs) {
         if (!(loop.reviewed ?? []).includes(spec)) continue;
         for (const g of parts) {
-          const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => ownerOf(n, specs) === spec && inGroup(now, g, n) && !accepted(n));
+          const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => ownerOf(n, specs) === spec && inGroup(now, g, n) && !settled(n));
           if (!mine.length) continue;
           loop = (await setLoop({ on: `${SPECIALIST_LABEL[spec]} on ${g.label}` })).loop!;
           const motion = await readMotion(board).catch(() => null), shown = await framesFor(checkMoments(now, mine, motion, loop!.take, spec));
@@ -540,19 +548,20 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
         if ((loop.reviewed ?? []).includes(spec) || waitsOnTeacher(spec, specs, loopNotes(await readStoryboard(board), loop), loop.reviewed ?? [])) continue;
         await firstReview(spec);
       }
-      const after = await readStoryboard(board), notes = loopNotes(after, loop), open = notes.filter(n => !n.done);
+      const after = await readStoryboard(board), notes = loopNotes(after, loop), open = notes.filter(n => !n.done && !forCreator(n)), theirs = notes.filter(forCreator);
       const waiting = specs.filter(sp => !(loop!.reviewed ?? []).includes(sp)), next = afterReview(open.length, round, loop.max);
       const unjudged = notes.filter(n => n.done && !accepted(n));
-      if (next === 'accepted' && !waiting.length) return await end('accepted', notes.length
+      const yours = theirs.length ? ` Waiting for you: ${theirs.map(n => `comment ${n.n}`).join(', ')} (only you can settle ${theirs.length === 1 ? 'it' : 'them'}).` : '';
+      if (next === 'accepted' && !waiting.length) return await end('accepted', (notes.length
         ? `Review loop done: nothing is open (${notes.length} comment${notes.length === 1 ? '' : 's'} from ${specs.map(sp => SPECIALIST_LABEL[sp]).join(', ')} in ${round - 1} round${round === 2 ? '' : 's'}${unjudged.length ? `; not judged by their specialist: ${unjudged.map(n => `comment ${n.n}`).join(', ')}, marked done by the fixer` : ', every fix accepted'}).`
-        : 'Review loop done: no specialist found anything to change.');
-      if (next === 'rounds' || (round > loop.max && waiting.length)) return await end('rounds', `Review loop out of rounds after ${loop.max}: ${open.length} of the ${notes.length} comments stay open for you${open.length ? ` (${open.map(n => `comment ${n.n}`).join(', ')})` : ''}${waiting.length ? `; ${waiting.map(sp => SPECIALIST_LABEL[sp]).join(', ')} did not get to review (waiting on the Teacher's comments)` : ''}.`);
+        : 'Review loop done: no specialist found anything to change.') + yours);
+      if (next === 'rounds' || (round > loop.max && waiting.length)) return await end('rounds', `Review loop out of rounds after ${loop.max}: ${open.length} of the ${notes.length} comments stay open for you${open.length ? ` (${open.map(n => `comment ${n.n}`).join(', ')})` : ''}${waiting.length ? `; ${waiting.map(sp => SPECIALIST_LABEL[sp]).join(', ')} did not get to review (waiting on the Teacher's comments)` : ''}.${yours}`);
       // nothing to fix, and specialists still to come: they review in the next round
       if (!open.length) continue;
       loop = (await setLoop({ step: 'fix' })).loop!;
       // what holds across every scene is fixed first, once, then each part's own
       for (const g of parts) {
-        const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => !n.done && inGroup(now, g, n));
+        const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => !n.done && !forCreator(n) && inGroup(now, g, n));
         if (!mine.length) continue;
         loop = (await setLoop({ on: g.label })).loop!;
         await ask('fixer', fixTask(now, await readMotion(board).catch(() => null), loop, mine, g));
