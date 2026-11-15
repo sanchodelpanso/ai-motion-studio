@@ -1,0 +1,21 @@
+{
+ "$name": "stencil",
+ "about": "Chapter 4's template (scene 17): a paper card List<T> lying on the paper, its T a slot (an outlined box) that takes a type's name, and the three rows of memory it stamps out to its right, each labelled on the paper: List<Video>, List<Comment>, List<Pixel>. Each row is raised cells on a dark strip, as the compiler's banks are (a 1 blue, a 0 black), packed its own way: a Video six cells, a Comment four, a Pixel three, element after element with only a hairline between and no wrapper round them. Gold traces on the paper join the card's right edge to each row's start; a signal runs along a row's trace as it is stamped.",
+ "size": [840,170],
+ "params": {"slideFrom":{"kind":"number","default":900,"about":"how far left of its place the card starts sliding in"}},
+ "channels": {
+  "in": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the card slides in along the desk from beyond the frame's left edge"
+  },
+  "wire": {"kind":"progress","default":1,"about":"0 → 1 the traces to the rows draw out"},
+  "stamp": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 → 3, one row per whole step: T slides to the type's name, a signal runs to the row, its label shows, its cells drop in element by element, the slot slides back to T"
+  }
+ },
+ "code": {"file":"parts/stencil/stencil.js"},
+ "made": {"by":"hand","at":1794761000000}
+}

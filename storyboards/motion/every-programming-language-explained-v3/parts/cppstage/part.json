@@ -1,20 +1,40 @@
 {
  "$name": "cppstage",
  "about": "Chapter 4's C++ front stage (scene 16), in the video's black PCB kit as the compiler is: it turns C++ into plain C before the compiler's own stages (as C++ began, a front end that wrote C), docked against the compiler's C card, its output trace ending on the card's left edge. Its panel has pockets: CALL, where the call read off the paper lands on a tape (video.like();); CHECK, the class's rules, each a tape and a tick cell (count, only via like(); like()), ticked green one after the other; AS C, the call unfolded into plain C (add(&video.count, 1);). Gold contact strips on its reading (left) and writing (right) edges. Every move is a signal lit along a gold trace; the value shows where it lands.",
- "size": [460, 200],
+ "size": [460,200],
  "params": {
-  "from": {"kind": "list", "default": [[-350, -35]], "about": "the input trace's corners on the paper, [x, z] from the node, from where the call is read to the reading edge"},
-  "to": {"kind": "list", "default": [[260, 23]], "about": "the output trace's corners on the paper, [x, z] from the node, from the writing edge to the C card's left edge"},
-  "slideFrom": {"kind": "number", "default": 900, "about": "how far left of its place it starts sliding in"}
+  "from": {
+   "kind": "list",
+   "default": [[-350,-35]],
+   "about": "the input trace's corners on the paper, [x, z] from the node, from where the call is read to the reading edge"
+  },
+  "to": {
+   "kind": "list",
+   "default": [[260,23]],
+   "about": "the output trace's corners on the paper, [x, z] from the node, from the writing edge to the C card's left edge"
+  },
+  "slideFrom": {"kind":"number","default":900,"about":"how far left of its place it starts sliding in"}
  },
  "channels": {
-  "in": {"kind": "progress", "default": 1, "about": "0 → 1 the board slides in along the desk from beyond the frame's left edge"},
-  "wire": {"kind": "progress", "default": 1, "about": "0 → 1 its input and output traces draw out on the paper"},
-  "read": {"kind": "progress", "default": 0, "about": "0 → 1 the call rides in along the input and lands on CALL"},
-  "check": {"kind": "progress", "default": 0, "about": "0 → 1 the rides to the two rules, each tape landing and its tick drawn green, one after the other"},
-  "unfold": {"kind": "progress", "default": 0, "about": "0 → 1 the ride to AS C and its tape add(&video.count, 1); (CALL and CHECK go idle)"},
-  "out": {"kind": "progress", "default": 0, "about": "0 → 1 the plain C rides out along the output to the C card"}
+  "in": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 the board slides in along the desk from beyond the frame's left edge"
+  },
+  "wire": {"kind":"progress","default":1,"about":"0 → 1 its input and output traces draw out on the paper"},
+  "read": {"kind":"progress","default":0,"about":"0 → 1 the call rides in along the input and lands on CALL"},
+  "check": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the rides to the two rules, each tape landing and its tick drawn green, one after the other"
+  },
+  "unfold": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 the ride to AS C and its tape add(&video.count, 1); (CALL and CHECK go idle)"
+  },
+  "out": {"kind":"progress","default":0,"about":"0 → 1 the plain C rides out along the output to the C card"}
  },
- "code": {"file": "parts/cppstage/cppstage.js"},
- "made": {"by": "hand", "at": 1794757000000}
+ "code": {"file":"parts/cppstage/cppstage.js"},
+ "made": {"by":"hand","at":1794757000000}
 }

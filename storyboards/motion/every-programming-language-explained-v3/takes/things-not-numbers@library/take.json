@@ -63,6 +63,20 @@
    "params": {
     "lines": [
      "add(&video.count, 1);"
+    ],
+    "arm": [
+     [
+      278,
+      180
+     ],
+     [
+      720,
+      180
+     ],
+     [
+      720,
+      262
+     ]
     ]
    }
   },
@@ -103,6 +117,183 @@
     ],
     "slideFrom": 1600
    }
+  },
+  {
+   "id": "same",
+   "type": "samecells",
+   "about": "FROM C and FROM C++: the same cells.",
+   "at": {
+    "x": 720,
+    "y": 0,
+    "z": 615,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "bits": "11010001"
+   }
+  },
+  {
+   "id": "stencil",
+   "type": "stencil",
+   "about": "List<T> and the three rows it stamps.",
+   "at": {
+    "x": -300,
+    "y": 0,
+    "z": 760,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "slideFrom": 1300
+   }
+  },
+  {
+   "id": "tower",
+   "type": "tower",
+   "about": "The stack.",
+   "at": {
+    "x": 100,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "lg-chrome",
+   "type": "callout",
+   "about": "Chrome: a browser.",
+   "at": {
+    "x": -5,
+    "y": 232,
+    "z": 182,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "google-chrome-logo",
+    "lw": 1,
+    "word": "Chrome",
+    "w": 130,
+    "d": 34,
+    "px": 30
+   }
+  },
+  {
+   "id": "lg-unreal",
+   "type": "callout",
+   "about": "Unreal Engine: a game engine.",
+   "at": {
+    "x": 100,
+    "y": 232,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "unreal-engine-logo",
+    "lw": 1,
+    "word": "Unreal Engine",
+    "w": 180,
+    "d": 34,
+    "px": 30
+   }
+  },
+  {
+   "id": "lg-youtube",
+   "type": "callout",
+   "about": "YouTube's servers.",
+   "at": {
+    "x": 205,
+    "y": 232,
+    "z": -182,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "youtube-logo",
+    "lw": 4.4,
+    "word": "",
+    "w": 150,
+    "d": 34,
+    "px": 30
+   }
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "about": "Chapter 3's stale note, red, at the foot of the C++ card.",
+   "at": {
+    "x": 215,
+    "y": 0,
+    "z": -205,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "address": "0x408",
+    "to": [
+     -72.69999999999999,
+     64.5,
+     225
+    ],
+    "from": [
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "cpp-card",
+   "type": "stackcard",
+   "about": "C++'s card on the stack.",
+   "at": {
+    "x": 257,
+    "y": 117,
+    "z": -199,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo",
+    "word": "C++",
+    "gives": "Zero-cost objects",
+    "costs": "C's memory traps",
+    "w": 220,
+    "d": 70,
+    "to": [
+     -114.69999999999999,
+     -54,
+     181
+    ],
+    "px": 28
+   }
   }
  ],
  "transition": {
@@ -120,6 +311,16 @@
     "scene": "it-evaporates",
     "at": 20.895,
     "file": "clips/02-it-evaporates.jsonl"
+   },
+   {
+    "scene": "templates",
+    "at": 44.524,
+    "file": "clips/03-templates.jsonl"
+   },
+   {
+    "scene": "engines",
+    "at": 61.607,
+    "file": "clips/04-engines.jsonl"
    }
   ]
  },

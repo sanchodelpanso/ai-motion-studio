@@ -1,13 +1,16 @@
 {"id": "cam-stage", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-1120, 0, 330, 0, 70, 2300, 14], "eio"]], "start": {"at": 20.895}, "length": 1.8, "by": "hand"}
 {"id": "s-in", "target": "stage", "verb": "drive", "channel": "in", "from": 0, "to": 1, "start": {"at": 21.195}, "length": 1.6, "ease": "eio", "by": "hand"}
 {"id": "s-wire", "target": "stage", "verb": "drive", "channel": "wire", "from": 0, "to": 1, "start": {"at": 22.595}, "length": 1.0, "ease": "eio", "by": "hand"}
-{"id": "s-read", "target": "stage", "verb": "drive", "channel": "read", "from": 0, "to": 1, "start": {"at": 23.294999999999998}, "length": 1.5, "ease": "eio", "by": "hand"}
-{"id": "s-check", "target": "stage", "verb": "drive", "channel": "check", "from": 0, "to": 1, "start": {"at": 25.494999999999997}, "length": 5.6, "ease": "eio", "by": "hand"}
+{"id": "s-read", "target": "stage", "verb": "drive", "channel": "read", "from": 0, "to": 1, "start": {"at": 23.295}, "length": 1.5, "ease": "eio", "by": "hand"}
+{"id": "s-check", "target": "stage", "verb": "drive", "channel": "check", "from": 0, "to": 1, "start": {"at": 25.495}, "length": 5.6, "ease": "eio", "by": "hand"}
 {"id": "s-unfold", "target": "stage", "verb": "drive", "channel": "unfold", "from": 0, "to": 1, "start": {"at": 32.595}, "length": 1.9, "ease": "eio", "by": "hand"}
 {"id": "v-gone", "target": "video", "verb": "drive", "channel": "gone", "from": 0, "to": 1, "start": {"at": 32.795}, "length": 2.0, "ease": "eio", "by": "hand"}
 {"id": "s-out", "target": "stage", "verb": "drive", "channel": "out", "from": 0, "to": 1, "start": {"at": 34.695}, "length": 1.6, "ease": "eio", "by": "hand"}
-{"id": "k-type", "target": "compiler", "verb": "drive", "channel": "type", "from": 0, "to": 1, "start": {"at": 36.095}, "length": 1.0, "ease": "eio", "by": "hand"}
-{"id": "cam-exits", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-150, 0, 420, 0, 66, 2500, 14], "eio"]], "start": {"at": 36.495}, "length": 1.8, "by": "hand"}
-{"id": "k-steps", "target": "compiler", "verb": "drive", "channel": "steps", "from": 0, "to": 1, "start": {"at": 37.295}, "length": 1.8, "ease": "eio", "by": "hand"}
-{"id": "k-cells", "target": "compiler", "verb": "drive", "channel": "cells", "from": 0, "to": 1, "start": {"at": 39.095}, "length": 1.6, "ease": "eio", "by": "hand"}
-{"id": "k-arm", "target": "compiler", "verb": "drive", "channel": "arm", "from": 0, "to": 1, "start": {"at": 40.695}, "length": 1.8, "ease": "eio", "by": "hand"}
+{"id": "cam-exits", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [330, 0, 470, 0, 66, 2600, 14], "eio"]], "start": {"at": 35.495}, "length": 1.9, "by": "hand"}
+{"id": "k-type", "target": "compiler", "verb": "drive", "channel": "type", "from": 0, "to": 1, "start": {"at": 36.095}, "length": 0.8, "ease": "eio", "by": "hand"}
+{"id": "k-steps", "target": "compiler", "verb": "drive", "channel": "steps", "from": 0, "to": 1, "start": {"at": 36.895}, "length": 1.0, "ease": "eio", "by": "hand"}
+{"id": "k-cells", "target": "compiler", "verb": "drive", "channel": "cells", "from": 0, "to": 1, "start": {"at": 37.895}, "length": 0.8, "ease": "eio", "by": "hand"}
+{"id": "k-arm", "target": "compiler", "verb": "drive", "channel": "arm", "from": 0, "to": 1, "start": {"at": 38.695}, "length": 1.2, "ease": "eio", "by": "hand"}
+{"id": "sc-cpp", "target": "same", "verb": "drive", "channel": "cpp", "from": 0, "to": 1, "start": {"at": 39.795}, "length": 0.8, "ease": "eio", "by": "hand"}
+{"id": "sc-slide", "target": "same", "verb": "drive", "channel": "slide", "from": 0, "to": 1, "start": {"at": 40.695}, "length": 1.0, "ease": "eio", "by": "hand"}
+{"id": "sc-ok", "target": "same", "verb": "drive", "channel": "ok", "from": 0, "to": 1, "start": {"at": 41.795}, "length": 1.0, "ease": "eio", "by": "hand"}
