@@ -1,0 +1,9 @@
+{
+ "$name": "chip-field",
+ "about": "Thousands of memory chips laid out on the paper in a grid (60 × 50, 40 mm chips on a 52 mm pitch), black epoxy with a cobalt die window and gold legs; they appear from the middle outward.",
+ "size": [3100,2600],
+ "params": {},
+ "channels": {"n":{"kind":"number","default":1,"about":"how far out they have spread, 0 (none) → 1 (all 3,000)"}},
+ "code": {"file":"parts/chip-field/chip-field.js"},
+ "made": {"by":"hand","at":1794709258457}
+}

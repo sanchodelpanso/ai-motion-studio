@@ -1,0 +1,19 @@
+{
+ "$name": "register-file",
+ "about": "Inside a processor core, much enlarged: a cobalt roof over a charcoal floor (360 × 200 mm) that lifts off to show the register file, sixteen trays side by side (RAX … R15), each a row of 64 bit cells (coral a one, dark a zero), the register's name at its left end and an adder at the right with short wires from the trays to it and from it back.",
+ "size": [360,200],
+ "params": {
+  "regs": {"kind":"list","default":[],"about":"16 values (numbers), one a tray"},
+  "op": {"kind":"list","default":[0,1,2],"about":"the add: [a, b, into] tray indices"}
+ },
+ "channels": {
+  "lid": {"kind":"number","default":0,"about":"the roof lifted away, 0 → 1"},
+  "names": {"kind":"number","default":16,"about":"names lit, 0 → 16"},
+  "pick": {"kind":"number","default":0,"about":"the two operand trays and the target lit, 0 → 1"},
+  "flow": {"kind":"number","default":0,"about":"the operands carried along the wires into the adder, 0 → 1"},
+  "land": {"kind":"number","default":0,"about":"the sum carried back and written into the target, 0 → 1"},
+  "drop": {"kind":"number","default":0,"about":"the byte dropping into tray 0, 0 → 1"}
+ },
+ "code": {"file":"parts/register-file/register-file.js"},
+ "made": {"by":"hand","at":1794709476942}
+}

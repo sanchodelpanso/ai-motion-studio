@@ -1,0 +1,12 @@
+{
+ "$name": "reach-ring",
+ "about": "How far something travels in one step: a flat disc of light lying on the board round a centre, faint inside, a bright rim at its edge (coral for light, gold for a signal in a copper wire).",
+ "size": [200,200],
+ "params": {"col":{"kind":"text","default":"coral","about":"the light's colour: coral or gold"}},
+ "channels": {
+  "r": {"kind":"number","default":0,"about":"its radius, mm"},
+  "on": {"kind":"number","default":1,"about":"how strongly it shows, 0 → 1"}
+ },
+ "code": {"file":"parts/reach-ring/reach-ring.js"},
+ "made": {"by":"hand","at":1794708992991}
+}

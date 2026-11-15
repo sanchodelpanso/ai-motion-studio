@@ -1,0 +1,16 @@
+{
+ "$name": "motherboard",
+ "about": "A motherboard at real size (ATX, 305 × 244 mm), the processor socket at the origin: charcoal board and traces, the socket frame and lever (the processor itself is its own node, a cpu at .375), VRM chokes under two brushed heatsinks, polymer capacitors, four DIMM slots to the right with two DDR5 sticks standing in slots 2 and 4 (60 and 78 mm from the core), a steel-armoured PCIe slot and an M.2 socket below it (the SSD its own node), the chipset heatsink, power connectors, mounting holes, small chips and passives.",
+ "size": [305,244],
+ "params": {},
+ "channels": {
+  "pale": {"kind":"number","default":0,"about":"all of it an unlit pale model"},
+  "fade": {
+   "kind": "number",
+   "default": 0,
+   "about": "everything but the socket goes pale (what lies outside the reach of one step)"
+  }
+ },
+ "code": {"file":"parts/motherboard/motherboard.js"},
+ "made": {"by":"hand","at":1794708992991}
+}

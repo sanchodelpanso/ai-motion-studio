@@ -52,12 +52,15 @@ function half(x, w, hh, show, i, bottom) {
   x.clearRect(0, 0, w, hh);
   x.save(); if (bottom) x.translate(0, -hh); tileFace(x, w, hh * 2, show, i); x.restore();
 }
-// the real time under the tiles, at the right, big enough to read across the frame
+// the real time under the tiles, at the right, big enough to read across the frame; a reading's size (its fifth
+// entry: how much of that memory there is) at the left in bold coral
 function small(x, w, h, a, b, f) {
   x.clearRect(0, 0, w, h);
-  const r = String((f < .5 ? a : b)?.[2] ?? '');
+  const rd = (f < .5 ? a : b) || [], r = String(rd[2] ?? ''), s = String(rd[4] ?? '');
   x.fillStyle = '#2e2e31';
   if (r) drawText(x, r, w - .5, h / 2, 10, 'text', { align: 'right', mid: true, track: .2 });
+  x.fillStyle = P.coral;
+  if (s) drawText(x, s, .5, h / 2, 10, 'bold', { mid: true, track: .3 });
 }
 // the name heading the card, over the tiles, in bold capitals
 function header(x, w, h, name) {
@@ -68,8 +71,9 @@ function header(x, w, h, name) {
 }
 
 function build(p) {
-  const o = new THREE.Group(), name = String(p.name || '');
   const times = Array.isArray(p.times) ? p.times : [['1', 'SECOND', '0.3 ns']];
+  // a name heads the card: params.name, or a reading's own (its fourth entry), which turns over with it
+  const o = new THREE.Group(), name = String(p.name || times[0]?.[3] || ''), named0 = !!(p.name || times.some(t => t?.[3]));
   // the bend and foot: the profile drawn in (z, y), extruded across the card's width
   const fg = new THREE.ExtrudeGeometry(footShape(), { depth: W, bevelEnabled: false, curveSegments: 4 });
   fg.rotateY(-Math.PI / 2); fg.translate(W / 2, 0, 0);
@@ -77,7 +81,7 @@ function build(p) {
   // the card: from where the bend ends, leaning back
   const card = named(new THREE.Group(), 'card');
   card.position.set(0, BEND + BEND * Math.sin(LEAN), -BEND + BEND * Math.cos(LEAN)); card.rotation.x = -LEAN; o.add(card);
-  const CH = H + (name ? HEAD : 0);
+  const CH = H + (named0 ? HEAD : 0);
   const cg = new THREE.ExtrudeGeometry(cardShape(CH), { depth: T - .6, bevelEnabled: true, bevelThickness: .3, bevelSize: .3, bevelSegments: 2, curveSegments: 12 });
   cg.translate(0, 0, -T + .3);
   const body = named(new THREE.Mesh(cg, sheet()), 'card-body'); body.castShadow = body.receiveShadow = true; card.add(body);
@@ -106,11 +110,12 @@ function build(p) {
   // the small line under the tiles
   const sm = named(printFront(W - 2 * M, 12, (x, w, h) => small(x, w, h, times[0], times[0], 0), { ppu: 18, rough: .5 }), 'card-small');
   sm.position.set(0, BOTTOM / 2, .06); card.add(sm);
-  if (name) {
-    const hd = named(printFront(W - 2 * M, HEAD - 2, (x, w, h) => header(x, w, h, name), { ppu: 18, rough: .5 }), 'card-name');
+  let hd = null;
+  if (named0) {
+    hd = named(printFront(W - 2 * M, HEAD - 2, (x, w, h) => header(x, w, h, name), { ppu: 18, rough: .5 }), 'card-name');
     hd.position.set(0, BOTTOM + TH + (CH - BOTTOM - TH) / 2 - 1, .06); card.add(hd);
   }
-  o.userData.k = { faces, sm, times, name, drawn: '', said: '' };
+  o.userData.k = { faces, sm, hd, times, name: String(p.name || ''), drawn: '', said: '' };
   return o;
 }
 
@@ -135,5 +140,9 @@ function update(o, p, ch) {
   const fall = Math.min(1, f / .85), bounce = f > .85 ? Math.sin(Math.PI * (f - .85) / .15) * .08 : 0;
   k.faces.forEach(t => { t.flap.visible = moving; t.flap.rotation.x = Math.PI * (fall * fall - bounce); });
   const said = f < .5 ? lo : hi;
-  if (k.said !== said) { k.sm.userData.redraw((x, w, h) => small(x, w, h, k.times[said], k.times[said], 0)); k.said = said; }
+  if (k.said !== said) {
+    k.sm.userData.redraw((x, w, h) => small(x, w, h, k.times[said], k.times[said], 0));
+    if (k.hd) { const nm = String(k.times[said]?.[3] || k.name); k.hd.userData.redraw((x, w, h) => header(x, w, h, nm)); }
+    k.said = said;
+  }
 }

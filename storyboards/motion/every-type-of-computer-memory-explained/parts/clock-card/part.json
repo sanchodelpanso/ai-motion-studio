@@ -1,21 +1,12 @@
 {
  "$name": "clock-card",
  "about": "The clock (the reference cards): one white sheet, 110 × 62 mm, bent back at the bottom into its own foot and leaning back a little; two flap tiles raised on its face (number, unit), each split across its middle with a hinge clip at each side, the reading in big dark extra-condensed capitals; the real time in bold at the bottom right; a name, when given, heads the card in bold capitals in a band over the tiles.",
- "size": [
-  110,
-  30
- ],
+ "size": [110,30],
  "params": {
   "times": {
    "kind": "list",
-   "default": [
-    [
-     "1",
-     "SECOND",
-     "0.3 ns"
-    ]
-   ],
-   "about": "its readings: [number, unit, real time] each"
+   "default": [["1","SECOND","0.3 ns"]],
+   "about": "its readings: [number, unit, real time, name?, size?] each (a reading's name heads the card and its size shows bottom left in coral; both turn over with it)"
   },
   "name": {
    "kind": "text",
@@ -35,11 +26,6 @@
    "about": "which reading (an index into times); between two whole values the tiles flap over to the next"
   }
  },
- "code": {
-  "file": "parts/clock-card/clock-card.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794617782015
- }
+ "code": {"file":"parts/clock-card/clock-card.js"},
+ "made": {"by":"hand","at":1794617782015}
 }

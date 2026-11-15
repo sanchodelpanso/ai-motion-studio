@@ -4,14 +4,18 @@
  "look": {"library":"cream-studio","version":"v1","dim":"3d"},
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["hard-disk","clock-card","label","cpu","cache-chip","ram-pair","gpu-card","hbm-package","glass-pane","bios-chip","m2-ssd","tape-cart","road","byte","time-strip","big-number"]
+  "order": ["hard-disk","clock-card","label","cpu","cache-chip","ram-pair","gpu-card","hbm-package","glass-pane","bios-chip","m2-ssd","tape-cart","road","byte","time-strip","big-number","motherboard","reach-ring","sram-cell","chip-field","keepsake","ladder-arrow","register-file","latch"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["hdd-machine@draft","the-clock@ch"]},
+ "sequences": {"$files":"takes/*/take.json","order":["hdd-machine@draft","the-clock@ch","ladder@ch","registers@ch"]},
  "play": {
   "hdd-machine": "hdd-machine@draft",
   "the-clock": "the-clock@ch",
   "the-gap": "the-clock@ch",
-  "the-wait": "the-clock@ch"
+  "the-wait": "the-clock@ch",
+  "light": "ladder@ch",
+  "the-ladder": "ladder@ch",
+  "registers-where": "registers@ch",
+  "registers-how": "registers@ch"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

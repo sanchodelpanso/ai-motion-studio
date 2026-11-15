@@ -1,0 +1,9 @@
+{
+ "$name": "keepsake",
+ "about": "The things you keep near or far, as small models: a brass house key on a ring (kind key), a short wooden shelf of books between bookends (books), a taped cardboard box (box).",
+ "size": [160,120],
+ "params": {"kind":{"kind":"text","default":"key","about":"key | books | box"}},
+ "channels": {"pale":{"kind":"number","default":0,"about":"1 an unlit pale model, 0 in its colours"}},
+ "code": {"file":"parts/keepsake/keepsake.js"},
+ "made": {"by":"hand","at":1794709258457}
+}

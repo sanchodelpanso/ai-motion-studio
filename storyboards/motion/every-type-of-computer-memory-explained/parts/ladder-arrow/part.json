@@ -1,0 +1,14 @@
+{
+ "$name": "ladder-arrow",
+ "about": "A long white arrow lying on the paper along the foot of the ladder, pointing down it: FAST · TINY printed at its top end, SLOW · HUGE at its point; BIGGER, CHEAPER and SLOWER, each with a chevron down, printed along it as they are said.",
+ "size": [80,1600],
+ "params": {"len":{"kind":"number","default":1600,"about":"its length along -z, mm"}},
+ "channels": {
+  "grow": {"kind":"number","default":1,"about":"drawn out from its top end, 0 → 1"},
+  "b": {"kind":"number","default":0,"about":"BIGGER shown, 0 → 1"},
+  "c": {"kind":"number","default":0,"about":"CHEAPER shown"},
+  "s": {"kind":"number","default":0,"about":"SLOWER shown"}
+ },
+ "code": {"file":"parts/ladder-arrow/ladder-arrow.js"},
+ "made": {"by":"hand","at":1794709258457}
+}

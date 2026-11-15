@@ -1,0 +1,12 @@
+{
+ "$name": "sram-cell",
+ "about": "One bit of the fastest memory (static RAM) on silicon, much enlarged (128 × 96 mm): six transistors (two access, two inverters of two) as raised active areas crossed by gates, the word line and two bit lines, the cross-coupling wires; the node that holds the bit glows coral. Around it, more cells of the same array can show.",
+ "size": [128,96],
+ "params": {},
+ "channels": {
+  "count": {"kind":"number","default":6,"about":"transistors lit and numbered, 0 → 6"},
+  "array": {"kind":"number","default":0,"about":"the cells round it shown, 0 → 1 (a 15 × 15 sheet)"}
+ },
+ "code": {"file":"parts/sram-cell/sram-cell.js"},
+ "made": {"by":"hand","at":1794709258457}
+}
