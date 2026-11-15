@@ -141,7 +141,7 @@ function update(g, p, ch) {
   reink(U.pk.pc, { v: pc || '', prev: pcPrev, k: pcK, paper: true, size: (pc || '').length > 4 ? 20 : 27 });
   for (let k = 0; k < 3; k++) reink(U.pk['f' + k], { v: (fields || [])[k] || '', prev: (fieldsPrev || [])[k] ?? '', k: (fieldsK || [])[k] || 0, paper: true, size: 20, col: fRed === k ? K.RED : null });
   reink(U.pk.op, { op });
-  for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: true, size: 22 } : { v: '0', size: 22 });
+  for (let i = 0; i < 4; i++) reink(U.pk['r' + i], i === 1 ? { v: r1 || '0', prev: r1Prev, k: r1K, paper: true, size: 22 } : { v: '0', size: 22, face: K.OFFP, col: '#9ba0a8' });
   // ── the rows' cells: LOAD's flipped cell (scene 6), row 0x01 written by hand or by the assembler's stamp (scenes 6, 7) ──
   const sN = 10 * __mW(stamp, .6, 1), mouth = [U.mouth[0] - U.mx, U.mouth[1], U.mouth[2] - U.mz];
   for (let i = 0; i < __mN; i++) {

@@ -48,7 +48,8 @@
 // studio finish (creator, 2026-11-14; comment 223): in memory a 1 is a blue cell and a 0 a black one, the plate graphite, no
 // blue board under it; the panels cream ceramic; the memory a dark board with raised
 // cells and light type (comment 219), PCB edges and gold fingers (comment 220)
-const __mK = { ON: '#2c54c6', OFF: '#060607', LT: '#e6e8ec', LTS: '#8a9098', RING: '#efece4', SAGE: '#efe9dc', SAGES: '#d6cdb8', CH: '#3b4046', CHS: '#272b30', CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: '#fbf6ea', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', LED: '#ff6a3d', PALE: '#f2b9a2', INK: '#26282c', SOFT: '#6b6f74', MEM: '#3b3e44', MEMS: '#2a2d32', SLATE: '#5b6b7a',
+// (OFFP: an off bit as printed, the grey the 3D off cells render as, so a printed one and a built one match: 2026-11-15)
+const __mK = { ON: '#2c54c6', OFF: '#060607', OFFP: '#4e4e4e', LT: '#e6e8ec', LTS: '#8a9098', RING: '#efece4', SAGE: '#efe9dc', SAGES: '#d6cdb8', CH: '#3b4046', CHS: '#272b30', CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: '#fbf6ea', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', LED: '#ff6a3d', PALE: '#f2b9a2', INK: '#26282c', SOFT: '#6b6f74', MEM: '#3b3e44', MEMS: '#2a2d32', SLATE: '#5b6b7a',
   PCB: '#2a2d32', PCBS: '#1d2024', TRACE: '#3c4047', PAD: '#d8b866', HOLE: '#efe6d1', CHIP: '#28292c', CHIPS: '#18191b', SMDR: '#2b2d31', SMDC: '#c4a374', SMDE: '#cfb27a', BUS: '#b9a26a',
   SUB: '#20262a', SUBS: '#14181b', LID: '#1b1d21', LIDS: '#101114', DIE: '#33393c', DIES: '#24292b', SILK: '#eef1f8', BAND: '#45494f', IRW: '#2f3438' };
 const __mN = 16, __mNX = 90, __mNXC = 150, __mRP = 34, __mNUM = 30;
