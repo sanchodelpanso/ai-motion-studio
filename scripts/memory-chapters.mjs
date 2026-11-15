@@ -125,6 +125,7 @@ const LADDER = {
   y: (i) => 6 + 56 * (9 - 1 - i), z: (i) => -i * 190,
 };
 function ladder(C, o = {}) {
+  if (o.from) return carryLadder(C, o.from, o);
   const L = LADDER, a = o.a ?? 1, ids = {};
   C.node({ id: 'road', type: 'road', about: 'The road of memories lifted into the ladder.', params: { n: L.N, step: L.SP, width: 290, lead: 110, riser: L.RISER }, ch: { rise: o.rise ?? 1 } });
   L.items.forEach(([id, type, reading, name], i) => {
@@ -134,6 +135,48 @@ function ladder(C, o = {}) {
     C.node({ id: tag, type: 'clock-card', about: core ? 'The clock: one step of the processor is one second.' : `${name}: its time on the clock.`, at: { x: L.CARD_X, y: L.y(i), z: L.z(i) + L.CARD_DZ, rot: L.YAW, sc: 1.3, a }, params: core ? { times: o.clockTimes ?? [['1', 'SECOND', '0.3 ns']] } : { name, times: [reading], ...(id === 'tape' && { numw: .44 }) } });
     ids[id] = { item: id, tag, i };
   });
+  return ids;
+}
+
+/**
+ * Every node of a take as it stands at the take's end: its at, params and channels with each clip's last value held
+ * (keys: the last key; a drive: its `to`). The next chapter starts from this, so a hand edit to the take before it
+ * carries over instead of a second copy of the layout drifting.
+ */
+function endOf(key) {
+  const seq = readGraph(path.join(ROOT, 'storyboards/motion'), BOARD).sequences[key];
+  if (!seq) throw new Error(`no take ${key} on ${BOARD}`);
+  const out = Object.fromEntries(seq.instances.map(n => [n.id, { ...n, at: { ...n.at }, params: { ...n.params }, ch: {} }]));
+  const clips = [...seq.clips].sort((a, b) => (a.start?.at ?? 0) - (b.start?.at ?? 0));
+  for (const c of clips) {
+    const n = out[c.target], v = c.verb === 'keys' ? c.keys.at(-1)[1] : c.verb === 'drive' ? c.to ?? 1 : c.verb === 'exit' ? 0 : c.verb === 'enter' ? 1 : undefined;
+    if (!n || v === undefined) continue;
+    if (c.channel.startsWith('at.')) n.at[c.channel.slice(3)] = v;
+    else if (n.type === 'camera') n.params[c.channel] = v;
+    else n.ch[c.channel] = v;
+  }
+  return out;
+}
+
+/**
+ * The ladder exactly as take `from` leaves it: road (its params and rise), each memory and its card, the arrow, all
+ * where that take's last frame has them, every channel held at its end value through this chapter (a node's `ch` is no
+ * rest value, so each is a held track). Returns the ids as ladder() does, plus `end` (the whole end state, the camera
+ * in it) so a chapter can aim at where things really stand.
+ */
+function carryLadder(C, from, o = {}) {
+  const end = endOf(from), ids = {}, hold = new Set(o.hold ?? []);
+  const place = (id) => {
+    const n = end[id];
+    if (!n) throw new Error(`${from} has no ${id}: the ladder there is not the one this expects`);
+    const { ch, ...rest } = n;
+    C.node({ ...rest, ch: {}, ...(o.params?.[id] && { params: { ...rest.params, ...o.params[id] } }) });
+    for (const [k, v] of Object.entries(ch)) if (!hold.has(`${id}.${k}`)) C.track(id, k, [[0, v], [C.L, v]]);
+  };
+  place('road');
+  LADDER.items.forEach(([id], i) => { const tag = id === 'core' ? 'clock' : `tag-${id}`; place(id); place(tag); ids[id] = { item: id, tag, i }; });
+  if (end.arrow) place('arrow');
+  ids.end = end;
   return ids;
 }
 
@@ -286,12 +329,12 @@ const TAKES = {
     const tHow = C.sceneAt('registers-how')[0], tLoop = T('registers-how', 'loop,'), tEachHalf = T('registers-how', 'each', 1), tFlip = T('registers-how', 'Flip'), tOne = T('registers-how', 'one,'), tLocks = T('registers-how', 'locks');
     const tNothing = T('registers-how', 'Nothing'), tWires = T('registers-how', 'wires'), tCore = T('registers-how', 'core.'), tClockOn = T('registers-how', 'On'), tSecond = T('registers-how', 'second.'), tAlmost = T('registers-how', 'almost');
 
-    node({ id: 'camera', type: 'camera', about: 'One camera through the chapter.', params: { orbit: O([20, 440, 10], 128, 30, 1000, 24) } });
-    // the ladder as chapter 2 leaves it: the top step lit, the rest pale and their cards dim
-    const ids = ladder(C, { clockTimes: [['1', 'SECOND', '0.3 ns'], ['1', 'SECOND', '0.3 ns', 'REGISTERS', '100 BYTES']] });
-    track('road', 'rise', [[0, 1], [Lc, 1]]);
-    drv('disk', 'lid', 0, 2, 2, .01, 'linear'); track('disk', 'spin', [[0, 0], [Lc, 1.5 * Lc]]);
-    LD.items.forEach(([id], i) => { if (i) { track(id, 'pale', [[0, 1], [Lc, 1]]); track(ids[id].tag, 'at.a', [[0, .25], [Lc, .25]]); } });
+    // the ladder exactly as chapter 2's last frame leaves it (read from ladder@ch, so its hand edits carry over): the top
+    // step lit, the rest pale and their cards dim, the arrow faint along its foot; the camera where chapter 2's stops
+    const ids = ladder(C, { from: 'ladder@ch', hold: ['clock.i', 'core.beat', 'disk.spin'], params: { clock: { times: [['1', 'SECOND', '0.3 ns'], ['1', 'SECOND', '0.3 ns', 'REGISTERS', '100 BYTES']] } } });
+    const E = ids.end, L0 = E.camera.params.orbit;
+    node({ id: 'camera', type: 'camera', about: 'One camera through the chapter.', params: { orbit: L0 } });
+    const spin0 = E.disk.ch.spin ?? 0; track('disk', 'spin', [[0, spin0], [Lc, spin0 + 1.5 * Lc]]);
     track('clock', 'i', [[tSecond - .45, 0], [tSecond + .1, 1, 'linear']]);
     track('core', 'beat', [[0, 0], [Lc, 0]]);
 
@@ -326,13 +369,15 @@ const TAKES = {
     track('l-direct', 'on', [[tWires - .2, 0], [tWires + .2, 1, 'eout'], [tClockOn - .2, 1], [tClockOn, 0]]);
 
     // ── the camera ──
-    const coreAt = [20 + 20.7, LD.y(0) + 7, -20.7];
-    const L0 = O([20, 440, 10], 128, 30, 1000, 24), L1 = O(coreAt, 128, 56, 70, 24);
+    const coreAt = [E.core.at.x + 20.7, E.core.at.y + 7, E.core.at.z - 20.7];
+    const L1 = O(coreAt, 128, 56, 70, 24);
     const R0 = O([RFX, 14, 0], 10, 54, 520, 30), R1 = O([RFX + 20, 0, -10], 10, 52, 700, 30), R2 = O([RFX + 118, 0, -56], 14, 50, 330, 30), R3 = O([RFX + 40, 0, 0], 10, 52, 720, 30);
     const R4 = O([RFX + 90, 6, -56], 10, 58, 70, 30);
     const LA0 = O([LX, 8, 4], 6, 54, 330, 30), LA1 = O([LX + 6, 8, 4], 8, 54, 300, 30);
     const R5 = O([RFX + 122, 0, -56], 16, 48, 320, 30);
-    const LT0 = O([20, 440, 10], 128, 24, 720, 24), LT1 = O([10, 440, 20], 128, 24, 640, 24);
+    // back on the top step for the card: aimed between the processor and its clock card, wherever chapter 2 left them
+    const mid = [(E.core.at.x + E.clock.at.x) / 2, E.core.at.y + 14, (E.core.at.z + E.clock.at.z) / 2];
+    const LT0 = O([mid[0] + 10, mid[1], mid[2] - 10], 128, 24, 760, 24), LT1 = O(mid, 128, 24, 680, 24);
     track('camera', 'orbit', [
       [0, L0], [tItself + .05, L1, 'eio'],
       [tItself + .06, R0], [tRegs + 1, R1, 'eio'], [tAdd + .1, R1], [tAdd + 1, R2, 'eio'], [tOn - .1, R2], [tOn + .6, R3, 'eio'],
@@ -358,9 +403,18 @@ const TAKES = {
 };
 
 // ── writing and drawing ──
+// Takes restaged by hand in their files after this script wrote them: writing them again would throw those edits away
+// (FORCE=1 to do it anyway). Later chapters read where these end (ladder(C, { from })) instead of copying them.
+const HAND_EDITED = new Set(['ladder@ch']);
 function write(keys) {
+  const blocked = keys.filter(k => HAND_EDITED.has(k));
+  if (blocked.length && !process.env.FORCE) throw new Error(`${blocked.join(', ')} edited by hand in its files since this script wrote it; writing it would lose those edits (FORCE=1 to overwrite)`);
   const dir = path.join(ROOT, 'storyboards/motion'), motion = readGraph(dir, BOARD);
-  for (const [type, def] of Object.entries(TYPES)) if (existsSync(path.join(dir, BOARD, 'parts', type, `${type}.js`))) motion.components[type] = { ...def, code: { file: `parts/${type}/${type}.js` }, made: { by: 'hand', at: motion.components[type]?.made?.at ?? Date.now() } };
+  // a part's description here is its first draft: what was added to it by hand since (a param, a channel) is kept
+  for (const [type, def] of Object.entries(TYPES)) if (existsSync(path.join(dir, BOARD, 'parts', type, `${type}.js`))) {
+    const was = motion.components[type] ?? {};
+    motion.components[type] = { ...def, ...was, params: { ...def.params, ...was.params }, channels: { ...def.channels, ...was.channels }, code: { file: `parts/${type}/${type}.js` }, made: { by: 'hand', at: was.made?.at ?? Date.now() } };
+  }
   for (const key of keys) {
     const seq = TAKES[key]();
     motion.sequences[key] = seq;
