@@ -245,7 +245,24 @@ function update(g, p, ch, x) {
   U.lkG.visible = lock > .002 && memK > .99;
   if (U.lkG.visible) {
     U.lkBlk.scale.z = Math.max(.001, lkPush); U.lkBlk.position.z = lkPush / 2;
-    reink(U.lktop, { n: Math.round(lkPush), name: qa(__mW(lock, .6, 1)), hi: qa(v('lkhi')), adr: qa(v('lkadr')) });
+    // (chapter 5) junk 0 → 1 the other lockers' data in place; gcok over 0 the like's locker ringed green; sweep 0 → 1 → 2
+    // each unreached locker (0x406–0x407, then 0x10–0x11) ringed red, its cells sinking whole into their sockets one after
+    // another, the ring going once they are blank; lkg 0 → 1 the stranger's data drops into 0x10–0x11
+    const junk = __mC(v('junk')), sweep = Math.max(0, Math.min(2, v('sweep'))), lkg = __mC(v('lkg'));
+    const swA = __mC(sweep), swB = __mC(sweep - 1), ringK = (u) => __mW(u, 0, .2) * (1 - __mW(u, .82, 1));
+    reink(U.lktop, { n: Math.round(lkPush), name: qa(__mW(lock, .6, 1)), hi: qa(v('lkhi')), adr: qa(v('lkadr')), ok: qa(v('gcok')), sa: qa(ringK(swA)), sb: qa(ringK(swB)) });
+    U.jkCells.forEach((row, r) => row.forEach((m, j) => {
+      const sw = r < 2 ? swB : swA, mine = r < 2 && lkg > 0 && sw >= 1;
+      if (mine) {
+        // the stranger's rows: their data drops in, cell by cell (the pattern chapter 3 showed in your locker)
+        const a = r * .25 + j * .06, hf = __mW(lkg, a, a + .3); m.visible = hf > .002; if (!m.visible) return;
+        m.material = mat(__mLKS[r][j] === '1' ? K.ON : K.OFF);
+        const e = __mE(hf), sk = Math.max(.001, .15 + .85 * e); m.position.y = 10 + (1 - e) * 22; m.scale.set(sk, sk, sk); return;
+      }
+      const a = (r % 2) * .25 + j * .03, hf = junk * (1 - __mE(__mW(sw, .25 + a, .5 + a)));
+      m.visible = hf > .002; if (!m.visible) return;
+      m.material = mat(__mJK[r][1][j] === '1' ? K.ON : K.OFF); m.position.y = 10 - (1 - hf) * 4; m.scale.set(hf, hf, hf);
+    }));
     // (scene 14) lkbad 0 → 1: the overwritten row's cells turn red and blink slowly (the alert is the row itself)
     const lkbad = __mC(v('lkbad')), tt = Number(x?.t ?? 0), blink = Math.round((.5 - .5 * Math.cos(tt * Math.PI * 2 / 1.4)) * 8) / 8;
     U.lkCells.forEach((row, r) => row.forEach((m, j) => {

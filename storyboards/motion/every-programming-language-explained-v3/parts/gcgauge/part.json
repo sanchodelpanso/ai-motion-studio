@@ -1,0 +1,16 @@
+{
+ "$name": "gcgauge",
+ "about": "Chapter 5's managed price in memory (scene 22): a two-bar gauge standing on the paper beside the memory, built as blocks like the memory's own: PROGRAM, a sage block, and PROGRAM + RUNTIME, the same block with the runtime's black PCB block on top, about twice as tall; their names on the paper in front, MEMORY behind.",
+ "size": [240,200],
+ "params": {},
+ "channels": {
+  "grow": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 both sage blocks rise together, then the runtime's block rises on the second"
+  },
+  "on": {"kind":"progress","default":1,"about":"1 → 0 the gauge fades away"}
+ },
+ "code": {"file":"parts/gcgauge/gcgauge.js"},
+ "made": {"by":"hand","at":1794800100000}
+}

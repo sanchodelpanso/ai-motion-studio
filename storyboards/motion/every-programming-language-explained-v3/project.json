@@ -3,11 +3,11 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["phone","like","callout","route","datacentre","silicon","memtable","note","numeral","inset","codecard","pixels","strip","stack","counter","sheet","assembler","scroll","chipcompare","compiler","spec","match","runtime","tabs","gauge","runners","borrow","lifetime","bars","browser","queue","database","race","podium","crate","slab","model","gpufield","heading","beam","gates","tower","coredesk","memcore","codesheet","sheetpile","asmpanel","cpu2","classcard","cppstage","samecells","stencil","stackcard"]
+  "order": ["phone","like","callout","route","datacentre","silicon","memtable","note","numeral","inset","codecard","pixels","strip","stack","counter","sheet","assembler","scroll","chipcompare","compiler","spec","match","runtime","tabs","gauge","runners","borrow","lifetime","bars","browser","queue","database","race","podium","crate","slab","model","gpufield","heading","beam","gates","tower","coredesk","memcore","codesheet","sheetpile","asmpanel","cpu2","classcard","cppstage","samecells","stencil","stackcard","bytecode","fstrip","gcgauge","gcrail","godots","tally"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["the-tap@ch","in-memory@ch","one-line@ch","things-not-numbers@ch","a-second-program@ch","two-at-once@ch","ships-as-text@ch","where-it-lives@ch","the-slow-one@ch","one-pixel-at-a-time@ch","the-tap-again@ch","in-memory@desk","in-memory@from-core-desk-part-test-lap-1-the-bits-ride","in-memory@from-ch2-key-the-jump-lands-wrong-on-the-core","in-memory@from-ch2-key-assembly-on-the-core-desk","in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk","by-hand@desk","assembly@desk","jumps@desk","two-walls@desk","in-memory@silent","jumps@mem","by-hand@library","by-hand@ch","write-once@ch","things-not-numbers@library"]
+  "order": ["the-tap@ch","in-memory@ch","one-line@ch","things-not-numbers@ch","a-second-program@ch","two-at-once@ch","ships-as-text@ch","where-it-lives@ch","the-slow-one@ch","one-pixel-at-a-time@ch","the-tap-again@ch","in-memory@desk","in-memory@from-core-desk-part-test-lap-1-the-bits-ride","in-memory@from-ch2-key-the-jump-lands-wrong-on-the-core","in-memory@from-ch2-key-assembly-on-the-core-desk","in-memory@from-ch2-key-one-wrong-cell-on-the-core-desk","by-hand@desk","assembly@desk","jumps@desk","two-walls@desk","in-memory@silent","jumps@mem","by-hand@library","by-hand@ch","write-once@ch","things-not-numbers@library","bytecode@ch"]
  },
  "look": {"library":"teardown","version":"v1","dim":"3d"},
  "stills": {
@@ -32,7 +32,12 @@
   "things-not-numbers": "things-not-numbers@library",
   "it-evaporates": "things-not-numbers@library",
   "templates": "things-not-numbers@library",
-  "engines": "things-not-numbers@library"
+  "engines": "things-not-numbers@library",
+  "bytecode": "bytecode@ch",
+  "never-hand-back": "bytecode@ch",
+  "the-collector": "bytecode@ch",
+  "the-pause": "bytecode@ch",
+  "swift-and-go": "bytecode@ch"
  },
  "lookPatch": {"$file":"look/patch.json"},
  "lookHistory": {"$lines":"look/history.jsonl"}

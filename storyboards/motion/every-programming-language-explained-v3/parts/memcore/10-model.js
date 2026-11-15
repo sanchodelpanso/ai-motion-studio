@@ -124,3 +124,6 @@ const __mLKZ = (k) => k < 2 ? 17 + k * __mRP : k === 2 ? 2 * __mRP + __mLKF / 2 
 const __mLKB = ['00101010', '00000000', '00000000', '00000000'];
 // (scene 14) someone else's data, given the same locker once it was handed back: a pattern of its own in all four rows
 const __mLKS = ['11010110', '01101001', '10011100', '00111010'];
+// (chapter 5, scenes 20–21) the other lockers, data no note reaches any more: two lockers of two rows each, 0x10–0x11
+// (place 0, 1 in __mLKA) and 0x406–0x407 (place 3, 4); swept clean by the collector, then the stranger is given 0x10–0x11
+const __mJK = [[0, '01100010'], [1, '00011101'], [3, '10100011'], [4, '01011100']];

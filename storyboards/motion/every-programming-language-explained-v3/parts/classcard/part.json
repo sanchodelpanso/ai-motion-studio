@@ -1,37 +1,18 @@
 {
  "$name": "classcard",
- "about": "Chapter 4's Video object (scene 15). Loose values lie on the paper round the like's dot as paper tags (as the C card is paper), all one width: the title, the channel, the duration, the count. On \"like\" the dot travels to the count's tag and sinks into it: the count it belongs to. On \"rules for how it can change\" a stray signal runs in from beyond the frame to the loose count and writes a wrong value (41 slides to -3 like a tape), the tag's own face red and blinking slowly: nothing stops it. A blueprint is drawn on the paper round them: video : Video (one object of the Video class) with the C++ logo, a slot per field (title, channel, duration, count), each tag sliding into its slot, the count set right as it lands (-3 slides back to 41, its face green until like() stands); the action like() rises out of the card's right edge beside the count. video.like(); is typed under the card: like() lights coral, a signal runs from it to the count's slot, and the count's tag slides 41 \u2192 42 like a tape (the count changes only through like()). In scene 16 the forbidden video.count = 0; is typed below it (hack), which the C++ stage reads and refuses. In scene 16 the blueprint evaporates: tags, tab and print fade until only a dashed outline of the card is left.",
- "size": [
-  300,
-  220
- ],
+ "about": "Chapter 4's Video object (scene 15). Loose values lie on the paper round the like's dot as paper tags (as the C card is paper), all one width: the title, the channel, the duration, the count. On \"like\" the dot travels to the count's tag and sinks into it: the count it belongs to. On \"rules for how it can change\" a stray signal runs in from beyond the frame to the loose count and writes a wrong value (41 slides to -3 like a tape), the tag's own face red and blinking slowly: nothing stops it. A blueprint is drawn on the paper round them: video : Video (one object of the Video class) with the C++ logo, a slot per field (title, channel, duration, count), each tag sliding into its slot, the count set right as it lands (-3 slides back to 41, its face green until like() stands); the action like() rises out of the card's right edge beside the count. video.like(); is typed under the card: like() lights coral, a signal runs from it to the count's slot, and the count's tag slides 41 → 42 like a tape (the count changes only through like()). In scene 16 the forbidden video.count = 0; is typed below it (hack), which the C++ stage reads and refuses. In scene 16 the blueprint evaporates: tags, tab and print fade until only a dashed outline of the card is left.",
+ "size": [300,220],
  "params": {
-  "title": {
-   "kind": "text",
-   "default": "Cat video",
-   "about": "the title's tag"
-  },
-  "channel": {
-   "kind": "text",
-   "default": "VisuPlain",
-   "about": "the channel's tag"
-  },
-  "duration": {
-   "kind": "text",
-   "default": "184 s",
-   "about": "the duration's tag"
-  },
-  "count": {
-   "kind": "text",
-   "default": "41",
-   "about": "the count's tag (like() adds one)"
-  }
+  "title": {"kind":"text","default":"Cat video","about":"the title's tag"},
+  "channel": {"kind":"text","default":"VisuPlain","about":"the channel's tag"},
+  "duration": {"kind":"text","default":"184 s","about":"the duration's tag"},
+  "count": {"kind":"text","default":"41","about":"the count's tag (like() adds one)"}
  },
  "channels": {
   "loose": {
    "kind": "progress",
    "default": 1,
-   "about": "0 \u2192 1 the tags slide in from beyond the frame, each from its own side, to their loose places"
+   "about": "0 → 1 the tags slide in from beyond the frame, each from its own side, to their loose places"
   },
   "drift": {
    "kind": "number",
@@ -41,79 +22,70 @@
   "land": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 the like's dot travels from the middle to the count's tag (to .72) and sinks into it"
+   "about": "0 → 1 the like's dot travels from the middle to the count's tag (to .72) and sinks into it"
   },
   "stray": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 a stray signal runs in from beyond the frame's right edge to the loose count (to .42), the count slides 41 \u2192 -3 (.4\u2013.62), its face turns red (.5\u2013.7) and blinks slowly until the count is gathered (set right: -3 \u2192 41, green until like() stands)"
+   "about": "0 → 1 a stray signal runs in from beyond the frame's right edge to the loose count (to .42), the count slides 41 → -3 (.4–.62), its face turns red (.5–.7) and blinks slowly until the count is gathered (set right: -3 → 41, green until like() stands)"
   },
   "frame": {
    "kind": "progress",
    "default": 1,
-   "about": "0 \u2192 1 the blueprint draws round them: its outline, then class Video and the C++ logo, then the labels and slots"
+   "about": "0 → 1 the blueprint draws round them: its outline, then class Video and the C++ logo, then the labels and slots"
   },
   "gather": {
    "kind": "progress",
    "default": 1,
-   "about": "0 \u2192 1 the tags slide into their slots; the count set right as it lands (-3 \u2192 41, green)"
+   "about": "0 → 1 the tags slide into their slots; the count set right as it lands (-3 → 41, green)"
   },
-  "method": {
-   "kind": "progress",
-   "default": 1,
-   "about": "0 \u2192 1 the like() tab rises out of the paper at the card's right edge"
-  },
+  "method": {"kind":"progress","default":1,"about":"0 → 1 the like() tab rises out of the paper at the card's right edge"},
   "call": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 video.like(); typed under the card (to .4), a signal to like() (.4\u2013.55), like() lit (.5\u2013.95), a signal to the count (.62\u2013.8), the count slides 41 \u2192 42 (.8\u2013.95)"
+   "about": "0 → 1 video.like(); typed under the card (to .4), a signal to like() (.4–.55), like() lit (.5–.95), a signal to the count (.62–.8), the count slides 41 → 42 (.8–.95)"
   },
   "gone": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 compiled away: tags, tab and the call fade, the blueprint thins to a dashed outline"
+   "about": "0 → 1 compiled away: tags, tab and the call fade, the blueprint thins to a dashed outline"
   },
   "hack": {
    "kind": "progress",
    "default": 0,
-   "about": "0 \u2192 1 (scene 16) the forbidden line video.count = 0; typed under video.like();, for the C++ stage to refuse"
+   "about": "0 → 1 (scene 16) the forbidden line video.count = 0; typed under video.like();, for the C++ stage to refuse"
   },
   "g0": {
    "kind": "number",
    "default": -1,
-   "about": "0 \u2192 1 the title tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
+   "about": "0 → 1 the title tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
   },
   "g1": {
    "kind": "number",
    "default": -1,
-   "about": "0 \u2192 1 the channel tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
+   "about": "0 → 1 the channel tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
   },
   "g2": {
    "kind": "number",
    "default": -1,
-   "about": "0 \u2192 1 the duration tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
+   "about": "0 → 1 the duration tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
   },
   "g3": {
    "kind": "number",
    "default": -1,
-   "about": "0 \u2192 1 the count tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
+   "about": "0 → 1 the count tag alone slides into its slot (-1, left undriven, gather moves the tags in turn)"
   },
   "outline": {
    "kind": "number",
    "default": -1,
-   "about": "0 \u2192 1 the blueprint's outline alone draws round the centre (-1, left undriven, frame draws it)"
+   "about": "0 → 1 the blueprint's outline alone draws round the centre (-1, left undriven, frame draws it)"
   },
   "refuse": {
    "kind": "number",
    "default": -1,
-   "about": "0 \u2192 1 the rule refuses the wrong count in its slot: -3 slides out below, 41 in from above (-1, left undriven, at the end of the count's gather)"
+   "about": "0 → 1 the rule refuses the wrong count in its slot: -3 slides out below, 41 in from above (-1, left undriven, at the end of the count's gather)"
   }
  },
- "code": {
-  "file": "parts/classcard/classcard.js"
- },
- "made": {
-  "by": "hand",
-  "at": 1794756000000
- }
+ "code": {"file":"parts/classcard/classcard.js"},
+ "made": {"by":"hand","at":1794756000000}
 }

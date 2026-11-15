@@ -59,6 +59,10 @@ function __mLockDraw(c, W, H, s) {
   });
   // the like's locker, its four rows outlined (round their addresses and cells, clear of both)
   if ((s.hi || 0) > .01) __mFade(c, s.hi, () => zoneRing(c, X(__mRX0), __mLKZ(__mLK0) - 16, __mRX1 - __mRX0, 3 * __mRP + 32, 6));
+  // (chapter 5) the collector's verdicts as rings round whole lockers, clear of their addresses and cells: the like's
+  // locker green (ok: a note reaches it), an unreached locker red while it is swept (sa: 0x406–0x407, sb: 0x10–0x11)
+  const ringAt = (k0, k1, col, a) => { if (a <= .01) return; __mFade(c, a, () => { c.beginPath(); c.roundRect(X(__mRX0), __mLKZ(k0) - 15, __mRX1 - __mRX0, __mLKZ(k1) - __mLKZ(k0) + 30, 6); c.lineWidth = 3; c.strokeStyle = col; c.stroke(); }); };
+  ringAt(__mLK0, __mLK0 + 3, __mK.GRN, s.ok || 0); ringAt(3, 4, __mK.RED, s.sa || 0); ringAt(0, 1, __mK.RED, s.sb || 0);
   // its address alone outlined (the address the note carries), sized from the five characters
   if ((s.adr || 0) > .01) __mFade(c, s.adr, () => zoneRing(c, X(-550) - 42, __mLKZ(__mLK0) - 14, 84, 28, 5));
 }

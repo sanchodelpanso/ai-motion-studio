@@ -105,7 +105,11 @@ function __kCardDraw(c, W, H, s) {
   L.forEach((ln, i) => {
     const y = __kL0 + i * __kLP, k = Math.max(0, Math.min(ln.length, n[i] || 0));
     if (s.hl === i && s.hlA > .01) { c.save(); c.globalAlpha = Math.min(1, s.hlA); c.strokeStyle = '#2a2b2e'; c.lineWidth = 1.3; c.beginPath(); c.roundRect(__kLX - 8, y - 14, Math.max(60, ln.length * cw + 16), 28, 6); c.stroke(); c.restore(); }
-    if (k > 0) txt(c, ln.slice(0, k), __kLX, y + 1, __kLS, { font: 'mono', weight: 500, col: __kK.INK, base: 'middle' });
+    // (chapter 5) the struck line: a red rule drawn through it (st), then the line lifted off the card (lf: it fades as it rises)
+    const struck = s.sl === i, lf = struck ? (s.lf || 0) : 0;
+    if (k > 0 && lf < .99) { c.save(); c.globalAlpha = 1 - lf; txt(c, ln.slice(0, k), __kLX, y + 1 - lf * 14, __kLS, { font: 'mono', weight: 500, col: __kK.INK, base: 'middle' });
+      if (struck && (s.st || 0) > .01) { c.strokeStyle = '#e0343f'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(__kLX - 4, y + 1 - lf * 14); c.lineTo(__kLX - 4 + (ln.length * cw + 8) * Math.min(1, s.st), y + 1 - lf * 14); c.stroke(); }
+      c.restore(); }
     if (s.caret === i) { c.fillStyle = __kK.INK; c.fillRect(__kLX + k * cw + 1, y - 9, 1.6, 19); }
     // the cut: a short tick in each space between the formula's pieces
     if (i === 0 && s.cut > .01) { c.save(); c.globalAlpha = Math.min(1, s.cut); c.strokeStyle = '#2c54c6'; c.lineWidth = 1.4;
@@ -184,7 +188,8 @@ function update(g, p, ch) {
   const ti = Math.floor(type), caret = type > 0 && type - ti > .001 && ti < lines.length ? ti : -1;
   const hlI = Math.round(hl), hlA = hlI >= 0 ? C(1 - Math.abs(hl - hlI) * 2) : 0;
   const cut = Math.min(W(read, 0, .12), 1 - W(read, .6, 1));
-  reink(U.cprint, { lines, n, caret, hl: hlA > .01 ? hlI : -1, hlA: q(hlA), cut: q(cut) });
+  const stK = C(ch.strike ?? 0), lfK = C(ch.lift ?? 0);
+  reink(U.cprint, { lines, n, caret, hl: hlA > .01 ? hlI : -1, hlA: q(hlA), cut: q(cut), sl: stK > 0 || lfK > 0 ? lines.length - 1 : -1, st: q(stK), lf: q(lfK) });
   // the tree: = lands as the entry ride reaches the root; the branches light and their pieces land, a level at a time
   const tLive = 1 - W(steps, .85, 1), sLive = 1 - W(cells, .85, 1);
   const land = [W(read, .5, .78), W(tree, .26, .46), W(tree, .26, .46), W(tree, .68, .88), W(tree, .68, .88)];

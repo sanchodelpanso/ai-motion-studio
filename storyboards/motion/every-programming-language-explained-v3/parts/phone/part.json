@@ -72,6 +72,11 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1: three orange radio arcs open out from the modem toward the data centre and fade"
+  },
+  "scroll": {
+   "kind": "number",
+   "default": 0,
+   "about": "(chapter 5) the feed scrolling up, a screenful per unit: this page, then another video's page below it, in turn"
   }
  },
  "code": {"file":"parts/phone/phone.js"},

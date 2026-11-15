@@ -18,6 +18,8 @@ function __skSeg(r, a, b, k, th) { const L = a.distanceTo(b) * k; r.position.cop
 function build(p) {
   const g = new THREE.Group(), w = Number(p.w) || 200, d = Number(p.d) || 64, id = String(p.logo || ''), name = String(p.word || '').toUpperCase();
   const gives = String(p.gives || '').toUpperCase(), costs = String(p.costs || '').toUpperCase();
+  // (chapter 5) a floor's languages as a row of their logos after the name (the managed card: Java, C#, Kotlin, Go, Swift)
+  const logos = Array.isArray(p.logos) ? p.logos.map(String) : [];
   // the card's measures in its units: the name's size (TS), the lines' size, the padding
   // (comment 345) its two lines read at 400 px: nearly the name's size
   const TS = d * .2, LS = d * .165, PAD = d * .13, LH = d * .24;
@@ -26,7 +28,7 @@ function build(p) {
     s = s || {};
     // measured clear, so the box fits its widest line
     const mw = (t, z) => (t ? txt(c, t, 0, -999, z, { font: 'cond', weight: 500, col: 'rgba(0,0,0,0)', track: .02 }) : 0);
-    const hasLogo = !!id, LW = LH * (Number(p.lw) || 1), row1 = (hasLogo ? LW + PAD * .6 : 0) + mw(name, TS), mark = LS * 1.4;
+    const hasLogo = !!id, LW = LH * (Number(p.lw) || 1), LG = LH * 1.05, row1 = (hasLogo ? LW + PAD * .6 : 0) + mw(name, TS) + (logos.length ? PAD * .7 + logos.length * LG + (logos.length - 1) * PAD * .35 : 0), mark = LS * 1.4;
     const inner = Math.max(row1, mark + mw(gives, LS), mark + mw(costs, LS));
     const bw = Math.min(cw - 1, inner + 2 * PAD), bh = (gives ? 1 : .8) * (cd - 2), x0 = (cw - bw) / 2, y0 = (cd - bh) / 2;
     box.w = bw; box.h = bh;
@@ -35,6 +37,7 @@ function build(p) {
     let x = x0 + PAD; const yN = y0 + bh * (gives ? .27 : .32);
     if (hasLogo) { logo(c, id, x, yN - LH / 2, LW, LH); x += LW + PAD * .6; }
     txt(c, name, x, yN + TS * .04, TS, { font: 'cond', weight: 600, col: TAG_INK, base: 'middle', track: .02 });
+    if (logos.length) { let lx = x + mw(name, TS) + PAD * .7; for (const l of logos) { logo(c, l, lx, yN - LG / 2, LG, LG); lx += LG + PAD * .35; } }
     // the two lines, each its mark drawn first, then its words
     const line = (t, y, col, k, tick) => {
       if (k <= .01 || !t) return;

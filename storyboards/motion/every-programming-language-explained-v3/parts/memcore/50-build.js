@@ -130,6 +130,7 @@ function build(p) {
   { const lkG = new THREE.Group(); lkG.position.set(0, 0, __mZD + __mBD - mz); lkG.visible = false; mem.add(lkG); U.lkG = lkG;
     U.lkBlk = __mBlock(mw, 10, 1, K.MEM, K.MEMS, false, false); U.lkBlk.material = [pcbSide(1), pcbTop(240, mw, __mLKD)]; lkG.add(U.lkBlk);
     U.lktop = ink(mw - 4, __mLKD, __mLockDraw, { ppu: 8, lit: false, state: null }); U.lktop.position.set(0, 10.2, __mLKD / 2); U.lktop.material.depthWrite = false; lkG.add(U.lktop);
+    U.jkCells = __mJK.map(([k]) => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mMX(j) - mx, 10, __mLKZ(k)); m.visible = false; lkG.add(m); row.push(m); } return row; });
     U.lkCells = [0, 1, 2, 3].map(r => { const row = []; for (let j = 0; j < 8; j++) { const m = new THREE.Mesh(__mCell(), mat(K.OFF)); m.position.set(__mMX(j) - mx, 10, __mLKZ(__mLK0 + r)); m.visible = false; lkG.add(m); row.push(m); } return row; }); }
   const ring28 = (col) => ink(28, 28, (c, W, H) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.roundRect(2, 2, W - 4, H - 4, 4); c.stroke(); }, { ppu: 10, lit: false, state: 1 });
   // the two cells about to change, ringed thin (zoneRing)

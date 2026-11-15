@@ -25,9 +25,9 @@
  "clips": {
   "$scenes": [
    {"scene":"the-tap","at":0,"file":"clips/01-the-tap.jsonl"},
-   {"scene":"seven-languages","at":4.066,"file":"clips/02-seven-languages.jsonl"},
-   {"scene":"what-it-reads","at":27.924,"file":"clips/03-what-it-reads.jsonl"},
-   {"scene":"the-question","at":47.57,"file":"clips/04-the-question.jsonl"}
+   {"scene":"seven-languages","at":4.067,"file":"clips/02-seven-languages.jsonl"},
+   {"scene":"what-it-reads","at":27.931,"file":"clips/03-what-it-reads.jsonl"},
+   {"scene":"the-question","at":47.577,"file":"clips/04-the-question.jsonl"}
   ]
  },
  "made": {

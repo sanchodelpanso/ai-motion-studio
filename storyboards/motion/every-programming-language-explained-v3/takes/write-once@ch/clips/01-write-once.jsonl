@@ -49,3 +49,11 @@
 {"id":"ta-off","target":"t-arm","verb":"drive","channel":"on","ease":"eio","from":1,"to":0,"start":{"scene":"under-your-thumb","part":"p1101","word":0,"said":"C","by":"hand","at":18.284},"length":0.5,"moment":"to-tower","by":"hand"}
 {"id":"tx-off","target":"t-x86","verb":"drive","channel":"on","ease":"eio","from":1,"to":0,"start":{"with":"ta-off"},"length":0.5,"moment":"to-tower","by":"hand"}
 {"id":"cam-tower","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[107,60,-39,80,26,1100,14],"eio"]],"start":{"with":"ta-off"},"length":2,"moment":"to-tower","by":"hand"}
+{"id":"s-t-other","target":"t-other","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}
+{"id":"s-c-ms","target":"c-ms","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}
+{"id":"s-c-chrome","target":"c-chrome","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}
+{"id":"s-c-card","target":"c-card","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}
+{"id":"s-cms-c","target":"c-ms","verb":"drive","channel":"costs","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}
+{"id":"s-cch-c","target":"c-chrome","verb":"drive","channel":"costs","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}
+{"id":"s-cc-g","target":"c-card","verb":"drive","channel":"gives","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}
+{"id":"s-cc-c","target":"c-card","verb":"drive","channel":"costs","from":0,"to":0,"start":{"at":0.05},"length":0.01,"ease":"eio","by":"hand"}

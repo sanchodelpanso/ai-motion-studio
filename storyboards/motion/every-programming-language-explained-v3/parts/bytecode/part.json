@@ -1,0 +1,33 @@
+{
+ "$name": "bytecode",
+ "about": "Chapter 5's bytecode and its runtimes (scene 19). Out of the compiler's corner drop three uniform tiles, bytecode, a word on each face (iload, iadd, istore), labelled BYTECODE on the paper, the same for every chip. Two small runtimes, boards of the video's black PCB kit (RUNTIME and their chip family, ARM and X86, on the panel), dock beside the two chip families; gold traces on the paper join the tiles to both. The same tiles land in both runtimes' slots and each turns them into its own chip's eight cells (the phone's pattern and the data centre's differ), then shows 42, ticked green.",
+ "size": [1560,200],
+ "params": {
+  "docks": {
+   "kind": "list",
+   "default": [[730,120],[1470,120]],
+   "about": "the two runtimes' middles, [x, z] from the node (the tiles' corner): the phone's chip family first, then the data centre's"
+  }
+ },
+ "channels": {
+  "tiles": {"kind":"progress","default":1,"about":"0 → 1 the three tiles drop into place one after another"},
+  "dock": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 → 1 both runtimes slide in from the far side to their places, the second a little after"
+  },
+  "wire": {"kind":"progress","default":1,"about":"0 → 1 the traces from the tiles to both runtimes draw out"},
+  "ride": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 a signal runs along both traces, then the tiles land in each runtime's slots one after another"
+  },
+  "turn": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 → 1 each runtime's eight cells fill in its own chip's pattern, then 42 slides in and turns green, ticked"
+  }
+ },
+ "code": {"file":"parts/bytecode/bytecode.js"},
+ "made": {"by":"hand","at":1794790000000}
+}

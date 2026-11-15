@@ -1,66 +1,66 @@
-{"id": "v-loose-0", "target": "video", "verb": "drive", "channel": "loose", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-frame-0", "target": "video", "verb": "drive", "channel": "frame", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-gather-0", "target": "video", "verb": "drive", "channel": "gather", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-method-0", "target": "video", "verb": "drive", "channel": "method", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-call-0", "target": "video", "verb": "drive", "channel": "call", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-gone-0", "target": "video", "verb": "drive", "channel": "gone", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-land-0", "target": "video", "verb": "drive", "channel": "land", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-stray-0", "target": "video", "verb": "drive", "channel": "stray", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-hack-0", "target": "video", "verb": "drive", "channel": "hack", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-drift", "target": "video", "verb": "drive", "channel": "drift", "from": 0, "to": 21, "start": {"at": 0}, "length": 20.9, "ease": "linear", "by": "hand"}
-{"id": "v-land", "target": "video", "verb": "drive", "channel": "land", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1502", "word": 1, "said": "like"}, "length": 1.4, "ease": "eio", "by": "hand"}
-{"id": "v-stray", "target": "video", "verb": "drive", "channel": "stray", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1502", "word": 17, "said": "and"}, "length": 2, "ease": "eio", "by": "hand"}
-{"id": "s-in-0", "target": "stage", "verb": "drive", "channel": "in", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "s-wire-0", "target": "stage", "verb": "drive", "channel": "wire", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "s-read-0", "target": "stage", "verb": "drive", "channel": "read", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "s-check-0", "target": "stage", "verb": "drive", "channel": "check", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "s-unfold-0", "target": "stage", "verb": "drive", "channel": "unfold", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "s-out-0", "target": "stage", "verb": "drive", "channel": "out", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "s-bad-0", "target": "stage", "verb": "drive", "channel": "bad", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "k-type-0", "target": "compiler", "verb": "drive", "channel": "type", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "k-steps-0", "target": "compiler", "verb": "drive", "channel": "steps", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "k-cells-0", "target": "compiler", "verb": "drive", "channel": "cells", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "k-arm-0", "target": "compiler", "verb": "drive", "channel": "arm", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "k-x86-0", "target": "compiler", "verb": "drive", "channel": "x86", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "k-read-0", "target": "compiler", "verb": "drive", "channel": "read", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "k-tree-0", "target": "compiler", "verb": "drive", "channel": "tree", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "sc-c-0", "target": "same", "verb": "drive", "channel": "c", "from": 1, "to": 1, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "sc-cpp-0", "target": "same", "verb": "drive", "channel": "cpp", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "sc-slide-0", "target": "same", "verb": "drive", "channel": "slide", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "sc-ok-0", "target": "same", "verb": "drive", "channel": "ok", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "st-in-0", "target": "stencil", "verb": "drive", "channel": "in", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "st-wire-0", "target": "stencil", "verb": "drive", "channel": "wire", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "st-stamp-0", "target": "stencil", "verb": "drive", "channel": "stamp", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "lg1-0", "target": "lg-chrome", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "lg2-0", "target": "lg-unreal", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "lg3-0", "target": "lg-youtube", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "n-on-0", "target": "note", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "n-stale-0", "target": "note", "verb": "drive", "channel": "stale", "from": 1, "to": 1, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "n-harm-0", "target": "note", "verb": "drive", "channel": "harm", "from": 1, "to": 1, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "n-send-0", "target": "note", "verb": "drive", "channel": "send", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "t-fault-0", "target": "tower", "verb": "drive", "channel": "fault", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "cc-on-0", "target": "cpp-card", "verb": "drive", "channel": "on", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "cc-g-0", "target": "cpp-card", "verb": "drive", "channel": "gives", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "cc-c-0", "target": "cpp-card", "verb": "drive", "channel": "costs", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-g0-0", "target": "video", "verb": "drive", "channel": "g0", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-g1-0", "target": "video", "verb": "drive", "channel": "g1", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-g2-0", "target": "video", "verb": "drive", "channel": "g2", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-g3-0", "target": "video", "verb": "drive", "channel": "g3", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-outline-0", "target": "video", "verb": "drive", "channel": "outline", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-refuse-0", "target": "video", "verb": "drive", "channel": "refuse", "from": 0, "to": 0, "start": {"at": 0}, "length": 0.02, "ease": "eio", "by": "hand"}
-{"id": "v-outline", "target": "video", "verb": "drive", "channel": "outline", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1502", "word": 7, "said": "belongs"}, "length": 2.6, "ease": "eio", "by": "hand"}
-{"id": "v-g0", "target": "video", "verb": "drive", "channel": "g0", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1502", "word": 14, "said": "title,"}, "length": 1.4, "ease": "eio", "by": "hand"}
-{"id": "v-g2", "target": "video", "verb": "drive", "channel": "g2", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1502", "word": 16, "said": "duration,"}, "length": 1.4, "ease": "eio", "by": "hand"}
-{"id": "v-frame", "target": "video", "verb": "drive", "channel": "frame", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 0, "said": "C++"}, "length": 1.6, "ease": "eio", "by": "hand"}
-{"id": "v-g1", "target": "video", "verb": "drive", "channel": "g1", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 0, "said": "C++", "lead": 0.2}, "length": 1.4, "ease": "eio", "by": "hand"}
-{"id": "v-g3", "target": "video", "verb": "drive", "channel": "g3", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 3, "said": "bundle"}, "length": 1.4, "ease": "eio", "by": "hand"}
-{"id": "v-refuse", "target": "video", "verb": "drive", "channel": "refuse", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 6, "said": "behaviour"}, "length": 0.8, "ease": "eio", "by": "hand"}
-{"id": "v-gather", "target": "video", "verb": "drive", "channel": "gather", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 6, "said": "behaviour"}, "length": 1.2, "ease": "eio", "by": "hand"}
-{"id": "v-method", "target": "video", "verb": "drive", "channel": "method", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 7, "said": "together"}, "length": 0.8, "ease": "eio", "by": "hand"}
-{"id": "v-call", "target": "video", "verb": "drive", "channel": "call", "from": 0, "to": 1, "start": {"scene": "things-not-numbers", "part": "p1503", "word": 8, "said": "into"}, "length": 2.9, "ease": "eio", "by": "hand"}
-{"id": "cam-push", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-1410, 0, 318, 0, 89, 1300, 14], "eio"]], "start": {"scene": "things-not-numbers", "part": "p1503", "word": 0, "said": "C++"}, "length": 2.0, "by": "hand"}
-{"id": "cam-open", "target": "camera", "verb": "keys", "channel": "orbit", "keys": [[0, null], [1, [-1410, 0, 318, 0, 89, 1520, 14], "eio"]], "start": {"at": 0.2}, "length": 2.6, "by": "hand"}
-{"id": "cc3-off", "target": "c-card", "verb": "drive", "channel": "on", "from": 1, "to": 0, "start": {"at": 0.25}, "length": 0.5, "ease": "eio", "by": "hand"}
-{"id": "cm3-off", "target": "c-ms", "verb": "drive", "channel": "on", "from": 1, "to": 0, "start": {"at": 0.3}, "length": 0.5, "ease": "eio", "by": "hand"}
-{"id": "ch3-off", "target": "c-chrome", "verb": "drive", "channel": "on", "from": 1, "to": 0, "start": {"at": 0.35}, "length": 0.5, "ease": "eio", "by": "hand"}
-{"id": "v-loose", "target": "video", "verb": "drive", "channel": "loose", "from": 0, "to": 1, "start": {"at": 1.5}, "length": 1.6, "ease": "eio", "by": "hand"}
+{"id":"v-loose-0","target":"video","verb":"drive","channel":"loose","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-frame-0","target":"video","verb":"drive","channel":"frame","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-gather-0","target":"video","verb":"drive","channel":"gather","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-method-0","target":"video","verb":"drive","channel":"method","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-call-0","target":"video","verb":"drive","channel":"call","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-gone-0","target":"video","verb":"drive","channel":"gone","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-land-0","target":"video","verb":"drive","channel":"land","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-stray-0","target":"video","verb":"drive","channel":"stray","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-hack-0","target":"video","verb":"drive","channel":"hack","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-drift","target":"video","verb":"drive","channel":"drift","from":0,"to":21,"start":{"at":0},"length":20.9,"ease":"linear","by":"hand"}
+{"id":"v-land","target":"video","verb":"drive","channel":"land","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":1,"said":"like"},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"v-stray","target":"video","verb":"drive","channel":"stray","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":17,"said":"and"},"length":2,"ease":"eio","by":"hand"}
+{"id":"s-in-0","target":"stage","verb":"drive","channel":"in","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"s-wire-0","target":"stage","verb":"drive","channel":"wire","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"s-read-0","target":"stage","verb":"drive","channel":"read","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"s-check-0","target":"stage","verb":"drive","channel":"check","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"s-unfold-0","target":"stage","verb":"drive","channel":"unfold","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"s-out-0","target":"stage","verb":"drive","channel":"out","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"s-bad-0","target":"stage","verb":"drive","channel":"bad","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"k-type-0","target":"compiler","verb":"drive","channel":"type","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"k-steps-0","target":"compiler","verb":"drive","channel":"steps","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"k-cells-0","target":"compiler","verb":"drive","channel":"cells","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"k-arm-0","target":"compiler","verb":"drive","channel":"arm","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"k-x86-0","target":"compiler","verb":"drive","channel":"x86","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"k-read-0","target":"compiler","verb":"drive","channel":"read","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"k-tree-0","target":"compiler","verb":"drive","channel":"tree","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sc-c-0","target":"same","verb":"drive","channel":"c","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sc-cpp-0","target":"same","verb":"drive","channel":"cpp","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sc-slide-0","target":"same","verb":"drive","channel":"slide","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"sc-ok-0","target":"same","verb":"drive","channel":"ok","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"st-in-0","target":"stencil","verb":"drive","channel":"in","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"st-wire-0","target":"stencil","verb":"drive","channel":"wire","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"st-stamp-0","target":"stencil","verb":"drive","channel":"stamp","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"lg1-0","target":"lg-chrome","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"lg2-0","target":"lg-unreal","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"lg3-0","target":"lg-youtube","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"n-on-0","target":"note","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"n-stale-0","target":"note","verb":"drive","channel":"stale","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"n-harm-0","target":"note","verb":"drive","channel":"harm","from":1,"to":1,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"n-send-0","target":"note","verb":"drive","channel":"send","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"t-fault-0","target":"tower","verb":"drive","channel":"fault","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cc-on-0","target":"cpp-card","verb":"drive","channel":"on","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cc-g-0","target":"cpp-card","verb":"drive","channel":"gives","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"cc-c-0","target":"cpp-card","verb":"drive","channel":"costs","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-g0-0","target":"video","verb":"drive","channel":"g0","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-g1-0","target":"video","verb":"drive","channel":"g1","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-g2-0","target":"video","verb":"drive","channel":"g2","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-g3-0","target":"video","verb":"drive","channel":"g3","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-outline-0","target":"video","verb":"drive","channel":"outline","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-refuse-0","target":"video","verb":"drive","channel":"refuse","from":0,"to":0,"start":{"at":0},"length":0.02,"ease":"eio","by":"hand"}
+{"id":"v-outline","target":"video","verb":"drive","channel":"outline","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":7,"said":"belongs"},"length":2.6,"ease":"eio","by":"hand"}
+{"id":"v-g0","target":"video","verb":"drive","channel":"g0","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":14,"said":"title,"},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"v-g2","target":"video","verb":"drive","channel":"g2","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1502","word":16,"said":"duration,"},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"v-frame","target":"video","verb":"drive","channel":"frame","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":0,"said":"C++"},"length":1.6,"ease":"eio","by":"hand"}
+{"id":"v-g1","target":"video","verb":"drive","channel":"g1","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":0,"said":"C++","lead":0.2},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"v-g3","target":"video","verb":"drive","channel":"g3","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":3,"said":"bundle"},"length":1.4,"ease":"eio","by":"hand"}
+{"id":"v-refuse","target":"video","verb":"drive","channel":"refuse","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":6,"said":"behaviour"},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"v-gather","target":"video","verb":"drive","channel":"gather","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":6,"said":"behaviour"},"length":1.2,"ease":"eio","by":"hand"}
+{"id":"v-method","target":"video","verb":"drive","channel":"method","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":7,"said":"together"},"length":0.8,"ease":"eio","by":"hand"}
+{"id":"v-call","target":"video","verb":"drive","channel":"call","from":0,"to":1,"start":{"scene":"things-not-numbers","part":"p1503","word":8,"said":"into"},"length":2.9,"ease":"eio","by":"hand"}
+{"id":"cam-push","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1410,0,318,0,89,1300,14],"eio"]],"start":{"scene":"things-not-numbers","part":"p1503","word":0,"said":"C++"},"length":2,"by":"hand"}
+{"id":"cam-open","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-1410,0,318,0,89,1520,14],"eio"]],"start":{"at":0.2},"length":2.6,"by":"hand"}
+{"id":"cc3-off","target":"c-card","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":0.25},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"cm3-off","target":"c-ms","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":0.3},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"ch3-off","target":"c-chrome","verb":"drive","channel":"on","from":1,"to":0,"start":{"at":0.35},"length":0.5,"ease":"eio","by":"hand"}
+{"id":"v-loose","target":"video","verb":"drive","channel":"loose","from":0,"to":1,"start":{"at":1.5},"length":1.6,"ease":"eio","by":"hand"}

@@ -11,7 +11,8 @@
   "w": {"kind":"number","default":200},
   "d": {"kind":"number","default":64},
   "to": {"kind":"list","default":[],"about":"where its leader ends, [x, y, z] from its middle (its floor)"},
-  "px": {"kind":"number","default":26,"about":"the name's height in frame px"}
+  "px": {"kind":"number","default":26,"about":"the name's height in frame px"},
+  "logos": {"kind":"list","default":[],"about":"(chapter 5) logo ids drawn as a row after the name: a floor's languages"}
  },
  "channels": {
   "on": {"kind":"number","default":1,"about":"switched on, 0 → 1 (the box, then its line)"},

@@ -1,0 +1,22 @@
+{
+ "$name": "fstrip",
+ "about": "Chapter 5's frame strip above the phone (scene 22): a cream card standing upright over the standing phone, facing its screen side: time as a row of evenly spaced dark ticks, one per picture drawn, entering at the right and moving left, 60 / s at its left end. One tick never comes: its slot outlined red, DROPPED FRAME under it in red, a grey GC bar over it while the collector holds the program up.",
+ "size": [320,92],
+ "params": {},
+ "channels": {
+  "on": {"kind":"progress","default":1,"about":"0 → 1 the card rises into place"},
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "a clock in seconds (drive it linearly): the ticks' time, 7 ticks a second on the card"
+  },
+  "gap": {
+   "kind": "number",
+   "default": -1,
+   "about": "the number of the tick that never comes (-1 none): its slot stays empty, outlined red, DROPPED FRAME under it"
+  },
+  "gc": {"kind":"progress","default":0,"about":"0 → 1 → 0 the grey GC bar over the dropped tick's slot"}
+ },
+ "code": {"file":"parts/fstrip/fstrip.js"},
+ "made": {"by":"hand","at":1794800200000}
+}

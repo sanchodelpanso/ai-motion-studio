@@ -1,0 +1,13 @@
+{"id":"cam-card5","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[-530,0,300,-3,57,1400,14],"eio"]],"start":{"at":23.617},"length":2.2,"by":"hand"}
+{"id":"k-type3","target":"compiler","verb":"drive","channel":"type","from":1,"to":3,"start":{"with":"cam-card5","offset":1.1},"length":1.5,"ease":"linear","by":"hand"}
+{"id":"k-strike","target":"compiler","verb":"drive","channel":"strike","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2001","word":9,"said":"radical"},"length":0.6,"ease":"eio","by":"hand"}
+{"id":"k-lift","target":"compiler","verb":"drive","channel":"lift","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2001","word":11,"said":"never"},"length":0.9,"ease":"eio","by":"hand"}
+{"id":"m-lk-own","target":"memcore","verb":"drive","channel":"lk","from":5,"to":2,"start":{"with":"cam-card5","offset":2.4},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"m-lkbad-off","target":"memcore","verb":"drive","channel":"lkbad","from":1,"to":0,"start":{"with":"m-lk-own"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"m-junk","target":"memcore","verb":"drive","channel":"junk","from":0,"to":1,"start":{"with":"m-lk-own"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"n-good","target":"note","verb":"drive","channel":"stale","from":1,"to":0,"start":{"with":"m-lk-own"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"n-good-h","target":"note","verb":"drive","channel":"harm","from":1,"to":0,"start":{"with":"m-lk-own"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"nb-good","target":"note-b","verb":"drive","channel":"stale","from":1,"to":0,"start":{"with":"m-lk-own"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"nc-good","target":"note-c","verb":"drive","channel":"stale","from":1,"to":0,"start":{"with":"m-lk-own"},"length":0.02,"ease":"linear","by":"hand"}
+{"id":"cam-mem5","target":"camera","verb":"keys","channel":"orbit","keys":[[0,null],[1,[650,0,1395,0,62,2850,14],"eio"]],"start":{"scene":"never-hand-back","part":"p2001","word":14,"said":"programmer"},"length":2.2,"by":"hand"}
+{"id":"gc-dock","target":"gc","verb":"drive","channel":"dock","from":0,"to":1,"start":{"scene":"never-hand-back","part":"p2002","word":3,"said":"runtime","lead":0.25},"length":1.6,"ease":"eio","by":"hand"}

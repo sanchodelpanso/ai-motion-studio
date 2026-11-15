@@ -258,7 +258,7 @@ function build(p) {
   const D = lay.display;
   const disp = rbox(W - 5, 1, L - 5, P.screenSide, { r: R - 2, side: P.screenSide }); disp.position.y = BASE.display; D.add(disp);
   // the page lies just above the bezel's top, overlapping its inner edge a hair: no sliver of the bezel's inner wall shows
-  const page = ink(W - 6, L - 6, (c, w, d, s) => { if (s.dead >= 1) __phoneDead(c, w, d, 1, s); else { videoPage(c, w, d, __phonePage(s)); if (s.dead > 0) __phoneDead(c, w, d, s.dead, s); } }, { ppu: 14, lit: false, state: pageState(p, {}) });
+  const page = ink(W - 6, L - 6, (c, w, d, s) => { if (s.dead >= 1) __phoneDead(c, w, d, 1, s); else { if (s.scroll > 0) __phoneFeed(c, w, d, s); else videoPage(c, w, d, __phonePage(s)); if (s.dead > 0) __phoneDead(c, w, d, s.dead, s); } }, { ppu: 14, lit: false, state: pageState(p, {}) });
   page.position.y = BASE.display + 1.03; D.add(page);
   // the bezel fills out to the frame's inner wall (W - 4): no gap between them to see down into
   const rim = plateRing(W - 4, L - 4, R - 2, 1.8, 1.55, P.bezel); rim.position.y = BASE.display + .05;   // a clear step over the screen: one even ink line, never a broken one D.add(rim);
@@ -268,7 +268,15 @@ function build(p) {
 }
 function pageState(p, ch) {
   return { title: p.title || '', channel: p.channel || '', count: Math.round(ch.count ?? 41), liked: (ch.liked ?? 0) > .5 ? 1 : 0, tone: (ch.tone ?? 0) > 1.5 ? 'right' : (ch.tone ?? 0) > .5 ? 'wrong' : '', next: Math.round((ch.next ?? 0) * 10) / 10, ripple: Math.round(Math.max(0, Math.min(1, ch.ripple ?? 0)) * 20) / 20,
-    other: (ch.other ?? 0) > .5 ? 1 : 0, dead: Math.round(Math.max(0, Math.min(1, ch.dead ?? 0)) * 25) / 25 };
+    other: (ch.other ?? 0) > .5 ? 1 : 0, dead: Math.round(Math.max(0, Math.min(1, ch.dead ?? 0)) * 25) / 25, scroll: Math.round(Math.max(0, ch.scroll ?? 0) * 240) / 240 };
+}
+// (chapter 5, scene 22) scroll ≥ 0: the feed scrolling up, a screenful per unit: this page, then the next video's page
+// below it, and so on (the like's page and another in turn)
+function __phoneFeed(c, w, d, s) {
+  const k = Math.floor(s.scroll), off = (s.scroll - k) * d;
+  c.save(); c.beginPath(); c.rect(0, 0, w, d); c.clip();
+  for (let i = 0; i < 2; i++) { c.save(); c.translate(0, i * d - off); videoPage(c, w, d, __phonePage({ ...s, other: (k + i) % 2 ? 1 : s.other })); c.restore(); }
+  c.restore();
 }
 // other: the like landed on a different video (its title, the count red), as the inset drew it (scene 6, comment 287)
 function __phonePage(s) { return s.other ? { ...s, title: 'Ten Cats Who Learned', title2: 'To Use a Toaster', tone: 'wrong' } : s; }

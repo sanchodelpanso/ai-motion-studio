@@ -60,6 +60,16 @@
    "kind": "progress",
    "default": 0,
    "about": "0 → 1 the X86 bank's row rides out along the X86 exit to the other processor (lit to .85, fading)"
+  },
+  "strike": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 5) 0 → 1 a red rule drawn through the card's last line (free(like);)"
+  },
+  "lift": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 5) 0 → 1 the struck line lifted off the card: it rises and fades"
   }
  }
 }
