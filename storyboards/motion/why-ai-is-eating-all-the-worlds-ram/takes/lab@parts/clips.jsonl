@@ -1,1 +1,2 @@
-{"id":"thing-n-k1","target":"thing","verb":"keys","channel":"n","keys":[[0,7],[1,7]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"thing-open-k1","target":"thing","verb":"keys","channel":"open","keys":[[0,1],[1,1]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}
+{"id":"thing-glow-k2","target":"thing","verb":"keys","channel":"glow","keys":[[0,1],[1,1]],"start":{"at":0},"length":33.864,"by":"hand","moment":"at-0"}

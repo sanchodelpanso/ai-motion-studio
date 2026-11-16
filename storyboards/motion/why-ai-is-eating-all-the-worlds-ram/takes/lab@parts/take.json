@@ -5,9 +5,9 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"ch":{},"id":"camera","type":"camera","about":"The bench camera.","params":{"orbit":[0,16,0,-15,24,180,30]},"at":{"x":0,"y":0,"z":0}},
-  {"ch":{},"id":"thing","type":"coins","about":"The part on the bench.","at":{"x":0,"y":0,"z":0},"params":{"layout":"stack","max":30}}
+  {"ch":{},"id":"camera","type":"camera","about":"The bench camera.","params":{"orbit":[90,150,20,35,18,950,30]},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"thing","type":"device","about":"The part on the bench.","at":{"x":0,"y":0,"z":0},"params":{"kind":"xbox","logo":"xbox-logo"}}
  ],
  "clips": {"$lines":"clips.jsonl"},
- "made": {"by":"hand","at":1794830476760,"notes":"A bench for parts."}
+ "made": {"by":"hand","at":1794830862633,"notes":"A bench for parts."}
 }

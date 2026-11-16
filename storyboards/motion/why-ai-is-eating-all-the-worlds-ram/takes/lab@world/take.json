@@ -5,10 +5,10 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":-950,"y":0,"z":-950},"params":{"w":640,"model":"/scenes/models/ram-oven-e4120015.glb"}},
-  {"ch":{},"id":"oven-hynix","type":"oven","about":"The hynix oven.","at":{"x":-250,"y":0,"z":-950},"params":{"w":590,"model":"/scenes/models/ram-oven-e4120015.glb"}},
-  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":400,"y":0,"z":-950},"params":{"w":540,"model":"/scenes/models/ram-oven-e4120015.glb"}},
-  {"ch":{},"id":"oven-cxmt","type":"oven","about":"The cxmt oven.","at":{"x":1050,"y":0,"z":-1180},"params":{"w":380,"model":"/scenes/models/ram-oven-e4120015.glb"}},
+  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":-950,"y":0,"z":-950},"params":{"w":640,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"oven-hynix","type":"oven","about":"The hynix oven.","at":{"x":-250,"y":0,"z":-950},"params":{"w":590,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":400,"y":0,"z":-950},"params":{"w":540,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"oven-cxmt","type":"oven","about":"The cxmt oven.","at":{"x":1050,"y":0,"z":-1180},"params":{"w":380,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
   {"ch":{},"id":"racks","type":"ai-racks","about":"The wall of AI racks at the right end of the table.","at":{"x":2000,"y":0,"z":-850},"params":{"count":8}},
   {"ch":{},"id":"plinth","type":"plinth","about":"Intel's pedestal at the left end.","at":{"x":-2250,"y":0,"z":250,"rot":0.12}},
   {"ch":{},"id":"cpu-intel","type":"cpu","about":"Intel's processor today, on the plinth.","at":{"x":-2250,"y":244,"z":250,"rot":0.12},"params":{"kind":"core","scale":1.2}},
@@ -19,8 +19,8 @@
   {"ch":{},"id":"kit","type":"kit","about":"The kit of RAM lying across its chart.","at":{"x":-700,"y":0.9,"z":270,"rot":0.42}},
   {"ch":{},"id":"tag","type":"price-tag","about":"The kit's price tag on its post, turned to the kit's camera.","at":{"x":-830,"y":0,"z":195,"rot":-0.17,"sc":0.66},"params":{"post":150}},
   {"ch":{},"id":"coins-kit","type":"coins","about":"The kit's price in coins (6 for $108, 25 for $450).","at":{"x":-585,"y":0,"z":302},"params":{"layout":"stack","max":30}},
-  {"ch":{},"id":"camera","type":"camera","about":"The bench camera.","params":{"orbit":[-300,190,-900,-14,11,2900,30]},"at":{"x":0,"y":0,"z":0}}
+  {"ch":{},"id":"camera","type":"camera","about":"The bench camera.","params":{"orbit":[-250,60,-250,-12,34,3700,40]},"at":{"x":0,"y":0,"z":0}}
  ],
  "clips": {"$lines":"clips.jsonl"},
- "made": {"by":"hand","at":1794828544198,"notes":"The table at rest."}
+ "made": {"by":"hand","at":1794831591535,"notes":"The table at rest."}
 }
