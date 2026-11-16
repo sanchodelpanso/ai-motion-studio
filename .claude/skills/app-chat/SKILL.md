@@ -19,6 +19,7 @@ spending tokens only on work that stays. Full description: `docs/chat-plan.md`.
 | A board kept as files: the chat in its folder, `.studio/`, turn versions | `tools/chat/project.ts`; `bin/studio.mjs` (its shell command) |
 | Its short prompt and the guide by topic (`.studio/guide/`), its tool set | `PROJECT_CORE`, `projectSystemFor`, `guideTopics` in `tools/chat/prompt.ts`; `projectTools` in `tools/chat/turn.ts` |
 | Continuity: a take opening on another's last frame (`carry`), copies and what changed since, jumps at cuts | `tools/motion/project-files.ts` (carry), `tools/motion/lineage.ts`, `tools/motion/continuity.ts`; `studio deps`; the after-edit hook in `tools/cli-agent.ts` (and `.claude/settings.json` for Claude Code) |
+| Generated props (paper, maps, blueprints, generic photos/objects; never real people, logos or products): chat tool `generate_image`, which picks its own candidate | `tools/imagegen.ts` (mflux Qwen-Image 2.1 Turbo), `tools/imagegen/cutout.py` (key + Vision mask), `POST …/assets/generate` in `tools/asset-job.ts`; pilot board `archive-dossier-lab` (`scripts/dossier-lab.mjs`) |
 | Chat routes, run-following and waking | `tools/vite-chat.ts` (`followRun`, `watch`) |
 | Claude CLI flags (tools, permissions, cwd) | `tools/cli-agent.ts` (`runClaudeAgent`, `workspace` option) |
 | A chat's history | `renders/chats/<board>/<chat>.json`, `<chat>/turns.log` (time, $ per turn), `<chat>/effects-*.jsonl` |

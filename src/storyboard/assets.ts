@@ -5,7 +5,7 @@
 // its background on the page, or redrawn as a vector by a model. The 2D drawings show a ready asset with the kit's
 // pic() (src/storyboard/animatic.ts), and assetSection() tells whoever draws a scene which ones there are.
 import { extractJson, slug } from './generate.ts';
-import { ASSET_FORMATS, ASSET_KINDS, narrationLine, pad2, type AssetCandidate, type AssetClip, type AssetFile, type AssetFormat, type AssetKind, type StoryAsset, type StoryboardDoc } from './types.ts';
+import { ASSET_FORMATS, ASSET_KINDS, narrationLine, pad2, type AssetCandidate, type AssetClip, type AssetFile, type AssetFormat, type AssetKind, type GenKind, type StoryAsset, type StoryboardDoc } from './types.ts';
 
 /** How many assets one proposal run adds at most: a guard on a model's runaway list, not on the storyboard. */
 export const MAX_PROPOSED = 80;
@@ -58,6 +58,38 @@ export interface AssetFindRequest extends AssetEngine {
   web?: boolean;
 }
 export interface AssetVectorRequest extends AssetEngine { asset: string }
+/** Generate pictures for an asset on this Mac (Qwen-Image 2.1 Turbo): n candidates, one seed each, kept among its candidates. */
+export interface AssetGenerateRequest {
+  asset: string;
+  kind: GenKind;
+  /** What it shows: "a blank military file card, yellowed, coffee stains, one corner torn off". The kind adds its frame. */
+  prompt: string;
+  /** Width and height in px (multiples of 16, 256–1536); left out, the kind's own. */
+  size?: [number, number];
+  /** How many candidates (1–6, 3); seed: the first one's (then +1 each), left out at random. */
+  n?: number;
+  seed?: number;
+  /** Lift it from its plain ground (a sheet with torn edges, an object); left out, the kind's own. */
+  cut?: boolean;
+}
+/** The folder generated assets are sorted into when they have none. */
+export const GENERATED_FOLDER = 'Generated';
+/** The model that generates them. */
+export const GEN_MODEL = 'Qwen-Image 2.1 Turbo';
+/**
+ * Each kind's frame round what is asked, its size and whether it is cut out. Sheets and objects are asked on a plain
+ * flat mid-grey ground, straight from above, whole with a margin, so they lift off it cleanly with their torn edges;
+ * sheets carry no writing (every word a video shows is typed on them in code, exact and in time with the voice).
+ */
+export const GEN_KINDS_FRAME: Record<GenKind, { before?: string; after: string; size: [number, number]; cut: boolean }> = {
+  paper: { after: 'A single sheet seen straight from above, lying flat, the whole of it in frame with a wide margin all round, on a plain flat mid-grey background, even soft shadowless light, completely blank: no text, no writing, no letters, no numbers. Photograph.', size: [1024, 768], cut: true },
+  map: { before: 'An old printed map:', after: 'The whole map sheet seen straight from above, lying flat, in frame with a wide margin all round, on a plain flat mid-grey background, even soft shadowless light. Photograph.', size: [1024, 1024], cut: true },
+  blueprint: { before: 'A large sheet of drafting paper filling most of the frame, with a technical drawing on it:', after: 'Thin precise ink lines, orthographic views, dimension lines, a title block, all on the sheet; the whole rectangular sheet seen straight from above with a margin of plain flat mid-grey background all round it, even soft shadowless light. Photograph.', size: [1280, 896], cut: true },
+  photo: { before: 'An old black-and-white archival photograph, film grain, soft focus at the edges:', after: 'The picture fills the frame, no border. No famous person, no readable text.', size: [1024, 768], cut: false },
+  object: { after: 'A single object, centred, the whole of it in frame with a wide margin all round, on a plain flat mid-grey background, even soft studio light, no shadow. Product photograph.', size: [1024, 1024], cut: true },
+  texture: { before: 'A flat surface texture:', after: 'Seen straight on, filling the whole frame edge to edge, even soft light, no objects, no text.', size: [1024, 1024], cut: false },
+};
+export const genPrompt = (kind: GenKind, prompt: string) => { const f = GEN_KINDS_FRAME[kind]; return [f.before, prompt.trim().replace(/\.?$/, '.'), f.after].filter(Boolean).join(' '); };
 /** A change the creator makes: assets added by hand, fields changed (accepting one is a change of status), ids removed. */
 export interface AssetChange {
   add?: Pick<StoryAsset, 'name' | 'kind' | 'description' | 'query'> & Partial<Pick<StoryAsset, 'format' | 'subject' | 'website' | 'scenes' | 'folder'>>;
@@ -68,7 +100,7 @@ export interface AssetChange {
   folders?: { add?: string[]; rename?: { from: string; to: string }[]; remove?: string[] };
 }
 
-export type AssetJobKind = 'find' | 'vector';
+export type AssetJobKind = 'find' | 'vector' | 'generate';
 export interface AssetJob {
   id: string;
   board: string;

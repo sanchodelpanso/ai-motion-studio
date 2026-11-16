@@ -1,0 +1,8 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {"$files":"parts/*/part.json","order":["desk","sheet","ink","word"]},
+ "sequences": {"$files":"takes/*/take.json","order":["dossier@lab"]},
+ "play": {"dossier":"dossier@lab"},
+ "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram"}}
+}

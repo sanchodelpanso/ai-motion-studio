@@ -4,7 +4,7 @@
 // (and the web, with Claude) and keeps it in the project; a logo is finished as an SVG (redrawn by a model) or a PNG
 // cut out of its background here. Ready assets are drawn in the 2D look with pic() (src/storyboard/assets.ts).
 import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
-import { Check, Code, Download, Folder, FolderPlus, ImagePlus, Loader2, MessageSquare, PenTool, Scissors, Search, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
+import { Check, Code, Download, Folder, FolderPlus, ImagePlus, Loader2, MessageSquare, PenTool, Scissors, Search, Sparkles, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { chatInsert, onOpenAsset } from '../chat/context.ts';
 import { Overlay, useModalFocus } from './LookPicker.tsx';
@@ -20,7 +20,7 @@ const KIND_LABEL: Record<AssetKind, string> = { logo: 'Logo', photo: 'Photo', ic
 const FORMAT_LABEL: Record<AssetFormat, string> = { svg: 'SVG or transparent PNG', png: 'PNG', jpg: 'Photo (JPEG)' };
 /** The same, inside a sentence: "Wanted as …". */
 const FORMAT_WANTED: Record<AssetFormat, string> = { svg: 'an SVG or a transparent PNG', png: 'a PNG', jpg: 'a photo' };
-const SOURCE_LABEL: Record<AssetCandidate['source'], string> = { simpleicons: 'Simple Icons', wikipedia: 'Wikipedia', commons: 'Wikimedia Commons', openverse: 'Openverse', web: 'The web' };
+const SOURCE_LABEL: Record<AssetCandidate['source'], string> = { simpleicons: 'Simple Icons', wikipedia: 'Wikipedia', commons: 'Wikimedia Commons', openverse: 'Openverse', web: 'The web', generated: 'Generated on this Mac' };
 const MIME_LABEL: Record<AssetFile['mime'], string> = { 'image/svg+xml': 'SVG', 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/webp': 'WebP' };
 const MIME_EXT: Record<AssetFile['mime'], string> = { 'image/svg+xml': 'svg', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 const BACKDROP_KEY = 'cs-motion.storyboard.asset-backdrop';
@@ -40,7 +40,7 @@ const isPicture = (file: File) => PICTURE_TYPES.includes(file.type) || /\.svg$/i
 function howLabel(f: AssetFile): string {
   const by = f.engine ? ` ${tr('by')} ${f.engine}${f.model ? ` ${f.model}` : ''}` : '';
   return f.how === 'found' ? `${tr('Found')}${by}` : f.how === 'picked' ? tr('Chosen by you') : f.how === 'upload' ? tr('Uploaded')
-    : f.how === 'transparent' ? tr('Cut out of its background') : `${tr('Redrawn as SVG')}${by}`;
+    : f.how === 'transparent' ? tr('Cut out of its background') : f.how === 'generated' ? tr('Generated on this Mac') : `${tr('Redrawn as SVG')}${by}`;
 }
 
 /** Where a file came from, for the credits: its source, licence and author, and a link to its page. */
@@ -96,7 +96,7 @@ function AssetEditor({ doc, asset, onSave, onCancel }: { doc: StoryboardDoc; ass
 
 interface AssetProps {
   doc: StoryboardDoc; asset: StoryAsset; choice: EngineChoice; working: boolean; jobRunning: boolean; busy: string;
-  run(key: string, work: () => Promise<StoryboardDoc | void>): Promise<void>; onFind(ids: string[]): void; onVector(id: string): void;
+  run(key: string, work: () => Promise<StoryboardDoc | void>): Promise<void>; onFind(ids: string[]): void; onVector(id: string): void; onGenerate(id: string): void;
 }
 /** What the details open on: the asset, its editor, or its picture cut out of its background. */
 type DetailsMode = 'view' | 'edit' | 'cut';
@@ -120,7 +120,7 @@ function IconButton({ icon: Icon, label, onClick, disabled, tone }: { icon: Luci
 }
 
 /** An asset in the grid: its picture, which opens its details, and what can be done to it, as icons. */
-function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFind, onVector, onOpen }: AssetProps & { onOpen(id: string, mode: DetailsMode): void }) {
+function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFind, onVector, onGenerate, onOpen }: AssetProps & { onOpen(id: string, mode: DetailsMode): void }) {
   const file = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState(false);
   const locked = working || !!busy, finish = needsFinish(a);
@@ -145,7 +145,8 @@ function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFi
         <IconButton icon={X} label={tr('Reject')} disabled={locked} onClick={() => change({ status: 'rejected' })} />
       </>}
       {a.status === 'accepted' && <>
-        <IconButton icon={Search} label={a.file || a.searched ? tr('Search again') : tr('Find a picture')} tone={a.file ? undefined : 'go'} disabled={locked || jobRunning || !choice.ready} onClick={() => onFind([a.id])} />
+        {a.gen ? <IconButton icon={Sparkles} label={`${tr('Generate again')}: ${a.gen.prompt}`} disabled={locked || jobRunning} onClick={() => onGenerate(a.id)} />
+          : <IconButton icon={Search} label={a.file || a.searched ? tr('Search again') : tr('Find a picture')} tone={a.file ? undefined : 'go'} disabled={locked || jobRunning || !choice.ready} onClick={() => onFind([a.id])} />}
         {raster(a) && <IconButton icon={Scissors} label={tr('Cut out background')} disabled={locked} onClick={() => onOpen(a.id, 'cut')} />}
         {vectorable(a) && <IconButton icon={PenTool} label={choice.vision ? tr('Redraw as SVG') : tr('Choose a model that can look at pictures')} disabled={locked || jobRunning || !choice.ready || !choice.vision} onClick={() => onVector(a.id)} />}
         <IconButton icon={Upload} label={tr('Upload…')} disabled={locked} onClick={() => file.current?.click()} />
@@ -164,7 +165,7 @@ function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFi
 }
 
 /** Everything about an asset: its words, file and credit, scenes, editor, cut-out, the pictures found and its earlier files. */
-function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, onFind, onVector, onScene, mode, dark, onClose }: AssetProps & { onScene?(index: number): void; mode: DetailsMode; dark: boolean; onClose(): void }) {
+function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, onFind, onVector, onGenerate, onScene, mode, dark, onClose }: AssetProps & { onScene?(index: number): void; mode: DetailsMode; dark: boolean; onClose(): void }) {
   const [editing, setEditing] = useState(mode === 'edit');
   const [cut, setCut] = useState<(CutOut & { mode: CutMode }) | null>(null);
   const [cutError, setCutError] = useState('');
@@ -245,7 +246,8 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
               <button type="button" className="quiet" disabled={locked} onClick={() => change({ status: 'rejected' })}>{tr('Reject')}</button>
             </>}
             {a.status === 'accepted' && <>
-              <button type="button" className={a.file ? 'quiet' : 'go'} disabled={locked || jobRunning || !choice.ready} onClick={() => onFind([a.id])}>{a.file || a.searched ? tr('Search again') : tr('Find a picture')}</button>
+              {a.gen ? <button type="button" className="quiet" disabled={locked || jobRunning} title={a.gen.prompt} onClick={() => onGenerate(a.id)}>{tr('Generate again')}</button>
+                : <button type="button" className={a.file ? 'quiet' : 'go'} disabled={locked || jobRunning || !choice.ready} onClick={() => onFind([a.id])}>{a.file || a.searched ? tr('Search again') : tr('Find a picture')}</button>}
               {raster(a) && <button type="button" className="quiet" disabled={locked} onClick={() => tryCut('around')}>{tr('Cut out background')}</button>}
               {vectorable(a) && <button type="button" className="quiet" disabled={locked || jobRunning || !choice.ready || !choice.vision}
                 title={choice.vision ? tr('A model traces the picture as an SVG; the picture stays among the earlier files') : tr('Choose a model that can look at pictures')} onClick={() => onVector(a.id)}>{tr('Redraw as SVG')}</button>}
@@ -261,7 +263,7 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
           </div>}
 
           {a.status === 'accepted' && !!others.length && !cut && <details className="asset-candidates" open={!a.file}>
-            <summary>{a.file ? tr('{n} other pictures found', { n: others.length }) : tr('{n} pictures found: pick one', { n: others.length })}</summary>
+            <summary>{a.gen ? tr('{n} other generated pictures', { n: others.length }) : a.file ? tr('{n} other pictures found', { n: others.length }) : tr('{n} pictures found: pick one', { n: others.length })}</summary>
             <div className="asset-candidate-grid">{others.map(c => <figure key={c.id} className="asset-candidate">
               <div className="asset-preview"><img src={c.preview ?? c.url} alt={c.title} loading="lazy" referrerPolicy="no-referrer" /></div>
               <figcaption>
@@ -439,6 +441,12 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
     setStatus(s => ({ ...s, job: started }));
   });
   const vector = (id: string) => run('vector', async () => { const started = await assetsApi.vector(doc.id, { ...engine, asset: id }); setStatus(s => ({ ...s, job: started })); });
+  // A generated asset made again from how it was made, new seeds.
+  const generate = (id: string) => run('generate', async () => {
+    const g = all.find(a => a.id === id)?.gen; if (!g) return;
+    const started = await assetsApi.generate(doc.id, { asset: id, kind: g.kind, prompt: g.prompt, size: g.size, cut: g.cut, n: Math.max(1, g.seeds.length) });
+    setStatus(s => ({ ...s, job: started }));
+  });
   const setAll = (list: StoryAsset[], status: StoryAsset['status']) => run('all', () => assetsApi.change(doc.id, { change: Object.fromEntries(list.map(a => [a.id, { status }])) }));
   const into = view.all || viewGone ? undefined : view.folder ?? undefined;
   const add = async (a: NonNullable<AssetChange['add']>) => { let ok = false; await run('add', async () => { const d = await assetsApi.change(doc.id, { add: { ...a, ...(into && { folder: into }) } }); ok = true; return d; }); return ok; };
@@ -480,7 +488,7 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
   const [open, setOpen] = useState<{ id: string; mode: DetailsMode } | null>(null);
   useEffect(() => onOpenAsset(id => setOpen({ id, mode: 'view' })), []);
   const opened = open ? all.find(a => a.id === open.id) : undefined;
-  const props = (a: StoryAsset) => ({ doc, asset: a, choice, working: working.has(a.id), jobRunning: !!job, busy, run, onFind: (ids: string[]) => find(ids), onVector: vector });
+  const props = (a: StoryAsset) => ({ doc, asset: a, choice, working: working.has(a.id), jobRunning: !!job, busy, run, onFind: (ids: string[]) => find(ids), onVector: vector, onGenerate: generate });
   const card = (a: StoryAsset) => <AssetTile key={a.id} {...props(a)} onOpen={(id, mode) => setOpen({ id, mode })} />;
 
   // Pictures dragged in from the computer, anywhere on the panel, are uploaded into the folder shown.
@@ -510,13 +518,13 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
         {!choice.vision && <p className="hint">{tr('This model cannot look at pictures: the likeliest by source and format is kept. Choose Claude, Codex or Gemini to have a model choose.')}</p>}
         <div className="asset-actions">
           {job ? <>
-            <span role="status">{job.kind === 'vector' ? tr('Redrawing as SVG…') : tr('Finding pictures: {d} of {n}', { d: job.done.length + job.failed.length, n: job.assets.length })}{andSpend(job.cost)}</span>
+            <span role="status">{job.kind === 'vector' ? tr('Redrawing as SVG…') : job.kind === 'generate' ? tr('Generating pictures on this Mac…') : tr('Finding pictures: {d} of {n}', { d: job.done.length + job.failed.length, n: job.assets.length })}{andSpend(job.cost)}</span>
             <button type="button" className="go stop" onClick={() => assetsApi.cancel(doc.id)}>{tr('Stop')}</button>
           </> : <button type="button" className="go" disabled={!!busy || !toFind.length || !choice.ready} onClick={() => find()}>
             {toFind.length ? tr('Find pictures for {n}', { n: toFind.length }) : tr('Every accepted asset has a picture')}</button>}
         </div>
         {!job && last && <p className={last.ok ? 'hint' : 'error'} role="status">
-          {last.error ? `${tr('The last run ended:')} ${last.error}` : last.kind === 'vector' ? tr('Redrawn as an SVG.') : tr('{k} found, {m} with nothing right', { k: last.kept, m: last.missed })}{andSpend(last.cost)}
+          {last.error ? `${tr('The last run ended:')} ${last.error}` : last.kind === 'vector' ? tr('Redrawn as an SVG.') : last.kind === 'generate' ? tr('Generated: the other pictures are in its details.') : tr('{k} found, {m} with nothing right', { k: last.kept, m: last.missed })}{andSpend(last.cost)}
         </p>}
         {!!job?.failed.length && <ul className="asset-failures">{job.failed.map(f => <li key={f.asset}><b>{f.asset}</b>: {f.error}</li>)}</ul>}
       </div>

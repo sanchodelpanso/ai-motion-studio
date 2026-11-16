@@ -2,18 +2,22 @@
 // closes. Proposing reads the script in one call. Finding searches the free sources for each accepted asset (and
 // the web, with Claude), shows a model what came back, and keeps the picture it chooses; the others stay as
 // candidates the creator can pick instead. Redrawing as a vector has a model trace a logo's picture as an SVG.
+// Generating makes pictures on this Mac for an asset (tools/imagegen.ts), each seed a candidate, cut out of its ground.
 // Files live in scenes/assets/<board>/, named after their asset; an asset keeps a few earlier files to go back to.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import type { EngineId } from '../src/agents/engines.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import {
   ASSET_PICK_SYSTEM, ASSET_PROPOSE_SYSTEM, ASSET_VECTOR_SYSTEM, MAX_EARLIER, assetFolder, assetId, assetPickPrompt, assetProposePrompt,
   assetVectorPrompt, colourSvg, defaultFormat, extractSvg, rankCandidates, readPick, readProposals, sanitizeSvg,
-  type AssetChange, type AssetDone, type AssetEngine, type AssetFindRequest, type AssetJob, type AssetJobKind, type AssetProposeRequest, type AssetStatus, type AssetVectorRequest,
+  GEN_KINDS_FRAME, GEN_MODEL, GENERATED_FOLDER, genPrompt,
+  type AssetChange, type AssetDone, type AssetEngine, type AssetFindRequest, type AssetGenerateRequest, type AssetJob, type AssetJobKind, type AssetProposeRequest, type AssetStatus, type AssetVectorRequest,
 } from '../src/storyboard/assets.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { ASSET_FORMATS, ASSET_ID, ASSET_KINDS, ASSET_STATUSES, BOARD_NAME, MAX_ASSET_FOLDER_CHARS, MAX_ASSET_FOLDERS, type AssetCandidate, type AssetClip, type AssetFile, type AssetHow, type StoryAsset, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { ASSET_FORMATS, ASSET_ID, ASSET_KINDS, ASSET_STATUSES, BOARD_NAME, MAX_ASSET_FOLDER_CHARS, MAX_ASSET_FOLDERS, GEN_KINDS, type AssetCandidate, type AssetClip, type AssetFile, type AssetHow, type StoryAsset, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { cutOutPicture, generatePictures, genSize, imagegenReady } from './imagegen.ts';
 import { fetchPicture, hasAlpha, pictureType, searchCandidates, webCandidates, type Fetcher } from './asset-sources.ts';
 import { hold } from './busy.ts';
 import { imageSize } from './image-store.ts';
@@ -83,7 +87,9 @@ export async function removeFiles(board: string, srcs: string[]) {
 
 /** A file's own src and its planes', when it is a sliced photo. */
 export const srcsOf = (f: AssetFile) => [f.src, ...(f.planes ?? []).map(p => p.src)];
-const filesOf = (a: StoryAsset) => [a.file, ...(a.earlier ?? [])].filter((f): f is AssetFile => !!f).flatMap(srcsOf);
+/** A generated candidate's file (kept in the board's folder until it is generated again or the asset goes). */
+const genSrcs = (a: StoryAsset) => (a.candidates ?? []).filter(c => c.source === 'generated').map(c => c.url.replace(/^\//, ''));
+const filesOf = (a: StoryAsset) => [...[a.file, ...(a.earlier ?? [])].filter((f): f is AssetFile => !!f).flatMap(srcsOf), ...genSrcs(a)];
 
 function assetOf(doc: StoryboardDoc | null, id: string): StoryAsset {
   if (!doc) throw fail(404, 'The storyboard is gone.');
@@ -249,6 +255,12 @@ export async function pickCandidate(board: string, id: string, candidate: string
   const a = assetOf(await readStoryboard(board), id);
   const c = a.candidates?.find(x => x.id === candidate);
   if (!c) throw fail(404, 'That picture is no longer among this asset\'s search results: search again.');
+  if (c.source === 'generated') {
+    const local = path.resolve(DATA_ROOT, c.url.replace(/^\//, ''));
+    if (path.dirname(local) !== boardAssetsDir(board)) throw fail(400, 'That generated picture is not in this storyboard\'s folder.');
+    const bytes = await readFile(local).catch(() => { throw fail(404, 'That generated picture is gone: generate again.'); });
+    return keepAssetFile(board, id, await writeAssetFile(board, id, bytes, 'generated', { credit: creditOf(c), model: GEN_MODEL }));
+  }
   const { bytes } = await fetchPicture(c.url, assetDeps.fetch).catch(e => { throw fail(502, `Could not download it: ${(e as Error).message}`); });
   const file = await writeAssetFile(board, id, bytes, 'picked', { credit: creditOf(c) }, c.color);
   return keepAssetFile(board, id, file);
@@ -401,6 +413,51 @@ export async function startAssetFind(board: string, request: AssetFindRequest): 
   for (const id of ids) if (!accepted.some(a => a.id === id)) throw fail(409, `"${id}" is not an accepted asset: accept it first.`);
   if (!ids.length) throw fail(409, 'Every accepted asset has a picture already. Choose which to search again.');
   return startJob(board, 'find', [...new Set(ids)], (job, id) => findOne(job, id, request));
+}
+
+/**
+ * Generate pictures for an asset on this Mac: one run of the image model for all its seeds, each cut out of its ground
+ * when asked (a torn sheet, an object), kept as the asset's candidates (generated ones before replaced, files and
+ * all), the first kept as its file when it has none. Sorted into the Generated folder when it is in none.
+ */
+export async function startAssetGenerate(board: string, request: AssetGenerateRequest): Promise<AssetJob> {
+  const missing = imagegenReady();
+  if (missing) throw fail(503, missing);
+  if (!GEN_KINDS.includes(request.kind)) throw fail(400, `kind is one of ${GEN_KINDS.join(', ')}.`);
+  const prompt = clip(request.prompt, 1200);
+  if (!prompt) throw fail(400, 'Say what to generate (prompt).');
+  const a = assetOf(await readStoryboard(board), request.asset);
+  const frame = GEN_KINDS_FRAME[request.kind], [w, h] = (request.size ?? frame.size).map(genSize), cut = request.cut ?? frame.cut;
+  const n = Math.max(1, Math.min(6, Math.round(request.n ?? 3))), first = Number.isInteger(request.seed) ? request.seed! : Math.floor(Math.random() * 1e6);
+  const seeds = Array.from({ length: n }, (_, i) => first + i);
+  return startJob(board, 'generate', [a.id], async job => {
+    const signal = job.controller.signal, dir = await mkdtemp(path.join(os.tmpdir(), 'imagegen-'));
+    try {
+      const made = await generatePictures({ prompt: genPrompt(request.kind, prompt), w, h, seeds, dir, signal });
+      const folder = boardAssetsDir(board), stamp = Date.now().toString(36), candidates: AssetCandidate[] = [];
+      await mkdir(folder, { recursive: true });
+      for (const m of made) {
+        if (signal.aborted) throw new Error('Stopped.');
+        let file = m.file;
+        if (cut) { const out = path.join(dir, `cut-${m.seed}.png`); if (await cutOutPicture(m.file, out, request.kind === 'object' ? 'auto' : 'key', signal)) file = out; }
+        const name = `${a.id}-gen-${stamp}-${m.seed}.png`.slice(-85), bytes = await readFile(file), size = imageSize(bytes);
+        await copyFile(file, path.join(folder, name));
+        const url = `/${assetFolder(board)}/${name}`;
+        candidates.push({ id: `gen-${m.seed}`, source: 'generated', url, preview: url, title: `${GEN_MODEL}, seed ${m.seed}`, author: GEN_MODEL, license: 'generated on this Mac', mime: 'image/png', ...(size && { width: size.width, height: size.height }) });
+      }
+      let old: string[] = [];
+      await updateStoryboard(board, d => {
+        const cur = assetOf(d, a.id);
+        old = genSrcs(cur);
+        const folders = d!.assetFolders ?? [], into = cur.folder ?? GENERATED_FOLDER;
+        const next: StoryAsset = { ...cur, folder: into, candidates: [...candidates, ...(cur.candidates ?? []).filter(c => c.source !== 'generated')], searched: Date.now(), gen: { kind: request.kind, prompt, size: [w, h], cut, seeds: made.map(m => m.seed), model: GEN_MODEL, at: Date.now() } };
+        return { ...d!, assets: d!.assets!.map(x => x.id === a.id ? next : x), ...(!folders.includes(into) && { assetFolders: [...folders, into] }) };
+      });
+      await removeFiles(board, old).catch(() => undefined);
+      if (!assetOf(await readStoryboard(board), a.id).file && candidates[0]) await pickCandidate(board, a.id, candidates[0].id);
+      job.kept++;
+    } finally { await rm(dir, { recursive: true, force: true }).catch(() => undefined); }
+  }, 1);
 }
 
 /** Redraw an asset's picture as an SVG, kept as its new file (the picture stays among the earlier ones). */

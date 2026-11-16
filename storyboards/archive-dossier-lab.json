@@ -1,0 +1,783 @@
+{
+  "version": 1,
+  "id": "archive-dossier-lab",
+  "plan": "graph",
+  "approach": "full-3d",
+  "title": "Archive Dossier lab",
+  "kicker": "A lab: generated paper, maps and photos, words and marks in code",
+  "lede": "The pilot of props generated on this Mac: an old file card on a graph-paper desk, its words typed in code, its marks drawn in code.",
+  "source": "Made by hand on 2026-11-16 from the creator's two reference frames (the military file, the aviation plant).",
+  "duration": 7.847,
+  "legend": [],
+  "categories": {
+    "file": {
+      "label": "The file",
+      "color": "#B23A2E"
+    }
+  },
+  "chapters": [
+    {
+      "id": "file",
+      "name": "The file",
+      "title": "The file"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "dossier",
+      "title": "The military file",
+      "short": "Dossier",
+      "start": 0,
+      "end": 7.847,
+      "category": "file",
+      "chapter": "file",
+      "camera": {
+        "shot": "The desk from above: the file card in the middle, maps and a blueprint at the edges",
+        "angle": "Almost straight down",
+        "move": "A slow push toward the card",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Valery Faminsky. Born on the fifteenth of May, 1914, in Moscow."
+        },
+        {
+          "id": "p0102",
+          "say": "His military file has one more line: aviation plant."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Valery\": An old military file card lies on a graph-paper desk with a clipped portrait; maps and a blueprint at the edges. The name types itself on and is underlined in red.",
+        "1.7s On \"fifteenth\": The year is circled in red and written large beside the card with an arrow.",
+        "3.5s On \"Moscow\": Moscow is ringed in yellow, an arrow from the word written beside it.",
+        "6.6s On \"aviation\": The stamp ARCHIVE DOSSIER lands on the card."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Valery\": An old military file card lies on a graph-paper desk with a clipped portrait; maps and a blueprint at the edges. The name types itself on and is underlined in red.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          1.72,
+          "On \"fifteenth\": The year is circled in red and written large beside the card with an arrow.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          3.45,
+          "On \"Moscow\": Moscow is ringed in yellow, an arrow from the word written beside it.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          6.56,
+          "On \"aviation\": The stamp ARCHIVE DOSSIER lands on the card.",
+          {
+            "part": "p0102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The card a little left of centre, the portrait on its right half, maps cut by the frame edges, marks around the card.",
+      "purpose": "The lab for generated props: paper, maps, a blueprint and photos generated on this Mac, the words and marks in code.",
+      "assumes": [],
+      "establishes": [],
+      "link": "The plant.",
+      "keep": [
+        "Every word on paper is typed in code",
+        "Marks are drawn in code"
+      ],
+      "thumb": 0.5
+    }
+  ],
+  "entities": [],
+  "brief": {
+    "topic": "A lab for generated props in an archive look",
+    "objective": "See whether generated paper, maps and photos with words and marks in code hold up as a scene.",
+    "minutes": 1,
+    "language": "English",
+    "notes": [
+      "A lab: not a video."
+    ],
+    "facts": []
+  },
+  "voice": {
+    "engine": "kokoro",
+    "source": "narration",
+    "script": "",
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "assets": [
+    {
+      "id": "file-card",
+      "name": "File card",
+      "kind": "illustration",
+      "description": "A blank old military file card of thick yellowed cardstock, brown water stains, foxing spots and a darker tide line along one edge, worn ragged torn edges, one corner slightly bent",
+      "scenes": [
+        "dossier"
+      ],
+      "format": "png",
+      "query": "File card",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794857056858,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-532880",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/file-card-gen-mwjnmhyp-532880.png",
+          "preview": "/scenes/assets/archive-dossier-lab/file-card-gen-mwjnmhyp-532880.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 532880",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 956,
+          "height": 718
+        },
+        {
+          "id": "gen-532881",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/file-card-gen-mwjnmhyp-532881.png",
+          "preview": "/scenes/assets/archive-dossier-lab/file-card-gen-mwjnmhyp-532881.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 532881",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 963,
+          "height": 721
+        },
+        {
+          "id": "gen-532882",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/file-card-gen-mwjnmhyp-532882.png",
+          "preview": "/scenes/assets/archive-dossier-lab/file-card-gen-mwjnmhyp-532882.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 532882",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 971,
+          "height": 727
+        }
+      ],
+      "searched": 1794857185299,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A blank old military file card of thick yellowed cardstock, brown water stains, foxing spots and a darker tide line along one edge, worn ragged torn edges, one corner slightly bent",
+        "size": [
+          1024,
+          768
+        ],
+        "cut": true,
+        "seeds": [
+          532880,
+          532881,
+          532882
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794857185299
+      },
+      "file": {
+        "src": "scenes/assets/archive-dossier-lab/file-card-mwjnolxq.png",
+        "mime": "image/png",
+        "width": 963,
+        "height": 721,
+        "bytes": 1025975,
+        "how": "generated",
+        "at": 1794857281551,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 532881",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/archive-dossier-lab/file-card-mwjnmjo5.png",
+          "mime": "image/png",
+          "width": 956,
+          "height": 718,
+          "bytes": 992135,
+          "how": "generated",
+          "at": 1794857185302,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 532880",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "under-sheet",
+      "name": "Under sheet",
+      "kind": "illustration",
+      "description": "A blank sheet of old thin typewriter paper, pale cream, soft creases, faint brown stains, a torn bottom edge",
+      "scenes": [
+        "dossier"
+      ],
+      "format": "png",
+      "query": "Under sheet",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794857185976,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-357326",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/under-sheet-gen-mwjnougx-357326.png",
+          "preview": "/scenes/assets/archive-dossier-lab/under-sheet-gen-mwjnougx-357326.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 357326",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 974,
+          "height": 729
+        },
+        {
+          "id": "gen-357327",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/under-sheet-gen-mwjnougx-357327.png",
+          "preview": "/scenes/assets/archive-dossier-lab/under-sheet-gen-mwjnougx-357327.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 357327",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 932,
+          "height": 720
+        }
+      ],
+      "searched": 1794857294296,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A blank sheet of old thin typewriter paper, pale cream, soft creases, faint brown stains, a torn bottom edge",
+        "size": [
+          1024,
+          768
+        ],
+        "cut": true,
+        "seeds": [
+          357326,
+          357327
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794857294296
+      },
+      "file": {
+        "src": "scenes/assets/archive-dossier-lab/under-sheet-mwjnu6hs.png",
+        "mime": "image/png",
+        "width": 932,
+        "height": 720,
+        "bytes": 686850,
+        "how": "generated",
+        "at": 1794857541472,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 357327",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/archive-dossier-lab/under-sheet-mwjnovrt.png",
+          "mime": "image/png",
+          "width": 974,
+          "height": 729,
+          "bytes": 735436,
+          "how": "generated",
+          "at": 1794857294297,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 357326",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "map-east",
+      "name": "Map east",
+      "kind": "illustration",
+      "description": "a 1930s topographic map fragment of a wide river valley with a rail line, roads, villages, forests and contour lines, faded sepia ink and pale green and yellow watercolour, torn uneven edges",
+      "scenes": [
+        "dossier"
+      ],
+      "format": "png",
+      "query": "Map east",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794857297072,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-801434",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/map-east-gen-mwjns5xw-801434.png",
+          "preview": "/scenes/assets/archive-dossier-lab/map-east-gen-mwjns5xw-801434.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 801434",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 807,
+          "height": 1071
+        },
+        {
+          "id": "gen-801435",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/map-east-gen-mwjns5xw-801435.png",
+          "preview": "/scenes/assets/archive-dossier-lab/map-east-gen-mwjns5xw-801435.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 801435",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 758,
+          "height": 1031
+        }
+      ],
+      "searched": 1794857449085,
+      "gen": {
+        "kind": "map",
+        "prompt": "a 1930s topographic map fragment of a wide river valley with a rail line, roads, villages, forests and contour lines, faded sepia ink and pale green and yellow watercolour, torn uneven edges",
+        "size": [
+          896,
+          1152
+        ],
+        "cut": true,
+        "seeds": [
+          801434,
+          801435
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794857449085
+      },
+      "file": {
+        "src": "scenes/assets/archive-dossier-lab/map-east-mwjnu6hk.png",
+        "mime": "image/png",
+        "width": 758,
+        "height": 1031,
+        "bytes": 1861089,
+        "how": "generated",
+        "at": 1794857541465,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 801435",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/archive-dossier-lab/map-east-mwjns77j.png",
+          "mime": "image/png",
+          "width": 807,
+          "height": 1071,
+          "bytes": 2034288,
+          "how": "generated",
+          "at": 1794857449087,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 801434",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "map-west",
+      "name": "Map west",
+      "kind": "illustration",
+      "description": "a 1930s regional road map fragment with a large town plan, roads, a river and marsh hatching, faded brown ink and pale blue, creased in four, torn edges",
+      "scenes": [
+        "dossier"
+      ],
+      "format": "png",
+      "query": "Map west",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794857450230,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-862899",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/map-west-gen-mwjnv27c-862899.png",
+          "preview": "/scenes/assets/archive-dossier-lab/map-west-gen-mwjnv27c-862899.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 862899",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1090,
+          "height": 790
+        },
+        {
+          "id": "gen-862900",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/map-west-gen-mwjnv27c-862900.png",
+          "preview": "/scenes/assets/archive-dossier-lab/map-west-gen-mwjnv27c-862900.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 862900",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1099,
+          "height": 798
+        }
+      ],
+      "searched": 1794857584165,
+      "gen": {
+        "kind": "map",
+        "prompt": "a 1930s regional road map fragment with a large town plan, roads, a river and marsh hatching, faded brown ink and pale blue, creased in four, torn edges",
+        "size": [
+          1152,
+          896
+        ],
+        "cut": true,
+        "seeds": [
+          862899,
+          862900
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794857584165
+      },
+      "file": {
+        "src": "scenes/assets/archive-dossier-lab/map-west-mwjo39iq.png",
+        "mime": "image/png",
+        "width": 1099,
+        "height": 798,
+        "bytes": 1899225,
+        "how": "generated",
+        "at": 1794857965299,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 862900",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/archive-dossier-lab/map-west-mwjnv3fr.png",
+          "mime": "image/png",
+          "width": 1090,
+          "height": 790,
+          "bytes": 1897209,
+          "how": "generated",
+          "at": 1794857584167,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 862899",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "blueprint",
+      "name": "Blueprint",
+      "kind": "illustration",
+      "description": "a 1930s aircraft factory drawing of a single-engine monoplane fighter, side view and top view one above the other, numbered parts, a title block in the lower right corner, black ink on aged white drafting paper",
+      "scenes": [
+        "dossier"
+      ],
+      "format": "png",
+      "query": "Blueprint",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794857585341,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-129828",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/blueprint-gen-mwjoa4xc-129828.png",
+          "preview": "/scenes/assets/archive-dossier-lab/blueprint-gen-mwjoa4xc-129828.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 129828",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1198,
+          "height": 827
+        },
+        {
+          "id": "gen-129829",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/blueprint-gen-mwjoa4xc-129829.png",
+          "preview": "/scenes/assets/archive-dossier-lab/blueprint-gen-mwjoa4xc-129829.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 129829",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1228,
+          "height": 871
+        }
+      ],
+      "searched": 1794858288343,
+      "gen": {
+        "kind": "blueprint",
+        "prompt": "a 1930s aircraft factory drawing of a single-engine monoplane fighter, side view and top view one above the other, numbered parts, a title block in the lower right corner, black ink on aged white drafting paper",
+        "size": [
+          1280,
+          896
+        ],
+        "cut": true,
+        "seeds": [
+          129828,
+          129829
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794858288343
+      },
+      "file": {
+        "src": "scenes/assets/archive-dossier-lab/blueprint-mwjoajxa.png",
+        "mime": "image/png",
+        "width": 1198,
+        "height": 827,
+        "bytes": 1104097,
+        "how": "generated",
+        "at": 1794858305374,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 129828",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/archive-dossier-lab/blueprint-mwjnymmo.png",
+          "mime": "image/png",
+          "width": 1064,
+          "height": 626,
+          "bytes": 724140,
+          "how": "generated",
+          "at": 1794857749008,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 401958",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "portrait",
+      "name": "Portrait",
+      "kind": "photo",
+      "description": "A head-and-shoulders identity photograph of a young man in his twenties with dark wavy hair, round wire-rimmed glasses and a dark collared work shirt, facing the camera, plain pale wall behind him, 1930s",
+      "scenes": [
+        "dossier"
+      ],
+      "format": "jpg",
+      "query": "Portrait",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794857750448,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-42911",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/portrait-gen-mwjo0lop-42911.png",
+          "preview": "/scenes/assets/archive-dossier-lab/portrait-gen-mwjo0lop-42911.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 42911",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "id": "gen-42912",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/portrait-gen-mwjo0lop-42912.png",
+          "preview": "/scenes/assets/archive-dossier-lab/portrait-gen-mwjo0lop-42912.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 42912",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        }
+      ],
+      "searched": 1794857841101,
+      "gen": {
+        "kind": "photo",
+        "prompt": "A head-and-shoulders identity photograph of a young man in his twenties with dark wavy hair, round wire-rimmed glasses and a dark collared work shirt, facing the camera, plain pale wall behind him, 1930s",
+        "size": [
+          768,
+          1024
+        ],
+        "cut": false,
+        "seeds": [
+          42911,
+          42912
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794857841101
+      },
+      "file": {
+        "src": "scenes/assets/archive-dossier-lab/portrait-mwjo39j3.png",
+        "mime": "image/png",
+        "width": 768,
+        "height": 1024,
+        "bytes": 988747,
+        "how": "generated",
+        "at": 1794857965311,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 42912",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/archive-dossier-lab/portrait-mwjo0lou.png",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024,
+          "bytes": 974752,
+          "how": "generated",
+          "at": 1794857841103,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 42911",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "plant-photo",
+      "name": "Plant photo",
+      "kind": "photo",
+      "description": "A long 1930s aircraft factory hall: rows of half-built wooden fighter fuselages on trestles, workers in overalls, tall windows along the left, wide view",
+      "scenes": [
+        "dossier"
+      ],
+      "format": "jpg",
+      "query": "Plant photo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794857843583,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-42794",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/plant-photo-gen-mwjo2ple-42794.png",
+          "preview": "/scenes/assets/archive-dossier-lab/plant-photo-gen-mwjo2ple-42794.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 42794",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1024,
+          "height": 768
+        },
+        {
+          "id": "gen-42795",
+          "source": "generated",
+          "url": "/scenes/assets/archive-dossier-lab/plant-photo-gen-mwjo2ple-42795.png",
+          "preview": "/scenes/assets/archive-dossier-lab/plant-photo-gen-mwjo2ple-42795.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 42795",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1024,
+          "height": 768
+        }
+      ],
+      "searched": 1794857939477,
+      "gen": {
+        "kind": "photo",
+        "prompt": "A long 1930s aircraft factory hall: rows of half-built wooden fighter fuselages on trestles, workers in overalls, tall windows along the left, wide view",
+        "size": [
+          1024,
+          768
+        ],
+        "cut": false,
+        "seeds": [
+          42794,
+          42795
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794857939477
+      },
+      "file": {
+        "src": "scenes/assets/archive-dossier-lab/plant-photo-mwjo39ix.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 768,
+        "bytes": 1349249,
+        "how": "generated",
+        "at": 1794857965305,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 42795",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/archive-dossier-lab/plant-photo-mwjo2pli.png",
+          "mime": "image/png",
+          "width": 1024,
+          "height": 768,
+          "bytes": 1253047,
+          "how": "generated",
+          "at": 1794857939478,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 42794",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    }
+  ],
+  "assetFolders": [
+    "Generated"
+  ]
+}

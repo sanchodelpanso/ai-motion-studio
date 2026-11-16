@@ -1388,6 +1388,62 @@ function createServer() {
     } catch (e) { return fail((e as Error).message); }
   });
 
+  server.registerTool('generate_image', {
+    title: 'Generate a picture for a prop',
+    description: 'Generate pictures on this Mac (Qwen-Image 2.1 Turbo, free, about a minute for the first and some seconds more for each next) for a generic thing a scene shows as a picture: old paper, a file card, a torn scrap, a map, a blueprint, a generic archival photo, a generic object, a surface. Never a real person, a logo, or a real product or place the viewer should recognise (a named car, laptop or building): those are found (api POST …/assets/find, the creator\'s OK). Each seed comes back as a candidate, lifted from its plain ground for paper, map, blueprint and object (torn edges kept, see-through around it), saved as an asset of the storyboard in its Generated folder; the first is kept as its file. Look at them and pick the best yourself (pick: {asset, candidate: "gen-<seed>"}); generate again (asset: its id) with a better prompt when none fits. Ask for blank surfaces: every word the video shows on a sheet (a name, a date, a stamp) is typed on it in code, and marks (circles, underlines, arrows) are drawn in code, so they are exact and can move with the voice. A scene draws the asset with pic(c, id, …) in 2D, or as a print in 3D (DS.asset(id) gives its image).',
+    inputSchema: z.object({
+      board: boardArg,
+      kind: z.enum(['paper', 'map', 'blueprint', 'photo', 'object', 'texture']).optional().describe('What it is; it frames the prompt (paper, map, blueprint, object: whole, from above, on a plain ground, cut out; photo and texture fill the frame).'),
+      prompt: z.string().min(3).max(1200).optional().describe('What it shows: "a blank military file card, yellowed, brown water stains, ragged torn edges, one corner folded".'),
+      name: z.string().min(1).max(80).optional().describe('A new asset\'s name.'),
+      scenes: z.array(sceneArg).max(30).optional().describe('The scenes it is meant for.'),
+      asset: z.string().max(48).optional().describe('An asset generated before, to generate again (its kind and prompt kept unless given).'),
+      n: z.number().int().min(1).max(6).optional().describe('How many candidates (3).'),
+      size: z.tuple([z.number().min(256).max(1536), z.number().min(256).max(1536)]).optional().describe('[width, height] px; the kind\'s own when left out.'),
+      cut: z.boolean().optional().describe('Lift it from its ground; the kind\'s own when left out.'),
+      seed: z.number().int().min(0).optional(),
+      pick: z.object({ asset: z.string().max(48), candidate: z.string().max(40) }).optional().describe('Keep another candidate as the asset\'s file (nothing is generated).'),
+    }),
+  }, async ({ board: b, kind, prompt, name, scenes, asset, n, size, cut, seed, pick }) => {
+    try {
+      if (pick) {
+        await api('POST', `${boardPath(b)}/assets/pick`, pick);
+        return done(text(`Kept ${pick.candidate} as ${pick.asset}'s picture (the one before stays among its earlier files).`));
+      }
+      let doc = await board(b), id = asset;
+      const before = id ? doc.assets?.find(a => a.id === id) : undefined;
+      if (id && !before) return fail(`No asset "${id}" on ${boardRef(b)}.`);
+      const k = kind ?? before?.gen?.kind, p = prompt ?? before?.gen?.prompt;
+      if (!k || !p) return fail('Say what to generate: kind and prompt (or asset, one generated before).');
+      if (!id) {
+        if (!name) return fail('Name the new asset (name), or give asset to generate one again.');
+        const known = new Set((doc.assets ?? []).map(a => a.id));
+        doc = await api<StoryboardDoc>('POST', `${boardPath(b)}/assets/change`, { add: { name, kind: k === 'photo' ? 'photo' : 'illustration', format: k === 'photo' || k === 'texture' ? 'jpg' : 'png', description: p.slice(0, 400), query: name, scenes: scenes ?? [] } });
+        id = doc.assets?.find(a => !known.has(a.id))?.id;
+        if (!id) return fail('The asset could not be added.');
+        await change(b, `Generated asset ${id} "${name}" added`, { kind: 'assets', remove: [id] });
+      }
+      const job = await api<{ id: string }>('POST', `${boardPath(b)}/assets/generate`, { asset: id, kind: k, prompt: p, ...(n && { n }), ...(size && { size }), ...(cut !== undefined && { cut }), ...(seed !== undefined && { seed }) });
+      // the job runs in the API process: follow it until it ends
+      const until = Date.now() + 30 * 60_000;
+      for (;;) {
+        await new Promise(r => setTimeout(r, 3000));
+        const s = await api<{ job: { id: string } | null; last: { id: string; ok: boolean; error?: string } | null }>('GET', `${boardPath(b)}/assets/status`);
+        if (s.job?.id === job.id) { if (Date.now() > until) return fail('Generating is taking over 30 minutes: it goes on; read the asset later.'); continue; }
+        if (s.last?.id === job.id && !s.last.ok) return fail(`Generating failed: ${s.last.error ?? 'no picture came back'}`);
+        break;
+      }
+      const a = (await board(b)).assets?.find(x => x.id === id);
+      const cands = (a?.candidates ?? []).filter(c => c.source === 'generated');
+      if (!a || !cands.length) return fail('Generating ended with no picture.');
+      const pictures = await shrinkPictures(cands.map(c => c.url), 512);
+      for (const c of cands) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: c.url, caption: `${a.name}: ${c.id}`, board: b, asset: a.id } });
+      const kept = cands.find(c => a.file?.credit?.title === c.title)?.id;
+      return done(text(`Generated ${cands.length} for asset ${a.id} of ${boardRef(b)} (${a.gen?.cut ? 'cut out of their ground' : 'whole'}), in this order: ${cands.map(c => `${c.id} (${c.width}×${c.height})`).join(', ')}. ${kept ? `${kept} is its file now.` : ''} Look at them: keep the best with pick {asset: "${a.id}", candidate}, or generate again (asset: "${a.id}") with a better prompt. Words and marks on it go in code.`),
+        ...pictures.flatMap(d => d ? [{ type: 'image' as const, data: d, mimeType: 'image/jpeg' }] : []));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
   server.registerTool('routes', {
     title: 'The app\'s API',
     description: 'The documentation of the app\'s API routes, from their source, for the api tool: everything the pages can do (storyboards, the plan and its review, 2D looks and drawing scenes, connecting scenes, stills, assets, voice, sound, the editor, video export, the look library, machines…). filter keeps the routes whose line has that word, and adds the definitions of the requests they take.',

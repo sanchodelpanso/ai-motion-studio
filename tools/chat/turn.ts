@@ -20,7 +20,7 @@ import { keptAsFiles, markBase, projectGuide, projectMap, versionChange, version
 import { projectDir } from '../motion/store.ts';
 import { API_PORT } from '../api-process.ts';
 
-export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'ask', 'routes', 'api', 'commit', 'versions'];
+export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'still3d', 'edit_motion', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'answer_note', 'edit_drawing', 'edit_shared', 'copy_assets', 'generate_image', 'remember', 'ask', 'routes', 'api', 'commit', 'versions'];
 /** A review loop's reviewer (tools/chat/review-loop.ts): it reads, looks and comments on areas of frames, and changes nothing else. */
 export const REVIEWER_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'review_note'];
 /**
@@ -87,6 +87,7 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
     case 'review_note': return a.action === 'add' ? `comment on an area of ${scene(a.board, a.scene)} at ${String(a.at)} s` : `${a.action === 'accept' ? 'accept the fix of' : 'open again'} comment ${String(a.note)}`;
     case 'ask': return `ask the creator ${Array.isArray(a.questions) ? a.questions.length : ''} question${Array.isArray(a.questions) && a.questions.length === 1 ? '' : 's'}`;
     case 'answer_note': return `${a.done ? 'mark done' : 'decline'} comment ${String(a.note)}`;
+    case 'generate_image': return a.pick ? `keep ${str((a.pick as { candidate?: unknown }).candidate)} as asset ${str((a.pick as { asset?: unknown }).asset)}` : `generate ${a.asset ? `asset ${str(a.asset)} again` : `"${str(a.name)}"`}${a.kind ? ` (${str(a.kind)})` : ''}`;
     case 'copy_assets': return `copy ${Array.isArray(a.assets) ? a.assets.length : ''} assets from @board:${str(a.from)} to @board:${str(a.to)}`;
     case 'routes': return `read the API${a.filter ? ` (${str(a.filter)})` : ''}`;
     case 'api': return `${str(a.method)} ${str(a.path)}`;

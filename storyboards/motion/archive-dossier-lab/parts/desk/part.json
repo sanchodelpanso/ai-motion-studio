@@ -1,0 +1,13 @@
+{
+ "$name": "desk",
+ "about": "The desk: a wide sheet of cream graph paper, warm-grey lines every 20 mm.",
+ "size": [2400,1600],
+ "params": {
+  "w": {"kind":"number","default":2400,"about":"width, mm"},
+  "d": {"kind":"number","default":1600,"about":"depth, mm"},
+  "cell": {"kind":"number","default":20,"about":"the grid, mm"}
+ },
+ "channels": {},
+ "code": {"file":"parts/desk/desk.js"},
+ "made": {"by":"hand","at":1794857429797}
+}

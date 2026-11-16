@@ -3,7 +3,7 @@ import type { Op } from '../mg/ops.ts';
 import type { MotionDoc, MotionSceneView, MotionView } from '../mg/types.ts';
 import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
-import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
+import type { AssetChange, AssetFindRequest, AssetGenerateRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
@@ -763,6 +763,8 @@ export const assetsApi = {
   change: (name: string, change: AssetChange) => apiFetch(board(name, 'assets/change'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
   find: (name: string, request: AssetFindRequest) => apiFetch(board(name, 'assets/find'), send('POST', request)).then(r => json<AssetJob>(r)),
   vector: (name: string, request: AssetVectorRequest) => apiFetch(board(name, 'assets/vector'), send('POST', request)).then(r => json<AssetJob>(r)),
+  /** Pictures generated on this Mac for a generic prop (never a real person, logo or product), kept as its candidates. */
+  generate: (name: string, request: AssetGenerateRequest) => apiFetch(board(name, 'assets/generate'), send('POST', request)).then(r => json<AssetJob>(r)),
   status: (name: string) => apiFetch(board(name, 'assets/status')).then(r => json<AssetStatus>(r)),
   cancel: (name: string) => apiFetch(board(name, 'assets/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   pick: (name: string, asset: string, candidate: string) => apiFetch(board(name, 'assets/pick'), send('POST', { asset, candidate })).then(r => json<StoryboardDoc>(r)),

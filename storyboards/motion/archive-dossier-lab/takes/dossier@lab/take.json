@@ -1,0 +1,29 @@
+{
+ "$name": "dossier@lab",
+ "scene": "dossier",
+ "length": 9,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"params":{},"id":"desk","type":"desk","about":"The graph-paper desk.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"img":"map-east","w":380,"ratio":1.3602,"lift":0.4,"light":0.74},"id":"map-east","type":"sheet","about":"A map cut by the right edge.","at":{"x":560,"y":0,"z":-40,"rot":0.1}},
+  {"ch":{},"params":{"img":"map-west","w":420,"ratio":0.7261,"lift":0.5},"id":"map-west","type":"sheet","about":"A map cut by the left edge, top.","at":{"x":-600,"y":0,"z":-300,"rot":-0.14}},
+  {"ch":{},"params":{"img":"blueprint","w":420,"ratio":0.6903,"lift":0.7},"id":"blueprint","type":"sheet","about":"The plane blueprint, low right.","at":{"x":455,"y":0,"z":290,"rot":-0.06}},
+  {"ch":{},"params":{"img":"plant-photo","w":300,"ratio":0.75,"lift":0.9,"border":9},"id":"plant","type":"sheet","about":"The plant photo, low left.","at":{"x":-575,"y":0,"z":330,"rot":0.09}},
+  {"ch":{},"params":{"img":"under-sheet","w":470,"ratio":0.7725,"lift":1.2},"id":"under","type":"sheet","about":"A sheet under the card.","at":{"x":-30,"y":0,"z":12,"rot":0.035}},
+  {"ch":{},"params":{"img":"file-card","w":480,"ratio":0.7487,"lift":1.8,"fields":[{"at":[0.11,0.2],"text":"MILITARY FILE","px":15,"face":"code","col":"#1d1a17"},{"at":[0.11,0.235],"text":"________________________","px":6,"face":"code","col":"#1d1a17"},{"at":[0.11,0.4],"text":"Valery Faminsky","px":12.5,"face":"code","col":"#1d1a17"},{"at":[0.11,0.53],"text":"Born: May 15, 1914","px":12.5,"face":"code","col":"#1d1a17"},{"at":[0.11,0.66],"text":"Moscow, USSR","px":12.5,"face":"code","col":"#1d1a17"}],"stamp":["ARCHIVE","DOSSIER",0.66,0.8,-8,21]},"id":"card","type":"sheet","about":"The military file card, its words typed.","at":{"x":-20,"y":0,"z":0,"rot":-0.015}},
+  {"ch":{},"params":{"img":"portrait","w":150,"ratio":1.3333,"lift":2.6,"border":7,"tone":1,"clip":[0.22,0,0]},"id":"portrait","type":"sheet","about":"The portrait clipped to the card (a stand-in: a real person is always a real photo).","at":{"x":100,"y":0,"z":-40,"rot":0.045}},
+  {"ch":{},"params":{"pts":[[-205,-27],[-120,-25],[-35,-28]],"w":2.6,"col":"#c0392b","head":0,"y":2.4},"id":"under-name","type":"ink","about":"The name underlined in red.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"pts":[[-58.2,-3.2],[-51.2,-5.4],[-42.8,-6.7],[-34.3,-7.3],[-26.7,-6.9],[-20.2,-5.6],[-14.2,-3.6],[-9.6,-0.9],[-7.8,2.2],[-9.4,5.5],[-13.6,8.7],[-19,11.7],[-25.1,14.2],[-32.4,16.1],[-40.9,17.1],[-49.4,17.2],[-56.6,16.4],[-62.3,14.8],[-67,12.5],[-70.7,9.6],[-72,6.4],[-70,3.1],[-65,-0.1],[-58.6,-2.9],[-51.6,-5.1],[-43.9,-6.6]],"w":2.4,"col":"#c0392b","head":0,"y":2.4},"id":"ring-year","type":"ink","about":"The year circled in red.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"pts":[[-191.9,38],[-174.8,36.9],[-154.2,36.8],[-133.3,37.7],[-114.7,39.6],[-98.2,42.4],[-83.1,45.9],[-70.9,49.7],[-65.2,53.8],[-67.9,57.7],[-76.9,61.2],[-88.9,64.1],[-102.6,66.1],[-119.5,67.2],[-139.8,67.2],[-160.9,66.2],[-179.6,64.1],[-195.2,61.3],[-208.8,57.8],[-220.3,53.9],[-226.7,49.8],[-225,46],[-215.7,42.5],[-202.3,39.7],[-187.1,37.7],[-170.1,36.8]],"w":3.2,"col":"#e8b923","head":0,"y":2.4},"id":"ring-city","type":"ink","about":"Moscow ringed in yellow.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"text":"1914","px":34,"col":"#1d1a17","under":2,"face":"strong"},"id":"year","type":"word","about":"The year written large beside the card.","at":{"x":-405,"y":0,"z":20}},
+  {"ch":{},"params":{"pts":[[-348,6],[-290,-4],[-219,4]],"w":2.6,"col":"#1d1a17","y":2.4},"id":"year-arrow","type":"ink","about":"From the year to the line.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"text":"MOSCOW","px":26,"col":"#1d1a17","face":"strong"},"id":"city","type":"word","about":"The city written beside the card.","at":{"x":-415,"y":0,"z":142}},
+  {"ch":{},"params":{"pts":[[-400,116],[-320,90],[-222,58]],"w":2.6,"col":"#1d1a17","y":2.4},"id":"city-arrow","type":"ink","about":"From the city to the line.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"pts":[[492.9,-212.1],[502.9,-216.7],[514.9,-219.4],[527.1,-220.2],[538,-218.9],[547.7,-215.7],[556.7,-210.7],[564,-204.3],[567.5,-196.9],[566.2,-189.1],[561.2,-181.3],[554.5,-174.1],[546.7,-168],[537,-163.4],[525.3,-160.6],[513,-159.8],[501.8,-161],[492.4,-164.2],[484.1,-169.2],[476.9,-175.6],[472.6,-182.9],[473,-190.8],[477.8,-198.5],[485.2,-205.7],[493.5,-211.9],[503.1,-216.5]],"w":3,"col":"#e8b923","head":0,"y":0.9},"id":"ring-map","type":"ink","about":"A town ringed on the map.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"pts":[[255,-150],[330,-200],[450,-196]],"w":2.6,"col":"#c0392b","y":2.4},"id":"map-arrow","type":"ink","about":"From the card to the map.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"orbit":[-10,0,10,0,74,1650,24]},"id":"camera","type":"camera","about":"From above, a slow push.","at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794858342768,"notes":"The generated-props lab."}
+}

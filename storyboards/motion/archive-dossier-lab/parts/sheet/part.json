@@ -1,0 +1,33 @@
+{
+ "$name": "sheet",
+ "about": "A generated sheet lying on the desk (paper, a card, a map, a blueprint, a photo print), cut out along its own torn edge, its words typed on it in code, a rubber stamp, a paper clip or a pin.",
+ "size": [300,220],
+ "params": {
+  "img": {"kind":"text","default":"","about":"the picture asset (generated, cut out)"},
+  "w": {"kind":"number","default":300,"about":"width, mm"},
+  "ratio": {"kind":"number","default":0.75,"about":"height over width (the picture's)"},
+  "lift": {"kind":"number","default":0.6,"about":"mm above the desk (stacking)"},
+  "light": {
+   "kind": "number",
+   "default": 0.86,
+   "about": "how much of the light it takes back (1: as lit; under 1 keeps a pale picture from blowing out)"
+  },
+  "border": {"kind":"number","default":0,"about":"a photo print's white border, mm (0: none)"},
+  "tone": {"kind":"number","default":0,"about":"1: the picture as a halftone in black and warm white"},
+  "fields": {
+   "kind": "list",
+   "default": [],
+   "about": "[{at: [u, v] 0–1 of the sheet (left, baseline), text, px (capital height, mm), face: label|strong|code, col}] typed in order"
+  },
+  "stamp": {"kind":"list","default":[],"about":"[text, sub, u, v, rotation°, px]: a rubber stamp"},
+  "clip": {"kind":"list","default":[],"about":"[u, v, rotation°]: a paper clip over its edge"},
+  "pin": {"kind":"list","default":[],"about":"[u, v]: a push pin"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "type": {"kind":"number","default":1,"about":"its words typed, 0 → 1"},
+  "stamp": {"kind":"number","default":1,"about":"the stamp lands, 0 → 1"}
+ },
+ "code": {"file":"parts/sheet/sheet.js"},
+ "made": {"by":"hand","at":1794857436571}
+}

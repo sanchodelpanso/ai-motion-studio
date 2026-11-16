@@ -405,8 +405,11 @@ export const ASSET_FORMATS = ['svg', 'png', 'jpg'] as const;
 export type AssetFormat = typeof ASSET_FORMATS[number];
 export const ASSET_STATUSES = ['proposed', 'accepted', 'rejected'] as const;
 export type AssetStatus = typeof ASSET_STATUSES[number];
-/** Where a picture was found: Simple Icons' brand marks, Wikipedia's page images, Wikimedia Commons, Openverse, or the web. */
-export const ASSET_SOURCES = ['simpleicons', 'wikipedia', 'commons', 'openverse', 'web'] as const;
+/**
+ * Where a picture came from: Simple Icons' brand marks, Wikipedia's page images, Wikimedia Commons, Openverse, the web,
+ * or the image model on this Mac (generated: never a real person, logo or product, which are always found).
+ */
+export const ASSET_SOURCES = ['simpleicons', 'wikipedia', 'commons', 'openverse', 'web', 'generated'] as const;
 export type AssetSource = typeof ASSET_SOURCES[number];
 export const ASSET_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
 /** A folder the creator sorts assets into: a name of its own, shown as it is typed. */
@@ -436,8 +439,29 @@ export interface AssetCandidate {
   color?: string;
 }
 
-/** How a file came to be: found and chosen by a model, chosen by the creator, uploaded, cut out of its background, or redrawn as a vector. */
-export type AssetHow = 'found' | 'picked' | 'upload' | 'transparent' | 'vector';
+/** How a file came to be: found and chosen by a model, chosen by the creator, uploaded, cut out of its background, redrawn as a vector, or generated on this Mac. */
+export type AssetHow = 'found' | 'picked' | 'upload' | 'transparent' | 'vector' | 'generated';
+
+/**
+ * What a generated picture is (tools/imagegen.ts): each kind its prompt's frame, size and whether it is cut out of its
+ * ground. paper: a blank sheet, card or scrap (aged, stained, torn); map: an old map sheet; blueprint: a technical
+ * drawing on its sheet; photo: a generic archival photograph (never of a real person); object: one generic thing, cut
+ * out; texture: a surface filling the frame.
+ */
+export const GEN_KINDS = ['paper', 'map', 'blueprint', 'photo', 'object', 'texture'] as const;
+export type GenKind = typeof GEN_KINDS[number];
+/** How an asset's pictures were generated, to generate it again or more like it. */
+export interface AssetGen {
+  kind: GenKind;
+  /** What it shows, as asked; the kind's frame is added to it. */
+  prompt: string;
+  size: [number, number];
+  cut: boolean;
+  /** The seeds of the last candidates, in order. */
+  seeds: number[];
+  model: string;
+  at: number;
+}
 
 /** One plane of a sliced photo: its file, and how near it is (0 the back, 1 the front). */
 export interface AssetPlane { src: string; depth: number }
@@ -507,6 +531,8 @@ export interface StoryAsset {
   note?: string;
   /** The creator's folder it is sorted into (one of the board's assetFolders); none: unsorted. Only for finding it. */
   folder?: string;
+  /** A generated asset: how its pictures were made. */
+  gen?: AssetGen;
 }
 
 /** A library look (and the version shown when it was picked) to try this video in. */
