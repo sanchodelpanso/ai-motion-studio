@@ -1,4 +1,132 @@
-{"$name": "srccard", "about": "The code card for every language (2026-11-16 rebuild): a white card on the paper, a tab with the language's real logo and name, up to six lines of real code in large mono; the running line has a warm band and the like's dot at its margin; values beside lines; struck lines; marked spans; a strip under the code for the compiler's or the runtime's message (red, then green); leaders from a word to the thing it names. Pages of code crossfade.", "size": [420, 240],
- "params": {"logo": {"kind": "text", "default": "", "about": "the language's logo asset id"}, "lang": {"kind": "text", "default": "", "about": "the tab's name"}, "pages": {"kind": "list", "default": [], "about": "versions of the code, [[line, …], …]"}, "size": {"kind": "number", "default": 17, "about": "type height"}, "w": {"kind": "number", "default": 0, "about": "least width"}, "notes": {"kind": "list", "default": [], "about": "[[page, line, text, tone], …] values beside lines (tone '', ok, bad, signal)"}, "strikes": {"kind": "list", "default": [], "about": "[[page, line], …]"}, "spans": {"kind": "list", "default": [], "about": "[[page, line, col, len, kind], …] kind hi, bad, ok, sig"}, "msgs": {"kind": "list", "default": [], "about": "[[text, tone, line?, col?, len?], …] messages under the code"}, "leads": {"kind": "list", "default": [], "about": "[[page, line, col, x, y, z], …] leaders from a word to a point from the node"}, "from": {"kind": "list", "default": [-700, 0], "about": "where it slides in from, [dx, dz]"}},
- "channels": {"on": {"kind": "progress", "default": 1, "about": "0 → 1 slides in, 1 → 0 out the same way"}, "page": {"kind": "number", "default": 0, "about": "which page (a fraction crossfades)"}, "type": {"kind": "number", "default": 99, "about": "lines typed (a fraction types the next)"}, "run": {"kind": "number", "default": -1, "about": "the running line (-1 none); a fraction moves the dot between lines"}, "note": {"kind": "number", "default": 0, "about": "notes shown, in order"}, "struck": {"kind": "number", "default": 0, "about": "strikes drawn, in order"}, "spans": {"kind": "number", "default": 0, "about": "spans shown, in order"}, "msg": {"kind": "number", "default": -1, "about": "the message shown (-1 none; a fraction crossfades)"}, "leads": {"kind": "number", "default": 0, "about": "leaders drawn, in order"}, "dim": {"kind": "progress", "default": 0, "about": "0 → 1 the card greys back"}},
- "code": {"file": "parts/srccard/srccard.js"}, "made": {"by": "hand", "at": 1794900000000}}
+{
+ "$name": "srccard",
+ "about": "The code card for every language (2026-11-16 rebuild): a white card on the paper, a tab with the language's real logo and name, up to six lines of real code in large mono; the running line has a warm band and the like's dot at its margin; values beside lines; struck lines; marked spans; a strip under the code for the compiler's or the runtime's message (red, then green); leaders from a word to the thing it names. Pages of code crossfade.",
+ "size": [
+  420,
+  240
+ ],
+ "params": {
+  "logo": {
+   "kind": "text",
+   "default": "",
+   "about": "the language's logo asset id"
+  },
+  "lang": {
+   "kind": "text",
+   "default": "",
+   "about": "the tab's name"
+  },
+  "pages": {
+   "kind": "list",
+   "default": [],
+   "about": "versions of the code, [[line, \u2026], \u2026]"
+  },
+  "size": {
+   "kind": "number",
+   "default": 17,
+   "about": "type height"
+  },
+  "w": {
+   "kind": "number",
+   "default": 0,
+   "about": "least width"
+  },
+  "notes": {
+   "kind": "list",
+   "default": [],
+   "about": "[[page, line, text, tone], \u2026] values beside lines (tone '', ok, bad, signal)"
+  },
+  "strikes": {
+   "kind": "list",
+   "default": [],
+   "about": "[[page, line], \u2026]"
+  },
+  "spans": {
+   "kind": "list",
+   "default": [],
+   "about": "[[page, line, col, len, kind], \u2026] kind hi, bad, ok, sig"
+  },
+  "msgs": {
+   "kind": "list",
+   "default": [],
+   "about": "[[text, tone, line?, col?, len?], \u2026] messages under the code"
+  },
+  "leads": {
+   "kind": "list",
+   "default": [],
+   "about": "[[page, line, col, x, y, z], \u2026] leaders from a word to a point from the node"
+  },
+  "from": {
+   "kind": "list",
+   "default": [
+    -700,
+    0
+   ],
+   "about": "where it slides in from, [dx, dz]"
+  }
+ },
+ "channels": {
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 slides in, 1 \u2192 0 out the same way"
+  },
+  "page": {
+   "kind": "number",
+   "default": 0,
+   "about": "which page (a fraction crossfades)"
+  },
+  "type": {
+   "kind": "number",
+   "default": 99,
+   "about": "lines typed (a fraction types the next)"
+  },
+  "run": {
+   "kind": "number",
+   "default": -1,
+   "about": "the running line (-1 none); a fraction moves the dot between lines"
+  },
+  "note": {
+   "kind": "number",
+   "default": 0,
+   "about": "notes shown, in order"
+  },
+  "struck": {
+   "kind": "number",
+   "default": 0,
+   "about": "strikes drawn, in order"
+  },
+  "spans": {
+   "kind": "number",
+   "default": 0,
+   "about": "spans shown, in order"
+  },
+  "msg": {
+   "kind": "number",
+   "default": -1,
+   "about": "the message shown (-1 none; a fraction crossfades)"
+  },
+  "leads": {
+   "kind": "number",
+   "default": 0,
+   "about": "leaders drawn, in order"
+  },
+  "dim": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the card greys back"
+  },
+  "pause": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the running line paused: its band grey, two bars at its right end"
+  }
+ },
+ "code": {
+  "file": "parts/srccard/srccard.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794900000000
+ }
+}

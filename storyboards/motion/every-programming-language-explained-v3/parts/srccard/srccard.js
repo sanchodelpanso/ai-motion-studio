@@ -41,7 +41,10 @@ function __scDraw(L, p) {
       const lines = L.pages[pi]; if (!lines || a <= .01) return;
       c.save(); c.globalAlpha = a;
       // the running line's warm band
-      if (s.run >= 0 && s.runA > .01) { const ri = Math.round(s.run); if (ri < lines.length) { c.save(); c.globalAlpha = a * s.runA; c.fillStyle = __scK.WARM; c.fillRect(PAD * .45, L.rowY(ri) - LP * .46, W - PAD * .9, LP * .92); c.restore(); } }
+      if (s.run >= 0 && s.runA > .01) { const ri = Math.round(s.run); if (ri < lines.length) { c.save(); c.globalAlpha = a * s.runA; c.fillStyle = (s.pause || 0) > .5 ? '#e4e1da' : __scK.WARM; c.fillRect(PAD * .45, L.rowY(ri) - LP * .46, W - PAD * .9, LP * .92);
+        // (2026-11-16) paused: two bars at the line's right end, the band gone grey
+        if ((s.pause || 0) > .01) { c.globalAlpha = a * s.pause; c.fillStyle = __scK.INK; const bx = W - PAD - S * .9, by = L.rowY(ri); c.fillRect(bx, by - S * .42, S * .22, S * .84); c.fillRect(bx + S * .4, by - S * .42, S * .22, S * .84); }
+        c.restore(); } }
       const typed = s.type ?? 99;
       lines.forEach((ln, i) => {
         const n = Math.max(0, Math.min(ln.length, Math.round(__scC(typed - i) * ln.length))); if (n <= 0) return;
@@ -107,5 +110,5 @@ function update(g, p, ch) {
   U.dot.visible = run >= -.001 && on > .99; if (U.dot.visible) { const r0 = Math.max(0, run), y0 = L.rowY(Math.floor(r0)), y1 = L.rowY(Math.ceil(r0)), f = __scE(r0 - Math.floor(r0)); U.dot.position.set(-L.W / 2 + L.PAD * .5, 1.5, -L.H / 2 + y0 + (y1 - y0) * f); }
   const leadsN = Math.max(0, ch.leads ?? 0), page = Math.round(Math.max(0, ch.page ?? 0));
   U.leads.forEach((l, j) => { l.k = __scE(__scC(leadsN - j)); const show = on > .99 && l.k > .002 && l.page === page; l.m.visible = show; l.ring.visible = show && l.k > .97; });
-  reink(U.print, { page: q(Math.max(0, ch.page ?? 0), 24), type: q(ch.type ?? 99, 60), run: Math.round(run), runA, note: q(Math.max(0, ch.note ?? 0), 20), struck: q(Math.max(0, ch.struck ?? 0), 30), spans: Math.floor(Math.max(0, ch.spans ?? 0) + 1e-6), msg: (ch.msg ?? -1) < 0 ? -1 : q(ch.msg, 20), dim: q(__scC(ch.dim ?? 0), 20) });
+  reink(U.print, { page: q(Math.max(0, ch.page ?? 0), 24), type: q(ch.type ?? 99, 60), run: Math.round(run), runA, note: q(Math.max(0, ch.note ?? 0), 20), struck: q(Math.max(0, ch.struck ?? 0), 30), spans: Math.floor(Math.max(0, ch.spans ?? 0) + 1e-6), msg: (ch.msg ?? -1) < 0 ? -1 : q(ch.msg, 20), dim: q(__scC(ch.dim ?? 0), 20), pause: q(__scC(ch.pause ?? 0), 20) });
 }

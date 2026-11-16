@@ -1,0 +1,145 @@
+{
+ "$name": "heap",
+ "about": "The heap (2026-11-16 rebuild, chapter 5): the managed languages' one shared room. A tiled floor with HEAP at its corner; objects are small trays on its tiles (name and value on top); the program's names are dark tags at the floor's right edge, each with a string to its object; objects hold strings to other objects. The collector (a graphite puck with a coral lens) follows the strings from the names (lights run along them, green rings on what they reach), then folds every object nothing reaches into itself, leaving its tile free; a new object can land there. Swift mode: no collector, a counter clip on each object, folding at 0.",
+ "size": [
+  700,
+  300
+ ],
+ "params": {
+  "w": {
+   "kind": "number",
+   "default": 560
+  },
+  "d": {
+   "kind": "number",
+   "default": 270
+  },
+  "cols": {
+   "kind": "number",
+   "default": 4
+  },
+  "rows": {
+   "kind": "number",
+   "default": 3
+  },
+  "objs": {
+   "kind": "list",
+   "default": [],
+   "about": "[[col, row, name, value], \u2026]"
+  },
+  "names": {
+   "kind": "list",
+   "default": [],
+   "about": "[[name, object], \u2026] from the top of the right edge down"
+  },
+  "links": {
+   "kind": "list",
+   "default": [],
+   "about": "[[object, object], \u2026] strings between objects"
+  },
+  "cut": {
+   "kind": "list",
+   "default": [],
+   "about": "the names whose strings drop, in order (a = null, then b = nil); a single name may be given as text"
+  },
+  "fresh": {
+   "kind": "list",
+   "default": [],
+   "about": "[col, row] where the new object lands"
+  },
+  "tryObj": {
+   "kind": "number",
+   "default": -1,
+   "about": "the object the collector tries and turns away from"
+  },
+  "swift": {
+   "kind": "bool",
+   "default": false,
+   "about": "Swift mode: counter clips, no collector"
+  },
+  "gaugeAt": {
+   "kind": "list",
+   "default": [],
+   "about": "[x, z] of the gauge from the node (default: left of the floor)"
+  }
+ },
+ "channels": {
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the floor lays itself out"
+  },
+  "n": {
+   "kind": "number",
+   "default": 99,
+   "about": "0 \u2192 N objects drop in, in order, each with its names' strings"
+  },
+  "links": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the strings between objects draw"
+  },
+  "cut": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 \u2192 1 the first cut name's string sags and fades; 1 \u2192 2 the second's"
+  },
+  "mark": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 lights run from the names along the strings; green rings on what they reach"
+  },
+  "wake": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the collector's lens lights and it lifts off its dock"
+  },
+  "sweep": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the collector visits each unreached object (it folds and slides in) and returns"
+  },
+  "fresh": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 a new object lands on the freed tile"
+  },
+  "tryb": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the collector goes to the object still reached, stops, turns away, returns"
+  },
+  "gauge": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the gauge beside the floor: USED grows (to .45), then ROOM to twice it"
+  },
+  "count": {
+   "kind": "number",
+   "default": 0,
+   "about": "Swift: the number on the clips"
+  },
+  "fold": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Swift: 0 \u2192 1 the object folds away"
+  },
+  "names": {
+   "kind": "number",
+   "default": 99,
+   "about": "0 \u2192 N the names' tags and strings appear in order (with their objects)"
+  },
+  "patrol": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the collector makes one small loop out from its dock and back (looking after the room)"
+  }
+ },
+ "code": {
+  "file": "parts/heap/heap.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794815000000
+ }
+}

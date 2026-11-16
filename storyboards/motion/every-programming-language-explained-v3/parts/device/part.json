@@ -1,21 +1,82 @@
 {
  "$name": "device",
  "about": "Where it runs (2026-11-16 rebuild, chapter 4 on): a small device standing on the desk in the video's graphite, its screen showing the work the language does there. kind laptop (a screen on its keyboard base), monitor (a screen on a slim foot) or strip (a lane on the paper); show page (a browser painting a YouTube page block by block, then its video playing), game (a road to the horizon, posts rushing past, a car weaving, FPS and a frame counter ticking) or segments (video segments leaving the lane's left end and travelling right).",
- "size": [190, 120],
+ "size": [
+  190,
+  120
+ ],
  "params": {
-  "kind": {"kind": "text", "default": "monitor", "about": "laptop, monitor or strip"},
-  "show": {"kind": "text", "default": "page", "about": "page, game or segments"},
-  "w": {"kind": "number", "default": 0, "about": "the screen's (or lane's) width; 0: 170 for a laptop, 190 for a monitor, 260 for a strip"},
-  "url": {"kind": "text", "default": "youtube.com", "about": "the address bar's text (page)"},
-  "fps": {"kind": "number", "default": 120, "about": "the game's frame rate: the counter's FPS and how fast the frame number ticks"},
-  "from": {"kind": "list", "default": [600, 0], "about": "where it slides in from, [dx, dz] from its place"}
+  "kind": {
+   "kind": "text",
+   "default": "monitor",
+   "about": "laptop, monitor or strip"
+  },
+  "show": {
+   "kind": "text",
+   "default": "page",
+   "about": "page, game, segments or dots (strip)"
+  },
+  "w": {
+   "kind": "number",
+   "default": 0,
+   "about": "the screen's (or lane's) width; 0: 170 for a laptop, 190 for a monitor, 260 for a strip"
+  },
+  "url": {
+   "kind": "text",
+   "default": "youtube.com",
+   "about": "the address bar's text (page)"
+  },
+  "fps": {
+   "kind": "number",
+   "default": 120,
+   "about": "the game's frame rate: the counter's FPS and how fast the frame number ticks"
+  },
+  "from": {
+   "kind": "list",
+   "default": [
+    600,
+    0
+   ],
+   "about": "where it slides in from, [dx, dz] from its place"
+  },
+  "speed": {
+   "kind": "number",
+   "default": 38,
+   "about": "(strip) how fast the segments or dots travel, units a second"
+  }
  },
  "channels": {
-  "on": {"kind": "progress", "default": 1, "about": "0 → 1 slides in along the desk from its from offset (1 → 0 out the same way)"},
-  "paint": {"kind": "progress", "default": 1, "about": "0 → 1 the page paints, block by block (page)"},
-  "run": {"kind": "number", "default": 0, "about": "seconds (drive it linearly): the clock the game, the page's video and the segments move on"},
-  "lit": {"kind": "progress", "default": 0, "about": "0 → 1 a soft warm glow behind the screen"}
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 slides in along the desk from its from offset (1 \u2192 0 out the same way)"
+  },
+  "paint": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the page paints, block by block (page)"
+  },
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "seconds (drive it linearly): the clock the game, the page's video and the segments move on"
+  },
+  "lit": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 a soft warm glow behind the screen"
+  },
+  "gap": {
+   "kind": "number",
+   "default": -1,
+   "about": "(strip) 0 \u2192 1 drive it with the dots: the one nearest gap \u00d7 the lane's length is missing, a hole travelling with them (-1 none)"
+  }
  },
- "code": {"file": "parts/device/device.js"},
- "made": {"by": "hand", "at": 1794808800000}
+ "code": {
+  "file": "parts/device/device.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794808800000
+ }
 }

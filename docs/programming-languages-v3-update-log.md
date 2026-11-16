@@ -108,3 +108,42 @@ chapters 5 and 7); the class card's `err` strip; the stencil's geometry as param
 Checks: still time (no part moving 0–31% per scene, longest 1.8 s); the cut from chapter 3 clean (deps: the only jumps
 left are SC18→SC19 and SC33→SC34, into chapters not yet rebuilt); jumps: the flags left are a blinking red tag (meant),
 and the pan from the matching cells to the stencil (2.4 s, eased); frames at every beat looked at.
+
+## Chapter 5, managed languages (scenes 19–23): `bytecode@managed`
+
+One shot from chapter 4's last frame. Its station is new desk below the two processors (bytecode, the runtimes, the heap,
+Swift's room) and beside the server chip (the requests, Go).
+
+What it shows now:
+- Scene 19: at the stack the stale note slides away, the C++ block recovers, Java, C# and Kotlin tag the managed floor
+  (ringed). Both processors close for good: black lids come down from above the frame, ARM / PHONE and X86 / SERVER
+  engraved. The Java card types the class; `likes++` is outlined and four tiles drop into a tray, BYTECODE: `getfield
+  likes`, `iconst_1`, `iadd`, `putfield likes`. A runtime rises at each chip, the same four tiles fly into both, each
+  turns them into its own chip's cells, 42 and a green tick on both. Minecraft and Android tags; five small chips of
+  different sizes take the same tiles one after another, each ticked.
+- Scene 20: a C card, `free(like);` underlined, "stale note bug" beside it, struck; the Java card turns to four lines
+  with no free (`Video a = new Video();`, `Video b = new Video();`, `feed.add(b);`, `a = null;`) and the C card leaves.
+  Each line runs and drops its object on the HEAP floor, a string from its name tag (a, b, feed); feed's list holds b's
+  video, which holds a comment; as the camera widens the room's other objects are there; the collector (a puck with a
+  coral lens) wakes at the runtime's side of the room and makes a round.
+- Scene 21: `a = null;` runs, a's string sags and goes; light runs from the names along every string, green rings on
+  what it reaches; the collector visits the three objects nothing reaches, each folds into it, its tile left dashed and
+  free; a new object lands in a freed tile; the collector goes to b's video, its ring holds, it turns away.
+- Scene 22: USED, then ROOM at twice it; the collector rounds again while the Java card's running line shows a pause
+  mark; at the server chip requests arrive as dots, one missing (SERVER, 1 MS PAUSE: UNNOTICED); the phone stands, the
+  frame strip ticks 60 / s, the GC bar lies over a slot, DROPPED FRAME, the feed hitches.
+- Scene 23: back at the stack (the phone lies down), Swift and Go tags; Swift's room: the Swift card's four lines run,
+  the object's counter clip goes 1, 2, 1, 0 as the names join and let go, and the object folds at once, no collector;
+  at the server chip the Go card, `go` in orange, a scheduler tag (built at Google): task dots leave the go line for the
+  chip's four core lamps, a trickle then a crowd, TASKS counts to 1,000,000, the lamps light; back to the stack, the
+  managed card (Java, C#, Kotlin, Go, Swift: memory looked after / pauses and more memory).
+
+Built for it: `heap` (the room, names and strings, the collector's marking, sweep, free tiles, the new object, the
+gauge, Swift mode), `bctray` (tiles, runtimes, small chips), `taskdots` (Go's tasks and the counter); the code card's
+`pause`; the lane's request dots with a missing one; the closed chip's `drop`. Inside the closed chips the gates and
+the old traces are switched off as the lids land (they showed through).
+
+Checks: still time 13–37% per scene, longest 2.0 s; the cut from chapter 4 clean (only SC23→SC24 and SC33→SC34 left,
+both into chapters not yet rebuilt); jumps: the flags are inside camera moves (the long trips lengthened to 3 s) and the
+lids' fall; frames at every beat looked at.
+Open: Minecraft has no logo in the board's assets, so its tag is the word alone.

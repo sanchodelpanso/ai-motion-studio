@@ -1,0 +1,65 @@
+{
+ "$name": "taskdots",
+ "about": "Go's tasks (2026-11-16 rebuild, chapter 5, scene 23): each turn of the loop sends a small coral dot from the Go card's go line to one of the chip's core lamps, dealt round them in turn, few at first, then a crowd; a counter plate counts the tasks started.",
+ "size": [
+  200,
+  80
+ ],
+ "params": {
+  "src": {
+   "kind": "list",
+   "default": [
+    0,
+    0
+   ],
+   "about": "[x, z] where the dots leave, from the node"
+  },
+  "dst": {
+   "kind": "list",
+   "default": [],
+   "about": "[[x, y, z], \u2026] the core lamps, from the node"
+  },
+  "plate": {
+   "kind": "list",
+   "default": [
+    0,
+    80
+   ],
+   "about": "[x, z] the counter plate, from the node"
+  },
+  "arc": {
+   "kind": "number",
+   "default": 26,
+   "about": "how high the dots arc on their way"
+  }
+ },
+ "channels": {
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the counter plate comes up"
+  },
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "seconds (drive it linearly): the dots' clock"
+  },
+  "go": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 how many dots are in flight: a trickle, then a crowd"
+  },
+  "count": {
+   "kind": "number",
+   "default": 0,
+   "about": "the number on the plate"
+  }
+ },
+ "code": {
+  "file": "parts/taskdots/taskdots.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794816200000
+ }
+}

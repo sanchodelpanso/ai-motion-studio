@@ -99,7 +99,8 @@ function build(p) {
     U.screen.position.set(W / 2, .06, 0); U.screen.material.depthWrite = false; body.add(U.screen);
     const bw = 24, bh = 13, bd = 14, gap = 40, n = Math.ceil(W / gap) + 1;
     const face = (c, w, h) => { c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(w * .36, h * .24); c.lineTo(w * .36, h * .76); c.lineTo(w * .66, h * .5); c.closePath(); c.fill(); };
-    U.segs = []; for (let i = 0; i < n; i++) { const q = new THREE.Group(); const b = rbox(bw, bh, bd, '#26282c', { r: 3, bevel: .6, side: '#1c1d20' }); q.add(b); const f = ink(bw - 4, bh - 3, face, { ppu: 10 }); f.rotation.x = Math.PI / 2; f.position.set(0, bh / 2, bd / 2 + .05); q.add(f); q.traverse(o => { if (o.isMesh && !o.userData.flat) o.castShadow = true; }); body.add(q); U.segs.push(q); }
+    const dots = show === 'dots';
+    U.segs = []; for (let i = 0; i < n; i++) { const q = new THREE.Group(); if (dots) { const m = new THREE.Mesh(__shared('dvDot', () => new THREE.SphereGeometry(6, 14, 10)), mat('#2a2c30')); m.position.y = 6; q.add(m); } else { const b = rbox(bw, bh, bd, '#26282c', { r: 3, bevel: .6, side: '#1c1d20' }); q.add(b); const f = ink(bw - 4, bh - 3, face, { ppu: 10 }); f.rotation.x = Math.PI / 2; f.position.set(0, bh / 2, bd / 2 + .05); q.add(f); } q.traverse(o => { if (o.isMesh && !o.userData.flat) o.castShadow = true; }); body.add(q); U.segs.push(q); }
     U.lane = { W, gap, n, bw };
     g.userData = U; return g;
   }
@@ -130,8 +131,10 @@ function update(g, p, ch) {
   const on = __dvE(ch.on ?? 1); g.visible = on > .002; U.body.position.set(from[0] * (1 - on), 0, from[1] * (1 - on));
   const t = Math.round(Number(ch.run ?? 0) * 60) / 60, paint = Math.round(__dvC(ch.paint ?? 1) * 60) / 60;
   reink(U.screen, { paint, t, fps: Number(p.fps) || 120, url: p.url || 'youtube.com', a: U.kind === 'strip' ? Math.round(on * 20) / 20 : 1 });
-  if (U.segs) { const { W, gap, n, bw } = U.lane, sp = 38;
+  if (U.segs) { const { W, gap, n, bw } = U.lane, sp = Number(p.speed) || 38, gp = ch.gap ?? -1;
+    // (gap 0 → 1: the one segment nearest gap × the lane's length is missing: a hole travelling with the rest)
+    let miss = -1; if (gp > 0 && gp < 1) { let best = 1e9; U.segs.forEach((q, i) => { const x = ((t * sp / gap + i) % n) * gap, dd = Math.abs(x - gp * W); if (dd < best) { best = dd; miss = i; } }); }
     U.segs.forEach((q, i) => { const x = ((t * sp / gap + i) % n) * gap, e = __dvC(Math.min(x / (bw * 1.1), (W - x) / (bw * 1.1))) * (on > .99 ? 1 : 0);
-      q.visible = e > .02 && x <= W; if (!q.visible) return; const k = __dvE(e); q.position.set(x, 0, 0); q.scale.setScalar(Math.max(.02, k)); }); }
+      q.visible = e > .02 && x <= W && i !== miss; if (!q.visible) return; const k = __dvE(e); q.position.set(x, 0, 0); q.scale.setScalar(Math.max(.02, k)); }); }
   if (U.glowM) { const lit = __dvC(ch.lit ?? 0); U.glowM.material.opacity = lit * .55; U.glowM.visible = lit > .01; }
 }

@@ -29,7 +29,7 @@ function build(p) {
 }
 function update(g, p, ch) {
   const U = g.userData, shut = __clE(ch.shut ?? 1), busy = __clC(ch.busy ?? 0), cores = Math.max(0, ch.cores ?? 0);
-  g.visible = shut > .002; U.pkg.position.y = 320 * (1 - shut);
+  g.visible = shut > .002; U.pkg.position.y = (Number(p.drop) || 320) * (1 - shut);
   U.busy.material.opacity = .15 + .85 * busy; U.busy.visible = busy > .01;
   U.lamps.forEach((m, i) => { const k = __clC(cores - i); m.material.color.set(__clK.LAMP).lerp(new THREE.Color(m.userData.on), Math.round(k * 20) / 20); if (m.material.emissive) m.material.emissive.set(m.userData.on).multiplyScalar(.55 * k); });
 }

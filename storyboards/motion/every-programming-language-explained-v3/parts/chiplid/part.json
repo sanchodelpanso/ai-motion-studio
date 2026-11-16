@@ -1,4 +1,74 @@
-{"$name": "chiplid", "about": "A closed processor (2026-11-16 rebuild): a black package that comes down over an open processor and hides its insides for good, its name engraved large (ARM, X86) with the maker's logo, core lamps along its near edge and a busy lamp. From chapter 5 on a processor is only this.", "size": [620, 530],
- "params": {"name": {"kind": "text", "default": "CPU", "about": "the engraved name"}, "sub": {"kind": "text", "default": "", "about": "a small line under it"}, "logo": {"kind": "text", "default": "", "about": "the maker's logo id"}, "w": {"kind": "number", "default": 620, "about": "width"}, "d": {"kind": "number", "default": 530, "about": "depth"}, "cores": {"kind": "number", "default": 4, "about": "core lamps"}, "coreCols": {"kind": "list", "default": [], "about": "each lamp's colour when lit"}},
- "channels": {"shut": {"kind": "progress", "default": 1, "about": "0 → 1 the package comes down from above and settles"}, "busy": {"kind": "progress", "default": 0, "about": "0 → 1 the busy lamp glows"}, "cores": {"kind": "number", "default": 0, "about": "0 → n core lamps lit, in order"}},
- "code": {"file": "parts/chiplid/chiplid.js"}, "made": {"by": "hand", "at": 1794900100000}}
+{
+ "$name": "chiplid",
+ "about": "A closed processor (2026-11-16 rebuild): a black package that comes down over an open processor and hides its insides for good, its name engraved large (ARM, X86) with the maker's logo, core lamps along its near edge and a busy lamp. From chapter 5 on a processor is only this.",
+ "size": [
+  620,
+  530
+ ],
+ "params": {
+  "name": {
+   "kind": "text",
+   "default": "CPU",
+   "about": "the engraved name"
+  },
+  "sub": {
+   "kind": "text",
+   "default": "",
+   "about": "a small line under it"
+  },
+  "logo": {
+   "kind": "text",
+   "default": "",
+   "about": "the maker's logo id"
+  },
+  "w": {
+   "kind": "number",
+   "default": 620,
+   "about": "width"
+  },
+  "d": {
+   "kind": "number",
+   "default": 530,
+   "about": "depth"
+  },
+  "cores": {
+   "kind": "number",
+   "default": 4,
+   "about": "core lamps"
+  },
+  "coreCols": {
+   "kind": "list",
+   "default": [],
+   "about": "each lamp's colour when lit"
+  },
+  "drop": {
+   "kind": "number",
+   "default": 320,
+   "about": "how high above its place the package starts coming down"
+  }
+ },
+ "channels": {
+  "shut": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the package comes down from above and settles"
+  },
+  "busy": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the busy lamp glows"
+  },
+  "cores": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 \u2192 n core lamps lit, in order"
+  }
+ },
+ "code": {
+  "file": "parts/chiplid/chiplid.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794900100000
+ }
+}
