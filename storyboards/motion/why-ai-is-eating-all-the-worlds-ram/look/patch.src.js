@@ -284,7 +284,7 @@ RAM.stick = (seed) => {
   // (2026-11-16, sheet B3's sticks) bigger chips, four each side of the key notch
   for (let i = 0; i < 8; i++) {
     const x = i < 4 ? -55.8 + i * 14.4 : 10.2 + (i - 4) * 14.4;
-    const c = DS.chip(12.4, 14, 1.1, { pins: 'none', label: 'D5', sub: '16Gb' }); c.position.set(x, T, -3.8); g.add(c);
+    const c = DS.chip(12.4, 14, 1.1, { pins: 'none' }); c.position.set(x, T, -3.8); g.add(c);
   }
   const pw = DS.chip(6, 6, .9, { pins: 'none' }); pw.position.set(0, T, -6); g.add(pw);
   const parts = DS.named(DS.parts(120, 6, 1.4, seed || 5, (x) => Math.abs(x) > 5, 26), 'stick-parts'); parts.position.set(0, T, 6); g.add(parts);

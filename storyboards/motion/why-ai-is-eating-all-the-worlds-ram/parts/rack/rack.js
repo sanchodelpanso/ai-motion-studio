@@ -17,7 +17,7 @@ function __knurl() {
 }
 function build(p) {
   const o = new THREE.Group(), root = DS.named(new THREE.Group(), 'rack'); o.add(root);
-  const postM = new THREE.MeshStandardMaterial({ color: DS.color('graphite.600'), metalness: .8, roughness: .44, bumpMap: __knurl(), bumpScale: 1.4 }), railM = DS.mat('graphite.700', { material: 'alu' });
+  const postM = new THREE.MeshStandardMaterial({ color: '#6f6b66', metalness: .7, roughness: .5, bumpMap: __knurl(), bumpScale: 1.6 }), railM = DS.mat('graphite.700', { material: 'alu' });
   const rod = (a, b, r, mm) => { const m = DS.line(a, b, r * 2, mm); m.castShadow = true; m.userData.flat = false; return m; };
   const slots = [], H = TIER * TIERS + 34, h = RW / 2 + 6;
   const postG = DS.shared(`rackPost${H}`, () => new THREE.CylinderGeometry(4.8, 4.8, H - 3, 20, 1).translate(0, (H - 3) / 2 + 3, 0));

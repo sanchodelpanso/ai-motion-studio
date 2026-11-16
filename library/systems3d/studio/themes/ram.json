@@ -29,7 +29,7 @@
       "contact": { "color": "gold.400", "material": "gold" },
       "ai": { "color": "coral.500" },
       "loss": { "color": "coral.600" },
-      "money": { "color": "#e6bb66", "material": "gold" },
+      "money": { "color": "#e8ad4f", "material": "gold" },
       "tagPaper": { "color": "#f4efe4", "material": "ceramic" },
       "heat": { "color": "amber.500", "material": "glow" },
       "tech": { "color": "cyan.400", "material": "glow" },
