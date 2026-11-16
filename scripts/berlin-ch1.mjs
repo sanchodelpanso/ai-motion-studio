@@ -9,6 +9,7 @@
 //   node scripts/berlin-ch1.mjs gen [asset…]       generate the props through the API (each kept as an asset)
 //   node scripts/berlin-ch1.mjs write              write the take (box@collage, span: the chapter) and play it
 //   node scripts/berlin-ch1.mjs frames [t…]        draw it at moments (seconds into the chapter) → renders/berlin/ch1
+//   node scripts/berlin-ch1.mjs sfx                move the scenes' sound cues onto their words
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
@@ -68,8 +69,25 @@ async function gen(ids) {
   }
 }
 
+// the scenes' sound cues moved onto their words (berlin-ch1-take.mjs sfxPlan), each scene one edit of the plan
+async function sfx() {
+  const plan = (await import('./berlin-ch1-take.mjs')).sfxPlan({ ROOT, BOARD, CHAPTER });
+  let doc = await call('GET', '');
+  for (const [id, times] of Object.entries(plan)) {
+    const s = doc.scenes.find(x => x.id === id), cues = s.sfx ?? [];
+    if (cues.length !== times.length) throw new Error(`${id}: ${cues.length} cues, ${times.length} times`);
+    const next = cues.map((c, i) => [+(times[i] - s.start).toFixed(2), c[1], ...(c[2] ? [c[2]] : [])]);
+    if (next.some((c, i) => i && c[0] < next[i - 1][0])) throw new Error(`${id}: the times fall out of the cues' order`);
+    if (next.every((c, i) => c[0] === cues[i][0])) { console.log(`${id}: already on its words`); continue; }
+    doc = await call('POST', '/edit', { revision: doc.review?.revision ?? 0, scene: id, edit: { sfx: next }, note: 'Sound effects moved onto their words (they all sat at the scene\'s first second).' });
+    doc = doc.doc ?? await call('GET', '');
+    console.log(`${id}: ${next.map(c => `${c[0]}s ${c[1].slice(0, 28)}`).join(' · ')}`);
+  }
+}
+
 const [cmd, ...args] = process.argv.slice(2);
 if (cmd === 'gen') await gen(args);
+else if (cmd === 'sfx') await sfx();
 else if (cmd === 'write') (await import('./berlin-ch1-take.mjs')).write({ readGraph, writeGraph, DIR, MY, BOARD, KEY, CHAPTER, LOOK3D, ROOT });
 else if (cmd === 'frames') (await import('./berlin-ch1-take.mjs')).frames({ API, BOARD, KEY, OUT, times: args.map(Number) });
-else console.log('node scripts/berlin-ch1.mjs gen [asset…] · write · frames [t…]');
+else console.log('node scripts/berlin-ch1.mjs gen [asset…] · write · frames [t…] · sfx');

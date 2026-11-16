@@ -4,6 +4,24 @@
 opening). One continuous shot, take `box@collage`, all seven scenes, 0–117 s. Scripts: `scripts/berlin-ch1.mjs`
 (props, write, frames) and `scripts/berlin-ch1-take.mjs` (layout, timing, camera, the look turn, the subtitles).
 
+**Third pass (2026-11-16/17, the creator: "make box real 3d with textures… website is scrolled on laptop not on paper…
+light as spotlight so it feels more intriguing"; Faminsky's frames added to the berlin and crimea folders)**
+- The box is built in 3D (part `box3d`): board walls and floor with thickness under a CC0 scan of cardboard (ambientCG
+  Cardboard004, colour and normal maps in the board's Textures folder, drawn greyer), a lid hinged at the back, four rows
+  of upright envelopes behind board partitions, manila divider cards pencilled with month and year, a typed label. It
+  drops shut, SOLD lands on its lid, and on "Inside" the lid swings up out of the frame as the camera goes down into the
+  rows. The autobiography's box is the same part, open.
+- Both web pages are on a laptop's screen (part `laptop`, a generic silver laptop of about 2016, no maker's mark): the
+  auction's feed scrolls on the screen and the pointer clicks the lot; the search is typed on the screen and 0 RESULTS
+  is stamped across it. The camera goes down to each screen and looks at it square on.
+- The light is one warm spot over the station the camera is at, a soft-edged pool with the desk falling into a cool
+  shade round it; it slides to the next station as the camera travels and leans partway toward what the camera looks at.
+- Every photo of "his" frames is now Valery Faminsky's own (the board's berlin and crimea folders): his ruined Reichstag
+  answers Khaldei's staged flag at the open and again at the end; Crimea frames lie at the Crimean end of the route,
+  Berlin frames at the Berlin end.
+- The sound effects play on their words. The second cut's script tags had left all 24 at their scene's first second
+  (`node scripts/berlin-ch1.mjs sfx` places them).
+
 **What changed from the first cut**
 - The script opens on the contrast (the staged Reichstag flag, then his raw frames) and rewinds to 2016. The sale
   and "amateur's leftovers" lines are cut. The diary line no longer repeats "never meant to be at the front", which
@@ -25,14 +43,14 @@ opening). One continuous shot, take `box@collage`, all seven scenes, 0–117 s. 
 | 8.3 | and printed in Soviet history books for generations. | It lifts away; Soviet textbook pages with the same picture drop one on another (subtitle: History of the USSR). |
 | 11.3 | And this is how it looked to a man who was never meant to be at the front. | His raw frames slam down, one on each beat. |
 | 15.1 | For seventy-one years, nobody saw these pictures. Nobody even knew his name. | A kraft envelope slides over them; a blank tag with a "?". |
-| 19.9 | Then, in 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow, and one listing stopped him. | The camera whips across the desk to the printed auction page; MOSCOW · 2016; Bondar's tag; the feed flicks and stops on the lot. |
-| 30.5 | Someone was selling nearly five hundred negatives from the Second World War. | The camera closes on the lot; "≈ 500 шт." ringed; subtitle with the translation. |
+| 19.9 | Then, in 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow, and one listing stopped him. | The camera whips across the desk to a laptop; MOSCOW · 2016; Bondar's tag; down to the screen, where the feed flicks and stops; the pointer clicks the lot. |
+| 30.5 | Someone was selling nearly five hundred negatives from the Second World War. | Close on the screen; "≈ 500 шт." ringed; subtitle with the translation. |
 | 34.8 | No prints, no postcards. These were the original strips of thirty-five millimeter film. | A print and a postcard flick in and are swept away; a lightbox switches on and the strip slides onto it; the camera goes down to it. |
 | 40.5 | The seller gave the photographer's name: Valery Faminsky. Bondar knew Soviet war photography inside out, and he had never heard it. | The name tag; the war photographers he knew fan out; the name ringed, a "?". |
-| 48.6 | So he typed it into Google. Nothing. No article, no exhibition, not one photograph. | The search page; the name typed; 0 RESULTS; then three quick searches, each empty. |
+| 48.6 | So he typed it into Google. Nothing. No article, no exhibition, not one photograph. | A laptop slides in; down to its screen: the name typed into Google, nothing, 0 RESULTS stamped across the screen; three quick searches, each empty. |
 | 55.9 | How does a man shoot nearly five hundred frames of a world war and leave no trace at all? | A strip of his frames beside the empty search; a print with only a "?". |
-| 61.5 | Bondar met the sellers and bought the whole archive on the spot. | Bondar's tag; the box drops; SOLD. The music stops; the lid and paper rustle. |
-| 65.8 | Inside stood rows of small paper envelopes. | The camera pushes into the box. |
+| 61.5 | Bondar met the sellers and bought the whole archive on the spot. | Bondar's tag; the 3D box drops shut; SOLD on its lid. The music stops. |
+| 65.8 | Inside stood rows of small paper envelopes. | The lid swings open (lid and paper rustle); the camera goes down into the rows of envelopes and divider tabs. |
 | 68.6 | Then he put the envelopes under a magnifying glass. | A second lightbox lights a strip of negatives; the glass glides along it, the frames turning positive inside its lens. |
 | 71.5 | Each frame had been cut from its roll by hand, wrapped in acid-free paper, captioned in handwriting, | A single cut frame; the envelope; the camera goes close as the caption writes itself (subtitle: Berlin, May 1945 · Reichstag). |
 | 77.8 | and paired with a tiny contact print, a positive no bigger than the negative itself. | The contact print beside the frame; two red lines carry its width across. |
@@ -44,7 +62,7 @@ opening). One continuous shot, take `box@collage`, all seven scenes, 0–117 s. 
 
 **Open questions for the creator**
 - The typed autobiography, the envelope caption and the asking price are illustrative, not the real documents.
-- The prints are the board's May 1945 photos (Wikimedia), standing in for Faminsky's frames. The flag photo is
-  Khaldei's (public domain on Commons).
+- The prints are Faminsky's own frames (the berlin and crimea folders). The flag photo is Khaldei's (public domain on
+  Commons). The divider tabs' months are illustrative.
 - The route is drawn by eye on a generated map: illustrative, not his exact path.
 - No real photo of Faminsky is used; the review suggested opening the glasses beat on one.

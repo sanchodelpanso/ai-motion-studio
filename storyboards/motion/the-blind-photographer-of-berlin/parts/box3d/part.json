@@ -1,0 +1,32 @@
+{
+ "$name": "box3d",
+ "about": "An archive box built in 3D: board walls and floor with thickness under a CC0 cardboard scan, a lid hinged at the back that swings open, rows of small envelopes standing inside with pencilled divider tabs, a typed label, a stamp on the lid.",
+ "size": [470,330],
+ "params": {
+  "w": {"kind":"number","default":470,"about":"outer width, mm"},
+  "depth": {"kind":"number","default":0.7,"about":"depth over width"},
+  "height": {"kind":"number","default":0.26,"about":"height over width"},
+  "t": {"kind":"number","default":4,"about":"the board, mm"},
+  "rows": {"kind":"number","default":4,"about":"rows of envelopes across"},
+  "tex": {"kind":"text","default":"","about":"the cardboard scan's colour (asset)"},
+  "nrm": {"kind":"text","default":"","about":"its normal map (asset)"},
+  "tile": {"kind":"number","default":620,"about":"mm one tile of the scan covers"},
+  "sat": {"kind":"number","default":0.55,"about":"the scan's colour, under 1 greyer"},
+  "tint": {"kind":"text","default":"#d9cfc0","about":"laid over it"},
+  "openDeg": {"kind":"number","default":112,"about":"the lid open, degrees"},
+  "label": {"kind":"list","default":[],"about":"typed lines on the front label"},
+  "tabs": {"kind":"list","default":[],"about":"what the divider tabs say, in turn"},
+  "captions": {"kind":"list","default":[],"about":"each row's front envelope"},
+  "stamp": {"kind":"list","default":[],"about":"[text, sub, u, v, rotation°, px, colour] on the lid"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[-1100,0],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "open": {"kind":"number","default":1,"about":"the lid, 0 shut → 1 open"},
+  "stamp": {"kind":"number","default":1,"about":"the stamp lands"}
+ },
+ "code": {"file":"parts/box3d/box3d.js"},
+ "made": {"by":"hand","at":1794870242477}
+}

@@ -5260,6 +5260,1525 @@
         "at": 1794577927269,
         "cost": 2.1340346
       }
+    },
+    {
+      "n": 1,
+      "parent": 0,
+      "at": 1794866612745,
+      "author": "creator",
+      "note": "Chapter 1 review: open on the contrast (the staged flag, then his frames), rewind to 2016; cut the sale and the \"amateur\" lines; the diary line no longer repeats the hook.",
+      "scenes": [
+        "listing"
+      ],
+      "changes": [
+        {
+          "scene": "listing",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pn5k5ge",
+              "pause": "Hold",
+              "seconds": 1.5
+            },
+            {
+              "id": "pzr50vt",
+              "say": "In 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow when one listing stopped him."
+            },
+            {
+              "id": "p6jp77x",
+              "say": "Someone was selling nearly five hundred negatives from the Second World War."
+            },
+            {
+              "id": "pd43q74",
+              "say": "No prints, no postcards."
+            },
+            {
+              "id": "pi98owb",
+              "say": "These were the original strips of thirty-five millimeter film."
+            }
+          ],
+          "after": [
+            {
+              "id": "pn5k5ge",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "pzr50vt",
+              "say": "This is how the end of the Second World War was meant to look."
+            },
+            {
+              "id": "prwg4sx",
+              "say": "A red flag over the Reichstag: staged, retouched, and printed in Soviet history books for generations."
+            },
+            {
+              "id": "pyzqbho",
+              "say": "And this is how it looked to a man who was never meant to be at the front."
+            },
+            {
+              "id": "pb1mm41",
+              "say": "For seventy-one years, nobody saw these pictures."
+            },
+            {
+              "id": "pmrtbd4",
+              "say": "Nobody even knew his name."
+            },
+            {
+              "id": "pd36s37",
+              "say": "Then, in 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow, and one listing stopped him."
+            },
+            {
+              "id": "p6jp77x",
+              "say": "Someone was selling nearly five hundred negatives from the Second World War."
+            },
+            {
+              "id": "pd43q74",
+              "say": "No prints, no postcards."
+            },
+            {
+              "id": "pi98owb",
+              "say": "These were the original strips of thirty-five millimeter film."
+            }
+          ]
+        },
+        {
+          "scene": "listing",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "auction",
+                "type": "browser",
+                "about": "an online auction page in Moscow in 2016: one lot of old photographic film with its thumbnail, a price and a bid button"
+              },
+              {
+                "id": "strip",
+                "type": "negative",
+                "about": "a strip from the lot, wartime frames on 35 mm film, dark until held to the light"
+              },
+              {
+                "id": "lot",
+                "type": "tag",
+                "about": "the size of the lot",
+                "params": {
+                  "text": "≈ 500 negatives",
+                  "to": "auction"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "auction",
+                "verb": "enter",
+                "part": "pzr50vt",
+                "word": 0
+              },
+              {
+                "target": "strip",
+                "verb": "enter",
+                "part": "p6jp77x",
+                "word": 0
+              },
+              {
+                "target": "lot",
+                "verb": "enter",
+                "part": "p6jp77x",
+                "word": 7
+              },
+              {
+                "target": "strip",
+                "verb": "drive",
+                "channel": "lit",
+                "part": "pi98owb",
+                "word": 0
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "auction",
+                "type": "browser",
+                "about": "an online auction page in Moscow in 2016: one lot of old photographic film with its thumbnail, a price and a bid button"
+              },
+              {
+                "id": "strip",
+                "type": "negative",
+                "about": "a strip from the lot, wartime frames on 35 mm film, dark until held to the light"
+              },
+              {
+                "id": "lot",
+                "type": "tag",
+                "about": "the size of the lot",
+                "params": {
+                  "text": "≈ 500 negatives",
+                  "to": "auction"
+                }
+              }
+            ],
+            "clips": []
+          }
+        },
+        {
+          "scene": "listing",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "the shutter click of an old rangefinder camera",
+              {
+                "part": "pn5k5ge"
+              }
+            ]
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "parent": 1,
+      "at": 1794866612759,
+      "author": "creator",
+      "note": "Chapter 1 review: open on the contrast (the staged flag, then his frames), rewind to 2016; cut the sale and the \"amateur\" lines; the diary line no longer repeats the hook.",
+      "scenes": [
+        "bought"
+      ],
+      "changes": [
+        {
+          "scene": "bought",
+          "field": "narration",
+          "before": [
+            {
+              "id": "piy5qq6",
+              "say": "Out of curiosity, and despite a steep asking price, Bondar met the sellers, looked through the box, and bought the whole archive on the spot."
+            },
+            {
+              "id": "pl8obrf",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p5mlaz9",
+              "say": "Inside stood rows of small paper envelopes."
+            }
+          ],
+          "after": [
+            {
+              "id": "piy5qq6",
+              "say": "Bondar met the sellers and bought the whole archive on the spot."
+            },
+            {
+              "id": "pl8obrf",
+              "pause": "Hold",
+              "seconds": 1
+            },
+            {
+              "id": "p5mlaz9",
+              "say": "Inside stood rows of small paper envelopes."
+            }
+          ]
+        },
+        {
+          "scene": "bought",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the sellers' carton, closed, then its lid lifted on rows of small paper envelopes"
+              }
+            ],
+            "clips": [
+              {
+                "target": "box",
+                "verb": "enter",
+                "part": "piy5qq6",
+                "word": 0
+              },
+              {
+                "target": "box",
+                "verb": "drive",
+                "channel": "open",
+                "part": "pl8obrf",
+                "word": 0
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the sellers' carton, closed, then its lid lifted on rows of small paper envelopes"
+              }
+            ],
+            "clips": []
+          }
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "parent": 2,
+      "at": 1794866612774,
+      "author": "creator",
+      "note": "Chapter 1 review: open on the contrast (the staged flag, then his frames), rewind to 2016; cut the sale and the \"amateur\" lines; the diary line no longer repeats the hook.",
+      "scenes": [
+        "envelope"
+      ],
+      "changes": [
+        {
+          "scene": "envelope",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pz2t5jf",
+              "say": "A name nobody knows, a box sold online."
+            },
+            {
+              "id": "psqtp97",
+              "say": "It sounds like an amateur's leftovers."
+            },
+            {
+              "id": "pgdehsp",
+              "say": "Then Bondar put the envelopes under a magnifying glass."
+            },
+            {
+              "id": "puk96js",
+              "say": "Each frame had been cut from its roll by hand, wrapped in acid-free paper, captioned in handwriting, and paired with a tiny contact print, a positive no bigger than the negative itself."
+            },
+            {
+              "id": "pkeqqn3",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pz2t5jf",
+              "say": "Then he put the envelopes under a magnifying glass."
+            },
+            {
+              "id": "puk96js",
+              "say": "Each frame had been cut from its roll by hand, wrapped in acid-free paper, captioned in handwriting, and paired with a tiny contact print, a positive no bigger than the negative itself."
+            },
+            {
+              "id": "pkeqqn3",
+              "pause": "Hold",
+              "seconds": 1
+            }
+          ]
+        },
+        {
+          "scene": "envelope",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the open box of envelopes"
+              },
+              {
+                "id": "env",
+                "type": "envelope",
+                "about": "one envelope from the box, a handwritten caption on its face, holding a single hand-cut frame and its thumbnail contact print"
+              },
+              {
+                "id": "loupe",
+                "type": "focus",
+                "about": "the magnifying glass held over the envelope",
+                "params": {
+                  "to": "env"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "env",
+                "verb": "enter",
+                "part": "pgdehsp",
+                "word": 0
+              },
+              {
+                "target": "loupe",
+                "verb": "enter",
+                "part": "pgdehsp",
+                "word": 5
+              },
+              {
+                "target": "env",
+                "verb": "drive",
+                "channel": "open",
+                "part": "puk96js",
+                "word": 0
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the open box of envelopes"
+              },
+              {
+                "id": "env",
+                "type": "envelope",
+                "about": "one envelope from the box, a handwritten caption on its face, holding a single hand-cut frame and its thumbnail contact print"
+              },
+              {
+                "id": "loupe",
+                "type": "focus",
+                "about": "the magnifying glass held over the envelope",
+                "params": {
+                  "to": "env"
+                }
+              }
+            ],
+            "clips": []
+          }
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "parent": 3,
+      "at": 1794866612786,
+      "author": "creator",
+      "note": "Chapter 1 review: open on the contrast (the staged flag, then his frames), rewind to 2016; cut the sale and the \"amateur\" lines; the diary line no longer repeats the hook.",
+      "scenes": [
+        "diary"
+      ],
+      "changes": [
+        {
+          "scene": "diary",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pk0ndnw",
+              "say": "What the envelopes held was an uncensored diary in pictures of the last days of the war in Europe, kept by a man who was never meant to be at the front at all."
+            },
+            {
+              "id": "pm3o0m1",
+              "pause": "Hold",
+              "seconds": 2.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pk0ndnw",
+              "say": "What the envelopes held was an uncensored diary in pictures: the last days of the war in Europe, from Crimea to Berlin."
+            },
+            {
+              "id": "pm3o0m1",
+              "pause": "Hold",
+              "seconds": 1.5
+            }
+          ]
+        },
+        {
+          "scene": "diary",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "burn",
+                "type": "print",
+                "about": "Berlin, 1945: a street of burning ruins"
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "Friedrichstrasse: medics lifting a wounded soldier on a blanket from a horse-drawn cart"
+              },
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "wounded soldiers on small carts pulled by teams of dogs"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "German women clearing rubble near the Reichstag, May 1945"
+              }
+            ],
+            "clips": [
+              {
+                "target": "burn",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 0
+              },
+              {
+                "target": "blanket",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 10
+              },
+              {
+                "target": "dogs",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 19
+              },
+              {
+                "target": "rubble",
+                "verb": "enter",
+                "part": "pk0ndnw",
+                "word": 33,
+                "end": true
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "burn",
+                "type": "print",
+                "about": "Berlin, 1945: a street of burning ruins"
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "Friedrichstrasse: medics lifting a wounded soldier on a blanket from a horse-drawn cart"
+              },
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "wounded soldiers on small carts pulled by teams of dogs"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "German women clearing rubble near the Reichstag, May 1945"
+              }
+            ],
+            "clips": []
+          }
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "parent": 4,
+      "at": 1794867544957,
+      "author": "creator",
+      "note": "Chapter 1 review: sound cues on their words (clicks, typing, stamps, the box opening, the typewriter, the pen, the glasses).",
+      "scenes": [
+        "listing"
+      ],
+      "changes": [
+        {
+          "scene": "listing",
+          "field": "sfx",
+          "before": [],
+          "after": [
+            [
+              0,
+              "the shutter click of an old rangefinder camera",
+              {
+                "part": "pzr50vt"
+              }
+            ],
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "prwg4sx"
+              }
+            ],
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "prwg4sx"
+              }
+            ],
+            [
+              0,
+              "old photographs slapped down one after another on a wooden desk",
+              {
+                "part": "pyzqbho"
+              }
+            ],
+            [
+              0,
+              "a large paper envelope sliding across a desk",
+              {
+                "part": "pb1mm41"
+              }
+            ],
+            [
+              0,
+              "a fast whoosh",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              0,
+              "a mouse wheel scrolling in quick notched clicks",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              0,
+              "a single crisp mouse click",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              0,
+              "a light table switching on, a click and a soft fluorescent hum",
+              {
+                "part": "pi98owb"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "parent": 5,
+      "at": 1794867544969,
+      "author": "creator",
+      "note": "Chapter 1 review: sound cues on their words (clicks, typing, stamps, the box opening, the typewriter, the pen, the glasses).",
+      "scenes": [
+        "no-trace"
+      ],
+      "changes": [
+        {
+          "scene": "no-trace",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "auction",
+                "type": "browser",
+                "about": "the auction page with the lot of negatives"
+              },
+              {
+                "id": "name",
+                "type": "tag",
+                "about": "the photographer's name as the seller gave it",
+                "params": {
+                  "text": "Valery Faminsky",
+                  "to": "auction"
+                }
+              },
+              {
+                "id": "search",
+                "type": "browser",
+                "about": "Google's search page in its own colours, the name going into the search box, the results area blank"
+              },
+              {
+                "id": "zero",
+                "type": "text",
+                "about": "what the search returned",
+                "params": {
+                  "text": "0 results"
+                }
+              }
+            ],
+            "clips": [
+              {
+                "target": "name",
+                "verb": "enter",
+                "part": "pc3av00",
+                "word": 5
+              },
+              {
+                "target": "search",
+                "verb": "enter",
+                "part": "peydlvn",
+                "word": 0
+              },
+              {
+                "target": "search",
+                "verb": "drive",
+                "channel": "typed",
+                "part": "pypgqf5",
+                "word": 0
+              },
+              {
+                "target": "zero",
+                "verb": "enter",
+                "part": "pc02jq7",
+                "word": 0
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "auction",
+                "type": "browser",
+                "about": "the auction page with the lot of negatives"
+              },
+              {
+                "id": "name",
+                "type": "tag",
+                "about": "the photographer's name as the seller gave it",
+                "params": {
+                  "text": "Valery Faminsky",
+                  "to": "auction"
+                }
+              },
+              {
+                "id": "search",
+                "type": "browser",
+                "about": "Google's search page in its own colours, the name going into the search box, the results area blank"
+              },
+              {
+                "id": "zero",
+                "type": "text",
+                "about": "what the search returned",
+                "params": {
+                  "text": "0 results"
+                }
+              }
+            ],
+            "clips": []
+          }
+        },
+        {
+          "scene": "no-trace",
+          "field": "sfx",
+          "before": [],
+          "after": [
+            [
+              0,
+              "fast typing on an old computer keyboard",
+              {
+                "part": "peydlvn"
+              }
+            ],
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "pc02jq7"
+              }
+            ],
+            [
+              0,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ],
+            [
+              0,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ],
+            [
+              0,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "parent": 6,
+      "at": 1794867544982,
+      "author": "creator",
+      "note": "Chapter 1 review: sound cues on their words (clicks, typing, stamps, the box opening, the typewriter, the pen, the glasses).",
+      "scenes": [
+        "bought"
+      ],
+      "changes": [
+        {
+          "scene": "bought",
+          "field": "sfx",
+          "before": [],
+          "after": [
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "piy5qq6"
+              }
+            ],
+            [
+              0,
+              "a cardboard box lid lifted and dry paper envelopes rustling",
+              {
+                "part": "piy5qq6",
+                "at": "end"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "parent": 7,
+      "at": 1794867544993,
+      "author": "creator",
+      "note": "Chapter 1 review: sound cues on their words (clicks, typing, stamps, the box opening, the typewriter, the pen, the glasses).",
+      "scenes": [
+        "envelope"
+      ],
+      "changes": [
+        {
+          "scene": "envelope",
+          "field": "sfx",
+          "before": [],
+          "after": [
+            [
+              0,
+              "a light table switching on with a soft click",
+              {
+                "part": "pz2t5jf"
+              }
+            ],
+            [
+              0,
+              "a pencil writing quickly on paper",
+              {
+                "part": "puk96js"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "parent": 8,
+      "at": 1794867545004,
+      "author": "creator",
+      "note": "Chapter 1 review: sound cues on their words (clicks, typing, stamps, the box opening, the typewriter, the pen, the glasses).",
+      "scenes": [
+        "autobiography"
+      ],
+      "changes": [
+        {
+          "scene": "autobiography",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the open box, emptied down to its bottom layer"
+              },
+              {
+                "id": "env",
+                "type": "envelope",
+                "about": "the opened envelope with its negative and contact print out"
+              },
+              {
+                "id": "memoir",
+                "type": "document",
+                "about": "the typewritten autobiography from the bottom of the box, Faminsky's signature at its foot"
+              }
+            ],
+            "clips": [
+              {
+                "target": "memoir",
+                "verb": "enter",
+                "part": "pmk4up9",
+                "word": 0
+              },
+              {
+                "target": "memoir",
+                "verb": "drive",
+                "channel": "signed",
+                "part": "pmk4up9",
+                "word": 10
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "box",
+                "type": "box",
+                "about": "the open box, emptied down to its bottom layer"
+              },
+              {
+                "id": "env",
+                "type": "envelope",
+                "about": "the opened envelope with its negative and contact print out"
+              },
+              {
+                "id": "memoir",
+                "type": "document",
+                "about": "the typewritten autobiography from the bottom of the box, Faminsky's signature at its foot"
+              }
+            ],
+            "clips": []
+          }
+        },
+        {
+          "scene": "autobiography",
+          "field": "sfx",
+          "before": [],
+          "after": [
+            [
+              0,
+              "an old manual typewriter typing a line",
+              {
+                "part": "pmk4up9"
+              }
+            ],
+            [
+              0,
+              "a fountain pen signing a name on paper",
+              {
+                "part": "pmk4up9"
+              }
+            ],
+            [
+              0,
+              "a handful of photographs tossed onto a desk",
+              {
+                "part": "p2vq6o9"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "parent": 9,
+      "at": 1794867545015,
+      "author": "creator",
+      "note": "Chapter 1 review: sound cues on their words (clicks, typing, stamps, the box opening, the typewriter, the pen, the glasses).",
+      "scenes": [
+        "diary"
+      ],
+      "changes": [
+        {
+          "scene": "diary",
+          "field": "sfx",
+          "before": [],
+          "after": [
+            [
+              0,
+              "a marker pen drawing a long line on paper",
+              {
+                "part": "pk0ndnw"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "parent": 10,
+      "at": 1794867545024,
+      "author": "creator",
+      "note": "Chapter 1 review: sound cues on their words (clicks, typing, stamps, the box opening, the typewriter, the pen, the glasses).",
+      "scenes": [
+        "unlike-textbooks"
+      ],
+      "changes": [
+        {
+          "scene": "unlike-textbooks",
+          "field": "draft",
+          "before": {
+            "nodes": [
+              {
+                "id": "burn",
+                "type": "print",
+                "about": "Berlin, 1945: a street of burning ruins"
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "Friedrichstrasse: medics lifting a wounded soldier on a blanket"
+              },
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "wounded soldiers on carts pulled by dogs"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "German women clearing rubble near the Reichstag"
+              },
+              {
+                "id": "paper",
+                "type": "newspaper",
+                "about": "a wartime Soviet front page under the Pravda masthead, its one picture a posed, clean, triumphant soldier: the official kind of image"
+              },
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "Faminsky's thick-lensed glasses, the thing the answer starts from"
+              }
+            ],
+            "clips": [
+              {
+                "target": "paper",
+                "verb": "enter",
+                "part": "pnnxynm",
+                "word": 6
+              },
+              {
+                "target": "specs",
+                "verb": "enter",
+                "part": "plh8vc1",
+                "word": 17
+              }
+            ]
+          },
+          "after": {
+            "nodes": [
+              {
+                "id": "burn",
+                "type": "print",
+                "about": "Berlin, 1945: a street of burning ruins"
+              },
+              {
+                "id": "blanket",
+                "type": "print",
+                "about": "Friedrichstrasse: medics lifting a wounded soldier on a blanket"
+              },
+              {
+                "id": "dogs",
+                "type": "print",
+                "about": "wounded soldiers on carts pulled by dogs"
+              },
+              {
+                "id": "rubble",
+                "type": "print",
+                "about": "German women clearing rubble near the Reichstag"
+              },
+              {
+                "id": "paper",
+                "type": "newspaper",
+                "about": "a wartime Soviet front page under the Pravda masthead, its one picture a posed, clean, triumphant soldier: the official kind of image"
+              },
+              {
+                "id": "specs",
+                "type": "glasses",
+                "about": "Faminsky's thick-lensed glasses, the thing the answer starts from"
+              }
+            ],
+            "clips": []
+          }
+        },
+        {
+          "scene": "unlike-textbooks",
+          "field": "sfx",
+          "before": [],
+          "after": [
+            [
+              0,
+              "a photograph swished across paper",
+              {
+                "part": "pnnxynm"
+              }
+            ],
+            [
+              0,
+              "a pair of glasses set down on a desk",
+              {
+                "part": "plh8vc1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "parent": 11,
+      "at": 1794870738443,
+      "author": "creator",
+      "note": "Sound effects moved onto their words (they all sat at the scene's first second).",
+      "scenes": [
+        "listing"
+      ],
+      "changes": [
+        {
+          "scene": "listing",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "the shutter click of an old rangefinder camera",
+              {
+                "part": "pzr50vt"
+              }
+            ],
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "prwg4sx"
+              }
+            ],
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "prwg4sx"
+              }
+            ],
+            [
+              0,
+              "old photographs slapped down one after another on a wooden desk",
+              {
+                "part": "pyzqbho"
+              }
+            ],
+            [
+              0,
+              "a large paper envelope sliding across a desk",
+              {
+                "part": "pb1mm41"
+              }
+            ],
+            [
+              0,
+              "a fast whoosh",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              0,
+              "a mouse wheel scrolling in quick notched clicks",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              0,
+              "a single crisp mouse click",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              0,
+              "a light table switching on, a click and a soft fluorescent hum",
+              {
+                "part": "pi98owb"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0.9,
+              "the shutter click of an old rangefinder camera",
+              {
+                "part": "pzr50vt"
+              }
+            ],
+            [
+              6.9,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "prwg4sx"
+              }
+            ],
+            [
+              7.6,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "prwg4sx"
+              }
+            ],
+            [
+              11.3,
+              "old photographs slapped down one after another on a wooden desk",
+              {
+                "part": "pyzqbho"
+              }
+            ],
+            [
+              16.2,
+              "a large paper envelope sliding across a desk",
+              {
+                "part": "pb1mm41"
+              }
+            ],
+            [
+              20,
+              "a fast whoosh",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              25.9,
+              "a mouse wheel scrolling in quick notched clicks",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              29.6,
+              "a single crisp mouse click",
+              {
+                "part": "pd36s37"
+              }
+            ],
+            [
+              37.1,
+              "a light table switching on, a click and a soft fluorescent hum",
+              {
+                "part": "pi98owb"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "parent": 12,
+      "at": 1794870738456,
+      "author": "creator",
+      "note": "Sound effects moved onto their words (they all sat at the scene's first second).",
+      "scenes": [
+        "no-trace"
+      ],
+      "changes": [
+        {
+          "scene": "no-trace",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "fast typing on an old computer keyboard",
+              {
+                "part": "peydlvn"
+              }
+            ],
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "pc02jq7"
+              }
+            ],
+            [
+              0,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ],
+            [
+              0,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ],
+            [
+              0,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ]
+          ],
+          "after": [
+            [
+              8.5,
+              "fast typing on an old computer keyboard",
+              {
+                "part": "peydlvn"
+              }
+            ],
+            [
+              10.6,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "pc02jq7"
+              }
+            ],
+            [
+              11.2,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ],
+            [
+              12.1,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ],
+            [
+              13.2,
+              "quick typing and an enter key",
+              {
+                "part": "pnjxluo"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "parent": 13,
+      "at": 1794870738471,
+      "author": "creator",
+      "note": "Sound effects moved onto their words (they all sat at the scene's first second).",
+      "scenes": [
+        "bought"
+      ],
+      "changes": [
+        {
+          "scene": "bought",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "piy5qq6"
+              }
+            ],
+            [
+              0,
+              "a cardboard box lid lifted and dry paper envelopes rustling",
+              {
+                "part": "piy5qq6",
+                "at": "end"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2.8,
+              "a rubber stamp thumped hard on paper",
+              {
+                "part": "piy5qq6"
+              }
+            ],
+            [
+              4.1,
+              "a cardboard box lid lifted and dry paper envelopes rustling",
+              {
+                "part": "piy5qq6",
+                "at": "end"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "parent": 14,
+      "at": 1794870738480,
+      "author": "creator",
+      "note": "Sound effects moved onto their words (they all sat at the scene's first second).",
+      "scenes": [
+        "envelope"
+      ],
+      "changes": [
+        {
+          "scene": "envelope",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "a light table switching on with a soft click",
+              {
+                "part": "pz2t5jf"
+              }
+            ],
+            [
+              0,
+              "a pencil writing quickly on paper",
+              {
+                "part": "puk96js"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0.2,
+              "a light table switching on with a soft click",
+              {
+                "part": "pz2t5jf"
+              }
+            ],
+            [
+              7.7,
+              "a pencil writing quickly on paper",
+              {
+                "part": "puk96js"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "parent": 15,
+      "at": 1794870738490,
+      "author": "creator",
+      "note": "Sound effects moved onto their words (they all sat at the scene's first second).",
+      "scenes": [
+        "autobiography"
+      ],
+      "changes": [
+        {
+          "scene": "autobiography",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "an old manual typewriter typing a line",
+              {
+                "part": "pmk4up9"
+              }
+            ],
+            [
+              0,
+              "a fountain pen signing a name on paper",
+              {
+                "part": "pmk4up9"
+              }
+            ],
+            [
+              0,
+              "a handful of photographs tossed onto a desk",
+              {
+                "part": "p2vq6o9"
+              }
+            ]
+          ],
+          "after": [
+            [
+              1.5,
+              "an old manual typewriter typing a line",
+              {
+                "part": "pmk4up9"
+              }
+            ],
+            [
+              3.4,
+              "a fountain pen signing a name on paper",
+              {
+                "part": "pmk4up9"
+              }
+            ],
+            [
+              6.6,
+              "a handful of photographs tossed onto a desk",
+              {
+                "part": "p2vq6o9"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "parent": 16,
+      "at": 1794870738500,
+      "author": "creator",
+      "note": "Sound effects moved onto their words (they all sat at the scene's first second).",
+      "scenes": [
+        "diary"
+      ],
+      "changes": [
+        {
+          "scene": "diary",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "a marker pen drawing a long line on paper",
+              {
+                "part": "pk0ndnw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              5.9,
+              "a marker pen drawing a long line on paper",
+              {
+                "part": "pk0ndnw"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "parent": 17,
+      "at": 1794870738509,
+      "author": "creator",
+      "note": "Sound effects moved onto their words (they all sat at the scene's first second).",
+      "scenes": [
+        "unlike-textbooks"
+      ],
+      "changes": [
+        {
+          "scene": "unlike-textbooks",
+          "field": "sfx",
+          "before": [
+            [
+              0,
+              "a photograph swished across paper",
+              {
+                "part": "pnnxynm"
+              }
+            ],
+            [
+              0,
+              "a pair of glasses set down on a desk",
+              {
+                "part": "plh8vc1"
+              }
+            ]
+          ],
+          "after": [
+            [
+              1.1,
+              "a photograph swished across paper",
+              {
+                "part": "pnnxynm"
+              }
+            ],
+            [
+              11.3,
+              "a pair of glasses set down on a desk",
+              {
+                "part": "plh8vc1"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

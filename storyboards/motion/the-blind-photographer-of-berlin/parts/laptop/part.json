@@ -1,0 +1,32 @@
+{
+ "$name": "laptop",
+ "about": "A laptop of about 2016 open on the desk, no maker's mark, its screen lit: a Moscow antiques auction whose feed scrolls on the screen and stops on the lot of negatives, or a search page whose queries find nothing.",
+ "size": [304,212],
+ "params": {
+  "w": {"kind":"number","default":304,"about":"the base's width, mm"},
+  "open": {"kind":"number","default":116,"about":"the lid, degrees from the base"},
+  "mode": {"kind":"text","default":"auction","about":"auction | search"},
+  "lot": {"kind":"text","default":"","about":"the negatives lot's photo (asset)"},
+  "logo": {"kind":"text","default":"","about":"the search page's logo (asset)"},
+  "query": {"kind":"text","default":"","about":"the query"},
+  "queries": {"kind":"list","default":[],"about":"several searches, one after another on channel q"},
+  "url": {"kind":"text","default":"","about":"the auction page's address"},
+  "stamp": {"kind":"list","default":[],"about":"[text, u, v, rotation°, px]: a stamp across the screen on channel stamp"},
+  "glow": {"kind":"number","default":1.05,"about":"the screen's brightness (over 1.12 it blooms)"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "scroll": {"kind":"number","default":0,"about":"the feed, in rows"},
+  "pick": {"kind":"number","default":0,"about":"the pointer clicks the lot"},
+  "mark": {"kind":"number","default":0,"about":"its count ringed"},
+  "type": {"kind":"number","default":1,"about":"the query typed"},
+  "none": {"kind":"number","default":0,"about":"the no-results line"},
+  "q": {"kind":"number","default":0,"about":"which of the queries"},
+  "stamp": {"kind":"number","default":0,"about":"the stamp lands"}
+ },
+ "code": {"file":"parts/laptop/laptop.js"},
+ "made": {"by":"hand","at":1794870242477}
+}

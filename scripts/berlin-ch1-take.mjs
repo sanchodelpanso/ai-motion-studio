@@ -26,6 +26,18 @@ export const TYPES = {
     params: { queries: list([], 'several searches, one after another on channel q'), img: text('', 'the paper (asset)'), mode: text('auction', 'auction | search'), w: num(470, 'width, mm'), ratio: num(.72, 'height over width'), lift: num(1, 'mm above the desk'), light: num(.92, 'light taken back'), lot: text('', 'the negatives lot\'s photo (asset)'), logo: text('', 'the search page\'s logo (asset)'), query: text('', 'the query'), away: list([0, -900], 'where out slides it') },
     channels: { ...DROP, scroll: num(0, 'the feed, in rows'), pick: num(0, 'the negatives lot lit'), mark: num(0, 'its count ringed'), type: num(1, 'the query typed'), none: num(0, 'the no-results line'), q: num(0, 'which of the queries') },
   },
+  laptop: {
+    about: 'A laptop of about 2016 open on the desk, no maker\'s mark, its screen lit: a Moscow antiques auction whose feed scrolls on the screen and stops on the lot of negatives, or a search page whose queries find nothing.',
+    size: [304, 212],
+    params: { w: num(304, 'the base\'s width, mm'), open: num(116, 'the lid, degrees from the base'), mode: text('auction', 'auction | search'), lot: text('', 'the negatives lot\'s photo (asset)'), logo: text('', 'the search page\'s logo (asset)'), query: text('', 'the query'), queries: list([], 'several searches, one after another on channel q'), url: text('', 'the auction page\'s address'), stamp: list([], '[text, u, v, rotation°, px]: a stamp across the screen on channel stamp'), glow: num(1.05, 'the screen\'s brightness (over 1.12 it blooms)'), from: list([], 'in slides it from here, [dx, dz] mm'), away: list([0, -900], 'where out slides it') },
+    channels: { ...DROP, scroll: num(0, 'the feed, in rows'), pick: num(0, 'the pointer clicks the lot'), mark: num(0, 'its count ringed'), type: num(1, 'the query typed'), none: num(0, 'the no-results line'), q: num(0, 'which of the queries'), stamp: num(0, 'the stamp lands') },
+  },
+  box3d: {
+    about: 'An archive box built in 3D: board walls and floor with thickness under a CC0 cardboard scan, a lid hinged at the back that swings open, rows of small envelopes standing inside with pencilled divider tabs, a typed label, a stamp on the lid.',
+    size: [470, 330],
+    params: { w: num(470, 'outer width, mm'), depth: num(.7, 'depth over width'), height: num(.26, 'height over width'), t: num(4, 'the board, mm'), rows: num(4, 'rows of envelopes across'), tex: text('', 'the cardboard scan\'s colour (asset)'), nrm: text('', 'its normal map (asset)'), tile: num(620, 'mm one tile of the scan covers'), sat: num(.55, 'the scan\'s colour, under 1 greyer'), tint: text('#d9cfc0', 'laid over it'), openDeg: num(112, 'the lid open, degrees'), label: list([], 'typed lines on the front label'), tabs: list([], 'what the divider tabs say, in turn'), captions: list([], 'each row\'s front envelope'), stamp: list([], '[text, sub, u, v, rotation°, px, colour] on the lid'), from: list([], 'in slides it from here, [dx, dz] mm'), away: list([-1100, 0], 'where out slides it') },
+    channels: { ...DROP, open: num(1, 'the lid, 0 shut → 1 open'), stamp: num(1, 'the stamp lands') },
+  },
   strip35: {
     about: 'A strip of 35 mm black-and-white negative: amber-brown base, sprocket holes, frames of real photos turned negative; or one frame cut from its roll.',
     size: [420, 60],
@@ -79,8 +91,12 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   const tag = (id, title, sub, x, z, o = {}) => node({ id, type: 'sheet', about: o.about ?? `A kraft tag: ${title}.`, at: { x, z, rot: deg(o.rot ?? 0) }, params: { img: 'kraft-tag', w: o.w ?? 300, ratio: ratio('kraft-tag'), lift: o.lift ?? 11.0, light: .92,
     fields: [{ at: [.45, sub ? .5 : .6], text: title, px: o.px ?? 24, font: 'marker', fit: .5, col: INK }, ...(sub ? [{ at: [.45, .74], text: sub, px: (o.px ?? 24) * .62, font: 'hand', face: 'strong', fit: .5, col: '#2a2420' }] : [])],
     away: o.away ?? [0, -900], ...(o.lines && { lines: o.lines }), ...(o.stamp && { stamp: o.stamp }) } });
-  const print = (id, photo, x, z, o = {}) => node({ id, type: 'sheet', about: o.about ?? `An old print of ${photo || 'nothing'}.`, at: { x, z, rot: deg(o.rot ?? 0) }, params: { img: 'photo-card', w: o.w ?? 240, ratio: o.ratio ?? .82, lift: o.lift ?? 8.0, light: .9,
-    ...(photo && { photo }), pbox: o.pbox ?? [.07, .07, .93, .84], tone: o.tone ?? 'sepia', ...(o.pfill && { pfill: o.pfill }), ...(o.crop && { crop: o.crop }), ...(o.fields && { fields: o.fields }), ...(o.lines && { lines: o.lines }), ...(o.clip && { clip: o.clip }), away: o.away ?? [0, -900], ...(o.from && { from: o.from }) } });
+  // a photo cropped to its window's shape (a print draws its photo into the window whole, so a 3:2 frame in a squarer
+  // window came out squeezed)
+  const fit = (photo, pbox, r) => { const f = doc.assets?.find(a => a.id === photo)?.file; if (!f) return undefined; const pa = f.width / f.height, wa = (pbox[2] - pbox[0]) / ((pbox[3] - pbox[1]) * r); if (Math.abs(pa - wa) < .02) return undefined;
+    const k = pa > wa ? wa / pa : pa / wa, q = +((1 - k) / 2).toFixed(4); return pa > wa ? [q, 0, +(1 - q).toFixed(4), 1] : [0, q, 1, +(1 - q).toFixed(4)]; };
+  const print = (id, photo, x, z, o = {}) => { const pbox = o.pbox ?? [.07, .07, .93, .84], r = o.ratio ?? .82, crop = o.crop ?? (photo && fit(photo, pbox, r)); return node({ id, type: 'sheet', about: o.about ?? `An old print of ${photo || 'nothing'}.`, at: { x, z, rot: deg(o.rot ?? 0) }, params: { img: 'photo-card', w: o.w ?? 240, ratio: r, lift: o.lift ?? 8.0, light: .9,
+    ...(photo && { photo }), pbox, tone: o.tone ?? 'sepia', ...(o.pfill && { pfill: o.pfill }), ...(crop && { crop }), ...(o.fields && { fields: o.fields }), ...(o.lines && { lines: o.lines }), ...(o.clip && { clip: o.clip }), away: o.away ?? [0, -900], ...(o.from && { from: o.from }) } }); };
   const card = (id, name, sub, x, z, o = {}) => node({ id, type: 'sheet', about: `An index card: ${name}.`, at: { x, z, rot: deg(o.rot ?? 0) }, params: { img: 'index-card', w: o.w ?? 240, ratio: ratio('index-card'), lift: o.lift ?? 9.0, light: .92,
     fields: [{ at: [.08, .44], text: name, px: o.px ?? 17, font: 'marker', fit: .84, col: INK }, ...(sub ? [{ at: [.08, .72], text: sub, px: 15, font: 'hand', face: 'strong', fit: .84, col: '#3b3a6a' }] : [])], away: o.away ?? [900, 0], ...(o.lines && { lines: o.lines }) } });
   const ink = (id, pts, o = {}) => node({ id, type: 'ink', about: o.about ?? 'A marker stroke.', params: { pts, w: o.w ?? 3, col: o.col ?? R, head: o.head ?? 1, y: o.y ?? 24 } });
@@ -88,10 +104,21 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   const ringUV = (cu, cv, ru, rv, ch = 'a1', col = R, w = 2.4) => ({ pts: Array.from({ length: 22 }, (_, i) => { const a = -2.3 + i / 21 * 6.9; return [+(cu + Math.cos(a) * ru * (1 + .03 * Math.sin(i * 2))).toFixed(4), +(cv + Math.sin(a) * rv).toFixed(4)]; }), col, w, ch });
   const ringXZ = (cx, cz, rx, rz) => Array.from({ length: 24 }, (_, i) => { const a = -2.3 + i / 23 * 6.9; return [+(cx + Math.cos(a) * rx * (1 + .03 * Math.sin(i * 2))).toFixed(1), +(cz + Math.sin(a) * rz).toFixed(1)]; });
 
-  // the box picture's own outline (its opaque pixels' hull, a hair inside): filled dark under it, its see-through gaps
-  // between envelopes read as the box's shadowed inside (the creator's comment 2, "box with empty areas")
-  const BOX_IN = { under: [[0.9061, 0.9802], [0.0991, 0.9802], [0.0212, 0.8999], [0.0955, 0.0238], [0.8965, 0.0275], [0.9816, 0.8561], [0.9768, 0.8999]], underCol: '#3b2c1f' };
-  const PH = { street: 'ruined-berlin-street-with-trams-may-1945', surrender: 'surrender-announced-to-berliners-may-194', reich: 'reichstag-portico-may-1945', banner: 'victory-banner-sent-to-moscow-20-may-194', berzarin: 'col-gen-n-e-berzarin-first-soviet-comman' };
+  // Valery Faminsky's own frames (the creator's berlin and crimea folders, 2026-11-16), where the first cuts had the
+  // board's May 1945 pictures standing in for them
+  const FR = {
+    reich: '575-berlin-germany-may-1945', // the Reichstag in ruins: his view of what Khaldei staged
+    bleibt: '499-one-of-the-many-inscriptions-berlin', // "Berlin bleibt deutsch!" on a wall
+    tank: '523-the-only-survivor-of-a-tank-crew-the', dogs: '522-dogs-carrying-a-wounded-man-to-an-ev', trams: '486-berlin-germany-may-1945',
+    drum: '493-berlin-germany-may-1945', column: '509-berlin-germany-may-1945', clean: '563-berliners-cleaning-the-street-near-t',
+    flag: '491-dispatch-of-the-victory-flag-to-mosc', blood: '535-blood-transfusion-to-a-wounded-man-i', carry: '524-carrying-a-wounded-man-to-the-medica',
+    walk: '547-berlin-germany-may-1945', paper: '530-berlin-germany-may-1945', kids: '550-war-and-children-east-germany-april', street: '557-berlin-germany-may-1945', repat: '552-soviet-repatriates-berlin-germany-ma',
+    sevast: '593-sevastopol-12-may-1944', ambul: '617-soviet-air-ambulances-at-the-cherson', plane: '621-evacuation-of-the-wounded-to-the-mai',
+  };
+  for (const id of Object.values(FR)) if (!doc.assets?.some(a => a.id === id && a.file)) throw new Error(`no picture ${id}`);
+  // the 3D box's board: a CC0 scan of cardboard (ambientCG Cardboard004, the board's Textures folder), drawn greyer
+  // and browner than the scan's new-carton orange (the creator's still of the box: old grey-brown board)
+  const BOARD3D = { tex: 'cardboard-scan', nrm: 'cardboard-scan-normal', sat: .32, tint: '#cbbfae', tile: 900, tabs: ['IV · 1944', 'V · 1944', 'III · 1945', 'IV · 1945', 'V · 1945'], label: ['НЕГАТИВЫ', '1941 – 1945'] };
   const S = { a: 'listing', b: 'no-trace', c: 'bought', d: 'envelope', e: 'autobiography', f: 'diary', g: 'unlike-textbooks' };
 
   // ── 2026-11-16, second cut (the creator's review: too literal, flat pacing, a static top-down camera) ──
@@ -122,17 +149,19 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   leave('flag', T(S.a, 'printed') - .1, .6); leave('st-staged', T(S.a, 'printed') - .05, .6); leave('st-retouched', T(S.a, 'printed'), .6);
   arrive('book-3', T(S.a, 'printed'), .45); arrive('book-2', T(S.a, 'books') - .1, .4); arrive('book-1', T(S.a, 'generations') - .05, .4);
   // "And this is how it looked to a man who was never meant to be at the front": his frames slam down, one on each beat
-  const RAW = [[PH.street, 180, -60, 6, 'this', 1], [PH.surrender, 330, 120, -8, 'looked', 0], [PH.reich, 90, 150, 4, 'man', 0], [PH.street, 400, -150, -5, 'front', 0]];
-  RAW.forEach(([ph, dx, dz, r, word, nth], i) => { const id = `raw-${i}`; print(id, ph, ST.open[0] + dx, ST.open[1] + dz, { rot: r, w: 300 - i * 20, tone: 'bw', lift: 10 + i * 1.5, crop: i === 3 ? [.45, .1, 1, .8] : undefined, away: [700, 900] }); arrive(id, T(S.a, word, nth) - .12, .22); });
+  // (his Reichstag first, against the staged flag on the same building; then a wall's "Berlin bleibt deutsch!", the one
+  // man left of a tank's crew, dogs pulling a wounded man)
+  const RAW = [[FR.reich, 180, -60, 6, 'this', 1], [FR.bleibt, 330, 120, -8, 'looked', 0], [FR.tank, 90, 150, 4, 'man', 0], [FR.dogs, 400, -150, -5, 'front', 0]];
+  RAW.forEach(([ph, dx, dz, r, word, nth], i) => { const id = `raw-${i}`; print(id, ph, ST.open[0] + dx, ST.open[1] + dz, { rot: r, w: 300 - i * 20, tone: 'bw', lift: 10 + i * 1.5, away: [700, 900] }); arrive(id, T(S.a, word, nth) - .12, .22); });
   // "For seventy-one years, nobody saw these pictures": a kraft envelope slides over them; "Nobody even knew his name": a blank tag
   node({ id: 'cover', type: 'sheet', about: 'An old kraft envelope sliding over his pictures.', at: at('open', 230, 20, 5), params: { img: 'kraft-envelope', w: 560, ratio: ratio('kraft-envelope'), lift: 18, sat: .75, from: [900, -60], away: [0, -1200] } });
   arrive('cover', T(S.a, 'nobody') - .3, .9);
   tag('t-blank', '?', '', 260, 30, { rot: -6, w: 300, px: 44, lift: 20, away: [0, -1200] }); arrive('t-blank', T(S.a, 'nobody', 1) - .1, .45);
 
   // ── THE LISTING (2016) ──
-  const auction = node({ id: 'auction', type: 'printout', about: 'The Moscow auction page, printed: its feed scrolls and stops on the negatives.', at: at('auction', -120, -10, -1.5), params: { img: 'printer-paper', mode: 'auction', w: 480, ratio: ratio('printer-paper'), lift: 6, lot: PH.street, away: [0, -1300] } });
-  node({ id: 'auction-under', type: 'sheet', about: 'Another printed page under it.', at: at('auction', -98, 8, 3.5), params: { img: 'printer-paper', w: 470, ratio: ratio('printer-paper'), lift: 3, light: .9, away: [0, -1300] } });
-  note('n-moscow', 'MOSCOW · 2016', ST.auction[0] - 120, ST.auction[1] - 262, { rot: 1.5 }); arrive('n-moscow', T(S.a, 'sixteen') - .2);
+  // (2026-11-16, the creator: "make sure website is scrolled on laptop not on paper") the page on a laptop's screen
+  const auction = node({ id: 'auction', type: 'laptop', about: 'A laptop: the Moscow auction page, its feed scrolling on the screen and stopping on the negatives.', at: at('auction', -120, -10, -1.5), params: { mode: 'auction', w: 304, lot: FR.trams, away: [0, -1300] } });
+  note('n-moscow', 'MOSCOW · 2016', ST.auction[0] - 400, ST.auction[1] + 150, { rot: -4 }); arrive('n-moscow', T(S.a, 'sixteen') - .2);
   tag('t-bondar', 'ARTHUR BONDAR', 'documentary photographer · Ukraine', ST.auction[0] + 290, ST.auction[1] - 200, { rot: 8, w: 300, away: [0, -1300] }); arrive('t-bondar', T(S.a, 'arthur') - .2);
   // the feed runs in quick flicks (a mouse wheel's notches), slows, and stops on the lot
   key(auction, 'scroll', 0, 0); const sc0 = T(S.a, 'scrolling');
@@ -140,13 +169,13 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   key(auction, 'scroll', T(S.a, 'one') - .1, 3.3, 'eout'); key(auction, 'scroll', T(S.a, 'stopped') + .25, 4.45, 'eout');
   draw(auction, 'pick', T(S.a, 'stopped'), .35); draw(auction, 'mark', T(S.a, 'five'), .6);
   // "No prints, no postcards": a print and a postcard flick in and are swept away
-  print('p-not', PH.surrender, ST.auction[0] - 430, ST.auction[1] + 220, { rot: -7, w: 200, away: [-900, 300] }); arrive('p-not', T(S.a, 'prints') - .2, .25);
-  node({ id: 'c-not', type: 'sheet', about: 'A postcard, which the lot is not.', at: at('auction', 230, 240, 6), params: { img: 'postcard-back', w: 230, ratio: ratio('postcard-back'), lift: 8, away: [900, 300] } }); arrive('c-not', T(S.a, 'postcards') - .2, .25);
+  print('p-not', FR.column, ST.auction[0] - 430, ST.auction[1] + 220, { rot: -7, w: 200, away: [-900, 300] }); arrive('p-not', T(S.a, 'prints') - .2, .25);
+  node({ id: 'c-not', type: 'sheet', about: 'A postcard, which the lot is not.', at: at('auction', 330, 60, 6), params: { img: 'postcard-back', w: 230, ratio: ratio('postcard-back'), lift: 8, away: [900, 300] } }); arrive('c-not', T(S.a, 'postcards') - .2, .25);
   leave('p-not', T(S.a, 'these', 1) - .3, .45); leave('c-not', T(S.a, 'these', 1) - .25, .45);
   // "These were the original strips…": a lightbox switches on beside the page and the strip slides onto it
   node({ id: 'lightbox', type: 'lightbox', about: 'A light table beside the page; it switches on for the negatives.', at: at('auction', 160, 300, -2), params: { w: 600, d: 230 } });
   key('lightbox', 'on', 0, 0); key('lightbox', 'on', T(S.a, 'original') - .2, 0); key('lightbox', 'on', T(S.a, 'original') + .25, 1, 'linear');
-  node({ id: 'film', type: 'strip35', about: 'The original 35 mm strip on the lightbox.', at: at('auction', 160, 300, -2), params: { photos: [PH.street, PH.surrender, PH.reich, PH.banner, PH.berzarin, PH.street], frames: 6, fw: 82, lift: 21, from: [-900, 0], away: [0, 1200] } });
+  node({ id: 'film', type: 'strip35', about: 'The original 35 mm strip on the lightbox.', at: at('auction', 160, 300, -2), params: { photos: [FR.reich, FR.bleibt, FR.trams, FR.drum, FR.column, FR.clean], frames: 6, fw: 82, lift: 21, from: [-900, 0], away: [0, 1200] } });
   arrive('film', T(S.a, 'strips') - .15, .8); draw('film', 'lit', T(S.a, 'strips') + .4, .6);
 
   // ── THE NAME, AND NOTHING ──
@@ -159,9 +188,9 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   node({ id: 'w-q', type: 'word', about: 'A question mark by the name.', at: at('search', -10, -150, 8), params: { text: '?', px: 70, col: R } }); draw('w-q', 'draw', T(S.b, 'heard'), .3);
   const so = T(S.b, 'so');
   NAMES.forEach((_, i) => leave(`card-${i}`, so - .45 + i * .04, .45)); leave('t-faminsky', so - .45, .5); draw('w-q', 'draw', so - .5, .2, 1, 0);
-  node({ id: 'google', type: 'printout', about: 'A search page, printed: the name typed, then three more searches, all empty.', at: at('search', -90, 10, 1.5), params: { img: 'printer-paper', mode: 'search', w: 480, ratio: ratio('printer-paper'), lift: 6, logo: 'google-logo', query: 'Valery Faminsky', queries: ['Valery Faminsky', 'Faminsky article', 'Faminsky exhibition', 'Faminsky photograph'], away: [-1300, 0] } });
-  node({ id: 'google-under', type: 'sheet', about: 'Another printed page under it.', at: at('search', -70, 26, -3), params: { img: 'printer-paper', w: 470, ratio: ratio('printer-paper'), lift: 3, light: .9, away: [-1300, 0] } });
-  arrive('google-under', T(S.b, 'typed') - .25, .4); arrive('google', T(S.b, 'typed') - .15, .4);
+  // the laptop slides in: the name typed into a search, then three more searches, all empty; 0 RESULTS stamped across it
+  node({ id: 'google', type: 'laptop', about: 'The laptop: the name typed into a search, then three more searches, all empty, 0 RESULTS stamped across the screen.', at: at('search', -90, 10, 1.5), params: { mode: 'search', w: 304, logo: 'google-logo', query: 'Valery Faminsky', queries: ['Valery Faminsky', 'Faminsky article', 'Faminsky exhibition', 'Faminsky photograph'], stamp: ['0 RESULTS', .66, .72, -8, 15], from: [-760, 40], away: [-1300, 0] } });
+  arrive('google', T(S.b, 'typed') - .45, .5);
   // the name typed fast, nothing; then three quick searches on "article", "exhibition", "photograph", each nothing
   key('google', 'q', 0, 0); key('google', 'type', 0, 0); key('google', 'none', 0, 0);
   key('google', 'type', T(S.b, 'typed') + .15, 0); key('google', 'type', T(S.b, 'google') + .1, 1, 'linear');
@@ -170,18 +199,20 @@ export function build({ ROOT, BOARD, CHAPTER }) {
     const t = T(S.b, w); key('google', 'q', t - .55, qi - 1); key('google', 'q', t - .5, qi);
     key('google', 'none', t - .52, 1); key('google', 'none', t - .5, 0); key('google', 'type', t - .52, 1); key('google', 'type', t - .5, 0); key('google', 'type', t - .1, 1, 'linear'); key('google', 'none', t + .05, 0); key('google', 'none', t + .2, 1, 'eout');
   });
-  node({ id: 'st-0', type: 'sheet', about: 'The stamp: 0 RESULTS.', at: at('search', -60, 80, -6), params: { w: 300, ratio: .45, lift: 9, ink: 1, stamp: ['0 RESULTS', '', .5, .5, 0, 36], away: [-1300, 0] } });
-  key('st-0', 'stamp', 0, 0); key('st-0', 'stamp', T(S.b, 'nothing'), 0); key('st-0', 'stamp', T(S.b, 'nothing') + .22, 1, 'eout');
+  key('google', 'stamp', 0, 0); key('google', 'stamp', T(S.b, 'nothing'), 0); key('google', 'stamp', T(S.b, 'nothing') + .22, 1, 'eout');
   // "How does a man shoot nearly five hundred frames… and leave no trace at all?": his strip beside the empty search
-  node({ id: 'film2', type: 'strip35', about: 'Nearly five hundred frames: a strip of them beside the empty search.', at: at('search', 360, -200, -8), params: { photos: [PH.surrender, PH.reich, PH.street, PH.berzarin], frames: 4, fw: 70, first: 20, lift: 10, from: [900, 0], away: [1200, 0] } });
+  node({ id: 'film2', type: 'strip35', about: 'Nearly five hundred frames: a strip of them beside the empty search.', at: at('search', 360, -200, -8), params: { photos: [FR.sevast, FR.ambul, FR.walk, FR.paper], frames: 4, fw: 70, first: 20, lift: 10, from: [900, 0], away: [1200, 0] } });
   arrive('film2', T(S.b, 'five') - .1, .6);
   print('p-who', '', ST.search[0] + 380, ST.search[1] + 130, { rot: 4, w: 220, ratio: 1.2, pfill: '#8d8880', pbox: [.08, .07, .92, .82], fields: [{ at: [.5, .58], text: '?', px: 110, font: 'marker', align: 'center', col: R }], away: [1200, 0] });
   arrive('p-who', T(S.b, 'trace') - .25, .35);
 
   // ── BOUGHT; THE BOX ──
   tag('t-bondar2', 'ARTHUR BONDAR', 'met the sellers', ST.box[0] + 420, ST.box[1] - 190, { rot: 7, w: 280, away: [1100, 0] }); arrive('t-bondar2', T(S.c, 'met') - .2, .35);
-  node({ id: 'box', type: 'sheet', about: 'The box: rows of small paper envelopes.', at: at('box', 40, 20, -3), params: { img: 'archive-box', w: 470, ratio: ratio('archive-box'), lift: 7, light: .92, away: [-1100, 0], ...BOX_IN, stamp: ['SOLD', '', .5, .93, -6, 30] } });
+  // (2026-11-16, the creator: "make box real 3d … it feels flat when camera moves or zoom to box") the box built in 3D:
+  // it drops shut, SOLD lands on its lid, and on "Inside" the lid swings open on the rows of envelopes
+  node({ id: 'box', type: 'box3d', about: 'The box, in 3D: shut, SOLD stamped on its lid; then open on rows of small paper envelopes.', at: at('box', 40, 20, -3), params: { w: 470, ...BOARD3D, stamp: ['SOLD', '', .5, .56, -6, 52], away: [-1100, 0] } });
   arrive('box', T(S.c, 'bought') - .3, .45); key('box', 'stamp', 0, 0); key('box', 'stamp', T(S.c, 'spot'), 0); key('box', 'stamp', T(S.c, 'spot') + .22, 1, 'eout');
+  key('box', 'open', 0, 0); key('box', 'open', T(S.c, 'inside') - .2, 0); key('box', 'open', T(S.c, 'inside') + .8, 1, 'eio');
 
   // ── UNDER THE GLASS ──
   // the box goes; on a second lightbox, a strip of the negatives and one envelope; the glass glides along the strip, and
@@ -191,7 +222,7 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   node({ id: 'lightbox2', type: 'lightbox', about: 'A light table with a strip of the negatives.', at: at('box', 60, -170, 1), params: { w: 640, d: 210 } });
   arrive('lightbox2', e0 - .2, .5); key('lightbox2', 'on', 0, 0); key('lightbox2', 'on', e0 + .2, 0); key('lightbox2', 'on', e0 + .55, 1, 'linear');
   const STRIP = { fw: 96, frames: 6 }, stripL = STRIP.frames * (STRIP.fw * 1.06) + STRIP.fw * .4;
-  node({ id: 'strip-e', type: 'strip35', about: 'A strip of the negatives on the lightbox, read through the glass.', at: at('box', 60, -170, 1), params: { photos: [PH.reich, PH.street, PH.surrender, PH.banner, PH.berzarin, PH.reich], frames: STRIP.frames, fw: STRIP.fw, lift: 21, lensR: 84, lensDy: -24, from: [-1000, 0], away: [0, -1200] } });
+  node({ id: 'strip-e', type: 'strip35', about: 'A strip of the negatives on the lightbox, read through the glass.', at: at('box', 60, -170, 1), params: { photos: [FR.clean, FR.flag, FR.blood, FR.carry, FR.reich, FR.street], frames: STRIP.frames, fw: STRIP.fw, lift: 21, lensR: 84, lensDy: -24, from: [-1000, 0], away: [0, -1200] } });
   arrive('strip-e', e0 - .1, .6); draw('strip-e', 'lit', e0 + .5, .5);
   // the glass: from the strip's left end to its right, its lens 74 mm wide in the strip's frame
   const gx0 = ST.box[0] + 60 - stripL / 2 + 70, gx1 = ST.box[0] + 60 + stripL / 2 - 70, gz = ST.box[1] - 170;
@@ -209,9 +240,9 @@ export function build({ ROOT, BOARD, CHAPTER }) {
     fields: [{ at: [.14, .62], text: 'Берлин, май 1945', px: 24, font: 'hand', face: 'strong', reveal: 'wipe', col: '#23262e' }, { at: [.14, .77], text: 'Рейхстаг', px: 19, font: 'hand', reveal: 'wipe', col: '#23262e' }] } });
   arrive('env', T(S.d, 'envelopes') - .2, .45); draw('env', 'type', T(S.d, 'captioned'), 1.1);
   // "…paired with a tiny contact print, a positive no bigger than the negative itself": the cut frame and its print
-  node({ id: 'neg1', type: 'strip35', about: 'One frame, cut from its roll by hand.', at: at('box', 300, 120, -4), params: { photos: [PH.reich], frames: 1, fw: 120, cut: 1, lift: 11, from: [-300, -240], away: [1000, 0] } });
+  node({ id: 'neg1', type: 'strip35', about: 'One frame, cut from its roll by hand.', at: at('box', 300, 120, -4), params: { photos: [FR.clean], frames: 1, fw: 120, cut: 1, lift: 11, from: [-300, -240], away: [1000, 0] } });
   arrive('neg1', T(S.d, 'cut') - .2, .6);
-  print('p-contact', PH.reich, ST.box[0] + 300, ST.box[1] + 290, { rot: 3, w: 130, ratio: .84, tone: 'bw', pbox: [.08, .08, .92, .86], from: [-420, 0], away: [1000, 0] }); arrive('p-contact', T(S.d, 'contact') - .3, .5);
+  print('p-contact', FR.clean, ST.box[0] + 300, ST.box[1] + 290, { rot: 3, w: 130, ratio: .84, tone: 'bw', pbox: [.08, .08, .92, .86], from: [-420, 0], away: [1000, 0] }); arrive('p-contact', T(S.d, 'contact') - .3, .5);
   ink('i-same', [[ST.box[0] + 241, ST.box[1] + 176], [ST.box[0] + 241, ST.box[1] + 250]], { col: R, w: 2.6, head: 0 }); ink('i-same2', [[ST.box[0] + 359, ST.box[1] + 176], [ST.box[0] + 359, ST.box[1] + 250]], { col: R, w: 2.6, head: 0 });
   draw('i-same', 'draw', T(S.d, 'bigger'), .25); draw('i-same2', 'draw', T(S.d, 'bigger') + .12, .25);
 
@@ -225,9 +256,9 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   arrive('page-under', T(S.e, 'typewritten') - .5, .45); arrive('page', T(S.e, 'typewritten') - .4, .45);
   draw('page', 'type', T(S.e, 'typewritten') - .1, 1.5); draw('page', 'type2', T(S.e, 'signed'), .9); draw('page', 'a1', T(S.e, 'himself') - .1, .45);
   // "This was no pile of snapshots": a handful tossed down beside it, then swept away
-  const pile = [[PH.surrender, 330, -120, 12], [PH.street, 400, -40, -9], [PH.banner, 300, 30, 6], [PH.berzarin, 440, -180, -14]];
+  const pile = [[FR.walk, 330, -120, 12], [FR.kids, 400, -40, -9], [FR.repat, 300, 30, 6], [FR.street, 440, -180, -14]];
   pile.forEach(([ph, dx, dz, r], i) => { const id = `snap-${i}`; print(id, ph, ST.auto[0] + dx, ST.auto[1] + dz, { rot: r, w: 170, lift: 10 + i * 1.5, away: [1000, 200] }); arrive(id, T(S.e, 'pile') - .25 + i * .08, .3); leave(id, T(S.e, 'it') - .1 + i * .04, .45); });
-  node({ id: 'box3', type: 'sheet', about: 'The archive, beside its author\'s life story.', at: at('auto', 360, -10, 5), params: { img: 'archive-box', w: 330, ratio: ratio('archive-box'), lift: 7, light: .92, away: [1100, 0], ...BOX_IN } });
+  node({ id: 'box3', type: 'box3d', about: 'The archive, open, beside its author\'s life story.', at: at('auto', 360, -10, 5), params: { w: 330, rows: 3, ...BOARD3D, away: [1100, 0] } });
   arrive('box3', T(S.e, 'archive') - .25, .4);
   ink('i-attach', [[ST.auto[0] + 200, ST.auto[1] - 30], [ST.auto[0] + 150, ST.auto[1] - 10], [ST.auto[0] + 110, ST.auto[1] + 6]], { col: R, w: 3 }); draw('i-attach', 'draw', T(S.e, 'attached') - .2, .35);
 
@@ -238,8 +269,11 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   node({ id: 'map', type: 'sheet', about: 'A map of Europe at its station.', at: at('map', 0, 20, -1), params: { img: 'map-of-europe', w: mw, ratio: ratio('map-of-europe'), lift: 2.5, light: .82, sat: .55 } });
   const MAPPT = (u, v) => [ST.map[0] + (u - .5) * mw, ST.map[1] + 20 + (v - .5) * md];
   const crimea = MAPPT(.695, .635), berlin = MAPPT(.48, .51);
-  const DIARY = [[PH.street, .25, .3], [PH.surrender, .38, .74], [PH.reich, .62, .26], [PH.banner, .86, .5], [PH.berzarin, .14, .66]];
-  DIARY.forEach(([ph, u, v], i) => { const [x, z] = MAPPT(u, v), id = `d-${i}`; print(id, ph, x, z, { rot: (i % 2 ? 4 : -3), w: 170, ratio: ph === PH.berzarin ? 1.2 : .82, lift: 12 + i, away: [0, -1200], ...(i === 0 || i === 3 ? { clip: [.7, .02, 4] } : {}) }); arrive(id, T(S.f, ['envelopes', 'held', 'uncensored', 'diary', 'pictures'][i]) - .2, .35); });
+  // his diary in order: Crimea in spring 1944 by the Crimean end of the road (Sevastopol, an air ambulance taking the
+  // wounded off), then Germany in spring 1945 by the Berlin end (the Victory banner sent off to Moscow, a band in the
+  // street, a transfusion in a regimental infirmary)
+  const DIARY = [[FR.sevast, .86, .79], [FR.plane, .56, .84], [FR.flag, .3, .29], [FR.drum, .63, .25], [FR.blood, .35, .71]];
+  DIARY.forEach(([ph, u, v], i) => { const [x, z] = MAPPT(u, v), id = `d-${i}`; print(id, ph, x, z, { rot: (i % 2 ? 4 : -3), w: 170, lift: 12 + i, away: [0, -1200], ...(i === 0 || i === 3 ? { clip: [.7, .02, 4] } : {}) }); arrive(id, T(S.f, ['envelopes', 'held', 'uncensored', 'diary', 'pictures'][i]) - .2, .35); });
   const route = [crimea, MAPPT(.66, .575), MAPPT(.61, .535), MAPPT(.555, .515), berlin].map(([x, z]) => [Math.round(x), Math.round(z)]);
   node({ id: 'route', type: 'ink', about: 'His road, from Crimea to Berlin, in red ink.', params: { pts: route, w: 5, col: R, head: 1, y: 26 } });
   key('route', 'draw', 0, 0); key('route', 'draw', T(S.f, 'crimea') - .1, 0); key('route', 'draw', T(S.f, 'berlin') + .5, 1, 'eio');
@@ -248,7 +282,7 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   // ── THE TEXTBOOK AND HIS FRAMES; THE GLASSES ──
   const g0 = T(S.g, 'these');
   // back at the cold open's place: his frame, and the staged flag sliding over it and away, beat after beat (a wipe)
-  print('p-his', PH.street, ST.open[0] + 20, ST.open[1] - 10, { rot: 2, w: 440, tone: 'bw', lift: 22, clip: [.22, .02, 6], away: [1100, 0] });
+  print('p-his', FR.reich, ST.open[0] + 20, ST.open[1] - 10, { rot: 2, w: 440, tone: 'bw', lift: 22, clip: [.22, .02, 6], away: [1100, 0] });
   arrive('p-his', g0 - .2, .45);
   print('p-flag2', 'khaldei-reichstag-flag', ST.open[0] + 20, ST.open[1] - 10, { rot: -1, w: 440, tone: 'bw', lift: 26, fields: flagCap, from: [-900, 0], away: [1100, 0] });
   key('p-flag2', 'in', 0, 0); [['nothing', 1], ['like', 0], ['soviet', 1], ['printed', 0], ['history', 1], ['textbooks', 0]].forEach(([w, v]) => { key('p-flag2', 'in', T(S.g, w) - .12, 1 - v); key('p-flag2', 'in', T(S.g, w) + .1, v, 'eio'); });
@@ -263,20 +297,25 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   // ── the camera: tilted, turning, travelling between stations, pushing in; focus on what it looks at ──
   // O: [target x, y, z, yaw°, pitch°, distance, lens°]
   const C = (st, dx, dz, yaw, pitch, dist, y = 0) => [ST[st][0] + dx, y, ST[st][1] + dz, yaw, pitch, dist, 26];
+  // looking square at a laptop's screen (laptop.js, a 304 mm base, the lid at 116°: the screen's middle 115.6 mm up and
+  // 146.4 mm behind the base's middle, facing 26° above level): pitch 36–40° sees it nearly flat on
+  const SCR = (id, pitch, dist, dy = 0) => { const n = I.find(x => x.id === id), r = n.at.rot ?? 0, dz = -146.4; return [+(n.at.x + dz * Math.sin(r)).toFixed(1), 115.6 + dy, +(n.at.z + dz * Math.cos(r)).toFixed(1), +(r * 180 / Math.PI).toFixed(2), pitch, dist, 26]; };
   const cam = [
     [0, C('open', 40, 0, 10, 56, 1350)], [T(S.a, 'look'), C('open', 40, -10, 6, 60, 1150), 'eio'],
     [T(S.a, 'staged') - .2, C('open', 60, 30, 2, 64, 1000), 'eio'], [T(S.a, 'printed') + .2, C('open', -300, 20, -4, 62, 1100), 'eio'], [T(S.a, 'generations') + .5, C('open', -280, 20, -2, 63, 1080), 'eio'],
     [T(S.a, 'this', 1) - .1, C('open', 120, 20, 4, 66, 1150), 'eio'], [T(S.a, 'front'), C('open', 200, 20, 12, 70, 1050), 'eio'],
     [T(S.a, 'nobody'), C('open', 180, 10, 6, 70, 1250), 'eio'], [T(S.a, 'then'), C('open', 180, 10, 4, 72, 1300), 'eio'],
     // the whip across the desk to the auction
-    [T(S.a, 'sixteen') + .2, C('auction', 0, 0, -4, 68, 1500), 'eio'], [T(S.a, 'scrolling'), C('auction', -60, 0, -6, 64, 1250), 'eio'],
-    [T(S.a, 'stopped') + .2, C('auction', -110, -10, -4, 62, 900), 'eio'], [T(S.a, 'war', 1), C('auction', -120, -10, -2, 60, 820), 'eio'],
+    // (the laptop, then down to its screen as the feed runs and stops, close on the lot)
+    [T(S.a, 'sixteen') + .2, C('auction', -20, 20, -4, 64, 1450), 'eio'], [T(S.a, 'scrolling'), SCR('auction', 46, 860, -25), 'eio'],
+    [T(S.a, 'stopped') + .2, SCR('auction', 38, 600, -4), 'eio'], [T(S.a, 'war', 1), SCR('auction', 36, 530), 'eio'],
     [T(S.a, 'no') + .1, C('auction', -40, 60, 0, 66, 1350), 'eio'], [T(S.a, 'strips'), C('auction', 160, 260, 4, 58, 900), 'eio'], [T(S.a, 'film') + .4, C('auction', 160, 290, 8, 52, 640), 'eio'],
     [T(S.b, 'seller') + .1, C('search', -200, -20, -6, 66, 1100), 'eio'], [T(S.b, 'photography'), C('search', 80, -20, 4, 70, 1350), 'eio'],
-    [T(S.b, 'typed'), C('search', -80, 10, 0, 72, 1200), 'eio'], [T(S.b, 'google'), C('search', -90, -40, -2, 64, 820), 'eio'],
-    [T(S.b, 'photograph'), C('search', -60, -30, -4, 64, 900), 'eio'], [T(S.b, 'how'), C('search', 120, -10, 6, 70, 1400), 'eio'], [T(S.b, 'all'), C('search', 140, 0, 8, 72, 1300), 'eio'],
-    [T(S.c, 'met') + .1, C('box', 120, 0, -6, 66, 1300), 'eio'], [T(S.c, 'spot'), C('box', 40, 20, -2, 70, 1150), 'eio'],
-    [T(S.c, 'inside') - .2, C('box', 40, 30, 0, 74, 1100), 'eio'], [T(S.c, 'envelopes') + .3, C('box', 40, 50, 6, 62, 560), 'eio'],
+    [T(S.b, 'typed'), C('search', -80, 10, 0, 66, 1150, 40), 'eio'], [T(S.b, 'google'), SCR('google', 38, 560), 'eio'],
+    [T(S.b, 'photograph'), SCR('google', 37, 610, 2), 'eio'], [T(S.b, 'how'), C('search', 120, -10, 6, 70, 1400), 'eio'], [T(S.b, 'all'), C('search', 140, 0, 8, 72, 1300), 'eio'],
+    // (the box shut, SOLD on its lid; the lid swings up out of the frame; the camera goes down into the rows)
+    [T(S.c, 'met') + .1, C('box', 120, 0, -6, 66, 1300, 60), 'eio'], [T(S.c, 'spot'), C('box', 40, 30, -2, 66, 1100, 110), 'eio'],
+    [T(S.c, 'inside') - .2, C('box', 40, 30, 0, 64, 1050, 90), 'eio'], [T(S.c, 'envelopes') + .3, C('box', 60, 40, 8, 58, 600, 85), 'eio'],
     [T(S.d, 'magnifying'), C('box', 40, -150, -4, 60, 980), 'eio'], [T(S.d, 'hand') + .2, C('box', 120, -150, 4, 58, 900), 'eio'],
     [T(S.d, 'wrapped'), C('box', -100, 120, -6, 62, 900), 'eio'], [T(S.d, 'handwriting') + .2, C('box', -150, 158, -2, 58, 470), 'eio'],
     [T(S.d, 'contact') - .3, C('box', 120, 200, 4, 62, 900), 'eio'], [T(S.d, 'itself') + .4, C('box', 260, 210, 6, 60, 700), 'eio'],
@@ -301,35 +340,43 @@ export function build({ ROOT, BOARD, CHAPTER }) {
     const keys = pts.map(([t, v, e]) => { const f = Math.max(last, Math.min(1, +(t / L).toFixed(6))); last = f; return e ? [f, v, e] : [f, v]; });
     return { id: `${target}-${channel}-k${++n}`, target, verb: 'keys', channel, keys, start: { at: 0 }, length: L, by: 'hand', moment: 'at-0' };
   });
-  // the take's turn of the look: the references' neutral light (white key from the upper left, grey ambient, no warm
-  // room), the paper near #e4e4e4 with its shadows a soft neutral grey
+  // the take's turn of the look (2026-11-16, the creator: "lets make also light as spotlight so it feels more
+  // intriguing"): one warm spot over the station the camera is at, a soft-edged pool with the desk falling into a cool
+  // shade round it, a faint cool fill so shadows never go black. Before, a white key lit the whole desk evenly.
   // (2026-11-16, the creator: "shadows are constantly blinking") Two causes, both fixed for this take alone:
-  // 1. the look aims its key and sizes its shadow box on whatever the camera looks at, every frame; this shot's camera
-  //    never stops drifting, so the shadow map's texels slid under every still paper and things near the frame's edge
-  //    fell in and out of the box. Here the key, its box and the fill stay put over the whole desk the chapter uses
-  //    (±950 mm round the middle: 0.46 mm a texel), the box's depth held tight round the desk.
+  // 1. the look aims its key on whatever the camera looks at, every frame; this shot's camera never stops drifting, so
+  //    the shadow map's texels slid under every still paper. Here the spot holds over the station the camera is at and
+  //    slides to the next only while the camera travels between stations.
   // 2. the look's VSM shadows keep depth in half floats: ~7 mm of depth from a light 4 m away, about the height these
   //    papers float above the grid, so each frame's pixels fell either side of the test (blocky one frame, faint the
   //    next; measured 2026-11-16 over 33 ms). Here PCF (hardware depth compare), 16 taps compared at the receiver's own
   //    plane (the RAM board's soft key), turned by noise fixed to the shadow map's texels, not the screen's pixels, so a
   //    penumbra stays put under a drifting camera.
-  const held = `// the desk's stations (scripts/berlin-ch1-take.mjs ST): the key holds over the one the camera looks at, and moves to
-// the next only while the camera travels (a still frame's shadows never slide)
-const __HOLD = { half: 950, seen: new WeakSet(), stations: ${JSON.stringify(Object.values(ST))} };
+  const held = `// the desk's stations (scripts/berlin-ch1-take.mjs ST): the spot hangs over the one the camera looks at
+const __HOLD = { seen: new WeakSet(), stations: ${JSON.stringify(Object.values(ST))}, aim: new THREE.Vector3() };
+// where the spot aims: every station weighed by how near the camera's target is to it, a soft nearest (within a few
+// hundred mm of a station, that station; between two only while the camera travels), then partway (spotFollow) toward
+// what the camera looks at, so the pool leans after it. Its shadow map spans only the cone, 0.3 mm a texel, so a light
+// drifting with the camera moves its shadows smoothly and never makes them crawl.
+function __aim(camera) {
+  const tg = camera.userData.target || [camera.position.x, 0, camera.position.z], s = TUNE.spotSoft;
+  const d2 = __HOLD.stations.map(st => ((st[0] - tg[0]) ** 2 + (st[1] - tg[2]) ** 2) / (s * s)), best = Math.min(...d2);
+  let x = 0, z = 0, sum = 0;
+  __HOLD.stations.forEach((st, i) => { const g = Math.exp(best - d2[i]); x += st[0] * g; z += st[1] * g; sum += g; });
+  const f = TUNE.spotFollow; x /= sum; z /= sum;
+  return __HOLD.aim.set(x + (tg[0] - x) * f, 0, z + (tg[2] - z) * f);
+}
 function __fit(camera) {
-  const tg = camera.userData.target || [camera.position.x, 0, camera.position.z];
-  let at = __HOLD.stations[0], best = Infinity;
-  for (const st of __HOLD.stations) { const d = (st[0] - tg[0]) ** 2 + (st[1] - tg[2]) ** 2; if (d < best) { best = d; at = st; } }
-  const half = __HOLD.half, aim = __v.set(at[0], 0, at[1]), R = half * 4;
-  const y = TUNE.keyYaw * Math.PI / 180, p = TUNE.keyPitch * Math.PI / 180, k = __S.key, s = k.shadow.camera;
+  const aim = __aim(camera), R = TUNE.spotDist, y = TUNE.keyYaw * Math.PI / 180, p = TUNE.keyPitch * Math.PI / 180, k = __S.key;
   k.position.set(aim.x + Math.sin(y) * Math.cos(p) * R, Math.sin(p) * R, aim.z + Math.cos(y) * Math.cos(p) * R); k.target.position.copy(aim);
-  s.left = -half; s.right = half; s.top = half; s.bottom = -half; s.near = R * .2; s.far = R * 2; s.updateProjectionMatrix();
-  k.shadow.radius = TUNE.shadowSoft; k.intensity = TUNE.key;
-  __S.fill.position.set(aim.x + R * .6, R * .3, aim.z - R * .2); __S.fill.target.position.copy(aim); __S.fill.intensity = TUNE.fill;
+  k.angle = TUNE.spotAngle * Math.PI / 180; k.penumbra = TUNE.penumbra; k.intensity = TUNE.key; k.color.set(TUNE.keyColor); k.shadow.radius = TUNE.shadowSoft;
+  const s = k.shadow.camera; if (s.near !== R * .45 || s.far !== R * 1.6) { s.near = R * .45; s.far = R * 1.6; s.updateProjectionMatrix(); }
+  // the fill from the far side, cool and faint: the shade outside the pool and inside shadows
+  __S.fill.position.set(aim.x - Math.sin(y) * R * .5, R * .6, aim.z - Math.cos(y) * R * .5); __S.fill.target.position.copy(aim); __S.fill.intensity = TUNE.fill; __S.fill.color.set(TUNE.fillColor);
   // the look's shadow-catching floor lies 0.06 mm under this take's desk: too close for the depth buffer, the two fought
   // block by block wherever a shadow fell and the blocks moved with every step of the camera. The desk takes the shadows.
   __S.floor.visible = false;
-  return half;
+  return 950;
 }`;
   const soft = `const __PCF16 = \`float getShadow( sampler2DShadow shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
 		float shadow = 1.0;
@@ -380,15 +427,17 @@ function setup(scene, renderer) {
   scene.background = __S.bg = __backdrop();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(__studioRoom(), .02).texture; scene.environmentIntensity = TUNE.env;
   scene.add(__S.hemi = new THREE.HemisphereLight(TUNE.sky, TUNE.ground, TUNE.hemi));
-  const key = __S.key = new THREE.DirectionalLight(TUNE.keyColor, TUNE.key); key.castShadow = true;
-  key.shadow.mapSize.set(4096, 4096); key.shadow.radius = TUNE.shadowSoft; key.shadow.bias = -.0003; key.shadow.normalBias = .12;
+  // the key: a spot (no fall-off with distance: decay 0), its shadow a perspective map held tight round the desk's depth
+  const key = __S.key = new THREE.SpotLight(TUNE.keyColor, TUNE.key, 0, TUNE.spotAngle * Math.PI / 180, TUNE.penumbra, 0); key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096); key.shadow.radius = TUNE.shadowSoft; key.shadow.bias = -.00012; key.shadow.normalBias = .12;
+  key.shadow.camera.near = TUNE.spotDist * .45; key.shadow.camera.far = TUNE.spotDist * 1.6;
   scene.add(key, key.target);
-  scene.add(__S.fill = new THREE.DirectionalLight(TUNE.fillColor, TUNE.fill));
+  scene.add(__S.fill = new THREE.DirectionalLight(TUNE.fillColor, TUNE.fill), __S.fill.target);
   const fl = __S.floor = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), new THREE.ShadowMaterial({ color: P.shadow, opacity: TUNE.shadow }));
   fl.rotation.x = -Math.PI / 2; fl.position.y = -.01; fl.receiveShadow = true; fl.userData.flat = true; fl.name = 'floor'; scene.add(fl);
 }
 // the render: focus on what the camera looks at (its orbit's target), shallow when it is close; a soft bloom so a lit
-// lightbox glows (nothing else is bright enough to)
+// lightbox glows (a laptop's screen stays under it)
 function render(renderer, scene, camera) {
   __fit(camera); __steadyMaterials(scene);
   scene.environmentIntensity = TUNE.env; __S.hemi.intensity = TUNE.hemi; renderer.toneMappingExposure = TUNE.exposure;
@@ -411,9 +460,29 @@ function render(renderer, scene, camera) {
   const look = {
     code: `${held}\n${soft}`,
     palette: { paper: '#e4e4e2', paperHi: '#ebebe9', paperLo: '#d2d2d0', shadow: '#2e2e2e' },
-    tune: { exposure: 1.0, key: 1.5, keyColor: '#ffffff', fill: .18, fillColor: '#ffffff', hemi: .5, sky: '#ffffff', ground: '#d4d4d4', env: .45, room: .45, softbox: 1.6, shadow: .5, shadowSoft: 12, ao: 0, aoRadius: 4, vignette: .6, keyYaw: -35, keyPitch: 54, aperture: .000024, maxBlur: .012, bloom: .28 },
+    tune: { exposure: 1.0, key: 2.3, keyColor: '#fff0dc', spotAngle: 11, penumbra: .72, spotDist: 3000, spotSoft: 260, spotFollow: .6, fill: .05, fillColor: '#d9e2ef', hemi: .12, sky: '#e6edf5', ground: '#c9c9c9', env: .15, room: .45, softbox: 1.6, shadow: .5, shadowSoft: 10, ao: 0, aoRadius: 4, vignette: .6, keyYaw: -48, keyPitch: 62, aperture: .000024, maxBlur: .012, bloom: .28 },
   };
   return { scene: scenes[0].id, length: L, dim: '3d', look, transition: { kind: 'cut', length: 0 }, instances: I, clips, span: scenes.map(s => s.id), made: { by: 'hand', at: Date.now(), notes: 'Chapter 1 as one collage shot on graph paper (scripts/berlin-ch1-take.mjs), matched to the Vox references.' } };
+}
+
+// The sound effects on their words, seconds into the chapter (2026-11-17: the script's [sfx] tags had left every cue at
+// its scene's first second, nine sounds at once in the cold open). Each scene's list follows the order the board keeps
+// its cues in, with their text unchanged, so the sounds already made stay with them; the times must not fall out of
+// that order (the board sorts cues by time, and a sound follows its cue's place in the list).
+export function sfxPlan({ ROOT, BOARD, CHAPTER }) {
+  const doc = JSON.parse(readFileSync(path.join(ROOT, 'storyboards', `${BOARD}.json`), 'utf8'));
+  const scenes = doc.scenes.filter(s => s.chapter === CHAPTER), V = voice(ROOT, BOARD, scenes);
+  const T = (scene, word, nth = 0) => { let seen = 0; const w = V[scene].find(x => x.said === word && seen++ === nth); if (!w) throw new Error(`"${word}" is not spoken in ${scene}`); return w.t; };
+  return {
+    listing: [T('listing', 'this') - .1, T('listing', 'staged'), T('listing', 'retouched'), T('listing', 'this', 1) - .12, T('listing', 'nobody') - .3, T('listing', 'then') + .05, T('listing', 'scrolling'), T('listing', 'stopped'), T('listing', 'original') - .2],
+    'no-trace': [T('no-trace', 'typed') + .15, T('no-trace', 'nothing'), T('no-trace', 'article') - .5, T('no-trace', 'exhibition') - .5, T('no-trace', 'photograph') - .5],
+    // the stamp on SOLD; the lid lifting as it swings open, after the music has stopped
+    bought: [T('bought', 'spot'), T('bought', 'inside') - .2],
+    envelope: [T('envelope', 'then') + .2, T('envelope', 'captioned')],
+    autobiography: [T('autobiography', 'typewritten') - .1, T('autobiography', 'signed'), T('autobiography', 'pile') - .25],
+    diary: [T('diary', 'crimea') - .1],
+    'unlike-textbooks': [T('unlike-textbooks', 'nothing') - .12, T('unlike-textbooks', 'pair') + .3],
+  };
 }
 
 // English subtitles for the Russian on screen: a lower third, white on a soft dark band, in the board's own baked type

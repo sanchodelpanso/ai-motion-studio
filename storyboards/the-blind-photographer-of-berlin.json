@@ -209,63 +209,63 @@
       "visualClocks": [],
       "sfx": [
         [
-          0,
+          0.9,
           "the shutter click of an old rangefinder camera",
           {
             "part": "pzr50vt"
           }
         ],
         [
-          0,
+          6.9,
           "a rubber stamp thumped hard on paper",
           {
             "part": "prwg4sx"
           }
         ],
         [
-          0,
+          7.6,
           "a rubber stamp thumped hard on paper",
           {
             "part": "prwg4sx"
           }
         ],
         [
-          0,
+          11.3,
           "old photographs slapped down one after another on a wooden desk",
           {
             "part": "pyzqbho"
           }
         ],
         [
-          0,
+          16.2,
           "a large paper envelope sliding across a desk",
           {
             "part": "pb1mm41"
           }
         ],
         [
-          0,
+          20,
           "a fast whoosh",
           {
             "part": "pd36s37"
           }
         ],
         [
-          0,
+          25.9,
           "a mouse wheel scrolling in quick notched clicks",
           {
             "part": "pd36s37"
           }
         ],
         [
-          0,
+          29.6,
           "a single crisp mouse click",
           {
             "part": "pd36s37"
           }
         ],
         [
-          0,
+          37.1,
           "a light table switching on, a click and a soft fluorescent hum",
           {
             "part": "pi98owb"
@@ -411,35 +411,35 @@
       "visualClocks": [],
       "sfx": [
         [
-          0,
+          8.5,
           "fast typing on an old computer keyboard",
           {
             "part": "peydlvn"
           }
         ],
         [
-          0,
+          10.6,
           "a rubber stamp thumped hard on paper",
           {
             "part": "pc02jq7"
           }
         ],
         [
-          0,
+          11.2,
           "quick typing and an enter key",
           {
             "part": "pnjxluo"
           }
         ],
         [
-          0,
+          12.1,
           "quick typing and an enter key",
           {
             "part": "pnjxluo"
           }
         ],
         [
-          0,
+          13.2,
           "quick typing and an enter key",
           {
             "part": "pnjxluo"
@@ -515,14 +515,14 @@
       "visualClocks": [],
       "sfx": [
         [
-          0,
+          2.8,
           "a rubber stamp thumped hard on paper",
           {
             "part": "piy5qq6"
           }
         ],
         [
-          0,
+          4.1,
           "a cardboard box lid lifted and dry paper envelopes rustling",
           {
             "part": "piy5qq6",
@@ -612,14 +612,14 @@
       "visualClocks": [],
       "sfx": [
         [
-          0,
+          0.2,
           "a light table switching on with a soft click",
           {
             "part": "pz2t5jf"
           }
         ],
         [
-          0,
+          7.7,
           "a pencil writing quickly on paper",
           {
             "part": "puk96js"
@@ -714,21 +714,21 @@
       "visualClocks": [],
       "sfx": [
         [
-          0,
+          1.5,
           "an old manual typewriter typing a line",
           {
             "part": "pmk4up9"
           }
         ],
         [
-          0,
+          3.4,
           "a fountain pen signing a name on paper",
           {
             "part": "pmk4up9"
           }
         ],
         [
-          0,
+          6.6,
           "a handful of photographs tossed onto a desk",
           {
             "part": "p2vq6o9"
@@ -810,7 +810,7 @@
       "visualClocks": [],
       "sfx": [
         [
-          0,
+          5.9,
           "a marker pen drawing a long line on paper",
           {
             "part": "pk0ndnw"
@@ -911,14 +911,14 @@
       "visualClocks": [],
       "sfx": [
         [
-          0,
+          1.1,
           "a photograph swished across paper",
           {
             "part": "pnnxynm"
           }
         ],
         [
-          0,
+          11.3,
           "a pair of glasses set down on a desk",
           {
             "part": "plh8vc1"
@@ -6934,7 +6934,7 @@
         }
       }
     ],
-    "revision": 11
+    "revision": 18
   },
   "guidance": {
     "prompt": 9,
@@ -9251,6 +9251,2514 @@
         "how": "upload",
         "at": 1794866660596
       }
+    },
+    {
+      "id": "554-berlin-germany-may-1945",
+      "name": "554 berlin germany may 1945",
+      "kind": "photo",
+      "description": "554 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "554 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674663,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/554-berlin-germany-may-1945-mwjugsxe.jpg",
+        "mime": "image/jpeg",
+        "width": 802,
+        "height": 1200,
+        "bytes": 199709,
+        "how": "upload",
+        "at": 1794868674674
+      }
+    },
+    {
+      "id": "575-berlin-germany-may-1945",
+      "name": "575 berlin germany may 1945",
+      "kind": "photo",
+      "description": "575 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "575 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674682,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/575-berlin-germany-may-1945-mwjugsyb.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 798,
+        "bytes": 216248,
+        "how": "upload",
+        "at": 1794868674708
+      }
+    },
+    {
+      "id": "573-berlin-germany-may-1945",
+      "name": "573 berlin germany may 1945",
+      "kind": "photo",
+      "description": "573 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "573 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674719,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/573-berlin-germany-may-1945-mwjugsz9.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 184016,
+        "how": "upload",
+        "at": 1794868674741
+      }
+    },
+    {
+      "id": "563-berliners-cleaning-the-street-near-t",
+      "name": "563 berliners cleaning the street near the reichstag",
+      "kind": "photo",
+      "description": "563 berliners cleaning the street near the reichstag",
+      "scenes": [],
+      "format": "jpg",
+      "query": "563 berliners cleaning the street near the reichstag",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674752,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/563-berliners-cleaning-the-street-near-t-mwjugt05.jpg",
+        "mime": "image/jpeg",
+        "width": 802,
+        "height": 1200,
+        "bytes": 212693,
+        "how": "upload",
+        "at": 1794868674774
+      }
+    },
+    {
+      "id": "557-berlin-germany-may-1945",
+      "name": "557 berlin germany may 1945",
+      "kind": "photo",
+      "description": "557 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "557 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674782,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/557-berlin-germany-may-1945-mwjugt0w.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 202258,
+        "how": "upload",
+        "at": 1794868674800
+      }
+    },
+    {
+      "id": "556-berlin-germany-may-1945-1",
+      "name": "556 berlin germany may 1945 (1)",
+      "kind": "photo",
+      "description": "556 berlin germany may 1945 (1)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "556 berlin germany may 1945 (1)",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674810,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/556-berlin-germany-may-1945-1-mwjugt1q.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 194068,
+        "how": "upload",
+        "at": 1794868674830
+      }
+    },
+    {
+      "id": "552-soviet-repatriates-berlin-germany-ma",
+      "name": "552 soviet repatriates berlin germany may 1945",
+      "kind": "photo",
+      "description": "552 soviet repatriates berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "552 soviet repatriates berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674840,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/552-soviet-repatriates-berlin-germany-ma-mwjugt2p.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 222747,
+        "how": "upload",
+        "at": 1794868674865
+      }
+    },
+    {
+      "id": "550-war-and-children-east-germany-april",
+      "name": "550 war and children east germany april 1945",
+      "kind": "photo",
+      "description": "550 war and children east germany april 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "550 war and children east germany april 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674879,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/550-war-and-children-east-germany-april-mwjugt3n.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 264525,
+        "how": "upload",
+        "at": 1794868674899
+      }
+    },
+    {
+      "id": "549-russian-repatriates-on-their-way-bac",
+      "name": "549 russian repatriates on their way back to their hom",
+      "kind": "photo",
+      "description": "549 russian repatriates on their way back to their hom",
+      "scenes": [],
+      "format": "jpg",
+      "query": "549 russian repatriates on their way back to their hom",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674923,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/549-russian-repatriates-on-their-way-bac-mwjugt4w.jpg",
+        "mime": "image/jpeg",
+        "width": 800,
+        "height": 1200,
+        "bytes": 226361,
+        "how": "upload",
+        "at": 1794868674945
+      }
+    },
+    {
+      "id": "548-what-goes-around-in-1941-comes-aroun",
+      "name": "548 what goes around in 1941 comes around in 1945 a",
+      "kind": "photo",
+      "description": "548 what goes around in 1941 comes around in 1945 a",
+      "scenes": [],
+      "format": "jpg",
+      "query": "548 what goes around in 1941 comes around in 1945 a",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674962,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/548-what-goes-around-in-1941-comes-aroun-mwjugt5x.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 199380,
+        "how": "upload",
+        "at": 1794868674983
+      }
+    },
+    {
+      "id": "547-berlin-germany-may-1945",
+      "name": "547 berlin germany may 1945",
+      "kind": "photo",
+      "description": "547 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "547 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868674995,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/547-berlin-germany-may-1945-mwjugt6w.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 167443,
+        "how": "upload",
+        "at": 1794868675016
+      }
+    },
+    {
+      "id": "546-on-the-way-to-the-bandage-back-in-fo",
+      "name": "546 on the way to the bandage back in formation th",
+      "kind": "photo",
+      "description": "546 on the way to the bandage back in formation th",
+      "scenes": [],
+      "format": "jpg",
+      "query": "546 on the way to the bandage back in formation th",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675026,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/546-on-the-way-to-the-bandage-back-in-fo-mwjugt7r.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 230958,
+        "how": "upload",
+        "at": 1794868675047
+      }
+    },
+    {
+      "id": "545-germany-april-may-1945",
+      "name": "545 germany april may 1945",
+      "kind": "photo",
+      "description": "545 germany april may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "545 germany april may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675056,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/545-germany-april-may-1945-mwjugt8k.jpg",
+        "mime": "image/jpeg",
+        "width": 803,
+        "height": 1200,
+        "bytes": 168717,
+        "how": "upload",
+        "at": 1794868675076
+      }
+    },
+    {
+      "id": "544-colonel-general-ne-bersarin-first-co",
+      "name": "544 colonel general ne bersarin first commandant of",
+      "kind": "photo",
+      "description": "544 colonel general ne bersarin first commandant of",
+      "scenes": [],
+      "format": "jpg",
+      "query": "544 colonel general ne bersarin first commandant of",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675089,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/544-colonel-general-ne-bersarin-first-co-mwjugt9h.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 808,
+        "bytes": 130045,
+        "how": "upload",
+        "at": 1794868675110
+      }
+    },
+    {
+      "id": "543-bandaging-room-of-the-regimental-inf",
+      "name": "543 bandaging room of the regimental infirmary in a sc",
+      "kind": "photo",
+      "description": "543 bandaging room of the regimental infirmary in a sc",
+      "scenes": [],
+      "format": "jpg",
+      "query": "543 bandaging room of the regimental infirmary in a sc",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675132,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/543-bandaging-room-of-the-regimental-inf-mwjugtao.jpg",
+        "mime": "image/jpeg",
+        "width": 800,
+        "height": 1200,
+        "bytes": 163823,
+        "how": "upload",
+        "at": 1794868675152
+      }
+    },
+    {
+      "id": "542-germany-april-may-1945",
+      "name": "542 germany april may 1945",
+      "kind": "photo",
+      "description": "542 germany april may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "542 germany april may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675162,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/542-germany-april-may-1945-mwjugtbl.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 803,
+        "bytes": 129092,
+        "how": "upload",
+        "at": 1794868675185
+      }
+    },
+    {
+      "id": "541-regimental-medical-station-rms-first",
+      "name": "541 regimental medical station rms first aid treatm",
+      "kind": "photo",
+      "description": "541 regimental medical station rms first aid treatm",
+      "scenes": [],
+      "format": "jpg",
+      "query": "541 regimental medical station rms first aid treatm",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675199,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/541-regimental-medical-station-rms-first-mwjugtcl.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 806,
+        "bytes": 179228,
+        "how": "upload",
+        "at": 1794868675221
+      }
+    },
+    {
+      "id": "540-germany-april-may-1945",
+      "name": "540 germany april may 1945",
+      "kind": "photo",
+      "description": "540 germany april may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "540 germany april may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675228,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/540-germany-april-may-1945-mwjugtde.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 794,
+        "bytes": 155364,
+        "how": "upload",
+        "at": 1794868675250
+      }
+    },
+    {
+      "id": "539-in-a-mobile-surgical-hospital-tracti",
+      "name": "539 in a mobile surgical hospital traction procruste",
+      "kind": "photo",
+      "description": "539 in a mobile surgical hospital traction procruste",
+      "scenes": [],
+      "format": "jpg",
+      "query": "539 in a mobile surgical hospital traction procruste",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675262,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/539-in-a-mobile-surgical-hospital-tracti-mwjugtef.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 796,
+        "bytes": 198389,
+        "how": "upload",
+        "at": 1794868675288
+      }
+    },
+    {
+      "id": "538-in-the-regimental-infirmary-germany",
+      "name": "538 in the regimental infirmary germany april may 19",
+      "kind": "photo",
+      "description": "538 in the regimental infirmary germany april may 19",
+      "scenes": [],
+      "format": "jpg",
+      "query": "538 in the regimental infirmary germany april may 19",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675302,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/538-in-the-regimental-infirmary-germany-mwjugtfh.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 797,
+        "bytes": 177231,
+        "how": "upload",
+        "at": 1794868675326
+      }
+    },
+    {
+      "id": "536-first-aid-centre-for-the-wounded-in",
+      "name": "536 first aid centre for the wounded in a german schoo",
+      "kind": "photo",
+      "description": "536 first aid centre for the wounded in a german schoo",
+      "scenes": [],
+      "format": "jpg",
+      "query": "536 first aid centre for the wounded in a german schoo",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675338,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/536-first-aid-centre-for-the-wounded-in-mwjugtgg.jpg",
+        "mime": "image/jpeg",
+        "width": 804,
+        "height": 1200,
+        "bytes": 158767,
+        "how": "upload",
+        "at": 1794868675360
+      }
+    },
+    {
+      "id": "535-blood-transfusion-to-a-wounded-man-i",
+      "name": "535 blood transfusion to a wounded man in the regiment",
+      "kind": "photo",
+      "description": "535 blood transfusion to a wounded man in the regiment",
+      "scenes": [],
+      "format": "jpg",
+      "query": "535 blood transfusion to a wounded man in the regiment",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675366,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/535-blood-transfusion-to-a-wounded-man-i-mwjugthn.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 805,
+        "bytes": 138668,
+        "how": "upload",
+        "at": 1794868675403
+      }
+    },
+    {
+      "id": "534-a-concentration-camp-prisoner-in-ebe",
+      "name": "534 a concentration camp prisoner in eberswalde east",
+      "kind": "photo",
+      "description": "534 a concentration camp prisoner in eberswalde east",
+      "scenes": [],
+      "format": "jpg",
+      "query": "534 a concentration camp prisoner in eberswalde east",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675430,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/534-a-concentration-camp-prisoner-in-ebe-mwjugtjp.jpg",
+        "mime": "image/jpeg",
+        "width": 798,
+        "height": 1200,
+        "bytes": 134490,
+        "how": "upload",
+        "at": 1794868675477
+      }
+    },
+    {
+      "id": "533-colonel-general-ne-bersarin-first-co",
+      "name": "533 colonel general ne bersarin first commandant of",
+      "kind": "photo",
+      "description": "533 colonel general ne bersarin first commandant of",
+      "scenes": [],
+      "format": "jpg",
+      "query": "533 colonel general ne bersarin first commandant of",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675494,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/533-colonel-general-ne-bersarin-first-co-mwjugtlh.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 804,
+        "bytes": 182990,
+        "how": "upload",
+        "at": 1794868675541
+      }
+    },
+    {
+      "id": "532-berlin-germany-may-1945",
+      "name": "532 berlin germany may 1945",
+      "kind": "photo",
+      "description": "532 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "532 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675564,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/532-berlin-germany-may-1945-mwjugtmw.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 804,
+        "bytes": 212663,
+        "how": "upload",
+        "at": 1794868675592
+      }
+    },
+    {
+      "id": "531-germany-april-may-1945",
+      "name": "531 germany april may 1945",
+      "kind": "photo",
+      "description": "531 germany april may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "531 germany april may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675610,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/531-germany-april-may-1945-mwjugto3.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 146507,
+        "how": "upload",
+        "at": 1794868675635
+      }
+    },
+    {
+      "id": "530-berlin-germany-may-1945",
+      "name": "530 berlin germany may 1945",
+      "kind": "photo",
+      "description": "530 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "530 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675648,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/530-berlin-germany-may-1945-mwjugtp6.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 806,
+        "bytes": 171079,
+        "how": "upload",
+        "at": 1794868675674
+      }
+    },
+    {
+      "id": "526-carrying-a-wounded-man-to-the-regime",
+      "name": "526 carrying a wounded man to the regimental hospital",
+      "kind": "photo",
+      "description": "526 carrying a wounded man to the regimental hospital",
+      "scenes": [],
+      "format": "jpg",
+      "query": "526 carrying a wounded man to the regimental hospital",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675688,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/526-carrying-a-wounded-man-to-the-regime-mwjugtqb.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 191822,
+        "how": "upload",
+        "at": 1794868675715
+      }
+    },
+    {
+      "id": "525-a-wound-is-a-wound-and-a-deed-is-a-d",
+      "name": "525 a wound is a wound and a deed is a deed berlin g",
+      "kind": "photo",
+      "description": "525 a wound is a wound and a deed is a deed berlin g",
+      "scenes": [],
+      "format": "jpg",
+      "query": "525 a wound is a wound and a deed is a deed berlin g",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675747,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/525-a-wound-is-a-wound-and-a-deed-is-a-d-mwjugtry.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 191629,
+        "how": "upload",
+        "at": 1794868675774
+      }
+    },
+    {
+      "id": "524-carrying-a-wounded-man-to-the-medica",
+      "name": "524 carrying a wounded man to the medical centre on fr",
+      "kind": "photo",
+      "description": "524 carrying a wounded man to the medical centre on fr",
+      "scenes": [],
+      "format": "jpg",
+      "query": "524 carrying a wounded man to the medical centre on fr",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675790,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/524-carrying-a-wounded-man-to-the-medica-mwjugtt7.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 175245,
+        "how": "upload",
+        "at": 1794868675820
+      }
+    },
+    {
+      "id": "523-the-only-survivor-of-a-tank-crew-the",
+      "name": "523 the only survivor of a tank crew the area of seel",
+      "kind": "photo",
+      "description": "523 the only survivor of a tank crew the area of seel",
+      "scenes": [],
+      "format": "jpg",
+      "query": "523 the only survivor of a tank crew the area of seel",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675853,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/523-the-only-survivor-of-a-tank-crew-the-mwjugtuy.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 185909,
+        "how": "upload",
+        "at": 1794868675882
+      }
+    },
+    {
+      "id": "522-dogs-carrying-a-wounded-man-to-an-ev",
+      "name": "522 dogs carrying a wounded man to an evacuation centr",
+      "kind": "photo",
+      "description": "522 dogs carrying a wounded man to an evacuation centr",
+      "scenes": [],
+      "format": "jpg",
+      "query": "522 dogs carrying a wounded man to an evacuation centr",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675895,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/522-dogs-carrying-a-wounded-man-to-an-ev-mwjugtwc.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 226390,
+        "how": "upload",
+        "at": 1794868675933
+      }
+    },
+    {
+      "id": "521-dogs-transporting-the-wounded-from-t",
+      "name": "521 dogs transporting the wounded from the battlefield",
+      "kind": "photo",
+      "description": "521 dogs transporting the wounded from the battlefield",
+      "scenes": [],
+      "format": "jpg",
+      "query": "521 dogs transporting the wounded from the battlefield",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868675960,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/521-dogs-transporting-the-wounded-from-t-mwjugtxy.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 214795,
+        "how": "upload",
+        "at": 1794868675990
+      }
+    },
+    {
+      "id": "520-waiting-for-a-ride-to-the-medical-st",
+      "name": "520 waiting for a ride to the medical station east ge",
+      "kind": "photo",
+      "description": "520 waiting for a ride to the medical station east ge",
+      "scenes": [],
+      "format": "jpg",
+      "query": "520 waiting for a ride to the medical station east ge",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676009,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/520-waiting-for-a-ride-to-the-medical-st-mwjugtz8.jpg",
+        "mime": "image/jpeg",
+        "width": 805,
+        "height": 1200,
+        "bytes": 202342,
+        "how": "upload",
+        "at": 1794868676037
+      }
+    },
+    {
+      "id": "519-we-passed-through-the-shelling-zone",
+      "name": "519 we passed through the shelling zone east germany",
+      "kind": "photo",
+      "description": "519 we passed through the shelling zone east germany",
+      "scenes": [],
+      "format": "jpg",
+      "query": "519 we passed through the shelling zone east germany",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676050,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/519-we-passed-through-the-shelling-zone-mwjugu0g.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 795,
+        "bytes": 197630,
+        "how": "upload",
+        "at": 1794868676080
+      }
+    },
+    {
+      "id": "518-evacuation-of-the-wounded-soldier-be",
+      "name": "518 evacuation of the wounded soldier berlin germany",
+      "kind": "photo",
+      "description": "518 evacuation of the wounded soldier berlin germany",
+      "scenes": [],
+      "format": "jpg",
+      "query": "518 evacuation of the wounded soldier berlin germany",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676095,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/518-evacuation-of-the-wounded-soldier-be-mwjugu1x.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 797,
+        "bytes": 132452,
+        "how": "upload",
+        "at": 1794868676133
+      }
+    },
+    {
+      "id": "517-the-first-commandant-of-berlin-colon",
+      "name": "517 the first commandant of berlin colonel general n",
+      "kind": "photo",
+      "description": "517 the first commandant of berlin colonel general n",
+      "scenes": [],
+      "format": "jpg",
+      "query": "517 the first commandant of berlin colonel general n",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676162,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/517-the-first-commandant-of-berlin-colon-mwjugu3o.jpg",
+        "mime": "image/jpeg",
+        "width": 913,
+        "height": 1200,
+        "bytes": 171523,
+        "how": "upload",
+        "at": 1794868676196
+      }
+    },
+    {
+      "id": "516-colonel-general-ne-bersarin-the-firs",
+      "name": "516 colonel general ne bersarin the first commandan",
+      "kind": "photo",
+      "description": "516 colonel general ne bersarin the first commandan",
+      "scenes": [],
+      "format": "jpg",
+      "query": "516 colonel general ne bersarin the first commandan",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676223,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/516-colonel-general-ne-bersarin-the-firs-mwjugu5v.jpg",
+        "mime": "image/jpeg",
+        "width": 799,
+        "height": 1200,
+        "bytes": 130455,
+        "how": "upload",
+        "at": 1794868676275
+      }
+    },
+    {
+      "id": "515-first-commandant-of-berlin-ne-bersar",
+      "name": "515 first commandant of berlin ne bersarin in the ca",
+      "kind": "photo",
+      "description": "515 first commandant of berlin ne bersarin in the ca",
+      "scenes": [],
+      "format": "jpg",
+      "query": "515 first commandant of berlin ne bersarin in the ca",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676291,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/515-first-commandant-of-berlin-ne-bersar-mwjugu77.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 161607,
+        "how": "upload",
+        "at": 1794868676323
+      }
+    },
+    {
+      "id": "510-germany-april-may-1945",
+      "name": "510 germany april may 1945",
+      "kind": "photo",
+      "description": "510 germany april may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "510 germany april may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676362,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/510-germany-april-may-1945-mwjugu97.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 243010,
+        "how": "upload",
+        "at": 1794868676395
+      }
+    },
+    {
+      "id": "509-berlin-germany-may-1945",
+      "name": "509 berlin germany may 1945",
+      "kind": "photo",
+      "description": "509 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "509 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676433,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/509-berlin-germany-may-1945-mwjugubx.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 798,
+        "bytes": 132912,
+        "how": "upload",
+        "at": 1794868676493
+      }
+    },
+    {
+      "id": "506-germany-april-may-1945",
+      "name": "506 germany april may 1945",
+      "kind": "photo",
+      "description": "506 germany april may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "506 germany april may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676513,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/506-germany-april-may-1945-mwjugudf.jpg",
+        "mime": "image/jpeg",
+        "width": 801,
+        "height": 1200,
+        "bytes": 211095,
+        "how": "upload",
+        "at": 1794868676547
+      }
+    },
+    {
+      "id": "504-tank-crew-members-on-a-short-rest-ze",
+      "name": "504 tank crew members on a short rest zeelowy heights",
+      "kind": "photo",
+      "description": "504 tank crew members on a short rest zeelowy heights",
+      "scenes": [],
+      "format": "jpg",
+      "query": "504 tank crew members on a short rest zeelowy heights",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676558,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/504-tank-crew-members-on-a-short-rest-ze-mwjuguep.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 798,
+        "bytes": 228158,
+        "how": "upload",
+        "at": 1794868676593
+      }
+    },
+    {
+      "id": "502-berlin-germany-may-1945",
+      "name": "502 berlin germany may 1945",
+      "kind": "photo",
+      "description": "502 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "502 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676613,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/502-berlin-germany-may-1945-mwjugug9.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 796,
+        "bytes": 236801,
+        "how": "upload",
+        "at": 1794868676649
+      }
+    },
+    {
+      "id": "501-soviet-equipment-at-the-reichstag-be",
+      "name": "501 soviet equipment at the reichstag berlin germany",
+      "kind": "photo",
+      "description": "501 soviet equipment at the reichstag berlin germany",
+      "scenes": [],
+      "format": "jpg",
+      "query": "501 soviet equipment at the reichstag berlin germany",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676664,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/501-soviet-equipment-at-the-reichstag-be-mwjuguhq.jpg",
+        "mime": "image/jpeg",
+        "width": 799,
+        "height": 1200,
+        "bytes": 159955,
+        "how": "upload",
+        "at": 1794868676702
+      }
+    },
+    {
+      "id": "499-one-of-the-many-inscriptions-berlin",
+      "name": "499 one of the many inscriptions berlin remains germ",
+      "kind": "photo",
+      "description": "499 one of the many inscriptions berlin remains germ",
+      "scenes": [],
+      "format": "jpg",
+      "query": "499 one of the many inscriptions berlin remains germ",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676722,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/499-one-of-the-many-inscriptions-berlin-mwjuguja.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 166022,
+        "how": "upload",
+        "at": 1794868676758
+      }
+    },
+    {
+      "id": "496-distribution-of-the-text-of-the-capi",
+      "name": "496 distribution of the text of the capitulation to th",
+      "kind": "photo",
+      "description": "496 distribution of the text of the capitulation to th",
+      "scenes": [],
+      "format": "jpg",
+      "query": "496 distribution of the text of the capitulation to th",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676772,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/496-distribution-of-the-text-of-the-capi-mwjugukq.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 809,
+        "bytes": 163155,
+        "how": "upload",
+        "at": 1794868676810
+      }
+    },
+    {
+      "id": "495-announcement-to-berliners-about-the",
+      "name": "495 announcement to berliners about the surrender of g",
+      "kind": "photo",
+      "description": "495 announcement to berliners about the surrender of g",
+      "scenes": [],
+      "format": "jpg",
+      "query": "495 announcement to berliners about the surrender of g",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676833,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/495-announcement-to-berliners-about-the-mwjugumf.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 798,
+        "bytes": 151960,
+        "how": "upload",
+        "at": 1794868676871
+      }
+    },
+    {
+      "id": "493-berlin-germany-may-1945",
+      "name": "493 berlin germany may 1945",
+      "kind": "photo",
+      "description": "493 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "493 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676887,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/493-berlin-germany-may-1945-mwjuguoc.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 798,
+        "bytes": 179091,
+        "how": "upload",
+        "at": 1794868676940
+      }
+    },
+    {
+      "id": "491-dispatch-of-the-victory-flag-to-mosc",
+      "name": "491 dispatch of the victory flag to moscow berlin ge",
+      "kind": "photo",
+      "description": "491 dispatch of the victory flag to moscow berlin ge",
+      "scenes": [],
+      "format": "jpg",
+      "query": "491 dispatch of the victory flag to moscow berlin ge",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868676988,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/491-dispatch-of-the-victory-flag-to-mosc-mwjuguqs.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 191900,
+        "how": "upload",
+        "at": 1794868677028
+      }
+    },
+    {
+      "id": "486-berlin-germany-may-1945",
+      "name": "486 berlin germany may 1945",
+      "kind": "photo",
+      "description": "486 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "486 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868677073,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/486-berlin-germany-may-1945-mwjugut7.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 160902,
+        "how": "upload",
+        "at": 1794868677115
+      }
+    },
+    {
+      "id": "483-berlin-germany-may-1945",
+      "name": "483 berlin germany may 1945",
+      "kind": "photo",
+      "description": "483 berlin germany may 1945",
+      "scenes": [],
+      "format": "jpg",
+      "query": "483 berlin germany may 1945",
+      "folder": "berlin",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868677146,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/483-berlin-germany-may-1945-mwjuguvw.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 216431,
+        "how": "upload",
+        "at": 1794868677212
+      }
+    },
+    {
+      "id": "650-a-nurse-leading-a-wounded-man-for-tr",
+      "name": "650 a nurse leading a wounded man for transportation",
+      "kind": "photo",
+      "description": "650 a nurse leading a wounded man for transportation",
+      "scenes": [],
+      "format": "jpg",
+      "query": "650 a nurse leading a wounded man for transportation",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689619,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/650-a-nurse-leading-a-wounded-man-for-tr-mwjuh4gt.jpg",
+        "mime": "image/jpeg",
+        "width": 804,
+        "height": 1200,
+        "bytes": 222121,
+        "how": "upload",
+        "at": 1794868689629
+      }
+    },
+    {
+      "id": "668-a-group-of-employees-of-the-medical",
+      "name": "668 a group of employees of the medical unit at the co",
+      "kind": "photo",
+      "description": "668 a group of employees of the medical unit at the co",
+      "scenes": [],
+      "format": "jpg",
+      "query": "668 a group of employees of the medical unit at the co",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689638,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/668-a-group-of-employees-of-the-medical-mwjuh4hs.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 806,
+        "bytes": 221866,
+        "how": "upload",
+        "at": 1794868689664
+      }
+    },
+    {
+      "id": "667-artist-of-the-medical-unit-ng-yakovl",
+      "name": "667 artist of the medical unit ng yakovlev during th",
+      "kind": "photo",
+      "description": "667 artist of the medical unit ng yakovlev during th",
+      "scenes": [],
+      "format": "jpg",
+      "query": "667 artist of the medical unit ng yakovlev during th",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689671,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/667-artist-of-the-medical-unit-ng-yakovl-mwjuh4it.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 164759,
+        "how": "upload",
+        "at": 1794868689701
+      }
+    },
+    {
+      "id": "664-captain-korotkov-alexander-yakovlevi",
+      "name": "664 captain korotkov alexander yakovlevich registering",
+      "kind": "photo",
+      "description": "664 captain korotkov alexander yakovlevich registering",
+      "scenes": [],
+      "format": "jpg",
+      "query": "664 captain korotkov alexander yakovlevich registering",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689710,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/664-captain-korotkov-alexander-yakovlevi-mwjuh4jm.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 804,
+        "bytes": 219379,
+        "how": "upload",
+        "at": 1794868689730
+      }
+    },
+    {
+      "id": "661-crimea-april-may-1944",
+      "name": "661 crimea april may 1944",
+      "kind": "photo",
+      "description": "661 crimea april may 1944",
+      "scenes": [],
+      "format": "jpg",
+      "query": "661 crimea april may 1944",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689744,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/661-crimea-april-may-1944-mwjuh4kp.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 192173,
+        "how": "upload",
+        "at": 1794868689769
+      }
+    },
+    {
+      "id": "652-wounded-ga-sklyar-taken-to-the-medic",
+      "name": "652 wounded ga sklyar taken to the medical unit wit",
+      "kind": "photo",
+      "description": "652 wounded ga sklyar taken to the medical unit wit",
+      "scenes": [],
+      "format": "jpg",
+      "query": "652 wounded ga sklyar taken to the medical unit wit",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689785,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/652-wounded-ga-sklyar-taken-to-the-medic-mwjuh4lo.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 243994,
+        "how": "upload",
+        "at": 1794868689804
+      }
+    },
+    {
+      "id": "645-wounded-men-waiting-to-be-evacuated",
+      "name": "645 wounded men waiting to be evacuated near the tent",
+      "kind": "photo",
+      "description": "645 wounded men waiting to be evacuated near the tent",
+      "scenes": [],
+      "format": "jpg",
+      "query": "645 wounded men waiting to be evacuated near the tent",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689814,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/645-wounded-men-waiting-to-be-evacuated-mwjuh4mh.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 793,
+        "bytes": 277608,
+        "how": "upload",
+        "at": 1794868689834
+      }
+    },
+    {
+      "id": "644-wounded-men-at-the-small-dressing-ro",
+      "name": "644 wounded men at the small dressing room 520 medi",
+      "kind": "photo",
+      "description": "644 wounded men at the small dressing room 520 medi",
+      "scenes": [],
+      "format": "jpg",
+      "query": "644 wounded men at the small dressing room 520 medi",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689848,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/644-wounded-men-at-the-small-dressing-ro-mwjuh4nh.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 245274,
+        "how": "upload",
+        "at": 1794868689869
+      }
+    },
+    {
+      "id": "643-the-village-of-alpat-on-the-road-fro",
+      "name": "643 the village of alpat on the road from bakhchisarai",
+      "kind": "photo",
+      "description": "643 the village of alpat on the road from bakhchisarai",
+      "scenes": [],
+      "format": "jpg",
+      "query": "643 the village of alpat on the road from bakhchisarai",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689902,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/643-the-village-of-alpat-on-the-road-fro-mwjuh4p0.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 804,
+        "bytes": 240580,
+        "how": "upload",
+        "at": 1794868689924
+      }
+    },
+    {
+      "id": "641-a-red-corner-in-a-tent-of-the-medica",
+      "name": "641 a red corner in a tent of the medical unit of the",
+      "kind": "photo",
+      "description": "641 a red corner in a tent of the medical unit of the",
+      "scenes": [],
+      "format": "jpg",
+      "query": "641 a red corner in a tent of the medical unit of the",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689933,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/641-a-red-corner-in-a-tent-of-the-medica-mwjuh4pv.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 491,
+        "bytes": 108262,
+        "how": "upload",
+        "at": 1794868689956
+      }
+    },
+    {
+      "id": "640-bandaging-the-wounded-velichko-and-f",
+      "name": "640 bandaging the wounded velichko and filling out a c",
+      "kind": "photo",
+      "description": "640 bandaging the wounded velichko and filling out a c",
+      "scenes": [],
+      "format": "jpg",
+      "query": "640 bandaging the wounded velichko and filling out a c",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868689983,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/640-bandaging-the-wounded-velichko-and-f-mwjuh4r8.jpg",
+        "mime": "image/jpeg",
+        "width": 823,
+        "height": 1200,
+        "bytes": 213319,
+        "how": "upload",
+        "at": 1794868690004
+      }
+    },
+    {
+      "id": "639-in-the-bandage-room-paramedic-pleshc",
+      "name": "639 in the bandage room paramedic pleshchenko washes",
+      "kind": "photo",
+      "description": "639 in the bandage room paramedic pleshchenko washes",
+      "scenes": [],
+      "format": "jpg",
+      "query": "639 in the bandage room paramedic pleshchenko washes",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690012,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/639-in-the-bandage-room-paramedic-pleshc-mwjuh4s2.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 186320,
+        "how": "upload",
+        "at": 1794868690035
+      }
+    },
+    {
+      "id": "638-doctor-bagirov-giving-first-aid-to-a",
+      "name": "638 doctor bagirov giving first aid to a wounded ps",
+      "kind": "photo",
+      "description": "638 doctor bagirov giving first aid to a wounded ps",
+      "scenes": [],
+      "format": "jpg",
+      "query": "638 doctor bagirov giving first aid to a wounded ps",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690045,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/638-doctor-bagirov-giving-first-aid-to-a-mwjuh4t5.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 158265,
+        "how": "upload",
+        "at": 1794868690073
+      }
+    },
+    {
+      "id": "637-the-moment-of-blood-transfusion-of-t",
+      "name": "637 the moment of blood transfusion of the wounded in",
+      "kind": "photo",
+      "description": "637 the moment of blood transfusion of the wounded in",
+      "scenes": [],
+      "format": "jpg",
+      "query": "637 the moment of blood transfusion of the wounded in",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690093,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/637-the-moment-of-blood-transfusion-of-t-mwjuh4ua.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 808,
+        "bytes": 195524,
+        "how": "upload",
+        "at": 1794868690115
+      }
+    },
+    {
+      "id": "636-chief-surgeon-of-the-4th-ukrainian-f",
+      "name": "636 chief surgeon of the 4th ukrainian front lieutena",
+      "kind": "photo",
+      "description": "636 chief surgeon of the 4th ukrainian front lieutena",
+      "scenes": [],
+      "format": "jpg",
+      "query": "636 chief surgeon of the 4th ukrainian front lieutena",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690126,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/636-chief-surgeon-of-the-4th-ukrainian-f-mwjuh4v9.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 198934,
+        "how": "upload",
+        "at": 1794868690149
+      }
+    },
+    {
+      "id": "635-in-a-large-dressing-room-splinting-a",
+      "name": "635 in a large dressing room splinting a wounded man",
+      "kind": "photo",
+      "description": "635 in a large dressing room splinting a wounded man",
+      "scenes": [],
+      "format": "jpg",
+      "query": "635 in a large dressing room splinting a wounded man",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690161,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/635-in-a-large-dressing-room-splinting-a-mwjuh4w9.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 803,
+        "bytes": 180967,
+        "how": "upload",
+        "at": 1794868690186
+      }
+    },
+    {
+      "id": "633-wounded-sergeant-goncharenko-vasily",
+      "name": "633 wounded sergeant goncharenko vasily ivanovich bids",
+      "kind": "photo",
+      "description": "633 wounded sergeant goncharenko vasily ivanovich bids",
+      "scenes": [],
+      "format": "jpg",
+      "query": "633 wounded sergeant goncharenko vasily ivanovich bids",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690197,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/633-wounded-sergeant-goncharenko-vasily-mwjuh4x9.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 194384,
+        "how": "upload",
+        "at": 1794868690221
+      }
+    },
+    {
+      "id": "632-near-the-bandage-dressing-room-of-th",
+      "name": "632 near the bandage dressing room of the medical unit",
+      "kind": "photo",
+      "description": "632 near the bandage dressing room of the medical unit",
+      "scenes": [],
+      "format": "jpg",
+      "query": "632 near the bandage dressing room of the medical unit",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690233,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/632-near-the-bandage-dressing-room-of-th-mwjuh4yb.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 808,
+        "bytes": 189161,
+        "how": "upload",
+        "at": 1794868690260
+      }
+    },
+    {
+      "id": "631-wounded-men-waiting-to-be-evacuated",
+      "name": "631 wounded men waiting to be evacuated in the tent of",
+      "kind": "photo",
+      "description": "631 wounded men waiting to be evacuated in the tent of",
+      "scenes": [],
+      "format": "jpg",
+      "query": "631 wounded men waiting to be evacuated in the tent of",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690292,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/631-wounded-men-waiting-to-be-evacuated-mwjuh4zx.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 216546,
+        "how": "upload",
+        "at": 1794868690317
+      }
+    },
+    {
+      "id": "626-sergeant-zyabrev-wounded-in-the-leg",
+      "name": "626 sergeant zyabrev wounded in the leg in the bandage",
+      "kind": "photo",
+      "description": "626 sergeant zyabrev wounded in the leg in the bandage",
+      "scenes": [],
+      "format": "jpg",
+      "query": "626 sergeant zyabrev wounded in the leg in the bandage",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690327,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/626-sergeant-zyabrev-wounded-in-the-leg-mwjuh50y.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 811,
+        "bytes": 184563,
+        "how": "upload",
+        "at": 1794868690354
+      }
+    },
+    {
+      "id": "625-a-medical-instructor-carrying-a-woun",
+      "name": "625 a medical instructor carrying a wounded man to a b",
+      "kind": "photo",
+      "description": "625 a medical instructor carrying a wounded man to a b",
+      "scenes": [],
+      "format": "jpg",
+      "query": "625 a medical instructor carrying a wounded man to a b",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690368,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/625-a-medical-instructor-carrying-a-woun-mwjuh522.jpg",
+        "mime": "image/jpeg",
+        "width": 797,
+        "height": 1200,
+        "bytes": 177906,
+        "how": "upload",
+        "at": 1794868690394
+      }
+    },
+    {
+      "id": "624-crimea-april-may-1944",
+      "name": "624 crimea april may 1944",
+      "kind": "photo",
+      "description": "624 crimea april may 1944",
+      "scenes": [],
+      "format": "jpg",
+      "query": "624 crimea april may 1944",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690407,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/624-crimea-april-may-1944-mwjuh534.jpg",
+        "mime": "image/jpeg",
+        "width": 804,
+        "height": 1200,
+        "bytes": 170793,
+        "how": "upload",
+        "at": 1794868690432
+      }
+    },
+    {
+      "id": "623-an-air-ambulance-circles-before-land",
+      "name": "623 an air ambulance circles before landing the south",
+      "kind": "photo",
+      "description": "623 an air ambulance circles before landing the south",
+      "scenes": [],
+      "format": "jpg",
+      "query": "623 an air ambulance circles before landing the south",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690445,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/623-an-air-ambulance-circles-before-land-mwjuh548.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 796,
+        "bytes": 133430,
+        "how": "upload",
+        "at": 1794868690472
+      }
+    },
+    {
+      "id": "621-evacuation-of-the-wounded-to-the-mai",
+      "name": "621 evacuation of the wounded to the mainland by plane",
+      "kind": "photo",
+      "description": "621 evacuation of the wounded to the mainland by plane",
+      "scenes": [],
+      "format": "jpg",
+      "query": "621 evacuation of the wounded to the mainland by plane",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690506,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/621-evacuation-of-the-wounded-to-the-mai-mwjuh55y.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 808,
+        "bytes": 221522,
+        "how": "upload",
+        "at": 1794868690534
+      }
+    },
+    {
+      "id": "620-crimea-april-may-1944",
+      "name": "620 crimea april may 1944",
+      "kind": "photo",
+      "description": "620 crimea april may 1944",
+      "scenes": [],
+      "format": "jpg",
+      "query": "620 crimea april may 1944",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690547,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/620-crimea-april-may-1944-mwjuh572.jpg",
+        "mime": "image/jpeg",
+        "width": 808,
+        "height": 1200,
+        "bytes": 173637,
+        "how": "upload",
+        "at": 1794868690574
+      }
+    },
+    {
+      "id": "619-evacuation-of-the-wounded-to-the-mai",
+      "name": "619 evacuation of the wounded to the mainland by plane",
+      "kind": "photo",
+      "description": "619 evacuation of the wounded to the mainland by plane",
+      "scenes": [],
+      "format": "jpg",
+      "query": "619 evacuation of the wounded to the mainland by plane",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690606,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/619-evacuation-of-the-wounded-to-the-mai-mwjuh58u.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 154590,
+        "how": "upload",
+        "at": 1794868690638
+      }
+    },
+    {
+      "id": "618-the-wounded-are-waiting-for-evacuati",
+      "name": "618 the wounded are waiting for evacuation by aeroplan",
+      "kind": "photo",
+      "description": "618 the wounded are waiting for evacuation by aeroplan",
+      "scenes": [],
+      "format": "jpg",
+      "query": "618 the wounded are waiting for evacuation by aeroplan",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690651,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/618-the-wounded-are-waiting-for-evacuati-mwjuh5af.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 786,
+        "bytes": 214725,
+        "how": "upload",
+        "at": 1794868690695
+      }
+    },
+    {
+      "id": "617-soviet-air-ambulances-at-the-cherson",
+      "name": "617 soviet air ambulances at the chersonese airfield",
+      "kind": "photo",
+      "description": "617 soviet air ambulances at the chersonese airfield",
+      "scenes": [],
+      "format": "jpg",
+      "query": "617 soviet air ambulances at the chersonese airfield",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690730,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/617-soviet-air-ambulances-at-the-cherson-mwjuh5cg.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 806,
+        "bytes": 174557,
+        "how": "upload",
+        "at": 1794868690768
+      }
+    },
+    {
+      "id": "616-south-bank-of-the-sivash-river-near",
+      "name": "616 south bank of the sivash river near crossing no",
+      "kind": "photo",
+      "description": "616 south bank of the sivash river near crossing no",
+      "scenes": [],
+      "format": "jpg",
+      "query": "616 south bank of the sivash river near crossing no",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690806,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/616-south-bank-of-the-sivash-river-near-mwjuh5eg.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 806,
+        "bytes": 181700,
+        "how": "upload",
+        "at": 1794868690840
+      }
+    },
+    {
+      "id": "615-senior-lieutenant-abram-sheifer-perf",
+      "name": "615 senior lieutenant abram sheifer performing a vishn",
+      "kind": "photo",
+      "description": "615 senior lieutenant abram sheifer performing a vishn",
+      "scenes": [],
+      "format": "jpg",
+      "query": "615 senior lieutenant abram sheifer performing a vishn",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690854,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/615-senior-lieutenant-abram-sheifer-perf-mwjuh5gc.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 805,
+        "bytes": 183311,
+        "how": "upload",
+        "at": 1794868690908
+      }
+    },
+    {
+      "id": "614-nurse-umbat-iskanderov-and-wounded-f",
+      "name": "614 nurse umbat iskanderov and wounded fd oberemok",
+      "kind": "photo",
+      "description": "614 nurse umbat iskanderov and wounded fd oberemok",
+      "scenes": [],
+      "format": "jpg",
+      "query": "614 nurse umbat iskanderov and wounded fd oberemok",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690934,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/614-nurse-umbat-iskanderov-and-wounded-f-mwjuh5hz.jpg",
+        "mime": "image/jpeg",
+        "width": 804,
+        "height": 1200,
+        "bytes": 191462,
+        "how": "upload",
+        "at": 1794868690967
+      }
+    },
+    {
+      "id": "613-the-operating-room-of-the-medical-un",
+      "name": "613 the operating room of the medical unit in a tent",
+      "kind": "photo",
+      "description": "613 the operating room of the medical unit in a tent",
+      "scenes": [],
+      "format": "jpg",
+      "query": "613 the operating room of the medical unit in a tent",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868690989,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/613-the-operating-room-of-the-medical-un-mwjuh5k2.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 804,
+        "bytes": 161895,
+        "how": "upload",
+        "at": 1794868691042
+      }
+    },
+    {
+      "id": "612-preparation-for-an-operation-on-the",
+      "name": "612 preparation for an operation on the neck on the r",
+      "kind": "photo",
+      "description": "612 preparation for an operation on the neck on the r",
+      "scenes": [],
+      "format": "jpg",
+      "query": "612 preparation for an operation on the neck on the r",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691055,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/612-preparation-for-an-operation-on-the-mwjuh5lk.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 810,
+        "bytes": 178090,
+        "how": "upload",
+        "at": 1794868691097
+      }
+    },
+    {
+      "id": "611-feldsher-zadorozhny-is-and-nurse-bas",
+      "name": "611 feldsher zadorozhny is and nurse bashukova injec",
+      "kind": "photo",
+      "description": "611 feldsher zadorozhny is and nurse bashukova injec",
+      "scenes": [],
+      "format": "jpg",
+      "query": "611 feldsher zadorozhny is and nurse bashukova injec",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691125,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/611-feldsher-zadorozhny-is-and-nurse-bas-mwjuh5na.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 797,
+        "bytes": 170825,
+        "how": "upload",
+        "at": 1794868691158
+      }
+    },
+    {
+      "id": "610-doctor-ns-stolyarova-senior-lieutena",
+      "name": "610 doctor ns stolyarova senior lieutenant ms naza",
+      "kind": "photo",
+      "description": "610 doctor ns stolyarova senior lieutenant ms naza",
+      "scenes": [],
+      "format": "jpg",
+      "query": "610 doctor ns stolyarova senior lieutenant ms naza",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691184,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/610-doctor-ns-stolyarova-senior-lieutena-mwjuh5pj.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 810,
+        "bytes": 177085,
+        "how": "upload",
+        "at": 1794868691239
+      }
+    },
+    {
+      "id": "609-putting-a-splint-on-the-right-should",
+      "name": "609 putting a splint on the right shoulder joint of th",
+      "kind": "photo",
+      "description": "609 putting a splint on the right shoulder joint of th",
+      "scenes": [],
+      "format": "jpg",
+      "query": "609 putting a splint on the right shoulder joint of th",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691253,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/609-putting-a-splint-on-the-right-should-mwjuh5r5.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 799,
+        "bytes": 188377,
+        "how": "upload",
+        "at": 1794868691297
+      }
+    },
+    {
+      "id": "608-the-moment-of-bandaging-a-wounded-ma",
+      "name": "608 the moment of bandaging a wounded man in the banda",
+      "kind": "photo",
+      "description": "608 the moment of bandaging a wounded man in the banda",
+      "scenes": [],
+      "format": "jpg",
+      "query": "608 the moment of bandaging a wounded man in the banda",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691331,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/608-the-moment-of-bandaging-a-wounded-ma-mwjuh5t6.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 806,
+        "bytes": 195865,
+        "how": "upload",
+        "at": 1794868691370
+      }
+    },
+    {
+      "id": "607-underground-medical-unit-142-51st-ar",
+      "name": "607 underground medical unit 142 51st army the nor",
+      "kind": "photo",
+      "description": "607 underground medical unit 142 51st army the nor",
+      "scenes": [],
+      "format": "jpg",
+      "query": "607 underground medical unit 142 51st army the nor",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691391,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/607-underground-medical-unit-142-51st-ar-mwjuh5ut.jpg",
+        "mime": "image/jpeg",
+        "width": 806,
+        "height": 1200,
+        "bytes": 186221,
+        "how": "upload",
+        "at": 1794868691430
+      }
+    },
+    {
+      "id": "606-column-of-german-and-romanian-prison",
+      "name": "606 column of german and romanian prisoners between se",
+      "kind": "photo",
+      "description": "606 column of german and romanian prisoners between se",
+      "scenes": [],
+      "format": "jpg",
+      "query": "606 column of german and romanian prisoners between se",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691442,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/606-column-of-german-and-romanian-prison-mwjuh5w8.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 803,
+        "bytes": 178815,
+        "how": "upload",
+        "at": 1794868691480
+      }
+    },
+    {
+      "id": "604-entrance-to-the-underground-german-h",
+      "name": "604 entrance to the underground german hospital at the",
+      "kind": "photo",
+      "description": "604 entrance to the underground german hospital at the",
+      "scenes": [],
+      "format": "jpg",
+      "query": "604 entrance to the underground german hospital at the",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691518,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/604-entrance-to-the-underground-german-h-mwjuh5yc.jpg",
+        "mime": "image/jpeg",
+        "width": 807,
+        "height": 1200,
+        "bytes": 207988,
+        "how": "upload",
+        "at": 1794868691556
+      }
+    },
+    {
+      "id": "601-broken-german-equipment-at-the-chers",
+      "name": "601 broken german equipment at the chersonese airfield",
+      "kind": "photo",
+      "description": "601 broken german equipment at the chersonese airfield",
+      "scenes": [],
+      "format": "jpg",
+      "query": "601 broken german equipment at the chersonese airfield",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691574,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/601-broken-german-equipment-at-the-chers-mwjuh5zw.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 188839,
+        "how": "upload",
+        "at": 1794868691612
+      }
+    },
+    {
+      "id": "600-lighthouse-building-at-the-chersones",
+      "name": "600 lighthouse building at the chersonese airfield se",
+      "kind": "photo",
+      "description": "600 lighthouse building at the chersonese airfield se",
+      "scenes": [],
+      "format": "jpg",
+      "query": "600 lighthouse building at the chersonese airfield se",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691624,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/600-lighthouse-building-at-the-chersones-mwjuh61c.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 181741,
+        "how": "upload",
+        "at": 1794868691664
+      }
+    },
+    {
+      "id": "599-chersonese-airfield-13-may-1944",
+      "name": "599 chersonese airfield 13 may 1944",
+      "kind": "photo",
+      "description": "599 chersonese airfield 13 may 1944",
+      "scenes": [],
+      "format": "jpg",
+      "query": "599 chersonese airfield 13 may 1944",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691698,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/599-chersonese-airfield-13-may-1944-mwjuh646.jpg",
+        "mime": "image/jpeg",
+        "width": 808,
+        "height": 1200,
+        "bytes": 192167,
+        "how": "upload",
+        "at": 1794868691766
+      }
+    },
+    {
+      "id": "597-a-pile-of-empty-wine-bottles-at-the",
+      "name": "597 a pile of empty wine bottles at the entrance to on",
+      "kind": "photo",
+      "description": "597 a pile of empty wine bottles at the entrance to on",
+      "scenes": [],
+      "format": "jpg",
+      "query": "597 a pile of empty wine bottles at the entrance to on",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691793,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/597-a-pile-of-empty-wine-bottles-at-the-mwjuh65y.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 221017,
+        "how": "upload",
+        "at": 1794868691830
+      }
+    },
+    {
+      "id": "596-yuzhnaya-bay-refrigerator-the-place",
+      "name": "596 yuzhnaya bay refrigerator the place where the w",
+      "kind": "photo",
+      "description": "596 yuzhnaya bay refrigerator the place where the w",
+      "scenes": [],
+      "format": "jpg",
+      "query": "596 yuzhnaya bay refrigerator the place where the w",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691845,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/596-yuzhnaya-bay-refrigerator-the-place-mwjuh67i.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 795,
+        "bytes": 201481,
+        "how": "upload",
+        "at": 1794868691886
+      }
+    },
+    {
+      "id": "593-sevastopol-12-may-1944",
+      "name": "593 sevastopol 12 may 1944",
+      "kind": "photo",
+      "description": "593 sevastopol 12 may 1944",
+      "scenes": [],
+      "format": "jpg",
+      "query": "593 sevastopol 12 may 1944",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868691935,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/593-sevastopol-12-may-1944-mwjuh6a1.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 223090,
+        "how": "upload",
+        "at": 1794868691977
+      }
+    },
+    {
+      "id": "592-a-church-near-the-post-office-sevast",
+      "name": "592 a church near the post office sevastopol 12 may",
+      "kind": "photo",
+      "description": "592 a church near the post office sevastopol 12 may",
+      "scenes": [],
+      "format": "jpg",
+      "query": "592 a church near the post office sevastopol 12 may",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692006,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/592-a-church-near-the-post-office-sevast-mwjuh6cs.jpg",
+        "mime": "image/jpeg",
+        "width": 808,
+        "height": 1200,
+        "bytes": 213472,
+        "how": "upload",
+        "at": 1794868692076
+      }
+    },
+    {
+      "id": "591-the-body-of-a-burned-german-pilot-on",
+      "name": "591 the body of a burned german pilot on the korabelna",
+      "kind": "photo",
+      "description": "591 the body of a burned german pilot on the korabelna",
+      "scenes": [],
+      "format": "jpg",
+      "query": "591 the body of a burned german pilot on the korabelna",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692096,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/591-the-body-of-a-burned-german-pilot-on-mwjuh6ef.jpg",
+        "mime": "image/jpeg",
+        "width": 808,
+        "height": 1200,
+        "bytes": 207406,
+        "how": "upload",
+        "at": 1794868692135
+      }
+    },
+    {
+      "id": "589-the-black-sea-coast-near-the-cherson",
+      "name": "589 the black sea coast near the chersonese airfield",
+      "kind": "photo",
+      "description": "589 the black sea coast near the chersonese airfield",
+      "scenes": [],
+      "format": "jpg",
+      "query": "589 the black sea coast near the chersonese airfield",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692148,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/589-the-black-sea-coast-near-the-cherson-mwjuh6fz.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 801,
+        "bytes": 203295,
+        "how": "upload",
+        "at": 1794868692191
+      }
+    },
+    {
+      "id": "587-german-corpses-in-the-area-of-the-35",
+      "name": "587 german corpses in the area of the 35th battery nea",
+      "kind": "photo",
+      "description": "587 german corpses in the area of the 35th battery nea",
+      "scenes": [],
+      "format": "jpg",
+      "query": "587 german corpses in the area of the 35th battery nea",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692243,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/587-german-corpses-in-the-area-of-the-35-mwjuh6im.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 261570,
+        "how": "upload",
+        "at": 1794868692286
+      }
+    },
+    {
+      "id": "586-a-burnt-german-in-the-area-of-cossac",
+      "name": "586 a burnt german in the area of cossack bay near sev",
+      "kind": "photo",
+      "description": "586 a burnt german in the area of cossack bay near sev",
+      "scenes": [],
+      "format": "jpg",
+      "query": "586 a burnt german in the area of cossack bay near sev",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692316,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/586-a-burnt-german-in-the-area-of-cossac-mwjuh6li.jpg",
+        "mime": "image/jpeg",
+        "width": 808,
+        "height": 1200,
+        "bytes": 230809,
+        "how": "upload",
+        "at": 1794868692390
+      }
+    },
+    {
+      "id": "585-wounded-germans-and-romanians-in-the",
+      "name": "585 wounded germans and romanians in the area of the 3",
+      "kind": "photo",
+      "description": "585 wounded germans and romanians in the area of the 3",
+      "scenes": [],
+      "format": "jpg",
+      "query": "585 wounded germans and romanians in the area of the 3",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692445,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/585-wounded-germans-and-romanians-in-the-mwjuh6ob.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 806,
+        "bytes": 208629,
+        "how": "upload",
+        "at": 1794868692491
+      }
+    },
+    {
+      "id": "584-a-broken-german-gun-in-one-of-the-bu",
+      "name": "584 a broken german gun in one of the buildings of a d",
+      "kind": "photo",
+      "description": "584 a broken german gun in one of the buildings of a d",
+      "scenes": [],
+      "format": "jpg",
+      "query": "584 a broken german gun in one of the buildings of a d",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692543,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/584-a-broken-german-gun-in-one-of-the-bu-mwjuh6r0.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 797,
+        "bytes": 205270,
+        "how": "upload",
+        "at": 1794868692588
+      }
+    },
+    {
+      "id": "583-the-35th-battery-was-destroyed-by-so",
+      "name": "583 the 35th battery was destroyed by soviet troops d",
+      "kind": "photo",
+      "description": "583 the 35th battery was destroyed by soviet troops d",
+      "scenes": [],
+      "format": "jpg",
+      "query": "583 the 35th battery was destroyed by soviet troops d",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692611,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/583-the-35th-battery-was-destroyed-by-so-mwjuh6sy.jpg",
+        "mime": "image/jpeg",
+        "width": 812,
+        "height": 1200,
+        "bytes": 183340,
+        "how": "upload",
+        "at": 1794868692660
+      }
+    },
+    {
+      "id": "581-the-area-of-the-35th-battery-forced",
+      "name": "581 the area of the 35th battery forced to the sea t",
+      "kind": "photo",
+      "description": "581 the area of the 35th battery forced to the sea t",
+      "scenes": [],
+      "format": "jpg",
+      "query": "581 the area of the 35th battery forced to the sea t",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692676,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/581-the-area-of-the-35th-battery-forced-mwjuh6v3.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 795,
+        "bytes": 209612,
+        "how": "upload",
+        "at": 1794868692735
+      }
+    },
+    {
+      "id": "580-horses-shot-by-the-germans-in-the-ar",
+      "name": "580 horses shot by the germans in the area of the 35th",
+      "kind": "photo",
+      "description": "580 horses shot by the germans in the area of the 35th",
+      "scenes": [],
+      "format": "jpg",
+      "query": "580 horses shot by the germans in the area of the 35th",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692759,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/580-horses-shot-by-the-germans-in-the-ar-mwjuh6x7.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 797,
+        "bytes": 182308,
+        "how": "upload",
+        "at": 1794868692811
+      }
+    },
+    {
+      "id": "579-the-35th-battery-shore-the-last-cent",
+      "name": "579 the 35th battery shore the last centimetre of the",
+      "kind": "photo",
+      "description": "579 the 35th battery shore the last centimetre of the",
+      "scenes": [],
+      "format": "jpg",
+      "query": "579 the 35th battery shore the last centimetre of the",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692870,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/579-the-35th-battery-shore-the-last-cent-mwjuh705.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 807,
+        "bytes": 181256,
+        "how": "upload",
+        "at": 1794868692917
+      }
+    },
+    {
+      "id": "578-entrance-to-the-german-underground-h",
+      "name": "578 entrance to the german underground hospital at the",
+      "kind": "photo",
+      "description": "578 entrance to the german underground hospital at the",
+      "scenes": [],
+      "format": "jpg",
+      "query": "578 entrance to the german underground hospital at the",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868692973,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/578-entrance-to-the-german-underground-h-mwjuh73e.jpg",
+        "mime": "image/jpeg",
+        "width": 805,
+        "height": 1200,
+        "bytes": 242494,
+        "how": "upload",
+        "at": 1794868693035
+      }
+    },
+    {
+      "id": "577-the-black-sea-coast-at-cossack-bay-n",
+      "name": "577 the black sea coast at cossack bay near sevastopo",
+      "kind": "photo",
+      "description": "577 the black sea coast at cossack bay near sevastopo",
+      "scenes": [],
+      "format": "jpg",
+      "query": "577 the black sea coast at cossack bay near sevastopo",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868693082,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/577-the-black-sea-coast-at-cossack-bay-n-mwjuh76d.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 800,
+        "bytes": 215788,
+        "how": "upload",
+        "at": 1794868693141
+      }
+    },
+    {
+      "id": "576-liberation-of-crimea-1944",
+      "name": "576 liberation of crimea 1944",
+      "kind": "photo",
+      "description": "576 liberation of crimea 1944",
+      "scenes": [],
+      "format": "jpg",
+      "query": "576 liberation of crimea 1944",
+      "folder": "crimea",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794868693189,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/576-liberation-of-crimea-1944-mwjuh79f.jpg",
+        "mime": "image/jpeg",
+        "width": 1200,
+        "height": 802,
+        "bytes": 198714,
+        "how": "upload",
+        "at": 1794868693251
+      }
+    },
+    {
+      "id": "cardboard-scan",
+      "name": "Cardboard scan",
+      "kind": "other",
+      "description": "Cardboard004 from ambientCG (CC0 scan): the colour map of worn brown cardboard, 2048 px, one tile about 1 m; the 3D archive box is covered with it",
+      "scenes": [],
+      "format": "jpg",
+      "query": "worn cardboard",
+      "folder": "Textures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794869553414,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/cardboard-scan-mwjuzrvs.jpg",
+        "mime": "image/jpeg",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 804037,
+        "how": "upload",
+        "at": 1794869559785
+      }
+    },
+    {
+      "id": "cardboard-scan-normal",
+      "name": "Cardboard scan normal",
+      "kind": "other",
+      "description": "Cardboard004 from ambientCG (CC0 scan): its normal map (OpenGL), the cardboard relief the spotlight grazes",
+      "scenes": [],
+      "format": "jpg",
+      "query": "worn cardboard normal map",
+      "folder": "Textures",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794869553433,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/cardboard-scan-normal-mwjuzrwe.jpg",
+        "mime": "image/jpeg",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 790367,
+        "how": "upload",
+        "at": 1794869559806
+      }
     }
   ],
   "stills": {
@@ -9480,13 +11988,6 @@
     ],
     "lastNote": 3
   },
-  "assetFolders": [
-    "scene01",
-    "scene02",
-    "scene03",
-    "vox",
-    "Generated"
-  ],
   "edit": {
     "version": 1,
     "duck": {
@@ -9518,5 +12019,15 @@
         "fadeOut": 1.8
       }
     ]
-  }
+  },
+  "assetFolders": [
+    "scene01",
+    "scene02",
+    "scene03",
+    "vox",
+    "Generated",
+    "berlin",
+    "crimea",
+    "Textures"
+  ]
 }
