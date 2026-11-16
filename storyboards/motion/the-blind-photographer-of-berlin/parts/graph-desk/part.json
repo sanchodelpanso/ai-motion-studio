@@ -1,0 +1,14 @@
+{
+ "$name": "graph-desk",
+ "about": "The desk: a wide sheet of near-white graph paper (the Vox references).",
+ "size": [7000,5000],
+ "params": {
+  "w": {"kind":"number","default":7000,"about":"width, mm"},
+  "d": {"kind":"number","default":5000,"about":"depth, mm"},
+  "cell": {"kind":"number","default":25,"about":"the grid, mm"},
+  "paper": {"kind":"text","default":"","about":"its colour"}
+ },
+ "channels": {},
+ "code": {"file":"parts/graph-desk/graph-desk.js"},
+ "made": {"by":"hand","at":1794860188933}
+}

@@ -4,5 +4,5 @@
   "version": 1,
   "notes": "The channel's 3D design system (2026-11-15): product photography on cream paper, real hardware in satin and gold, coral for what is on and moving. One set of tokens (tokens.json), one theme per video (themes/), one code for every repeated thing (src/: materials, shapes, prints and type, circuit boards and chips, tags and readouts, the states every part shares), type as baked outlines (glyphs/, made by fonts/bake.py). It sits between a 3D look and a board's own turn: the look draws the studio, the system builds the things, the board's parts tell the story. Everything is under one name, DS, so it never meets a look's own helpers.",
   "src": ["00-core.js", "10-materials.js", "20-shapes.js", "30-print.js", "40-hardware.js", "50-info.js", "60-states.js", "70-paper.js"],
-  "themes": ["v3", "memory", "ram"]
+  "themes": ["v3", "memory", "ram", "berlin"]
 }

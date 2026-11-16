@@ -1,0 +1,15 @@
+{
+ "$name": "ink",
+ "about": "A marker stroke on the desk: a curve through its points with an open head, or a ring or a cross (head 0).",
+ "size": [200,100],
+ "params": {
+  "pts": {"kind":"list","default":[[0,0],[100,0]],"about":"[[x, z]] mm from the node"},
+  "w": {"kind":"number","default":4,"about":"the stroke, mm"},
+  "col": {"kind":"text","default":"","about":"its colour"},
+  "head": {"kind":"number","default":1,"about":"0: no head"},
+  "y": {"kind":"number","default":0.3,"about":"mm above the desk"}
+ },
+ "channels": {"draw":{"kind":"number","default":1,"about":"drawn, 0 → 1"}},
+ "code": {"file":"parts/ink/ink.js"},
+ "made": {"by":"hand","at":1794860195425}
+}

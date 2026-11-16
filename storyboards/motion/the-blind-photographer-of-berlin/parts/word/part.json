@@ -1,0 +1,16 @@
+{
+ "$name": "word",
+ "about": "A word written large in marker on the desk, revealed left to right, with underlines.",
+ "size": [160,60],
+ "params": {
+  "text": {"kind":"text","default":"","about":"the word"},
+  "px": {"kind":"number","default":30,"about":"capital height, mm"},
+  "col": {"kind":"text","default":"ink","about":"its colour"},
+  "under": {"kind":"number","default":0,"about":"underlines: 0, 1 or 2"},
+  "face": {"kind":"text","default":"strong","about":"its face"},
+  "font": {"kind":"text","default":"marker","about":"its font"}
+ },
+ "channels": {"draw":{"kind":"number","default":1,"about":"written, 0 → 1"}},
+ "code": {"file":"parts/word/word.js"},
+ "made": {"by":"hand","at":1794860191381}
+}

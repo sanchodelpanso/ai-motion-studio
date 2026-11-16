@@ -1,0 +1,45 @@
+{
+ "$name": "sheet",
+ "about": "A generated piece of paper cut from its ground (a card, a sticky note, a kraft tag, an envelope, a typed page, a photo print), a real photo set into it, its words typed or written in code, a stamp, highlighter, marker lines, a paper clip.",
+ "size": [300,220],
+ "params": {
+  "img": {"kind":"text","default":"","about":"the paper (asset)"},
+  "w": {"kind":"number","default":300,"about":"width, mm"},
+  "ratio": {"kind":"number","default":0.75,"about":"height over width"},
+  "lift": {"kind":"number","default":0.6,"about":"mm above the desk"},
+  "light": {"kind":"number","default":0.9,"about":"how much light it takes back"},
+  "sat": {"kind":"number","default":1,"about":"its paper's colour, under 1 muted"},
+  "photo": {"kind":"text","default":"","about":"a real photo (asset)"},
+  "pbox": {"kind":"list","default":[],"about":"[u0, v0, u1, v1]: where on the sheet"},
+  "crop": {"kind":"list","default":[],"about":"[u0, v0, u1, v1] of the photo"},
+  "tone": {"kind":"text","default":"sepia","about":"sepia | bw | color | neg | halftone"},
+  "pfill": {"kind":"text","default":"","about":"the empty window's colour"},
+  "fields": {
+   "kind": "list",
+   "default": [],
+   "about": "[{at: [u, v], text, px, font, face, col, align, rot, reveal: type | wipe, ch: type | type2 | type3, fit}]"
+  },
+  "stamp": {"kind":"list","default":[],"about":"[text, sub, u, v, rotation°, px, colour]"},
+  "mark": {"kind":"list","default":[],"about":"highlighter [[u0, v0, u1, v1]]"},
+  "lines": {"kind":"list","default":[],"about":"marker lines [{pts: [[u, v]], col, w, head, ch: a1–a4}]"},
+  "clip": {"kind":"list","default":[],"about":"[u, v, rotation°]: a paper clip"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out slides it, [dx, dz] mm"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "ink": {"kind":"number","default":0,"about":"1: ink only, no shadow"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "type": {"kind":"number","default":1,"about":"its words typed (channel type)"},
+  "type2": {"kind":"number","default":1,"about":"its fields on type2"},
+  "type3": {"kind":"number","default":1,"about":"its fields on type3"},
+  "stamp": {"kind":"number","default":1,"about":"the stamp lands"},
+  "mark": {"kind":"number","default":1,"about":"the highlighter drawn"},
+  "a1": {"kind":"number","default":1,"about":"its lines on a1 drawn"},
+  "a2": {"kind":"number","default":1,"about":"on a2"},
+  "a3": {"kind":"number","default":1,"about":"on a3"},
+  "a4": {"kind":"number","default":1,"about":"on a4"}
+ },
+ "code": {"file":"parts/sheet/sheet.js"},
+ "made": {"by":"hand","at":1794860180198}
+}

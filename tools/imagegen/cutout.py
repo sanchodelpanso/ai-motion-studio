@@ -2,8 +2,9 @@
 # The generator is asked for a plain flat ground, so the ground's colour is measured on the picture's border ring and
 # every pixel keyed by how far it is from it (CIE Lab, lightness weighted down so the thing's soft shadow on the ground
 # goes with the ground). That keeps fine edges (a torn paper's fibres) that macOS Vision's subject mask smooths away;
-# the mask, where there is one, fills what the key would hole (a stain the ground's colour) and drops specks off the
-# thing. Only the largest pieces are kept. Edges are cleaned of the ground's tint.
+# for a sheet (mask key) what it encloses is filled (a stain the ground's colour is no hole); for an object (auto) the
+# key is kept inside the reach of macOS Vision's mask, which drops specks off it, and its own holes stay holes.
+# Only the largest pieces are kept. Edges are cleaned of the ground's tint.
 #   cutout.py '<json: {image, out, mask?: "auto" | "key" | "vision"}>'
 # Prints {ok, coverage, how}; writes out as an RGBA PNG cropped to the thing with a small margin.
 import json, os, shutil, subprocess, sys, tempfile
@@ -46,24 +47,27 @@ def main():
     ground = np.median(ring, axis=0)
     wgt = np.array([.35, 1, 1], np.float32)
     dist = np.sqrt((((lab - ground) * wgt) ** 2).sum(-1))
-    # a shadow the model cast on the ground anyway: darker than it and as grey, so measured by colour alone
-    chroma = np.sqrt(((lab[..., 1:] - ground[1:]) ** 2).sum(-1))
-    shade = (lab[..., 0] < ground[0] - 2) & (np.sqrt((lab[..., 1:] ** 2).sum(-1)) < 9)
-    dist = np.where(shade, chroma, dist)
+    mode = req.get('mask', 'auto')
+    # a sheet's shadow the model cast on the ground anyway: darker than it and as grey, so measured by colour alone (an
+    # object is never keyed so: its dark grey parts, a lens rim, a black frame, a wooden handle, would go with it)
+    if mode == 'key':
+        chroma = np.sqrt(((lab[..., 1:] - ground[1:]) ** 2).sum(-1))
+        shade = (lab[..., 0] < ground[0] - 2) & (np.sqrt((lab[..., 1:] ** 2).sum(-1)) < 9)
+        dist = np.where(shade, chroma, dist)
     spread = np.percentile(np.sqrt((((ring - ground) * wgt) ** 2).sum(-1)), 95)
     lo, hi = max(4.0, spread * 1.4), max(10.0, spread * 1.4 + 9)
     key = np.clip((dist - lo) / (hi - lo), 0, 1)
     how = 'key'
-    mode = req.get('mask', 'auto')
     vis = vision_mask(req['image'], (w, h)) if mode != 'key' else None
     if vis is not None and vis.mean() > .01:
         if mode == 'vision':
             alpha, how = vis, 'vision'
         else:
+            # an object: the key inside the mask's reach, its own holes kept (a string's loop, a lens, a handle's gap:
+            # Vision's mask covers them, so it only bounds the key and drops specks off the thing)
             k = max(3, round(min(w, h) * .02)) | 1
-            inner = cv2.erode((vis > .5).astype(np.uint8), np.ones((k, k), np.uint8))
             outer = cv2.dilate((vis > .2).astype(np.uint8), np.ones((k * 2 + 1, k * 2 + 1), np.uint8))
-            alpha, how = np.where(inner > 0, 1.0, key * outer), 'key+vision'
+            alpha, how = key * outer, 'key+vision'
     else:
         alpha = key
     # the thing's pieces: the big ones kept (a sheet and a scrap beside it), specks dropped, holes in each filled
@@ -73,11 +77,14 @@ def main():
         areas = stats[1:, cv2.CC_STAT_AREA]
         keep = [i + 1 for i, a in enumerate(areas) if a >= areas.max() * .08]
         mask = np.isin(lbl, keep).astype(np.uint8)
-        ff = np.pad(mask, 1)
-        cv2.floodFill(ff, np.zeros((h + 4, w + 4), np.uint8), (0, 0), 2)
-        holes = (ff[1:-1, 1:-1] == 0)
         near = cv2.dilate(mask, np.ones((5, 5), np.uint8))
-        alpha = np.where(holes, 1.0, alpha * near)
+        if mode == 'key':
+            # a sheet: a stain the ground's colour is no hole, so what the sheet encloses is the sheet
+            ff = np.pad(mask, 1)
+            cv2.floodFill(ff, np.zeros((h + 4, w + 4), np.uint8), (0, 0), 2)
+            alpha = np.where(ff[1:-1, 1:-1] == 0, 1.0, alpha * near)
+        else:
+            alpha = alpha * near
     coverage = float((alpha > .5).mean())
     if coverage < .01:
         print(json.dumps({'ok': False, 'coverage': coverage, 'how': how, 'error': 'nothing stands off the ground'}))

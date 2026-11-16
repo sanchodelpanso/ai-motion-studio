@@ -1,0 +1,28 @@
+{
+ "$name": "printout",
+ "about": "A web page printed on paper lying on the desk: a 2016 Moscow antiques auction in Russian (its feed scrolls and stops on the lot of wartime negatives) or a search page (the query typed, no results).",
+ "size": [470,340],
+ "params": {
+  "img": {"kind":"text","default":"","about":"the paper (asset)"},
+  "mode": {"kind":"text","default":"auction","about":"auction | search"},
+  "w": {"kind":"number","default":470,"about":"width, mm"},
+  "ratio": {"kind":"number","default":0.72,"about":"height over width"},
+  "lift": {"kind":"number","default":1,"about":"mm above the desk"},
+  "light": {"kind":"number","default":0.92,"about":"light taken back"},
+  "lot": {"kind":"text","default":"","about":"the negatives lot's photo (asset)"},
+  "logo": {"kind":"text","default":"","about":"the search page's logo (asset)"},
+  "query": {"kind":"text","default":"","about":"the query"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "scroll": {"kind":"number","default":0,"about":"the feed, in rows"},
+  "pick": {"kind":"number","default":0,"about":"the negatives lot lit"},
+  "mark": {"kind":"number","default":0,"about":"its count ringed"},
+  "type": {"kind":"number","default":1,"about":"the query typed"},
+  "none": {"kind":"number","default":0,"about":"the no-results line"}
+ },
+ "code": {"file":"parts/printout/printout.js"},
+ "made": {"by":"hand","at":1794860181745}
+}

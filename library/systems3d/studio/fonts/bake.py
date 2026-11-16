@@ -16,8 +16,10 @@ SPEC = json.load(open(os.path.join(HERE, 'fonts.json')))
 OUT = os.path.join(HERE, '..', 'glyphs')
 CAPS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; LOW = 'abcdefghijklmnopqrstuvwxyz'; DIG = '0123456789'
 PUN = ' .,:;·×()[]-–—/%+#\'"!?&=<>*_@$~^|{}≈→←↑↓°'
-SETS = {'label': CAPS + LOW + DIG + PUN, 'strong': CAPS + LOW + DIG + PUN, 'numeral': CAPS + DIG + PUN,
-        'code': ''.join(chr(c) for c in range(32, 127)) + '·×–—→≈'}
+# Cyrillic (2026-11-16, Russian documents and an auction page): a font without it simply has none of these glyphs
+CYR = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя«»№₽'
+SETS = {'label': CAPS + LOW + DIG + PUN + CYR, 'strong': CAPS + LOW + DIG + PUN + CYR, 'numeral': CAPS + DIG + PUN + '№₽',
+        'code': ''.join(chr(c) for c in range(32, 127)) + '·×–—→≈' + CYR}
 
 
 def substitutions(f, feature):

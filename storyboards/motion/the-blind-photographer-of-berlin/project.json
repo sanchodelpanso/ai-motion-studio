@@ -3,10 +3,23 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d"]
+  "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d","graph-desk","sheet","printout","strip35","ink","word"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["listing@v1","listing@desk"]},
+ "sequences": {"$files":"takes/*/take.json","order":["listing@v1","listing@desk","box@collage"]},
  "look": {"library":"look-of-the-blind-photographer-of-berlin","version":"v1"},
- "play": {"listing":"listing@desk"},
- "look3d": {"library":"archive-desk","version":"v1","dim":"3d"}
+ "play": {
+  "listing": "box@collage",
+  "no-trace": "box@collage",
+  "bought": "box@collage",
+  "envelope": "box@collage",
+  "autobiography": "box@collage",
+  "diary": "box@collage",
+  "unlike-textbooks": "box@collage"
+ },
+ "look3d": {
+  "library": "cream-studio",
+  "version": "v1",
+  "dim": "3d",
+  "system": {"id":"studio","theme":"berlin","fonts":["marker","hand","plexcyr"]}
+ }
 }

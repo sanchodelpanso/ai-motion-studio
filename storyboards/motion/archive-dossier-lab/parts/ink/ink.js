@@ -1,4 +1,4 @@
-// A marker arrow drawn by hand on the ground (the Vox references' arrows from a document to its label): a curve through
+// A marker arrow drawn by hand on the ground (the Vox references' arrows from a paper to its label): a curve through
 // params.pts ([[x, z], …] mm from the node, on the floor; at.rx = π/2 puts it on a wall), a little unsteady, an open
 // head at its end. params.w (the stroke, mm), params.col, params.head (0: no head), params.y (mm above the ground: over
 // a clipping, its lift and thickness). Channel draw: 0 → 1. The stroke is its own flat mesh (a print's clear quad

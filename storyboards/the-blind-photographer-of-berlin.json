@@ -7159,6 +7159,2011 @@
         "at": 1794581536100,
         "transparent": true
       }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (1)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (1)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (1)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858590682,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-mwjogo2x.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3554366,
+        "how": "upload",
+        "at": 1794858590698
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-2",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (2)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (2)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (2)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858590705,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-2-mwjogo40.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3631312,
+        "how": "upload",
+        "at": 1794858590737
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-3",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (3)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (3)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (3)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858590742,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-3-mwjogo5m.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3628953,
+        "how": "upload",
+        "at": 1794858590794
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-4",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (4)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (4)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (4)",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858590838,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-4-mwjogo7v.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3742766,
+        "how": "upload",
+        "at": 1794858590875
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-5",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858590926,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-5-mwjogo9w.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3631279,
+        "how": "upload",
+        "at": 1794858590948
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-6",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9",
+      "folder": "scene01",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858611465,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-6-mwjoh448.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3631279,
+        "how": "upload",
+        "at": 1794858611481
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-7",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (4)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (4)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (4)",
+      "folder": "scene01",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858611490,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-7-mwjoh456.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3742766,
+        "how": "upload",
+        "at": 1794858611514
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-8",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (3)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (3)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (3)",
+      "folder": "scene01",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858611520,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-8-mwjoh46y.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3628953,
+        "how": "upload",
+        "at": 1794858611579
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-9",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (2)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (2)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (2)",
+      "folder": "scene01",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858611626,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-9-mwjoh48u.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3631312,
+        "how": "upload",
+        "at": 1794858611646
+      }
+    },
+    {
+      "id": "gemini-generated-image-2fn94q2fn94q2fn9-10",
+      "name": "Gemini Generated Image 2fn94q2fn94q2fn9 (1)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 2fn94q2fn94q2fn9 (1)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 2fn94q2fn94q2fn9 (1)",
+      "folder": "scene01",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858611658,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-2fn94q2fn94q2fn9-10-mwjoh4ak.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3554366,
+        "how": "upload",
+        "at": 1794858611709
+      }
+    },
+    {
+      "id": "gemini-generated-image-wpjd8fwpjd8fwpjd",
+      "name": "Gemini Generated Image wpjd8fwpjd8fwpjd",
+      "kind": "photo",
+      "description": "Gemini Generated Image wpjd8fwpjd8fwpjd",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image wpjd8fwpjd8fwpjd",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635132,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-wpjd8fwpjd8fwpjd-mwjohmdm.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3682863,
+        "how": "upload",
+        "at": 1794858635148
+      }
+    },
+    {
+      "id": "gemini-generated-image-wpjd8fwpjd8fwpjd-2",
+      "name": "Gemini Generated Image wpjd8fwpjd8fwpjd (6)",
+      "kind": "photo",
+      "description": "Gemini Generated Image wpjd8fwpjd8fwpjd (6)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image wpjd8fwpjd8fwpjd (6)",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635156,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-wpjd8fwpjd8fwpjd-2-mwjohmen.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4299248,
+        "how": "upload",
+        "at": 1794858635184
+      }
+    },
+    {
+      "id": "gemini-generated-image-wpjd8fwpjd8fwpjd-3",
+      "name": "Gemini Generated Image wpjd8fwpjd8fwpjd (5)",
+      "kind": "photo",
+      "description": "Gemini Generated Image wpjd8fwpjd8fwpjd (5)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image wpjd8fwpjd8fwpjd (5)",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635189,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-wpjd8fwpjd8fwpjd-3-mwjohmgd.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3992559,
+        "how": "upload",
+        "at": 1794858635245
+      }
+    },
+    {
+      "id": "gemini-generated-image-wpjd8fwpjd8fwpjd-4",
+      "name": "Gemini Generated Image wpjd8fwpjd8fwpjd (4)",
+      "kind": "photo",
+      "description": "Gemini Generated Image wpjd8fwpjd8fwpjd (4)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image wpjd8fwpjd8fwpjd (4)",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635258,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-wpjd8fwpjd8fwpjd-4-mwjohmhn.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4068273,
+        "how": "upload",
+        "at": 1794858635292
+      }
+    },
+    {
+      "id": "gemini-generated-image-wpjd8fwpjd8fwpjd-5",
+      "name": "Gemini Generated Image wpjd8fwpjd8fwpjd (3)",
+      "kind": "photo",
+      "description": "Gemini Generated Image wpjd8fwpjd8fwpjd (3)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image wpjd8fwpjd8fwpjd (3)",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635297,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-wpjd8fwpjd8fwpjd-5-mwjohmie.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4239585,
+        "how": "upload",
+        "at": 1794858635320
+      }
+    },
+    {
+      "id": "gemini-generated-image-wpjd8fwpjd8fwpjd-6",
+      "name": "Gemini Generated Image wpjd8fwpjd8fwpjd (2)",
+      "kind": "photo",
+      "description": "Gemini Generated Image wpjd8fwpjd8fwpjd (2)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image wpjd8fwpjd8fwpjd (2)",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635327,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-wpjd8fwpjd8fwpjd-6-mwjohmjv.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 3678413,
+        "how": "upload",
+        "at": 1794858635372
+      }
+    },
+    {
+      "id": "gemini-generated-image-wpjd8fwpjd8fwpjd-7",
+      "name": "Gemini Generated Image wpjd8fwpjd8fwpjd (1)",
+      "kind": "photo",
+      "description": "Gemini Generated Image wpjd8fwpjd8fwpjd (1)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image wpjd8fwpjd8fwpjd (1)",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635404,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-wpjd8fwpjd8fwpjd-7-mwjohmlj.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4566802,
+        "how": "upload",
+        "at": 1794858635431
+      }
+    },
+    {
+      "id": "gemini-generated-image-56q97156q97156q9",
+      "name": "Gemini Generated Image 56q97156q97156q9",
+      "kind": "photo",
+      "description": "Gemini Generated Image 56q97156q97156q9",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 56q97156q97156q9",
+      "folder": "scene02",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858635436,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-56q97156q97156q9-mwjohmmx.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4324131,
+        "how": "upload",
+        "at": 1794858635482
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858648642,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-mwjohwsw.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4768914,
+        "how": "upload",
+        "at": 1794858648658
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh-2",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh (7)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh (7)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh (7)",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858648665,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-2-mwjohwtv.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4289237,
+        "how": "upload",
+        "at": 1794858648693
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh-3",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh (6)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh (6)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh (6)",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858648699,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-3-mwjohwvy.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4351938,
+        "how": "upload",
+        "at": 1794858648766
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh-4",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh (5)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh (5)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh (5)",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858648773,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-4-mwjohwxg.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4734262,
+        "how": "upload",
+        "at": 1794858648821
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh-5",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh (4)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh (4)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh (4)",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858648826,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-5-mwjohwyy.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4386817,
+        "how": "upload",
+        "at": 1794858648875
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh-6",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh (3)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh (3)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh (3)",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858648920,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-6-mwjohx0t.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4300830,
+        "how": "upload",
+        "at": 1794858648942
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh-7",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh (2)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh (2)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh (2)",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858648947,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-7-mwjohx1i.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4372790,
+        "how": "upload",
+        "at": 1794858648969
+      }
+    },
+    {
+      "id": "gemini-generated-image-83fh3r83fh3r83fh-8",
+      "name": "Gemini Generated Image 83fh3r83fh3r83fh (1)",
+      "kind": "photo",
+      "description": "Gemini Generated Image 83fh3r83fh3r83fh (1)",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Gemini Generated Image 83fh3r83fh3r83fh (1)",
+      "folder": "scene03",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794858649004,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/gemini-generated-image-83fh3r83fh3r83fh-8-mwjohx40.jpg",
+        "mime": "image/jpeg",
+        "width": 2752,
+        "height": 1536,
+        "bytes": 4126047,
+        "how": "upload",
+        "at": 1794858649058
+      }
+    },
+    {
+      "id": "printer-paper",
+      "name": "Printer paper",
+      "kind": "illustration",
+      "description": "A blank sheet of slightly off-white printer paper, a few soft creases, one corner slightly curled",
+      "scenes": [],
+      "format": "png",
+      "query": "Printer paper",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859543654,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-67140",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/printer-paper-gen-mwjp4gam-67140.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/printer-paper-gen-mwjp4gam-67140.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 67140",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1065,
+          "height": 748
+        },
+        {
+          "id": "gen-67141",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/printer-paper-gen-mwjp4gam-67141.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/printer-paper-gen-mwjp4gam-67141.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 67141",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 955,
+          "height": 703
+        }
+      ],
+      "searched": 1794859704449,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A blank sheet of slightly off-white printer paper, a few soft creases, one corner slightly curled",
+        "size": [
+          1152,
+          832
+        ],
+        "cut": true,
+        "seeds": [
+          67140,
+          67141
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794859704449
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/printer-paper-mwjp4jgv.png",
+        "mime": "image/png",
+        "width": 1065,
+        "height": 748,
+        "bytes": 672954,
+        "how": "generated",
+        "at": 1794859704464,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 67140",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "google-logo",
+      "name": "Google logo",
+      "kind": "logo",
+      "description": "Google's current multicoloured wordmark (2026 colours), as google.com shows it",
+      "scenes": [
+        "no-trace"
+      ],
+      "format": "svg",
+      "query": "Google logo",
+      "subject": "Google",
+      "website": "google.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859551000,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/google-logo-mw2pf7on.svg",
+        "mime": "image/svg+xml",
+        "width": 272,
+        "height": 92,
+        "bytes": 1863,
+        "how": "upload",
+        "at": 1794859550999
+      }
+    },
+    {
+      "id": "vox-reference-1",
+      "name": "Vox reference 1",
+      "kind": "illustration",
+      "description": "The creator's Vox-style collage reference for chapter 1 (2026-11-16): graph paper, aged photo cards, yellow sticky notes in marker.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Vox reference 1",
+      "folder": "vox",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859560020,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/vox-reference-1-mwjp1g0u.png",
+        "mime": "image/png",
+        "width": 735,
+        "height": 410,
+        "bytes": 420717,
+        "how": "upload",
+        "at": 1794859560030
+      }
+    },
+    {
+      "id": "vox-reference-2",
+      "name": "Vox reference 2",
+      "kind": "illustration",
+      "description": "The creator's Vox-style collage reference for chapter 1 (2026-11-16): graph paper, aged photo cards, yellow sticky notes in marker.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Vox reference 2",
+      "folder": "vox",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859560040,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/vox-reference-2-mwjp1g1e.png",
+        "mime": "image/png",
+        "width": 735,
+        "height": 410,
+        "bytes": 496706,
+        "how": "upload",
+        "at": 1794859560050
+      }
+    },
+    {
+      "id": "vox-reference-3",
+      "name": "Vox reference 3",
+      "kind": "illustration",
+      "description": "The creator's Vox-style collage reference for chapter 1 (2026-11-16): graph paper, aged photo cards, yellow sticky notes in marker.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Vox reference 3",
+      "folder": "vox",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859560060,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/vox-reference-3-mwjp1g1y.png",
+        "mime": "image/png",
+        "width": 734,
+        "height": 410,
+        "bytes": 482414,
+        "how": "upload",
+        "at": 1794859560070
+      }
+    },
+    {
+      "id": "vox-reference-4",
+      "name": "Vox reference 4",
+      "kind": "illustration",
+      "description": "The creator's Vox-style collage reference for chapter 1 (2026-11-16): graph paper, aged photo cards, yellow sticky notes in marker.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Vox reference 4",
+      "folder": "vox",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859560080,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/vox-reference-4-mwjp1g2i.png",
+        "mime": "image/png",
+        "width": 738,
+        "height": 517,
+        "bytes": 749572,
+        "how": "upload",
+        "at": 1794859560090
+      }
+    },
+    {
+      "id": "vox-reference-5",
+      "name": "Vox reference 5",
+      "kind": "illustration",
+      "description": "The creator's Vox-style collage reference for chapter 1 (2026-11-16): graph paper, aged photo cards, yellow sticky notes in marker.",
+      "scenes": [],
+      "format": "jpg",
+      "query": "Vox reference 5",
+      "folder": "vox",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859560100,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/vox-reference-5-mwjp1g32.png",
+        "mime": "image/png",
+        "width": 734,
+        "height": 410,
+        "bytes": 444503,
+        "how": "upload",
+        "at": 1794859560110
+      }
+    },
+    {
+      "id": "sticky-note",
+      "name": "Sticky note",
+      "kind": "illustration",
+      "description": "A single blank square sticky note of pale lemon yellow matte paper, its bottom edge curled up a little",
+      "scenes": [],
+      "format": "png",
+      "query": "Sticky note",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859706157,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-280944",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/sticky-note-gen-mwjqb764-280944.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/sticky-note-gen-mwjqb764-280944.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 280944",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 609,
+          "height": 603
+        },
+        {
+          "id": "gen-280945",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/sticky-note-gen-mwjqb764-280945.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/sticky-note-gen-mwjqb764-280945.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 280945",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 683,
+          "height": 657
+        }
+      ],
+      "searched": 1794861695787,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A single blank square sticky note of pale lemon yellow matte paper, lying perfectly flat, no curl, no shadow",
+        "size": [
+          1024,
+          1024
+        ],
+        "cut": true,
+        "seeds": [
+          280944,
+          280945
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861695787
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/sticky-note-mwjqc9w9.png",
+        "mime": "image/png",
+        "width": 609,
+        "height": 603,
+        "bytes": 395768,
+        "how": "generated",
+        "at": 1794861744921,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 280944",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/sticky-note-mwjpa43e.png",
+          "mime": "image/png",
+          "width": 769,
+          "height": 823,
+          "bytes": 687333,
+          "how": "generated",
+          "at": 1794859964475,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 403700",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "kraft-tag",
+      "name": "Kraft tag",
+      "kind": "illustration",
+      "description": "A blank brown kraft paper luggage tag with a round reinforced hole near its left end and a short loop of white cotton string through the hole, lying flat",
+      "scenes": [],
+      "format": "png",
+      "query": "Kraft tag",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794859964876,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-200027",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/kraft-tag-gen-mwjqdcu9-200027.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/kraft-tag-gen-mwjqdcu9-200027.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 200027",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 874,
+          "height": 299
+        },
+        {
+          "id": "gen-200028",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/kraft-tag-gen-mwjqdcu9-200028.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/kraft-tag-gen-mwjqdcu9-200028.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 200028",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 777,
+          "height": 242
+        }
+      ],
+      "searched": 1794861796650,
+      "gen": {
+        "kind": "object",
+        "prompt": "A blank brown kraft paper luggage tag with a round reinforced hole near its left end and a short loop of white cotton string through the hole, lying flat",
+        "size": [
+          1152,
+          768
+        ],
+        "cut": true,
+        "seeds": [
+          200027,
+          200028
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861796650
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/kraft-tag-mwjqgu89.png",
+        "mime": "image/png",
+        "width": 874,
+        "height": 299,
+        "bytes": 429657,
+        "how": "generated",
+        "at": 1794861957897,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 200027",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/kraft-tag-mwjpdgaj.png",
+          "mime": "image/png",
+          "width": 748,
+          "height": 253,
+          "bytes": 290167,
+          "how": "generated",
+          "at": 1794860120251,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 148236",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "photo-card",
+      "name": "Photo card",
+      "kind": "illustration",
+      "description": "A blank card of thick aged cream photographic paper, worn soft edges, faint brown spots, a few tiny creases",
+      "scenes": [],
+      "format": "png",
+      "query": "Photo card",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860121195,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-423281",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/photo-card-gen-mwjpfupp-423281.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/photo-card-gen-mwjpfupp-423281.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 423281",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 925,
+          "height": 722
+        },
+        {
+          "id": "gen-423282",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/photo-card-gen-mwjpfupp-423282.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/photo-card-gen-mwjpfupp-423282.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 423282",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 942,
+          "height": 761
+        }
+      ],
+      "searched": 1794860233416,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A blank card of thick aged cream photographic paper, worn soft edges, faint brown spots, a few tiny creases",
+        "size": [
+          1024,
+          832
+        ],
+        "cut": true,
+        "seeds": [
+          423281,
+          423282
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794860233416
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/photo-card-mwjpfvm3.png",
+        "mime": "image/png",
+        "width": 925,
+        "height": 722,
+        "bytes": 716976,
+        "how": "generated",
+        "at": 1794860233420,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 423281",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "index-card",
+      "name": "Index card",
+      "kind": "illustration",
+      "description": "A blank old index card, off-white with faint pale blue ruled lines and one red line near the top, slightly worn edges",
+      "scenes": [],
+      "format": "png",
+      "query": "Index card",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860235280,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-165991",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/index-card-gen-mwjpicx9-165991.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/index-card-gen-mwjpicx9-165991.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 165991",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 984,
+          "height": 627
+        },
+        {
+          "id": "gen-165992",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/index-card-gen-mwjpicx9-165992.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/index-card-gen-mwjpicx9-165992.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 165992",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1009,
+          "height": 632
+        }
+      ],
+      "searched": 1794860350445,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A blank old index card, off-white with faint pale blue ruled lines and one red line near the top, slightly worn edges",
+        "size": [
+          1152,
+          704
+        ],
+        "cut": true,
+        "seeds": [
+          165991,
+          165992
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794860350445
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/index-card-mwjpidwx.png",
+        "mime": "image/png",
+        "width": 984,
+        "height": 627,
+        "bytes": 637363,
+        "how": "generated",
+        "at": 1794860350449,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 165991",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "postcard-back",
+      "name": "Postcard back",
+      "kind": "illustration",
+      "description": "The blank back of an old 1940s postcard, aged cream card, a thin printed dividing line down the middle and an empty stamp box in the top right corner, no writing",
+      "scenes": [],
+      "format": "png",
+      "query": "Postcard back",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860352365,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-64122",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/postcard-back-gen-mwjpkobt-64122.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/postcard-back-gen-mwjpkobt-64122.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 64122",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1109,
+          "height": 717
+        },
+        {
+          "id": "gen-64123",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/postcard-back-gen-mwjpkobt-64123.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/postcard-back-gen-mwjpkobt-64123.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 64123",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1071,
+          "height": 711
+        }
+      ],
+      "searched": 1794860458451,
+      "gen": {
+        "kind": "paper",
+        "prompt": "The blank back of an old 1940s postcard, aged cream card, a thin printed dividing line down the middle and an empty stamp box in the top right corner, no writing",
+        "size": [
+          1152,
+          768
+        ],
+        "cut": true,
+        "seeds": [
+          64122,
+          64123
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794860458451
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/postcard-back-mwjpkp92.png",
+        "mime": "image/png",
+        "width": 1109,
+        "height": 717,
+        "bytes": 837655,
+        "how": "generated",
+        "at": 1794860458454,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 64122",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "archive-box",
+      "name": "Archive box",
+      "kind": "illustration",
+      "description": "An open brown cardboard archive box seen straight from above, packed tight with rows of small upright cream paper envelopes standing on their edges",
+      "scenes": [],
+      "format": "png",
+      "query": "Archive box",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860460464,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-262701",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/archive-box-gen-mwjpnomp-262701.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/archive-box-gen-mwjpnomp-262701.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 262701",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 626,
+          "height": 639
+        },
+        {
+          "id": "gen-262702",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/archive-box-gen-mwjpnomp-262702.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/archive-box-gen-mwjpnomp-262702.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 262702",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 824,
+          "height": 812
+        }
+      ],
+      "searched": 1794860599408,
+      "gen": {
+        "kind": "object",
+        "prompt": "An open brown cardboard archive box seen straight from above, packed tight with rows of small upright cream paper envelopes standing on their edges",
+        "size": [
+          1024,
+          1024
+        ],
+        "cut": true,
+        "seeds": [
+          262701,
+          262702
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794860599408
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/archive-box-mwjq9spi.png",
+        "mime": "image/png",
+        "width": 824,
+        "height": 812,
+        "bytes": 925764,
+        "how": "generated",
+        "at": 1794861629335,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 262702",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/archive-box-mwjpnq0k.png",
+          "mime": "image/png",
+          "width": 626,
+          "height": 639,
+          "bytes": 532435,
+          "how": "generated",
+          "at": 1794860599413,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 262701",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "negative-envelope",
+      "name": "Negative envelope",
+      "kind": "illustration",
+      "description": "A small blank old paper envelope for film negatives, cream acid-free paper, its flap open, slightly worn",
+      "scenes": [],
+      "format": "png",
+      "query": "Negative envelope",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860601748,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-623504",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/negative-envelope-gen-mwjpqc3m-623504.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/negative-envelope-gen-mwjpqc3m-623504.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 623504",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 811,
+          "height": 571
+        },
+        {
+          "id": "gen-623505",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/negative-envelope-gen-mwjpqc3m-623505.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/negative-envelope-gen-mwjpqc3m-623505.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 623505",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 853,
+          "height": 705
+        }
+      ],
+      "searched": 1794860722362,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A small blank old paper envelope for film negatives, cream acid-free paper, its flap open, slightly worn",
+        "size": [
+          1152,
+          896
+        ],
+        "cut": true,
+        "seeds": [
+          623504,
+          623505
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794860722362
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/negative-envelope-mwjq9sqh.png",
+        "mime": "image/png",
+        "width": 853,
+        "height": 705,
+        "bytes": 710744,
+        "how": "generated",
+        "at": 1794861629369,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 623505",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/negative-envelope-mwjpqcvy.png",
+          "mime": "image/png",
+          "width": 811,
+          "height": 571,
+          "bytes": 663789,
+          "how": "generated",
+          "at": 1794860722366,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 623504",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "magnifying-glass",
+      "name": "Magnifying glass",
+      "kind": "illustration",
+      "description": "A vintage magnifying glass with a round brass rim and a dark wooden handle, the lens perfectly clear glass",
+      "scenes": [],
+      "format": "png",
+      "query": "Magnifying glass",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860724885,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-660067",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/magnifying-glass-gen-mwjqfzt4-660067.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/magnifying-glass-gen-mwjqfzt4-660067.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 660067",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 319,
+          "height": 884
+        },
+        {
+          "id": "gen-660068",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/magnifying-glass-gen-mwjqfzt4-660068.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/magnifying-glass-gen-mwjqfzt4-660068.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 660068",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 379,
+          "height": 804
+        }
+      ],
+      "searched": 1794861919893,
+      "gen": {
+        "kind": "object",
+        "prompt": "A vintage magnifying glass with a round brass rim and a dark wooden handle, the lens perfectly clear glass",
+        "size": [
+          1024,
+          1024
+        ],
+        "cut": true,
+        "seeds": [
+          660067,
+          660068
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861919893
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/magnifying-glass-mwjqh03v.png",
+        "mime": "image/png",
+        "width": 379,
+        "height": 804,
+        "bytes": 404287,
+        "how": "generated",
+        "at": 1794861965515,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 660068",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/magnifying-glass-mwjpt01l.png",
+          "mime": "image/png",
+          "width": 318,
+          "height": 675,
+          "bytes": 289830,
+          "how": "generated",
+          "at": 1794860845689,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 953563",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "thick-glasses",
+      "name": "Thick glasses",
+      "kind": "illustration",
+      "description": "A pair of old 1930s eyeglasses with heavy round dark frames and very thick lenses, temples folded",
+      "scenes": [],
+      "format": "png",
+      "query": "Thick glasses",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860847968,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-744525",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/thick-glasses-gen-mwjpvdjj-744525.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/thick-glasses-gen-mwjpvdjj-744525.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 744525",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1152,
+          "height": 768
+        },
+        {
+          "id": "gen-744526",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/thick-glasses-gen-mwjpvdjj-744526.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/thick-glasses-gen-mwjpvdjj-744526.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 744526",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1152,
+          "height": 768
+        }
+      ],
+      "searched": 1794860957574,
+      "gen": {
+        "kind": "object",
+        "prompt": "A pair of old 1930s eyeglasses with heavy round dark frames and very thick lenses, temples folded",
+        "size": [
+          1152,
+          768
+        ],
+        "cut": true,
+        "seeds": [
+          744525,
+          744526
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794860957574
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/thick-glasses-mwjq9st6.png",
+        "mime": "image/png",
+        "width": 965,
+        "height": 394,
+        "bytes": 587096,
+        "how": "generated",
+        "at": 1794861629467,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 744525",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/thick-glasses-mwjpvedl.png",
+          "mime": "image/png",
+          "width": 1152,
+          "height": 768,
+          "bytes": 864798,
+          "how": "generated",
+          "at": 1794860957578,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 744525",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "pen",
+      "name": "Pen",
+      "kind": "illustration",
+      "description": "A dark navy blue ballpoint pen with a silver clip, lying flat",
+      "scenes": [],
+      "format": "png",
+      "query": "Pen",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794860959070,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-210207",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/pen-gen-mwjpx0xn-210207.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/pen-gen-mwjpx0xn-210207.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 210207",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 781,
+          "height": 88
+        },
+        {
+          "id": "gen-210208",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/pen-gen-mwjpx0xn-210208.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/pen-gen-mwjpx0xn-210208.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 210208",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 950,
+          "height": 95
+        }
+      ],
+      "searched": 1794861034613,
+      "gen": {
+        "kind": "object",
+        "prompt": "A dark navy blue ballpoint pen with a silver clip, lying flat",
+        "size": [
+          1280,
+          512
+        ],
+        "cut": true,
+        "seeds": [
+          210207,
+          210208
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861034613
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/pen-mwjpx1tl.png",
+        "mime": "image/png",
+        "width": 781,
+        "height": 88,
+        "bytes": 85197,
+        "how": "generated",
+        "at": 1794861034617,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 210207",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "notebook-scrap",
+      "name": "Notebook scrap",
+      "kind": "illustration",
+      "description": "A torn piece of lined notebook paper with a ragged torn edge along its top, faint blue ruled lines, completely blank",
+      "scenes": [],
+      "format": "png",
+      "query": "Notebook scrap",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794861037166,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-108196",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/notebook-scrap-gen-mwjpyw79-108196.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/notebook-scrap-gen-mwjpyw79-108196.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 108196",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 910,
+          "height": 691
+        },
+        {
+          "id": "gen-108197",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/notebook-scrap-gen-mwjpyw79-108197.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/notebook-scrap-gen-mwjpyw79-108197.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 108197",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 924,
+          "height": 631
+        }
+      ],
+      "searched": 1794861121926,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A torn piece of lined notebook paper with a ragged torn edge along its top, faint blue ruled lines, completely blank",
+        "size": [
+          1024,
+          768
+        ],
+        "cut": true,
+        "seeds": [
+          108196,
+          108197
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861121926
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/notebook-scrap-mwjpyx6y.png",
+        "mime": "image/png",
+        "width": 910,
+        "height": 691,
+        "bytes": 598071,
+        "how": "generated",
+        "at": 1794861121931,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 108196",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "typed-page",
+      "name": "Typed page",
+      "kind": "illustration",
+      "description": "A blank sheet of old thin typewriter paper, yellowed with age, soft creases, faint stains, completely blank",
+      "scenes": [],
+      "format": "png",
+      "query": "Typed page",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794861124257,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-626095",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/typed-page-gen-mwjq19jg-626095.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/typed-page-gen-mwjq19jg-626095.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 626095",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 766,
+          "height": 1086
+        },
+        {
+          "id": "gen-626096",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/typed-page-gen-mwjq19jg-626096.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/typed-page-gen-mwjq19jg-626096.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 626096",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 751,
+          "height": 1099
+        }
+      ],
+      "searched": 1794861232457,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A blank sheet of old thin typewriter paper, yellowed with age, soft creases, faint stains, completely blank",
+        "size": [
+          832,
+          1152
+        ],
+        "cut": true,
+        "seeds": [
+          626095,
+          626096
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861232457
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/typed-page-mwjq1ah9.png",
+        "mime": "image/png",
+        "width": 766,
+        "height": 1086,
+        "bytes": 987442,
+        "how": "generated",
+        "at": 1794861232462,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 626095",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "map-of-europe",
+      "name": "Map of Europe",
+      "kind": "illustration",
+      "description": "an old printed 1940s political map of Europe, countries in soft muted pastel colours, fine borders, rivers and coastlines",
+      "scenes": [],
+      "format": "png",
+      "query": "Map of Europe",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794861235377,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-484670",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/map-of-europe-gen-mwjq3wp9-484670.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/map-of-europe-gen-mwjq3wp9-484670.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 484670",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1098,
+          "height": 826
+        },
+        {
+          "id": "gen-484671",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/map-of-europe-gen-mwjq3wp9-484671.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/map-of-europe-gen-mwjq3wp9-484671.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 484671",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 1041,
+          "height": 779
+        }
+      ],
+      "searched": 1794861355683,
+      "gen": {
+        "kind": "map",
+        "prompt": "an old printed 1940s political map of Europe, countries in soft muted pastel colours, fine borders, rivers and coastlines",
+        "size": [
+          1152,
+          896
+        ],
+        "cut": true,
+        "seeds": [
+          484670,
+          484671
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861355683
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/map-of-europe-mwjq3xk8.png",
+        "mime": "image/png",
+        "width": 1098,
+        "height": 826,
+        "bytes": 1996017,
+        "how": "generated",
+        "at": 1794861355688,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 484670",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
+    },
+    {
+      "id": "textbook-page",
+      "name": "Textbook page",
+      "kind": "illustration",
+      "description": "A single blank page torn from an old school book, aged cream paper, a ragged torn left edge, completely blank",
+      "scenes": [],
+      "format": "png",
+      "query": "Textbook page",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794861358523,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-223985",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/textbook-page-gen-mwjq6ah6-223985.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/textbook-page-gen-mwjq6ah6-223985.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 223985",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 751,
+          "height": 1076
+        },
+        {
+          "id": "gen-223986",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/textbook-page-gen-mwjq6ah6-223986.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/textbook-page-gen-mwjq6ah6-223986.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 223986",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 762,
+          "height": 1056
+        }
+      ],
+      "searched": 1794861467022,
+      "gen": {
+        "kind": "paper",
+        "prompt": "A single blank page torn from an old school book, aged cream paper, a ragged torn left edge, completely blank",
+        "size": [
+          832,
+          1152
+        ],
+        "cut": true,
+        "seeds": [
+          223985,
+          223986
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861467022
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/textbook-page-mwjq9srd.png",
+        "mime": "image/png",
+        "width": 762,
+        "height": 1056,
+        "bytes": 817370,
+        "how": "generated",
+        "at": 1794861629402,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 223986",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/textbook-page-mwjq6bgz.png",
+          "mime": "image/png",
+          "width": 751,
+          "height": 1076,
+          "bytes": 839391,
+          "how": "generated",
+          "at": 1794861467027,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 223985",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
+    },
+    {
+      "id": "kraft-envelope",
+      "name": "Kraft envelope",
+      "kind": "illustration",
+      "description": "An old brown kraft paper document envelope, slightly creased, blank",
+      "scenes": [],
+      "format": "png",
+      "query": "Kraft envelope",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794861469649,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-781209",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/kraft-envelope-gen-mwjq89va-781209.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/kraft-envelope-gen-mwjq89va-781209.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 781209",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 524,
+          "height": 720
+        },
+        {
+          "id": "gen-781210",
+          "source": "generated",
+          "url": "/scenes/assets/the-blind-photographer-of-berlin/kraft-envelope-gen-mwjq89va-781210.png",
+          "preview": "/scenes/assets/the-blind-photographer-of-berlin/kraft-envelope-gen-mwjq89va-781210.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 781210",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 879,
+          "height": 619
+        }
+      ],
+      "searched": 1794861559159,
+      "gen": {
+        "kind": "paper",
+        "prompt": "An old brown kraft paper document envelope, slightly creased, blank",
+        "size": [
+          1024,
+          768
+        ],
+        "cut": true,
+        "seeds": [
+          781209,
+          781210
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1794861559159
+      },
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/kraft-envelope-mwjq9ssa.png",
+        "mime": "image/png",
+        "width": 879,
+        "height": 619,
+        "bytes": 751735,
+        "how": "generated",
+        "at": 1794861629434,
+        "transparent": true,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 781210",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/the-blind-photographer-of-berlin/kraft-envelope-mwjq8akb.png",
+          "mime": "image/png",
+          "width": 524,
+          "height": 720,
+          "bytes": 503625,
+          "how": "generated",
+          "at": 1794861559163,
+          "transparent": true,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 781209",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
     }
   ],
   "stills": {
@@ -7346,5 +9351,12 @@
         }
       }
     }
+  ],
+  "assetFolders": [
+    "scene01",
+    "scene02",
+    "scene03",
+    "vox",
+    "Generated"
   ]
 }

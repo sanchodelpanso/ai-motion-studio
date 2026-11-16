@@ -1,0 +1,179 @@
+{
+  "name": "The Blind Photographer of Berlin",
+  "about": "The archive collage of chapter 1 on (2026-11-16, the creator's Vox references: Jebel Ali, Dubai South, Al Quoz, Dubai North & East): near-white graph paper (paper ~#e4e4e4, grid ~35 levels darker, cells ~1.9% of the frame), aged photos and paper cut from their ground, pale yellow sticky notes (#eae372, the one colour, ~4% of a frame) lettered in black marker, a red marker line only where something is ringed, struck or pointed at. Soft even light from the upper left. Marker capitals (font marker), pen handwriting and the typewriter (font hand), a Russian web page in Plex with Cyrillic (font plexcyr).",
+  "look": "cream-studio",
+  "tokens": {
+    "color": {
+      "coral": {
+        "300": "#ff8a6a",
+        "500": "#e2553a",
+        "600": "#d9421a"
+      },
+      "warm": {
+        "100": "#f1e8d6",
+        "200": "#ece4cf",
+        "300": "#e4d5b8",
+        "400": "#d9c7a8",
+        "500": "#c9b28d",
+        "600": "#a8916d"
+      },
+      "amber": {
+        "300": "#f6d59a",
+        "500": "#f0b25c",
+        "700": "#c88946"
+      },
+      "ochre": {
+        "500": "#d69a2a"
+      },
+      "cyan": {
+        "400": "#57e7e9",
+        "500": "#3fc9c6"
+      },
+      "dim": {
+        "500": "#d23a2a"
+      },
+      "night": {
+        "900": "#1d252a",
+        "800": "#272a2b"
+      },
+      "note": {
+        "500": "#eae372"
+      },
+      "marker": {
+        "red": "#c8322b",
+        "black": "#181818"
+      }
+    },
+    "role": {
+      "paper": {
+        "color": "#e2e2df"
+      },
+      "card": {
+        "color": "warm.100",
+        "material": "ceramic"
+      },
+      "tag": {
+        "color": "warm.200"
+      },
+      "tagLine": {
+        "color": "#2a241d"
+      },
+      "ink": {
+        "color": "#141414"
+      },
+      "inkSoft": {
+        "color": "#4a4a48"
+      },
+      "inkFaint": {
+        "color": "#a8916d"
+      },
+      "on": {
+        "color": "coral.500",
+        "material": "glow"
+      },
+      "onHot": {
+        "color": "coral.300",
+        "material": "glow"
+      },
+      "memory": {
+        "color": "#2b4699"
+      },
+      "boardMemory": {
+        "color": "#2b4699",
+        "material": "pcb"
+      },
+      "bit1": {
+        "color": "cyan.400",
+        "material": "glow"
+      },
+      "bit0": {
+        "color": "graphite.800"
+      },
+      "contact": {
+        "color": "gold.400",
+        "material": "gold"
+      },
+      "ai": {
+        "color": "coral.500"
+      },
+      "loss": {
+        "color": "coral.600"
+      },
+      "money": {
+        "color": "#e8ad4f",
+        "material": "gold"
+      },
+      "tagPaper": {
+        "color": "#f4efe4",
+        "material": "ceramic"
+      },
+      "heat": {
+        "color": "amber.500",
+        "material": "glow"
+      },
+      "tech": {
+        "color": "cyan.400",
+        "material": "glow"
+      },
+      "dim": {
+        "color": "dim.500"
+      },
+      "highlighter": {
+        "color": "ochre.500"
+      },
+      "blueprint": {
+        "color": "#ebdbb8"
+      },
+      "darkroom": {
+        "color": "night.900"
+      },
+      "oven": {
+        "color": "#3b3a38",
+        "material": "powder"
+      },
+      "plinth": {
+        "color": "#ece3cf",
+        "material": "ceramic"
+      },
+      "oldChip": {
+        "color": "#2d2c2e",
+        "material": "epoxy"
+      },
+      "pale": {
+        "color": "#efe7d8"
+      },
+      "note": {
+        "color": "note.500"
+      },
+      "mark": {
+        "color": "#c8322b"
+      }
+    },
+    "material": {
+      "ceramic": {
+        "rough": 0.84,
+        "env": 0.45
+      },
+      "powder": {
+        "kind": "physical",
+        "rough": 0.6,
+        "metal": 0.06,
+        "clearcoat": 0.14,
+        "clearcoatRough": 0.5,
+        "env": 1.1
+      }
+    },
+    "type": {
+      "font": "barlow"
+    },
+    "light": {
+      "keyYaw": -35,
+      "keyPitch": 58,
+      "key": 2.3,
+      "keyColor": "#fffdf8",
+      "room": "#f1f1ee",
+      "roomK": 0.75,
+      "paper": "#e2e2df"
+    }
+  }
+}

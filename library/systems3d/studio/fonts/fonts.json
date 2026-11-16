@@ -60,6 +60,36 @@
         "numeral": { "file": "roboto-condensed-latin-800-normal.woff2" },
         "code": { "file": "dm-mono-latin-500-normal.woff2" }
       }
+    },
+    "marker": {
+      "name": "Permanent Marker + Special Elite",
+      "about": "A felt-tip marker's capitals for sticky notes, tags and words written on the desk (the collage references' hand lettering), with a worn typewriter for typed documents. Apache 2.0 (google/fonts apache/permanentmarker, apache/specialelite).",
+      "faces": {
+        "label": { "file": "PermanentMarker-Regular.ttf" },
+        "strong": { "file": "PermanentMarker-Regular.ttf" },
+        "numeral": { "file": "PermanentMarker-Regular.ttf" },
+        "code": { "file": "SpecialElite-Regular.ttf" }
+      }
+    },
+    "hand": {
+      "name": "Caveat + Special Elite",
+      "about": "Quick handwriting in pen, Latin and Cyrillic: captions on envelopes, notes in a margin, a signature; with the worn typewriter for typed lines. OFL (google/fonts ofl/caveat), Apache 2.0 (apache/specialelite).",
+      "faces": {
+        "label": { "file": "Caveat[wght].ttf", "at": { "wght": 500 } },
+        "strong": { "file": "Caveat[wght].ttf", "at": { "wght": 700 } },
+        "numeral": { "file": "Caveat[wght].ttf", "at": { "wght": 700 } },
+        "code": { "file": "SpecialElite-Regular.ttf" }
+      }
+    },
+    "plexcyr": {
+      "name": "IBM Plex Sans + Plex Mono, with Cyrillic",
+      "about": "Plex at its condensed width with its Cyrillic baked in: a Russian web page or document of the 2010s (an auction listing, a search page). OFL (google/fonts ofl/ibmplexsans, ofl/ibmplexmono).",
+      "faces": {
+        "label": { "file": "IBMPlexSans[wdth,wght].ttf", "at": { "wdth": 85, "wght": 450 } },
+        "strong": { "file": "IBMPlexSans[wdth,wght].ttf", "at": { "wdth": 85, "wght": 650 } },
+        "numeral": { "file": "IBMPlexSans[wdth,wght].ttf", "at": { "wdth": 85, "wght": 650 } },
+        "code": { "file": "IBMPlexMono-Medium.ttf" }
+      }
     }
   }
 }

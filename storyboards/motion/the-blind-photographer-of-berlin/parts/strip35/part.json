@@ -1,0 +1,22 @@
+{
+ "$name": "strip35",
+ "about": "A strip of 35 mm black-and-white negative: amber-brown base, sprocket holes, frames of real photos turned negative; or one frame cut from its roll.",
+ "size": [420,60],
+ "params": {
+  "photos": {"kind":"list","default":[],"about":"photo assets for its frames"},
+  "frames": {"kind":"number","default":5,"about":"how many frames"},
+  "fw": {"kind":"number","default":54,"about":"a frame's width, mm"},
+  "first": {"kind":"number","default":0,"about":"the first frame's number past 12"},
+  "cut": {"kind":"number","default":0,"about":"1: one frame cut by hand"},
+  "lift": {"kind":"number","default":1,"about":"mm above the desk"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz]"},
+  "away": {"kind":"list","default":[0,900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "lit": {"kind":"number","default":0,"about":"held up to light"}
+ },
+ "code": {"file":"parts/strip35/strip35.js"},
+ "made": {"by":"hand","at":1794860188209}
+}
