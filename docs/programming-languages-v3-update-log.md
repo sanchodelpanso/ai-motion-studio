@@ -74,3 +74,37 @@ Also: the memory part gained `lkz` (the locker given to `is_admin` holds zeros) 
 Fixed on the way: scene 5's list animation ran past its scene on the faster voice (jumped at the cut into scene 6).
 
 Open: the cut into chapter 4 jumps until chapter 4 is rebuilt (next).
+
+## Chapter 4, C++ (scenes 15–18): `things-not-numbers@cpp`
+
+The script is unchanged; the library take's structure stays, restaged in the continuous world (it opens on chapter 3's
+last frame and carries the stack, the phone, the memory, the gates and the second chip), every clip on a word.
+
+What it shows now:
+- Scene 15: unchanged idea (loose values, the like sinks into the count, the stray write turns it red), and on "C++ let
+  programmers bundle data and behaviour" the class is typed as real C++ beside the blueprint, line by line as its part
+  lands: `class Video {`, `string title, channel;` (the channel tag slides in), `int duration, count;` (the count slides
+  in and its -3 is set right), `public:` and `void like() { count++; }` (the like() tab rises), `};`. The code uses
+  `count`, as the class card, the C++ stage and the voice do (the plan said `likes`).
+- Scene 16: the stage refuses `video.count = 0;` and the camera closes in on the compiler's real message under the
+  line: `error: 'count' is a private member of 'Video'`, its word underlined; `video.like();` passes both rules in
+  green; the blueprint evaporates, the plain C rides to the compiler's card, the compiler's steps and banks run, the ARM
+  bank rides out, FROM C++ and then FROM C lay their cells beside the ARM exit and match (tick); a tag YOUR OBJECTS
+  points at the C++ row; on "the chip never finds out" the camera goes down to the memory and the PROGRAM rows
+  LOAD / ADD / STORE are outlined in turn.
+- Scene 17: the tag turns to ZERO COST; the stencil: a code card types `List<Video> videos;`, `List<Comment>
+  comments;`, `List<Pixel> pixels;`, each line runs as its type slides into the stencil's slot and its row is stamped
+  off the ARM exit's trunk; on "tight machine code for each one" a meter above each row reads EXTRA STEPS 0.
+- Scene 18: where C++ runs, beside chapter 1's data centre: a laptop where Chrome paints a YouTube page block by block
+  and its video plays; a monitor where an Unreal Engine game runs, 120 FPS and the frame counter ticking; the data centre
+  rises as YouTube's servers, its middle unit glowing, video segments travelling from it to the laptop. Back to the
+  stack on "But underneath": the C++ card (zero-cost objects / C's memory traps), the stale 0x408 note slides in and
+  sends, the C++ block turns red.
+
+Built for it: `device` (laptop / monitor / strip with page, game and segments: the "where it runs" kit, reusable in
+chapters 5 and 7); the class card's `err` strip; the stencil's geometry as params (its rows ran under the memory) and its
+`meter`; same cells' `grow` (rows appear with their cells); the data centre's `on` (rises out of the paper).
+
+Checks: still time (no part moving 0–31% per scene, longest 1.8 s); the cut from chapter 3 clean (deps: the only jumps
+left are SC18→SC19 and SC33→SC34, into chapters not yet rebuilt); jumps: the flags left are a blinking red tag (meant),
+and the pan from the matching cells to the stencil (2.4 s, eased); frames at every beat looked at.

@@ -12,8 +12,10 @@ function __scE(k) { const t = __scC(k); return t < .5 ? 4 * t * t * t : 1 - Math
 // the labels on the paper, left of the panes, and the green outline and tick round both once they match
 function __scPrint(c, W, H, s) {
   s = s || {}; const cx = W / 2, cy = H / 2, off = s.off ?? __scGAP;
-  txt(c, 'FROM C', cx - __scPW / 2 - 12, cy - off / 2 + 1, 18, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 });
-  txt(c, 'FROM C++', cx - __scPW / 2 - 12, cy + off / 2 + 1, 18, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 });
+  // (2026-11-16) each label only once its row is coming (la: their fades; old takes: both shown)
+  const la = s.la || [1, 1];
+  c.save(); c.globalAlpha = la[0]; txt(c, 'FROM C', cx - __scPW / 2 - 12, cy - off / 2 + 1, 18, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 }); c.restore();
+  c.save(); c.globalAlpha = la[1]; txt(c, 'FROM C++', cx - __scPW / 2 - 12, cy + off / 2 + 1, 18, { font: 'cond', weight: 700, col: __scK.INK, align: 'right', base: 'middle', track: .1 }); c.restore();
   const ok = __scC(s.ok || 0); if (ok <= 0) return;
   // round both panes, drawn from the top-left corner clockwise, then the tick beside its right end
   const x0 = cx - __scPW / 2 - 6, y0 = cy - off / 2 - __scPD / 2 - 6, w = __scPW + 12, h = off + __scPD + 12, L = 2 * (w + h);
@@ -36,7 +38,7 @@ function build(p) {
     const row = new THREE.Group(); g.add(row);
     const pane = rbox(__scPW, 4, __scPD, __scK.PANE, { r: 5, bevel: .6 }); row.add(pane);
     const cells = [...bits].map((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __scK.ON : __scK.OFF)); m.position.set(-__scPW / 2 + 15.5 + 20.1 * j, 4, 0); m.visible = false; row.add(m); return m; });
-    return { row, cells };
+    return { row, cells, pane };
   });
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = U;
@@ -54,5 +56,8 @@ function update(g, p, ch) {
   }));
   // the print's labels sit beside their rows: its origin is the gap's middle when apart, so shift with the slide
   U.print.position.z = -__scGAP / 2 + off / 2;
-  reink(U.print, { off: Math.round(off * 10) / 10, ok: Math.round(ok * 60) / 60 });
+  // (2026-11-16, param grow) each row's pane lays itself out from its left end as its cells start, its label with it
+  const grow = !!p.grow, la = grow ? fill.map(f => Math.round(C(f * 6) * 20) / 20) : [1, 1];
+  if (grow) U.rows.forEach((R, r) => { const k = E(C(fill[r] * 6)); R.pane.visible = k > .002; R.pane.scale.x = Math.max(.001, k); R.pane.position.x = -__scPW / 2 * (1 - k); });
+  reink(U.print, { off: Math.round(off * 10) / 10, ok: Math.round(ok * 60) / 60, la });
 }

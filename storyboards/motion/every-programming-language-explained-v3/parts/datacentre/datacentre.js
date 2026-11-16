@@ -58,12 +58,14 @@ function build(p) {
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   for (const l of leds) l.m.castShadow = false;
   for (const x of units) { x.tray.castShadow = false; x.shine.castShadow = false; x.shine.receiveShadow = false; }
-  g.userData = { leds, units, off: mat('#20262a'), net: glow(P.net || '#2fd3b0') };
+  g.userData = { leds, units, off: mat('#20262a'), net: glow(P.net || '#2fd3b0'), stack, y0: stack.position.y };
   return g;
 }
 function __dcHash(a, b) { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
 function update(g, p, ch) {
   const u = g.userData, t = Number.isFinite(ch.blink) ? ch.blink : 0, k = Math.max(0, Math.min(1, ch.lit ?? 0)), lit = k > .5;
+  // (2026-11-16) on 0 → 1: the stack rises out of the paper to its place (the paper hides what is still below it)
+  { const o = Math.max(0, Math.min(1, ch.on ?? 1)), e = eio(o); g.visible = o > .002; u.stack.position.y = u.y0 - (1 - e) * 70 * (u.stack.scale.x || 1); }
   // the middle unit slides out as a drawer; its tray glows while it is out
   const outs = [ch.out0, ch.out1, ch.out2].map((v, i) => Math.max(i === 1 ? k : 0, Math.max(0, Math.min(1, v ?? 0))));
   u.units.forEach((x, i) => {

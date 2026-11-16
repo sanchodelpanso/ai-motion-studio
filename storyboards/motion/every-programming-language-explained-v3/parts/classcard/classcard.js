@@ -71,15 +71,27 @@ function __vcFrameDraw(c, W, H, s) {
 // the calls typed under the card, a caret while typing: video.like(); and below it (scene 16, comment 323) the forbidden
 // video.count = 0;
 const __vcLN2 = 'video.count = 0;';
+// (2026-11-16 rebuild) the compiler's real message under the forbidden line, as the code card's strip: a pale red band, a red
+// bar at its left, the message in red mono (err 0 → 1 shows it; it stays until the blueprint is compiled away)
+const __vcERR = "error: 'count' is a private member of 'Video'";
 function __vcCallDraw(c, W, H, s) {
   s = s || {}; const ln = 'video.like();', n = Math.max(0, Math.min(ln.length, s.n || 0)), n2 = Math.max(0, Math.min(__vcLN2.length, s.n2 || 0));
-  if (!n && !s.caret && !n2) return;
+  if (!n && !s.caret && !n2 && !(s.err > .01)) return;
   const x = 12, y = 17 + 1, y2 = 43 + 1, cw = txt(c, 'MMMMMMMMMM', 0, -999, 17, { font: 'mono', weight: 500, col: 'rgba(0,0,0,0)' }) / 10;
   c.save(); c.globalAlpha = s.a ?? 1;
   if (n) txt(c, ln.slice(0, n), x, y, 17, { font: 'mono', weight: 500, col: __vcK.INK, base: 'middle' });
   if (n2) txt(c, __vcLN2.slice(0, n2), x, y2, 17, { font: 'mono', weight: 500, col: __vcK.INK, base: 'middle' });
   if (s.caret) { c.fillStyle = __vcK.INK; c.fillRect(x + n * cw + 1, y - 10, 1.6, 20); }
   if (s.caret2) { c.fillStyle = __vcK.INK; c.fillRect(x + n2 * cw + 1, y2 - 10, 1.6, 20); }
+  if ((s.err || 0) > .01) {
+    const e = s.err, y0 = 58, h = 30, w = Math.min(W - 4, __vcERR.length * 14 * .6 + 26);
+    c.save(); c.globalAlpha = (s.a ?? 1) * e; c.fillStyle = '#fde9e7'; c.beginPath(); c.roundRect(4, y0, w, h, 5); c.fill();
+    c.fillStyle = __vcK.RED; c.fillRect(4, y0, 4, h);
+    txt(c, __vcERR, 16, y0 + h / 2 + 1, 14, { font: 'mono', weight: 600, col: '#a5232c', base: 'middle' });
+    // its word underlined on the forbidden line: count
+    c.fillStyle = __vcK.RED; c.fillRect(x + 6 * cw, y2 + 11, 5 * cw, 2.4);
+    c.restore();
+  }
   c.restore();
 }
 // a lit ride: glowing rods along a path on the paper, lit from its start to k, fading as it lands (as the compiler's)
@@ -110,7 +122,7 @@ function build(p) {
   const g = new THREE.Group(), U = {};
   // the blueprint, the tangle and the call: prints on the paper
   U.frame = ink(__vcW + 20, __vcD + 20, __vcFrameDraw, { ppu: 8, state: { o: 0 } }); U.frame.position.y = .05; g.add(U.frame);
-  U.call = ink(220, 60, __vcCallDraw, { ppu: 8, state: {} }); U.call.position.set(-__vcW / 2 + 100, .05, __vcCALLZ + 13); g.add(U.call);
+  U.call = ink(470, 96, __vcCallDraw, { ppu: 8, state: {} }); U.call.position.set(-__vcW / 2 + 100 - 110 + 235, .05, __vcCALLZ + 13 - 30 + 48); g.add(U.call);
   // (prints on the paper write no depth: one lying over another must never cut it into bands)
   for (const m of [U.frame, U.call]) m.material.depthWrite = false;
   U.frame.renderOrder = 2; U.call.renderOrder = 2;
@@ -187,7 +199,7 @@ function update(g, p, ch, x) {
   // the call: typed under the card; then the signals
   const typed = W(call, 0, .4), n = Math.round(typed * 13);
   const typed2 = C(ch.hack ?? 0), n2 = Math.round(typed2 * __vcLN2.length);
-  reink(U.call, { n, caret: typed > 0 && typed < 1, n2, caret2: typed2 > 0 && typed2 < 1, a: Q(keep) });
+  reink(U.call, { n, caret: typed > 0 && typed < 1, n2, caret2: typed2 > 0 && typed2 < 1, a: Q(keep), err: Q(C(ch.err ?? 0)) });
   const f1 = __vcLight(U.rCall, E(W(call, .4, .55)), 1 - W(call, .6, .7));
   const f2 = __vcLight(U.rCount, E(W(call, .62, .8)), 1 - W(call, .82, .9));
   const at = fs || f2 || f1 || (lit > .3 ? [__vcTAB[0], 12, __vcTAB[1]] : null);

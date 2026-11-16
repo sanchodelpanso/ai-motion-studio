@@ -1,18 +1,49 @@
 {
  "$name": "samecells",
  "about": "Chapter 4's proof of zero cost (scene 16): two rows of eight raised cells on dark panes, as the compiler's banks are (a 1 blue, a 0 black), labelled on the paper FROM C (what chapter 3's compiler wrote) and FROM C++ (what the C++ front stage led to). They lie apart, the C++ row's cells drop in as it arrives, the row slides up until the two touch, and they match cell for cell: a thin green outline draws round both and a green tick at its end.",
- "size": [420,160],
- "params": {"bits":{"kind":"text","default":"11010001","about":"both rows' cells (ADD R1 1: row 0x01's pattern)"}},
+ "size": [
+  420,
+  160
+ ],
+ "params": {
+  "bits": {
+   "kind": "text",
+   "default": "11010001",
+   "about": "both rows' cells (ADD R1 1: row 0x01's pattern)"
+  },
+  "grow": {
+   "kind": "bool",
+   "default": false,
+   "about": "(2026-11-16) each row's pane and label appear only as its cells start (else both stand from the start)"
+  }
+ },
  "channels": {
-  "c": {"kind":"progress","default":1,"about":"0 → 1 the FROM C row's cells drop into their places one by one"},
-  "cpp": {"kind":"progress","default":0,"about":"0 → 1 the FROM C++ row's cells drop in one by one"},
-  "slide": {"kind":"progress","default":0,"about":"0 → 1 the C++ row slides up until it touches the C row"},
+  "c": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the FROM C row's cells drop into their places one by one"
+  },
+  "cpp": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the FROM C++ row's cells drop in one by one"
+  },
+  "slide": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the C++ row slides up until it touches the C row"
+  },
   "ok": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 a thin green outline draws round both rows, then a green tick beside it"
+   "about": "0 \u2192 1 a thin green outline draws round both rows, then a green tick beside it"
   }
  },
- "code": {"file":"parts/samecells/samecells.js"},
- "made": {"by":"hand","at":1794760000000}
+ "code": {
+  "file": "parts/samecells/samecells.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794760000000
+ }
 }
