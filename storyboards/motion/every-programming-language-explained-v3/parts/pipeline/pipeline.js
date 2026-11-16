@@ -15,7 +15,8 @@ function __ppTag(v, col) { return ink(26, 22, (c, W, H) => txt(c, v, W / 2, H / 
 function build(p) {
   const g = new THREE.Group(), U = {};
   // the logos and HASKELL (a print on the paper, top left)
-  U.logos = ink(260, 44, (c, W, H) => { logo(c, 'javascript-logo', 4, 6, 32, 32); logo(c, 'rust-logo', 46, 6, 32, 32); logo(c, 'swift-logo', 88, 6, 32, 32); txt(c, '← HASKELL', 134, H / 2 + 1, 15, { font: 'cond', weight: 800, col: __ppK.SOFT, base: 'middle', track: .14 }); }, { ppu: 8, state: 1 });
+  // (2026-11-16, param seq) with seq the four come in one after another as logos runs 0 → 1 (JavaScript, Rust, Swift, Haskell)
+  U.logos = ink(260, 44, (c, W, H, st) => { const k = (st && st.k != null) ? st.k : 4, al = (i) => Math.max(0, Math.min(1, k - i)); c.save(); c.globalAlpha = al(0); logo(c, 'javascript-logo', 4, 6, 32, 32); c.globalAlpha = al(1); logo(c, 'rust-logo', 46, 6, 32, 32); c.globalAlpha = al(2); logo(c, 'swift-logo', 88, 6, 32, 32); c.globalAlpha = al(3); txt(c, '← HASKELL', 134, H / 2 + 1, 15, { font: 'cond', weight: 800, col: __ppK.SOFT, base: 'middle', track: .14 }); c.restore(); }, { ppu: 8, state: {} });
   U.logos.position.set(-250, .05, -110); U.logos.material.depthWrite = false; U.logos.material.transparent = true; g.add(U.logos);
   // the box and its two runners
   U.box = new THREE.Group(); U.box.position.set(-300, 0, -20); g.add(U.box);
@@ -54,7 +55,7 @@ function update(g, p, ch) {
   if (on < .999 || U.faded) { if (!U.faded) { U.faded = true; const one = (m) => { const c = m.clone(); c.transparent = true; c.userData = { ...(c.userData || {}), op0: m.opacity ?? 1 }; return c; };
       g.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); }); }
     g.traverse(o => { if (o.isMesh && o !== U.logos && o !== U.cross && o !== U.arrows) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.opacity = (m.userData.op0 ?? 1) * on; }); }); }
-  U.logos.material.opacity = logos * on;
+  if (p.seq) { U.logos.material.opacity = on; reink(U.logos, { k: Math.round(logos * 4 * 20) / 20 }); } else { U.logos.material.opacity = logos * on; reink(U.logos, { k: 4 }); }
   // the runners: in from the left; the orange one reaches the box first and changes it; the blue one trips on it
   const bx = U.box.position.x, bz = U.box.position.z;
   U.box.visible = trip > .002; U.box.scale.setScalar(Math.max(.001, E(W(trip, 0, .15))));

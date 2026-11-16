@@ -21,8 +21,10 @@ const graph: any = carried(readGraph(join(root, 'motion'), board)!);
 const play: Record<string, string> = graph.play || {};
 
 /** A clip that changes something: not a hold, not a value carried in from the take before. */
+// STILL_IGNORE=id,id: clips not to count (a clock that only blinks lights, say)
+const ignore = new Set((process.env.STILL_IGNORE || '').split(',').filter(Boolean));
 const moving = (c: any) => {
-  if (c.carried) return false;
+  if (c.carried || ignore.has(c.id)) return false;
   if (c.verb === 'drive') return c.from !== c.to;
   if (c.verb === 'keys') { const vs = (c.keys || []).map((k: any) => JSON.stringify(k[1])); return vs[0] === 'null' || new Set(vs).size > 1; }
   return true;

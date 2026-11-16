@@ -72,9 +72,11 @@ function __scDraw(L, p) {
     if (MSG && s.msg >= 0) {
       const mi = Math.floor(s.msg), mf = s.msg - mi;
       const one = (j, a) => { const m = L.msgs[j]; if (!m || a <= .01) return; const [text, tone, li, col, len] = m, y0 = H - MSG - PAD * .3;
-        c.save(); c.globalAlpha = a; c.fillStyle = tone === 'ok' ? __scK.OKBG : __scK.BADBG; c.beginPath(); c.roundRect(PAD * .45, y0, W - PAD * .9, MSG - PAD * .2, 5); c.fill();
-        c.fillStyle = tone === 'ok' ? __scK.GRN : __scK.RED; c.fillRect(PAD * .45, y0, 4, MSG - PAD * .2);
-        txt(c, String(text), PAD, y0 + (MSG - PAD * .2) / 2 + 1, S * .74, { font: 'mono', weight: 600, col: tone === 'ok' ? '#17703f' : '#a5232c', base: 'middle' });
+        // (tone: ok green, signal orange (a runtime's note, not an error), else red)
+        const sig = tone === 'signal';
+        c.save(); c.globalAlpha = a; c.fillStyle = tone === 'ok' ? __scK.OKBG : sig ? '#fff1e6' : __scK.BADBG; c.beginPath(); c.roundRect(PAD * .45, y0, W - PAD * .9, MSG - PAD * .2, 5); c.fill();
+        c.fillStyle = tone === 'ok' ? __scK.GRN : sig ? __scK.ORA : __scK.RED; c.fillRect(PAD * .45, y0, 4, MSG - PAD * .2);
+        txt(c, String(text), PAD, y0 + (MSG - PAD * .2) / 2 + 1, S * .74, { font: 'mono', weight: 600, col: tone === 'ok' ? '#17703f' : sig ? '#c2410c' : '#a5232c', base: 'middle' });
         if (li != null && col != null) { const x = PAD + col * cw, y = L.rowY(li); c.fillStyle = tone === 'ok' ? __scK.GRN : __scK.RED; c.fillRect(x, y + S * .62, (len || 1) * cw, 2.6);
           if (tone !== 'ok') { c.beginPath(); c.moveTo(x + (len || 1) * cw / 2, y + S * .78); c.lineTo(x + (len || 1) * cw / 2 - 5, y + S * 1.12); c.lineTo(x + (len || 1) * cw / 2 + 5, y + S * 1.12); c.fill(); } }
         c.restore(); };

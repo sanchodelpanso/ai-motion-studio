@@ -41,7 +41,9 @@ function __dvPage(c, W, H, s) {
     }
     else if (kind === 'thumb') { c.fillStyle = '#d9dbe0'; rr(c, X, Y, Wd, Hd, 1 * u); c.fill(); }
     else if (kind === 'avatar') { c.fillStyle = '#c9ccd2'; c.beginPath(); c.arc(X + Wd / 2, Y + Hd / 2, Wd / 2, 0, Math.PI * 2); c.fill(); }
-    else if (kind === 'like') { c.strokeStyle = __dvK.SOFT; c.lineWidth = .5 * u; rr(c, X, Y, Wd, Hd, Hd / 2); c.stroke(); txt(c, '42', X + Wd * .62, Y + Hd / 2 + .3 * u, 3.4 * u, { font: 'sans', weight: 700, col: __dvK.INK, align: 'center', base: 'middle' }); c.fillStyle = __dvK.INK; c.beginPath(); c.arc(X + Wd * .26, Y + Hd / 2, 1.2 * u, 0, Math.PI * 2); c.fill(); }
+    else if (kind === 'like') { const lit = (s.press || 0) > .2; c.fillStyle = lit ? '#ffe2cc' : 'rgba(0,0,0,0)'; rr(c, X, Y, Wd, Hd, Hd / 2); c.fill(); c.strokeStyle = __dvK.SOFT; c.lineWidth = .5 * u; rr(c, X, Y, Wd, Hd, Hd / 2); c.stroke(); txt(c, String(s.count ?? '42'), X + Wd * .62, Y + Hd / 2 + .3 * u, 3.4 * u, { font: 'sans', weight: 700, col: s.bad ? '#e0343f' : __dvK.INK, align: 'center', base: 'middle' }); c.fillStyle = lit ? '#ff6a3d' : __dvK.INK; c.beginPath(); c.arc(X + Wd * .26, Y + Hd / 2, 1.2 * u, 0, Math.PI * 2); c.fill();
+      // (2026-11-16) a press: two rings spreading from the pill
+      const pr = s.press || 0; if (pr > .01 && pr < 1) for (let r = 0; r < 2; r++) { const k = Math.max(0, Math.min(1, pr * 1.4 - r * .3)); if (k <= 0 || k >= 1) continue; c.save(); c.globalAlpha = 1 - k; c.strokeStyle = '#ff6a3d'; c.lineWidth = .5 * u; c.beginPath(); c.ellipse(X + Wd / 2, Y + Hd / 2, Wd * (.5 + .5 * k), Hd * (.5 + .9 * k), 0, 0, Math.PI * 2); c.stroke(); c.restore(); } }
     else { c.fillStyle = kind === 'bar' ? '#3b3e44' : '#cfd2d7'; rr(c, X, Y, Wd, Hd, Hd / 2); c.fill(); }
     c.restore();
   });
@@ -130,7 +132,7 @@ function update(g, p, ch) {
   const U = g.userData, from = (Array.isArray(p.from) ? p.from : [600, 0]).map(Number);
   const on = __dvE(ch.on ?? 1); g.visible = on > .002; U.body.position.set(from[0] * (1 - on), 0, from[1] * (1 - on));
   const t = Math.round(Number(ch.run ?? 0) * 60) / 60, paint = Math.round(__dvC(ch.paint ?? 1) * 60) / 60;
-  reink(U.screen, { paint, t, fps: Number(p.fps) || 120, url: p.url || 'youtube.com', a: U.kind === 'strip' ? Math.round(on * 20) / 20 : 1 });
+  reink(U.screen, { paint, t, fps: Number(p.fps) || 120, url: p.url || 'youtube.com', a: U.kind === 'strip' ? Math.round(on * 20) / 20 : 1, count: ch.count == null ? '42' : (ch.count >= 400 ? '411' : String(Math.round(ch.count))), bad: (ch.count ?? 42) >= 400, press: Math.round(Math.max(0, Math.min(1, ch.press ?? 0)) * 30) / 30 });
   if (U.segs) { const { W, gap, n, bw } = U.lane, sp = Number(p.speed) || 38, gp = ch.gap ?? -1;
     // (gap 0 → 1: the one segment nearest gap × the lane's length is missing: a hole travelling with the rest)
     let miss = -1; if (gp > 0 && gp < 1) { let best = 1e9; U.segs.forEach((q, i) => { const x = ((t * sp / gap + i) % n) * gap, dd = Math.abs(x - gp * W); if (dd < best) { best = dd; miss = i; } }); }

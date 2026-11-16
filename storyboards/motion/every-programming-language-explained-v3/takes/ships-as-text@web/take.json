@@ -1,0 +1,468 @@
+{
+ "$name": "ships-as-text@web",
+ "scene": "ships-as-text",
+ "length": 85.938,
+ "dim": "3d",
+ "span": [
+  "ships-as-text",
+  "hot-loop",
+  "four-eleven",
+  "pipelines"
+ ],
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "Chapter 7: cells to the phone, then text to the browser; the engine reads, heats, compiles; the event loop; 411; TypeScript; the pipeline; the stack.",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     159,
+     185,
+     -137,
+     75,
+     28,
+     1550,
+     14
+    ]
+   }
+  },
+  {
+   "id": "jsb1",
+   "type": "jsbrowser",
+   "about": "The dotted line from the data centre to the phone: the shipped app rides it.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "route": [
+     [
+      355,
+      -130
+     ],
+     [
+      195,
+      -130
+     ]
+    ],
+    "stop": 1
+   }
+  },
+  {
+   "id": "jsb2",
+   "type": "jsbrowser",
+   "about": "The dotted line from the data centre to the browser's code: text rides it.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "route": [
+     [
+      420,
+      -122
+     ],
+     [
+      520,
+      -122
+     ],
+     [
+      520,
+      -205
+     ]
+    ],
+    "stop": 1
+   }
+  },
+  {
+   "id": "jsrc",
+   "type": "srccard",
+   "about": "The page's JavaScript as it arrived: the click handler, the scroll handler and the fetch, then 41 as text.",
+   "at": {
+    "x": 640,
+    "y": 0,
+    "z": -380,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "javascript-logo",
+    "lang": "JavaScript",
+    "pages": [
+     [
+      "likeButton.onclick = () => {",
+      "  count.textContent = likes + 1;",
+      "  fetch(\"/like\", { method: \"POST\" });",
+      "};"
+     ],
+     [
+      "window.onscroll = () => draw(feed);",
+      "fetch(\"/like\", { method: \"POST\" });"
+     ],
+     [
+      "let likes = \"41\";",
+      "likes = likes + 1;"
+     ]
+    ],
+    "size": 21,
+    "from": [
+     0,
+     -420
+    ],
+    "msgs": [
+     [
+      "\u00d710 runs",
+      "signal"
+     ],
+     [
+      "\u00d71,000 runs",
+      "signal"
+     ],
+     [
+      "\u00d710,000 runs \u00b7 HOT",
+      "signal"
+     ]
+    ],
+    "spans": [
+     [
+      1,
+      0,
+      0,
+      35,
+      "hi"
+     ],
+     [
+      2,
+      0,
+      12,
+      4,
+      "sig"
+     ]
+    ],
+    "notes": [
+     [
+      2,
+      0,
+      "string",
+      "signal"
+     ],
+     [
+      2,
+      1,
+      "\"411\"",
+      "bad"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "jit",
+   "type": "jit",
+   "about": "The hot spot compiled: the dial swings up, cells for this chip.",
+   "at": {
+    "x": -30,
+    "y": 0,
+    "z": -530,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "jsq",
+   "type": "jsqueue",
+   "about": "One runner, one queue: the tap leaves, scrolling goes on, the reply comes back.",
+   "at": {
+    "x": 170,
+    "y": 0,
+    "z": -330,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "out": [
+     [
+      160,
+      0
+     ],
+     [
+      160,
+      150
+     ],
+     [
+      350,
+      150
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tscard",
+   "type": "srccard",
+   "about": "TypeScript: the label, the error while you write, the fix, the labels erased.",
+   "at": {
+    "x": 1190,
+    "y": 0,
+    "z": -380,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "typescript-logo",
+    "lang": "TypeScript",
+    "pages": [
+     [
+      "let likes: number = \"41\";",
+      "likes = likes + 1;"
+     ],
+     [
+      "let likes: number = 41;",
+      "likes = likes + 1;"
+     ],
+     [
+      "let likes = 41;",
+      "likes = likes + 1;"
+     ]
+    ],
+    "size": 21,
+    "from": [
+     520,
+     0
+    ],
+    "msgs": [
+     [
+      "Type 'string' is not assignable to type 'number'.",
+      "bad",
+      0,
+      20,
+      4
+     ],
+     [
+      "0 errors",
+      "ok"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pp",
+   "type": "pipeline",
+   "about": "Frozen data and a pipeline of pure functions.",
+   "at": {
+    "x": 1790,
+    "y": 0,
+    "z": -420,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "seq": true
+   }
+  },
+  {
+   "id": "pcard",
+   "type": "srccard",
+   "about": "The pipeline in JavaScript: freeze, filter, map, reduce.",
+   "at": {
+    "x": 1790,
+    "y": 0,
+    "z": -800,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "javascript-logo",
+    "lang": "JavaScript",
+    "pages": [
+     [
+      "Object.freeze(likes);",
+      "const total = likes",
+      "  .filter(like => !like.spam)",
+      "  .map(like => like.weight)",
+      "  .reduce((a, b) => a + b);"
+     ]
+    ],
+    "size": 19,
+    "from": [
+     0,
+     -420
+    ],
+    "msgs": [
+     [
+      "\u2192 total 123",
+      "ok"
+     ],
+     [
+      "\u2192 total 123 (again)",
+      "ok"
+     ]
+    ],
+    "leads": [
+     [
+      0,
+      2,
+      0,
+      40,
+      4,
+      452
+     ],
+     [
+      0,
+      3,
+      0,
+      160,
+      4,
+      452
+     ],
+     [
+      0,
+      4,
+      0,
+      280,
+      4,
+      452
+     ]
+    ]
+   }
+  },
+  {
+   "id": "js-card",
+   "type": "stackcard",
+   "about": "JS / TS's card on the stack.",
+   "at": {
+    "x": 60,
+    "y": 235,
+    "z": -260,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "javascript-logo",
+    "lw": 1,
+    "logos": [
+     "typescript-logo"
+    ],
+    "word": "JS / TS",
+    "gives": "Runs anywhere, at once",
+    "costs": "Types checked late",
+    "w": 340,
+    "d": 96,
+    "to": [
+     85.3,
+     -136,
+     230
+    ],
+    "px": 44
+   }
+  }
+ ],
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
+ "clips": {
+  "$scenes": [
+   {
+    "scene": "ships-as-text",
+    "at": 0,
+    "file": "clips/01-ships-as-text.jsonl"
+   },
+   {
+    "scene": "hot-loop",
+    "at": 22.912,
+    "file": "clips/02-hot-loop.jsonl"
+   },
+   {
+    "scene": "four-eleven",
+    "at": 45.661,
+    "file": "clips/03-four-eleven.jsonl"
+   },
+   {
+    "scene": "pipelines",
+    "at": 65.446,
+    "file": "clips/04-pipelines.jsonl"
+   }
+  ]
+ },
+ "carry": {
+  "from": "two-at-once@owner",
+  "ids": [
+   "tower",
+   "phone",
+   "rust-card",
+   "memcore",
+   "gates",
+   "cpu2",
+   "compiler",
+   "same",
+   "stencil",
+   "lists",
+   "dc",
+   "dev-chrome",
+   "dev-unreal",
+   "dev-yt",
+   "lid-arm",
+   "lid-x86",
+   "bc",
+   "heap",
+   "heap2",
+   "jcard",
+   "swcard",
+   "gocard",
+   "tasks",
+   "req",
+   "race",
+   "rcard",
+   "gate",
+   "own",
+   "brw",
+   "life",
+   "blds",
+   "speed",
+   "bars"
+  ],
+  "params": {
+   "dev-unreal": {
+    "show": "page"
+   }
+  }
+ },
+ "made": "by hand: chapter 7 (JavaScript and TypeScript) as one shot from chapter 6's last frame: cells to the phone, text to the browser, the engine reads and heats a line, the event loop, 411, TypeScript's check, the frozen pipeline (2026-11-16)"
+}

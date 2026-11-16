@@ -181,3 +181,36 @@ shortened to "cannot borrow `likes` as mutable twice" (rustc says "more than onc
 
 Checks: still time 34–42% per scene (many short pauses), longest 1.7 s; the cut from chapter 5 clean; jumps: every
 flag inside a camera move; frames at every beat looked at.
+
+## Chapter 7, JavaScript and TypeScript (scenes 28–31): `ships-as-text@web`
+
+One shot from chapter 6's last frame. Its station is behind the data centre and chapter 4's laptop and monitor, out of
+the stack shot; the pipeline sits further right.
+
+What it shows now:
+- Scene 28: machine cells and bytecode tiles ride a dotted line from the data centre to the phone; the laptop's
+  browser lights; a second dotted line runs to the JavaScript card and the page's code arrives along it as text, the
+  card typing `likeButton.onclick = () => { count.textContent = likes + 1; fetch("/like", …); };`; the running line
+  steps through it, the page's like pill is pressed (two rings) and its count goes 41 → 42; one page on the phone, the
+  laptop and the monitor (now showing the same page), each lit in turn.
+- Scene 29: `window.onscroll = () => draw(feed);` runs over and over (the band flickers), ×10, ×1,000, ×10,000 runs ·
+  HOT in the card's strip, the line outlined; the dial swings from SLOW to FAST as eight machine cells are stamped;
+  the event loop (one runner, a queue): `fetch("/like")` runs and the TAP card leaves along a path to the dotted line,
+  the SCROLL cards run on, a DONE card comes back and runs.
+- Scene 30: `let likes = "41"; likes = likes + 1;` runs and nothing complains; "string" beside the first line, the
+  quotes orange, "411" in red beside the second, the laptop's count 411 in red; TypeScript's card: `let likes: number
+  = "41";` with `"41"` underlined and `Type 'string' is not assignable to type 'number'.`, fixed to 41 (0 errors, green),
+  then the label lifts off (`let likes = 41;`); the page reads 42 again.
+- Scene 31: JavaScript, Rust, Swift and Haskell come in one by one; two runners and one box, one changes it in place,
+  the other trips (a red cross); `Object.freeze(likes);` types and the list's padlock closes; the pipeline's code
+  types (`.filter`, `.map`, `.reduce`), FILTER → MAP → SUM take a fresh copy through to 123 while the list stays as it
+  was; "→ total 123", then "→ total 123 (again)"; the JS / TS card on the stack.
+
+Built for it: `jit` (the dial and the stamped cells); the laptop page's `count` and `press`; the code card's signal
+(orange) messages; the pipeline's logos in turn (`seq`). Reused: the old browser part for its two dotted lines and
+riders (its own card stays hidden), the event loop, the pipeline. The data centre's drawer, glowing since chapter 4,
+closes off screen, its LEDs blink again, and chapter 4's segment strip is put away; the dial and the queue are put away
+once the camera has left them (they stood in the stack shot).
+
+Checks: still time 20–50% per scene (counted without the data centre's blinking clock), longest 1.7 s; the cut from
+chapter 6 clean; jumps: two fast slide-ins slowed, the rest inside camera moves; frames at every beat looked at.

@@ -70,6 +70,16 @@
    "kind": "number",
    "default": -1,
    "about": "(strip) 0 \u2192 1 drive it with the dots: the one nearest gap \u00d7 the lane's length is missing, a hole travelling with them (-1 none)"
+  },
+  "count": {
+   "kind": "number",
+   "default": 42,
+   "about": "(page) the like count on the page (411 or more: \"411\", red)"
+  },
+  "press": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(page) 0 \u2192 1 a press on the like: the pill lights, two rings spread"
   }
  },
  "code": {
