@@ -14,7 +14,7 @@
   {"ch":{},"id":"vinyl","type":"vinyl","about":"A vinyl record, the same size.","at":{"x":790,"y":0.6,"z":-340}},
   {"ch":{},"id":"label-chips","type":"label","about":"About a thousand chips on a wafer.","at":{"x":410,"y":90,"z":-150},"params":{"text":"1,000 CHIPS","to":[60,-88,-150],"px":28}},
   {"ch":{},"id":"die","type":"die-world","about":"Inside one chip, 50 times larger: a twin world far out on x.","at":{"x":40000,"y":0,"z":0},"params":{"pitch":400}},
-  {"ch":{},"id":"tray-cycle","type":"tray","about":"A tray with a blank wafer, going through the SK Hynix oven.","at":{"x":-329.65,"y":91.44400000000002,"z":-431.70000000000005}},
+  {"ch":{},"id":"tray-cycle","type":"tray","about":"A tray with a blank wafer, going through the SK Hynix oven.","at":{"x":-283.925,"y":240.63312000000002,"z":-414}},
   {"ch":{},"id":"rack","type":"rack","about":"The rack of ten trays.","at":{"x":-150,"y":0,"z":-380},"params":{"ghostSlot":7}},
   {"ch":{},"id":"lanes","type":"lanes","about":"Lanes from the slots to the bays.","at":{"x":0,"y":0,"z":0},"params":{"from":[[-446,-180],[-394,-180],[-342,-180],[-290,-180],[-238,-180],[-62,-180],[-10,-180],[42,-180],[94,-180],[146,-180]],"to":[[-200,290],[220,290],[640,290],[1060,290],[1760,40]]}},
   {"ch":{},"id":"bays","type":"bays","about":"The bays: everything else, PCs, phones, servers.","at":{"x":-200,"y":0,"z":400},"params":{"at":[[0,0],[420,0],[840,0],[1260,0]]}},
@@ -24,7 +24,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794827986568,
+  "at": 1794830305382,
   "notes": "Chapter 3 (The oven and its trays) by hand (scripts/ram-takes.mjs): the wafer and the record, into a die and its buckets, the tray through the oven, the rack of ten and its lanes to the bays."
  },
  "span": ["the-wafer","the-oven"]

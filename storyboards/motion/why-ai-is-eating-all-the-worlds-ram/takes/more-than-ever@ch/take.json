@@ -5,10 +5,10 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":-950,"y":0,"z":-950},"params":{"w":640,"model":"/scenes/models/ram-oven-e4120015.glb"}},
-  {"ch":{},"id":"oven-hynix","type":"oven","about":"The hynix oven.","at":{"x":-250,"y":0,"z":-950},"params":{"w":590,"model":"/scenes/models/ram-oven-e4120015.glb"}},
-  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":400,"y":0,"z":-950},"params":{"w":540,"model":"/scenes/models/ram-oven-e4120015.glb"}},
-  {"ch":{},"id":"oven-cxmt","type":"oven","about":"The cxmt oven.","at":{"x":1050,"y":0,"z":-1180},"params":{"w":380,"model":"/scenes/models/ram-oven-e4120015.glb"}},
+  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":-950,"y":0,"z":-950},"params":{"w":640,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"oven-hynix","type":"oven","about":"The hynix oven.","at":{"x":-250,"y":0,"z":-950},"params":{"w":590,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":400,"y":0,"z":-950},"params":{"w":540,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
+  {"ch":{},"id":"oven-cxmt","type":"oven","about":"The cxmt oven.","at":{"x":1050,"y":0,"z":-1180},"params":{"w":380,"model":"/scenes/models/ram-oven-e42dbff9.glb"}},
   {"ch":{},"id":"racks","type":"ai-racks","about":"The wall of AI racks at the right end of the table.","at":{"x":2000,"y":0,"z":-850},"params":{"count":8}},
   {"ch":{},"id":"plinth","type":"plinth","about":"Intel's pedestal at the left end.","at":{"x":-2250,"y":0,"z":250,"rot":0.12}},
   {"ch":{},"id":"cpu-intel","type":"cpu","about":"Intel's processor today, on the plinth.","at":{"x":-2250,"y":244,"z":250,"rot":0.12},"params":{"kind":"core","scale":1.2}},
@@ -19,17 +19,17 @@
   {"ch":{},"id":"kit","type":"kit","about":"The kit of RAM lying across its chart.","at":{"x":-700,"y":0.9,"z":270,"rot":0.42}},
   {"ch":{},"id":"tag","type":"price-tag","about":"The kit's price tag on its post, turned to the kit's camera.","at":{"x":-830,"y":0,"z":195,"rot":-0.17,"sc":0.66},"params":{"post":150}},
   {"ch":{},"id":"coins-kit","type":"coins","about":"The kit's price in coins (6 for $108, 25 for $450).","at":{"x":-585,"y":0,"z":302},"params":{"layout":"stack","max":30}},
-  {"ch":{},"id":"wafers","type":"wafers","about":"The wafers pouring out of the SK Hynix oven onto a stack.","at":{"x":-330,"y":0,"z":-430},"params":{"max":120,"gap":2.6,"from":[0.35000000000002274,93.44400000000002,-361.70000000000005]}},
+  {"ch":{},"id":"wafers","type":"wafers","about":"The wafers pouring out of the SK Hynix oven onto a stack.","at":{"x":-330,"y":0,"z":-430},"params":{"max":120,"gap":2.6,"from":[46.07499999999999,242.63312000000002,-344]}},
   {"ch":{},"id":"flap-wafers","type":"flap","about":"A counter beside the stack, running up.","at":{"x":-80,"y":0,"z":-390,"rot":-0.25},"params":{"h":26,"readings":[{"t":["0","0","0","0","0"],"head":"WAFERS"},{"t":["0","0","0","4","1"],"head":"WAFERS"},{"t":["0","0","3","8","6"],"head":"WAFERS"},{"t":["0","2","9","1","4"],"head":"WAFERS"},{"t":["1","7","5","0","2"],"head":"WAFERS"},{"t":["6","3","0","8","8"],"head":"WAFERS"}]}},
   {"ch":{},"id":"label-kit","type":"label","about":"The kit named: 32 GB.","at":{"x":-582,"y":62,"z":175},"params":{"text":"32 GB","sub":"2 × 16 GB","to":[-86,-59,58],"px":30}},
   {"ch":{},"id":"flap-intel","type":"flap","about":"The date of Intel's fall beside the chart.","at":{"x":-1470,"y":0,"z":230,"rot":-0.3},"params":{"h":22,"readings":[{"t":["30 OCT","2026"],"head":"INTEL","sub":"WORST DAY SINCE 1974"}]}},
   {"ch":{},"id":"flap-chip","type":"flap","about":"The old chip's year.","at":{"x":-2045,"y":0,"z":540,"rot":-0.2},"params":{"h":20,"readings":[{"t":["1985"]},{"t":["1968"]},{"t":["1103"],"sub":"1970"}]}},
-  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[-330,130,-720,-18,9,1000,24]},"at":{"x":0,"y":0,"z":0}}
+  {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[-330,230,-720,-18,9,1200,24]},"at":{"x":0,"y":0,"z":0}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794827986270,
+  "at": 1794830305065,
   "notes": "Chapter 1 (The shortage) by hand (scripts/ram-takes.mjs): wafers pour out and slide off, the kit and its tag $108 → $450, Intel’s share line and the −28.6% slab, the 1985 chip."
  },
  "span": ["more-than-ever","intel-crash"]

@@ -1,13 +1,21 @@
 """
 The RAM video's oven, built from scratch in Blender (2026-11-16, the creator: "get closer with the oven to the details
-on the image", sheet B1 / F3 / F4). Run through the round trip's runner, which saves ram-oven.blend, exports the GLB the
-app plays and renders a Cycles preview:
+on the image", then "as close to image as possible … 90% reference match", sheet B1 with F4's gauge). Run through the
+round trip's runner, which saves ram-oven.blend, exports the GLB the app plays and renders a Cycles preview:
   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python scripts/model-trip/blender_model.py -- blender/models/ram-oven
 
-Built at the oven part's own proportions for w = 600 mm (the part scales it to its width): the body .72 w tall with its
-lid, .74 w deep, on feet .022 w; the cavity, the door and the controls exactly where the code oven puts them, so the
-takes (trays and wafers through the door) still line up. Positions here are written in three.js axes (x right, y up,
-z toward the front) and turned into Blender's (x, -z, y) by B().
+Sheet B1's oven, measured off the sheet: nearly as tall as it is wide (.92 w with its lid), .80 w deep; a matte
+charcoal powder-coat body with well rounded edges under a thick lid slab that overhangs it a little; on the front a
+raised door with a wide bevelled frame round a rounded window onto the lit cavity, a slim upright handle at the door's
+right, a drawer panel under the door with a slot at its top; at the right a control column: a square dark display in a
+bezel, three small buttons (the last red, F4), F4's cream gauge with its red zone, B1's latch; vent slots low at the
+front of both sides; screws near the top. Built at w = 600 mm (the part scales it to its width).
+
+The layout is fractions: x of the width from the left edge, y of the body's height (feet and lid apart) down from the
+body's top. storyboards/motion/why-ai-is-eating-all-the-worlds-ram/parts/oven/oven.js keeps the same numbers (its
+LAYOUT) for the code-built oven and for what it lays over the model (the months on the display, the light's spill), and
+scripts/ram-takes.mjs keeps the oven's height and the shelf the trays slide along (OVEN). Change all three together.
+Positions here are written in three.js axes (x right, y up, z toward the front) and turned into Blender's (x, -z, y) by B().
 Named for the part: oven-door (an empty on the hinge line, rest = shut; the part turns it about x), oven-needle (an
 empty at the gauge's centre, pointing up at rest; turned about z), oven-display (the screen the part prints the months
 on). Materials the part drives: oven-glow-* (the cavity's light, emissive), oven-glass.
@@ -19,21 +27,40 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-PREVIEW = {"orbit": ([-30, 230, 0], -22, 12, 1500, 26),
+PREVIEW = {"orbit": ([-20, 255, 0], -24, 9, 1750, 26),
            "studio": {"paper": "#e9dcc2", "key": 3.0, "key_yaw": -38, "key_pitch": 52, "room": .7, "softbox": 2.2}}
 
 W = 600.0
-H = W * .72              # the body with its lid
-D = W * .74
-FEET = W * .022
-LID = H * .05
-HS = H - LID             # the body under the lid
-M_ = W * .045            # the cavity's left margin
-DW, DH, TOP = W * .64, H * .70, H * .12
-DEP = D * .8
-CX = -W / 2 + M_ + DW / 2
-CY = FEET + H - TOP - DH / 2
+H = W * .92              # feet, body and lid
+D = W * .80
+FEET = W * .006
+LID = H * .095
+HS = H - LID - FEET      # the body under the lid
+TOPB = FEET + HS         # the body's top
 FRONT = D / 2
+
+
+def X(f):
+    return -W / 2 + f * W
+
+
+def Y(f):
+    return TOPB - f * HS
+
+
+# the layout (fractions; oven.js LAYOUT has the same): door, window, cavity opening, handle, drawer, control column
+DOOR = (.10, .775, .045, .77)           # x0, x1, y0 (top), y1 (bottom)
+WIN = (.16, .725, .11, .655)
+CAV = (.13, .755, .09, .70)
+SHELF = .52                             # the shelf the trays slide along (a lit baking sheet), seen through the window
+HANDLE = (.75, .25, .50)
+DRAWER = (.11, .775, .795, .95)
+COL = (.80, .965)
+DISP = (.815, .955, .03, .23)
+BUTTONS = .28
+GAUGE = (.43, .056)                     # its centre (y) and radius (of w)
+LATCH = (.585, .665)
+DEP = D * .78
 COLL = None
 
 
@@ -170,20 +197,20 @@ def cut(target, cutter):
 
 def rrect_plate(name, w, h, r, t, hole=None, material=None, bevel=0.0, parent=None):
     """A rounded-rectangle plate w × h (in the xy plane of three.js, facing +z), t thick, from z 0 to t, with an optional
-    rounded hole (hw, hh, hr, dy): the door's frame."""
-    def outline(bm, ww, hh, rr, dy=0.0, n=8):
+    rounded hole (hw, hh, hr, dx, dy): the door's frame."""
+    def outline(bm, ww, hh, rr, dx=0.0, dy=0.0, n=8):
         pts = []
         for cx, cy, a0 in ((ww / 2 - rr, hh / 2 - rr, 0), (-ww / 2 + rr, hh / 2 - rr, 90), (-ww / 2 + rr, -hh / 2 + rr, 180), (ww / 2 - rr, -hh / 2 + rr, 270)):
             for i in range(n + 1):
                 a = math.radians(a0 + 90 * i / n)
-                pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr + dy))
+                pts.append((cx + math.cos(a) * rr + dx, cy + math.sin(a) * rr + dy))
         return pts
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
     outer = outline(bm, w, h, r)
     if hole:
-        hw, hh, hr, dy = hole
-        inner = outline(bm, hw, hh, hr, dy)
+        hw, hh, hr, dx, dy = hole
+        inner = outline(bm, hw, hh, hr, dx, dy)
         # a ring of quads between the outer and inner outlines (same count), front and back, then the walls
         def ring(z):
             return [bm.verts.new(B(x, y, z)) for x, y in outer], [bm.verts.new(B(x, y, z)) for x, y in inner]
@@ -225,7 +252,7 @@ def empty(name, x, y, z, parent=None):
 
 
 # ── the textures (numpy) ──
-def gradient_tex(name, stops, w=64, h=256, edges=.35, horizontal=False):
+def gradient_tex(name, stops, w=64, h=256, edges=.35, horizontal=False, spot=None, grain=0.0):
     """A light gradient for a cavity wall: stops [(t, '#hex')] from the bottom (0) to the top (1); its side edges darker."""
     t = np.linspace(0, 1, h)[:, None]
     cols = np.array([lin(c)[:3] for _, c in stops]); ts = np.array([s for s, _ in stops])
@@ -234,6 +261,20 @@ def gradient_tex(name, stops, w=64, h=256, edges=.35, horizontal=False):
         u = np.linspace(0, 1, w)[None, :]
         e = 1 - edges * np.clip(1 - np.minimum(u, 1 - u) / .18, 0, 1)
         rgb = rgb * e[..., None]
+    if grain:
+        # fired clay: a soft mottle and fine dark specks, so the walls read as clay, not painted metal
+        rng = np.random.default_rng(len(name))
+        n = rng.random((h // 8 + 2, w // 8 + 2))
+        n = np.kron(n, np.ones((8, 8)))[:h, :w]
+        n = (n + np.roll(n, 4, 0) + np.roll(n, 4, 1) + np.roll(np.roll(n, 4, 0), 4, 1)) / 4
+        speck = (rng.random((h, w)) > .985) * .22
+        rgb = rgb * (1 + (n[..., None] - .5) * .16 * grain - speck[..., None] * grain)
+    if spot:
+        # a hot spot (u, v, radius, '#hex', strength): the element's light pooling near one corner (sheet B1: top left)
+        su, sv, sr, sc, ss = spot
+        u, v = np.linspace(0, 1, w)[None, :], np.linspace(0, 1, h)[:, None]
+        f = np.clip(1 - np.hypot(u - su, (v - sv) * h / w * .5) / sr, 0, 1) ** 2 * ss
+        rgb = rgb * (1 - f[..., None]) + np.array(lin(sc)[:3])[None, None, :] * f[..., None]
     if horizontal:
         rgb = rgb.transpose(1, 0, 2)
     a = np.ones(rgb.shape[:2] + (1,))
@@ -259,101 +300,123 @@ def dial_tex(name, n=512):
     return image(name, n, n, np.concatenate([rgb, np.ones((n, n, 1))], axis=2))
 
 
+
+
 def build(MT):
     global COLL
     COLL = bpy.context.scene.collection
-    # the materials
-    powder = mat("oven-powder", "#3c3a37", rough=.58, metal=.08, coat=.12)
-    dark = mat("oven-dark", "#1a1918", rough=.6)
+    # the materials (sheet B1: a warm charcoal powder coat, a little sheen; a dark glossy display; dark gaskets)
+    powder = mat("oven-powder", "#57534d", rough=.6, coat=.1)
+    dark = mat("oven-dark", "#1b1a19", rough=.6)
     rubber = mat("oven-rubber", "#151414", rough=.85)
-    screen = mat("oven-screen", "#0c0b0b", rough=.12, coat=.6)
-    button = mat("oven-button", "#2e2c2a", rough=.42, metal=.1)
+    screen = mat("oven-screen", "#121213", rough=.1, coat=1.0)
+    button = mat("oven-button", "#34322f", rough=.45)
+    red = mat("oven-button-red", "#b23a2c", rough=.4)
     alu = mat("oven-alu", "#c9ccd0", rough=.28, metal=1.0)
-    glass = mat("oven-glass", "#2a1c12", rough=.04, alpha=.2)
+    glass = mat("oven-glass", "#e9d2a8", rough=.04, alpha=.12)
     needle_m = mat("oven-needle-red", "#d23a2a", rough=.4)
-    # (sheet B1's cavity: warm yellow-white under the element, cream-gold walls, a lit floor, not orange)
-    wall_t = gradient_tex("oven-glow-wall-tex", [(0, "#d49b57"), (.55, "#f6cf8f"), (1, "#fff2d6")], edges=.28)
-    ceil_t = gradient_tex("oven-glow-ceiling-tex", [(0, "#ffe8bd"), (.5, "#fffbf2"), (1, "#ffe8bd")], edges=.15)
-    floor_t = gradient_tex("oven-glow-floor-tex", [(0, "#c98a4c"), (1, "#f4cc8e")], edges=.2)
+    # (sheet B1's cavity: near-white under the element, gold to amber walls, a lit floor)
+    wall_t = gradient_tex("oven-glow-wall-tex", [(0, "#c27f3c"), (.42, "#f0bc6c"), (.76, "#fde3aa"), (1, "#fffaea")], edges=.32, w=128, grain=.25)
+    ceil_t = gradient_tex("oven-glow-ceiling-tex", [(0, "#ffe9bb"), (.5, "#fffdf6"), (1, "#ffe9bb")], edges=.1, w=128, grain=.25)
+    floor_t = gradient_tex("oven-glow-floor-tex", [(0, "#b07a3c"), (1, "#efcb8e")], edges=.2, w=128, grain=.25)
+    back_t = gradient_tex("oven-glow-back-tex", [(0, "#c27f3c"), (.42, "#f0bc6c"), (.76, "#fde3aa"), (1, "#fffaea")], w=128, edges=.3, spot=(.18, .92, .75, "#fffbea", .9), grain=.25)
+    left_t = gradient_tex("oven-glow-left-tex", [(0, "#c9863e"), (.42, "#f3c272"), (.76, "#fee8b4"), (1, "#fffcf2")], w=128, edges=.2, spot=(.85, .9, .8, "#fffdf4", .85), grain=.25)
     glow_wall = mat("oven-glow-wall", "#1c140d", rough=.7, emit_tex=wall_t, strength=1.6)
+    glow_back = mat("oven-glow-back", "#1c140d", rough=.7, emit_tex=back_t, strength=1.6)
+    glow_left = mat("oven-glow-left", "#1c140d", rough=.7, emit_tex=left_t, strength=1.6)
     glow_ceil = mat("oven-glow-ceiling", "#1c140d", rough=.7, emit_tex=ceil_t, strength=1.8)
     glow_floor = mat("oven-glow-floor", "#1c140d", rough=.7, emit_tex=floor_t, strength=1.4)
-    glow_metal = mat("oven-glow-metal", "#a8885e", rough=.32, metal=.6, emit="#f9d79c", strength=.4)
     face_m = mat("oven-dial-face", "#f2ead8", rough=.45, tex=dial_tex("oven-dial-tex"))
 
     root = empty("oven", 0, 0, 0)
-    # feet
     for sx in (-1, 1):
         for sz in (-1, 1):
-            cyl("oven-foot", sx * (W / 2 - W * .07), FEET / 2, sz * (D / 2 - W * .07), W * .026, FEET, material=rubber, bevel=1.5, parent=root)
-    # the body: a box with rounded edges, the cavity cut into its front, a shallow drawer recess and vent slots
-    body = box("oven-body", -W / 2, W / 2, FEET, FEET + HS, -D / 2, D / 2, powder, bevel=W * .022, seg=5, apply=True)
-    cut(body, box("cavity-cut", CX - DW / 2, CX + DW / 2, CY - DH / 2, CY + DH / 2, FRONT - DEP, FRONT + 20))
-    doorW, doorH, hingeY = DW + W * .06, DH + W * .05, CY - DH / 2 - W * .012
-    strip_top = hingeY - W * .014
-    cut(body, box("drawer-cut", CX - doorW / 2, CX + doorW / 2, FEET + W * .05, strip_top, FRONT - 2.2, FRONT + 20, bevel=2.5, apply=True))
+            cyl("oven-foot", sx * (W / 2 - W * .06), FEET / 2, sz * (D / 2 - W * .06), W * .022, FEET, material=rubber, bevel=1.0, parent=root)
+    # ── the body: a box with well rounded edges; the cavity opening, the drawer's recess and the side vents cut in ──
+    body = box("oven-body", -W / 2, W / 2, FEET, TOPB, -D / 2, D / 2, powder, bevel=W * .018, seg=6, apply=True)
+    cx0, cx1, cy0, cy1 = X(CAV[0]), X(CAV[1]), Y(CAV[3]), Y(CAV[2])
+    cut(body, box("cavity-cut", cx0, cx1, cy0, cy1, FRONT - DEP, FRONT + 40))
     for s in (-1, 1):
-        for i in range(7):
-            yy = FEET + H * .1 + i * H * .045
-            cut(body, box("vent-cut", s * W / 2 - 3, s * W / 2 + 3, yy, yy + H * .016, D * .08 - D * .17, D * .08 + D * .17, bevel=1.2, apply=True))
-    b2 = body.modifiers.new("edge", "BEVEL"); b2.width = 1.6; b2.segments = 2; b2.limit_method = "ANGLE"; b2.angle_limit = math.radians(40)
+        for i in range(8):
+            yy = FEET + HS * .09 + i * HS * .034
+            cut(body, box("vent-cut", s * W / 2 - 4, s * W / 2 + 4, yy, yy + HS * .014, FRONT - D * .44, FRONT - D * .14, bevel=1.4, apply=True))
+    b2 = body.modifiers.new("edge", "BEVEL"); b2.width = 1.8; b2.segments = 2; b2.limit_method = "ANGLE"; b2.angle_limit = math.radians(40)
     smooth(body, 40)
     body.parent = root
-    # the drawer's face in its recess, and its slot
-    box("oven-drawer", CX - doorW / 2 + 2, CX + doorW / 2 - 2, FEET + W * .05 + 2, strip_top - 2, FRONT - 2.4, FRONT - .6, powder, bevel=2.5, parent=root)
-    box("oven-drawer-slot", CX - doorW * .15, CX + doorW * .15, (FEET + W * .05 + strip_top) / 2 - 2.5, (FEET + W * .05 + strip_top) / 2 + 2.5, FRONT - .8, FRONT + .4, dark, bevel=1.2, parent=root)
-    # the lid: a slab overhanging a little, its edges well rounded
-    box("oven-lid", -W / 2 - W * .007, W / 2 + W * .007, FEET + HS, FEET + H, -D / 2 - W * .007, D / 2 + W * .007, powder, bevel=LID * .42, seg=5, parent=root)
-    # screws on the sides near the top
+    # ── the lid: a thick slab overhanging the body a little, its edges rounded, a shadow line under it ──
+    # (sheet B1, the creator 2026-11-16 "make top of oven similar to image ref") a flat slab with a crisp front band,
+    # barely overhanging, its edges only eased; a dark seam line between it and the body
+    ov = W * .007
+    box("oven-lid", -W / 2 - ov, W / 2 + ov, TOPB + 2.5, H, -D / 2 - ov, D / 2 + ov, powder, bevel=2.6, seg=2, parent=root)
+    box("oven-lid-seam", -W / 2 + 3, W / 2 - 3, TOPB - .5, TOPB + 2.6, -D / 2 + 3, D / 2 - 3, dark, parent=root)
     for s in (-1, 1):
-        for zz in (-D / 2 + 26, D / 2 - 26):
-            cyl("oven-screw", s * (W / 2 + .4), FEET + HS - 20, zz, 3.4, 1.6, axis="x", material=button, verts=16, parent=root)
-    # ── the cavity, lit from within ──
-    x0, x1, y0, y1, z0, z1 = CX - DW / 2 + 1.2, CX + DW / 2 - 1.2, CY - DH / 2 + 1.2, CY + DH / 2 - 1.2, FRONT - DEP + 1.2, FRONT
-    quad("oven-glow-back", [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], [(0, 0), (1, 0), (1, 1), (0, 1)], glow_wall, root)
-    quad("oven-glow-left", [(x0, y0, z1), (x0, y0, z0), (x0, y1, z0), (x0, y1, z1)], [(0, 0), (1, 0), (1, 1), (0, 1)], glow_wall, root)
+        for zz in (FRONT - 24, -D / 2 + 24, FRONT - D * .5):
+            cyl("oven-screw", s * (W / 2 + .3), TOPB - 18, zz, 3.2, 1.6, axis="x", material=button, verts=16, parent=root)
+    # ── the drawer panel under the door, raised, with its slot ──
+    dx0, dx1, dy0, dy1 = X(DRAWER[0]), X(DRAWER[1]), Y(DRAWER[3]), Y(DRAWER[2])
+    drw = rrect_plate("oven-drawer", dx1 - dx0, dy1 - dy0, W * .018, 7.0, material=powder, bevel=2.6, parent=root)
+    drw.location = B((dx0 + dx1) / 2, (dy0 + dy1) / 2, FRONT - 1.0)
+    sy = dy1 - (dy1 - dy0) * .2
+    box("oven-drawer-slot", (dx0 + dx1) / 2 - W * .12, (dx0 + dx1) / 2 + W * .12, sy - 2.6, sy + 2.6, FRONT + 4.5, FRONT + 6.4, dark, bevel=1.2, parent=root)
+    # ── the cavity, lit from within like a clay kiln: five glowing walls of fired clay, clay ledges on the side walls,
+    # a clay slab the trays slide along ──
+    x0, x1, y0, y1, z0, z1 = cx0 + 1.2, cx1 - 1.2, cy0 + 1.2, cy1 - 1.2, FRONT - DEP + 1.2, FRONT
+    quad("oven-glow-back", [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], [(0, 0), (1, 0), (1, 1), (0, 1)], glow_back, root)
+    quad("oven-glow-left", [(x0, y0, z1), (x0, y0, z0), (x0, y1, z0), (x0, y1, z1)], [(0, 0), (1, 0), (1, 1), (0, 1)], glow_left, root)
     quad("oven-glow-right", [(x1, y0, z0), (x1, y0, z1), (x1, y1, z1), (x1, y1, z0)], [(0, 0), (1, 0), (1, 1), (0, 1)], glow_wall, root)
     quad("oven-glow-top", [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], [(0, 0), (1, 0), (1, 1), (0, 1)], glow_ceil, root)
     quad("oven-glow-floor", [(x0, y0, z1), (x1, y0, z1), (x1, y0, z0), (x0, y0, z0)], [(0, 1), (1, 1), (1, 0), (0, 0)], glow_floor, root)
-    rod = max(1.2, W * .0035)
-    for i in range(4):
-        yy = CY - DH * .34 + i * DH * .22
-        for xx in (x0 + 4, x1 - 4):
-            cyl("oven-rail", xx, yy, (z0 + 6 + z1 - 3) / 2, rod * 1.2, (z1 - 3) - (z0 + 6), axis="z", material=glow_metal, verts=12, parent=root)
-    shelf_y = CY - DH / 2 + DH * .06
-    for i in range(11):
-        xx = CX - DW / 2 + 8 + i * (DW - 16) / 10
-        cyl("oven-shelf-rod", xx, shelf_y, (z0 + 8 + z1 - 6) / 2, rod * .8, (z1 - 6) - (z0 + 8), axis="z", material=glow_metal, verts=10, parent=root)
-    for zz in (z0 + 10, FRONT - DEP / 2, z1 - 8):
-        cyl("oven-shelf-cross", CX, shelf_y + rod, zz, rod, DW - 10, axis="x", material=glow_metal, verts=10, parent=root)
-    # ── the door, hinged at its foot (the part turns oven-door about x) ──
-    hinge = empty("oven-door", CX, hingeY, FRONT + .5, parent=root)
-    ww, wh, wr = DW - W * .025, DH - W * .035, W * .03
-    holeDy = (CY - hingeY) - doorH / 2
-    frame = rrect_plate("oven-door-frame", doorW, doorH, W * .028, 12.0, hole=(ww, wh, wr, holeDy), material=powder, bevel=3.2, parent=hinge)
-    frame.location = B(0, doorH / 2, 0)
-    gasket = rrect_plate("oven-door-gasket", ww + W * .022, wh + W * .022, wr + W * .011, 1.6, hole=(ww, wh, wr, 0.0), material=dark, parent=hinge)
-    gasket.location = B(0, doorH / 2 + holeDy, 12.4)
+    # (the creator 2026-11-16: "insides without metal frame but something like clay oven") moulded clay: ledges
+    # along the side walls ending in round knobs at the front (sheet B1's right wall), and a thick clay slab for a
+    # shelf the trays slide along; all of it glows with the cavity
+    clay_t = gradient_tex("oven-glow-clay-tex", [(0, "#dda258"), (1, "#fde2aa")], w=128, edges=0, grain=.25)
+    glow_clay = mat("oven-glow-clay", "#2a1a0e", rough=.85, emit_tex=clay_t, strength=1.4)
+    zc, zl = (z0 + z1 - 6) / 2, (z1 - 6) - z0
+    for f in (.20, .31, .42):
+        yy = Y(f)
+        for xx in (x0 + 2, x1 - 2):
+            cyl("oven-ledge", xx, yy, zc, 4.8, zl, axis="z", material=glow_clay, verts=16, parent=root)
+            cyl("oven-ledge-knob", xx + (4 if xx < (x0 + x1) / 2 else -4), yy, z1 - 10, 6.2, 6.0, axis="x", material=glow_clay, verts=20, bevel=2.5, parent=root)
+    shelf_y = Y(SHELF)
+    shelf_t = gradient_tex("oven-glow-shelf-tex", [(0, "#e3ad5e"), (1, "#fde6ad")], w=128, edges=.12, grain=.25)
+    glow_shelf = mat("oven-glow-shelf", "#2a1c10", rough=.85, emit_tex=shelf_t, strength=1.2)
+    box("oven-glow-shelf", x0 + 1, x1 - 1, shelf_y - 11, shelf_y, z0 + 2, z1 - 8, glow_shelf, bevel=3.5, seg=3, parent=root)
+    for xx in (x0 + 2, x1 - 2):
+        cyl("oven-ledge", xx, shelf_y - 15, zc, 6.5, zl, axis="z", material=glow_clay, verts=16, parent=root)
+    # ── the door, hinged at its foot (the part turns oven-door about x): a raised bevelled frame round the window, a
+    # dark gasket, tinted glass, the upright handle at its right ──
+    ddx0, ddx1, ddy0, ddy1 = X(DOOR[0]), X(DOOR[1]), Y(DOOR[3]), Y(DOOR[2])
+    dw, dh, dcx = ddx1 - ddx0, ddy1 - ddy0, (ddx0 + ddx1) / 2
+    hinge = empty("oven-door", dcx, ddy0, FRONT + .5, parent=root)
+    wx0, wx1, wy0, wy1 = X(WIN[0]), X(WIN[1]), Y(WIN[3]), Y(WIN[2])
+    ww, wh, wr = wx1 - wx0, wy1 - wy0, W * .026
+    hdx, hdy = (wx0 + wx1) / 2 - dcx, (wy0 + wy1) / 2 - (ddy0 + dh / 2)
+    frame = rrect_plate("oven-door-frame", dw, dh, W * .03, 14.0, hole=(ww, wh, wr, hdx, hdy), material=powder, bevel=4.0, parent=hinge)
+    frame.location = B(0, dh / 2, 0)
+    gasket = rrect_plate("oven-door-gasket", ww + W * .02, wh + W * .02, wr + W * .01, 2.0, hole=(ww, wh, wr, 0.0, 0.0), material=dark, parent=hinge)
+    gasket.location = B(hdx, dh / 2 + hdy, 13.5)
     g = quad("oven-glass", [(-ww / 2, -wh / 2, 0), (ww / 2, -wh / 2, 0), (ww / 2, wh / 2, 0), (-ww / 2, wh / 2, 0)], [(0, 0), (1, 0), (1, 1), (0, 1)], glass, hinge)
-    g.location = B(0, doorH / 2 + holeDy, 6.5)
-    hy = doorH - W * .03
-    cyl("oven-handle", 0, hy, 25, W * .0085, doorW * .62, axis="x", material=dark, verts=20, bevel=1.0, parent=hinge)
-    for s in (-1, 1):
-        cyl("oven-handle-post", s * doorW * .28, hy, 18, W * .006, 14, axis="z", material=dark, verts=14, parent=hinge)
-    # ── the control column: display, three round buttons, the gauge, two buttons ──
-    px0 = -W / 2 + M_ + DW + M_ * .9
-    pw = W / 2 - M_ * .9 - px0
-    pcx = px0 + pw / 2
-    dy = CY + DH * .3
-    box("oven-display-bezel", pcx - pw * .43, pcx + pw * .43, dy - pw * .21, dy + pw * .21, FRONT - 1, FRONT + 2.2, button, bevel=2.0, parent=root)
-    quad("oven-display", [(-pw * .37, -pw * .15, 0), (pw * .37, -pw * .15, 0), (pw * .37, pw * .15, 0), (-pw * .37, pw * .15, 0)], [(0, 0), (1, 0), (1, 1), (0, 1)], screen, root).location = B(pcx, dy, FRONT + 2.35)
+    g.location = B(hdx, dh / 2 + hdy, 7.0)
+    hx, hy0, hy1 = X(HANDLE[0]) - dcx, Y(HANDLE[2]) - ddy0, Y(HANDLE[1]) - ddy0
+    cyl("oven-handle", hx, (hy0 + hy1) / 2, 27, W * .0095, hy1 - hy0, axis="y", material=dark, verts=20, bevel=1.0, parent=hinge)
+    for yy in (hy0 + 6, hy1 - 6):
+        cyl("oven-handle-post", hx, yy, 20, W * .006, 14, axis="z", material=dark, verts=14, parent=hinge)
+    # ── the control column: the display, three buttons (the last red), the gauge, the latch ──
+    pcx, pw = (X(COL[0]) + X(COL[1])) / 2, X(COL[1]) - X(COL[0])
+    qx0, qx1, qy0, qy1 = X(DISP[0]), X(DISP[1]), Y(DISP[3]), Y(DISP[2])
+    bez = rrect_plate("oven-display-bezel", qx1 - qx0, qy1 - qy0, 6.0, 4.0, material=button, bevel=1.6, parent=root)
+    bez.location = B((qx0 + qx1) / 2, (qy0 + qy1) / 2, FRONT - 1.0)
+    quad("oven-display", [(-(qx1 - qx0) / 2 + 6, -(qy1 - qy0) / 2 + 6, 0), ((qx1 - qx0) / 2 - 6, -(qy1 - qy0) / 2 + 6, 0), ((qx1 - qx0) / 2 - 6, (qy1 - qy0) / 2 - 6, 0), (-(qx1 - qx0) / 2 + 6, (qy1 - qy0) / 2 - 6, 0)],
+         [(0, 0), (1, 0), (1, 1), (0, 1)], screen, root).location = B((qx0 + qx1) / 2, (qy0 + qy1) / 2, FRONT + 3.2)
+    by = Y(BUTTONS)
     for i in range(3):
-        cyl("oven-button", pcx + (i - 1) * pw * .24, CY + DH * .14, FRONT + 1.6, pw * .055, 4.0, axis="z", material=button, verts=24, bevel=.8, parent=root)
-    gy, dr = CY - DH * .1, pw * .36
-    bpy.ops.mesh.primitive_torus_add(major_radius=dr * 1.02, minor_radius=dr * .075, major_segments=64, minor_segments=12, location=B(pcx, gy, FRONT + 2.4))
+        bx = pcx + (i - 1) * pw * .27
+        b = rrect_plate("oven-button", pw * .18, pw * .13, 2.5, 4.5, material=red if i == 2 else button, bevel=1.2, parent=root)
+        b.location = B(bx, by, FRONT - .5)
+    gy, dr = Y(GAUGE[0]), W * GAUGE[1]
+    bpy.ops.mesh.primitive_torus_add(major_radius=dr * 1.02, minor_radius=dr * .08, major_segments=64, minor_segments=12, location=B(pcx, gy, FRONT + 2.4))
     ring = bpy.context.active_object; ring.name = "oven-dial-bezel"; ring.rotation_euler = (math.pi / 2, 0, 0); ring.data.materials.append(alu); smooth(ring); ring.parent = root
     face = cyl("oven-dial-face", pcx, gy, FRONT + 1.4, dr, 2.0, axis="z", material=face_m, verts=64, parent=root)
-    # the face's texture on its front cap only: planar uvs from x and three's y
     me = face.data
     uv = me.uv_layers.new(name="UVMap") if not me.uv_layers else me.uv_layers[0]
     for poly in me.polygons:
@@ -361,11 +424,13 @@ def build(MT):
             co = me.vertices[me.loops[li].vertex_index].co
             uv.data[li].uv = (co.x / (2 * dr) + .5, co.y / (2 * dr) + .5)
     needle = empty("oven-needle", pcx, gy, FRONT + 3.6, parent=root)
-    nb = box("oven-needle-arm", -dr * .035, dr * .035, -dr * .08, dr * .78, -.6, .6, needle_m, parent=needle)
+    box("oven-needle-arm", -dr * .035, dr * .035, -dr * .08, dr * .78, -.6, .6, needle_m, parent=needle)
     cyl("oven-dial-cap", 0, 0, .8, dr * .12, 3.0, axis="z", material=button, verts=24, bevel=.6, parent=needle)
-    for i in (-1, 1):
-        box("oven-button-wide", pcx + i * pw * .18 - pw * .13, pcx + i * pw * .18 + pw * .13, CY - DH * .42, CY - DH * .42 + pw * .12, FRONT - 1, FRONT + 2.5, button, bevel=1.0, parent=root)
-    # names of every object kept for the part; the parented objects sit at their parents' frames already
+    ly0, ly1 = Y(LATCH[1]), Y(LATCH[0])
+    lat = rrect_plate("oven-latch", pw * .3, ly1 - ly0, 3.0, 5.0, material=button, bevel=1.2, parent=root)
+    lat.location = B(pcx, (ly0 + ly1) / 2, FRONT - .5)
+    for s in (-1, 1):
+        box("oven-latch-slot", pcx + s * pw * .055 - 1.6, pcx + s * pw * .055 + 1.6, ly0 + 7, ly1 - 7, FRONT + 4.2, FRONT + 5.0, dark, parent=root)
     for o in list(COLL.objects):
         if o.parent is None and o is not root and o.type in ("MESH", "EMPTY") and not o.get("studio"):
             o.parent = root

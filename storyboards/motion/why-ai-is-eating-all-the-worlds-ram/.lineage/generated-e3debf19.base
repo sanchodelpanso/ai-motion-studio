@@ -26,8 +26,8 @@ const list = (d, about) => ({ kind: 'list', default: d, about });
 // ── the parts (their code: storyboards/motion/<board>/parts/<type>/<type>.js) ──
 export const TYPES = {
   oven: {
-    about: 'A memory factory as a countertop oven (sheets B1, F3, F4): a matte charcoal body under a lid, a door hinged at its foot with a big window onto a cavity lit from within (rails, a wire shelf), a control column (display of months, buttons, a cream gauge), vents; with params.model the same oven modelled in Blender.',
-    size: [600, 444], params: { w: num(600, 'its width, mm (height .72 w, depth .74 w)'), display: list(['NOV', 'DEC', 'JAN', 'FEB'], 'the words its display shows'), model: text('', 'the oven modelled in Blender (a GLB from blender/models/ram-oven), else the code-built one') },
+    about: 'A memory factory as a countertop oven (sheet B1, F4’s gauge): nearly as tall as wide, a matte charcoal body under a thick lid, a raised door hinged at its foot with a wide bevelled frame round a window onto a cavity lit from within (the element, rails, a wire shelf), an upright handle, a drawer panel, a control column (display of months, three buttons, a cream gauge, a latch), side vents; with params.model the same oven modelled in Blender.',
+    size: [600, 540], params: { w: num(600, 'its width, mm (height .92 w with its lid, depth .80 w)'), display: list(['NOV', 'DEC', 'JAN', 'FEB'], 'the words its display shows'), model: text('', 'the oven modelled in Blender (a GLB from blender/models/ram-oven), else the code-built one') },
     channels: { door: num(0, 'the door open, 0 → 1'), glow: num(.5, "the cavity's light, 0 → 1"), months: num(0, 'which display word'), dial: num(.6, 'the dial, 0 → 1'), grow: num(0, 'a new section slid on at its right, 0 → 1') },
   },
   wafers: {
@@ -207,9 +207,12 @@ function modelOf(name) {
   if (process.env.MODELS === '0') return '';
   try { return JSON.parse(readFileSync(path.join(ROOT, 'blender/models', name, 'latest.json'), 'utf8')).glb ?? ''; } catch { return ''; }
 }
-const ovenFront = (k) => { const [x, z, w] = AT.oven[k]; return z + w * .74 / 2; };
+// the oven's proportions (sheet B1, 2026-11-16: the oven part's LAYOUT and blender/models/ram-oven/build.py keep the same):
+// its height with the lid (H), depth (D), and the wire shelf the trays slide along, as fractions of the body's height
+export const OVEN = { H: .92, D: .80, FEET: .006, LID: .095, cav: [.13, .755], shelf: .52 };
+const ovenFront = (k) => { const [x, z, w] = AT.oven[k]; return z + w * OVEN.D / 2; };
 // an oven's door, from its node: where the cavity opens (x across, its floor's height)
-const ovenDoor = (k) => { const w = AT.oven[k][2], h = w * .72; return { x: -w / 2 + w * .045 + w * .32, y: w * .022 + h - h * .12 - h * .70, z: w * .74 / 2 }; };
+const ovenDoor = (k) => { const w = AT.oven[k][2], h = w * OVEN.H, hs = h * (1 - OVEN.LID) - w * OVEN.FEET; return { x: -w / 2 + w * (OVEN.cav[0] + OVEN.cav[1]) / 2, y: w * OVEN.FEET + hs * (1 - OVEN.shelf) + 1, z: w * OVEN.D / 2 }; };
 
 /** The whole table, parked as it stands before the story moves anything (every chapter carries it on). */
 function table(C) {
@@ -250,7 +253,7 @@ const TAKES = {
       params: { h: 22, readings: [{ t: ['30 OCT', '2026'], head: 'INTEL', sub: 'WORST DAY SINCE 1974' }] } });
     node({ id: 'flap-chip', type: 'flap', about: "The old chip's year.", at: { x: AT.oldChip[0] + 120, z: AT.oldChip[1] + 60, rot: -.2 },
       params: { h: 20, readings: [{ t: ['1985'] }, { t: ['1968'] }, { t: ['1103'], sub: '1970' }] } });
-    node({ id: 'camera', type: 'camera', about: 'The shot.', params: { orbit: O([hy[0] - 80, 130, hy[1] + 230], -18, 9, 1000, 24) } });
+    node({ id: 'camera', type: 'camera', about: 'The shot.', params: { orbit: O([hy[0] - 80, 230, hy[1] + 230], -18, 9, 1200, 24) } });
 
     // the ovens run hard until the makers learn caution (three-left turns the dials down)
     for (const k of Object.keys(AT.oven)) track(`oven-${k}`, 'dial', [[0, .86]]);
@@ -285,10 +288,10 @@ const TAKES = {
     // the kit's shot is sheet B4's: the tag at the upper left, the kit across the middle, the coins at the right
     const kitC = [AT.kit[0] + 12, 34, AT.kit[1] - 5], intelC = [(AT.plinth[0] + AT.share[0]) / 2 - 40, 110, (AT.plinth[1] + AT.share[1]) / 2];
     track('camera', 'orbit', [
-      [0, O([hy[0] - 60, 150, hy[1] + 260], -22, 8, 1350, 24)],
-      [tMk + 1.2, O([hy[0] - 20, 160, hy[1] + 320], -19, 12, 1650, 24), 'eio'],
-      [tIs + .1, O([hy[0] + 40, 150, hy[1] + 340], -16, 13, 1750, 24), 'eio'],
-      [tIs + 2.2, O([hy[0] + 420, 120, hy[1] + 420], -8, 16, 1800, 24), 'eio'],
+      [0, O([hy[0] - 60, 255, hy[1] + 260], -22, 8, 1600, 24)],
+      [tMk + 1.2, O([hy[0] - 20, 250, hy[1] + 320], -19, 12, 1880, 24), 'eio'],
+      [tIs + .1, O([hy[0] + 40, 235, hy[1] + 340], -16, 13, 1960, 24), 'eio'],
+      [tIs + 2.2, O([hy[0] + 420, 165, hy[1] + 420], -8, 16, 1920, 24), 'eio'],
       [tMid + .5, O(kitC, -10, 40, 440, 26), 'eio'],
       [tTo + .4, O(kitC, -9, 41, 430, 26), 'eio'],
       [s2a + .3, O(kitC, -8, 41, 426, 26), 'linear'],
@@ -337,7 +340,7 @@ const TAKES = {
       const [x, z, w] = AT.oven[k];
       node({ id: `share-${k}`, type: 'flap', about: `The ${k} oven's share of the world's memory.`, at: { x: x + w * .18, z: z + w * .37 + 130, rot: -.15 }, params: { h: k === 'cxmt' ? 40 : 54, readings: [{ t: [share] }] } });
     }
-    node({ id: 'flag-cxmt', type: 'flag', about: "CXMT's flag on its small oven.", at: { x: AT.oven.cxmt[0], y: AT.oven.cxmt[2] * .742, z: AT.oven.cxmt[1] }, params: { logo: 'cxmt-logo', w: 70, pin: 60 } });
+    node({ id: 'flag-cxmt', type: 'flag', about: "CXMT's flag on its small oven.", at: { x: AT.oven.cxmt[0], y: AT.oven.cxmt[2] * OVEN.H, z: AT.oven.cxmt[1] }, params: { logo: 'cxmt-logo', w: 70, pin: 60 } });
 
     // ── SC03: a memory company ──
     const t68 = T(S3, '1968'), t1103 = T(S3, 'eleven-oh-three'), tMag = T(S3, 'magnetic'), tComp = T(S3, 'computers'), tHit = T(S3, 'hit');
@@ -388,7 +391,7 @@ const TAKES = {
     });
     // the three that are left grow and fly to their ovens' tops, on their names
     [['samsung', tSam], ['hynix', tSk], ['micron', tMic]].forEach(([k, t], j) => {
-      const id = `mk-${makers.length - 3 + j}`, [x0, z0] = waveAt(makers[makers.length - 3 + j][2]), [ox, oz, ow] = AT.oven[k], top = ow * .742;
+      const id = `mk-${makers.length - 3 + j}`, [x0, z0] = waveAt(makers[makers.length - 3 + j][2]), [ox, oz, ow] = AT.oven[k], top = ow * OVEN.H;
       track(id, 'grow', [[0, 0], [tThree - .3, 0], [tThree + .4, 1, 'eout']]);
       track(id, 'at.x', [[0, x0], [t - .1, x0], [t + .9, ox, 'eio']]);
       track(id, 'at.z', [[0, z0 - 4], [t - .1, z0 - 4], [t + .9, oz, 'eio']]);
@@ -507,8 +510,8 @@ const TAKES = {
       [s8a + .1, O(dieTwin, P0 + 3, Y0 + 5, 1150, 26), 'linear'],
       [swapOut, O(dieTwin, P0, Y0, 60 * K, 26), 'ein'],
       [swapOut + .02, O(dieReal, P0, Y0, 60, 26)],
-      [tOven + .7, O([dx + 40, 170, front + 330], -26, 10, 1250, 26), 'eio'],
-      [tLater + .2, O([dx + 60, 160, front + 340], -22, 11, 1230, 26), 'linear'],
+      [tOven + .7, O([dx + 40, 240, front + 330], -26, 10, 1450, 26), 'eio'],
+      [tLater + .2, O([dx + 60, 230, front + 340], -22, 11, 1430, 26), 'linear'],
       [tEvery + .6, O([RK[0] - 80, 140, RK[1] + 60], -14, 26, 1900, 26), 'eio'],
       [tThose + .2, O([RK[0] - 40, 140, RK[1] + 80], -12, 28, 1850, 26), 'linear'],
       [tPhone + .5, O([430, 60, 140], -6, 30, 1950, 28), 'eio'],
@@ -709,7 +712,8 @@ const TAKES = {
     track('flag-crucial', 'grey', [[0, 0], [tChips, 0], [tChips + .8, 1]]);
 
     // ── the camera ──
-    const Eye = [-250, 720, -700], from = (yaw, d, p = 18) => { const r = Math.PI / 180, dir = [Math.sin(yaw * r) * Math.cos(p * r), Math.sin(p * r), Math.cos(yaw * r) * Math.cos(p * r)]; return O([Eye[0] - d * dir[0], Eye[1] - d * dir[1], Eye[2] - d * dir[2]], yaw, p, d, 24); };
+    // (2026-11-16) a little higher and further back since the rack carries its cassette of standing wafers
+    const Eye = [-250, 900, -760], from = (yaw, d, p = 18) => { const r = Math.PI / 180, dir = [Math.sin(yaw * r) * Math.cos(p * r), Math.sin(p * r), Math.cos(yaw * r) * Math.cos(p * r)]; return O([Eye[0] - d * dir[0], Eye[1] - d * dir[1], Eye[2] - d * dir[2]], yaw, p, d, 24); };
     track('camera', 'orbit', [
       [0, E0.camera.params.orbit],
       [tAsk, from(180, 1700), 'eio'],
@@ -786,8 +790,8 @@ const TAKES = {
       [0, E0.camera.params.orbit],
       [tPrice + .3, O(kitC, -9, 41, 440, 26), 'eio'],
       [tMoney - .4, O(kitC, -8, 41, 432, 26), 'linear'],
-      [tMoney + .7, O([80, 170, -360], -12, 18, 1500, 26), 'eio'],
-      [s18a, O([90, 170, -360], -11, 19, 1480, 26), 'linear'],
+      [tMoney + .7, O([80, 215, -360], -12, 18, 1650, 26), 'eio'],
+      [s18a, O([90, 215, -360], -11, 19, 1630, 26), 'linear'],
       [tEvery + .8, O([1650, 70, 1010], -8, 24, 1450, 26), 'eio'],
       [tSwitch + .3, O([1640, 60, 1030], -6, 22, 820, 26), 'eio'],
       [tXbox - .2, O([1650, 60, 1030], -6, 22, 800, 26), 'linear'],
@@ -877,7 +881,7 @@ const TAKES = {
   'sk-hynix@ch': () => {
     const C = chapter('winners'), { T, track, node, L } = C, S22 = 'sk-hynix', S23 = 'samsung', S24 = 'cxmt';
     const E0 = carryAll(C, 'intel-two-halves@ch');
-    const hy = AT.oven.hynix, sa = AT.oven.samsung, cx = AT.oven.cxmt, hyTop = hy[2] * .742, EARLY = [hy[0] + 205, hy[1] - 10], BOX = [-780, -560], RANK = [1260, -700];
+    const hy = AT.oven.hynix, sa = AT.oven.samsung, cx = AT.oven.cxmt, hyTop = hy[2] * OVEN.H, EARLY = [hy[0] + 205, hy[1] - 10], BOX = [-780, -560], RANK = [1260, -700];
     node({ id: 'hbm-early', type: 'hbm-tower', about: "SK Hynix's first HBM (2013) on its oven's roof, growing taller each generation.", at: { x: EARLY[0], y: hyTop, z: EARLY[1], rot: -.2 }, params: { s: 66 } });
     node({ id: 'flap-hbm-years', type: 'flap', about: 'Ten years of HBM nobody was buying.', at: { x: EARLY[0] - 30, y: hyTop, z: EARLY[1] + 130, rot: -.1 }, params: { h: 22, readings: Array.from({ length: 11 }, (_, i) => ({ t: [String(2013 + i)] })) } });
     node({ id: 'coins-hy', type: 'coins', about: "SK Hynix's quarter on its oven's roof: ten coins, eight stay.", at: { x: hy[0] - 265, y: hyTop, z: hy[1] + 70, sc: 1.25 }, params: { layout: 'row', max: 10, gapX: 46, outN: 2 } });
@@ -890,7 +894,7 @@ const TAKES = {
     node({ id: 'flap-466', type: 'flap', about: "CXMT's first day of trading.", at: { x: cx[0] + 260, z: cx[1] + 230, rot: -.25 }, params: { h: 24, readings: [{ t: ['+466%'], head: 'CXMT', sub: '27 JUL 2026' }] } });
     node({ id: 'flap-9', type: 'flap', about: "CXMT's share of the world's memory.", at: { x: cx[0] + 260, z: cx[1] + 400, rot: -.25 }, params: { h: 24, readings: [{ t: ['9%'], sub: 'OF THE WORLD' }] } });
     const cxDoor = ovenDoor('cxmt'), cxFront = ovenFront('cxmt'), GATE = [1160, -330];
-    for (let i = 0; i < 2; i++) node({ id: `tray-cx${i}`, type: 'tray', about: "CXMT's ordinary memory, rolling toward the devices.", at: { x: cx[0] + cxDoor.x, y: cxDoor.y, z: cxFront - 120, a: 0, sc: .7 } });
+    for (let i = 0; i < 2; i++) node({ id: `tray-cx${i}`, type: 'tray', about: "CXMT's ordinary memory, rolling toward the devices.", at: { x: cx[0] + cxDoor.x, y: cxDoor.y, z: cxFront - 120, a: 0, sc: .66 } });
     node({ id: 'gate', type: 'gate', about: "The gate: the Pentagon's list.", at: { x: GATE[0] - 180, z: GATE[1], rot: 0 }, params: { len: 420 } });
     // ── SC22: SK Hynix ──
     const tTag = T(S22, 'tag'), tSk = T(S22, 'sk'), t2013 = T(S22, '2013'), tTen = T(S22, 'ten'), tBuying = T(S22, 'buying'), tMade = T(S22, 'made'), tEighty = T(S22, 'eighty');

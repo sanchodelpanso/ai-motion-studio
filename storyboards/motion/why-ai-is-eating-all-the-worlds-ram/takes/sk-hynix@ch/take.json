@@ -9,25 +9,25 @@
   "ids": ["oven-samsung","oven-hynix","oven-micron","oven-cxmt","racks","plinth","cpu-intel","slab","chart-intel","old-chip","chart-kit","kit","tag","coins-kit","wafers","flap-wafers","label-kit","flap-intel","flap-chip","camera","flag-intel68","core","rows","socket","dip-intel","dip-nec","chiprow","photo-gm","label-grove","label-moore","flap-1985","cpu-386","flap-386","pcs","wave","mk-0","mk-1","mk-2","mk-3","mk-4","mk-5","mk-6","mk-7","mk-8","mk-9","mk-10","mk-11","mk-12","mk-13","mk-14","mk-15","mk-16","share-samsung","share-hynix","share-micron","share-cxmt","flag-cxmt","blueprint","wafer-one","vinyl","label-chips","die","tray-cycle","rack","lanes","bays","flap-rack","flap-month","ai-chip","flag-nvidia","model","flap-word","hbm-big","label-12","label-tsv","flap-288","laptops-row","label-16","laptops-field","flap-72","flap-1296","tray-1","kit-b","tray-c0","tray-c1","tray-c2","hbm-3","label-1tray","label-3trays","flap-gb-a","flap-gb-b","n31","flap-ai","flap-hbm","pc","flap-years","contracts","label-14","sold-out","filing","flap-s1","photo-altman","label-altman","flap-podcast","quote","gauge-pc","gauge-server","shelf","flag-crucial","flap-crucial","coins-q","flap-q3","dev-laptop","dev-phone","dev-switch","dev-xbox","dev-gpu","flap-switch","flap-xbox","phones","flap-phones","dev-pc","laptops-10","flap-pcs","blocks","flap-next","flap-exp","label-gap","chart-dell","chart-amd","flag-dell","flag-amd","flap-dell","flap-amd"]
  },
  "instances": [
-  {"ch":{},"id":"hbm-early","type":"hbm-tower","about":"SK Hynix's first HBM (2013) on its oven's roof, growing taller each generation.","at":{"x":-45,"y":437.78,"z":-960,"rot":-0.2},"params":{"s":66}},
-  {"ch":{},"id":"flap-hbm-years","type":"flap","about":"Ten years of HBM nobody was buying.","at":{"x":-75,"y":437.78,"z":-830,"rot":-0.1},"params":{"h":22,"readings":[{"t":["2013"]},{"t":["2014"]},{"t":["2015"]},{"t":["2016"]},{"t":["2017"]},{"t":["2018"]},{"t":["2019"]},{"t":["2020"]},{"t":["2021"]},{"t":["2022"]},{"t":["2023"]}]}},
-  {"ch":{},"id":"coins-hy","type":"coins","about":"SK Hynix's quarter on its oven's roof: ten coins, eight stay.","at":{"x":-515,"y":437.78,"z":-880,"sc":1.25},"params":{"layout":"row","max":10,"gapX":46,"outN":2}},
-  {"ch":{},"id":"flap-80","type":"flap","about":"Eighty cents of every dollar.","at":{"x":-440,"y":437.78,"z":-1040},"params":{"h":26,"readings":[{"t":["80%"],"head":"MARGIN"}]}},
-  {"ch":{},"id":"flap-62","type":"flap","about":"SK Hynix's quarterly profit.","at":{"x":-240,"y":437.78,"z":-1040},"params":{"h":22,"readings":[{"t":["$62 B"],"head":"PROFIT","sub":"Q3 2026"}]}},
+  {"ch":{},"id":"hbm-early","type":"hbm-tower","about":"SK Hynix's first HBM (2013) on its oven's roof, growing taller each generation.","at":{"x":-45,"y":542.8000000000001,"z":-960,"rot":-0.2},"params":{"s":66}},
+  {"ch":{},"id":"flap-hbm-years","type":"flap","about":"Ten years of HBM nobody was buying.","at":{"x":-75,"y":542.8000000000001,"z":-830,"rot":-0.1},"params":{"h":22,"readings":[{"t":["2013"]},{"t":["2014"]},{"t":["2015"]},{"t":["2016"]},{"t":["2017"]},{"t":["2018"]},{"t":["2019"]},{"t":["2020"]},{"t":["2021"]},{"t":["2022"]},{"t":["2023"]}]}},
+  {"ch":{},"id":"coins-hy","type":"coins","about":"SK Hynix's quarter on its oven's roof: ten coins, eight stay.","at":{"x":-515,"y":542.8000000000001,"z":-880,"sc":1.25},"params":{"layout":"row","max":10,"gapX":46,"outN":2}},
+  {"ch":{},"id":"flap-80","type":"flap","about":"Eighty cents of every dollar.","at":{"x":-440,"y":542.8000000000001,"z":-1040},"params":{"h":26,"readings":[{"t":["80%"],"head":"MARGIN"}]}},
+  {"ch":{},"id":"flap-62","type":"flap","about":"SK Hynix's quarterly profit.","at":{"x":-240,"y":542.8000000000001,"z":-1040},"params":{"h":22,"readings":[{"t":["$62 B"],"head":"PROFIT","sub":"Q3 2026"}]}},
   {"ch":{},"id":"box","type":"box","about":"The box Samsung's HBM team was put in.","at":{"x":-780,"y":0,"z":-560,"rot":-0.15},"params":{"w":130,"h":110,"d":130}},
   {"ch":{},"id":"hbm-sam","type":"hbm-tower","about":"Samsung's HBM, lowered into the box.","at":{"x":-780,"y":260,"z":-560,"rot":-0.15},"params":{"s":50}},
   {"ch":{},"id":"flap-2019","type":"flap","about":"When, as Korean press reported.","at":{"x":-950,"y":0,"z":-450,"rot":-0.1},"params":{"h":22,"readings":[{"t":["2019"],"sub":"REPORTED"}]}},
   {"ch":{},"id":"rank","type":"rank","about":"Who supplies HBM: SK Hynix, Samsung, Micron.","at":{"x":1260,"y":0,"z":-700,"rot":-0.2}},
   {"ch":{},"id":"flap-466","type":"flap","about":"CXMT's first day of trading.","at":{"x":1310,"y":0,"z":-950,"rot":-0.25},"params":{"h":24,"readings":[{"t":["+466%"],"head":"CXMT","sub":"27 JUL 2026"}]}},
   {"ch":{},"id":"flap-9","type":"flap","about":"CXMT's share of the world's memory.","at":{"x":1310,"y":0,"z":-780,"rot":-0.25},"params":{"h":24,"readings":[{"t":["9%"],"sub":"OF THE WORLD"}]}},
-  {"ch":{},"id":"tray-cx0","type":"tray","about":"CXMT's ordinary memory, rolling toward the devices.","at":{"x":998.7,"y":57.60800000000003,"z":-1159.4,"a":0,"sc":0.7}},
-  {"ch":{},"id":"tray-cx1","type":"tray","about":"CXMT's ordinary memory, rolling toward the devices.","at":{"x":998.7,"y":57.60800000000003,"z":-1159.4,"a":0,"sc":0.7}},
+  {"ch":{},"id":"tray-cx0","type":"tray","about":"CXMT's ordinary memory, rolling toward the devices.","at":{"x":1028.15,"y":154.05184000000003,"z":-1148,"a":0,"sc":0.66}},
+  {"ch":{},"id":"tray-cx1","type":"tray","about":"CXMT's ordinary memory, rolling toward the devices.","at":{"x":1028.15,"y":154.05184000000003,"z":-1148,"a":0,"sc":0.66}},
   {"ch":{},"id":"gate","type":"gate","about":"The gate: the Pentagon's list.","at":{"x":980,"y":0,"z":-330,"rot":0},"params":{"len":420}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794827987325,
+  "at": 1794830306187,
   "notes": "Chapter 8 (Winners and losers) by hand (scripts/ram-takes.mjs): SK Hynix’s early HBM and its coins, Samsung’s boxed tower, the ranking, CXMT’s oven, trays and gate."
  },
  "span": ["sk-hynix","samsung","cxmt"]

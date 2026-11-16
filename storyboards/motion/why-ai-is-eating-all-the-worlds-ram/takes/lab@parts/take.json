@@ -1,0 +1,13 @@
+{
+ "$name": "lab@parts",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"camera","type":"camera","about":"The bench camera.","params":{"orbit":[0,16,0,-15,24,180,30]},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"thing","type":"coins","about":"The part on the bench.","at":{"x":0,"y":0,"z":0},"params":{"layout":"stack","max":30}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794830476760,"notes":"A bench for parts."}
+}

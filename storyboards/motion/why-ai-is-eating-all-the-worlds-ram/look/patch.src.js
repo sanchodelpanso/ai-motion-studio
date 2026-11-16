@@ -293,33 +293,35 @@ RAM.stick = (seed) => {
   g.userData.size = [W, D];
   return g;
 };
-// A wafer: a mirror-bright 300 mm silicon disc with its notch, printed (chips 0 → 1) with a grid of about a thousand dies.
-// (2026-11-16, the sheets' second pass) a patterned wafer reads as a grid of dark dies on silver, bright scribe lines
-// between them, a plain ring at its edge and the faint rainbow a patterned wafer throws back; a blank one is polished
-// silver
-RAM.waferTex = (chips) => DS.shared(`ramWaferTex${chips ? 1 : 0}`, () => {
+// A wafer: a 300 mm silicon disc with its notch, printed (chips 0 → 1) with a grid of about a thousand dies.
+// (2026-11-16, sheets B1/B2 "as close to image as possible") a patterned wafer reads as the sheets' do from any
+// distance: a dark warm-grey disc, speckled, because each die differs a little in tone and carries a few bright
+// marks; fine light scribe lines between the dies, a pale plain ring at the rim, a faint thin-film rainbow. A blank one
+// is satin white, as the sheet's standing wafers.
+RAM.waferTex = (chips) => DS.shared(`ramWaferTex${chips ? 4 : 0}`, () => {
   const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), R = N / 2;
-  const g = x.createRadialGradient(R * .72, R * .62, R * .05, R, R, R); g.addColorStop(0, '#f3f5f8'); g.addColorStop(.55, '#d9dde4'); g.addColorStop(1, '#b9bfc9');
+  const g = x.createRadialGradient(R * .72, R * .62, R * .05, R, R, R);
+  if (chips) { g.addColorStop(0, '#8d877e'); g.addColorStop(1, '#77716a'); } else { g.addColorStop(0, '#fbfbfa'); g.addColorStop(.55, '#ecedee'); g.addColorStop(1, '#d6d8dc'); }
   x.fillStyle = g; x.beginPath(); x.arc(R, R, R, 0, 6.283); x.fill();
   if (chips) {
     const n = 30, s = (N - 64) / n, r = DS.rng(11), o0 = 32;
     x.save(); x.beginPath(); x.arc(R, R, R - 22, 0, 6.283); x.clip();
-    x.fillStyle = '#c9ced8'; x.fillRect(0, 0, N, N);
+    x.fillStyle = '#6f6960'; x.fillRect(0, 0, N, N);
+    const tones = ['#2e2a26', '#36312c', '#3e3832', '#28241f', '#463f37', '#332e29', '#4c4339'];
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
       const X = o0 + i * s, Y = o0 + j * s;
-      // whole dies only (a few partial ones at the rim stay plain, as on a real wafer)
       if ([[0, 0], [1, 0], [0, 1], [1, 1]].some(([a, b]) => Math.hypot(X + a * s - R, Y + b * s - R) > R - 26)) continue;
-      const v = r();
-      x.fillStyle = v > .5 ? '#56627a' : '#5d6982'; x.fillRect(X + 2, Y + 2, s - 4, s - 4);
-      x.fillStyle = '#46516a'; x.fillRect(X + s * .18, Y + s * .2, s * .64, s * .36);
-      x.fillStyle = '#7b879d'; x.fillRect(X + s * .18, Y + s * .64, s * .64, s * .1);
-      x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(X + 3, Y + 3, s * .5, s * .12);
+      x.fillStyle = tones[Math.floor(r() * tones.length)]; x.fillRect(X + 2, Y + 2, s - 4, s - 4);
+      // a die's own marks: a darker array block, a few bright pads (the speckle the sheets' wafers show)
+      x.fillStyle = 'rgba(20,18,16,.35)'; x.fillRect(X + s * .16, Y + s * .18, s * .68, s * .4);
+      x.fillStyle = 'rgba(222,212,194,.7)';
+      for (let k = 0; k < 4; k++) if (r() > .3) x.fillRect(X + s * (.15 + r() * .62), Y + s * (.65 + r() * .2), s * .12, s * .08);
     }
-    // the rainbow: a soft sweep of hues laid over the dies
+    // the rainbow: a faint sweep of hues
     x.globalCompositeOperation = 'soft-light';
     const rb = x.createLinearGradient(0, 0, N, N);
-    ['#ff7a7a', '#ffd36b', '#7dffb0', '#6fd2ff', '#b48bff', '#ff7ad1'].forEach((c, i, a) => rb.addColorStop(i / (a.length - 1), c));
-    x.globalAlpha = .32; x.fillStyle = rb; x.fillRect(0, 0, N, N); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    ['#ff7a7a', '#ffd36b', '#7dffb0', '#6fd2ff', '#ff9ad1'].forEach((c, i, a) => rb.addColorStop(i / (a.length - 1), c));
+    x.globalAlpha = .18; x.fillStyle = rb; x.fillRect(0, 0, N, N); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     x.restore();
   }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
@@ -334,20 +336,36 @@ RAM.waferGeo = () => DS.shared('ramWaferGeo', () => {
   for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + R) / (2 * R), (p.getZ(i) * -1 + R) / (2 * R));
   return g;
 });
-// (2026-11-16) a patterned wafer throws back a thin film's rainbow (three's iridescence), a blank one is a polished mirror
-RAM.waferMat = (chips) => DS.shared(`ramWaferMat${chips ? 2 : 0}`, () => {
+// a patterned wafer: satin silicon with a faint thin-film rainbow (three's iridescence); a blank one polished silver-white
+RAM.waferMat = (chips) => DS.shared(`ramWaferMat${chips ? 4 : 3}`, () => {
   const m = new THREE.MeshPhysicalMaterial(chips
-    ? { map: RAM.waferTex(true), color: '#ffffff', metalness: .55, roughness: .18, clearcoat: .8, clearcoatRoughness: .08, iridescence: .85, iridescenceIOR: 1.7, iridescenceThicknessRange: [180, 520] }
-    : { map: RAM.waferTex(false), color: '#ffffff', metalness: .85, roughness: .07, clearcoat: 1, clearcoatRoughness: .04 });
-  m.userData.env = chips ? 1.5 : 1.8; return m;
+    ? { map: RAM.waferTex(true), color: '#ffffff', metalness: .2, roughness: .42, clearcoat: .35, clearcoatRoughness: .18, iridescence: .35, iridescenceIOR: 1.6, iridescenceThicknessRange: [200, 480] }
+    : { map: RAM.waferTex(false), color: '#ffffff', metalness: .05, roughness: .42, clearcoat: .7, clearcoatRoughness: .12 });
+  m.userData.env = chips ? 1.2 : 1.6; return m;
 });
 RAM.wafer = (chips) => { const m = new THREE.Mesh(RAM.waferGeo(), RAM.waferMat(chips)); m.castShadow = true; m.receiveShadow = true; return m; };
-// A tray: a square cobalt plate (340 mm, 8 thick) with a round recess the wafer sits in (A3's trays, in cobalt).
-RAM.trayGeo = () => DS.shared('ramTrayGeo', () => {
-  const s = DS.rshape(340, 340, 22), h = new THREE.Path(); h.absarc(0, 0, 156, 0, Math.PI * 2, true); s.holes.push(h);
-  const g = new THREE.ExtrudeGeometry(s, { depth: 6, bevelEnabled: true, bevelThickness: 1, bevelSize: 1, bevelSegments: 2, curveSegments: 32 });
-  g.rotateX(-Math.PI / 2); g.translate(0, 1, 0); return g;
+// A tray (sheets B1/B2, 2026-11-16): a cobalt pan 340 mm square, a flat floor the wafer lies on and a low rounded rim
+// round all four sides; its underside on y = 0.
+RAM.trayGeo = () => DS.shared('ramTrayGeo2', () => {
+  const S = 340, rim = 7, rH = 11, fl = 3, r = 18, parts = [];
+  const floor = new THREE.ExtrudeGeometry(DS.rshape(S, S, r), { depth: fl - 1, bevelEnabled: true, bevelThickness: .5, bevelSize: .8, bevelSegments: 2, curveSegments: 10 });
+  floor.rotateX(-Math.PI / 2); floor.translate(0, .5, 0); parts.push(floor);
+  const ring = DS.rshape(S, S, r); ring.holes.push(new THREE.Path(DS.rshape(S - 2 * rim, S - 2 * rim, r - rim).getPoints(10)));
+  const wall = new THREE.ExtrudeGeometry(ring, { depth: rH - 2, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 1.2, bevelSegments: 3, curveSegments: 10 });
+  wall.rotateX(-Math.PI / 2); wall.translate(0, 1.6, 0); parts.push(wall);
+  const g = ADD.mergeGeometries ? ADD.mergeGeometries(parts) : __mergeTray(parts);
+  g.userData.floorTop = fl; return g;
 });
+// (three's BufferGeometryUtils is not among the add-ons) two non-indexed copies laid end to end
+function __mergeTray(parts) {
+  const ps = parts.map(p => p.index ? p.toNonIndexed() : p), g = new THREE.BufferGeometry();
+  for (const k of ['position', 'normal', 'uv']) {
+    const n = ps.reduce((a, p) => a + p.attributes[k].array.length, 0), arr = new Float32Array(n); let o = 0;
+    for (const p of ps) { arr.set(p.attributes[k].array, o); o += p.attributes[k].array.length; }
+    g.setAttribute(k, new THREE.BufferAttribute(arr, k === 'uv' ? 2 : 3));
+  }
+  g.computeBoundingSphere(); return g;
+}
 // A laptop at any size (its width w): a graphite base, the lid open at about 110°, a dark screen with a faint glow.
 RAM.laptop = (w, o) => {
   const q = o || {}, g = new THREE.Group(), d = w * .68, t = w * .04;

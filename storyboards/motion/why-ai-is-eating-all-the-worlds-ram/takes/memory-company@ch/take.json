@@ -45,12 +45,12 @@
   {"ch":{},"id":"share-hynix","type":"flap","about":"The hynix oven's share of the world's memory.","at":{"x":-143.8,"y":0,"z":-601.7,"rot":-0.15},"params":{"h":54,"readings":[{"t":["29%"]}]}},
   {"ch":{},"id":"share-micron","type":"flap","about":"The micron oven's share of the world's memory.","at":{"x":497.2,"y":0,"z":-620.2,"rot":-0.15},"params":{"h":54,"readings":[{"t":["21%"]}]}},
   {"ch":{},"id":"share-cxmt","type":"flap","about":"The cxmt oven's share of the world's memory.","at":{"x":1118.4,"y":0,"z":-909.4000000000001,"rot":-0.15},"params":{"h":40,"readings":[{"t":["9%"]}]}},
-  {"ch":{},"id":"flag-cxmt","type":"flag","about":"CXMT's flag on its small oven.","at":{"x":1050,"y":281.96,"z":-1180},"params":{"logo":"cxmt-logo","w":70,"pin":60}}
+  {"ch":{},"id":"flag-cxmt","type":"flag","about":"CXMT's flag on its small oven.","at":{"x":1050,"y":349.6,"z":-1180},"params":{"logo":"cxmt-logo","w":70,"pin":60}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794827986420,
+  "at": 1794830305222,
   "notes": "Chapter 2 (Why Intel quit) by hand (scripts/ram-takes.mjs): 1968 and the 1103, the same chip in one socket, prices below cost, the photograph, the chip to the edge and the 386, the line of prices and three ovens."
  },
  "span": ["memory-company","the-same-chip","grove-and-moore","three-left"]

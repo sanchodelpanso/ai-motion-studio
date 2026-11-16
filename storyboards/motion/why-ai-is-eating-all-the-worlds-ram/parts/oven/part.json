@@ -1,6 +1,6 @@
 {
  "$name": "oven",
- "about": "A memory factory as a countertop oven (sheets B1, F3, F4): a matte charcoal body under a lid, a door hinged at its foot with a big window onto a cavity lit from within (rails, a wire shelf), a control column (display of months, buttons, a cream gauge), vents; with params.model the same oven modelled in Blender.",
+ "about": "A memory factory as a countertop oven (sheet B1, F4’s gauge): nearly as tall as wide, a matte charcoal body under a thick lid, a raised door hinged at its foot with a wide bevelled frame round a window onto a cavity lit from within (the element, rails, a wire shelf), an upright handle, a drawer panel, a control column (display of months, three buttons, a cream gauge, a latch), side vents; with params.model the same oven modelled in Blender.",
  "size": [600,444],
  "params": {
   "w": {"kind":"number","default":600,"about":"its width, mm (height .72 w, depth .74 w)"},
