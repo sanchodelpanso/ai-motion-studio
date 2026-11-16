@@ -39,7 +39,7 @@ function build(p) {
   const string = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, .5, 6, false), DS.mat('#2b2420', { material: 'satin' })); pivot.add(DS.named(string, 'tag-string'));
   // the price: split-flap tiles printed straight on the paper (plain), one a character, filling the tag right of the eyelet
   const readings = R.map(r => DS.say(r[0]).split(''));
-  const flaps = DS.flaps({ readings, h: 52, gap: 0, face: 'numeral', size: .84, paper: 'tagPaper', plain: 'tagPaper', depth: .3, ppu: 14 });
+  const flaps = DS.flaps({ readings, h: 52, gap: 0, face: 'numeral', size: .9, paper: 'tagPaper', plain: 'tagPaper', depth: .3, ppu: 14, pad: .05, min: .3 });
   const room = TW - 46, sc = Math.min(1, room / flaps.userData.ds.w);
   flaps.scale.setScalar(sc); flaps.position.set(-TW / 2 + 32 + room / 2, -TH / 2 + 14, TT / 2 + .05); tag.add(DS.named(flaps, 'tag-flaps'));
   // the head over the price (bold, a colon, the coral arrow), the small date under it

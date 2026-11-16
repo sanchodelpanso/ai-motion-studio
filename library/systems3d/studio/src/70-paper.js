@@ -41,7 +41,9 @@ function __flapHalf(c, w, h, s, px, face, ink, plain) {
 DS.flaps = (o) => {
   const q = o || {}, R = (q.readings || [['']]).map(r => [].concat(r).map(x => DS.say(x))), n = Math.max(1, ...R.map(r => r.length));
   const H = q.h ?? 20, gap = q.gap ?? H * .07, face = q.face ?? 'numeral', px = H * (q.size ?? .58), ink = q.ink ?? 'ink';
-  const widths = Array.from({ length: n }, (_, i) => Math.max(H * .64, ...R.map(r => DS.textWidth(r[i] ?? '', px, { face }) + H * .34)));
+  // o.pad, o.min: each tile's room round its widest character and its least width, in tile heights (a printed price
+  // sits its figures close, as type: the RAM sheets' tags)
+  const widths = Array.from({ length: n }, (_, i) => Math.max(H * (q.min ?? .64), ...R.map(r => DS.textWidth(r[i] ?? '', px, { face }) + H * (q.pad ?? .34))));
   const W = widths.reduce((a, b) => a + b, 0) + gap * (n - 1), g = new THREE.Group(), tiles = [], TD = q.depth ?? Math.max(.6, H * .05), hh = H / 2;
   let x = -W / 2;
   widths.forEach((tw, i) => {
