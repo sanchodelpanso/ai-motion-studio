@@ -321,3 +321,51 @@ Built for it: the callout's `code` style (a line of code in its own case, mono).
 
 Checks: still time 38–46%, longest 1.9 s; every cut in the video clean (deps: 0 jumps); jumps: all flags inside
 camera moves; frames at every beat looked at.
+
+## 06:25 End of the run: summary for the creator
+
+**What plays now.** Every chapter of the update plan is rebuilt as one take, each opening on the previous take's last
+frame, every clip on a word. The play map: scenes 1–4 `the-tap@ch`, 5 `in-memory@silent`, 6–9 `by-hand@ch` (chapters
+1–2, retimed to the new voice), 10–14 `write-once@c`, 15–18 `things-not-numbers@cpp`, 19–23 `bytecode@managed`,
+24–27 `two-at-once@owner`, 28–31 `ships-as-text@web`, 32–33 `say-what@db`, 34–36 `slow-yet-first@notebook`, 37–38
+`one-core@shader`, 39–40 `the-tap-again@road`. The previous takes are all still stored (`…@library`, `bytecode@ch`,
+`two-at-once@rust`, `ships-as-text@js`, `say-what@sql`, `slow-yet-first@py`, `one-core@gpu`, `the-tap-again@end`,
+`write-once@ch`); switching a scene back is one line in `project.json`'s play map. No video was exported and no Blender
+render was started.
+
+**What each chapter now brings that it didn't.** C: the touch driver, the function's scratchpad, the lockers, the
+stale note breaking someone else's data. C++: the class as code, the compiler's real error, typed stencils with EXTRA
+STEPS 0, where C++ runs. Managed: closed chips from here on, four named bytecode tiles into runtimes on many chips,
+the heap with strings and a collector that sweeps what nothing reaches, the frame drop, Swift's counters, Go's tasks.
+Rust: the data race on two time lanes, ownership as a clip moving between function trays, borrows, lifetimes, real
+error codes, builds failing then passing, the race. JS / TS: code arriving as text, a hot line compiled, the event
+loop, "411", TypeScript's check, the frozen pipeline. SQL: the statement typed large, each clause lighting the table,
+the planner's two costed plans, the index's signposts, the latch. Python: the same loop in C and Python, the crate's
+paperwork, the notebook's chart, the library shelf, one line handing the loop to C. GPU: one core painting pixels too
+late, the GPU's cores in lockstep, the four-station drawing line, the Metal shader on every pixel at once. Finale: the
+like's road with the code at every hop, and the same like written at every height of the stack.
+
+**Checks.** Every cut between takes is clean (the deps check reports 0 jumps across all 40 scenes). The jump measure's
+remaining flags are all inside camera moves (eased, 1.6–3.4 s) or meant flashes (all-at-once moments, a blinking red
+tag). Frames were looked at after every beat of every scene, and fixed where something was cut by the frame, hidden
+behind another object, overlapping, or too small to read.
+
+**Still time.** The longest stretch with no part moving is 2.8 s (scene 36), otherwise 2.4 s or under. The share of
+each scene with no part moving is 13–50% for chapters 3–11: above the plan's 30% gate in many scenes, because the
+events are short and come one per phrase. Lengthening animations would bring it down; I stopped where the motion still
+looked purposeful rather than slow.
+
+**Open items for you.**
+- The carry engine fix (a take's carried end state is worked out without the voice) is still to do: it restarts the
+  API, so it waits for a moment when nothing runs. Every take I wrote has its word clips pinned, so nothing depends
+  on it now.
+- Minecraft has no logo in the board's assets: its tag is the word alone (chapter 5).
+- E0499's message is shortened to "cannot borrow `likes` as mutable twice" so the card stays narrow (chapter 6).
+- Chapter 9 ends on the stack's own GPU lighting rather than a new block beside the server chip; chapter 10's "top
+  thumbnail rides into the up-next slot" is the phone's next video sliding in as the camera arrives; chapter 11's
+  Python and GPU hops are a small Python card and a GPU block beside the server chip (the notebook and chapter 10's
+  GPU are too far apart for the two seconds the words give).
+- Chapter 3's parked objects (the C desk) and chapter 4's class card and C++ stage are not carried past their
+  chapters (they sit where no later shot looks); everything else built since chapter 4 stays parked in the world.
+- Reviews: each chapter was built in one blocking-and-polish pass without your review between them (the plan's rule
+  7); chapters 3, 5 and 11 are the ones I'd look at first.
