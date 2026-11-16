@@ -1,0 +1,501 @@
+{
+ "$name": "one-core@shader",
+ "scene": "one-core",
+ "length": 63.305,
+ "dim": "3d",
+ "span": [
+  "one-core",
+  "all-at-once"
+ ],
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "Chapter 10: one core and its loop, the display's pixels, the GPU, the drawing line, the shader on every core, the data centre's GPUs, the stack.",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     159,
+     185,
+     -137,
+     75,
+     28,
+     1550,
+     14
+    ]
+   }
+  },
+  {
+   "id": "core1",
+   "type": "chiplid",
+   "about": "One smart CPU core.",
+   "at": {
+    "x": -850,
+    "y": 0,
+    "z": -1250,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "name": "CPU",
+    "sub": "",
+    "logo": "",
+    "w": 200,
+    "d": 170,
+    "cores": 1,
+    "drop": 600
+   }
+  },
+  {
+   "id": "loopc",
+   "type": "srccard",
+   "about": "Every pixel, one after another, on one core.",
+   "at": {
+    "x": -700,
+    "y": 0,
+    "z": -1520,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo-2",
+    "lang": "C",
+    "pages": [
+     [
+      "for (y = 0; y < 1170; y++)",
+      "  for (x = 0; x < 2532; x++)",
+      "    pixel[y][x] = shade(x, y);"
+     ]
+    ],
+    "size": 22,
+    "from": [
+     -560,
+     0
+    ],
+    "strikes": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gpu",
+   "type": "gpublock",
+   "about": "The GPU: thousands of tiny calculators in lockstep.",
+   "at": {
+    "x": -470,
+    "y": 0,
+    "z": -1260,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "t-gpu",
+   "type": "callout",
+   "about": "The GPU.",
+   "at": {
+    "x": -300,
+    "y": 70,
+    "z": -1120,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "GPU",
+    "word2": "",
+    "w": 110,
+    "d": 34,
+    "px": 30,
+    "to": [
+     -80,
+     -70,
+     -90
+    ]
+   }
+  },
+  {
+   "id": "pix",
+   "type": "pixgrid2",
+   "about": "The display's pixels and the burst.",
+   "at": {
+    "x": 60,
+    "y": 0,
+    "z": -1520,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "cols": 40,
+    "rows": 20,
+    "pitch": 12,
+    "tap": [
+     0.62,
+     0.55
+    ],
+    "reach": 0.035
+   }
+  },
+  {
+   "id": "fs10",
+   "type": "fstrip",
+   "about": "The frames: one late, then every one in time.",
+   "at": {
+    "x": 60,
+    "y": 0,
+    "z": -1810,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "flat": true
+   }
+  },
+  {
+   "id": "shader",
+   "type": "srccard",
+   "about": "The pixel shader in Metal: the math for one pixel.",
+   "at": {
+    "x": -700,
+    "y": 0,
+    "z": -1830,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "apple-logo",
+    "lang": "Metal",
+    "pages": [
+     [
+      "// runs once per pixel, all at once",
+      "float d    = distance(uv, tap);",
+      "float ring = smoothstep(r, r - 0.02, d);",
+      "return mix(white, orange, ring);"
+     ]
+    ],
+    "size": 20,
+    "from": [
+     -560,
+     0
+    ]
+   }
+  },
+  {
+   "id": "t-metal",
+   "type": "callout",
+   "about": "Metal.",
+   "at": {
+    "x": -300,
+    "y": 60,
+    "z": -1880,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "apple-logo",
+    "lw": 1,
+    "word": "Metal",
+    "word2": "",
+    "w": 130,
+    "d": 34,
+    "px": 30,
+    "to": [
+     -95,
+     -60,
+     30
+    ]
+   }
+  },
+  {
+   "id": "t-cuda",
+   "type": "callout",
+   "about": "CUDA.",
+   "at": {
+    "x": -110,
+    "y": 60,
+    "z": -1880,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "CUDA",
+    "word2": "",
+    "w": 130,
+    "d": 40,
+    "px": 30,
+    "to": [
+     -285,
+     -60,
+     60
+    ],
+    "sub": "NVIDIA"
+   }
+  },
+  {
+   "id": "t-uv1",
+   "type": "callout",
+   "about": "One pixel: its uv and its colour.",
+   "at": {
+    "x": 260,
+    "y": 50,
+    "z": -1440,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "uv .62 .55",
+    "word2": "",
+    "w": 170,
+    "d": 40,
+    "px": 30,
+    "to": [
+     -72,
+     -50,
+     38
+    ],
+    "sub": "orange"
+   }
+  },
+  {
+   "id": "t-uv2",
+   "type": "callout",
+   "about": "Another pixel: white.",
+   "at": {
+    "x": 300,
+    "y": 50,
+    "z": -1700,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "uv .10 .20",
+    "word2": "",
+    "w": 170,
+    "d": 40,
+    "px": 30,
+    "to": [
+     -200,
+     -50,
+     70
+    ],
+    "sub": "white"
+   }
+  },
+  {
+   "id": "pipe",
+   "type": "gpupipe",
+   "about": "Drawing as an assembly line: draw call, vertex, raster, pixel shader.",
+   "at": {
+    "x": -250,
+    "y": 0,
+    "z": -2150,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "cuda",
+   "type": "srccard",
+   "about": "Scoring a million videos at once.",
+   "at": {
+    "x": 700,
+    "y": 0,
+    "z": -1780,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lang": "CUDA",
+    "pages": [
+     [
+      "score[i] = dot(user, video[i]);"
+     ]
+    ],
+    "size": 19,
+    "from": [
+     560,
+     0
+    ]
+   }
+  },
+  {
+   "id": "field",
+   "type": "gpufield",
+   "about": "The data centre's GPUs, \u00d7 10,000.",
+   "at": {
+    "x": 700,
+    "y": 0,
+    "z": -1540,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "gpu-card",
+   "type": "stackcard",
+   "about": "The GPU's card on the stack.",
+   "at": {
+    "x": 60,
+    "y": 235,
+    "z": -260,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "word": "GPU",
+    "gives": "All at once",
+    "costs": "One rule for all",
+    "w": 300,
+    "d": 96,
+    "to": [
+     63,
+     -185,
+     146
+    ],
+    "px": 44
+   }
+  }
+ ],
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
+ "clips": {
+  "$scenes": [
+   {
+    "scene": "one-core",
+    "at": 0,
+    "file": "clips/01-one-core.jsonl"
+   },
+   {
+    "scene": "all-at-once",
+    "at": 25.162,
+    "file": "clips/02-all-at-once.jsonl"
+   }
+  ]
+ },
+ "carry": {
+  "from": "slow-yet-first@notebook",
+  "ids": [
+   "tower",
+   "phone",
+   "py-card",
+   "memcore",
+   "gates",
+   "cpu2",
+   "compiler",
+   "same",
+   "stencil",
+   "lists",
+   "dc",
+   "dev-chrome",
+   "dev-unreal",
+   "dev-yt",
+   "lid-arm",
+   "lid-x86",
+   "bc",
+   "heap",
+   "heap2",
+   "jcard",
+   "swcard",
+   "gocard",
+   "tasks",
+   "req",
+   "race",
+   "rcard",
+   "gate",
+   "own",
+   "brw",
+   "life",
+   "blds",
+   "speed",
+   "bars",
+   "jsb1",
+   "jsb2",
+   "jsrc",
+   "tscard",
+   "pp",
+   "pcard",
+   "jit",
+   "jsq",
+   "sqlcard",
+   "cloop",
+   "db",
+   "cpy",
+   "pyc",
+   "pyr",
+   "crate",
+   "tallc",
+   "nb",
+   "shelf"
+  ]
+ },
+ "made": "by hand: chapter 10 (GPU languages) as one shot from chapter 9's last frame: one core painting pixels one by one and missing the frame, the GPU's cores in lockstep, the drawing line's four stations, the Metal shader on every core, the data centre's GPUs (2026-11-16)"
+}

@@ -265,3 +265,32 @@ rows lit (`hi`). The old crate and race parts kept.
 
 Checks: still time 36–47%, longest 2.8 s (the hand-off's last words before the stack card); the cut from chapter 8
 clean; jumps: the shelf's slide slowed, the rest inside camera moves; frames at every beat looked at.
+
+## Chapter 10, GPU languages (scenes 37–38): `one-core@shader`
+
+One shot from chapter 9's last frame, at a station far behind the stack (out of its shot): the CPU and its loop, the
+display's pixels, the GPU, the drawing line, the Metal shader; the data centre's GPUs beside them.
+
+What it shows now:
+- Scene 37: a small CPU comes down and lights its one core lamp; `for (y …) for (x …) pixel[y][x] = shade(x, y);`
+  types and its running line steps; the display's pixels come up, the burst caught mid-frame as an orange disc (each
+  pixel the shader's answer for it), 2532 PIXELS and 1170 along its edges, 3,000,000 × 60 = 180,000,000 A SECOND; the
+  frame strip ticks 60 / s; the grid goes dark and one dot paints it pixel by pixel along the first row as the loop
+  steps; the frame is late: red, empty slots from then on.
+- Scene 38: the GPU rises (a dark block of tiny identical cores), GPU tag, a wave of light crosses its cores, all of
+  them light at once; the drawing line's four stations draw out: 1 DRAW CALL (`drawPrimitives(.triangle, …)`, the like
+  button as twelve triangles), 2 VERTEX (corners moved into place inside the screen), 3 RASTER (the covered pixels
+  marked); the Metal shader types (`distance(uv, tap)`, `smoothstep(r, r - 0.02, d)`, `mix(white, orange, ring)`), every
+  GPU core lights in the same instant and every pixel is set at once, two pixels tagged with their uv and colour; the
+  loop's two `for` lines struck; Metal and CUDA tags; the burst grows frame by frame and every frame tick is green;
+  the CUDA line `score[i] = dot(user, video[i]);` and the data centre's GPUs (× 10,000) fire; back at the stack the
+  phone's next video slides in and the GPU card stands on the stack.
+
+Built for it: `pixgrid2` (the pixels as the shader's answers, painted one by one or all at once), `gpublock` (tiny
+cores in a wave or all at once), `gpupipe` (the four stations). Reused: the frame strip (its `miss` and `ok`), the
+GPU field, the closed chip (as the one-core CPU).
+
+Checks: still time 37–38% (counted without the blinking and frame-strip clocks), longest 2.4 s; the cut from chapter
+9 clean; jumps: the GPU's and the grid's all-at-once flashes (meant) and camera moves; frames at every beat looked at.
+Open: the plan's "the top one rides the dotted line into the phone's up-next slot" is shortened to the phone's next
+video sliding in as the camera reaches the stack.
