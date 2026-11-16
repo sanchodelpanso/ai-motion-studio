@@ -53,7 +53,7 @@ export const TYPES = {
   },
   plinth: { about: "Intel's cream pedestal (sheet A1), Intel's logo cut into its front; its cap's front-right corner breaks off into pieces when the slab lands.", size: [270, 270], params: { logo: text('intel-logo', 'the logo asset') }, channels: { crack: num(0, 'the corner breaking away, 0 → 1') } },
   slab: { about: 'A thick coral slab with the figure in cream, dropping onto the plinth and coming to rest leaning on its broken corner (sheet A1). Stands where the plinth stands.', size: [230, 120], params: { text: text('−28.6%', 'the figure') }, channels: { drop: num(1, '0 high above → 1 landed (strikes at .82)') } },
-  'old-chip': { about: "Intel's 1103 memory chip at three times life size: purple ceramic, a gold lid, eighteen gold legs, the old Intel logo and C1103.", size: [70, 30], params: { logo: text('intel-1968-logo', "the old logo's asset") }, channels: { glow: num(0, 'a soft highlight round it'), tilt: num(0, 'degrees it tips over the edge'), teeter: num(0, 'how much it rocks there') } },
+  'old-chip': { about: "Intel's 1103 memory chip at three times life size: graphite ceramic, a gold lid, eighteen gold legs, the old Intel logo and C1103.", size: [70, 30], params: { logo: text('intel-1968-logo', "the old logo's asset") }, channels: { glow: num(0, 'a soft highlight round it'), tilt: num(0, 'degrees it tips over the edge'), teeter: num(0, 'how much it rocks there') } },
   cpu: { about: "A processor: 'core' Intel's desktop processor today, '386' the 1985 processor, 'laptop' or 'server' black packages.", size: [108, 90], params: { kind: text('core', "core | 386 | laptop | server"), scale: num(1, 'its size'), logo: text('intel-logo', 'the logo asset') }, channels: { glow: num(0, 'a warm light round it') } },
   'ai-racks': { about: 'A wall of charcoal AI server racks (120 × 440 × 200 mm each) with grilled trays and blinking lamps.', size: [1100, 200], params: { count: num(8, 'racks'), gap: num(12, 'between them, mm') }, channels: { n: num(8, 'racks standing (they rise into place)'), lit: num(1, 'the lamps'), blink: num(.5, 'how busy they look') } },
   flap: {
@@ -74,7 +74,7 @@ export const TYPES = {
     size: [520, 120], params: { logos: list(['intel-1968-logo', 'nec-logo', 'hitachi-logo', 'toshiba-logo', 'fujitsu-logo'], 'the chips’ logos, Intel’s first'), gap: num(110, 'between chips, mm') },
     channels: { n: num(5, 'chips in the row (they slide in from the right)'), drop: num(0, 'the tags step down together, 0 → 1'), cost: num(0, 'the cost line drawn, 0 → 1'), sink: num(0, 'the first tag sinks through the line and turns coral, 0 → 1') },
   },
-  photo: { about: "A real photograph as a print standing on the table: a halftone in black and warm white (or its own colours) inside a white border, on a small foot; its date and credit on the border (sheet A1's portraits).", size: [220, 330], params: { photo: text('', 'the photo asset'), w: num(220, "the print's width, mm"), ratio: num(1.3, "the photo's height over its width"), caption: text('', 'date and credit on the border'), color: num(0, '1 for its own colours') }, channels: { up: num(1, 'standing up from lying flat, 0 → 1'), sway: num(1, 'a slow sway') } },
+  photo: { about: "A real photograph as a print standing on the table: a halftone in black and warm white (or its own colours) inside a white border, on a small foot; its date and credit on the border (sheet A1's portraits).", size: [220, 330], params: { photo: text('', 'the photo asset'), cut: text('', 'the cut-out of it (its ground removed): A1’s die-cut'), w: num(220, "the print's width, mm"), ratio: num(1.3, "the photo's height over its width"), caption: text('', 'date and credit on the border'), color: num(0, '1 for its own colours') }, channels: { up: num(1, 'standing up from lying flat, 0 → 1'), sway: num(1, 'a slow sway') } },
   outlines: { about: 'Personal computers drawn in thin ink on the paper, in a ring round a middle point, each drawing itself in turn.', size: [560, 560], params: { n: num(7, 'how many'), r: num(230, 'the ring’s radius, mm') }, channels: { draw: num(1, 'drawn, 0 → 1') } },
   rows: { about: "Copies of Intel's 1103 in neat rows on the paper, filling row by row.", size: [600, 140], params: { cols: num(8, 'chips across'), rows: num(3, 'rows'), dx: num(78, 'apart across, mm'), dz: num(46, 'apart along, mm') }, channels: { n: num(1, 'how far they have spread, 0 → 1') } },
   blueprint: { about: 'The blueprint sheet (sheet C): a cream drawing sheet with a fine grid, a border, a title block and red dimension lines that draw themselves.', size: [700, 500], params: { w: num(700, 'width, mm'), d: num(500, 'depth, mm'), dims: list([], '[[x0, z0, x1, z1, label]] from the middle') }, channels: { dims: num(0, 'the dimension lines drawn, 0 → 1'), grid: num(1, "the grid's strength") } },
@@ -178,7 +178,7 @@ export const O = (t, yaw, pitch, dist, lens = 24) => [...t, yaw, pitch, dist, le
 export const AT = {
   oven: { samsung: [-950, -950, 640], hynix: [-250, -950, 590], micron: [400, -950, 540], cxmt: [1050, -1180, 380] },
   stack: [-330, -430], stackEnd: [1580, -380],
-  kit: [-700, 250], tagPost: [-990, 150], kitCoins: [-468, 292],
+  kit: [-700, 250], tagPost: [-830, 195], kitCoins: [-585, 302],
   plinth: [-2250, 250], share: [-1700, 460], oldChip: [-2165, 480], edge: -2750,
   racks: [2000, -850],
   // the 1985 story on the front strip of Intel's corner; the line of prices behind it, running to the ovens
@@ -222,7 +222,7 @@ function table(C) {
   node({ id: 'chart-kit', type: 'chart', about: "The kit's price chart on dotted paper (B4).", at: { x: AT.kit[0] + 30, z: AT.kit[1] - 10, rot: 0 },
     params: { w: 600, d: 420, kind: 'dot', style: 'double', points: [[0, .14], [.2, .15], [.38, .13], [.55, .2], [.66, .33], [.74, .3], [.84, .58], [.9, .54], [1, .92]], years: [] } });
   node({ id: 'kit', type: 'kit', about: 'The kit of RAM lying across its chart.', at: { x: AT.kit[0], y: 0.9, z: AT.kit[1] + 20, rot: .42 } });
-  node({ id: 'tag', type: 'price-tag', about: "The kit's price tag on its post, turned to the kit's camera.", at: { x: AT.tagPost[0], z: AT.tagPost[1], rot: -.17 }, params: { post: 150 } });
+  node({ id: 'tag', type: 'price-tag', about: "The kit's price tag on its post, turned to the kit's camera.", at: { x: AT.tagPost[0], z: AT.tagPost[1], rot: -.17, sc: .66 }, params: { post: 150 } });
   node({ id: 'coins-kit', type: 'coins', about: "The kit's price in coins (6 for $108, 25 for $450).", at: { x: AT.kitCoins[0], z: AT.kitCoins[1] }, params: { layout: 'stack', max: 30 } });
 }
 
@@ -240,7 +240,7 @@ const TAKES = {
     node({ id: 'wafers', type: 'wafers', about: 'The wafers pouring out of the SK Hynix oven onto a stack.', at: { x: sx, z: sz }, params: { max: 120, gap: 2.6, from } });
     node({ id: 'flap-wafers', type: 'flap', about: 'A counter beside the stack, running up.', at: { x: sx + 250, z: sz + 40, rot: -.25 },
       params: { h: 26, readings: [['0', '0', '0', '0', '0'], ['0', '0', '0', '4', '1'], ['0', '0', '3', '8', '6'], ['0', '2', '9', '1', '4'], ['1', '7', '5', '0', '2'], ['6', '3', '0', '8', '8']].map(t => ({ t, head: 'WAFERS' })) } });
-    node({ id: 'label-kit', type: 'label', about: 'The kit named: 32 GB.', at: { x: AT.kit[0] + 40, y: 150, z: AT.kit[1] + 170 }, params: { text: '32 GB', sub: '2 × 16 GB', to: [-30, -146, -120], px: 30 } });
+    node({ id: 'label-kit', type: 'label', about: 'The kit named: 32 GB.', at: { x: AT.kit[0] + 118, y: 62, z: AT.kit[1] - 75 }, params: { text: '32 GB', sub: '2 × 16 GB', to: [-86, -59, 58], px: 30 } });
     node({ id: 'flap-intel', type: 'flap', about: "The date of Intel's fall beside the chart.", at: { x: AT.share[0] + 230, z: AT.share[1] - 230, rot: -.3 },
       params: { h: 22, readings: [{ t: ['30 OCT', '2026'], head: 'INTEL', sub: 'WORST DAY SINCE 1974' }] } });
     node({ id: 'flap-chip', type: 'flap', about: "The old chip's year.", at: { x: AT.oldChip[0] + 120, z: AT.oldChip[1] + 60, rot: -.2 },
@@ -278,15 +278,15 @@ const TAKES = {
 
     // ── the camera ──
     // the kit's shot is sheet B4's: the tag at the upper left, the kit across the middle, the coins at the right
-    const kitC = [AT.kit[0] - 5, 45, AT.kit[1] - 5], intelC = [(AT.plinth[0] + AT.share[0]) / 2 - 40, 110, (AT.plinth[1] + AT.share[1]) / 2];
+    const kitC = [AT.kit[0] + 12, 34, AT.kit[1] - 5], intelC = [(AT.plinth[0] + AT.share[0]) / 2 - 40, 110, (AT.plinth[1] + AT.share[1]) / 2];
     track('camera', 'orbit', [
       [0, O([hy[0] - 60, 150, hy[1] + 260], -22, 8, 1350, 24)],
       [tMk + 1.2, O([hy[0] - 20, 160, hy[1] + 320], -19, 12, 1650, 24), 'eio'],
       [tIs + .1, O([hy[0] + 40, 150, hy[1] + 340], -16, 13, 1750, 24), 'eio'],
       [tIs + 2.2, O([hy[0] + 420, 120, hy[1] + 420], -8, 16, 1800, 24), 'eio'],
-      [tMid + .5, O(kitC, -10, 42, 830, 26), 'eio'],
-      [tTo + .4, O(kitC, -9, 43, 800, 26), 'eio'],
-      [s2a + .3, O(kitC, -8, 43, 790, 26), 'linear'],
+      [tMid + .5, O(kitC, -10, 40, 440, 26), 'eio'],
+      [tTo + .4, O(kitC, -9, 41, 430, 26), 'eio'],
+      [s2a + .3, O(kitC, -8, 41, 426, 26), 'linear'],
       [tEr - .3, O(intelC, -24, 22, 1250, 26), 'eio'],
       [tQ + .2, O([AT.oldChip[0] - 40, 60, AT.oldChip[1] - 40], -22, 26, 900, 26), 'eio'],
       [tWh + .5, O([-650, 40, -180], -16, 36, 3550, 44), 'eio'],
@@ -315,9 +315,9 @@ const TAKES = {
     node({ id: 'dip-intel', type: 'dip', about: "Intel's memory chip.", at: { x: AT.socket[0] - 120, z: AT.socket[1] + 30, rot: .1 }, params: { logo: 'intel-1968-logo', mark: '2164' } });
     node({ id: 'dip-nec', type: 'dip', about: "NEC's: the same chip.", at: { x: AT.socket[0] + 120, z: AT.socket[1] + 30, rot: .1 }, params: { logo: 'nec-logo', mark: '4164' } });
     node({ id: 'chiprow', type: 'chip-row', about: "The makers' chips and their price posts.", at: { x: AT.chipRow[0], z: AT.chipRow[1] }, params: { gap: 112 } });
-    node({ id: 'photo-gm', type: 'photo', about: 'Andy Grove, Robert Noyce and Gordon Moore, 1978: a print standing by the plinth.', at: { x: AT.photo[0], z: AT.photo[1], rot: -.1 }, params: { photo: 'grove-noyce-moore-1978', w: 240, ratio: 1.301, caption: '1978 · INTEL FREE PRESS · CC BY-SA 2.0' } });
-    node({ id: 'label-grove', type: 'label', about: 'Andy Grove named.', at: { x: AT.photo[0] - 200, y: 400, z: AT.photo[1] + 40 }, params: { text: 'ANDY GROVE', sub: 'PRESIDENT', to: [150, -110, 0], px: 28 } });
-    node({ id: 'label-moore', type: 'label', about: 'Gordon Moore named.', at: { x: AT.photo[0] + 190, y: 430, z: AT.photo[1] + 40 }, params: { text: 'GORDON MOORE', sub: 'CHAIRMAN', to: [-130, -125, 0], px: 28 } });
+    node({ id: 'photo-gm', type: 'photo', about: 'Andy Grove, Robert Noyce and Gordon Moore, 1978: a print standing by the plinth.', at: { x: AT.photo[0], z: AT.photo[1], rot: -.1 }, params: { photo: 'grove-noyce-moore-1978', cut: 'grove-noyce-moore-1978-cutout', w: 240, ratio: .89, caption: '1978 · INTEL FREE PRESS · CC BY-SA 2.0' } });
+    node({ id: 'label-grove', type: 'label', about: 'Andy Grove named.', at: { x: AT.photo[0] - 200, y: 330, z: AT.photo[1] + 30 }, params: { text: 'ANDY GROVE', sub: 'PRESIDENT', to: [126, -117, -63], px: 28 } });
+    node({ id: 'label-moore', type: 'label', about: 'Gordon Moore named.', at: { x: AT.photo[0] + 190, y: 360, z: AT.photo[1] + 30 }, params: { text: 'GORDON MOORE', sub: 'CHAIRMAN', to: [-128, -139, -50], px: 28 } });
     node({ id: 'flap-1985', type: 'flap', about: 'The year of the decision.', at: { x: AT.photo[0] + 40, z: AT.photo[1] + 230, rot: -.1 }, params: { h: 22, readings: [{ t: ['1985'] }] } });
     node({ id: 'cpu-386', type: 'cpu', about: "The 386, landing where the memory chip lay.", at: { x: chip[0], y: 420, z: chip[1], rot: -.2, a: 0 }, params: { kind: '386', scale: 1.15 } });
     node({ id: 'flap-386', type: 'flap', about: "The 386's date.", at: { x: chip[0] + 110, z: chip[1] + 110, rot: -.15 }, params: { h: 18, readings: [{ t: ['386'], sub: 'OCT 1985' }] } });
@@ -653,8 +653,8 @@ const TAKES = {
     node({ id: 'sold-out', type: 'highlight', about: 'SK Hynix: sold out through 2029.', at: { x: CT[0] + 520, z: CT[1] + 190, rot: -1.79 }, params: { text: 'SOLD OUT THROUGH 2029', px: 24 } });
     node({ id: 'filing', type: 'filing', about: "Anthropic's S-1.", at: { x: FL[0], y: .5, z: FL[1], rot: -.15 } });
     node({ id: 'flap-s1', type: 'flap', about: 'The filing’s date.', at: { x: FL[0] + 200, z: FL[1] + 80, rot: -.2 }, params: { h: 22, readings: [{ t: ['S-1', '26 OCT 2026'] }] } });
-    node({ id: 'photo-altman', type: 'photo', about: 'Sam Altman, 2019: a print standing by the PC.', at: { x: PC[0] - 280, z: PC[1] + 150, rot: .25 }, params: { photo: 'sam-altman-2019', w: 200, ratio: 1.0, caption: '2019 · TECHCRUNCH · CC BY 2.0' } });
-    node({ id: 'label-altman', type: 'label', about: 'Sam Altman named.', at: { x: PC[0] - 420, y: 330, z: PC[1] + 180 }, params: { text: 'SAM ALTMAN', sub: 'OPENAI', logo: 'openai-logo', to: [120, -90, -20], px: 26 } });
+    node({ id: 'photo-altman', type: 'photo', about: 'Sam Altman, 2019: a print standing by the PC.', at: { x: PC[0] - 280, z: PC[1] + 150, rot: .25 }, params: { photo: 'sam-altman-2019', cut: 'sam-altman-2019-cutout', w: 200, ratio: .978, caption: '2019 · TECHCRUNCH · CC BY 2.0' } });
+    node({ id: 'label-altman', type: 'label', about: 'Sam Altman named.', at: { x: PC[0] - 420, y: 260, z: PC[1] + 170 }, params: { text: 'SAM ALTMAN', sub: 'OPENAI', logo: 'openai-logo', to: [126, -102, -36], px: 26 } });
     node({ id: 'flap-podcast', type: 'flap', about: 'The podcast and its date.', at: { x: PC[0] - 300, z: PC[1] + 340, rot: .2 }, params: { h: 22, readings: [{ t: ['29 OCT', '2026'], head: 'CHEEKY PINT' }] } });
     node({ id: 'quote', type: 'quote', about: "Altman's words, exactly.", at: { x: PC[0] - 60, z: PC[1] + 300, rot: .12 }, params: { lines: ['quite terrible', '5% of the time'], w: 280 } });
     node({ id: 'gauge-pc', type: 'gauge', about: "The PC's memory: used 5% of the time.", at: { x: PC[0] + 170, y: 0, z: PC[1] + 200, rot: -.15 }, params: { r: 56, show: '5%' } });
@@ -776,11 +776,11 @@ const TAKES = {
     track('flap-pcs', 'i', [[0, 0], [tTen - .3, 0], [tTen + .5, 1, 'linear']]);
 
     // ── the camera ──
-    const kitC = [AT.kit[0] - 5, 45, AT.kit[1] - 5], [s18a] = C.sceneAt(S18), [s19a] = C.sceneAt(S19);
+    const kitC = [AT.kit[0] - 5, 34, AT.kit[1] - 5], [s18a] = C.sceneAt(S18), [s19a] = C.sceneAt(S19);
     track('camera', 'orbit', [
       [0, E0.camera.params.orbit],
-      [tPrice + .3, O(kitC, -9, 43, 800, 26), 'eio'],
-      [tMoney - .4, O(kitC, -8, 43, 790, 26), 'linear'],
+      [tPrice + .3, O(kitC, -9, 41, 440, 26), 'eio'],
+      [tMoney - .4, O(kitC, -8, 41, 432, 26), 'linear'],
       [tMoney + .7, O([80, 170, -360], -12, 18, 1500, 26), 'eio'],
       [s18a, O([90, 170, -360], -11, 19, 1480, 26), 'linear'],
       [tEvery + .8, O([1650, 70, 1010], -8, 24, 1450, 26), 'eio'],

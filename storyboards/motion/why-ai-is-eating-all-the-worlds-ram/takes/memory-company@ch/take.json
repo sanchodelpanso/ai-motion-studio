@@ -16,9 +16,9 @@
   {"ch":{},"id":"dip-intel","type":"dip","about":"Intel's memory chip.","at":{"x":-2180,"y":0,"z":910,"rot":0.1},"params":{"logo":"intel-1968-logo","mark":"2164"}},
   {"ch":{},"id":"dip-nec","type":"dip","about":"NEC's: the same chip.","at":{"x":-1940,"y":0,"z":910,"rot":0.1},"params":{"logo":"nec-logo","mark":"4164"}},
   {"ch":{},"id":"chiprow","type":"chip-row","about":"The makers' chips and their price posts.","at":{"x":-2420,"y":0,"z":1000},"params":{"gap":112}},
-  {"ch":{},"id":"photo-gm","type":"photo","about":"Andy Grove, Robert Noyce and Gordon Moore, 1978: a print standing by the plinth.","at":{"x":-2520,"y":0,"z":140,"rot":-0.1},"params":{"photo":"grove-noyce-moore-1978","w":240,"ratio":1.301,"caption":"1978 · INTEL FREE PRESS · CC BY-SA 2.0"}},
-  {"ch":{},"id":"label-grove","type":"label","about":"Andy Grove named.","at":{"x":-2720,"y":400,"z":180},"params":{"text":"ANDY GROVE","sub":"PRESIDENT","to":[150,-110,0],"px":28}},
-  {"ch":{},"id":"label-moore","type":"label","about":"Gordon Moore named.","at":{"x":-2330,"y":430,"z":180},"params":{"text":"GORDON MOORE","sub":"CHAIRMAN","to":[-130,-125,0],"px":28}},
+  {"ch":{},"id":"photo-gm","type":"photo","about":"Andy Grove, Robert Noyce and Gordon Moore, 1978: a print standing by the plinth.","at":{"x":-2520,"y":0,"z":140,"rot":-0.1},"params":{"photo":"grove-noyce-moore-1978","cut":"grove-noyce-moore-1978-cutout","w":240,"ratio":0.89,"caption":"1978 · INTEL FREE PRESS · CC BY-SA 2.0"}},
+  {"ch":{},"id":"label-grove","type":"label","about":"Andy Grove named.","at":{"x":-2720,"y":330,"z":170},"params":{"text":"ANDY GROVE","sub":"PRESIDENT","to":[126,-117,-63],"px":28}},
+  {"ch":{},"id":"label-moore","type":"label","about":"Gordon Moore named.","at":{"x":-2330,"y":360,"z":170},"params":{"text":"GORDON MOORE","sub":"CHAIRMAN","to":[-128,-139,-50],"px":28}},
   {"ch":{},"id":"flap-1985","type":"flap","about":"The year of the decision.","at":{"x":-2480,"y":0,"z":370,"rot":-0.1},"params":{"h":22,"readings":[{"t":["1985"]}]}},
   {"ch":{},"id":"cpu-386","type":"cpu","about":"The 386, landing where the memory chip lay.","at":{"x":-2165,"y":420,"z":480,"rot":-0.2,"a":0},"params":{"kind":"386","scale":1.15}},
   {"ch":{},"id":"flap-386","type":"flap","about":"The 386's date.","at":{"x":-2055,"y":0,"z":590,"rot":-0.15},"params":{"h":18,"readings":[{"t":["386"],"sub":"OCT 1985"}]}},
@@ -50,7 +50,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794818631198,
+  "at": 1794824831345,
   "notes": "Chapter 2 (Why Intel quit) by hand (scripts/ram-takes.mjs): 1968 and the 1103, the same chip in one socket, prices below cost, the photograph, the chip to the edge and the 386, the line of prices and three ovens."
  },
  "span": ["memory-company","the-same-chip","grove-and-moore","three-left"]

@@ -15,7 +15,7 @@ function build(p) {
   const draw = (c, cw, cd, s) => {
     const k = s?.d ?? 1, fall = s?.f ?? 0;
     // the paper's own marks
-    if (kind === 'dot') { c.fillStyle = 'rgba(120,100,70,.38)'; for (let x = 10; x < cw; x += 10) for (let y = 10; y < cd; y += 10) { c.beginPath(); c.arc(x, y, .55, 0, 6.283); c.fill(); } }
+    if (kind === 'dot') { c.fillStyle = 'rgba(120,98,66,.5)'; for (let x = 10; x < cw; x += 10) for (let y = 10; y < cd; y += 10) { c.beginPath(); c.arc(x, y, .75, 0, 6.283); c.fill(); } }
     else { c.strokeStyle = 'rgba(150,120,80,.28)'; c.lineWidth = .35; for (let x = 0; x <= cw; x += 10) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, cd); c.stroke(); } for (let y = 0; y <= cd; y += 10) { c.beginPath(); c.moveTo(0, y); c.lineTo(cw, y); c.stroke(); } }
     // the axes
     c.strokeStyle = DS.color('ink'); c.lineWidth = 1.1; c.beginPath(); c.moveTo(L, Tm - 6); c.lineTo(L, Tm + ph); c.lineTo(L + pw + 8, Tm + ph); c.stroke();
@@ -34,16 +34,17 @@ function build(p) {
       c.setLineDash([.1, 4.2]); stroke(DS.color('ink'), 2.4, 0, 0); c.setLineDash([]);
     } else {
       const coral = DS.color('coral.500'), cut = cliff >= 0 ? path.findIndex(x => x.i > cliff) : -1;
-      stroke('rgba(232,128,110,.85)', 7.5, 2.4, 2.4);
-      stroke(DS.color('ink'), 2.6, 0, 0);
-      if (cut > 0 && fall > 0) { c.globalAlpha = fall; stroke(coral, 3.4, 0, 0, cut - 1); c.globalAlpha = 1; }
+      // (2026-11-16, sheets A4/B4) a wide soft coral band offset under a firm black line
+      stroke('rgba(231,124,106,.9)', 11, 3.2, 3.2);
+      stroke(DS.color('ink'), 3.4, 0, 0);
+      if (cut > 0 && fall > 0) { c.globalAlpha = fall; stroke(coral, 4.2, 0, 0, cut - 1); c.globalAlpha = 1; }
       // the arrowhead at the tip, along the last stretch
-      const a = path[path.length - 2].p, b = path[path.length - 1].p, ang = Math.atan2(b[1] - a[1], b[0] - a[0]), s2 = 9;
+      const a = path[path.length - 2].p, b = path[path.length - 1].p, ang = Math.atan2(b[1] - a[1], b[0] - a[0]), s2 = 15;
       c.fillStyle = cut > 0 && fall > .5 ? coral : DS.color('ink');
       c.beginPath(); c.moveTo(b[0] + Math.cos(ang) * s2 * .6, b[1] + Math.sin(ang) * s2 * .6); c.lineTo(b[0] + Math.cos(ang + 2.6) * s2, b[1] + Math.sin(ang + 2.6) * s2); c.lineTo(b[0] + Math.cos(ang - 2.6) * s2, b[1] + Math.sin(ang - 2.6) * s2); c.closePath(); c.fill();
     }
   };
-  const sheet = DS.sheet(w, d, draw, { ppu: 4, color: kind === 'dot' ? '#efe6d2' : '#ece2cb', seed: Math.round(w + d), state: { d: 0, f: 0 } });
+  const sheet = DS.sheet(w, d, draw, { ppu: 4, color: kind === 'dot' ? '#eee4cf' : '#ece1c9', seed: Math.round(w + d), state: { d: 0, f: 0 } });
   const o = new THREE.Group(); o.add(DS.named(sheet, 'chart'));
   o.userData.k = { print: sheet.userData.print, at, pts, w, d };
   return o;

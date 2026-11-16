@@ -24,17 +24,18 @@ DS.say = (s) => String(s ?? '').replace(/−/g, '–');
 // DS.flapsSet(g, i) each frame: reading i. Between two whole values each tile whose text changes flaps over, a little
 // after the tile before it: its top half falls forward on the hinge, the old reading's top on its face and the new
 // one's bottom on its back, landing with a small bounce.
-function __flapHalf(c, w, h, s, px, face, ink) {
+function __flapHalf(c, w, h, s, px, face, ink, plain) {
   c.save(); if (s.b) c.translate(0, -h);
-  const H2 = h * 2, g = c.createLinearGradient(0, 0, 0, H2);
-  g.addColorStop(0, '#fcfaf5'); g.addColorStop(.49, '#f1ede5'); g.addColorStop(.51, '#e7e2d9'); g.addColorStop(1, '#f4f1ea');
-  c.fillStyle = g; DS.rr(c, .1, .1, w - .2, H2 - .2, Math.min(w, H2) * .07); c.fill();
+  const H2 = h * 2;
+  // plain (2026-11-16, the RAM sheets' price tags): printed straight on the paper, only the seam showing
+  if (plain) { c.fillStyle = DS.color(plain); c.fillRect(0, 0, w, H2); }
+  else { const g = c.createLinearGradient(0, 0, 0, H2); g.addColorStop(0, '#fcfaf5'); g.addColorStop(.49, '#f1ede5'); g.addColorStop(.51, '#e7e2d9'); g.addColorStop(1, '#f4f1ea'); c.fillStyle = g; DS.rr(c, .1, .1, w - .2, H2 - .2, Math.min(w, H2) * .07); c.fill(); }
   const t = DS.say(s.t);
   let p = px; while (p > 1 && DS.textWidth(t, p, { face }) > w - Math.min(w * .18, h * .3)) p -= .1;
   if (t) DS.text(c, t, w / 2, H2 / 2, p, { face, col: ink, align: 'center', base: 'middle' });
   // the split across the middle: a hairline in shadow, a light line under it
-  c.fillStyle = 'rgba(30,26,22,.5)'; c.fillRect(0, H2 / 2 - .08, w, .16);
-  c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(0, H2 / 2 + .08, w, .12);
+  c.fillStyle = plain ? 'rgba(30,26,22,.55)' : 'rgba(30,26,22,.5)'; c.fillRect(0, H2 / 2 - .08, w, plain ? .22 : .16);
+  if (!plain) { c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(0, H2 / 2 + .08, w, .12); }
   c.restore();
 }
 DS.flaps = (o) => {
@@ -46,7 +47,7 @@ DS.flaps = (o) => {
   widths.forEach((tw, i) => {
     const cx = x + tw / 2, body = DS.box(tw, H, TD, q.paper ?? 'card', { bevel: Math.min(.25, TD * .3) });
     body.position.set(cx, 0, 0); g.add(DS.named(body, `flap-tile-${i + 1}`));
-    const draw = (c, w, h, s) => __flapHalf(c, w, h, s, px, face, ink), fw = tw - .2, fh = hh - .06, z = TD / 2 + .04;
+    const draw = (c, w, h, s) => __flapHalf(c, w, h, s, px, face, ink, q.plain), fw = tw - .2, fh = hh - .06, z = TD / 2 + .04;
     const half = (b, nm) => { const m = DS.printFront(fw, fh, draw, { ppu: q.ppu ?? 16, state: { t: R[0][i] ?? '', b } }); m.material.depthWrite = true; return DS.named(m, nm); };
     const top = half(0, `flap-top-${i + 1}`), bot = half(1, `flap-bottom-${i + 1}`);
     top.position.set(cx, hh + fh / 2, z); bot.position.set(cx, hh - fh / 2, z); g.add(top, bot);

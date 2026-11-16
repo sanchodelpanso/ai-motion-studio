@@ -4117,6 +4117,127 @@
         "how": "upload",
         "at": 1794816127253
       }
+    },
+    {
+      "id": "grove-noyce-moore-1978-cutout",
+      "name": "Grove Noyce Moore 1978 cutout",
+      "kind": "photo",
+      "description": "Andy Grove, Robert Noyce and Gordon Moore at Intel, 1978, cut from its ground (macOS subject mask) for the die-cut print of sheet A1. Intel Free Press, CC BY-SA 2.0 (Wikimedia Commons: Andy Grove Robert Noyce Gordon Moore 1978 edit.jpg).",
+      "scenes": [
+        "grove-and-moore"
+      ],
+      "format": "png",
+      "query": "Grove Noyce Moore 1978",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794824683453,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/grove-noyce-moore-1978-cutout-mwj4a4x7.png",
+        "mime": "image/png",
+        "width": 946,
+        "height": 842,
+        "bytes": 2100517,
+        "how": "upload",
+        "at": 1794824693611,
+        "transparent": true
+      }
+    },
+    {
+      "id": "sam-altman-2019-cutout",
+      "name": "Sam Altman 2019 cutout",
+      "kind": "photo",
+      "description": "Sam Altman at TechCrunch Disrupt SF, 3 Oct 2019, cut from its ground (macOS subject mask) for the die-cut print of sheet A1. TechCrunch, CC BY 2.0 (Wikimedia Commons: Sam Altman CropEdit James Tamim.jpg).",
+      "scenes": [
+        "altman",
+        "as-is-tradition"
+      ],
+      "format": "png",
+      "query": "Sam Altman 2019",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794824683472,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/sam-altman-2019-cutout-mwj4a4y3.png",
+        "mime": "image/png",
+        "width": 1000,
+        "height": 978,
+        "bytes": 1799224,
+        "how": "upload",
+        "at": 1794824693644,
+        "transparent": true
+      }
+    },
+    {
+      "id": "style-reference-d-chips-and-japan",
+      "name": "Style reference D: chips and Japan",
+      "kind": "illustration",
+      "description": "The creator's style reference (2026-11-16, second set), four panels: an Intel logo plaque and a JAPAN DRAM tag over two identical 1103 chips; a big wafer of dies with coins (higher yield, lower cost); a coral zigzag arrow falling on dotted paper with an ONLY PRICE LEFT tag; a 1985 tag, the chip, coin stacks and a falling arrow into a loss zone. The chips are purple there: never use that colour (cr",
+      "scenes": [
+        "memory-company",
+        "the-same-chip"
+      ],
+      "format": "png",
+      "query": "style reference D",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794824935155,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/style-reference-d-chips-and-japan-mwj4fhak.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 572,
+        "bytes": 682287,
+        "how": "upload",
+        "at": 1794824942924
+      }
+    },
+    {
+      "id": "style-reference-e-leadership-and-pivot",
+      "name": "Style reference E: leadership and pivot",
+      "kind": "illustration",
+      "description": "The creator's style reference (2026-11-16, second set), four panels: PRESIDENT A. GROVE and CHAIRMAN G. MOORE standing plaques with a NEW BOSS? tag on a drawing sheet; memory crossed out in coral, an arrow to PROCESSORS, a GET OUT OF MEMORY tag; the chip leaving along a dashed coral arrow, its empty dashed footprint, OCT 1985; a 1985 tag, an Intel processor among rising coin stacks and a rising ar",
+      "scenes": [
+        "grove-and-moore"
+      ],
+      "format": "png",
+      "query": "style reference E",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794824935187,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/style-reference-e-leadership-and-pivot-mwj4fhbg.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 572,
+        "bytes": 698594,
+        "how": "upload",
+        "at": 1794824942957
+      }
+    },
+    {
+      "id": "style-reference-f-the-cycle-and-the-gian",
+      "name": "Style reference F: the cycle and the giants",
+      "kind": "illustration",
+      "description": "The creator's style reference (2026-11-16, second set), four panels: a coral price wave on graph paper with small logo plaques at booms and gluts; a deep glut trough, plaques tipped over, dashed footprints; three charcoal ovens with black logo signs on top (Samsung, SK hynix, Micron) joined by white cables; an oven's cream capacity dial with a red needle, a red threshold line and a black split-fla",
+      "scenes": [
+        "three-left",
+        "a-new-oven",
+        "they-remember"
+      ],
+      "format": "png",
+      "query": "style reference F",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794824935216,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/style-reference-f-the-cycle-and-the-gian-mwj4fhcb.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 572,
+        "bytes": 688755,
+        "how": "upload",
+        "at": 1794824942988
+      }
     }
   ]
 }

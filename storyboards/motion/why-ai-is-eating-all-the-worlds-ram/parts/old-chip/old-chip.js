@@ -1,4 +1,4 @@
-// Intel's 1103 memory chip, three times life size (the 1985 chip of the board): a purple ceramic package with two rows
+// Intel's 1103 memory chip, three times life size (the 1985 chip of the board): a graphite ceramic package (never purple: the creator, 2026-11-16) with two rows
 // of gold legs (eighteen), a gold lid, the old Intel logo and C1103 printed on it. It stands for Intel's memory business:
 // it leaves the middle of the table in 1985 and stops half over the table's end, where it rocks, and comes back in the
 // last shot. Channels: glow (a soft highlight round it, 0 → 1), tilt (degrees it tips over the edge), teeter (how much
@@ -8,7 +8,7 @@ function build(p) {
   const o = new THREE.Group(), pivot = DS.named(new THREE.Group(), 'chip-1103'); o.add(pivot);
   const chip = new THREE.Group(); pivot.add(chip);
   const lift = 5.5;
-  const body = DS.box(L, H, W, '#5c3f63', { bevel: 1.4 }); body.position.y = lift; chip.add(DS.named(body, 'chip-body'));
+  const body = DS.box(L, H, W, 'oldChip', { bevel: 1.4 }); body.position.y = lift; chip.add(DS.named(body, 'chip-body'));
   const lid = DS.box(L * .52, .8, W * .6, 'contact', { bevel: .3 }); lid.position.set(-L * .08, lift + H, 0); chip.add(DS.named(lid, 'chip-lid'));
   // the legs: gold strips out of each long side, bent down to the table
   const legG = DS.shared('chip1103Leg', () => {

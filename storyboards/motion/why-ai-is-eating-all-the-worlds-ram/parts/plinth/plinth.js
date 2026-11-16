@@ -4,8 +4,12 @@
 const PB = 34, PS = 170, PC = 40, BW = 270, SW = 220, CW = 250, CK = 64;   // heights, widths, the corner that breaks
 function build(p) {
   const o = new THREE.Group(), body = DS.named(new THREE.Group(), 'plinth'); o.add(body);
-  const base = DS.rbox(BW, PB, BW, 'plinth', { r: 5 }); body.add(base);
+  // (2026-11-16, sheet A1's pedestal) a stepped base, the shaft, a moulded band under the cap
+  const base = DS.rbox(BW, PB * .55, BW, 'plinth', { r: 5 }); body.add(base);
+  const step = DS.rbox(BW - 22, PB * .45, BW - 22, 'plinth', { r: 4 }); step.position.y = PB * .55; body.add(step);
   const shaft = DS.rbox(SW, PS, SW, 'plinth', { r: 3 }); shaft.position.y = PB; body.add(shaft);
+  const band = DS.rbox(SW + 12, 9, SW + 12, 'plinth', { r: 3, bevel: 2.2 }); band.position.y = PB + PS - 9; body.add(band);
+  const lip = DS.rbox(SW + 4, 5, SW + 4, 'plinth', { r: 2, bevel: 1.2 }); lip.position.y = PB + PS - 14; body.add(lip);
   // the cap without its front-right corner (an L, so the break shows), and that corner as its own block
   const h = CW / 2, cut = h - CK;
   const cap = DS.slab([[-h, -h], [h, -h], [h, cut], [cut, cut], [cut, h], [-h, h]], PC, 'plinth', 'plinth'); cap.position.y = PB + PS; body.add(DS.named(cap, 'plinth-cap'));

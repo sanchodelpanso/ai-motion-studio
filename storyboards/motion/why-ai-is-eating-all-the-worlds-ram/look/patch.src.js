@@ -7,15 +7,24 @@
 // (DS, library/systems3d/studio, theme "ram").
 
 // ── the palette and the studio's settings ──
+// (2026-11-16, second pass: the creator's five sheets, "much closer in lighting, quality, details") the sheets are lit
+// like a product shot in a cream room: one big high soft key from the front left, pale warm shadows (the paper in
+// shadow only ~15% darker than lit: #c8b699 against #ebdec6), strong contact shading, a cream wall behind the table,
+// colours muted (the cobalt boards render near #2f497a, not saturated)
 Object.assign(P, {
-  paper: '#e6d6b8', paperFar: '#cbb590', floor: '#b39b76', card: '#f1e8d6', cardSide: '#e2d6bf', tile: '#f3eee4',
+  paper: '#e9dcc2', paperFar: '#d3c1a1', floor: '#c4ad88', wall: '#dccbad', card: '#f1e8d6', cardSide: '#e2d6bf', tile: '#f3eee4',
   ink: '#161210', coral: '#e2553a', coralHot: '#ff8a6a', gold: '#d4aa65', blue: '#2c54c6', char: '#3a3d43',
 });
 Object.assign(TUNE, {
-  exposure: 1.08, key: 3.2, keyColor: '#fffbf4', keyYaw: -100, keyPitch: 38, shadowSoft: 9,
-  room: .6, roomColor: '#f6ead8', softKey: .5, softKeySize: .6, softTop: .25, softTopSize: 1,
-  ao: .55, aoRadius: 4, bloom: .45, bloomRadius: .45, bloomThreshold: 1.5,
-  vignette: .5, vignetteColor: '#7d5c3a', vignetteX: .52, vignetteY: .44, dof: 1, aperture: .000012, maxBlur: .006, focusK: 1, focusY: -.35,
+  exposure: 1.0, key: 3.1, keyColor: '#fff9f0', keyYaw: -38, keyPitch: 52, shadowSoft: 9,
+  // the soft key's penumbra in mm (penumbra + penumbraK × the half-width of what the frame sees), and how dark its
+  // shadow is at most (the room fills the rest)
+  penumbra: 10, penumbraK: .035, shadowDark: 1,
+  room: .66, roomColor: '#f4ece0', softKey: 1.2, softKeySize: 1.25, softTop: .45, softTopSize: 1.4,
+  ao: .9, aoRadius: 5, bloom: .5, bloomRadius: .5, bloomThreshold: 1.25,
+  vignette: .5, vignetteColor: '#8a6a48', vignetteX: .5, vignetteY: .46, dof: 1, aperture: .000012, maxBlur: .006, focusK: 1, focusY: -.35,
+  // the grade: a touch less colour, the blacks lifted warm (the sheets never go to black)
+  sat: .9, lift: .035, liftColor: '#6b5238',
 });
 // the table: its top is the paper (y = 0), its front and left edges are real, the floor lies FLOOR below
 const TABLE = { x0: -2750, x1: 3000, z0: -1550, z1: 1150, t: 40 }, FLOOR = -760;
@@ -27,22 +36,32 @@ const __B = { comp: null, size: [0, 0], seen: new WeakSet() };
 function __warmRoom() {
   const room = new THREE.Scene(), R = 100;
   room.add(new THREE.Mesh(new THREE.BoxGeometry(R * 2, R * 2, R * 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(TUNE.roomColor).multiplyScalar(TUNE.room), side: THREE.BackSide })));
-  const panel = (yaw, pitch, size, strength) => {
+  const panel = (yaw, pitch, size, strength, tall) => {
     if (!(strength > 0)) return;
     const y = yaw * Math.PI / 180, p = pitch * Math.PI / 180, d = R * .8;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(size * d, size * d), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff4e6').multiplyScalar(strength), side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(size * d, (tall ?? size) * d), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff4e6').multiplyScalar(strength), side: THREE.DoubleSide }));
     m.position.set(Math.sin(y) * Math.cos(p) * d, Math.sin(p) * d, Math.cos(y) * Math.cos(p) * d); m.lookAt(0, 0, 0); room.add(m);
   };
   panel(TUNE.keyYaw, TUNE.keyPitch + 10, TUNE.softKeySize, TUNE.softKey);
   panel(0, 84, TUNE.softTopSize, TUNE.softTop);
+  // (2026-11-16) what makes metal read as metal in the sheets: a darker floor under the room and two bright strip
+  // lights at the sides, so gold and alu show light and dark along their edges (paper, facing up, barely sees either)
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, R * 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(TUNE.roomColor).multiplyScalar(TUNE.room * (TUNE.roomFloor ?? .3)), side: THREE.DoubleSide }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = -R * .15; room.add(fl);
+  panel(78, 18, .16, TUNE.strips ?? 2.2, .9); panel(-150, 24, .14, (TUNE.strips ?? 2.2) * .8, .8);
   return room;
 }
 const __VIGNETTE = {
-  uniforms: { tDiffuse: { value: null }, strength: { value: .45 }, tint: { value: new THREE.Color() }, center: { value: new THREE.Vector2(.56, .42) }, aspect: { value: 16 / 9 } },
+  uniforms: { tDiffuse: { value: null }, strength: { value: .45 }, tint: { value: new THREE.Color() }, center: { value: new THREE.Vector2(.56, .42) }, aspect: { value: 16 / 9 },
+    sat: { value: 1 }, lift: { value: 0 }, liftColor: { value: new THREE.Color() } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float strength; uniform vec3 tint; uniform vec2 center; uniform float aspect; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float strength; uniform vec3 tint; uniform vec2 center; uniform float aspect; uniform float sat; uniform float lift; uniform vec3 liftColor; varying vec2 vUv;
     void main() {
       vec4 c = texture2D(tDiffuse, vUv);
+      // the grade, in linear light before the tone mapping (OutputPass comes after)
+      float l = dot(c.rgb, vec3(.2126, .7152, .0722));
+      c.rgb = mix(vec3(l), c.rgb, sat);
+      c.rgb = liftColor * lift + c.rgb * (1.0 - lift);
       vec2 d = (vUv - center) * vec2(aspect / 1.78, 1.0) / vec2(.62, .56);
       float k = smoothstep(.35, 1.25, length(d)) * strength;
       // a photograph's grain, which also keeps the long soft gradients from banding into rings
@@ -68,7 +87,12 @@ function setup(scene, renderer) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(__warmRoom(), .02).texture; scene.environmentIntensity = 1;
   const key = __S.key = new THREE.DirectionalLight(TUNE.keyColor, TUNE.key); key.castShadow = true;
   key.shadow.mapSize.set(4096, 4096); key.shadow.radius = TUNE.shadowSoft; key.shadow.blurSamples = 25; key.shadow.bias = -.0004; key.shadow.normalBias = .12;
+  key.shadow.intensity = TUNE.shadowDark;
   scene.add(key, key.target);
+  // (2026-11-16) the room behind the table: a cream wall a little behind its back edge, as in every sheet, so a view
+  // across the table ends on a lit wall instead of the floor's haze
+  const wall = __S.wall = new THREE.Mesh(new THREE.PlaneGeometry(40000, 12000), new THREE.MeshStandardMaterial({ color: P.wall, roughness: .96, metalness: 0, envMapIntensity: .8 }));
+  wall.position.set((TABLE.x0 + TABLE.x1) / 2, FLOOR + 6000, TABLE.z0 - 900); wall.receiveShadow = true; wall.userData.flat = true; wall.name = 'wall'; scene.add(wall);
   // __fit (the look's) moves a fill and a hemisphere too: here they are there and dark, the room is the ambient light
   scene.add(__S.fill = new THREE.DirectionalLight('#ffffff', 0));
   scene.add(__S.hemi = new THREE.HemisphereLight('#ffffff', '#ffffff', 0));
@@ -96,9 +120,42 @@ const __CAS_CHUNK = THREE.ShaderChunk.lights_fragment_begin.includes(__CAS_LINE)
 		  float inA = smoothstep( 0.0, 0.06, min( ce.x, ce.y ) ) * step( cc.z, 1.0 );
 		  float sA = ${__CAS_SH(0)}, sB = ${__CAS_SH(1)};
 		  directLight.color *= ( directLight.visible && receiveShadow ) ? mix( sB, sA, inA ) : 1.0; }
+		#elif UNROLLED_LOOP_INDEX == 1 && NUM_DIR_LIGHT_SHADOWS > 1
+		// (the wide map's own light is dark: its shadow is only read through light 0 above)
 		#else
 		${__CAS_LINE}
 		#endif`) : null;
+// ── the soft key (2026-11-16): the sheets' shadows are a big softbox's, soft and pale ──
+// three's PCF reads 5 taps a texel or two apart. Here: TUNE-sized penumbra (radius in texels set per frame from mm), 16
+// taps on a Vogel disk turned per pixel, and each tap compared at the receiver's own plane (its depth slope in the
+// light's view from screen derivatives), so a wide filter never shadows a flat surface by its own tilt.
+const __SOFT_PCF = `float getShadow( sampler2DShadow shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+		float shadow = 1.0;
+		shadowCoord.xyz /= shadowCoord.w;
+		shadowCoord.z += shadowBias;
+		vec3 rdx = dFdx( shadowCoord.xyz ), rdy = dFdy( shadowCoord.xyz );
+		float det = rdx.x * rdy.y - rdx.y * rdy.x;
+		vec2 dz = abs( det ) > 1e-16 ? vec2( rdy.y * rdx.z - rdx.y * rdy.z, rdx.x * rdy.z - rdy.x * rdx.z ) / det : vec2( 0.0 );
+		float g = length( dz ); if ( g > 2.5 ) { dz *= 2.5 / g; g = 2.5; }
+		bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
+		bool frustumTest = inFrustum && shadowCoord.z <= 1.0;
+		if ( frustumTest ) {
+			float radius = shadowRadius / shadowMapSize.x;
+			float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;
+			float s = 0.0;
+			for ( int i = 0; i < 16; i ++ ) {
+				vec2 o = vogelDiskSample( i, 16, phi ) * radius;
+				s += texture( shadowMap, vec3( shadowCoord.xy + o, shadowCoord.z + dot( o, dz ) - .06 * g * length( o ) ) );
+			}
+			shadow = s / 16.0;
+		}
+		return mix( 1.0, shadow, shadowIntensity );
+	}
+	`;
+const __SOFT_PARS = (() => {
+  const src = THREE.ShaderChunk.shadowmap_pars_fragment, a = src.indexOf('float getShadow( sampler2DShadow shadowMap'), b = src.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', a);
+  return a > 0 && b > a ? src.slice(0, a) + __SOFT_PCF + src.slice(b) : null;
+})();
 function __casMaterials(scene) {
   if (!__CAS_CHUNK) return;
   scene.traverse(o => {
@@ -107,8 +164,12 @@ function __casMaterials(scene) {
       if (!m || m.isShaderMaterial || __CAS.seen.has(m)) continue;
       __CAS.seen.add(m);
       const was = m.onBeforeCompile, key = m.customProgramCacheKey;
-      m.onBeforeCompile = function (sh, r) { was?.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', __CAS_CHUNK); };
-      m.customProgramCacheKey = function () { return (key ? key.call(this) : '') + '|cas2'; };
+      m.onBeforeCompile = function (sh, r) {
+        was?.call(this, sh, r);
+        sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', __CAS_CHUNK);
+        if (__SOFT_PARS) sh.fragmentShader = sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', __SOFT_PARS);
+      };
+      m.customProgramCacheKey = function () { return (key ? key.call(this) : '') + '|cas3'; };
       m.needsUpdate = true;
     }
   });
@@ -144,8 +205,11 @@ function __wideShadow(scene, camera, half) {
   const size = Math.max(x1 - x0, y1 - y0, 2 * half), R = size * 1.5 + 1500, s = w.shadow.camera;
   w.position.set(cx, 0, cz).addScaledVector(L, R); w.target.position.set(cx, 0, cz); w.target.updateMatrixWorld();
   s.left = x0; s.right = x1; s.top = y1; s.bottom = y0; s.near = Math.max(1, R - size - 1200); s.far = R + size; s.updateProjectionMatrix();
-  // as soft in the world as the sharp map's blur, at least two texels; the self-shadow offset grows with the texels
-  w.shadow.radius = Math.max(2, TUNE.shadowSoft * 2 * half / size);
+  // (2026-11-16) both maps blur by the same penumbra in mm (the soft key's), turned into each one's texels
+  const pen = (TUNE.penumbra ?? 12) + (TUNE.penumbraK ?? 0) * half;
+  __S.key.shadow.radius = Math.max(1.5, pen * __S.key.shadow.mapSize.x / (2 * half));
+  w.shadow.radius = Math.max(1.5, pen * w.shadow.mapSize.x / Math.max(1, (x1 - x0 + y1 - y0) / 2));
+  __S.key.shadow.intensity = w.shadow.intensity = TUNE.shadowDark ?? 1;
   w.shadow.normalBias = (TUNE.normalBias ?? .03) * Math.max(1, size / (2 * half));
   // PCF lets light through under a step where the receiver's lookup is pushed far along its normal: the sharp map
   // keeps a small push too
@@ -167,7 +231,8 @@ function render(renderer, scene, camera) {
   scene.traverse(o => {
     // (2026-11-16) many copies of one thing are culled by where their first copy stands: never cull them
     if (o.isInstancedMesh) o.frustumCulled = false;
-    if (!o.isMesh || o === __S.floor) return; for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m && !__B.seen.has(m)) { __B.seen.add(m); m.envMapIntensity = 1; }
+    // (2026-11-16) metals see more of it (gold reads as gold only by what it reflects: the sheets' coins and contacts)
+    if (!o.isMesh || o === __S.floor) return; for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m && !__B.seen.has(m)) { __B.seen.add(m); m.envMapIntensity = m.userData.env ?? (m.metalness > .6 ? 1.7 : 1); }
   });
   // the haze far off from how far the camera stands from what it looks at; the focus on what it looks at (its orbit's
   // target, times TUNE.focusK), or, with no target, where the frame's lower third (TUNE.focusY) meets the paper; kept
@@ -205,6 +270,7 @@ function render(renderer, scene, camera) {
   const u = __B.dof.uniforms; u.focus.value = focus; u.aperture.value = TUNE.aperture * Math.min(1, Math.pow(650 / focus, 1.6)); u.maxblur.value = TUNE.maxBlur; __B.dof.enabled = TUNE.dof > 0;
   __B.bloom.strength = TUNE.bloom; __B.bloom.radius = TUNE.bloomRadius; __B.bloom.threshold = TUNE.bloomThreshold; __B.bloom.enabled = TUNE.bloom > 0;
   const vu = __B.vig.uniforms; vu.strength.value = TUNE.vignette; vu.tint.value.set(TUNE.vignetteColor); vu.center.value.set(TUNE.vignetteX, TUNE.vignetteY); vu.aspect.value = size.x / size.y;
+  vu.sat.value = TUNE.sat ?? 1; vu.lift.value = TUNE.lift ?? 0; vu.liftColor.value.set(TUNE.liftColor ?? '#000000');
   __B.comp.render();
 }
 
@@ -227,19 +293,33 @@ RAM.stick = (seed) => {
   return g;
 };
 // A wafer: a mirror-bright 300 mm silicon disc with its notch, printed (chips 0 → 1) with a grid of about a thousand dies.
+// (2026-11-16, the sheets' second pass) a patterned wafer reads as a grid of dark dies on silver, bright scribe lines
+// between them, a plain ring at its edge and the faint rainbow a patterned wafer throws back; a blank one is polished
+// silver
 RAM.waferTex = (chips) => DS.shared(`ramWaferTex${chips ? 1 : 0}`, () => {
   const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), R = N / 2;
-  const g = x.createRadialGradient(R * .8, R * .7, R * .1, R, R, R); g.addColorStop(0, '#f4f5f7'); g.addColorStop(.6, '#dfe2e7'); g.addColorStop(1, '#c6cbd3');
+  const g = x.createRadialGradient(R * .72, R * .62, R * .05, R, R, R); g.addColorStop(0, '#f3f5f8'); g.addColorStop(.55, '#d9dde4'); g.addColorStop(1, '#b9bfc9');
   x.fillStyle = g; x.beginPath(); x.arc(R, R, R, 0, 6.283); x.fill();
   if (chips) {
-    const n = 36, s = (N - 40) / n, r = DS.rng(11);
+    const n = 30, s = (N - 64) / n, r = DS.rng(11), o0 = 32;
+    x.save(); x.beginPath(); x.arc(R, R, R - 22, 0, 6.283); x.clip();
+    x.fillStyle = '#c9ced8'; x.fillRect(0, 0, N, N);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-      const cx = 20 + (i + .5) * s, cy = 20 + (j + .5) * s; if (Math.hypot(cx - R, cy - R) > R - 26) continue;
-      const v = r(); x.fillStyle = v > .5 ? '#c9ced8' : '#d5d9e1'; x.fillRect(20 + i * s + 1.5, 20 + j * s + 1.5, s - 3, s - 3);
-      x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(20 + i * s + 3, 20 + j * s + 3, s * .45, s * .2);
-      // the faint rainbow a patterned wafer throws back
-      x.fillStyle = `hsla(${(i * 9 + j * 5) % 360}, 60%, 70%, .14)`; x.fillRect(20 + i * s + 1.5, 20 + j * s + 1.5, s - 3, s - 3);
+      const X = o0 + i * s, Y = o0 + j * s;
+      // whole dies only (a few partial ones at the rim stay plain, as on a real wafer)
+      if ([[0, 0], [1, 0], [0, 1], [1, 1]].some(([a, b]) => Math.hypot(X + a * s - R, Y + b * s - R) > R - 26)) continue;
+      const v = r();
+      x.fillStyle = v > .5 ? '#56627a' : '#5d6982'; x.fillRect(X + 2, Y + 2, s - 4, s - 4);
+      x.fillStyle = '#46516a'; x.fillRect(X + s * .18, Y + s * .2, s * .64, s * .36);
+      x.fillStyle = '#7b879d'; x.fillRect(X + s * .18, Y + s * .64, s * .64, s * .1);
+      x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(X + 3, Y + 3, s * .5, s * .12);
     }
+    // the rainbow: a soft sweep of hues laid over the dies
+    x.globalCompositeOperation = 'soft-light';
+    const rb = x.createLinearGradient(0, 0, N, N);
+    ['#ff7a7a', '#ffd36b', '#7dffb0', '#6fd2ff', '#b48bff', '#ff7ad1'].forEach((c, i, a) => rb.addColorStop(i / (a.length - 1), c));
+    x.globalAlpha = .32; x.fillStyle = rb; x.fillRect(0, 0, N, N); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    x.restore();
   }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 });

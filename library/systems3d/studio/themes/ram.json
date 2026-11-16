@@ -22,25 +22,28 @@
       "inkFaint": { "color": "#a8916d" },
       "on": { "color": "coral.500", "material": "glow" },
       "onHot": { "color": "coral.300", "material": "glow" },
-      "memory": { "color": "cobalt.500" },
-      "boardMemory": { "color": "cobalt.500", "material": "pcb" },
+      "memory": { "color": "#2b4699" },
+      "boardMemory": { "color": "#2b4699", "material": "pcb" },
       "bit1": { "color": "cyan.400", "material": "glow" },
       "bit0": { "color": "graphite.800" },
       "contact": { "color": "gold.400", "material": "gold" },
       "ai": { "color": "coral.500" },
       "loss": { "color": "coral.600" },
-      "money": { "color": "#d4aa65", "material": "gold" },
+      "money": { "color": "#e6bb66", "material": "gold" },
+      "tagPaper": { "color": "#f4efe4", "material": "ceramic" },
       "heat": { "color": "amber.500", "material": "glow" },
       "tech": { "color": "cyan.400", "material": "glow" },
       "dim": { "color": "dim.500" },
       "highlighter": { "color": "ochre.500" },
       "blueprint": { "color": "#ebdbb8" },
       "darkroom": { "color": "night.900" },
-      "oven": { "color": "#3a3d43", "material": "satinDark" },
+      "oven": { "color": "#3b3a38", "material": "powder" },
       "plinth": { "color": "#ece3cf", "material": "ceramic" },
+      "oldChip": { "color": "#2d2c2e", "material": "epoxy" },
       "pale": { "color": "#efe7d8" }
     },
+    "material": { "ceramic": { "rough": 0.84, "env": 0.45 }, "powder": { "kind": "physical", "rough": 0.6, "metal": 0.06, "clearcoat": 0.14, "clearcoatRough": 0.5, "env": 1.1 } },
     "type": { "font": "barlow" },
-    "light": { "keyYaw": -100, "keyPitch": 38, "key": 3.2, "keyColor": "#fffbf4", "room": "#f6ead8", "roomK": 0.6, "paper": "#e4d5b8" }
+    "light": { "keyYaw": -38, "keyPitch": 52, "key": 2.6, "keyColor": "#fffbf4", "room": "#f6ead8", "roomK": 0.6, "paper": "#e4d5b8" }
   }
 }

@@ -22,8 +22,8 @@ function build(p) {
   const max = Math.max(1, Number(p.max) || 40), o = new THREE.Group(), R = 20, H = 3.4;
   const geo = DS.shared('coinGeo', () => new THREE.CylinderGeometry(R, R, H, 64, 1).translate(0, H / 2, 0));
   const base = DS.color('money');
-  const side = new THREE.MeshStandardMaterial({ color: base, metalness: .9, roughness: .32, bumpMap: __edgeTex(), bumpScale: .9, envMapIntensity: 1.5 });
-  const face = new THREE.MeshStandardMaterial({ color: base, metalness: .9, roughness: .26, bumpMap: __coinTex(), bumpScale: 1.4, envMapIntensity: 1.5 });
+  const side = new THREE.MeshStandardMaterial({ color: base, metalness: .95, roughness: .22, bumpMap: __edgeTex(), bumpScale: 1.1, envMapIntensity: 1.5 });
+  const face = new THREE.MeshStandardMaterial({ color: base, metalness: .95, roughness: .16, bumpMap: __coinTex(), bumpScale: 1.6, envMapIntensity: 1.5 });
   const im = new THREE.InstancedMesh(geo, [side, face, face], max); im.castShadow = true; im.receiveShadow = true; im.count = 0;
   o.add(DS.named(im, 'coins'));
   const one = new THREE.Mesh(geo, [side, face, face]); one.castShadow = true; one.visible = false; o.add(DS.named(one, 'coin-dropping'));

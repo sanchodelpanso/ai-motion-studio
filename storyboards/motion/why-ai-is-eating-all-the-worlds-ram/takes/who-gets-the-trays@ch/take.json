@@ -16,8 +16,8 @@
   {"ch":{},"id":"sold-out","type":"highlight","about":"SK Hynix: sold out through 2029.","at":{"x":1870,"y":0,"z":-190,"rot":-1.79},"params":{"text":"SOLD OUT THROUGH 2029","px":24}},
   {"ch":{},"id":"filing","type":"filing","about":"Anthropic's S-1.","at":{"x":2600,"y":0.5,"z":140,"rot":-0.15}},
   {"ch":{},"id":"flap-s1","type":"flap","about":"The filing’s date.","at":{"x":2800,"y":0,"z":220,"rot":-0.2},"params":{"h":22,"readings":[{"t":["S-1","26 OCT 2026"]}]}},
-  {"ch":{},"id":"photo-altman","type":"photo","about":"Sam Altman, 2019: a print standing by the PC.","at":{"x":-1530,"y":0,"z":710,"rot":0.25},"params":{"photo":"sam-altman-2019","w":200,"ratio":1,"caption":"2019 · TECHCRUNCH · CC BY 2.0"}},
-  {"ch":{},"id":"label-altman","type":"label","about":"Sam Altman named.","at":{"x":-1670,"y":330,"z":740},"params":{"text":"SAM ALTMAN","sub":"OPENAI","logo":"openai-logo","to":[120,-90,-20],"px":26}},
+  {"ch":{},"id":"photo-altman","type":"photo","about":"Sam Altman, 2019: a print standing by the PC.","at":{"x":-1530,"y":0,"z":710,"rot":0.25},"params":{"photo":"sam-altman-2019","cut":"sam-altman-2019-cutout","w":200,"ratio":0.978,"caption":"2019 · TECHCRUNCH · CC BY 2.0"}},
+  {"ch":{},"id":"label-altman","type":"label","about":"Sam Altman named.","at":{"x":-1670,"y":260,"z":730},"params":{"text":"SAM ALTMAN","sub":"OPENAI","logo":"openai-logo","to":[126,-102,-36],"px":26}},
   {"ch":{},"id":"flap-podcast","type":"flap","about":"The podcast and its date.","at":{"x":-1550,"y":0,"z":900,"rot":0.2},"params":{"h":22,"readings":[{"t":["29 OCT","2026"],"head":"CHEEKY PINT"}]}},
   {"ch":{},"id":"quote","type":"quote","about":"Altman's words, exactly.","at":{"x":-1310,"y":0,"z":860,"rot":0.12},"params":{"lines":["quite terrible","5% of the time"],"w":280}},
   {"ch":{},"id":"gauge-pc","type":"gauge","about":"The PC's memory: used 5% of the time.","at":{"x":-1080,"y":0,"z":760,"rot":-0.15},"params":{"r":56,"show":"5%"}},
@@ -29,7 +29,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794818631606,
+  "at": 1794824848632,
   "notes": "Chapter 5 (The choice) by hand (scripts/ram-takes.mjs): one buyer and fourteen contracts from the oven door, the S-1, Altman’s words and the two gauges, Crucial’s box leaving its shelf."
  },
  "span": ["who-gets-the-trays","the-filing","altman","the-trays-move"]
