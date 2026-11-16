@@ -40,13 +40,16 @@ function build(p) {
       // the slots (four places for the tiles), the cells, 42 and the tick
       for (let i = 0; i < 4; i++) { c.strokeStyle = '#4a4e55'; c.lineWidth = 1.2; rr(c, 18 + i * 34, 40, 30, 46, 4); c.stroke(); }
       const b = String(bits || '11010001'); for (let j = 0; j < 8; j++) { const on = __btC((s.f || 0) * 8 - j); if (on <= 0) continue; c.globalAlpha = on; c.fillStyle = b[j] === '1' ? __btK.ON : '#3a3d42'; rr(c, 162 + j * 14.5, 44, 11, 11, 2); c.fill(); c.globalAlpha = 1; }
+      if ((s.dim || 0) > .01) { /* (drawn last below) */ }
       if ((s.v || 0) > .01) { c.globalAlpha = s.v; c.fillStyle = __btK.LT; rr(c, 162, 64, 64, 26, 5); c.fill(); txt(c, '42', 194, 78, 18, { font: 'mono', weight: 700, col: __btK.INK, align: 'center', base: 'middle' });
         c.strokeStyle = __btK.GRN; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(240, 77); c.lineTo(248, 85); c.lineTo(264, 67); c.stroke(); c.globalAlpha = 1; }
+      if ((s.dim || 0) > .01) { c.fillStyle = `rgba(14,15,17,${.72 * s.dim})`; c.fillRect(0, 0, W, D); }
     }, { ppu: 8, lit: false, state: {} }); face.position.y = 10.1; face.material.depthWrite = false; o.add(face);
     o.traverse(m => { if (m.isMesh && !m.userData.flat) { m.castShadow = true; m.receiveShadow = true; } });
     // its copies of the tiles: small, standing in its slots once landed
     const copies = words.map(wd => { const t = __btTile(wd, .27); t.rotation.y = Math.PI / 2; t.visible = false; g.add(t); return t; });
-    return { o, face, copies, x, z };
+    const strike = new THREE.Mesh(new THREE.BoxGeometry(__btRW * 1.02, 3, 12), mat('#0b0c0e')); strike.rotation.y = -.32; strike.position.y = 12; strike.visible = false; o.add(strike);
+    return { o, face, copies, x, z, strike };
   });
   // the small chips and their ticks
   const minis = Array.isArray(p.minis) ? p.minis : [];
@@ -75,7 +78,8 @@ function update(g, p, ch) {
     const r = C(ride - i), t = C(turn - i);
     // the copies: from the tray's places to this runtime's slots, one after another
     R.copies.forEach((cp, j) => { const kk = E(W(r, j * .15, .55 + j * .15)); cp.visible = kk > .002; if (!cp.visible) return; const [sx, sz] = [U.tiles[j].x, U.tiles[j].z], [rx, rz] = __btRSlot(j); const tx = R.x + rx, tz = R.z + 8; cp.position.set(sx + (tx - sx) * kk, 3 + 14 * Math.sin(Math.PI * kk) + 10 * kk, sz + (tz - sz) * kk); cp.scale.setScalar(1 + (1 / .27 - 1) * 0 ); });
-    reink(R.face, { f: Q(W(t, 0, .6)), v: Q(W(t, .65, 1)) });
+    const off = C(ch.off ?? 0); R.strike.visible = off > .01; R.strike.scale.x = Math.max(.01, E(off));
+    reink(R.face, { f: Q(W(t, 0, .6)), v: Q(W(t, .65, 1)), dim: Q(off) });
   });
   U.minis.forEach((M, k) => {
     const m = C(more - k), rise = E(W(m, 0, .3)); M.o.visible = m > .002; M.o.position.y = -14 * (1 - rise); M.o.scale.setScalar(Math.max(.001, rise));

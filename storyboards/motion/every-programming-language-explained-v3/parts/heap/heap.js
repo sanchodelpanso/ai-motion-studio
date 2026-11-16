@@ -93,6 +93,7 @@ function build(p) {
     const gc = ink(30, 16, (cc, W, D) => txt(cc, 'GC', W / 2, D / 2 + 1, 12, { font: 'cond', weight: 800, col: '#c9ccd2', align: 'center', base: 'middle', track: .2 }), { ppu: 10, lit: false, state: 1 }); gc.position.y = 12.1; gc.material.depthWrite = false; pk.add(gc);
     pk.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = true; });
     U.dock = [0, -d / 2 - 36];
+    U.pstrike = new THREE.Mesh(new THREE.BoxGeometry(70, 3, 9), mat('#0b0c0e')); U.pstrike.rotation.y = -.5; U.pstrike.position.y = 13.5; U.pstrike.visible = false; pk.add(U.pstrike);
   }
   // the new object (lands on fresh)
   if (Array.isArray(p.fresh)) { const [x, z] = ctr(p.fresh[0], p.fresh[1]), o = new THREE.Group(); o.position.set(x, 2.4, z); const body = rbox(76, 12, 50, __hpK.OBJ, { r: 6, bevel: 1, side: __hpK.OBJS }); o.add(body); const top = ink(70, 44, (cc, W) => { txt(cc, 'Video', 6, 13, 11, { font: 'cond', weight: 800, col: __hpK.SOFT, base: 'middle', track: .12 }); txt(cc, '0', W - 6, 31, 16, { font: 'mono', weight: 700, col: __hpK.INK, align: 'right', base: 'middle' }); }, { ppu: 10, state: 1 }); top.position.y = 12.1; top.material.depthWrite = false; o.add(top); o.visible = false; o.traverse(m => { if (m.isMesh && !m.userData.flat) m.castShadow = true; }); g.add(o); U.freshO = { o, x, z }; }
@@ -139,7 +140,7 @@ function update(g, p, ch) {
   // USED grows first, then ROOM to twice it
   reink(U.gauge, { a: Q(W(gauge, 0, .1)), k1: Q(E(W(gauge, .05, .45))), k2: Q(E(W(gauge, .5, 1))), used: .5 });
   // the puck: woken (lens bright, lifted), moving, turned toward where it goes
-  if (U.puck) { U.puck.position.set(puckAt[0], 1 + 3 * wake, puckAt[1]); U.lens.material.opacity = .25 + .75 * wake; U.puck.visible = on > .5;
+  if (U.puck) { U.puck.position.set(puckAt[0], 1 + 3 * wake, puckAt[1]); const dk = C(ch.dark ?? 0); U.lens.material.opacity = (.25 + .75 * wake) * (1 - .9 * dk); U.puck.visible = on > .5; U.pstrike.visible = dk > .01; U.pstrike.scale.x = Math.max(.01, E(dk));
     if (sweep > 0 && sweep < 1) { const A = path[leg], B = path[leg + 1]; U.puck.rotation.y = Math.atan2(B[0] - A[0], B[1] - A[1]); } else if (tryb > 0 && tryb < 1) U.puck.rotation.y = tryb < .5 ? 0 : tryb < .8 ? Math.PI * E((tryb - .5) / .3) : Math.PI * (1 - E((tryb - .8) / .2)); else U.puck.rotation.y = 0; }
   if (U.freshO) { const k = E(fresh); U.freshO.o.visible = fresh > .002; U.freshO.o.position.y = 2.4 + (1 - k) * 60; }
   if (U.swift) U.objs.forEach(O => { if (O.clip) reink(O.clip.userData.face, { v: Math.round(ch.count ?? 0) }); });

@@ -133,6 +133,11 @@
    "kind": "progress",
    "default": 0,
    "about": "0 \u2192 1 the collector makes one small loop out from its dock and back (looking after the room)"
+  },
+  "dark": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the collector goes dark: its lens out, a dark strike across it"
   }
  },
  "code": {

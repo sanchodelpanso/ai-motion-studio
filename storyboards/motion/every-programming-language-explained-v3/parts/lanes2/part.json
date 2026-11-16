@@ -1,0 +1,22 @@
+{
+ "$name": "lanes2",
+ "about": "Two cores, one count, on a time line (2026-11-16 rebuild, chapter 6): CORE 1 and CORE 2 as lanes, the count's box between them, the one line both run over them; READ, ADD and WRITE tiles land in both lanes on the same ticks (41, 42, 42), the box takes 42 twice; two like dots, one gone grey, TAPS 2 · LIKES +1. Mode speed: three lanes (C++, Rust, Java) racing to a finish line, Java's bar holding still in a grey GC pause.",
+ "size": [820, 380],
+ "params": {
+  "mode": {"kind": "text", "default": "datarace", "about": "datarace or speed"},
+  "code": {"kind": "text", "default": "likes = likes + 1;", "about": "the line over the lanes"},
+  "cols": {"kind": "list", "default": ["#ff6a3d", "#3a72d8"], "about": "the two cores' colours"},
+  "lanes": {"kind": "list", "default": [], "about": "(speed) [[name, logo, finish, pause], …]"}
+ },
+ "channels": {
+  "on": {"kind": "progress", "default": 1, "about": "0 → 1 the lanes come up"},
+  "read": {"kind": "progress", "default": 0, "about": "0 → 1 the box lights both lanes and a READ 41 tile lands in each"},
+  "add": {"kind": "progress", "default": 0, "about": "0 → 1 ADD 42 tiles land in both lanes"},
+  "write": {"kind": "number", "default": 0, "about": "0 → 1 lane 1's WRITE 42 lands and the box takes 42; 1 → 2 lane 2's, 42 again"},
+  "dots": {"kind": "progress", "default": 0, "about": "0 → 1 a like dot at each lane's start (two taps)"},
+  "lost": {"kind": "progress", "default": 0, "about": "0 → 1 TAPS 2 · LIKES +1 in red; one dot gone grey"},
+  "run": {"kind": "number", "default": 0, "about": "(speed) 0 → 1 the race: C++ and Rust reach the finish at 1, Java later"}
+ },
+ "code": {"file": "parts/lanes2/lanes2.js"},
+ "made": {"by": "hand", "at": 1794818400000}
+}

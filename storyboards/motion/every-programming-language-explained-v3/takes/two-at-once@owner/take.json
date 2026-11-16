@@ -1,0 +1,498 @@
+{
+ "$name": "two-at-once@owner",
+ "scene": "two-at-once",
+ "length": 82.308,
+ "dim": "3d",
+ "span": [
+  "two-at-once",
+  "one-owner",
+  "readers-or-writer",
+  "the-examiner"
+ ],
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "Chapter 6: the stack, the dark runtime, two cores racing, the Rust desk (ownership, borrows, lifetimes, builds), the race, the stack.",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     159,
+     185,
+     -137,
+     75,
+     28,
+     1550,
+     14
+    ]
+   }
+  },
+  {
+   "id": "race",
+   "type": "lanes2",
+   "about": "Two cores, one count: a data race on a time line.",
+   "at": {
+    "x": 1420,
+    "y": 0,
+    "z": 425,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "datarace",
+    "code": "likes = likes + 1;"
+   }
+  },
+  {
+   "id": "t-race",
+   "type": "callout",
+   "about": "That is a data race.",
+   "at": {
+    "x": 1225,
+    "y": 40,
+    "z": 610,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "Data race",
+    "word2": "",
+    "w": 150,
+    "d": 34,
+    "px": 30,
+    "to": [
+     -55,
+     -40,
+     -150
+    ]
+   }
+  },
+  {
+   "id": "t-rust",
+   "type": "callout",
+   "about": "Rust, 2015.",
+   "at": {
+    "x": -1250,
+    "y": 60,
+    "z": 70,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "rust-logo",
+    "lw": 1,
+    "word": "Rust",
+    "word2": "",
+    "w": 130,
+    "d": 40,
+    "px": 30,
+    "to": [
+     -150,
+     -60,
+     70
+    ],
+    "sub": "2015"
+   }
+  },
+  {
+   "id": "rcard",
+   "type": "srccard",
+   "about": "The Rust card: ownership, two spawns, a note that outlives its locker, the fix.",
+   "at": {
+    "x": -1250,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "rust-logo",
+    "lang": "Rust",
+    "pages": [
+     [
+      "fn tap() {",
+      "    let like = Like::new();",
+      "    save(like);",
+      "    show(like);",
+      "}"
+     ],
+     [
+      "let mut likes = 41;",
+      "spawn(|| likes += 1);",
+      "spawn(|| likes += 1);"
+     ],
+     [
+      "let note;",
+      "{",
+      "    let like = Like::new();",
+      "    note = &like;",
+      "}",
+      "show(note);"
+     ],
+     [
+      "fn tap() {",
+      "    let like = Like::new();",
+      "    show(&like);",
+      "    save(like);",
+      "}"
+     ]
+    ],
+    "size": 21,
+    "from": [
+     -560,
+     0
+    ],
+    "strikes": [
+     [
+      0,
+      3
+     ]
+    ],
+    "msgs": [
+     [
+      "error[E0382]: use of moved value: `like`",
+      "bad",
+      3,
+      9,
+      4
+     ],
+     [
+      "error[E0499]: cannot borrow `likes` as mutable twice",
+      "bad",
+      2,
+      0,
+      5
+     ],
+     [
+      "error[E0597]: `like` does not live long enough",
+      "bad",
+      3,
+      11,
+      5
+     ]
+    ],
+    "spans": [
+     [
+      2,
+      3,
+      11,
+      5,
+      "hi"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gate",
+   "type": "rustgate",
+   "about": "The compiler's check stage, on its front.",
+   "at": {
+    "x": -820,
+    "y": 0,
+    "z": 520,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "own",
+   "type": "rustdesk",
+   "about": "tap and save as trays; the like's box and its OWNER clip.",
+   "at": {
+    "x": -1250,
+    "y": 0,
+    "z": 620,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "trays": [
+     [
+      "tap",
+      -110,
+      0
+     ],
+     [
+      "save",
+      110,
+      0
+     ]
+    ],
+    "box": 0,
+    "to": 1,
+    "name": "like"
+   }
+  },
+  {
+   "id": "brw",
+   "type": "rustdesk",
+   "about": "The count's box and three functions borrowing it.",
+   "at": {
+    "x": -1860,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "trays": [
+     [
+      "main",
+      0,
+      0
+     ],
+     [
+      "show",
+      -190,
+      25
+     ],
+     [
+      "count",
+      190,
+      25
+     ],
+     [
+      "log",
+      0,
+      150
+     ]
+    ],
+    "box": 0,
+    "to": 0,
+    "readers": [
+     1,
+     2,
+     3
+    ],
+    "writer": 2,
+    "blocked": 3
+   }
+  },
+  {
+   "id": "life",
+   "type": "lifebars",
+   "about": "The locker's life and the note's.",
+   "at": {
+    "x": -1840,
+    "y": 0,
+    "z": 650,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "blds",
+   "type": "builds",
+   "about": "Build after build until it passes.",
+   "at": {
+    "x": -1250,
+    "y": 0,
+    "z": 860,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "rows": [
+     [
+      "E0382",
+      "use of moved value"
+     ],
+     [
+      "E0499",
+      "two mutable borrows"
+     ],
+     [
+      "E0597",
+      "does not live long enough"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "speed",
+   "type": "lanes2",
+   "about": "C++, Rust and Java to the finish.",
+   "at": {
+    "x": -1350,
+    "y": 0,
+    "z": 1150,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "mode": "speed",
+    "lanes": [
+     [
+      "C++",
+      "c-logo",
+      1,
+      0
+     ],
+     [
+      "Rust",
+      "rust-logo",
+      1,
+      0
+     ],
+     [
+      "Java",
+      "java-logo",
+      1.18,
+      0.14
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bars",
+   "type": "bigbars",
+   "about": "Android's memory-safety bugs: 76% in 2019, 24% in 2024.",
+   "at": {
+    "x": -880,
+    "y": 0,
+    "z": 860,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "rust-card",
+   "type": "stackcard",
+   "about": "Rust's card on the stack.",
+   "at": {
+    "x": 60,
+    "y": 235,
+    "z": -260,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "rust-logo",
+    "lw": 1,
+    "word": "Rust",
+    "gives": "Safe at C++ speed",
+    "costs": "A strict compiler",
+    "w": 320,
+    "d": 96,
+    "to": [
+     82.4,
+     -185,
+     136
+    ],
+    "px": 44
+   }
+  }
+ ],
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
+ "clips": {
+  "$scenes": [
+   {
+    "scene": "two-at-once",
+    "at": 0,
+    "file": "clips/01-two-at-once.jsonl"
+   },
+   {
+    "scene": "one-owner",
+    "at": 20.704,
+    "file": "clips/02-one-owner.jsonl"
+   },
+   {
+    "scene": "readers-or-writer",
+    "at": 42.482,
+    "file": "clips/03-readers-or-writer.jsonl"
+   },
+   {
+    "scene": "the-examiner",
+    "at": 60.439,
+    "file": "clips/04-the-examiner.jsonl"
+   }
+  ]
+ },
+ "carry": {
+  "from": "bytecode@managed",
+  "ids": [
+   "tower",
+   "phone",
+   "mg-card",
+   "memcore",
+   "gates",
+   "cpu2",
+   "compiler",
+   "same",
+   "stencil",
+   "lists",
+   "dc",
+   "dev-chrome",
+   "dev-unreal",
+   "dev-yt",
+   "lid-arm",
+   "lid-x86",
+   "bc",
+   "heap",
+   "heap2",
+   "jcard",
+   "swcard",
+   "gocard",
+   "tasks",
+   "req"
+  ],
+  "params": {
+   "lid-arm": {
+    "coreCols": [
+     "#ff6a3d",
+     "#3a72d8",
+     "#ff6a3d",
+     "#ff6a3d"
+    ]
+   }
+  }
+ },
+ "made": "by hand: chapter 6 (Rust) as one shot from chapter 5's last frame: the runtime goes dark, two cores race on a time line, the Rust desk (ownership, borrows, lifetimes, builds), the race, Android's bars (2026-11-16)"
+}

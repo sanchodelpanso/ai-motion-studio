@@ -51,6 +51,11 @@
    "kind": "number",
    "default": 0,
    "about": "0 \u2192 M small chip k rises, takes the tiles, is ticked"
+  },
+  "off": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the runtimes go dark: a dark strike across each, its face dimmed"
   }
  },
  "code": {

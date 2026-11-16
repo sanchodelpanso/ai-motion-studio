@@ -147,3 +147,37 @@ Checks: still time 13–37% per scene, longest 2.0 s; the cut from chapter 4 cle
 both into chapters not yet rebuilt); jumps: the flags are inside camera moves (the long trips lengthened to 3 s) and the
 lids' fall; frames at every beat looked at.
 Open: Minecraft has no logo in the board's assets, so its tag is the word alone.
+
+## Chapter 6, Rust (scenes 24–27): `two-at-once@owner`
+
+One shot from chapter 5's last frame. The race runs above the ARM chip; the Rust desk is new, left of the compiler
+where the C++ stage stood (the code card, the CHECK gate at the compiler's front, the function trays, the borrows, the
+lifetimes, the builds, the race, Android's bars).
+
+What it shows now:
+- Scene 24: the managed card goes; at the managed station both runtimes go dark (a strike across each) and the
+  collector's lens goes out; the ARM chip lights two core lamps, orange then blue; two lanes over time, CORE 1 and
+  CORE 2, the count's box between them (likes 41), `likes = likes + 1;` over both; READ 41 lands in both lanes on the
+  same tick, ADD 42 in both, WRITE 42, the box takes 42, then 42 again; two like dots at the lanes' start, TAPS 2 /
+  LIKES +1 in red, one dot grey; a DATA RACE tag.
+- Scene 25: Rust's tag (2015); the Rust card types `fn tap()` with `save(like); show(like);`; the CHECK gate rises
+  at the compiler's front on "one law inside the compiler"; trays `fn tap` and `fn save`, the like's box with an
+  OWNER clip in tap's; `save(like)` runs and the box rides into save's tray, the name `like` under tap's goes grey and
+  struck; `show(like)` is struck with `error[E0382]: use of moved value: \`like\`` and a caret under the word; at
+  save's closing brace `drop(like)` is stamped and the box is cleared.
+- Scene 26: the count's box and three trays round it: one `&likes` note, then three at once (blue); they let go, one
+  `&mut likes` (orange) alone; a reader reaching in stops short at a red cross. The card turns to two `spawn` lines:
+  `error[E0499]`, the caret on the second, the gate's shutter drops red; then a note that outlives its locker: the
+  LOCKER and NOTE bars, the note's overrun red (OUTLIVES, past FREED), `error[E0597]: \`like\` does not live long
+  enough`; a program slip stops at the shut gate and `&like` is outlined.
+- Scene 27: BUILD 1, 2, 3 fail with their error codes; the fixed code (`show(&like); save(like);`), the three turn
+  green, BUILD 4 PASSED; the gate opens green, the slip passes, the same cells ride out; C++ and Rust reach the
+  finish together, Java behind with a GC pause in its bar; Android's bars 76% (2019) and 24% (2024) with Android,
+  Linux and Windows; the Rust card on the stack (the C / C++ / Rust floor ringed).
+
+Built for it: `lanes2` (the data race, and the three-lane race), `rustdesk` (trays, OWNER clip, move, drop, borrow
+notes), `lifebars`, `builds`; the runtimes' `off` and the collector's `dark`. One paraphrase: E0499's message is
+shortened to "cannot borrow `likes` as mutable twice" (rustc says "more than once at a time") to keep the card narrow.
+
+Checks: still time 34–42% per scene (many short pauses), longest 1.7 s; the cut from chapter 5 clean; jumps: every
+flag inside a camera move; frames at every beat looked at.

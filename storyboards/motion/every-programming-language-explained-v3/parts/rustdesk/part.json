@@ -1,0 +1,26 @@
+{
+ "$name": "rustdesk",
+ "about": "Rust's rules on the desk (2026-11-16 rebuild, chapter 6): functions as shallow trays; the like's box with an OWNER clip moves into the next tray when passed on, the old name grey and struck; drop(like) stamped at the end of the owner's block and the box cleared. Borrowing: blue reader notes (&likes, many at once) or one orange writer (&mut likes, alone); a reader reaching in while the writer holds stops at a red cross.",
+ "size": [500, 300],
+ "params": {
+  "trays": {"kind": "list", "default": [["tap", -110, 0], ["save", 110, 0]], "about": "[[name, x, z], …]"},
+  "box": {"kind": "number", "default": 0, "about": "the tray the box starts in"},
+  "to": {"kind": "number", "default": 1, "about": "the tray it moves to"},
+  "name": {"kind": "text", "default": "", "about": "the name under the box's first place"},
+  "readers": {"kind": "list", "default": [], "about": "the trays whose reader notes attach"},
+  "writer": {"kind": "number", "default": null, "about": "the tray whose writer note attaches"},
+  "blocked": {"kind": "number", "default": null, "about": "the tray whose reader is stopped"}
+ },
+ "channels": {
+  "on": {"kind": "progress", "default": 1}, "box": {"kind": "progress", "default": 1, "about": "0 → 1 the box with its OWNER clip lands"},
+  "move": {"kind": "progress", "default": 0, "about": "0 → 1 the box, clip and all, rides into the next tray"},
+  "dead": {"kind": "progress", "default": 0, "about": "0 → 1 the old name goes grey and is struck"},
+  "drop": {"kind": "progress", "default": 0, "about": "0 → 1 drop(like) is stamped and the box cleared"},
+  "readers": {"kind": "number", "default": 0, "about": "0 → n reader notes attach in turn"},
+  "rel": {"kind": "progress", "default": 0, "about": "0 → 1 the readers let go"},
+  "writer": {"kind": "progress", "default": 0, "about": "0 → 1 the writer's note attaches"},
+  "blocked": {"kind": "progress", "default": 0, "about": "0 → 1 a reader reaches in and stops short at a red cross"}
+ },
+ "code": {"file": "parts/rustdesk/rustdesk.js"},
+ "made": {"by": "hand", "at": 1794819000000}
+}
