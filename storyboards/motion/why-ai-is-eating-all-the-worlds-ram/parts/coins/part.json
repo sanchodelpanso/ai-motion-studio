@@ -1,0 +1,17 @@
+{
+ "$name": "coins",
+ "about": "Gold coins (40 mm, reeded edge, embossed $): a stack, or a row lying side by side (sheet B3–B4).",
+ "size": [40,40],
+ "params": {
+  "layout": {"kind":"text","default":"stack","about":"stack | row"},
+  "max": {"kind":"number","default":40,"about":"how many it holds"},
+  "gapX": {"kind":"number","default":46,"about":"a row's spacing"},
+  "outN": {"kind":"number","default":2,"about":"how many of a row's last coins leave"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":0,"about":"how many coins (the next one dropping in between)"},
+  "out": {"kind":"number","default":0,"about":"the row's last coins slide away, 0 → 1"}
+ },
+ "code": {"file":"parts/coins/coins.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

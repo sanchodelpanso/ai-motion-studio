@@ -499,7 +499,8 @@ S('as-is-tradition', 'As is tradition', 'Tradition', 'close', {
 });
 
 // ───────────────────────────── the board ─────────────────────────────
-// The creator's pace for this video (2026-11-16): 170–175 words a minute, Kokoro af_heart at speed 1.0 (174 on v3).
+// The creator's pace for this video (2026-11-16): 170–175 words a minute. Kokoro af_heart at speed 1.0 gave 168 here
+// with the pauses (174 on v3); 1.03 lands in the range.
 const { scenes: built, words, duration } = buildScenes(scenes, { wpm: 174 });
 const doc = {
   version: 1, id: ID, plan: 'graph', approach: 'full-3d',
@@ -625,7 +626,7 @@ const doc = {
       { statement: 'New memory fabs cost roughly $20 billion each and start up between 2027 and 2029 (Micron Idaho mid-2027, Samsung P5 June 2028, SK Hynix Yongin and Cheongju 2027–2029); their most advanced layers need EUV machines from ASML.', source: 'Korea JoongAng Daily; industry reports', status: 'checked' },
     ],
   },
-  voice: { engine: 'kokoro', source: 'narration', script: '', voice: 'af_heart', speed: 1.0 },
+  voice: { engine: 'kokoro', source: 'narration', script: '', voice: 'af_heart', speed: 1.03 },
 };
 
 await importBoard(doc, CHAPTERS, words);

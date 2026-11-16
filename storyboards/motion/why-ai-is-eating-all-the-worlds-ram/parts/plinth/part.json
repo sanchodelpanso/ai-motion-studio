@@ -1,0 +1,9 @@
+{
+ "$name": "plinth",
+ "about": "Intel's cream pedestal (sheet A1), Intel's logo cut into its front; its cap's front-right corner breaks off into pieces when the slab lands.",
+ "size": [270,270],
+ "params": {"logo":{"kind":"text","default":"intel-logo","about":"the logo asset"}},
+ "channels": {"crack":{"kind":"number","default":0,"about":"the corner breaking away, 0 → 1"}},
+ "code": {"file":"parts/plinth/plinth.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

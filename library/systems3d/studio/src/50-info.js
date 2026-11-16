@@ -30,11 +30,16 @@ function __tagFace(c, cw, cd, q, grey) {
   const tw = Math.max(word ? DS.textWidth(word, T1) : 0, sub ? DS.textWidth(sub, T2) : 0);
   const logoW = q.logo ? LH * (q.logoW ?? 1) : 0, inner = logoW + (logoW && word ? GAP : 0) + tw;
   const bw = Math.min(cw - 1, Math.max(H2, inner + 2 * PAD)), x0 = (cw - bw) / 2, y0 = (cd - H2) / 2;
-  DS.tagDraw(c, x0, y0, bw, H2, { grey });
+  // style 'ink' (the RAM video's sheets, 2026-11-16): no box, only the words and their leader, a soft paper glow behind
+  // the words so they read over a busy picture
+  if (q.style === 'ink') { c.save(); c.shadowColor = 'rgba(244,236,220,.9)'; c.shadowBlur = BH * .35; c.fillStyle = 'rgba(244,236,220,.0)'; c.fillRect(x0, y0, bw, H2); c.restore(); }
+  else DS.tagDraw(c, x0, y0, bw, H2, { grey });
   let x = x0 + (bw - inner) / 2;
   if (q.logo) {
     if (typeof q.logo === 'function') q.logo(c, x, (cd - LH) / 2, logoW, LH, grey);
     else if (typeof logo === 'function') logo(c, q.logo, x, (cd - LH) / 2, logoW, LH, grey ? DS.color('inkFaint') : undefined);
+    // a board asset by id, when the look has no logo() of its own (70-paper.js)
+    else if (DS.logo) DS.logo(c, q.logo, x, (cd - LH) / 2, logoW, LH, grey ? { tint: 'inkFaint' } : undefined);
     x += logoW + GAP;
   }
   const col = grey ? 'inkFaint' : 'ink';
@@ -68,7 +73,7 @@ DS.tag = (o) => {
   const q = o || {}, g = new THREE.Group(), world = q.mount === 'world';
   const d = 24, w = Math.max(d, __tagWidth(q, d));
   const to = Array.isArray(q.to) && q.to.length === 3 ? new THREE.Vector3(...q.to.map(Number)) : null;
-  const U = g.userData.ds = { kind: 'tag', to, f: 1, t: 0, k: 1, grey: false, box: { w, h: d * .8 }, seed: DS.seed(`${q.text}|${q.sub ?? ''}`) };
+  const U = g.userData.ds = { kind: 'tag', q, to, f: 1, t: 0, k: 1, grey: false, box: { w, h: d * .8 }, seed: DS.seed(`${q.text}|${q.sub ?? ''}`) };
   const face = U.face = DS.print(w, d, (c, cw, cd, s) => { U.box = __tagFace(c, cw, cd, q, s && s.grey); }, { ppu: world ? 18 : 24, lit: world, state: { grey: false } });
   const ringM = () => new THREE.MeshBasicMaterial({ color: DS.color('tagLine'), transparent: true });
   const fillM = () => new THREE.MeshBasicMaterial({ color: DS.color('tag'), transparent: true });
@@ -96,8 +101,14 @@ DS.tag = (o) => {
     // a cream halo under the leader, so it reads over a black board as well as over the paper
     U.halo = __over(new THREE.Mesh(U.rod.geometry, new THREE.MeshBasicMaterial({ color: DS.color('tag'), transparent: true, opacity: .85 })), 39);
     g.add(U.halo);
-    U.end = __over(new THREE.Mesh(DS.shared('dsRing2d', () => new THREE.RingGeometry(.62, 1, 28)), ringM()), 40);
-    const fill = __over(new THREE.Mesh(DS.shared('dsRing2dIn', () => new THREE.CircleGeometry(.64, 28)), fillM()), 41); U.end.add(fill);
+    if (q.style === 'ink') {
+      // the ink style's end: a small solid dot
+      U.end = __over(new THREE.Mesh(DS.shared('dsDot2d', () => new THREE.CircleGeometry(.62, 24)), ringM()), 40);
+      U.end.add(__over(new THREE.Mesh(DS.shared('dsDot2dIn', () => new THREE.CircleGeometry(.01, 3)), ringM()), 41));
+    } else {
+      U.end = __over(new THREE.Mesh(DS.shared('dsRing2d', () => new THREE.RingGeometry(.62, 1, 28)), ringM()), 40);
+      const fill = __over(new THREE.Mesh(DS.shared('dsRing2dIn', () => new THREE.CircleGeometry(.64, 28)), fillM()), 41); U.end.add(fill);
+    }
     g.add(U.rod, U.end);
   }
   const A = new THREE.Vector3(), O = new THREE.Vector3(), R = new THREE.Vector3(), Up = new THREE.Vector3();
@@ -125,7 +136,8 @@ DS.tagSet = (g, s) => {
   const U = g.userData.ds, k = DS.ease.out(s.on ?? 1), grey = (s.grey ?? 0) > .5; U.t = s.t ?? 0; U.k = k;
   g.visible = k > .01;
   U.f = DS.clamp01((k - .35) / .6);
-  DS.reprint(U.face, { grey });
+  // (a logo by id draws again once its picture has loaded)
+  DS.reprint(U.face, { grey, ...(typeof U.q?.logo === 'string' && DS.ready && { ready: DS.ready(U.q.logo) }) });
   if (U.card) { DS.state(U.card, { show: DS.clamp01(k * 1.6) }); U.card.scale.y = U.card.scale.x * Math.max(.001, k); }
   if (U.lead) U.lead.scale.setScalar(Math.max(.001, U.f));
   if (!U.card) U.face.material.opacity = DS.clamp01(k * 1.6);

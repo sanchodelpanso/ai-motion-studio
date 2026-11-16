@@ -1,0 +1,12 @@
+{
+ "$name": "kit",
+ "about": "The kit of RAM: two 16 GB DDR5 sticks lying loose on the paper, cobalt boards, black chips, gold contacts (sheet B3).",
+ "size": [150,75],
+ "params": {},
+ "channels": {
+  "pale": {"kind":"number","default":0,"about":"an unlit model, 0 → 1"},
+  "lift": {"kind":"number","default":0,"about":"the sticks lifted a little off the paper, 0 → 1"}
+ },
+ "code": {"file":"parts/kit/kit.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

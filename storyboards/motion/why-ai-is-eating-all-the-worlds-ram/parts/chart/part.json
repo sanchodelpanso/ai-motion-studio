@@ -1,0 +1,20 @@
+{
+ "$name": "chart",
+ "about": "A chart on a sheet of dotted or graph paper lying on the table, curling a little: axes, year ticks, one line drawn on (a black line over a thick soft coral stroke with an arrowhead, or a dotted ink line) (sheets A2, A4, B4).",
+ "size": [560,360],
+ "params": {
+  "w": {"kind":"number","default":560,"about":"width, mm"},
+  "d": {"kind":"number","default":360,"about":"depth, mm"},
+  "kind": {"kind":"text","default":"dot","about":"dot | grid"},
+  "style": {"kind":"text","default":"double","about":"double | dotted"},
+  "points": {"kind":"list","default":[[0,0.2],[1,0.9]],"about":"the line, [[x, y]] 0 → 1"},
+  "years": {"kind":"list","default":[],"about":"[[x, label]] ticks"},
+  "cliff": {"kind":"number","default":-1,"about":"the point index the fall starts after"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":1,"about":"how much of the line is drawn, 0 → 1"},
+  "fall": {"kind":"number","default":0,"about":"the line after the cliff turns coral, 0 → 1"}
+ },
+ "code": {"file":"parts/chart/chart.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

@@ -1,0 +1,21 @@
+{
+ "$name": "flag",
+ "about": "A pinned paper flag (sheet A2): a warm white card with a dog-eared corner and a real logo, on a thin steel pin.",
+ "size": [120,200],
+ "params": {
+  "logo": {"kind":"text","default":"","about":"the logo asset"},
+  "word": {"kind":"text","default":"","about":"drawn when there is no logo"},
+  "w": {"kind":"number","default":120,"about":"the card's width, mm"},
+  "pin": {"kind":"number","default":130,"about":"the pin's height"},
+  "fallYaw": {"kind":"number","default":0,"about":"the way it falls, degrees"},
+  "big": {"kind":"number","default":1.6,"about":"how big grow makes it"}
+ },
+ "channels": {
+  "up": {"kind":"number","default":1,"about":"risen into place, 0 → 1"},
+  "fall": {"kind":"number","default":0,"about":"tipped over flat, 0 → 1"},
+  "grey": {"kind":"number","default":0,"about":"washed out"},
+  "grow": {"kind":"number","default":0,"about":"bigger, 0 → 1"}
+ },
+ "code": {"file":"parts/flag/flag.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

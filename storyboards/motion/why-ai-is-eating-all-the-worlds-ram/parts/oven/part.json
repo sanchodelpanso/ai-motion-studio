@@ -1,0 +1,18 @@
+{
+ "$name": "oven",
+ "about": "A memory factory as a countertop oven (sheet B1): charcoal satin box on feet, a door hinged at its foot with a window onto an amber-lit cavity with rails, a control panel with a small display (months) and a dial, vents on its right side.",
+ "size": [600,444],
+ "params": {
+  "w": {"kind":"number","default":600,"about":"its width, mm (height .72 w, depth .74 w)"},
+  "display": {"kind":"list","default":["NOV","DEC","JAN","FEB"],"about":"the words its display shows"}
+ },
+ "channels": {
+  "door": {"kind":"number","default":0,"about":"the door open, 0 → 1"},
+  "glow": {"kind":"number","default":0.5,"about":"the cavity's light, 0 → 1"},
+  "months": {"kind":"number","default":0,"about":"which display word"},
+  "dial": {"kind":"number","default":0.6,"about":"the dial, 0 → 1"},
+  "grow": {"kind":"number","default":0,"about":"a new section slid on at its right, 0 → 1"}
+ },
+ "code": {"file":"parts/oven/oven.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

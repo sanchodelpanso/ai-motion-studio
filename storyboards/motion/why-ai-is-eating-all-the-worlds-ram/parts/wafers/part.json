@@ -1,0 +1,17 @@
+{
+ "$name": "wafers",
+ "about": "A stack of mirror-bright patterned 300 mm wafers piling up, each new one sliding out of an oven door (from) onto the top; wafers can leave the top toward the AI racks (to).",
+ "size": [300,300],
+ "params": {
+  "max": {"kind":"number","default":120,"about":"the most it holds"},
+  "gap": {"kind":"number","default":2.4,"about":"their spacing, mm"},
+  "from": {"kind":"list","default":[0,160,-420],"about":"the oven door's place from the stack's foot"},
+  "to": {"kind":"list","default":[400,300,-300],"about":"where a wafer taken off goes"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":0,"about":"wafers on the stack (between whole numbers the next is on its way)"},
+  "eat": {"kind":"number","default":0,"about":"wafers taken off the top, 0 → n"}
+ },
+ "code": {"file":"parts/wafers/wafers.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

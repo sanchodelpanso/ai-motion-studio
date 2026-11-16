@@ -1,0 +1,19 @@
+{
+ "$name": "label",
+ "about": "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
+ "size": [60,20],
+ "params": {
+  "text": {"kind":"text","default":"","about":"the words"},
+  "sub": {"kind":"text","default":"","about":"a smaller line"},
+  "to": {"kind":"list","default":[],"about":"the point, [x, y, z] from the label"},
+  "px": {"kind":"number","default":24,"about":"the capitals' height in frame px"},
+  "logo": {"kind":"text","default":"","about":"a logo asset before the words"},
+  "box": {"kind":"number","default":0,"about":"1 for the boxed tag"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"shown, 0 → 1"},
+  "grey": {"kind":"number","default":0,"about":"quiet"}
+ },
+ "code": {"file":"parts/label/label.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

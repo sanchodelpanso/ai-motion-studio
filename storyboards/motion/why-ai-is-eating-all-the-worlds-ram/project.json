@@ -1,0 +1,12 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram"}},
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label"]
+ },
+ "sequences": {"$files":"takes/*/take.json","order":["lab@world","more-than-ever@ch"]},
+ "play": {"more-than-ever":"more-than-ever@ch","intel-crash":"more-than-ever@ch"},
+ "lookPatch": {"$file":"look/patch.json"}
+}

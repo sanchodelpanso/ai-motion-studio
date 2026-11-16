@@ -1,0 +1,19 @@
+{
+ "$name": "price-tag",
+ "about": "A paper luggage tag hung on a string from a slim brass post, a coral eyelet, split-flap tiles for the price (a character a tile), a head line with a coral arrow (MID-2025, TODAY) and a small date line (sheets A1, A4, B3).",
+ "size": [200,160],
+ "params": {
+  "readings": {
+   "kind": "list",
+   "default": [["$108","MID-2025","AUG 2025"],["$450","TODAY","NOV 2026"]],
+   "about": "[[price, head, sub], …]"
+  },
+  "post": {"kind":"number","default":150,"about":"the post's height, mm"}
+ },
+ "channels": {
+  "i": {"kind":"number","default":0,"about":"the reading (between whole values the tiles flap over)"},
+  "swing": {"kind":"number","default":0,"about":"how hard it swings"}
+ },
+ "code": {"file":"parts/price-tag/price-tag.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

@@ -1,0 +1,9 @@
+{
+ "$name": "slab",
+ "about": "A thick coral slab with the figure in cream, dropping onto the plinth and coming to rest leaning on its broken corner (sheet A1). Stands where the plinth stands.",
+ "size": [230,120],
+ "params": {"text":{"kind":"text","default":"−28.6%","about":"the figure"}},
+ "channels": {"drop":{"kind":"number","default":1,"about":"0 high above → 1 landed (strikes at .82)"}},
+ "code": {"file":"parts/slab/slab.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

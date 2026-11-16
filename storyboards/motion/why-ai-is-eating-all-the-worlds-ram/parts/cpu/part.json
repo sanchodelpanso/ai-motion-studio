@@ -1,0 +1,13 @@
+{
+ "$name": "cpu",
+ "about": "A processor: 'core' Intel's desktop processor today, '386' the 1985 processor, 'laptop' or 'server' black packages.",
+ "size": [108,90],
+ "params": {
+  "kind": {"kind":"text","default":"core","about":"core | 386 | laptop | server"},
+  "scale": {"kind":"number","default":1,"about":"its size"},
+  "logo": {"kind":"text","default":"intel-logo","about":"the logo asset"}
+ },
+ "channels": {"glow":{"kind":"number","default":0,"about":"a warm light round it"}},
+ "code": {"file":"parts/cpu/cpu.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

@@ -1,0 +1,15 @@
+{
+ "$name": "flap",
+ "about": "A flap card standing on the table: a warm white card leaning back on its foot, split-flap tiles across it, a line of capitals over them and a small line under them.",
+ "size": [80,50],
+ "params": {
+  "readings": {"kind":"list","default":[["0"]],"about":"[{t: [tile…], head, sub}] or [[tile…]]"},
+  "h": {"kind":"number","default":22,"about":"the tiles' height, mm"}
+ },
+ "channels": {
+  "i": {"kind":"number","default":0,"about":"the reading"},
+  "on": {"kind":"number","default":1,"about":"standing up, 0 → 1"}
+ },
+ "code": {"file":"parts/flap/flap.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

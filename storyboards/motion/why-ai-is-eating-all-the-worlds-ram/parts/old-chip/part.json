@@ -1,0 +1,13 @@
+{
+ "$name": "old-chip",
+ "about": "Intel's 1103 memory chip at three times life size: purple ceramic, a gold lid, eighteen gold legs, the old Intel logo and C1103.",
+ "size": [70,30],
+ "params": {"logo":{"kind":"text","default":"intel-1968-logo","about":"the old logo's asset"}},
+ "channels": {
+  "glow": {"kind":"number","default":0,"about":"a soft highlight round it"},
+  "tilt": {"kind":"number","default":0,"about":"degrees it tips over the edge"},
+  "teeter": {"kind":"number","default":0,"about":"how much it rocks there"}
+ },
+ "code": {"file":"parts/old-chip/old-chip.js"},
+ "made": {"by":"hand","at":1794815349020}
+}

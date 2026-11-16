@@ -1,0 +1,6 @@
+{
+ "$about": "What was copied from what (tools/motion/lineage.ts): studio deps lists what changed since.",
+ "links": [
+  {"id":"generated-3d0409ad","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/more-than-ever@ch","by":"ram-takes.mjs","at":1794815555208,"base":"a4910143273f","mine":"894b1c0c97bb"}
+ ]
+}

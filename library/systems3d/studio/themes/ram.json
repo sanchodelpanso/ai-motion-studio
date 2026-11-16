@@ -1,0 +1,46 @@
+{
+  "name": "Why AI Is Eating All the World's RAM",
+  "about": "The RAM-crisis video on the cream-studio look, matched to the creator's three style sheets (2026-11-16, scenes/assets/why-ai-is-eating-all-the-worlds-ram/style-reference-*.png): warm cream paper, one soft warm key from the left. Cobalt is ordinary memory (RAM boards, trays and their lanes), coral what goes to AI and what falls, gold money (coins) and contacts, charcoal ovens and racks, amber an oven's light. Cyan and red appear only in blueprint mode and the dark room. Barlow for labels and figures, its mono for blueprint labels.",
+  "look": "cream-studio",
+  "tokens": {
+    "color": {
+      "coral": { "300": "#ff8a6a", "500": "#e2553a", "600": "#d9421a" },
+      "warm": { "100": "#f1e8d6", "200": "#ece4cf", "300": "#e4d5b8", "400": "#d9c7a8", "500": "#c9b28d", "600": "#a8916d" },
+      "amber": { "300": "#f6d59a", "500": "#f0b25c", "700": "#c88946" },
+      "ochre": { "500": "#d69a2a" },
+      "cyan": { "400": "#57e7e9", "500": "#3fc9c6" },
+      "dim": { "500": "#d23a2a" },
+      "night": { "900": "#1d252a", "800": "#272a2b" }
+    },
+    "role": {
+      "paper": { "color": "warm.300" },
+      "card": { "color": "warm.100", "material": "ceramic" },
+      "tag": { "color": "warm.200" },
+      "tagLine": { "color": "#2a241d" },
+      "ink": { "color": "#161210" },
+      "inkSoft": { "color": "#5a5046" },
+      "inkFaint": { "color": "#a8916d" },
+      "on": { "color": "coral.500", "material": "glow" },
+      "onHot": { "color": "coral.300", "material": "glow" },
+      "memory": { "color": "cobalt.500" },
+      "boardMemory": { "color": "cobalt.500", "material": "pcb" },
+      "bit1": { "color": "cyan.400", "material": "glow" },
+      "bit0": { "color": "graphite.800" },
+      "contact": { "color": "gold.400", "material": "gold" },
+      "ai": { "color": "coral.500" },
+      "loss": { "color": "coral.600" },
+      "money": { "color": "#d4aa65", "material": "gold" },
+      "heat": { "color": "amber.500", "material": "glow" },
+      "tech": { "color": "cyan.400", "material": "glow" },
+      "dim": { "color": "dim.500" },
+      "highlighter": { "color": "ochre.500" },
+      "blueprint": { "color": "#ebdbb8" },
+      "darkroom": { "color": "night.900" },
+      "oven": { "color": "#3a3d43", "material": "satinDark" },
+      "plinth": { "color": "#ece3cf", "material": "ceramic" },
+      "pale": { "color": "#efe7d8" }
+    },
+    "type": { "font": "barlow" },
+    "light": { "keyYaw": -100, "keyPitch": 38, "key": 3.2, "keyColor": "#fffbf4", "room": "#f6ead8", "roomK": 0.6, "paper": "#e4d5b8" }
+  }
+}

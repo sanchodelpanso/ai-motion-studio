@@ -1,0 +1,26 @@
+{
+ "$name": "lab@world",
+ "scene": "more-than-ever",
+ "length": 33.864,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":-950,"y":0,"z":-950},"params":{"w":640}},
+  {"ch":{},"id":"oven-hynix","type":"oven","about":"The hynix oven.","at":{"x":-250,"y":0,"z":-950},"params":{"w":590}},
+  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":400,"y":0,"z":-950},"params":{"w":540}},
+  {"ch":{},"id":"oven-cxmt","type":"oven","about":"The cxmt oven.","at":{"x":1050,"y":0,"z":-1180},"params":{"w":380}},
+  {"ch":{},"id":"racks","type":"ai-racks","about":"The wall of AI racks at the right end of the table.","at":{"x":2000,"y":0,"z":-850},"params":{"count":8}},
+  {"ch":{},"id":"plinth","type":"plinth","about":"Intel's pedestal at the left end.","at":{"x":-2250,"y":0,"z":250,"rot":0.12}},
+  {"ch":{},"id":"cpu-intel","type":"cpu","about":"Intel's processor today, on the plinth.","at":{"x":-2250,"y":244,"z":250,"rot":0.12},"params":{"kind":"core","scale":1.2}},
+  {"ch":{},"id":"slab","type":"slab","about":"The −28.6% slab, high above the plinth until it falls.","at":{"x":-2250,"y":0,"z":250,"rot":0.12}},
+  {"ch":{},"id":"chart-intel","type":"chart","about":"Intel's share line on dotted paper.","at":{"x":-1780,"y":0,"z":520,"rot":0.08},"params":{"w":560,"d":340,"kind":"dot","style":"double","points":[[0,0.62],[0.12,0.64],[0.24,0.6],[0.36,0.66],[0.48,0.63],[0.6,0.67],[0.7,0.65],[0.72,0.2],[0.82,0.17],[0.92,0.18],[1,0.16]],"cliff":6,"years":[[0.06,"JUL"],[0.36,"AUG"],[0.6,"SEP"],[0.8,"OCT 30"]]}},
+  {"ch":{},"id":"old-chip","type":"old-chip","about":"Intel's 1103, the 1985 chip, at the plinth's foot.","at":{"x":-2165,"y":0,"z":480,"rot":-0.35}},
+  {"ch":{},"id":"chart-kit","type":"chart","about":"The kit's price chart on dotted paper (B4).","at":{"x":-670,"y":0,"z":240,"rot":0},"params":{"w":600,"d":420,"kind":"dot","style":"double","points":[[0,0.14],[0.2,0.15],[0.38,0.13],[0.55,0.2],[0.66,0.33],[0.74,0.3],[0.84,0.58],[0.9,0.54],[1,0.92]],"years":[]}},
+  {"ch":{},"id":"kit","type":"kit","about":"The kit of RAM lying across its chart.","at":{"x":-700,"y":0.9,"z":270,"rot":0.42}},
+  {"ch":{},"id":"tag","type":"price-tag","about":"The kit's price tag on its post.","at":{"x":-985,"y":0,"z":175,"rot":0.3},"params":{"post":165}},
+  {"ch":{},"id":"coins-kit","type":"coins","about":"The kit's price in coins.","at":{"x":-455,"y":0,"z":300},"params":{"layout":"stack","max":24}},
+  {"ch":{},"id":"camera","type":"camera","about":"The bench camera.","params":{"orbit":[-250,60,-250,-12,34,3700,40]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794815349024,"notes":"The table at rest."}
+}

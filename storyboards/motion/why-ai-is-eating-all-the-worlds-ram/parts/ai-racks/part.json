@@ -1,0 +1,16 @@
+{
+ "$name": "ai-racks",
+ "about": "A wall of charcoal AI server racks (120 × 440 × 200 mm each) with grilled trays and blinking lamps.",
+ "size": [1100,200],
+ "params": {
+  "count": {"kind":"number","default":8,"about":"racks"},
+  "gap": {"kind":"number","default":12,"about":"between them, mm"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":8,"about":"racks standing (they rise into place)"},
+  "lit": {"kind":"number","default":1,"about":"the lamps"},
+  "blink": {"kind":"number","default":0.5,"about":"how busy they look"}
+ },
+ "code": {"file":"parts/ai-racks/ai-racks.js"},
+ "made": {"by":"hand","at":1794815349020}
+}
