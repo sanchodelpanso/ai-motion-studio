@@ -92,7 +92,7 @@ function build(p) {
     c.fillStyle = '#0d0b0a'; DS.rr(c, 0, 0, cw, ch, 2); c.fill();
     DS.text(c, String(s?.t ?? ''), cw / 2, ch / 2, ch * .48, { face: 'numeral', col: AMBER, align: 'center', base: 'middle' });
   }, { ppu: 10, lit: false, state: { t: words[0] } });
-  disp.position.set(pcx, cy + DH * .3, front + 2.7); body.add(DS.named(disp, 'oven-display'));
+  disp.position.set(pcx, cy + DH * .3, front + 2.7); o.add(DS.named(disp, 'oven-months'));
   for (let i = 0; i < 3; i++) { const b = DS.box(pw * .17, pw * .1, 3.5, 'graphite.700', { bevel: .8 }); b.position.set(pcx + (i - 1) * pw * .24, cy + DH * .13, front); body.add(b); }
   // the gauge (sheet F4): an alu bezel, a cream face with ticks, a red zone past .62, a red needle, a dark cap
   const dr = pw * .36, dial = DS.named(new THREE.Group(), 'oven-dial'); dial.position.set(pcx, cy - DH * .1, front + 2); body.add(dial);
@@ -119,12 +119,37 @@ function build(p) {
   const sec = DS.named(new THREE.Group(), 'oven-section'), sw = w * .42;
   const sb = DS.rbox(sw, h * .82, d * .9, 'oven', { r: w * .05 }); sb.position.y = FEET; sec.add(sb);
   for (let i = 0; i < 3; i++) { const v = DS.box(sw * .7, h * .03, 2, 'graphite.950', { bevel: .5 }); v.position.set(0, FEET + h * .3 + i * h * .12, d * .45 + .5); sec.add(v); }
-  sec.visible = false; body.add(sec);
-  o.userData.k = { hinge, glowMs, glass, disp, words, needle, sec, spill, w, sw, d };
+  sec.visible = false; o.add(sec);
+  o.userData.k = { hinge, glowMs, glass, disp, words, needle, sec, spill, w, sw, d, m: null };
+  o.userData.modelRoot = body;
+  // (2026-11-16) params.model: the oven modelled in Blender to these same proportions (blender/models/ram-oven, built
+  // at w 600), scaled to this one's width; once it lands the code-built body goes and the same channels move its
+  // named parts: oven-door (about x), oven-needle (about z), its oven-glow-* lights (each oven its own copies) and glass
+  if (p.model) {
+    const holder = MODELS.load(String(p.model), (m) => {
+      const k = o.userData.k, glows = [];
+      let glassM = null;
+      m.traverse((x) => {
+        if (!x.isMesh) return;
+        const mm = x.material;
+        if (mm && /^oven-glow/.test(mm.name)) { x.material = mm.clone(); glows.push(x.material); }
+        else if (mm && mm.name === 'oven-glass') { x.material = mm.clone(); x.material.transparent = true; x.material.depthWrite = false; glassM = x.material; x.castShadow = false; }
+      });
+      k.m = { door: m.getObjectByName('oven-door'), needle: m.getObjectByName('oven-needle'), glows, glass: glassM };
+      body.visible = false; o.userData.modelRoot = m;
+    });
+    holder.scale.setScalar(w / 600); o.add(DS.named(holder, 'oven-model'));
+  }
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, door = DS.clamp01(ch.door ?? 0), glow = DS.clamp01(ch.glow ?? .5);
+  if (k.m) {
+    k.m.door?.rotation.set(DS.ease.inOut(door) * 1.42, 0, 0);
+    k.m.needle?.rotation.set(0, 0, -(-Math.PI * .75 + Math.PI * 1.5 * DS.clamp01(ch.dial ?? .6)));
+    for (const mm of k.m.glows) mm.emissiveIntensity = (mm.metalness > .3 ? .15 : .25) + glow * (mm.metalness > .3 ? .45 : 1.25);
+    if (k.m.glass) k.m.glass.opacity = .24 - glow * .08;
+  }
   k.hinge.rotation.set(DS.ease.inOut(door) * 1.42, 0, 0);
   for (const mm of k.glowMs) mm.emissiveIntensity = (mm.metalness > .3 ? .12 : .18) + glow * (mm.metalness > .3 ? .5 : 1.15);
   k.glass.material.opacity = .22 - glow * .08;

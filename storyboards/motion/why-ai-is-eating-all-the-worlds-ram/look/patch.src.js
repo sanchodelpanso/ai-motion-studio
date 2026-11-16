@@ -281,9 +281,10 @@ const RAM = {};
 RAM.stick = (seed) => {
   const g = new THREE.Group(), W = 133.35, D = 31.25, T = 1.2;
   g.add(DS.named(DS.pcb(W, T, D, { role: 'boardMemory', r: 1.2, notches: [[-W * .028, 1, 1.1]] }), 'stick-board'));
+  // (2026-11-16, sheet B3's sticks) bigger chips, four each side of the key notch
   for (let i = 0; i < 8; i++) {
-    const x = (i < 4 ? -60.5 + i * 13.2 : 21 + (i - 4) * 13.2) + 6;
-    const c = DS.chip(10.4, 11.6, 1.0, { pins: 'none', label: 'D5', sub: '16Gb' }); c.position.set(x, T, -4.5); g.add(c);
+    const x = i < 4 ? -55.8 + i * 14.4 : 10.2 + (i - 4) * 14.4;
+    const c = DS.chip(12.4, 14, 1.1, { pins: 'none', label: 'D5', sub: '16Gb' }); c.position.set(x, T, -3.8); g.add(c);
   }
   const pw = DS.chip(6, 6, .9, { pins: 'none' }); pw.position.set(0, T, -6); g.add(pw);
   const parts = DS.named(DS.parts(120, 6, 1.4, seed || 5, (x) => Math.abs(x) > 5, 26), 'stick-parts'); parts.position.set(0, T, 6); g.add(parts);
@@ -333,7 +334,13 @@ RAM.waferGeo = () => DS.shared('ramWaferGeo', () => {
   for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + R) / (2 * R), (p.getZ(i) * -1 + R) / (2 * R));
   return g;
 });
-RAM.waferMat = (chips) => DS.shared(`ramWaferMat${chips ? 1 : 0}`, () => new THREE.MeshPhysicalMaterial({ map: RAM.waferTex(chips), color: '#ffffff', metalness: .5, roughness: .16, clearcoat: .8, clearcoatRoughness: .08, envMapIntensity: 1.25 }));
+// (2026-11-16) a patterned wafer throws back a thin film's rainbow (three's iridescence), a blank one is a polished mirror
+RAM.waferMat = (chips) => DS.shared(`ramWaferMat${chips ? 2 : 0}`, () => {
+  const m = new THREE.MeshPhysicalMaterial(chips
+    ? { map: RAM.waferTex(true), color: '#ffffff', metalness: .55, roughness: .18, clearcoat: .8, clearcoatRoughness: .08, iridescence: .85, iridescenceIOR: 1.7, iridescenceThicknessRange: [180, 520] }
+    : { map: RAM.waferTex(false), color: '#ffffff', metalness: .85, roughness: .07, clearcoat: 1, clearcoatRoughness: .04 });
+  m.userData.env = chips ? 1.5 : 1.8; return m;
+});
 RAM.wafer = (chips) => { const m = new THREE.Mesh(RAM.waferGeo(), RAM.waferMat(chips)); m.castShadow = true; m.receiveShadow = true; return m; };
 // A tray: a square cobalt plate (340 mm, 8 thick) with a round recess the wafer sits in (A3's trays, in cobalt).
 RAM.trayGeo = () => DS.shared('ramTrayGeo', () => {

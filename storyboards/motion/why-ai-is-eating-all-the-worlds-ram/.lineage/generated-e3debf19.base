@@ -26,8 +26,8 @@ const list = (d, about) => ({ kind: 'list', default: d, about });
 // ── the parts (their code: storyboards/motion/<board>/parts/<type>/<type>.js) ──
 export const TYPES = {
   oven: {
-    about: 'A memory factory as a countertop oven (sheet B1): charcoal satin box on feet, a door hinged at its foot with a window onto an amber-lit cavity with rails, a control panel with a small display (months) and a dial, vents on its right side.',
-    size: [600, 444], params: { w: num(600, 'its width, mm (height .72 w, depth .74 w)'), display: list(['NOV', 'DEC', 'JAN', 'FEB'], 'the words its display shows') },
+    about: 'A memory factory as a countertop oven (sheets B1, F3, F4): a matte charcoal body under a lid, a door hinged at its foot with a big window onto a cavity lit from within (rails, a wire shelf), a control column (display of months, buttons, a cream gauge), vents; with params.model the same oven modelled in Blender.',
+    size: [600, 444], params: { w: num(600, 'its width, mm (height .72 w, depth .74 w)'), display: list(['NOV', 'DEC', 'JAN', 'FEB'], 'the words its display shows'), model: text('', 'the oven modelled in Blender (a GLB from blender/models/ram-oven), else the code-built one') },
     channels: { door: num(0, 'the door open, 0 → 1'), glow: num(.5, "the cavity's light, 0 → 1"), months: num(0, 'which display word'), dial: num(.6, 'the dial, 0 → 1'), grow: num(0, 'a new section slid on at its right, 0 → 1') },
   },
   wafers: {
@@ -202,6 +202,11 @@ function carryAll(C, from, params) {
   C.carry = { from, ids, ...(params && { params }) };
   return Object.fromEntries(Object.entries(end).map(([k, v]) => [k, { ...v.node, ch: v.ch }]));
 }
+// a model polished or built in Blender (blender/models/<name>/latest.json), unless MODELS=0 asks for the code-built parts
+function modelOf(name) {
+  if (process.env.MODELS === '0') return '';
+  try { return JSON.parse(readFileSync(path.join(ROOT, 'blender/models', name, 'latest.json'), 'utf8')).glb ?? ''; } catch { return ''; }
+}
 const ovenFront = (k) => { const [x, z, w] = AT.oven[k]; return z + w * .74 / 2; };
 // an oven's door, from its node: where the cavity opens (x across, its floor's height)
 const ovenDoor = (k) => { const w = AT.oven[k][2], h = w * .72; return { x: -w / 2 + w * .045 + w * .32, y: w * .022 + h - h * .12 - h * .70, z: w * .74 / 2 }; };
@@ -210,7 +215,7 @@ const ovenDoor = (k) => { const w = AT.oven[k][2], h = w * .72; return { x: -w /
 function table(C) {
   const { node } = C;
   for (const [k, [x, z, w]] of Object.entries(AT.oven)) {
-    node({ id: `oven-${k}`, type: 'oven', about: `The ${k} oven.`, at: { x, z }, params: { w } });
+    node({ id: `oven-${k}`, type: 'oven', about: `The ${k} oven.`, at: { x, z }, params: { w, ...(modelOf('ram-oven') && { model: modelOf('ram-oven') }) } });
   }
   node({ id: 'racks', type: 'ai-racks', about: 'The wall of AI racks at the right end of the table.', at: { x: AT.racks[0], z: AT.racks[1] }, params: { count: 8 } });
   node({ id: 'plinth', type: 'plinth', about: "Intel's pedestal at the left end.", at: { x: AT.plinth[0], z: AT.plinth[1], rot: .12 } });

@@ -23,7 +23,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794824848929,
+  "at": 1794827987170,
   "notes": "Chapter 7 (Back to Intel) by hand (scripts/ram-takes.mjs): Intel’s two halves, the forecast short, along the line over the cliff onto the slab, Dell and AMD, the 1985 chip and the 2026 kit in one long view."
  },
  "span": ["intel-two-halves","the-crash"]

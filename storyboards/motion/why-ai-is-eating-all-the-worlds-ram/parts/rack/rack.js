@@ -6,16 +6,26 @@
 // ghost (the tray in slot params.ghostSlot is see-through: a forecast, 0 → 1), extra (a sliver of an eleventh tray on
 // top, 0 → 1).
 const RW = 360, TIER = 74, TIERS = 5, GAP = 24;
+// the posts' knurl (sheet B1's rack stands on rough dark rods): a fine diamond hatch as a bump map round each post
+function __knurl() {
+  return DS.shared('rackKnurl', () => {
+    const N = 64, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
+    x.fillStyle = '#808080'; x.fillRect(0, 0, N, N); x.strokeStyle = '#3a3a3a'; x.lineWidth = 3;
+    for (let i = -N; i < 2 * N; i += 12) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + N, N); x.stroke(); x.beginPath(); x.moveTo(i + N, 0); x.lineTo(i, N); x.stroke(); }
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 46); t.colorSpace = THREE.NoColorSpace; return t;
+  });
+}
 function build(p) {
   const o = new THREE.Group(), root = DS.named(new THREE.Group(), 'rack'); o.add(root);
-  const postM = DS.mat('graphite.600', { material: 'alu' }), railM = DS.mat('graphite.700', { material: 'alu' });
+  const postM = new THREE.MeshStandardMaterial({ color: DS.color('graphite.600'), metalness: .8, roughness: .44, bumpMap: __knurl(), bumpScale: 1.4 }), railM = DS.mat('graphite.700', { material: 'alu' });
   const rod = (a, b, r, mm) => { const m = DS.line(a, b, r * 2, mm); m.castShadow = true; m.userData.flat = false; return m; };
   const slots = [], H = TIER * TIERS + 34, h = RW / 2 + 6;
+  const postG = DS.shared(`rackPost${H}`, () => new THREE.CylinderGeometry(4.8, 4.8, H - 3, 20, 1).translate(0, (H - 3) / 2 + 3, 0));
   for (let k = 0; k < 2; k++) {
     const cx = (k ? 1 : -1) * (RW + GAP) / 2;
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const x = cx + sx * h, z = sz * h;
-      root.add(rod([x, 3, z], [x, H, z], 4.6, postM));
+      const x = cx + sx * h, z = sz * h, post = new THREE.Mesh(postG, postM);
+      post.position.set(x, 0, z); post.castShadow = post.receiveShadow = true; root.add(post);
       const foot = DS.cyl(8, 4, 'graphite.900', { seg: 16 }); foot.position.set(x, 0, z); root.add(foot);
       const cap = DS.cyl(6, 5, 'graphite.800', { seg: 16, top: 4.5 }); cap.position.set(x, H, z); root.add(cap);
     }
@@ -27,6 +37,9 @@ function build(p) {
     for (let t = 0; t < TIERS; t++) {
       const tray = new THREE.Group(), plateM = DS.mat('memory').clone(); plateM.userData = { owner: 'rack' };
       const plate = new THREE.Mesh(RAM.trayGeo(), plateM); plate.scale.setScalar(.96); plate.castShadow = plate.receiveShadow = true; tray.add(plate);
+      // a pan's rails along its back and sides (sheet B1's cobalt trays), coloured with it
+      const e = RW * .48;
+      for (const [w2, d2, x2, z2] of [[RW * .96, 6, 0, -e + 3], [6, RW * .96, -e + 3, 0], [6, RW * .96, e - 3, 0]]) { const r = DS.box(w2, 11, d2, plateM, { bevel: 1.2 }); r.position.set(x2, 6, z2); r.castShadow = true; tray.add(r); }
       const floor = DS.cyl(150, 1, 'graphite.800', { seg: 64 }); floor.position.y = .8; tray.add(floor);
       const w = RAM.wafer(true); w.scale.setScalar(.96); w.position.y = 2; tray.add(w);
       tray.position.set(cx, 22.4 + t * TIER, 0); root.add(DS.named(tray, `rack-tray-${k * 5 + t + 1}`));

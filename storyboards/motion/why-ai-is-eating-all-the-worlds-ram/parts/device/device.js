@@ -25,10 +25,28 @@ function build(p) {
     if (cpuId) { const cpu = DS.box(44, 3, 44, 'alu', { bevel: .6 }); cpu.position.set(60, 13.6, -30); g.add(cpu); const lp = DS.print(36, 20, (c, cw, cd) => DS.logo(c, cpuId, 0, 0, cw, cd, { tint: '#3e4248' }), { ppu: 14, state: { r: '' } }); lp.userData.logoId = cpuId; lp.position.set(60, 16.7, -30); g.add(lp); prints.push(lp); }
     const lid = new THREE.Group(); lid.position.set(0, 12, -D / 2); lid.rotation.x = -1.9 + Math.PI / 2; g.add(lid);
     const lp2 = DS.rbox(W, 8, D, 'alu', { r: 10 }); lp2.rotation.x = Math.PI / 2; lp2.position.set(0, D / 2, 0); lid.add(lp2);
-    const scr = new THREE.Mesh(new THREE.PlaneGeometry(W * .9, D * .84), DS.mat('#0e1013', { material: 'glass', opacity: 1 })); scr.position.set(0, D / 2, 4.2); lid.add(scr);
-    cover = DS.rbox(W * .96, 6, D * .66, 'graphite.800', { r: 8 }); coverRest = [0, 12.2, 8, 0]; coverOpen = [W * .62 + 30, 0, 40, .3]; g.add(cover);
-    const keys = DS.print(W * .86, D * .5, (c, cw, cd) => { c.fillStyle = 'rgba(52,54,58,.95)'; for (let i = 0; i < 14; i++) for (let j = 0; j < 5; j++) { DS.rr(c, i * cw / 14 + .8, j * cd / 5 + .8, cw / 14 - 1.6, cd / 5 - 1.6, 1.2); c.fill(); } }, { ppu: 4 });
-    keys.position.set(0, 6.1, -D * .05); cover.add(keys);
+    // (2026-11-16, sheet B2's laptop) a black bezel round a dark screen; the deck aluminium with black chiclet keys, a
+    // function row and a trackpad: the laptop looks itself shut, and the deck is what lifts off to show the memory
+    const bez = new THREE.Mesh(new THREE.PlaneGeometry(W * .97, D * .93), new THREE.MeshStandardMaterial({ color: '#111214', roughness: .3 })); bez.position.set(0, D / 2, 4.15); lid.add(bez);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(W * .9, D * .84), DS.mat('#0e1013', { material: 'glass', opacity: 1 })); scr.position.set(0, D / 2 + D * .015, 4.25); lid.add(scr);
+    cover = DS.rbox(W * .985, 5, D * .97, 'alu', { r: 9 }); coverRest = [0, 12.2, 0, 0]; coverOpen = [W * .62 + 30, 0, 40, .3]; g.add(cover);
+    const keys = DS.print(W * .9, D * .92, (c, cw, cd) => {
+      const kx = cw * .03, kw = cw * .94, rows = [[14, .55], [14, 1], [14, 1], [13, 1], [12, 1], [10, 1]], top = cd * .04, rh = cd * .56 / 5.55;
+      let y = top;
+      rows.forEach(([n, hk], j) => {
+        const h = rh * hk, gap = 1.6, w = (kw - gap * (n - 1)) / n;
+        for (let i = 0; i < n; i++) {
+          const ww = j === 5 && i === Math.floor(n / 2) ? w * 4 + gap * 3 : w;
+          if (j === 5 && i > Math.floor(n / 2) && i < Math.floor(n / 2) + 4) continue;
+          c.fillStyle = '#18191b'; DS.rr(c, kx + i * (w + gap), y, ww, h - gap, 1.4); c.fill();
+        }
+        y += h;
+      });
+      // the trackpad, a shallow inset in the aluminium
+      const tw = cw * .42, th = cd * .3, tx = (cw - tw) / 2, ty = cd * .66;
+      c.fillStyle = 'rgba(120,124,130,.18)'; DS.rr(c, tx, ty, tw, th, 4); c.fill(); c.strokeStyle = 'rgba(90,94,100,.45)'; c.lineWidth = .6; DS.rr(c, tx, ty, tw, th, 4); c.stroke();
+    }, { ppu: 4 });
+    keys.position.set(0, 5.1, 0); cover.add(keys);
   } else if (kind === 'phone') {
     const ph = RAM.phone(160); g.add(ph);
     const c = add(chipGlow(16, 16)); c.position.set(0, 9, -20); g.add(c);

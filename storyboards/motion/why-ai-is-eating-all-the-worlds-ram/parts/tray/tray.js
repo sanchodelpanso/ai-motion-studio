@@ -8,6 +8,8 @@ function build(p) {
   const plate = new THREE.Mesh(RAM.trayGeo(), plateM); plate.castShadow = plate.receiveShadow = true; g.add(DS.named(plate, 'tray-plate'));
   const floor = DS.cyl(156, 1, 'graphite.800', { seg: 64 }); floor.position.y = 1; g.add(floor);
   const blank = RAM.wafer(false), chips = RAM.wafer(true); blank.position.y = 2; chips.position.y = 2; g.add(DS.named(blank, 'tray-wafer'), DS.named(chips, 'tray-wafer-chips'));
+  // a pan's rails along its back and sides (sheet B1's cobalt trays), coloured with it (2026-11-16)
+  for (const [w2, d2, x2, z2] of [[340, 6, 0, -167], [6, 340, -167, 0], [6, 340, 167, 0]]) { const r = DS.box(w2, 11, d2, plateM, { bevel: 1.2 }); r.position.set(x2, 6, z2); r.castShadow = true; g.add(r); }
   if (p.empty) { blank.visible = chips.visible = false; }
   o.userData.k = { g, plateM, blank, chips, cobalt: new THREE.Color(DS.color('memory')), coral: new THREE.Color(DS.color('ai')) };
   return o;

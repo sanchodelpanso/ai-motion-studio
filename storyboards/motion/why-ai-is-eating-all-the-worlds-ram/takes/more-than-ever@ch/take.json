@@ -5,10 +5,10 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":-950,"y":0,"z":-950},"params":{"w":640}},
-  {"ch":{},"id":"oven-hynix","type":"oven","about":"The hynix oven.","at":{"x":-250,"y":0,"z":-950},"params":{"w":590}},
-  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":400,"y":0,"z":-950},"params":{"w":540}},
-  {"ch":{},"id":"oven-cxmt","type":"oven","about":"The cxmt oven.","at":{"x":1050,"y":0,"z":-1180},"params":{"w":380}},
+  {"ch":{},"id":"oven-samsung","type":"oven","about":"The samsung oven.","at":{"x":-950,"y":0,"z":-950},"params":{"w":640,"model":"/scenes/models/ram-oven-e4120015.glb"}},
+  {"ch":{},"id":"oven-hynix","type":"oven","about":"The hynix oven.","at":{"x":-250,"y":0,"z":-950},"params":{"w":590,"model":"/scenes/models/ram-oven-e4120015.glb"}},
+  {"ch":{},"id":"oven-micron","type":"oven","about":"The micron oven.","at":{"x":400,"y":0,"z":-950},"params":{"w":540,"model":"/scenes/models/ram-oven-e4120015.glb"}},
+  {"ch":{},"id":"oven-cxmt","type":"oven","about":"The cxmt oven.","at":{"x":1050,"y":0,"z":-1180},"params":{"w":380,"model":"/scenes/models/ram-oven-e4120015.glb"}},
   {"ch":{},"id":"racks","type":"ai-racks","about":"The wall of AI racks at the right end of the table.","at":{"x":2000,"y":0,"z":-850},"params":{"count":8}},
   {"ch":{},"id":"plinth","type":"plinth","about":"Intel's pedestal at the left end.","at":{"x":-2250,"y":0,"z":250,"rot":0.12}},
   {"ch":{},"id":"cpu-intel","type":"cpu","about":"Intel's processor today, on the plinth.","at":{"x":-2250,"y":244,"z":250,"rot":0.12},"params":{"kind":"core","scale":1.2}},
@@ -29,7 +29,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794824831193,
+  "at": 1794827986270,
   "notes": "Chapter 1 (The shortage) by hand (scripts/ram-takes.mjs): wafers pour out and slide off, the kit and its tag $108 → $450, Intel’s share line and the −28.6% slab, the 1985 chip."
  },
  "span": ["more-than-ever","intel-crash"]

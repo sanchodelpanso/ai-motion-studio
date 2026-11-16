@@ -1,32 +1,80 @@
-// Gold coins, the video's money (sheet B, panels 3–4): 40 mm across, 3.4 thick, a reeded edge and an embossed $ on
-// each face. params.layout 'stack' (one on another, a little uneven) or 'row' (lying side by side along x, params.gapX
-// apart); params.max how many it can hold. Channel n: how many coins (between whole numbers the next one drops onto the
-// stack, or slides into the row). Channel out: the last params.outN coins of the row slide away along +z and go, 0 → 1.
-function __coinTex() {
-  return DS.shared('coinTex', () => {
-    const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
-    x.fillStyle = '#7a7a7a'; x.fillRect(0, 0, N, N);
-    x.strokeStyle = '#b0b0b0'; x.lineWidth = N * .025; x.beginPath(); x.arc(N / 2, N / 2, N * .44, 0, 6.283); x.stroke();
-    x.fillStyle = '#c8c8c8'; x.font = `800 ${N * .56}px "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('$', N / 2, N * .53);
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; return t;
+// Gold coins, the video's money (sheet B, panels 3–4; rebuilt 2026-11-16 to the sheet's coins): 40 mm across, 3.4
+// thick, a raised rim round a recessed field struck with a bold $ inside a beaded ring, a reeded edge (real grooves),
+// polished gold. params.layout 'stack' (one on another, a little uneven) or 'row' (lying side by side along x,
+// params.gapX apart); params.max how many it can hold. Channel n: how many coins (between whole numbers the next one
+// drops onto the stack, or slides into the row). Channel out: the last params.outN coins of the row slide away along +z
+// and go, 0 → 1.
+const R = 20, H = 3.4;
+// the relief struck on both faces, as a height map: the $ (the system's own outlines), a beaded ring, a fine line ring
+function __relief() {
+  return DS.shared('coinRelief2', () => {
+    const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), C = N / 2;
+    x.fillStyle = '#5a5a5a'; x.fillRect(0, 0, N, N);
+    x.save(); x.filter = 'blur(2.2px)';
+    x.strokeStyle = '#9a9a9a'; x.lineWidth = N * .012; x.beginPath(); x.arc(C, C, N * .385, 0, 6.283); x.stroke();
+    for (let i = 0; i < 56; i++) { const a = i / 56 * 6.283, g = x.createRadialGradient(C + Math.cos(a) * N * .425, C + Math.sin(a) * N * .425, 0, C + Math.cos(a) * N * .425, C + Math.sin(a) * N * .425, N * .016); g.addColorStop(0, '#d8d8d8'); g.addColorStop(1, 'rgba(90,90,90,0)'); x.fillStyle = g; x.beginPath(); x.arc(C + Math.cos(a) * N * .425, C + Math.sin(a) * N * .425, N * .016, 0, 6.283); x.fill(); }
+    x.restore();
+    // the $: a soft dome under crisp edges (a struck figure: rounded, raised)
+    x.save(); x.filter = 'blur(5px)'; x.scale(N / 100, N / 100); DS.text(x, '$', 50, 51, 44, { face: 'numeral', col: '#b4b4b4', align: 'center', base: 'middle' }); x.restore();
+    x.save(); x.filter = 'blur(1.2px)'; x.scale(N / 100, N / 100); DS.text(x, '$', 50, 51, 42, { face: 'numeral', col: '#e6e6e6', align: 'center', base: 'middle' }); x.restore();
+    // small stars either side of the $
+    x.save(); x.filter = 'blur(1.4px)'; x.fillStyle = '#c8c8c8';
+    for (const s of [-1, 1]) { const cx = C + s * N * .27, cy = C, rr = N * .028; x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? rr * .45 : rr; x.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q); } x.closePath(); x.fill(); }
+    x.restore();
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; return t;
   });
 }
-function __edgeTex() {
-  return DS.shared('coinEdge', () => {
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 8; const x = cv.getContext('2d');
-    for (let i = 0; i < 512; i += 4) { x.fillStyle = '#9a9a9a'; x.fillRect(i, 0, 2, 8); x.fillStyle = '#5a5a5a'; x.fillRect(i + 2, 0, 2, 8); }
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; return t;
+// one coin: the reeded edge band (group 0) and both faces with their rims (group 1), its foot on y = 0
+function __coinGeo() {
+  return DS.shared('coinGeo2', () => {
+    const pos = [], nor = [], uv = [], idx = [], groups = [];
+    const add = (p, n, t) => { pos.push(...p); nor.push(...n); uv.push(...t); return pos.length / 3 - 1; };
+    // the edge: 240 columns, every other one set in (the reeding), smooth across a groove
+    const EN = 240, e0 = idx.length, yb = .45, yt = H - .45;
+    for (let i = 0; i <= EN; i++) {
+      const a = i / EN * Math.PI * 2, r = i % 2 ? R - .2 : R, c = Math.cos(a), s = Math.sin(a);
+      add([c * r, yb, s * r], [c, 0, s], [i / EN * 40, 0]); add([c * r, yt, s * r], [c, 0, s], [i / EN * 40, 1]);
+    }
+    for (let i = 0; i < EN; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    groups.push([e0, idx.length - e0, 0]);
+    // each face: a lathe of its profile (radius, height above the face plane) with planar uvs; normals from the profile
+    const f0 = idx.length, SEG = 72;
+    const prof = [[0, -.32], [R - 2.3, -.32], [R - 2.0, 0], [R - .55, 0], [R, -.45]];
+    for (const side of [1, -1]) {
+      const base = pos.length / 3, y0 = side > 0 ? H : 0;
+      for (let j = 0; j < prof.length; j++) {
+        const [r, h] = prof[j], [r2, h2] = prof[Math.min(prof.length - 1, j + 1)], [r1, h1] = prof[Math.max(0, j - 1)];
+        // the profile's normal (in r, y), facing out of the face
+        let nr = -(h2 - h1), ny = (r2 - r1); const l = Math.hypot(nr, ny) || 1; nr /= l; ny /= l;
+        if (j === 0) { nr = 0; ny = 1; }
+        for (let i = 0; i <= SEG; i++) {
+          const a = i / SEG * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+          add([c * r, y0 + side * h, s * r], [c * nr, side * ny, s * nr], [.5 + c * r / (2 * R), .5 + (side > 0 ? -s : s) * r / (2 * R)]);
+        }
+      }
+      for (let j = 0; j < prof.length - 1; j++) for (let i = 0; i < SEG; i++) {
+        const a = base + j * (SEG + 1) + i, b = a + SEG + 1;
+        if (side > 0) idx.push(a, a + 1, b, a + 1, b + 1, b); else idx.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+    groups.push([f0, idx.length - f0, 1]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); for (const [s, c, m] of groups) g.addGroup(s, c, m);
+    g.computeBoundingSphere();
+    return g;
   });
 }
 function build(p) {
-  const max = Math.max(1, Number(p.max) || 40), o = new THREE.Group(), R = 20, H = 3.4;
-  const geo = DS.shared('coinGeo', () => new THREE.CylinderGeometry(R, R, H, 64, 1).translate(0, H / 2, 0));
+  const max = Math.max(1, Number(p.max) || 40), o = new THREE.Group();
   const base = DS.color('money');
-  const side = new THREE.MeshStandardMaterial({ color: base, metalness: .95, roughness: .22, bumpMap: __edgeTex(), bumpScale: 1.1, envMapIntensity: 1.5 });
-  const face = new THREE.MeshStandardMaterial({ color: base, metalness: .95, roughness: .16, bumpMap: __coinTex(), bumpScale: 1.6, envMapIntensity: 1.5 });
-  const im = new THREE.InstancedMesh(geo, [side, face, face], max); im.castShadow = true; im.receiveShadow = true; im.count = 0;
+  const side = new THREE.MeshStandardMaterial({ color: base, metalness: 1, roughness: .26 });
+  const face = new THREE.MeshStandardMaterial({ color: base, metalness: 1, roughness: .22, bumpMap: __relief(), bumpScale: 1.6 });
+  side.userData.env = face.userData.env = 1.9;
+  const geo = __coinGeo();
+  const im = new THREE.InstancedMesh(geo, [side, face], max); im.castShadow = true; im.receiveShadow = true; im.count = 0;
   o.add(DS.named(im, 'coins'));
-  const one = new THREE.Mesh(geo, [side, face, face]); one.castShadow = true; one.visible = false; o.add(DS.named(one, 'coin-dropping'));
+  const one = new THREE.Mesh(geo, [side, face]); one.castShadow = true; one.visible = false; o.add(DS.named(one, 'coin-dropping'));
   o.userData.k = { im, one, max, H, layout: p.layout === 'row' ? 'row' : 'stack', gapX: Number(p.gapX) || 46, outN: Number(p.outN) || 2, seen: '' };
   return o;
 }

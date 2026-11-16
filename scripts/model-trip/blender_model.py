@@ -37,12 +37,22 @@ if FROM_BLEND:
     bpy.ops.wm.open_mainfile(filepath=BLEND)
 else:
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(DIR, f"{NAME}.draft.glb"))
-    for o in bpy.context.scene.objects:
-        o["part"] = o.name   # the name the type knows it by
-    spec = importlib.util.spec_from_file_location("polish", os.path.join(DIR, "polish.py"))
-    mod = importlib.util.module_from_spec(spec); sys.modules["polish"] = mod; spec.loader.exec_module(mod)
-    mod.polish(mtlib)
+    BUILD = os.path.join(DIR, "build.py")
+    if os.path.exists(BUILD) and not os.path.exists(os.path.join(DIR, f"{NAME}.draft.glb")):
+        # (2026-11-16) a model built from scratch in Blender: <dir>/build.py's build(M) makes it, naming the parts the
+        # type moves itself (no draft from the app); everything after (save, GLB, preview) is the same
+        spec = importlib.util.spec_from_file_location("polish", BUILD)
+        mod = importlib.util.module_from_spec(spec); sys.modules["polish"] = mod; spec.loader.exec_module(mod)
+        mod.build(mtlib)
+        for o in bpy.context.scene.objects:
+            o["part"] = o.name
+    else:
+        bpy.ops.import_scene.gltf(filepath=os.path.join(DIR, f"{NAME}.draft.glb"))
+        for o in bpy.context.scene.objects:
+            o["part"] = o.name   # the name the type knows it by
+        spec = importlib.util.spec_from_file_location("polish", os.path.join(DIR, "polish.py"))
+        mod = importlib.util.module_from_spec(spec); sys.modules["polish"] = mod; spec.loader.exec_module(mod)
+        mod.polish(mtlib)
     model = [o for o in bpy.context.scene.objects if not o.get("studio")]
     say(f"polished {len(model)} objects")
     meta = getattr(mod, "PREVIEW", {})

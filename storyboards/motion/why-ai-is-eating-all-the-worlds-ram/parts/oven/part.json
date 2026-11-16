@@ -1,10 +1,15 @@
 {
  "$name": "oven",
- "about": "A memory factory as a countertop oven (sheet B1): charcoal satin box on feet, a door hinged at its foot with a window onto an amber-lit cavity with rails, a control panel with a small display (months) and a dial, vents on its right side.",
+ "about": "A memory factory as a countertop oven (sheets B1, F3, F4): a matte charcoal body under a lid, a door hinged at its foot with a big window onto a cavity lit from within (rails, a wire shelf), a control column (display of months, buttons, a cream gauge), vents; with params.model the same oven modelled in Blender.",
  "size": [600,444],
  "params": {
   "w": {"kind":"number","default":600,"about":"its width, mm (height .72 w, depth .74 w)"},
-  "display": {"kind":"list","default":["NOV","DEC","JAN","FEB"],"about":"the words its display shows"}
+  "display": {"kind":"list","default":["NOV","DEC","JAN","FEB"],"about":"the words its display shows"},
+  "model": {
+   "kind": "text",
+   "default": "",
+   "about": "the oven modelled in Blender (a GLB from blender/models/ram-oven), else the code-built one"
+  }
  },
  "channels": {
   "door": {"kind":"number","default":0,"about":"the door open, 0 → 1"},
