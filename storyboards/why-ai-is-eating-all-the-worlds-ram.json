@@ -3483,6 +3483,640 @@
         "how": "upload",
         "at": 1794787424003
       }
+    },
+    {
+      "id": "intel-logo",
+      "name": "Intel logo",
+      "kind": "logo",
+      "description": "Intel logo (Wikimedia Commons)",
+      "scenes": [
+        "intel-crash",
+        "fewer-pcs",
+        "intel-two-halves",
+        "the-crash",
+        "as-is-tradition"
+      ],
+      "format": "svg",
+      "query": "Intel logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815888710,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/intel-logo-mwcpwyhd.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 201.87,
+        "bytes": 2731,
+        "how": "upload",
+        "at": 1794815888709
+      }
+    },
+    {
+      "id": "nvidia-logo",
+      "name": "Nvidia logo",
+      "kind": "logo",
+      "description": "Nvidia's current logo: the green stylized claw/eye mark with the lowercase wordmark beside it",
+      "scenes": [
+        "ai-needs-memory",
+        "hbm"
+      ],
+      "format": "svg",
+      "query": "Nvidia logo svg",
+      "subject": "Nvidia",
+      "website": "nvidia.com",
+      "why": "Nvidia is introduced with its market value drop that frames the entire explainer",
+      "status": "accepted",
+      "by": "model",
+      "at": 1794815889078,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/nvidia-logo-mv6ny29j.svg",
+        "mime": "image/svg+xml",
+        "width": 656,
+        "height": 120,
+        "bytes": 3458,
+        "how": "found",
+        "at": 1794815889077,
+        "credit": {
+          "source": "commons",
+          "title": "NVIDIA logo.svg",
+          "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+          "license": "Apache License 2.0",
+          "author": "Nvidia"
+        },
+        "note": "It is an official vector SVG showing Nvidia's current green eye mark with the wordmark beside it on a transparent background.",
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-high"
+      }
+    },
+    {
+      "id": "anthropic-logo",
+      "name": "Anthropic logo",
+      "kind": "logo",
+      "description": "Anthropic's current wordmark logo in dark charcoal serif type",
+      "scenes": [
+        "the-filing"
+      ],
+      "format": "svg",
+      "query": "Anthropic logo svg",
+      "subject": "Anthropic",
+      "website": "anthropic.com",
+      "why": "Anthropic is introduced as the breakaway lab and shown on Claude's model card",
+      "status": "accepted",
+      "by": "model",
+      "at": 1794815889078,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/anthropic-logo-mv6obmij.svg",
+        "mime": "image/svg+xml",
+        "width": 1024.2,
+        "height": 115,
+        "bytes": 1969,
+        "how": "found",
+        "at": 1794815889078,
+        "credit": {
+          "source": "commons",
+          "title": "Anthropic logo.svg",
+          "page": "https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg",
+          "license": "Public domain",
+          "author": "Anthropic"
+        },
+        "note": "It is an official vector SVG showing Anthropic's current wordmark logo on a transparent background.",
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-high"
+      }
+    },
+    {
+      "id": "openai-logo",
+      "name": "OpenAI logo",
+      "kind": "logo",
+      "description": "OpenAI's current logo: the knot mark, with the wordmark beside it",
+      "scenes": [
+        "altman"
+      ],
+      "format": "svg",
+      "query": "OpenAI logo svg",
+      "subject": "OpenAI",
+      "website": "openai.com",
+      "why": "OpenAI is introduced and returns on every model card",
+      "status": "accepted",
+      "by": "model",
+      "at": 1794815889078,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/openai-logo-mv6o47k1.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 138.85,
+        "bytes": 2974,
+        "how": "picked",
+        "at": 1794815889078,
+        "credit": {
+          "source": "commons",
+          "title": "OpenAI wordmark 2017.svg",
+          "page": "https://commons.wikimedia.org/wiki/File:OpenAI_wordmark_2017.svg",
+          "license": "Public domain",
+          "author": "OpenAI"
+        }
+      }
+    },
+    {
+      "id": "cxmt-logo",
+      "name": "CXMT logo",
+      "kind": "logo",
+      "description": "ChangXin Memory Technologies' current logo: the CXMT mark with its wordmark",
+      "scenes": [
+        "three-left",
+        "cxmt"
+      ],
+      "format": "svg",
+      "query": "CXMT ChangXin Memory logo",
+      "subject": "ChangXin Memory Technologies",
+      "website": "cxmt.com",
+      "why": "CXMT is the memory maker whose HBM yields and shares are shown",
+      "status": "accepted",
+      "by": "model",
+      "at": 1794815889083,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/cxmt-logo-mvz83qy2.svg",
+        "mime": "image/svg+xml",
+        "width": 141,
+        "height": 39,
+        "bytes": 8084,
+        "how": "found",
+        "at": 1794815889083,
+        "credit": {
+          "source": "web",
+          "title": "CXMT logo (standard colour version, from official site header)",
+          "page": "https://www.cxmt.com/"
+        },
+        "note": "The standard-colour CXMT logo SVG taken from the official cxmt.com header is the current mark; options 2 and 3 show the older red-and-blue version, and option 4 is the white variant for dark backgrounds.",
+        "engine": "claude",
+        "model": "claude-opus-5-5"
+      }
+    },
+    {
+      "id": "samsung-logo",
+      "name": "Samsung logo",
+      "kind": "logo",
+      "description": "Samsung's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "three-left",
+        "the-filing",
+        "samsung"
+      ],
+      "format": "svg",
+      "query": "Samsung logo",
+      "subject": "Samsung",
+      "website": "samsung.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889087,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/samsung-logo-mwiz1wz8.svg",
+        "mime": "image/svg+xml",
+        "width": 600,
+        "height": 90,
+        "bytes": 2656,
+        "how": "upload",
+        "at": 1794815911988
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/samsung-logo-mwiz1fb7.svg",
+          "mime": "image/svg+xml",
+          "width": 512,
+          "height": 512,
+          "bytes": 2653,
+          "how": "upload",
+          "at": 1794815889091
+        }
+      ]
+    },
+    {
+      "id": "sk-hynix-logo",
+      "name": "SK hynix logo",
+      "kind": "logo",
+      "description": "SK hynix's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "three-left",
+        "who-gets-the-trays",
+        "the-filing",
+        "sk-hynix"
+      ],
+      "format": "svg",
+      "query": "SK hynix logo",
+      "subject": "SK hynix",
+      "website": "skhynix.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889094,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/sk-hynix-logo-mwiz1fbd.svg",
+        "mime": "image/svg+xml",
+        "width": 107.54,
+        "height": 56.8,
+        "bytes": 9642,
+        "how": "upload",
+        "at": 1794815889097
+      }
+    },
+    {
+      "id": "micron-logo",
+      "name": "Micron logo",
+      "kind": "logo",
+      "description": "Micron Technology's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "three-left",
+        "the-filing",
+        "the-trays-move"
+      ],
+      "format": "svg",
+      "query": "Micron logo",
+      "subject": "Micron Technology",
+      "website": "micron.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889101,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/micron-logo-mwiz1fbk.svg",
+        "mime": "image/svg+xml",
+        "width": 288,
+        "height": 61.7,
+        "bytes": 2694,
+        "how": "upload",
+        "at": 1794815889104
+      }
+    },
+    {
+      "id": "nec-logo",
+      "name": "NEC logo",
+      "kind": "logo",
+      "description": "NEC's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "the-same-chip"
+      ],
+      "format": "svg",
+      "query": "NEC logo",
+      "subject": "NEC",
+      "website": "nec.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889107,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/nec-logo-mwiz1fbp.svg",
+        "mime": "image/svg+xml",
+        "width": 302,
+        "height": 81.99,
+        "bytes": 938,
+        "how": "upload",
+        "at": 1794815889109
+      }
+    },
+    {
+      "id": "hitachi-logo",
+      "name": "Hitachi logo",
+      "kind": "logo",
+      "description": "Hitachi's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "the-same-chip"
+      ],
+      "format": "svg",
+      "query": "Hitachi logo",
+      "subject": "Hitachi",
+      "website": "hitachi.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889112,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/hitachi-logo-mwiz1fbv.svg",
+        "mime": "image/svg+xml",
+        "width": 850,
+        "height": 135.66,
+        "bytes": 839,
+        "how": "upload",
+        "at": 1794815889115
+      }
+    },
+    {
+      "id": "toshiba-logo",
+      "name": "Toshiba logo",
+      "kind": "logo",
+      "description": "Toshiba's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "the-same-chip"
+      ],
+      "format": "svg",
+      "query": "Toshiba logo",
+      "subject": "Toshiba",
+      "website": "toshiba.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889118,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/toshiba-logo-mwiz1fc0.svg",
+        "mime": "image/svg+xml",
+        "width": 800,
+        "height": 121.89,
+        "bytes": 1994,
+        "how": "upload",
+        "at": 1794815889121
+      }
+    },
+    {
+      "id": "fujitsu-logo",
+      "name": "Fujitsu logo",
+      "kind": "logo",
+      "description": "Fujitsu's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "the-same-chip"
+      ],
+      "format": "svg",
+      "query": "Fujitsu logo",
+      "subject": "Fujitsu",
+      "website": "fujitsu.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889124,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/fujitsu-logo-mwiz1fc6.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 249.09,
+        "bytes": 1840,
+        "how": "upload",
+        "at": 1794815889126
+      }
+    },
+    {
+      "id": "qimonda-logo",
+      "name": "Qimonda logo",
+      "kind": "logo",
+      "description": "Qimonda's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "three-left"
+      ],
+      "format": "svg",
+      "query": "Qimonda logo",
+      "subject": "Qimonda",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889129,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/qimonda-logo-mwiz1fcb.svg",
+        "mime": "image/svg+xml",
+        "width": 311,
+        "height": 128,
+        "bytes": 11260,
+        "how": "upload",
+        "at": 1794815889132
+      }
+    },
+    {
+      "id": "elpida-logo",
+      "name": "Elpida logo",
+      "kind": "logo",
+      "description": "Elpida Memory's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "three-left"
+      ],
+      "format": "svg",
+      "query": "Elpida logo",
+      "subject": "Elpida Memory",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889134,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/elpida-logo-mwiz1fch.svg",
+        "mime": "image/svg+xml",
+        "width": 203.25,
+        "height": 40.5,
+        "bytes": 2759,
+        "how": "upload",
+        "at": 1794815889137
+      }
+    },
+    {
+      "id": "crucial-logo",
+      "name": "Crucial logo",
+      "kind": "logo",
+      "description": "Crucial's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "the-trays-move"
+      ],
+      "format": "png",
+      "query": "Crucial logo",
+      "subject": "Crucial",
+      "website": "crucial.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889140,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/crucial-logo-mwiz1fcm.png",
+        "mime": "image/png",
+        "width": 297,
+        "height": 111,
+        "bytes": 4745,
+        "how": "upload",
+        "at": 1794815889142,
+        "transparent": true
+      }
+    },
+    {
+      "id": "nintendo-logo",
+      "name": "Nintendo logo",
+      "kind": "logo",
+      "description": "Nintendo's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "it-is-in-everything"
+      ],
+      "format": "svg",
+      "query": "Nintendo logo",
+      "subject": "Nintendo",
+      "website": "nintendo.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889145,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/nintendo-logo-mwiz1fcs.svg",
+        "mime": "image/svg+xml",
+        "width": 1000,
+        "height": 246.36,
+        "bytes": 7434,
+        "how": "upload",
+        "at": 1794815889148
+      }
+    },
+    {
+      "id": "xbox-logo",
+      "name": "Xbox logo",
+      "kind": "logo",
+      "description": "Xbox's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "it-is-in-everything"
+      ],
+      "format": "svg",
+      "query": "Xbox logo",
+      "subject": "Xbox",
+      "website": "xbox.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889151,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/xbox-logo-mwiz1fcy.svg",
+        "mime": "image/svg+xml",
+        "width": 713.6,
+        "height": 568,
+        "bytes": 2007,
+        "how": "upload",
+        "at": 1794815889154
+      }
+    },
+    {
+      "id": "dell-logo",
+      "name": "Dell logo",
+      "kind": "logo",
+      "description": "Dell's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "the-crash"
+      ],
+      "format": "svg",
+      "query": "Dell logo",
+      "subject": "Dell",
+      "website": "dell.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889156,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/dell-logo-mwiz1fda.svg",
+        "mime": "image/svg+xml",
+        "width": 72,
+        "height": 72,
+        "bytes": 2167,
+        "how": "upload",
+        "at": 1794815889166
+      }
+    },
+    {
+      "id": "amd-logo",
+      "name": "AMD logo",
+      "kind": "logo",
+      "description": "AMD's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "the-crash"
+      ],
+      "format": "svg",
+      "query": "AMD logo",
+      "subject": "AMD",
+      "website": "amd.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889169,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/amd-logo-mwiz1fdg.svg",
+        "mime": "image/svg+xml",
+        "width": 800,
+        "height": 190.8,
+        "bytes": 718,
+        "how": "upload",
+        "at": 1794815889172
+      }
+    },
+    {
+      "id": "asml-logo",
+      "name": "ASML logo",
+      "kind": "logo",
+      "description": "ASML's logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "a-new-oven"
+      ],
+      "format": "svg",
+      "query": "ASML logo",
+      "subject": "ASML",
+      "website": "asml.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889175,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/asml-logo-mwiz1fdm.svg",
+        "mime": "image/svg+xml",
+        "width": 1065,
+        "height": 300,
+        "bytes": 3215,
+        "how": "upload",
+        "at": 1794815889178
+      }
+    },
+    {
+      "id": "intel-1968-logo",
+      "name": "Intel 1968 logo",
+      "kind": "logo",
+      "description": "Intel (1968–2006 logo)'s logo, from Wikimedia Commons / Wikipedia (fetched 2026-11-16).",
+      "scenes": [
+        "more-than-ever",
+        "intel-crash",
+        "memory-company"
+      ],
+      "format": "svg",
+      "query": "Intel 1968 logo",
+      "subject": "Intel (1968–2006 logo)",
+      "website": "intel.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794815889180,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/intel-1968-logo-mwiz1fdr.svg",
+        "mime": "image/svg+xml",
+        "width": 300,
+        "height": 152.11,
+        "bytes": 1795,
+        "how": "upload",
+        "at": 1794815889183
+      }
+    },
+    {
+      "id": "grove-noyce-moore-1978",
+      "name": "Grove Noyce Moore 1978",
+      "kind": "photo",
+      "description": "Andy Grove, Robert Noyce and Gordon Moore at Intel, 1978, over a chip layout. Intel Free Press, CC BY-SA 2.0 (Wikimedia Commons: Andy Grove Robert Noyce Gordon Moore 1978 edit.jpg).",
+      "scenes": [
+        "grove-and-moore"
+      ],
+      "format": "jpg",
+      "query": "Grove Noyce Moore 1978",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794816127237,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/grove-noyce-moore-1978-mwiz6j2k.jpg",
+        "mime": "image/jpeg",
+        "width": 990,
+        "height": 1288,
+        "bytes": 1802173,
+        "how": "upload",
+        "at": 1794816127244
+      }
+    },
+    {
+      "id": "sam-altman-2019",
+      "name": "Sam Altman 2019",
+      "kind": "photo",
+      "description": "Sam Altman at TechCrunch Disrupt SF, 3 Oct 2019. TechCrunch, CC BY 2.0 (Wikimedia Commons: Sam Altman CropEdit James Tamim.jpg).",
+      "scenes": [
+        "altman",
+        "as-is-tradition"
+      ],
+      "format": "jpg",
+      "query": "Sam Altman 2019",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794816127248,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/sam-altman-2019-mwiz6j2t.jpg",
+        "mime": "image/jpeg",
+        "width": 1280,
+        "height": 1281,
+        "bytes": 472114,
+        "how": "upload",
+        "at": 1794816127253
+      }
     }
   ]
 }

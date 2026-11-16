@@ -164,7 +164,11 @@ function render(renderer, scene, camera) {
   __S.hemi.intensity = 0; __S.fill.intensity = 0; __S.floor.material.opacity = 1; __S.floor.position.y = FLOOR;
   renderer.toneMappingExposure = TUNE.exposure;
   // every surface sees the room the way Blender's world lights it (a part's own env setting was the library studio's)
-  scene.traverse(o => { if (!o.isMesh || o === __S.floor) return; for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m && !__B.seen.has(m)) { __B.seen.add(m); m.envMapIntensity = 1; } });
+  scene.traverse(o => {
+    // (2026-11-16) many copies of one thing are culled by where their first copy stands: never cull them
+    if (o.isInstancedMesh) o.frustumCulled = false;
+    if (!o.isMesh || o === __S.floor) return; for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m && !__B.seen.has(m)) { __B.seen.add(m); m.envMapIntensity = 1; }
+  });
   // the haze far off from how far the camera stands from what it looks at; the focus on what it looks at (its orbit's
   // target, times TUNE.focusK), or, with no target, where the frame's lower third (TUNE.focusY) meets the paper; kept
   // on the camera, so Blender's record takes the same focus

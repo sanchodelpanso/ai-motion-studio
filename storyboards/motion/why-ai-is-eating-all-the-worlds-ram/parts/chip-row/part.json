@@ -1,0 +1,21 @@
+{
+ "$name": "chip-row",
+ "about": "The 1980s makers' memory chips in a row, each with its logo, a brass price post in front of each (the tag's height is the price, no figures), and the COST TO MAKE line across the posts.",
+ "size": [520,120],
+ "params": {
+  "logos": {
+   "kind": "list",
+   "default": ["intel-1968-logo","nec-logo","hitachi-logo","toshiba-logo","fujitsu-logo"],
+   "about": "the chips’ logos, Intel’s first"
+  },
+  "gap": {"kind":"number","default":110,"about":"between chips, mm"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":5,"about":"chips in the row (they slide in from the right)"},
+  "drop": {"kind":"number","default":0,"about":"the tags step down together, 0 → 1"},
+  "cost": {"kind":"number","default":0,"about":"the cost line drawn, 0 → 1"},
+  "sink": {"kind":"number","default":0,"about":"the first tag sinks through the line and turns coral, 0 → 1"}
+ },
+ "code": {"file":"parts/chip-row/chip-row.js"},
+ "made": {"by":"hand","at":1794816423198}
+}

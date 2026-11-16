@@ -1,0 +1,12 @@
+{
+ "$name": "outlines",
+ "about": "Personal computers drawn in thin ink on the paper, in a ring round a middle point, each drawing itself in turn.",
+ "size": [560,560],
+ "params": {
+  "n": {"kind":"number","default":7,"about":"how many"},
+  "r": {"kind":"number","default":230,"about":"the ring’s radius, mm"}
+ },
+ "channels": {"draw":{"kind":"number","default":1,"about":"drawn, 0 → 1"}},
+ "code": {"file":"parts/outlines/outlines.js"},
+ "made": {"by":"hand","at":1794816423198}
+}

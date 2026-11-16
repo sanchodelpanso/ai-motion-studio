@@ -1,0 +1,9 @@
+{
+ "$name": "core-panel",
+ "about": "Magnetic core memory: a hand-sized brown frame round a woven grid of tiny ferrite rings on crossing copper wires.",
+ "size": [120,120],
+ "params": {},
+ "channels": {"pale":{"kind":"number","default":0,"about":"an unlit model, 0 → 1"}},
+ "code": {"file":"parts/core-panel/core-panel.js"},
+ "made": {"by":"hand","at":1794816423198}
+}

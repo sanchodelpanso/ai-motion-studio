@@ -1,0 +1,18 @@
+{
+ "$name": "dip",
+ "about": "A 1970s–80s memory chip at three times life size: a black package with silver legs, the maker’s logo printed in white on top.",
+ "size": [62,26],
+ "params": {
+  "logo": {"kind":"text","default":"","about":"the logo asset"},
+  "word": {"kind":"text","default":"","about":"a name when there is no logo"},
+  "mark": {"kind":"text","default":"","about":"the small line under it"},
+  "body": {"kind":"text","default":"","about":"its colour"},
+  "l": {"kind":"number","default":62,"about":"its length, mm"}
+ },
+ "channels": {
+  "glow": {"kind":"number","default":0,"about":"a soft highlight round it"},
+  "pale": {"kind":"number","default":0,"about":"an unlit model"}
+ },
+ "code": {"file":"parts/dip/dip.js"},
+ "made": {"by":"hand","at":1794816423198}
+}

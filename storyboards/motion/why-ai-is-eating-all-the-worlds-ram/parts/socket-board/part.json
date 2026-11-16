@@ -1,0 +1,9 @@
+{
+ "$name": "socket-board",
+ "about": "A small dark green test board with a chip socket and a round lamp that lights when a working chip sits in it.",
+ "size": [150,90],
+ "params": {},
+ "channels": {"lit":{"kind":"number","default":0,"about":"the lamp, 0 → 1"}},
+ "code": {"file":"parts/socket-board/socket-board.js"},
+ "made": {"by":"hand","at":1794816423198}
+}

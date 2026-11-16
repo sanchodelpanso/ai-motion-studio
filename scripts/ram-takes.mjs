@@ -66,6 +66,17 @@ export const TYPES = {
     size: [120, 200], params: { logo: text('', 'the logo asset'), word: text('', 'drawn when there is no logo'), w: num(120, "the card's width, mm"), pin: num(130, "the pin's height"), fallYaw: num(0, 'the way it falls, degrees'), big: num(1.6, 'how big grow makes it') },
     channels: { up: num(1, 'risen into place, 0 → 1'), fall: num(0, 'tipped over flat, 0 → 1'), grey: num(0, 'washed out'), grow: num(0, 'bigger, 0 → 1') },
   },
+  'core-panel': { about: 'Magnetic core memory: a hand-sized brown frame round a woven grid of tiny ferrite rings on crossing copper wires.', size: [120, 120], params: {}, channels: { pale: num(0, 'an unlit model, 0 → 1') } },
+  dip: { about: 'A 1970s–80s memory chip at three times life size: a black package with silver legs, the maker’s logo printed in white on top.', size: [62, 26], params: { logo: text('', 'the logo asset'), word: text('', 'a name when there is no logo'), mark: text('', 'the small line under it'), body: text('', 'its colour'), l: num(62, 'its length, mm') }, channels: { glow: num(0, 'a soft highlight round it'), pale: num(0, 'an unlit model') } },
+  'socket-board': { about: 'A small dark green test board with a chip socket and a round lamp that lights when a working chip sits in it.', size: [150, 90], params: {}, channels: { lit: num(0, 'the lamp, 0 → 1') } },
+  'chip-row': {
+    about: "The 1980s makers' memory chips in a row, each with its logo, a brass price post in front of each (the tag's height is the price, no figures), and the COST TO MAKE line across the posts.",
+    size: [520, 120], params: { logos: list(['intel-1968-logo', 'nec-logo', 'hitachi-logo', 'toshiba-logo', 'fujitsu-logo'], 'the chips’ logos, Intel’s first'), gap: num(110, 'between chips, mm') },
+    channels: { n: num(5, 'chips in the row (they slide in from the right)'), drop: num(0, 'the tags step down together, 0 → 1'), cost: num(0, 'the cost line drawn, 0 → 1'), sink: num(0, 'the first tag sinks through the line and turns coral, 0 → 1') },
+  },
+  photo: { about: "A real photograph as a print standing on the table: a halftone in black and warm white (or its own colours) inside a white border, on a small foot; its date and credit on the border (sheet A1's portraits).", size: [220, 330], params: { photo: text('', 'the photo asset'), w: num(220, "the print's width, mm"), ratio: num(1.3, "the photo's height over its width"), caption: text('', 'date and credit on the border'), color: num(0, '1 for its own colours') }, channels: { up: num(1, 'standing up from lying flat, 0 → 1'), sway: num(1, 'a slow sway') } },
+  outlines: { about: 'Personal computers drawn in thin ink on the paper, in a ring round a middle point, each drawing itself in turn.', size: [560, 560], params: { n: num(7, 'how many'), r: num(230, 'the ring’s radius, mm') }, channels: { draw: num(1, 'drawn, 0 → 1') } },
+  rows: { about: "Copies of Intel's 1103 in neat rows on the paper, filling row by row.", size: [600, 140], params: { cols: num(8, 'chips across'), rows: num(3, 'rows'), dx: num(78, 'apart across, mm'), dz: num(46, 'apart along, mm') }, channels: { n: num(1, 'how far they have spread, 0 → 1') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -129,9 +140,29 @@ export const AT = {
   oven: { samsung: [-950, -950, 640], hynix: [-250, -950, 590], micron: [400, -950, 540], cxmt: [1050, -1180, 380] },
   stack: [-330, -430], stackEnd: [1580, -380],
   kit: [-700, 250], tagPost: [-990, 150], kitCoins: [-468, 292],
-  plinth: [-2250, 250], share: [-1780, 520], oldChip: [-2165, 480], edge: -2750,
+  plinth: [-2250, 250], share: [-1700, 460], oldChip: [-2165, 480], edge: -2750,
   racks: [2000, -850],
+  // the 1985 story on the front strip of Intel's corner; the line of prices behind it, running to the ovens
+  core: [-2160, 730], rows: [-2640, 700], socket: [-2060, 880], chipRow: [-2420, 1000], photo: [-2520, 140],
+  wave: { x0: -2500, x1: -1000, z: -450, d: 360 },
 };
+// the price of memory through the years (the line of prices): waves, a trough for every glut
+export const WAVE = [[0, .62], [.06, .78], [.12, .38], [.18, .74], [.25, .3], [.32, .7], [.39, .24], [.46, .66], [.53, .28], [.6, .72], [.67, .2], [.74, .64], [.81, .32], [.88, .7], [.94, .45], [1, .86]];
+// a point on that line, in the world: x across the strip (0 → 1)
+const waveAt = (x) => {
+  const W = AT.wave, L = 34, R = 24, T = 26, B = 34, pw = (W.x1 - W.x0) - L - R, ph = W.d - T - B;
+  let y = WAVE[0][1];
+  for (let i = 1; i < WAVE.length; i++) if (x <= WAVE[i][0]) { const [a, ya] = WAVE[i - 1], [b, yb] = WAVE[i]; y = ya + (yb - ya) * (x - a) / (b - a); break; }
+  return [W.x0 + L + x * pw, W.z - W.d / 2 + T + (1 - y) * ph];
+};
+/** Carry every node of take `from` into this chapter (Sequence.carry); returns where each stands as it ends. */
+function carryAll(C, from) {
+  const src = readGraph(DIR, BOARD).sequences[from];
+  if (!src) throw new Error(`no take ${from}`);
+  const end = endState(src), ids = Object.keys(end);
+  C.carry = { from, ids };
+  return Object.fromEntries(Object.entries(end).map(([k, v]) => [k, { ...v.node, ch: v.ch }]));
+}
 const ovenFront = (k) => { const [x, z, w] = AT.oven[k]; return z + w * .74 / 2; };
 // an oven's door, from its node: where the cavity opens (x across, its floor's height)
 const ovenDoor = (k) => { const w = AT.oven[k][2], h = w * .72; return { x: -w / 2 + w * .045 + w * .32, y: w * .022 + h - h * .12 - h * .70, z: w * .74 / 2 }; };
@@ -177,6 +208,8 @@ const TAKES = {
       params: { h: 20, readings: [{ t: ['1985'] }, { t: ['1968'] }, { t: ['1103'], sub: '1970' }] } });
     node({ id: 'camera', type: 'camera', about: 'The shot.', params: { orbit: O([hy[0] - 80, 130, hy[1] + 230], -18, 9, 1000, 24) } });
 
+    // the ovens run hard until the makers learn caution (three-left turns the dials down)
+    for (const k of Object.keys(AT.oven)) track(`oven-${k}`, 'dial', [[0, .86]]);
     // ── SC01: the wafers ──
     const tMk = T(S1, 'making'), tIs = T(S1, "isn't"), tMid = T(S1, 'mid-2025'), tKit = T(S1, 'kit'), tTo = T(S1, 'today'), tFi = T(S1, 'fifty');
     track('oven-hynix', 'door', [[0, 0], [tMk - .5, 0], [tMk + .1, 1, 'eio'], [tIs + 1.6, 1], [tIs + 2.4, 0, 'eio']]);
@@ -223,6 +256,133 @@ const TAKES = {
       [L, O([AT.oldChip[0], 8, AT.oldChip[1]], -14, 39, 215, 26), 'linear'],
     ]);
     return C.seq('Chapter 1 (The shortage) by hand (scripts/ram-takes.mjs): wafers pour out and slide off, the kit and its tag $108 → $450, Intel’s share line and the −28.6% slab, the 1985 chip.');
+  },
+
+  // Chapter 2 · Why Intel quit (memory-company, the-same-chip, grove-and-moore, three-left), on Intel's corner. The 1985
+  // chip's flap turns back to 1968 and 1103 · 1970, core memory slides in and goes, copies of the chip fill rows; two
+  // identical chips light the same socket; the makers' chips line up, their price tags stepping down till Intel's sinks
+  // through the cost line; the photograph of Grove, Noyce and Moore stands up, the chip slides to the table's end and
+  // stops half over it, the 386 lands where it lay among drawn PCs; along the line of prices the makers' flags fall in
+  // every trough, three are left and fly to their ovens, whose dials turn down.
+  'memory-company@ch': () => {
+    const C = chapter('quit'), { T, track, node, L } = C, S3 = 'memory-company', S4 = 'the-same-chip', S5 = 'grove-and-moore', S6 = 'three-left';
+    const E = carryAll(C, 'more-than-ever@ch');
+    const chip = AT.oldChip;
+    // ── the things this chapter brings ──
+    node({ id: 'flag-intel68', type: 'flag', about: "Intel's first logo, rising beside the chip.", at: { x: chip[0] + 95, z: chip[1] - 45 }, params: { logo: 'intel-1968-logo', w: 86, pin: 90 } });
+    node({ id: 'core', type: 'core-panel', about: 'A panel of magnetic core memory.', at: { x: AT.core[0] + 520, z: AT.core[1], rot: .2 } });
+    node({ id: 'rows', type: 'rows', about: 'Copies of the 1103 in rows: its first hit.', at: { x: AT.rows[0], z: AT.rows[1] }, params: { cols: 5, rows: 4, dx: 72, dz: 44 } });
+    node({ id: 'socket', type: 'socket-board', about: 'A test board with one socket.', at: { x: AT.socket[0], z: AT.socket[1], rot: .1 } });
+    node({ id: 'dip-intel', type: 'dip', about: "Intel's memory chip.", at: { x: AT.socket[0] - 120, z: AT.socket[1] + 30, rot: .1 }, params: { logo: 'intel-1968-logo', mark: '2164' } });
+    node({ id: 'dip-nec', type: 'dip', about: "NEC's: the same chip.", at: { x: AT.socket[0] + 120, z: AT.socket[1] + 30, rot: .1 }, params: { logo: 'nec-logo', mark: '4164' } });
+    node({ id: 'chiprow', type: 'chip-row', about: "The makers' chips and their price posts.", at: { x: AT.chipRow[0], z: AT.chipRow[1] }, params: { gap: 112 } });
+    node({ id: 'photo-gm', type: 'photo', about: 'Andy Grove, Robert Noyce and Gordon Moore, 1978: a print standing by the plinth.', at: { x: AT.photo[0], z: AT.photo[1], rot: -.1 }, params: { photo: 'grove-noyce-moore-1978', w: 240, ratio: 1.301, caption: '1978 · INTEL FREE PRESS · CC BY-SA 2.0' } });
+    node({ id: 'label-grove', type: 'label', about: 'Andy Grove named.', at: { x: AT.photo[0] - 200, y: 400, z: AT.photo[1] + 40 }, params: { text: 'ANDY GROVE', sub: 'PRESIDENT', to: [150, -110, 0], px: 28 } });
+    node({ id: 'label-moore', type: 'label', about: 'Gordon Moore named.', at: { x: AT.photo[0] + 190, y: 430, z: AT.photo[1] + 40 }, params: { text: 'GORDON MOORE', sub: 'CHAIRMAN', to: [-130, -125, 0], px: 28 } });
+    node({ id: 'flap-1985', type: 'flap', about: 'The year of the decision.', at: { x: AT.photo[0] + 40, z: AT.photo[1] + 230, rot: -.1 }, params: { h: 22, readings: [{ t: ['1985'] }] } });
+    node({ id: 'cpu-386', type: 'cpu', about: "The 386, landing where the memory chip lay.", at: { x: chip[0], y: 420, z: chip[1], rot: -.2, a: 0 }, params: { kind: '386', scale: 1.15 } });
+    node({ id: 'flap-386', type: 'flap', about: "The 386's date.", at: { x: chip[0] + 110, z: chip[1] + 110, rot: -.15 }, params: { h: 18, readings: [{ t: ['386'], sub: 'OCT 1985' }] } });
+    node({ id: 'pcs', type: 'outlines', about: 'Personal computers drawn round the 386.', at: { x: chip[0], z: chip[1] }, params: { n: 7, r: 175 } });
+    const W = AT.wave;
+    node({ id: 'wave', type: 'chart', about: 'The line of prices: memory through the years, on graph paper, running to the ovens.', at: { x: (W.x0 + W.x1) / 2, z: W.z }, params: { w: W.x1 - W.x0, d: W.d, kind: 'grid', style: 'dotted', points: WAVE, years: [] } });
+    // the makers along the line: logos where the board has them, names where it doesn't; the three that are left last
+    const makers = [['nec-logo', '', .04], ['', 'MOSTEK', .1], ['toshiba-logo', '', .15], ['', 'TEXAS INSTRUMENTS', .21], ['hitachi-logo', '', .27], ['', 'MITSUBISHI', .33], ['fujitsu-logo', '', .38], ['', 'SIEMENS', .44],
+      ['', 'IBM', .49], ['', 'HYUNDAI', .55], ['', 'LG SEMICON', .6], ['qimonda-logo', '', .655], ['', 'NANYA', .7], ['elpida-logo', '', .755], ['samsung-logo', '', .83], ['sk-hynix-logo', '', .9], ['micron-logo', '', .965]];
+    makers.forEach(([logo, word, x], i) => { const [wx, wz] = waveAt(x); node({ id: `mk-${i}`, type: 'flag', about: `A maker on the line of prices: ${logo || word}.`, at: { x: wx, z: wz - 4, rot: -.3 }, params: { logo, word, w: 78, pin: 70 + (i % 3) * 14, fallYaw: -30 + (i % 5) * 15, big: 2.3 } }); });
+    for (const [k, share] of [['samsung', '38%'], ['hynix', '29%'], ['micron', '21%'], ['cxmt', '9%']]) {
+      const [x, z, w] = AT.oven[k];
+      node({ id: `share-${k}`, type: 'flap', about: `The ${k} oven's share of the world's memory.`, at: { x: x + w * .18, z: z + w * .37 + 130, rot: -.15 }, params: { h: k === 'cxmt' ? 40 : 54, readings: [{ t: [share] }] } });
+    }
+    node({ id: 'flag-cxmt', type: 'flag', about: "CXMT's flag on its small oven.", at: { x: AT.oven.cxmt[0], y: AT.oven.cxmt[2] * .742, z: AT.oven.cxmt[1] }, params: { logo: 'cxmt-logo', w: 70, pin: 60 } });
+
+    // ── SC03: a memory company ──
+    const t68 = T(S3, '1968'), t1103 = T(S3, 'eleven-oh-three'), tMag = T(S3, 'magnetic'), tComp = T(S3, 'computers'), tHit = T(S3, 'hit');
+    track('flap-chip', 'i', [[0, 0], [t68 - .1, 0], [t68 + .9, 1, 'linear'], [t1103, 1], [t1103 + .9, 2, 'linear']]);
+    track('flag-intel68', 'up', [[0, 0], [t68, 0], [t68 + .7, 1, 'eout']]);
+    track('core', 'at.x', [[0, AT.core[0] + 520], [tMag - .8, AT.core[0] + 520], [tMag + .3, AT.core[0], 'eout'], [tComp, AT.core[0]], [tComp + 1.1, AT.core[0] + 560, 'ein']]);
+    track('core', 'pale', [[0, 0], [tMag + .6, 0], [tComp, .85, 'eio']]);
+    track('rows', 'n', [[0, 0], [tHit - .5, 0], [tHit + 1.3, 1, 'eout']]);
+    track('old-chip', 'glow', [[0, .3], [1, 0]]);
+    // ── SC04: the same chip ──
+    const tWorks = T(S4, 'works'), tAnother = T(S4, 'another'), tJap = T(S4, 'japanese'), tPrice = T(S4, 'price'), t85 = T(S4, '1985'), tBleed = T(S4, 'bleeding');
+    const sock = AT.socket, seat = (dx) => [sock[0] + dx, sock[1]];
+    track('dip-intel', 'at.x', [[0, sock[0] - 120], [tWorks - .4, sock[0] - 120], [tWorks + .1, sock[0], 'eio'], [tAnother - 1.1, sock[0]], [tAnother - .6, sock[0] - 120, 'eio']]);
+    track('dip-intel', 'at.z', [[0, sock[1] + 30], [tWorks - .4, sock[1] + 30], [tWorks + .1, sock[1], 'eio'], [tAnother - 1.1, sock[1]], [tAnother - .6, sock[1] + 30, 'eio']]);
+    track('dip-intel', 'at.y', [[0, 0], [tWorks - .4, 0], [tWorks - .15, 30, 'eout'], [tWorks + .1, 1.6, 'ein'], [tAnother - 1.1, 1.6], [tAnother - .85, 30, 'eout'], [tAnother - .6, 0, 'ein']]);
+    track('dip-nec', 'at.x', [[0, sock[0] + 120], [tAnother - .5, sock[0] + 120], [tAnother, sock[0], 'eio']]);
+    track('dip-nec', 'at.z', [[0, sock[1] + 30], [tAnother - .5, sock[1] + 30], [tAnother, sock[1], 'eio']]);
+    track('dip-nec', 'at.y', [[0, 0], [tAnother - .5, 0], [tAnother - .25, 30, 'eout'], [tAnother, 1.6, 'ein']]);
+    track('socket', 'lit', [[0, 0], [tWorks + .1, 0], [tWorks + .25, 1], [tAnother - 1.1, 1], [tAnother - 1, 0], [tAnother, 0], [tAnother + .15, 1], [tJap + 1.5, 1], [tJap + 2.2, .2]]);
+    track('chiprow', 'n', [[0, 0], [tJap - .2, 0], [tJap + 1.8, 5, 'linear']]);
+    track('chiprow', 'drop', [[0, 0], [tJap + 1.2, 0], [tPrice + .4, 1, 'linear']]);
+    track('chiprow', 'cost', [[0, 0], [t85 - .3, 0], [t85 + .8, 1, 'eio']]);
+    track('chiprow', 'sink', [[0, 0], [tBleed - .3, 0], [tBleed + 1, 1, 'eio']]);
+    // ── SC05: the decision ──
+    const tPres = T(S5, 'president'), tGrove = T(S5, 'grove'), tMoore = T(S5, 'moore'), tBoard = T(S5, 'board'), tGet = T(S5, 'get'), tOct = T(S5, 'october'), tProc = T(S5, 'processors');
+    track('photo-gm', 'up', [[0, 0], [tPres - .5, 0], [tPres + .5, 1, 'eout']]);
+    track('label-grove', 'on', [[0, 0], [tGrove - .2, 0], [tGrove + .5, 1, 'eout'], [tGet - .4, 1], [tGet + .2, 0]]);
+    track('label-moore', 'on', [[0, 0], [tMoore - .2, 0], [tMoore + .5, 1, 'eout'], [tGet - .4, 1], [tGet + .2, 0]]);
+    track('flap-1985', 'on', [[0, 0], [tGrove + .8, 0], [tGrove + 1.4, 1, 'eout']]);
+    // the chip slides slowly to the table's end and stops half over it, rocking
+    const endX = AT.edge + 6, endZ = chip[1] - 60;
+    track('old-chip', 'at.x', [[0, chip[0]], [tGet, chip[0]], [tOct - .2, endX, 'eio']]);
+    track('old-chip', 'at.z', [[0, chip[1]], [tGet, chip[1]], [tOct - .2, endZ, 'eio']]);
+    track('old-chip', 'at.rot', [[0, -.35], [tGet, -.35], [tOct - .2, -1.45, 'eio']]);
+    track('old-chip', 'tilt', [[0, 0], [tOct - .6, 0], [tOct + .2, 9, 'eout']]);
+    track('old-chip', 'teeter', [[0, 0], [tOct, 0], [tOct + 1, 1]]);
+    track('cpu-386', 'at.a', [[0, 0], [tOct - .1, 0], [tOct, 1]]);
+    track('cpu-386', 'at.y', [[0, 420], [tOct, 420], [tOct + .55, 0, 'ein']]);
+    track('flap-386', 'on', [[0, 0], [tOct + .6, 0], [tOct + 1.2, 1, 'eout']]);
+    track('pcs', 'draw', [[0, 0], [tOct + .5, 0], [tProc + .9, 1, 'linear']]);
+    // ── SC06: three left ──
+    const tStay = T(S6, 'stayed'), tGlut = T(S6, 'glut'), tKill = T(S6, 'killed'), tThree = T(S6, 'three'), tSam = T(S6, 'samsung'), tSk = T(S6, 'sk'), tMic = T(S6, 'micron'), tNever = T(S6, 'never');
+    track('wave', 'draw', [[0, 0], [tStay - .6, 0], [tThree, 1, 'linear']]);
+    makers.forEach(([logo, word, x], i) => {
+      const survivor = i >= makers.length - 3, tUp = tStay - .6 + x * (tThree - tStay + .6) - .3;
+      track(`mk-${i}`, 'up', [[0, 0], [tUp, 0], [tUp + .5, 1, 'eout']]);
+      if (!survivor) { const tf = Math.max(tGlut, tUp + .6) + (i % 4) * .12 + x * 1.6; track(`mk-${i}`, 'fall', [[0, 0], [tf, 0], [tf + .7, 1, 'linear']]); track(`mk-${i}`, 'grey', [[0, 0], [tf, 0], [tf + .7, 1]]); }
+    });
+    // the three that are left grow and fly to their ovens' tops, on their names
+    [['samsung', tSam], ['hynix', tSk], ['micron', tMic]].forEach(([k, t], j) => {
+      const id = `mk-${makers.length - 3 + j}`, [x0, z0] = waveAt(makers[makers.length - 3 + j][2]), [ox, oz, ow] = AT.oven[k], top = ow * .742;
+      track(id, 'grow', [[0, 0], [tThree - .3, 0], [tThree + .4, 1, 'eout']]);
+      track(id, 'at.x', [[0, x0], [t - .1, x0], [t + .9, ox, 'eio']]);
+      track(id, 'at.z', [[0, z0 - 4], [t - .1, z0 - 4], [t + .9, oz, 'eio']]);
+      track(id, 'at.y', [[0, 0], [t - .1, 0], [t + .45, top + 220, 'eout'], [t + .9, top, 'ein']]);
+      track(id, 'at.rot', [[0, -.3], [t - .1, -.3], [t + .9, -.12, 'eio']]);
+      track(`share-${k}`, 'on', [[0, 0], [t + .6, 0], [t + 1.2, 1, 'eout']]);
+    });
+    track('flag-cxmt', 'up', [[0, 0], [tMic + .7, 0], [tMic + 1.3, 1, 'eout']]);
+    track('share-cxmt', 'on', [[0, 0], [tMic + 1.1, 0], [tMic + 1.7, 1, 'eout']]);
+    for (const k of Object.keys(AT.oven)) track(`oven-${k}`, 'dial', [[0, .86], [tNever + .1 + (k === 'hynix' ? .15 : k === 'micron' ? .3 : k === 'cxmt' ? .45 : 0), .86], [tNever + .9 + (k === 'hynix' ? .15 : k === 'micron' ? .3 : k === 'cxmt' ? .45 : 0), .52, 'eio']]);
+
+    // ── the camera ──
+    const cam0 = E.camera.params.orbit, chipC = [chip[0], 8, chip[1]];
+    const [s4a] = C.sceneAt(S4), [s5a] = C.sceneAt(S5), [s6a] = C.sceneAt(S6);
+    const [wl] = waveAt(.05), [wr] = waveAt(.93);
+    track('camera', 'orbit', [
+      [0, cam0],
+      [t68 + .3, O([chip[0] + 30, 20, chip[1] - 10], -14, 36, 390, 26), 'eio'],
+      [t1103 + .4, O([chip[0] + 20, 10, chip[1] + 110], -12, 42, 520, 26), 'eio'],
+      [tHit + .4, O([chip[0] - 190, 10, chip[1] + 170], -14, 42, 760, 26), 'eio'],
+      [s4a + .6, O([sock[0], 10, sock[1]], -10, 42, 520, 26), 'eio'],
+      [tAnother + .6, O([sock[0], 10, sock[1]], -8, 43, 500, 26), 'linear'],
+      [tJap + 1.6, O([AT.chipRow[0] + 230, 40, AT.chipRow[1] + 30], -12, 27, 780, 26), 'eio'],
+      [t85 + .2, O([AT.chipRow[0] + 170, 60, AT.chipRow[1] + 40], -12, 25, 720, 26), 'linear'],
+      [tBleed + .8, O([AT.chipRow[0] + 40, 60, AT.chipRow[1] + 46], -16, 20, 470, 26), 'eio'],
+      [tGrove - .2, O([AT.photo[0] + 150, 170, AT.photo[1] + 60], -6, 8, 1250, 26), 'eio'],
+      [tBoard + .6, O([AT.photo[0] + 170, 160, AT.photo[1] + 90], -5, 9, 1200, 26), 'linear'],
+      [tOct - .3, O([AT.photo[0] - 30, 90, chip[1] - 40], -12, 18, 1150, 26), 'eio'],
+      [tProc + .2, O([chip[0], 20, chip[1]], -12, 42, 760, 26), 'eio'],
+      [s6a + .4, O([chip[0], 20, chip[1]], -11, 43, 740, 26), 'linear'],
+      [(s6a + tStay) / 2 + .55, O([-2250, 40, -120], 4, 62, 1400, 26), 'eio'],
+      [tStay + .6, O([wl + 60, 40, AT.wave.z], 8, 48, 900, 26), 'eio'],
+      [tThree - .2, O([wr, 50, AT.wave.z], -18, 26, 900, 26), 'linear'],
+      [tMic + .8, O([-300, 220, -880], -10, 20, 2500, 30), 'eio'],
+      [tNever - .1, O([-48, 232, -728], -9, 7, 560, 26), 'eio'],
+      [L, O([-48, 232, -728], -7, 7, 520, 26), 'linear'],
+    ]);
+    return C.seq('Chapter 2 (Why Intel quit) by hand (scripts/ram-takes.mjs): 1968 and the 1103, the same chip in one socket, prices below cost, the photograph, the chip to the edge and the 386, the line of prices and three ovens.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).

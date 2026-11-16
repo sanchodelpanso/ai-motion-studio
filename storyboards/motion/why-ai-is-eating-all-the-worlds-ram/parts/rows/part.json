@@ -1,0 +1,14 @@
+{
+ "$name": "rows",
+ "about": "Copies of Intel's 1103 in neat rows on the paper, filling row by row.",
+ "size": [600,140],
+ "params": {
+  "cols": {"kind":"number","default":8,"about":"chips across"},
+  "rows": {"kind":"number","default":3,"about":"rows"},
+  "dx": {"kind":"number","default":78,"about":"apart across, mm"},
+  "dz": {"kind":"number","default":46,"about":"apart along, mm"}
+ },
+ "channels": {"n":{"kind":"number","default":1,"about":"how far they have spread, 0 → 1"}},
+ "code": {"file":"parts/rows/rows.js"},
+ "made": {"by":"hand","at":1794816423198}
+}
