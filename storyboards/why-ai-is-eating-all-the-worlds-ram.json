@@ -7,7 +7,7 @@
   "kicker": "10 minutes · one oven, ten trays, and where the world's memory went",
   "lede": "The world is making more memory than ever, and there is not enough to go round: a kit of RAM that cost about $100 now costs $450, and on 30 October 2026 the shortage took 28.6% off Intel, a company that quit making RAM in 1985. The story is told on one picture: a memory factory is an oven with a fixed number of trays, and AI chips need three trays for the memory an ordinary computer gets from one. It follows the trays from the makers to the AI racks, the price back to phones, consoles and PCs, and ends on Intel, where it began.",
   "source": "Planned by hand on 2026-11-15 to ride the AI and chip industry-story wave, on the craft of the two hit videos the creator sent (a dated riddle in the first seconds, a flashback by 0:30, technology explained inside the story, one analogy called back, a bookend). Every figure was checked against its source that day.",
-  "duration": 565.882,
+  "duration": 499.802,
   "legend": [
     {
       "color": "#2C54C6",
@@ -126,7 +126,7 @@
       "title": "More memory than ever, and not enough",
       "short": "The paradox",
       "start": 0,
-      "end": 15.905,
+      "end": 14.059,
       "category": "hook",
       "chapter": "hook",
       "hero": true,
@@ -152,8 +152,8 @@
       ],
       "visuals": [
         "0.0s On \"Right\": Cream paper, soft light. A gleaming silicon wafer slides out of a long charcoal oven, covered edge to edge in memory chips. Another follows, and another, stacking into a tall pile; a counter beside the pile runs up and up.",
-        "6.7s On \"isn't\": The whole pile slides away along the paper and out of the right edge of the frame, pulled toward something unseen. Where it stood, one small thing is left: a kit of two RAM sticks.",
-        "12.5s On \"hundred\": Close on the kit: blue boards, black chips, gold contacts. A white flap-display price tag stands beside it reading $108, with AUG 2025 small under it. The flaps turn over, digit by digit, to $450 · NOV 2026."
+        "5.9s On \"isn't\": The whole pile slides away along the paper and out of the right edge of the frame, pulled toward something unseen. Where it stood, one small thing is left: a kit of two RAM sticks.",
+        "11.0s On \"hundred\": Close on the kit: blue boards, black chips, gold contacts. A white flap-display price tag stands beside it reading $108, with AUG 2025 small under it. The flaps turn over, digit by digit, to $450 · NOV 2026."
       ],
       "beats": [
         [
@@ -164,14 +164,14 @@
           }
         ],
         [
-          6.67,
+          5.87,
           "On \"isn't\": The whole pile slides away along the paper and out of the right edge of the frame, pulled toward something unseen. Where it stood, one small thing is left: a kit of two RAM sticks.",
           {
             "part": "p0102"
           }
         ],
         [
-          12.54,
+          11.04,
           "On \"hundred\": Close on the kit: blue boards, black chips, gold contacts. A white flap-display price tag stands beside it reading $108, with AUG 2025 small under it. The flaps turn over, digit by digit, to $450 · NOV 2026.",
           {
             "part": "p0103"
@@ -203,8 +203,8 @@
       "id": "intel-crash",
       "title": "Twenty-nine percent in a day",
       "short": "Intel",
-      "start": 15.905,
-      "end": 39.266,
+      "start": 14.059,
+      "end": 34.674,
       "category": "hook",
       "chapter": "hook",
       "hero": true,
@@ -233,35 +233,35 @@
         }
       ],
       "visuals": [
-        "3.2s On \"erased\": The camera travels along the paper to a modern Intel processor, the Intel logo on a boxed tag beside it. A thin line is drawn on the paper like a share chart: it runs level, then drops off a cliff. A flap tag on the line turns to −28.6%, with 30 OCT 2026 under it.",
-        "10.6s On \"quit\": Next to the processor lies a much older chip: purple ceramic, a gold lid, two rows of gold legs, the old Intel logo. Its tag: 1985.",
-        "12.5s On \"where\": Wide for a moment: far to the right, the pile of wafers from the opening is still sliding away into the distance; in the middle of the table stands the oven, its door shut.",
-        "20.8s On \"look\": The camera pushes in on the old chip until it fills the frame."
+        "2.8s On \"erased\": The camera travels along the paper to a modern Intel processor, the Intel logo on a boxed tag beside it. A thin line is drawn on the paper like a share chart: it runs level, then drops off a cliff. A flap tag on the line turns to −28.6%, with 30 OCT 2026 under it.",
+        "9.3s On \"quit\": Next to the processor lies a much older chip: purple ceramic, a gold lid, two rows of gold legs, the old Intel logo. Its tag: 1985.",
+        "11.0s On \"where\": Wide for a moment: far to the right, the pile of wafers from the opening is still sliding away into the distance; in the middle of the table stands the oven, its door shut.",
+        "18.3s On \"look\": The camera pushes in on the old chip until it fills the frame."
       ],
       "beats": [
         [
-          3.16,
+          2.76,
           "On \"erased\": The camera travels along the paper to a modern Intel processor, the Intel logo on a boxed tag beside it. A thin line is drawn on the paper like a share chart: it runs level, then drops off a cliff. A flap tag on the line turns to −28.6%, with 30 OCT 2026 under it.",
           {
             "part": "p0201"
           }
         ],
         [
-          10.61,
+          9.32,
           "On \"quit\": Next to the processor lies a much older chip: purple ceramic, a gold lid, two rows of gold legs, the old Intel logo. Its tag: 1985.",
           {
             "part": "p0202"
           }
         ],
         [
-          12.54,
+          11.04,
           "On \"where\": Wide for a moment: far to the right, the pile of wafers from the opening is still sliding away into the distance; in the middle of the table stands the oven, its door shut.",
           {
             "part": "p0203"
           }
         ],
         [
-          20.79,
+          18.29,
           "On \"look\": The camera pushes in on the old chip until it fills the frame.",
           {
             "part": "p0204"
@@ -294,8 +294,8 @@
       "id": "memory-company",
       "title": "A memory company",
       "short": "Founded on memory",
-      "start": 39.266,
-      "end": 50.479,
+      "start": 34.674,
+      "end": 44.59,
       "category": "quit",
       "chapter": "quit",
       "camera": {
@@ -316,7 +316,7 @@
       ],
       "visuals": [
         "0.0s On \"Intel\": The old chip on the paper. Its tag turns back from 1985 to 1968; beside it, a small boxed tag with the first Intel logo.",
-        "5.1s On \"eleven-oh-three\": A panel of magnetic core memory lies on the paper: a woven grid of tiny rings on crossing wires, the size of a hand. The chip, now tagged 1103 · 1970, lands beside it; the panel dims and slides away, and chips like it multiply into neat rows."
+        "4.5s On \"eleven-oh-three\": A panel of magnetic core memory lies on the paper: a woven grid of tiny rings on crossing wires, the size of a hand. The chip, now tagged 1103 · 1970, lands beside it; the panel dims and slides away, and chips like it multiply into neat rows."
       ],
       "beats": [
         [
@@ -327,7 +327,7 @@
           }
         ],
         [
-          5.09,
+          4.49,
           "On \"eleven-oh-three\": A panel of magnetic core memory lies on the paper: a woven grid of tiny rings on crossing wires, the size of a hand. The chip, now tagged 1103 · 1970, lands beside it; the panel dims and slides away, and chips like it multiply into neat rows.",
           {
             "part": "p0302"
@@ -358,8 +358,8 @@
       "id": "the-same-chip",
       "title": "Only price is left",
       "short": "A commodity",
-      "start": 50.479,
-      "end": 69.147,
+      "start": 44.59,
+      "end": 61.062,
       "category": "quit",
       "chapter": "quit",
       "camera": {
@@ -383,27 +383,27 @@
         }
       ],
       "visuals": [
-        "3.2s On \"exactly\": Two chips side by side, identical but for their logos: Intel on one, NEC on the other. Each in turn drops into the same socket on a small board, and the board lights the same way.",
-        "7.1s On \"Japanese\": More chips line up behind the second, with the real logos of NEC, Hitachi, Toshiba and Fujitsu. Under every chip stands a price tag, and all the tags tick downward together, step after step.",
-        "17.3s On \"bleeding\": A thin line across the paper marks what a chip costs to make. Intel's price tag sinks through it and keeps going; the tag turns coral."
+        "2.8s On \"exactly\": Two chips side by side, identical but for their logos: Intel on one, NEC on the other. Each in turn drops into the same socket on a small board, and the board lights the same way.",
+        "6.2s On \"Japanese\": More chips line up behind the second, with the real logos of NEC, Hitachi, Toshiba and Fujitsu. Under every chip stands a price tag, and all the tags tick downward together, step after step.",
+        "15.2s On \"bleeding\": A thin line across the paper marks what a chip costs to make. Intel's price tag sinks through it and keeps going; the tag turns coral."
       ],
       "beats": [
         [
-          3.16,
+          2.76,
           "On \"exactly\": Two chips side by side, identical but for their logos: Intel on one, NEC on the other. Each in turn drops into the same socket on a small board, and the board lights the same way.",
           {
             "part": "p0401"
           }
         ],
         [
-          7.06,
+          6.21,
           "On \"Japanese\": More chips line up behind the second, with the real logos of NEC, Hitachi, Toshiba and Fujitsu. Under every chip stands a price tag, and all the tags tick downward together, step after step.",
           {
             "part": "p0402"
           }
         ],
         [
-          17.28,
+          15.18,
           "On \"bleeding\": A thin line across the paper marks what a chip costs to make. Intel's price tag sinks through it and keeps going; the tag turns coral.",
           {
             "part": "p0403"
@@ -435,8 +435,8 @@
       "id": "grove-and-moore",
       "title": "What would a new boss do?",
       "short": "The decision",
-      "start": 69.147,
-      "end": 92.508,
+      "start": 61.062,
+      "end": 81.678,
       "category": "quit",
       "chapter": "quit",
       "hero": true,
@@ -466,9 +466,9 @@
       ],
       "visuals": [
         "0.0s On \"So\": A real photograph of Andy Grove and Gordon Moore from the 1980s lies on the paper as a print, its layers drifting slightly apart as the camera moves. A date tag beside it: 1985.",
-        "5.9s On \"board\": The camera holds on the print. On the paper between the two men lies the memory chip.",
-        "12.5s On \"get\": The memory chip slides slowly toward the edge of the table.",
-        "16.8s On \"October\": It goes over the edge. Where it lay, a new chip lands: a square ceramic processor marked 386, tagged OCT 1985. Round it, the paper fills with the outlines of personal computers."
+        "5.2s On \"board\": The camera holds on the print. On the paper between the two men lies the memory chip.",
+        "11.0s On \"get\": The memory chip slides slowly toward the edge of the table.",
+        "14.8s On \"October\": It goes over the edge. Where it lay, a new chip lands: a square ceramic processor marked 386, tagged OCT 1985. Round it, the paper fills with the outlines of personal computers."
       ],
       "beats": [
         [
@@ -479,21 +479,21 @@
           }
         ],
         [
-          5.88,
+          5.18,
           "On \"board\": The camera holds on the print. On the paper between the two men lies the memory chip.",
           {
             "part": "p0502"
           }
         ],
         [
-          12.54,
+          11.04,
           "On \"get\": The memory chip slides slowly toward the edge of the table.",
           {
             "part": "p0503"
           }
         ],
         [
-          16.84,
+          14.84,
           "On \"October\": It goes over the edge. Where it lay, a new chip lands: a square ceramic processor marked 386, tagged OCT 1985. Round it, the paper fills with the outlines of personal computers.",
           {
             "part": "p0504"
@@ -525,8 +525,8 @@
       "id": "three-left",
       "title": "Dozens became three",
       "short": "Three left",
-      "start": 92.508,
-      "end": 111.132,
+      "start": 81.678,
+      "end": 98.155,
       "category": "quit",
       "chapter": "quit",
       "camera": {
@@ -555,9 +555,9 @@
       ],
       "visuals": [
         "0.0s On \"For\": A long line is drawn across the paper: the price of memory through the years, swinging up and down like waves. Along it stand dozens of small boxed tags, the real logos of memory makers.",
-        "6.3s On \"glut\": With every trough of the line, a few tags tip over and lie flat. Two of them carry dates as they fall: QIMONDA · 2009, ELPIDA · 2012.",
-        "10.2s On \"three\": Three tags are left standing, and grow: Samsung, SK Hynix, Micron. Behind each rises a long charcoal oven, sized to its share: 38%, 29%, 21%. A fourth, much smaller, stands at the back: CXMT, 9%.",
-        "16.4s On \"never\": On each oven a small dial sits at a cautious setting, well short of full."
+        "5.5s On \"glut\": With every trough of the line, a few tags tip over and lie flat. Two of them carry dates as they fall: QIMONDA · 2009, ELPIDA · 2012.",
+        "9.0s On \"three\": Three tags are left standing, and grow: Samsung, SK Hynix, Micron. Behind each rises a long charcoal oven, sized to its share: 38%, 29%, 21%. A fourth, much smaller, stands at the back: CXMT, 9%.",
+        "14.5s On \"never\": On each oven a small dial sits at a cautious setting, well short of full."
       ],
       "beats": [
         [
@@ -568,21 +568,21 @@
           }
         ],
         [
-          6.27,
+          5.52,
           "On \"glut\": With every trough of the line, a few tags tip over and lie flat. Two of them carry dates as they fall: QIMONDA · 2009, ELPIDA · 2012.",
           {
             "part": "p0602"
           }
         ],
         [
-          10.17,
+          8.98,
           "On \"three\": Three tags are left standing, and grow: Samsung, SK Hynix, Micron. Behind each rises a long charcoal oven, sized to its share: 38%, 29%, 21%. A fourth, much smaller, stands at the back: CXMT, 9%.",
           {
             "part": "p0603"
           }
         ],
         [
-          16.44,
+          14.5,
           "On \"never\": On each oven a small dial sits at a cautious setting, well short of full.",
           {
             "part": "p0604"
@@ -619,8 +619,8 @@
       "id": "the-wafer",
       "title": "A wafer",
       "short": "The wafer",
-      "start": 111.132,
-      "end": 129.405,
+      "start": 98.155,
+      "end": 114.283,
       "category": "trays",
       "chapter": "trays",
       "camera": {
@@ -645,8 +645,8 @@
       ],
       "visuals": [
         "0.0s On \"Here\": One wafer lies on the paper, mirror-bright.",
-        "6.3s On \"vinyl\": A vinyl record lands beside it: exactly the same size. The camera closes on the wafer until its surface is a grid of small rectangles; a count beside it: 1,000 CHIPS.",
-        "14.1s On \"buckets\": Into one rectangle: rows of tiny glass buckets on dark silicon, some full of coral charge, some empty, a small 1 or 0 badge over each."
+        "5.5s On \"vinyl\": A vinyl record lands beside it: exactly the same size. The camera closes on the wafer until its surface is a grid of small rectangles; a count beside it: 1,000 CHIPS.",
+        "12.4s On \"buckets\": Into one rectangle: rows of tiny glass buckets on dark silicon, some full of coral charge, some empty, a small 1 or 0 badge over each."
       ],
       "beats": [
         [
@@ -657,14 +657,14 @@
           }
         ],
         [
-          6.27,
+          5.52,
           "On \"vinyl\": A vinyl record lands beside it: exactly the same size. The camera closes on the wafer until its surface is a grid of small rectangles; a count beside it: 1,000 CHIPS.",
           {
             "part": "p0702"
           }
         ],
         [
-          14.12,
+          12.42,
           "On \"buckets\": Into one rectangle: rows of tiny glass buckets on dark silicon, some full of coral charge, some empty, a small 1 or 0 badge over each.",
           {
             "part": "p0703"
@@ -698,8 +698,8 @@
       "id": "the-oven",
       "title": "An oven with a fixed number of trays",
       "short": "The oven",
-      "start": 129.405,
-      "end": 159.476,
+      "start": 114.283,
+      "end": 140.76,
       "category": "trays",
       "chapter": "trays",
       "hero": true,
@@ -729,9 +729,9 @@
       ],
       "visuals": [
         "0.0s On \"Think\": Back out to the long charcoal oven: a row of slots along its side, a warm glow behind a glass door.",
-        "9.0s On \"blank\": A blank wafer rides in on a thin tray. A calendar tag beside the door flips through three months. The tray comes out of the far end, the wafer now covered in chips.",
-        "14.5s On \"every\": Pull back to all four ovens. In front of them one long rack fills with ten trays, side by side: everything the world bakes in a month. A tag on the rack: 10 TRAYS · ONE MONTH.",
-        "25.5s On \"phone\": Thin lines run from the trays to small models standing in front of the rack: four trays to a row of phones, three to servers, two to laptops and desktop PCs, one to everything else: a console, a car, a television."
+        "7.9s On \"blank\": A blank wafer rides in on a thin tray. A calendar tag beside the door flips through three months. The tray comes out of the far end, the wafer now covered in chips.",
+        "12.8s On \"every\": Pull back to all four ovens. In front of them one long rack fills with ten trays, side by side: everything the world bakes in a month. A tag on the rack: 10 TRAYS · ONE MONTH.",
+        "22.4s On \"phone\": Thin lines run from the trays to small models standing in front of the rack: four trays to a row of phones, three to servers, two to laptops and desktop PCs, one to everything else: a console, a car, a television."
       ],
       "beats": [
         [
@@ -742,21 +742,21 @@
           }
         ],
         [
-          9.03,
+          7.94,
           "On \"blank\": A blank wafer rides in on a thin tray. A calendar tag beside the door flips through three months. The tray comes out of the far end, the wafer now covered in chips.",
           {
             "part": "p0802"
           }
         ],
         [
-          14.52,
+          12.77,
           "On \"every\": Pull back to all four ovens. In front of them one long rack fills with ten trays, side by side: everything the world bakes in a month. A tag on the rack: 10 TRAYS · ONE MONTH.",
           {
             "part": "p0803"
           }
         ],
         [
-          25.52,
+          22.43,
           "On \"phone\": Thin lines run from the trays to small models standing in front of the rack: four trays to a row of phones, three to servers, two to laptops and desktop PCs, one to everything else: a console, a car, a television.",
           {
             "part": "p0804"
@@ -789,8 +789,8 @@
       "id": "ai-needs-memory",
       "title": "A chip that reads everything",
       "short": "AI",
-      "start": 159.476,
-      "end": 177.75,
+      "start": 140.76,
+      "end": 156.888,
       "category": "ai",
       "chapter": "ai",
       "camera": {
@@ -815,8 +815,8 @@
       ],
       "visuals": [
         "0.0s On \"Then\": At the right end of the table, where the wafers of the opening went, stands something new: a tall rack of AI servers, and in front of it one large processor on its package, the Nvidia logo on a boxed tag.",
-        "7.5s On \"single\": Beside the processor lies a wide field of tiny tiles, every tile a number: the model. The whole field streams through the chip in one long ribbon; when the last tile has passed, one word appears on a white tag, a letter at a time.",
-        "16.1s On \"memory\": The ribbon runs again for the next word. Hard against the edges of the processor, small towers of memory light up, feeding it."
+        "6.6s On \"single\": Beside the processor lies a wide field of tiny tiles, every tile a number: the model. The whole field streams through the chip in one long ribbon; when the last tile has passed, one word appears on a white tag, a letter at a time.",
+        "14.2s On \"memory\": The ribbon runs again for the next word. Hard against the edges of the processor, small towers of memory light up, feeding it."
       ],
       "beats": [
         [
@@ -827,14 +827,14 @@
           }
         ],
         [
-          7.46,
+          6.56,
           "On \"single\": Beside the processor lies a wide field of tiny tiles, every tile a number: the model. The whole field streams through the chip in one long ribbon; when the last tile has passed, one word appears on a white tag, a letter at a time.",
           {
             "part": "p0902"
           }
         ],
         [
-          16.09,
+          14.15,
           "On \"memory\": The ribbon runs again for the next word. Hard against the edges of the processor, small towers of memory light up, feeding it.",
           {
             "part": "p0903"
@@ -864,8 +864,8 @@
       "id": "hbm",
       "title": "Eighteen laptops on one chip",
       "short": "HBM",
-      "start": 177.75,
-      "end": 197.208,
+      "start": 156.888,
+      "end": 174.05,
       "category": "ai",
       "chapter": "ai",
       "camera": {
@@ -889,27 +889,27 @@
         }
       ],
       "visuals": [
-        "4.7s On \"stacked\": One tower lifts apart: a dark base chip and twelve thin blue chips above it, columns of fine gold wire running straight down through all of them.",
-        "14.6s On \"eighteen\": The tower closes. Eight towers stand round the processor; a tag reads 288 GB. Eighteen small laptops line up beside the chip, each tagged 16 GB.",
-        "17.3s On \"seventy-two\": Pull back to the rack: seventy-two of the chips, a tag reading 20.7 TB. In front of the rack the laptops multiply into a field of 1,296."
+        "4.1s On \"stacked\": One tower lifts apart: a dark base chip and twelve thin blue chips above it, columns of fine gold wire running straight down through all of them.",
+        "12.8s On \"eighteen\": The tower closes. Eight towers stand round the processor; a tag reads 288 GB. Eighteen small laptops line up beside the chip, each tagged 16 GB.",
+        "15.2s On \"seventy-two\": Pull back to the rack: seventy-two of the chips, a tag reading 20.7 TB. In front of the rack the laptops multiply into a field of 1,296."
       ],
       "beats": [
         [
-          4.74,
+          4.14,
           "On \"stacked\": One tower lifts apart: a dark base chip and twelve thin blue chips above it, columns of fine gold wire running straight down through all of them.",
           {
             "part": "p1001"
           }
         ],
         [
-          14.56,
+          12.76,
           "On \"eighteen\": The tower closes. Eight towers stand round the processor; a tag reads 288 GB. Eighteen small laptops line up beside the chip, each tagged 16 GB.",
           {
             "part": "p1002"
           }
         ],
         [
-          17.28,
+          15.18,
           "On \"seventy-two\": Pull back to the rack: seventy-two of the chips, a tag reading 20.7 TB. In front of the rack the laptops multiply into a field of 1,296.",
           {
             "part": "p1003"
@@ -946,8 +946,8 @@
       "id": "three-for-one",
       "title": "Three trays for one",
       "short": "Three for one",
-      "start": 197.208,
-      "end": 223.726,
+      "start": 174.05,
+      "end": 197.424,
       "category": "ai",
       "chapter": "ai",
       "hero": true,
@@ -976,35 +976,35 @@
         }
       ],
       "visuals": [
-        "2.4s On \"same\": Back at the rack of ten trays. One tray glows coral and slides toward the AI side of the table.",
-        "7.8s On \"bigger\": Two chips side by side, one from each kind of tray: an ordinary memory chip, and an HBM chip, visibly larger, its surface dotted with the gold ends of the through-wires. A stack of HBM chips presses together; one cracks and slides aside.",
-        "17.3s On \"three\": A simple balance on the paper. On one side, one cobalt tray and what it yields: one block of memory. On the other, three coral trays and what they yield: one block of the same size. A tag between them: 3 : 1.",
-        "20.4s On \"Every\": Three trays leave the rack together for one tower of HBM. The phones and laptops under the gap they leave go dim."
+        "2.1s On \"same\": Back at the rack of ten trays. One tray glows coral and slides toward the AI side of the table.",
+        "6.9s On \"bigger\": Two chips side by side, one from each kind of tray: an ordinary memory chip, and an HBM chip, visibly larger, its surface dotted with the gold ends of the through-wires. A stack of HBM chips presses together; one cracks and slides aside.",
+        "15.2s On \"three\": A simple balance on the paper. On one side, one cobalt tray and what it yields: one block of memory. On the other, three coral trays and what they yield: one block of the same size. A tag between them: 3 : 1.",
+        "17.9s On \"Every\": Three trays leave the rack together for one tower of HBM. The phones and laptops under the gap they leave go dim."
       ],
       "beats": [
         [
-          2.37,
+          2.07,
           "On \"same\": Back at the rack of ten trays. One tray glows coral and slides toward the AI side of the table.",
           {
             "part": "p1101"
           }
         ],
         [
-          7.85,
+          6.9,
           "On \"bigger\": Two chips side by side, one from each kind of tray: an ordinary memory chip, and an HBM chip, visibly larger, its surface dotted with the gold ends of the through-wires. A stack of HBM chips presses together; one cracks and slides aside.",
           {
             "part": "p1102"
           }
         ],
         [
-          17.28,
+          15.18,
           "On \"three\": A simple balance on the paper. On one side, one cobalt tray and what it yields: one block of memory. On the other, three coral trays and what they yield: one block of the same size. A tag between them: 3 : 1.",
           {
             "part": "p1103"
           }
         ],
         [
-          20.39,
+          17.95,
           "On \"Every\": Three trays leave the rack together for one tower of HBM. The phones and laptops under the gap they leave go dim.",
           {
             "part": "p1104"
@@ -1036,8 +1036,8 @@
       "id": "two-of-ten",
       "title": "Two trays of ten, then three",
       "short": "Two of ten",
-      "start": 223.726,
-      "end": 239.053,
+      "start": 197.424,
+      "end": 211.103,
       "category": "ai",
       "chapter": "ai",
       "camera": {
@@ -1062,19 +1062,19 @@
         }
       ],
       "visuals": [
-        "0.8s On \"two\": The rack of ten. Two trays lift out of the lanes that led to phones and to PCs, one from each, and turn coral; a small AI chip stands under them. A third begins to turn, tagged 2027.",
-        "12.4s On \"ordinary\": One more tray leaves the phones for the servers, which now hold four, a small data-centre rack standing under them. What is left: two trays for phones, one for PCs, one for everything else. The models under the lost trays stand dark."
+        "0.7s On \"two\": The rack of ten. Two trays lift out of the lanes that led to phones and to PCs, one from each, and turn coral; a small AI chip stands under them. A third begins to turn, tagged 2027.",
+        "11.0s On \"ordinary\": One more tray leaves the phones for the servers, which now hold four, a small data-centre rack standing under them. What is left: two trays for phones, one for PCs, one for everything else. The models under the lost trays stand dark."
       ],
       "beats": [
         [
-          0.79,
+          0.69,
           "On \"two\": The rack of ten. Two trays lift out of the lanes that led to phones and to PCs, one from each, and turn coral; a small AI chip stands under them. A third begins to turn, tagged 2027.",
           {
             "part": "p1201"
           }
         ],
         [
-          12.36,
+          11.01,
           "On \"ordinary\": One more tray leaves the phones for the servers, which now hold four, a small data-centre rack standing under them. What is left: two trays for phones, one for PCs, one for everything else. The models under the lost trays stand dark.",
           {
             "part": "p1203"
@@ -1108,8 +1108,8 @@
       "id": "who-gets-the-trays",
       "title": "Look at who is asking",
       "short": "Two customers",
-      "start": 239.053,
-      "end": 261.668,
+      "start": 211.103,
+      "end": 231.024,
       "category": "choice",
       "chapter": "choice",
       "camera": {
@@ -1134,8 +1134,8 @@
       ],
       "visuals": [
         "0.0s On \"Now\": The view from the oven's door, looking out along the table.",
-        "8.2s On \"kit\": To the left, one desktop PC with its side panel off and one kit of RAM beside it; under it a small calendar flips through five years.",
-        "16.9s On \"fourteen\": To the right, a row of fourteen sealed contract folders, each on a small stand, calendars beside them running 2027, 2028, 2029. The SK Hynix logo on the oven; a tag across its output: SOLD OUT THROUGH 2029."
+        "7.3s On \"kit\": To the left, one desktop PC with its side panel off and one kit of RAM beside it; under it a small calendar flips through five years.",
+        "14.8s On \"fourteen\": To the right, a row of fourteen sealed contract folders, each on a small stand, calendars beside them running 2027, 2028, 2029. The SK Hynix logo on the oven; a tag across its output: SOLD OUT THROUGH 2029."
       ],
       "beats": [
         [
@@ -1146,14 +1146,14 @@
           }
         ],
         [
-          8.24,
+          7.25,
           "On \"kit\": To the left, one desktop PC with its side panel off and one kit of RAM beside it; under it a small calendar flips through five years.",
           {
             "part": "p1302"
           }
         ],
         [
-          16.88,
+          14.84,
           "On \"fourteen\": To the right, a row of fourteen sealed contract folders, each on a small stand, calendars beside them running 2027, 2028, 2029. The SK Hynix logo on the oven; a tag across its output: SOLD OUT THROUGH 2029.",
           {
             "part": "p1303"
@@ -1185,8 +1185,8 @@
       "id": "the-filing",
       "title": "A risk worth warning investors about",
       "short": "The filing",
-      "start": 261.668,
-      "end": 277.618,
+      "start": 231.024,
+      "end": 245.078,
       "category": "choice",
       "chapter": "choice",
       "camera": {
@@ -1207,7 +1207,7 @@
       ],
       "visuals": [
         "0.0s On \"One\": A printed page lies on the paper: the cover of a stock-market filing, the Anthropic logo on it, and a tag beside it: S-1 · 26 OCT 2026.",
-        "9.4s On \"three\": The page turns to RISK FACTORS. One passage has a line in its margin, and three names in it are underlined: SK hynix, Samsung, Micron."
+        "8.3s On \"three\": The page turns to RISK FACTORS. One passage has a line in its margin, and three names in it are underlined: SK hynix, Samsung, Micron."
       ],
       "beats": [
         [
@@ -1218,7 +1218,7 @@
           }
         ],
         [
-          9.43,
+          8.28,
           "On \"three\": The page turns to RISK FACTORS. One passage has a line in its margin, and three names in it are underlined: SK hynix, Samsung, Micron.",
           {
             "part": "p1402"
@@ -1253,8 +1253,8 @@
       "id": "altman",
       "title": "Quite terrible",
       "short": "The quote",
-      "start": 277.618,
-      "end": 301.068,
+      "start": 245.078,
+      "end": 265.683,
       "category": "choice",
       "chapter": "choice",
       "camera": {
@@ -1275,7 +1275,7 @@
       ],
       "visuals": [
         "0.0s On \"Three\": A real photograph of Sam Altman lies on the paper as a print, a tag beside it: CHEEKY PINT · 29 OCT 2026.",
-        "12.2s On \"quite\": Beside the print, a home PC with its side open, its two sticks of RAM lit cobalt; a small gauge over them sits at 5%. Further along the paper, the memory of one server with a gauge of its own, full. Nothing moves between the two. On a white card, only the words that matter, in quotation marks: “quite terrible” … “5% of the time”."
+        "10.7s On \"quite\": Beside the print, a home PC with its side open, its two sticks of RAM lit cobalt; a small gauge over them sits at 5%. Further along the paper, the memory of one server with a gauge of its own, full. Nothing moves between the two. On a white card, only the words that matter, in quotation marks: “quite terrible” … “5% of the time”."
       ],
       "beats": [
         [
@@ -1286,7 +1286,7 @@
           }
         ],
         [
-          12.19,
+          10.69,
           "On \"quite\": Beside the print, a home PC with its side open, its two sticks of RAM lit cobalt; a small gauge over them sits at 5%. Further along the paper, the memory of one server with a gauge of its own, full. Nothing moves between the two. On a white card, only the words that matter, in quotation marks: “quite terrible” … “5% of the time”.",
           {
             "part": "p1502"
@@ -1321,8 +1321,8 @@
       "id": "the-trays-move",
       "title": "The trays moved",
       "short": "Crucial",
-      "start": 301.068,
-      "end": 318.553,
+      "start": 265.683,
+      "end": 281.121,
       "category": "choice",
       "chapter": "choice",
       "hero": true,
@@ -1348,8 +1348,8 @@
       ],
       "visuals": [
         "0.0s On \"So\": The rack of ten. One by one, trays lift out of the lanes that led to phones and PCs and settle on the AI side of the table.",
-        "4.3s On \"Crucial\": A boxed kit of RAM with the Crucial logo stands on a shop shelf, a tag beside it: 1996 – 2026. The shelf empties; the logo tag turns face down. Behind it, the conveyor from the Micron oven swings away from the shelf and toward the server racks.",
-        "16.1s On \"money\": Wide on the table: the AI side crowded with coral trays, the device side thin."
+        "3.8s On \"Crucial\": A boxed kit of RAM with the Crucial logo stands on a shop shelf, a tag beside it: 1996 – 2026. The shelf empties; the logo tag turns face down. Behind it, the conveyor from the Micron oven swings away from the shelf and toward the server racks.",
+        "14.2s On \"money\": Wide on the table: the AI side crowded with coral trays, the device side thin."
       ],
       "beats": [
         [
@@ -1360,14 +1360,14 @@
           }
         ],
         [
-          4.3,
+          3.8,
           "On \"Crucial\": A boxed kit of RAM with the Crucial logo stands on a shop shelf, a tag beside it: 1996 – 2026. The shelf empties; the logo tag turns face down. Behind it, the conveyor from the Micron oven swings away from the shelf and toward the server racks.",
           {
             "part": "p1602"
           }
         ],
         [
-          16.09,
+          14.15,
           "On \"money\": Wide on the table: the AI side crowded with coral trays, the device side thin.",
           {
             "part": "p1603"
@@ -1399,8 +1399,8 @@
       "id": "price-not-volume",
       "title": "The same trays, sold for more",
       "short": "The price",
-      "start": 318.553,
-      "end": 341.168,
+      "start": 281.121,
+      "end": 301.041,
       "category": "you",
       "chapter": "you",
       "camera": {
@@ -1425,8 +1425,8 @@
       ],
       "visuals": [
         "0.0s On \"And\": The kit of RAM from the opening, its price tag turning upward again: $108, $200, $320, $450.",
-        "11.0s On \"five\": The rack of ten trays, held still in the frame. Behind it stands a short stack of gold coins tagged Q3 2025. The stack climbs to nearly five times its height, its tag turning to Q3 2026 · $200 BILLION; beside it: +369%.",
-        "20.0s On \"same\": While the coins climbed, the rack barely changed: the same ten trays, and a sliver of an eleventh."
+        "9.7s On \"five\": The rack of ten trays, held still in the frame. Behind it stands a short stack of gold coins tagged Q3 2025. The stack climbs to nearly five times its height, its tag turning to Q3 2026 · $200 BILLION; beside it: +369%.",
+        "17.6s On \"same\": While the coins climbed, the rack barely changed: the same ten trays, and a sliver of an eleventh."
       ],
       "beats": [
         [
@@ -1437,14 +1437,14 @@
           }
         ],
         [
-          11.01,
+          9.66,
           "On \"five\": The rack of ten trays, held still in the frame. Behind it stands a short stack of gold coins tagged Q3 2025. The stack climbs to nearly five times its height, its tag turning to Q3 2026 · $200 BILLION; beside it: +369%.",
           {
             "part": "p1702"
           }
         ],
         [
-          20.04,
+          17.6,
           "On \"same\": While the coins climbed, the rack barely changed: the same ten trays, and a sliver of an eleventh.",
           {
             "part": "p1703"
@@ -1478,8 +1478,8 @@
       "id": "it-is-in-everything",
       "title": "Memory is in everything",
       "short": "Everything",
-      "start": 341.168,
-      "end": 364.529,
+      "start": 301.041,
+      "end": 321.657,
       "category": "you",
       "chapter": "you",
       "camera": {
@@ -1508,9 +1508,9 @@
       ],
       "visuals": [
         "0.0s On \"And\": A row of devices on the paper, each opened like a model kit: a laptop, a phone, a Switch 2, an Xbox, a graphics card. In every one, the memory chips glow cobalt.",
-        "4.7s On \"Switch\": The price tag by the Switch 2 turns from $449.99 to $499.99, the Nintendo logo on its boxed tag.",
-        "11.8s On \"Xbox\": The tag by the Xbox turns up by $150, to $799.99.",
-        "22.0s On \"six\": Six phones stand in a line. One turns coral, then fades to an outline. A tag: −16.7% · 2026."
+        "4.1s On \"Switch\": The price tag by the Switch 2 turns from $449.99 to $499.99, the Nintendo logo on its boxed tag.",
+        "10.4s On \"Xbox\": The tag by the Xbox turns up by $150, to $799.99.",
+        "19.3s On \"six\": Six phones stand in a line. One turns coral, then fades to an outline. A tag: −16.7% · 2026."
       ],
       "beats": [
         [
@@ -1521,21 +1521,21 @@
           }
         ],
         [
-          4.69,
+          4.14,
           "On \"Switch\": The price tag by the Switch 2 turns from $449.99 to $499.99, the Nintendo logo on its boxed tag.",
           {
             "part": "p1802"
           }
         ],
         [
-          11.75,
+          10.36,
           "On \"Xbox\": The tag by the Xbox turns up by $150, to $799.99.",
           {
             "part": "p1803"
           }
         ],
         [
-          21.97,
+          19.33,
           "On \"six\": Six phones stand in a line. One turns coral, then fades to an outline. A tag: −16.7% · 2026.",
           {
             "part": "p1804"
@@ -1569,8 +1569,8 @@
       "id": "fewer-pcs",
       "title": "Fewer PCs",
       "short": "PCs",
-      "start": 364.529,
-      "end": 376.532,
+      "start": 321.657,
+      "end": 332.262,
       "category": "you",
       "chapter": "you",
       "camera": {
@@ -1591,7 +1591,7 @@
       ],
       "visuals": [
         "0.0s On \"And\": A shelf of laptops, their price tags all turning upward. The nearest is opened like a model kit: beside its cobalt memory chips sits its processor, the Intel logo on it.",
-        "8.2s On \"twelve\": Ten laptops in a row. One fades, and part of a second: −12% · 2026. Then another: −10% · 2027. The camera drifts along the row toward the Intel processor waiting at its end."
+        "7.3s On \"twelve\": Ten laptops in a row. One fades, and part of a second: −12% · 2026. Then another: −10% · 2027. The camera drifts along the row toward the Intel processor waiting at its end."
       ],
       "beats": [
         [
@@ -1602,7 +1602,7 @@
           }
         ],
         [
-          8.24,
+          7.25,
           "On \"twelve\": Ten laptops in a row. One fades, and part of a second: −12% · 2026. Then another: −10% · 2027. The camera drifts along the row toward the Intel processor waiting at its end.",
           {
             "part": "p1902"
@@ -1633,8 +1633,8 @@
       "id": "intel-two-halves",
       "title": "Intel's two halves",
       "short": "Two halves",
-      "start": 376.532,
-      "end": 394.016,
+      "start": 332.262,
+      "end": 347.7,
       "category": "intel",
       "chapter": "intel",
       "camera": {
@@ -1659,8 +1659,8 @@
       ],
       "visuals": [
         "0.0s On \"Which\": The Intel processor and its share line from the opening, the line still level, before the cliff.",
-        "2.7s On \"Half\": Intel's last quarter as two blocks standing on the paper. The first, with a laptop chip on it: PCs · $8.1 BILLION · −5%.",
-        "11.4s On \"fifteen\": The second, with a server chip on it: DATA CENTRES · $7.3 BILLION · +78%. Behind this block stand the AI racks from across the table, coral trays still arriving at them."
+        "2.4s On \"Half\": Intel's last quarter as two blocks standing on the paper. The first, with a laptop chip on it: PCs · $8.1 BILLION · −5%.",
+        "10.0s On \"fifteen\": The second, with a server chip on it: DATA CENTRES · $7.3 BILLION · +78%. Behind this block stand the AI racks from across the table, coral trays still arriving at them."
       ],
       "beats": [
         [
@@ -1671,14 +1671,14 @@
           }
         ],
         [
-          2.72,
+          2.42,
           "On \"Half\": Intel's last quarter as two blocks standing on the paper. The first, with a laptop chip on it: PCs · $8.1 BILLION · −5%.",
           {
             "part": "p2002"
           }
         ],
         [
-          11.36,
+          10.01,
           "On \"fifteen\": The second, with a server chip on it: DATA CENTRES · $7.3 BILLION · +78%. Behind this block stand the AI racks from across the table, coral trays still arriving at them.",
           {
             "part": "p2003"
@@ -1711,8 +1711,8 @@
       "id": "the-crash",
       "title": "The crash",
       "short": "The crash",
-      "start": 394.016,
-      "end": 427.411,
+      "start": 347.7,
+      "end": 377.252,
       "category": "intel",
       "chapter": "intel",
       "hero": true,
@@ -1746,35 +1746,35 @@
         }
       ],
       "visuals": [
-        "11.1s On \"short\": A flap tag beside the two blocks: NEXT QUARTER · $15–16 BILLION. Above it, a fainter tag: EXPECTED · $17 BILLION. The gap between them is marked: −$1.5 BILLION.",
-        "13.8s On \"twenty-nine\": The share line reaches the cliff and falls. Its tag turns to −28.6%.",
-        "18.2s On \"Dell\": Two shorter lines beside it fall too, with their real logos: Dell −13%, AMD −10%.",
-        "22.1s On \"1985\": The old purple chip slides in beside the fallen line, its small price tag far below the cost line, as before: 1985. Next to it, the kit of RAM with its tag at $450: 2026."
+        "9.7s On \"short\": A flap tag beside the two blocks: NEXT QUARTER · $15–16 BILLION. Above it, a fainter tag: EXPECTED · $17 BILLION. The gap between them is marked: −$1.5 BILLION.",
+        "12.1s On \"twenty-nine\": The share line reaches the cliff and falls. Its tag turns to −28.6%.",
+        "16.2s On \"Dell\": Two shorter lines beside it fall too, with their real logos: Dell −13%, AMD −10%.",
+        "19.6s On \"1985\": The old purple chip slides in beside the fallen line, its small price tag far below the cost line, as before: 1985. Next to it, the kit of RAM with its tag at $450: 2026."
       ],
       "beats": [
         [
-          11.05,
+          9.66,
           "On \"short\": A flap tag beside the two blocks: NEXT QUARTER · $15–16 BILLION. Above it, a fainter tag: EXPECTED · $17 BILLION. The gap between them is marked: −$1.5 BILLION.",
           {
             "part": "p2101"
           }
         ],
         [
-          13.77,
+          12.07,
           "On \"twenty-nine\": The share line reaches the cliff and falls. Its tag turns to −28.6%.",
           {
             "part": "p2102"
           }
         ],
         [
-          18.23,
+          16.19,
           "On \"Dell\": Two shorter lines beside it fall too, with their real logos: Dell −13%, AMD −10%.",
           {
             "part": "p2104"
           }
         ],
         [
-          22.14,
+          19.64,
           "On \"1985\": The old purple chip slides in beside the fallen line, its small price tag far below the cost line, as before: 1985. Next to it, the kit of RAM with its tag at $450: 2026.",
           {
             "part": "p2105"
@@ -1814,8 +1814,8 @@
       "id": "sk-hynix",
       "title": "The one that kept building",
       "short": "SK Hynix",
-      "start": 427.411,
-      "end": 447.263,
+      "start": 377.252,
+      "end": 394.759,
       "category": "winners",
       "chapter": "winners",
       "camera": {
@@ -1840,8 +1840,8 @@
       ],
       "visuals": [
         "0.0s On \"Someone\": The price tag of the kit of RAM; the camera goes round to its other side, and behind it stands the SK Hynix oven.",
-        "7.1s On \"2013\": On a shelf by the oven, a small early HBM tower, four chips high, tagged 2013. A calendar beside it flips through ten years; the tower grows taller with each generation, and nothing comes for it. Then, in 2023, trays of them begin leaving for the AI racks.",
-        "16.1s On \"eighty\": Ten gold coins arrive at the oven; two leave again as costs; eight stay. Tags: 80%, and $62 BILLION · Q3 2026."
+        "6.2s On \"2013\": On a shelf by the oven, a small early HBM tower, four chips high, tagged 2013. A calendar beside it flips through ten years; the tower grows taller with each generation, and nothing comes for it. Then, in 2023, trays of them begin leaving for the AI racks.",
+        "14.2s On \"eighty\": Ten gold coins arrive at the oven; two leave again as costs; eight stay. Tags: 80%, and $62 BILLION · Q3 2026."
       ],
       "beats": [
         [
@@ -1852,14 +1852,14 @@
           }
         ],
         [
-          7.06,
+          6.21,
           "On \"2013\": On a shelf by the oven, a small early HBM tower, four chips high, tagged 2013. A calendar beside it flips through ten years; the tower grows taller with each generation, and nothing comes for it. Then, in 2023, trays of them begin leaving for the AI racks.",
           {
             "part": "p2202"
           }
         ],
         [
-          16.09,
+          14.15,
           "On \"eighty\": Ten gold coins arrive at the oven; two leave again as costs; eight stay. Tags: 80%, and $62 BILLION · Q3 2026.",
           {
             "part": "p2203"
@@ -1893,8 +1893,8 @@
       "id": "samsung",
       "title": "The one that stopped",
       "short": "Samsung",
-      "start": 447.263,
-      "end": 463.168,
+      "start": 394.759,
+      "end": 408.817,
       "category": "winners",
       "chapter": "winners",
       "camera": {
@@ -1919,8 +1919,8 @@
       ],
       "visuals": [
         "0.0s On \"Samsung\": The largest oven, with the Samsung logo.",
-        "5.1s On \"2019\": In front of it an HBM tower is lowered into a box, and the lid closes; a tag: 2019.",
-        "14.5s On \"catching\": The box opens again, years later, in a hurry. On a small board by the AI racks, three bars show who supplies the HBM: SK Hynix the tallest, Samsung behind it, Micron third."
+        "4.5s On \"2019\": In front of it an HBM tower is lowered into a box, and the lid closes; a tag: 2019.",
+        "12.8s On \"catching\": The box opens again, years later, in a hurry. On a small board by the AI racks, three bars show who supplies the HBM: SK Hynix the tallest, Samsung behind it, Micron third."
       ],
       "beats": [
         [
@@ -1931,14 +1931,14 @@
           }
         ],
         [
-          5.09,
+          4.49,
           "On \"2019\": In front of it an HBM tower is lowered into a box, and the lid closes; a tag: 2019.",
           {
             "part": "p2302"
           }
         ],
         [
-          14.52,
+          12.77,
           "On \"catching\": The box opens again, years later, in a hurry. On a small board by the AI racks, three bars show who supplies the HBM: SK Hynix the tallest, Samsung behind it, Micron third.",
           {
             "part": "p2303"
@@ -1969,8 +1969,8 @@
       "id": "cxmt",
       "title": "The fourth oven",
       "short": "CXMT",
-      "start": 463.168,
-      "end": 494.074,
+      "start": 408.817,
+      "end": 435.979,
       "category": "winners",
       "chapter": "winners",
       "camera": {
@@ -1995,8 +1995,8 @@
       ],
       "visuals": [
         "0.0s On \"And\": The small oven at the back, the CXMT logo on it. New sections are being added to it as we watch.",
-        "12.2s On \"four\": Trays of ordinary memory, cobalt, come off its line. A share tag beside it: +466% · 27 JUL 2026. A second tag: 9% OF THE WORLD.",
-        "22.0s On \"Pentagon's\": Its trays roll toward the device side of the table, where they are wanted. A gate arm comes down across their path, half closed; on the gate post, a small tag: US DEFENSE DEPT · 1260H LIST."
+        "10.7s On \"four\": Trays of ordinary memory, cobalt, come off its line. A share tag beside it: +466% · 27 JUL 2026. A second tag: 9% OF THE WORLD.",
+        "19.3s On \"Pentagon's\": Its trays roll toward the device side of the table, where they are wanted. A gate arm comes down across their path, half closed; on the gate post, a small tag: US DEFENSE DEPT · 1260H LIST."
       ],
       "beats": [
         [
@@ -2007,14 +2007,14 @@
           }
         ],
         [
-          12.19,
+          10.69,
           "On \"four\": Trays of ordinary memory, cobalt, come off its line. A share tag beside it: +466% · 27 JUL 2026. A second tag: 9% OF THE WORLD.",
           {
             "part": "p2402"
           }
         ],
         [
-          22.02,
+          19.32,
           "On \"Pentagon's\": Its trays roll toward the device side of the table, where they are wanted. A gate arm comes down across their path, half closed; on the gate post, a small tag: US DEFENSE DEPT · 1260H LIST.",
           {
             "part": "p2403"
@@ -2048,8 +2048,8 @@
       "id": "a-new-oven",
       "title": "A new oven",
       "short": "Build more?",
-      "start": 494.074,
-      "end": 513.532,
+      "start": 435.979,
+      "end": 453.141,
       "category": "ovens",
       "chapter": "ovens",
       "camera": {
@@ -2074,8 +2074,8 @@
       ],
       "visuals": [
         "0.0s On \"So\": An empty plot on the table beside the three big ovens, marked out with stakes.",
-        "4.7s On \"twenty\": A steel frame rises on the plot, slowly; calendar tags turn beside it: 2027, 2028, 2029. A tall stack of coins stands next to it: $20 BILLION.",
-        "18.5s On \"Netherlands\": One long crate arrives on a small rail line across the paper, the ASML logo on its side, from a small outline map of the Netherlands. Behind it, a queue of empty rail cars waits."
+        "4.1s On \"twenty\": A steel frame rises on the plot, slowly; calendar tags turn beside it: 2027, 2028, 2029. A tall stack of coins stands next to it: $20 BILLION.",
+        "16.2s On \"Netherlands\": One long crate arrives on a small rail line across the paper, the ASML logo on its side, from a small outline map of the Netherlands. Behind it, a queue of empty rail cars waits."
       ],
       "beats": [
         [
@@ -2086,14 +2086,14 @@
           }
         ],
         [
-          4.69,
+          4.14,
           "On \"twenty\": A steel frame rises on the plot, slowly; calendar tags turn beside it: 2027, 2028, 2029. A tall stack of coins stands next to it: $20 BILLION.",
           {
             "part": "p2502"
           }
         ],
         [
-          18.46,
+          16.22,
           "On \"Netherlands\": One long crate arrives on a small rail line across the paper, the ASML logo on its side, from a small outline map of the Netherlands. Behind it, a queue of empty rail cars waits.",
           {
             "part": "p2503"
@@ -2128,8 +2128,8 @@
       "id": "they-remember",
       "title": "They all remember",
       "short": "The lesson",
-      "start": 513.532,
-      "end": 534.129,
+      "start": 453.141,
+      "end": 471.343,
       "category": "ovens",
       "chapter": "ovens",
       "camera": {
@@ -2158,9 +2158,9 @@
       ],
       "visuals": [
         "0.0s On \"But\": The wave line of prices from before runs across the paper again, the fallen logo tags still lying along its troughs.",
-        "3.1s On \"forty\": The camera follows the line through its crashes, a year tag at each: 1985, 2001, 2008, 2012, 2023.",
-        "10.2s On \"remember\": The dials on the three ovens, still at their cautious setting. At the start of the line, at 1985, stands the old purple chip.",
-        "19.6s On \"2029\": The frame of the new oven, half built. A tag across the SK Hynix oven: SOLD OUT THROUGH 2029."
+        "2.8s On \"forty\": The camera follows the line through its crashes, a year tag at each: 1985, 2001, 2008, 2012, 2023.",
+        "9.0s On \"remember\": The dials on the three ovens, still at their cautious setting. At the start of the line, at 1985, stands the old purple chip.",
+        "17.3s On \"2029\": The frame of the new oven, half built. A tag across the SK Hynix oven: SOLD OUT THROUGH 2029."
       ],
       "beats": [
         [
@@ -2171,21 +2171,21 @@
           }
         ],
         [
-          3.11,
+          2.76,
           "On \"forty\": The camera follows the line through its crashes, a year tag at each: 1985, 2001, 2008, 2012, 2023.",
           {
             "part": "p2602"
           }
         ],
         [
-          10.17,
+          8.98,
           "On \"remember\": The dials on the three ovens, still at their cautious setting. At the start of the line, at 1985, stands the old purple chip.",
           {
             "part": "p2603"
           }
         ],
         [
-          19.6,
+          17.26,
           "On \"2029\": The frame of the new oven, half built. A tag across the SK Hynix oven: SOLD OUT THROUGH 2029.",
           {
             "part": "p2604"
@@ -2222,8 +2222,8 @@
       "id": "the-trays",
       "title": "Where the memory went",
       "short": "The answer",
-      "start": 534.129,
-      "end": 551.979,
+      "start": 471.343,
+      "end": 487.297,
       "category": "close",
       "chapter": "close",
       "hero": true,
@@ -2254,8 +2254,8 @@
       ],
       "visuals": [
         "0.0s On \"So\": The whole table, wide: the ovens in the middle, the rack of ten trays in front of them.",
-        "6.7s On \"trays\": The trays leave the rack: two coral ones to the HBM towers, four more to the server racks, and what is left, slowly, to the phones, the PCs and the rest.",
-        "15.3s On \"bidding\": The kit of RAM from the opening, its price tag at $450. On the far side of the table, the wall of AI racks. The tag ticks up one more step."
+        "5.9s On \"trays\": The trays leave the rack: two coral ones to the HBM towers, four more to the server racks, and what is left, slowly, to the phones, the PCs and the rest.",
+        "13.6s On \"bidding\": The kit of RAM from the opening, its price tag at $450. On the far side of the table, the wall of AI racks. The tag ticks up one more step."
       ],
       "beats": [
         [
@@ -2266,14 +2266,14 @@
           }
         ],
         [
-          6.67,
+          5.87,
           "On \"trays\": The trays leave the rack: two coral ones to the HBM towers, four more to the server racks, and what is left, slowly, to the phones, the PCs and the rest.",
           {
             "part": "p2702"
           }
         ],
         [
-          15.28,
+          13.63,
           "On \"bidding\": The kit of RAM from the opening, its price tag at $450. On the far side of the table, the wall of AI racks. The tag ticks up one more step.",
           {
             "part": "p2704"
@@ -2304,8 +2304,8 @@
       "id": "as-is-tradition",
       "title": "As is tradition",
       "short": "Tradition",
-      "start": 551.979,
-      "end": 565.882,
+      "start": 487.297,
+      "end": 499.802,
       "category": "close",
       "chapter": "close",
       "hero": true,
@@ -2336,9 +2336,9 @@
       ],
       "visuals": [
         "0.0s On \"And\": The podcast tag once more: CHEEKY PINT · 29 OCT 2026.",
-        "9.4s On \"memory\": Beside the ovens, next to the unfinished frame, the dashed outline of a fifth oven appears on the paper. On it stands a boxed tag with the Intel logo, and a flap tag that turns over to a question mark. An empty tray lies in front of it.",
-        "10.6s From the far left of the table, where it went over the edge in 1985, the old purple memory chip slides back across the paper and stops beside the empty tray.",
-        "12.1s On \"As\": Hold on the chip, the empty tray and the dashed outline; small behind them, the price tag at $450."
+        "8.3s On \"memory\": Beside the ovens, next to the unfinished frame, the dashed outline of a fifth oven appears on the paper. On it stands a boxed tag with the Intel logo, and a flap tag that turns over to a question mark. An empty tray lies in front of it.",
+        "9.3s From the far left of the table, where it went over the edge in 1985, the old purple memory chip slides back across the paper and stops beside the empty tray.",
+        "10.9s On \"As\": Hold on the chip, the empty tray and the dashed outline; small behind them, the price tag at $450."
       ],
       "beats": [
         [
@@ -2349,21 +2349,21 @@
           }
         ],
         [
-          9.43,
+          8.28,
           "On \"memory\": Beside the ovens, next to the unfinished frame, the dashed outline of a fifth oven appears on the paper. On it stands a boxed tag with the Intel logo, and a flap tag that turns over to a question mark. An empty tray lies in front of it.",
           {
             "part": "p2802"
           }
         ],
         [
-          10.57,
+          9.32,
           "From the far left of the table, where it went over the edge in 1985, the old purple memory chip slides back across the paper and stops beside the empty tray.",
           {
             "part": "p2803"
           }
         ],
         [
-          12.12,
+          10.87,
           "On \"As\": Hold on the chip, the empty tray and the dashed outline; small behind them, the price tag at $450.",
           {
             "part": "p2804"
@@ -2747,6 +2747,91 @@
     "source": "narration",
     "script": "",
     "voice": "af_heart",
-    "speed": 0.82
-  }
+    "speed": 1
+  },
+  "assets": [
+    {
+      "id": "style-reference-a-paper-studio",
+      "name": "Style reference A: paper studio",
+      "kind": "illustration",
+      "description": "The creator's style reference (2026-11-16), four panels: a halftone cut-out portrait with a white die-cut border beside a coral −29% slab hitting a cream Intel plinth, a paper tag with flap windows on a hook; a dark gridded table with a cream graph-paper map and pinned logo flags, an ochre highlighter band; a cream oven with trays and a glowing HBM tower, thin bracket labels; a paper price tag on ",
+      "scenes": [
+        "more-than-ever",
+        "intel-crash",
+        "grove-and-moore",
+        "three-left",
+        "the-oven",
+        "price-not-volume"
+      ],
+      "format": "png",
+      "query": "Style reference A: paper studio",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794787423983,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/style-reference-a-paper-studio-mwii3bhv.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 572,
+        "bytes": 722594,
+        "how": "upload",
+        "at": 1794787423987
+      }
+    },
+    {
+      "id": "style-reference-b-ovens-trays-the-kit",
+      "name": "Style reference B: ovens, trays, the kit",
+      "kind": "illustration",
+      "description": "The creator's style reference (2026-11-16), four panels: three charcoal ovens with amber windows and wafers on cobalt tray racks, the table's edge in view; a laptop, a phone and a console waiting for trays under coral question marks, dashed arrows; a 32 GB kit of cobalt boards with black chips and gold contacts, a paper tag MID-2025: $100, a short coin stack; the tag at $450, a tall coin stack, a ",
+      "scenes": [
+        "more-than-ever",
+        "the-oven",
+        "two-of-ten",
+        "it-is-in-everything",
+        "price-not-volume"
+      ],
+      "format": "png",
+      "query": "Style reference B: ovens, trays, the kit",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794787423992,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/style-reference-b-ovens-trays-the-kit-mwii3bi4.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 572,
+        "bytes": 667052,
+        "how": "upload",
+        "at": 1794787423996
+      }
+    },
+    {
+      "id": "style-reference-c-blueprint-mode",
+      "name": "Style reference C: blueprint mode",
+      "kind": "illustration",
+      "description": "The creator's style reference (2026-11-16), four panels: a cream blueprint with an exploded 12-high HBM tower, cyan through-silicon vias, mono labels on leader lines; a navy grid with a 300 mm wafer and red dimension lines; a dark wireframe laptop zooming to cyan capacitor buckets; an evidence board of pinned photographs, an ASML blueprint and charts joined by cyan strings.",
+      "scenes": [
+        "the-wafer",
+        "hbm",
+        "three-for-one",
+        "the-filing",
+        "altman",
+        "a-new-oven"
+      ],
+      "format": "png",
+      "query": "Style reference C: blueprint mode",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794787424000,
+      "file": {
+        "src": "scenes/assets/why-ai-is-eating-all-the-worlds-ram/style-reference-c-blueprint-mode-mwii3bib.png",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 572,
+        "bytes": 802687,
+        "how": "upload",
+        "at": 1794787424003
+      }
+    }
+  ]
 }

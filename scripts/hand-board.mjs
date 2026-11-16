@@ -1,7 +1,9 @@
 // A storyboard planned by hand: each scene written as its sentences and what is seen on which word, timed from the
-// words at the channel's pace (152 words a minute; the voice measures it again once generated) and imported through the
-// API. Used by scripts/screens-board.mjs. (scripts/memory-board.mjs keeps its own copy of this: it is in production.)
+// words at the board's pace (152 words a minute unless the board says otherwise; the voice measures it again once
+// generated) and imported through the API. Used by scripts/screens-board.mjs and scripts/ram-board.mjs.
+// (scripts/memory-board.mjs keeps its own copy of this: it is in production.)
 export const WPS = 152 / 60, GAP = .35, TAIL = .6;
+const DEFAULT_WPS = WPS;
 const words = s => s.trim().split(/\s+/).length;
 const bare = w => w.replace(/^[^\w]+|[^\w]+$/g, '');
 export const mm = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
@@ -9,9 +11,10 @@ export const mm = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padSt
 /**
  * Scenes as written → scenes as the board keeps them. A scene: {id, title, short, chapter, hero?, camera: [shot, angle,
  * move, transition], say: [sentence | {pause, seconds}], see: [[part index, what happens, word in that part it lands
- * on?]], onScreen, composition, purpose, assumes, establishes, link, keep}.
+ * on?]], onScreen, composition, purpose, assumes, establishes, link, keep}. wpm: the board's narration pace.
  */
-export function buildScenes(scenes) {
+export function buildScenes(scenes, { wpm } = {}) {
+  const WPS = wpm ? wpm / 60 : DEFAULT_WPS;
   let t = 0, total = 0;
   const built = scenes.map((s, i) => {
     const n = String(i + 1).padStart(2, '0'), parts = [], startOf = [], durOf = [];
