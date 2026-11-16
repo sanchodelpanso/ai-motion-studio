@@ -80,7 +80,7 @@ export const TYPES = {
   blueprint: { about: 'The blueprint sheet (sheet C): a cream drawing sheet with a fine grid, a border, a title block and red dimension lines that draw themselves.', size: [700, 500], params: { w: num(700, 'width, mm'), d: num(500, 'depth, mm'), dims: list([], '[[x0, z0, x1, z1, label]] from the middle') }, channels: { dims: num(0, 'the dimension lines drawn, 0 → 1'), grid: num(1, "the grid's strength") } },
   vinyl: { about: 'A 12-inch vinyl record (300 mm), the size of a wafer: black grooves catching the light, a cream and coral label.', size: [300, 300], params: {}, channels: { land: num(1, 'dropped onto the paper, 0 → 1') } },
   'die-world': { about: 'Inside one memory chip, much enlarged, a twin world far out on x: the wafer’s dies as tiles, the middle one rising into glass buckets on dark silicon, some full of cyan charge (1), some empty (0); the room dims round them.', size: [4500, 4500], params: { pitch: num(400, "a die's size here, mm") }, channels: { cells: num(0, 'the buckets risen, 0 → 1'), dark: num(0, 'the room dimmed, 0 → 1'), badges: num(0, 'the 1 and 0 marks, 0 → 1') } },
-  tray: { about: "A tray: a square cobalt plate (340 mm) with a round recess holding a wafer (sheet A3's trays, in cobalt).", size: [340, 340], params: {}, channels: { chips: num(1, 'its wafer blank → patterned, 0 → 1'), coral: num(0, 'turned coral: it goes to AI'), ghost: num(0, 'see-through: a forecast') } },
+  tray: { about: "A tray: a square cobalt plate (340 mm) with a round recess holding a wafer (sheet A3's trays, in cobalt).", size: [340, 340], params: { empty: num(0, '1: no wafer on it') }, channels: { chips: num(1, 'its wafer blank → patterned, 0 → 1'), coral: num(0, 'turned coral: it goes to AI'), ghost: num(0, 'see-through: a forecast') } },
   rack: {
     about: 'The rack of ten trays (sheet B1): two five-tier cobalt wire racks side by side, a tray with its wafer on each tier: a month of the world’s memory.',
     size: [744, 380], params: { ghostSlot: num(2, 'the slot whose tray can be see-through') },
@@ -114,6 +114,8 @@ export const TYPES = {
   box: { about: 'A cardboard box with a hinged lid.', size: [140, 140], params: { w: num(140, 'width'), h: num(120, 'height'), d: num(140, 'depth') }, channels: { lid: num(0, 'the lid shut') } },
   rank: { about: 'Makers ranked as cream bars standing side by side, tallest first, a logo on each, no figures.', size: [360, 80], params: { logos: list(['sk-hynix-logo', 'samsung-logo', 'micron-logo'], 'the logos'), heights: list([260, 170, 110], 'their heights, mm') }, channels: { n: num(3, 'bars risen') } },
   gate: { about: 'A barrier gate: a dark post, a striped arm that comes down, a paper tag on the post.', size: [420, 60], params: { len: num(420, "the arm's length"), text: text('US DEFENSE DEPT', 'the tag'), sub: text('1260H LIST', 'its second line') }, channels: { close: num(0, 'the arm down (.5 half closed)'), on: num(1, 'risen into place') } },
+  plot: { about: 'A plot for a new memory factory: stakes and string, a steel frame rising that is never finished; or the dashed outline of an oven drawn on the paper.', size: [600, 440], params: { w: num(600, 'width'), d: num(440, 'depth'), kind: text('frame', 'frame | outline') }, channels: { up: num(1, 'stakes planted'), frame: num(0, 'the frame built (stops at .6)'), outline: num(0, 'the dashed outline drawn') } },
+  rail: { about: 'A small rail line from an outline map of the Netherlands, empty cars waiting on a siding, one long crate with ASML’s logo arriving.', size: [900, 120], params: { len: num(900, 'its length, mm'), logo: text('asml-logo', 'the crate’s logo') }, channels: { arrive: num(0, 'the crate’s car run to the end'), on: num(1, 'the line and the map drawn') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -734,7 +736,7 @@ const TAKES = {
   // row of ten laptops thins (−12% · 2026, −10% · 2027) toward Intel's corner.
   'price-not-volume@ch': () => {
     const C = chapter('you'), { T, track, node, L } = C, S17 = 'price-not-volume', S18 = 'it-is-in-everything', S19 = 'fewer-pcs';
-    const E0 = carryAll(C, 'who-gets-the-trays@ch', { tag: { readings: [['$450', 'TODAY', 'NOV 2026'], ['$108', 'MID-2025', 'AUG 2025'], ['$200', '', ''], ['$320', '', ''], ['$450', 'TODAY', 'NOV 2026']] } });
+    const E0 = carryAll(C, 'who-gets-the-trays@ch', { tag: { readings: [['$108', 'MID-2025', 'AUG 2025'], ['$450', 'TODAY', 'NOV 2026'], ['$108', 'MID-2025', 'AUG 2025'], ['$200', '', ''], ['$320', '', ''], ['$450', 'TODAY', 'NOV 2026']] } });
     node({ id: 'coins-q', type: 'coins', about: "Memory makers' money in a quarter, in coins.", at: { x: 330, z: -380, sc: 2.5 }, params: { layout: 'stack', max: 40 } });
     node({ id: 'flap-q3', type: 'flap', about: "Memory makers' money: a year apart.", at: { x: 560, z: -170, rot: -.15 }, params: { h: 30, readings: [{ t: ['Q3 2025'], head: 'MEMORY MAKERS' }, { t: ['Q3 2026'], head: 'MEMORY MAKERS', sub: '$200 BILLION · +369%' }] } });
     const DV = [['dev-laptop', 'laptop', 1180, '', ''], ['dev-phone', 'phone', 1420, '', ''], ['dev-switch', 'console', 1640, 'nintendo-logo', ''], ['dev-xbox', 'xbox', 1880, 'xbox-logo', ''], ['dev-gpu', 'gpu', 2110, '', '']];
@@ -749,7 +751,7 @@ const TAKES = {
 
     // ── SC17: the same trays, sold for more ──
     const tPrice = T(S17, 'price'), tDo = T(S17, 'do'), tMoney = T(S17, 'money'), tFive = T(S17, 'five'), tQuarter = T(S17, 'quarter'), tSame = T(S17, 'same');
-    track('tag', 'i', [[0, 0], [tPrice - .2, 0], [tPrice + .35, 1, 'linear'], [tPrice + .6, 1], [tDo + .9, 4, 'linear']]);
+    track('tag', 'i', [[0, 1], [tPrice - .2, 1], [tPrice + .35, 2, 'linear'], [tPrice + .6, 2], [tDo + .9, 5, 'linear']]);
     track('tag', 'swing', [[0, .25], [tPrice, .25], [tPrice + .3, 1], [tDo + 2, .25, 'eout']]);
     track('coins-q', 'n', [[0, 0], [tMoney - .6, 0], [tMoney, 7, 'eout'], [tFive - .1, 7], [tQuarter, 33, 'eio']]);
     track('flap-q3', 'on', [[0, 0], [tMoney - .3, 0], [tMoney + .3, 1, 'eout']]);
@@ -938,6 +940,111 @@ const TAKES = {
       [L, O([GATE[0] - 20, 110, GATE[1] - 190], -24, 26, 1330, 26), 'linear'],
     ]);
     return C.seq('Chapter 8 (Winners and losers) by hand (scripts/ram-takes.mjs): SK Hynix’s early HBM and its coins, Samsung’s boxed tower, the ranking, CXMT’s oven, trays and gate.');
+  },
+
+  // Chapter 9 · Why not build more (a-new-oven, they-remember). Beside Samsung's oven a plot is staked out, a steel frame
+  // rises slowly and never finishes ($20 BILLION in coins; 2027 · 2028 · 2029); a crate with ASML's logo arrives on a
+  // small rail line from an outline of the Netherlands, empty cars waiting on a siding. The line of prices again: a
+  // year at each crash (1985, 2001, 2008, 2012, 2023); the three dials still low; the 1985 chip on the table's edge; the
+  // frame half built; SOLD OUT THROUGH 2029.
+  'a-new-oven@ch': () => {
+    const C = chapter('ovens'), { T, track, node, L } = C, S25 = 'a-new-oven', S26 = 'they-remember';
+    const E0 = carryAll(C, 'sk-hynix@ch');
+    const PL = [-1850, -1020], RL = [-2560, -1380];
+    node({ id: 'plot', type: 'plot', about: 'A plot for a new oven, and its frame.', at: { x: PL[0], z: PL[1] }, params: { w: 600, d: 440, kind: 'frame' } });
+    node({ id: 'coins-fab', type: 'coins', about: 'A new oven’s cost in coins.', at: { x: PL[0] + 400, z: PL[1] + 140, sc: 2.5 }, params: { layout: 'stack', max: 40 } });
+    node({ id: 'flap-20b', type: 'flap', about: 'A new oven’s cost.', at: { x: PL[0] + 400, z: PL[1] + 330, rot: -.1 }, params: { h: 28, readings: [{ t: ['$20 BILLION'], head: 'ONE NEW OVEN' }] } });
+    node({ id: 'flap-years-fab', type: 'flap', about: 'When the big new ones open.', at: { x: PL[0] - 120, z: PL[1] + 330, rot: -.1 }, params: { h: 28, readings: [{ t: ['2027'], head: 'OPENS' }, { t: ['2028'], head: 'OPENS' }, { t: ['2029'], head: 'OPENS' }] } });
+    node({ id: 'rail', type: 'rail', about: "ASML's crate on its way.", at: { x: RL[0], z: RL[1] }, params: { len: 820 } });
+    const yrs = [[.12, '1985'], [.39, '2001'], [.53, '2008'], [.67, '2012'], [.81, '2023']];
+    yrs.forEach(([x, y], i) => { const [wx, wz] = waveAt(x); node({ id: `yr-${i}`, type: 'flap', about: `A crash: ${y}.`, at: { x: wx, z: wz + 40, rot: .1 }, params: { h: 18, readings: [{ t: [y] }] } }); });
+    // ── SC25 ──
+    const tBuild = T(S25, 'build'), tTwenty = T(S25, 'twenty'), tYears = T(S25, 'years'), t2027 = T(S25, '2027'), t2029 = T(S25, '2029'), tMach = T(S25, 'machines'), tNeth = T(S25, 'netherlands');
+    track('plot', 'up', [[0, 0], [tBuild - .2, 0], [tBuild + .6, 1, 'eout']]);
+    track('plot', 'frame', [[0, 0], [tTwenty - .5, 0], [L - 6, .6, 'linear']]);
+    track('coins-fab', 'n', [[0, 0], [tTwenty - .2, 0], [T(S25, 'dollars') + .4, 26, 'eio']]);
+    track('flap-20b', 'on', [[0, 0], [tTwenty, 0], [tTwenty + .6, 1, 'eout']]);
+    track('flap-years-fab', 'on', [[0, 0], [t2027 - .5, 0], [t2027, 1, 'eout']]);
+    track('flap-years-fab', 'i', [[0, 0], [t2027 + .1, 0], [t2029 + .5, 2, 'linear']]);
+    track('rail', 'on', [[0, 0], [tMach - .6, 0], [tMach + .4, 1]]);
+    track('rail', 'arrive', [[0, 0], [tMach - .1, 0], [tNeth + .6, 1, 'eio']]);
+    // ── SC26 ──
+    const tOlder = T(S26, 'older'), tForty = T(S26, 'forty'), tBank = T(S26, 'bankrupt'), tRem = T(S26, 'remember'), t85 = T(S26, '1985'), tSlow = T(S26, 'slowly'), t29b = T(S26, '2029');
+    yrs.forEach((_, i) => track(`yr-${i}`, 'on', [[0, 0], [tForty + i * .9 - .2, 0], [tForty + i * .9 + .4, 1, 'eout']]));
+    track('old-chip', 'glow', [[0, 1], [.5, 1], [1.5, 0], [t85 - .3, 0], [t85 + .5, 1, 'eout']]);
+    track('sold-out', 'band', [[0, 1], [t29b - .8, 1], [t29b - .7, 0], [t29b + .4, 1, 'eio']]);
+    // ── the camera ──
+    const [wl] = waveAt(.06), [wr] = waveAt(.86);
+    track('camera', 'orbit', [
+      [0, E0.camera.params.orbit],
+      [tBuild + .9, O([PL[0], 180, PL[1] + 200], -14, 22, 1500, 26), 'eio'],
+      [tYears, O([PL[0] + 120, 220, PL[1] + 220], -12, 22, 1450, 26), 'linear'],
+      [t2029 + .6, O([PL[0] + 80, 230, PL[1] + 230], -10, 23, 1400, 26), 'linear'],
+      [tMach + .6, O([RL[0] + 300, 60, RL[1] + 40], -10, 28, 1150, 26), 'eio'],
+      [C.sceneAt(S26)[0] + .2, O([RL[0] + 420, 60, RL[1] + 40], -9, 28, 1130, 26), 'linear'],
+      [tForty, O([wl + 60, 40, AT.wave.z], 8, 48, 900, 26), 'eio'],
+      [tBank + .4, O([wr, 50, AT.wave.z], 4, 44, 900, 26), 'linear'],
+      [tRem + .6, O([-300, 220, -740], -8, 8, 1500, 26), 'eio'],
+      [t85 + .6, O([AT.edge + 40, 30, 400], -30, 24, 560, 26), 'eio'],
+      [tSlow + .3, O([PL[0], 220, PL[1] + 200], -14, 22, 1400, 26), 'eio'],
+      [t29b - .2, O([1870, 50, -190], -100, 14, 820, 26), 'eio'],
+      [L, O([1870, 50, -190], -98, 14, 800, 26), 'linear'],
+    ]);
+    return C.seq('Chapter 9 (Why not build more) by hand (scripts/ram-takes.mjs): the plot and its frame, $20 billion, 2027–2029, ASML’s crate; the line of prices and its years, the dials, the chip, sold out through 2029.');
+  },
+
+  // Chapter 10 · The trays (the-trays, as-is-tradition). The whole table from above: the ovens bake, the trays' lanes run
+  // to HBM, servers, phones, PCs and the rest; a long view from behind the kit's tag to the wall of AI racks. Then the
+  // podcast's flap and Altman's photograph stand again; beside the unfinished frame a dashed outline of a fifth oven
+  // draws itself, Intel's flag rises on it, a flap turns to ?, an empty tray lies in front; the 1985 chip slides back off
+  // the table's edge and stops beside the tray.
+  'the-trays@ch': () => {
+    const C = chapter('close'), { T, track, node, L } = C, S27 = 'the-trays', S28 = 'as-is-tradition';
+    const E0 = carryAll(C, 'a-new-oven@ch');
+    const FIFTH = [-2420, -1000], TR = [FIFTH[0] + 20, -700];
+    node({ id: 'fifth', type: 'plot', about: 'The dashed outline of a fifth oven.', at: { x: FIFTH[0], z: FIFTH[1] }, params: { w: 600, d: 440, kind: 'outline' } });
+    node({ id: 'flag-intel5', type: 'flag', about: "Intel's flag on the outline.", at: { x: FIFTH[0] - 120, z: FIFTH[1] + 40, rot: .05 }, params: { logo: 'intel-logo', w: 110, pin: 150 } });
+    node({ id: 'flap-q', type: 'flap', about: 'Nothing announced: a question.', at: { x: FIFTH[0] + 140, z: FIFTH[1] + 60, rot: .05 }, params: { h: 34, readings: [{ t: [' '] }, { t: ['?'] }] } });
+    node({ id: 'tray-empty', type: 'tray', about: 'An empty tray before the outline.', at: { x: TR[0], z: TR[1], sc: .8 }, params: { empty: 1 } });
+    // ── SC27 ──
+    const tWhere = T(S27, 'where'), tTrays = T(S27, 'trays'), tUsed = T(S27, 'used'), tUntil = T(S27, 'until'), tBid = T(S27, 'bidding');
+    for (const k of Object.keys(AT.oven)) track(`oven-${k}`, 'glow', [[0, .6], [tWhere + 1, .6], [T(S27, 'baking'), 1, 'eout']]);
+    track('lanes', 'flow', [[0, 2.4], [tTrays, 2.4], [tTrays + .6, 3.2], [tUntil, 3.2], [tUntil + 1, 1.4, 'eio']]);
+    track('tag', 'swing', [[0, .3], [tBid - .2, .3], [tBid + .2, 1], [L, .3, 'eout']]);
+    // ── SC28 ──
+    const [s28a] = C.sceneAt(S28), tPod = T(S28, 'podcast'), tMem = T(S28, 'memory', 1), tGame = T(S28, 'game'), tAs = T(S28, 'as');
+    track('flap-podcast', 'on', [[0, 0], [tPod - .4, 0], [tPod + .3, 1, 'eout']]);
+    track('photo-altman', 'up', [[0, 0], [tPod - .5, 0], [tPod + .4, 1, 'eout']]);
+    track('fifth', 'outline', [[0, 0], [tMem - .2, 0], [tGame + 1, 1, 'linear']]);
+    track('flag-intel5', 'up', [[0, 0], [tGame - .3, 0], [tGame + .4, 1, 'eout']]);
+    track('flap-q', 'on', [[0, 0], [tGame, 0], [tGame + .5, 1, 'eout']]);
+    track('flap-q', 'i', [[0, 0], [tGame + .4, 0], [tGame + 1.2, 1, 'linear']]);
+    track('tray-empty', 'at.a', [[0, 0], [tGame + .2, 0], [tGame + .25, 1]]);
+    track('tray-empty', 'at.y', [[0, 300], [tGame + .25, 300], [tGame + .75, 0, 'ein']]);
+    // the 1985 chip comes back: off the edge, across the paper, to the empty tray
+    const ch0 = E0['old-chip'];
+    track('old-chip', 'tilt', [[0, 9], [tGame + .6, 9], [tGame + 1, 0, 'eio']]);
+    track('old-chip', 'teeter', [[0, 1], [tGame + .4, 1], [tGame + .8, 0]]);
+    track('old-chip', 'at.x', [[0, ch0.at.x], [tGame + .9, ch0.at.x], [tAs - .2, TR[0] + 230, 'eio']]);
+    track('old-chip', 'at.z', [[0, ch0.at.z], [tGame + .9, ch0.at.z], [tAs - .2, TR[1] + 40, 'eio']]);
+    track('old-chip', 'at.y', [[0, 0], [tGame + .9, 0], [tGame + 1.3, 1.5], [tAs - .4, 1.5], [tAs - .2, 0]]);
+    track('old-chip', 'at.rot', [[0, ch0.at.rot ?? -1.45], [tGame + .9, ch0.at.rot ?? -1.45], [tAs - .2, -.3, 'eio']]);
+    track('old-chip', 'glow', [[0, 0], [tGame + .9, 0], [tAs, 1, 'eout']]);
+    // ── the camera ──
+    const tagC = [AT.tagPost[0] + 106, 110, AT.tagPost[1] + 10], rk = [2000, 220, -850];
+    const dx = tagC[0] - rk[0], dz = tagC[2] - rk[2], yawLong = Math.atan2(dx, dz) * 180 / Math.PI;
+    track('camera', 'orbit', [
+      [0, E0.camera.params.orbit],
+      [tWhere + 1, O([-300, 60, -150], -14, 38, 3700, 44), 'eio'],
+      [tUsed + .4, O([-260, 60, -160], -12, 41, 3600, 44), 'linear'],
+      [tBid - .3, O(tagC, yawLong, 8, 620, 16), 'eio'],
+      [s28a + .2, O(tagC, yawLong + 2, 8, 600, 16), 'linear'],
+      [tPod + .8, O([-1450, 150, 820], -14, 18, 1150, 26), 'eio'],
+      [tMem - .4, O([-1440, 150, 820], -13, 18, 1130, 26), 'linear'],
+      [tGame + .6, O([FIFTH[0] + 60, 80, -760], -14, 26, 1500, 26), 'eio'],
+      [L, O([FIFTH[0] + 80, 60, -740], -12, 27, 1180, 26), 'linear'],
+    ]);
+    return C.seq('Chapter 10 (The trays) by hand (scripts/ram-takes.mjs): the whole table and its trays, the kit against the AI racks; the podcast again, a fifth oven only drawn, Intel’s flag and a question, the 1985 chip back beside an empty tray.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).

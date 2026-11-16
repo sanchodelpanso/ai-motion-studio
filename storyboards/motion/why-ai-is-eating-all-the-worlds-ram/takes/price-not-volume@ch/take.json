@@ -10,6 +10,7 @@
   "params": {
    "tag": {
     "readings": [
+     ["$108","MID-2025","AUG 2025"],
      ["$450","TODAY","NOV 2026"],
      ["$108","MID-2025","AUG 2025"],
      ["$200","",""],
@@ -38,7 +39,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794818073279,
+  "at": 1794818631741,
   "notes": "Chapter 6 (It reaches you) by hand (scripts/ram-takes.mjs): the tag runs up again, the coins climb while the trays barely change, devices opened and dearer, one phone in six gone, fewer PCs."
  },
  "span": ["price-not-volume","it-is-in-everything","fewer-pcs"]

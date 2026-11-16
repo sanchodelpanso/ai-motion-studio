@@ -736,7 +736,7 @@ const TAKES = {
   // row of ten laptops thins (−12% · 2026, −10% · 2027) toward Intel's corner.
   'price-not-volume@ch': () => {
     const C = chapter('you'), { T, track, node, L } = C, S17 = 'price-not-volume', S18 = 'it-is-in-everything', S19 = 'fewer-pcs';
-    const E0 = carryAll(C, 'who-gets-the-trays@ch', { tag: { readings: [['$450', 'TODAY', 'NOV 2026'], ['$108', 'MID-2025', 'AUG 2025'], ['$200', '', ''], ['$320', '', ''], ['$450', 'TODAY', 'NOV 2026']] } });
+    const E0 = carryAll(C, 'who-gets-the-trays@ch', { tag: { readings: [['$108', 'MID-2025', 'AUG 2025'], ['$450', 'TODAY', 'NOV 2026'], ['$108', 'MID-2025', 'AUG 2025'], ['$200', '', ''], ['$320', '', ''], ['$450', 'TODAY', 'NOV 2026']] } });
     node({ id: 'coins-q', type: 'coins', about: "Memory makers' money in a quarter, in coins.", at: { x: 330, z: -380, sc: 2.5 }, params: { layout: 'stack', max: 40 } });
     node({ id: 'flap-q3', type: 'flap', about: "Memory makers' money: a year apart.", at: { x: 560, z: -170, rot: -.15 }, params: { h: 30, readings: [{ t: ['Q3 2025'], head: 'MEMORY MAKERS' }, { t: ['Q3 2026'], head: 'MEMORY MAKERS', sub: '$200 BILLION · +369%' }] } });
     const DV = [['dev-laptop', 'laptop', 1180, '', ''], ['dev-phone', 'phone', 1420, '', ''], ['dev-switch', 'console', 1640, 'nintendo-logo', ''], ['dev-xbox', 'xbox', 1880, 'xbox-logo', ''], ['dev-gpu', 'gpu', 2110, '', '']];
@@ -751,7 +751,7 @@ const TAKES = {
 
     // ── SC17: the same trays, sold for more ──
     const tPrice = T(S17, 'price'), tDo = T(S17, 'do'), tMoney = T(S17, 'money'), tFive = T(S17, 'five'), tQuarter = T(S17, 'quarter'), tSame = T(S17, 'same');
-    track('tag', 'i', [[0, 0], [tPrice - .2, 0], [tPrice + .35, 1, 'linear'], [tPrice + .6, 1], [tDo + .9, 4, 'linear']]);
+    track('tag', 'i', [[0, 1], [tPrice - .2, 1], [tPrice + .35, 2, 'linear'], [tPrice + .6, 2], [tDo + .9, 5, 'linear']]);
     track('tag', 'swing', [[0, .25], [tPrice, .25], [tPrice + .3, 1], [tDo + 2, .25, 'eout']]);
     track('coins-q', 'n', [[0, 0], [tMoney - .6, 0], [tMoney, 7, 'eout'], [tFive - .1, 7], [tQuarter, 33, 'eio']]);
     track('flap-q3', 'on', [[0, 0], [tMoney - .3, 0], [tMoney + .3, 1, 'eout']]);

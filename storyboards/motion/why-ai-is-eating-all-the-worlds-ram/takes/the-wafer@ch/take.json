@@ -24,7 +24,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794817116249,
+  "at": 1794818631335,
   "notes": "Chapter 3 (The oven and its trays) by hand (scripts/ram-takes.mjs): the wafer and the record, into a die and its buckets, the tray through the oven, the rack of ten and its lanes to the bays."
  },
  "span": ["the-wafer","the-oven"]
