@@ -1,0 +1,30 @@
+{
+ "$name": "intel-two-halves@ch",
+ "scene": "intel-two-halves",
+ "length": 41.891,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "carry": {
+  "from": "price-not-volume@ch",
+  "ids": ["oven-samsung","oven-hynix","oven-micron","oven-cxmt","racks","plinth","cpu-intel","slab","chart-intel","old-chip","chart-kit","kit","tag","coins-kit","wafers","flap-wafers","label-kit","flap-intel","flap-chip","camera","flag-intel68","core","rows","socket","dip-intel","dip-nec","chiprow","photo-gm","label-grove","label-moore","flap-1985","cpu-386","flap-386","pcs","wave","mk-0","mk-1","mk-2","mk-3","mk-4","mk-5","mk-6","mk-7","mk-8","mk-9","mk-10","mk-11","mk-12","mk-13","mk-14","mk-15","mk-16","share-samsung","share-hynix","share-micron","share-cxmt","flag-cxmt","blueprint","wafer-one","vinyl","label-chips","die","tray-cycle","rack","lanes","bays","flap-rack","flap-month","ai-chip","flag-nvidia","model","flap-word","hbm-big","label-12","label-tsv","flap-288","laptops-row","label-16","laptops-field","flap-72","flap-1296","tray-1","kit-b","tray-c0","tray-c1","tray-c2","hbm-3","label-1tray","label-3trays","flap-gb-a","flap-gb-b","n31","flap-ai","flap-hbm","pc","flap-years","contracts","label-14","sold-out","filing","flap-s1","photo-altman","label-altman","flap-podcast","quote","gauge-pc","gauge-server","shelf","flag-crucial","flap-crucial","coins-q","flap-q3","dev-laptop","dev-phone","dev-switch","dev-xbox","dev-gpu","flap-switch","flap-xbox","phones","flap-phones","dev-pc","laptops-10","flap-pcs"]
+ },
+ "instances": [
+  {"ch":{},"id":"blocks","type":"blocks","about":"Intel's last quarter: PCs and data centres.","at":{"x":-1200,"y":0,"z":-90,"rot":0.05}},
+  {"ch":{},"id":"flap-next","type":"flap","about":"Intel's forecast for the next quarter.","at":{"x":-965,"y":0,"z":-100,"rot":-0.05},"params":{"h":24,"readings":[{"t":["$15–16 B"],"head":"NEXT QUARTER"}]}},
+  {"ch":{},"id":"flap-exp","type":"flap","about":"What was expected.","at":{"x":-965,"y":0,"z":-265,"rot":-0.05},"params":{"h":20,"readings":[{"t":["$17 B"],"head":"EXPECTED"}]}},
+  {"ch":{},"id":"label-gap","type":"label","about":"The gap.","at":{"x":-760,"y":150,"z":-150},"params":{"text":"−$1.5 BILLION","to":[-120,-90,-30],"px":28}},
+  {"ch":{},"id":"chart-dell","type":"chart","about":"Dell's share line.","at":{"x":-1880,"y":0,"z":170,"rot":0.06},"params":{"w":240,"d":160,"kind":"dot","style":"double","points":[[0,0.7],[0.4,0.72],[0.6,0.7],[0.66,0.3],[1,0.28]],"cliff":2}},
+  {"ch":{},"id":"chart-amd","type":"chart","about":"AMD's share line.","at":{"x":-1620,"y":0,"z":170,"rot":0.06},"params":{"w":240,"d":160,"kind":"dot","style":"double","points":[[0,0.66],[0.4,0.68],[0.6,0.66],[0.66,0.38],[1,0.36]],"cliff":2}},
+  {"ch":{},"id":"flag-dell","type":"flag","about":"Dell's flag: −13%.","at":{"x":-1880,"y":0,"z":60,"rot":0.05},"params":{"logo":"dell-logo","w":70,"pin":80}},
+  {"ch":{},"id":"flag-amd","type":"flag","about":"AMD's flag: −10%.","at":{"x":-1620,"y":0,"z":60,"rot":0.05},"params":{"logo":"amd-logo","w":80,"pin":80}},
+  {"ch":{},"id":"flap-dell","type":"flap","about":"Dell’s fall.","at":{"x":-1950,"y":0,"z":300,"rot":0.05},"params":{"h":18,"readings":[{"t":["−13%"],"head":"DELL"}]}},
+  {"ch":{},"id":"flap-amd","type":"flap","about":"AMD’s fall.","at":{"x":-1690,"y":0,"z":300,"rot":0.05},"params":{"h":18,"readings":[{"t":["−10%"],"head":"AMD"}]}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1794818229920,
+  "notes": "Chapter 7 (Back to Intel) by hand (scripts/ram-takes.mjs): Intel’s two halves, the forecast short, along the line over the cliff onto the slab, Dell and AMD, the 1985 chip and the 2026 kit in one long view."
+ },
+ "span": ["intel-two-halves","the-crash"]
+}

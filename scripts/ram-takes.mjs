@@ -110,6 +110,7 @@ export const TYPES = {
   highlight: { about: "A key phrase on a paper strip with an ochre highlighter band behind it (sheet A2).", size: [300, 50], params: { text: text('SOLD OUT THROUGH 2029', 'the phrase'), px: num(22, 'capital height, mm'), lying: num(0, '1: flat on the paper') }, channels: { on: num(1, 'standing'), band: num(1, 'the band swept across') } },
   device: { about: 'An everyday device opened like a model kit, its memory chips lit cobalt: a laptop (with its processor), a phone, a handheld console, an Xbox, a graphics card.', size: [300, 220], params: { kind: text('laptop', 'laptop | phone | console | xbox | gpu'), logo: text('', 'a brand logo on it'), cpu: text('', 'the processor’s logo (laptop)') }, channels: { open: num(0, 'the cover lifted off'), glow: num(0, 'its memory chips lit') } },
   phones: { about: 'Six phones standing in a line; the last turns coral and fades to an outline.', size: [420, 140], params: { n: num(6, 'how many'), gap: num(74, 'apart, mm') }, channels: { coral: num(0, 'the last turned coral'), gone: num(0, 'it faded to an outline') } },
+  blocks: { about: "A company's quarter as cream blocks standing on the paper, one a business, its height its money, its name, figure and change on its face, a chip of that business on top.", size: [320, 110], params: { items: list([['PCs', 8.1, '−5%', 'laptop'], ['DATA CENTRES', 7.3, '+78%', 'server']], '[[name, $B, change, chip]]') }, channels: { a: num(1, 'the first risen'), b: num(1, 'the second risen'), edge: num(0, 'the first edging down, the second up') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -788,6 +789,73 @@ const TAKES = {
       [L, O([-1500, 80, 900], -16, 22, 1300, 26), 'eio'],
     ]);
     return C.seq('Chapter 6 (It reaches you) by hand (scripts/ram-takes.mjs): the tag runs up again, the coins climb while the trays barely change, devices opened and dearer, one phone in six gone, fewer PCs.');
+  },
+
+  // Chapter 7 · Back to Intel (intel-two-halves, the-crash). At Intel's corner the share line's level stretch, then
+  // Intel's quarter as two blocks (PCs $8.1 BILLION −5%, DATA CENTRES $7.3 BILLION +78%), the AI racks far behind the
+  // second; the forecast short ($15–16 BILLION against $17 BILLION: −$1.5 BILLION); the camera runs along the line to
+  // its cliff and over onto the slab (−28.6%); Dell's and AMD's lines fall too; the 1985 chip on the table's edge and,
+  // far along, the kit at $450.
+  'intel-two-halves@ch': () => {
+    const C = chapter('intel'), { T, track, node, L } = C, S20 = 'intel-two-halves', S21 = 'the-crash';
+    const E0 = carryAll(C, 'price-not-volume@ch');
+    const BK = [-1200, -90];
+    node({ id: 'blocks', type: 'blocks', about: "Intel's last quarter: PCs and data centres.", at: { x: BK[0], z: BK[1], rot: .05 } });
+    node({ id: 'flap-next', type: 'flap', about: "Intel's forecast for the next quarter.", at: { x: BK[0] + 235, z: BK[1] - 10, rot: -.05 }, params: { h: 24, readings: [{ t: ['$15–16 B'], head: 'NEXT QUARTER' }] } });
+    node({ id: 'flap-exp', type: 'flap', about: 'What was expected.', at: { x: BK[0] + 235, z: BK[1] - 175, rot: -.05 }, params: { h: 20, readings: [{ t: ['$17 B'], head: 'EXPECTED' }] } });
+    node({ id: 'label-gap', type: 'label', about: 'The gap.', at: { x: BK[0] + 440, y: 150, z: BK[1] - 60 }, params: { text: '−$1.5 BILLION', to: [-120, -90, -30], px: 28 } });
+    node({ id: 'chart-dell', type: 'chart', about: "Dell's share line.", at: { x: -1880, z: 170, rot: .06 }, params: { w: 240, d: 160, kind: 'dot', style: 'double', points: [[0, .7], [.4, .72], [.6, .7], [.66, .3], [1, .28]], cliff: 2 } });
+    node({ id: 'chart-amd', type: 'chart', about: "AMD's share line.", at: { x: -1620, z: 170, rot: .06 }, params: { w: 240, d: 160, kind: 'dot', style: 'double', points: [[0, .66], [.4, .68], [.6, .66], [.66, .38], [1, .36]], cliff: 2 } });
+    node({ id: 'flag-dell', type: 'flag', about: "Dell's flag: −13%.", at: { x: -1880, z: 60, rot: .05 }, params: { logo: 'dell-logo', w: 70, pin: 80 } });
+    node({ id: 'flag-amd', type: 'flag', about: "AMD's flag: −10%.", at: { x: -1620, z: 60, rot: .05 }, params: { logo: 'amd-logo', w: 80, pin: 80 } });
+    node({ id: 'flap-dell', type: 'flap', about: 'Dell’s fall.', at: { x: -1950, z: 300, rot: .05 }, params: { h: 18, readings: [{ t: ['−13%'], head: 'DELL' }] } });
+    node({ id: 'flap-amd', type: 'flap', about: 'AMD’s fall.', at: { x: -1690, z: 300, rot: .05 }, params: { h: 18, readings: [{ t: ['−10%'], head: 'AMD' }] } });
+    // chapter 5's props lie down as the camera arrives (their story is told; the podcast's flap comes back at the end)
+    track('photo-altman', 'up', [[0, 1], [.2, 1], [1.1, 0, 'eio']]);
+    for (const id of ['quote', 'gauge-pc', 'flap-podcast', 'gauge-server']) track(id, 'on', [[0, 1], [.3, 1], [1.1, 0, 'eio']]);
+    // ── SC20: Intel's two halves ──
+    const tIntel = T(S20, 'intel'), tHalf = T(S20, 'half'), tPcs = T(S20, 'pcs'), tFifteen = T(S20, 'fifteen'), tData = T(S20, 'data'), tMem = T(S20, 'memory');
+    track('blocks', 'a', [[0, 0], [tHalf - .2, 0], [tHalf + .7, 1, 'eout']]);
+    track('blocks', 'b', [[0, 0], [tFifteen - .3, 0], [tFifteen + .6, 1, 'eout']]);
+    track('blocks', 'edge', [[0, 0], [tData, 0], [tMem + .6, 1, 'eio']]);
+    // ── SC21: the crash ──
+    const tShort = T(S21, 'short'), t29 = T(S21, 'twenty-nine'), tGone = T(S21, 'gone'), tDell = T(S21, 'dell'), tAmd = T(S21, 'amd'), t85 = T(S21, '1985'), t26 = T(S21, '2026'), tAnyway = T(S21, 'anyway');
+    track('flap-exp', 'on', [[0, 0], [T(S21, 'warned') - .2, 0], [T(S21, 'warned') + .4, 1, 'eout']]);
+    track('flap-next', 'on', [[0, 0], [T(S21, 'quarter') - .2, 0], [T(S21, 'quarter') + .4, 1, 'eout']]);
+    track('label-gap', 'on', [[0, 0], [tShort - .2, 0], [tShort + .5, 1, 'eout'], [t29, 1], [t29 + .5, 0]]);
+    track('chart-dell', 'draw', [[0, 0], [tDell - .2, 0], [tDell + .9, 1, 'eio']]);
+    track('chart-dell', 'fall', [[0, 0], [tDell + .4, 0], [tDell + 1, 1]]);
+    track('chart-amd', 'draw', [[0, 0], [tAmd - .3, 0], [tAmd + .7, 1, 'eio']]);
+    track('chart-amd', 'fall', [[0, 0], [tAmd + .2, 0], [tAmd + .8, 1]]);
+    track('flag-dell', 'up', [[0, 0], [tDell - .1, 0], [tDell + .5, 1, 'eout']]);
+    track('flag-amd', 'up', [[0, 0], [tAmd - .1, 0], [tAmd + .5, 1, 'eout']]);
+    track('flap-dell', 'on', [[0, 0], [tDell + .4, 0], [tDell + 1, 1, 'eout']]);
+    track('flap-amd', 'on', [[0, 0], [tAmd + .3, 0], [tAmd + .9, 1, 'eout']]);
+    track('old-chip', 'glow', [[0, 0], [t85 - .2, 0], [t85 + .6, 1, 'eout'], [tAnyway + .8, 1]]);
+    track('tag', 'swing', [[0, .25], [t26 - .1, .25], [t26 + .3, 1], [tAnyway + 1, .3, 'eout']]);
+    // ── the camera: the level line, the blocks, then along the line over the cliff, onto the slab, Dell and AMD, the chip
+    const sh = AT.share, slab = [AT.plinth[0] + 92 * Math.cos(.12) + 86 * Math.sin(.12), 300, AT.plinth[1] - 92 * Math.sin(.12) + 86 * Math.cos(.12)];
+    track('camera', 'orbit', [
+      [0, E0.camera.params.orbit],
+      [tIntel + .6, O([sh[0] - 120, 60, sh[1] - 40], -8, 30, 900, 26), 'eio'],
+      [tHalf + .2, O([BK[0] - 60, 140, BK[1] + 20], -14, 30, 1150, 26), 'eio'],
+      [tFifteen + .6, O([BK[0], 150, BK[1] + 20], -12, 29, 1100, 26), 'linear'],
+      [tData + .4, O([BK[0] + 200, 160, BK[1]], -64, 12, 1500, 18), 'eio'],
+      [C.sceneAt(S21)[0] + 1, O([BK[0] + 220, 160, BK[1]], -62, 12, 1480, 18), 'linear'],
+      [T(S21, 'warned') + .3, O([BK[0] + 150, 120, BK[1] + 60], -10, 32, 1050, 26), 'eio'],
+      [tShort + .9, O([BK[0] + 170, 120, BK[1] + 60], -9, 32, 1030, 26), 'linear'],
+      [t29 - .7, O([sh[0] - 200, 15, sh[1]], -22, 34, 520, 26), 'eio'],
+      [t29 + .5, O([sh[0] + 115, 15, sh[1] + 10], -16, 32, 470, 26), 'linear'],
+      [tGone + .3, O(slab, -10, 14, 720, 26), 'eio'],
+      [tDell - .3, O(slab, -8, 15, 700, 26), 'linear'],
+      [tDell + .7, O([-1750, 30, 170], -14, 34, 820, 26), 'eio'],
+      [t85 - .3, O([-1750, 30, 180], -12, 34, 800, 26), 'linear'],
+      [t85 + .9, O([AT.edge + 40, 30, 400], -30, 24, 560, 26), 'eio'],
+      [t26 - .3, O([AT.edge + 50, 30, 400], -28, 24, 540, 26), 'linear'],
+      [t26 + 1.6, O([AT.kit[0] - 120, 70, AT.kit[1] - 20], -14, 36, 900, 26), 'eio'],
+      [L, O([AT.kit[0] - 110, 70, AT.kit[1] - 20], -13, 36, 880, 26), 'linear'],
+    ]);
+    return C.seq('Chapter 7 (Back to Intel) by hand (scripts/ram-takes.mjs): Intel’s two halves, the forecast short, along the line over the cliff onto the slab, Dell and AMD, the 1985 chip and the 2026 kit in one long view.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).

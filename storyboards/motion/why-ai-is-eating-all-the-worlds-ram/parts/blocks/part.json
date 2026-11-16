@@ -1,0 +1,19 @@
+{
+ "$name": "blocks",
+ "about": "A company's quarter as cream blocks standing on the paper, one a business, its height its money, its name, figure and change on its face, a chip of that business on top.",
+ "size": [320,110],
+ "params": {
+  "items": {
+   "kind": "list",
+   "default": [["PCs",8.1,"−5%","laptop"],["DATA CENTRES",7.3,"+78%","server"]],
+   "about": "[[name, $B, change, chip]]"
+  }
+ },
+ "channels": {
+  "a": {"kind":"number","default":1,"about":"the first risen"},
+  "b": {"kind":"number","default":1,"about":"the second risen"},
+  "edge": {"kind":"number","default":0,"about":"the first edging down, the second up"}
+ },
+ "code": {"file":"parts/blocks/blocks.js"},
+ "made": {"by":"hand","at":1794818150107}
+}
