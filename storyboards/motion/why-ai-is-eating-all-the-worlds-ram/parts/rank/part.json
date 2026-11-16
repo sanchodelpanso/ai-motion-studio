@@ -1,0 +1,12 @@
+{
+ "$name": "rank",
+ "about": "Makers ranked as cream bars standing side by side, tallest first, a logo on each, no figures.",
+ "size": [360,80],
+ "params": {
+  "logos": {"kind":"list","default":["sk-hynix-logo","samsung-logo","micron-logo"],"about":"the logos"},
+  "heights": {"kind":"list","default":[260,170,110],"about":"their heights, mm"}
+ },
+ "channels": {"n":{"kind":"number","default":3,"about":"bars risen"}},
+ "code": {"file":"parts/rank/rank.js"},
+ "made": {"by":"hand","at":1794818334024}
+}

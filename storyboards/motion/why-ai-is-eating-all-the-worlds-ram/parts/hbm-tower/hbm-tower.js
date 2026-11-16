@@ -2,7 +2,8 @@
 // paper in life, with columns of through-silicon wires running straight down through all of them. params.s its size
 // (mm across, default 60). Channels: open (the floors lift apart, top first, 0 → 1), draw (the blueprint turn: the dies go
 // cream with ink edges, the wires light cyan, 0 → 1), glow (the whole tower glows coral: HBM made for AI, 0 → 1), crack
-// (one die cracks and slides aside, 0 → 1), up (it rises into place from below, 0 → 1).
+// (one die cracks and slides aside, 0 → 1), up (it rises into place from below, 0 → 1), floors (how many memory dies
+// it has: an early tower is 4 high, 1 → 12).
 function build(p) {
   const S = Number(p.s) || 60, T = S * .055, o = new THREE.Group(), g = DS.named(new THREE.Group(), 'hbm-tower'); o.add(g);
   const dieM = new THREE.MeshPhysicalMaterial({ color: '#30394c', roughness: .3, metalness: .35, clearcoat: .5, emissive: DS.color('ai'), emissiveIntensity: 0 });
@@ -27,8 +28,10 @@ function update(o, p, ch) {
   k.g.visible = up > .002; k.g.position.y = -(1 - up) * k.S * 1.5; k.g.scale.setScalar(Math.max(.001, .4 + .6 * up));
   const gap = k.T * 1.15 + open * k.S * .17;
   let top = 0;
+  const nf = Math.max(1, Math.min(12, ch.floors ?? 12));
   k.floors.forEach((f, j) => {
-    const y = j === 0 ? 0 : k.T * 1.8 + (j - 1) * gap; f.position.y = y; top = y + k.T;
+    const y = j === 0 ? 0 : k.T * 1.8 + (j - 1) * gap; f.position.y = y; f.visible = j <= Math.ceil(nf); if (f.visible) top = y + k.T;
+    if (j && j === Math.ceil(nf)) f.scale.set(1, Math.max(.05, nf - Math.floor(nf) || 1), 1); else f.scale.set(1, 1, 1);
     // the cracking die: the fourth, sliding aside and tipping
     if (j === 4) { f.position.x = DS.ease.out(crack) * k.S * 1.1; f.rotation.set(0, 0, crack * .35); f.position.y = y - crack * y * .8; }
   });

@@ -4,6 +4,7 @@
  "size": [60,70],
  "params": {"s":{"kind":"number","default":60,"about":"its size across, mm"}},
  "channels": {
+  "floors": {"kind":"number","default":12,"about":"how many memory dies, 1 → 12"},
   "open": {"kind":"number","default":0,"about":"the floors lifted apart"},
   "draw": {"kind":"number","default":0,"about":"the blueprint turn"},
   "glow": {"kind":"number","default":0,"about":"glowing coral"},

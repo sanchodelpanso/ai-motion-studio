@@ -97,7 +97,7 @@ export const TYPES = {
     channels: { up: num(1, 'risen into place'), ...Object.fromEntries([0, 1, 2, 3].flatMap(i => [[`n${i}`, num(0, `bay ${i}'s counter`)], [`dim${i}`, num(0, `bay ${i} starved`)], [`ask${i}`, num(0, `a coral ? over bay ${i}`)]])) },
   },
   'ai-chip': { about: 'An AI processor on its package, twice life size, on a low cream stand: two compute dies, the maker’s logo, eight HBM towers hard against them.', size: [300, 250], params: { logo: text('nvidia-logo', 'the logo asset') }, channels: { feed: num(0, 'the towers glow as they feed it'), lift: num(0, 'the front tower rises out of its place'), pale: num(0, 'an unlit model') } },
-  'hbm-tower': { about: "One tower of HBM, large (sheet C1): a base die and twelve memory dies with through-silicon wires; it opens, turns into a blueprint drawing (cyan wires), glows coral, and one die can crack away.", size: [60, 70], params: { s: num(60, 'its size across, mm') }, channels: { open: num(0, 'the floors lifted apart'), draw: num(0, 'the blueprint turn'), glow: num(0, 'glowing coral'), crack: num(0, 'one die cracked aside'), up: num(1, 'risen into place') } },
+  'hbm-tower': { about: "One tower of HBM, large (sheet C1): a base die and twelve memory dies with through-silicon wires; it opens, turns into a blueprint drawing (cyan wires), glows coral, and one die can crack away.", size: [60, 70], params: { s: num(60, 'its size across, mm') }, channels: { floors: num(12, 'how many memory dies, 1 → 12'), open: num(0, 'the floors lifted apart'), draw: num(0, 'the blueprint turn'), glow: num(0, 'glowing coral'), crack: num(0, 'one die cracked aside'), up: num(1, 'risen into place') } },
   laptops: { about: 'Little laptops in a row or a field filling row after row, each the memory of one 16 GB laptop.', size: [800, 400], params: { max: num(18, 'how many'), cols: num(18, 'across'), pitch: num(46, 'apart, mm'), w: num(36, 'each one’s width, mm') }, channels: { n: num(18, 'how many stand'), fade: num(0, 'the last ones fade, a count from the end') } },
   'model-field': { about: 'An AI model: a wide field of tiny number tiles on a sheet; for every word a copy of the whole field streams off it in a ribbon into the chip.', size: [480, 280], params: { cols: num(26, 'tiles across'), rows: num(14, 'tiles along'), pitch: num(17, 'tile pitch, mm'), to: list([420, 50, -100], 'the chip, from the field’s middle') }, channels: { stream: num(0, '0 → 1 the first word’s pass, 1 → 2 the next') } },
   numerals: { about: "Big bold condensed figures lying on the paper (sheet A4), printing themselves left to right.", size: [300, 120], params: { text: text('3 : 1', 'the figures'), size: num(90, 'their height, mm'), sub: text('', 'a small line under them'), col: text('', 'their colour') }, channels: { on: num(1, 'printed, 0 → 1') } },
@@ -111,6 +111,9 @@ export const TYPES = {
   device: { about: 'An everyday device opened like a model kit, its memory chips lit cobalt: a laptop (with its processor), a phone, a handheld console, an Xbox, a graphics card.', size: [300, 220], params: { kind: text('laptop', 'laptop | phone | console | xbox | gpu'), logo: text('', 'a brand logo on it'), cpu: text('', 'the processor’s logo (laptop)') }, channels: { open: num(0, 'the cover lifted off'), glow: num(0, 'its memory chips lit') } },
   phones: { about: 'Six phones standing in a line; the last turns coral and fades to an outline.', size: [420, 140], params: { n: num(6, 'how many'), gap: num(74, 'apart, mm') }, channels: { coral: num(0, 'the last turned coral'), gone: num(0, 'it faded to an outline') } },
   blocks: { about: "A company's quarter as cream blocks standing on the paper, one a business, its height its money, its name, figure and change on its face, a chip of that business on top.", size: [320, 110], params: { items: list([['PCs', 8.1, '−5%', 'laptop'], ['DATA CENTRES', 7.3, '+78%', 'server']], '[[name, $B, change, chip]]') }, channels: { a: num(1, 'the first risen'), b: num(1, 'the second risen'), edge: num(0, 'the first edging down, the second up') } },
+  box: { about: 'A cardboard box with a hinged lid.', size: [140, 140], params: { w: num(140, 'width'), h: num(120, 'height'), d: num(140, 'depth') }, channels: { lid: num(0, 'the lid shut') } },
+  rank: { about: 'Makers ranked as cream bars standing side by side, tallest first, a logo on each, no figures.', size: [360, 80], params: { logos: list(['sk-hynix-logo', 'samsung-logo', 'micron-logo'], 'the logos'), heights: list([260, 170, 110], 'their heights, mm') }, channels: { n: num(3, 'bars risen') } },
+  gate: { about: 'A barrier gate: a dark post, a striped arm that comes down, a paper tag on the post.', size: [420, 60], params: { len: num(420, "the arm's length"), text: text('US DEFENSE DEPT', 'the tag'), sub: text('1260H LIST', 'its second line') }, channels: { close: num(0, 'the arm down (.5 half closed)'), on: num(1, 'risen into place') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -856,6 +859,85 @@ const TAKES = {
       [L, O([AT.kit[0] - 110, 70, AT.kit[1] - 20], -13, 36, 880, 26), 'linear'],
     ]);
     return C.seq('Chapter 7 (Back to Intel) by hand (scripts/ram-takes.mjs): Intel’s two halves, the forecast short, along the line over the cliff onto the slab, Dell and AMD, the 1985 chip and the 2026 kit in one long view.');
+  },
+
+  // Chapter 8 · Winners and losers (sk-hynix, samsung, cxmt). From the kit's tag the camera finds SK Hynix's oven behind
+  // it; beside the oven a small HBM tower of 2013 grows four to twelve high through ten years (a calendar), unwanted,
+  // until 2023 it glows for AI; ten coins land on the oven's roof, two leave, eight stay (80%, $62 BILLION · Q3 2026).
+  // Samsung's oven: an HBM tower is lowered into a box and shut (2019 · REPORTED); the box reopens in a hurry; by the AI
+  // racks three bars rank who supplies HBM. The small CXMT oven at the back grows a section (+466% · 27 JUL 2026, 9% OF
+  // THE WORLD), its cobalt trays roll toward the starved bays and a gate comes down half across their path (1260H LIST).
+  'sk-hynix@ch': () => {
+    const C = chapter('winners'), { T, track, node, L } = C, S22 = 'sk-hynix', S23 = 'samsung', S24 = 'cxmt';
+    const E0 = carryAll(C, 'intel-two-halves@ch');
+    const hy = AT.oven.hynix, sa = AT.oven.samsung, cx = AT.oven.cxmt, hyTop = hy[2] * .742, EARLY = [hy[0] + 205, hy[1] - 10], BOX = [-780, -560], RANK = [1260, -700];
+    node({ id: 'hbm-early', type: 'hbm-tower', about: "SK Hynix's first HBM (2013) on its oven's roof, growing taller each generation.", at: { x: EARLY[0], y: hyTop, z: EARLY[1], rot: -.2 }, params: { s: 66 } });
+    node({ id: 'flap-hbm-years', type: 'flap', about: 'Ten years of HBM nobody was buying.', at: { x: EARLY[0] - 30, y: hyTop, z: EARLY[1] + 130, rot: -.1 }, params: { h: 22, readings: Array.from({ length: 11 }, (_, i) => ({ t: [String(2013 + i)] })) } });
+    node({ id: 'coins-hy', type: 'coins', about: "SK Hynix's quarter on its oven's roof: ten coins, eight stay.", at: { x: hy[0] - 265, y: hyTop, z: hy[1] + 70, sc: 1.25 }, params: { layout: 'row', max: 10, gapX: 46, outN: 2 } });
+    node({ id: 'flap-80', type: 'flap', about: 'Eighty cents of every dollar.', at: { x: hy[0] - 190, y: hyTop, z: hy[1] - 90 }, params: { h: 26, readings: [{ t: ['80%'], head: 'MARGIN' }] } });
+    node({ id: 'flap-62', type: 'flap', about: "SK Hynix's quarterly profit.", at: { x: hy[0] + 10, y: hyTop, z: hy[1] - 90 }, params: { h: 22, readings: [{ t: ['$62 B'], head: 'PROFIT', sub: 'Q3 2026' }] } });
+    node({ id: 'box', type: 'box', about: "The box Samsung's HBM team was put in.", at: { x: BOX[0], z: BOX[1], rot: -.15 }, params: { w: 130, h: 110, d: 130 } });
+    node({ id: 'hbm-sam', type: 'hbm-tower', about: "Samsung's HBM, lowered into the box.", at: { x: BOX[0], y: 260, z: BOX[1], rot: -.15 }, params: { s: 50 } });
+    node({ id: 'flap-2019', type: 'flap', about: 'When, as Korean press reported.', at: { x: BOX[0] - 170, z: BOX[1] + 110, rot: -.1 }, params: { h: 22, readings: [{ t: ['2019'], sub: 'REPORTED' }] } });
+    node({ id: 'rank', type: 'rank', about: "Who supplies HBM: SK Hynix, Samsung, Micron.", at: { x: RANK[0], z: RANK[1], rot: -.2 } });
+    node({ id: 'flap-466', type: 'flap', about: "CXMT's first day of trading.", at: { x: cx[0] + 260, z: cx[1] + 230, rot: -.25 }, params: { h: 24, readings: [{ t: ['+466%'], head: 'CXMT', sub: '27 JUL 2026' }] } });
+    node({ id: 'flap-9', type: 'flap', about: "CXMT's share of the world's memory.", at: { x: cx[0] + 260, z: cx[1] + 400, rot: -.25 }, params: { h: 24, readings: [{ t: ['9%'], sub: 'OF THE WORLD' }] } });
+    const cxDoor = ovenDoor('cxmt'), cxFront = ovenFront('cxmt'), GATE = [1160, -330];
+    for (let i = 0; i < 2; i++) node({ id: `tray-cx${i}`, type: 'tray', about: "CXMT's ordinary memory, rolling toward the devices.", at: { x: cx[0] + cxDoor.x, y: cxDoor.y, z: cxFront - 120, a: 0, sc: .7 } });
+    node({ id: 'gate', type: 'gate', about: "The gate: the Pentagon's list.", at: { x: GATE[0] - 180, z: GATE[1], rot: 0 }, params: { len: 420 } });
+    // ── SC22: SK Hynix ──
+    const tTag = T(S22, 'tag'), tSk = T(S22, 'sk'), t2013 = T(S22, '2013'), tTen = T(S22, 'ten'), tBuying = T(S22, 'buying'), tMade = T(S22, 'made'), tEighty = T(S22, 'eighty');
+    track('hbm-early', 'up', [[0, 0], [t2013 - .5, 0], [t2013 + .3, 1, 'eout']]);
+    track('hbm-early', 'floors', [[0, 4], [T(S22, 'kept'), 4], [tTen, 8, 'eio'], [tBuying - .3, 12, 'eio']]);
+    track('hbm-early', 'glow', [[0, 0], [tBuying + .2, 0], [tBuying + .9, .8, 'eout']]);
+    track('flap-hbm-years', 'on', [[0, 0], [t2013 - .2, 0], [t2013 + .4, 1, 'eout']]);
+    track('flap-hbm-years', 'i', [[0, 0], [T(S22, 'kept'), 0], [tBuying + .4, 10, 'linear']]);
+    track('coins-hy', 'n', [[0, 0], [tMade - .2, 0], [tMade + 1.4, 10, 'linear']]);
+    track('coins-hy', 'out', [[0, 0], [tEighty - .3, 0], [tEighty + .6, 1, 'eio']]);
+    track('flap-80', 'on', [[0, 0], [tEighty, 0], [tEighty + .6, 1, 'eout']]);
+    track('flap-62', 'on', [[0, 0], [T(S22, 'billion') - .2, 0], [T(S22, 'billion') + .4, 1, 'eout']]);
+    // ── SC23: Samsung ──
+    const tSam = T(S23, 'samsung'), t2019 = T(S23, '2019'), tTeam = T(S23, 'team'), tCatch = T(S23, 'catching');
+    track('hbm-sam', 'at.y', [[0, 260], [t2019 - .3, 260], [tTeam - .2, 6, 'eio'], [tCatch - .4, 6], [tCatch + .5, 140, 'eout']]);
+    track('box', 'lid', [[0, 0], [tTeam - .1, 0], [tTeam + .7, 1, 'eio'], [tCatch - .6, 1], [tCatch - .2, 0, 'eout']]);
+    track('hbm-sam', 'up', [[0, 0], [tSam + .2, 0], [tSam + .9, 1, 'eout']]);
+    track('flap-2019', 'on', [[0, 0], [t2019, 0], [t2019 + .6, 1, 'eout']]);
+    track('rank', 'n', [[0, 0], [tCatch + .2, 0], [tCatch + 1.4, 3, 'linear']]);
+    // ── SC24: CXMT ──
+    const tFourth = T(S24, 'fourth'), tBuild = T(S24, 'building'), tFour = T(S24, 'four'), tDay = T(S24, 'day'), tDown = T(S24, 'down'), tPent = T(S24, "pentagon's"), tRej = T(S24, 'rejects');
+    track('oven-cxmt', 'grow', [[0, 0], [tBuild - .2, 0], [tBuild + .9, 1, 'eout']]);
+    track('oven-cxmt', 'door', [[0, 0], [tFour - .8, 0], [tFour - .3, 1, 'eio'], [tDown + 1.5, 1], [tDown + 2, 0, 'eio']]);
+    track('flap-466', 'on', [[0, 0], [tFour - .2, 0], [tFour + .4, 1, 'eout']]);
+    track('flap-9', 'on', [[0, 0], [tDay, 0], [tDay + .6, 1, 'eout']]);
+    for (let i = 0; i < 2; i++) {
+      const t0 = tFour + .2 + i * .9, x0 = cx[0] + cxDoor.x, z0 = cxFront - 120;
+      track(`tray-cx${i}`, 'at.a', [[0, 0], [t0 - .05, 0], [t0, 1]]);
+      track(`tray-cx${i}`, 'at.z', [[0, z0], [t0, z0], [t0 + .9, cxFront + 160 + i * 10, 'eout'], [tDown - .4, cxFront + 160 + i * 10], [tPent + .6 + i * .3, GATE[1] - 230 - i * 250, 'eio']]);
+      track(`tray-cx${i}`, 'at.x', [[0, x0], [tDown - .4, x0], [tPent + .6 + i * .3, GATE[0], 'eio']]);
+    }
+    track('gate', 'on', [[0, 0], [tPent - .6, 0], [tPent, 1, 'eout']]);
+    track('gate', 'close', [[0, 0], [tPent, 0], [tPent + .9, .5, 'eio']]);
+    // ── the camera ──
+    const tagC = [AT.tagPost[0] + 106, 110, AT.tagPost[1] + 10];
+    track('camera', 'orbit', [
+      [0, E0.camera.params.orbit],
+      [tTag - .2, O(tagC, -12, 12, 420, 26), 'eio'],
+      [tSk + .6, O([-520, 200, -480], -18, 10, 1450, 20), 'eio'],
+      [t2013 + .4, O([EARLY[0] - 40, hyTop + 60, EARLY[1] + 60], -16, 20, 820, 26), 'eio'],
+      [tBuying + .5, O([EARLY[0] - 30, hyTop + 70, EARLY[1] + 60], -14, 21, 800, 26), 'linear'],
+      [tMade + .5, O([hy[0], hyTop + 30, hy[1] + 40], -10, 26, 900, 26), 'eio'],
+      [C.sceneAt(S23)[0], O([hy[0], hyTop + 30, hy[1] + 40], -9, 26, 880, 26), 'linear'],
+      [tSam + .8, O([sa[0] + 100, 220, sa[1] + 330], -12, 16, 1300, 26), 'eio'],
+      [t2019, O([BOX[0], 120, BOX[1]], -14, 22, 820, 26), 'eio'],
+      [tCatch - .3, O([BOX[0], 120, BOX[1]], -12, 22, 800, 26), 'linear'],
+      [tCatch + 1, O([RANK[0] + 120, 150, RANK[1]], -14, 18, 1000, 26), 'eio'],
+      [C.sceneAt(S24)[0] + .3, O([RANK[0] + 130, 150, RANK[1]], -12, 18, 980, 26), 'linear'],
+      [tFourth + .7, O([cx[0] + 40, 160, cx[1] + 260], -34, 18, 1150, 26), 'eio'],
+      [tDay + .4, O([cx[0] + 100, 140, cx[1] + 320], -30, 20, 1100, 26), 'linear'],
+      [tPent + .3, O([GATE[0] - 40, 110, GATE[1] - 200], -26, 26, 1350, 26), 'eio'],
+      [L, O([GATE[0] - 20, 110, GATE[1] - 190], -24, 26, 1330, 26), 'linear'],
+    ]);
+    return C.seq('Chapter 8 (Winners and losers) by hand (scripts/ram-takes.mjs): SK Hynix’s early HBM and its coins, Samsung’s boxed tower, the ranking, CXMT’s oven, trays and gate.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).

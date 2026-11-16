@@ -1,0 +1,16 @@
+{
+ "$name": "gate",
+ "about": "A barrier gate: a dark post, a striped arm that comes down, a paper tag on the post.",
+ "size": [420,60],
+ "params": {
+  "len": {"kind":"number","default":420,"about":"the arm's length"},
+  "text": {"kind":"text","default":"US DEFENSE DEPT","about":"the tag"},
+  "sub": {"kind":"text","default":"1260H LIST","about":"its second line"}
+ },
+ "channels": {
+  "close": {"kind":"number","default":0,"about":"the arm down (.5 half closed)"},
+  "on": {"kind":"number","default":1,"about":"risen into place"}
+ },
+ "code": {"file":"parts/gate/gate.js"},
+ "made": {"by":"hand","at":1794818334024}
+}

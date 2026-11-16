@@ -4,11 +4,11 @@
  "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram"}},
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals","pc","gauge","contracts","filing","quote","shelf","highlight","device","phones","blocks"]
+  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals","pc","gauge","contracts","filing","quote","shelf","highlight","device","phones","blocks","box","rank","gate"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch","ai-needs-memory@ch","who-gets-the-trays@ch","price-not-volume@ch","intel-two-halves@ch"]
+  "order": ["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch","ai-needs-memory@ch","who-gets-the-trays@ch","price-not-volume@ch","intel-two-halves@ch","sk-hynix@ch"]
  },
  "play": {
   "more-than-ever": "more-than-ever@ch",
@@ -31,7 +31,10 @@
   "it-is-in-everything": "price-not-volume@ch",
   "fewer-pcs": "price-not-volume@ch",
   "intel-two-halves": "intel-two-halves@ch",
-  "the-crash": "intel-two-halves@ch"
+  "the-crash": "intel-two-halves@ch",
+  "sk-hynix": "sk-hynix@ch",
+  "samsung": "sk-hynix@ch",
+  "cxmt": "sk-hynix@ch"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

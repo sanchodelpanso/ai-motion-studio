@@ -1,0 +1,13 @@
+{
+ "$name": "box",
+ "about": "A cardboard box with a hinged lid.",
+ "size": [140,140],
+ "params": {
+  "w": {"kind":"number","default":140,"about":"width"},
+  "h": {"kind":"number","default":120,"about":"height"},
+  "d": {"kind":"number","default":140,"about":"depth"}
+ },
+ "channels": {"lid":{"kind":"number","default":0,"about":"the lid shut"}},
+ "code": {"file":"parts/box/box.js"},
+ "made": {"by":"hand","at":1794818334024}
+}
