@@ -5,6 +5,7 @@
  "params": {
   "max": {"kind":"number","default":120,"about":"the most it holds"},
   "gap": {"kind":"number","default":2.4,"about":"their spacing, mm"},
+  "straight": {"kind":"number","default":0,"about":"1: each wafer square, its dies lined up"},
   "from": {"kind":"list","default":[0,160,-420],"about":"the oven door's place from the stack's foot"},
   "to": {"kind":"list","default":[400,300,-300],"about":"where a wafer taken off goes"}
  },

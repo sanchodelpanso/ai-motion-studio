@@ -32,7 +32,7 @@ export const TYPES = {
   },
   wafers: {
     about: 'A stack of mirror-bright patterned 300 mm wafers piling up, each new one sliding out of an oven door (from) onto the top; wafers can leave the top toward the AI racks (to).',
-    size: [300, 300], params: { max: num(120, 'the most it holds'), gap: num(2.4, 'their spacing, mm'), from: list([0, 160, -420], "the oven door's place from the stack's foot"), to: list([400, 300, -300], 'where a wafer taken off goes') },
+    size: [300, 300], params: { max: num(120, 'the most it holds'), gap: num(2.4, 'their spacing, mm'), straight: num(0, '1: each wafer square, its dies lined up'), from: list([0, 160, -420], "the oven door's place from the stack's foot"), to: list([400, 300, -300], 'where a wafer taken off goes') },
     channels: { n: num(0, 'wafers on the stack (between whole numbers the next is on its way)'), eat: num(0, 'wafers taken off the top, 0 → n') },
   },
   kit: { about: 'The kit of RAM: two 16 GB DDR5 sticks lying loose on the paper, cobalt boards, black chips, gold contacts (sheet B3).', size: [150, 75], params: {}, channels: { pale: num(0, 'an unlit model, 0 → 1'), lift: num(0, 'the sticks lifted a little off the paper, 0 → 1') } },
@@ -77,6 +77,25 @@ export const TYPES = {
   photo: { about: "A real photograph as a print standing on the table: a halftone in black and warm white (or its own colours) inside a white border, on a small foot; its date and credit on the border (sheet A1's portraits).", size: [220, 330], params: { photo: text('', 'the photo asset'), w: num(220, "the print's width, mm"), ratio: num(1.3, "the photo's height over its width"), caption: text('', 'date and credit on the border'), color: num(0, '1 for its own colours') }, channels: { up: num(1, 'standing up from lying flat, 0 → 1'), sway: num(1, 'a slow sway') } },
   outlines: { about: 'Personal computers drawn in thin ink on the paper, in a ring round a middle point, each drawing itself in turn.', size: [560, 560], params: { n: num(7, 'how many'), r: num(230, 'the ring’s radius, mm') }, channels: { draw: num(1, 'drawn, 0 → 1') } },
   rows: { about: "Copies of Intel's 1103 in neat rows on the paper, filling row by row.", size: [600, 140], params: { cols: num(8, 'chips across'), rows: num(3, 'rows'), dx: num(78, 'apart across, mm'), dz: num(46, 'apart along, mm') }, channels: { n: num(1, 'how far they have spread, 0 → 1') } },
+  blueprint: { about: 'The blueprint sheet (sheet C): a cream drawing sheet with a fine grid, a border, a title block and red dimension lines that draw themselves.', size: [700, 500], params: { w: num(700, 'width, mm'), d: num(500, 'depth, mm'), dims: list([], '[[x0, z0, x1, z1, label]] from the middle') }, channels: { dims: num(0, 'the dimension lines drawn, 0 → 1'), grid: num(1, "the grid's strength") } },
+  vinyl: { about: 'A 12-inch vinyl record (300 mm), the size of a wafer: black grooves catching the light, a cream and coral label.', size: [300, 300], params: {}, channels: { land: num(1, 'dropped onto the paper, 0 → 1') } },
+  'die-world': { about: 'Inside one memory chip, much enlarged, a twin world far out on x: the wafer’s dies as tiles, the middle one rising into glass buckets on dark silicon, some full of cyan charge (1), some empty (0); the room dims round them.', size: [4500, 4500], params: { pitch: num(400, "a die's size here, mm") }, channels: { cells: num(0, 'the buckets risen, 0 → 1'), dark: num(0, 'the room dimmed, 0 → 1'), badges: num(0, 'the 1 and 0 marks, 0 → 1') } },
+  tray: { about: "A tray: a square cobalt plate (340 mm) with a round recess holding a wafer (sheet A3's trays, in cobalt).", size: [340, 340], params: {}, channels: { chips: num(1, 'its wafer blank → patterned, 0 → 1'), coral: num(0, 'turned coral: it goes to AI'), ghost: num(0, 'see-through: a forecast') } },
+  rack: {
+    about: 'The rack of ten trays (sheet B1): two five-tier cobalt wire racks side by side, a tray with its wafer on each tier: a month of the world’s memory.',
+    size: [744, 380], params: { ghostSlot: num(2, 'the slot whose tray can be see-through') },
+    channels: { up: num(1, 'risen into place'), ghost: num(0, 'the ghost slot see-through'), extra: num(0, 'a sliver of an eleventh tray'), ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(i => [[`s${i}`, num(1, `slot ${i}'s tray slid in`)], [`c${i}`, num(0, `slot ${i}'s tray coral`)], [`o${i}`, num(0, `slot ${i}'s tray slid out and away`)]])) },
+  },
+  lanes: {
+    about: 'Where each tray’s memory goes: a dotted lane on the paper from each of the rack’s ten slots to the bay it feeds, dots flowing along it; lanes to AI are coral.',
+    size: [2000, 800], params: { from: list([], '[[x, z] × 10] where the lanes leave the rack'), to: list([], '[[x, z] × 5] the bays: everything else, PCs, phones, servers, AI') },
+    channels: { on: num(1, 'drawn out, 0 → 1'), flow: num(1, "the dots' speed"), hi: num(-1, 'a lane picked out'), ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => [`b${i}`, num(0, `slot ${i}'s bay, 0 … 4`)])) },
+  },
+  bays: {
+    about: 'Four bays along the front of the table: low cream stands with small models (everything else, PCs, phones, servers), each with its name and a flap counter of its trays.',
+    size: [1600, 200], params: { at: list([[0, 0], [420, 0], [840, 0], [1260, 0]], 'where each bay stands, from the node') },
+    channels: { up: num(1, 'risen into place'), ...Object.fromEntries([0, 1, 2, 3].flatMap(i => [[`n${i}`, num(0, `bay ${i}'s counter`)], [`dim${i}`, num(0, `bay ${i} starved`)], [`ask${i}`, num(0, `a coral ? over bay ${i}`)]])) },
+  },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -383,6 +402,94 @@ const TAKES = {
       [L, O([-48, 232, -728], -7, 7, 520, 26), 'linear'],
     ]);
     return C.seq('Chapter 2 (Why Intel quit) by hand (scripts/ram-takes.mjs): 1968 and the 1103, the same chip in one socket, prices below cost, the photograph, the chip to the edge and the 386, the line of prices and three ovens.');
+  },
+
+  // Chapter 3 · The oven and its trays (the-wafer, the-oven). A blueprint sheet slides in before the ovens with one
+  // wafer on it; a record lands beside it, the same size (300 MM); the camera dives into the wafer, then into one die
+  // (a twin world 50 times larger, met on the same frame), where the room dims round buckets of cyan charge; back out to
+  // the SK Hynix oven, a blank wafer on a tray bakes three months; the rack of ten rises and fills, a month's count
+  // that barely changes; lanes run from its slots to the bays: phones 4, servers 3, PCs 2, everything else 1.
+  'the-wafer@ch': () => {
+    const C = chapter('trays'), { T, track, node, L } = C, S7 = 'the-wafer', S8 = 'the-oven';
+    const E = carryAll(C, 'memory-company@ch');
+    const BP = [620, -330], WF = [470, -340], VY = [790, -340], TWIN = [40000, 0], DIE = [4, 4], K = 50;
+    node({ id: 'blueprint', type: 'blueprint', about: 'The blueprint sheet before the ovens.', at: { x: BP[0] + 900, z: BP[1] }, params: { w: 700, d: 500, dims: [[-300, -195, 0, -195, '300 MM'], [20, -195, 320, -195, '300 MM']] } });
+    node({ id: 'wafer-one', type: 'wafers', about: 'One wafer, lying square on the blueprint.', at: { x: WF[0] + 900, y: .6, z: WF[1] }, params: { max: 1, straight: 1 } });
+    node({ id: 'vinyl', type: 'vinyl', about: 'A vinyl record, the same size.', at: { x: VY[0], y: .6, z: VY[1] } });
+    node({ id: 'label-chips', type: 'label', about: 'About a thousand chips on a wafer.', at: { x: WF[0] - 60, y: 90, z: WF[1] + 190 }, params: { text: '1,000 CHIPS', to: [60, -88, -150], px: 28 } });
+    node({ id: 'die', type: 'die-world', about: 'Inside one chip, 50 times larger: a twin world far out on x.', at: { x: TWIN[0], z: TWIN[1] }, params: { pitch: 400 } });
+    const hy = AT.oven.hynix, door = ovenDoor('hynix'), front = ovenFront('hynix'), dx = hy[0] + door.x;
+    node({ id: 'tray-cycle', type: 'tray', about: 'A tray with a blank wafer, going through the SK Hynix oven.', at: { x: dx, y: door.y + 2, z: front + 300 } });
+    const RK = [-150, -380];
+    node({ id: 'rack', type: 'rack', about: 'The rack of ten trays.', at: { x: RK[0], z: RK[1] }, params: { ghostSlot: 7 } });
+    const exits = Array.from({ length: 10 }, (_, i) => [RK[0] + (i < 5 ? -192 : 192) + ((i % 5) - 2) * 52, RK[1] + 200]);
+    const BAYS = [-200, 220, 640, 1060], BZ = 400, bayIn = [...BAYS.map(x => [x, BZ - 110]), [1760, 40]];
+    node({ id: 'lanes', type: 'lanes', about: 'Lanes from the slots to the bays.', at: {}, params: { from: exits, to: bayIn } });
+    node({ id: 'bays', type: 'bays', about: 'The bays: everything else, PCs, phones, servers.', at: { x: BAYS[0], z: BZ }, params: { at: BAYS.map(x => [x - BAYS[0], 0]) } });
+    node({ id: 'flap-rack', type: 'flap', about: 'Ten trays: one month.', at: { x: RK[0] + 470, z: RK[1] + 250, rot: -.15 }, params: { h: 30, readings: [{ t: ['10'], head: 'TRAYS', sub: 'ONE MONTH' }] } });
+    node({ id: 'flap-month', type: 'flap', about: 'The months going by.', at: { x: RK[0] - 470, z: RK[1] + 250, rot: -.15 }, params: { h: 24, readings: [['DEC', '2025'], ['JAN', '2026'], ['FEB', '2026'], ['MAR', '2026'], ['APR', '2026']] } });
+
+    // ── SC07: the wafer ──
+    const tMake = T(S7, 'make'), tVinyl = T(S7, 'vinyl'), tWafer = T(S7, 'wafer'), tThou = T(S7, 'thousand'), tChips = T(S7, 'chips'), tAnd = T(S7, 'and'), tBil = T(S7, 'billions'), tBuck = T(S7, 'buckets'), tBit = T(S7, 'bit');
+    track('blueprint', 'at.x', [[0, BP[0] + 900], [.2, BP[0] + 900], [tMake + .3, BP[0], 'eout']]);
+    track('wafer-one', 'at.x', [[0, WF[0] + 900], [.2, WF[0] + 900], [tMake + .3, WF[0], 'eout']]);
+    track('wafer-one', 'n', [[0, 1]]);
+    // the shares and the hook's counter lie down: their story is told
+    for (const id of ['share-samsung', 'share-hynix', 'share-micron', 'share-cxmt', 'flap-wafers']) track(id, 'on', [[0, 1], [.3, 1], [1, 0, 'eio']]);
+    track('vinyl', 'land', [[0, 0], [tVinyl - .3, 0], [tVinyl + .35, 1, 'linear']]);
+    track('blueprint', 'dims', [[0, 0], [tVinyl + .5, 0], [tWafer + .9, 1, 'eio']]);
+    track('label-chips', 'on', [[0, 0], [tThou - .2, 0], [tThou + .5, 1, 'eout'], [tChips + .5, 1], [tAnd + .2, 0]]);
+    track('die', 'cells', [[0, 0], [tBil, 0], [tBuck + .3, 1, 'eout'], [L, 1]]);
+    track('die', 'dark', [[0, 0], [tBil + .3, 0], [tBuck + .7, 1, 'eio'], [C.sceneAt(S8)[0] + .1, 1], [C.sceneAt(S8)[0] + .9, 0, 'eio']]);
+    track('die', 'badges', [[0, 0], [tBuck + .7, 0], [tBit, 1, 'eout']]);
+
+    // ── SC08: the oven ──
+    const [s8a] = C.sceneAt(S8), tOven = T(S8, 'oven'), tTrays = T(S8, 'trays'), tGoes = T(S8, 'goes'), tBlank = T(S8, 'blank'), tComes = T(S8, 'comes'), tLater = T(S8, 'later'), tFull = T(S8, 'full');
+    const tEvery = T(S8, 'every', 1), tBarely = T(S8, 'barely'), tMonth = T(S8, 'month', 0), tThose = T(S8, 'those'), tPhone = T(S8, 'phone'), tLap = T(S8, 'laptop'), tCon = T(S8, 'console'), tCar = T(S8, 'car'), tServer = T(S8, 'server');
+    track('oven-hynix', 'door', [[0, 0], [tGoes - .7, 0], [tGoes - .2, 1, 'eio'], [tBlank + .25, 1], [tBlank + .8, 0, 'eio'], [tLater - .4, 0], [tLater, 1, 'eio'], [tFull + .9, 1], [tFull + 1.5, 0, 'eio']]);
+    track('oven-hynix', 'glow', [[0, .6], [tBlank + .8, .6], [tBlank + 1.1, 1, 'eout'], [tLater - .3, 1], [tLater + .3, .6]]);
+    track('oven-hynix', 'months', [[0, 0], [tBlank + .9, 0], [tComes + .3, 1, 'linear'], [tThree() + .05, 2, 'linear'], [tLater - .45, 3, 'linear'], [tFull + 1.5, 3], [tFull + 2, 0]]);
+    function tThree() { return T(S8, 'three'); }
+    track('tray-cycle', 'at.z', [[0, front + 300], [tGoes - .2, front + 300], [tBlank + .2, front - 190, 'eio'], [tLater, front - 190], [tFull, front + 300, 'eio'], [tEvery - .3, front + 300], [tEvery + .5, RK[1], 'eio']]);
+    track('tray-cycle', 'at.x', [[0, dx], [tEvery - .3, dx], [tEvery + .5, RK[0] - 192, 'eio']]);
+    track('tray-cycle', 'at.y', [[0, door.y + 2], [tEvery - .3, door.y + 2], [tEvery + .1, 260, 'eout'], [tEvery + .5, 25, 'ein']]);
+    track('tray-cycle', 'chips', [[0, 0], [tBlank + .8, 0], [tBlank + .85, 1]]);
+    track('tray-cycle', 'at.a', [[0, 1], [tEvery + .5, 1], [tEvery + .52, 0]]);
+    // the rack rises behind the tray as the camera pulls back, and fills: the first slot from the tray, the rest from the ovens
+    track('rack', 'up', [[0, 0], [tFull + .4, 0], [tEvery - .3, 1, 'eout']]);
+    for (let i = 0; i < 10; i++) track('rack', `s${i}`, [[0, 0], [i === 0 ? tEvery + .48 : tEvery + .5 + i * .22, 0], [i === 0 ? tEvery + .52 : tEvery + .5 + i * .22 + .55, 1, i ? 'eout' : 'linear']]);
+    track('flap-rack', 'on', [[0, 0], [tBarely - .4, 0], [tBarely + .3, 1, 'eout']]);
+    track('flap-month', 'on', [[0, 0], [tBarely - .2, 0], [tBarely + .5, 1, 'eout']]);
+    track('flap-month', 'i', [[0, 0], [tBarely + .6, 0], [tMonth + .2, 1, 'linear'], [tThose, 2, 'linear'], [tPhone, 3, 'linear'], [L, 4, 'linear']]);
+    // the lanes and the bays: slots 0 | 1–2 | 3–6 | 7–9 feed everything else, PCs, phones, servers
+    const bayOf = [0, 1, 1, 2, 2, 2, 2, 3, 3, 3];
+    track('bays', 'up', [[0, 0], [tThose - .2, 0], [tThose + 1, 1, 'eout']]);
+    track('lanes', 'on', [[0, 0], [tPhone - .3, 0], [tServer + .4, 1, 'linear']]);
+    for (let i = 0; i < 10; i++) track('lanes', `b${i}`, [[0, bayOf[i]]]);
+    const cnt = [[0, tCon, 1], [1, tLap, 2], [2, tPhone, 4], [3, tServer, 3]];
+    for (const [b, t, v] of cnt) track('bays', `n${b}`, [[0, 0], [t + .2, 0], [t + .2 + v * .18, v, 'linear']]);
+
+    // ── the camera: down to the blueprint, into the wafer, into a die (the twin), out to the oven, back over the table ──
+    const P0 = -10, Y0 = 52, dieReal = [WF[0] + DIE[0], 2.6, WF[1] + DIE[1]], dieTwin = [TWIN[0], 0, TWIN[1]], swapIn = tAnd + .55, swapOut = s8a + .95;
+    track('camera', 'orbit', [
+      [0, E.camera.params.orbit],
+      [tMake + .4, O([BP[0] - 20, 20, BP[1]], P0, 50, 1000, 26), 'eio'],
+      [tWafer + .2, O([BP[0] - 30, 20, BP[1]], P0, 52, 980, 26), 'linear'],
+      [tChips + .2, O(dieReal, P0, Y0, 230, 26), 'eio'],
+      [swapIn, O(dieReal, P0, Y0, 60, 26), 'ein'],
+      [swapIn + .02, O(dieTwin, P0, Y0, 60 * K, 26)],
+      [tBuck + .6, O(dieTwin, P0, Y0 + 4, 1250, 26), 'eout'],
+      [s8a + .1, O(dieTwin, P0 + 3, Y0 + 5, 1150, 26), 'linear'],
+      [swapOut, O(dieTwin, P0, Y0, 60 * K, 26), 'ein'],
+      [swapOut + .02, O(dieReal, P0, Y0, 60, 26)],
+      [tOven + .7, O([dx + 40, 170, front + 330], -26, 10, 1250, 26), 'eio'],
+      [tLater + .2, O([dx + 60, 160, front + 340], -22, 11, 1230, 26), 'linear'],
+      [tEvery + .6, O([RK[0] - 80, 140, RK[1] + 60], -14, 26, 1900, 26), 'eio'],
+      [tThose + .2, O([RK[0] - 40, 140, RK[1] + 80], -12, 28, 1850, 26), 'linear'],
+      [tPhone + .5, O([430, 60, 140], -6, 30, 1950, 28), 'eio'],
+      [L, O([450, 60, 150], -5, 31, 1900, 28), 'linear'],
+    ]);
+    return C.seq('Chapter 3 (The oven and its trays) by hand (scripts/ram-takes.mjs): the wafer and the record, into a die and its buckets, the tray through the oven, the rack of ten and its lanes to the bays.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).

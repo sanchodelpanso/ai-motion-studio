@@ -1,0 +1,25 @@
+{
+ "$name": "bays",
+ "about": "Four bays along the front of the table: low cream stands with small models (everything else, PCs, phones, servers), each with its name and a flap counter of its trays.",
+ "size": [1600,200],
+ "params": {
+  "at": {"kind":"list","default":[[0,0],[420,0],[840,0],[1260,0]],"about":"where each bay stands, from the node"}
+ },
+ "channels": {
+  "up": {"kind":"number","default":1,"about":"risen into place"},
+  "n0": {"kind":"number","default":0,"about":"bay 0's counter"},
+  "dim0": {"kind":"number","default":0,"about":"bay 0 starved"},
+  "ask0": {"kind":"number","default":0,"about":"a coral ? over bay 0"},
+  "n1": {"kind":"number","default":0,"about":"bay 1's counter"},
+  "dim1": {"kind":"number","default":0,"about":"bay 1 starved"},
+  "ask1": {"kind":"number","default":0,"about":"a coral ? over bay 1"},
+  "n2": {"kind":"number","default":0,"about":"bay 2's counter"},
+  "dim2": {"kind":"number","default":0,"about":"bay 2 starved"},
+  "ask2": {"kind":"number","default":0,"about":"a coral ? over bay 2"},
+  "n3": {"kind":"number","default":0,"about":"bay 3's counter"},
+  "dim3": {"kind":"number","default":0,"about":"bay 3 starved"},
+  "ask3": {"kind":"number","default":0,"about":"a coral ? over bay 3"}
+ },
+ "code": {"file":"parts/bays/bays.js"},
+ "made": {"by":"hand","at":1794817045069}
+}

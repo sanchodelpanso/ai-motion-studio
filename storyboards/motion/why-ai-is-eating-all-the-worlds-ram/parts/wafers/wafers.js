@@ -2,7 +2,7 @@
 // sliding out of an oven's door (params.from: where the door is, from the stack's foot, [x, y, z] mm) and landing on top.
 // Channel n: how many lie on the stack (between whole numbers the next one is on its way); params.max the most it
 // holds; params.gap their spacing (a little more than a real wafer, so the pile reads). Channel eat: wafers taken off the
-// top, one after another, toward params.to (the AI racks), 0 → n.
+// top, one after another, toward params.to (the AI racks), 0 → n. params.straight: each wafer square, not turned (its dies line up).
 function build(p) {
   const max = Math.max(1, Number(p.max) || 120), o = new THREE.Group();
   const im = new THREE.InstancedMesh(RAM.waferGeo(), RAM.waferMat(true), max); im.castShadow = true; im.receiveShadow = true; im.count = 0;
@@ -17,7 +17,7 @@ function update(o, p, ch) {
   if (k.seen !== whole) {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3(), r = DS.rng(5);
     for (let i = 0; i < whole; i++) {
-      const a = r() * 6.283, dx = (r() - .5) * 4, dz = (r() - .5) * 4;
+      const a0 = r() * 6.283, x0 = (r() - .5) * 4, z0 = (r() - .5) * 4, a = p.straight ? 0 : a0, dx = p.straight ? 0 : x0, dz = p.straight ? 0 : z0;
       k.im.setMatrixAt(i, m.compose(v.set(dx, i * k.gap, dz), q.setFromEuler(e.set(0, a, 0)), s));
     }
     k.im.count = whole; k.im.instanceMatrix.needsUpdate = true; k.seen = whole;

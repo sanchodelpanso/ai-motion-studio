@@ -1,0 +1,13 @@
+{
+ "$name": "die-world",
+ "about": "Inside one memory chip, much enlarged, a twin world far out on x: the wafer’s dies as tiles, the middle one rising into glass buckets on dark silicon, some full of cyan charge (1), some empty (0); the room dims round them.",
+ "size": [4500,4500],
+ "params": {"pitch":{"kind":"number","default":400,"about":"a die's size here, mm"}},
+ "channels": {
+  "cells": {"kind":"number","default":0,"about":"the buckets risen, 0 → 1"},
+  "dark": {"kind":"number","default":0,"about":"the room dimmed, 0 → 1"},
+  "badges": {"kind":"number","default":0,"about":"the 1 and 0 marks, 0 → 1"}
+ },
+ "code": {"file":"parts/die-world/die-world.js"},
+ "made": {"by":"hand","at":1794817045069}
+}

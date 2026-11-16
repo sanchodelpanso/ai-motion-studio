@@ -1,0 +1,13 @@
+{
+ "$name": "tray",
+ "about": "A tray: a square cobalt plate (340 mm) with a round recess holding a wafer (sheet A3's trays, in cobalt).",
+ "size": [340,340],
+ "params": {},
+ "channels": {
+  "chips": {"kind":"number","default":1,"about":"its wafer blank → patterned, 0 → 1"},
+  "coral": {"kind":"number","default":0,"about":"turned coral: it goes to AI"},
+  "ghost": {"kind":"number","default":0,"about":"see-through: a forecast"}
+ },
+ "code": {"file":"parts/tray/tray.js"},
+ "made": {"by":"hand","at":1794817045069}
+}

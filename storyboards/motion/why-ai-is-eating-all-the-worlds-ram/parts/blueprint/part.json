@@ -1,0 +1,16 @@
+{
+ "$name": "blueprint",
+ "about": "The blueprint sheet (sheet C): a cream drawing sheet with a fine grid, a border, a title block and red dimension lines that draw themselves.",
+ "size": [700,500],
+ "params": {
+  "w": {"kind":"number","default":700,"about":"width, mm"},
+  "d": {"kind":"number","default":500,"about":"depth, mm"},
+  "dims": {"kind":"list","default":[],"about":"[[x0, z0, x1, z1, label]] from the middle"}
+ },
+ "channels": {
+  "dims": {"kind":"number","default":0,"about":"the dimension lines drawn, 0 → 1"},
+  "grid": {"kind":"number","default":1,"about":"the grid's strength"}
+ },
+ "code": {"file":"parts/blueprint/blueprint.js"},
+ "made": {"by":"hand","at":1794817045068}
+}

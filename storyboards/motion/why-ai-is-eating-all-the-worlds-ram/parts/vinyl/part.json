@@ -1,0 +1,9 @@
+{
+ "$name": "vinyl",
+ "about": "A 12-inch vinyl record (300 mm), the size of a wafer: black grooves catching the light, a cream and coral label.",
+ "size": [300,300],
+ "params": {},
+ "channels": {"land":{"kind":"number","default":1,"about":"dropped onto the paper, 0 → 1"}},
+ "code": {"file":"parts/vinyl/vinyl.js"},
+ "made": {"by":"hand","at":1794817045068}
+}

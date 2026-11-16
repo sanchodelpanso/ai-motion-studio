@@ -1,0 +1,26 @@
+{
+ "$name": "lanes",
+ "about": "Where each tray’s memory goes: a dotted lane on the paper from each of the rack’s ten slots to the bay it feeds, dots flowing along it; lanes to AI are coral.",
+ "size": [2000,800],
+ "params": {
+  "from": {"kind":"list","default":[],"about":"[[x, z] × 10] where the lanes leave the rack"},
+  "to": {"kind":"list","default":[],"about":"[[x, z] × 5] the bays: everything else, PCs, phones, servers, AI"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"drawn out, 0 → 1"},
+  "flow": {"kind":"number","default":1,"about":"the dots' speed"},
+  "hi": {"kind":"number","default":-1,"about":"a lane picked out"},
+  "b0": {"kind":"number","default":0,"about":"slot 0's bay, 0 … 4"},
+  "b1": {"kind":"number","default":0,"about":"slot 1's bay, 0 … 4"},
+  "b2": {"kind":"number","default":0,"about":"slot 2's bay, 0 … 4"},
+  "b3": {"kind":"number","default":0,"about":"slot 3's bay, 0 … 4"},
+  "b4": {"kind":"number","default":0,"about":"slot 4's bay, 0 … 4"},
+  "b5": {"kind":"number","default":0,"about":"slot 5's bay, 0 … 4"},
+  "b6": {"kind":"number","default":0,"about":"slot 6's bay, 0 … 4"},
+  "b7": {"kind":"number","default":0,"about":"slot 7's bay, 0 … 4"},
+  "b8": {"kind":"number","default":0,"about":"slot 8's bay, 0 … 4"},
+  "b9": {"kind":"number","default":0,"about":"slot 9's bay, 0 … 4"}
+ },
+ "code": {"file":"parts/lanes/lanes.js"},
+ "made": {"by":"hand","at":1794817045069}
+}
