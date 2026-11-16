@@ -8,14 +8,24 @@ let browser: Browser | undefined, page: Promise<Page> | undefined;
 
 async function open(): Promise<Page> {
   const url = await ensureStudio(), { chromium } = await import('playwright');
-  browser ??= await chromium.launch({ executablePath: browserExecutable() });
+  // a browser that died (crashed, killed, out of memory) is let go, so the next drawing launches a new one instead of
+  // failing on "browser closed" until the API restarts (2026-11-16)
+  if (browser && !browser.isConnected()) browser = undefined;
+  if (!browser) {
+    const b = await chromium.launch({ executablePath: browserExecutable() });
+    b.on('disconnected', () => { if (browser === b) { browser = undefined; page = undefined; } });
+    browser = b;
+  }
   const p = await browser.newPage({ viewport: { width: 1000, height: 600 } }), errors: string[] = [];
   p.on('pageerror', e => errors.push(e.message));
   await p.goto(`${url}/mg-render.html`);
   await p.waitForFunction(() => window.__mg?.ready === true, null, { timeout: 60_000 }).catch(() => { throw new Error(`The motion graph render page did not start. ${errors.join('; ')}`); });
   return p;
 }
-export const mgPage = () => (page ??= open().catch(e => { page = undefined; throw e; }));
+export const mgPage = async () => {
+  if (page && browser && !browser.isConnected()) page = undefined;
+  return (page ??= open().catch(e => { page = undefined; throw e; }));
+};
 /**
  * The page, ready to draw. A page that reloaded under a job (a file of the checkout changed) is waited for, and one
  * that does not come back is opened again; one that cannot be opened throws, never to be taken for a drawing's fault.

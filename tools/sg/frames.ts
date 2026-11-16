@@ -10,14 +10,19 @@ let browser: Browser | undefined, page: Promise<Page> | undefined;
 
 async function open(): Promise<Page> {
   const url = await ensureStudio(), { chromium } = await import('playwright');
-  browser ??= await chromium.launch({ executablePath: browserExecutable() });
+  if (browser && !browser.isConnected()) browser = undefined;
+  if (!browser) {
+    const b = await chromium.launch({ executablePath: browserExecutable() });
+    b.on('disconnected', () => { if (browser === b) { browser = undefined; page = undefined; } });
+    browser = b;
+  }
   const p = await browser.newPage({ viewport: { width: 1000, height: 600 } }), errors: string[] = [];
   p.on('pageerror', e => errors.push(e.message));
   await p.goto(`${url}/sg-render.html`);
   await p.waitForFunction(() => window.__sg?.ready === true, null, { timeout: 60_000 }).catch(() => { throw new Error(`The scene graph render page did not start. ${errors.join('; ')}`); });
   return p;
 }
-const ready = () => (page ??= open().catch(e => { page = undefined; throw e; }));
+const ready = () => (page && browser && !browser.isConnected() && (page = undefined), page ??= open().catch(e => { page = undefined; throw e; }));
 const strip = (f: string) => f.replace(/^data:image\/\w+;base64,/, '');
 
 /** JPEG frames of a rewrite (base64, no data: prefix), its warnings and the errors that stopped a frame. */
