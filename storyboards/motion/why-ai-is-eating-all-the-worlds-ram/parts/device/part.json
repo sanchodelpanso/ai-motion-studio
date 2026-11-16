@@ -1,0 +1,16 @@
+{
+ "$name": "device",
+ "about": "An everyday device opened like a model kit, its memory chips lit cobalt: a laptop (with its processor), a phone, a handheld console, an Xbox, a graphics card.",
+ "size": [300,220],
+ "params": {
+  "kind": {"kind":"text","default":"laptop","about":"laptop | phone | console | xbox | gpu"},
+  "logo": {"kind":"text","default":"","about":"a brand logo on it"},
+  "cpu": {"kind":"text","default":"","about":"the processor’s logo (laptop)"}
+ },
+ "channels": {
+  "open": {"kind":"number","default":0,"about":"the cover lifted off"},
+  "glow": {"kind":"number","default":0,"about":"its memory chips lit"}
+ },
+ "code": {"file":"parts/device/device.js"},
+ "made": {"by":"hand","at":1794817978785}
+}

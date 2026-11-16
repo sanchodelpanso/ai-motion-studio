@@ -1,0 +1,15 @@
+{
+ "$name": "phones",
+ "about": "Six phones standing in a line; the last turns coral and fades to an outline.",
+ "size": [420,140],
+ "params": {
+  "n": {"kind":"number","default":6,"about":"how many"},
+  "gap": {"kind":"number","default":74,"about":"apart, mm"}
+ },
+ "channels": {
+  "coral": {"kind":"number","default":0,"about":"the last turned coral"},
+  "gone": {"kind":"number","default":0,"about":"it faded to an outline"}
+ },
+ "code": {"file":"parts/phones/phones.js"},
+ "made": {"by":"hand","at":1794817978785}
+}

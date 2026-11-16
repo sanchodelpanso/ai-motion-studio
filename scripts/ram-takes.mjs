@@ -108,6 +108,8 @@ export const TYPES = {
   quote: { about: 'A white card on its foot with a few quoted words, a line at a time, a coral rule beside each.', size: [260, 130], params: { lines: list(['quite terrible', '5% of the time'], 'the quoted words'), w: num(260, 'its width, mm') }, channels: { a: num(0, 'the first line'), b: num(0, 'the second line'), on: num(1, 'standing') } },
   shelf: { about: 'A small shop shelf with one boxed kit of RAM, its brand’s logo on the box.', size: [300, 140], params: { logo: text('crucial-logo', 'the logo asset') }, channels: { empty: num(0, 'the box gone off the shelf') } },
   highlight: { about: "A key phrase on a paper strip with an ochre highlighter band behind it (sheet A2).", size: [300, 50], params: { text: text('SOLD OUT THROUGH 2029', 'the phrase'), px: num(22, 'capital height, mm'), lying: num(0, '1: flat on the paper') }, channels: { on: num(1, 'standing'), band: num(1, 'the band swept across') } },
+  device: { about: 'An everyday device opened like a model kit, its memory chips lit cobalt: a laptop (with its processor), a phone, a handheld console, an Xbox, a graphics card.', size: [300, 220], params: { kind: text('laptop', 'laptop | phone | console | xbox | gpu'), logo: text('', 'a brand logo on it'), cpu: text('', 'the processor’s logo (laptop)') }, channels: { open: num(0, 'the cover lifted off'), glow: num(0, 'its memory chips lit') } },
+  phones: { about: 'Six phones standing in a line; the last turns coral and fades to an outline.', size: [420, 140], params: { n: num(6, 'how many'), gap: num(74, 'apart, mm') }, channels: { coral: num(0, 'the last turned coral'), gone: num(0, 'it faded to an outline') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -187,11 +189,11 @@ const waveAt = (x) => {
   return [W.x0 + L + x * pw, W.z - W.d / 2 + T + (1 - y) * ph];
 };
 /** Carry every node of take `from` into this chapter (Sequence.carry); returns where each stands as it ends. */
-function carryAll(C, from) {
+function carryAll(C, from, params) {
   const src = readGraph(DIR, BOARD).sequences[from];
   if (!src) throw new Error(`no take ${from}`);
   const end = endState(src), ids = Object.keys(end);
-  C.carry = { from, ids };
+  C.carry = { from, ids, ...(params && { params }) };
   return Object.fromEntries(Object.entries(end).map(([k, v]) => [k, { ...v.node, ch: v.ch }]));
 }
 const ovenFront = (k) => { const [x, z, w] = AT.oven[k]; return z + w * .74 / 2; };
@@ -719,6 +721,73 @@ const TAKES = {
       [L, O([-80, 100, -200], -11, 38, 3450, 40), 'linear'],
     ]);
     return C.seq('Chapter 5 (The choice) by hand (scripts/ram-takes.mjs): one buyer and fourteen contracts from the oven door, the S-1, Altman’s words and the two gauges, Crucial’s box leaving its shelf.');
+  },
+
+  // Chapter 6 · It reaches you (price-not-volume, it-is-in-everything, fewer-pcs). The kit's tag runs up again, $108 to
+  // $450; beside the rack a coin stack climbs almost five times (Q3 2026 · $200 BILLION · +369%) while the rack gains
+  // only a sliver of an eleventh tray; opened devices along the front light their memory, the Switch 2 and the Xbox
+  // tags flip up, one phone in six turns coral and fades (−16.7% · 2026); an opened laptop shows its Intel processor, a
+  // row of ten laptops thins (−12% · 2026, −10% · 2027) toward Intel's corner.
+  'price-not-volume@ch': () => {
+    const C = chapter('you'), { T, track, node, L } = C, S17 = 'price-not-volume', S18 = 'it-is-in-everything', S19 = 'fewer-pcs';
+    const E0 = carryAll(C, 'who-gets-the-trays@ch', { tag: { readings: [['$450', 'TODAY', 'NOV 2026'], ['$108', 'MID-2025', 'AUG 2025'], ['$200', '', ''], ['$320', '', ''], ['$450', 'TODAY', 'NOV 2026']] } });
+    node({ id: 'coins-q', type: 'coins', about: "Memory makers' money in a quarter, in coins.", at: { x: 330, z: -380, sc: 2.5 }, params: { layout: 'stack', max: 40 } });
+    node({ id: 'flap-q3', type: 'flap', about: "Memory makers' money: a year apart.", at: { x: 560, z: -170, rot: -.15 }, params: { h: 30, readings: [{ t: ['Q3 2025'], head: 'MEMORY MAKERS' }, { t: ['Q3 2026'], head: 'MEMORY MAKERS', sub: '$200 BILLION · +369%' }] } });
+    const DV = [['dev-laptop', 'laptop', 1180, '', ''], ['dev-phone', 'phone', 1420, '', ''], ['dev-switch', 'console', 1640, 'nintendo-logo', ''], ['dev-xbox', 'xbox', 1880, 'xbox-logo', ''], ['dev-gpu', 'gpu', 2110, '', '']];
+    for (const [id, kind, x, logo] of DV) node({ id, type: 'device', about: `An opened ${kind}.`, at: { x, z: 1000, rot: kind === 'xbox' ? -.9 : -.1, sc: kind === 'xbox' ? .7 : kind === 'laptop' ? .8 : 1 }, params: { kind, logo } });
+    node({ id: 'flap-switch', type: 'flap', about: 'The Switch 2’s price.', at: { x: 1640, z: 1105, rot: -.1 }, params: { h: 24, readings: [{ t: ['$449.99'], head: 'SWITCH 2' }, { t: ['$499.99'], head: 'SWITCH 2' }] } });
+    node({ id: 'flap-xbox', type: 'flap', about: 'The Xbox’s price.', at: { x: 1890, z: 1105, rot: -.1 }, params: { h: 24, readings: [{ t: ['$649.99'], head: 'XBOX SERIES X' }, { t: ['$799.99'], head: 'XBOX SERIES X', sub: '+$150' }] } });
+    node({ id: 'phones', type: 'phones', about: 'Six phones.', at: { x: 2210, z: 1060, rot: -.12 }, params: { n: 6, gap: 62 } });
+    node({ id: 'flap-phones', type: 'flap', about: 'Phone sales: the sharpest fall.', at: { x: 2150, z: 1115, rot: -.1 }, params: { h: 24, readings: [{ t: ['−16.7%'], sub: '2026' }] } });
+    node({ id: 'dev-pc', type: 'device', about: 'An opened laptop: its memory and its Intel processor.', at: { x: -650, z: 980, rot: .08 }, params: { kind: 'laptop', cpu: 'intel-logo' } });
+    node({ id: 'laptops-10', type: 'laptops', about: 'Ten laptops: fewer sold.', at: { x: -1700, z: 960 }, params: { max: 10, cols: 10, pitch: 100, w: 70 } });
+    node({ id: 'flap-pcs', type: 'flap', about: 'The PC market, as Intel sees it.', at: { x: -1930, z: 1060, rot: .1 }, params: { h: 26, readings: [{ t: ['−12%'], sub: '2026' }, { t: ['−10%'], sub: '2027' }] } });
+
+    // ── SC17: the same trays, sold for more ──
+    const tPrice = T(S17, 'price'), tDo = T(S17, 'do'), tMoney = T(S17, 'money'), tFive = T(S17, 'five'), tQuarter = T(S17, 'quarter'), tSame = T(S17, 'same');
+    track('tag', 'i', [[0, 0], [tPrice - .2, 0], [tPrice + .35, 1, 'linear'], [tPrice + .6, 1], [tDo + .9, 4, 'linear']]);
+    track('tag', 'swing', [[0, .25], [tPrice, .25], [tPrice + .3, 1], [tDo + 2, .25, 'eout']]);
+    track('coins-q', 'n', [[0, 0], [tMoney - .6, 0], [tMoney, 7, 'eout'], [tFive - .1, 7], [tQuarter, 33, 'eio']]);
+    track('flap-q3', 'on', [[0, 0], [tMoney - .3, 0], [tMoney + .3, 1, 'eout']]);
+    track('flap-q3', 'i', [[0, 0], [tQuarter - .4, 0], [tQuarter + .5, 1, 'linear']]);
+    track('rack', 'extra', [[0, 0], [tSame - .3, 0], [tSame + .6, 1, 'eout']]);
+    // ── SC18: in everything ──
+    const tEvery = T(S18, 'everything'), tSwitch = T(S18, 'switch'), tFifty = T(S18, 'fifty'), tXbox = T(S18, 'xbox'), tFifty2 = T(S18, 'fifty', 1), tPhone = T(S18, 'phone'), tSix = T(S18, 'six'), tGone = T(S18, 'gone');
+    DV.forEach(([id], i) => { track(id, 'open', [[0, 0], [tEvery - .3 + i * .15, 0], [tEvery + .5 + i * .15, 1, 'eio']]); track(id, 'glow', [[0, 0], [tEvery + .2 + i * .15, 0], [tEvery + .8 + i * .15, 1, 'eout']]); });
+    track('flap-switch', 'on', [[0, 0], [tSwitch - .4, 0], [tSwitch + .2, 1, 'eout']]);
+    track('flap-switch', 'i', [[0, 0], [tFifty - .3, 0], [tFifty + .5, 1, 'linear']]);
+    track('flap-xbox', 'on', [[0, 0], [tXbox - .4, 0], [tXbox + .2, 1, 'eout']]);
+    track('flap-xbox', 'i', [[0, 0], [tFifty2 - .4, 0], [tFifty2 + .4, 1, 'linear']]);
+    track('phones', 'coral', [[0, 0], [tSix - .3, 0], [tSix + .3, 1, 'eio']]);
+    track('phones', 'gone', [[0, 0], [tGone - .1, 0], [tGone + .7, 1, 'eio']]);
+    track('flap-phones', 'on', [[0, 0], [tGone, 0], [tGone + .6, 1, 'eout']]);
+    // ── SC19: fewer PCs ──
+    const tPcs = T(S19, 'pcs'), tCosts = T(S19, 'costs'), tTwelve = T(S19, 'twelve'), tTen = T(S19, 'ten'), tNext = T(S19, 'next');
+    track('dev-pc', 'open', [[0, 0], [tPcs - .2, 0], [tPcs + .6, 1, 'eio']]);
+    track('dev-pc', 'glow', [[0, 0], [tPcs + .3, 0], [tPcs + .9, 1, 'eout']]);
+    track('laptops-10', 'fade', [[0, 0], [tTwelve - .2, 0], [tTwelve + .7, 1.2, 'eio'], [tTen - .2, 1.2], [tTen + .6, 2.2, 'eio']]);
+    track('flap-pcs', 'on', [[0, 0], [tTwelve - .3, 0], [tTwelve + .3, 1, 'eout']]);
+    track('flap-pcs', 'i', [[0, 0], [tTen - .3, 0], [tTen + .5, 1, 'linear']]);
+
+    // ── the camera ──
+    const kitC = [AT.kit[0] - 5, 45, AT.kit[1] - 5], [s18a] = C.sceneAt(S18), [s19a] = C.sceneAt(S19);
+    track('camera', 'orbit', [
+      [0, E0.camera.params.orbit],
+      [tPrice + .3, O(kitC, -9, 43, 800, 26), 'eio'],
+      [tMoney - .4, O(kitC, -8, 43, 790, 26), 'linear'],
+      [tMoney + .7, O([80, 170, -360], -12, 18, 1500, 26), 'eio'],
+      [s18a, O([90, 170, -360], -11, 19, 1480, 26), 'linear'],
+      [tEvery + .8, O([1650, 70, 1010], -8, 24, 1450, 26), 'eio'],
+      [tSwitch + .3, O([1640, 60, 1030], -6, 22, 820, 26), 'eio'],
+      [tXbox - .2, O([1650, 60, 1030], -6, 22, 800, 26), 'linear'],
+      [tXbox + .4, O([1880, 90, 1030], -6, 18, 860, 26), 'eio'],
+      [tPhone + .6, O([2370, 30, 1090], -8, 30, 820, 26), 'eio'],
+      [s19a + .2, O([2380, 30, 1090], -7, 30, 810, 26), 'linear'],
+      [tCosts, O([-650, 60, 990], -12, 30, 820, 26), 'eio'],
+      [tTwelve + .4, O([-1250, 60, 960], -12, 24, 1250, 26), 'eio'],
+      [L, O([-1500, 80, 900], -16, 22, 1300, 26), 'eio'],
+    ]);
+    return C.seq('Chapter 6 (It reaches you) by hand (scripts/ram-takes.mjs): the tag runs up again, the coins climb while the trays barely change, devices opened and dearer, one phone in six gone, fewer PCs.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).
