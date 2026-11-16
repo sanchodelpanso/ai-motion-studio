@@ -1,0 +1,36 @@
+{
+ "$name": "who-gets-the-trays@ch",
+ "scene": "who-gets-the-trays",
+ "length": 66.728,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "carry": {
+  "from": "ai-needs-memory@ch",
+  "ids": ["oven-samsung","oven-hynix","oven-micron","oven-cxmt","racks","plinth","cpu-intel","slab","chart-intel","old-chip","chart-kit","kit","tag","coins-kit","wafers","flap-wafers","label-kit","flap-intel","flap-chip","camera","flag-intel68","core","rows","socket","dip-intel","dip-nec","chiprow","photo-gm","label-grove","label-moore","flap-1985","cpu-386","flap-386","pcs","wave","mk-0","mk-1","mk-2","mk-3","mk-4","mk-5","mk-6","mk-7","mk-8","mk-9","mk-10","mk-11","mk-12","mk-13","mk-14","mk-15","mk-16","share-samsung","share-hynix","share-micron","share-cxmt","flag-cxmt","blueprint","wafer-one","vinyl","label-chips","die","tray-cycle","rack","lanes","bays","flap-rack","flap-month","ai-chip","flag-nvidia","model","flap-word","hbm-big","label-12","label-tsv","flap-288","laptops-row","label-16","laptops-field","flap-72","flap-1296","tray-1","kit-b","tray-c0","tray-c1","tray-c2","hbm-3","label-1tray","label-3trays","flap-gb-a","flap-gb-b","n31","flap-ai","flap-hbm"]
+ },
+ "instances": [
+  {"ch":{},"id":"pc","type":"pc","about":"One buyer’s PC, its side off.","at":{"x":-1250,"y":0,"z":560,"rot":-1.05,"sc":0.62}},
+  {"ch":{},"id":"flap-years","type":"flap","about":"Five years between one buyer’s kits.","at":{"x":-1060,"y":0,"z":710,"rot":0.1},"params":{"h":24,"readings":[{"t":["2021"],"head":"ONE KIT"},{"t":["2022"],"head":"ONE KIT"},{"t":["2023"],"head":"ONE KIT"},{"t":["2024"],"head":"ONE KIT"},{"t":["2025"],"head":"ONE KIT"},{"t":["2026"],"head":"ONE KIT"}]}},
+  {"ch":{},"id":"contracts","type":"contracts","about":"Fourteen contracts.","at":{"x":1350,"y":0,"z":-380,"rot":-0.06},"params":{"n":14,"gap":86}},
+  {"ch":{},"id":"label-14","type":"label","about":"Fourteen contracts.","at":{"x":1910,"y":260,"z":-320},"params":{"text":"14 CONTRACTS","to":[0,-170,-40],"px":28}},
+  {"ch":{},"id":"sold-out","type":"highlight","about":"SK Hynix: sold out through 2029.","at":{"x":1870,"y":0,"z":-190,"rot":-1.79},"params":{"text":"SOLD OUT THROUGH 2029","px":24}},
+  {"ch":{},"id":"filing","type":"filing","about":"Anthropic's S-1.","at":{"x":2600,"y":0.5,"z":140,"rot":-0.15}},
+  {"ch":{},"id":"flap-s1","type":"flap","about":"The filing’s date.","at":{"x":2800,"y":0,"z":220,"rot":-0.2},"params":{"h":22,"readings":[{"t":["S-1","26 OCT 2026"]}]}},
+  {"ch":{},"id":"photo-altman","type":"photo","about":"Sam Altman, 2019: a print standing by the PC.","at":{"x":-1530,"y":0,"z":710,"rot":0.25},"params":{"photo":"sam-altman-2019","w":200,"ratio":1,"caption":"2019 · TECHCRUNCH · CC BY 2.0"}},
+  {"ch":{},"id":"label-altman","type":"label","about":"Sam Altman named.","at":{"x":-1670,"y":330,"z":740},"params":{"text":"SAM ALTMAN","sub":"OPENAI","logo":"openai-logo","to":[120,-90,-20],"px":26}},
+  {"ch":{},"id":"flap-podcast","type":"flap","about":"The podcast and its date.","at":{"x":-1550,"y":0,"z":900,"rot":0.2},"params":{"h":22,"readings":[{"t":["29 OCT","2026"],"head":"CHEEKY PINT"}]}},
+  {"ch":{},"id":"quote","type":"quote","about":"Altman's words, exactly.","at":{"x":-1310,"y":0,"z":860,"rot":0.12},"params":{"lines":["quite terrible","5% of the time"],"w":280}},
+  {"ch":{},"id":"gauge-pc","type":"gauge","about":"The PC's memory: used 5% of the time.","at":{"x":-1080,"y":0,"z":760,"rot":-0.15},"params":{"r":56,"show":"5%"}},
+  {"ch":{},"id":"gauge-server","type":"gauge","about":"A server's memory: full.","at":{"x":1060,"y":214,"z":380,"rot":-0.4},"params":{"r":70}},
+  {"ch":{},"id":"shelf","type":"shelf","about":"A shop shelf with Crucial’s box.","at":{"x":-420,"y":0,"z":700,"rot":0.1}},
+  {"ch":{},"id":"flag-crucial","type":"flag","about":"Crucial's flag.","at":{"x":-220,"y":0,"z":730,"rot":0.1},"params":{"logo":"crucial-logo","w":110,"pin":150,"fallYaw":20}},
+  {"ch":{},"id":"flap-crucial","type":"flap","about":"When, and how long Crucial lasted.","at":{"x":-650,"y":0,"z":790,"rot":0.15},"params":{"h":24,"readings":[{"t":["DEC","2025"]},{"t":["1996 – 2026"],"head":"CRUCIAL"}]}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1794817812754,
+  "notes": "Chapter 5 (The choice) by hand (scripts/ram-takes.mjs): one buyer and fourteen contracts from the oven door, the S-1, Altman’s words and the two gauges, Crucial’s box leaving its shelf."
+ },
+ "span": ["who-gets-the-trays","the-filing","altman","the-trays-move"]
+}

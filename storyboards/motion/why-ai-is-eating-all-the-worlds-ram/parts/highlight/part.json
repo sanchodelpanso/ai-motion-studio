@@ -1,0 +1,16 @@
+{
+ "$name": "highlight",
+ "about": "A key phrase on a paper strip with an ochre highlighter band behind it (sheet A2).",
+ "size": [300,50],
+ "params": {
+  "text": {"kind":"text","default":"SOLD OUT THROUGH 2029","about":"the phrase"},
+  "px": {"kind":"number","default":22,"about":"capital height, mm"},
+  "lying": {"kind":"number","default":0,"about":"1: flat on the paper"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":1,"about":"standing"},
+  "band": {"kind":"number","default":1,"about":"the band swept across"}
+ },
+ "code": {"file":"parts/highlight/highlight.js"},
+ "made": {"by":"hand","at":1794817758376}
+}

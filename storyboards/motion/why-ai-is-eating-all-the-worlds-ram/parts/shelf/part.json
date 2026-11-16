@@ -1,0 +1,9 @@
+{
+ "$name": "shelf",
+ "about": "A small shop shelf with one boxed kit of RAM, its brand’s logo on the box.",
+ "size": [300,140],
+ "params": {"logo":{"kind":"text","default":"crucial-logo","about":"the logo asset"}},
+ "channels": {"empty":{"kind":"number","default":0,"about":"the box gone off the shelf"}},
+ "code": {"file":"parts/shelf/shelf.js"},
+ "made": {"by":"hand","at":1794817758376}
+}

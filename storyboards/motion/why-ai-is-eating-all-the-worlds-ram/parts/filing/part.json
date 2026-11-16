@@ -1,0 +1,15 @@
+{
+ "$name": "filing",
+ "about": "A stock-market filing lying on the table: the cover (logo, FORM S-1) over a RISK FACTORS page of grey lines where only three names can be read.",
+ "size": [216,280],
+ "params": {
+  "logo": {"kind":"text","default":"anthropic-logo","about":"the logo asset"},
+  "names": {"kind":"list","default":["SK hynix","Samsung","Micron"],"about":"the names picked out"}
+ },
+ "channels": {
+  "turn": {"kind":"number","default":0,"about":"the cover turned over"},
+  "mark": {"kind":"number","default":0,"about":"the margin line and underlines drawn"}
+ },
+ "code": {"file":"parts/filing/filing.js"},
+ "made": {"by":"hand","at":1794817758376}
+}

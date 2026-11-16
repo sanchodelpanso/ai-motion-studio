@@ -1,0 +1,16 @@
+{
+ "$name": "quote",
+ "about": "A white card on its foot with a few quoted words, a line at a time, a coral rule beside each.",
+ "size": [260,130],
+ "params": {
+  "lines": {"kind":"list","default":["quite terrible","5% of the time"],"about":"the quoted words"},
+  "w": {"kind":"number","default":260,"about":"its width, mm"}
+ },
+ "channels": {
+  "a": {"kind":"number","default":0,"about":"the first line"},
+  "b": {"kind":"number","default":0,"about":"the second line"},
+  "on": {"kind":"number","default":1,"about":"standing"}
+ },
+ "code": {"file":"parts/quote/quote.js"},
+ "made": {"by":"hand","at":1794817758376}
+}

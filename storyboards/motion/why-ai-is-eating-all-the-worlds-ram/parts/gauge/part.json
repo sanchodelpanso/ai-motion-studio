@@ -1,0 +1,15 @@
+{
+ "$name": "gauge",
+ "about": "A small dial gauge on a foot: a cream face, ticks round a half circle, a dark needle, the value in big figures when shown.",
+ "size": [140,100],
+ "params": {
+  "r": {"kind":"number","default":60,"about":"its radius, mm"},
+  "show": {"kind":"text","default":"","about":"the value printed on it"}
+ },
+ "channels": {
+  "v": {"kind":"number","default":0,"about":"the needle, 0 → 1"},
+  "on": {"kind":"number","default":1,"about":"standing"}
+ },
+ "code": {"file":"parts/gauge/gauge.js"},
+ "made": {"by":"hand","at":1794817758376}
+}

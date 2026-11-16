@@ -1,0 +1,12 @@
+{
+ "$name": "pc",
+ "about": "A home desktop PC with its side panel off: a graphite tower, a board inside with a cooler and two RAM sticks, a cobalt glow when they light.",
+ "size": [200,400],
+ "params": {},
+ "channels": {
+  "glow": {"kind":"number","default":0,"about":"its sticks lit, 0 → 1"},
+  "open": {"kind":"number","default":1,"about":"the side panel off"}
+ },
+ "code": {"file":"parts/pc/pc.js"},
+ "made": {"by":"hand","at":1794817758376}
+}

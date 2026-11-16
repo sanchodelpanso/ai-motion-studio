@@ -1,0 +1,15 @@
+{
+ "$name": "contracts",
+ "about": "The biggest buyers’ contracts: sealed manila folders on small stands in a row, the year each runs to on its front.",
+ "size": [1200,90],
+ "params": {
+  "n": {"kind":"number","default":14,"about":"how many"},
+  "gap": {"kind":"number","default":86,"about":"apart, mm"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":14,"about":"how many stand"},
+  "years": {"kind":"number","default":0,"about":"the year, 2027 → 2029 as 0 → 2"}
+ },
+ "code": {"file":"parts/contracts/contracts.js"},
+ "made": {"by":"hand","at":1794817758376}
+}

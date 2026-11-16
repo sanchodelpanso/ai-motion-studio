@@ -4,11 +4,11 @@
  "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram"}},
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals"]
+  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals","pc","gauge","contracts","filing","quote","shelf","highlight"]
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch","ai-needs-memory@ch"]
+  "order": ["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch","ai-needs-memory@ch","who-gets-the-trays@ch"]
  },
  "play": {
   "more-than-ever": "more-than-ever@ch",
@@ -22,7 +22,11 @@
   "ai-needs-memory": "ai-needs-memory@ch",
   "hbm": "ai-needs-memory@ch",
   "three-for-one": "ai-needs-memory@ch",
-  "two-of-ten": "ai-needs-memory@ch"
+  "two-of-ten": "ai-needs-memory@ch",
+  "who-gets-the-trays": "who-gets-the-trays@ch",
+  "the-filing": "who-gets-the-trays@ch",
+  "altman": "who-gets-the-trays@ch",
+  "the-trays-move": "who-gets-the-trays@ch"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

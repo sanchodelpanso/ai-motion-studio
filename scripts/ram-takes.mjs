@@ -101,6 +101,13 @@ export const TYPES = {
   laptops: { about: 'Little laptops in a row or a field filling row after row, each the memory of one 16 GB laptop.', size: [800, 400], params: { max: num(18, 'how many'), cols: num(18, 'across'), pitch: num(46, 'apart, mm'), w: num(36, 'each one’s width, mm') }, channels: { n: num(18, 'how many stand'), fade: num(0, 'the last ones fade, a count from the end') } },
   'model-field': { about: 'An AI model: a wide field of tiny number tiles on a sheet; for every word a copy of the whole field streams off it in a ribbon into the chip.', size: [480, 280], params: { cols: num(26, 'tiles across'), rows: num(14, 'tiles along'), pitch: num(17, 'tile pitch, mm'), to: list([420, 50, -100], 'the chip, from the field’s middle') }, channels: { stream: num(0, '0 → 1 the first word’s pass, 1 → 2 the next') } },
   numerals: { about: "Big bold condensed figures lying on the paper (sheet A4), printing themselves left to right.", size: [300, 120], params: { text: text('3 : 1', 'the figures'), size: num(90, 'their height, mm'), sub: text('', 'a small line under them'), col: text('', 'their colour') }, channels: { on: num(1, 'printed, 0 → 1') } },
+  pc: { about: 'A home desktop PC with its side panel off: a graphite tower, a board inside with a cooler and two RAM sticks, a cobalt glow when they light.', size: [200, 400], params: {}, channels: { glow: num(0, 'its sticks lit, 0 → 1'), open: num(1, 'the side panel off') } },
+  gauge: { about: 'A small dial gauge on a foot: a cream face, ticks round a half circle, a dark needle, the value in big figures when shown.', size: [140, 100], params: { r: num(60, 'its radius, mm'), show: text('', 'the value printed on it') }, channels: { v: num(0, 'the needle, 0 → 1'), on: num(1, 'standing') } },
+  contracts: { about: 'The biggest buyers’ contracts: sealed manila folders on small stands in a row, the year each runs to on its front.', size: [1200, 90], params: { n: num(14, 'how many'), gap: num(86, 'apart, mm') }, channels: { n: num(14, 'how many stand'), years: num(0, 'the year, 2027 → 2029 as 0 → 2') } },
+  filing: { about: 'A stock-market filing lying on the table: the cover (logo, FORM S-1) over a RISK FACTORS page of grey lines where only three names can be read.', size: [216, 280], params: { logo: text('anthropic-logo', 'the logo asset'), names: list(['SK hynix', 'Samsung', 'Micron'], 'the names picked out') }, channels: { turn: num(0, 'the cover turned over'), mark: num(0, 'the margin line and underlines drawn') } },
+  quote: { about: 'A white card on its foot with a few quoted words, a line at a time, a coral rule beside each.', size: [260, 130], params: { lines: list(['quite terrible', '5% of the time'], 'the quoted words'), w: num(260, 'its width, mm') }, channels: { a: num(0, 'the first line'), b: num(0, 'the second line'), on: num(1, 'standing') } },
+  shelf: { about: 'A small shop shelf with one boxed kit of RAM, its brand’s logo on the box.', size: [300, 140], params: { logo: text('crucial-logo', 'the logo asset') }, channels: { empty: num(0, 'the box gone off the shelf') } },
+  highlight: { about: "A key phrase on a paper strip with an ochre highlighter band behind it (sheet A2).", size: [300, 50], params: { text: text('SOLD OUT THROUGH 2029', 'the phrase'), px: num(22, 'capital height, mm'), lying: num(0, '1: flat on the paper') }, channels: { on: num(1, 'standing'), band: num(1, 'the band swept across') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -537,7 +544,7 @@ const TAKES = {
 
     // ── SC09: a chip that reads everything ──
     const tChat = T(S9, 'chatbots'), tGb = T(S9, 'gigabytes'), tSingle = T(S9, 'single'), tAll = T(S9, 'all'), tSo = T(S9, 'so'), tMem = T(S9, 'memory'), tIt = T(S9, 'it');
-    track('wafers', 'eat', [[0, 0], [tChat, 0], [tChat + 3, 3, 'linear'], [L, 12, 'linear']]);
+    track('wafers', 'eat', [[0, 0], [tChat, 0], [tChat + 3, 3, 'linear'], [L - 2, 110, 'linear']]);
     track('flag-nvidia', 'up', [[0, 0], [tChat + .6, 0], [tChat + 1.2, 1, 'eout']]);
     track('model', 'stream', [[0, 0], [tSingle - .1, 0], [T(S9, 'them') + .1, 1, 'linear'], [tSo, 1], [tIt + .1, 2, 'linear']]);
     track('flap-word', 'i', [[0, 0], [T(S9, 'them'), 0], [T(S9, 'them') + 1, 5, 'linear'], [tIt + .2, 5], [tIt + 1.1, 10, 'linear']]);
@@ -620,6 +627,98 @@ const TAKES = {
       [L, O([370, 90, 70], -5, 32, 2300, 26), 'linear'],
     ]);
     return C.seq('Chapter 4 (AI arrives) by hand (scripts/ram-takes.mjs): the model streaming through the chip, the HBM tower opened as a drawing, 288 GB = 18 laptops, a rack = 1,296; three trays for one; two of ten to HBM.');
+  },
+
+  // Chapter 5 · The choice (who-gets-the-trays, the-filing, altman, the-trays-move). From above SK Hynix's oven door the
+  // camera turns from one buyer (a PC, a kit, five years on a calendar) to fourteen sealed contracts before the AI racks
+  // and SOLD OUT THROUGH 2029; down onto Anthropic's S-1, its risk page naming the three makers; along the front to the
+  // PC, where Altman's photograph stands, his words on a card, the PC's memory 5% used and a server's full, far off;
+  // the trays to AI flow harder, Crucial's box leaves its shelf and its flag falls (DEC 2025, 1996 – 2026); wide.
+  'who-gets-the-trays@ch': () => {
+    const C = chapter('choice'), { T, track, node, L } = C, S13 = 'who-gets-the-trays', S14 = 'the-filing', S15 = 'altman', S16 = 'the-trays-move';
+    const E0 = carryAll(C, 'ai-needs-memory@ch');
+    const PC = [-1250, 560], FL = [2600, 140], CT = [1350, -380], SH = [-420, 700];
+    node({ id: 'pc', type: 'pc', about: 'One buyer’s PC, its side off.', at: { x: PC[0], z: PC[1], rot: -1.05, sc: .62 } });
+    node({ id: 'flap-years', type: 'flap', about: 'Five years between one buyer’s kits.', at: { x: PC[0] + 190, z: PC[1] + 150, rot: .1 }, params: { h: 24, readings: ['2021', '2022', '2023', '2024', '2025', '2026'].map(y => ({ t: [y], head: 'ONE KIT' })) } });
+    node({ id: 'contracts', type: 'contracts', about: 'Fourteen contracts.', at: { x: CT[0], z: CT[1], rot: -.06 }, params: { n: 14, gap: 86 } });
+    node({ id: 'label-14', type: 'label', about: 'Fourteen contracts.', at: { x: CT[0] + 560, y: 260, z: CT[1] + 60 }, params: { text: '14 CONTRACTS', to: [0, -170, -40], px: 28 } });
+    node({ id: 'sold-out', type: 'highlight', about: 'SK Hynix: sold out through 2029.', at: { x: CT[0] + 520, z: CT[1] + 190, rot: -1.79 }, params: { text: 'SOLD OUT THROUGH 2029', px: 24 } });
+    node({ id: 'filing', type: 'filing', about: "Anthropic's S-1.", at: { x: FL[0], y: .5, z: FL[1], rot: -.15 } });
+    node({ id: 'flap-s1', type: 'flap', about: 'The filing’s date.', at: { x: FL[0] + 200, z: FL[1] + 80, rot: -.2 }, params: { h: 22, readings: [{ t: ['S-1', '26 OCT 2026'] }] } });
+    node({ id: 'photo-altman', type: 'photo', about: 'Sam Altman, 2019: a print standing by the PC.', at: { x: PC[0] - 280, z: PC[1] + 150, rot: .25 }, params: { photo: 'sam-altman-2019', w: 200, ratio: 1.0, caption: '2019 · TECHCRUNCH · CC BY 2.0' } });
+    node({ id: 'label-altman', type: 'label', about: 'Sam Altman named.', at: { x: PC[0] - 420, y: 330, z: PC[1] + 180 }, params: { text: 'SAM ALTMAN', sub: 'OPENAI', logo: 'openai-logo', to: [120, -90, -20], px: 26 } });
+    node({ id: 'flap-podcast', type: 'flap', about: 'The podcast and its date.', at: { x: PC[0] - 300, z: PC[1] + 340, rot: .2 }, params: { h: 22, readings: [{ t: ['29 OCT', '2026'], head: 'CHEEKY PINT' }] } });
+    node({ id: 'quote', type: 'quote', about: "Altman's words, exactly.", at: { x: PC[0] - 60, z: PC[1] + 300, rot: .12 }, params: { lines: ['quite terrible', '5% of the time'], w: 280 } });
+    node({ id: 'gauge-pc', type: 'gauge', about: "The PC's memory: used 5% of the time.", at: { x: PC[0] + 170, y: 0, z: PC[1] + 200, rot: -.15 }, params: { r: 56, show: '5%' } });
+    node({ id: 'gauge-server', type: 'gauge', about: "A server's memory: full.", at: { x: 1060, y: 214, z: 380, rot: -.4 }, params: { r: 70 } });
+    node({ id: 'shelf', type: 'shelf', about: 'A shop shelf with Crucial’s box.', at: { x: SH[0], z: SH[1], rot: .1 } });
+    node({ id: 'flag-crucial', type: 'flag', about: "Crucial's flag.", at: { x: SH[0] + 200, z: SH[1] + 30, rot: .1 }, params: { logo: 'crucial-logo', w: 110, pin: 150, fallYaw: 20 } });
+    node({ id: 'flap-crucial', type: 'flap', about: 'When, and how long Crucial lasted.', at: { x: SH[0] - 230, z: SH[1] + 90, rot: .15 }, params: { h: 24, readings: [{ t: ['DEC', '2025'] }, { t: ['1996 – 2026'], head: 'CRUCIAL' }] } });
+
+    // ── SC13: two customers (the camera above SK Hynix's oven door, turning from one buyer to the contracts) ──
+    const tAsk = T(S13, 'asking'), tKit = T(S13, 'kit'), tFive = T(S13, 'five'), tOther = T(S13, 'other'), tBuyers = T(S13, 'buyers'), tSk = T(S13, 'sk'), tFour = T(S13, 'fourteen'), t2029 = T(S13, '2029');
+    track('flap-years', 'on', [[0, 0], [tKit - .3, 0], [tKit + .3, 1, 'eout']]);
+    track('flap-years', 'i', [[0, 0], [tFive - .4, 0], [tFive + .8, 5, 'linear']]);
+    track('pc', 'glow', [[0, 0], [tKit, 0], [tKit + .5, .6], [T(S15, 'computers') - .2, .6], [T(S15, 'computers') + .4, 1]]);
+    track('contracts', 'n', [[0, 0], [tBuyers - .2, 0], [T(S13, 'ahead') + .3, 14, 'linear']]);
+    track('contracts', 'years', [[0, 0], [T(S13, 'years', 1) - .2, 0], [T(S13, 'ahead') + .6, 2, 'linear']]);
+    track('label-14', 'on', [[0, 0], [tFour - .2, 0], [tFour + .5, 1, 'eout'], [C.sceneAt(S14)[0] + .4, 1], [C.sceneAt(S14)[0] + .9, 0]]);
+    track('sold-out', 'on', [[0, 0], [T(S13, 'sold') - .3, 0], [T(S13, 'sold') + .3, 1, 'eout']]);
+    track('sold-out', 'band', [[0, 0], [T(S13, 'sold'), 0], [t2029 + .3, 1, 'eio']]);
+    // ── SC14: the filing ──
+    const tAnth = T(S14, 'anthropic'), tAmong = T(S14, 'among'), tThree = T(S14, 'three'), tEnough = T(S14, 'enough', 1);
+    track('flap-s1', 'on', [[0, 0], [tAnth + .3, 0], [tAnth + .9, 1, 'eout']]);
+    track('filing', 'turn', [[0, 0], [tAmong - .3, 0], [tAmong + .8, 1, 'eio']]);
+    track('filing', 'mark', [[0, 0], [tThree - .2, 0], [tEnough, 1, 'linear']]);
+    // ── SC15: the quote ──
+    const tAlt = T(S15, 'altman'), tPod = T(S15, 'podcast'), tQuite = T(S15, 'quite'), tFiveP = T(S15, 'five'), tTime = T(S15, 'time');
+    track('photo-altman', 'up', [[0, 0], [tAlt - .5, 0], [tAlt + .4, 1, 'eout']]);
+    track('label-altman', 'on', [[0, 0], [tAlt, 0], [tAlt + .6, 1, 'eout'], [tQuite - .4, 1], [tQuite + .1, 0]]);
+    track('flap-podcast', 'on', [[0, 0], [tPod - .2, 0], [tPod + .5, 1, 'eout']]);
+    track('quote', 'on', [[0, 0], [tQuite - .7, 0], [tQuite - .1, 1, 'eout']]);
+    track('quote', 'a', [[0, 0], [tQuite, 0], [tQuite + .5, 1]]);
+    track('quote', 'b', [[0, 0], [tFiveP, 0], [tFiveP + .5, 1]]);
+    track('gauge-pc', 'on', [[0, 0], [tFiveP - .4, 0], [tFiveP + .1, 1, 'eout']]);
+    track('gauge-pc', 'v', [[0, 0], [tFiveP, 0], [tFiveP + .6, .05, 'eout']]);
+    track('gauge-server', 'on', [[0, 0], [tTime - .2, 0], [tTime + .3, 1, 'eout']]);
+    track('gauge-server', 'v', [[0, 0], [tTime, 0], [tTime + .8, 1, 'eout']]);
+    // ── SC16: the trays moved ──
+    const [s16a] = C.sceneAt(S16), tMoved = T(S16, 'moved'), tDec = T(S16, 'december'), tCruc = T(S16, 'crucial'), t29 = T(S16, 'twenty-nine'), tSent = T(S16, 'sent'), tChips = T(S16, 'chips'), tMoney = T(S16, 'money');
+    track('lanes', 'flow', [[0, 1], [tMoved - .4, 1], [tMoved + .3, 2.4, 'eout']]);
+    track('lanes', 'hi', [[0, -1], [tMoved - .2, -1], [tMoved - .19, 8], [tMoved + .6, 8], [tMoved + .61, 9], [tDec, 9], [tDec + .01, -1]]);
+    track('racks', 'blink', [[0, .5], [tMoved, .5], [tMoved + .6, .95]]);
+    track('bays', 'dim1', [[0, .55], [tMoved, .55], [tMoved + .6, .75]]);
+    track('bays', 'dim2', [[0, .45], [tMoved, .45], [tMoved + .6, .7]]);
+    track('flap-crucial', 'on', [[0, 0], [tDec - .2, 0], [tDec + .4, 1, 'eout']]);
+    track('flap-crucial', 'i', [[0, 0], [t29 - .3, 0], [t29 + .6, 1, 'linear']]);
+    track('shelf', 'empty', [[0, 0], [tSent - .1, 0], [tChips + .9, 1, 'eio']]);
+    track('flag-crucial', 'fall', [[0, 0], [tChips, 0], [tChips + .8, 1, 'linear']]);
+    track('flag-crucial', 'grey', [[0, 0], [tChips, 0], [tChips + .8, 1]]);
+
+    // ── the camera ──
+    const Eye = [-250, 720, -700], from = (yaw, d, p = 18) => { const r = Math.PI / 180, dir = [Math.sin(yaw * r) * Math.cos(p * r), Math.sin(p * r), Math.cos(yaw * r) * Math.cos(p * r)]; return O([Eye[0] - d * dir[0], Eye[1] - d * dir[1], Eye[2] - d * dir[2]], yaw, p, d, 24); };
+    track('camera', 'orbit', [
+      [0, E0.camera.params.orbit],
+      [tAsk, from(180, 1700), 'eio'],
+      [tKit + .3, from(140, 1700), 'eio'],
+      [tFive + .9, from(141, 1720), 'linear'],
+      [tBuyers, from(190, 1800), 'eio'],
+      [tSk, from(235, 2100), 'linear'],
+      [tFour + .4, from(262, 2300), 'eout'],
+      [C.sceneAt(S14)[0], from(263, 2280), 'linear'],
+      [tAnth, O([FL[0], 0, FL[1]], -18, 68, 760, 26), 'eio'],
+      [tEnough + .3, O([FL[0] + 10, 0, FL[1] + 10], -16, 70, 720, 26), 'linear'],
+      [tAlt - .2, O([PC[0] - 90, 150, PC[1] + 200], -14, 16, 1250, 26), 'eio'],
+      [tFiveP - .3, O([PC[0] - 70, 150, PC[1] + 210], -12, 17, 1180, 26), 'linear'],
+      [tTime + .9, O([-250, 200, 450], -58, 18, 2700, 22), 'eio'],
+      [s16a + .3, O([-230, 200, 450], -57, 18, 2680, 22), 'linear'],
+      [tMoved + .6, O([-150, 190, -300], -10, 22, 1750, 26), 'eio'],
+      [tDec + 1.5, O([SH[0] - 40, 130, SH[1] + 40], -12, 18, 820, 26), 'eio'],
+      [tChips + 1.3, O([SH[0] - 30, 130, SH[1] + 40], -10, 18, 800, 26), 'linear'],
+      [tMoney - .2, O([-100, 100, -200], -12, 38, 3500, 40), 'eio'],
+      [L, O([-80, 100, -200], -11, 38, 3450, 40), 'linear'],
+    ]);
+    return C.seq('Chapter 5 (The choice) by hand (scripts/ram-takes.mjs): one buyer and fourteen contracts from the oven door, the S-1, Altman’s words and the two gauges, Crucial’s box leaving its shelf.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).
