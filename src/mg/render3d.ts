@@ -107,7 +107,9 @@ export const onModelLanded = (l: () => void) => { landed.add(l); return () => { 
 const ADD = { RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, GTAOPass, OutputPass, UnrealBloomPass, BokehPass, ShaderPass };
 export const compile3D = (source: string) => new Function('THREE', 'LINES', 'MODELS', 'ADD', source)(THREE, LINES, MODELS, ADD) as Compiled3D;
 
-interface Built { obj: THREE.Object3D; key: string; alpha: number }
+interface Built { obj: THREE.Object3D; key: string; alpha: number; hidSince?: number }
+/** How long a built node may sit hidden (faded to 0, still in the take) before it is let go and rebuilt when it shows. */
+const HIDDEN_KEEP_MS = 3000;
 
 /**
  * The 'dispose' listeners a renderer hung on what it drew. Three.js hangs one on every geometry, material, texture and
@@ -218,12 +220,19 @@ export class Renderer3D {
       o.rotation.set(at.rx, at.rot, at.rz);
       o.scale.setScalar(at.sc);
       o.visible = at.a > 0;
+      b.hidSince = at.a > 0 ? undefined : (b.hidSince ?? performance.now());
       if (at.a !== b.alpha) { fade(o, at.a); b.alpha = at.a; }
       c.update?.(o, l.params, l.ch, x);
       for (const k of l.children) place(k, o);
     };
     for (const l of frame.layers) place(l, this.scene);
-    for (const [id, b] of this.built) if (!seen.has(id)) { b.obj.removeFromParent(); dispose(b.obj); this.built.delete(id); }
+    // a node gone from the frame goes; so does one faded out a while: a long take keeps every part it has shown in its
+    // layers at a = 0, and their prints' canvases piled up to ~1.7 GB over six worlds (2026-11-16)
+    const now = performance.now();
+    for (const [id, b] of this.built) {
+      if (seen.has(id) && !(b.hidSince !== undefined && now - b.hidSince > HIDDEN_KEEP_MS)) continue;
+      b.obj.removeFromParent(); dispose(b.obj); this.built.delete(id);
+    }
     this.aim(frame.view3d ?? [0, 60, 80, 0, 0, 0, 35], frame.up3d);
     if (this.compiled.render) this.compiled.render(this.renderer, this.scene, this.camera);
     else this.renderer.render(this.scene, this.camera);
@@ -414,6 +423,13 @@ function fade(o: THREE.Object3D, a: number) {
 function dispose(o: THREE.Object3D) {
   o.traverse(m => {
     const mesh = m as THREE.Mesh;
-    if (mesh.isMesh) { if (!mesh.geometry?.userData.shared) mesh.geometry?.dispose(); if (mesh.material && !Array.isArray(mesh.material) && mesh.material.userData.owner) mesh.material.dispose(); }
+    if (!mesh.isMesh) return;
+    if (!mesh.geometry?.userData.shared) mesh.geometry?.dispose();
+    // a canvas texture (a print, a label) is the node's own: its GPU copy stayed until the context went. Disposing is
+    // undone by the next draw that uses it, so one a look keeps and reuses only uploads again.
+    for (const mat of Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []) {
+      for (const v of Object.values(mat)) if ((v as THREE.Texture)?.isTexture && (v as THREE.CanvasTexture).isCanvasTexture && !(v as THREE.Texture).userData?.shared) (v as THREE.Texture).dispose();
+      if (mat.userData.owner) mat.dispose();
+    }
   });
 }
