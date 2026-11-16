@@ -30,6 +30,8 @@ function build(p) {
       DS.text(c, String(i + 12 + (Number(p.first) || 0)), x + fw * .45, D - D * .015, D * .045, { face: 'numeral', col: `rgba(226,186,120,${.75 - lit * .3})` });
     }
   }, { ppu: Math.min(9, 3000 / L), depthWrite: true, rough: .35, state: null });
+  // a single plane facing up: under PCF three draws a mesh's back faces into the shadow map, so it casts only if both sides do
+  print.material.shadowSide = THREE.DoubleSide;
   print.castShadow = true; print.material.alphaTest = .5; print.material.metalness = .05; print.material.color.setScalar(.95);
   print.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: print.material.map, alphaTest: .5 });
   body.add(DS.named(print, 'film'));

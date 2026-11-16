@@ -91,9 +91,9 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   // ── the desk and what always lies on it, at the frame's edges ──
   node({ id: 'desk', type: 'graph-desk', about: 'The graph-paper desk.' });
   node({ id: 'pen', type: 'sheet', about: 'A pen lying at the top left.', at: { x: -600, z: -312, rot: deg(-34) }, params: { img: 'pen', w: 390, ratio: ratio('pen'), lift: 20.0, light: .95 } });
-  node({ id: 'scrap', type: 'sheet', about: 'A torn notebook scrap at the top right.', at: { x: 600, z: -318, rot: deg(9) }, params: { img: 'notebook-scrap', w: 380, ratio: ratio('notebook-scrap'), lift: .4 } });
-  node({ id: 'kraft', type: 'sheet', about: 'A kraft envelope at the bottom left.', at: { x: -690, z: 345, rot: deg(-12) }, params: { img: 'kraft-envelope', w: 420, ratio: ratio('kraft-envelope'), lift: .3, sat: .7 } });
-  node({ id: 'map-corner', type: 'sheet', about: 'A corner of an old map at the bottom right.', at: { x: 700, z: 330, rot: deg(14) }, params: { img: 'map-of-europe', w: 420, ratio: ratio('map-of-europe'), lift: .35, light: .82, sat: .45 } });
+  node({ id: 'scrap', type: 'sheet', about: 'A torn notebook scrap at the top right.', at: { x: 600, z: -318, rot: deg(9) }, params: { img: 'notebook-scrap', w: 380, ratio: ratio('notebook-scrap'), lift: 2 } });
+  node({ id: 'kraft', type: 'sheet', about: 'A kraft envelope at the bottom left.', at: { x: -690, z: 345, rot: deg(-12) }, params: { img: 'kraft-envelope', w: 420, ratio: ratio('kraft-envelope'), lift: 2.4, sat: .7 } });
+  node({ id: 'map-corner', type: 'sheet', about: 'A corner of an old map at the bottom right.', at: { x: 700, z: 330, rot: deg(14) }, params: { img: 'map-of-europe', w: 420, ratio: ratio('map-of-europe'), lift: 2.2, light: .82, sat: .45 } });
 
   // ── SC01 · A strange listing ──
   const auction = node({ id: 'auction', type: 'printout', about: 'The Moscow auction page, printed: its feed scrolls and stops on the negatives.', at: { x: -40, z: 6, rot: deg(-1.5) }, params: { img: 'printer-paper', mode: 'auction', w: 480, ratio: ratio('printer-paper'), lift: 6.0, lot: PH.street, away: [-1100, -300] } });
@@ -219,7 +219,7 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   for (const [id, j] of [['page', 0], ['page-under', .03], ['box3', .05], ['n-auto', .08], ['n-life', .1]]) leave(id, f0 - .45 + j, .7); draw('i-attach', 'draw', f0 - .45, .2, 1, 0);
   const DIARY = [[PH.street, 'envelopes'], [PH.surrender, 'held'], [PH.reich, 'uncensored'], [PH.banner, 'diary'], [PH.berzarin, 'pictures']];
   DIARY.forEach(([ph, word], i) => { const id = `d-${i}`; print(id, ph, -500 + i * 250, -30 + (i % 2 ? 22 : -14), { rot: (i % 2 ? 3 : -2.5), w: 220, ratio: ph === PH.berzarin ? 1.2 : .82, lift: 10.0 + i * .2, away: [0, -1000], ...(i === 0 || i === 3 ? { clip: [.7, .02, 4] } : {}) }); arrive(id, T(S.f, word) - .25, .45); });
-  node({ id: 'map', type: 'sheet', about: 'An old map of Europe sliding in under the prints.', at: { x: 0, z: 20, rot: deg(-1) }, params: { img: 'map-of-europe', w: 1000, ratio: ratio('map-of-europe'), lift: .8, light: .82, sat: .5, from: [0, 900], away: [0, 1000] } });
+  node({ id: 'map', type: 'sheet', about: 'An old map of Europe sliding in under the prints.', at: { x: 0, z: 20, rot: deg(-1) }, params: { img: 'map-of-europe', w: 1000, ratio: ratio('map-of-europe'), lift: 3, light: .82, sat: .5, from: [0, 900], away: [0, 1000] } });
   arrive('map', T(S.f, 'europe') - .6, 1.1);
   note('n-diary', 'AN UNCENSORED DIARY IN PICTURES', 0, -280, { rot: 1, px: 26 }); arrive('n-diary', T(S.f, 'diary') - .2);
   note('n-last', 'THE LAST DAYS OF THE WAR · 1945', 0, 270, { rot: -1, px: 22 }); arrive('n-last', T(S.f, 'last') - .2);
@@ -265,9 +265,94 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   });
   // the take's turn of the look: the references' neutral light (white key from the upper left, grey ambient, no warm
   // room), the paper near #e4e4e4 with its shadows a soft neutral grey
+  // (2026-11-16, the creator: "shadows are constantly blinking") Two causes, both fixed for this take alone:
+  // 1. the look aims its key and sizes its shadow box on whatever the camera looks at, every frame; this shot's camera
+  //    never stops drifting, so the shadow map's texels slid under every still paper and things near the frame's edge
+  //    fell in and out of the box. Here the key, its box and the fill stay put over the whole desk the chapter uses
+  //    (±950 mm round the middle: 0.46 mm a texel), the box's depth held tight round the desk.
+  // 2. the look's VSM shadows keep depth in half floats: ~7 mm of depth from a light 4 m away, about the height these
+  //    papers float above the grid, so each frame's pixels fell either side of the test (blocky one frame, faint the
+  //    next; measured 2026-11-16 over 33 ms). Here PCF (hardware depth compare), 16 taps compared at the receiver's own
+  //    plane (the RAM board's soft key), turned by noise fixed to the shadow map's texels, not the screen's pixels, so a
+  //    penumbra stays put under a drifting camera.
+  const held = `const __HOLD = { x: 0, z: 0, half: 950, seen: new WeakSet() };
+function __fit(camera) {
+  const half = __HOLD.half, aim = __v.set(__HOLD.x, 0, __HOLD.z), R = half * 4;
+  const y = TUNE.keyYaw * Math.PI / 180, p = TUNE.keyPitch * Math.PI / 180, k = __S.key, s = k.shadow.camera;
+  k.position.set(aim.x + Math.sin(y) * Math.cos(p) * R, Math.sin(p) * R, aim.z + Math.cos(y) * Math.cos(p) * R); k.target.position.copy(aim);
+  s.left = -half; s.right = half; s.top = half; s.bottom = -half; s.near = R * .2; s.far = R * 2; s.updateProjectionMatrix();
+  k.shadow.radius = TUNE.shadowSoft; k.intensity = TUNE.key;
+  __S.fill.position.set(aim.x + R * .6, R * .3, aim.z - R * .2); __S.fill.target.position.copy(aim); __S.fill.intensity = TUNE.fill;
+  // the look's shadow-catching floor lies 0.06 mm under this take's desk: too close for the depth buffer, the two fought
+  // block by block wherever a shadow fell and the blocks moved with every step of the camera. The desk takes the shadows.
+  __S.floor.visible = false;
+  return half;
+}`;
+  const soft = `const __PCF16 = \`float getShadow( sampler2DShadow shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+		float shadow = 1.0;
+		shadowCoord.xyz /= shadowCoord.w;
+		shadowCoord.z += shadowBias;
+		vec3 rdx = dFdx( shadowCoord.xyz ), rdy = dFdy( shadowCoord.xyz );
+		float det = rdx.x * rdy.y - rdx.y * rdy.x;
+		vec2 dz = abs( det ) > 1e-16 ? vec2( rdy.y * rdx.z - rdx.y * rdy.z, rdx.x * rdy.z - rdy.x * rdx.z ) / det : vec2( 0.0 );
+		float g = length( dz ); if ( g > 2.5 ) { dz *= 2.5 / g; g = 2.5; }
+		bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
+		if ( inFrustum && shadowCoord.z <= 1.0 ) {
+			float radius = shadowRadius / shadowMapSize.x;
+			float phi = interleavedGradientNoise( floor( shadowCoord.xy * shadowMapSize ) ) * PI2;
+			float s = 0.0;
+			for ( int i = 0; i < 16; i ++ ) {
+				vec2 o = vogelDiskSample( i, 16, phi ) * radius;
+				s += texture( shadowMap, vec3( shadowCoord.xy + o, shadowCoord.z + dot( o, dz ) - .06 * g * length( o ) ) );
+			}
+			shadow = s / 16.0;
+		}
+		return mix( 1.0, shadow, shadowIntensity );
+	}
+	\`;
+const __PCF16_PARS = (() => {
+  const src = THREE.ShaderChunk.shadowmap_pars_fragment, a = src.indexOf('float getShadow( sampler2DShadow shadowMap'), b = src.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', a);
+  return a > 0 && b > a ? src.slice(0, a) + __PCF16 + src.slice(b) : null;
+})();
+// every material takes the soft PCF as it is first drawn (the take's papers are built as they first show)
+function __steadyMaterials(scene) {
+  if (!__PCF16_PARS) return;
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    for (const m of [].concat(o.material)) {
+      if (!m || m.isShaderMaterial || __HOLD.seen.has(m)) continue;
+      __HOLD.seen.add(m);
+      const was = m.onBeforeCompile, key = m.customProgramCacheKey;
+      m.onBeforeCompile = function (sh, r) { was?.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', __PCF16_PARS); };
+      m.customProgramCacheKey = function () { return (key ? key.call(this) : '') + '|pcf16'; };
+      m.needsUpdate = true;
+    }
+  });
+}
+// the look's studio as it stands, but PCF from the first frame: a shadow type switched once the look had chosen VSM
+// left every shadow out (2026-11-16)
+function setup(scene, renderer) {
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = TUNE.exposure;
+  scene.background = __S.bg = __backdrop();
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(__studioRoom(), .02).texture; scene.environmentIntensity = TUNE.env;
+  scene.add(__S.hemi = new THREE.HemisphereLight(TUNE.sky, TUNE.ground, TUNE.hemi));
+  const key = __S.key = new THREE.DirectionalLight(TUNE.keyColor, TUNE.key); key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096); key.shadow.radius = TUNE.shadowSoft; key.shadow.bias = -.0003; key.shadow.normalBias = .12;
+  scene.add(key, key.target);
+  scene.add(__S.fill = new THREE.DirectionalLight(TUNE.fillColor, TUNE.fill));
+  const fl = __S.floor = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), new THREE.ShadowMaterial({ color: P.shadow, opacity: TUNE.shadow }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = -.01; fl.receiveShadow = true; fl.userData.flat = true; fl.name = 'floor'; scene.add(fl);
+}
+function render(renderer, scene, camera) {
+  __fit(camera); __steadyMaterials(scene);
+  scene.environmentIntensity = TUNE.env; __S.hemi.intensity = TUNE.hemi; renderer.toneMappingExposure = TUNE.exposure;
+  renderer.render(scene, camera);
+}`;
   const look = {
+    code: `${held}\n${soft}`,
     palette: { paper: '#e4e4e2', paperHi: '#ebebe9', paperLo: '#d2d2d0', shadow: '#2e2e2e' },
-    tune: { exposure: 1.0, key: 1.5, keyColor: '#ffffff', fill: .18, fillColor: '#ffffff', hemi: .5, sky: '#ffffff', ground: '#d4d4d4', env: .45, room: .45, softbox: 1.6, shadow: .5, shadowSoft: 10, ao: 0, aoRadius: 4, vignette: .6, keyYaw: -35, keyPitch: 54 },
+    tune: { exposure: 1.0, key: 1.5, keyColor: '#ffffff', fill: .18, fillColor: '#ffffff', hemi: .5, sky: '#ffffff', ground: '#d4d4d4', env: .45, room: .45, softbox: 1.6, shadow: .5, shadowSoft: 12, ao: 0, aoRadius: 4, vignette: .6, keyYaw: -35, keyPitch: 54 },
   };
   return { scene: scenes[0].id, length: L, dim: '3d', look, transition: { kind: 'cut', length: 0 }, instances: I, clips, span: scenes.map(s => s.id), made: { by: 'hand', at: Date.now(), notes: 'Chapter 1 as one collage shot on graph paper (scripts/berlin-ch1-take.mjs), matched to the Vox references.' } };
 }

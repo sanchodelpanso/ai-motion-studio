@@ -130,6 +130,8 @@ function build(p) {
     for (const [i, l] of lines.entries()) markerLine(c, (l.pts || []).map(q => [q[0] * W, q[1] * D]), l.col || '#c8322b', Number(l.w) || 1.6, l.head, s?.[l.ch || 'a1'] ?? 0, DS.seed(id + i) * 1000);
     if (st && s?.st > 0) stamp(c, st, W, D, s.st);
   }, { ppu: Math.min(6, 1800 / Math.max(w, d)), depthWrite: true, rough: .9, state: null });
+  // a single plane facing up: under PCF three draws a mesh's back faces into the shadow map, so it casts only if both sides do
+  print.material.shadowSide = THREE.DoubleSide;
   print.castShadow = !p.ink; print.material.alphaTest = .5; print.material.color.setScalar(Number(p.light) || .9);
   print.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: print.material.map, alphaTest: .5 });
   body.add(DS.named(print, 'sheet'));
