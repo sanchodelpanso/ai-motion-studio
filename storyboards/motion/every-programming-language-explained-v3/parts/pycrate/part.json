@@ -1,17 +1,58 @@
 {
  "$name": "pycrate",
- "about": "Chapter 9's boxes (scene 35): C's 41 a compact strip of four cells (C · 4 BYTES); Python's 41 a crate, 28 BYTES, its lid sliding off, then opening flat into its paperwork (KIND int, USED BY 1, SIZE 28 bytes, VALUE 41); the five steps one add takes in Python, ticked in turn; C 1 STEP · PYTHON 30 STEPS.",
- "size": [600,420],
+ "about": "Chapter 9's boxes (scene 35): C's 41 a compact strip of four cells (C \u00b7 4 BYTES); Python's 41 a crate, 28 BYTES, its lid sliding off, then opening flat into its paperwork (KIND int, USED BY 1, SIZE 28 bytes, VALUE 41); the five steps one add takes in Python, ticked in turn; C 1 STEP \u00b7 PYTHON 30 STEPS.",
+ "size": [
+  600,
+  420
+ ],
  "params": {},
  "channels": {
-  "c": {"kind":"progress","default":0,"about":"0 → 1 C's strip"},
-  "crate": {"kind":"progress","default":0,"about":"0 → 1 Python's crate"},
-  "lid": {"kind":"progress","default":0,"about":"0 → 1 the lid slides off sideways"},
-  "flat": {"kind":"progress","default":0,"about":"0 → 1 the crate opens flat into its diagram"},
-  "steps": {"kind":"number","default":0,"about":"0 → 5 the steps of one add, ticked"},
-  "tally": {"kind":"progress","default":0,"about":"0 → 1 C 1 STEP · PYTHON 30 STEPS"},
-  "fade": {"kind":"progress","default":0,"about":"0 → 1 the whole part fades away together"}
+  "c": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 C's strip"
+  },
+  "crate": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 Python's crate"
+  },
+  "lid": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the lid slides off sideways"
+  },
+  "flat": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the crate opens flat into its diagram"
+  },
+  "steps": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 \u2192 5 the steps of one add, ticked"
+  },
+  "tally": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 C 1 STEP \u00b7 PYTHON 30 STEPS"
+  },
+  "fade": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the whole part fades away together"
+  },
+  "hi": {
+   "kind": "number",
+   "default": -1,
+   "about": "(2026-11-16) the paperwork row being read, warm and outlined: 0 KIND, 1 USED BY, 2 SIZE, 3 VALUE (-1 none)"
+  }
  },
- "code": {"file":"parts/pycrate/pycrate.js"},
- "made": {"by":"hand","at":1794840100000}
+ "code": {
+  "file": "parts/pycrate/pycrate.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794840100000
+ }
 }

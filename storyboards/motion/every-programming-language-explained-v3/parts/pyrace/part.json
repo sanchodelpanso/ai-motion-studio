@@ -1,15 +1,48 @@
 {
  "$name": "pyrace",
- "about": "Chapter 9's paradox (scene 34): two lanes counting to a million, C's bar across at once, Python's creeping, 50× SLOWER under them; a podium beside them, Python's logo on the top step (JavaScript, Java below), #1 MOST POPULAR.",
- "size": [1000,260],
+ "about": "Chapter 9's paradox (scene 34): two lanes counting to a million, C's bar across at once, Python's creeping, 50\u00d7 SLOWER under them; a podium beside them, Python's logo on the top step (JavaScript, Java below), #1 MOST POPULAR.",
+ "size": [
+  1000,
+  260
+ ],
  "params": {},
  "channels": {
-  "on": {"kind":"progress","default":1,"about":"present"},
-  "run": {"kind":"progress","default":0,"about":"0 → 1 the race: C done at once, Python reaches 2%"},
-  "num": {"kind":"progress","default":0,"about":"0 → 1 50× SLOWER"},
-  "pod": {"kind":"progress","default":0,"about":"0 → 1 the podium's steps rise, #1 MOST POPULAR"},
-  "fade": {"kind":"progress","default":0,"about":"0 → 1 the whole part fades away together"}
+  "on": {
+   "kind": "progress",
+   "default": 1,
+   "about": "present"
+  },
+  "run": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the race: C done at once, Python reaches 2%"
+  },
+  "num": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 50\u00d7 SLOWER"
+  },
+  "pod": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the podium's steps rise, #1 MOST POPULAR"
+  },
+  "fade": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the whole part fades away together"
+  },
+  "np": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(2026-11-16) 0 \u2192 1 one line hands the loop to C: Python's bar runs on to the finish, level with C's; 50\u00d7 SLOWER fades"
+  }
  },
- "code": {"file":"parts/pyrace/pyrace.js"},
- "made": {"by":"hand","at":1794840000000}
+ "code": {
+  "file": "parts/pyrace/pyrace.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794840000000
+ }
 }

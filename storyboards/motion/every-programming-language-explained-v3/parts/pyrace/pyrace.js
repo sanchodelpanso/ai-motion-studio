@@ -50,10 +50,11 @@ function update(g, p, ch) {
   const U = g.userData, C = __prC, W = __prWn, E = __prE;
   const on = C(ch.on ?? 1), run = C(ch.run ?? 0), num = C(ch.num ?? 0), pod = C(ch.pod ?? 0);
   g.visible = on > .002; const ok = E(on); U.lanes.forEach(L => { L.o.scale.set(1, Math.max(.001, ok), 1); });
-  const fill = [E(W(run, 0, .1)), .02 * run];
+  // (2026-11-16) np 0 → 1: one line hands the loop to C: Python's bar runs on to the finish, level with C's
+  const npk = E(C(ch.np ?? 0)), fill = [E(W(run, 0, .1)), .02 * run + (1 - .02 * run) * npk];
+  U.num.material.opacity = num * (1 - npk);
   U.lanes.forEach((L, i) => { const f = fill[i], w = Math.max(.001, (__prL - 12) * f); L.bar.scale.x = w; L.bar.position.x = -__prL / 2 + 6 + w / 2; L.bar.visible = f > .0005;
     reink(L.pr, { n: Math.round(1e6 * f / (i ? 1 : 1)) }); });
-  U.num.material.opacity = num;
   U.steps.forEach((S, i) => { const k = E(W(pod, i * .2, i * .2 + .5)); S.o.visible = k > .002; S.o.scale.set(1, Math.max(.001, k), 1); });
   U.pod.material.opacity = W(pod, .6, 1);
   __prFade(g, g.userData, Math.max(0, Math.min(1, ch.fade ?? 0)));

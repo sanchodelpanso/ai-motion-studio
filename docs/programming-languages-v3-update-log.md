@@ -238,3 +238,30 @@ latch). The old `sqldb` stays for the stored take.
 
 Checks: still time 38–43%, longest 1.9 s; the cut from chapter 7 clean; jumps: the C card's slides slowed, the rest
 inside camera moves; frames at every beat looked at.
+
+## Chapter 9, Python (scenes 34–36): `slow-yet-first@notebook`
+
+One shot from chapter 8's last frame, in a column of stations below the SQL station: the two loops and their race, the
+crate, the notebook and the library shelf.
+
+What it shows now:
+- Scene 34: Python's floor ringed on the stack; the same counting loop as a C card and a Python card; under them C's
+  lane is across at once while Python's creeps, 50× SLOWER; the podium, Python on its top step (#1 MOST POPULAR);
+  PyTorch's tag on "behind modern AI".
+- Scene 35: `total += x` outlined; C's 41 as four cells (C · 4 BYTES); Python's 41 a crate (28 BYTES), its lid slides
+  off, the camera goes square over it and it opens flat into its paperwork, each row lit as it is named (VALUE, SIZE,
+  KIND, USED BY); the five steps of one add tick in turn; C 1 STEP · PYTHON 30 STEPS; on "every single turn" the steps
+  clear and run again, twice.
+- Scene 36: a tall C card scrolls its 30 lines beside a notebook cell of three lines of pandas, which runs and draws
+  a bar chart of likes per video; a shelf slides in and library crates land on it (NumPy, pandas, PyTorch, SciPy,
+  Matplotlib, scikit-learn, requests, Flask), 500,000 LIBRARIES; NumPy's crate lights; back at the loops, the Python
+  card gains `total = np.sum(likes)` (orange), it runs and Python's lane runs on to the finish level with C's, NumPy
+  WRITTEN IN C; the Python card on the stack, and on "one last kind of processor" the stack's GPU takes a faint light.
+The chapter ends on the stack (the plan had its last beat at a new block beside the server chip; the stack's own GPU
+says the same and keeps chapters opening and closing there).
+
+Built for it: `notebook`, `shelf`, `tallcode`; the race's `np` (Python handing the loop to C); the crate's paperwork
+rows lit (`hi`). The old crate and race parts kept.
+
+Checks: still time 36–47%, longest 2.8 s (the hand-off's last words before the stack card); the cut from chapter 8
+clean; jumps: the shelf's slide slowed, the rest inside camera moves; frames at every beat looked at.

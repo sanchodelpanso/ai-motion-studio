@@ -11,10 +11,12 @@ const __pcSTEPS = ['OPEN BOTH CRATES', 'READ THE LABELS', 'LOOK UP +', 'ADD', 'P
 function __pcC(v) { return Math.max(0, Math.min(1, v)); }
 function __pcWn(v, a, b) { return __pcC((v - a) / (b - a)); }
 function __pcE(k) { const t = __pcC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-function __pcDiag(c, W, H) {
+function __pcDiag(c, W, H, s) {
+  s = (s && typeof s === 'object') ? s : {};
   txt(c, "PYTHON'S 41", 16, 20, 14, { font: 'cond', weight: 800, col: __pcK.SOFT, base: 'middle', track: .16 });
   [['KIND', 'int'], ['USED BY', '1'], ['SIZE', '28 bytes'], ['VALUE', '41']].forEach(([k, v], i) => { const y = 48 + i * 30;
-    c.fillStyle = i === 3 ? '#fff1e6' : '#f3efe6'; c.fillRect(12, y - 12, W - 24, 24);
+    // (2026-11-16) hi: the row being read, warm and outlined
+    const hot = Math.round(s.hi ?? -1) === i; c.fillStyle = hot ? '#ffe2cc' : i === 3 ? '#fff1e6' : '#f3efe6'; c.fillRect(12, y - 12, W - 24, 24); if (hot) { c.strokeStyle = __pcK.ORA; c.lineWidth = 2; c.strokeRect(12, y - 12, W - 24, 24); }
     txt(c, k, 22, y + 1, 13, { font: 'cond', weight: 800, col: __pcK.SOFT, base: 'middle', track: .12 }); txt(c, v, W - 22, y + 1, 15, { font: 'mono', weight: 700, col: i === 3 ? __pcK.ORA : __pcK.INK, align: 'right', base: 'middle' }); });
 }
 function __pcSteps(c, W, H, s) {
@@ -48,7 +50,7 @@ function build(p) {
   const side = ink(140, 40, (c, W, H) => txt(c, '28 BYTES', W / 2, H / 2 + 2, 22, { font: 'cond', weight: 800, col: '#3b2a17', align: 'center', base: 'middle', track: .08 }), { ppu: 8, lit: false, state: 1 });
   side.rotation.x = Math.PI / 2; side.position.set(0, 38, 55.4); side.material.depthWrite = false; U.cr.add(side); U.side = side;
   U.lid = rbox(158, 8, 118, __pcK.LID, { r: 3, side: __pcK.WOODS }); U.lid.position.y = 70; U.cr.add(U.lid);
-  const dc = card(230, 172, __pcDiag, { t: 1.4, col: __pcK.CARD, side: __pcK.SIDE, r: 3, ppu: 8, state: 1 }); U.diag = new THREE.Group(); U.diag.add(dc); U.diag.position.set(90, 0, 0); g.add(U.diag);
+  const dc = card(230, 172, __pcDiag, { t: 1.4, col: __pcK.CARD, side: __pcK.SIDE, r: 3, ppu: 8, state: {} }); U.diagPrint = dc.userData.print; U.diag = new THREE.Group(); U.diag.add(dc); U.diag.position.set(90, 0, 0); g.add(U.diag);
   U.cnum = ink(60, 30, (c, W, H) => txt(c, '41', W / 2, H / 2 + 1, 20, { font: 'mono', weight: 700, col: __pcK.INK, align: 'center', base: 'middle' }), { ppu: 8, state: 1 }); U.cnum.position.set(0, .05, -30); U.cnum.material.depthWrite = false; U.cs.add(U.cnum);
   // the steps and the tally, under both
   U.steps = ink(470, 130, __pcSteps, { ppu: 8, state: {} }); U.steps.position.set(-30, .05, 168); U.steps.material.depthWrite = false; g.add(U.steps);
@@ -63,6 +65,7 @@ function update(g, p, ch) {
   // the crate: comes in, its lid slides off to the side; then sinks into its own flat diagram
   const sink = E(W(flat, 0, .6)); U.cr.visible = crate > .002 && sink < .995; U.cr.scale.set(Math.max(.001, crate), Math.max(.001, crate * (1 - sink)), Math.max(.001, crate));
   U.lid.position.set(190 * lid, 70 + 30 * Math.sin(Math.PI * lid), 0); U.lid.visible = lid < .995;
+  reink(U.diagPrint, { hi: Math.round(ch.hi ?? -1) });
   const dk = E(W(flat, .4, 1)); U.diag.visible = dk > .002; U.diag.scale.setScalar(Math.max(.001, .5 + .5 * dk)); U.diag.position.y = 0;
   reink(U.steps, { n: Math.round(steps * 10) / 10, tally: Math.round(tally * 20) / 20 }); U.steps.visible = steps > .01 || tally > .01;
   __pcFade(g, g.userData, Math.max(0, Math.min(1, ch.fade ?? 0)));
