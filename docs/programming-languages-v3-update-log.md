@@ -214,3 +214,27 @@ once the camera has left them (they stood in the stack shot).
 
 Checks: still time 20–50% per scene (counted without the data centre's blinking clock), longest 1.7 s; the cut from
 chapter 6 clean; jumps: two fast slide-ins slowed, the rest inside camera moves; frames at every beat looked at.
+
+## Chapter 8, SQL (scenes 32–33): `say-what@db`
+
+One shot from chapter 7's last frame, at a new station right of the server chip: the SQL card large, the videos table
+beside it, the planner and the index above the table.
+
+What it shows now:
+- Scene 32: the like's dot reaches the table, which unfolds, its count climbing to 800,000,000 ROWS; the SQL card,
+  large and empty; the same job as a C loop (`for … if (v[i].id == 942) v[i].likes++;`) beside it greys and slides
+  away; `UPDATE videos` types and the table's name lights, `SET likes = likes + 1` and the LIKES column lights, `WHERE
+  id = 942;` and row 942 is outlined; the SELECT lines type and the ten most liked titles slide out under the table.
+- Scene 33: the planner wakes (C++'s logo); plan one, `Seq Scan on videos  800,000,000 rows`: an orange bar races down
+  the table, READ counting, then the line greys; plan two, `Index Scan on videos_pkey  3 pages`, chosen, the index a
+  tree of signposts (1 – 800M; 1 – 450M / 900 – 1,000 / 450M – 800M; 941 / 942); the dot hops 1, 2, 3 to 942; a latch
+  closes on the row, two likes slide in to wait and pass in turn, 41 → 42 → 43 green, TAPS 2 · LIKES +2; the SQL
+  card on the stack.
+The count changes only in scene 33 (the UPDATE is declared in scene 32 and run by the engine in scene 33), so the
+plan's "41 → 42" there and "41, 42, 43" here don't contradict each other.
+
+Built for it: `sqltable` (the table, its lights, the top ten, the planner and its two plans, the index tree, the
+latch). The old `sqldb` stays for the stored take.
+
+Checks: still time 38–43%, longest 1.9 s; the cut from chapter 7 clean; jumps: the C card's slides slowed, the rest
+inside camera moves; frames at every beat looked at.

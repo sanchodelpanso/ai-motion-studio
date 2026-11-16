@@ -1,0 +1,117 @@
+{
+ "$name": "sqltable",
+ "about": "The database (2026-11-16 rebuild, chapter 8): the videos table on the paper (800,000,000 rows, row 942 this video), lit clause by clause as the SQL is typed (name, LIKES, row 942, its count); the top ten sliding out; the planner (C++) with its two plans, Seq Scan (a sweep down the rows, greyed) and Index Scan (3 pages, chosen); the index as a tree of signposts with id ranges, the dot hopping it 1, 2, 3; a latch, two likes in turn (41, 42, 43), TAPS 2 \u00b7 LIKES +2.",
+ "size": [
+  440,
+  380
+ ],
+ "params": {
+  "planner": {
+   "kind": "list",
+   "default": [
+    -520,
+    300
+   ],
+   "about": "[x, z] of the planner from the node"
+  },
+  "tree": {
+   "kind": "list",
+   "default": [
+    0,
+    -330
+   ],
+   "about": "[x, z] of the index tree from the node"
+  },
+  "top": {
+   "kind": "list",
+   "default": [],
+   "about": "the top ten's titles"
+  }
+ },
+ "channels": {
+  "arrive": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the like's dot comes in to the table's head"
+  },
+  "open": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the table unfolds"
+  },
+  "rows": {
+   "kind": "number",
+   "default": 800000000,
+   "about": "the row count at its head"
+  },
+  "name": {
+   "kind": "progress",
+   "default": 0
+  },
+  "col": {
+   "kind": "progress",
+   "default": 0
+  },
+  "row": {
+   "kind": "progress",
+   "default": 0
+  },
+  "count": {
+   "kind": "number",
+   "default": 41,
+   "about": "row 942's likes (green once above 41)"
+  },
+  "top": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the top ten slide out in order"
+  },
+  "wake": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the planner wakes"
+  },
+  "seq": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 plan one: its line, the sweep down the rows, then grey"
+  },
+  "idx": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 plan two: the tree, its line, chosen"
+  },
+  "hops": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 \u2192 3 the dot hops the tree"
+  },
+  "lock": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the latch closes on row 942"
+  },
+  "pass": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 \u2192 2 two likes through the latch in turn"
+  },
+  "done": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 TAPS 2 \u00b7 LIKES +2"
+  },
+  "wait": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 the two likes slide in to wait at the latch"
+  }
+ },
+ "code": {
+  "file": "parts/sqltable/sqltable.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794823000000
+ }
+}
