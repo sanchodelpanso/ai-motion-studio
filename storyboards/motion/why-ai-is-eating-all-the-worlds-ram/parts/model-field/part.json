@@ -1,0 +1,14 @@
+{
+ "$name": "model-field",
+ "about": "An AI model: a wide field of tiny number tiles on a sheet; for every word a copy of the whole field streams off it in a ribbon into the chip.",
+ "size": [480,280],
+ "params": {
+  "cols": {"kind":"number","default":26,"about":"tiles across"},
+  "rows": {"kind":"number","default":14,"about":"tiles along"},
+  "pitch": {"kind":"number","default":17,"about":"tile pitch, mm"},
+  "to": {"kind":"list","default":[420,50,-100],"about":"the chip, from the field’s middle"}
+ },
+ "channels": {"stream":{"kind":"number","default":0,"about":"0 → 1 the first word’s pass, 1 → 2 the next"}},
+ "code": {"file":"parts/model-field/model-field.js"},
+ "made": {"by":"hand","at":1794817433997}
+}

@@ -1,0 +1,14 @@
+{
+ "$name": "numerals",
+ "about": "Big bold condensed figures lying on the paper (sheet A4), printing themselves left to right.",
+ "size": [300,120],
+ "params": {
+  "text": {"kind":"text","default":"3 : 1","about":"the figures"},
+  "size": {"kind":"number","default":90,"about":"their height, mm"},
+  "sub": {"kind":"text","default":"","about":"a small line under them"},
+  "col": {"kind":"text","default":"","about":"their colour"}
+ },
+ "channels": {"on":{"kind":"number","default":1,"about":"printed, 0 → 1"}},
+ "code": {"file":"parts/numerals/numerals.js"},
+ "made": {"by":"hand","at":1794817433997}
+}

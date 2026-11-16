@@ -1,0 +1,15 @@
+{
+ "$name": "hbm-tower",
+ "about": "One tower of HBM, large (sheet C1): a base die and twelve memory dies with through-silicon wires; it opens, turns into a blueprint drawing (cyan wires), glows coral, and one die can crack away.",
+ "size": [60,70],
+ "params": {"s":{"kind":"number","default":60,"about":"its size across, mm"}},
+ "channels": {
+  "open": {"kind":"number","default":0,"about":"the floors lifted apart"},
+  "draw": {"kind":"number","default":0,"about":"the blueprint turn"},
+  "glow": {"kind":"number","default":0,"about":"glowing coral"},
+  "crack": {"kind":"number","default":0,"about":"one die cracked aside"},
+  "up": {"kind":"number","default":1,"about":"risen into place"}
+ },
+ "code": {"file":"parts/hbm-tower/hbm-tower.js"},
+ "made": {"by":"hand","at":1794817433997}
+}

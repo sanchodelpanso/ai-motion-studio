@@ -1,0 +1,17 @@
+{
+ "$name": "laptops",
+ "about": "Little laptops in a row or a field filling row after row, each the memory of one 16 GB laptop.",
+ "size": [800,400],
+ "params": {
+  "max": {"kind":"number","default":18,"about":"how many"},
+  "cols": {"kind":"number","default":18,"about":"across"},
+  "pitch": {"kind":"number","default":46,"about":"apart, mm"},
+  "w": {"kind":"number","default":36,"about":"each one’s width, mm"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":18,"about":"how many stand"},
+  "fade": {"kind":"number","default":0,"about":"the last ones fade, a count from the end"}
+ },
+ "code": {"file":"parts/laptops/laptops.js"},
+ "made": {"by":"hand","at":1794817433997}
+}

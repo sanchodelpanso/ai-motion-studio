@@ -96,6 +96,11 @@ export const TYPES = {
     size: [1600, 200], params: { at: list([[0, 0], [420, 0], [840, 0], [1260, 0]], 'where each bay stands, from the node') },
     channels: { up: num(1, 'risen into place'), ...Object.fromEntries([0, 1, 2, 3].flatMap(i => [[`n${i}`, num(0, `bay ${i}'s counter`)], [`dim${i}`, num(0, `bay ${i} starved`)], [`ask${i}`, num(0, `a coral ? over bay ${i}`)]])) },
   },
+  'ai-chip': { about: 'An AI processor on its package, twice life size, on a low cream stand: two compute dies, the maker’s logo, eight HBM towers hard against them.', size: [300, 250], params: { logo: text('nvidia-logo', 'the logo asset') }, channels: { feed: num(0, 'the towers glow as they feed it'), lift: num(0, 'the front tower rises out of its place'), pale: num(0, 'an unlit model') } },
+  'hbm-tower': { about: "One tower of HBM, large (sheet C1): a base die and twelve memory dies with through-silicon wires; it opens, turns into a blueprint drawing (cyan wires), glows coral, and one die can crack away.", size: [60, 70], params: { s: num(60, 'its size across, mm') }, channels: { open: num(0, 'the floors lifted apart'), draw: num(0, 'the blueprint turn'), glow: num(0, 'glowing coral'), crack: num(0, 'one die cracked aside'), up: num(1, 'risen into place') } },
+  laptops: { about: 'Little laptops in a row or a field filling row after row, each the memory of one 16 GB laptop.', size: [800, 400], params: { max: num(18, 'how many'), cols: num(18, 'across'), pitch: num(46, 'apart, mm'), w: num(36, 'each one’s width, mm') }, channels: { n: num(18, 'how many stand'), fade: num(0, 'the last ones fade, a count from the end') } },
+  'model-field': { about: 'An AI model: a wide field of tiny number tiles on a sheet; for every word a copy of the whole field streams off it in a ribbon into the chip.', size: [480, 280], params: { cols: num(26, 'tiles across'), rows: num(14, 'tiles along'), pitch: num(17, 'tile pitch, mm'), to: list([420, 50, -100], 'the chip, from the field’s middle') }, channels: { stream: num(0, '0 → 1 the first word’s pass, 1 → 2 the next') } },
+  numerals: { about: "Big bold condensed figures lying on the paper (sheet A4), printing themselves left to right.", size: [300, 120], params: { text: text('3 : 1', 'the figures'), size: num(90, 'their height, mm'), sub: text('', 'a small line under them'), col: text('', 'their colour') }, channels: { on: num(1, 'printed, 0 → 1') } },
   label: {
     about: "A label in the sheets' ink style: capitals and a thin line to a dot on the point they name, no box; flat to the screen, the same size in every frame, swinging slowly (the design system's tag, style ink).",
     size: [60, 20], params: { text: text('', 'the words'), sub: text('', 'a smaller line'), to: list([], 'the point, [x, y, z] from the label'), px: num(24, "the capitals' height in frame px"), logo: text('', 'a logo asset before the words'), box: num(0, '1 for the boxed tag') },
@@ -490,6 +495,131 @@ const TAKES = {
       [L, O([450, 60, 150], -5, 31, 1900, 28), 'linear'],
     ]);
     return C.seq('Chapter 3 (The oven and its trays) by hand (scripts/ram-takes.mjs): the wafer and the record, into a die and its buckets, the tray through the oven, the rack of ten and its lanes to the bays.');
+  },
+
+  // Chapter 4 · AI arrives (ai-needs-memory, hbm, three-for-one, two-of-ten). At the right end of the table: the AI chip on
+  // its stand, the model's field of number tiles streaming through it for every word (HELLO, WORLD); one HBM tower lifts
+  // out and opens into a blueprint drawing (12 HIGH, TSV); 288 GB = 18 laptops, a rack of 72 chips = 1,296 laptops.
+  // Back at the rack, a tray turns coral for HBM; a large tower cracks a die; one cobalt tray makes a pair of sticks,
+  // three coral trays make one tower holding the same 24 GB: 3 : 1, the three trays go into it and phones and PCs go
+  // short. Then the real count: two trays of ten turn coral now, a third ghosted for 2027; servers take one more.
+  'ai-needs-memory@ch': () => {
+    const C = chapter('ai'), { T, track, node, L } = C, S9 = 'ai-needs-memory', S10 = 'hbm', S11 = 'three-for-one', S12 = 'two-of-ten';
+    const E = carryAll(C, 'the-wafer@ch');
+    const CH = [1950, 150], MF = [1480, 400], BIG = [1760, 330];
+    node({ id: 'ai-chip', type: 'ai-chip', about: 'The AI chip on its stand.', at: { x: CH[0], z: CH[1], rot: -.2 } });
+    node({ id: 'flag-nvidia', type: 'flag', about: "Nvidia's flag by the chip.", at: { x: CH[0] + 190, z: CH[1] - 70, rot: -.25 }, params: { logo: 'nvidia-logo', w: 96, pin: 120 } });
+    node({ id: 'model', type: 'model-field', about: 'The model: a field of numbers.', at: { x: MF[0], z: MF[1] }, params: { to: [CH[0] - MF[0], 52, CH[1] - MF[1]] } });
+    const word = (w) => w.padEnd(5, ' ').split('');
+    node({ id: 'flap-word', type: 'flap', about: 'The word the chip writes.', at: { x: CH[0] + 210, z: CH[1] + 230, rot: -.25 }, params: { h: 26, readings: ['', 'H', 'HE', 'HEL', 'HELL', 'HELLO', 'W', 'WO', 'WOR', 'WORL', 'WORLD'].map(word) } });
+    node({ id: 'hbm-big', type: 'hbm-tower', about: 'One tower of HBM, lifted out large.', at: { x: BIG[0], z: BIG[1], rot: -.3 }, params: { s: 64 } });
+    node({ id: 'label-12', type: 'label', about: 'Twelve high.', at: { x: BIG[0] - 170, y: 150, z: BIG[1] + 40 }, params: { text: '12 HIGH', to: [130, -40, -20], px: 26 } });
+    node({ id: 'label-tsv', type: 'label', about: 'Through-silicon wires.', at: { x: BIG[0] + 160, y: 190, z: BIG[1] + 30 }, params: { text: 'WIRED THROUGH', sub: 'TSV', to: [-150, -70, -30], px: 24 } });
+    node({ id: 'flap-288', type: 'flap', about: 'One chip’s memory.', at: { x: CH[0] - 40, z: CH[1] - 200, rot: -.2 }, params: { h: 30, readings: [{ t: ['288 GB'], head: 'ONE CHIP' }] } });
+    node({ id: 'laptops-row', type: 'laptops', about: 'Eighteen laptops of 16 GB.', at: { x: 1700, z: 720 }, params: { max: 18, cols: 18, pitch: 38, w: 32 } });
+    node({ id: 'label-16', type: 'label', about: 'Each 16 GB; eighteen of them.', at: { x: 1600, y: 120, z: 830 }, params: { text: '16 GB', sub: '× 18', to: [50, -110, -100], px: 26 } });
+    node({ id: 'laptops-field', type: 'laptops', about: 'A rack’s memory in laptops: 1,296.', at: { x: 1650, z: 520 }, params: { max: 1296, cols: 54, pitch: 16, w: 12 } });
+    node({ id: 'flap-72', type: 'flap', about: 'A rack: 72 chips, 20.7 TB.', at: { x: 1640, z: -560, rot: -.2 }, params: { h: 34, readings: [{ t: ['72', 'CHIPS'], sub: '20.7 TB' }] } });
+    node({ id: 'flap-1296', type: 'flap', about: 'How many laptops a rack is.', at: { x: 2560, z: 1000, rot: -.35 }, params: { h: 34, readings: [{ t: ['1,296'], head: 'LAPTOPS' }] } });
+    // three for one, on the paper in front of the bays
+    const D = { t1: [60, 650], kb: [360, 650], ts: [60, 900], ht: [380, 900], n31: [640, 770] };
+    node({ id: 'tray-1', type: 'tray', about: 'One cobalt tray.', at: { x: D.t1[0], y: 400, z: D.t1[1], a: 0 } });
+    node({ id: 'kit-b', type: 'kit', about: 'What one tray makes: a pair of sticks.', at: { x: D.kb[0], y: 400, z: D.kb[1], rot: .25, a: 0 } });
+    for (let i = 0; i < 3; i++) node({ id: `tray-c${i}`, type: 'tray', about: 'Three coral trays for one tower.', at: { x: D.ts[0], y: 400 + i * 12, z: D.ts[1], a: 0 }, ch: { coral: 1 } });
+    node({ id: 'hbm-3', type: 'hbm-tower', about: 'What three trays make: one tower.', at: { x: D.ht[0] + 20, z: D.ht[1], rot: -.3 }, params: { s: 140 } });
+    node({ id: 'label-1tray', type: 'label', about: 'One tray.', at: { x: D.t1[0] - 220, y: 110, z: D.t1[1] - 20 }, params: { text: '1 TRAY', to: [100, -100, 10], px: 28 } });
+    node({ id: 'label-3trays', type: 'label', about: 'Three trays.', at: { x: D.ts[0] - 230, y: 120, z: D.ts[1] }, params: { text: '3 TRAYS', to: [110, -90, 0], px: 28 } });
+    node({ id: 'flap-gb-a', type: 'flap', about: 'The same memory: 24 GB.', at: { x: D.kb[0] + 150, z: D.kb[1] + 40, rot: -.2 }, params: { h: 22, readings: [{ t: ['24 GB'] }] } });
+    node({ id: 'flap-gb-b', type: 'flap', about: 'The same memory: 24 GB.', at: { x: D.ht[0] + 130, z: D.ht[1] + 40, rot: -.2 }, params: { h: 22, readings: [{ t: ['24 GB'] }] } });
+    node({ id: 'n31', type: 'numerals', about: '3 : 1.', at: { x: D.n31[0], z: D.n31[1], rot: -.08 }, params: { text: '3 : 1', size: 120 } });
+    node({ id: 'flap-ai', type: 'flap', about: 'Trays to HBM: now and next year.', at: { x: 420, z: -110, rot: -.12 }, params: { h: 46, readings: [{ t: ['2', 'OF 10'], head: '2026' }, { t: ['3', 'OF 10'], head: '2027' }] } });
+    node({ id: 'flap-hbm', type: 'flap', about: 'The HBM count at the AI side.', at: { x: 1780, z: 60, rot: -.25 }, params: { h: 34, readings: ['0', '1', '2', '3'].map(v => ({ t: [v], head: 'HBM' })) } });
+
+    // ── SC09: a chip that reads everything ──
+    const tChat = T(S9, 'chatbots'), tGb = T(S9, 'gigabytes'), tSingle = T(S9, 'single'), tAll = T(S9, 'all'), tSo = T(S9, 'so'), tMem = T(S9, 'memory'), tIt = T(S9, 'it');
+    track('wafers', 'eat', [[0, 0], [tChat, 0], [tChat + 3, 3, 'linear'], [L, 12, 'linear']]);
+    track('flag-nvidia', 'up', [[0, 0], [tChat + .6, 0], [tChat + 1.2, 1, 'eout']]);
+    track('model', 'stream', [[0, 0], [tSingle - .1, 0], [T(S9, 'them') + .1, 1, 'linear'], [tSo, 1], [tIt + .1, 2, 'linear']]);
+    track('flap-word', 'i', [[0, 0], [T(S9, 'them'), 0], [T(S9, 'them') + 1, 5, 'linear'], [tIt + .2, 5], [tIt + 1.1, 10, 'linear']]);
+    track('ai-chip', 'feed', [[0, 0], [tMem - .2, 0], [tMem + .4, 1, 'eout'], [C.sceneAt(S10)[0] + 1.6, 1], [C.sceneAt(S10)[0] + 2.4, .2]]);
+    // ── SC10: HBM ──
+    const tHbm = T(S10, 'hbm'), tStack = T(S10, 'stacked'), tWired = T(S10, 'wired'), tOne = T(S10, 'one'), t288 = T(S10, 'eighty-eight'), t18 = T(S10, 'eighteen'), t72 = T(S10, 'seventy-two'), tThose = T(S10, 'those');
+    track('ai-chip', 'lift', [[0, 0], [tHbm - .4, 0], [tHbm + .5, 1, 'eio']]);
+    track('hbm-big', 'up', [[0, 0], [tHbm - .1, 0], [tHbm + .8, 1, 'eout']]);
+    track('hbm-big', 'open', [[0, 0], [tStack - .3, 0], [tStack + 1, 1, 'eio'], [tOne - .1, 1], [tOne + .9, 0, 'eio']]);
+    track('hbm-big', 'draw', [[0, 0], [tStack, 0], [tWired, 1, 'eio'], [tOne + .2, 1], [tOne + 1.1, 0, 'eio']]);
+    track('label-12', 'on', [[0, 0], [T(S10, 'twelve') - .1, 0], [T(S10, 'twelve') + .5, 1, 'eout'], [tOne - .2, 1], [tOne + .3, 0]]);
+    track('label-tsv', 'on', [[0, 0], [tWired - .1, 0], [tWired + .5, 1, 'eout'], [tOne - .2, 1], [tOne + .3, 0]]);
+    track('flap-288', 'on', [[0, 0], [t288 - .3, 0], [t288 + .4, 1, 'eout']]);
+    track('laptops-row', 'n', [[0, 0], [t18 - .2, 0], [t18 + 1, 18, 'linear']]);
+    track('label-16', 'on', [[0, 0], [t18 + .4, 0], [t18 + 1, 1, 'eout'], [t72, 1], [t72 + .5, 0]]);
+    track('laptops-row', 'fade', [[0, 0], [t72 + .2, 0], [t72 + 1.2, 18, 'linear']]);
+    track('laptops-field', 'n', [[0, 0], [t72 + .1, 0], [tThose + 1.2, 1296, 'ein']]);
+    track('flap-72', 'on', [[0, 0], [t72 - .1, 0], [t72 + .5, 1, 'eout']]);
+    track('flap-1296', 'on', [[0, 0], [tThose + .4, 0], [tThose + 1, 1, 'eout']]);
+    // ── SC11: three for one ──
+    const [s11a] = C.sceneAt(S11), tSame = T(S11, 'same'), tGreedy = T(S11, 'greedy'), tRuins = T(S11, 'ruins'), tSame2 = T(S11, 'same', 2), tMem2 = T(S11, 'memory'), tThree = T(S11, 'three'), tTrays = T(S11, 'trays'), tRam = T(S11, 'ram'), tOneW = T(S11, 'one'), tEvery = T(S11, 'every'), tAway = T(S11, 'away'), [s12a] = C.sceneAt(S12);
+    track('lanes', 'b9', [[0, 3], [tSame + .2, 3], [tSame + 1, 4, 'eio'], [tGreedy, 4], [tGreedy + .7, 3, 'eio'], [s12a + .8, 3], [s12a + 1.8, 4, 'eio']]);
+    track('hbm-3', 'up', [[0, 0], [tGreedy - .2, 0], [tGreedy + .6, 1, 'eout']]);
+    track('hbm-3', 'crack', [[0, 0], [tRuins - .1, 0], [tRuins + .7, 1, 'eout']]);
+    const drop = (id, t) => { track(id, 'at.a', [[0, 0], [t - .05, 0], [t, 1]]); track(id, 'at.y', [[0, 400], [t, 400], [t + .45, 0, 'ein']]); };
+    drop('tray-1', tSame2); drop('kit-b', tMem2);
+    for (let i = 0; i < 3; i++) track(`tray-c${i}`, 'coral', [[0, 1]]);
+    for (let i = 0; i < 3; i++) { track(`tray-c${i}`, 'at.a', [[0, 0], [tThree + i * .22 - .05, 0], [tThree + i * .22, 1], [tEvery + .6 + i * .15, 1], [tEvery + 1.1 + i * .15, 0]]); track(`tray-c${i}`, 'at.y', [[0, 400], [tThree + i * .22, 400], [tThree + i * .22 + .45, i * 12, 'ein']]); track(`tray-c${i}`, 'at.x', [[0, D.ts[0]], [tEvery + .1 + i * .15, D.ts[0]], [tEvery + 1.1 + i * .15, D.ht[0] - 20, 'eio']]); track(`tray-c${i}`, 'at.sc', [[0, 1], [tEvery + .3 + i * .15, 1], [tEvery + 1.1 + i * .15, .2, 'ein']]); }
+    track('hbm-3', 'glow', [[0, 0], [tThree, 0], [tThree + .6, .6, 'eout'], [tEvery + 1.2, .6], [tEvery + 1.6, 1, 'eout']]);
+    track('label-1tray', 'on', [[0, 0], [tRam - .4, 0], [tRam + .2, 1, 'eout'], [tEvery, 1], [tEvery + .5, 0]]);
+    track('label-3trays', 'on', [[0, 0], [tTrays - .1, 0], [tTrays + .5, 1, 'eout'], [tEvery, 1], [tEvery + .5, 0]]);
+    track('flap-gb-a', 'on', [[0, 0], [tMem2 + .5, 0], [tMem2 + 1.1, 1, 'eout']]);
+    track('flap-gb-b', 'on', [[0, 0], [tTrays + .3, 0], [tTrays + .9, 1, 'eout']]);
+    track('n31', 'on', [[0, 0], [tOneW - .2, 0], [tOneW + .6, 1, 'linear']]);
+    track('bays', 'dim1', [[0, 0], [tAway - .4, 0], [tAway + .3, .55, 'eio']]);
+    track('bays', 'dim2', [[0, 0], [tAway - .3, 0], [tAway + .4, .55, 'eio'], [s12a + .3, .55], [s12a + 1, 0, 'eio'], [T(S12, 'ordinary') + .2, 0], [T(S12, 'ordinary') + .9, .45, 'eio']]);
+    track('bays', 'ask1', [[0, 0], [tAway - .2, 0], [tAway + .4, 1, 'eout'], [s12a + .3, 1], [s12a + 1, 0]]);
+    track('bays', 'ask2', [[0, 0], [tAway - .1, 0], [tAway + .5, 1, 'eout'], [s12a + .3, 1], [s12a + 1, 0]]);
+    // ── SC12: two of ten (slots 8–9 to HBM; 2 PCs→phones, 5–6 phones→servers; then 4 phones→servers) ──
+    const tTwo = T(S12, 'two'), tTen = T(S12, 'ten'), tHbm2 = T(S12, 'hbm'), tThree2 = T(S12, 'three'), tOrd = T(S12, 'ordinary');
+    track('rack', 'c8', [[0, 0], [tTwo - .1, 0], [tTwo + .7, 1, 'eio']]);
+    track('rack', 'c9', [[0, 0], [tSame, 0], [tSame + .7, 1, 'eio'], [tGreedy, 1], [tGreedy + .6, 0, 'eio'], [tTwo, 0], [tTwo + .8, 1, 'eio']]);
+    track('lanes', 'b8', [[0, 3], [tTwo + .3, 3], [tTwo + 1.3, 4, 'eio']]);
+    track('lanes', 'b2', [[0, 1], [tTen, 1], [tTen + 1, 2, 'eio']]);
+    track('lanes', 'b5', [[0, 2], [tTen + .2, 2], [tTen + 1.2, 3, 'eio']]);
+    track('lanes', 'b6', [[0, 2], [tTen + .3, 2], [tTen + 1.3, 3, 'eio']]);
+    track('lanes', 'b4', [[0, 2], [tOrd - .1, 2], [tOrd + .9, 3, 'eio']]);
+    track('bays', 'n1', [[0, 2], [tTen + .9, 2], [tTen + 1.3, 1, 'linear']]);
+    track('bays', 'n2', [[0, 4], [tHbm2, 4], [tHbm2 + .4, 3, 'linear'], [tOrd + .8, 3], [tOrd + 1.2, 2, 'linear']]);
+    track('bays', 'n3', [[0, 3], [tOrd + .8, 3], [tOrd + 1.2, 4, 'linear']]);
+    track('flap-hbm', 'on', [[0, 0], [tTwo + .6, 0], [tTwo + 1.2, 1, 'eout']]);
+    track('flap-hbm', 'i', [[0, 0], [tTwo + 1, 0], [tTwo + 1.6, 2, 'linear'], [tThree2, 2], [tThree2 + .5, 3, 'linear']]);
+    track('flap-ai', 'on', [[0, 0], [tTen - .2, 0], [tTen + .4, 1, 'eout']]);
+    track('flap-ai', 'i', [[0, 0], [tThree2 - .2, 0], [tThree2 + .7, 1, 'linear']]);
+    track('rack', 'c7', [[0, 0], [tThree2 - .1, 0], [tThree2 + .9, .6, 'eio'], [tThree2 + 1.6, .6], [T(S12, 'and') - .1, 1, 'eio']]);
+    track('rack', 'ghost', [[0, 0], [tThree2 - .1, 0], [tThree2 + .6, 1, 'eio']]);
+
+    // ── the camera ──
+    const chip = [CH[0], 60, CH[1]];
+    track('camera', 'orbit', [
+      [0, E.camera.params.orbit],
+      [tChat + 1.3, O([1820, 70, 260], -12, 26, 1350, 26), 'eio'],
+      [tSingle, O([1800, 60, 280], -12, 27, 1250, 26), 'linear'],
+      [tIt + .6, O([1830, 60, 250], -14, 26, 1100, 26), 'eio'],
+      [tHbm + .9, O([BIG[0], 70, BIG[1]], -16, 15, 560, 26), 'eio'],
+      [tWired + .6, O([BIG[0], 110, BIG[1]], -12, 14, 760, 26), 'eio'],
+      [tOne + 1.4, O(chip, -14, 30, 950, 26), 'eio'],
+      [t18 + .2, O([1950, 50, 420], -12, 30, 1250, 26), 'eio'],
+      [t72 + .8, O([2060, 120, 200], -10, 28, 2350, 28), 'eio'],
+      [tThose + 1.4, O([2060, 120, 220], -9, 29, 2300, 28), 'linear'],
+      [tSame - .3, O([-150, 170, -300], -12, 22, 1600, 26), 'eio'],
+      [tGreedy + .4, O([D.ht[0], 60, D.ht[1] - 40], -14, 22, 800, 26), 'eio'],
+      [tRuins + 1.2, O([D.ht[0], 60, D.ht[1] - 40], -10, 23, 760, 26), 'linear'],
+      [tSame2 + .2, O([300, 40, 780], -8, 36, 1150, 26), 'eio'],
+      [tOneW + .8, O([320, 40, 790], -7, 37, 1130, 26), 'linear'],
+      [tAway + .3, O([300, 80, 300], -8, 32, 2300, 26), 'eio'],
+      [s12a + .9, O([-120, 190, -260], -4, 22, 1700, 26), 'eio'],
+      [tThree2 + 2, O([-110, 190, -250], -3, 23, 1680, 26), 'linear'],
+      [tOrd + .9, O([350, 90, 60], -6, 31, 2350, 26), 'eio'],
+      [L, O([370, 90, 70], -5, 32, 2300, 26), 'linear'],
+    ]);
+    return C.seq('Chapter 4 (AI arrives) by hand (scripts/ram-takes.mjs): the model streaming through the chip, the HBM tower opened as a drawing, 288 GB = 18 laptops, a rack = 1,296; three trays for one; two of ten to HBM.');
   },
 
   // A bench to look at parts on, in the board's own light (never played).

@@ -1,0 +1,46 @@
+{
+ "$name": "ai-needs-memory@ch",
+ "scene": "ai-needs-memory",
+ "length": 63.522,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "carry": {
+  "from": "the-wafer@ch",
+  "ids": ["oven-samsung","oven-hynix","oven-micron","oven-cxmt","racks","plinth","cpu-intel","slab","chart-intel","old-chip","chart-kit","kit","tag","coins-kit","wafers","flap-wafers","label-kit","flap-intel","flap-chip","camera","flag-intel68","core","rows","socket","dip-intel","dip-nec","chiprow","photo-gm","label-grove","label-moore","flap-1985","cpu-386","flap-386","pcs","wave","mk-0","mk-1","mk-2","mk-3","mk-4","mk-5","mk-6","mk-7","mk-8","mk-9","mk-10","mk-11","mk-12","mk-13","mk-14","mk-15","mk-16","share-samsung","share-hynix","share-micron","share-cxmt","flag-cxmt","blueprint","wafer-one","vinyl","label-chips","die","tray-cycle","rack","lanes","bays","flap-rack","flap-month"]
+ },
+ "instances": [
+  {"ch":{},"id":"ai-chip","type":"ai-chip","about":"The AI chip on its stand.","at":{"x":1950,"y":0,"z":150,"rot":-0.2}},
+  {"ch":{},"id":"flag-nvidia","type":"flag","about":"Nvidia's flag by the chip.","at":{"x":2140,"y":0,"z":80,"rot":-0.25},"params":{"logo":"nvidia-logo","w":96,"pin":120}},
+  {"ch":{},"id":"model","type":"model-field","about":"The model: a field of numbers.","at":{"x":1480,"y":0,"z":400},"params":{"to":[470,52,-250]}},
+  {"ch":{},"id":"flap-word","type":"flap","about":"The word the chip writes.","at":{"x":2160,"y":0,"z":380,"rot":-0.25},"params":{"h":26,"readings":[[" "," "," "," "," "],["H"," "," "," "," "],["H","E"," "," "," "],["H","E","L"," "," "],["H","E","L","L"," "],["H","E","L","L","O"],["W"," "," "," "," "],["W","O"," "," "," "],["W","O","R"," "," "],["W","O","R","L"," "],["W","O","R","L","D"]]}},
+  {"ch":{},"id":"hbm-big","type":"hbm-tower","about":"One tower of HBM, lifted out large.","at":{"x":1760,"y":0,"z":330,"rot":-0.3},"params":{"s":64}},
+  {"ch":{},"id":"label-12","type":"label","about":"Twelve high.","at":{"x":1590,"y":150,"z":370},"params":{"text":"12 HIGH","to":[130,-40,-20],"px":26}},
+  {"ch":{},"id":"label-tsv","type":"label","about":"Through-silicon wires.","at":{"x":1920,"y":190,"z":360},"params":{"text":"WIRED THROUGH","sub":"TSV","to":[-150,-70,-30],"px":24}},
+  {"ch":{},"id":"flap-288","type":"flap","about":"One chip’s memory.","at":{"x":1910,"y":0,"z":-50,"rot":-0.2},"params":{"h":30,"readings":[{"t":["288 GB"],"head":"ONE CHIP"}]}},
+  {"ch":{},"id":"laptops-row","type":"laptops","about":"Eighteen laptops of 16 GB.","at":{"x":1700,"y":0,"z":720},"params":{"max":18,"cols":18,"pitch":38,"w":32}},
+  {"ch":{},"id":"label-16","type":"label","about":"Each 16 GB; eighteen of them.","at":{"x":1600,"y":120,"z":830},"params":{"text":"16 GB","sub":"× 18","to":[50,-110,-100],"px":26}},
+  {"ch":{},"id":"laptops-field","type":"laptops","about":"A rack’s memory in laptops: 1,296.","at":{"x":1650,"y":0,"z":520},"params":{"max":1296,"cols":54,"pitch":16,"w":12}},
+  {"ch":{},"id":"flap-72","type":"flap","about":"A rack: 72 chips, 20.7 TB.","at":{"x":1640,"y":0,"z":-560,"rot":-0.2},"params":{"h":34,"readings":[{"t":["72","CHIPS"],"sub":"20.7 TB"}]}},
+  {"ch":{},"id":"flap-1296","type":"flap","about":"How many laptops a rack is.","at":{"x":2560,"y":0,"z":1000,"rot":-0.35},"params":{"h":34,"readings":[{"t":["1,296"],"head":"LAPTOPS"}]}},
+  {"ch":{},"id":"tray-1","type":"tray","about":"One cobalt tray.","at":{"x":60,"y":400,"z":650,"a":0}},
+  {"ch":{},"id":"kit-b","type":"kit","about":"What one tray makes: a pair of sticks.","at":{"x":360,"y":400,"z":650,"rot":0.25,"a":0}},
+  {"ch":{"coral":1},"id":"tray-c0","type":"tray","about":"Three coral trays for one tower.","at":{"x":60,"y":400,"z":900,"a":0}},
+  {"ch":{"coral":1},"id":"tray-c1","type":"tray","about":"Three coral trays for one tower.","at":{"x":60,"y":412,"z":900,"a":0}},
+  {"ch":{"coral":1},"id":"tray-c2","type":"tray","about":"Three coral trays for one tower.","at":{"x":60,"y":424,"z":900,"a":0}},
+  {"ch":{},"id":"hbm-3","type":"hbm-tower","about":"What three trays make: one tower.","at":{"x":400,"y":0,"z":900,"rot":-0.3},"params":{"s":140}},
+  {"ch":{},"id":"label-1tray","type":"label","about":"One tray.","at":{"x":-160,"y":110,"z":630},"params":{"text":"1 TRAY","to":[100,-100,10],"px":28}},
+  {"ch":{},"id":"label-3trays","type":"label","about":"Three trays.","at":{"x":-170,"y":120,"z":900},"params":{"text":"3 TRAYS","to":[110,-90,0],"px":28}},
+  {"ch":{},"id":"flap-gb-a","type":"flap","about":"The same memory: 24 GB.","at":{"x":510,"y":0,"z":690,"rot":-0.2},"params":{"h":22,"readings":[{"t":["24 GB"]}]}},
+  {"ch":{},"id":"flap-gb-b","type":"flap","about":"The same memory: 24 GB.","at":{"x":510,"y":0,"z":940,"rot":-0.2},"params":{"h":22,"readings":[{"t":["24 GB"]}]}},
+  {"ch":{},"id":"n31","type":"numerals","about":"3 : 1.","at":{"x":640,"y":0,"z":770,"rot":-0.08},"params":{"text":"3 : 1","size":120}},
+  {"ch":{},"id":"flap-ai","type":"flap","about":"Trays to HBM: now and next year.","at":{"x":420,"y":0,"z":-110,"rot":-0.12},"params":{"h":46,"readings":[{"t":["2","OF 10"],"head":"2026"},{"t":["3","OF 10"],"head":"2027"}]}},
+  {"ch":{},"id":"flap-hbm","type":"flap","about":"The HBM count at the AI side.","at":{"x":1780,"y":0,"z":60,"rot":-0.25},"params":{"h":34,"readings":[{"t":["0"],"head":"HBM"},{"t":["1"],"head":"HBM"},{"t":["2"],"head":"HBM"},{"t":["3"],"head":"HBM"}]}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1794817474120,
+  "notes": "Chapter 4 (AI arrives) by hand (scripts/ram-takes.mjs): the model streaming through the chip, the HBM tower opened as a drawing, 288 GB = 18 laptops, a rack = 1,296; three trays for one; two of ten to HBM."
+ },
+ "span": ["ai-needs-memory","hbm","three-for-one","two-of-ten"]
+}

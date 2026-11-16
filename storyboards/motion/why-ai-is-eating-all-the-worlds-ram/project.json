@@ -4,9 +4,12 @@
  "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram"}},
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays"]
+  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch"]},
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["lab@world","more-than-ever@ch","memory-company@ch","the-wafer@ch","ai-needs-memory@ch"]
+ },
  "play": {
   "more-than-ever": "more-than-ever@ch",
   "intel-crash": "more-than-ever@ch",
@@ -15,7 +18,11 @@
   "grove-and-moore": "memory-company@ch",
   "three-left": "memory-company@ch",
   "the-wafer": "the-wafer@ch",
-  "the-oven": "the-wafer@ch"
+  "the-oven": "the-wafer@ch",
+  "ai-needs-memory": "ai-needs-memory@ch",
+  "hbm": "ai-needs-memory@ch",
+  "three-for-one": "ai-needs-memory@ch",
+  "two-of-ten": "ai-needs-memory@ch"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

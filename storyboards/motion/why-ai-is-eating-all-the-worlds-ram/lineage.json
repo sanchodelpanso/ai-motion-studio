@@ -3,6 +3,7 @@
  "links": [
   {"id":"generated-3d0409ad","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/more-than-ever@ch","by":"ram-takes.mjs","at":1794816423212,"base":"355d87f7e4d1","mine":"33827f0b409a"},
   {"id":"generated-1d5f49af","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/memory-company@ch","by":"ram-takes.mjs","at":1794816642608,"base":"240589d5b050","mine":"f047eb82b590"},
-  {"id":"generated-6e57fe2f","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/the-wafer@ch","by":"ram-takes.mjs","at":1794817116255,"base":"6cb784f81059","mine":"9909ebf1adc6"}
+  {"id":"generated-6e57fe2f","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/the-wafer@ch","by":"ram-takes.mjs","at":1794817116255,"base":"6cb784f81059","mine":"9909ebf1adc6"},
+  {"id":"generated-de145ecb","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/ai-needs-memory@ch","by":"ram-takes.mjs","at":1794817474127,"base":"a67ad9d01afb","mine":"0804e969e7a5"}
  ]
 }

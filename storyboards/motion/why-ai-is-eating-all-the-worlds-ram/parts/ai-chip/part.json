@@ -1,0 +1,13 @@
+{
+ "$name": "ai-chip",
+ "about": "An AI processor on its package, twice life size, on a low cream stand: two compute dies, the maker’s logo, eight HBM towers hard against them.",
+ "size": [300,250],
+ "params": {"logo":{"kind":"text","default":"nvidia-logo","about":"the logo asset"}},
+ "channels": {
+  "feed": {"kind":"number","default":0,"about":"the towers glow as they feed it"},
+  "lift": {"kind":"number","default":0,"about":"the front tower rises out of its place"},
+  "pale": {"kind":"number","default":0,"about":"an unlit model"}
+ },
+ "code": {"file":"parts/ai-chip/ai-chip.js"},
+ "made": {"by":"hand","at":1794817433997}
+}
