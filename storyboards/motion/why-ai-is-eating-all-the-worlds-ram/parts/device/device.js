@@ -1,8 +1,9 @@
 // An everyday device opened like a model kit, its memory chips lit cobalt from within (it-is-in-everything, fewer-pcs):
 // params.kind 'laptop' (its keyboard deck lifted off beside it: the board, two memory chips and, with params.cpu, the
-// processor with that logo), 'phone' (its back off beside it), 'console' (a handheld console, Switch-like: a tablet with
-// two side controllers, its back off), 'xbox' (a tall black box, its side off), 'gpu' (a graphics card, eight memory
-// chips round its processor). params.logo a brand logo printed on it. Channels: open (the cover lifted off, 0 → 1),
+// processor with that logo), 'phone' (its back off beside it), 'console' (the Switch 2: a tablet between two Joy-Con 2s,
+// its screen panel lifted off), 'xbox' (the Series X: a tall black tower, its side panel off), 'gpu' (a graphics card,
+// eight memory chips round its processor). Memory shows as sheet B2 draws it: chips in a dark socket with a raised
+// frame and a rim that lights cobalt. params.logo a brand logo printed on it. Channels: open (the cover lifted off, 0 → 1),
 // glow (its memory chips lit, 0 → 1).
 function chipGlow(w, d, k = 1.8) {
   const g = new THREE.Group(), c = DS.box(w, 1.2, d, 'chip', { bevel: .2 }); g.add(c);
@@ -13,6 +14,18 @@ function chipGlow(w, d, k = 1.8) {
 function build(p) {
   const kind = String(p.kind || 'laptop'), o = new THREE.Group(), g = DS.named(new THREE.Group(), `device-${kind}`); o.add(g);
   const glows = [], add = (x) => { glows.push(x.userData.m); return x; };
+  // a memory socket as sheet B2 draws one (2026-11-16): a dark well with n chips, a raised frame round it, a rim inside
+  // the frame that lights cobalt with the memory; lying flat, its foot on y = 0
+  const socket = (sw, sd, n = 1, frameLook = '#5a5855') => {
+    const k = new THREE.Group(), well = DS.box(sw, .8, sd, '#121212', { bevel: .2 }); k.add(well);
+    for (const [w2, d2, x2, z2] of [[sw + 9, 3, 0, -sd / 2 - 3.5], [sw + 9, 3, 0, sd / 2 + 3.5], [3, sd + 4, -sw / 2 - 3.5, 0], [3, sd + 4, sw / 2 + 3.5, 0]]) { const f = DS.box(w2, 2.6, d2, frameLook, { bevel: .6 }); f.position.set(x2, 0, z2); k.add(f); }
+    const cw = n > 1 ? (sw - 4 * (n + 1)) / n : sw * .7;
+    for (let i = 0; i < n; i++) { const c = add(chipGlow(cw, sd * .72, 1.08)); c.position.set(n > 1 ? -sw / 2 + 4 + cw / 2 + i * (cw + 4) : 0, .8, 0); k.add(c); }
+    const rimM = new THREE.MeshBasicMaterial({ color: DS.color('memory'), transparent: true, opacity: 0, depthWrite: false }); glows.push(rimM);
+    for (const [w2, d2, x2, z2] of [[sw + 2, 1.2, 0, -sd / 2 - .6], [sw + 2, 1.2, 0, sd / 2 + .6], [1.2, sd, -sw / 2 - .6, 0], [1.2, sd, sw / 2 + .6, 0]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w2, 1.2, d2), rimM); r.position.set(x2, 2, z2); k.add(r); }
+    return k;
+  };
+  const matte = (c, rough = .66) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: .05 });
   let cover = null, coverRest = null, coverOpen = null;
   const id = String(p.logo || ''), cpuId = String(p.cpu || '');
   const logoPrint = (w, d, tint) => { const m = DS.print(w, d, (c, cw, cd) => { DS.logo(c, id, 0, 0, cw, cd, tint ? { tint } : undefined); }, { ppu: 12, state: { r: '' } }); m.userData.logoId = id; return m; };
@@ -57,30 +70,66 @@ function build(p) {
     // (2026-11-16, sheet B2's phone) a graphite slab lying on its face, its back off: two memory sockets side by side,
     // each a dark recess with its chip, its rim lit when the memory glows
     const PW = 160, PD = 78, PT = 8, body = DS.rbox(PW, PT, PD, '#3d3c3a', { r: 14, bevel: 2 }); g.add(body);
-    for (const sx of [-1, 1]) {
-      const sw = 40, sd = 46, cxs = sx * 25, well = DS.box(sw, .8, sd, '#121212', { bevel: .2 }); well.position.set(cxs, PT - .2, 0); g.add(well);
-      // the socket's raised frame
-      for (const [w2, d2, x2, z2] of [[sw + 9, 3, 0, -sd / 2 - 3.5], [sw + 9, 3, 0, sd / 2 + 3.5], [3, sd + 4, -sw / 2 - 3.5, 0], [3, sd + 4, sw / 2 + 3.5, 0]]) {
-        const f = DS.box(w2, 2.6, d2, '#5a5855', { bevel: .6 }); f.position.set(cxs + x2, PT - .2, z2); g.add(f);
-      }
-      const c = add(chipGlow(sw * .7, sd * .72, 1.08)); c.position.set(cxs, PT + .6, 0); g.add(c);
-      const rimM = new THREE.MeshBasicMaterial({ color: DS.color('memory'), transparent: true, opacity: 0, depthWrite: false }); glows.push(rimM);
-      for (const [w2, d2, x2, z2] of [[sw + 2, 1.2, 0, -sd / 2 - .6], [sw + 2, 1.2, 0, sd / 2 + .6], [1.2, sd, -sw / 2 - .6, 0], [1.2, sd, sw / 2 + .6, 0]]) {
-        const r = new THREE.Mesh(new THREE.BoxGeometry(w2, 1.2, d2), rimM); r.position.set(cxs + x2, PT + 1.8, z2); g.add(r);
-      }
-    }
+    for (const sx of [-1, 1]) { const k = socket(40, 46); k.position.set(sx * 25, PT - .2, 0); g.add(k); }
     cover = DS.rbox(PW - 4, 3, PD - 4, '#4a4946', { r: 12, bevel: 1 }); coverRest = [0, PT + 2.6, 0, 0]; coverOpen = [0, 0, 120, -.2]; g.add(cover);
   } else if (kind === 'console') {
-    const tab = DS.rbox(230, 14, 120, 'graphite.800', { r: 12 }); g.add(tab);
-    for (const s of [-1, 1]) { const jc = DS.rbox(40, 16, 120, s < 0 ? '#3e5c8a' : '#4a4f57', { r: 14 }); jc.position.x = s * 138; g.add(jc); }
-    const scr = new THREE.Mesh(new THREE.PlaneGeometry(200, 104).rotateX(-Math.PI / 2), DS.mat('#0d0f12', { material: 'glass', opacity: 1 })); scr.position.y = 14.2; g.add(scr);
-    const c = add(chipGlow(22, 18)); c.position.set(0, 14.6, 0); g.add(c);
-    cover = DS.rbox(226, 3, 116, 'graphite.600', { r: 12 }); coverRest = [0, 14.4, 0, 0]; coverOpen = [0, 0, 170, .25]; g.add(cover);
+    // (2026-11-16, sheet B2's finish) the Switch 2 as a model kit: a matte black tablet between two Joy-Con 2s (matte
+    // black, rounded outside, a thin blue / red strip on each inner rail, a stick and four buttons each, minus / plus,
+    // capture / home); its glass screen panel is what lifts off, to show the board and its memory socket
+    const TW = 204, TD = 116, TT = 9, JW = 34, top = TT + 7, body = matte('#25262a');
+    const tab = DS.rbox(TW, TT, TD, body, { r: 8, bevel: 1.4 }); g.add(tab);
+    const board = DS.box(TW * .82, 1.4, TD * .74, 'board', { bevel: .3 }); board.position.set(0, TT, 0); g.add(board);
+    const k = socket(74, 36, 2, '#3b3c40'); k.position.set(-10, TT + 1.4, -4); g.add(k);
+    const proc = DS.box(30, 2.2, 30, 'alu', { bevel: .5 }); proc.position.set(52, TT + 1.4, 4); g.add(proc);
+    const jcShape = (s) => { const sh = new THREE.Shape(), x0 = -JW / 2, x1 = JW / 2, z0 = -TD / 2, z1 = TD / 2, ro = 17, ri = 2.5, rL = s < 0 ? ro : ri, rR = s < 0 ? ri : ro;
+      sh.moveTo(x0 + rL, z0); sh.lineTo(x1 - rR, z0); sh.quadraticCurveTo(x1, z0, x1, z0 + rR); sh.lineTo(x1, z1 - rR); sh.quadraticCurveTo(x1, z1, x1 - rR, z1);
+      sh.lineTo(x0 + rL, z1); sh.quadraticCurveTo(x0, z1, x0, z1 - rL); sh.lineTo(x0, z0 + rL); sh.quadraticCurveTo(x0, z0, x0 + rL, z0); return sh; };
+    const dark = matte('#121315', .5);
+    for (const s of [-1, 1]) {
+      const jg = new THREE.Group(); jg.position.x = s * (TW / 2 + JW / 2 + 3); g.add(jg);
+      const geo = new THREE.ExtrudeGeometry(jcShape(s), { depth: top - 3, bevelEnabled: true, bevelThickness: 1.5, bevelSize: 1.5, bevelSegments: 3, curveSegments: 10 }); geo.rotateX(Math.PI / 2); geo.translate(0, top - 1.5, 0);
+      const jc = new THREE.Mesh(geo, matte('#2c2d32', .62)); jc.castShadow = jc.receiveShadow = true; jg.add(jc);
+      const strip = DS.box(2.6, top - .4, TD - 14, matte(s < 0 ? '#3fb5e8' : '#ec4a3f', .5), { bevel: .4 }); strip.position.set(-s * (JW / 2 + 1.5), .4, 0); jg.add(strip);
+      // the stick (upper on the left, lower on the right) and the four buttons opposite it
+      const sz = s < 0 ? -TD * .2 : TD * .14, bz = s < 0 ? TD * .14 : -TD * .2;
+      const ring = DS.cyl(10.5, 1.2, dark, { seg: 28 }); ring.position.set(0, top, sz); jg.add(ring);
+      const stick = DS.cyl(8.6, 6, matte('#18191c', .55), { seg: 28, top: 8 }); stick.position.set(0, top + .6, sz); jg.add(stick);
+      const cap = DS.cyl(7.4, .8, matte('#2a2b30', .8), { seg: 28 }); cap.position.set(0, top + 6.4, sz); jg.add(cap);
+      for (const [dx, dz] of [[0, -7.5], [7.5, 0], [0, 7.5], [-7.5, 0]]) { const b = DS.cyl(3.4, 2.4, dark, { seg: 18 }); b.position.set(dx, top, bz + dz); jg.add(b); }
+      // minus / plus near the top, capture / home below the buttons
+      if (s < 0) { const mn = DS.box(6, 1.6, 1.8, dark, { bevel: .3 }); mn.position.set(JW * .18, top, -TD * .42); jg.add(mn); const cap2 = DS.box(5, 1.6, 5, dark, { bevel: .8 }); cap2.position.set(JW * .12, top, TD * .36); jg.add(cap2); }
+      else { for (const [w2, d2] of [[6, 1.8], [1.8, 6]]) { const pl = DS.box(w2, 1.6, d2, dark, { bevel: .3 }); pl.position.set(-JW * .18, top, -TD * .42); jg.add(pl); } const home = DS.cyl(3, 1.6, dark, { seg: 18 }); home.position.set(-JW * .12, top, TD * .36); jg.add(home); }
+    }
+    // the glass screen panel: black glass, a slim bezel round the dark screen
+    cover = new THREE.Group(); coverRest = [0, TT + 4.6, 0, 0]; coverOpen = [0, 0, 170, .25]; g.add(cover);
+    const glassM = new THREE.MeshStandardMaterial({ color: '#0b0c0e', roughness: .14, metalness: .2 }); glassM.userData.env = 1.2;
+    const pane = DS.rbox(TW - 4, 2.4, TD - 4, glassM, { r: 7, bevel: .8 }); cover.add(pane);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(TW - 26, TD - 18).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#13151a', roughness: .06, metalness: .15 })); scr.position.y = 2.45; cover.add(scr);
   } else if (kind === 'xbox') {
-    const box = DS.rbox(150, 300, 150, 'graphite.900', { r: 8 }); g.add(box);
-    const vent = new THREE.Mesh(new THREE.CylinderGeometry(60, 60, 1, 48), DS.mat('#0a0a0b')); vent.position.y = 300.6; g.add(vent);
-    for (let i = 0; i < 4; i++) { const c = add(chipGlow(18, 18)); c.rotation.z = Math.PI / 2; c.position.set(76, 120 + i * 30, -30 + (i % 2) * 40); g.add(c); }
-    cover = DS.box(4, 290, 144, 'graphite.800', { bevel: 1 }); coverRest = [77, 4, 0, 0]; coverOpen = [190, 0, 30, -.5]; g.add(cover);
+    // (2026-11-16, sheet B2's finish) the Series X: a matte black tower with eased edges on a round foot, its top a
+    // shallow dish of vent holes with the green glow inside, the round Xbox button and the disc slot on its front; its
+    // side panel is what lifts off, to show the board and its memory sockets
+    const XW = 150, XH = 300, F = 6, body = matte('#1f2023', .7);
+    const foot = DS.cyl(54, F, '#0f1011', { seg: 40 }); g.add(foot);
+    const box = DS.rbox(XW, XH - F, XW, body, { r: 10, bevel: 2.6 }); box.position.y = F; g.add(box);
+    const dish = DS.cyl(66, 1.4, '#0c0c0d', { seg: 48 }); dish.position.y = XH - .6; g.add(dish);
+    const vent = DS.print(128, 128, (c, w, d) => {
+      const R = w / 2, gr = c.createRadialGradient(R, R, 2, R, R, R); gr.addColorStop(0, '#5fbf54'); gr.addColorStop(.55, '#2f7a33'); gr.addColorStop(1, '#0e2412');
+      c.save(); c.beginPath(); c.arc(R, R, R, 0, 6.283); c.clip(); c.fillStyle = '#0b0c0c'; c.fillRect(0, 0, w, d);
+      c.fillStyle = gr; const p = 6.2;
+      for (let y = p / 2, j = 0; y < d; y += p * .87, j++) for (let x = (j % 2 ? p : p / 2); x < w; x += p) { c.beginPath(); c.arc(x, y, p * .36, 0, 6.283); c.fill(); }
+      c.restore();
+    }, { ppu: 8, lit: false }); vent.position.y = XH + .9; g.add(vent);
+    // the front (+z): the round Xbox button near the top, the disc slot, a port and the pairing button low down
+    const btn = DS.cyl(8, 2, matte('#26272b', .5), { seg: 28 }); btn.rotation.x = Math.PI / 2; btn.position.set(XW * .3, XH - 34, XW / 2 + 1); g.add(btn);
+    const glyph = DS.printFront(10, 10, (c, w, d) => { c.strokeStyle = '#e9e9e9'; c.lineWidth = 1.1; c.beginPath(); c.arc(w / 2, d / 2, w * .38, 0, 6.283); c.stroke(); c.beginPath(); c.moveTo(w * .3, d * .3); c.lineTo(w * .7, d * .7); c.moveTo(w * .7, d * .3); c.lineTo(w * .3, d * .7); c.stroke(); }, { ppu: 16, lit: false }); glyph.position.set(XW * .3, XH - 34, XW / 2 + 3.1); g.add(glyph);
+    const slot = DS.box(3, 150, 1.2, '#050506', { bevel: .3 }); slot.position.set(-XW * .3, 80, XW / 2 + .4); g.add(slot);
+    const usb = DS.box(9, 4, 1.2, '#050506', { bevel: .3 }); usb.position.set(XW * .3, 26, XW / 2 + .4); g.add(usb);
+    const pair = DS.cyl(2.6, 1.6, '#2c2d31', { seg: 16 }); pair.rotation.x = Math.PI / 2; pair.position.set(XW * .3, 40, XW / 2 + .8); g.add(pair);
+    // the side (+x): a board on the inner wall and its memory in two sockets, facing out
+    const board = DS.box(1.6, 250, 128, 'board', { bevel: .3 }); board.position.set(XW / 2 + .8, 26, 0); g.add(board);
+    for (const [y, z] of [[110, -24], [190, 24]]) { const k = socket(70, 34, 2, '#3b3c40'); k.rotation.z = -Math.PI / 2; k.position.set(XW / 2 + 1.6, y, z); g.add(k); }
+    cover = DS.rbox(5, XH - 22, XW - 12, body, { r: 2, bevel: 1 }); coverRest = [XW / 2 + 6, F + 8, 0, 0]; coverOpen = [190, 0, 30, -.5]; g.add(cover);
   } else {
     const card = DS.pcb(240, 2, 110, { role: 'board' }); g.add(card);
     const gpu = DS.box(50, 3, 50, 'alu', { bevel: .6 }); gpu.position.set(-20, 2, 0); g.add(gpu);
