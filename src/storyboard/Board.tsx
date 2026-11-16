@@ -1,8 +1,8 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, Camera as CameraIcon, Sparkles, Zap, Lightbulb, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
+import { Aperture, BookOpen, Camera as CameraIcon, Lightbulb, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
-import { engineTip, useBlenderFrame, type BlenderEngine } from './BlenderFrame.tsx';
+import { BlenderMenu, useBlenderFrame, type BlenderEngine } from './BlenderFrame.tsx';
 import { takeClock, visualTime } from './voice-timing.ts';
 import { narrationJob } from '../voice/api.ts';
 import { dubSpokenWhole, dubbedBoard, sameMoment } from './dub.ts';
@@ -1110,10 +1110,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           aria-label={tr('Camera')} data-tooltip={graphBased ? tr('Camera: the scene’s camera from outside, its path and moves, beside what it sees; its moves on a timeline to comment on (C)') : tr('This video has no motion graph: it was made before videos were planned as graphs')}>
           <CameraIcon />
         </button>
-        {(['cycles', 'eevee'] as const).map(e => <button key={e} type="button" className="panel-toggle head-icon" aria-busy={blenderFrame.busy === e} disabled={!take3d || !!blenderFrame.busy} onClick={() => renderFrame(e)}
-          aria-label={e === 'cycles' ? tr('Render in Cycles') : tr('Render in EEVEE')} data-tooltip={take3d ? engineTip(e, blenderFrame.busy) : tr('The scene at the playhead plays no 3D take: only a 3D take renders in Blender')}>
-          {e === 'cycles' ? <Sparkles /> : <Zap />}
-        </button>)}
+        <BlenderMenu busy={blenderFrame.busy} onRender={renderFrame} disabledWhy={take3d ? undefined : tr('The scene at the playhead plays no 3D take: only a 3D take renders in Blender')} />
         {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
           icon={<BookOpen />} />}
         <LookChip iconOnly doc={doc} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />

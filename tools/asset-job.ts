@@ -13,7 +13,7 @@ import {
   type AssetChange, type AssetDone, type AssetEngine, type AssetFindRequest, type AssetJob, type AssetJobKind, type AssetProposeRequest, type AssetStatus, type AssetVectorRequest,
 } from '../src/storyboard/assets.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { ASSET_FORMATS, ASSET_ID, ASSET_KINDS, ASSET_STATUSES, BOARD_NAME, type AssetCandidate, type AssetClip, type AssetFile, type AssetHow, type StoryAsset, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { ASSET_FORMATS, ASSET_ID, ASSET_KINDS, ASSET_STATUSES, BOARD_NAME, MAX_ASSET_FOLDER_CHARS, MAX_ASSET_FOLDERS, type AssetCandidate, type AssetClip, type AssetFile, type AssetHow, type StoryAsset, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { fetchPicture, hasAlpha, pictureType, searchCandidates, webCandidates, type Fetcher } from './asset-sources.ts';
 import { hold } from './busy.ts';
 import { imageSize } from './image-store.ts';
@@ -129,8 +129,26 @@ export async function changeAssets(board: string, change: AssetChange): Promise<
     if (!d) throw fail(404, 'The storyboard is gone.');
     const scenes = new Set(d.scenes.map(s => s.id));
     let assets = [...(d.assets ?? [])];
+    // Folders first, so an asset can be moved into one made in the same change.
+    let folders = [...(d.assetFolders ?? [])];
+    const folderName = (v: unknown) => { const f = clip(v, MAX_ASSET_FOLDER_CHARS); if (!f) throw fail(400, 'A folder needs a name.'); return f; };
+    const known = (f: string) => { if (!folders.includes(f)) throw fail(404, `There is no folder "${f}".`); return f; };
+    for (const v of change.folders?.add ?? []) { const f = folderName(v); if (!folders.includes(f)) folders.push(f); }
+    for (const r of change.folders?.rename ?? []) {
+      const from = known(folderName(r?.from)), to = folderName(r?.to);
+      if (to !== from && folders.includes(to)) throw fail(409, `There is a folder "${to}" already.`);
+      folders = folders.map(f => f === from ? to : f);
+      assets = assets.map(a => a.folder === from ? { ...a, folder: to } : a);
+    }
+    for (const v of change.folders?.remove ?? []) {
+      const f = known(folderName(v));
+      folders = folders.filter(x => x !== f);
+      assets = assets.map(a => { if (a.folder !== f) return a; const { folder: _f, ...rest } = a; return rest; });
+    }
+    if (folders.length > MAX_ASSET_FOLDERS) throw fail(400, `At most ${MAX_ASSET_FOLDERS} folders.`);
+    const into = (v: unknown) => v === '' || v === null ? undefined : known(folderName(v));
     for (const [id, c] of Object.entries(change.change ?? {})) {
-      const a = assetOf(d, id);
+      const a = assets.find(x => x.id === id) ?? assetOf(d, id);
       if (c.kind !== undefined && !ASSET_KINDS.includes(c.kind)) throw fail(400, `kind is one of ${ASSET_KINDS.join(', ')}.`);
       if (c.format !== undefined && !ASSET_FORMATS.includes(c.format)) throw fail(400, `format is one of ${ASSET_FORMATS.join(', ')}.`);
       if (c.status !== undefined && !ASSET_STATUSES.includes(c.status)) throw fail(400, `status is one of ${ASSET_STATUSES.join(', ')}.`);
@@ -142,6 +160,7 @@ export async function changeAssets(board: string, change: AssetChange): Promise<
         ...(c.scenes !== undefined && { scenes: [...new Set((Array.isArray(c.scenes) ? c.scenes : []).filter(s => typeof s === 'string' && scenes.has(s)))] }),
       };
       for (const k of ['subject', 'website'] as const) if (c[k] !== undefined) { const v = clip(c[k], 120); if (v) next[k] = v; else delete next[k]; }
+      if (c.folder !== undefined) { const f = into(c.folder); if (f) next.folder = f; else delete next.folder; }
       assets = assets.map(x => x.id === id ? next : x);
     }
     for (const id of change.remove ?? []) {
@@ -153,14 +172,15 @@ export async function changeAssets(board: string, change: AssetChange): Promise<
       const r = change.add, name = clip(r.name, 80);
       if (!name) throw fail(400, 'An asset needs a name.');
       if (!ASSET_KINDS.includes(r.kind)) throw fail(400, `kind is one of ${ASSET_KINDS.join(', ')}.`);
-      const subject = clip(r.subject, 120), website = clip(r.website, 120);
+      const subject = clip(r.subject, 120), website = clip(r.website, 120), folder = r.folder === undefined ? undefined : into(r.folder);
       assets.push({
         id: assetId(name, new Set(assets.map(a => a.id))), name, kind: r.kind, description: clip(r.description, 400) || name,
         scenes: (r.scenes ?? []).filter(s => scenes.has(s)), format: ASSET_FORMATS.includes(r.format!) ? r.format! : defaultFormat(r.kind),
-        query: clip(r.query, 160) || name, ...(subject && { subject }), ...(website && { website }), status: 'accepted', by: 'creator', at: Date.now(),
+        query: clip(r.query, 160) || name, ...(subject && { subject }), ...(website && { website }), ...(folder && { folder }), status: 'accepted', by: 'creator', at: Date.now(),
       });
     }
-    return { ...d, assets };
+    const { assetFolders: _old, ...rest } = d;
+    return { ...rest, assets, ...(folders.length && { assetFolders: folders }) };
   });
   await removeFiles(board, gone).catch(() => undefined);
   return doc;

@@ -2604,6 +2604,27 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .asset-candidate figcaption { display: grid; gap: 3px; min-width: 0; }
 .asset-candidate-title { font-size: var(--text-caption); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .asset-candidate .quiet { justify-self: start; }
+/* The folders row over the grid: one fixed-height line; pictures dropped anywhere on the panel upload into the folder shown. */
+.asset-folders { display: flex; align-items: center; gap: 10px; height: 40px; min-width: 0; }
+.asset-folder-list { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.asset-folder-list::-webkit-scrollbar { display: none; }
+.asset-folder { display: inline-flex; align-items: center; flex: none; height: 30px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--soft); }
+.asset-folder.on { border-color: var(--cyan); color: var(--text); background: color-mix(in oklab, var(--cyan) 10%, var(--ground)); }
+.asset-folder.over { border-color: var(--cyan); border-style: dashed; background: color-mix(in oklab, var(--cyan) 20%, var(--ground)); }
+.asset-folder-pick { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; border: 0; background: none; color: inherit; font: var(--text-caption) var(--display); white-space: nowrap; cursor: pointer; }
+.asset-folder-pick svg { width: 13px; height: 13px; flex: none; }
+.asset-folder-n { font-family: var(--mono); font-size: var(--text-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.asset-folder-x { display: grid; place-items: center; width: 20px; height: 20px; margin-right: 4px; padding: 0; border: 0; border-radius: 5px; background: none; color: var(--muted); cursor: pointer; opacity: 0; }
+.asset-folder:hover .asset-folder-x { opacity: 1; }
+.asset-folder-x:hover:not(:disabled) { color: var(--err); background: var(--panel2); }
+.asset-folder-x svg { width: 12px; height: 12px; }
+.assets-panel input.asset-folder-input { width: 150px; height: 100%; padding: 0 9px; border: 0; background: none; font: var(--text-caption) var(--display); }
+.asset-folders-progress { flex: none; min-width: 0; margin: 0; white-space: nowrap; }
+.sb .asset-upload { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 7px 14px; }
+.asset-upload svg { width: 15px; height: 15px; }
+.asset-tile[draggable="true"] { cursor: grab; }
+.assets-panel.dropping { outline: 2px dashed var(--cyan); outline-offset: 6px; border-radius: 12px; }
+.sb .badge .badge-icon { width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; }
 .assets-add { padding: 14px; border: 1px dashed var(--line); border-radius: 10px; }
 
 @media (max-width: 980px) {
@@ -4032,6 +4053,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .direction-menu-panel .direction-tool { width: 100%; justify-content: flex-start; border-color: transparent; background: none; }
 .sb .direction-menu-panel .direction-tool:hover { background: color-mix(in oklab, var(--text) 6%, transparent); }
 .sb .direction-menu-panel .direction-tool .sec-count { margin-left: auto; }
+.sb .head-icon svg.chev { width: 11px; height: 11px; opacity: .7; }
+.sb .direction-menu-panel .direction-tool small { margin-left: auto; padding-left: 14px; color: var(--faint); font-size: var(--text-label); }
+.sb .direction-menu-panel .direction-tool:disabled { opacity: .45; cursor: default; }
 .sb .scene-more > summary { padding: 0 10px; }
 .sb .scene-more .direction-menu-panel { min-width: 230px; }
 .sb .scene-more .menu-check { width: 14px; color: var(--cyan); }

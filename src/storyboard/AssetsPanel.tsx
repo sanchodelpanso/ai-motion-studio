@@ -3,8 +3,8 @@
 // the script; the creator accepts or rejects each; a model finds a picture for every accepted one among free sources
 // (and the web, with Claude) and keeps it in the project; a logo is finished as an SVG (redrawn by a model) or a PNG
 // cut out of its background here. Ready assets are drawn in the 2D look with pic() (src/storyboard/assets.ts).
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Check, Code, Download, Loader2, MessageSquare, PenTool, Scissors, Search, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { Check, Code, Download, Folder, FolderPlus, ImagePlus, Loader2, MessageSquare, PenTool, Scissors, Search, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { chatInsert, onOpenAsset } from '../chat/context.ts';
 import { Overlay, useModalFocus } from './LookPicker.tsx';
@@ -12,9 +12,9 @@ import { assetRef } from '../chat/refs.ts';
 import { andSpend } from '../agents/spend.ts';
 import { assetsApi } from './api.ts';
 import { cutOutBackground, type CutMode, type CutOut } from './asset-image.ts';
-import { MAX_ASK_CHARS, needsFinish, type AssetChange, type AssetStatus } from './assets.ts';
+import { MAX_ASK_CHARS, MAX_ASSET_BYTES, needsFinish, type AssetChange, type AssetStatus } from './assets.ts';
 import { EngineNote, store, useEngine, type EngineChoice } from './engine.tsx';
-import { ASSET_FORMATS, ASSET_KINDS, pad2, type AssetCandidate, type AssetFile, type AssetFormat, type AssetKind, type StoryAsset, type StoryboardDoc } from './types.ts';
+import { ASSET_FORMATS, ASSET_KINDS, MAX_ASSET_FOLDER_CHARS, pad2, type AssetCandidate, type AssetFile, type AssetFormat, type AssetKind, type StoryAsset, type StoryboardDoc } from './types.ts';
 
 const KIND_LABEL: Record<AssetKind, string> = { logo: 'Logo', photo: 'Photo', icon: 'Icon', screenshot: 'Screenshot', illustration: 'Illustration', other: 'Other' };
 const FORMAT_LABEL: Record<AssetFormat, string> = { svg: 'SVG or transparent PNG', png: 'PNG', jpg: 'Photo (JPEG)' };
@@ -24,6 +24,18 @@ const SOURCE_LABEL: Record<AssetCandidate['source'], string> = { simpleicons: 'S
 const MIME_LABEL: Record<AssetFile['mime'], string> = { 'image/svg+xml': 'SVG', 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/webp': 'WebP' };
 const MIME_EXT: Record<AssetFile['mime'], string> = { 'image/svg+xml': 'svg', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 const BACKDROP_KEY = 'cs-motion.storyboard.asset-backdrop';
+const FOLDER_KEY = 'cs-motion.storyboard.asset-folder';
+/** What the creator can upload: the files pic() draws. */
+const PICTURE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+const PICTURE_ACCEPT = 'image/png,image/jpeg,image/webp,image/svg+xml,.svg';
+/** A tile dragged onto a folder. */
+const DRAG_TYPE = 'application/x-studio-asset';
+/** Which assets the grid shows: every one, the ones in no folder, or one folder's. */
+type FolderView = { all: true } | { all?: false; folder: string | null };
+const ALL: FolderView = { all: true };
+/** An uploaded file's name as an asset's: "nyse_floor-1987.jpg" → "nyse floor 1987". */
+const nameOf = (file: File) => file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Picture';
+const isPicture = (file: File) => PICTURE_TYPES.includes(file.type) || /\.svg$/i.test(file.name);
 
 function howLabel(f: AssetFile): string {
   const by = f.engine ? ` ${tr('by')} ${f.engine}${f.model ? ` ${f.model}` : ''}` : '';
@@ -50,13 +62,17 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 /** An asset's words, kind and format, and the scenes it is meant for, changed by hand. */
 function AssetEditor({ doc, asset, onSave, onCancel }: { doc: StoryboardDoc; asset: StoryAsset; onSave(change: NonNullable<AssetChange['change']>[string]): void; onCancel(): void }) {
-  const [v, setV] = useState({ name: asset.name, kind: asset.kind, format: asset.format, subject: asset.subject ?? '', website: asset.website ?? '', description: asset.description, query: asset.query, scenes: asset.scenes });
+  const [v, setV] = useState({ name: asset.name, kind: asset.kind, format: asset.format, subject: asset.subject ?? '', website: asset.website ?? '', description: asset.description, query: asset.query, scenes: asset.scenes, folder: asset.folder ?? '' });
   const set = <K extends keyof typeof v>(k: K) => (value: (typeof v)[K]) => setV(cur => ({ ...cur, [k]: value }));
   return <form className="asset-editor" onSubmit={e => { e.preventDefault(); onSave(v); }}>
     <div className="asset-editor-row">
       <Field label={tr('Name')}><input value={v.name} maxLength={80} required onChange={e => set('name')(e.target.value)} /></Field>
       <Field label={tr('Kind')}><select value={v.kind} onChange={e => set('kind')(e.target.value as AssetKind)}>{ASSET_KINDS.map(k => <option key={k} value={k}>{tr(KIND_LABEL[k])}</option>)}</select></Field>
       <Field label={tr('Wanted as')}><select value={v.format} onChange={e => set('format')(e.target.value as AssetFormat)}>{ASSET_FORMATS.map(f => <option key={f} value={f}>{tr(FORMAT_LABEL[f])}</option>)}</select></Field>
+      <Field label={tr('Folder')}><select value={v.folder} onChange={e => set('folder')(e.target.value)}>
+        <option value="">{tr('No folder')}</option>
+        {(doc.assetFolders ?? []).map(f => <option key={f} value={f}>{f}</option>)}
+      </select></Field>
     </div>
     <div className="asset-editor-row">
       <Field label={tr('Of (as its Wikipedia article is called)')}><input value={v.subject} maxLength={120} placeholder="Google DeepMind" onChange={e => set('subject')(e.target.value)} /></Field>
@@ -116,7 +132,8 @@ function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFi
   const flag = a.status === 'accepted' && (a.note || finish)
     ? a.note ?? (finish === 'vector' ? tr('Wanted as a vector, and this is a picture: cut it out of its background, or redraw it as an SVG.') : tr('Wanted with a transparent background: cut it out of its background.'))
     : '';
-  return <article id={`asset-${a.id}`} className={`asset-tile ${a.status}${working ? ' working' : ''}`}>
+  return <article id={`asset-${a.id}`} className={`asset-tile ${a.status}${working ? ' working' : ''}`} draggable={!locked}
+    onDragStart={e => { e.dataTransfer.setData(DRAG_TYPE, a.id); e.dataTransfer.effectAllowed = 'move'; }}>
     <button type="button" className="asset-tile-open" title={a.name} aria-label={`${a.name}: ${tr('details')}`} onClick={() => onOpen(a.id, 'view')}>
       <Preview file={a.file} kind={a.kind} alt={a.name} />
       {working && <span className="asset-tile-mark working" title={tr('Working…')}><Loader2 className="spin" aria-hidden="true" /></span>}
@@ -177,6 +194,7 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
         <span className="badge">{tr(KIND_LABEL[a.kind])}</span>
         {a.status !== 'accepted' && <span className="badge">{tr(a.status === 'proposed' ? 'Proposed' : 'Rejected')}</span>}
         {a.by === 'creator' && <span className="badge new">{tr('Added by you')}</span>}
+        {a.folder && <span className="badge" title={tr('Folder')}><Folder aria-hidden="true" className="badge-icon" />{a.folder}</span>}
         {working && <span className="badge solid">{tr('Working…')}</span>}
         <button type="button" className="quiet" onClick={onClose}>{tr('Close')}</button>
       </div>
@@ -272,6 +290,65 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
   </div>;
 }
 
+/**
+ * The folders the assets are sorted into, as one row over the grid: every asset, the unsorted ones, each folder (a
+ * tile dropped on one moves there; double-click renames it), a new folder typed in place, and the upload button, whose
+ * pictures land in the folder shown. The row keeps its height whatever is going on: progress sits in its own slot.
+ */
+function FolderBar({ doc, view, counts, busy, progress, onView, onFolders, onMove, onUpload }: {
+  doc: StoryboardDoc; view: FolderView; counts: { all: number; none: number; by: Map<string, number> }; busy: boolean; progress: string;
+  onView(v: FolderView): void; onFolders(f: NonNullable<AssetChange['folders']>): Promise<boolean>; onMove(id: string, folder: string | null): void; onUpload(files: File[]): void;
+}) {
+  const folders = doc.assetFolders ?? [];
+  const [naming, setNaming] = useState<{ from: string | null; value: string } | null>(null);
+  const [over, setOver] = useState<string | null | undefined>(undefined);
+  const file = useRef<HTMLInputElement>(null);
+  const finish = async () => {
+    if (!naming) return;
+    const value = naming.value.trim(), from = naming.from;
+    setNaming(null);
+    if (!value || value === from) return;
+    if (from === null ? await onFolders({ add: [value] }) : await onFolders({ rename: [{ from, to: value }] })) onView({ folder: value });
+  };
+  const input = <input className="asset-folder-input" autoFocus value={naming?.value ?? ''} maxLength={MAX_ASSET_FOLDER_CHARS} aria-label={tr('Folder name')}
+    onChange={e => setNaming(n => n && { ...n, value: e.target.value })} onBlur={() => void finish()}
+    onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void finish(); } if (e.key === 'Escape') { e.stopPropagation(); setNaming(null); } }} />;
+  /** A folder (or no folder) a tile can be dropped on. */
+  const drop = (target: string | null) => ({
+    onDragOver: (e: DragEvent) => { if (e.dataTransfer.types.includes(DRAG_TYPE)) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; setOver(target); } },
+    onDragLeave: () => setOver(o => o === target ? undefined : o),
+    onDrop: (e: DragEvent) => { const id = e.dataTransfer.getData(DRAG_TYPE); setOver(undefined); if (id) { e.preventDefault(); e.stopPropagation(); onMove(id, target); } },
+  });
+  const chip = (key: string, label: ReactNode, n: number, on: boolean, pick: FolderView, extra?: { target: string | null; title?: string; onDoubleClick?(): void; remove?(): void }) =>
+    <div key={key} className={`asset-folder${on ? ' on' : ''}${extra && over === extra.target ? ' over' : ''}`} {...(extra && drop(extra.target))}>
+      <button type="button" className="asset-folder-pick" title={extra?.title} aria-pressed={on} onClick={() => onView(pick)} onDoubleClick={extra?.onDoubleClick}>
+        {label}<span className="asset-folder-n">{n}</span>
+      </button>
+      {extra?.remove && <button type="button" className="asset-folder-x" title={tr('Remove folder (its assets stay, unsorted)')} aria-label={tr('Remove folder')} disabled={busy} onClick={extra.remove}><X aria-hidden="true" /></button>}
+    </div>;
+  return <div className="asset-folders" role="toolbar" aria-label={tr('Folders')}>
+    <div className="asset-folder-list">
+      {chip('all', tr('All'), counts.all, !!view.all, ALL)}
+      {chip('none', tr('Unsorted'), counts.none, !view.all && view.folder === null, { folder: null }, { target: null, title: tr('Assets in no folder; drop one here to take it out of its folder') })}
+      {folders.map(f => naming?.from === f
+        ? <div key={f} className="asset-folder on">{input}</div>
+        : chip(f, <><Folder aria-hidden="true" />{f}</>, counts.by.get(f) ?? 0, !view.all && view.folder === f, { folder: f }, {
+          target: f, title: tr('Double-click to rename; drop an asset here to move it in'), onDoubleClick: () => setNaming({ from: f, value: f }),
+          remove: () => { if (confirm(tr('Remove the folder “{f}”? Its assets stay, unsorted.', { f }))) void onFolders({ remove: [f] }).then(ok => { if (ok && !view.all && view.folder === f) onView(ALL); }); },
+        }))}
+      {naming?.from === null
+        ? <div className="asset-folder on">{input}</div>
+        : <button type="button" className="asset-icon" title={tr('New folder')} aria-label={tr('New folder')} disabled={busy} onClick={() => setNaming({ from: null, value: '' })}><FolderPlus aria-hidden="true" /></button>}
+    </div>
+    <span className="asset-folders-progress hint" role="status">{progress}</span>
+    <button type="button" className="go asset-upload" disabled={busy} onClick={() => file.current?.click()}
+      title={view.all || view.folder === null ? tr('Upload pictures: each becomes an asset, ready for pic()') : tr('Upload pictures into “{f}”: each becomes an asset, ready for pic()', { f: view.folder })}>
+      <ImagePlus aria-hidden="true" />{tr('Upload pictures')}
+    </button>
+    <input ref={file} type="file" hidden multiple accept={PICTURE_ACCEPT} onChange={e => { const list = [...(e.target.files ?? [])]; e.target.value = ''; if (list.length) onUpload(list); }} />
+  </div>;
+}
+
 /** An asset the creator adds by hand: accepted as soon as it is added. */
 function AddAsset({ busy, onAdd }: { busy: boolean; onAdd(add: NonNullable<AssetChange['add']>): Promise<boolean> }) {
   const empty = { name: '', kind: 'logo' as AssetKind, description: '', query: '' };
@@ -299,8 +376,15 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<AssetStatus>({ job: null, last: null });
+  const [progress, setProgress] = useState('');
+  const [dropping, setDropping] = useState(false);
+  const [view, setView] = useState<FolderView>(() => store.get<FolderView>(`${FOLDER_KEY}.${doc.id}`, ALL));
   const seen = useRef(-1);
   useEffect(() => store.set(BACKDROP_KEY, dark), [dark]);
+  useEffect(() => store.set(`${FOLDER_KEY}.${doc.id}`, view), [view, doc.id]);
+  // A folder removed or renamed elsewhere (the chat, another window): show every asset instead.
+  const viewGone = !view.all && view.folder !== null && !(doc.assetFolders ?? []).includes(view.folder);
+  useEffect(() => { if (viewGone) setView(ALL); }, [viewGone]);
 
   // Follow a search or redraw: refresh the storyboard as each asset is done, and once it ends.
   useEffect(() => {
@@ -321,13 +405,20 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
   }, [doc.id, status.job?.id]);
 
   const all = doc.assets ?? [];
+  const counts = useMemo(() => {
+    const by = new Map<string, number>();
+    for (const a of all) if (a.folder) by.set(a.folder, (by.get(a.folder) ?? 0) + 1);
+    return { all: all.length, none: all.filter(a => !a.folder).length, by };
+  }, [all]);
+  const shown = useMemo(() => view.all || viewGone ? all : all.filter(a => (a.folder ?? null) === view.folder), [all, view, viewGone]);
   const groups = useMemo(() => ({
-    proposed: all.filter(a => a.status === 'proposed'),
-    accepted: all.filter(a => a.status === 'accepted'),
-    rejected: all.filter(a => a.status === 'rejected'),
-  }), [all]);
-  const toFind = groups.accepted.filter(a => !a.file);
-  const ready = groups.accepted.filter(a => a.file);
+    proposed: shown.filter(a => a.status === 'proposed'),
+    accepted: shown.filter(a => a.status === 'accepted'),
+    rejected: shown.filter(a => a.status === 'rejected'),
+  }), [shown]);
+  const accepted = all.filter(a => a.status === 'accepted');
+  const toFind = accepted.filter(a => !a.file);
+  const ready = accepted.filter(a => a.file);
   const job = status.job, last = status.last;
   const working = new Set(job?.working ?? []);
   const engine = { engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) };
@@ -349,7 +440,41 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
   });
   const vector = (id: string) => run('vector', async () => { const started = await assetsApi.vector(doc.id, { ...engine, asset: id }); setStatus(s => ({ ...s, job: started })); });
   const setAll = (list: StoryAsset[], status: StoryAsset['status']) => run('all', () => assetsApi.change(doc.id, { change: Object.fromEntries(list.map(a => [a.id, { status }])) }));
-  const add = async (a: NonNullable<AssetChange['add']>) => { let ok = false; await run('add', async () => { const d = await assetsApi.change(doc.id, { add: a }); ok = true; return d; }); return ok; };
+  const into = view.all || viewGone ? undefined : view.folder ?? undefined;
+  const add = async (a: NonNullable<AssetChange['add']>) => { let ok = false; await run('add', async () => { const d = await assetsApi.change(doc.id, { add: { ...a, ...(into && { folder: into }) } }); ok = true; return d; }); return ok; };
+  const changeFolders = async (folders: NonNullable<AssetChange['folders']>) => { let ok = false; await run('folders', async () => { const d = await assetsApi.change(doc.id, { folders }); ok = true; return d; }); return ok; };
+  const move = (id: string, folder: string | null) => {
+    if ((all.find(a => a.id === id)?.folder ?? null) === folder) return;
+    void run(`move:${id}`, () => assetsApi.change(doc.id, { change: { [id]: { folder: folder ?? '' } } }));
+  };
+  /**
+   * The creator's own pictures, each made an accepted asset named after its file, in the folder shown, one after
+   * another: a photo is kept as it is, an SVG as a vector. One that fails is taken out again and said so.
+   */
+  const uploadMany = (files: File[]) => run('upload-many', async () => {
+    const pictures = files.filter(isPicture), big = pictures.filter(f => f.size > MAX_ASSET_BYTES), list = pictures.filter(f => f.size <= MAX_ASSET_BYTES);
+    const failed: string[] = [
+      ...files.filter(f => !isPicture(f)).map(f => tr('{f}: not a PNG, JPEG, WebP or SVG', { f: f.name })),
+      ...big.map(f => tr('{f}: larger than {mb} MB', { f: f.name, mb: MAX_ASSET_BYTES / 1e6 })),
+    ];
+    let last: StoryboardDoc | undefined, kept = 0;
+    try {
+      for (const [i, f] of list.entries()) {
+        setProgress(tr('Uploading {i} of {n}…', { i: i + 1, n: list.length }));
+        const svg = f.type === 'image/svg+xml' || /\.svg$/i.test(f.name), name = nameOf(f);
+        const before = new Set((last ?? doc).assets?.map(a => a.id));
+        const made = await assetsApi.change(doc.id, { add: { name, kind: svg ? 'illustration' : 'photo', format: svg ? 'svg' : 'jpg', description: name, query: name, ...(into && { folder: into }) } });
+        const id = made.assets?.find(a => !before.has(a.id))?.id;
+        last = made;
+        if (!id) { failed.push(f.name); continue; }
+        try { last = await assetsApi.upload(doc.id, id, f, 'upload'); kept++; onDoc(last); }
+        catch (e) { failed.push(`${f.name}: ${(e as Error).message}`); last = await assetsApi.change(doc.id, { remove: [id] }).catch(() => last); }
+      }
+    } finally { setProgress(''); }
+    if (kept) setMessage(tr('{n} pictures uploaded{where}: each is ready for pic().', { n: kept, where: into ? tr(' into “{f}”', { f: into }) : '' }));
+    if (failed.length) setError(`${tr('Not uploaded:')} ${failed.join(' · ')}`);
+    return last;
+  });
 
   // The asset whose details are open, and what they opened on; a followed chat reference opens one too.
   const [open, setOpen] = useState<{ id: string; mode: DetailsMode } | null>(null);
@@ -358,7 +483,12 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
   const props = (a: StoryAsset) => ({ doc, asset: a, choice, working: working.has(a.id), jobRunning: !!job, busy, run, onFind: (ids: string[]) => find(ids), onVector: vector });
   const card = (a: StoryAsset) => <AssetTile key={a.id} {...props(a)} onOpen={(id, mode) => setOpen({ id, mode })} />;
 
-  return <section className={`assets-panel${dark ? ' dark-backdrop' : ''}`} aria-labelledby="assets-h">
+  // Pictures dragged in from the computer, anywhere on the panel, are uploaded into the folder shown.
+  const fromComputer = (e: DragEvent) => e.dataTransfer.types.includes('Files') && !e.dataTransfer.types.includes(DRAG_TYPE);
+  return <section className={`assets-panel${dark ? ' dark-backdrop' : ''}${dropping ? ' dropping' : ''}`} aria-labelledby="assets-h"
+    onDragOver={e => { if (fromComputer(e) && !busy) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; setDropping(true); } }}
+    onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false); }}
+    onDrop={e => { if (!fromComputer(e)) return; e.preventDefault(); setDropping(false); const list = [...e.dataTransfer.files]; if (list.length && !busy) uploadMany(list); }}>
     <h2 className="visually-hidden" id="assets-h">{tr('Assets')}</h2>
     <div className="assets-top">
       <div className="tag-card assets-step">
@@ -372,8 +502,8 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
       </div>
       <div className="tag-card assets-step">
         <div className="field-label"><span className="assets-n">2</span>{tr('Find the pictures')}<span>Simple Icons · Wikipedia · Wikimedia Commons · Openverse</span></div>
-        <p className="hint">{groups.accepted.length
-          ? tr('{a} accepted · {r} with a picture · {f} to find', { a: groups.accepted.length, r: ready.length, f: toFind.length })
+        <p className="hint">{accepted.length
+          ? tr('{a} accepted · {r} with a picture · {f} to find', { a: accepted.length, r: ready.length, f: toFind.length })
           : tr('Accept the assets the video needs first.')}</p>
         <label className="asset-check"><input type="checkbox" checked={web && choice.engine === 'claude'} disabled={choice.engine !== 'claude'} onChange={e => setWeb(e.target.checked)} />
           {tr('Also search the web (Claude only, slower)')}</label>
@@ -398,10 +528,14 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
       </div>
     </div>
 
+    <FolderBar doc={doc} view={viewGone ? ALL : view} counts={counts} busy={!!busy} progress={progress} onView={setView} onFolders={changeFolders} onMove={move} onUpload={uploadMany} />
+
     {error && <p className="error" role="alert">{error}</p>}
     {message && <p className="hint" role="status">{message}</p>}
 
-    {!all.length && <div className="tag-empty"><p>{tr('No assets yet.')}</p><span>{tr('Propose them from the script, or add one by hand below.')}</span></div>}
+    {!all.length && <div className="tag-empty"><p>{tr('No assets yet.')}</p><span>{tr('Propose them from the script, upload your own pictures (or drop them here), or add one by hand below.')}</span></div>}
+    {!!all.length && !shown.length && <div className="tag-empty"><p>{view.all || view.folder === null ? tr('Every asset is in a folder.') : tr('“{f}” is empty.', { f: view.folder })}</p>
+      <span>{tr('Upload pictures into it, or drag assets onto its name.')}</span></div>}
 
     {!!groups.proposed.length && <section className="assets-section">
       <div className="assets-section-head">
@@ -413,7 +547,7 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
     </section>}
 
     {!!groups.accepted.length && <section className="assets-section">
-      <div className="assets-section-head"><div className="field-label">{tr('Accepted')}<span>{tr('{r} of {n} ready', { r: ready.length, n: groups.accepted.length })}</span></div></div>
+      <div className="assets-section-head"><div className="field-label">{tr('Accepted')}<span>{tr('{r} of {n} ready', { r: groups.accepted.filter(a => a.file).length, n: groups.accepted.length })}</span></div></div>
       <div className="asset-grid">{groups.accepted.map(card)}</div>
     </section>}
 

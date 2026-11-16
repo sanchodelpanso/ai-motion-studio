@@ -337,6 +337,8 @@ export interface StoryboardDoc {
   stillsVersions?: StillsVersion[];
   /** The real-world pictures the video shows (logos, photos), proposed from the script and found by a model (src/storyboard/assets.ts). */
   assets?: StoryAsset[];
+  /** The folders the creator sorts assets into, in their order; kept even while empty. */
+  assetFolders?: string[];
   /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
   edit?: StoryEdit;
   /** Other ways to tell stretches of the video, played one at a time in their place (src/storyboard/versions.ts). */
@@ -407,6 +409,10 @@ export type AssetStatus = typeof ASSET_STATUSES[number];
 export const ASSET_SOURCES = ['simpleicons', 'wikipedia', 'commons', 'openverse', 'web'] as const;
 export type AssetSource = typeof ASSET_SOURCES[number];
 export const ASSET_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+/** A folder the creator sorts assets into: a name of its own, shown as it is typed. */
+export const MAX_ASSET_FOLDER_CHARS = 40;
+export const MAX_ASSET_FOLDERS = 100;
+export const isAssetFolder = (f: unknown): f is string => typeof f === 'string' && f.trim() === f && f.length > 0 && f.length <= MAX_ASSET_FOLDER_CHARS && !/[\u0000-\u001f]/.test(f);
 /** An asset's file, relative to the project's data: kept with the storyboard's own pictures. */
 export const ASSET_SRC = /^scenes\/assets\/[a-z0-9][a-z0-9_-]{0,47}\/[a-z0-9][a-z0-9.-]{0,80}\.(svg|png|jpg|webp)$/;
 
@@ -499,6 +505,8 @@ export interface StoryAsset {
   earlier?: AssetFile[];
   /** What the last search or redraw said when it kept nothing: why nothing fit, what failed. */
   note?: string;
+  /** The creator's folder it is sorted into (one of the board's assetFolders); none: unsorted. Only for finding it. */
+  folder?: string;
 }
 
 /** A library look (and the version shown when it was picked) to try this video in. */
@@ -1882,6 +1890,7 @@ const isAssetFile = (f: Partial<AssetFile> | undefined) => !!f && typeof f.src =
 const isAsset = (a: Partial<StoryAsset>) => !!a && typeof a.id === 'string' && ASSET_ID.test(a.id) && text(a.name) && ASSET_KINDS.includes(a.kind as AssetKind)
   && typeof a.description === 'string' && strings(a.scenes) && ASSET_FORMATS.includes(a.format as AssetFormat) && typeof a.query === 'string'
   && ASSET_STATUSES.includes(a.status as AssetStatus) && (a.by === 'model' || a.by === 'creator') && typeof a.at === 'number'
+  && (a.folder === undefined || isAssetFolder(a.folder))
   && (a.file === undefined || isAssetFile(a.file)) && (a.earlier === undefined || (Array.isArray(a.earlier) && a.earlier.every(isAssetFile)))
   && (a.candidates === undefined || (Array.isArray(a.candidates) && a.candidates.every(c => !!c && typeof c.id === 'string' && typeof c.url === 'string' && ASSET_SOURCES.includes(c.source))));
 
@@ -1985,6 +1994,10 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (d.assets !== undefined && !(Array.isArray(d.assets) && d.assets.every(isAsset) && new Set(d.assets.map(a => a.id)).size === d.assets.length)) {
     errors.push('assets must be {id, name, kind, description, scenes, format, query, status, by, at, file?: {src: "scenes/assets/<board>/<file>", …}, …}, each id once.');
   }
+  if (d.assetFolders !== undefined && !(Array.isArray(d.assetFolders) && d.assetFolders.length <= MAX_ASSET_FOLDERS && d.assetFolders.every(isAssetFolder) && new Set(d.assetFolders).size === d.assetFolders.length)) {
+    errors.push(`assetFolders must be at most ${MAX_ASSET_FOLDERS} folder names, each once, at most ${MAX_ASSET_FOLDER_CHARS} characters.`);
+  }
+  if (d.assets?.some(a => a.folder !== undefined && !d.assetFolders?.includes(a.folder))) errors.push('An asset\'s folder must be one of assetFolders.');
   if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
   // Only the shape: a set whose stretch the plan has moved on from is still a board's, for the creator to remove.
   if (d.versions !== undefined && !(Array.isArray(d.versions) && d.versions.every(v => !!v && text(v.id) && text(v.title) && typeof v.at === 'number'

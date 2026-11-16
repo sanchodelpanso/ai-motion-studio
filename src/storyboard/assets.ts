@@ -60,9 +60,12 @@ export interface AssetFindRequest extends AssetEngine {
 export interface AssetVectorRequest extends AssetEngine { asset: string }
 /** A change the creator makes: assets added by hand, fields changed (accepting one is a change of status), ids removed. */
 export interface AssetChange {
-  add?: Pick<StoryAsset, 'name' | 'kind' | 'description' | 'query'> & Partial<Pick<StoryAsset, 'format' | 'subject' | 'website' | 'scenes'>>;
-  change?: Record<string, Partial<Pick<StoryAsset, 'name' | 'kind' | 'description' | 'query' | 'format' | 'subject' | 'website' | 'scenes' | 'status'>>>;
+  add?: Pick<StoryAsset, 'name' | 'kind' | 'description' | 'query'> & Partial<Pick<StoryAsset, 'format' | 'subject' | 'website' | 'scenes' | 'folder'>>;
+  /** Fields changed; folder '' takes it out of its folder. */
+  change?: Record<string, Partial<Pick<StoryAsset, 'name' | 'kind' | 'description' | 'query' | 'format' | 'subject' | 'website' | 'scenes' | 'status' | 'folder'>>>;
   remove?: string[];
+  /** Folders made, renamed (its assets go with it) or removed (its assets become unsorted, never deleted); applied first. */
+  folders?: { add?: string[]; rename?: { from: string; to: string }[]; remove?: string[] };
 }
 
 export type AssetJobKind = 'find' | 'vector';
