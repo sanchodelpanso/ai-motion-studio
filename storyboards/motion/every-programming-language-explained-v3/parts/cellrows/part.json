@@ -1,0 +1,4 @@
+{"$name": "cellrows", "about": "A strip of machine cells (2026-11-16 rebuild): a dark pane with rows of eight raised cells (a 1 blue, a 0 black) as the memory's are, filling row by row; an optional name beside it.", "size": [160, 200],
+ "params": {"rows": {"kind": "list", "default": [], "about": "the cells, one string of eight per row"}, "name": {"kind": "text", "default": "", "about": "the words beside it"}},
+ "channels": {"fill": {"kind": "number", "default": 99, "about": "rows filled; a fraction drops the next row's cells in one by one"}, "on": {"kind": "progress", "default": 1, "about": "0 → 1 the pane comes in"}},
+ "code": {"file": "parts/cellrows/cellrows.js"}, "made": {"by": "hand", "at": 1794900300000}}

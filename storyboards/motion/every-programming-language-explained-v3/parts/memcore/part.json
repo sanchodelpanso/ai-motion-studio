@@ -1,47 +1,66 @@
 {
  "$name": "memcore",
- "about": "Chapter 2's memory and processor, one model for scenes 5–9. A memory stick opens into one linear memory 0x00–0x0F (PROGRAM: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E; free rows; DATA with $likes at 0x0D, which never moves: a long program skips it and runs on from 0x10) and the processor into the CPU's block diagram (control unit with program counter, instruction register, decoder and opcode table LOAD ●○ ADD ●● STORE ○● JUMP ○○; registers R0–R3; the ALU slot for the gates node), joined by an address and a data bus to a rail along the memory's edge. Everything that moves rides a wire and lights it. Scene 6: row 0x01 written cell by cell (with the coding sheet, part codesheet), then the pencil's slip turns one cell of LOAD's row over (its address reads 0x0F, the wrong row). Scene 7: each row's nickname beside it; row 0x01 written by the assembler (part asmpanel). Scene 8: the list runs on as a readable listing; JUMP 0x84 in row 0x7C as an arrow in the gutter; two rows inserted at 0x80; the arrow lands on the wrong row; the other jumps tangle in red. Scene 9: the opcode table outlined; row 0x01 read once more as the other family's processor (part cpu2) reads the same cells.",
- "size": [1240,660],
+ "about": "Chapter 2's memory and processor, one model for scenes 5\u20139. A memory stick opens into one linear memory 0x00\u20130x0F (PROGRAM: LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E; free rows; DATA with $likes at 0x0D, which never moves: a long program skips it and runs on from 0x10) and the processor into the CPU's block diagram (control unit with program counter, instruction register, decoder and opcode table LOAD \u25cf\u25cb ADD \u25cf\u25cf STORE \u25cb\u25cf JUMP \u25cb\u25cb; registers R0\u2013R3; the ALU slot for the gates node), joined by an address and a data bus to a rail along the memory's edge. Everything that moves rides a wire and lights it. Scene 6: row 0x01 written cell by cell (with the coding sheet, part codesheet), then the pencil's slip turns one cell of LOAD's row over (its address reads 0x0F, the wrong row). Scene 7: each row's nickname beside it; row 0x01 written by the assembler (part asmpanel). Scene 8: the list runs on as a readable listing; JUMP 0x84 in row 0x7C as an arrow in the gutter; two rows inserted at 0x80; the arrow lands on the wrong row; the other jumps tangle in red. Scene 9: the opcode table outlined; row 0x01 read once more as the other family's processor (part cpu2) reads the same cells.",
+ "size": [
+  1240,
+  660
+ ],
  "params": {},
  "channels": {
-  "memhi": {"kind":"progress","default":0,"about":"over 0.5 the memory chips ring coral"},
-  "cpuhi": {"kind":"progress","default":0,"about":"over 0.5 the processor's lid rings coral"},
-  "mopen": {"kind":"progress","default":1,"about":"0 → 1 the memory chips slide off sideways and the memory opens"},
+  "memhi": {
+   "kind": "progress",
+   "default": 0,
+   "about": "over 0.5 the memory chips ring coral"
+  },
+  "cpuhi": {
+   "kind": "progress",
+   "default": 0,
+   "about": "over 0.5 the processor's lid rings coral"
+  },
+  "mopen": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0 \u2192 1 the memory chips slide off sideways and the memory opens"
+  },
   "copen": {
    "kind": "progress",
    "default": 1,
-   "about": "0 → 1 the processor's lid slides off, the die grows into the block diagram, the board fades into the paper"
+   "about": "0 \u2192 1 the processor's lid slides off, the die grows into the block diagram, the board fades into the paper"
   },
   "step": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 18 the like's three laps (LOAD, ADD, STORE), six steps each; 18 $likes = 42"
+   "about": "0 \u2192 18 the like's three laps (LOAD, ADD, STORE), six steps each; 18 $likes = 42"
   },
   "mc": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 1 the PROGRAM rows ring as one block; 2 settled: no ring, no lap marks (scene 6 on)"
+   "about": "0 \u2192 1 the PROGRAM rows ring as one block; 2 settled: no ring, no lap marks (scene 6 on)"
   },
   "many": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 1 the program runs on: the free rows fill, then it skips DATA (which stays at 0x0C–0x0F, $likes labelled) and runs on from 0x10 out of the frame, pushing only the plate's foot, the counter racing; up to 1.6 runs it past row 0x93 (scene 8)"
+   "about": "0 \u2192 1 the program runs on: the free rows fill, then it skips DATA (which stays at 0x0C\u20130x0F, $likes labelled) and runs on from 0x10 out of the frame, pushing only the plate's foot, the counter racing; up to 1.6 runs it past row 0x93 (scene 8)"
   },
-  "phone": {"kind":"progress","default":0,"about":"unused"},
+  "phone": {
+   "kind": "progress",
+   "default": 0,
+   "about": "unused"
+  },
   "w01": {
    "kind": "number",
    "default": 8,
-   "about": "row 0x01's cells present, 0–8: down, they lift out; up, they drop in one at a time (scene 6 as the pencil fills the coding sheet's squares, scene 7 as the assembler writes them)"
+   "about": "row 0x01's cells present, 0\u20138: down, they lift out; up, they drop in one at a time (scene 6 as the pencil fills the coding sheet's squares, scene 7 as the assembler writes them)"
   },
   "bad": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the cell of LOAD's row the pencil slipped on lifts, turns over and lands the other side up (a 0 become a 1: its address 0x0D now reads 0x0F), ringed red; 1 → 0 it turns back"
+   "about": "0 \u2192 1 the cell of LOAD's row the pencil slipped on lifts, turns over and lands the other side up (a 0 become a 1: its address 0x0D now reads 0x0F), ringed red; 1 \u2192 0 it turns back"
   },
   "badrun": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 that row is read: its cells (the wrong one red) ride into the register, the decoder reads LOAD R1 0x0F (0x0F red), 0x0F rides to the last DATA row, ringed red, while $likes is ringed green"
+   "about": "0 \u2192 1 that row is read: its cells (the wrong one red) ride into the register, the decoder reads LOAD R1 0x0F (0x0F red), 0x0F rides to the last DATA row, ringed red, while $likes is ringed green"
   },
   "words": {
    "kind": "progress",
@@ -66,22 +85,22 @@
   "jump": {
    "kind": "progress",
    "default": 0,
-   "about": "row 0x7C (IF 0 JUMP 0x84) rings, then 0.2–0.8 a dot runs the gutter arrow down eight rows to row 0x84 (STORE R1 0x0D), which rings"
+   "about": "row 0x7C (IF 0 JUMP 0x84) rings, then 0.2\u20130.8 a dot runs the gutter arrow down eight rows to row 0x84 (STORE R1 0x0D), which rings"
   },
   "insert": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 0.5 two new rows slide in at 0x80 and every row from there slides two places down past the fixed addresses (STORE R1 0x0D's ring going with it to 0x86); 0.5 → 1 the moved rows' addresses light one after another"
+   "about": "0 \u2192 0.5 two new rows slide in at 0x80 and every row from there slides two places down past the fixed addresses (STORE R1 0x0D's ring going with it to 0x86); 0.5 \u2192 1 the moved rows' addresses light one after another"
   },
   "wrong": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 0.6 the dot runs the arrow again in red; then 0x84 (now ADD R3 7) ringed red, the meant step, now at 0x86, ringed green"
+   "about": "0 \u2192 0.6 the dot runs the arrow again in red; then 0x84 (now ADD R3 7) ringed red, the meant step, now at 0x86, ringed green"
   },
   "knots": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the list's other jumps draw red across the gutter, crossing into a tangle"
+   "about": "0 \u2192 1 the list's other jumps draw red across the gutter, crossing into a tangle"
   },
   "fam": {
    "kind": "progress",
@@ -91,37 +110,37 @@
   "xfer": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 0.5 row 0x01's cells ride the rail and the data bus into the register; 0.5 → 0.75 decoded ADD R1 1 (scene 9, beside the other family's part cpu2 reading the same cells)"
+   "about": "0 \u2192 0.5 row 0x01's cells ride the rail and the data bus into the register; 0.5 \u2192 0.75 decoded ADD R1 1 (scene 9, beside the other family's part cpu2 reading the same cells)"
   },
   "nick": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 4 each PROGRAM row's assembly typed in beside its cells, its nickname (LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E)"
+   "about": "0 \u2192 4 each PROGRAM row's assembly typed in beside its cells, its nickname (LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D, LOAD R2 0x0E)"
   },
   "hirow": {
    "kind": "number",
    "default": -1,
-   "about": "one PROGRAM row outlined, 0 … 3 (-1 none; half a step off fades it): a line on the coding sheet and the row it became"
+   "about": "one PROGRAM row outlined, 0 \u2026 3 (-1 none; half a step off fades it): a line on the coding sheet and the row it became"
   },
   "lw": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 every row of the list shows its assembly beside its cells (scene 8: a long listing of loads, adds, stores and jumps)"
+   "about": "0 \u2192 1 every row of the list shows its assembly beside its cells (scene 8: a long listing of loads, adds, stores and jumps)"
   },
   "ophi": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the opcode table outlined and its ADD row ringed (scene 9: the nicknames belong to this chip's table)"
+   "about": "0 \u2192 1 the opcode table outlined and its ADD row ringed (scene 9: the nicknames belong to this chip's table)"
   },
   "clr": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 (scene 9) the running list stops and the phone's CPU clears to wait at row 0x01: the counter's tape slides to 0x01, the register's cells drain, the decoder's tapes slide out, the lit buses fade"
+   "about": "0 \u2192 1 (scene 9) the running list stops and the phone's CPU clears to wait at row 0x01: the counter's tape slides to 0x01, the register's cells drain, the decoder's tapes slide out, the lit buses fade"
   },
   "lift": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 the list's cells (rows 0x04 on) rise off the plate together, as row 0x01's do when lifted out; at 1 they are gone (scene 6: the memory cleared to be written by hand)"
+   "about": "0 \u2192 1 the list's cells (rows 0x04 on) rise off the plate together, as row 0x01's do when lifted out; at 1 they are gone (scene 6: the memory cleared to be written by hand)"
   },
   "still": {
    "kind": "progress",
@@ -131,30 +150,38 @@
   "addr": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 (scene 11) the hex addresses light one after another, 0x00 to 0x0F: a thin light outline steps down the address column and every address it passes is lit full (the free rows' dim ones too); at 1 all lit, the outline gone"
+   "about": "0 \u2192 1 (scene 11) the hex addresses light one after another, 0x00 to 0x0F: a thin light outline steps down the address column and every address it passes is lit full (the free rows' dim ones too); at 1 all lit, the outline gone"
   },
   "scr": {
    "kind": "number",
    "default": 0,
-   "about": "0 → 1 (scene 12) a C function's working values land in the free rows 0x04–0x0B one row after another, each a signal from the registers along the data bus and down the rail, its cells dropping in; 1 → 2 the step ends: the counter steps on to 0x02 and the rows are wiped top to bottom, each cell shrinking whole into its socket"
+   "about": "0 \u2192 1 (scene 12) a C function's working values land in the free rows 0x04\u20130x0B one row after another, each a signal from the registers along the data bus and down the rail, its cells dropping in; 1 \u2192 2 the step ends: the counter steps on to 0x02 and the rows are wiped top to bottom, each cell shrinking whole into its socket"
   },
-  "sp": {"kind":"progress","default":0,"about":"0 → 1 (scene 12) the free rows named SCRATCHPAD in the region strip"},
+  "sp": {
+   "kind": "progress",
+   "default": 0,
+   "about": "0 \u2192 1 (scene 12) the free rows named SCRATCHPAD in the region strip"
+  },
   "sphi": {
    "kind": "progress",
    "default": 0,
-   "about": "the free rows 0x04–0x0B outlined as one block (a thin light outline, its alpha)"
+   "about": "the free rows 0x04\u20130x0B outlined as one block (a thin light outline, its alpha)"
   },
   "lock": {
    "kind": "progress",
    "default": 0,
-   "about": "0 → 1 (scene 12) past DATA the plate runs on, pushing its foot and the rail along: rows 0x10, 0x11, a fold, rows 0x406 … 0x40C, each shown as the plate passes under it; LOCKERS in the region strip"
+   "about": "0 \u2192 1 (scene 12) past DATA the plate runs on, pushing its foot and the rail along: rows 0x10, 0x11, a fold, rows 0x406 \u2026 0x40C, each shown as the plate passes under it; LOCKERS in the region strip"
   },
   "lk": {
    "kind": "number",
    "default": 0,
-   "about": "the like's locker, rows 0x408–0x40B: 0 → 1 an address rides the address bus and the rail down to 0x408; 1 → 2 the like is written (a signal along the data bus and the rail, then the four rows' cells drop in: 42, 0, 0, 0); 2 → 3 handed back (free): its cells drain, row by row; (scene 14) 3 → 4 the locker given to someone else: their data drops into its four rows (a pattern of its own); 4 → 5 your like written to it all the same (a signal from R1 along the data bus and the rail), its first row's cells turning over to 42 in their sockets"
+   "about": "the like's locker, rows 0x408\u20130x40B: 0 \u2192 1 an address rides the address bus and the rail down to 0x408; 1 \u2192 2 the like is written (a signal along the data bus and the rail, then the four rows' cells drop in: 42, 0, 0, 0); 2 \u2192 3 handed back (free): its cells drain, row by row; (scene 14) 3 \u2192 4 the locker given to someone else: their data drops into its four rows (a pattern of its own); 4 \u2192 5 your like written to it all the same (a signal from R1 along the data bus and the rail), its first row's cells turning over to 42 in their sockets"
   },
-  "lkhi": {"kind":"progress","default":0,"about":"the like's locker, rows 0x408–0x40B, outlined (its alpha)"},
+  "lkhi": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the like's locker, rows 0x408\u20130x40B, outlined (its alpha)"
+  },
   "lkadr": {
    "kind": "progress",
    "default": 0,
@@ -168,35 +195,54 @@
   "lkbad": {
    "kind": "progress",
    "default": 0,
-   "about": "(scene 14) 0 → 1 the overwritten row 0x408's lit cells turn red and blink slowly: the alert is the row itself"
+   "about": "(scene 14) 0 \u2192 1 the overwritten row 0x408's lit cells turn red and blink slowly: the alert is the row itself"
   },
   "junk": {
    "kind": "progress",
    "default": 0,
-   "about": "(chapter 5) 0 → 1 the other lockers' data in place: 0x10–0x11 and 0x406–0x407 hold cells no note reaches"
+   "about": "(chapter 5) 0 \u2192 1 the other lockers' data in place: 0x10\u20130x11 and 0x406\u20130x407 hold cells no note reaches"
   },
   "gcok": {
    "kind": "progress",
    "default": 0,
-   "about": "(chapter 5) 0 → 1 the like's locker (0x408–0x40B) ringed green: a note still reaches it"
+   "about": "(chapter 5) 0 \u2192 1 the like's locker (0x408\u20130x40B) ringed green: a note still reaches it"
   },
   "sweep": {
    "kind": "number",
    "default": 0,
-   "about": "(chapter 5) 0 → 1 locker 0x406–0x407 ringed red, its cells sink blank, the ring goes; 1 → 2 the same for 0x10–0x11"
+   "about": "(chapter 5) 0 \u2192 1 locker 0x406\u20130x407 ringed red, its cells sink blank, the ring goes; 1 \u2192 2 the same for 0x10\u20130x11"
   },
   "lkg": {
    "kind": "progress",
    "default": 0,
-   "about": "(chapter 5) 0 → 1 the stranger's data drops into rows 0x10–0x11 (once swept): it is given other rows"
+   "about": "(chapter 5) 0 \u2192 1 the stranger's data drops into rows 0x10\u20130x11 (once swept): it is given other rows"
   },
   "likes": {
    "kind": "number",
    "default": -1,
-   "about": "(chapter 6) ≥ 0: the count $likes shows, its cells and label (-1: as the laps left it)"
+   "about": "(chapter 6) \u2265 0: the count $likes shows, its cells and label (-1: as the laps left it)"
   },
-  "likesred": {"kind":"progress","default":0,"about":"(chapter 6) over 0.5 the $likes row ringed red (a like lost)"}
+  "likesred": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(chapter 6) over 0.5 the $likes row ringed red (a like lost)"
+  },
+  "lkz": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(2026-11-16) over 0.5 the data given locker 0x408 at lk 3 \u2192 4 is zeros (an is_admin flag set to 0), not the stranger's pattern"
+  },
+  "likeshi": {
+   "kind": "progress",
+   "default": 0,
+   "about": "(2026-11-16) over 0.5 the $likes row (0x0D) outlined in light (its address named)"
+  }
  },
- "code": {"file":"parts/memcore/"},
- "made": {"by":"hand","at":1794659262066}
+ "code": {
+  "file": "parts/memcore/"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1794659262066
+ }
 }

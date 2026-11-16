@@ -102,6 +102,7 @@ function update(g, p, ch, x) {
   // (chapter 6) likes ≥ 0: the count $likes shows (cells and label), whatever the laps did; likesred over 0.5 its row ringed red
   { const lv = v('likes', -1); if (lv >= 0) { const n = Math.round(lv); val = String(n); bits13 = (n & 255).toString(2).padStart(8, '0'); flip = false; pulse = false; } }
   if (v('likesred') > .5) dRings = [[__mLIKES - 12, K.RED]];
+  else if (v('likeshi') > .5) dRings = [[__mLIKES - 12, K.RING]];
   // settled (scene 6 on): the laps are over, nothing of them stays ringed
   if (settled) { done = 0; act = -1; regHot = -1; pcHot = false; mark = false; ra = null; }
   let head = run ? L : null;
@@ -273,7 +274,8 @@ function update(g, p, ch, x) {
         // someone else's data drops in, cell by cell; then the first row turns over to the like's 42, cell by cell
         const a = 3.45 + r * .07 + j * .015, hf = __mW(lk, a, a + .18);
         m.visible = hf > .002; if (!m.visible) return;
-        let bits = __mLKS[r], sz = 1;
+        // (2026-11-16) lkz over 0.5: the other data given the locker is zeros (an is_admin flag set to 0), not the stranger's pattern
+        let bits = v('lkz') > .5 ? '00000000' : __mLKS[r], sz = 1;
         if (r === 0 && lk > 4.5) { const th = __mE(__mW(lk, 4.5 + j * .05, 4.65 + j * .05)) * Math.PI; if (th > Math.PI / 2) bits = __mLKB[0]; sz = Math.max(.04, Math.abs(Math.cos(th))); }
         const one = bits[j] === '1', hot = r === 0 && lk >= 4.99 && lkbad > .01 && one;
         m.material = mat(hot ? __mMix(K.ON, __mMix(K.RED, '#8f1f28', blink), Math.round(lkbad * 12) / 12) : one ? K.ON : K.OFF);

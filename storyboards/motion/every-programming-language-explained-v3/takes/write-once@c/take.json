@@ -1,0 +1,710 @@
+{
+ "$name": "write-once@c",
+ "scene": "write-once",
+ "span": [
+  "write-once",
+  "under-your-thumb",
+  "scratchpad-lockers",
+  "the-note",
+  "the-stranger"
+ ],
+ "length": 108.962,
+ "dim": "3d",
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
+ "look": {
+  "tune": {
+   "ao": 0
+  }
+ },
+ "carry": {
+  "from": "by-hand@ch",
+  "ids": [
+   "memcore",
+   "gates",
+   "phone",
+   "tower",
+   "sheet",
+   "cpu2",
+   "t-arm",
+   "t-x86"
+  ]
+ },
+ "clips": {
+  "$scenes": [
+   {
+    "scene": "write-once",
+    "at": 0,
+    "file": "clips/01-write-once.jsonl"
+   },
+   {
+    "scene": "under-your-thumb",
+    "at": 22.198,
+    "file": "clips/02-under-your-thumb.jsonl"
+   },
+   {
+    "scene": "scratchpad-lockers",
+    "at": 42.798,
+    "file": "clips/03-scratchpad-lockers.jsonl"
+   },
+   {
+    "scene": "the-note",
+    "at": 65.224,
+    "file": "clips/04-the-note.jsonl"
+   },
+   {
+    "scene": "the-stranger",
+    "at": 86.27,
+    "file": "clips/05-the-stranger.jsonl"
+   }
+  ]
+ },
+ "made": "by hand: chapter 3 (C) as one shot from the previous chapter's last frame (2026-11-15)",
+ "instances": [
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "One camera through chapter 3 (C).",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     100,
+     60,
+     0,
+     60,
+     24,
+     1150,
+     14
+    ]
+   }
+  },
+  {
+   "id": "compiler",
+   "type": "compiler",
+   "about": "The compiler, standing behind the memory and the processors (its board x -390\u2026390, z 190\u2026410; the card at x -640\u2026-390): the C card lies against its left edge; the line breaks into a tree, flattens into three steps and fills two banks of cells, X86 and ARM. Its ARM exit runs straight down the paper to the memory's far edge above PROGRAM; its X86 exit runs behind the CPUs to the other family's processor.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 300,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "lines": [
+     "likes = likes + 1;"
+    ],
+    "arm": [
+     [
+      278,
+      180
+     ],
+     [
+      520,
+      180
+     ],
+     [
+      520,
+      242
+     ]
+    ],
+    "x86": [
+     [
+      1796,
+      -20
+     ],
+     [
+      1796,
+      308
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t-c",
+   "type": "callout",
+   "about": "C, by its logo, with Bell Labs and 1972 on its second line, pointing at the tower's C block (scene 10's opening).",
+   "at": {
+    "x": 82,
+    "y": 84,
+    "z": 160,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo-2",
+    "lw": 1,
+    "word": "C",
+    "sub": "Bell Labs \u00b7 1972",
+    "word2": "",
+    "w": 150,
+    "d": 34,
+    "to": [
+     60,
+     -27,
+     -84
+    ],
+    "px": 36
+   }
+  },
+  {
+   "id": "touch",
+   "type": "touchgrid",
+   "about": "Scene 11: the phone's touch layer drawn out of its display: the grid, the tap, the numbers read.",
+   "at": {
+    "x": 400,
+    "y": 0,
+    "z": 60,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "from": [
+     [
+      -333,
+      150,
+      -130
+     ],
+     [
+      -267,
+      150,
+      -130
+     ],
+     [
+      -267,
+      150,
+      10
+     ],
+     [
+      -333,
+      150,
+      10
+     ]
+    ],
+    "col": 0.2,
+    "row": 0.62,
+    "cx": "212",
+    "cy": "640"
+   }
+  },
+  {
+   "id": "fan3",
+   "type": "srccard",
+   "about": "Scene 11: the macOS kernel's C, behind the touch code.",
+   "at": {
+    "x": 1110,
+    "y": 0,
+    "z": -170,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "apple-logo",
+    "lang": "macOS",
+    "pages": [
+     [
+      "kern_return_t",
+      "IOHIDEvent(void *event,",
+      "          uint32_t usage);"
+     ]
+    ],
+    "from": [
+     0,
+     -700
+    ],
+    "size": 13
+   }
+  },
+  {
+   "id": "fan2",
+   "type": "srccard",
+   "about": "Scene 11: the Windows kernel's C, behind the touch code.",
+   "at": {
+    "x": 860,
+    "y": 0,
+    "z": -170,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "",
+    "lang": "Windows",
+    "pages": [
+     [
+      "NTSTATUS DriverEntry(",
+      "    PDRIVER_OBJECT drv,",
+      "    PUNICODE_STRING path);"
+     ]
+    ],
+    "from": [
+     0,
+     -700
+    ],
+    "size": 13
+   }
+  },
+  {
+   "id": "fan1",
+   "type": "srccard",
+   "about": "Scene 11: the Linux kernel's C, behind the touch code.",
+   "at": {
+    "x": 610,
+    "y": 0,
+    "z": -170,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "linux-logo",
+    "lang": "Linux",
+    "pages": [
+     [
+      "void input_report_key(",
+      "    struct input_dev *dev,",
+      "    unsigned int code, int v);"
+     ]
+    ],
+    "from": [
+     0,
+     -700
+    ],
+    "size": 13
+   }
+  },
+  {
+   "id": "card11",
+   "type": "srccard",
+   "about": "Scene 11: the phone's touch driver in C: read the touch chip, work out where, pass it up; then &likes and its address.",
+   "at": {
+    "x": 740,
+    "y": 0,
+    "z": 120,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo-2",
+    "lang": "C",
+    "pages": [
+     [
+      "void on_touch(void) {",
+      "    int x = read(TOUCH_X);",
+      "    int y = read(TOUCH_Y);",
+      "    send_event(x, y);",
+      "}",
+      "printf(\"%p\", &likes);"
+     ]
+    ],
+    "notes": [
+     [
+      0,
+      1,
+      "212",
+      "signal"
+     ],
+     [
+      0,
+      2,
+      "640",
+      "signal"
+     ],
+     [
+      0,
+      5,
+      "0x0D",
+      ""
+     ]
+    ],
+    "leads": [
+     [
+      0,
+      5,
+      0,
+      35,
+      10,
+      922
+     ]
+    ],
+    "from": [
+     700,
+     0
+    ]
+   }
+  },
+  {
+   "id": "cells11",
+   "type": "cellrows",
+   "about": "Scene 11: the touch driver's machine cells: nine rows, nothing in between.",
+   "at": {
+    "x": 615,
+    "y": 0,
+    "z": 350,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "rows": [
+     "10011101",
+     "11010001",
+     "01011101",
+     "10101110",
+     "01100010",
+     "11100101",
+     "00011101",
+     "10010001",
+     "01011000"
+    ]
+   }
+  },
+  {
+   "id": "road11",
+   "type": "finaldot",
+   "about": "Scene 11: the touch passed up to the app: a dot from the driver's line to the like button.",
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "stations": [
+     [
+      780,
+      3,
+      146
+     ],
+     [
+      88,
+      152,
+      22
+     ]
+    ],
+    "via": {
+     "0": [
+      [
+       420,
+       140,
+       80
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "card12",
+   "type": "srccard",
+   "about": "Scenes 12\u201314: your C function: count on the scratchpad, the like in a locker, the note, free, the stale write.",
+   "at": {
+    "x": -200,
+    "y": 0,
+    "z": 1040,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo-2",
+    "lang": "C",
+    "pages": [
+     [
+      "void tap(void) {",
+      "    int count = likes + 1;",
+      "}"
+     ],
+     [
+      "void tap(void) {",
+      "    int count = likes + 1;",
+      "    int *like = malloc(4);",
+      "    *like = count;",
+      "}"
+     ],
+     [
+      "int *like = malloc(4);",
+      "*like = 42;",
+      "draw(photo);",
+      "draw(&photo);",
+      "free(like);"
+     ],
+     [
+      "free(like);",
+      "// ... later ...",
+      "*like = 42;"
+     ]
+    ],
+    "from": [
+     -700,
+     0
+    ],
+    "spans": [
+     [
+      3,
+      0,
+      0,
+      11,
+      "bad"
+     ],
+     [
+      3,
+      2,
+      0,
+      11,
+      "bad"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pad",
+   "type": "scratchpad",
+   "about": "Scene 12: the function's scratchpad, a fresh page per call, torn off on return.",
+   "at": {
+    "x": 110,
+    "y": 0,
+    "z": 1040,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "slots": [
+     [
+      "count",
+      "42"
+     ],
+     [
+      "like",
+      "0x408"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wall",
+   "type": "lockerwall",
+   "about": "Scenes 12\u201314: long-term memory, a wall of lockers with its ledger, tied to the memory's rows past DATA.",
+   "at": {
+    "x": -90,
+    "y": 0,
+    "z": 1330,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "addrs": [
+     "0x400",
+     "0x404",
+     "0x408",
+     "0x40C"
+    ],
+    "names": [
+     "title",
+     "views",
+     "",
+     ""
+    ],
+    "focus": 2,
+    "proj": [
+     [
+      352,
+      11,
+      -92
+     ],
+     [
+      352,
+      11,
+      112
+     ]
+    ]
+   }
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "about": "Scenes 12\u201314: the note the system hands you: the locker's address, a pointer.",
+   "at": {
+    "x": 180,
+    "y": 0,
+    "z": 1215,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "address": "0x408",
+    "to": [
+     -213,
+     100,
+     151
+    ],
+    "from": [
+     -585,
+     115
+    ],
+    "w": 120,
+    "d": 64,
+    "turn": 0.04
+   }
+  },
+  {
+   "id": "race",
+   "type": "copyrace",
+   "about": "Scene 13: a two-megabyte copy against an eight-byte note.",
+   "at": {
+    "x": 470,
+    "y": 0,
+    "z": 1600,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "card14",
+   "type": "srccard",
+   "about": "Scene 14: another part of the program, given locker 0x408 for its admin flag.",
+   "at": {
+    "x": -600,
+    "y": 0,
+    "z": 1040,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo-2",
+    "lang": "C",
+    "pages": [
+     [
+      "int *is_admin = malloc(4);",
+      "*is_admin = 0;",
+      "if (*is_admin) unlock_all();"
+     ]
+    ],
+    "from": [
+     -700,
+     0
+    ]
+   }
+  },
+  {
+   "id": "lock",
+   "type": "padlock",
+   "about": "Scene 14: the padlock the admin flag keeps shut.",
+   "at": {
+    "x": -600,
+    "y": 0,
+    "z": 1200,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {}
+  },
+  {
+   "id": "stat70",
+   "type": "stackcard",
+   "about": "Scene 14: 70% of serious security bugs.",
+   "at": {
+    "x": -120,
+    "y": 210,
+    "z": 1250,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "microsoft-logo",
+    "lw": 4.4,
+    "logos": [
+     "google-chrome-logo"
+    ],
+    "word": "70%",
+    "gives": "",
+    "costs": "of serious security bugs",
+    "w": 380,
+    "d": 80,
+    "px": 40
+   }
+  },
+  {
+   "id": "c-card",
+   "type": "stackcard",
+   "about": "Scene 14: the C floor's card on the stack, as chapter 3 leaves it.",
+   "at": {
+    "x": 60,
+    "y": 235,
+    "z": -260,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   },
+   "params": {
+    "logo": "c-logo-2",
+    "lw": 1,
+    "word": "C",
+    "gives": "Portable speed",
+    "costs": "Manual memory",
+    "w": 300,
+    "d": 96,
+    "to": [
+     82.3,
+     -184,
+     336
+    ],
+    "px": 44
+   }
+  }
+ ]
+}

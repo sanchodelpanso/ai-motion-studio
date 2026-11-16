@@ -44,3 +44,33 @@ admin flag"; the draft length is kept; the finale's road as drafted; I rebuild c
   values made it drop words: scene 8's inserted rows and red jumps were late by several seconds). The few drops left
   are holds and pairs on one word.
 - Checked with a frame after every beat of scenes 1–9: each event lands on its line.
+
+## Chapter 3, C (scenes 10–14): `write-once@c`
+
+What it shows now:
+- Scene 10: unchanged idea (the compiler's tree, steps and two banks), timed to the new words; each bank rides to
+  its own chip on "ARM" and "x86".
+- Scene 11: the phone's touch layer drawn out of its display (a sensor grid; the tap lights one row and one column,
+  212 and 640 read at their ends); the touch driver in C beside it, its running line stepping read, read, send,
+  the numbers landing beside their lines, a dot riding up to the like button; Linux, Windows and macOS kernel
+  cards in a row behind it; nine rows of machine cells; `printf("%p", &likes);` prints 0x0D and a leader runs to
+  row 0x0D of the memory, outlined.
+- Scene 12: the C desk beside the memory. `tap()` runs; its scratchpad page lands, `count` 42 is written, the
+  page tears off on return (the memory's scratchpad rows fill and wipe with it). Called again with `malloc`: a
+  wall of four lockers rises with its ledger, tied to the memory's rows past DATA; the ledger writes `0x408 like`,
+  its door opens, the note slides out of the ledger's window, 42 goes in, the door shuts and the page tears off
+  again; the locker stays lit and the note stays on the desk.
+- Scene 13: POINTER on the note; `*like = 42` opens the door through it; the copy race (2,000,000 bytes peeling
+  layer by layer against an 8-byte slip); `free(like)`: the locker drains, the ledger says FREE; the note's line
+  goes dashed.
+- Scene 14: a second card's `malloc(4)` takes 0x408 for `is_admin` (ledger, plate, a 0 inside, the memory's rows
+  zeros); a padlock shut; your stale `*like = 42` rides the red line in, the locker shows a red 42, the padlock
+  springs open red; the two lines of the mistake underlined; 70% with Microsoft and Chrome; the C card on the stack.
+
+Checks: still time (nothing moving at most 2.3 s at a stretch in every scene; 22–41% of each scene still, mostly
+short pauses); jumps (all flagged moments are inside camera moves, or a running band moving down a line); the cut
+from chapter 2 clean; frames of every beat looked at, words read at full size where the voice points.
+Also: the memory part gained `lkz` (the locker given to `is_admin` holds zeros) and `likeshi` (row 0x0D outlined).
+Fixed on the way: scene 5's list animation ran past its scene on the faster voice (jumped at the cut into scene 6).
+
+Open: the cut into chapter 4 jumps until chapter 4 is rebuilt (next).
