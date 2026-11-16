@@ -294,3 +294,30 @@ Checks: still time 37–38% (counted without the blinking and frame-strip clocks
 9 clean; jumps: the GPU's and the grid's all-at-once flashes (meant) and camera moves; frames at every beat looked at.
 Open: the plan's "the top one rides the dotted line into the phone's up-next slot" is shortened to the phone's next
 video sliding in as the camera reaches the stack.
+
+## Chapter 11, the finale (scenes 39–40): `the-tap-again@road`
+
+One shot from chapter 10's last frame.
+
+What it shows now:
+- Scene 39: the tap is rewound on the phone (this video back, the like undone); four code cards around the stack:
+  Swift's `Button { likes += 1 }` runs as the phone is tapped (the press, the thumb, 41 → 42); the like's dot runs to
+  C++'s `client.post("/like", video.id);`, to the kernel's C `send(sock, packet, len, 0);`, to the driver's assembly
+  (its four-line loop stepping, byte by byte), and back into the phone's modem, radio arcs leaving it; then to the data
+  centre's rack and across to the server chip (`go save(like)`), to row 942 of the table (`UPDATE videos SET likes =
+  likes + 1`; the latch shuts and opens, 41 → 42), to a Python card on the server (`model.update(user, video)`) and to
+  the data centre's GPU beside the server chip (`score[i] = dot(user, video[i]);`, every core lit), and back toward the
+  phone, whose up-next video slides in; 0.1 s, the whole road drawn as one line.
+- Scene 40: the stack: each floor's own line for this one like appears with a leader to its floor (`10110010`,
+  `ADD R1, 1`, `likes = likes + 1;`, `video.like();`, `likes += 1`, `UPDATE videos SET likes = likes + 1`) while coral
+  rings climb the floors, then drop to machine code on "the switches"; "stand low": the two lowest floors ringed, the
+  high lines greyed; "stand high": Python's and SQL's floors ringed, the low lines greyed; on "a real like button" the
+  phone is pressed once more and its board pulses.
+The server-side hops sit in one shot of the server cluster, so the plan's Python and GPU stations are a small Python
+card and a GPU block beside the server chip (the notebook and chapter 10's GPU are too far apart for the camera to
+reach in the two seconds the words give).
+
+Built for it: the callout's `code` style (a line of code in its own case, mono).
+
+Checks: still time 38–46%, longest 1.9 s; every cut in the video clean (deps: 0 jumps); jumps: all flags inside
+camera moves; frames at every beat looked at.

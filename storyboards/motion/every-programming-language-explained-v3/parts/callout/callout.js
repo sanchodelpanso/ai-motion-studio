@@ -20,12 +20,14 @@ function build(p) {
   const box = { w: BH, h: BH };
   const draw = (c, cw, cd, s) => {
     const grey = s && s.grey, ink2 = grey ? P.inkFaint : P.ink;
-    const wd = (s && s.alt && p.word2 ? String(p.word2) : word).toUpperCase(), sub = p.sub ? String(p.sub).toUpperCase() : '';
+    // (2026-11-16, param code) a line of code: its own case, in mono
+    const code = !!p.code, F = code ? 'mono' : 'cond', WT = code ? 600 : 500;
+    const wd0 = (s && s.alt && p.word2 ? String(p.word2) : word), wd = code ? wd0 : wd0.toUpperCase(), sub = p.sub ? (code ? String(p.sub) : String(p.sub).toUpperCase()) : '';
     const hasLogo = !!id && id !== 'asm-logo';
     // measured first (drawn clear), so the box fits its contents and sits in the tag's middle
     // a second line (sub, in smaller capitals) makes the box taller and both lines smaller, as the creator's label does
     const H2 = sub ? Math.min(cd - 1, BH * 1.18) : BH, T1 = sub ? TS * .78 : TS, T2 = TS * .56;
-    const tw = Math.max(wd ? txt(c, wd, 0, -999, T1, { font: 'cond', weight: 500, col: 'rgba(0,0,0,0)', track: .02 }) : 0, sub ? txt(c, sub, 0, -999, T2, { font: 'cond', weight: 500, col: 'rgba(0,0,0,0)', track: .02 }) : 0);
+    const tw = Math.max(wd ? txt(c, wd, 0, -999, T1, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }) : 0, sub ? txt(c, sub, 0, -999, T2, { font: F, weight: WT, col: 'rgba(0,0,0,0)', track: code ? 0 : .02 }) : 0);
     const inner = (hasLogo ? LW : 0) + (hasLogo && wd ? GAP : 0) + tw;
     const bw = Math.min(cw - 1, Math.max(H2, inner + 2 * PAD)), x0 = (cw - bw) / 2, y0 = (cd - H2) / 2;
     box.w = bw; box.h = H2;
@@ -34,8 +36,8 @@ function build(p) {
     let x = x0 + (bw - inner) / 2;
     if (hasLogo) { logo(c, id, x, (cd - LH) / 2, LW, LH, grey ? P.inkFaint : undefined); x += LW + GAP; }
     const ink2b = grey ? P.inkFaint : TAG_INK;
-    if (wd) txt(c, wd, x, sub ? y0 + H2 * .36 : cd / 2 + T1 * .04, T1, { font: 'cond', weight: 500, col: ink2b, base: 'middle', track: .02, max: cw - 2 * PAD });
-    if (sub) txt(c, sub, x, y0 + H2 * .72, T2, { font: 'cond', weight: 500, col: ink2b, base: 'middle', track: .02, max: cw - 2 * PAD });
+    if (wd) txt(c, wd, x, sub ? y0 + H2 * .36 : cd / 2 + T1 * .04, T1, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
+    if (sub) txt(c, sub, x, y0 + H2 * .72, T2, { font: F, weight: WT, col: ink2b, base: 'middle', track: code ? 0 : .02, max: cw - 2 * PAD });
   };
   const body = ink(w, d, draw, { ppu: 24, lit: false, flat: false, state: { grey: false, alt: false } });
   body.material.depthTest = false; body.material.depthWrite = false; body.renderOrder = 41;

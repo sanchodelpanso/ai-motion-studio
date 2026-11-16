@@ -53,8 +53,8 @@
   "steering-wheel": "slow-yet-first@notebook",
   "one-core": "one-core@shader",
   "all-at-once": "one-core@shader",
-  "the-tap-again": "the-tap-again@end",
-  "the-same-promise": "the-tap-again@end"
+  "the-tap-again": "the-tap-again@road",
+  "the-same-promise": "the-tap-again@road"
  },
  "lookPatch": {"$file":"look/patch.json"},
  "lookHistory": {"$lines":"look/history.jsonl"}
