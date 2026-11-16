@@ -1,29 +1,466 @@
 {
  "$name": "in-memory@silent",
  "scene": "in-memory",
- "length": 26.507,
+ "length": 24.185,
  "dim": "3d",
- "look": {"tune":{"ao":0}},
+ "look": {
+  "tune": {
+   "ao": 0
+  }
+ },
  "instances": [
-  {"id":"camera","type":"camera","about":"Long lens. Opens on the blue circuit board (the four memory chips and the processor beside them); eases back once as the memory opens, so the whole memory is in frame when it is unfolded, and holds; eases back again as the CPU opens, to frame the whole desk: one linear memory at the left, the CPU block diagram at the right, the buses and the rail between; holds through lap 1 and lap 2's fetch; as lap 2 decodes it moves in on the registers, the decoder and the ALU (about 1.8 s, eased evenly) and holds while the bits run into the ALU and 42 runs back to R1; it eases back out to the whole desk as lap 3 starts; on \"Every\" one move: it rises and pulls back centred on the desk, the MACHINE CODE tag, the memory and the CPU inside the frame, as the sage PROGRAM rows run on out of the bottom of the frame.","at":{"x":0,"y":0},"params":{"orbit":[850,0,860,8,42,3080,14]}},
-  {"id":"memcore","type":"memcore","about":"A blue circuit board after the creator's memory-module picture (four matte black memory chips, tiny parts with silver ends, gold contact fingers, gold-ringed holes) with the processor beside the chips. The chips slide off sideways and the memory opens into one linear memory 0x00–0x0F (PROGRAM rows, free rows, DATA rows; 0x0D the variable $likes = 41). The processor's lid slides off sideways, out of the frame; its die rises and grows into a block diagram, and the board then thins and fades into the paper under the two parts: CONTROL UNIT (program counter, instruction register, decoder splitting opcode / register / address, opcode table drawn as cells: LOAD ●○, ADD ●●, STORE ○●, JUMP ○○, none the number of its row), REGISTERS R0–R3, the ALU slot holding chapter 1's gate cascade, gold wires on the die. Address and data buses on the paper join a rail along the memory's edge. Everything that moves rides a wire and lights it: an address rides the address bus and the rail to its own row (0x0D down to DATA); a row's cells ride as dots up the rail and along the data bus to the instruction register; a value rides the data bus the same way. Laps: LOAD R1 ← $likes, ADD R1 + 1 (41's cells run from R1 into the ALU's A, the instruction's 1 into B, 42's cells run from RESULT back into R1, which keeps 41 until then), STORE R1 → $likes, each result held ringed before the counter steps on. On \"machine\" the PROGRAM rows ring as one block; on \"Every\" PROGRAM runs on: the free rows fill with instructions and the sage list grows out of the bottom of the frame, pushing DATA along below it.","means":"Machine code: a list of patterns in memory, each a tiny step: fetch, decode, do, next.","at":{"x":900,"y":0,"z":900}},
-  {"id":"gates","type":"gates","about":"Chapter 1's logic-gate cascade, now the ALU inside the CPU's block diagram: it rises into its slot as the die opens; on lap 2 R1's 41 arrives as bits along the wire into A (the near input) and the instruction's 1 down from the decoder into B (the far input), the tags show A 41 and B 1, the path opens to ADD and RESULT reads 42; the tags go off once 42 is back in R1.","means":"The adder from chapter 1 is the CPU's ALU.","at":{"x":1330,"y":12,"z":975,"sc":1,"rot":0,"rx":0,"rz":0,"a":0}},
-  {"id":"mc-tag","type":"callout","about":"The MACHINE CODE tag: the name alone in a thin outlined box on a cream card, flat to the screen, above the memory, its thin line down to the PROGRAM rows. Off until \"machine\", then on to the end of the scene; it stays inside the frame through the pull-back.","means":"The ringed PROGRAM rows are machine code.","params":{"logo":"","lw":1,"word":"Machine code","word2":"","w":120,"d":30,"to":[0,-2,113]},"at":{"x":520,"y":12,"z":475,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"phone","type":"phone","about":"The phone, lying over the tower, off-camera in this scene. It opens where the scene before left it (y 141) and settles down onto the tower to y 97.19 over the first seconds, while the camera is on the core desk. It stays liked, with count 42.","params":{"spread":60,"title":"","channel":""},"at":{"x":100,"y":141,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay, off-camera in this scene, in the still's state.","at":{"x":100,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"t-swift","type":"callout","about":"Swift callout on the phone's display, switched off in this scene.","params":{"logo":"swift-logo","lw":1,"word":"Swift","word2":"","w":79,"d":30,"to":[33,8,-6]},"at":{"x":31.5,"y":37,"z":92,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"t-c","type":"callout","about":"C callout on the SoC, switched off in this scene.","params":{"logo":"c-logo-2","lw":1,"word":"C","word2":"","w":43,"d":30,"to":[6.25,-78.9,6.200000000000003]},"at":{"x":90,"y":186,"z":-43.000000000000014,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"t-asm","type":"callout","about":"Assembly callout on the modem, switched off in this scene.","params":{"logo":"","lw":1,"word":"Assembly","word2":"","w":86,"d":30,"to":[2.700000000000003,-48,-1.3000000000000114]},"at":{"x":110,"y":190,"z":-160,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"dc","type":"datacentre","about":"The data centre's three stacked server units, hidden (opacity 0) in this scene, off-camera.","params":{"w":120,"d":80,"scale":1.3},"at":{"x":390,"y":0,"z":-130,"sc":1,"rot":0,"rx":0,"rz":0,"a":0}},
-  {"id":"dc-go","type":"callout","about":"Go callout by the server stack, switched off in this scene.","params":{"logo":"go-logo","lw":1.6,"word":"Go","word2":"","w":52,"d":30,"to":[75.8,-9.7,20.8]},"at":{"x":296,"y":66,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"dc-sql","type":"callout","about":"SQL callout by the server stack, switched off in this scene.","params":{"logo":"sql-logo","lw":1,"word":"SQL","word2":"","w":61,"d":30,"to":[75.8,-4.4,20.8]},"at":{"x":296,"y":40,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"dc-py","type":"callout","about":"Python callout by the server stack, switched off in this scene.","params":{"logo":"python-logo","lw":1,"word":"Python","word2":"","w":88,"d":30,"to":[75.8,1,20.8]},"at":{"x":296,"y":14,"z":-104,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"beam","type":"beam","about":"The like's line of light through the phone's layers, spent (nothing drawn), off-camera.","params":{"points":[[80,72.6,86.1],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"road","type":"beam","about":"The teal network line along the paper to the data centre, spent (nothing drawn), off-camera.","params":{"points":[[112.7,0.6,-158.3],[350,0.6,-91],[350,35.6,-91],[374,35.6,-91]],"w":0.8,"col":"net"},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"climb","type":"beam","about":"The like's climb up the tower, not drawn in this scene.","params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9,"col":""},"at":{"x":0,"y":0,"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1}},
-  {"id":"silicon","type":"silicon","about":"The die's detail view, folded away inside the chip (opacity 0, tiny), off-camera.","params":{"patterns":["10110010","10011010"],"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"x":96.25,"y":107.1,"z":-27.10000000000001,"sc":0.05,"rot":0,"rx":1.5708,"rz":0,"a":0}}
+  {
+   "id": "camera",
+   "type": "camera",
+   "about": "Long lens. Opens on the blue circuit board (the four memory chips and the processor beside them); eases back once as the memory opens, so the whole memory is in frame when it is unfolded, and holds; eases back again as the CPU opens, to frame the whole desk: one linear memory at the left, the CPU block diagram at the right, the buses and the rail between; holds through lap 1 and lap 2's fetch; as lap 2 decodes it moves in on the registers, the decoder and the ALU (about 1.8 s, eased evenly) and holds while the bits run into the ALU and 42 runs back to R1; it eases back out to the whole desk as lap 3 starts; on \"Every\" one move: it rises and pulls back centred on the desk, the MACHINE CODE tag, the memory and the CPU inside the frame, as the sage PROGRAM rows run on out of the bottom of the frame.",
+   "at": {
+    "x": 0,
+    "y": 0
+   },
+   "params": {
+    "orbit": [
+     850,
+     0,
+     860,
+     8,
+     42,
+     3080,
+     14
+    ]
+   }
+  },
+  {
+   "id": "memcore",
+   "type": "memcore",
+   "about": "A blue circuit board after the creator's memory-module picture (four matte black memory chips, tiny parts with silver ends, gold contact fingers, gold-ringed holes) with the processor beside the chips. The chips slide off sideways and the memory opens into one linear memory 0x00\u20130x0F (PROGRAM rows, free rows, DATA rows; 0x0D the variable $likes = 41). The processor's lid slides off sideways, out of the frame; its die rises and grows into a block diagram, and the board then thins and fades into the paper under the two parts: CONTROL UNIT (program counter, instruction register, decoder splitting opcode / register / address, opcode table drawn as cells: LOAD \u25cf\u25cb, ADD \u25cf\u25cf, STORE \u25cb\u25cf, JUMP \u25cb\u25cb, none the number of its row), REGISTERS R0\u2013R3, the ALU slot holding chapter 1's gate cascade, gold wires on the die. Address and data buses on the paper join a rail along the memory's edge. Everything that moves rides a wire and lights it: an address rides the address bus and the rail to its own row (0x0D down to DATA); a row's cells ride as dots up the rail and along the data bus to the instruction register; a value rides the data bus the same way. Laps: LOAD R1 \u2190 $likes, ADD R1 + 1 (41's cells run from R1 into the ALU's A, the instruction's 1 into B, 42's cells run from RESULT back into R1, which keeps 41 until then), STORE R1 \u2192 $likes, each result held ringed before the counter steps on. On \"machine\" the PROGRAM rows ring as one block; on \"Every\" PROGRAM runs on: the free rows fill with instructions and the sage list grows out of the bottom of the frame, pushing DATA along below it.",
+   "means": "Machine code: a list of patterns in memory, each a tiny step: fetch, decode, do, next.",
+   "at": {
+    "x": 900,
+    "y": 0,
+    "z": 900
+   }
+  },
+  {
+   "id": "gates",
+   "type": "gates",
+   "about": "Chapter 1's logic-gate cascade, now the ALU inside the CPU's block diagram: it rises into its slot as the die opens; on lap 2 R1's 41 arrives as bits along the wire into A (the near input) and the instruction's 1 down from the decoder into B (the far input), the tags show A 41 and B 1, the path opens to ADD and RESULT reads 42; the tags go off once 42 is back in R1.",
+   "means": "The adder from chapter 1 is the CPU's ALU.",
+   "at": {
+    "x": 1330,
+    "y": 12,
+    "z": 975,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 0
+   }
+  },
+  {
+   "id": "mc-tag",
+   "type": "callout",
+   "about": "The MACHINE CODE tag: the name alone in a thin outlined box on a cream card, flat to the screen, above the memory, its thin line down to the PROGRAM rows. Off until \"machine\", then on to the end of the scene; it stays inside the frame through the pull-back.",
+   "means": "The ringed PROGRAM rows are machine code.",
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "Machine code",
+    "word2": "",
+    "w": 120,
+    "d": 30,
+    "to": [
+     0,
+     -2,
+     113
+    ]
+   },
+   "at": {
+    "x": 520,
+    "y": 12,
+    "z": 475,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "phone",
+   "type": "phone",
+   "about": "The phone, lying over the tower, off-camera in this scene. It opens where the scene before left it (y 141) and settles down onto the tower to y 97.19 over the first seconds, while the camera is on the core desk. It stays liked, with count 42.",
+   "params": {
+    "spread": 60,
+    "title": "",
+    "channel": ""
+   },
+   "at": {
+    "x": 100,
+    "y": 141,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "tower",
+   "type": "tower",
+   "about": "The stack as an exploded tower where the phone lay, off-camera in this scene, in the still's state.",
+   "at": {
+    "x": 100,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "t-swift",
+   "type": "callout",
+   "about": "Swift callout on the phone's display, switched off in this scene.",
+   "params": {
+    "logo": "swift-logo",
+    "lw": 1,
+    "word": "Swift",
+    "word2": "",
+    "w": 79,
+    "d": 30,
+    "to": [
+     33,
+     8,
+     -6
+    ]
+   },
+   "at": {
+    "x": 31.5,
+    "y": 37,
+    "z": 92,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "t-c",
+   "type": "callout",
+   "about": "C callout on the SoC, switched off in this scene.",
+   "params": {
+    "logo": "c-logo-2",
+    "lw": 1,
+    "word": "C",
+    "word2": "",
+    "w": 43,
+    "d": 30,
+    "to": [
+     6.25,
+     -78.9,
+     6.200000000000003
+    ]
+   },
+   "at": {
+    "x": 90,
+    "y": 186,
+    "z": -43.000000000000014,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "t-asm",
+   "type": "callout",
+   "about": "Assembly callout on the modem, switched off in this scene.",
+   "params": {
+    "logo": "",
+    "lw": 1,
+    "word": "Assembly",
+    "word2": "",
+    "w": 86,
+    "d": 30,
+    "to": [
+     2.700000000000003,
+     -48,
+     -1.3000000000000114
+    ]
+   },
+   "at": {
+    "x": 110,
+    "y": 190,
+    "z": -160,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "dc",
+   "type": "datacentre",
+   "about": "The data centre's three stacked server units, hidden (opacity 0) in this scene, off-camera.",
+   "params": {
+    "w": 120,
+    "d": 80,
+    "scale": 1.3
+   },
+   "at": {
+    "x": 390,
+    "y": 0,
+    "z": -130,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 0
+   }
+  },
+  {
+   "id": "dc-go",
+   "type": "callout",
+   "about": "Go callout by the server stack, switched off in this scene.",
+   "params": {
+    "logo": "go-logo",
+    "lw": 1.6,
+    "word": "Go",
+    "word2": "",
+    "w": 52,
+    "d": 30,
+    "to": [
+     75.8,
+     -9.7,
+     20.8
+    ]
+   },
+   "at": {
+    "x": 296,
+    "y": 66,
+    "z": -104,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "dc-sql",
+   "type": "callout",
+   "about": "SQL callout by the server stack, switched off in this scene.",
+   "params": {
+    "logo": "sql-logo",
+    "lw": 1,
+    "word": "SQL",
+    "word2": "",
+    "w": 61,
+    "d": 30,
+    "to": [
+     75.8,
+     -4.4,
+     20.8
+    ]
+   },
+   "at": {
+    "x": 296,
+    "y": 40,
+    "z": -104,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "dc-py",
+   "type": "callout",
+   "about": "Python callout by the server stack, switched off in this scene.",
+   "params": {
+    "logo": "python-logo",
+    "lw": 1,
+    "word": "Python",
+    "word2": "",
+    "w": 88,
+    "d": 30,
+    "to": [
+     75.8,
+     1,
+     20.8
+    ]
+   },
+   "at": {
+    "x": 296,
+    "y": 14,
+    "z": -104,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "beam",
+   "type": "beam",
+   "about": "The like's line of light through the phone's layers, spent (nothing drawn), off-camera.",
+   "params": {
+    "points": [
+     [
+      80,
+      72.6,
+      86.1
+     ],
+     [
+      96.25,
+      107.1,
+      -36.8
+     ],
+     [
+      112.7,
+      142,
+      -161.3
+     ],
+     [
+      112.7,
+      0.6,
+      -158.3
+     ]
+    ],
+    "w": 0.9,
+    "col": ""
+   },
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "road",
+   "type": "beam",
+   "about": "The teal network line along the paper to the data centre, spent (nothing drawn), off-camera.",
+   "params": {
+    "points": [
+     [
+      112.7,
+      0.6,
+      -158.3
+     ],
+     [
+      350,
+      0.6,
+      -91
+     ],
+     [
+      350,
+      35.6,
+      -91
+     ],
+     [
+      374,
+      35.6,
+      -91
+     ]
+    ],
+    "w": 0.8,
+    "col": "net"
+   },
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "climb",
+   "type": "beam",
+   "about": "The like's climb up the tower, not drawn in this scene.",
+   "params": {
+    "points": [
+     [
+      158,
+      7.6,
+      104
+     ],
+     [
+      158,
+      153.4,
+      104
+     ],
+     [
+      80,
+      152.6,
+      12.4
+     ]
+    ],
+    "w": 0.9,
+    "col": ""
+   },
+   "at": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "sc": 1,
+    "rot": 0,
+    "rx": 0,
+    "rz": 0,
+    "a": 1
+   }
+  },
+  {
+   "id": "silicon",
+   "type": "silicon",
+   "about": "The die's detail view, folded away inside the chip (opacity 0, tiny), off-camera.",
+   "params": {
+    "patterns": [
+     "10110010",
+     "10011010"
+    ],
+    "from": [
+     -153.75,
+     107.1,
+     -211.8
+    ],
+    "home": [
+     250,
+     0,
+     175
+    ]
+   },
+   "at": {
+    "x": 96.25,
+    "y": 107.1,
+    "z": -27.10000000000001,
+    "sc": 0.05,
+    "rot": 0,
+    "rx": 1.5708,
+    "rz": 0,
+    "a": 0
+   }
+  }
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$lines": "clips.jsonl"
+ },
  "made": {
   "by": "hand",
   "at": 1794615380661,

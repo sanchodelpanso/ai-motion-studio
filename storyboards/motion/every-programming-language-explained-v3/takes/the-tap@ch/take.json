@@ -1,33 +1,377 @@
 {
  "$name": "the-tap@ch",
  "scene": "the-tap",
- "span": ["the-tap","seven-languages","what-it-reads","the-question"],
- "length": 66.712,
+ "span": [
+  "the-tap",
+  "seven-languages",
+  "what-it-reads",
+  "the-question"
+ ],
+ "length": 58.021,
  "dim": "3d",
- "transition": {"kind":"cut","length":0},
+ "transition": {
+  "kind": "cut",
+  "length": 0
+ },
  "instances": [
-  {"y":0,"id":"camera","type":"camera","about":"One camera through the opening.","at":{"y":0,"z":0,"x":0},"params":{"orbit":[104,0,4,35,52,900,14]}},
-  {"y":0,"id":"phone","type":"phone","about":"The phone.","params":{"spread":60},"at":{"y":0,"z":0,"x":100},"ch":{}},
-  {"y":0,"id":"t-swift","type":"callout","about":"Swift.","params":{"logo":"swift-logo","word":"Swift","w":79,"d":30,"to":[33,8,-6]},"at":{"y":37,"z":92,"x":31.5}},
-  {"y":0,"id":"t-c","type":"callout","about":"C.","params":{"logo":"c-logo-2","word":"C","w":43,"d":30,"to":[6.25,-78.9,6.200000000000003]},"at":{"y":186,"z":-43.000000000000014,"x":90}},
-  {"y":0,"id":"t-asm","type":"callout","about":"Assembly.","params":{"word":"Assembly","w":86,"d":30,"to":[2.700000000000003,-48,-1.3000000000000114]},"at":{"y":190,"z":-160,"x":110}},
-  {"y":0,"id":"dc","type":"datacentre","about":"The data centre: a small stack of three server units, LEDs blinking.","at":{"y":0,"z":-130,"x":390},"params":{"scale":1.3}},
-  {"y":0,"id":"dc-go","type":"callout","about":"Go.","params":{"logo":"go-logo","word":"Go","w":52,"d":30,"to":[75.8,-9.7,20.8],"lw":1.6},"at":{"y":66,"z":-104,"x":296}},
-  {"y":0,"id":"dc-sql","type":"callout","about":"SQL.","params":{"logo":"sql-logo","word":"SQL","w":61,"d":30,"to":[75.8,-4.4,20.8]},"at":{"y":40,"z":-104,"x":296}},
-  {"y":0,"id":"dc-py","type":"callout","about":"Python.","params":{"logo":"python-logo","word":"Python","w":88,"d":30,"to":[75.8,1,20.8]},"at":{"y":14,"z":-104,"x":296}},
-  {"y":0,"id":"beam","type":"beam","about":"The like: a line of light through the phone's layers.","at":{"y":0,"z":0,"x":0},"params":{"points":[[80,72.6,86.1],[96.25,107.1,-36.8],[112.7,142,-161.3],[112.7,0.6,-158.3]],"w":0.9}},
-  {"y":0,"id":"road","type":"beam","about":"The like, along the paper to the data centre.","at":{"y":0,"z":0,"x":0},"params":{"points":[[112.7,0.6,-158.3],[350,0.6,-91],[350,35.6,-91],[374,35.6,-91]],"w":0.8,"col":"net"}},
-  {"y":0,"id":"silicon","type":"silicon","about":"The die, drawn out on the paper.","params":{"from":[-153.75,107.1,-211.8],"home":[250,0,175]},"at":{"y":107.1,"z":-27.10000000000001,"x":96.25,"rx":1.5708,"sc":0.05},"ch":{}},
-  {"y":0,"id":"gates","type":"gates","about":"Core 1's arithmetic unit as a logic-gate cascade, on its own clear paper.","at":{"y":0,"z":900,"x":900}},
-  {"y":0,"id":"tower","type":"tower","about":"The stack as an exploded tower where the phone lay.","at":{"y":0,"z":0,"x":100}},
-  {"y":0,"id":"climb","type":"beam","about":"The like, climbing the tower from the chip to the phone.","at":{"y":0,"z":0,"x":0},"params":{"points":[[158,7.6,104],[158,153.4,104],[80,152.6,12.4]],"w":0.9}}
+  {
+   "y": 0,
+   "id": "camera",
+   "type": "camera",
+   "about": "One camera through the opening.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 0
+   },
+   "params": {
+    "orbit": [
+     104,
+     0,
+     4,
+     35,
+     52,
+     900,
+     14
+    ]
+   }
+  },
+  {
+   "y": 0,
+   "id": "phone",
+   "type": "phone",
+   "about": "The phone.",
+   "params": {
+    "spread": 60
+   },
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 100
+   },
+   "ch": {}
+  },
+  {
+   "y": 0,
+   "id": "t-swift",
+   "type": "callout",
+   "about": "Swift.",
+   "params": {
+    "logo": "swift-logo",
+    "word": "Swift",
+    "w": 79,
+    "d": 30,
+    "to": [
+     33,
+     8,
+     -6
+    ]
+   },
+   "at": {
+    "y": 37,
+    "z": 92,
+    "x": 31.5
+   }
+  },
+  {
+   "y": 0,
+   "id": "t-c",
+   "type": "callout",
+   "about": "C.",
+   "params": {
+    "logo": "c-logo-2",
+    "word": "C",
+    "w": 43,
+    "d": 30,
+    "to": [
+     6.25,
+     -78.9,
+     6.200000000000003
+    ]
+   },
+   "at": {
+    "y": 186,
+    "z": -43.000000000000014,
+    "x": 90
+   }
+  },
+  {
+   "y": 0,
+   "id": "t-asm",
+   "type": "callout",
+   "about": "Assembly.",
+   "params": {
+    "word": "Assembly",
+    "w": 86,
+    "d": 30,
+    "to": [
+     2.700000000000003,
+     -48,
+     -1.3000000000000114
+    ]
+   },
+   "at": {
+    "y": 190,
+    "z": -160,
+    "x": 110
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc",
+   "type": "datacentre",
+   "about": "The data centre: a small stack of three server units, LEDs blinking.",
+   "at": {
+    "y": 0,
+    "z": -130,
+    "x": 390
+   },
+   "params": {
+    "scale": 1.3
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc-go",
+   "type": "callout",
+   "about": "Go.",
+   "params": {
+    "logo": "go-logo",
+    "word": "Go",
+    "w": 52,
+    "d": 30,
+    "to": [
+     75.8,
+     -9.7,
+     20.8
+    ],
+    "lw": 1.6
+   },
+   "at": {
+    "y": 66,
+    "z": -104,
+    "x": 296
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc-sql",
+   "type": "callout",
+   "about": "SQL.",
+   "params": {
+    "logo": "sql-logo",
+    "word": "SQL",
+    "w": 61,
+    "d": 30,
+    "to": [
+     75.8,
+     -4.4,
+     20.8
+    ]
+   },
+   "at": {
+    "y": 40,
+    "z": -104,
+    "x": 296
+   }
+  },
+  {
+   "y": 0,
+   "id": "dc-py",
+   "type": "callout",
+   "about": "Python.",
+   "params": {
+    "logo": "python-logo",
+    "word": "Python",
+    "w": 88,
+    "d": 30,
+    "to": [
+     75.8,
+     1,
+     20.8
+    ]
+   },
+   "at": {
+    "y": 14,
+    "z": -104,
+    "x": 296
+   }
+  },
+  {
+   "y": 0,
+   "id": "beam",
+   "type": "beam",
+   "about": "The like: a line of light through the phone's layers.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 0
+   },
+   "params": {
+    "points": [
+     [
+      80,
+      72.6,
+      86.1
+     ],
+     [
+      96.25,
+      107.1,
+      -36.8
+     ],
+     [
+      112.7,
+      142,
+      -161.3
+     ],
+     [
+      112.7,
+      0.6,
+      -158.3
+     ]
+    ],
+    "w": 0.9
+   }
+  },
+  {
+   "y": 0,
+   "id": "road",
+   "type": "beam",
+   "about": "The like, along the paper to the data centre.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 0
+   },
+   "params": {
+    "points": [
+     [
+      112.7,
+      0.6,
+      -158.3
+     ],
+     [
+      350,
+      0.6,
+      -91
+     ],
+     [
+      350,
+      35.6,
+      -91
+     ],
+     [
+      374,
+      35.6,
+      -91
+     ]
+    ],
+    "w": 0.8,
+    "col": "net"
+   }
+  },
+  {
+   "y": 0,
+   "id": "silicon",
+   "type": "silicon",
+   "about": "The die, drawn out on the paper.",
+   "params": {
+    "from": [
+     -153.75,
+     107.1,
+     -211.8
+    ],
+    "home": [
+     250,
+     0,
+     175
+    ]
+   },
+   "at": {
+    "y": 107.1,
+    "z": -27.10000000000001,
+    "x": 96.25,
+    "rx": 1.5708,
+    "sc": 0.05
+   },
+   "ch": {}
+  },
+  {
+   "y": 0,
+   "id": "gates",
+   "type": "gates",
+   "about": "Core 1's arithmetic unit as a logic-gate cascade, on its own clear paper.",
+   "at": {
+    "y": 0,
+    "z": 900,
+    "x": 900
+   }
+  },
+  {
+   "y": 0,
+   "id": "tower",
+   "type": "tower",
+   "about": "The stack as an exploded tower where the phone lay.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 100
+   }
+  },
+  {
+   "y": 0,
+   "id": "climb",
+   "type": "beam",
+   "about": "The like, climbing the tower from the chip to the phone.",
+   "at": {
+    "y": 0,
+    "z": 0,
+    "x": 0
+   },
+   "params": {
+    "points": [
+     [
+      158,
+      7.6,
+      104
+     ],
+     [
+      158,
+      153.4,
+      104
+     ],
+     [
+      80,
+      152.6,
+      12.4
+     ]
+    ],
+    "w": 0.9
+   }
+  }
  ],
  "clips": {
   "$scenes": [
-   {"scene":"the-tap","at":0,"file":"clips/01-the-tap.jsonl"},
-   {"scene":"seven-languages","at":4.067,"file":"clips/02-seven-languages.jsonl"},
-   {"scene":"what-it-reads","at":27.931,"file":"clips/03-what-it-reads.jsonl"},
-   {"scene":"the-question","at":47.577,"file":"clips/04-the-question.jsonl"}
+   {
+    "scene": "the-tap",
+    "at": 0,
+    "file": "clips/01-the-tap.jsonl"
+   },
+   {
+    "scene": "seven-languages",
+    "at": 3.586,
+    "file": "clips/02-seven-languages.jsonl"
+   },
+   {
+    "scene": "what-it-reads",
+    "at": 24.509,
+    "file": "clips/03-what-it-reads.jsonl"
+   },
+   {
+    "scene": "the-question",
+    "at": 41.429,
+    "file": "clips/04-the-question.jsonl"
+   }
   ]
  },
  "made": {
@@ -35,6 +379,19 @@
   "at": 1794565634393,
   "notes": "Chapter hook as one shot with no cuts, written from scripts/v3-takes.mjs (the desk in scripts/v3-desk.mjs)."
  },
- "looks": {"what-it-reads":{"tune":{"ao":0}},"the-question":{"tune":{"ao":0}}},
- "overlay": {"file":"takes/the-tap@ch/overlay.js"}
+ "looks": {
+  "what-it-reads": {
+   "tune": {
+    "ao": 0
+   }
+  },
+  "the-question": {
+   "tune": {
+    "ao": 0
+   }
+  }
+ },
+ "overlay": {
+  "file": "takes/the-tap@ch/overlay.js"
+ }
 }
