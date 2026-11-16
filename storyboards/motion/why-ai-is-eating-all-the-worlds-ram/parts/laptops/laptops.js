@@ -9,7 +9,8 @@ function build(p) {
   const lidG = DS.shared(`lapLid${w}`, () => { const g = new ADD.RoundedBoxGeometry(w, t * .7, d * .95, 1, t * .25); g.translate(0, 0, -d * .475); g.rotateX(-1.95 + Math.PI); g.translate(0, t, -d / 2); return g; });
   const scrG = DS.shared(`lapScr${w}`, () => { const g = new THREE.PlaneGeometry(w * .9, d * .84); g.rotateX(-Math.PI / 2); g.translate(0, t * .37, -d * .475); g.rotateX(-1.95 + Math.PI); g.translate(0, t, -d / 2); return g; });
   const mk = (geo, look) => { const m = new THREE.InstancedMesh(geo, typeof look === 'string' ? DS.mat(look) : look, max); m.castShadow = true; m.receiveShadow = true; m.count = 0; o.add(m); return m; };
-  const base = mk(baseG, 'graphite.500'), lid = mk(lidG, 'graphite.500'), scr = mk(scrG, new THREE.MeshStandardMaterial({ color: '#0e1013', roughness: .2, metalness: .1, emissive: '#2c54c6', emissiveIntensity: .06 }));
+  // (2026-11-16) aluminium, as sheet B2's laptop, the screens dark with a faint cobalt light
+  const base = mk(baseG, 'alu'), lid = mk(lidG, 'alu'), scr = mk(scrG, new THREE.MeshStandardMaterial({ color: '#15181d', roughness: .2, metalness: .1, emissive: '#2b4699', emissiveIntensity: .12 }));
   o.userData.k = { base, lid, scr, max, cols, pitch, seen: '' };
   return o;
 }

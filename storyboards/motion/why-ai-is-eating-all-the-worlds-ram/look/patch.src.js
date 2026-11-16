@@ -344,11 +344,12 @@ RAM.trayGeo = () => DS.shared('ramTrayGeo', () => {
 // A laptop at any size (its width w): a graphite base, the lid open at about 110°, a dark screen with a faint glow.
 RAM.laptop = (w, o) => {
   const q = o || {}, g = new THREE.Group(), d = w * .68, t = w * .04;
-  g.add(DS.named(DS.rbox(w, t, d, q.body ?? 'graphite.600', { r: w * .04 }), 'laptop-base'));
+  // (2026-11-16) aluminium, as sheet B2's laptop
+  g.add(DS.named(DS.rbox(w, t, d, q.body ?? 'alu', { r: w * .04 }), 'laptop-base'));
   const kb = DS.print(w * .86, d * .42, (c, cw, cd) => { c.fillStyle = 'rgba(15,16,18,.85)'; for (let i = 0; i < 14; i++) for (let j = 0; j < 5; j++) DS.rr(c, i * cw / 14 + .3, j * cd / 5 + .3, cw / 14 - .6, cd / 5 - .6, .4), c.fill(); }, { ppu: Math.max(1, 60 / w) * 4 });
   kb.position.set(0, t + .05, -d * .1); g.add(kb);
   const lid = DS.named(new THREE.Group(), 'laptop-lid'); lid.position.set(0, t, -d / 2); lid.rotation.x = -(q.open ?? 1.9) + Math.PI / 2; g.add(lid);
-  const panel = DS.rbox(w, t * .7, d * .95, q.body ?? 'graphite.600', { r: w * .04 }); panel.rotation.x = Math.PI / 2; panel.position.set(0, d * .475, 0); lid.add(panel);
+  const panel = DS.rbox(w, t * .7, d * .95, q.body ?? 'alu', { r: w * .04 }); panel.rotation.x = Math.PI / 2; panel.position.set(0, d * .475, 0); lid.add(panel);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(w * .92, d * .86), DS.mat('#0d0f12', { material: 'glass', opacity: 1 })); scr.position.set(0, d * .475, t * .36); lid.add(scr);
   g.userData.lid = lid;
   return g;

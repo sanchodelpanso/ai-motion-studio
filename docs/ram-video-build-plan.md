@@ -106,6 +106,26 @@ so they can't be confused with it.
 
 ### Light and finish
 
+**Second pass (2026-11-16, the creator: "much closer in lighting, quality, details to the images"; sheets D, E, F
+added on the board; "keep the mix of 3D and Vox-style 2D"; "don't use that purple colour of chip").** What stands now,
+in `look/patch.src.js` and the `ram` theme:
+
+- One big high soft key from the front left (yaw −38, pitch 52), its penumbra a size in mm (10 + 3.5% of the half-width
+  the frame sees) drawn by a 16-tap PCF compared at the receiver's plane; shadows full strength but pale (the room fills
+  them: paper in shadow ~15% darker, as `#c8b699` against `#ebdec6`); GTAO .9.
+- A cream wall (`#dccbad`) 900 behind the table's back edge; the paper `#e9dcc2`; a light grade (saturation .9, warm
+  lift), vignette .5.
+- What metals reflect: the room with a darker floor and two strip lights; metals' reflections at 1.7.
+- Ceramic is matte (rough .84): paper, tags, the plinth. Ovens are powder coat (`#3b3a38`). Cobalt is `#2b4699`
+  (renders muted, as the sheets' `#2f497a`). Coins `#e6bb66`. Tag paper `#f4efe4`.
+- No purple anywhere: old chips are graphite ceramic (`oldChip`) with gold lids and legs.
+- The 2D layer: ink labels end in curved hand-drawn arrows (DS.tag style ink); photos are die-cut halftones from
+  subject-mask cut-outs.
+- Rebuilt to the sheets' construction: the oven (B1, F3, F4), the rack and wafers (B1), the price tag (B3, B4), the
+  chart, the plinth (A1), the PC, the chip row's tags.
+
+The first pass, for the record:
+
 - Use the Computer Memory video's studio: the `cream-studio` look, plus the `setup()` and `render()` of that board's
   `look/patch.json`. That gives PCF shadows, the wide far-paper shadow, GTAO, bokeh, bloom, a warm vignette, grain,
   Neutral tone mapping and the warm room environment.

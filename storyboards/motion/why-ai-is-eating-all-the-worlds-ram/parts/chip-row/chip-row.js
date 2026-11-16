@@ -4,7 +4,7 @@
 // chip costs to make (COST TO MAKE). params.gap between chips (mm). Channels: n chips in the row (they slide in from the
 // right one after another), drop (all the tags step down together, 0 → 1 in steps), cost (the line drawn, 0 → 1), sink
 // (the first tag sinks through the line and turns coral, 0 → 1).
-const POST = 112, TOP = 104, STEP = 5;
+const POST = 116, TOP = 110, STEP = 5;
 function build(p) {
   const logos = Array.isArray(p.logos) && p.logos.length ? p.logos.map(String) : ['intel-1968-logo', 'nec-logo', 'hitachi-logo', 'toshiba-logo', 'fujitsu-logo'];
   const gap = Number(p.gap) || 110, o = new THREE.Group(), items = [];
@@ -21,13 +21,16 @@ function build(p) {
     const post = DS.cyl(1.4, POST, 'contact'); post.position.z = 46; it.add(post);
     const foot = DS.cyl(9, 2.4, 'gold.700'); foot.position.z = 46; it.add(foot);
     const tag = new THREE.Group(); tag.position.set(0, TOP, 46); it.add(tag);
-    const tb = DS.box(46, 28, 1.2, 'tag', { bevel: .4 }); tb.position.set(25, -14, 0); tag.add(tb);
-    const face = DS.printFront(42, 24, (c, cw, chh, s) => DS.text(c, '$', cw / 2, chh / 2, chh * .6, { face: 'numeral', col: s?.coral ? '#ffffff' : 'ink', align: 'center', base: 'middle' }), { ppu: 16, state: { coral: false } });
-    face.position.set(25, -14, .7); tag.add(face);
+    // (2026-11-16) a small luggage tag like the kit's: hung below its hook, a coral eyelet by the post, the $ in its middle
+    const tb = DS.box(46, 28, 1.4, 'tagPaper', { bevel: .4 }); tb.position.set(25, -28, 0); tag.add(tb);
+    const eye = new THREE.Mesh(new THREE.TorusGeometry(2.4, .7, 8, 20), DS.mat('coral.500', { material: 'satin' })); eye.position.set(7, -14, .9); tag.add(eye);
+    const face = DS.printFront(36, 24, (c, cw, chh, s) => DS.text(c, '$', cw / 2, chh / 2, chh * .62, { face: 'numeral', col: s?.coral ? '#ffffff' : 'ink', align: 'center', base: 'middle' }), { ppu: 16, state: { coral: false } });
+    face.position.set(28, -14, .8); tag.add(face);
     items.push({ it, chip, top, tag, tb, face, id });
   });
   // the cost line, across all the posts at the height the prices fall to
-  const W = (logos.length - 1) * gap + 80, COST = TOP - STEP * 9;
+  // (just under the other tags once they have stepped down: only Intel's goes through it)
+  const W = (logos.length - 1) * gap + 80, COST = TOP - STEP * 8 - 28 - 3;
   const line = new THREE.Mesh(new THREE.BoxGeometry(1, .8, .8), DS.mat('ink')); line.position.set(-40, COST, 46); o.add(DS.named(line, 'cost-line'));
   const lab = DS.printFront(70, 10, (c, cw, chh) => DS.text(c, 'COST TO MAKE', 0, chh * .7, chh * .5, { face: 'strong', col: 'ink', track: .08 }), { ppu: 16 });
   lab.position.set(-40 + W + 40, COST + 2, 46); o.add(lab);
@@ -43,10 +46,10 @@ function update(o, p, ch) {
     // the tags step down together (8 steps), the first then sinks on through the cost line
     const steps = Math.floor(drop * 8 + 1e-6) + DS.ease.inOut((drop * 8) % 1);
     let y = TOP - STEP * Math.min(8, steps);
-    if (i === 0) y -= sink * STEP * 4;
+    if (i === 0) y -= sink * 36;
     q.tag.position.y = y;
     const coral = i === 0 && sink > .45;
-    q.tb.material = DS.mat(coral ? 'loss' : 'tag', { material: 'ceramic' });
+    q.tb.material = DS.mat(coral ? 'loss' : 'tagPaper', { material: 'ceramic' });
     DS.reprint(q.face, { coral });
   });
   k.line.visible = cost > .002; k.line.scale.x = Math.max(.001, k.W * cost); k.line.position.x = -40 + k.W * cost / 2;

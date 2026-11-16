@@ -11,7 +11,7 @@ function build(p) {
     for (const [x, z] of pts) { const s = DS.box(10, 60, 10, '#b58e5e', { bevel: 1 }); s.position.set(x, 0, z); stakes.add(s); }
     for (let i = 0; i < 4; i++) { const a = pts[i], b = pts[(i + 1) % 4]; stakes.add(DS.line([a[0], 50, a[1]], [b[0], 50, b[1]], 1.4, '#e7dcc6')); }
     // the frame: columns at the corners and along the sides, then beams level by level (the order it is built in)
-    const steel = DS.mat('graphite.500', { material: 'alu' }), parts = [], H = w * .72, levels = 3;
+    const steel = DS.mat('metal.steel', { material: 'alu' }), parts = [], H = w * .72, levels = 3;
     const cols = [[-w / 2, -d / 2], [0, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [0, d / 2], [-w / 2, d / 2]];
     cols.forEach(([x, z], i) => { const c = new THREE.Mesh(new THREE.BoxGeometry(12, 1, 12).translate(0, .5, 0), steel); c.position.set(x, 0, z); c.castShadow = true; o.add(c); parts.push({ m: c, kind: 'col', at: i / cols.length * .4, H }); });
     for (let l = 1; l <= levels; l++) for (let i = 0; i < cols.length; i++) {

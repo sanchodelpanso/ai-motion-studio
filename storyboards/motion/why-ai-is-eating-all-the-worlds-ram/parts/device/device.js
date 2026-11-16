@@ -18,14 +18,17 @@ function build(p) {
   const logoPrint = (w, d, tint) => { const m = DS.print(w, d, (c, cw, cd) => { DS.logo(c, id, 0, 0, cw, cd, tint ? { tint } : undefined); }, { ppu: 12, state: { r: '' } }); m.userData.logoId = id; return m; };
   const prints = [];
   if (kind === 'laptop') {
-    const W = 300, D = 210, base = DS.rbox(W, 12, D, 'graphite.500', { r: 10 }); g.add(base);
+    // (2026-11-16, sheet B2's laptop) brushed aluminium, a black keyboard deck and screen
+    const W = 300, D = 210, base = DS.rbox(W, 12, D, 'alu', { r: 10 }); g.add(base);
     const board = DS.box(W * .86, 1.6, D * .7, 'board', { bevel: .3 }); board.position.set(0, 12, -10); g.add(board);
     for (let i = 0; i < 2; i++) { const c = add(chipGlow(36, 16)); c.position.set(-60 + i * 44, 13.6, -40); g.add(c); }
     if (cpuId) { const cpu = DS.box(44, 3, 44, 'alu', { bevel: .6 }); cpu.position.set(60, 13.6, -30); g.add(cpu); const lp = DS.print(36, 20, (c, cw, cd) => DS.logo(c, cpuId, 0, 0, cw, cd, { tint: '#3e4248' }), { ppu: 14, state: { r: '' } }); lp.userData.logoId = cpuId; lp.position.set(60, 16.7, -30); g.add(lp); prints.push(lp); }
     const lid = new THREE.Group(); lid.position.set(0, 12, -D / 2); lid.rotation.x = -1.9 + Math.PI / 2; g.add(lid);
-    const lp2 = DS.rbox(W, 8, D, 'graphite.500', { r: 10 }); lp2.rotation.x = Math.PI / 2; lp2.position.set(0, D / 2, 0); lid.add(lp2);
+    const lp2 = DS.rbox(W, 8, D, 'alu', { r: 10 }); lp2.rotation.x = Math.PI / 2; lp2.position.set(0, D / 2, 0); lid.add(lp2);
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(W * .9, D * .84), DS.mat('#0e1013', { material: 'glass', opacity: 1 })); scr.position.set(0, D / 2, 4.2); lid.add(scr);
-    cover = DS.rbox(W * .96, 6, D * .66, 'graphite.400', { r: 8 }); coverRest = [0, 12.2, 8, 0]; coverOpen = [W * .62 + 30, 0, 40, .3]; g.add(cover);
+    cover = DS.rbox(W * .96, 6, D * .66, 'graphite.800', { r: 8 }); coverRest = [0, 12.2, 8, 0]; coverOpen = [W * .62 + 30, 0, 40, .3]; g.add(cover);
+    const keys = DS.print(W * .86, D * .5, (c, cw, cd) => { c.fillStyle = 'rgba(52,54,58,.95)'; for (let i = 0; i < 14; i++) for (let j = 0; j < 5; j++) { DS.rr(c, i * cw / 14 + .8, j * cd / 5 + .8, cw / 14 - 1.6, cd / 5 - 1.6, 1.2); c.fill(); } }, { ppu: 4 });
+    keys.position.set(0, 6.1, -D * .05); cover.add(keys);
   } else if (kind === 'phone') {
     const ph = RAM.phone(160); g.add(ph);
     const c = add(chipGlow(16, 16)); c.position.set(0, 9, -20); g.add(c);
