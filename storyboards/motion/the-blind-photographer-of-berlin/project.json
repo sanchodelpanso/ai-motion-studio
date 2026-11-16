@@ -3,7 +3,7 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d","graph-desk","sheet","printout","strip35","ink","word"]
+  "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d","graph-desk","sheet","printout","strip35","ink","word","magnifier"]
  },
  "sequences": {"$files":"takes/*/take.json","order":["listing@v1","listing@desk","box@collage"]},
  "look": {"library":"look-of-the-blind-photographer-of-berlin","version":"v1"},

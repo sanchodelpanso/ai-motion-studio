@@ -112,6 +112,7 @@ function build(p) {
   }, { ppu: Math.min(7, 2200 / Math.max(w, d)), depthWrite: true, rough: .9, state: null });
   // a single plane facing up: under PCF three draws a mesh's back faces into the shadow map, so it casts only if both sides do
   print.material.shadowSide = THREE.DoubleSide;
+  print.material.transparent = false; print.material.alphaToCoverage = true;
   print.castShadow = true; print.material.alphaTest = .5; print.material.color.setScalar(Number(p.light) || .92);
   print.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: print.material.map, alphaTest: .5 });
   body.add(DS.named(print, 'printout'));

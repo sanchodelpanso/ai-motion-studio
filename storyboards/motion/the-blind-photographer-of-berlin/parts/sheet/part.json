@@ -23,6 +23,8 @@
   "mark": {"kind":"list","default":[],"about":"highlighter [[u0, v0, u1, v1]]"},
   "lines": {"kind":"list","default":[],"about":"marker lines [{pts: [[u, v]], col, w, head, ch: a1–a4}]"},
   "clip": {"kind":"list","default":[],"about":"[u, v, rotation°]: a paper clip"},
+  "under": {"kind":"list","default":[],"about":"[[u, v], …]: an outline filled under the picture (what its gaps show)"},
+  "underCol": {"kind":"text","default":"","about":"that fill's colour"},
   "away": {"kind":"list","default":[0,-900],"about":"where out slides it, [dx, dz] mm"},
   "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
   "ink": {"kind":"number","default":0,"about":"1: ink only, no shadow"}

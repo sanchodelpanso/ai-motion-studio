@@ -16,7 +16,7 @@ export const TYPES = {
       photo: text('', 'a real photo (asset)'), pbox: list([], '[u0, v0, u1, v1]: where on the sheet'), crop: list([], '[u0, v0, u1, v1] of the photo'), tone: text('sepia', 'sepia | bw | color | neg | halftone'), pfill: text('', 'the empty window\'s colour'),
       fields: list([], '[{at: [u, v], text, px, font, face, col, align, rot, reveal: type | wipe, ch: type | type2 | type3, fit}]'),
       stamp: list([], '[text, sub, u, v, rotation°, px, colour]'), mark: list([], 'highlighter [[u0, v0, u1, v1]]'), lines: list([], 'marker lines [{pts: [[u, v]], col, w, head, ch: a1–a4}]'),
-      clip: list([], '[u, v, rotation°]: a paper clip'), away: list([0, -900], 'where out slides it, [dx, dz] mm'), from: list([], 'in slides it from here, [dx, dz] mm'), ink: num(0, '1: ink only, no shadow'),
+      clip: list([], '[u, v, rotation°]: a paper clip'), under: list([], '[[u, v], …]: an outline filled under the picture (what its gaps show)'), underCol: text('', 'that fill\'s colour'), away: list([0, -900], 'where out slides it, [dx, dz] mm'), from: list([], 'in slides it from here, [dx, dz] mm'), ink: num(0, '1: ink only, no shadow'),
     },
     channels: { ...DROP, type: num(1, 'its words typed (channel type)'), type2: num(1, 'its fields on type2'), type3: num(1, 'its fields on type3'), stamp: num(1, 'the stamp lands'), mark: num(1, 'the highlighter drawn'), a1: num(1, 'its lines on a1 drawn'), a2: num(1, 'on a2'), a3: num(1, 'on a3'), a4: num(1, 'on a4') },
   },
@@ -32,6 +32,7 @@ export const TYPES = {
     params: { photos: list([], 'photo assets for its frames'), frames: num(5, 'how many frames'), fw: num(54, 'a frame\'s width, mm'), first: num(0, 'the first frame\'s number past 12'), cut: num(0, '1: one frame cut by hand'), lift: num(1, 'mm above the desk'), from: list([], 'in slides it from here, [dx, dz]'), away: list([0, 900], 'where out slides it') },
     channels: { ...DROP, lit: num(0, 'held up to light') },
   },
+  magnifier: { about: 'A magnifying glass built in 3D, held above the desk: brass rim, convex glass that enlarges what lies under it, turned wooden handle.', size: [360, 180], params: { r: num(85, 'the lens radius, mm'), lift: num(42, 'the lens height above the desk'), tilt: num(10, 'the handle\'s fall, degrees'), from: list([], 'in slides it from here'), away: list([900, 500], 'where out slides it') }, channels: { ...DROP } },
   ink: { about: 'A marker stroke on the desk: a curve through its points with an open head, or a ring or a cross (head 0).', size: [200, 100], params: { pts: list([[0, 0], [100, 0]], '[[x, z]] mm from the node'), w: num(4, 'the stroke, mm'), col: text('', 'its colour'), head: num(1, '0: no head'), y: num(.3, 'mm above the desk') }, channels: { draw: num(1, 'drawn, 0 → 1') } },
   word: { about: 'A word written large in marker on the desk, revealed left to right, with underlines.', size: [160, 60], params: { text: text('', 'the word'), px: num(30, 'capital height, mm'), col: text('ink', 'its colour'), under: num(0, 'underlines: 0, 1 or 2'), face: text('strong', 'its face'), font: text('marker', 'its font') }, channels: { draw: num(1, 'written, 0 → 1') } },
 };
@@ -85,6 +86,9 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   const ringUV = (cu, cv, ru, rv, ch = 'a1', col = R, w = 2.4) => ({ pts: Array.from({ length: 22 }, (_, i) => { const a = -2.3 + i / 21 * 6.9; return [+(cu + Math.cos(a) * ru * (1 + .03 * Math.sin(i * 2))).toFixed(4), +(cv + Math.sin(a) * rv).toFixed(4)]; }), col, w, ch });
   const ringXZ = (cx, cz, rx, rz) => Array.from({ length: 24 }, (_, i) => { const a = -2.3 + i / 23 * 6.9; return [+(cx + Math.cos(a) * rx * (1 + .03 * Math.sin(i * 2))).toFixed(1), +(cz + Math.sin(a) * rz).toFixed(1)]; });
 
+  // the box picture's own outline (its opaque pixels' hull, a hair inside): filled dark under it, its see-through gaps
+  // between envelopes read as the box's shadowed inside (the creator's comment 2, "box with empty areas")
+  const BOX_IN = { under: [[0.9061, 0.9802], [0.0991, 0.9802], [0.0212, 0.8999], [0.0955, 0.0238], [0.8965, 0.0275], [0.9816, 0.8561], [0.9768, 0.8999]], underCol: '#3b2c1f' };
   const PH = { street: 'ruined-berlin-street-with-trams-may-1945', surrender: 'surrender-announced-to-berliners-may-194', reich: 'reichstag-portico-may-1945', banner: 'victory-banner-sent-to-moscow-20-may-194', berzarin: 'col-gen-n-e-berzarin-first-soviet-comman' };
   const S = { a: 'listing', b: 'no-trace', c: 'bought', d: 'envelope', e: 'autobiography', f: 'diary', g: 'unlike-textbooks' };
 
@@ -117,7 +121,7 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   // ── SC02 · A name with no trace ──
   const b0 = T(S.b, 'seller');
   leave(auction, b0 - .2, .8); leave('auction-under', b0 - .15, .8); leave('film', b0, .8); leave('n-moscow', b0 - .1); leave('n-35', b0); leave('t-bondar', b0 + .1); draw('i-35', 'draw', b0, .3, 1, 0);
-  tag('t-faminsky', 'VALERY FAMINSKY', 'the photographer', -150, -40, { rot: -4, w: 430, px: 32, lines: [ringUV(.69, .45, .28, .24, 'a1')] }); arrive('t-faminsky', T(S.b, 'valery') - .35, .6);
+  tag('t-faminsky', 'VALERY FAMINSKY', 'the photographer', -150, -40, { rot: -4, w: 430, px: 32, away: [-1150, -100], lines: [ringUV(.69, .45, .28, .24, 'a1')] }); arrive('t-faminsky', T(S.b, 'valery') - .35, .6);
   const NAMES = [['YEVGENY KHALDEI', 'TASS'], ['DMITRI BALTERMANTS', 'Izvestia'], ['MAX ALPERT', 'TASS'], ['GEORGY ZELMA', 'Izvestia'], ['ARKADY SHAIKHET', 'Front-line Illustration']];
   const GRID = [[285, -248], [505, -190], [285, -100], [505, -42], [285, 48]];
   NAMES.forEach(([n, sub], i) => { const id = `card-${i}`; card(id, n, sub, GRID[i][0], GRID[i][1], { rot: (i % 2 ? 3 : -2.5), w: 215, away: [1000, 0] }); arrive(id, T(S.b, 'photography') + i * .22, .45); });
@@ -125,10 +129,12 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   draw('t-faminsky', 'a1', T(S.b, 'never'), .6);
   node({ id: 'w-q', type: 'word', about: 'A question mark by the name.', at: { x: 120, z: -150, rot: deg(8) }, params: { text: '?', px: 70, col: R } }); draw('w-q', 'draw', T(S.b, 'heard'), .4);
   const so = T(S.b, 'so');
-  NAMES.forEach((_, i) => leave(`card-${i}`, so - .2 + i * .06)); leave('n-known', so); leave('t-faminsky', so, .8); draw('w-q', 'draw', so, .3, 1, 0);
+  // (the creator's comment 1: the search page landed on the name before it had gone) the name, its question mark and
+  // the cards clear on "heard it", and the search page lands only once the desk is empty
+  NAMES.forEach((_, i) => leave(`card-${i}`, so - .45 + i * .05, .55)); leave('n-known', so - .4, .55); leave('t-faminsky', so - .45, .6); draw('w-q', 'draw', so - .5, .25, 1, 0);
   node({ id: 'google', type: 'printout', about: 'A search page, printed: the name typed in, no results.', at: { x: -90, z: 10, rot: deg(1.5) }, params: { img: 'printer-paper', mode: 'search', w: 480, ratio: ratio('printer-paper'), lift: 6.0, logo: 'google-logo', query: 'Valery Faminsky', away: [-1150, 0] } });
-  node({ id: 'google-under', type: 'sheet', about: 'Another printed page under it.', at: { x: -70, z: 26, rot: deg(-3) }, params: { img: 'printer-paper', w: 470, ratio: ratio('printer-paper'), lift: 3, light: .9, away: [-1150, 0] } }); arrive('google-under', T(S.b, 'typed') - .6, .6);
-  arrive('google', T(S.b, 'typed') - .45, .6); draw('google', 'type', T(S.b, 'typed') + .1, 1.3); draw('google', 'none', T(S.b, 'nothing') - .4, .5);
+  node({ id: 'google-under', type: 'sheet', about: 'Another printed page under it.', at: { x: -70, z: 26, rot: deg(-3) }, params: { img: 'printer-paper', w: 470, ratio: ratio('printer-paper'), lift: 3, light: .9, away: [-1150, 0] } }); arrive('google-under', T(S.b, 'typed') - .25, .5);
+  arrive('google', T(S.b, 'typed') - .15, .5); draw('google', 'type', T(S.b, 'typed') + .3, 1.2); draw('google', 'none', T(S.b, 'nothing') - .4, .5);
   node({ id: 'st-0', type: 'sheet', about: 'The stamp: 0 RESULTS.', at: { x: -60, z: 80, rot: deg(-6) }, params: { w: 300, ratio: .45, lift: 12.0, ink: 1, stamp: ['0 RESULTS', '', .5, .5, 0, 36], away: [-1150, 0] } });
   key('st-0', 'stamp', 0, 0); key('st-0', 'stamp', T(S.b, 'nothing'), 0); key('st-0', 'stamp', T(S.b, 'nothing') + .3, 1, 'eout');
   const NO = [['ARTICLE', 'article', -215], ['EXHIBITION', 'exhibition', 0], ['PHOTOGRAPH', 'photograph', 215]];
@@ -154,7 +160,7 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   arrive('t-price', T(S.c, 'curiosity')); draw('t-price', 'a1', T(S.c, 'steep'), .35); draw('t-price', 'a2', T(S.c, 'steep') + .3, .3);
   key('t-price', 'stamp', 0, 0); key('t-price', 'stamp', T(S.c, 'bought'), 0); key('t-price', 'stamp', T(S.c, 'bought') + .3, 1, 'eout');
   tag('t-bondar2', 'ARTHUR BONDAR', 'met the sellers', 430, -175, { rot: 7, w: 280 }); arrive('t-bondar2', T(S.c, 'met') - .2);
-  node({ id: 'box', type: 'sheet', about: 'The box: rows of small paper envelopes.', at: { x: 60, z: 30, rot: deg(-3) }, params: { img: 'archive-box', w: 470, ratio: ratio('archive-box'), lift: 7.0, light: .92, away: [1100, 0] } });
+  node({ id: 'box', type: 'sheet', about: 'The box: rows of small paper envelopes.', at: { x: 60, z: 30, rot: deg(-3) }, params: { img: 'archive-box', w: 470, ratio: ratio('archive-box'), lift: 7.0, light: .92, away: [1100, 0], ...BOX_IN } });
   arrive('box', T(S.c, 'box') - .5, .6);
   note('n-bought', 'ARCHIVE BOUGHT', 60, 300, { rot: -1.5, px: 30 }); arrive('n-bought', T(S.c, 'archive') - .1);
   note('n-env', ['SMALL PAPER', 'ENVELOPES'], 250, -105, { rot: 4, px: 20 }); arrive('n-env', T(S.c, 'envelopes') - .2);
@@ -163,7 +169,7 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   const d0 = T(S.d, 'a');
   leave('t-price', d0 - .4); leave('t-bondar2', d0 - .4); leave('box', d0 - .2, .8); leave('n-bought', d0 - .3); leave('n-env', d0 - .3);
   tag('t-nobody', 'VALERY FAMINSKY', 'a name nobody knows', -300, -70, { rot: -5, w: 360 }); arrive('t-nobody', T(S.d, 'name') - .2);
-  node({ id: 'box2', type: 'sheet', about: 'A box sold online.', at: { x: 290, z: -30, rot: deg(4) }, params: { img: 'archive-box', w: 300, ratio: ratio('archive-box'), lift: 7.0, light: .92, away: [1000, 0], stamp: ['SOLD ONLINE', '', .5, .55, -9, 26] } });
+  node({ id: 'box2', type: 'sheet', about: 'A box sold online.', at: { x: 290, z: -30, rot: deg(4) }, params: { img: 'archive-box', w: 300, ratio: ratio('archive-box'), lift: 7.0, light: .92, away: [1000, 0], ...BOX_IN, stamp: ['SOLD ONLINE', '', .5, .55, -9, 26] } });
   arrive('box2', T(S.d, 'box') - .25); key('box2', 'stamp', 0, 0); key('box2', 'stamp', T(S.d, 'online') - .1, 0); key('box2', 'stamp', T(S.d, 'online') + .2, 1, 'eout');
   note('n-amateur', ["AN AMATEUR'S", 'LEFTOVERS?'], 0, 250, { rot: -2, px: 26 }); arrive('n-amateur', T(S.d, "amateur's") - .2);
   const then = T(S.d, 'then');
@@ -171,9 +177,9 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   node({ id: 'env', type: 'sheet', about: 'One envelope, its caption written by hand.', at: { x: -110, z: 20, rot: deg(-3) }, params: { img: 'negative-envelope', w: 420, ratio: ratio('negative-envelope'), lift: 7.0, light: .92, away: [-1100, 0],
     fields: [{ at: [.14, .62], text: 'Берлин, май 1945', px: 22, font: 'hand', face: 'strong', reveal: 'wipe', col: '#23262e' }, { at: [.14, .76], text: 'Рейхстаг', px: 18, font: 'hand', reveal: 'wipe', col: '#23262e' }] } });
   arrive('env', T(S.d, 'envelopes') - .3, .55); draw('env', 'type', T(S.d, 'captioned'), 1.1);
-  // the lens's ring is the top of the picture (its middle ~24% down): turned 30°, it sits up and left of the node, over the
-  // envelope's top right, the handle running down to the right
-  node({ id: 'lens', type: 'sheet', about: 'The magnifying glass over the envelope.', at: { x: 92, z: 55, rot: deg(30) }, params: { img: 'magnifying-glass', w: 230, ratio: ratio('magnifying-glass'), lift: 26, light: .95, from: [700, 400], away: [900, 500] } });
+  // (the creator's comment 3: "make magnifying glass higher quality") a 3D glass, not a picture of one, over the
+  // envelope's caption: the handwriting writes itself under it, enlarged; the handle runs down to the right
+  node({ id: 'lens', type: 'magnifier', about: 'The magnifying glass over the envelope\'s caption: the handwriting writes itself under the glass, enlarged.', at: { x: -150, z: 52, rot: deg(-30) }, params: { r: 86, lift: 46, tilt: 9, from: [820, 380], away: [980, 480] } });
   arrive('lens', T(S.d, 'magnifying') - .2, 1);
   node({ id: 'neg1', type: 'strip35', about: 'One frame, cut from its roll by hand.', at: { x: 300, z: -150, rot: deg(-4) }, params: { photos: [PH.reich], frames: 1, fw: 120, cut: 1, lift: 11.0, from: [-420, 170], away: [1000, 0] } });
   arrive('neg1', T(S.d, 'cut') - .2, .8);
@@ -209,7 +215,7 @@ export function build({ ROOT, BOARD, CHAPTER }) {
   draw('i-x1', 'draw', T(S.e, 'snapshots') + .1, .25); draw('i-x2', 'draw', T(S.e, 'snapshots') + .3, .25);
   const it = T(S.e, 'it');
   pile.forEach((_, i) => leave(`snap-${i}`, it - .1 + i * .05)); draw('i-x1', 'draw', it - .1, .2, 1, 0); draw('i-x2', 'draw', it - .1, .2, 1, 0); leave('n-signed', it); draw('i-signed', 'draw', it, .2, 1, 0);
-  node({ id: 'box3', type: 'sheet', about: 'The archive, beside its author\'s life story.', at: { x: 330, z: -20, rot: deg(5) }, params: { img: 'archive-box', w: 330, ratio: ratio('archive-box'), lift: 7.0, light: .92, away: [1100, 0] } });
+  node({ id: 'box3', type: 'sheet', about: 'The archive, beside its author\'s life story.', at: { x: 330, z: -20, rot: deg(5) }, params: { img: 'archive-box', w: 330, ratio: ratio('archive-box'), lift: 7.0, light: .92, away: [1100, 0], ...BOX_IN } });
   arrive('box3', T(S.e, 'archive') - .25);
   ink('i-attach', [[180, -40], [120, -20], [90, 0]], { col: R, w: 3 }); draw('i-attach', 'draw', T(S.e, 'attached') - .2, .4);
   note('n-life', ['AN ARCHIVE', '+ HIS LIFE STORY'], 330, 230, { rot: 2, px: 22 }); arrive('n-life', T(S.e, 'life') - .3);

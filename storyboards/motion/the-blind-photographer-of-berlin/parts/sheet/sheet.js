@@ -13,7 +13,8 @@
 // params.stamp [text, sub, u, v, rotation°, px, colour]: a rubber stamp landing on channel stamp. params.mark
 // [[u0, v0, u1, v1], …]: yellow highlighter drawn on channel mark. params.lines [{pts: [[u, v], …], col, w (mm), head,
 // ch: a1–a4}]: marker lines drawn on it (a ring, an underline, an arrow), moving with it. params.clip [u, v, rotation°]:
-// a steel paper clip over its edge. params.ink 1: nothing but ink (a stamp or words with no paper: no shadow). params.away [dx, dz] (mm): where out slides it; params.from [dx, dz]: in slides it
+// a steel paper clip over its edge. params.under [[u, v], …] and params.underCol: an outline filled under the picture,
+// what its see-through gaps show (a box's dark inside). params.ink 1: nothing but ink (a stamp or words with no paper: no shadow). params.away [dx, dz] (mm): where out slides it; params.from [dx, dz]: in slides it
 // in from there along the desk instead of dropping it (a big sheet arriving under others).
 // Channels: in (dropped onto the desk, turning as it settles), out (slid away), type…, stamp, mark, a1–a4.
 const TONED = new Map();
@@ -101,6 +102,9 @@ function build(p) {
   const total = Object.fromEntries(CH.map(c => [c, fields.filter(f => (f.ch || 'type') === c).reduce((s, f) => s + String(f.text || '').length, 0)]));
   const o = new THREE.Group(), body = new THREE.Group(); o.add(body);
   const print = DS.print(w, d, (c, W, D, s) => {
+    // what shows through a cut-out's gaps (a box's dark inside), filled under its picture within an outline
+    const ub = Array.isArray(p.under) && p.under.length > 2 ? p.under : null;
+    if (ub) { c.fillStyle = p.underCol || '#3a2c20'; c.beginPath(); ub.forEach(([u, v], i) => i ? c.lineTo(u * W, v * D) : c.moveTo(u * W, v * D)); c.closePath(); c.fill(); }
     const a = DS.asset(id);
     if (a) { if (p.sat !== undefined && Number(p.sat) !== 1) c.filter = `saturate(${Number(p.sat)})`; c.drawImage(a.img, 0, 0, W, D); c.filter = 'none'; }
     const ph = p.photo && DS.asset(String(p.photo));
@@ -132,6 +136,8 @@ function build(p) {
   }, { ppu: Math.min(6, 1800 / Math.max(w, d)), depthWrite: true, rough: .9, state: null });
   // a single plane facing up: under PCF three draws a mesh's back faces into the shadow map, so it casts only if both sides do
   print.material.shadowSide = THREE.DoubleSide;
+  // an opaque cut-out (its edge by alpha to coverage): seen through a lens's glass, which shows only what is opaque
+  print.material.transparent = false; print.material.alphaToCoverage = true;
   print.castShadow = !p.ink; print.material.alphaTest = .5; print.material.color.setScalar(Number(p.light) || .9);
   print.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: print.material.map, alphaTest: .5 });
   body.add(DS.named(print, 'sheet'));

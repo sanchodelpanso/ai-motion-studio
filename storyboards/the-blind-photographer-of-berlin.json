@@ -9358,5 +9358,46 @@
     "scene03",
     "vox",
     "Generated"
-  ]
+  ],
+  "sequence": {
+    "notes": [
+      {
+        "id": "mwjsm3qh58dz",
+        "n": 1,
+        "start": 29.583,
+        "end": 29.625,
+        "text": "fix\n[Area: x 20–65%, y 11–86% of the frame; frame 710 at 24 fps; covers graph-desk \"desk\", sheet \"t-faminsky\", sheet \"card-0\", sheet \"card-2\", sheet \"card-4\", word \"w-q\", printout \"google\", sheet \"google-under\", sheet \"st-0\", sheet \"p-who\", sheet \"n-frames\", sheet \"n-trace\"; take box@collage]",
+        "at": 1794865562729,
+        "done": {
+          "at": 1794866149652,
+          "reply": "The search page landed on the name before it had gone. Now the name, its ? and the cards clear on \"heard it\", and the Google page lands on an empty desk (29.9 s), typing from 30.4 s."
+        }
+      },
+      {
+        "id": "mwjsmyruh65c",
+        "n": 2,
+        "start": 48.75,
+        "end": 48.792,
+        "text": "box with empty areas\n[Area: x 32–68%, y 16–83% of the frame; frame 1170 at 24 fps; covers graph-desk \"desk\", ink \"i-35\", word \"w-q\", sheet \"t-price\", sheet \"box\", sheet \"n-bought\", sheet \"n-env\", sheet \"t-nobody\", sheet \"box2\", sheet \"n-amateur\", sheet \"env\", strip35 \"neg1\"; take box@collage]",
+        "at": 1794865602954,
+        "done": {
+          "at": 1794866149652,
+          "reply": "The cut-out had keyed the dark gaps between the envelopes as background, so the grid showed through. The box is now backed by its own outline in dark brown: the gaps read as the inside of the box (all three boxes)."
+        }
+      },
+      {
+        "id": "mwjsnyg8cowr",
+        "n": 3,
+        "start": 62.458,
+        "end": 62.5,
+        "text": "make magnifying glass  higher quality\n[Area: x 42–70%, y 24–89% of the frame; frame 1499 at 24 fps; covers graph-desk \"desk\", ink \"i-35\", word \"w-q\", sheet \"env\", sheet \"lens\", strip35 \"neg1\", sheet \"p-contact\", ink \"i-same\", sheet \"page\", sheet \"page-under\", sheet \"n-signed\", ink \"i-signed\"; take box@collage]",
+        "at": 1794865649193,
+        "done": {
+          "at": 1794866149652,
+          "reply": "Replaced the generated picture with a 3D magnifying glass: turned brass rim, convex glass that refracts and enlarges what is under it, turned wooden handle, real shadow. It now sits over the envelope caption, which writes itself under the glass."
+        }
+      }
+    ],
+    "lastNote": 3
+  }
 }

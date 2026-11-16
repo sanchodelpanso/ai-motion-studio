@@ -1,0 +1,18 @@
+{
+ "$name": "magnifier",
+ "about": "A magnifying glass built in 3D, held above the desk: brass rim, convex glass that enlarges what lies under it, turned wooden handle.",
+ "size": [360,180],
+ "params": {
+  "r": {"kind":"number","default":85,"about":"the lens radius, mm"},
+  "lift": {"kind":"number","default":42,"about":"the lens height above the desk"},
+  "tilt": {"kind":"number","default":10,"about":"the handle's fall, degrees"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here"},
+  "away": {"kind":"list","default":[900,500],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"}
+ },
+ "code": {"file":"parts/magnifier/magnifier.js"},
+ "made": {"by":"hand","at":1794865979447}
+}
