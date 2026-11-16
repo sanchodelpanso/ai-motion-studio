@@ -4,7 +4,7 @@
  "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram"}},
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals","pc","gauge","contracts","filing","quote","shelf","highlight","device","phones","blocks","box","rank","gate","plot","rail"]
+  "order": ["oven","wafers","kit","price-tag","coins","chart","plinth","slab","old-chip","cpu","ai-racks","flap","clock-card","flag","label","core-panel","dip","socket-board","chip-row","photo","outlines","rows","blueprint","vinyl","die-world","tray","rack","lanes","bays","ai-chip","hbm-tower","laptops","model-field","numerals","pc","gauge","contracts","filing","quote","shelf","highlight","device","phones","blocks","box","rank","gate","plot","rail"]
  },
  "sequences": {
   "$files": "takes/*/take.json",

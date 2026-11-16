@@ -21,7 +21,6 @@
   {"ch":{},"id":"label-moore","type":"label","about":"Gordon Moore named.","at":{"x":-2330,"y":360,"z":170},"params":{"text":"GORDON MOORE","sub":"CHAIRMAN","to":[-128,-139,-50],"px":28}},
   {"ch":{},"id":"flap-1985","type":"flap","about":"The year of the decision.","at":{"x":-2480,"y":0,"z":370,"rot":-0.1},"params":{"h":22,"readings":[{"t":["1985"]}]}},
   {"ch":{},"id":"cpu-386","type":"cpu","about":"The 386, landing where the memory chip lay.","at":{"x":-2165,"y":420,"z":480,"rot":-0.2,"a":0},"params":{"kind":"386","scale":1.15}},
-  {"ch":{},"id":"flap-386","type":"flap","about":"The 386's date.","at":{"x":-2055,"y":0,"z":590,"rot":-0.15},"params":{"h":18,"readings":[{"t":["386"],"sub":"OCT 1985"}]}},
   {"ch":{},"id":"pcs","type":"outlines","about":"Personal computers drawn round the 386.","at":{"x":-2165,"y":0,"z":480},"params":{"n":7,"r":175}},
   {"ch":{},"id":"wave","type":"chart","about":"The line of prices: memory through the years, on graph paper, running to the ovens.","at":{"x":-1750,"y":0,"z":-450},"params":{"w":1500,"d":360,"kind":"grid","style":"dotted","points":[[0,0.62],[0.06,0.78],[0.12,0.38],[0.18,0.74],[0.25,0.3],[0.32,0.7],[0.39,0.24],[0.46,0.66],[0.53,0.28],[0.6,0.72],[0.67,0.2],[0.74,0.64],[0.81,0.32],[0.88,0.7],[0.94,0.45],[1,0.86]],"years":[]}},
   {"ch":{},"id":"mk-0","type":"flag","about":"A maker on the line of prices: nec-logo.","at":{"x":-2408.32,"y":0,"z":-526,"rot":-0.3},"params":{"logo":"nec-logo","word":"","w":78,"pin":70,"fallYaw":-30,"big":2.3}},

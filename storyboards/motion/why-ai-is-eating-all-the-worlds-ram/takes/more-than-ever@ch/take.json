@@ -23,7 +23,7 @@
   {"ch":{},"id":"flap-wafers","type":"flap","about":"A counter beside the stack, running up.","at":{"x":-80,"y":0,"z":-390,"rot":-0.25},"params":{"h":26,"readings":[{"t":["0","0","0","0","0"],"head":"WAFERS"},{"t":["0","0","0","4","1"],"head":"WAFERS"},{"t":["0","0","3","8","6"],"head":"WAFERS"},{"t":["0","2","9","1","4"],"head":"WAFERS"},{"t":["1","7","5","0","2"],"head":"WAFERS"},{"t":["6","3","0","8","8"],"head":"WAFERS"}]}},
   {"ch":{},"id":"label-kit","type":"label","about":"The kit named: 32 GB.","at":{"x":-582,"y":62,"z":175},"params":{"text":"32 GB","sub":"2 × 16 GB","to":[-86,-59,58],"px":30}},
   {"ch":{},"id":"flap-intel","type":"flap","about":"The date of Intel's fall beside the chart.","at":{"x":-1470,"y":0,"z":230,"rot":-0.3},"params":{"h":22,"readings":[{"t":["30 OCT","2026"],"head":"INTEL","sub":"WORST DAY SINCE 1974"}]}},
-  {"ch":{},"id":"flap-chip","type":"flap","about":"The old chip's year.","at":{"x":-2045,"y":0,"z":540,"rot":-0.2},"params":{"h":20,"readings":[{"t":["1985"]},{"t":["1968"]},{"t":["1103"],"sub":"1970"}]}},
+  {"ch":{},"id":"flap-chip","type":"clock-card","about":"The old chip's clock card (the memory video's): the year Intel quit memory, then the year it was founded, then the 1103 of 1970, then the 386 of October 1985.","at":{"x":-2045,"y":0,"z":540,"rot":-0.2},"params":{"s":0.9,"numw":0.46,"name":"INTEL","times":[["1985","QUITS","MEMORY"],["1968","FOUNDED","TO MAKE MEMORY"],["1103","DRAM","1970"],["386","CPU","OCT 1985"]]}},
   {"ch":{},"id":"camera","type":"camera","about":"The shot.","params":{"orbit":[-330,230,-720,-18,9,1200,24]},"at":{"x":0,"y":0,"z":0}}
  ],
  "clips": {"$lines":"clips.jsonl"},

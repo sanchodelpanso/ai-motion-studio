@@ -61,6 +61,11 @@ export const TYPES = {
     size: [80, 50], params: { readings: list([['0']], '[{t: [tile…], head, sub}] or [[tile…]]'), h: num(22, "the tiles' height, mm") },
     channels: { i: num(0, 'the reading'), on: num(1, 'standing up, 0 → 1') },
   },
+  'clock-card': {
+    about: "The memory video's clock card: one white sheet bent back into its own foot, two flap tiles (number, unit) with hinge clips, a name band over them and a small line under them.",
+    size: [110, 30], params: { times: list([['1', 'SECOND', '0.3 ns']], '[number, unit, small line, name?, size?] each'), name: text('', 'heads the card'), numw: num(.29, "the number tile's share of the width"), s: num(1, 'its size, × 110 mm') },
+    channels: { i: num(0, 'the reading'), on: num(1, 'standing up, 0 → 1') },
+  },
   flag: {
     about: 'A pinned paper flag (sheet A2): a warm white card with a dog-eared corner and a real logo, on a thin steel pin.',
     size: [120, 200], params: { logo: text('', 'the logo asset'), word: text('', 'drawn when there is no logo'), w: num(120, "the card's width, mm"), pin: num(130, "the pin's height"), fallYaw: num(0, 'the way it falls, degrees'), big: num(1.6, 'how big grow makes it') },
@@ -251,8 +256,8 @@ const TAKES = {
     node({ id: 'label-kit', type: 'label', about: 'The kit named: 32 GB.', at: { x: AT.kit[0] + 118, y: 62, z: AT.kit[1] - 75 }, params: { text: '32 GB', sub: '2 × 16 GB', to: [-86, -59, 58], px: 30 } });
     node({ id: 'flap-intel', type: 'flap', about: "The date of Intel's fall beside the chart.", at: { x: AT.share[0] + 230, z: AT.share[1] - 230, rot: -.3 },
       params: { h: 22, readings: [{ t: ['30 OCT', '2026'], head: 'INTEL', sub: 'WORST DAY SINCE 1974' }] } });
-    node({ id: 'flap-chip', type: 'flap', about: "The old chip's year.", at: { x: AT.oldChip[0] + 120, z: AT.oldChip[1] + 60, rot: -.2 },
-      params: { h: 20, readings: [{ t: ['1985'] }, { t: ['1968'] }, { t: ['1103'], sub: '1970' }] } });
+    node({ id: 'flap-chip', type: 'clock-card', about: "The old chip's clock card (the memory video's).", at: { x: AT.oldChip[0] + 120, z: AT.oldChip[1] + 60, rot: -.2 },
+      params: { s: .9, numw: .46, name: 'INTEL', times: [['1985', 'QUITS', 'MEMORY'], ['1968', 'FOUNDED', 'TO MAKE MEMORY'], ['1103', 'DRAM', '1970'], ['386', 'CPU', 'OCT 1985']] } });
     node({ id: 'camera', type: 'camera', about: 'The shot.', params: { orbit: O([hy[0] - 80, 230, hy[1] + 230], -18, 9, 1200, 24) } });
 
     // the ovens run hard until the makers learn caution (three-left turns the dials down)
@@ -328,7 +333,6 @@ const TAKES = {
     node({ id: 'label-moore', type: 'label', about: 'Gordon Moore named.', at: { x: AT.photo[0] + 190, y: 360, z: AT.photo[1] + 30 }, params: { text: 'GORDON MOORE', sub: 'CHAIRMAN', to: [-128, -139, -50], px: 28 } });
     node({ id: 'flap-1985', type: 'flap', about: 'The year of the decision.', at: { x: AT.photo[0] + 40, z: AT.photo[1] + 230, rot: -.1 }, params: { h: 22, readings: [{ t: ['1985'] }] } });
     node({ id: 'cpu-386', type: 'cpu', about: "The 386, landing where the memory chip lay.", at: { x: chip[0], y: 420, z: chip[1], rot: -.2, a: 0 }, params: { kind: '386', scale: 1.15 } });
-    node({ id: 'flap-386', type: 'flap', about: "The 386's date.", at: { x: chip[0] + 110, z: chip[1] + 110, rot: -.15 }, params: { h: 18, readings: [{ t: ['386'], sub: 'OCT 1985' }] } });
     node({ id: 'pcs', type: 'outlines', about: 'Personal computers drawn round the 386.', at: { x: chip[0], z: chip[1] }, params: { n: 7, r: 175 } });
     const W = AT.wave;
     node({ id: 'wave', type: 'chart', about: 'The line of prices: memory through the years, on graph paper, running to the ovens.', at: { x: (W.x0 + W.x1) / 2, z: W.z }, params: { w: W.x1 - W.x0, d: W.d, kind: 'grid', style: 'dotted', points: WAVE, years: [] } });
@@ -344,7 +348,6 @@ const TAKES = {
 
     // ── SC03: a memory company ──
     const t68 = T(S3, '1968'), t1103 = T(S3, 'eleven-oh-three'), tMag = T(S3, 'magnetic'), tComp = T(S3, 'computers'), tHit = T(S3, 'hit');
-    track('flap-chip', 'i', [[0, 0], [t68 - .1, 0], [t68 + .9, 1, 'linear'], [t1103, 1], [t1103 + .9, 2, 'linear']]);
     track('flag-intel68', 'up', [[0, 0], [t68, 0], [t68 + .7, 1, 'eout']]);
     track('core', 'at.x', [[0, AT.core[0] + 520], [tMag - .8, AT.core[0] + 520], [tMag + .3, AT.core[0], 'eout'], [tComp, AT.core[0]], [tComp + 1.1, AT.core[0] + 560, 'ein']]);
     track('core', 'pale', [[0, 0], [tMag + .6, 0], [tComp, .85, 'eio']]);
@@ -379,7 +382,8 @@ const TAKES = {
     track('old-chip', 'teeter', [[0, 0], [tOct, 0], [tOct + 1, 1]]);
     track('cpu-386', 'at.a', [[0, 0], [tOct - .1, 0], [tOct, 1]]);
     track('cpu-386', 'at.y', [[0, 420], [tOct, 420], [tOct + .55, 0, 'ein']]);
-    track('flap-386', 'on', [[0, 0], [tOct + .6, 0], [tOct + 1.2, 1, 'eout']]);
+    // the INTEL clock card turns over with the story: founded, the 1103, then the 386 landing where the memory chip lay
+    track('flap-chip', 'i', [[0, 0], [t68 - .1, 0], [t68 + .9, 1, 'linear'], [t1103, 1], [t1103 + .9, 2, 'linear'], [tOct + .6, 2], [tOct + 1.6, 3, 'linear']]);
     track('pcs', 'draw', [[0, 0], [tOct + .5, 0], [tProc + .9, 1, 'linear']]);
     // ── SC06: three left ──
     const tStay = T(S6, 'stayed'), tGlut = T(S6, 'glut'), tKill = T(S6, 'killed'), tThree = T(S6, 'three'), tSam = T(S6, 'samsung'), tSk = T(S6, 'sk'), tMic = T(S6, 'micron'), tNever = T(S6, 'never');

@@ -6,7 +6,7 @@
  "transition": {"kind":"cut","length":0},
  "carry": {
   "from": "memory-company@ch",
-  "ids": ["oven-samsung","oven-hynix","oven-micron","oven-cxmt","racks","plinth","cpu-intel","slab","chart-intel","old-chip","chart-kit","kit","tag","coins-kit","wafers","flap-wafers","label-kit","flap-intel","flap-chip","camera","flag-intel68","core","rows","socket","dip-intel","dip-nec","chiprow","photo-gm","label-grove","label-moore","flap-1985","cpu-386","flap-386","pcs","wave","mk-0","mk-1","mk-2","mk-3","mk-4","mk-5","mk-6","mk-7","mk-8","mk-9","mk-10","mk-11","mk-12","mk-13","mk-14","mk-15","mk-16","share-samsung","share-hynix","share-micron","share-cxmt","flag-cxmt"]
+  "ids": ["oven-samsung","oven-hynix","oven-micron","oven-cxmt","racks","plinth","cpu-intel","slab","chart-intel","old-chip","chart-kit","kit","tag","coins-kit","wafers","flap-wafers","label-kit","flap-intel","flap-chip","camera","flag-intel68","core","rows","socket","dip-intel","dip-nec","chiprow","photo-gm","label-grove","label-moore","flap-1985","cpu-386","pcs","wave","mk-0","mk-1","mk-2","mk-3","mk-4","mk-5","mk-6","mk-7","mk-8","mk-9","mk-10","mk-11","mk-12","mk-13","mk-14","mk-15","mk-16","share-samsung","share-hynix","share-micron","share-cxmt","flag-cxmt"]
  },
  "instances": [
   {"ch":{},"id":"blueprint","type":"blueprint","about":"The blueprint sheet before the ovens.","at":{"x":1520,"y":0,"z":-330},"params":{"w":700,"d":500,"dims":[[-300,-195,0,-195,"300 MM"],[20,-195,320,-195,"300 MM"]]}},

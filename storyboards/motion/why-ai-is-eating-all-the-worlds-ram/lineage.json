@@ -10,6 +10,7 @@
   {"id":"generated-5ebfb0fa","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/intel-two-halves@ch","by":"ram-takes.mjs","at":1794830306056,"base":"76bf3aa9d4b8","mine":"6b4ce33c6ec1"},
   {"id":"generated-e1e1cbeb","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/sk-hynix@ch","by":"ram-takes.mjs","at":1794830306217,"base":"76bf3aa9d4b8","mine":"462bbe3a36a8"},
   {"id":"generated-e3debf19","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/a-new-oven@ch","by":"ram-takes.mjs","at":1794830306377,"base":"76bf3aa9d4b8","mine":"00b86cb49a7d"},
-  {"id":"generated-a9b07085","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/the-trays@ch","by":"ram-takes.mjs","at":1794830306537,"base":"76bf3aa9d4b8","mine":"1bd084b8409b"}
+  {"id":"generated-a9b07085","kind":"generated","source":"scripts/ram-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/takes/the-trays@ch","by":"ram-takes.mjs","at":1794830306537,"base":"76bf3aa9d4b8","mine":"1bd084b8409b"},
+  {"id":"copy-6fe50f57","kind":"copy","source":"storyboards/motion/every-type-of-computer-memory-explained/parts/clock-card","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram/parts/clock-card","by":"hand","at":1794836010079,"note":"ported to the studio system (DS type, materials), plus s and on","base":"fa64b13cca0d","mine":"1b9154b22e4a"}
  ]
 }
