@@ -13,7 +13,7 @@
 // params.stamp [text, sub, u, v, rotation°, px, colour]: a rubber stamp landing on channel stamp. params.mark
 // [[u0, v0, u1, v1], …]: yellow highlighter drawn on channel mark. params.lines [{pts: [[u, v], …], col, w (mm), head,
 // ch: a1–a4}]: marker lines drawn on it (a ring, an underline, an arrow), moving with it. params.clip [u, v, rotation°]:
-// a steel paper clip over its edge. params.under [[u, v], …] and params.underCol: an outline filled under the picture,
+// a steel paper clip over its edge. params.pin [u, v]: a red push pin. params.under [[u, v], …] and params.underCol: an outline filled under the picture,
 // what its see-through gaps show (a box's dark inside). params.ink 1: nothing but ink (a stamp or words with no paper: no shadow). params.away [dx, dz] (mm): where out slides it; params.from [dx, dz]: in slides it
 // in from there along the desk instead of dropping it (a big sheet arriving under others).
 // Channels: in (dropped onto the desk, turning as it settles), out (slid away), type…, stamp, mark, a1–a4.
@@ -145,6 +145,13 @@ function build(p) {
     const [u, v, deg] = given(p.clip, 3), cl = paperClip(Math.min(54, Math.max(36, w * .22)));
     cl.position.set(u * w - w / 2, .9, v * d - d / 2); cl.rotation.y = Math.PI / 2 + (Number(deg) || 0) * Math.PI / 180; body.add(DS.named(cl, 'clip'));
   }
+  if (given(p.pin, 2)) {
+    // a red push pin: a domed head on a short collar
+    const [u, v] = given(p.pin, 2), pin = new THREE.Group(), red = new THREE.MeshStandardMaterial({ color: '#b5302a', roughness: .35, metalness: .05 });
+    const headM = new THREE.Mesh(new THREE.SphereGeometry(7, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), red); headM.position.y = 7; headM.castShadow = true;
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 5.5, 7, 20), red); collar.position.y = 3.5; collar.castShadow = true;
+    pin.add(collar, headM); pin.position.set(u * w - w / 2, 0, v * d - d / 2); body.add(DS.named(pin, 'pin'));
+  }
   const ids = [id, p.photo].filter(Boolean).map(String);
   o.userData.k = { body, print, ids, total, lift, st, from: given(p.from, 2), lineCh: [...new Set(lines.map(l => l.ch || 'a1'))], marks: marks.length, away: given(p.away, 2) || [0, -900], seed: DS.seed(id) };
   return o;
@@ -162,4 +169,5 @@ function update(o, p, ch) {
   for (const c of k.lineCh) s[c] = q(ch[c] ?? 1);
   DS.reprint(k.print, s);
 }
+
 

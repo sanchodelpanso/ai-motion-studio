@@ -7,12 +7,14 @@
   "lift": {"kind":"number","default":42,"about":"the lens height above the desk"},
   "tilt": {"kind":"number","default":10,"about":"the handle's fall, degrees"},
   "from": {"kind":"list","default":[],"about":"in slides it from here"},
-  "away": {"kind":"list","default":[900,500],"about":"where out slides it"}
+  "away": {"kind":"list","default":[900,500],"about":"where out slides it"},
+  "path": {"kind":"list","default":[],"about":"a glide [[dx, dz], …] in its own frame, on channel u"}
  },
  "channels": {
   "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
-  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"}
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "u": {"kind":"number","default":0,"about":"along its glide, 0 → 1"}
  },
  "code": {"file":"parts/magnifier/magnifier.js"},
- "made": {"by":"hand","at":1794865979447}
+ "made": {"by":"hand","at":1794867202147}
 }

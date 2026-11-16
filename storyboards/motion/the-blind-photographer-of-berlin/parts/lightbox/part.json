@@ -1,0 +1,19 @@
+{
+ "$name": "lightbox",
+ "about": "A light table: a slim dark case, a frosted panel that glows warm white when switched on.",
+ "size": [640,260],
+ "params": {
+  "w": {"kind":"number","default":640,"about":"the panel, mm"},
+  "d": {"kind":"number","default":260,"about":"the panel, mm"},
+  "h": {"kind":"number","default":18,"about":"the case height"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here"},
+  "away": {"kind":"list","default":[0,900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "on": {"kind":"number","default":0,"about":"switched on, 0 → 1 (it flickers once)"}
+ },
+ "code": {"file":"parts/lightbox/lightbox.js"},
+ "made": {"by":"hand","at":1794867201227}
+}

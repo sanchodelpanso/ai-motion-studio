@@ -3,6 +3,8 @@
  "about": "A strip of 35 mm black-and-white negative: amber-brown base, sprocket holes, frames of real photos turned negative; or one frame cut from its roll.",
  "size": [420,60],
  "params": {
+  "lensR": {"kind":"number","default":0,"about":"a round patch where it reads as a positive, mm (0 none)"},
+  "lensDy": {"kind":"number","default":0,"about":"that patch shifted across the strip, mm"},
   "photos": {"kind":"list","default":[],"about":"photo assets for its frames"},
   "frames": {"kind":"number","default":5,"about":"how many frames"},
   "fw": {"kind":"number","default":54,"about":"a frame's width, mm"},
@@ -15,8 +17,9 @@
  "channels": {
   "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
   "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
-  "lit": {"kind":"number","default":0,"about":"held up to light"}
+  "lit": {"kind":"number","default":0,"about":"held up to light"},
+  "lensX": {"kind":"number","default":-1,"about":"the positive patch, mm from its left end (below 0 none)"}
  },
  "code": {"file":"parts/strip35/strip35.js"},
- "made": {"by":"hand","at":1794860188209}
+ "made": {"by":"hand","at":1794867216330}
 }

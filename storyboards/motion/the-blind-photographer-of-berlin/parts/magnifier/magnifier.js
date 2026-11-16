@@ -3,8 +3,9 @@
 // refracts and so enlarges whatever lies under it, a brass neck and ferrule, a turned dark wooden handle with a brass
 // cap. The node is the lens's middle; the handle runs along +x (turn it with at.rot) and falls a little toward the desk.
 // params.r (the lens's radius, mm), params.lift (the lens's height above the desk), params.tilt (the handle's fall, °),
-// params.from / params.away ([dx, dz] mm: where in slides it from and out slides it to).
-// Channels: in (slid in, 0 → 1), out (slid away, 0 → 1).
+// params.from / params.away ([dx, dz] mm: where in slides it from and out slides it to); params.path [[dx, dz], …]: a
+// glide from its first point to its last on channel u (0 → 1), through the others.
+// Channels: in (slid in, 0 → 1), out (slid away, 0 → 1), u.
 function turned(profile, seg) {
   // a lathe of [radius, height] pairs (mm), round its y axis
   return new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(Math.max(0, x), y)), seg || 64);
@@ -41,13 +42,16 @@ function build(p) {
   const cap = new THREE.Mesh(along(turned([[0, r * 1.76], [r * .1, r * 1.76], [r * .11, r * 1.82], [r * .07, r * 1.9], [0, r * 1.93]], 40)), brass); arm.add(cap);
   for (const m of [neck, ferrule, handle, cap]) { m.castShadow = true; m.receiveShadow = true; }
   head.children[1].castShadow = true;
-  o.userData.k = { body, from: Array.isArray(p.from) && p.from.length === 2 ? p.from : [0, 0], away: Array.isArray(p.away) && p.away.length === 2 ? p.away : [900, 500] };
+  o.userData.k = { body, path: Array.isArray(p.path) && p.path.length > 1 ? p.path : null, from: Array.isArray(p.from) && p.from.length === 2 ? p.from : [0, 0], away: Array.isArray(p.away) && p.away.length === 2 ? p.away : [900, 500] };
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, e = DS.ease.out(DS.clamp01(ch.in ?? 1)), out = DS.ease.inOut(DS.clamp01(ch.out ?? 0));
   k.body.visible = e > .002 && out < .999;
-  k.body.position.set(k.from[0] * (1 - e) + k.away[0] * out, 0, k.from[1] * (1 - e) + k.away[1] * out);
+  let gx = 0, gz = 0;
+  if (k.path) { const u = DS.clamp01(ch.u ?? 0) * (k.path.length - 1), i = Math.min(k.path.length - 2, Math.floor(u)), f = u - i, a = k.path[i], b = k.path[i + 1]; gx = a[0] + (b[0] - a[0]) * f; gz = a[1] + (b[1] - a[1]) * f; }
+  k.body.position.set(k.from[0] * (1 - e) + k.away[0] * out + gx, 0, k.from[1] * (1 - e) + k.away[1] * out + gz);
   k.body.rotation.y = (1 - e) * .25;
 }
+
 

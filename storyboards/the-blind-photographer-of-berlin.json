@@ -3,7 +3,7 @@
   "id": "the-blind-photographer-of-berlin",
   "title": "The Blind Photographer of Berlin",
   "source": "Planned from a brief on the storyboard page",
-  "duration": 794.004,
+  "duration": 799.426,
   "legend": [],
   "categories": {
     "box": {
@@ -69,7 +69,7 @@
       "title": "A strange listing",
       "short": "Listing",
       "start": 0,
-      "end": 21.68,
+      "end": 40.51,
       "category": "box",
       "chapter": "box",
       "camera": {
@@ -82,11 +82,31 @@
         {
           "id": "pn5k5ge",
           "pause": "Hold",
-          "seconds": 1.5
+          "seconds": 1
         },
         {
           "id": "pzr50vt",
-          "say": "In 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow when one listing stopped him."
+          "say": "This is how the end of the Second World War was meant to look."
+        },
+        {
+          "id": "prwg4sx",
+          "say": "A red flag over the Reichstag: staged, retouched, and printed in Soviet history books for generations."
+        },
+        {
+          "id": "pyzqbho",
+          "say": "And this is how it looked to a man who was never meant to be at the front."
+        },
+        {
+          "id": "pb1mm41",
+          "say": "For seventy-one years, nobody saw these pictures."
+        },
+        {
+          "id": "pmrtbd4",
+          "say": "Nobody even knew his name."
+        },
+        {
+          "id": "pd36s37",
+          "say": "Then, in 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow, and one listing stopped him."
         },
         {
           "id": "p6jp77x",
@@ -128,82 +148,137 @@
             }
           }
         ],
-        "clips": [
+        "clips": []
+      },
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pn5k5ge\",\"pause\":\"Hold\",\"seconds\":1},{\"id\":\"pzr50vt\",\"say\":\"This is how the end of the Second World War was meant to look.\"},{\"id\":\"prwg4sx\",\"say\":\"A red flag over the Reichstag: staged, retouched, and printed in Soviet history books for generations.\"},{\"id\":\"pyzqbho\",\"say\":\"And this is how it looked to a man who was never meant to be at the front.\"},{\"id\":\"pb1mm41\",\"say\":\"For seventy-one years, nobody saw these pictures.\"},{\"id\":\"pmrtbd4\",\"say\":\"Nobody even knew his name.\"},{\"id\":\"pd36s37\",\"say\":\"Then, in 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow, and one listing stopped him.\"},{\"id\":\"p6jp77x\",\"say\":\"Someone was selling nearly five hundred negatives from the Second World War.\"},{\"id\":\"pd43q74\",\"say\":\"No prints, no postcards.\"},{\"id\":\"pi98owb\",\"say\":\"These were the original strips of thirty-five millimeter film.\"}]",
+        "duration": 40.51,
+        "parts": [
           {
-            "target": "auction",
-            "verb": "enter",
-            "part": "pzr50vt",
-            "word": 0
+            "id": "pn5k5ge",
+            "start": 0,
+            "end": 1
           },
           {
-            "target": "strip",
-            "verb": "enter",
-            "part": "p6jp77x",
-            "word": 0
+            "id": "pzr50vt",
+            "start": 1,
+            "end": 4.389
           },
           {
-            "target": "lot",
-            "verb": "enter",
-            "part": "p6jp77x",
-            "word": 7
+            "id": "prwg4sx",
+            "start": 4.569,
+            "end": 11.073
           },
           {
-            "target": "strip",
-            "verb": "drive",
-            "channel": "lit",
-            "part": "pi98owb",
-            "word": 0
+            "id": "pyzqbho",
+            "start": 11.253,
+            "end": 14.89
+          },
+          {
+            "id": "pb1mm41",
+            "start": 15.07,
+            "end": 17.919
+          },
+          {
+            "id": "pmrtbd4",
+            "start": 18.099,
+            "end": 19.644
+          },
+          {
+            "id": "pd36s37",
+            "start": 19.824,
+            "end": 30.188
+          },
+          {
+            "id": "p6jp77x",
+            "start": 30.368,
+            "end": 34.583
+          },
+          {
+            "id": "pd43q74",
+            "start": 34.763,
+            "end": 36.416
+          },
+          {
+            "id": "pi98owb",
+            "start": 36.596,
+            "end": 40.16
           }
         ]
       },
+      "visualClocks": [],
       "sfx": [
         [
           0,
           "the shutter click of an old rangefinder camera",
           {
-            "part": "pn5k5ge"
+            "part": "pzr50vt"
+          }
+        ],
+        [
+          0,
+          "a rubber stamp thumped hard on paper",
+          {
+            "part": "prwg4sx"
+          }
+        ],
+        [
+          0,
+          "a rubber stamp thumped hard on paper",
+          {
+            "part": "prwg4sx"
+          }
+        ],
+        [
+          0,
+          "old photographs slapped down one after another on a wooden desk",
+          {
+            "part": "pyzqbho"
+          }
+        ],
+        [
+          0,
+          "a large paper envelope sliding across a desk",
+          {
+            "part": "pb1mm41"
+          }
+        ],
+        [
+          0,
+          "a fast whoosh",
+          {
+            "part": "pd36s37"
+          }
+        ],
+        [
+          0,
+          "a mouse wheel scrolling in quick notched clicks",
+          {
+            "part": "pd36s37"
+          }
+        ],
+        [
+          0,
+          "a single crisp mouse click",
+          {
+            "part": "pd36s37"
+          }
+        ],
+        [
+          0,
+          "a light table switching on, a click and a soft fluorescent hum",
+          {
+            "part": "pi98owb"
           }
         ]
-      ],
-      "voiceTiming": {
-        "signature": "[{\"id\":\"pn5k5ge\",\"pause\":\"Hold\",\"seconds\":1.5},{\"id\":\"pzr50vt\",\"say\":\"In 2016, a Ukrainian documentary photographer named Arthur Bondar was scrolling through an online auction in Moscow when one listing stopped him.\"},{\"id\":\"p6jp77x\",\"say\":\"Someone was selling nearly five hundred negatives from the Second World War.\"},{\"id\":\"pd43q74\",\"say\":\"No prints, no postcards.\"},{\"id\":\"pi98owb\",\"say\":\"These were the original strips of thirty-five millimeter film.\"}]",
-        "duration": 21.68,
-        "parts": [
-          {
-            "id": "pn5k5ge",
-            "start": 0,
-            "end": 1.5
-          },
-          {
-            "id": "pzr50vt",
-            "start": 1.5,
-            "end": 11.358
-          },
-          {
-            "id": "p6jp77x",
-            "start": 11.538,
-            "end": 15.753
-          },
-          {
-            "id": "pd43q74",
-            "start": 15.933,
-            "end": 17.586
-          },
-          {
-            "id": "pi98owb",
-            "start": 17.766,
-            "end": 21.33
-          }
-        ]
-      },
-      "visualClocks": []
+      ]
     },
     {
       "id": "no-trace",
       "title": "A name with no trace",
       "short": "No trace",
-      "start": 21.68,
-      "end": 42.624,
+      "start": 40.51,
+      "end": 61.454,
       "category": "box",
       "chapter": "box",
       "camera": {
@@ -285,33 +360,7 @@
             }
           }
         ],
-        "clips": [
-          {
-            "target": "name",
-            "verb": "enter",
-            "part": "pc3av00",
-            "word": 5
-          },
-          {
-            "target": "search",
-            "verb": "enter",
-            "part": "peydlvn",
-            "word": 0
-          },
-          {
-            "target": "search",
-            "verb": "drive",
-            "channel": "typed",
-            "part": "pypgqf5",
-            "word": 0
-          },
-          {
-            "target": "zero",
-            "verb": "enter",
-            "part": "pc02jq7",
-            "word": 0
-          }
-        ]
+        "clips": []
       },
       "voiceTiming": {
         "signature": "[{\"id\":\"pc3av00\",\"say\":\"The seller gave the photographer's name: Valery Faminsky.\"},{\"id\":\"po0s6rz\",\"say\":\"Bondar knew Soviet war photography inside out, and he had never heard it.\"},{\"id\":\"peydlvn\",\"say\":\"So he typed it into Google.\"},{\"id\":\"pypgqf5\",\"pause\":\"Hold\",\"seconds\":1},{\"id\":\"pc02jq7\",\"say\":\"Nothing.\"},{\"id\":\"pnjxluo\",\"say\":\"No article, no exhibition, not one photograph.\"},{\"id\":\"phzwgd7\",\"pause\":\"Hold\",\"seconds\":1},{\"id\":\"p0519q9\",\"say\":\"How does a man shoot nearly five hundred frames of a world war and leave no trace at all?\"}]",
@@ -359,14 +408,51 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0,
+          "fast typing on an old computer keyboard",
+          {
+            "part": "peydlvn"
+          }
+        ],
+        [
+          0,
+          "a rubber stamp thumped hard on paper",
+          {
+            "part": "pc02jq7"
+          }
+        ],
+        [
+          0,
+          "quick typing and an enter key",
+          {
+            "part": "pnjxluo"
+          }
+        ],
+        [
+          0,
+          "quick typing and an enter key",
+          {
+            "part": "pnjxluo"
+          }
+        ],
+        [
+          0,
+          "quick typing and an enter key",
+          {
+            "part": "pnjxluo"
+          }
+        ]
+      ]
     },
     {
       "id": "bought",
       "title": "Bought on the spot",
       "short": "Bought",
-      "start": 42.624,
-      "end": 54.453,
+      "start": 61.454,
+      "end": 68.603,
       "category": "box",
       "chapter": "box",
       "camera": {
@@ -378,7 +464,7 @@
       "narration": [
         {
           "id": "piy5qq6",
-          "say": "Out of curiosity, and despite a steep asking price, Bondar met the sellers, looked through the box, and bought the whole archive on the spot."
+          "say": "Bondar met the sellers and bought the whole archive on the spot."
         },
         {
           "id": "pl8obrf",
@@ -403,51 +489,54 @@
             "about": "the sellers' carton, closed, then its lid lifted on rows of small paper envelopes"
           }
         ],
-        "clips": [
-          {
-            "target": "box",
-            "verb": "enter",
-            "part": "piy5qq6",
-            "word": 0
-          },
-          {
-            "target": "box",
-            "verb": "drive",
-            "channel": "open",
-            "part": "pl8obrf",
-            "word": 0
-          }
-        ]
+        "clips": []
       },
       "voiceTiming": {
-        "signature": "[{\"id\":\"piy5qq6\",\"say\":\"Out of curiosity, and despite a steep asking price, Bondar met the sellers, looked through the box, and bought the whole archive on the spot.\"},{\"id\":\"pl8obrf\",\"pause\":\"Hold\",\"seconds\":1},{\"id\":\"p5mlaz9\",\"say\":\"Inside stood rows of small paper envelopes.\"}]",
-        "duration": 11.829,
+        "signature": "[{\"id\":\"piy5qq6\",\"say\":\"Bondar met the sellers and bought the whole archive on the spot.\"},{\"id\":\"pl8obrf\",\"pause\":\"Hold\",\"seconds\":1},{\"id\":\"p5mlaz9\",\"say\":\"Inside stood rows of small paper envelopes.\"}]",
+        "duration": 7.149,
         "parts": [
           {
             "id": "piy5qq6",
             "start": 0,
-            "end": 7.908
+            "end": 3.228
           },
           {
             "id": "pl8obrf",
-            "start": 7.908,
-            "end": 8.908
+            "start": 3.228,
+            "end": 4.228
           },
           {
             "id": "p5mlaz9",
-            "start": 8.908,
-            "end": 11.479
+            "start": 4.228,
+            "end": 6.799
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0,
+          "a rubber stamp thumped hard on paper",
+          {
+            "part": "piy5qq6"
+          }
+        ],
+        [
+          0,
+          "a cardboard box lid lifted and dry paper envelopes rustling",
+          {
+            "part": "piy5qq6",
+            "at": "end"
+          }
+        ]
+      ]
     },
     {
       "id": "envelope",
       "title": "What one envelope held",
       "short": "Envelope",
-      "start": 54.453,
-      "end": 75.716,
+      "start": 68.603,
+      "end": 83.879,
       "category": "box",
       "chapter": "box",
       "camera": {
@@ -459,15 +548,7 @@
       "narration": [
         {
           "id": "pz2t5jf",
-          "say": "A name nobody knows, a box sold online."
-        },
-        {
-          "id": "psqtp97",
-          "say": "It sounds like an amateur's leftovers."
-        },
-        {
-          "id": "pgdehsp",
-          "say": "Then Bondar put the envelopes under a magnifying glass."
+          "say": "Then he put the envelopes under a magnifying glass."
         },
         {
           "id": "puk96js",
@@ -476,7 +557,7 @@
         {
           "id": "pkeqqn3",
           "pause": "Hold",
-          "seconds": 1.5
+          "seconds": 1
         }
       ],
       "visuals": [],
@@ -505,67 +586,53 @@
             }
           }
         ],
-        "clips": [
-          {
-            "target": "env",
-            "verb": "enter",
-            "part": "pgdehsp",
-            "word": 0
-          },
-          {
-            "target": "loupe",
-            "verb": "enter",
-            "part": "pgdehsp",
-            "word": 5
-          },
-          {
-            "target": "env",
-            "verb": "drive",
-            "channel": "open",
-            "part": "puk96js",
-            "word": 0
-          }
-        ]
+        "clips": []
       },
       "voiceTiming": {
-        "signature": "[{\"id\":\"pz2t5jf\",\"say\":\"A name nobody knows, a box sold online.\"},{\"id\":\"psqtp97\",\"say\":\"It sounds like an amateur's leftovers.\"},{\"id\":\"pgdehsp\",\"say\":\"Then Bondar put the envelopes under a magnifying glass.\"},{\"id\":\"puk96js\",\"say\":\"Each frame had been cut from its roll by hand, wrapped in acid-free paper, captioned in handwriting, and paired with a tiny contact print, a positive no bigger than the negative itself.\"},{\"id\":\"pkeqqn3\",\"pause\":\"Hold\",\"seconds\":1.5}]",
-        "duration": 21.263,
+        "signature": "[{\"id\":\"pz2t5jf\",\"say\":\"Then he put the envelopes under a magnifying glass.\"},{\"id\":\"puk96js\",\"say\":\"Each frame had been cut from its roll by hand, wrapped in acid-free paper, captioned in handwriting, and paired with a tiny contact print, a positive no bigger than the negative itself.\"},{\"id\":\"pkeqqn3\",\"pause\":\"Hold\",\"seconds\":1}]",
+        "duration": 15.276,
         "parts": [
           {
             "id": "pz2t5jf",
             "start": 0,
-            "end": 2.652
-          },
-          {
-            "id": "psqtp97",
-            "start": 2.832,
-            "end": 4.908
-          },
-          {
-            "id": "pgdehsp",
-            "start": 5.088,
-            "end": 8.164
+            "end": 2.677
           },
           {
             "id": "puk96js",
-            "start": 8.344,
-            "end": 19.763
+            "start": 2.857,
+            "end": 14.276
           },
           {
             "id": "pkeqqn3",
-            "start": 19.763,
-            "end": 21.263
+            "start": 14.276,
+            "end": 15.276
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0,
+          "a light table switching on with a soft click",
+          {
+            "part": "pz2t5jf"
+          }
+        ],
+        [
+          0,
+          "a pencil writing quickly on paper",
+          {
+            "part": "puk96js"
+          }
+        ]
+      ]
     },
     {
       "id": "autobiography",
       "title": "The signed autobiography",
       "short": "Memoir",
-      "start": 75.716,
-      "end": 87.273,
+      "start": 83.879,
+      "end": 95.436,
       "category": "box",
       "chapter": "box",
       "camera": {
@@ -616,21 +683,7 @@
             "about": "the typewritten autobiography from the bottom of the box, Faminsky's signature at its foot"
           }
         ],
-        "clips": [
-          {
-            "target": "memoir",
-            "verb": "enter",
-            "part": "pmk4up9",
-            "word": 0
-          },
-          {
-            "target": "memoir",
-            "verb": "drive",
-            "channel": "signed",
-            "part": "pmk4up9",
-            "word": 10
-          }
-        ]
+        "clips": []
       },
       "voiceTiming": {
         "signature": "[{\"id\":\"pmk4up9\",\"say\":\"At the bottom of the box lay a typewritten autobiography, signed by the photographer himself.\"},{\"id\":\"pytuncf\",\"pause\":\"Hold\",\"seconds\":1},{\"id\":\"p2vq6o9\",\"say\":\"This was no pile of snapshots.\"},{\"id\":\"pritmc7\",\"say\":\"It was an archive, with its author's life story attached.\"}]",
@@ -658,14 +711,37 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0,
+          "an old manual typewriter typing a line",
+          {
+            "part": "pmk4up9"
+          }
+        ],
+        [
+          0,
+          "a fountain pen signing a name on paper",
+          {
+            "part": "pmk4up9"
+          }
+        ],
+        [
+          0,
+          "a handful of photographs tossed onto a desk",
+          {
+            "part": "p2vq6o9"
+          }
+        ]
+      ]
     },
     {
       "id": "diary",
       "title": "An uncensored diary",
       "short": "Diary",
-      "start": 87.273,
-      "end": 98.79,
+      "start": 95.436,
+      "end": 104.212,
       "category": "box",
       "chapter": "box",
       "camera": {
@@ -677,12 +753,12 @@
       "narration": [
         {
           "id": "pk0ndnw",
-          "say": "What the envelopes held was an uncensored diary in pictures of the last days of the war in Europe, kept by a man who was never meant to be at the front at all."
+          "say": "What the envelopes held was an uncensored diary in pictures: the last days of the war in Europe, from Crimea to Berlin."
         },
         {
           "id": "pm3o0m1",
           "pause": "Hold",
-          "seconds": 2.5
+          "seconds": 1.5
         }
       ],
       "visuals": [],
@@ -713,58 +789,41 @@
             "about": "German women clearing rubble near the Reichstag, May 1945"
           }
         ],
-        "clips": [
-          {
-            "target": "burn",
-            "verb": "enter",
-            "part": "pk0ndnw",
-            "word": 0
-          },
-          {
-            "target": "blanket",
-            "verb": "enter",
-            "part": "pk0ndnw",
-            "word": 10
-          },
-          {
-            "target": "dogs",
-            "verb": "enter",
-            "part": "pk0ndnw",
-            "word": 19
-          },
-          {
-            "target": "rubble",
-            "verb": "enter",
-            "part": "pk0ndnw",
-            "word": 33,
-            "end": true
-          }
-        ]
+        "clips": []
       },
       "voiceTiming": {
-        "signature": "[{\"id\":\"pk0ndnw\",\"say\":\"What the envelopes held was an uncensored diary in pictures of the last days of the war in Europe, kept by a man who was never meant to be at the front at all.\"},{\"id\":\"pm3o0m1\",\"pause\":\"Hold\",\"seconds\":2.5}]",
-        "duration": 11.517,
+        "signature": "[{\"id\":\"pk0ndnw\",\"say\":\"What the envelopes held was an uncensored diary in pictures: the last days of the war in Europe, from Crimea to Berlin.\"},{\"id\":\"pm3o0m1\",\"pause\":\"Hold\",\"seconds\":1.5}]",
+        "duration": 8.776,
         "parts": [
           {
             "id": "pk0ndnw",
             "start": 0,
-            "end": 9.017
+            "end": 7.276
           },
           {
             "id": "pm3o0m1",
-            "start": 9.017,
-            "end": 11.517
+            "start": 7.276,
+            "end": 8.776
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0,
+          "a marker pen drawing a long line on paper",
+          {
+            "part": "pk0ndnw"
+          }
+        ]
+      ]
     },
     {
       "id": "unlike-textbooks",
       "title": "Nothing like the textbooks",
       "short": "Unlike",
-      "start": 98.79,
-      "end": 111.539,
+      "start": 104.212,
+      "end": 116.961,
       "category": "box",
       "chapter": "box",
       "camera": {
@@ -826,20 +885,7 @@
             "about": "Faminsky's thick-lensed glasses, the thing the answer starts from"
           }
         ],
-        "clips": [
-          {
-            "target": "paper",
-            "verb": "enter",
-            "part": "pnnxynm",
-            "word": 6
-          },
-          {
-            "target": "specs",
-            "verb": "enter",
-            "part": "plh8vc1",
-            "word": 17
-          }
-        ]
+        "clips": []
       },
       "voiceTiming": {
         "signature": "[{\"id\":\"pnnxynm\",\"say\":\"These frames look nothing like the Soviet war pictures printed in history textbooks.\"},{\"id\":\"ph89fpt\",\"pause\":\"Hold\",\"seconds\":1},{\"id\":\"plh8vc1\",\"say\":\"The reason they look different is also the reason nobody knew his name, and it begins with a pair of thick glasses.\"}]",
@@ -862,14 +908,30 @@
           }
         ]
       },
-      "visualClocks": []
+      "visualClocks": [],
+      "sfx": [
+        [
+          0,
+          "a photograph swished across paper",
+          {
+            "part": "pnnxynm"
+          }
+        ],
+        [
+          0,
+          "a pair of glasses set down on a desk",
+          {
+            "part": "plh8vc1"
+          }
+        ]
+      ]
     },
     {
       "id": "born",
       "title": "The volunteer",
       "short": "Volunteer",
-      "start": 111.539,
-      "end": 130.085,
+      "start": 116.961,
+      "end": 135.507,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -969,8 +1031,8 @@
       "id": "rejected",
       "title": "Rejected",
       "short": "Rejected",
-      "start": 130.085,
-      "end": 141.157,
+      "start": 135.507,
+      "end": 146.579,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -1096,8 +1158,8 @@
       "id": "letters",
       "title": "Two years of letters",
       "short": "Letters",
-      "start": 141.157,
-      "end": 149.402,
+      "start": 146.579,
+      "end": 154.824,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -1253,8 +1315,8 @@
       "id": "stepfather",
       "title": "The stepfather",
       "short": "Kotov",
-      "start": 149.402,
-      "end": 161.572,
+      "start": 154.824,
+      "end": 166.994,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -1370,8 +1432,8 @@
       "id": "posting",
       "title": "An unusual posting",
       "short": "Posting",
-      "start": 161.572,
-      "end": 178.748,
+      "start": 166.994,
+      "end": 184.17,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -1524,8 +1586,8 @@
       "id": "press-route",
       "title": "The route of a press roll",
       "short": "Press roll",
-      "start": 178.748,
-      "end": 194.505,
+      "start": 184.17,
+      "end": 199.927,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -1679,8 +1741,8 @@
       "id": "cut-frames",
       "title": "What the censor cut",
       "short": "Cut",
-      "start": 194.505,
-      "end": 206.755,
+      "start": 199.927,
+      "end": 212.177,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -1825,8 +1887,8 @@
       "id": "one-change",
       "title": "Change one thing",
       "short": "One change",
-      "start": 206.755,
-      "end": 227.928,
+      "start": 212.177,
+      "end": 233.35,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -2016,8 +2078,8 @@
       "id": "mandate",
       "title": "A different brief",
       "short": "Brief",
-      "start": 227.928,
-      "end": 245.824,
+      "start": 233.35,
+      "end": 251.246,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -2159,8 +2221,8 @@
       "id": "seven-fronts",
       "title": "Seven fronts",
       "short": "7 fronts",
-      "start": 245.824,
-      "end": 255.908,
+      "start": 251.246,
+      "end": 261.33,
       "category": "blind",
       "chapter": "blind",
       "camera": {
@@ -2283,8 +2345,8 @@
       "id": "crimea",
       "title": "Crimea, spring 1944",
       "short": "Crimea",
-      "start": 255.908,
-      "end": 272.658,
+      "start": 261.33,
+      "end": 278.08,
       "category": "crimea",
       "chapter": "crimea",
       "camera": {
@@ -2415,8 +2477,8 @@
       "id": "tripod",
       "title": "No panoramic camera",
       "short": "Tripod",
-      "start": 272.658,
-      "end": 283.476,
+      "start": 278.08,
+      "end": 288.898,
       "category": "crimea",
       "chapter": "crimea",
       "camera": {
@@ -2496,8 +2558,8 @@
       "id": "panorama",
       "title": "A panorama by hand",
       "short": "Panorama",
-      "start": 283.476,
-      "end": 297.171,
+      "start": 288.898,
+      "end": 302.593,
       "category": "crimea",
       "chapter": "crimea",
       "camera": {
@@ -2607,8 +2669,8 @@
       "id": "other-lenses",
       "title": "What others looked for",
       "short": "Others",
-      "start": 297.171,
-      "end": 307.461,
+      "start": 302.593,
+      "end": 312.883,
       "category": "crimea",
       "chapter": "crimea",
       "camera": {
@@ -2686,8 +2748,8 @@
       "id": "horses",
       "title": "The horses",
       "short": "Horses",
-      "start": 307.461,
-      "end": 321.91,
+      "start": 312.883,
+      "end": 327.332,
       "category": "crimea",
       "chapter": "crimea",
       "camera": {
@@ -2785,8 +2847,8 @@
       "id": "same-lens",
       "title": "The same way of looking",
       "short": "Same lens",
-      "start": 321.91,
-      "end": 334.013,
+      "start": 327.332,
+      "end": 339.435,
       "category": "crimea",
       "chapter": "crimea",
       "camera": {
@@ -2923,8 +2985,8 @@
       "id": "april-1945",
       "title": "The last weeks",
       "short": "April 1945",
-      "start": 334.013,
-      "end": 345.284,
+      "start": 339.435,
+      "end": 350.706,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3025,8 +3087,8 @@
       "id": "seelow",
       "title": "The Seelow Heights",
       "short": "Seelow",
-      "start": 345.284,
-      "end": 356.001,
+      "start": 350.706,
+      "end": 361.423,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3150,8 +3212,8 @@
       "id": "king-tiger",
       "title": "Beside a King Tiger",
       "short": "King Tiger",
-      "start": 356.001,
-      "end": 366.521,
+      "start": 361.423,
+      "end": 371.943,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3258,8 +3320,8 @@
       "id": "jeep",
       "title": "Through the barrage",
       "short": "Jeep",
-      "start": 366.521,
-      "end": 381.733,
+      "start": 371.943,
+      "end": 387.155,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3393,8 +3455,8 @@
       "id": "dog-carts",
       "title": "Carts pulled by dogs",
       "short": "Dog carts",
-      "start": 381.733,
-      "end": 393.735,
+      "start": 387.155,
+      "end": 399.157,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3496,8 +3558,8 @@
       "id": "medical-dogs",
       "title": "Sixty-five thousand dogs",
       "short": "65,000",
-      "start": 393.735,
-      "end": 404.387,
+      "start": 399.157,
+      "end": 409.809,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3571,8 +3633,8 @@
       "id": "sole-survivor",
       "title": "The sole survivor",
       "short": "Survivor",
-      "start": 404.387,
-      "end": 416.034,
+      "start": 409.809,
+      "end": 421.456,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3664,8 +3726,8 @@
       "id": "the-crew",
       "title": "The neighboring frame",
       "short": "The crew",
-      "start": 416.034,
-      "end": 433.249,
+      "start": 421.456,
+      "end": 438.671,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3798,8 +3860,8 @@
       "id": "eberswalde",
       "title": "Eberswalde",
       "short": "Eberswalde",
-      "start": 433.249,
-      "end": 450.65,
+      "start": 438.671,
+      "end": 456.072,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -3944,8 +4006,8 @@
       "id": "into-berlin",
       "title": "Into the city",
       "short": "Into Berlin",
-      "start": 450.65,
-      "end": 459.165,
+      "start": 456.072,
+      "end": 464.587,
       "category": "road",
       "chapter": "road",
       "camera": {
@@ -4061,8 +4123,8 @@
       "id": "friedrichstrasse",
       "title": "Friedrichstrasse, 30 April",
       "short": "30 April",
-      "start": 459.165,
-      "end": 472.251,
+      "start": 464.587,
+      "end": 477.673,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -4164,8 +4226,8 @@
       "id": "the-blanket",
       "title": "The man on the blanket",
       "short": "Blanket",
-      "start": 472.251,
-      "end": 489.333,
+      "start": 477.673,
+      "end": 494.755,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -4292,8 +4354,8 @@
       "id": "inside-school",
       "title": "Inside the school",
       "short": "Inside",
-      "start": 489.333,
-      "end": 505.127,
+      "start": 494.755,
+      "end": 510.549,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -4401,8 +4463,8 @@
       "id": "anonymous",
       "title": "Seventy-one years without a name",
       "short": "71 years",
-      "start": 505.127,
-      "end": 522.177,
+      "start": 510.549,
+      "end": 527.599,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -4554,8 +4616,8 @@
       "id": "certificate",
       "title": "The death certificate",
       "short": "Certificate",
-      "start": 522.177,
-      "end": 539.731,
+      "start": 527.599,
+      "end": 545.153,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -4665,8 +4727,8 @@
       "id": "compare",
       "title": "Line by line",
       "short": "Compare",
-      "start": 539.731,
-      "end": 555.161,
+      "start": 545.153,
+      "end": 560.583,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -4839,8 +4901,8 @@
       "id": "final-hours",
       "title": "His final hours",
       "short": "Final hours",
-      "start": 555.161,
-      "end": 568.479,
+      "start": 560.583,
+      "end": 573.901,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -4973,8 +5035,8 @@
       "id": "guns-silent",
       "title": "The guns fall silent",
       "short": "8 May",
-      "start": 568.479,
-      "end": 585.039,
+      "start": 573.901,
+      "end": 590.461,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -5117,8 +5179,8 @@
       "id": "ordinary-berliners",
       "title": "Ordinary Berliners",
       "short": "Berliners",
-      "start": 585.039,
-      "end": 598.746,
+      "start": 590.461,
+      "end": 604.168,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -5240,8 +5302,8 @@
       "id": "no-hatred",
       "title": "No hatred in the lens",
       "short": "No hatred",
-      "start": 598.746,
-      "end": 611.452,
+      "start": 604.168,
+      "end": 616.874,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -5352,8 +5414,8 @@
       "id": "matches-piano",
       "title": "Matches and a piano",
       "short": "Piano",
-      "start": 611.452,
-      "end": 629.229,
+      "start": 616.874,
+      "end": 634.651,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -5452,8 +5514,8 @@
       "id": "may-twenty",
       "title": "The banner leaves",
       "short": "20 May",
-      "start": 629.229,
-      "end": 648.129,
+      "start": 634.651,
+      "end": 653.551,
       "category": "berlin",
       "chapter": "berlin",
       "camera": {
@@ -5552,8 +5614,8 @@
       "id": "home",
       "title": "Back to Moscow",
       "short": "Home",
-      "start": 648.129,
-      "end": 658.206,
+      "start": 653.551,
+      "end": 663.628,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -5695,8 +5757,8 @@
       "id": "no-room",
       "title": "No room for these pictures",
       "short": "No room",
-      "start": 658.206,
-      "end": 670.057,
+      "start": 663.628,
+      "end": 675.479,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -5793,8 +5855,8 @@
       "id": "retoucher",
       "title": "A quiet career",
       "short": "Retoucher",
-      "start": 670.057,
-      "end": 687.04,
+      "start": 675.479,
+      "end": 692.462,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -5900,8 +5962,8 @@
       "id": "what-if",
       "title": "Run it the other way",
       "short": "What if",
-      "start": 687.04,
-      "end": 705.573,
+      "start": 692.462,
+      "end": 710.995,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -6030,8 +6092,8 @@
       "id": "silence-saved",
       "title": "The silence saved them",
       "short": "Saved",
-      "start": 705.573,
-      "end": 718.491,
+      "start": 710.995,
+      "end": 723.913,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -6144,8 +6206,8 @@
       "id": "apartment",
       "title": "Seven decades at home",
       "short": "Apartment",
-      "start": 718.491,
-      "end": 729.039,
+      "start": 723.913,
+      "end": 734.461,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -6233,8 +6295,8 @@
       "id": "compared",
       "title": "Into the light",
       "short": "2016",
-      "start": 729.039,
-      "end": 743.722,
+      "start": 734.461,
+      "end": 749.144,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -6332,8 +6394,8 @@
       "id": "book-and-berlin",
       "title": "The book, and Berlin again",
       "short": "Book",
-      "start": 743.722,
-      "end": 754.853,
+      "start": 749.144,
+      "end": 760.275,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -6451,8 +6513,8 @@
       "id": "answer",
       "title": "Why there was no trace",
       "short": "Answer",
-      "start": 754.853,
-      "end": 774.808,
+      "start": 760.275,
+      "end": 780.23,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -6623,8 +6685,8 @@
       "id": "eyes",
       "title": "Too blind to photograph a war",
       "short": "His eyes",
-      "start": 774.808,
-      "end": 794.004,
+      "start": 780.23,
+      "end": 799.426,
       "category": "silence",
       "chapter": "silence",
       "camera": {
@@ -6848,7 +6910,6 @@
     "language": "English"
   },
   "review": {
-    "revision": 0,
     "findings": [
       {
         "id": "mwf3egy7ojrn",
@@ -6872,7 +6933,8 @@
           "why": "Let go in the Editor."
         }
       }
-    ]
+    ],
+    "revision": 11
   },
   "guidance": {
     "prompt": 9,
@@ -9164,6 +9226,31 @@
           "model": "Qwen-Image 2.1 Turbo"
         }
       ]
+    },
+    {
+      "id": "khaldei-reichstag-flag",
+      "name": "Khaldei Reichstag flag",
+      "kind": "photo",
+      "description": "Raising a Flag over the Reichstag, Yevgeny Khaldei, 2 May 1945 (staged; published in Ogoniok 13 May 1945, later retouched). Public domain, Wikimedia Commons: File:Raising a flag over the Reichstag.jpg",
+      "scenes": [
+        "listing",
+        "unlike-textbooks"
+      ],
+      "format": "jpg",
+      "query": "Raising a Flag over the Reichstag",
+      "subject": "Raising a Flag over the Reichstag",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794866660582,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/khaldei-reichstag-flag-mwjt9mus.jpg",
+        "mime": "image/jpeg",
+        "width": 1920,
+        "height": 1386,
+        "bytes": 809572,
+        "how": "upload",
+        "at": 1794866660596
+      }
     }
   ],
   "stills": {
@@ -9198,10 +9285,10 @@
   },
   "voice": {
     "script": "",
-    "voice": "Ana Florence",
+    "voice": "af_heart",
     "speed": 1,
     "numbers": true,
-    "engine": "xtts",
+    "engine": "kokoro",
     "model": "eleven_multilingual_v2",
     "eleven": {
       "stability": 0.5,
@@ -9352,20 +9439,13 @@
       }
     }
   ],
-  "assetFolders": [
-    "scene01",
-    "scene02",
-    "scene03",
-    "vox",
-    "Generated"
-  ],
   "sequence": {
     "notes": [
       {
         "id": "mwjsm3qh58dz",
         "n": 1,
-        "start": 29.583,
-        "end": 29.625,
+        "start": 48.41,
+        "end": 48.46,
         "text": "fix\n[Area: x 20–65%, y 11–86% of the frame; frame 710 at 24 fps; covers graph-desk \"desk\", sheet \"t-faminsky\", sheet \"card-0\", sheet \"card-2\", sheet \"card-4\", word \"w-q\", printout \"google\", sheet \"google-under\", sheet \"st-0\", sheet \"p-who\", sheet \"n-frames\", sheet \"n-trace\"; take box@collage]",
         "at": 1794865562729,
         "done": {
@@ -9376,8 +9456,8 @@
       {
         "id": "mwjsmyruh65c",
         "n": 2,
-        "start": 48.75,
-        "end": 48.792,
+        "start": 65.16,
+        "end": 65.18,
         "text": "box with empty areas\n[Area: x 32–68%, y 16–83% of the frame; frame 1170 at 24 fps; covers graph-desk \"desk\", ink \"i-35\", word \"w-q\", sheet \"t-price\", sheet \"box\", sheet \"n-bought\", sheet \"n-env\", sheet \"t-nobody\", sheet \"box2\", sheet \"n-amateur\", sheet \"env\", strip35 \"neg1\"; take box@collage]",
         "at": 1794865602954,
         "done": {
@@ -9388,8 +9468,8 @@
       {
         "id": "mwjsnyg8cowr",
         "n": 3,
-        "start": 62.458,
-        "end": 62.5,
+        "start": 74.35,
+        "end": 74.38,
         "text": "make magnifying glass  higher quality\n[Area: x 42–70%, y 24–89% of the frame; frame 1499 at 24 fps; covers graph-desk \"desk\", ink \"i-35\", word \"w-q\", sheet \"env\", sheet \"lens\", strip35 \"neg1\", sheet \"p-contact\", ink \"i-same\", sheet \"page\", sheet \"page-under\", sheet \"n-signed\", ink \"i-signed\"; take box@collage]",
         "at": 1794865649193,
         "done": {
@@ -9399,5 +9479,44 @@
       }
     ],
     "lastNote": 3
+  },
+  "assetFolders": [
+    "scene01",
+    "scene02",
+    "scene03",
+    "vox",
+    "Generated"
+  ],
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -11,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "music": [
+      {
+        "id": "ch1-bed-a",
+        "asset": "music/mwjttdgm7lg.wav",
+        "start": 0,
+        "end": 64.6,
+        "srcIn": 0,
+        "gain": 1,
+        "fadeIn": 1.5,
+        "fadeOut": 0.45
+      },
+      {
+        "id": "ch1-bed-b",
+        "asset": "music/mwjttdgm7lg.wav",
+        "start": 68.3,
+        "end": 116.96,
+        "srcIn": 68.3,
+        "gain": 1,
+        "fadeIn": 1.4,
+        "fadeOut": 1.8
+      }
+    ]
   }
 }

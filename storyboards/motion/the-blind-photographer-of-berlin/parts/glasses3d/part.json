@@ -1,0 +1,17 @@
+{
+ "$name": "glasses3d",
+ "about": "Old round glasses built in 3D: heavy dark frames, very thick concave lenses that make what is under them smaller.",
+ "size": [300,140],
+ "params": {
+  "r": {"kind":"number","default":64,"about":"a lens radius, mm"},
+  "lift": {"kind":"number","default":14,"about":"the lenses above the desk"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here"},
+  "away": {"kind":"list","default":[0,900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"}
+ },
+ "code": {"file":"parts/glasses3d/glasses3d.js"},
+ "made": {"by":"hand","at":1794867201716}
+}

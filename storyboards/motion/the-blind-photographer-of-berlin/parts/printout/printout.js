@@ -3,7 +3,8 @@
 // runs the feed (in rows), pick lights the lot of wartime negatives and dims the rest, mark rings its count, "≈ 500 шт.",
 // in red marker. params.lot: that lot's thumbnail (a photo asset, shown as a negative). search: a search page, its logo
 // (params.logo, an asset), the query (params.query) typed into its box on channel type, and on channel none its "did not
-// match any documents" line. params.img the paper (asset), params.w (mm), params.ratio, params.lift, params.away [dx, dz].
+// match any documents" line; params.queries: several searches, one after another on channel q (0, 1, 2…), each typed
+// anew. params.img the paper (asset), params.w (mm), params.ratio, params.lift, params.away [dx, dz].
 // Channels: in (dropped onto the desk), out (slid away), scroll, pick, mark, type, none.
 const LOTS = [
   ['Самовар тульский, жаровой, 1950-е', 'Москва · 2 ставки', '4 500 ₽', 'samovar'],
@@ -66,20 +67,21 @@ function build(p) {
     const u = W / 200, PH = D / u, M = 14, X = M, Y = M * 1.05, IW = 200 - 2 * M;
     c.save(); c.scale(u, u);
     if (mode === 'search') {
-      chrome(c, X, Y, IW, 'https://www.google.com/search?q=' + query.replace(/ /g, '+'));
+      const qs = Array.isArray(p.queries) && p.queries.length ? p.queries.map(String) : [query], Q = qs[Math.max(0, Math.min(qs.length - 1, s?.qi ?? 0))];
+      chrome(c, X, Y, IW, 'https://www.google.com/search?q=' + encodeURI(Q.replace(/ /g, '+')));
       const logo = p.logo && DS.asset(String(p.logo));
       const ly = Y + 26;
       if (logo) { const lw = IW * .3, lh = lw * ((logo.img.naturalHeight || 1) / (logo.img.naturalWidth || 3)); c.drawImage(logo.img, X + IW / 2 - lw / 2, ly, lw, lh); }
       const by = ly + IW * .14, bw = IW * .74, bx = X + IW / 2 - bw / 2;
       c.fillStyle = '#ffffff'; c.strokeStyle = '#c9c7c2'; c.lineWidth = .5; DS.rr(c, bx, by, bw, 12, 6); c.fill(); c.stroke();
-      const n = Math.round(query.length * DS.clamp01(s?.t ?? 1));
-      const tw = DS.text(c, query.slice(0, n), bx + 7, by + 8.2, 4.6, { ...F, col: '#1d1d1b' });
-      if (n < query.length || (s?.t ?? 1) < 1) { c.fillStyle = '#1d1d1b'; c.fillRect(bx + 8 + tw, by + 2.6, .5, 7); }
+      const n = Math.round(Q.length * DS.clamp01(s?.t ?? 1));
+      const tw = DS.text(c, Q.slice(0, n), bx + 7, by + 8.2, 4.6, { ...F, col: '#1d1d1b' });
+      if (n < Q.length || (s?.t ?? 1) < 1) { c.fillStyle = '#1d1d1b'; c.fillRect(bx + 8 + tw, by + 2.6, .5, 7); }
       c.strokeStyle = '#7b7975'; c.lineWidth = .9; c.beginPath(); c.arc(bx + bw - 8, by + 5.6, 2.3, 0, 6.283); c.stroke(); c.beginPath(); c.moveTo(bx + bw - 6.3, by + 7.3); c.lineTo(bx + bw - 4.6, by + 9); c.stroke();
       const k = DS.clamp01(s?.none ?? 0);
       if (k > 0) {
         c.globalAlpha = .93 * k; const ty = by + 26;
-        DS.text(c, 'Your search - ' + query + ' - did not match any documents.', X + IW * .1, ty, 3.3, { ...F, col: '#2a2927' });
+        DS.text(c, 'Your search - ' + Q + ' - did not match any documents.', X + IW * .1, ty, 3.3, { ...F, col: '#2a2927' });
         ['Suggestions:', '•  Make sure all words are spelled correctly.', '•  Try different keywords.', '•  Try more general keywords.'].forEach((t, i) => DS.text(c, t, X + IW * .1, ty + 10 + i * 6.4, 2.7, { ...F, col: '#55534f' }));
       }
     } else {
@@ -125,6 +127,7 @@ function update(o, p, ch) {
   k.body.position.set(k.away[0] * out, k.lift + (1 - e) * 80 + out * 6, k.away[1] * out);
   k.body.rotation.y = (1 - e) * .12 - out * .1;
   const q = v => Math.round(DS.clamp01(v) * 40) / 40;
-  DS.reprint(k.print, { r: DS.ready(k.ids), sc: Math.round((ch.scroll ?? 0) * 60) / 60, pk: q(ch.pick ?? 0), mk: q(ch.mark ?? 0), t: q(ch.type ?? 1), none: q(ch.none ?? 0) });
+  DS.reprint(k.print, { r: DS.ready(k.ids), sc: Math.round((ch.scroll ?? 0) * 60) / 60, pk: q(ch.pick ?? 0), mk: q(ch.mark ?? 0), t: q(ch.type ?? 1), none: q(ch.none ?? 0), qi: Math.floor(ch.q ?? 0) });
 }
+
 
