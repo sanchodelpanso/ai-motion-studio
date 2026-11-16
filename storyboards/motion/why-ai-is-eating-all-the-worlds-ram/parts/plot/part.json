@@ -1,0 +1,17 @@
+{
+ "$name": "plot",
+ "about": "A plot for a new memory factory: stakes and string, a steel frame rising that is never finished; or the dashed outline of an oven drawn on the paper.",
+ "size": [600,440],
+ "params": {
+  "w": {"kind":"number","default":600,"about":"width"},
+  "d": {"kind":"number","default":440,"about":"depth"},
+  "kind": {"kind":"text","default":"frame","about":"frame | outline"}
+ },
+ "channels": {
+  "up": {"kind":"number","default":1,"about":"stakes planted"},
+  "frame": {"kind":"number","default":0,"about":"the frame built (stops at .6)"},
+  "outline": {"kind":"number","default":0,"about":"the dashed outline drawn"}
+ },
+ "code": {"file":"parts/plot/plot.js"},
+ "made": {"by":"hand","at":1794818544031}
+}

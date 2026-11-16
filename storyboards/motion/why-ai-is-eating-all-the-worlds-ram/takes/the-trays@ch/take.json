@@ -1,0 +1,24 @@
+{
+ "$name": "the-trays@ch",
+ "scene": "the-trays",
+ "length": 22.02,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "carry": {
+  "from": "a-new-oven@ch",
+  "ids": ["oven-samsung","oven-hynix","oven-micron","oven-cxmt","racks","plinth","cpu-intel","slab","chart-intel","old-chip","chart-kit","kit","tag","coins-kit","wafers","flap-wafers","label-kit","flap-intel","flap-chip","camera","flag-intel68","core","rows","socket","dip-intel","dip-nec","chiprow","photo-gm","label-grove","label-moore","flap-1985","cpu-386","flap-386","pcs","wave","mk-0","mk-1","mk-2","mk-3","mk-4","mk-5","mk-6","mk-7","mk-8","mk-9","mk-10","mk-11","mk-12","mk-13","mk-14","mk-15","mk-16","share-samsung","share-hynix","share-micron","share-cxmt","flag-cxmt","blueprint","wafer-one","vinyl","label-chips","die","tray-cycle","rack","lanes","bays","flap-rack","flap-month","ai-chip","flag-nvidia","model","flap-word","hbm-big","label-12","label-tsv","flap-288","laptops-row","label-16","laptops-field","flap-72","flap-1296","tray-1","kit-b","tray-c0","tray-c1","tray-c2","hbm-3","label-1tray","label-3trays","flap-gb-a","flap-gb-b","n31","flap-ai","flap-hbm","pc","flap-years","contracts","label-14","sold-out","filing","flap-s1","photo-altman","label-altman","flap-podcast","quote","gauge-pc","gauge-server","shelf","flag-crucial","flap-crucial","coins-q","flap-q3","dev-laptop","dev-phone","dev-switch","dev-xbox","dev-gpu","flap-switch","flap-xbox","phones","flap-phones","dev-pc","laptops-10","flap-pcs","blocks","flap-next","flap-exp","label-gap","chart-dell","chart-amd","flag-dell","flag-amd","flap-dell","flap-amd","hbm-early","flap-hbm-years","coins-hy","flap-80","flap-62","box","hbm-sam","flap-2019","rank","flap-466","flap-9","tray-cx0","tray-cx1","gate","plot","coins-fab","flap-20b","flap-years-fab","rail","yr-0","yr-1","yr-2","yr-3","yr-4"]
+ },
+ "instances": [
+  {"ch":{},"id":"fifth","type":"plot","about":"The dashed outline of a fifth oven.","at":{"x":-2420,"y":0,"z":-1000},"params":{"w":600,"d":440,"kind":"outline"}},
+  {"ch":{},"id":"flag-intel5","type":"flag","about":"Intel's flag on the outline.","at":{"x":-2540,"y":0,"z":-960,"rot":0.05},"params":{"logo":"intel-logo","w":110,"pin":150}},
+  {"ch":{},"id":"flap-q","type":"flap","about":"Nothing announced: a question.","at":{"x":-2280,"y":0,"z":-940,"rot":0.05},"params":{"h":34,"readings":[{"t":[" "]},{"t":["?"]}]}},
+  {"ch":{},"id":"tray-empty","type":"tray","about":"An empty tray before the outline.","at":{"x":-2400,"y":0,"z":-700,"sc":0.8},"params":{"empty":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1794818544159,
+  "notes": "Chapter 10 (The trays) by hand (scripts/ram-takes.mjs): the whole table and its trays, the kit against the AI racks; the podcast again, a fifth oven only drawn, Intel’s flag and a question, the 1985 chip back beside an empty tray."
+ },
+ "span": ["the-trays","as-is-tradition"]
+}

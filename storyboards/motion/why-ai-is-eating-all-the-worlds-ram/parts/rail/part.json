@@ -1,0 +1,15 @@
+{
+ "$name": "rail",
+ "about": "A small rail line from an outline map of the Netherlands, empty cars waiting on a siding, one long crate with ASML’s logo arriving.",
+ "size": [900,120],
+ "params": {
+  "len": {"kind":"number","default":900,"about":"its length, mm"},
+  "logo": {"kind":"text","default":"asml-logo","about":"the crate’s logo"}
+ },
+ "channels": {
+  "arrive": {"kind":"number","default":0,"about":"the crate’s car run to the end"},
+  "on": {"kind":"number","default":1,"about":"the line and the map drawn"}
+ },
+ "code": {"file":"parts/rail/rail.js"},
+ "made": {"by":"hand","at":1794818544031}
+}
