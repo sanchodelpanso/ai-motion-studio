@@ -45,7 +45,7 @@
   {"ch":{},"id":"logo-intel","type":"logocard","about":"Intel, a quarter of it struck off.","at":{"x":-520,"y":0,"z":10,"rot":-0.02,"a":1},"params":{"logo":"intel-logo","w":220,"d":90},"ch0":{"strike":1}},
   {"ch":{},"id":"cheap","type":"flaptag","about":"1985: too cheap.","at":{"x":-560,"y":0,"z":-215,"rot":-0.02,"a":1},"params":{"w":430,"h":180,"rows":[{"h":58},{"h":46}],"readings":[["1985","TOO CHEAP"]]}},
   {"ch":{},"id":"dear","type":"flaptag","about":"2026: too expensive.","at":{"x":-560,"y":0,"z":235,"rot":0.02,"a":1},"params":{"w":440,"h":220,"rows":[{"h":52},{"h":42},{"h":42}],"readings":[["2026","TOO","EXPENSIVE"]]}},
-  {"ch":{},"id":"stream8","type":"stream","about":"Chapter 1's stream of chips, seen at last: landing in the AI rack.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"pts":[[-990,-330],[-640,-250],[-300,-160],[40,-60],[530,140],[600,206]],"gap":44,"size":24,"y":7}},
+  {"ch":{},"id":"stream8","type":"stream","about":"Chapter 1's stream of chips, seen at last: landing in the AI rack.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"pts":[[-990,-330],[-640,-250],[-300,-160],[40,-60],[530,140],[600,206]],"gap":62,"size":34,"y":7}},
   {"ch":{},"id":"ask","type":"note","about":"Chapter 1's question mark.","at":{"x":-660,"y":0,"z":-330,"a":1},"params":{"lines":["?"],"px":84}},
   {"ch":{},"id":"run-cobalt","type":"chalk","about":"Memory running to the rack.","at":{"x":250,"y":0,"z":0,"a":1},"params":{"kind":"flow","packets":1,"pts":[[110,114],[110,188],[336,188],[336,206]],"step":20,"lw":7}},
   {"ch":{},"id":"run-coral","type":"chalk","about":"HBM running to the rack.","at":{"x":250,"y":0,"z":0,"a":1},"params":{"kind":"flow","packets":1,"pts":[[273,94],[273,172],[350,172],[350,206]],"step":22,"lw":3}},
@@ -62,7 +62,7 @@
  "clips": {"$lines":"clips.jsonl"},
  "made": {
   "by": "hand",
-  "at": 1794921156274,
+  "at": 1794922922586,
   "notes": "Chapter 8, the close (docs/ram-story-v2.md): the question lands on the board, the board running to the rack, the laptop bidding against a data centre, and the 1103 back on Intel."
  },
  "span": ["where-it-went","as-is-tradition"]

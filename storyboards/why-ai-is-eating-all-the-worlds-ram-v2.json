@@ -3141,7 +3141,11 @@
         "start": 6.292,
         "end": 6.333,
         "text": "change perspective, and make animation it inserted into motherboard\n[Area: x 13–48%, y 18–56% of the frame; frame 151 at 24 fps; covers kit \"kit\", note \"note\", trail \"trail\"; take price@desk]",
-        "at": 1794915707669
+        "at": 1794915707669,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the video opens on a low 3/4 view of a motherboard; the kit's two sticks press into slots 2 and 4 and the latches snap shut (0–2 s); the camera then rises to the desk for the price (15–16 s)."
+        }
       },
       {
         "id": "mwkmitd1cvwd",
@@ -3149,7 +3153,11 @@
         "start": 19.417,
         "end": 19.458,
         "text": "explain visually that supply collapse, factory destroyed etc, cause we narrationg it\n[Area: x 59–94%, y 15–56% of the frame; frame 466 at 24 fps; covers clipping \"clip\", trail \"trail\"; take price@desk]",
-        "at": 1794915797797
+        "at": 1794915797797,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: at \"supply collapsed\" a pencil factory is drawn and catches fire, then a mine is boarded up and stamped CLOSED (18–22 s); both are rubbed out at \"Except\"."
+        }
       },
       {
         "id": "mwkmkyrbm0ts",
@@ -3157,7 +3165,11 @@
         "start": 15.705,
         "end": 16.705,
         "text": "when we say where it goes we dont show anythink visually",
-        "at": 1794915898103
+        "at": 1794915898103,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: at \"So where is all of it going?\" the real factory's chips (3D, gold legs) stream past the kit and off the desk, a ? where they leave (23–33 s). In chapter 8 the same stream comes back and lands in the AI rack."
+        }
       },
       {
         "id": "mwkmlbdy0gdd",
@@ -3165,7 +3177,11 @@
         "start": 32.583,
         "end": 32.625,
         "text": "where this line goes?\n[Area: x 32–45%, y 2–20% of the frame; frame 782 at 24 fps; covers trail \"trail\"; take price@desk]",
-        "at": 1794915914470
+        "at": 1794915914470,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the dotted line is gone; the line is now the stream of chips itself, leaving the desk with a ? beside it. Chapter 3 answers where; chapter 8 shows them landing in the AI rack."
+        }
       },
       {
         "id": "mwkmoqxcjjas",
@@ -3173,7 +3189,11 @@
         "start": 36.417,
         "end": 36.458,
         "text": "card stays empty too long, also make card itself more visually interesting\n[Area: x 11–52%, y 20–71% of the frame; frame 874 at 24 fps; covers clipping \"bar\", chalk \"oven1\", chalk \"t0\", chalk \"bus\", chalk \"drop-phone\"; take trays@desk]",
-        "at": 1794916074577
+        "at": 1794916074577,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the card arrives printed with ten chips (never empty); nine go dark at \"nine-tenths\", then each maker gets a bracket, its share and its logo; 9 IN 10."
+        }
       },
       {
         "id": "mwkmq587wsnd",
@@ -3181,7 +3201,11 @@
         "start": 44.625,
         "end": 44.667,
         "text": "dont tilt it, and make it larger on screen with more details on cells\n[Area: x 25–60%, y 24–80% of the frame; frame 1071 at 24 fps; covers wafer \"wafer\", chalk \"oven1\", chalk \"oven2\", chalk \"t0\", chalk \"bus\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\"; take trays@desk]",
-        "at": 1794916139767
+        "at": 1794916139767,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the wafer lies flat (no tilt), most of the frame tall, ~1,000 detailed dies (banks, spine, pads); a magnifier then opens on one die and lights its memory cells."
+        }
       },
       {
         "id": "mwkmqujvferm",
@@ -3189,7 +3213,11 @@
         "start": 45.458,
         "end": 45.5,
         "text": "wafer has shades vinyl record not, it breaks visual pattern\n[Area: x 26–88%, y 15–88% of the frame; frame 1091 at 24 fps; covers wafer \"wafer\", record \"record\", chalk \"oven1\", chalk \"oven-ghost\", chalk \"oven2\", chalk \"oven3\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\"; take trays@desk]",
-        "at": 1794916172587
+        "at": 1794916172587,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the record is a lit 3D vinyl now, shadowed like the wafer, the same size beside it."
+        }
       },
       {
         "id": "mwkmrjikk16y",
@@ -3197,7 +3225,11 @@
         "start": 55.875,
         "end": 55.917,
         "text": "why now its rectangular not cicle?\n[Area: x 63–71%, y 41–63% of the frame; frame 1341 at 24 fps; covers board \"board\", chalk \"oven-ghost\", chalk \"t1\", chalk \"bus\", chalk \"drop-console\"; take trays@desk]",
-        "at": 1794916204940
+        "at": 1794916204940,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the trays are round wafers everywhere on the board, every chapter; turning coral fills them from the bottom up."
+        }
       },
       {
         "id": "mwkmt2a8mrma",
@@ -3205,7 +3237,11 @@
         "start": 61.583,
         "end": 61.625,
         "text": "show 2d blueprint like animation of machine going on top of wafer to make layer by laer, and in same time we show monthes pass by with label\n[Area: x 3–97%, y 6–95% of the frame; frame 1478 at 24 fps; covers board \"board\", flaptag \"months\", chalk \"oven1\", chalk \"oven-ghost\", chalk \"oven2\", chalk \"oven3\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\"; take trays@desk]",
-        "at": 1794916275920
+        "at": 1794916275920,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: a lens opens from the oven: a gantry sweeps the wafer laying one layer per pass, a cut stacks the layers (LAYER n) while the tag flips 1, 2, 3 MONTHS."
+        }
       },
       {
         "id": "mwkmu15apzmh",
@@ -3213,7 +3249,11 @@
         "start": 70.708,
         "end": 70.75,
         "text": "show like wafers filled on 3 shlfs and no more space so we show a queq of waiting wafers\n[Area: x 39–69%, y 31–73% of the frame; frame 1697 at 24 fps; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"bus\"; take trays@desk]",
-        "at": 1794916321102
+        "at": 1794916321102,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the oven's three shelves fill with wafers, then four more queue outside (WAITING...); a dashed second oven and YEARS for a new one."
+        }
       },
       {
         "id": "mwkmv6rd9ivd",
@@ -3221,7 +3261,11 @@
         "start": 89.625,
         "end": 89.667,
         "text": "new kind of customer arrives, and whatever that small window is, it does not even close give a hint that this is ai, when in next sentece we mention it dont not match visual explanation change scene so it explains\n[Area: x 16–89%, y 11–90% of the frame; frame 2151 at 24 fps; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\"; take customer@desk]",
-        "at": 1794916375034
+        "at": 1794916375034,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: the new customer is an AI rack (the AI sparkle, \"AI\"), memory pouring down a thick line to it while the laptop's trickles; then the scene changes to the dark sheet that explains it."
+        }
       },
       {
         "id": "mwkmvykt4afk",
@@ -3229,7 +3273,11 @@
         "start": 96.208,
         "end": 96.25,
         "text": "make it more explanatory that this is ai data center or model, now its just some table\n[Area: x 26–38%, y 67–90% of the frame; frame 2309 at 24 fps; covers board \"board\", chalk \"sheets\", chalk \"flow\", chalk \"swarm\", chalk \"boxA\", chalk \"bA0\", chalk \"bA1\", chalk \"bA2\", chalk \"bA3\", chalk \"bA4\", chalk \"bA5\", chalk \"bA6\"; take customer@desk]",
-        "at": 1794916411085
+        "at": 1794916411085,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: on the dark sheet the AI MODEL is drawn as a network, then as what it is, a stack of layers of numbers (400 GB OF NUMBERS), and a chat answers one word per full read of the stack."
+        }
       },
       {
         "id": "mwkmy8lo0slm",
@@ -3237,7 +3285,11 @@
         "start": 104,
         "end": 104.042,
         "text": "all of this does not even close explains what narration says\n[Area: x 21–83%, y 63–96% of the frame; frame 2496 at 24 fps; covers board \"board\", chalk \"chat\", chalk \"sheets\", chalk \"chip\", chalk \"flow\", chalk \"ribbon\", chalk \"hbm-icon\", chalk \"swarm\", chalk \"rack\", chalk \"boxA\", chalk \"boxB\", chalk \"bA0\"; take customer@desk]",
-        "at": 1794916517388
+        "at": 1794916517388,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: rebuilt to follow the words: the chip flashes for an instant (MATH: AN INSTANT), then waits (BUSY 4% / WAITING 96%) at a BOTTLENECK where numbers queue; then the circuit board, 4 CM = MILES."
+        }
       },
       {
         "id": "mwkmzh31d0rd",
@@ -3245,7 +3297,11 @@
         "start": 104,
         "end": 104.042,
         "text": "and since we explain ai on sceematics, I think we should make dark blueprint full screen and remvoe ovens  as narration does not says about that anylonger\n[Area: x 4–100%, y 2–98% of the frame; frame 2496 at 24 fps; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\"; take customer@desk]",
-        "at": 1794916575037
+        "at": 1794916575037,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: a dark sheet slides over the whole frame for the AI and HBM explanation; no ovens on screen until \"Here's the catch\"."
+        }
       },
       {
         "id": "mwkn3w6vgnwa",
@@ -3257,7 +3313,11 @@
         "images": [
           "refs/image-1794916780561.png"
         ],
-        "at": 1794916781239
+        "at": 1794916781239,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: HBM as a 3D x-ray like your reference: memory moves in against the chip and builds upward; one stack in a red dotted box: a chip ground thinner than paper, 12 layers, 1,000+ wires glowing; then NVIDIA's chip, 288 GB, 18 laptops, a rack of 72."
+        }
       },
       {
         "id": "mwkn4hyz5cq9",
@@ -3265,7 +3325,11 @@
         "start": 125.375,
         "end": 125.417,
         "text": "same as prev scene why we still show oven when we talk about hbm\n[Area: x 34–96%, y 9–50% of the frame; frame 3009 at 24 fps; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\"; take customer@desk]",
-        "at": 1794916809467
+        "at": 1794916809467,
+        "done": {
+          "at": 1794922968262,
+          "reply": "Done: no oven while HBM is explained (x-ray on the dark sheet); the board comes back at \"Here's the catch\", where the ovens are named again."
+        }
       }
     ],
     "lastNote": 16

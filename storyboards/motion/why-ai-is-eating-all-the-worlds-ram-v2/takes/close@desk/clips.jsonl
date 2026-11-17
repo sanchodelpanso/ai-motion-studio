@@ -77,7 +77,7 @@
 {"id":"dear-ata-k77","target":"dear","verb":"keys","channel":"at.a","keys":[[0,1],[0.033557,1],[0.033977,0]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}
 {"id":"ask-write-k78","target":"ask","verb":"keys","channel":"write","keys":[[0,0],[0.008389,0],[0.029362,1,"linear"]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}
 {"id":"stream8-on-k79","target":"stream8","verb":"keys","channel":"on","keys":[[0,0],[0.008389,0],[0.117408,1,"linear"]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}
-{"id":"stream8-go-k80","target":"stream8","verb":"keys","channel":"go","keys":[[0,0],[1,49.59,"linear"]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}
+{"id":"stream8-go-k80","target":"stream8","verb":"keys","channel":"go","keys":[[0,0],[1,35.64,"linear"]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}
 {"id":"ask-ata-k81","target":"ask","verb":"keys","channel":"at.a","keys":[[0,1],[0.109018,1],[0.125797,0,"eio"]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}
 {"id":"stream8-ata-k82","target":"stream8","verb":"keys","channel":"at.a","keys":[[0,1],[0.306795,1],[0.340352,0,"eio"]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}
 {"id":"k1-draw-k83","target":"k1","verb":"keys","channel":"draw","keys":[[0,0],[0.141107,0],[0.157886,1]],"start":{"at":0},"length":23.84,"by":"hand","moment":"at-0"}

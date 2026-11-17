@@ -7,7 +7,8 @@ function build(p) {
   const pts = (Array.isArray(p.pts) && p.pts.length > 1 ? p.pts : [[0, 0], [400, 0]]).map(([x, z]) => [Number(x), Number(z)]);
   const path = COL.curve(pts, 18), res = COL.resample(path, 2), L = COL.len(path), gap = Number(p.gap) || 30, size = Number(p.size) || 15;
   const o = new THREE.Group(), n = Math.ceil(L / gap) + 2, chips = [];
-  for (let i = 0; i < n; i++) { const c = DS.chip(size, size * 1.12, size * .1, { pins: 'none' }); c.traverse(m => { if (m.isMesh) m.castShadow = true; }); o.add(c); chips.push(c); }
+  // (review 1: bare dies read as a dotted line at frame size) packaged chips with gold legs, so each reads as a chip
+  for (let i = 0; i < n; i++) { const c = DS.chip(size, size * 1.12, size * .16, { pins: 'quad', n: 6 }); c.traverse(m => { if (m.isMesh) m.castShadow = true; }); o.add(c); chips.push(c); }
   o.userData.k = { chips, res, L, gap, n };
   return o;
 }

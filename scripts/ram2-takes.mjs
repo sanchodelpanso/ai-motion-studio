@@ -289,7 +289,7 @@ const C1 = { mb0: { x: -330, z: -60, sc: 2.3 }, mb: { x: -575, z: -178, sc: 1.55
   fac: { x: 30, z: -190 }, mine: { x: 440, z: -190 }, clip: { x: 478, z: 196 } };
 const DOOR = { x: C1.fac.x - 39, z: C1.fac.z + 108 };
 const STREAM = [[DOOR.x, DOOR.z + 4], [DOOR.x - 14, DOOR.z + 90], [DOOR.x - 40, DOOR.z + 180], [DOOR.x + 10, DOOR.z + 300], [DOOR.x + 90, DOOR.z + 410], [DOOR.x + 130, DOOR.z + 560]];
-const GO = 1.6; // the stream's speed, places a second (44 mm apart: 70 mm/s)
+const GO = 1.15; // the stream's speed, places a second (62 mm apart: 71 mm/s)
 function ch1Pieces(D, end) {
   const E = (o) => end ? { ch0: o } : {};
   D.put({ id: 'mobo', type: 'mobo', about: 'The motherboard, the kit pressed into slots 2 and 4.', at: { ...(end ? C1.mb : C1.mb0) }, ...E({ seat: 1, latch: 1 }) }, true);
@@ -297,13 +297,13 @@ function ch1Pieces(D, end) {
     params: { w: 520, h: 230, rows: [{ h: 64 }, { h: 84 }], readings: [['MID-2025', '$108'], ['TODAY', '$450']], under: 1 }, ...E({ i: 1, under: 1 }) }, end);
   D.put({ id: 'x4', type: 'chalk', about: 'x4, in red marker by the price.', at: { x: C1.tag.x + 318, z: C1.tag.z + 36, rot: -.06 }, params: { kind: 'text', text: 'x4', px: 64, w: 120, h: 80, col: 'red', desk: 1 }, ...E({ draw: 1 }) }, true);
   D.put({ id: 'fac', type: 'chalk', about: 'The real factory, in ink: smoking, turning out chips.', at: { ...C1.fac }, params: { kind: 'factory', w: 300, h: 220, col: 'ink' }, ...E({ draw: 1, v1: 1 }) }, true);
-  D.put({ id: 'stream', type: 'stream', about: 'The chips it turns out, flowing past the kit and off the desk.', at: { x: 0, z: 0 }, params: { pts: STREAM, gap: 44, size: 24 }, ...E({ on: 1 }) }, true);
+  D.put({ id: 'stream', type: 'stream', about: 'The chips it turns out, flowing past the kit and off the desk.', at: { x: 0, z: 0 }, params: { pts: STREAM, gap: 62, size: 34 }, ...E({ on: 1 }) }, true);
   D.put({ id: 'clip', type: 'clipping', about: 'Memory made, by year: more than ever.', at: { ...C1.clip, rot: -.04 },
     params: { w: 560, d: 400, title: 'memory made, by year', source: 'industry estimates, illustrative',
       points: [[0, .14], [.1, .18], [.2, .24], [.3, .27], [.4, .34], [.5, .33], [.6, .42], [.7, .5], [.8, .58], [.9, .68], [1, .92]], from: 9, years: [[0, '2016'], [.5, '2021'], [.9, '2025']], mark: '2026' }, ...E({ line: 1, dot: 1 }) }, end);
-  D.put({ id: 'ask', type: 'note', about: 'Where is it all going? A question mark where the chips leave.', at: { x: DOOR.x + 185, z: 296, rot: .05 }, params: { lines: ['?'], px: 100 }, ...E({ write: 1 }) }, true);
+  D.put({ id: 'ask', type: 'note', about: 'Where is it all going? A question mark where the chips leave.', at: { x: DOOR.x - 95, z: 270, rot: .05 }, params: { lines: ['?'], px: 110 }, ...E({ write: 1 }) }, true);
   D.put({ id: 'facD', type: 'chalk', about: 'Another factory? Sketched in dashed pencil.', at: { ...C1.mine }, params: { kind: 'factory', w: 300, h: 220, col: 'pencil', dash: 1 }, ...E({ draw: 1 }) }, true);
-  D.put({ id: 'askD', type: 'chalk', about: 'Its question mark.', at: { x: C1.mine.x + 205, z: C1.mine.z - 20 }, params: { kind: 'text', text: '?', px: 84, w: 90, h: 100, col: 'pencil', desk: 1 }, ...E({ draw: 1 }) }, true);
+  D.put({ id: 'askD', type: 'note', about: 'Its question mark.', at: { x: C1.mine.x + 185, z: C1.mine.z - 90, rot: -.04 }, params: { lines: ['?'], px: 96 }, ...E({ write: 1 }) }, true);
 }
 TAKES['price@desk'] = () => {
   const C = chapter('price'), { T, L } = C, D = desk(C, { cam0: { x: -285, y: 105, z: 45, pitch: 32, yaw: -16, dist: 1150, lens: 28 } });
@@ -362,7 +362,7 @@ TAKES['price@desk'] = () => {
   D.ch('ask', 'write', [[0, 0], [T(M, 'where') - .1, 0], [T(M, 'going') + .3, 1, 'linear']]);
   // "… why doesn't someone just build another factory?" Another factory, sketched in dashed pencil, and its question.
   D.ch('facD', 'draw', [[0, 0], [T(M, 'why') - .2, 0], [T(M, 'factory', 1) + .1, 1, 'eio']]);
-  D.ch('askD', 'draw', [[0, 0], [T(M, 'factory', 1) - .2, 0], [T(M, 'factory', 1) + .5, 1, 'eout']]);
+  D.ch('askD', 'write', [[0, 0], [T(M, 'factory', 1) - .2, 0], [T(M, 'factory', 1) + .5, 1, 'linear']]);
   D.done();
   return C.seq('Chapter 1, the price tag (review 1): the kit pressed into a motherboard seen low, the price, the guess (a factory burning, a mine closed) rubbed out, the real factory turning out a stream of chips that leaves the desk, another factory in dashed pencil.');
 };
@@ -1397,7 +1397,7 @@ TAKES['close@desk'] = () => {
   D.put({ id: 'cheap', type: 'flaptag', about: '1985: too cheap.', at: { x: -560, z: -215, rot: -.02 }, params: { w: 430, h: 180, rows: [{ h: 58 }, { h: 46 }], readings: [['1985', 'TOO CHEAP']] } }, true);
   D.put({ id: 'dear', type: 'flaptag', about: '2026: too expensive.', at: { x: -560, z: 235, rot: .02 }, params: { w: 440, h: 220, rows: [{ h: 52 }, { h: 42 }, { h: 42 }], readings: [['2026', 'TOO', 'EXPENSIVE']] } }, true);
   // the question from chapter 1 again, now landing on the board
-  D.put({ id: 'stream8', type: 'stream', about: "Chapter 1's stream of chips, seen at last: landing in the AI rack.", at: { x: 0, z: 0 }, params: { pts: [[-990, -330], [-640, -250], [-300, -160], [40, -60], [BX + RACK_X - 70, BRD.z + 120], [BX + RACK_X, BRD.z + 186]], gap: 44, size: 24, y: 7 } }, true);
+  D.put({ id: 'stream8', type: 'stream', about: "Chapter 1's stream of chips, seen at last: landing in the AI rack.", at: { x: 0, z: 0 }, params: { pts: [[-990, -330], [-640, -250], [-300, -160], [40, -60], [BX + RACK_X - 70, BRD.z + 120], [BX + RACK_X, BRD.z + 186]], gap: 62, size: 34, y: 7 } }, true);
   D.put({ id: 'ask', type: 'note', about: "Chapter 1's question mark.", at: { x: -660, z: -330 }, params: { lines: ['?'], px: 84 } }, true);
   // the board running: packets along the rack's lines, few to everyone else; two trays out of the ovens to the rack
   add({ id: 'run-cobalt', type: 'chalk', about: 'Memory running to the rack.', at: { x: BX, z: 0 }, params: { kind: 'flow', packets: 1, pts: SPEC.lineCobalt(0).params.pts, step: 20, lw: 7 } });
