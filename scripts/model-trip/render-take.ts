@@ -32,34 +32,54 @@ const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio:
 await mkdir(path.join(dir, 'nodes'), { recursive: true });
 console.log(`[phase] recording ${times.length} frame${times.length === 1 ? '' : 's'}`);
 const t0 = Date.now(), input = await bakeInput(board, key), { page, browser, errors } = await bakePage();
-let rec: { camera: unknown[]; nodes: Record<string, { type: string; model?: string; root?: string; glb?: string; blend?: string; frames: unknown[]; canvases?: Record<string, { i: number; url: string }[]>; sequences?: Record<string, string> }>; times: number[] };
+type Caps = Record<string, { i: number; ext: string }[]>;
+type Rec = { camera: unknown[]; nodes: Record<string, { type: string; model?: string; root?: string; glb?: boolean; blend?: string; frames: unknown[]; canvases?: Caps; sequences?: Record<string, string> }>; times: number[] };
+type PageRec = { nodes: Record<string, { glb?: string; canvases?: Record<string, { i: number; url: string }[]> }> };
+let rec: Rec;
 try {
-  rec = await page.evaluate(([i, ts]) => window.__world!.record(JSON.parse(i), ts), [JSON.stringify(input), times] as const) as typeof rec;
+  // the recording stays in the page and comes over a piece at a time: every glTF and canvas capture in one message
+  // went past the longest string Node can hold (a collage of 82 sheets came to 676 MB; the limit is 536 MB)
+  rec = await page.evaluate(async ([i, ts]) => {
+    const r = await window.__world!.record(JSON.parse(i), ts) as PageRec & Omit<Rec, 'nodes'>;
+    (window as unknown as { __rec: PageRec }).__rec = r;
+    return { ...r, nodes: Object.fromEntries(Object.entries(r.nodes).map(([id, n]) => [id, { ...n, glb: !!n.glb, canvases: n.canvases && Object.fromEntries(Object.entries(n.canvases).map(([m, caps]) => [m, caps.map(c => ({ i: c.i, ext: c.url.startsWith('data:image/png') ? 'png' : 'jpg' }))])) }])) };
+  }, [JSON.stringify(input), times] as const) as Rec;
+  // one base64 string out of the page as bytes, in slices of 64 M characters (a multiple of 4, so each decodes alone)
+  const pull = async (at: [string, string?, number?]) => {
+    const SLICE = 1 << 26, bufs: Buffer[] = [];
+    for (let o = 0; ; o += SLICE) {
+      const s = await page.evaluate(([[id, mesh, k], o, n]) => {
+        const node = (window as unknown as { __rec: PageRec }).__rec.nodes[id];
+        const v = mesh === undefined ? node.glb! : node.canvases![mesh][k!].url.replace(/^data:image\/\w+;base64,/, '');
+        return v.slice(o, o + n);
+      }, [at, o, SLICE] as const);
+      if (s) bufs.push(Buffer.from(s, 'base64'));
+      if (s.length < SLICE) return Buffer.concat(bufs);
+    }
+  };
+  await rm(path.join(dir, 'canvas'), { recursive: true, force: true });
+  for (const [id, n] of Object.entries(rec.nodes)) {
+    // each redrawing canvas as an image sequence, one file a frame (a link to the last capture where it did not change)
+    for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
+      const d = path.join(dir, 'canvas', id, mesh), shots: string[] = [];
+      await mkdir(d, { recursive: true });
+      for (const [k, c] of caps.entries()) { const f = path.join(d, `cap-${c.i}.${c.ext}`); await writeFile(f, await pull([id, mesh, k])); shots[c.i] = f; }
+      const ext = path.extname(shots.find(Boolean)!);
+      let last = shots.find(Boolean)!;
+      for (let i = 0; i < times.length; i++) { if (shots[i]) last = shots[i]; await symlink(path.basename(last), path.join(d, `${String(i + 1).padStart(4, '0')}${ext}`)); }
+      (n.sequences ??= {})[mesh] = path.relative(dir, path.join(d, `0001${ext}`));
+    }
+    delete n.canvases;
+    if (n.glb) await writeFile(path.join(dir, 'nodes', `${id}.glb`), await pull([id]));
+    delete n.glb;
+    if (n.model) {
+      const side = path.join(ROOT, n.model.replace(/^\//, '').replace(/\.glb$/, '.json'));
+      n.blend = existsSync(side) ? JSON.parse(readFileSync(side, 'utf8')).blend : undefined;
+      if (!n.blend) console.log(`${id}: ${n.model} has no .blend beside it; Blender imports the GLB`);
+    }
+  }
 } finally { await browser.close(); }
 if (errors.length) console.log('page errors:', errors.slice(0, 3).join(' | '));
-await rm(path.join(dir, 'canvas'), { recursive: true, force: true });
-for (const [id, n] of Object.entries(rec.nodes)) {
-  // each redrawing canvas as an image sequence, one file a frame (a link to the last capture where it did not change)
-  for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
-    const d = path.join(dir, 'canvas', id, mesh), shots: string[] = [];
-    await mkdir(d, { recursive: true });
-    for (const c of caps) {
-      const ext = c.url.startsWith('data:image/png') ? 'png' : 'jpg', f = path.join(d, `cap-${c.i}.${ext}`);
-      await writeFile(f, Buffer.from(c.url.replace(/^data:image\/\w+;base64,/, ''), 'base64')); shots[c.i] = f;
-    }
-    const ext = path.extname(shots.find(Boolean)!);
-    let last = shots.find(Boolean)!;
-    for (let i = 0; i < times.length; i++) { if (shots[i]) last = shots[i]; await symlink(path.basename(last), path.join(d, `${String(i + 1).padStart(4, '0')}${ext}`)); }
-    (n.sequences ??= {})[mesh] = path.relative(dir, path.join(d, `0001${ext}`));
-  }
-  delete n.canvases;
-  if (n.glb) { await writeFile(path.join(dir, 'nodes', `${id}.glb`), Buffer.from(n.glb, 'base64')); delete n.glb; }
-  if (n.model) {
-    const side = path.join(ROOT, n.model.replace(/^\//, '').replace(/\.glb$/, '.json'));
-    n.blend = existsSync(side) ? JSON.parse(readFileSync(side, 'utf8')).blend : undefined;
-    if (!n.blend) console.log(`${id}: ${n.model} has no .blend beside it; Blender imports the GLB`);
-  }
-}
 await writeFile(path.join(dir, 'record.json'), JSON.stringify({ ...rec, fps, board, key }));
 console.log(`recorded ${times.length} frames of ${key} (${Object.keys(rec.nodes).length} nodes) in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
