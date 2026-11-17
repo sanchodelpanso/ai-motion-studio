@@ -1,0 +1,17 @@
+{
+ "$name": "gramophone3d",
+ "about": "A horn gramophone built in 3D: a wooden case, a black record turning on its platter, a tonearm, a brass horn.",
+ "size": [240,300],
+ "params": {
+  "scale": {"kind":"number","default":1,"about":"1: a case 220 mm wide"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,900],"about":"where out slides it, [dx, dz] mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "spin": {"kind":"number","default":0,"about":"the record's turns (key it up steadily)"}
+ },
+ "code": {"file":"parts/gramophone3d/gramophone3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

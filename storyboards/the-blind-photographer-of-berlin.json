@@ -11759,6 +11759,34 @@
         "how": "upload",
         "at": 1794869559806
       }
+    },
+    {
+      "id": "nyt-logo",
+      "name": "NYT logo",
+      "kind": "logo",
+      "description": "The New York Times wordmark (public domain, Wikimedia Commons: File:The New York Times logo.png)",
+      "scenes": [
+        "anonymous",
+        "compared"
+      ],
+      "format": "png",
+      "query": "The New York Times logo",
+      "subject": "The New York Times",
+      "website": "nytimes.com",
+      "folder": "Found",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1794878074924,
+      "file": {
+        "src": "scenes/assets/the-blind-photographer-of-berlin/nyt-logo-mwk02a7p.png",
+        "mime": "image/png",
+        "width": 1080,
+        "height": 159,
+        "bytes": 34530,
+        "how": "upload",
+        "at": 1794878074934,
+        "transparent": true
+      }
     }
   ],
   "stills": {
@@ -12028,6 +12056,7 @@
     "Generated",
     "berlin",
     "crimea",
-    "Textures"
+    "Textures",
+    "Found"
   ]
 }

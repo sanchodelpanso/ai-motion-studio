@@ -1,0 +1,17 @@
+{
+ "$name": "matchbox3d",
+ "about": "A Soviet box of matches built in 3D: a card box with dark striking strips, a printed label on top.",
+ "size": [52,36],
+ "params": {
+  "w": {"kind":"number","default":52,"about":"mm"},
+  "label": {"kind":"text","default":"СПИЧКИ","about":"the label's word"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,900],"about":"where out slides it, [dx, dz] mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"}
+ },
+ "code": {"file":"parts/matchbox3d/matchbox3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

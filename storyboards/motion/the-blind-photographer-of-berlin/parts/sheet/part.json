@@ -28,7 +28,8 @@
   "underCol": {"kind":"text","default":"","about":"that fill's colour"},
   "away": {"kind":"list","default":[0,-900],"about":"where out slides it, [dx, dz] mm"},
   "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
-  "ink": {"kind":"number","default":0,"about":"1: ink only, no shadow"}
+  "ink": {"kind":"number","default":0,"about":"1: ink only, no shadow"},
+  "path": {"kind":"list","default":[],"about":"a glide [[dx, dz], …] on channel u"}
  },
  "channels": {
   "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
@@ -41,7 +42,8 @@
   "a1": {"kind":"number","default":1,"about":"its lines on a1 drawn"},
   "a2": {"kind":"number","default":1,"about":"on a2"},
   "a3": {"kind":"number","default":1,"about":"on a3"},
-  "a4": {"kind":"number","default":1,"about":"on a4"}
+  "a4": {"kind":"number","default":1,"about":"on a4"},
+  "u": {"kind":"number","default":0,"about":"along its glide, 0 → 1"}
  },
  "code": {"file":"parts/sheet/sheet.js"},
  "made": {"by":"hand","at":1794867204231}

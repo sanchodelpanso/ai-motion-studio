@@ -1,0 +1,20 @@
+{
+ "$name": "drawer3d",
+ "about": "An archive's card drawer built in 3D: an oak case, one long drawer sliding out, a brass label holder and ring pull.",
+ "size": [190,360],
+ "params": {
+  "w": {"kind":"number","default":190,"about":"mm"},
+  "d": {"kind":"number","default":360,"about":"mm"},
+  "h": {"kind":"number","default":120,"about":"mm"},
+  "label": {"kind":"text","default":"АРХИВ","about":"its label"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,900],"about":"where out slides it, [dx, dz] mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "open": {"kind":"number","default":0,"about":"the drawer out, 0 → 1"}
+ },
+ "code": {"file":"parts/drawer3d/drawer3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

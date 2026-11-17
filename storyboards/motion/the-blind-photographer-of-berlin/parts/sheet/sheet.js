@@ -10,13 +10,14 @@
 // baseline, 0–1), text, px (capital height, mm), font (marker | hand | plexcyr | the theme's), face, col, align, rot°,
 // reveal type | wipe, ch (the channel that writes it: type, type2, type3), fit (the most of the sheet's width it may
 // take: a longer line is set smaller)}], each channel writing its fields in order.
-// params.stamp [text, sub, u, v, rotation°, px, colour]: a rubber stamp landing on channel stamp. params.mark
+// params.stamp [text, sub, u, v, rotation°, px, colour, font]: a rubber stamp landing on channel stamp (font plexcyr for Russian). params.mark
 // [[u0, v0, u1, v1], …]: yellow highlighter drawn on channel mark. params.lines [{pts: [[u, v], …], col, w (mm), head,
 // ch: a1–a4}]: marker lines drawn on it (a ring, an underline, an arrow), moving with it. params.clip [u, v, rotation°]:
 // a steel paper clip over its edge. params.pin [u, v]: a red push pin. params.under [[u, v], …] and params.underCol: an outline filled under the picture,
 // what its see-through gaps show (a box's dark inside). params.ink 1: nothing but ink (a stamp or words with no paper: no shadow). params.away [dx, dz] (mm): where out slides it; params.from [dx, dz]: in slides it
 // in from there along the desk instead of dropping it (a big sheet arriving under others).
-// Channels: in (dropped onto the desk, turning as it settles), out (slid away), type…, stamp, mark, a1–a4.
+// params.path [[dx, dz], …]: a glide along the desk on channel u (a pin moving along a route).
+// Channels: in (dropped onto the desk, turning as it settles), out (slid away), type…, stamp, mark, a1–a4, u.
 const TONED = new Map();
 // a photo in a tone, once per picture and tone: drawn small enough to be cheap, as the print shows it
 function toned(a, tone) {
@@ -53,15 +54,15 @@ function halftone(c, img, x, y, w, h, cell) {
 }
 // a rubber stamp: a double frame and its words in ink, worn (seeded specks where the ink did not take)
 function stamp(c, st, W, D, k) {
-  const [t1, t2, u, v, deg, px0, col] = st, px = Number(px0) || 18, face = 'strong';
-  const w1 = DS.textWidth(String(t1 || ''), px, { face }), w2 = t2 ? DS.textWidth(String(t2), px, { face }) : 0;
+  const [t1, t2, u, v, deg, px0, col, font] = st, px = Number(px0) || 18, face = 'strong', fo = font ? { face, font } : { face };
+  const w1 = DS.textWidth(String(t1 || ''), px, fo), w2 = t2 ? DS.textWidth(String(t2), px, fo) : 0;
   const bw = Math.max(w1, w2) + px * 1.3, bh = (t2 ? px * 2 + px * .55 : px) + px * 1.1;
   const sc = 1 + (1 - k) * .3, al = Math.min(1, k * 1.6) * .86, kk = 6, cv = new OffscreenCanvas(Math.ceil(bw * kk), Math.ceil(bh * kk));
   const s = cv.getContext('2d'); s.scale(kk, kk); s.fillStyle = s.strokeStyle = col || '#b3302a'; s.lineJoin = 'round';
   s.lineWidth = px * .13; DS.rr(s, px * .12, px * .12, bw - px * .24, bh - px * .24, px * .22); s.stroke();
   s.lineWidth = px * .05; DS.rr(s, px * .3, px * .3, bw - px * .6, bh - px * .6, px * .14); s.stroke();
-  DS.text(s, String(t1 || ''), bw / 2, px * .55 + px, px, { face, align: 'center' });
-  if (t2) DS.text(s, String(t2), bw / 2, px * .55 + px * 2.55, px, { face, align: 'center' });
+  DS.text(s, String(t1 || ''), bw / 2, px * .55 + px, px, { ...fo, align: 'center' });
+  if (t2) DS.text(s, String(t2), bw / 2, px * .55 + px * 2.55, px, { ...fo, align: 'center' });
   s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = 'destination-out';
   const r = DS.rng(DS.seed(String(t1) + t2) * 1000);
   for (let i = 0; i < 900; i++) { s.globalAlpha = .35 + r() * .65; s.beginPath(); s.arc(r() * cv.width, r() * cv.height, (.4 + r() * r() * 3.2) * kk * .25, 0, 6.283); s.fill(); }
@@ -153,14 +154,16 @@ function build(p) {
     pin.add(collar, headM); pin.position.set(u * w - w / 2, 0, v * d - d / 2); body.add(DS.named(pin, 'pin'));
   }
   const ids = [id, p.photo].filter(Boolean).map(String);
-  o.userData.k = { body, print, ids, total, lift, st, from: given(p.from, 2), lineCh: [...new Set(lines.map(l => l.ch || 'a1'))], marks: marks.length, away: given(p.away, 2) || [0, -900], seed: DS.seed(id) };
+  o.userData.k = { body, print, ids, total, lift, st, path: Array.isArray(p.path) && p.path.length > 1 ? p.path : null, from: given(p.from, 2), lineCh: [...new Set(lines.map(l => l.ch || 'a1'))], marks: marks.length, away: given(p.away, 2) || [0, -900], seed: DS.seed(id) };
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, e = DS.ease.out(DS.clamp01(ch.in ?? 1)), out = DS.ease.inOut(DS.clamp01(ch.out ?? 0));
   k.body.visible = e > .002 && out < .999;
   const f = k.from;
-  k.body.position.set((f ? f[0] * (1 - e) : 0) + k.away[0] * out, k.lift + (f ? 0 : (1 - e) * 80) + out * 6, (f ? f[1] * (1 - e) : 0) + k.away[1] * out);
+  let gx = 0, gz = 0;
+  if (k.path) { const u = DS.clamp01(ch.u ?? 0) * (k.path.length - 1), i = Math.min(k.path.length - 2, Math.floor(u)), g = u - i, a = k.path[i], b = k.path[i + 1]; gx = a[0] + (b[0] - a[0]) * g; gz = a[1] + (b[1] - a[1]) * g; }
+  k.body.position.set((f ? f[0] * (1 - e) : 0) + k.away[0] * out + gx, k.lift + (f ? 0 : (1 - e) * 80) + out * 6, (f ? f[1] * (1 - e) : 0) + k.away[1] * out + gz);
   k.body.rotation.y = (f ? (1 - e) * .05 : (1 - e) * (.14 * (k.seed > .5 ? 1 : -1))) + out * .12 * (k.seed > .5 ? -1 : 1);
   const q = v => Math.round(DS.clamp01(v ?? 0) * 40) / 40, s = { r: DS.ready(k.ids) };
   for (const c of CH) if (k.total[c]) s[c] = Math.round(k.total[c] * DS.clamp01(ch[c] ?? 1));

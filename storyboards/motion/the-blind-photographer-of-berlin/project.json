@@ -3,9 +3,9 @@
  "version": 1,
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d","graph-desk","sheet","printout","strip35","ink","word","magnifier","lightbox","glasses3d","laptop","box3d"]
+  "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d","graph-desk","sheet","printout","strip35","ink","word","magnifier","lightbox","glasses3d","laptop","box3d","camera3d","scissors3d","calendar","tape","tally","flag3d","gramophone3d","keyboard3d","matchbox3d","brush3d","book3d","drawer3d"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["listing@v1","listing@desk","box@collage"]},
+ "sequences": {"$files":"takes/*/take.json","order":["listing@v1","listing@desk","box@collage","blind@collage"]},
  "look": {"library":"look-of-the-blind-photographer-of-berlin","version":"v1"},
  "play": {
   "listing": "box@collage",
@@ -14,7 +14,17 @@
   "envelope": "box@collage",
   "autobiography": "box@collage",
   "diary": "box@collage",
-  "unlike-textbooks": "box@collage"
+  "unlike-textbooks": "box@collage",
+  "born": "blind@collage",
+  "rejected": "blind@collage",
+  "letters": "blind@collage",
+  "stepfather": "blind@collage",
+  "posting": "blind@collage",
+  "press-route": "blind@collage",
+  "cut-frames": "blind@collage",
+  "one-change": "blind@collage",
+  "mandate": "blind@collage",
+  "seven-fronts": "blind@collage"
  },
  "look3d": {
   "library": "cream-studio",

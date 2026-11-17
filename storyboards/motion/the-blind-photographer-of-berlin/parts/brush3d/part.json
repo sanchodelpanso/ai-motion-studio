@@ -1,0 +1,20 @@
+{
+ "$name": "brush3d",
+ "about": "A retoucher's fine brush built in 3D, its tip on the paper, gliding and dabbing.",
+ "size": [180,20],
+ "params": {
+  "len": {"kind":"number","default":180,"about":"mm"},
+  "angle": {"kind":"number","default":32,"about":"the handle's rise, degrees"},
+  "path": {"kind":"list","default":[],"about":"a glide [[dx, dz], …] on channel u"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[700,300],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "u": {"kind":"number","default":0,"about":"along its glide"},
+  "dab": {"kind":"number","default":0,"about":"the tip lifts, 0 → 1"}
+ },
+ "code": {"file":"parts/brush3d/brush3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

@@ -1,0 +1,28 @@
+{
+ "$name": "book3d",
+ "about": "A hardcover photo book built in 3D: cloth boards, a page block, its cover typed in code with a photo; it opens on a spread; a dashed outline shows where a book is not.",
+ "size": [240,300],
+ "params": {
+  "w": {"kind":"number","default":240,"about":"mm"},
+  "d": {"kind":"number","default":300,"about":"mm"},
+  "pages": {"kind":"number","default":26,"about":"the page block, mm"},
+  "cloth": {"kind":"text","default":"","about":"the boards' colour"},
+  "title": {"kind":"text","default":"","about":"on the cover"},
+  "sub": {"kind":"list","default":[],"about":"lines under it"},
+  "photo": {"kind":"text","default":"","about":"the cover photo (asset)"},
+  "pbox": {"kind":"list","default":[],"about":"[u0, v0, u1, v1] on the cover"},
+  "inside": {"kind":"text","default":"","about":"the spread's photo (asset)"},
+  "caption": {"kind":"text","default":"","about":"under it"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "open": {"kind":"number","default":0,"about":"the cover swung open, 0 → 1"},
+  "fade": {"kind":"number","default":1,"about":"1 the book, 0 gone"},
+  "ghost": {"kind":"number","default":0,"about":"the dashed outline, 0 → 1"}
+ },
+ "code": {"file":"parts/book3d/book3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

@@ -1,0 +1,26 @@
+{
+ "$name": "tape",
+ "about": "A paper strip ruled in years like a tape measure; a red bar runs along it to a year, with marks written under their years and the years it spans counted.",
+ "size": [1000,90],
+ "params": {
+  "y0": {"kind":"number","default":1940,"about":"first year"},
+  "y1": {"kind":"number","default":2020,"about":"last year"},
+  "start": {"kind":"number","default":1940,"about":"where the bar starts"},
+  "marks": {"kind":"list","default":[],"about":"[[year, text], …]"},
+  "count": {"kind":"text","default":"","about":"the span, with {n}"},
+  "img": {"kind":"text","default":"","about":"the paper (asset)"},
+  "w": {"kind":"number","default":1000,"about":"mm"},
+  "ratio": {"kind":"number","default":0.09,"about":"height over width"},
+  "lift": {"kind":"number","default":5,"about":"mm above the desk"},
+  "light": {"kind":"number","default":0.92,"about":"light taken back"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "t": {"kind":"number","default":1940,"about":"the bar's end, a year"}
+ },
+ "code": {"file":"parts/tape/tape.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

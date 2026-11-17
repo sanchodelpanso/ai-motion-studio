@@ -1,0 +1,21 @@
+{
+ "$name": "camera3d",
+ "about": "A 1940s 35 mm rangefinder camera built in 3D (black body, chrome plates, a collapsible lens), lying on the desk or on a heavy wooden tripod; it pans, tilts and takes a frame.",
+ "size": [140,90],
+ "params": {
+  "tripod": {"kind":"number","default":0,"about":"1: on its tripod"},
+  "legs": {"kind":"number","default":330,"about":"a tripod leg, mm"},
+  "scale": {"kind":"number","default":1,"about":"1: a real camera, 134 mm wide"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,900],"about":"where out slides it, [dx, dz] mm"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "pan": {"kind":"number","default":0,"about":"degrees round the vertical"},
+  "tilt": {"kind":"number","default":0,"about":"degrees, lens down"},
+  "shot": {"kind":"number","default":0,"about":"0 → 1 → 0: a frame taken"}
+ },
+ "code": {"file":"parts/camera3d/camera3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

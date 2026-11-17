@@ -1,0 +1,20 @@
+{
+ "$name": "scissors3d",
+ "about": "A censor's scissors built in 3D: steel blades crossing at a screw, black finger loops; they open and close over the desk.",
+ "size": [200,60],
+ "params": {
+  "len": {"kind":"number","default":120,"about":"the blades from the screw, mm"},
+  "lift": {"kind":"number","default":6,"about":"how high it rides"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[900,0],"about":"where out slides it"},
+  "path": {"kind":"list","default":[],"about":"a glide [[dx, dz], …] on channel u"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "open": {"kind":"number","default":0,"about":"0 shut → 1 open"},
+  "u": {"kind":"number","default":0,"about":"along its glide"}
+ },
+ "code": {"file":"parts/scissors3d/scissors3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

@@ -1,0 +1,29 @@
+{
+ "$name": "calendar",
+ "about": "A desk calendar card of two months typed in code, days crossed out in red in order, chosen days ringed.",
+ "size": [420,210],
+ "params": {
+  "months": {
+   "kind": "list",
+   "default": [],
+   "about": "[[name, days, first weekday 0 = Monday], …] (APRIL and MAY 1945 when empty)"
+  },
+  "start": {"kind":"list","default":[0,1],"about":"[month index, day] the crossing starts at"},
+  "rings": {"kind":"list","default":[],"about":"[[month index, day], …] ringed in turn"},
+  "img": {"kind":"text","default":"","about":"the paper (asset)"},
+  "w": {"kind":"number","default":420,"about":"mm"},
+  "ratio": {"kind":"number","default":0.5,"about":"height over width"},
+  "lift": {"kind":"number","default":6,"about":"mm above the desk"},
+  "light": {"kind":"number","default":0.92,"about":"light taken back"},
+  "from": {"kind":"list","default":[],"about":"in slides it from here, [dx, dz] mm"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "upto": {"kind":"number","default":0,"about":"days crossed"},
+  "ring": {"kind":"number","default":0,"about":"rings drawn"}
+ },
+ "code": {"file":"parts/calendar/calendar.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

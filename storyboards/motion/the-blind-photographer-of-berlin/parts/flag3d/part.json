@@ -1,0 +1,19 @@
+{
+ "$name": "flag3d",
+ "about": "A small red flag on a wooden stick, built in 3D, stuck upright into a print (the triumphant frame); its cloth ripples.",
+ "size": [80,140],
+ "params": {
+  "h": {"kind":"number","default":130,"about":"the stick, mm"},
+  "fw": {"kind":"number","default":72,"about":"the cloth, mm"},
+  "fh": {"kind":"number","default":46,"about":"the cloth, mm"},
+  "col": {"kind":"text","default":"","about":"its colour"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out takes it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "wave": {"kind":"number","default":0,"about":"ripples (key it up steadily)"}
+ },
+ "code": {"file":"parts/flag3d/flag3d.js"},
+ "made": {"by":"hand","at":1794879220089}
+}

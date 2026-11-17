@@ -1,0 +1,26 @@
+{
+ "$name": "tally",
+ "about": "A grid of small ink stamps printed one after another (a dog, a city block or a dot each), a count made visible.",
+ "size": [200,100],
+ "params": {
+  "icon": {"kind":"text","default":"dog","about":"dog | block | dot"},
+  "cols": {"kind":"number","default":10,"about":"stamps a row"},
+  "count": {"kind":"number","default":50,"about":"how many"},
+  "cell": {"kind":"number","default":18,"about":"mm a stamp"},
+  "col": {"kind":"text","default":"","about":"the ink"},
+  "gap": {"kind":"number","default":0.14,"about":"of a cell"},
+  "img": {"kind":"text","default":"","about":"a paper card under them (asset)"},
+  "pad": {"kind":"number","default":0,"about":"mm round the grid on the card"},
+  "ink": {"kind":"number","default":0,"about":"1: no shadow"},
+  "lift": {"kind":"number","default":4,"about":"mm above the desk"},
+  "light": {"kind":"number","default":0.92,"about":"light taken back"},
+  "away": {"kind":"list","default":[0,-900],"about":"where out slides it"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"slid away, 0 → 1"},
+  "n": {"kind":"number","default":0,"about":"stamps printed"}
+ },
+ "code": {"file":"parts/tally/tally.js"},
+ "made": {"by":"hand","at":1794879220089}
+}
