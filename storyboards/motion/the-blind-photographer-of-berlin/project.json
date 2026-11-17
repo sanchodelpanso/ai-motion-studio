@@ -7,7 +7,7 @@
  },
  "sequences": {
   "$files": "takes/*/take.json",
-  "order": ["listing@v1","listing@desk","box@collage","blind@collage","crimea@collage","road@collage","berlin@collage"]
+  "order": ["listing@v1","listing@desk","box@collage","blind@collage","crimea@collage","road@collage","berlin@collage","silence@collage"]
  },
  "look": {"library":"look-of-the-blind-photographer-of-berlin","version":"v1"},
  "play": {
@@ -55,7 +55,17 @@
   "ordinary-berliners": "berlin@collage",
   "no-hatred": "berlin@collage",
   "matches-piano": "berlin@collage",
-  "may-twenty": "berlin@collage"
+  "may-twenty": "berlin@collage",
+  "home": "silence@collage",
+  "no-room": "silence@collage",
+  "retoucher": "silence@collage",
+  "what-if": "silence@collage",
+  "silence-saved": "silence@collage",
+  "apartment": "silence@collage",
+  "compared": "silence@collage",
+  "book-and-berlin": "silence@collage",
+  "answer": "silence@collage",
+  "eyes": "silence@collage"
  },
  "look3d": {
   "library": "cream-studio",

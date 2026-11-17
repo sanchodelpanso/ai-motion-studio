@@ -33,7 +33,7 @@ export function build(X) {
       { at: [hu + .025, .8], text: 'FRIEDRICHSTRASSE', px: 16, font: 'marker', col: R, rot: -88, ch: 'type2' }] } });
   arrive('cmap', T(A, 'april') - .1, 1); draw('cmap', 'a1', T(A, 'friedrichstrasse') - .2, 1); draw('cmap', 'type2', T(A, 'friedrichstrasse') + .2, .6);
   // the calendar that follows the story: 30 April ringed here, later 8 May, then 20 May
-  node({ id: 'cal', type: 'calendar', about: 'A desk calendar, April and May 1945, following the story: 30 April, 8 May, 20 May ringed in turn.', at: { x: mx + 600, z: mz - 190, rot: deg(3) }, params: { img: 'printer-paper', w: 360, ratio: .52, lift: 45, start: [0, 1], rings: [[0, 30], [1, 8], [1, 20]], path: [[0, 0], [940, 960], [2130, 0]], away: [600, 0] } });
+  node({ id: 'cal', type: 'calendar', about: 'A desk calendar, April and May 1945, following the story: 30 April, 8 May, 20 May ringed in turn.', at: { x: mx + 600, z: mz - 190, rot: deg(3) }, params: { img: 'printer-paper', w: 360, ratio: .52, lift: 45, start: [0, 1], rings: [[0, 30], [1, 8], [1, 20]], path: [[0, 0], loc(3, [940, 960]), loc(3, [2130, 0])], away: [600, 0] } });
   arrive('cal', T(A, 'thirtieth') - .5, .5); key('cal', 'upto', 0, 0); key('cal', 'upto', T(A, 'thirtieth') - .3, 0); key('cal', 'upto', T(A, 'forty-five'), 29, 'eio'); draw('cal', 'ring', T(A, 'forty-five') + .1, .5, 0, 1);
   // the school on Friedrichstrasse: a red cross on the street, his frame of the first-aid post inside
   const [hx, hz] = AT(13.3898, 52.512);

@@ -7,6 +7,14 @@ berlin and crimea folders. Words in Russian on his papers get English subtitles 
 Scripts: `scripts/berlin-chapters.mjs` (write | frames), `scripts/berlin/kit.mjs` (the shared desk, helpers, look,
 subtitles), `scripts/berlin/<chapter>.mjs` (layout, timing, camera).
 
+**Built 2026-11-17**, all five takes: blind@collage (144 s), crimea@collage (78 s), road@collage (125 s), berlin@collage
+(189 s), silence@collage (146 s), 0–799 s with chapter 1. Every chapter's first frame was checked against the last
+frame of the chapter before it (mean pixel difference under 1 of 255 at each join). No sound effects or music in
+chapters 2–6 yet. Illustrative, not documentary: the panorama (one of his frames cut in three and re-joined), the press
+photographer's roll in chapter 2 (his own frames and Khaldei's flag standing in for a generic roll), the map sketches
+(coastlines and rivers drawn by hand from coordinates), the 1941 application and the order's wording, the death
+certificate's form (the narration's facts, the name withheld), the newspaper pages' generic text.
+
 Each chapter shows something the video hasn't shown before:
 - **blind**: the two routes a roll of film could take. The press route (camera, censor's scissors, newspaper page)
   and the museum route (camera, field medical unit, museum record). The censor's cut frames are the ones he shot.
@@ -19,7 +27,7 @@ Each chapter shows something the video hasn't shown before:
 | Sentence | On screen |
 |---|---|
 | Their owner, Valery Faminsky, was born in Moscow in 1914. | From chapter 1's glasses the camera pulls back. His personal file card slides under them; name, 1914 and Moscow type in. |
-| …ran the photo lab at the Aviakhim aviation plant. | The card's occupation line types in. A strip of negatives drying on a clip beside it (his lab). |
+| …ran the photo lab at the Aviakhim aviation plant. | The card's occupation line types in; the camera goes close. |
 | When Germany invaded … 1941, he volunteered … war correspondent. | A 1941 stamp. His application to go to the front types in and he signs it. |
 | The recruitment board took one look at those glasses … on the spot. | The glasses slide onto the application; the camera looks through them; REFUSED lands on it at once. |
 | Its official answer was blunt. / We don't need a blind photographer at the front. | The board's reply slides in and its one line types in; "blind" underlined in red. |
@@ -27,7 +35,7 @@ Each chapter shows something the video hasn't shown before:
 | He even wrote to Joseph Stalin. | The last envelope, to Comrade Stalin at the Kremlin, lands on top; the camera goes close. |
 | Nothing worked. | Each comes back stamped RETURNED. |
 | Then, late in 1943, his stepfather stepped in. | A LATE 1943 stamp; the camera travels on. |
-| Pyotr Kotov … pulled strings … unusual assignment. | Kotov's card (painter). A red string runs from his card, and pulling it drags an assignment order in across the desk. |
+| Pyotr Kotov … pulled strings … unusual assignment. | Kotov's card (painter) and a painter's brush. A red string runs from his card, and pulling it drags an assignment order in across the desk. (His portrait and paintings on Wikimedia Commons could not be fetched.) |
 | Faminsky was going to the front at last. | The order types in: to the front. |
 | No newspaper … no state news agency … not the propaganda department. | Three cards land, each struck out in red on its "no". |
 | …a photographer for the Military Medical Museum of the Red Army. | The order's last line types in; a fourth card, the museum, lands and is ringed. |
@@ -104,7 +112,7 @@ Each chapter shows something the video hasn't shown before:
 | …May the eighth, 1945, the guns finally fell silent. | The calendar: eight days crossed, 8 May ringed. |
 | Official photographers staged triumphant poses on the roof of the Reichstag. | Khaldei's flag print raised high over his ruined Reichstag (575). |
 | Faminsky walked the ruined streets below, among ordinary Berliners. | His street frames slide in below. |
-| …loudspeaker trucks … bread and water … women clearing rubble between the Reichstag and the Brandenburg Gate. | His frames (495, 547 for the queue: none in the folders, 563) on their words; on the map, a pin between the Reichstag and the Gate. |
+| …loudspeaker trucks … bread and water … women clearing rubble between the Reichstag and the Brandenburg Gate. | His frames (495; 573, civilians with bags, for the queue, which is not in the folders; 563) on their words; an index card sketches the Reichstag and the Gate with the rubble line between them. |
 | Look closely … / There is no hatred in his lens. | The glass over the Germans' faces in his frames (550, 548). |
 | Soviet soldiers share music around a gramophone. | A 3D gramophone, its record turning, by his frame of soldiers at rest (502). *(His gramophone frame is not in the folders.)* |
 | …Lvov lights a cigarette from a burning beam … matches aren't needed. | A matchbox struck out in red; the caption written on an envelope (subtitled). *(The Lvov frame is not in the folders.)* |
@@ -115,8 +123,8 @@ Each chapter shows something the video hasn't shown before:
 ## silence (home → eyes, 654–799 s)
 | Sentence | On screen |
 |---|---|
-| …on May the twenty-fourth, Valery Faminsky came back to Moscow with his negatives. | The map of Europe: a red line Berlin → Moscow; the box from chapter 1 at Moscow, filling with envelopes. |
-| They were never published. | The lid shuts. |
+| …on May the twenty-fourth, Valery Faminsky came back to Moscow with his negatives. | The calendar: 24 May ringed. The map of Europe: a red line Berlin → Moscow; the box from chapter 1 beside Moscow, open on its envelopes. |
+| They were never published. | The lid shuts; NOT PUBLISHED lands on it. |
 | The post-war Soviet Union had no room for pictures like these. | A 1945 newspaper page full of parades; his prints slide at it and are pushed off. |
 | …the misery of the victors alongside the misery of the vanquished. | Two of his frames side by side, wounded Soviet soldiers (520) and German refugees (548). |
 | Faminsky had one small exhibition in his whole lifetime. | One small matted print, alone. |

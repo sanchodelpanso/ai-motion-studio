@@ -29,7 +29,9 @@ function build(p) {
     const a = p.photo && DS.asset(String(p.photo)), b = Array.isArray(p.pbox) && p.pbox.length === 4 ? p.pbox : [.1, .3, .9, .78];
     if (a) { const iw = a.img.naturalWidth || a.img.width, ih = a.img.naturalHeight || a.img.height, bw = (b[2] - b[0]) * W, bh = (b[3] - b[1]) * D, r = Math.max(bw / iw, bh / ih), sw = bw / r, sh = bh / r;
       c.filter = 'grayscale(1) contrast(1.1)'; c.drawImage(a.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, b[0] * W, b[1] * D, bw, bh); c.filter = 'none'; }
-    DS.text(c, String(p.title || ''), W * .1, D * .14, D * .062, { font: 'plexcyr', face: 'strong', col: '#f0ebe0' });
+    // the title set to fit the cover's width
+    const tt = String(p.title || ''), to = { font: 'plexcyr', face: 'strong', col: '#f0ebe0' }, tp = Math.min(D * .062, W * .8 / Math.max(.1, DS.textWidth(tt, 1, to)));
+    DS.text(c, tt, W * .1, D * .14, tp, to);
     (Array.isArray(p.sub) ? p.sub : []).forEach((s, i) => DS.text(c, String(s), W * .1, D * .2 + i * D * .04, D * .03, { font: 'plexcyr', col: '#d6d0c4' }));
   }, { ppu: 6, depthWrite: true, rough: .8, state: null });
   cover.position.set(w / 2, t / 2 + .15, 0); cover.receiveShadow = true; cover.material.transparent = true; hinge.add(DS.named(cover, 'cover'));

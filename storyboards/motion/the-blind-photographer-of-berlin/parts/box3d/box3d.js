@@ -9,7 +9,7 @@
 // params.rows (rows of envelopes across), params.tex / params.nrm (the scan's colour and normal maps, assets),
 // params.tile (mm one tile of the scan covers), params.sat (the scan's colour, under 1 greyer), params.tint (laid over
 // it), params.label (typed lines on the front label), params.tabs (what the divider tabs say, in turn), params.captions
-// (each row's front envelope), params.stamp [text, sub, u, v, rotation°, px, colour] (on the lid: u across, v from its
+// (each row's front envelope), params.stamp [text, sub, u, v, rotation°, px, colour, font] (on the lid: u across, v from its
 // hinge), params.from / params.away ([dx, dz] mm).
 // Channels: in (dropped onto the desk), out (slid away), open (the lid: 0 shut, 1 open), stamp.
 const TEX = new Map();
@@ -47,15 +47,15 @@ function board(w, h, d, mats, tile, r) {
 }
 // a rubber stamp (as the sheets draw it): a double frame and its words in ink, worn
 function stamp(c, st, W, D, k) {
-  const [t1, t2, u, v, deg, px0, col] = st, px = Number(px0) || 18, face = 'strong';
-  const w1 = DS.textWidth(String(t1 || ''), px, { face }), w2 = t2 ? DS.textWidth(String(t2), px, { face }) : 0;
+  const [t1, t2, u, v, deg, px0, col, font] = st, px = Number(px0) || 18, face = 'strong', fo = font ? { face, font } : { face };
+  const w1 = DS.textWidth(String(t1 || ''), px, fo), w2 = t2 ? DS.textWidth(String(t2), px, fo) : 0;
   const bw = Math.max(w1, w2) + px * 1.3, bh = (t2 ? px * 2 + px * .55 : px) + px * 1.1;
   const sc = 1 + (1 - k) * .3, al = Math.min(1, k * 1.6) * .86, kk = 6, cv = new OffscreenCanvas(Math.ceil(bw * kk), Math.ceil(bh * kk));
   const s = cv.getContext('2d'); s.scale(kk, kk); s.fillStyle = s.strokeStyle = col || '#b3302a'; s.lineJoin = 'round';
   s.lineWidth = px * .13; DS.rr(s, px * .12, px * .12, bw - px * .24, bh - px * .24, px * .22); s.stroke();
   s.lineWidth = px * .05; DS.rr(s, px * .3, px * .3, bw - px * .6, bh - px * .6, px * .14); s.stroke();
-  DS.text(s, String(t1 || ''), bw / 2, px * .55 + px, px, { face, align: 'center' });
-  if (t2) DS.text(s, String(t2), bw / 2, px * .55 + px * 2.55, px, { face, align: 'center' });
+  DS.text(s, String(t1 || ''), bw / 2, px * .55 + px, px, { ...fo, align: 'center' });
+  if (t2) DS.text(s, String(t2), bw / 2, px * .55 + px * 2.55, px, { ...fo, align: 'center' });
   s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = 'destination-out';
   const r = DS.rng(DS.seed(String(t1) + t2) * 1000);
   for (let i = 0; i < 900; i++) { s.globalAlpha = .35 + r() * .65; s.beginPath(); s.arc(r() * cv.width, r() * cv.height, (.4 + r() * r() * 3.2) * kk * .25, 0, 6.283); s.fill(); }
