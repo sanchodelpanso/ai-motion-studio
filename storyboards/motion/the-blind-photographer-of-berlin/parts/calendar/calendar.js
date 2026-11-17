@@ -3,7 +3,8 @@
 // many days, counted from params.start [month index, day]); params.rings [[month index, day], …] are ringed in red one
 // after another on channel ring. params.months [[name, days, first weekday 0 = Monday], …], params.img (the paper),
 // params.w (mm), params.ratio, params.lift, params.from / params.away ([dx, dz] mm).
-// Channels: in (dropped onto the desk), out (slid away), upto, ring.
+// params.path [[dx, dz], …]: a glide along the desk on channel u (the calendar following the story from station to station).
+// Channels: in (dropped onto the desk), out (slid away), upto, ring, u.
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 function cells(months) {
   // every date's place: month m, day d → [col, row] in its month's grid
@@ -53,13 +54,15 @@ function build(p) {
   print.material.shadowSide = THREE.DoubleSide; print.castShadow = true; print.receiveShadow = true;
   print.material.color.setScalar(Number(p.light) || .92);
   body.add(DS.named(print, 'calendar'));
-  o.userData.k = { body, print, lift: Number(p.lift) || 6, ids: p.img ? [String(p.img)] : [], seed: DS.seed(String(p.img) + w), from: Array.isArray(p.from) && p.from.length === 2 ? p.from : null, away: Array.isArray(p.away) && p.away.length === 2 ? p.away : [0, -900] };
+  o.userData.k = { body, print, path: Array.isArray(p.path) && p.path.length > 1 ? p.path : null, lift: Number(p.lift) || 6, ids: p.img ? [String(p.img)] : [], seed: DS.seed(String(p.img) + w), from: Array.isArray(p.from) && p.from.length === 2 ? p.from : null, away: Array.isArray(p.away) && p.away.length === 2 ? p.away : [0, -900] };
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, e = DS.ease.out(DS.clamp01(ch.in ?? 1)), out = DS.ease.inOut(DS.clamp01(ch.out ?? 0)), f = k.from;
   k.body.visible = e > .002 && out < .999;
-  k.body.position.set((f ? f[0] * (1 - e) : 0) + k.away[0] * out, k.lift + (f ? 0 : (1 - e) * 80) + out * 6, (f ? f[1] * (1 - e) : 0) + k.away[1] * out);
+  let gx = 0, gz = 0;
+  if (k.path) { const u = DS.clamp01(ch.u ?? 0) * (k.path.length - 1), i = Math.min(k.path.length - 2, Math.floor(u)), g = u - i, a = k.path[i], b = k.path[i + 1]; gx = a[0] + (b[0] - a[0]) * g; gz = a[1] + (b[1] - a[1]) * g; }
+  k.body.position.set((f ? f[0] * (1 - e) : 0) + k.away[0] * out + gx, k.lift + (f ? 0 : (1 - e) * 80) + out * 6, (f ? f[1] * (1 - e) : 0) + k.away[1] * out + gz);
   k.body.rotation.y = (f ? 0 : (1 - e) * .12) + out * .1;
   DS.reprint(k.print, { r: DS.ready(k.ids), upto: Math.round((Number(ch.upto) || 0) * 10) / 10, ring: Math.round((Number(ch.ring) || 0) * 20) / 20 });
 }

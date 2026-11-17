@@ -5,7 +5,10 @@
   "$files": "parts/*/part.json",
   "order": ["print","browser","manila-folder","negative","slip","note-card","box-stamp","desk-lamp-3d","browser-3d","print-3d","tag-3d","film-3d","clip-3d","graph-desk","sheet","printout","strip35","ink","word","magnifier","lightbox","glasses3d","laptop","box3d","camera3d","scissors3d","calendar","tape","tally","flag3d","gramophone3d","keyboard3d","matchbox3d","brush3d","book3d","drawer3d"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["listing@v1","listing@desk","box@collage","blind@collage"]},
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["listing@v1","listing@desk","box@collage","blind@collage","crimea@collage","road@collage","berlin@collage"]
+ },
  "look": {"library":"look-of-the-blind-photographer-of-berlin","version":"v1"},
  "play": {
   "listing": "box@collage",
@@ -24,7 +27,35 @@
   "cut-frames": "blind@collage",
   "one-change": "blind@collage",
   "mandate": "blind@collage",
-  "seven-fronts": "blind@collage"
+  "seven-fronts": "blind@collage",
+  "crimea": "crimea@collage",
+  "tripod": "crimea@collage",
+  "panorama": "crimea@collage",
+  "other-lenses": "crimea@collage",
+  "horses": "crimea@collage",
+  "same-lens": "crimea@collage",
+  "april-1945": "road@collage",
+  "seelow": "road@collage",
+  "king-tiger": "road@collage",
+  "jeep": "road@collage",
+  "dog-carts": "road@collage",
+  "medical-dogs": "road@collage",
+  "sole-survivor": "road@collage",
+  "the-crew": "road@collage",
+  "eberswalde": "road@collage",
+  "into-berlin": "road@collage",
+  "friedrichstrasse": "berlin@collage",
+  "the-blanket": "berlin@collage",
+  "inside-school": "berlin@collage",
+  "anonymous": "berlin@collage",
+  "certificate": "berlin@collage",
+  "compare": "berlin@collage",
+  "final-hours": "berlin@collage",
+  "guns-silent": "berlin@collage",
+  "ordinary-berliners": "berlin@collage",
+  "no-hatred": "berlin@collage",
+  "matches-piano": "berlin@collage",
+  "may-twenty": "berlin@collage"
  },
  "look3d": {
   "library": "cream-studio",

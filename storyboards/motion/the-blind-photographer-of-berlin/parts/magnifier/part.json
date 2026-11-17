@@ -8,7 +8,9 @@
   "tilt": {"kind":"number","default":10,"about":"the handle's fall, degrees"},
   "from": {"kind":"list","default":[],"about":"in slides it from here"},
   "away": {"kind":"list","default":[900,500],"about":"where out slides it"},
-  "path": {"kind":"list","default":[],"about":"a glide [[dx, dz], …] in its own frame, on channel u"}
+  "path": {"kind":"list","default":[],"about":"a glide [[dx, dz], …] in its own frame, on channel u"},
+  "thick": {"kind":"number","default":1,"about":"the glass's refracting depth (0 a plain clear glass)"},
+  "bright": {"kind":"number","default":1.1,"about":"the light the glass gives back"}
  },
  "channels": {
   "in": {"kind":"number","default":1,"about":"dropped onto the desk, 0 → 1"},

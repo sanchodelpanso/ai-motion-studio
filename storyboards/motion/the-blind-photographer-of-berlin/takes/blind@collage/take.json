@@ -37,7 +37,7 @@
  },
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"ch":{},"params":{},"id":"desk","type":"graph-desk","about":"The graph-paper desk.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"params":{"w":10000,"d":8000},"id":"desk","type":"graph-desk","about":"The graph-paper desk.","at":{"x":0,"y":0,"z":1500}},
   {"ch":{},"params":{"img":"pen","w":380,"ratio":0.1127,"lift":20},"id":"pen","type":"sheet","about":"Something lying at the edge of the desk.","at":{"x":-600,"y":0,"z":-320,"rot":-0.5235987755982988}},
   {"ch":{},"params":{"img":"notebook-scrap","w":360,"ratio":0.7593,"lift":2},"id":"scrap","type":"sheet","about":"Something lying at the edge of the desk.","at":{"x":2140,"y":0,"z":-300,"rot":0.13962634015954636}},
   {"ch":{},"params":{"img":"kraft-envelope","w":420,"ratio":0.7042,"lift":2,"sat":0.7},"id":"kraft","type":"sheet","about":"Something lying at the edge of the desk.","at":{"x":2200,"y":0,"z":1330,"rot":-0.17453292519943295}},
@@ -125,7 +125,7 @@
  "span": ["born","rejected","letters","stepfather","posting","press-route","cut-frames","one-change","mandate","seven-fronts"],
  "made": {
   "by": "hand",
-  "at": 1794879399797,
+  "at": 1794880698986,
   "notes": "Chapter 2 as one collage shot (scripts/berlin/blind.mjs): his file, the refusal, the letters, the posting, the two routes of a roll of film, the seven fronts."
  },
  "overlay": {"file":"takes/blind@collage/overlay.js"}

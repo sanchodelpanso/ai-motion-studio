@@ -8,7 +8,7 @@ export function build(X) {
   const { T, S1, node, key, arrive, leave, draw, steps, pulse, at, P, note, tag, print, card, doc, ink, cross, ringUV, ratio, stamp, dress, C, st, loc } = X;
   const A = 'born', B = 'rejected', Lt = 'letters', K = 'stepfather', Po = 'posting', Pr = 'press-route', Cu = 'cut-frames', O = 'one-change', M = 'mandate', F7 = 'seven-fronts';
   X.ST = { open: [0, 0], board: [1500, 0], kotov: [1500, 1000], lanes: [0, 1050], top: [-900, 450], map: [-1650, 1050] };
-  node({ id: 'desk', type: 'graph-desk', about: 'The graph-paper desk.' });
+  X.desk();
   dress([['pen', 'open', -600, -320, -30, 'pen', 380, 4], ['scrap', 'board', 640, -300, 8, 'notebook-scrap', 360, .4], ['kraft', 'kotov', 700, 330, -10, 'kraft-envelope', 420, .3],
     ['scrap-b', 'lanes', 760, -420, -6, 'notebook-scrap', 340, .4], ['pen-b', 'board', -560, 330, 22, 'pen', 360, 4], ['kraft-b', 'open', 660, -340, 12, 'kraft-envelope', 380, .3]]);
 

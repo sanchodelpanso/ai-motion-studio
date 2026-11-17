@@ -60,7 +60,7 @@ function build(p) {
   print.castShadow = true; print.material.alphaTest = .5; print.material.metalness = .05; print.material.color.setScalar(.95);
   print.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: print.material.map, alphaTest: .5 });
   body.add(DS.named(print, 'film'));
-  o.userData.k = { body, print, n, path: Array.isArray(p.path) && p.path.length > 1 ? p.path : null, lift: Number(p.lift) || 1, ids: photos, from: Array.isArray(p.from) && p.from.length === 2 ? p.from : [0, 0], away: Array.isArray(p.away) && p.away.length === 2 ? p.away : [0, 900] };
+  o.userData.k = { body, print, n, path: Array.isArray(p.path) && p.path.length > 1 ? p.path : null, lift: Number(p.lift) || 1, ids: photos.filter(Boolean), from: Array.isArray(p.from) && p.from.length === 2 ? p.from : [0, 0], away: Array.isArray(p.away) && p.away.length === 2 ? p.away : [0, 900] };
   return o;
 }
 function update(o, p, ch) {

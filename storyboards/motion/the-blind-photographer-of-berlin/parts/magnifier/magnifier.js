@@ -5,6 +5,8 @@
 // params.r (the lens's radius, mm), params.lift (the lens's height above the desk), params.tilt (the handle's fall, °),
 // params.from / params.away ([dx, dz] mm: where in slides it from and out slides it to); params.path [[dx, dz], …]: a
 // glide from its first point to its last on channel u (0 → 1), through the others.
+// params.thick: the glass's refracting depth (1 as built; 0 a plain clear glass). params.bright: the light the glass gives
+// back (1.1 over a lightbox; a print lit only by the spot reads dark through it below about 1.6).
 // Channels: in (slid in, 0 → 1), out (slid away, 0 → 1), u.
 function turned(profile, seg) {
   // a lathe of [radius, height] pairs (mm), round its y axis
@@ -24,11 +26,11 @@ function build(p) {
   const lens = new THREE.Mesh(turned(prof, 96), new THREE.MeshPhysicalMaterial({
     // clear glass: what it shows is the paper under it, bent; only a faint reflection of the room (a grey room seen in
     // the glass made it look murky)
-    color: '#ffffff', metalness: 0, roughness: 0, transmission: 1, thickness: t1 * 3, ior: 1.5, specularIntensity: .2,
+    color: '#ffffff', metalness: 0, roughness: 0, transmission: 1, thickness: t1 * 3 * (p.thick ?? 1), ior: 1.5, specularIntensity: .2,
     envMapIntensity: .15,
   }));
   // the light the two surfaces of the glass reflect away (~8%) given back, so the paper under it reads as bright as round it
-  lens.material.color.setScalar(1.1);
+  lens.material.color.setScalar(Number(p.bright) || 1.1);
   lens.castShadow = false; lens.receiveShadow = false; head.add(DS.named(lens, 'lens'));
   // the rim: a turned band with a bead each side, holding the glass
   const w = r * .085, hgt = r * .16;
