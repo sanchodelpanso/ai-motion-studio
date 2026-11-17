@@ -1,5 +1,5 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, Camera as CameraIcon, Lightbulb, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
+import { Aperture, BookOpen, Camera as CameraIcon, Lightbulb, ListTree, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { BlenderMenu, useBlenderFrame, type BlenderEngine } from './BlenderFrame.tsx';
@@ -401,6 +401,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     return t ? { label: tr('Chapter draft'), detail: `plays its stretch of the chapter's draft “${t.take.title}”${t.drawn.includes(x.id) ? ', over its drawing' : ''}`, tone: 'take' } : lookStatuses?.[i];
   }), [doc, lookStatuses, drafted]);
   const [selectArea, setSelectArea] = useState(false);
+  /** The frame objects list beside the frame: opened and closed by its own button only (play and the area comment leave it as it is). */
+  const [objectsOpen, setObjectsOpen] = useState(false);
   const [marquee, setMarquee] = useState<{ x0: number, y0: number, x1: number, y1: number } | null>(null);
   /** The frames picked on the timeline to comment on (its C mode), until the comment is sent or let go. */
   const [commentFrames, setCommentFrames] = useState<number[] | null>(null);
@@ -594,12 +596,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
   // The loop reads the latest of everything through this, so it never has to restart.
   // The board's own frame shows what the scene player does not; the scene player plays on this same clock.
-  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, nav: null as CameraNav | null, areasShown: false, outsideSkip: false, hoverNode: null as string | null, treeKey: '', dirty: true });
+  const live = useRef({ doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, objectsOpen, frameShown, cameraRange, orbit: { ...DEFAULT_ORBIT }, nav: null as CameraNav | null, areasShown: false, outsideSkip: false, hoverNode: null as string | null, treeKey: '', dirty: true });
   // Inspect: the object hovered in its list, outlined in a 3D scene by the box round what shows of it (drawn each frame)
   const hoverScene = doc.scenes[index]?.id ?? '', hover3d = selectArea && !!hoverObject && graphs.get(hoverScene)?.shown().seq.dim === '3d';
   live.current.hoverNode = hover3d ? hoverObject!.label : null;
   live.current.areasShown = notesOnVideo && !selectArea && !areaEdit && openNotes(doc).some(n => !!noteArea(n.text));
-  live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, frameShown, cameraRange };
+  live.current = { ...live.current, doc: play, lookDoc, takes, blender, names, playing, loop, speed, rate, guides, view: shownView, voiceOn, soundOn, selectArea, objectsOpen, frameShown, cameraRange };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
@@ -704,7 +706,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       } else if (!video.paused) video.pause();
       {
         // Inspect lists what the paused frame drew; the list changes only when the frame does.
-        const inspecting = L.selectArea && !L.playing, tree: FrameNode[] | undefined = inspecting ? [] : undefined;
+        const inspecting = (L.selectArea || L.objectsOpen) && !L.playing, tree: FrameNode[] | undefined = inspecting ? [] : undefined;
         // A scene's transition in shows the scene before it, when that one is drawn here too.
         const joined = i > 0 && !(view === 'render' && L.blender[i - 1]);
         if (L.frameShown && !take) {
@@ -1226,7 +1228,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <div className="review-workspace board-player" hidden={!frameShown}>
         <section className="stage">
           <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onPaste={selectArea ? e => void pasteAreaImage(e) : undefined} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
-            <div className={`frame-fit${shownView === 'camera' ? ' camera-split' : ''}${selectArea && !playing ? ' inspecting' : ''}`}>
+            <div className={`frame-fit${shownView === 'camera' ? ' camera-split' : ''}${objectsOpen ? ' inspecting' : ''}`}>
               {/* the Camera view's left pane: the camera's path seen from outside; drag moves it, ⌘-drag turns it, scroll zooms, double-click resets */}
               <div className="camera-outside" hidden={shownView !== 'camera'}
                 onWheel={e => { const o = live.current.orbit; o.zoom = Math.max(.1, Math.min(20, o.zoom * Math.exp(-e.deltaY * .0015))); invalidate(); }}
@@ -1361,24 +1363,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                   </div>
                 </div>
               )}
-              {selectArea && marquee && <div className="inspect-marquee" style={boxStyle(marqueeBounds(marquee))} />}
-              {areaEdit && <div className="inspect-marquee" style={boxStyle(marqueeBounds(areaEdit.box))} />}
-              {areaEdit && <div className="area-edit-bar" role="group" aria-label={tr('Edit the comment\'s area')} onPointerDown={e => e.stopPropagation()}>
-                <span>{tr('Note')} {(doc.sequence?.notes ?? []).find(x => x.id === areaEdit.id)?.n} · {tr('drag over the picture to redraw its area')}</span>
-                <button type="button" className="quiet" onClick={() => setAreaEdit(null)}>{tr('Cancel')}</button>
-                <button type="button" className="go" onClick={() => void saveNoteArea()}>{tr('Save area')}</button>
-              </div>}
-              {selectArea && hoverObject && !hover3d && <div className="inspect-hover" style={boxStyle(hoverObject.bounds)} />}
-            </div>
-              {selectArea && !playing && (
-                <aside className="inspect-list" aria-label={tr('Comment on the frame')} onPointerDown={e => e.stopPropagation()}
+                  {selectArea && (showAreaDialog || commentFrames) && <div className="inspect-dialog" role="dialog" aria-label={commentFrames ? tr('Comment on frames') : tr('Comment on area')} onPointerDown={e => e.stopPropagation()} onClick={e => e.stopPropagation()}
                   onPaste={e => { e.stopPropagation(); void pasteAreaImage(e); }} onDragOver={e => e.preventDefault()}
                   onDrop={e => { e.preventDefault(); void attachAreaImages(imagesIn(e.dataTransfer.files)); }}>
-                  <div className="inspect-head">
-                    <h3>{commentFrames ? tr('Comment on frames') : showAreaDialog ? tr('Comment on area') : marquee ? tr('Objects in area') : tr('Frame objects')}</h3>
-                    <button className="quiet" onClick={closeInspect}>{tr('Close')}</button>
-                  </div>
-                  {(showAreaDialog || commentFrames) && <div className="inspect-form" role="group" aria-label={tr('Comment')}>
+                  <h3>{commentFrames ? tr('Comment on frames') : tr('Comment on area')}</h3>
                   <p className="hint">{(() => {
                     const f = areaFrames(), tc = (n: number) => frameTimecode(n / f.fps, true, f.fps);
                     if (f.list && f.list.length > 1 && f.last - f.first !== f.list.length - 1)
@@ -1397,7 +1385,23 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
                     <button className="go" disabled={(!areaText.trim() && !areaImages.length) || areaImageBusy} onClick={addAreaNote}>{tr('Send note')}</button>
                   </div>
                   </div>}
-                  {(showAreaDialog || commentFrames) && <h4 className="inspect-sub">{marquee ? tr('Objects in area') : tr('Frame objects')}</h4>}
+              {selectArea && marquee && <div className="inspect-marquee" style={boxStyle(marqueeBounds(marquee))} />}
+              {areaEdit && <div className="inspect-marquee" style={boxStyle(marqueeBounds(areaEdit.box))} />}
+              {areaEdit && <div className="area-edit-bar" role="group" aria-label={tr('Edit the comment\'s area')} onPointerDown={e => e.stopPropagation()}>
+                <span>{tr('Note')} {(doc.sequence?.notes ?? []).find(x => x.id === areaEdit.id)?.n} · {tr('drag over the picture to redraw its area')}</span>
+                <button type="button" className="quiet" onClick={() => setAreaEdit(null)}>{tr('Cancel')}</button>
+                <button type="button" className="go" onClick={() => void saveNoteArea()}>{tr('Save area')}</button>
+              </div>}
+              {selectArea && hoverObject && !hover3d && <div className="inspect-hover" style={boxStyle(hoverObject.bounds)} />}
+            </div>
+              {objectsOpen && (
+                <aside className="inspect-list" aria-label={tr('Comment on the frame')} onPointerDown={e => e.stopPropagation()}
+                  onPaste={e => { e.stopPropagation(); void pasteAreaImage(e); }} onDragOver={e => e.preventDefault()}
+                  onDrop={e => { e.preventDefault(); void attachAreaImages(imagesIn(e.dataTransfer.files)); }}>
+                  <div className="inspect-head">
+                    <h3>{marquee ? tr('Objects in area') : tr('Frame objects')}</h3>
+                    <button className="quiet" onClick={() => setObjectsOpen(false)}>{tr('Close')}</button>
+                  </div>
                   {shownObjects.length === 0 ? <p className="hint">{frameObjects.length ? tr('Nothing in this area.') : tr('No objects found. Only generated 2D scenes report them.')}</p> : shownObjects.map((obj, k) => (
                     <div key={k} className={`inspect-item${hoverObject === obj ? ' on' : ''}`} onMouseEnter={() => setHoverObject(obj)} onMouseLeave={() => setHoverObject(null)}>
                       <span className="inspect-type">{obj.type}</span> {obj.label}
@@ -1453,6 +1457,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               <button className="icon" aria-pressed={selectArea} onClick={() => { if (selectArea) closeInspect(); else { setSelectArea(true); setPlaying(false); } invalidate(); }}
                 title={tr('Select an area of the frame and comment on it: saved as an edit note on this frame, or on the frames marked with I and O on the timeline, with the area and what is in it')} aria-label={tr('Comment on an area')}>
                 <SquareDashed />
+              </button>
+              <button className="icon" aria-pressed={objectsOpen} onClick={() => { setObjectsOpen(o => !o); invalidate(); }}
+                title={objectsOpen ? tr('Hide the frame objects') : tr('Show the frame objects')} aria-label={tr('Frame objects')}>
+                <ListTree />
               </button>
               <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>
                 {full ? <Minimize /> : <Maximize />}
