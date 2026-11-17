@@ -1,0 +1,16 @@
+{
+ "$name": "loupe",
+ "about": "A magnifier over the wafer, its lens showing one die enlarged (four banks of memory cells, the spine, gold pads), a thread back to that die, its name under it.",
+ "size": [300,300],
+ "params": {
+  "r": {"kind":"number","default":150,"about":"the lens radius, mm"},
+  "from": {"kind":"list","default":[-200,0],"about":"the die it shows, [x, z] mm from the node"},
+  "label": {"kind":"text","default":"","about":"its name"}
+ },
+ "channels": {
+  "open": {"kind":"number","default":0,"about":"grows out of the die into its place, 0 → 1"},
+  "cells": {"kind":"number","default":0,"about":"the cells light row by row, 0 → 1"}
+ },
+ "code": {"file":"parts/loupe/loupe.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

@@ -1,0 +1,13 @@
+{
+ "$name": "logocard",
+ "about": "A company's real logo on a small cream card.",
+ "size": [160,60],
+ "params": {
+  "logo": {"kind":"text","default":"","about":"the logo asset"},
+  "w": {"kind":"number","default":160,"about":"width, mm"},
+  "d": {"kind":"number","default":60,"about":"depth, mm"}
+ },
+ "channels": {"strike":{"kind":"number","default":0,"about":"struck through in red, 0 → 1"}},
+ "code": {"file":"parts/logocard/logocard.js"},
+ "made": {"by":"hand","at":1794876003767}
+}

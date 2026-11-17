@@ -1,0 +1,12 @@
+{
+ "$name": "board",
+ "about": "The board: a charcoal card with a cream deckled border and a fine halftone texture; chalk is drawn on it.",
+ "size": [960,660],
+ "params": {
+  "w": {"kind":"number","default":960,"about":"width, mm"},
+  "d": {"kind":"number","default":660,"about":"depth, mm"}
+ },
+ "channels": {},
+ "code": {"file":"parts/board/board.js"},
+ "made": {"by":"hand","at":1794876003767}
+}

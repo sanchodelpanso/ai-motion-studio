@@ -1,0 +1,9 @@
+{
+ "$name": "age",
+ "about": "The flashback: a warm aged tint over the whole desk, faded by at.a.",
+ "size": [2200,1400],
+ "params": {"w":{"kind":"number","default":2200,"about":"width"},"d":{"kind":"number","default":1400,"about":"depth"}},
+ "channels": {},
+ "code": {"file":"parts/age/age.js"},
+ "made": {"by":"hand","at":1794877977105}
+}

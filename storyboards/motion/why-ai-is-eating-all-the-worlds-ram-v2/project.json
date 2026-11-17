@@ -1,0 +1,38 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"cream-studio","version":"v1","dim":"3d","system":{"id":"studio","theme":"ram","fonts":["hand"]}},
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["kit","note","clipping","trail","flaptag","wafer","record","die","logocard","board","chalk","hbm","chip1103","stamp","photo","core","age","pile","mobo","stream","vinyl","loupe","sharecard","blueprint","aiscene","xray","device","pc"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["price@desk","trays@desk","customer@desk","auction@desk","bill@desk","casualty@desk","build@desk","close@desk","lab@review1"]
+ },
+ "play": {
+  "the-kit": "price@desk",
+  "more-than-ever": "price@desk",
+  "three-makers": "trays@desk",
+  "the-oven": "trays@desk",
+  "ten-trays": "trays@desk",
+  "the-bottleneck": "customer@desk",
+  "hbm": "customer@desk",
+  "three-for-one": "customer@desk",
+  "two-of-ten": "customer@desk",
+  "two-windows": "auction@desk",
+  "the-warnings": "auction@desk",
+  "the-trays-move": "auction@desk",
+  "same-trays": "bill@desk",
+  "everything": "bill@desk",
+  "other-side": "bill@desk",
+  "fewer-pcs": "casualty@desk",
+  "the-crash": "casualty@desk",
+  "why-not-build": "build@desk",
+  "the-scar": "build@desk",
+  "the-lesson": "build@desk",
+  "where-it-went": "close@desk",
+  "as-is-tradition": "close@desk"
+ },
+ "lookPatch": {"$file":"look/patch.json"}
+}

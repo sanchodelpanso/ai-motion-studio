@@ -1,0 +1,13 @@
+{
+ "$about": "What was copied from what (tools/motion/lineage.ts): studio deps lists what changed since.",
+ "links": [
+  {"id":"generated-6dc3edb2","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/price@desk","by":"ram2-takes.mjs","at":1794920083545,"base":"90410c35bd4f","mine":"d88a1dfce066"},
+  {"id":"generated-d058631c","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/trays@desk","by":"ram2-takes.mjs","at":1794921056965,"base":"c176b0e85a11","mine":"f5e4a42e6faf"},
+  {"id":"generated-b0e0041a","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/casualty@desk","by":"ram2-takes.mjs","at":1794921056982,"base":"c176b0e85a11","mine":"e928668415c1"},
+  {"id":"generated-73b542f3","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/build@desk","by":"ram2-takes.mjs","at":1794921056987,"base":"c176b0e85a11","mine":"ae002cf49da0"},
+  {"id":"generated-d536849a","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/customer@desk","by":"ram2-takes.mjs","at":1794921078136,"base":"23d2746d463d","mine":"fafc23e102fd"},
+  {"id":"generated-70489a2f","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/auction@desk","by":"ram2-takes.mjs","at":1794921104168,"base":"036c9812974d","mine":"f3ac42f9a026"},
+  {"id":"generated-a65a8437","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/close@desk","by":"ram2-takes.mjs","at":1794921156284,"base":"969763cea5a0","mine":"4089a08531e1"},
+  {"id":"generated-25257bf4","kind":"generated","source":"scripts/ram2-takes.mjs","copy":"storyboards/motion/why-ai-is-eating-all-the-worlds-ram-v2/takes/bill@desk","by":"ram2-takes.mjs","at":1794921218057,"base":"6ea417644de3","mine":"2648fc8c0bf5"}
+ ]
+}

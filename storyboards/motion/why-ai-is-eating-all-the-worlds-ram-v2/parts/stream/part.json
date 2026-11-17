@@ -1,0 +1,17 @@
+{
+ "$name": "stream",
+ "about": "A stream of memory chips flowing one behind another along a path across the desk, out of the frame.",
+ "size": [400,200],
+ "params": {
+  "pts": {"kind":"list","default":[[0,0],[400,0]],"about":"its path, [[x, z]] mm"},
+  "gap": {"kind":"number","default":30,"about":"mm between chips"},
+  "size": {"kind":"number","default":15,"about":"a chip’s width, mm"},
+  "y": {"kind":"number","default":1.4,"about":"height over the desk"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":0,"about":"how far along the path the stream reaches, 0 → 1"},
+  "go": {"kind":"number","default":0,"about":"how far the chips have moved, in places"}
+ },
+ "code": {"file":"parts/stream/stream.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

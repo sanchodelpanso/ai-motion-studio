@@ -1,0 +1,13 @@
+{
+ "$name": "pile",
+ "about": "A pile of contracts: small white sheets with a heading, grey terms and a signature.",
+ "size": [120,150],
+ "params": {
+  "max": {"kind":"number","default":14,"about":"how many it holds"},
+  "w": {"kind":"number","default":120,"about":"width"},
+  "d": {"kind":"number","default":150,"about":"depth"}
+ },
+ "channels": {"n":{"kind":"number","default":0,"about":"how many are on it"}},
+ "code": {"file":"parts/pile/pile.js"},
+ "made": {"by":"hand","at":1794877977105}
+}

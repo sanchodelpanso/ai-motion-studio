@@ -1,0 +1,19 @@
+{
+ "$name": "hbm",
+ "about": "The stacked AI memory (HBM), one of the four 3D objects: twelve thin layers on a base die, coral wires through them; lifted it floats tilted, turning slowly.",
+ "size": [11,10],
+ "params": {
+  "float": {"kind":"number","default":9,"about":"how high it floats (before at.sc)"},
+  "tilt": {"kind":"number","default":0.5,"about":"its tilt when lifted"}
+ },
+ "channels": {
+  "lift": {"kind":"number","default":0,"about":"0 flat → 1 floating"},
+  "spin": {"kind":"number","default":0,"about":"turns"},
+  "layers": {"kind":"number","default":12,"about":"layers dropped in, 0 → 12"},
+  "wires": {"kind":"number","default":0,"about":"the wires lit, 0 → 1"},
+  "crack": {"kind":"number","default":0,"about":"a layer cracks, 0 → 1"},
+  "dark": {"kind":"number","default":0,"about":"the stack goes dead grey, 0 → 1"}
+ },
+ "code": {"file":"parts/hbm/hbm.js"},
+ "made": {"by":"hand","at":1794877977105}
+}

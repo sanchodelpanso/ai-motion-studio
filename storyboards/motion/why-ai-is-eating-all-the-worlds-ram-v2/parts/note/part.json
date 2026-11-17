@@ -1,0 +1,13 @@
+{
+ "$name": "note",
+ "about": "A marker note written on the desk: thin felt-tip capitals in black ink, then a curved arrow drawn to what it names.",
+ "size": [200,80],
+ "params": {
+  "lines": {"kind":"list","default":["NOTE"],"about":"its lines"},
+  "px": {"kind":"number","default":22,"about":"the capitals' height, mm"},
+  "arrow": {"kind":"list","default":[],"about":"the arrow, [[x, z]] mm from the text’s top-left"}
+ },
+ "channels": {"write":{"kind":"number","default":0,"about":"written: the words, then the arrow, 0 → 1"}},
+ "code": {"file":"parts/note/note.js"},
+ "made": {"by":"hand","at":1794875356042}
+}

@@ -1,0 +1,12 @@
+{
+ "$name": "die",
+ "about": "One memory chip lifted off the wafer: a small dark die, in 3D so it can fly.",
+ "size": [12,14],
+ "params": {
+  "w": {"kind":"number","default":12.4,"about":"width, mm"},
+  "d": {"kind":"number","default":14,"about":"depth, mm"}
+ },
+ "channels": {},
+ "code": {"file":"parts/die/die.js"},
+ "made": {"by":"hand","at":1794876003767}
+}

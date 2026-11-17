@@ -1,0 +1,9 @@
+{
+ "$name": "record",
+ "about": "A vinyl record as a die-cut print lying on the desk: black grooves, a plain label, a white cut edge.",
+ "size": [300,300],
+ "params": {"d":{"kind":"number","default":300,"about":"its diameter, mm"}},
+ "channels": {},
+ "code": {"file":"parts/record/record.js"},
+ "made": {"by":"hand","at":1794876003767}
+}

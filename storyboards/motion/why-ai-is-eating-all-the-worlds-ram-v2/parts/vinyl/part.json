@@ -1,0 +1,12 @@
+{
+ "$name": "vinyl",
+ "about": "A 12-inch vinyl record in 3D, lit like the wafer: black grooves, a cream label with a dusty coral half.",
+ "size": [300,300],
+ "params": {"float":{"kind":"number","default":0,"about":"height over the desk, mm"}},
+ "channels": {
+  "land": {"kind":"number","default":1,"about":"it drops onto the desk, 0 → 1"},
+  "spin": {"kind":"number","default":0,"about":"turns"}
+ },
+ "code": {"file":"parts/vinyl/vinyl.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

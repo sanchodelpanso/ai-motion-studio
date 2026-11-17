@@ -1,0 +1,32 @@
+{
+ "$name": "lab@review1",
+ "scene": "the-kit",
+ "length": 33.026,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"mobo","type":"mobo","about":"The motherboard.","at":{"x":0,"y":0,"z":0,"sc":2.4,"a":1}},
+  {"ch":{},"id":"wafer","type":"wafer","about":"The wafer, flat.","at":{"x":-330,"y":0,"z":0,"sc":2.3,"a":1},"params":{"float":6,"tilt":0}},
+  {"ch":{},"id":"vinyl","type":"vinyl","about":"The record.","at":{"x":390,"y":0,"z":0,"sc":2.3,"a":1}},
+  {"ch":{},"id":"loupe","type":"loupe","about":"The magnifier.","at":{"x":330,"y":0,"z":-40,"a":1},"params":{"r":230,"from":[-560,60],"label":"ONE CHIP OF ABOUT 1,000"}},
+  {"ch":{},"id":"share","type":"sharecard","about":"The share card.","at":{"x":0,"y":0,"z":0,"rot":0.01,"a":1}},
+  {"ch":{},"id":"bp","type":"blueprint","about":"The dark sheet.","at":{"x":0,"y":0,"z":0,"a":1}},
+  {"ch":{},"id":"ai","type":"aiscene","about":"The AI scene.","at":{"x":0,"y":0,"z":0,"a":1}},
+  {"ch":{},"id":"xr","type":"xray","about":"HBM in x-ray.","at":{"x":0,"y":6.6,"z":0,"a":1}},
+  {"ch":{},"id":"board","type":"board","about":"The board.","at":{"x":120,"y":0,"z":20,"a":1},"params":{"w":960,"d":660}},
+  {"ch":{},"id":"ovenS","type":"chalk","about":"ovenS","at":{"x":-180,"y":0,"z":-150,"a":1},"params":{"kind":"oven","w":300,"h":210,"slots":3}},
+  {"ch":{},"id":"tw0","type":"chalk","about":"tw0","at":{"x":-266,"y":0,"z":-138,"a":1},"params":{"kind":"tray","w":72,"h":72,"layer":1}},
+  {"ch":{},"id":"tw1","type":"chalk","about":"tw1","at":{"x":-180,"y":0,"z":-138,"a":1},"params":{"kind":"tray","w":72,"h":72,"layer":1}},
+  {"ch":{},"id":"tw2","type":"chalk","about":"tw2","at":{"x":-94,"y":0,"z":-138,"a":1},"params":{"kind":"tray","w":72,"h":72,"layer":1}},
+  {"ch":{},"id":"fab","type":"chalk","about":"fab","at":{"x":300,"y":0,"z":-60,"a":1},"params":{"kind":"fab","w":360,"h":420}},
+  {"ch":{},"id":"world","type":"chalk","about":"world","at":{"x":-200,"y":0,"z":180,"a":1},"params":{"kind":"world","w":420,"h":152}},
+  {"ch":{},"id":"aib","type":"chalk","about":"aib","at":{"x":60,"y":0,"z":200,"a":1},"params":{"kind":"ai","w":90,"h":120}},
+  {"ch":{},"id":"fac","type":"chalk","about":"fac","at":{"x":-650,"y":0,"z":-120,"a":1},"params":{"kind":"factory","w":260,"h":190,"col":"ink"}},
+  {"ch":{},"id":"fire","type":"chalk","about":"fire","at":{"x":-680,"y":0,"z":-235,"a":1},"params":{"kind":"flames","w":200,"h":90}},
+  {"ch":{},"id":"mine","type":"chalk","about":"mine","at":{"x":-650,"y":0,"z":200,"a":1},"params":{"kind":"mine","w":240,"h":170,"col":"pencil"}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,0,0,0,90,2552.1,20]}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1794918906143,"notes":"Review 1 bench: every new part once."},
+ "span": ["the-kit","more-than-ever"]
+}

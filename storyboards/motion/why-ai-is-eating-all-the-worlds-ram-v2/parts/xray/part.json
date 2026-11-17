@@ -1,0 +1,28 @@
+{
+ "$name": "xray",
+ "about": "HBM as an x-ray schematic on the dark sheet: an AI chip, its memory moving in against it and building upward; one stack in a red dotted box built from chips ground thinner than paper, twelve high, wires drilled through; the whole chip with eight stacks (288 GB), eighteen laptops folding into it, a rack of 72.",
+ "size": [1500,900],
+ "params": {
+  "pitch": {"kind":"number","default":45,"about":"the callouts face a camera pitched this much, degrees"},
+  "yaw": {"kind":"number","default":-14,"about":"and turned this much"}
+ },
+ "channels": {
+  "on": {"kind":"number","default":0,"about":"drawn"},
+  "near": {"kind":"number","default":0,"about":"the memory moves in against the chip"},
+  "up": {"kind":"number","default":0,"about":"built upward into stacks"},
+  "box": {"kind":"number","default":0,"about":"the red inspection box"},
+  "xr": {"kind":"number","default":0,"about":"the rest dimmed, the hero stack opened"},
+  "demo": {"kind":"number","default":0,"about":"one ordinary chip"},
+  "thin": {"kind":"number","default":0,"about":"ground thinner than paper"},
+  "layers": {"kind":"number","default":12,"about":"the hero stack’s layers, 0 → 12"},
+  "wires": {"kind":"number","default":0,"about":"the wires drilled down"},
+  "hbm": {"kind":"number","default":0,"about":"HBM"},
+  "eight": {"kind":"number","default":0,"about":"the whole chip, eight stacks, 288 GB"},
+  "gb": {"kind":"number","default":0,"about":"288 GB"},
+  "lap": {"kind":"number","default":0,"about":"eighteen laptops drawn"},
+  "fold": {"kind":"number","default":0,"about":"they fold into the chip"},
+  "rack": {"kind":"number","default":0,"about":"into a rack of 72"}
+ },
+ "code": {"file":"parts/xray/xray.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

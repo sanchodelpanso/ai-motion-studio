@@ -1,0 +1,22 @@
+{
+ "$name": "aiscene",
+ "about": "How an AI model uses memory, full frame on the dark sheet: the model as a network, then a stack of layers of numbers; the AI chip; a chat answered one word per full read of the stack; the chip waiting at a bottleneck; the circuit board where 4 CM might as well be miles.",
+ "size": [1600,900],
+ "params": {"y":{"kind":"number","default":6.8,"about":"height of its print"}},
+ "channels": {
+  "net": {"kind":"number","default":0,"about":"the network drawn"},
+  "cards": {"kind":"number","default":0,"about":"network → stack of layers"},
+  "label": {"kind":"number","default":0,"about":"400 GB OF NUMBERS"},
+  "chat": {"kind":"number","default":0,"about":"the chat drawn"},
+  "gpu": {"kind":"number","default":0,"about":"the chip drawn"},
+  "scan": {"kind":"number","default":0,"about":"reads: whole numbers are words written"},
+  "instant": {"kind":"number","default":0,"about":"MATH: AN INSTANT"},
+  "wait": {"kind":"number","default":0,"about":"the busy meter"},
+  "neck": {"kind":"number","default":0,"about":"the bottleneck"},
+  "flow": {"kind":"number","default":0,"about":"numbers moving, in places"},
+  "pcb": {"kind":"number","default":0,"about":"the circuit board"},
+  "miles": {"kind":"number","default":0,"about":"4 CM struck, = MILES"}
+ },
+ "code": {"file":"parts/aiscene/aiscene.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

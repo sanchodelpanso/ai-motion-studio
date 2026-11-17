@@ -1,0 +1,12 @@
+{
+ "$name": "blueprint",
+ "about": "The dark sheet: the board’s charcoal made big enough to fill the frame, cream deckled border, fine grid; it slides over the desk.",
+ "size": [3800,2600],
+ "params": {
+  "w": {"kind":"number","default":3800,"about":"width, mm"},
+  "d": {"kind":"number","default":2600,"about":"depth, mm"}
+ },
+ "channels": {},
+ "code": {"file":"parts/blueprint/blueprint.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

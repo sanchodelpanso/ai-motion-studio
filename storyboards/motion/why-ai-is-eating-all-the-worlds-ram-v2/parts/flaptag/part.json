@@ -1,0 +1,20 @@
+{
+ "$name": "flaptag",
+ "about": "A luggage tag lying on the desk: cream card the colour of the desk, clipped corners, a copper eyelet; its reading is rows of dark split-flap tiles, one character a tile, cream bold condensed capitals, left-aligned.",
+ "size": [300,160],
+ "params": {
+  "w": {"kind":"number","default":300,"about":"width, mm"},
+  "h": {"kind":"number","default":160,"about":"height, mm"},
+  "rows": {"kind":"list","default":[{"h":50}],"about":"[{h: tile height mm}]"},
+  "readings": {"kind":"list","default":[[""]],"about":"[[row text, …], …]"},
+  "under": {"kind":"text","default":"","about":"the row a red marker underlines"},
+  "back": {"kind":"text","default":"","about":"a logo on its back"}
+ },
+ "channels": {
+  "i": {"kind":"number","default":0,"about":"the reading (the tiles flip between whole values)"},
+  "under": {"kind":"number","default":0,"about":"the underline drawn, 0 → 1"},
+  "turn": {"kind":"number","default":0,"about":"turned over, 0 → 1"}
+ },
+ "code": {"file":"parts/flaptag/flaptag.js"},
+ "made": {"by":"hand","at":1794875398267}
+}

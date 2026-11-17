@@ -1,0 +1,9 @@
+{
+ "$name": "core",
+ "about": "A panel of magnetic core memory as a die-cut print: woven rings on crossing wires.",
+ "size": [220,160],
+ "params": {"w":{"kind":"number","default":220,"about":"width"},"d":{"kind":"number","default":160,"about":"depth"}},
+ "channels": {},
+ "code": {"file":"parts/core/core.js"},
+ "made": {"by":"hand","at":1794877977105}
+}

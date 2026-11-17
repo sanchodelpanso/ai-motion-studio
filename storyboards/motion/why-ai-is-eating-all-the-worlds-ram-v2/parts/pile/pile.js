@@ -1,0 +1,24 @@
+// A pile of contracts lying on the board or the desk (chapter 4: the biggest buyers signing years ahead): small white
+// sheets, a heading line, grey lines of terms and a signature, each a little off the one under it. params.max (how many
+// it can hold), params.w, params.d. Channel n (how many are on it; the next one slides on between whole values).
+function build(p) {
+  const N = Number(p.max) || 14, W = Number(p.w) || 120, D = Number(p.d) || 150, r = DS.rng(N * 11 + 5), sheets = [];
+  const o = new THREE.Group();
+  for (let i = 0; i < N; i++) {
+    const s = VOX.piece(W, D, (c, w, h) => {
+      c.fillStyle = '#f6f2ea'; c.fillRect(0, 0, w, h); VOX.grain(c, w, h, 70 + i, .04);
+      c.fillStyle = '#2a2622'; c.fillRect(w * .12, h * .1, w * .5, h * .045);
+      c.fillStyle = 'rgba(60,54,48,.35)'; for (let j = 0; j < 7; j++) c.fillRect(w * .12, h * (.22 + j * .07), w * (.55 + ((j * 37 + i * 13) % 30) / 100), h * .02);
+      c.strokeStyle = '#2a2622'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(w * .14, h * .86); c.bezierCurveTo(w * .3, h * .76, w * .38, h * .94, w * .55, h * .82); c.stroke();
+    }, { color: '#f6f2ea', ppu: 4, lift: .9 + i * .45, t: .4 });
+    s.position.set((r() - .5) * W * .12, 0, (r() - .5) * D * .1); s.rotation.y = (r() - .5) * .16;
+    s.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; });
+    o.add(s); sheets.push({ s, x: s.position.x, z: s.position.z });
+  }
+  o.userData.k = { sheets };
+  return o;
+}
+function update(o, p, ch) {
+  const n = Math.max(0, Number(ch.n) || 0);
+  o.userData.k.sheets.forEach((q, i) => { const f = Math.max(0, Math.min(1, n - i)); q.s.visible = f > 0; q.s.position.x = q.x - (1 - f) * (1 - f) * 260; q.s.position.z = q.z - (1 - f) * 90; });
+}

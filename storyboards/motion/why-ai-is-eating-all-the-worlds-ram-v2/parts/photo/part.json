@@ -1,0 +1,15 @@
+{
+ "$name": "photo",
+ "about": "A real photograph as a die-cut halftone print lying on the desk.",
+ "size": [240,240],
+ "params": {
+  "photo": {"kind":"text","default":"","about":"the cut-out asset"},
+  "crop": {"kind":"list","default":[0,0,1,1],"about":"[x0, y0, x1, y1] shares of the picture"},
+  "w": {"kind":"number","default":240,"about":"width, mm"},
+  "ratio": {"kind":"number","default":1,"about":"height over width"},
+  "y": {"kind":"number","default":2,"about":"height above the desk"}
+ },
+ "channels": {},
+ "code": {"file":"parts/photo/photo.js"},
+ "made": {"by":"hand","at":1794877977105}
+}

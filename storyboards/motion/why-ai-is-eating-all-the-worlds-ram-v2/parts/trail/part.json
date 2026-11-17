@@ -1,0 +1,19 @@
+{
+ "$name": "trail",
+ "about": "A dotted ink line drawn across the desk, ending in a marker question mark.",
+ "size": [400,200],
+ "params": {
+  "pts": {"kind":"list","default":[[0,0],[100,0]],"about":"its path, [[x, z]] mm"},
+  "q": {"kind":"list","default":[],"about":"the question mark [x, z, px]"},
+  "step": {"kind":"number","default":11,"about":"between dots, mm"},
+  "col": {"kind":"text","default":"ink","about":"ink | red"},
+  "solid": {"kind":"number","default":0,"about":"1: a solid line"},
+  "lw": {"kind":"number","default":3.2,"about":"a solid line's width"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":0,"about":"the line drawn, 0 → 1"},
+  "q": {"kind":"number","default":0,"about":"the question mark written, 0 → 1"}
+ },
+ "code": {"file":"parts/trail/trail.js"},
+ "made": {"by":"hand","at":1794875356042}
+}

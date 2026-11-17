@@ -1,0 +1,35 @@
+{
+ "$name": "clipping",
+ "about": "A clipping lying on the desk: off-white printed paper with a title and an inked chart line (a pencil guess that can be rubbed out, a dot at the end), or one bar inked in parts.",
+ "size": [420,300],
+ "params": {
+  "w": {"kind":"number","default":420,"about":"width, mm"},
+  "d": {"kind":"number","default":300,"about":"depth, mm"},
+  "kind": {"kind":"text","default":"line","about":"line | bar"},
+  "title": {"kind":"text","default":"","about":"its title"},
+  "source": {"kind":"text","default":"","about":"its source line"},
+  "points": {"kind":"list","default":[[0,0.2],[1,0.8]],"about":"the line, [[x, y]] 0 → 1"},
+  "from": {"kind":"number","default":-1,"about":"the point the guess starts from"},
+  "guess": {"kind":"list","default":[],"about":"the pencil guess after it, [[x, y]]"},
+  "years": {"kind":"list","default":[],"about":"[[x, label]]"},
+  "mark": {"kind":"text","default":"","about":"the last point's label"},
+  "bars": {"kind":"list","default":[],"about":"[[share, label]]"},
+  "lines": {"kind":"list","default":[],"about":"a document's lines ('~' a grey placeholder line)"},
+  "big": {"kind":"number","default":0,"about":"1: lines set large (a quote)"},
+  "logo": {"kind":"text","default":"","about":"a logo at its head"},
+  "px": {"kind":"number","default":0,"about":"its print size"},
+  "dot": {"kind":"list","default":[0.39,0.3],"about":"a map's dot"},
+  "zero": {"kind":"text","default":"","about":"a zero line at this height"},
+  "redFrom": {"kind":"number","default":-1,"about":"the line red after this point"},
+  "crosses": {"kind":"list","default":[],"about":"red crosses at these points"}
+ },
+ "channels": {
+  "line": {"kind":"number","default":0,"about":"the ink line (or the bars) drawn, 0 → 1"},
+  "guess": {"kind":"number","default":0,"about":"the pencil guess drawn"},
+  "rub": {"kind":"number","default":0,"about":"the guess rubbed out"},
+  "dot": {"kind":"number","default":0,"about":"the last point's dot and label"},
+  "cross": {"kind":"number","default":0,"about":"the crosses drawn, in turn, 0 → 1"}
+ },
+ "code": {"file":"parts/clipping/clipping.js"},
+ "made": {"by":"hand","at":1794875356042}
+}

@@ -1,0 +1,15 @@
+{
+ "$name": "sharecard",
+ "about": "Who makes the world’s memory: a printed card with ten memory chips standing on it; nine go dark (the three makers), brackets group them 4, 3 and 2 with their shares, the tenth stays pale.",
+ "size": [840,440],
+ "params": {},
+ "channels": {
+  "fill": {"kind":"number","default":0,"about":"chips gone dark, 0 → 9"},
+  "a": {"kind":"number","default":0,"about":"Samsung’s bracket and share"},
+  "b": {"kind":"number","default":0,"about":"SK Hynix’s"},
+  "c": {"kind":"number","default":0,"about":"Micron’s"},
+  "rest": {"kind":"number","default":0,"about":"the tenth’s label"}
+ },
+ "code": {"file":"parts/sharecard/sharecard.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

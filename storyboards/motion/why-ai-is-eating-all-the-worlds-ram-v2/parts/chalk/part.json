@@ -1,0 +1,61 @@
+{
+ "$name": "chalk",
+ "about": "Chalk drawn on the board: white hand-drawn lines and flat dusty cobalt or coral fills (an oven, a tray of chips, a buyer, a line).",
+ "size": [60,80],
+ "params": {
+  "kind": {
+   "kind": "text",
+   "default": "tray",
+   "about": "oven | tray | phone | laptop | console | car | server | rack | chat | chip | path | paths | box | text"
+  },
+  "w": {"kind":"number","default":60,"about":"its box width, mm"},
+  "h": {"kind":"number","default":80,"about":"its box height, mm"},
+  "pts": {"kind":"list","default":[],"about":"a path's points [[x, z]]"},
+  "paths": {"kind":"list","default":[],"about":"several paths"},
+  "dash": {"kind":"number","default":0,"about":"1: dashed"},
+  "cols": {"kind":"number","default":4,"about":"a tray's chips across"},
+  "rows": {"kind":"number","default":5,"about":"a tray's chips down"},
+  "label": {"kind":"text","default":"","about":"a tray's number"},
+  "lw": {"kind":"number","default":0,"about":"line width, mm"},
+  "text": {"kind":"text","default":"","about":"chalk handwriting"},
+  "px": {"kind":"number","default":30,"about":"the handwriting's size"},
+  "layer": {"kind":"number","default":0,"about":"drawn over lower layers"},
+  "col": {"kind":"text","default":"chalk","about":"line colour: chalk | cobalt | coral | red | gold | pencil"},
+  "icon": {"kind":"text","default":"laptop","about":"a swarm's icon"},
+  "n": {"kind":"number","default":18,"about":"a swarm's count (a coin stack's height in coins)"},
+  "gcols": {"kind":"number","default":6,"about":"a swarm's columns"},
+  "cross": {"kind":"number","default":-1,"about":"the swarm icon crossed out (v2)"},
+  "dots": {"kind":"number","default":72,"about":"a rack's dots"},
+  "dotCols": {"kind":"number","default":6,"about":"a rack's dot columns"},
+  "values": {"kind":"list","default":[-0.12,-0.1],"about":"bars' values"},
+  "textA": {"kind":"text","default":"PCs","about":"the left half's name"},
+  "textB": {"kind":"text","default":"DATA CENTRES","about":"the right half's name"},
+  "ticks": {"kind":"list","default":[],"about":"a timeline's ticks [[0 → 1, label]]"},
+  "packets": {"kind":"number","default":0,"about":"1: a flow's packets only, along a line already drawn"},
+  "marks": {"kind":"list","default":[],"about":"a timeline's marks [[label, colour]]"},
+  "step": {"kind":"number","default":26,"about":"a flow's packet spacing, mm"},
+  "desk": {"kind":"number","default":0,"about":"1: lies on the desk, not the board"},
+  "dies": {"kind":"number","default":6,"about":"a round tray's dies across"},
+  "slots": {"kind":"number","default":0,"about":"an oven's shelves side by side"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":0,"about":"its lines drawn on, 0 → 1"},
+  "fill": {"kind":"number","default":0,"about":"a tray's chips filled, 0 → 1"},
+  "hot": {"kind":"number","default":0,"about":"the fill from cobalt to coral, 0 → 1"},
+  "erase": {"kind":"number","default":0,"about":"rubbed out to a smudge, 0 → 1"},
+  "lab": {"kind":"number","default":0,"about":"its number written, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"dimmed, 0 → 1"},
+  "v1": {
+   "kind": "number",
+   "default": 0,
+   "about": "what the kind moves: packets, gathering, a half's size, a mark's place, a coin's share, a chat's words"
+  },
+  "v2": {
+   "kind": "number",
+   "default": 0,
+   "about": "a second value: the other half, the other mark, a crossed icon, a tray turning coral from the bottom"
+  }
+ },
+ "code": {"file":"parts/chalk/chalk.js"},
+ "made": {"by":"hand","at":1794876003767}
+}

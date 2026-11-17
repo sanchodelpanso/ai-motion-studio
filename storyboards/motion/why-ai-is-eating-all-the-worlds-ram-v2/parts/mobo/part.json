@@ -1,0 +1,12 @@
+{
+ "$name": "mobo",
+ "about": "A motherboard as a PC builder sees it (processor in its socket, heat sinks, four memory slots with latches, a graphics slot); the kit’s two black sticks hang over slots 2 and 4 and press home.",
+ "size": [300,240],
+ "params": {},
+ "channels": {
+  "seat": {"kind":"number","default":0,"about":"0 the sticks hang over their slots → 1 pressed home"},
+  "latch": {"kind":"number","default":0,"about":"the slots’ latches swing shut, 0 → 1"}
+ },
+ "code": {"file":"parts/mobo/mobo.js"},
+ "made": {"by":"hand","at":1794918827845}
+}

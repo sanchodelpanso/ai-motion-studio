@@ -1,0 +1,16 @@
+{
+ "$name": "wafer",
+ "about": "The wafer, one of the four 3D objects: a 300 mm silicon disc printed with about a thousand chips. Lifted it floats tilted toward the camera, turning slowly; a band of light can sweep across its chips.",
+ "size": [300,300],
+ "params": {
+  "float": {"kind":"number","default":34,"about":"how high it floats, mm (before at.sc)"},
+  "tilt": {"kind":"number","default":0.7,"about":"its tilt when lifted, radians"}
+ },
+ "channels": {
+  "lift": {"kind":"number","default":0,"about":"0 flat → 1 floating, tilted"},
+  "spin": {"kind":"number","default":0,"about":"turns"},
+  "shine": {"kind":"number","default":-1,"about":"the band of light across it, 0 → 1"}
+ },
+ "code": {"file":"parts/wafer/wafer.js"},
+ "made": {"by":"hand","at":1794876003767}
+}
