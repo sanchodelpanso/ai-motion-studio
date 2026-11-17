@@ -122,24 +122,7 @@ for (const key of ALL) {
   }
 }
 
-// ── 174: "revise this window representation, not visually clear" ──
-// the window is now a kiosk with an awning and a counter (parts/chalk), a little taller: the buyer stands in its opening,
-// the kit and the contracts lie on its counter, the tray goes into the opening; the two are numbered ("At one window …
-// At the other")
-{
-  const t = take('auction@desk');
-  const setZ = (id, was, z) => { const n = node(t, id); mapK(t, id, 'at.z', (v) => was.some(q => near(v, q)) || near(v, z) ? z : v); if (was.some(q => near(n.at.z, q))) n.at = { ...n.at, z }; };
-  for (const id of ['win-left', 'win-right']) { const n = node(t, id); n.params = { ...n.params, h: 150 }; n.at = { ...n.at, z: 247 }; }
-  setZ('buyer', [212, 244], 249); setZ('unserved', [214, 240], 246); setZ('pile', [277, 286], 292);
-  { const n = node(t, 'unserved'); n.params = { ...n.params, px: 44, w: 40, h: 56 }; }
-  mapK(t, 'kit', 'at.z', (v, s) => s < 30 ? (near(v, 280) || near(v, 297) || near(v, 296) ? 296 : near(v, 284) || near(v, 301) || near(v, 300) ? 300 : v) : v);
-  // the tray goes into the second window a little smaller, to stand inside its opening
-  mapK(t, 't6', 'at.z', (v) => near(v, 215) || near(v, 238) || near(v, 245) ? 245 : v);
-  setK(t, 't6', 'at.sc', [...getK(t, 't6', 'at.sc').filter(k => k[0] < 22.2 || k[0] > 24.4), [22.3, 1], [23.0, .8, 'eio'], [23.62, .8], [24.32, 1, 'eio']]);
-  for (const [id, text] of [['winlab-l', 'WINDOW 1'], ['winlab-r', 'WINDOW 2']]) { const n = node(t, id); n.params = { ...n.params, text }; n.at = { ...n.at, z: 148 }; mapK(t, id, 'at.z', (v) => near(v, 142) || near(v, 166) ? 148 : v); n.about = `${text}, chalked over the ${id.endsWith('l') ? 'left' : 'right'} window.`; }
-  node(t, 'win-left').about = 'Window 1, a kiosk window with an awning and a counter: someone buying one kit.';
-  node(t, 'win-right').about = 'Window 2, a kiosk window with an awning and a counter: the biggest buyers.';
-}
+// ── 174: the windows: restaged whole in scripts/ram2-review3.mjs (review 3, note 188), which this pass no longer touches ──
 
 // ── 183: "memory goes beyond screen, also make 2 ram sticks not more like one it looks unnatural" ──
 // in chapter 4 the kit floated 5 mm up on a 0.3 tilt: its near stick sank through the desk and the two read as one. It

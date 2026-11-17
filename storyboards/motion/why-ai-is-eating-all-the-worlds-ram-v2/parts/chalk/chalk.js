@@ -57,11 +57,20 @@ function icon(kind, w, h, p) {
     S.push([[x1 * .36, h], [x1 * .36, h * .76], [x1 * .64, h * .76], [x1 * .64, h]]);
     S.push([[-w * .04, h], [w * 1.04, h]]);
   } else if (kind === 'mine') {
-    // a hill, a timber mouth, rails running in
-    S.push(COL.curve([[0, h], [w * .12, h * .55], [w * .3, h * .22], [w * .5, h * .12], [w * .72, h * .25], [w * .88, h * .58], [w, h]], 8));
-    S.push([[w * .34, h], [w * .37, h * .5], [w * .63, h * .5], [w * .66, h]]);
-    S.push([[w * .33, h * .5], [w * .67, h * .5]], [[w * .4, h], [w * .45, h * .62]], [[w * .6, h], [w * .55, h * .62]]);
-    for (let i = 0; i < 4; i++) { const y = h * (.68 + i * .09), k = (y - h * .62) / (h * .38); S.push([[w * (.45 - .05 * k), y], [w * (.55 + .05 * k), y]]); }
+    // (review 3: "draw mine better") a mountain of two peaks; in its foot a timber-framed mouth (two posts under a
+    // lintel beam that overhangs them), dark inside; rails with sleepers running out toward us; an ore cart beside them
+    S.push(COL.curve([[0, h], [w * .09, h * .64], [w * .22, h * .3], [w * .33, h * .16], [w * .43, h * .3], [w * .55, h * .04], [w * .7, h * .24], [w * .87, h * .6], [w, h]], 8));
+    const m0 = w * .3, m1 = w * .58, mt = h * .5;
+    S.push([[m0, h], [m0 + w * .012, mt], [m1 - w * .012, mt], [m1, h]]);
+    S.push([[m0 + w * .04, h], [m0 + w * .05, mt + h * .075], [m1 - w * .05, mt + h * .075], [m1 - w * .04, h]]);
+    S.push([[m0 - w * .03, mt], [m0 - w * .03, mt - h * .055], [m1 + w * .03, mt - h * .055], [m1 + w * .03, mt], [m0 - w * .03, mt]]);
+    S.push([[w * .41, h * .74], [w * .36, h]], [[w * .47, h * .74], [w * .52, h]]);
+    for (let i = 0; i < 3; i++) { const y = h * (.8 + i * .07), k = (y - h * .74) / (h * .26); S.push([[w * (.41 - .05 * k) - 3, y], [w * (.47 + .05 * k) + 3, y]]); }
+    // the cart: a tub on two wheels, ore heaped in it
+    const cx = w * .7, cy = h * .8, cw = w * .2, chh = h * .13;
+    S.push([[cx, cy], [cx + cw * .1, cy + chh], [cx + cw * .9, cy + chh], [cx + cw, cy], [cx, cy]]);
+    S.push(COL.curve([[cx + cw * .06, cy], [cx + cw * .22, cy - chh * .5], [cx + cw * .4, cy - chh * .22], [cx + cw * .58, cy - chh * .62], [cx + cw * .78, cy - chh * .28], [cx + cw * .94, cy]], 5));
+    for (const k of [.28, .72]) S.push(C(cx + cw * k, cy + chh + h * .035, h * .035, 12));
     S.push([[-w * .04, h], [w * 1.04, h]]);
   } else if (kind === 'crane') {
     // (review 1, "the big ones under construction") a tower crane: a lattice mast, a jib, a counterweight, a hook on its line
@@ -283,20 +292,23 @@ function build(p) {
       if (d > .8) { const tr = .45 + .4 * (.5 - .5 * Math.cos((v1 % 1) * Math.PI * 2)), x = w * tr, top = h * .12 + 8, hy = top + h * (.25 + .2 * Math.sin(v1 * 5)); COL.chalkStroke(c, [[x, top], [x, hy]], { w: 1.2, seed: seed + 9, col: rgba(col, 1), alpha: A }); COL.chalkStroke(c, [[x - 6, hy], [x, hy + 8], [x + 6, hy]], { w: 1.6, seed: seed + 11, col: rgba(col, 1), alpha: A }); }
     } else if (kind === 'mine') {
       line(strokes);
-      // v1: planks nailed across its mouth, one after another
-      if (v1 > 0) for (let i = 0; i < 3; i++) { const k = Math.max(0, Math.min(1, v1 * 3 - i)); if (k <= 0) continue; const y = h * (.6 + i * .13), pl = [[w * .3, y + (i % 2 ? 6 : -6)], [w * .3 + w * .4 * k, y + (i % 2 ? -6 : 6) * k]]; COL.inkStroke(c, pl, { col: rgba(col === 'pencil' ? 'pencil' : 'ink', A), w: 7 }); }
+      // its mouth is dark (drawn with the lines); v1: planks nailed across it, one after another, crossing
+      { const m0 = w * .3, m1 = w * .58, mt = h * .5, k = Math.max(0, Math.min(1, d * 2 - 1)) * A; if (k > 0) { c.fillStyle = rgba(col === 'pencil' ? 'pencil' : 'ink', .5 * k); c.beginPath(); c.moveTo(m0 + w * .04, h); c.lineTo(m0 + w * .05, mt + h * .075); c.lineTo(m1 - w * .05, mt + h * .075); c.lineTo(m1 - w * .04, h); c.closePath(); c.fill(); }
+        if (v1 > 0) for (let i = 0; i < 3; i++) { const q = Math.max(0, Math.min(1, v1 * 3 - i)); if (q <= 0) continue; const y = h * (.62 + i * .12), x0 = m0 - w * .02, x1 = m1 + w * .02, tl = (i % 2 ? 9 : -9); COL.inkStroke(c, [[x0, y + tl], [x0 + (x1 - x0) * q, y + tl - 2 * tl * q]], { col: rgba(col === 'pencil' ? 'pencil' : 'ink', A), w: 8 }); } }
     } else if (kind === 'factory') {
       line(strokes);
       // v1: smoke from the chimneys (from the clock, so it never stops)
       if (v1 > 0) { const t = s?.t ?? 0; for (const [i, cx] of [[0, w * .8], [1, w * .92]].map(([i, x]) => [i, x])) for (let k = 0; k < 4; k++) { const ph = ((t * .35 + k / 4 + i * .13) % 1), r0 = w * (.025 + ph * .07); c.strokeStyle = rgba(CLEAN.includes(col) ? 'pencil' : 'chalk', (1 - ph) * .55 * v1 * A); c.lineWidth = 1.4; c.beginPath(); c.arc(cx + Math.sin(ph * 5 + i) * w * .03, h * .06 - ph * h * .45, r0, 0, 6.283); c.stroke(); } }
     } else if (kind === 'flames') {
       // fire along a roof (the guess's burning factory): tongues of red marker with amber inside, flickering on the clock
-      const t = s?.t ?? 0, n = 6, g = Math.min(1, d * 1.2) * A;
-      for (let i = 0; i < n; i++) {
-        const fx = w * (i + .5) / n, ht = h * (.74 + .14 * Math.sin(t * 4.1 + i * 1.7) + .08 * Math.sin(t * 6.3 + i * 2.9)) * g, fw = w / n * .62, sway = Math.sin(t * 3.4 + i * 1.3) * fw * .16; // (review 3) each tongue flickers on smooth sines, no cusps
-        const tongue = (sc) => COL.curve([[fx - fw * sc, h], [fx - fw * .7 * sc + sway * .3, h - ht * .45 * sc], [fx + sway, h - ht * sc], [fx + fw * .7 * sc + sway * .3, h - ht * .45 * sc], [fx + fw * sc, h]], 6);
-        c.fillStyle = `rgba(${INK.red},${(.85 * g).toFixed(3)})`; COL.path(c, tongue(1)); c.fill();
-        c.fillStyle = `rgba(${INK.amber},${(.9 * g).toFixed(3)})`; COL.path(c, tongue(.55)); c.fill();
+      // (review 3: "adjust flames better": six equal spikes read as a crown) one body of fire: tongues of unequal height
+      // that overlap at the foot and lean with the draught, each a teardrop with a curled tip, three inks deep (red,
+      // amber, a pale core), flickering on smooth sines
+      const t = s?.t ?? 0, HT = [.48, .8, .6, 1, .72, .9, .52], n = HT.length, g = Math.min(1, d * 1.2) * A;
+      const tongue = (fx, fw, ht, lean, sc) => COL.curve([[fx - fw * sc, h], [fx - fw * 1.02 * sc, h - ht * .3 * sc], [fx - fw * .42 * sc + lean * .45, h - ht * .68 * sc], [fx + lean * sc, h - ht * sc], [fx + fw * .28 * sc + lean * .6, h - ht * .58 * sc], [fx + fw * .95 * sc, h - ht * .27 * sc], [fx + fw * sc, h]], 7);
+      for (const [sc, ink, al] of [[1, INK.red, .84], [.66, INK.amber, .92], [.34, '250,216,128', .9]]) for (let i = 0; i < n; i++) {
+        const fx = w * (i + .5) / n, fl = .86 + .1 * Math.sin(t * 4.1 + i * 1.7) + .06 * Math.sin(t * 6.3 + i * 2.9), ht = h * HT[i] * fl * g, fw = w / n * .8, lean = (w * .045 + Math.sin(t * 3.1 + i * 1.3) * fw * .2) * HT[i];
+        c.fillStyle = `rgba(${ink},${(al * g).toFixed(3)})`; COL.path(c, tongue(fx, fw, ht, lean, sc)); c.fill();
       }
     } else if (kind === 'smoke') {
       const t = s?.t ?? 0;

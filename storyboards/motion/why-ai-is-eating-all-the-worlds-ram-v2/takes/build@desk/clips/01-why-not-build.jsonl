@@ -1,7 +1,7 @@
 {"id":"camera-orbit-k1","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,0,0,90,2552.1,20]],[0.428351,[0,0,0,0,90,2552.1,20]],[0.459342,[-180,0,-20,0,90,2150,20],"eio"],[0.472212,[-180,0,-20,0,90,2150,20]],[0.48082,[0,0,0,0,90,2552.1,20],"eio"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
-{"id":"oven1-draw-k2","target":"oven1","verb":"keys","channel":"draw","keys":[[0,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
-{"id":"oven2-draw-k3","target":"oven2","verb":"keys","channel":"draw","keys":[[0,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
-{"id":"oven3-draw-k4","target":"oven3","verb":"keys","channel":"draw","keys":[[0,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"oven1-draw-k2","target":"oven1","verb":"keys","channel":"draw","keys":[[0,0],[0.000861,0],[0.008609,1,"eio"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"oven2-draw-k3","target":"oven2","verb":"keys","channel":"draw","keys":[[0,0],[0.000861,0],[0.008609,1,"eio"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"oven3-draw-k4","target":"oven3","verb":"keys","channel":"draw","keys":[[0,0],[0.000861,0],[0.008609,1,"eio"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
 {"id":"t0-draw-k5","target":"t0","verb":"keys","channel":"draw","keys":[[0,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
 {"id":"t0-fill-k6","target":"t0","verb":"keys","channel":"fill","keys":[[0,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
 {"id":"t0-lab-k7","target":"t0","verb":"keys","channel":"lab","keys":[[0,0]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
@@ -345,3 +345,15 @@
 {"id":"lesson-draw","target":"lesson","verb":"keys","channel":"draw","keys":[[0,0],[0.900451,0],[0.911642,1,"linear"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
 {"id":"cheap-i","target":"cheap","verb":"keys","channel":"i","keys":[[0,0],[0.937468,0],[0.944355,1,"linear"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
 {"id":"dear-i","target":"dear","verb":"keys","channel":"i","keys":[[0,0],[0.981371,0],[0.988258,1,"linear"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"oven1-ata-r3","target":"oven1","verb":"keys","channel":"at.a","keys":[[0,0],[0.000861,0],[0.000947,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"oven2-ata-r3","target":"oven2","verb":"keys","channel":"at.a","keys":[[0,0],[0.000861,0],[0.000947,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"oven3-ata-r3","target":"oven3","verb":"keys","channel":"at.a","keys":[[0,0],[0.000861,0],[0.000947,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-samsung-ata-r3","target":"logo-samsung","verb":"keys","channel":"at.a","keys":[[0,0],[0.002066,0],[0.002152,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-samsung-atz-r3","target":"logo-samsung","verb":"keys","channel":"at.z","keys":[[0,-904],[0.002152,-904],[0.006198,-299.2,"eout"],[0.007317,-304,"eio"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-samsung-atrot-r3","target":"logo-samsung","verb":"keys","channel":"at.rot","keys":[[0,0.030000000000000002],[0.002152,0.030000000000000002],[0.007317,-0.02,"eout"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-hynix-ata-r3","target":"logo-hynix","verb":"keys","channel":"at.a","keys":[[0,0],[0.002755,0],[0.002841,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-hynix-atz-r3","target":"logo-hynix","verb":"keys","channel":"at.z","keys":[[0,-904],[0.002841,-904],[0.006887,-299.2,"eout"],[0.008006,-304,"eio"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-hynix-atrot-r3","target":"logo-hynix","verb":"keys","channel":"at.rot","keys":[[0,0.065],[0.002841,0.065],[0.008006,0.015,"eout"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-micron-ata-r3","target":"logo-micron","verb":"keys","channel":"at.a","keys":[[0,0],[0.003443,0],[0.003529,1]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-micron-atz-r3","target":"logo-micron","verb":"keys","channel":"at.z","keys":[[0,-904],[0.003529,-904],[0.007575,-299.2,"eout"],[0.008695,-304,"eio"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}
+{"id":"logo-micron-atrot-r3","target":"logo-micron","verb":"keys","channel":"at.rot","keys":[[0,0.04],[0.003529,0.04],[0.008695,-0.01,"eout"]],"start":{"at":0},"length":116.164,"by":"hand","moment":"at-0"}

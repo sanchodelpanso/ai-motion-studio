@@ -5790,9 +5790,69 @@
           "at": 1794949375469,
           "reply": "Done: the kit floated too low for its tilt, so its near stick sank through the desk and the two read as one piece. It now floats clear of the desk: both sticks show whole and apart, here beside Crucial and at window 1. I read \"goes beyond screen\" as the stick cutting through the desk; if you meant the kit sliding in from the left edge, say so."
         }
+      },
+      {
+        "id": "mwl6jmanf545",
+        "n": 184,
+        "start": 6,
+        "end": 6.042,
+        "text": "overlap\n[Area: x 52–87%, y 40–77% of the frame; frame 144 at 24 fps; covers mobo \"mobo\", flaptag \"tag\", chalk \"x4\", stream \"stream\", note \"ask\"; take price@desk]",
+        "at": 1794949427615,
+        "done": {
+          "at": 1794950839123,
+          "reply": "Done: the price tag lies clear of the motherboard, nearer the camera, its cord still tied to the kit."
+        }
+      },
+      {
+        "id": "mwl6k81ph68j",
+        "n": 185,
+        "start": 21.5,
+        "end": 21.542,
+        "text": "ajdujst flames better\n[Area: x 40–57%, y 21–29% of the frame; frame 516 at 24 fps; covers chalk \"facP\", chalk \"fire\"; take price@desk]",
+        "at": 1794949455805,
+        "done": {
+          "at": 1794950839123,
+          "reply": "Done: the fire is one body now: tongues of unequal height that overlap at the foot and lean, red with amber and a pale core, sitting on the roof. Before it was six equal spikes."
+        }
+      },
+      {
+        "id": "mwl6kmdgz9jt",
+        "n": 186,
+        "start": 22.167,
+        "end": 22.208,
+        "text": "draw mine better\n[Area: x 66–87%, y 18–46% of the frame; frame 532 at 24 fps; covers chalk \"facD\", chalk \"mine\", stamp \"closed\"; take price@desk]",
+        "at": 1794949474372,
+        "done": {
+          "at": 1794950839123,
+          "reply": "Done: the mine is a two-peaked mountain with a timber-framed mouth (posts and a lintel beam), dark inside, rails with sleepers running out and an ore cart beside them; the planks cross the mouth when it closes."
+        }
+      },
+      {
+        "id": "mwl6kzn0uzb5",
+        "n": 187,
+        "start": 26.417,
+        "end": 26.458,
+        "text": "could we make it more informative chart\n[Area: x 60–99%, y 46–96% of the frame; frame 634 at 24 fps; covers clipping \"clip\"; take price@desk]",
+        "at": 1794949491564,
+        "done": {
+          "at": 1794950839123,
+          "reply": "Done: the chart has values on its axis (an index, 2016 = 100), every second year marked, what is counted in its title, and the rise named at its end: \"5 × as many as 2016\". The numbers are illustrative."
+        }
+      },
+      {
+        "id": "mwl6n3gm3gas",
+        "n": 188,
+        "start": 194.125,
+        "end": 194.167,
+        "text": "why we still have this 3 companies, its no longer needed for viewer, plus we could not clearly fir buyer window, fix this scene composition\n[Area: x 43–91%, y 12–38% of the frame; frame 4659 at 24 fps; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\", chalk \"y2026\", chalk \"short\", chalk \"pc\", chalk \"key-blue\", chalk \"key-coral\"; take auction@desk]",
+        "at": 1794949589830,
+        "done": {
+          "at": 1794950839123,
+          "reply": "Done: the board slides to the middle, the three ovens and the company cards go, the trays are ringed alone and then rise to the top, and the two windows stand large in the middle, each with its own tag outside the board on its own side. The ovens and cards also stay off through the rest of chapter 4 and chapters 5 and 6, and are drawn back as chapter 7 asks why nobody builds more ovens."
+        }
       }
     ],
-    "lastNote": 183
+    "lastNote": 188
   },
   "review": {
     "findings": [],

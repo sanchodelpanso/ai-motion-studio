@@ -375,3 +375,18 @@ Applied by hand to the takes as they stand in the project (the review loop had c
 - **World map (175):** the nine small ovens stand on every continent, in a heavier line. This is the creator's call against the real places (memory is made in East Asia and the US); the card is still titled "memory factories, 2026".
 - **The kit in chapter 4 (183):** it floated 5 mm up on a 0.3 tilt, so its near stick sank through the desk and the two read as one; float 16 clears it.
 - **Found on the way:** under the tilted camera the board's trays and ovens showed through the dark sheet beside the chip; they are hidden while the sheet covers the board.
+
+## Review 3 (2026-11-17, night): composition, and notes 184–188
+
+The creator: "why u dont look on frames of scenes from composition perspective": things without enough room, or something unneeded in the middle of the frame with the subject at the bottom; and twice, that the three makers' ovens stay on later scenes where they have no value for the viewer. Applied by `scripts/ram2-review3.mjs` (patches the takes as they stand, safe to run again) and by hand in `parts/chalk` and `parts/clipping`.
+
+The rule each scene is now held to: what the sentence is about is the largest thing and sits in the middle; what the viewer already understood and the sentence does not use is cleared, even when it is part of the lasting board; nothing is squeezed against an edge.
+
+- **The ovens and logo cards:** off the board from two-windows to the end of chapter 6. They are drawn back as chapter 7 opens ("why isn't everyone building new ovens"), and stay for chapter 8.
+- **two-windows (188):** the board slides to the middle of the frame; the trays are ringed alone ("your trays"), then rise to its top; the two windows stand large in the middle, the buyer and the kit in the first, the six logos and the contracts in the second; THIS BUYER / 1 KIT / EVERY 5 YRS hangs left of the board, CUSTOMERS 14 right of it; SOLD OUT THROUGH 2029 under the tray row; NOT ENOUGH FOR BOTH across the middle once the windows are gone.
+- **the-trays-move:** AI CUSTOMERS and LEFT FOR YOU: 2 OF 10 are chalk on the top of the board, no longer marker notes under its foot.
+- **same-trays:** the two coin stacks (a year ago, now), ×5 and the dotted trail of money stand large across the top of the board. **other-side:** the years as a long line across the top with a stack for each maker; the 80-cent coin beside them.
+- **fewer-pcs:** Intel's two halves large at the top of the board, its card beside them. **the-crash:** the board leaves; the date, the forecast and the shortfall, then the share chart with Dell and AMD on either side, play in the middle of the frame; the board returns for "hostage to those ten trays" and the fall runs on across it.
+- **Chapter 1 (184–187):** the price tag clear of the motherboard; the fire redrawn as one body of unequal tongues; the mine a two-peaked mountain with a timber mouth, rails and a cart; the chart with values, years and what it counts ("5 × as many as 2016", an illustrative index); the factory row 70 mm lower.
+
+Still weak, not done in this pass: the top of the board is empty for the first 8 s of same-trays and through the-trays-move apart from the two captions; chapter 2's clipping and wafer scenes and chapter 7's Intel history sit in the upper half of the frame; the kit on the first window's counter covers the buyer's shoulders.

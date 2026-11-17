@@ -67,7 +67,14 @@ function build(p) {
     } else {
       // axes and years
       c.strokeStyle = 'rgba(40,34,28,.7)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(L, T - 6); c.lineTo(L, T + ph); c.lineTo(L + pw + 6, T + ph); c.stroke();
-      c.strokeStyle = 'rgba(40,34,28,.12)'; c.lineWidth = .7; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(L, T + ph * i / 4); c.lineTo(L + pw, T + ph * i / 4); c.stroke(); }
+      // (review 3: "could we make it more informative chart") params.yticks [[height 0 → 1, label]]: a value at the axis and
+      // a rule across at each; params.unit: what the values are, small over the axis; params.xticks 1: a tick at each year
+      const yt = Array.isArray(p.yticks) && p.yticks.length ? p.yticks : null, tpx = Number(p.labelPx) || Math.min(D * .05, 14);
+      c.strokeStyle = 'rgba(40,34,28,.14)'; c.lineWidth = .7;
+      if (yt) for (const [v, lab] of yt) { const y = T + (1 - Number(v)) * ph; c.beginPath(); c.moveTo(L, y); c.lineTo(L + pw, y); c.stroke(); DS.text(c, String(lab), L - 7, y + tpx * .36, tpx, { face: 'numeral', col: '#3a342e', align: 'right' }); }
+      else for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(L, T + ph * i / 4); c.lineTo(L + pw, T + ph * i / 4); c.stroke(); }
+      if (p.unit) DS.text(c, String(p.unit), L - 2, T - 12, tpx * .92, { face: 'label', col: '#3a342e' });
+      if (Number(p.xticks)) { c.strokeStyle = 'rgba(40,34,28,.7)'; c.lineWidth = 1; for (const [x] of (Array.isArray(p.years) ? p.years : [])) { c.beginPath(); c.moveTo(L + Number(x) * pw, T + ph); c.lineTo(L + Number(x) * pw, T + ph + 5); c.stroke(); } }
       for (const [x, lab] of (Array.isArray(p.years) ? p.years : [])) DS.text(c, String(lab), L + Number(x) * pw, T + ph + Math.min(D * .075, 20) + Math.max(0, (Number(p.labelPx) || 0) - 14) * .8, Number(p.labelPx) || Math.min(D * .05, 14), { face: 'label', col: '#3a342e', align: 'center' });
       // the pencil guess, dashed graphite, then rubbed out to a smudge
       const gk = s?.g ?? 0, rub = s?.r ?? 0;
@@ -86,7 +93,9 @@ function build(p) {
       const dk = s?.d ?? 0, end = line[line.length - 1];
       if (dk > 0) { c.fillStyle = COL.ink; c.beginPath(); c.arc(end[0], end[1], 4.2 * Math.min(1, dk * 1.6), 0, 6.283); c.fill(); if (p.mark && dk > .4) { const mpx = Number(p.markPx) || Math.min(D * .06, 17), mcol = p.markCol === 'red' ? COL.red : COL.ink;
         // (review 4) params.markBelow: the label set under the last point, right-aligned to it, clear of the line above
-        if (p.markBelow) DS.text(c, String(p.mark), end[0] + 6, end[1] + mpx * 1.15, mpx, { face: 'numeral', col: mcol, align: 'right' });
+        // (review 3) params.markLeft: the label left of the last point and above the line that climbs to it
+        if (p.markLeft) DS.text(c, String(p.mark), end[0] - 12, end[1] - 4, mpx, { face: 'numeral', col: mcol, align: 'right' });
+        else if (p.markBelow) DS.text(c, String(p.mark), end[0] + 6, end[1] + mpx * 1.15, mpx, { face: 'numeral', col: mcol, align: 'right' });
         else DS.text(c, String(p.mark), end[0], end[1] - 13, mpx, { face: 'numeral', col: mcol, align: 'center' }); } }
     }
     // (review 3) the source note at the axis labels' ink and near their size: at 9 mm, pale, it read as noise at video size

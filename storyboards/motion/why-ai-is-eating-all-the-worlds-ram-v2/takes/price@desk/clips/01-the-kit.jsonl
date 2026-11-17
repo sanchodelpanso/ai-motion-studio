@@ -4,8 +4,8 @@
 {"id":"gb-write-k4","target":"gb","verb":"keys","channel":"write","keys":[[0,0],[0.049809,0],[0.086175,1,"linear"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"gb-ata-k5","target":"gb","verb":"keys","channel":"at.a","keys":[[0,1],[0.139738,1],[0.154878,0,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"tag-ata-k6","target":"tag","verb":"keys","channel":"at.a","keys":[[0,0],[0.088415,0],[0.088718,1]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
-{"id":"tag-atx-k7","target":"tag","verb":"keys","channel":"at.x","keys":[[0,175],[0.088718,175],[0.107612,175,"eout"],[0.112941,175,"eio"],[0.4678,175],[0.5026,-470,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
-{"id":"tag-atz-k8","target":"tag","verb":"keys","channel":"at.z","keys":[[0,1105],[0.088718,1105],[0.107612,196.2,"eout"],[0.112941,205,"eio"],[0.4678,205],[0.5026,236,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
+{"id":"tag-atx-k7","target":"tag","verb":"keys","channel":"at.x","keys":[[0,250],[0.088718,250],[0.107612,250,"eout"],[0.112941,250,"eio"],[0.467813,250],[0.502604,-470,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
+{"id":"tag-atz-k8","target":"tag","verb":"keys","channel":"at.z","keys":[[0,1105],[0.088718,1105],[0.107612,309.2,"eout"],[0.112941,318,"eio"],[0.467813,318],[0.502604,236,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"tag-atrot-k9","target":"tag","verb":"keys","channel":"at.rot","keys":[[0,0.085],[0.088718,0.085],[0.112941,0.035,"eout"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"tag-i-k10","target":"tag","verb":"keys","channel":"i","keys":[[0,0],[0.216557,0],[0.24835,1,"linear"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"tag-under-k11","target":"tag","verb":"keys","channel":"under","keys":[[0,0],[0.304336,0],[0.324017,1,"eout"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
@@ -32,9 +32,9 @@
 {"id":"stream-go-k34","target":"stream","verb":"keys","channel":"go","keys":[[0,0],[0.707564,0],[1,11.107,"linear"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"clip-ata-k35","target":"clip","verb":"keys","channel":"at.a","keys":[[0,0],[0.671441,0],[0.671743,1]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"clip-atx-k36","target":"clip","verb":"keys","channel":"at.x","keys":[[0,1778],[0.671743,1778],[0.690638,469.2,"eout"],[0.695967,478,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
-{"id":"clip-atz-k37","target":"clip","verb":"keys","channel":"at.z","keys":[[0,196],[0.671743,196],[0.690638,196,"eout"],[0.695967,196,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
+{"id":"clip-atz-k37","target":"clip","verb":"keys","channel":"at.z","keys":[[0,222]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"clip-atrot-k38","target":"clip","verb":"keys","channel":"at.rot","keys":[[0,0.010000000000000002],[0.671743,0.010000000000000002],[0.695967,-0.04,"eout"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
-{"id":"clip-line-k39","target":"clip","verb":"keys","channel":"line","keys":[[0,0.78],[0.693393,0.78],[0.7267,1,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
+{"id":"clip-line-k39","target":"clip","verb":"keys","channel":"line","keys":[[0,0.879],[0.693393,0.879],[0.7267,1,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"clip-dot-k40","target":"clip","verb":"keys","channel":"dot","keys":[[0,0],[0.720644,0],[0.735784,1,"eout"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"ask-write-k41","target":"ask","verb":"keys","channel":"write","keys":[[0,0],[0.818052,0],[0.850845,1,"linear"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
 {"id":"facD-draw-k42","target":"facD","verb":"keys","channel":"draw","keys":[[0,0],[0.905347,0],[0.95985,1,"eio"]],"start":{"at":0},"length":33.026,"by":"hand","moment":"at-0"}
