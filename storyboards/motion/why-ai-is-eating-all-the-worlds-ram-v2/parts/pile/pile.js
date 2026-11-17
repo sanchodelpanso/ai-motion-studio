@@ -20,5 +20,10 @@ function build(p) {
 }
 function update(o, p, ch) {
   const n = Math.max(0, Number(ch.n) || 0);
-  o.userData.k.sheets.forEach((q, i) => { const f = Math.max(0, Math.min(1, n - i)); q.s.visible = f > 0; q.s.position.x = q.x - (1 - f) * (1 - f) * 260; q.s.position.z = q.z - (1 - f) * 90; });
+  // (review 3) the next sheet arrives: it drops in from above the pile, growing from small, and settles on it (it used
+  // to slide in whole from 260 units to the left, over whatever stood there)
+  o.userData.k.sheets.forEach((q, i) => {
+    const f = Math.max(0, Math.min(1, n - i)), e = 1 - (1 - f) * (1 - f);
+    q.s.visible = f > 0; q.s.position.x = q.x; q.s.position.z = q.z - (1 - e) * 46; q.s.scale.setScalar(.3 + .7 * e);
+  });
 }

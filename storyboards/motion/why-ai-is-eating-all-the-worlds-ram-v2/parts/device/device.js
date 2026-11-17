@@ -26,7 +26,7 @@ function build(p) {
     return k;
   };
   const matte = (c, rough = .66) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: .05 });
-  let cover = null, coverRest = null, coverOpen = null;
+  let cover = null, coverRest = null, coverOpen = null, cpuCard = null;
   const id = String(p.logo || ''), cpuId = String(p.cpu || '');
   const logoPrint = (w, d, tint) => { const m = DS.print(w, d, (c, cw, cd) => { DS.logo(c, id, 0, 0, cw, cd, tint ? { tint } : undefined); }, { ppu: 12, state: { r: '' } }); m.userData.logoId = id; return m; };
   const prints = [];
@@ -34,17 +34,21 @@ function build(p) {
     // (2026-11-16, sheet B2's laptop, "as close to image as possible") a light silver aluminium wedge; its lid open past
     // upright, the inner face all black glass; on the deck black keys standing in their well and a wide trackpad. The
     // deck is what lifts off to show the memory (and the processor, params.cpu) on the board beneath.
-    const W = 300, D = 210, T0 = 7, alu = new THREE.MeshStandardMaterial({ color: '#d4d3d0', metalness: .8, roughness: .34 }); alu.userData.env = 1.3;
+    const W = 300, D = 210, T0 = 7, alu = new THREE.MeshStandardMaterial({ color: '#b9b8b5', metalness: .45, roughness: .5 }); alu.userData.env = .55; // (v3: duller, so the base keeps a grey ramp and an edge instead of blowing out white)
     const base = DS.rbox(W, T0, D, alu, { r: 12, bevel: 1.6 }); g.add(base);
     const board = DS.box(W * .86, 1.6, D * .7, 'board', { bevel: .3 }); board.position.set(0, T0, -10); g.add(board);
-    for (let i = 0; i < 2; i++) { const c = add(chipGlow(36, 16)); c.position.set(-60 + i * 44, T0 + 1.6, -40); g.add(c); }
-    if (cpuId) { const cpu = DS.box(44, 3, 44, 'alu', { bevel: .6 }); cpu.position.set(60, T0 + 1.6, -30); g.add(cpu); const lp = DS.print(36, 20, (c, cw, cd) => DS.logo(c, cpuId, 0, 0, cw, cd, { tint: '#3e4248' }), { ppu: 14, state: { r: '' } }); lp.userData.logoId = cpuId; lp.position.set(60, T0 + 4.7, -30); g.add(lp); prints.push(lp); }
+    // (review: the bare chips under a wide cobalt halo read as a blurred blue bar) two memory sockets as the phone's, each a
+    // dark well with its chip and a thin cobalt rim, and MEMORY printed under them in chalk
+    for (let i = 0; i < 2; i++) { const k = socket(40, 20); k.position.set(-78 + i * 54, T0 + 1.6, -46); g.add(k); }
+    const memLab = DS.print(96, 12, (c, cw, cd) => DS.text(c, 'MEMORY', cw / 2 - DS.textWidth('MEMORY', cd * .8, { face: 'strong' }) / 2, cd * .82, cd * .8, { face: 'strong', col: COL.chalk }), { ppu: 10, lit: false }); memLab.position.set(-51, T0 + 1.9, -22); g.add(memLab);
+    // (review) the processor's maker as the desk's logo cards draw it: a cream paper card with the real logo, its own soft shadow
+    if (cpuId) { const cpu = DS.box(44, 3, 44, 'alu', { bevel: .6 }); cpu.position.set(60, T0 + 1.6, -36); g.add(cpu); const lc = VOX.piece(50, 22, (c, w, h) => { c.fillStyle = COL.card; c.fillRect(0, 0, w, h); VOX.grain(c, w, h, 41, .04); DS.logo(c, cpuId, w * .12, h * .18, w * .76, h * .64); }, { color: COL.card, ppu: 10, lift: 1.2, state: { ready: DS.ready(cpuId) } }); lc.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; }); lc.position.set(60, T0 + 4.8, -36); lc.rotation.y = .04; g.add(lc); cpuCard = lc; }
     const deckY = T0 + 3.6, lid = new THREE.Group(); lid.position.set(0, deckY + 4, -D / 2 + 3); lid.rotation.x = -(1.95 - Math.PI / 2); g.add(lid);
     const panel = DS.rbox(W, 5, D, alu, { r: 12, bevel: 1.4 }); panel.rotation.x = Math.PI / 2; panel.position.set(0, D / 2, 0); lid.add(panel);
     const glassM = new THREE.MeshStandardMaterial({ color: '#0c0d0f', roughness: .32, metalness: .2 }); glassM.userData.env = .45; // (v2: a softer screen; the glossy one blew out under this desk's light)
     const face = new THREE.Mesh(new THREE.ShapeGeometry(DS.rshape(W - 6, D - 6, 9)), glassM); face.position.set(0, D / 2, 5.15); lid.add(face);
     const scrM = new THREE.MeshStandardMaterial({ color: '#131519', roughness: .38, metalness: .1 }); scrM.userData.env = .4; const scr = new THREE.Mesh(new THREE.PlaneGeometry(W - 22, D - 26), scrM); scr.position.set(0, D / 2 + 2, 5.25); lid.add(scr);
-    cover = new THREE.Group(); coverRest = [0, deckY, 0, 0]; coverOpen = [W * .62 + 30, 0, 40, .3]; g.add(cover);
+    cover = new THREE.Group(); coverRest = [0, deckY, 0, 0]; coverOpen = Number(p.beside) ? [W + 24, 0, 30, .08] : [W * .62 + 30, 0, 40, .3]; g.add(cover); // (review) params.beside: set down clear of the base, beside it and square to it, not slid under its corner
     const deck = DS.rbox(W * .99, 4, D * .98, alu, { r: 11, bevel: 1.2 }); cover.add(deck);
     // the keys' well, a dark tray under the keys, and the keys themselves (rows as a MacBook's: a short function row,
     // four rows, a bottom row with the space bar)
@@ -138,12 +142,16 @@ function build(p) {
     cover = DS.box(220, 22, 104, 'graphite.700', { bevel: 2 }); coverRest = [-10, 2, 0, 0]; coverOpen = [0, 0, 150, .2]; g.add(cover);
   }
   if (id) { const lp = logoPrint(60, 22, kind === 'xbox' ? '#e9e9e9' : null); lp.position.set(0, .5, kind === 'laptop' ? 140 : kind === 'console' ? 90 : kind === 'phone' ? 110 : kind === 'xbox' ? 110 : 90); g.add(lp); prints.push(lp); }
-  o.userData.k = { cover, coverRest, coverOpen, glows, prints };
+  // (v3) a cover other than the laptop's keyboard deck is lifted off and away as it opens, not left lying on the desk
+  // as a loose dark slab
+  o.userData.k = { cover, coverRest, coverOpen, glows, prints, cpuCard, away: kind !== 'laptop' };
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, open = DS.ease.inOut(DS.clamp01(ch.open ?? 0)), glow = DS.clamp01(ch.glow ?? 0);
   for (const pr of k.prints) DS.reprint(pr, { r: DS.ready(pr.userData.logoId) });
-  if (k.cover) { const a = k.coverRest, b = k.coverOpen; k.cover.position.set(a[0] + (b[0] - a[0]) * open, a[1] + (b[1] - a[1]) * open + Math.sin(Math.PI * open) * 40, a[2] + (b[2] - a[2]) * open); k.cover.rotation.set(0, (a[3] + (b[3] - a[3]) * open), 0); }
+  if (k.cover) { const a = k.coverRest, b = k.coverOpen; k.cover.position.set(a[0] + (b[0] - a[0]) * open, a[1] + (b[1] - a[1]) * open + Math.sin(Math.PI * open) * 40, a[2] + (b[2] - a[2]) * open); k.cover.rotation.set(0, (a[3] + (b[3] - a[3]) * open), 0);
+    if (k.away) { const sc = 1 - DS.clamp01((open - .2) / .7); k.cover.scale.setScalar(Math.max(.001, sc)); k.cover.visible = sc > .01; } }
   for (const m of k.glows) m.opacity = glow * .7;
+  if (k.cpuCard?.userData.print) { try { DS.reprint(k.cpuCard.userData.print, { ready: DS.ready(String(p.cpu || '')) }); } catch (e) { globalThis.__devErr = String(e); } }
 }

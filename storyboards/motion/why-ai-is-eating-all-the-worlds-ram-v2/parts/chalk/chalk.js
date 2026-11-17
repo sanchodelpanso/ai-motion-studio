@@ -8,7 +8,7 @@
 // a flow's packets, a swarm's gathering, a half disc's sizes, a timeline's marks, a coin's share, a chat's words).
 // Kinds: oven tray phone laptop console car server rack chat chip box path paths text sheets flow swarm block cross
 // arrow bars halves coin coins window pc timeline stack person forecast.
-const FILL = { cobalt: [86, 103, 154], coral: [192, 106, 85], gold: [201, 162, 94] };
+const FILL = { cobalt: [86, 103, 154], coral: [192, 106, 85], gold: [201, 162, 94], chalk: [226, 221, 210] }; // (review 4) chalk: a neutral fill, for what is neither AI's nor consumers'
 const INK = { chalk: '241,236,226', cobalt: '120,140,196', coral: '214,124,100', red: '226,92,70', gold: '214,180,112', pencil: '52,47,42', ink: '28,24,21', amber: '226,150,62' };
 // (2026-11-17, review 1) kinds drawn in clean ink or pencil on the desk (col ink | pencil), not chalk
 const CLEAN = ['pencil', 'ink'];
@@ -83,7 +83,9 @@ function icon(kind, w, h, p) {
     for (let i = 0; i <= n; i++) { const a = Math.PI / 2 + i / n * Math.PI * 2, k = i === 0 || i === n ? .93 : 1; out.push([cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k]); }
     S.push(out);
   } else if (kind === 'block') S.push(R(0, 0, w, h, Math.min(5, w * .08)));
-  else if (kind === 'phone') { const x = w * .3, bw = w * .4; S.push(R(x, 0, bw, h, bw * .16)); S.push(R(x + bw * .12, h * .1, bw * .76, h * .76, 2)); S.push([[x + bw * .4, h * .05], [x + bw * .6, h * .05]]); S.push(C(x + bw / 2, h * .93, h * .025, 10)); }
+  // (review 2: "closer to iphone as its most recognizable") an all-screen phone: a rounded slab about 1 : 2, the pill at the
+  // top of its screen, the bar at its foot, its side buttons; no inner screen frame and no round button
+  else if (kind === 'phone') { const bw = Math.min(w * .58, h * .5), x = (w - bw) / 2; S.push(R(x, 0, bw, h, bw * .2, 7)); S.push(R(x + bw * .31, h * .055, bw * .38, h * .04, h * .02)); S.push([[x + bw * .32, h * .945], [x + bw * .68, h * .945]]); S.push([[x + bw + 2.4, h * .26], [x + bw + 2.4, h * .4]]); S.push([[x - 2.4, h * .2], [x - 2.4, h * .27]], [[x - 2.4, h * .31], [x - 2.4, h * .43]]); }
   else if (kind === 'laptop') { S.push(R(w * .16, 0, w * .68, h * .7, 3)); S.push(R(w * .21, h * .07, w * .58, h * .56, 1.5)); S.push([[w * .03, h], [w * .97, h], [w * .86, h * .72], [w * .14, h * .72], [w * .03, h]]); }
   else if (kind === 'console') {
     S.push(COL.curve([[w * .22, h * .22], [w * .5, h * .2], [w * .78, h * .22], [w * .95, h * .7], [w * .84, h * .95], [w * .68, h * .74], [w * .32, h * .74], [w * .16, h * .95], [w * .05, h * .7], [w * .22, h * .22]], 8));
@@ -101,10 +103,13 @@ function icon(kind, w, h, p) {
   else if (kind === 'box') S.push(R(0, 0, w, h, 4));
   else if (kind === 'sheets') { S.push(R(0, 0, w, h, 2)); for (let y = h * .14; y < h - 2; y += Math.max(4, h / 16)) S.push([[w * .04, y], [w * .96, y]]); }
   else if (kind === 'cross') S.push([[0, 0], [w, h]], [[w, 0], [0, h]]);
-  else if (kind === 'window') { S.push([[0, h], [0, h * .3], ...COL.circle(w / 2, h * .3, w / 2, 16, Math.PI, Math.PI).slice(1), [w, h]]); S.push([[-w * .08, h], [w * 1.08, h]]); S.push([[w * .2, h * .62], [w * .8, h * .62]]); }
+  // (review 2: "revise this window representation, not visually clear") a kiosk window: a striped awning with a scalloped
+  // hem, the opening between two posts, a counter slab and the booth under it; who buys stands in the opening, what
+  // they buy lies on the counter (the arch with a line read as a doorway; a frame over a slanted counter read as a laptop)
+  else if (kind === 'window') { const ah = h * .2, n = 8, x0 = -w * .04, x1 = w * 1.04, sw = (x1 - x0) / n, r = sw / 2; S.push([[x0, ah], [w * .07, 0], [w * .93, 0], [x1, ah]]); for (let k = 0; k < n; k++) S.push(COL.circle(x0 + sw * (k + .5), ah, r, 8, Math.PI, -Math.PI)); for (let k = 1; k < n; k++) S.push([[w * .07 + w * .86 * k / n, 0], [x0 + sw * k, ah]]); S.push([[w * .03, ah + r], [w * .03, h * .7]], [[w * .97, ah + r], [w * .97, h * .7]]); S.push(R(-w * .05, h * .7, w * 1.1, h * .07, 1.5)); S.push([[w * .03, h * .77], [w * .03, h], [w * .97, h], [w * .97, h * .77]]); }
   else if (kind === 'stack') { for (let i = 0; i < 6; i++) S.push(R(0, h - (i + 1) * h / 6.4, w, h / 7.4, 1.5)); }
   else if (kind === 'person') { S.push(C(w / 2, h * .22, h * .17, 20)); S.push(COL.curve([[w * .08, h], [w * .14, h * .62], [w * .5, h * .5], [w * .86, h * .62], [w * .92, h]], 8)); }
-  else if (kind === 'forecast') { S.push(R(0, 0, w, h, 2)); }
+  else if (kind === 'forecast') { S.push(R(0, h * .3, w, h * .42, 2)); }
   return S;
 }
 function build(p) {
@@ -117,6 +122,8 @@ function build(p) {
     const xs = all.flat().map(a => a[0]), zs = all.flat().map(a => a[1]), x0 = Math.min(...xs), z0 = Math.min(...zs);
     w = Math.max(2, Math.max(...xs) - x0); h = Math.max(2, Math.max(...zs) - z0); off = [x0 + w / 2, z0 + h / 2];
     strokes = all.map(q => q.map(([x, z]) => [x - x0, z - z0]));
+    // a timeline's labels sit above and below its line: room for them inside the print, the centre unchanged
+    if (kind === 'timeline') { const tp = (Number(p.tpx) || 14) * 2.6; strokes = strokes.map(q => q.map(([x, z]) => [x + tp, z + tp])); h += tp * 2; w += tp * 2; }
   } else if (!['text', 'swarm', 'bars', 'halves', 'coin', 'coins', 'pc', 'flames', 'smoke', 'fab', 'world'].includes(kind)) strokes = icon(kind, w, h, p);
   const lab = p.label !== undefined && p.label !== '' ? String(p.label) : '', labPx = Number(p.labPx) || Math.min(26, w * .36), top = lab ? labPx * 1.6 : 0;
   const cols = Number(p.cols) || 4, rows = Number(p.rows) || 5, pad = Math.max(4, w * .09), gap = Math.max(1.4, w * .03);
@@ -170,7 +177,8 @@ function build(p) {
       if ((d > .98 || Number(p.packets)) && v1 > 0) {
         const step = Number(p.step) || 26, n = Math.ceil(L / step) + 1, res = COL.resample(pts, 1);
         for (let i = 0; i < n; i++) { const at = ((v1 * step + i * step) % (n * step)); if (at > L) continue; const q = res[Math.min(res.length - 1, Math.round(at))]; const sz = 4 + f * 4;
-          c.fillStyle = rgba(hot > .5 ? 'red' : (p.col && p.col !== 'chalk' ? p.col : 'chalk'), .9 * A * (1 - e)); if (p.col === 'gold') { c.beginPath(); c.arc(q[0], q[1], sz * .75, 0, 6.283); c.fill(); } else c.fillRect(q[0] - sz / 2, q[1] - sz / 2, sz, sz); }
+          c.fillStyle = rgba(hot > .5 ? 'red' : (p.col && p.col !== 'chalk' ? p.col : 'chalk'), .9 * A * (1 - e)); if (Number(p.heads)) { const q2 = res[Math.min(res.length - 1, Math.round(at) + 4)], q1 = res[Math.max(0, Math.round(at) - 4)], an = Math.atan2(q2[1] - q1[1], q2[0] - q1[0]), r = sz * 1.5; c.beginPath(); c.moveTo(q[0] + Math.cos(an) * r, q[1] + Math.sin(an) * r); c.lineTo(q[0] + Math.cos(an + 2.5) * r, q[1] + Math.sin(an + 2.5) * r); c.lineTo(q[0] + Math.cos(an - 2.5) * r, q[1] + Math.sin(an - 2.5) * r); c.closePath(); c.fill(); }
+          else if (p.col === 'gold') { c.beginPath(); c.arc(q[0], q[1], sz * .75, 0, 6.283); c.fill(); } else c.fillRect(q[0] - sz / 2, q[1] - sz / 2, sz, sz); }
       }
     } else if (kind === 'swarm') {
       // many small icons (params.icon) in a grid, drawn one by one (draw), gathering into the middle and shrinking (v1)
@@ -189,14 +197,39 @@ function build(p) {
       vals.forEach((v, i) => { const x = w * .1 + i * bw * 1.6, hh = Math.abs(v) * sc * f, y = v < 0 ? base : base - hh; if (hh > .5) { c.fillStyle = rgba('red', .55 * A); c.fillRect(x, y, bw, hh); c.strokeStyle = rgba('chalk', .9 * A); c.lineWidth = 1.4; c.strokeRect(x, y, bw, hh); } });
     } else if (kind === 'halves') {
       // a disc in two halves (left v1, right v2: each half's radius as a share of the whole), labels under
-      const R = Math.min(w / 2, h) * .48, cx = w / 2, cy = h * .52, ra = Math.max(.02, v1) * R, rb = Math.max(.02, v2) * R;
+      // (review 1) hot merges the two halves into one disc of the same total area: what is left against the dashed whole
+      const R = Math.min(w / 2, h) * .48, cx = w / 2, cy = h * .52, ra0 = Math.max(.02, v1) * R, rb0 = Math.max(.02, v2) * R, net = Number(p.net) || 0, rT = net > 0 ? R * net : Math.sqrt((ra0 * ra0 + rb0 * rb0) / 2), mg = Math.max(0, Math.min(1, (hot - .45) / .55)), ra = ra0 + (rT - ra0) * hot, rb = rb0 + (rT - rb0) * hot;
       const half = (r, a0) => [[cx, cy - r], ...COL.circle(cx, cy, r, 18, a0, Math.PI).slice(1), [cx, cy - r]];
+      // (review 2) params.net: the merged disc's radius as a share of the whole (smaller than the dashed start: the company lost); the halves' colours give way to one chalk disc, the lost ring between it and the dashed start in red
+      // (review 3: a coral ring made coral mean the loss) the merged disc keeps its two halves' colours, only smaller; what
+      // was lost is the neutral dashed ring of the whole round it, no fill
       c.fillStyle = `rgba(${FILL.cobalt.join(',')},${(.85 * A * Math.min(1, d * 1.5)).toFixed(3)})`; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, ra, Math.PI / 2, Math.PI * 1.5); c.fill();
       c.fillStyle = `rgba(${FILL.coral.join(',')},${(.85 * A * Math.min(1, d * 1.5)).toFixed(3)})`; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, rb, -Math.PI / 2, Math.PI / 2); c.fill();
       // (fill: the whole disc as it was, dashed, to measure the halves against)
-      if (f > 0) { c.save(); c.setLineDash([6, 5]); c.strokeStyle = rgba('chalk', .7 * f * A); c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.stroke(); c.restore(); }
-      line([half(ra, Math.PI / 2), half(rb, -Math.PI / 2)]);
-      if (d > .8) { const px = Math.min(16, h * .1); c.save(); c.globalAlpha = A; DS.text(c, String(p.textA ?? 'PCs'), cx - R * .5, cy + R + px * 1.6, px, { font: 'hand', face: 'strong', col: rgba('chalk', .95), align: 'center' }); DS.text(c, String(p.textB ?? 'DATA CENTRES'), cx + R * .55, cy + R + px * 1.6, px, { font: 'hand', face: 'strong', col: rgba('chalk', .95), align: 'center' }); c.restore(); }
+      if (f > 0) { c.save(); c.setLineDash([6, 5]); c.strokeStyle = rgba('chalk', Math.min(1, .7 * f + .6 * hot) * A); c.lineWidth = 1.6 + 1.2 * hot; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.stroke(); c.restore(); }
+      line([half(ra, Math.PI / 2), half(rb, -Math.PI / 2)], { alpha: dim });
+      // (review 1) one label per half, each set on its own side of the split in its half's colour (they overprinted)
+      // (review 3) the captions half as large again, in cream chalk; each half's meaning kept in a small dot of its colour
+      if (d > .8) { const px = Math.min(24, h * .15), ly = cy + R * 1.12 + px * 1.3, fnt = { font: 'hand', face: 'strong' }, dot = (x, cc, a) => { c.fillStyle = `rgba(${cc.join(',')},${a})`; c.beginPath(); c.arc(x, ly - px * .34, px * .22, 0, 6.283); c.fill(); };
+        c.save(); c.globalAlpha = A * Math.min(1, (d - .8) * 5);
+        if (mg > .5) DS.text(c, String(p.textNet ?? 'NET: SMALLER'), cx, ly, px, { ...fnt, col: rgba('chalk', (mg - .5) * 2), align: 'center' });
+        c.globalAlpha *= Math.max(0, 1 - mg * 2);
+        { const ta = String(p.textA ?? 'PCs'), tw = DS.textWidth(ta, px, fnt); DS.text(c, ta, cx - 10, ly, px, { ...fnt, col: rgba('chalk', 1), align: 'right' }); dot(cx - 10 - tw - px * .4, FILL.cobalt, 1); }
+        { const tb = String(p.textB ?? 'DATA CENTRES'), x0 = cx + 10 + px * .55, room = w + M - x0 - 4, tw = DS.textWidth(tb, px, fnt), pb = Math.min(px, px * room / Math.max(1, tw)); dot(cx + 10 + px * .2, FILL.coral, 1); DS.text(c, tb, x0, ly, pb, { ...fnt, col: rgba('chalk', 1), align: 'left' }); }
+        c.restore(); }
+      // "½" on each half while the split is even; then an arrow in each: down where it shrank, up where it grew
+      if (d > .9) {
+        const fade = Math.min(1, (d - .9) * 10) * A * (1 - mg), mark = (r, side, v) => {
+          const mx = cx + side * r * .5, half = Math.max(0, 1 - Math.abs(v - 1) / .1), dv = Math.max(0, Math.min(1, (Math.abs(v - 1) - .03) / .08)), up = v > 1;
+          if (half > 0) DS.text(c, '1/2', mx, cy + Math.min(9, r * .2), Math.min(24, r * .4), { font: 'hand', face: 'strong', col: rgba('chalk', .95 * half * fade), align: 'center' });
+          if (dv > 0) { const L2 = Math.max(9, Math.min(22, r * .42)), y0 = up ? cy + L2 : cy - L2, y1 = up ? cy - L2 : cy + L2, hd = L2 * .55, dir = up ? 1 : -1;
+            c.save(); c.strokeStyle = rgba('chalk', .95 * dv * fade); c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round';
+            c.beginPath(); c.moveTo(mx, y0); c.lineTo(mx, y1); c.moveTo(mx - hd, y1 + dir * hd); c.lineTo(mx, y1); c.lineTo(mx + hd, y1 + dir * hd); c.stroke(); c.restore(); }
+        };
+        mark(ra, -1, v1); mark(rb, 1, v2);
+        // (review 2) the net mark: one red arrow down in the merged disc
+        if (mg > 0) { const L2 = Math.max(10, Math.min(24, ra * .45)), hd = L2 * .55; c.save(); c.strokeStyle = rgba('chalk', .95 * mg * Math.min(1, (d - .9) * 10) * A); c.lineWidth = 3.6; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(cx, cy - L2); c.lineTo(cx, cy + L2); c.moveTo(cx - hd, cy + L2 - hd); c.lineTo(cx, cy + L2); c.lineTo(cx + hd, cy + L2 - hd); c.stroke(); c.restore(); }
+      }
     } else if (kind === 'coin') {
       // one large coin, v1 of it filled (a wedge from the top, clockwise)
       const R = Math.min(w, h) * .46, cx = w / 2, cy = h / 2;
@@ -209,27 +242,38 @@ function build(p) {
     } else if (kind === 'pc') {
       // a tower and its memory: a bar of cells, v1 of them lit
       line(icon('pc', w * .5, h, p));
-      const n = 20, bx = w * .58, bw = w * .38, cellH = h / n;
-      c.strokeStyle = rgba('chalk', .9 * A * Math.min(1, d * 1.4)); c.lineWidth = 1.4; c.strokeRect(bx, 0, bw, h);
-      for (let i = 0; i < n; i++) { const lit = Math.max(0, Math.min(1, v1 * n - i)); const y = h - (i + 1) * cellH; if (lit > 0) { c.fillStyle = `rgba(${FILL.cobalt.join(',')},${(.95 * lit * A).toFixed(3)})`; c.fillRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); } else if (d > .5) { c.strokeStyle = rgba('chalk', .18 * A); c.lineWidth = .6; c.strokeRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); } }
+      const n = 20, bx = w * .58, bw = w * .38, bh = h - 30, cellH = bh / n;
+      c.strokeStyle = rgba('chalk', .9 * A * Math.min(1, d * 1.4)); c.lineWidth = 1.4; c.strokeRect(bx, 0, bw, bh);
+      for (let i = 0; i < n; i++) { const lit = Math.max(0, Math.min(1, v1 * n - i)); const y = bh - (i + 1) * cellH; if (lit > 0) { c.fillStyle = `rgba(${FILL.cobalt.join(',')},${(.95 * lit * A).toFixed(3)})`; c.fillRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); }
+        // (review 1: "5% of the time" read as full) the memory not in use is there but idle: grey cells, the waste
+        if (lit < 1 && d > .5) { const g = Math.min(1, (d - .5) * 2) * (1 - lit); c.fillStyle = rgba('pencil', .22 * A * g); c.fillRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); c.strokeStyle = rgba(col, .35 * A * g); c.lineWidth = .6; c.strokeRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); } }
+      if (d > .7) COL.hand(c, ['RAM'], bx + bw / 2, h - 4, 22, (d - .7) / .3, { align: 'center', col: rgba(col, A) });
     } else if (kind === 'timeline') {
       // an axis (params.pts), ticks with labels (params.ticks [[0 → 1, label]]), marks moving on it (params.marks
       // [[label, colour]]: v1 the first one's place, v2 the second's)
       const pts = strokes[0]; line([pts]);
       const at = (u) => { const r = COL.cut(pts, u * COL.len(pts)); return r[r.length - 1]; };
-      if (d > .5) for (const [u, lb] of (p.ticks ?? [])) { const q = at(Number(u)); c.strokeStyle = rgba('chalk', .8 * A); c.lineWidth = 1.2; c.beginPath(); c.moveTo(q[0], q[1] - 6); c.lineTo(q[0], q[1] + 6); c.stroke(); DS.text(c, String(lb), q[0], q[1] + 24, 14, { font: 'hand', face: 'strong', col: rgba('chalk', .85 * A), align: 'center' }); }
-      (p.marks ?? []).forEach(([lb, mc], i) => { const v = i ? v2 : v1; if (v <= 0) return; const q = at(Math.min(1, v)); c.fillStyle = rgba(mc || 'coral', A); c.beginPath(); c.arc(q[0], q[1], 6, 0, 6.283); c.fill(); DS.text(c, String(lb), q[0], q[1] - 14 - i * 0, 14, { font: 'hand', face: 'strong', col: rgba(mc || 'coral', A), align: 'center' }); });
+      if (d > .5) for (const [u, lb] of (p.ticks ?? [])) { const q = at(Number(u)); c.strokeStyle = rgba('chalk', .8 * A); c.lineWidth = 1.2; c.beginPath(); c.moveTo(q[0], q[1] - 6); c.lineTo(q[0], q[1] + 6); c.stroke(); DS.text(c, String(lb), q[0], q[1] + 10 + (Number(p.tpx) || 14), Number(p.tpx) || 14, { font: 'hand', face: 'strong', col: rgba('chalk', .85 * A), align: 'center' }); }
+      (p.marks ?? []).forEach(([lb, mc], i) => { const v = i ? v2 : v1; if (v <= 0) return; const q = at(Math.min(1, v)); c.fillStyle = rgba(mc || 'coral', A); c.beginPath(); c.arc(q[0], q[1], 6, 0, 6.283); c.fill(); DS.text(c, String(lb), q[0], q[1] - 14 - (Number(p.tpx) ? Number(p.tpx) * .4 : 0), Number(p.tpx) || 14, { font: 'hand', face: 'strong', col: rgba(mc || 'coral', A), align: 'center' }); });
     } else if (kind === 'arrow') {
       const pts = COL.curve(strokes[0], 10); line([pts]); if (d > .85) COL.head(c, pts, Math.max(10, lw * 6), { col: rgba(col, A), w: lw, k: (d - .85) / .15 });
     } else if (kind === 'stack') {
-      for (let i = 0; i < 6; i++) { const a = Math.max(0, Math.min(1, f * 6 - i)); if (a > 0) { c.fillStyle = `rgba(${FILL.coral.join(',')},${(.85 * a * A).toFixed(3)})`; DS.rr(c, 0, h - (i + 1) * h / 6.4, w, h / 7.4, 1.5); c.fill(); } }
+      for (let i = 0; i < 6; i++) { const a = Math.max(0, Math.min(1, f * 6 - i)); if (a > 0) { c.fillStyle = `rgba(${(FILL[p.fillCol] || FILL.coral).join(',')},${(.85 * a * A).toFixed(3)})`; DS.rr(c, 0, h - (i + 1) * h / 6.4, w, h / 7.4, 1.5); c.fill(); } }
       line(strokes);
     } else if (kind === 'forecast') {
-      // what was expected (the outline) against what came (filled to v1); the gap hatched red
+      // what was expected (the outline) against what came (filled to v1); the gap filled red (v2)
+      // (review 1) the bar sits in a band (y .3h → .72h) with params.textA over it and params.textB under the gap
+      const by = h * .3, bh = h * .42, txt = onDesk ? '42,38,34' : INK.chalk;
       line(strokes);
+      // (review: a lavender UI bar on no palette colour) the board's own cobalt for what came, solid; coral for the miss,
+      // with its value (params.textB) on it in cream; the bar taped to the desk at both ends, as the tags are
       const got = Math.max(0, Math.min(1, v1)) * w * .88;
-      if (got > 0) { c.fillStyle = `rgba(${FILL.cobalt.join(',')},${(.85 * A).toFixed(3)})`; c.fillRect(2, 2, got, h - 4); }
-      if (v2 > 0) { c.save(); c.beginPath(); c.rect(got + 2, 2, (w - got - 4) * v2, h - 4); c.clip(); c.strokeStyle = rgba('red', .9 * A); c.lineWidth = 2; for (let x = got - h; x < w; x += 8) { c.beginPath(); c.moveTo(x, h); c.lineTo(x + h, 0); c.stroke(); } c.restore(); }
+      if (got > 0) { c.fillStyle = `rgba(${FILL.cobalt.join(',')},${(A).toFixed(3)})`; c.fillRect(2, by + 2, got, bh - 4); }
+      if (v2 > 0) { c.fillStyle = `rgba(${FILL.coral.join(',')},${(A).toFixed(3)})`; c.fillRect(got + 2, by + 2, (w - got - 4) * v2, bh - 4); }
+      if (d > .3) { const ta = A * Math.min(1, (d - .3) * 2) * .8; c.save(); c.fillStyle = `rgba(236,226,200,${ta.toFixed(3)})`; c.strokeStyle = `rgba(150,130,96,${(ta * .5).toFixed(3)})`; c.lineWidth = .8;
+        for (const [tx, rot] of [[6, -.35], [w - 6, .3]]) { c.save(); c.translate(tx, by + bh / 2); c.rotate(rot); c.fillRect(-9, -bh * .7, 18, bh * 1.4); c.strokeRect(-9, -bh * .7, 18, bh * 1.4); c.restore(); } c.restore(); }
+      if (d > .7 && p.textA) DS.text(c, String(p.textA), 0, by - Math.min(10, h * .07), (() => { const q = Math.min(24, h * .18), tw = DS.textWidth(String(p.textA), q, { face: 'strong' }); return tw > w - 6 ? q * (w - 6) / tw : q; })(), { face: 'strong', col: `rgba(${txt},${(A * Math.min(1, (d - .7) * 3.4)).toFixed(3)})`, align: 'left' });
+      if (v2 > .5 && p.textB) { const gw = (w - got - 4) - 22, gx = got + 2 + (w - got - 4) / 2 - 9, q = Math.min(bh * .56, 26), tw = DS.textWidth(String(p.textB), q, { face: 'strong' }), px = tw > gw ? q * gw / tw : q; DS.text(c, String(p.textB), gx, by + bh / 2 + px * .36, px, { face: 'strong', col: `rgba(250,244,230,${(A * Math.min(1, (v2 - .5) * 2)).toFixed(3)})`, align: 'center' }); }
     } else if (kind === 'oven') {
       // (review 1) baking: the window glows warm (hot), the lines over it
       if (hot > 0) { const wx = w * .07, wy = h * .31, ww = w * .86, wh = h * .6, g = c.createRadialGradient(w / 2, wy + wh * .6, 0, w / 2, wy + wh * .6, ww * .6); g.addColorStop(0, `rgba(226,140,96,${(.34 * hot * A).toFixed(3)})`); g.addColorStop(1, `rgba(226,140,96,${(.08 * hot * A).toFixed(3)})`); c.fillStyle = g; DS.rr(c, wx, wy, ww, wh, h * .04); c.fill(); }
@@ -249,7 +293,7 @@ function build(p) {
       // fire along a roof (the guess's burning factory): tongues of red marker with amber inside, flickering on the clock
       const t = s?.t ?? 0, n = 6, g = Math.min(1, d * 1.2) * A;
       for (let i = 0; i < n; i++) {
-        const fx = w * (i + .5) / n, ht = h * (.55 + .45 * Math.abs(Math.sin(t * 5.3 + i * 1.7))) * g, fw = w / n * .62, sway = Math.sin(t * 7 + i) * fw * .25;
+        const fx = w * (i + .5) / n, ht = h * (.74 + .14 * Math.sin(t * 4.1 + i * 1.7) + .08 * Math.sin(t * 6.3 + i * 2.9)) * g, fw = w / n * .62, sway = Math.sin(t * 3.4 + i * 1.3) * fw * .16; // (review 3) each tongue flickers on smooth sines, no cusps
         const tongue = (sc) => COL.curve([[fx - fw * sc, h], [fx - fw * .7 * sc + sway * .3, h - ht * .45 * sc], [fx + sway, h - ht * sc], [fx + fw * .7 * sc + sway * .3, h - ht * .45 * sc], [fx + fw * sc, h]], 6);
         c.fillStyle = `rgba(${INK.red},${(.85 * g).toFixed(3)})`; COL.path(c, tongue(1)); c.fill();
         c.fillStyle = `rgba(${INK.amber},${(.9 * g).toFixed(3)})`; COL.path(c, tongue(.55)); c.fill();
@@ -281,13 +325,13 @@ function build(p) {
         const a1 = Math.min(1, (d - .3) / .4) * A;
         c.save(); c.beginPath(); c.arc(cx, cy, R - 3, 0, 6.283); c.clip();
         // the wafer and its dies
-        COL.chalkStroke(c, COL.circle(cx, cy, rw, 44), { w: 1.6, seed: seed + 3, col: rgba('chalk', 1), alpha: a1 });
+        // (review 3) no outline of its own: the lens circle and the dies read as the wafer
         const nd = 10, cs = rw * 1.62 / nd, cells = [];
         for (let j = 0; j < nd; j++) for (let i = 0; i < nd; i++) { const x = cx + (i - nd / 2) * cs, y = cy + (j - nd / 2) * cs; if ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([u, v]) => Math.hypot(x + u * cs - cx, y + v * cs - cy) <= rw * .96)) cells.push([x, y, i]); }
         const tone = (k) => k % 3 === 2 ? FILL.cobalt : k % 3 === 1 ? [205, 200, 190] : [150, 160, 196];
         for (let k = 0; k <= Math.min(done, L - 1); k++) {
           const part = k < done ? 1 : cur; if (part <= 0) continue;
-          const tc = tone(k), al = (k === L - 1 || k < done ? (.16 + .05 * k) : .2) * a1;
+          const tc = tone(k), al = (k === L - 1 || k < done ? (.16 + .05 * k) : .2) * a1 * (f >= .999 ? a1 * a1 : 1);
           c.save();
           if (k === done) { c.beginPath(); right ? c.rect(0, 0, bx, h) : c.rect(bx, 0, w - bx, h); c.clip(); }
           for (const [x, y] of cells) {
@@ -315,7 +359,7 @@ function build(p) {
         const lh = 4.2;
         for (let k = 0; k < done + (cur > 0 ? 1 : 0) && k < L; k++) { const tc = tone(k), part = k < done ? 1 : cur, ly = sy - (k + 1) * lh; c.fillStyle = `rgba(${tc[0]},${tc[1]},${tc[2]},${(.85 * a1).toFixed(3)})`; k === done ? (right ? c.fillRect(sx, ly, sw * part, lh - .8) : c.fillRect(sx + sw * (1 - part), ly, sw * part, lh - .8)) : c.fillRect(sx, ly, sw, lh - .8); }
         const nl = Math.round(f * 140);
-        DS.text(c, 'SILICON', sx, sy + sh + 16, 12, { face: 'code', col: rgba('chalk', .7 * a1) });
+        DS.text(c, 'SILICON', sx, sy + sh + 20, 18, { face: 'code', col: rgba('chalk', .95 * a1) }); // (review 3) as large and bright as LAYER n
         DS.text(c, `LAYER ${Math.max(1, nl)}`, sx + sw, sy + sh + 20, 18, { face: 'code', col: rgba('chalk', .95 * a1), align: 'right' });
       }
     } else if (kind === 'world') {
@@ -333,7 +377,7 @@ function build(p) {
   const m = DS.print(w + M * 2, h + M * 2 + top + (kind === 'oven' ? h * .05 : 0), draw, { ppu: Number(p.ppu) || (w > 400 || h > 400 ? 3 : 6), y: onDesk ? .35 : 3.45 + (Number(p.layer) || 0) * .25, lit: false, state: { d: 0 } });
   m.renderOrder = 2 + (Number(p.layer) || 0);
   m.position.x = off[0]; m.position.z = off[1] - top / 2 + (kind === 'oven' ? h * .025 : 0);
-  const o = new THREE.Group(); o.add(DS.named(m, 'chalk')); o.userData.k = { m, y: m.position.y, kind, live: kind === 'chat' ? 2 : ['flames', 'smoke', 'factory'].includes(kind) ? 12 : 0 };
+  const o = new THREE.Group(); o.add(DS.named(m, 'chalk')); o.userData.k = { m, y: m.position.y, kind, live: kind === 'chat' ? 2 : kind === 'flames' ? 24 : ['smoke', 'factory'].includes(kind) ? 12 : 0 };
   return o;
 }
 function update(o, p, ch, x) {

@@ -15,7 +15,9 @@ function build(p) {
 }
 function update(o, p, ch) {
   const k = o.userData.k, on = DS.clamp01(ch.on ?? 0);
-  k.m.visible = on > 0;
+  // (review 3) channel gone fades the ink out (at.a could not: the stamp sets its own opacity every frame)
+  const gone = DS.clamp01(ch.gone ?? 0);
+  k.m.visible = on > 0 && gone < .999;
   const land = on < .7 ? 1.25 - .25 * (on / .7) : 1 + Math.sin((on - .7) / .3 * Math.PI) * .03;
-  k.m.scale.setScalar(land); k.m.material.opacity = on < .7 ? on / .7 * .35 : 1;
+  k.m.scale.setScalar(land); k.m.material.opacity = (on < .7 ? on / .7 * .35 : 1) * (1 - gone);
 }

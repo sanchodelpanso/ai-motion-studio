@@ -4,7 +4,7 @@
  "size": [23,9],
  "params": {
   "logo": {"kind":"text","default":"","about":"the maker's logo on its lid"},
-  "text": {"kind":"text","default":"1103","about":"its number"},
+  "text": {"kind":"text","default":"1103","about":"its number; empty: no number, the logo alone on the lid"},
   "kind": {"kind":"text","default":"dip","about":"dip | cpu"},
   "float": {"kind":"number","default":9,"about":"how high it floats"},
   "tilt": {"kind":"number","default":0.55,"about":"its tilt"}

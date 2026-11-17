@@ -57,6 +57,8 @@ function update(o, p, ch) {
   const dx = k.lens.position.x - from[0], dz = k.lens.position.z - from[1], len = Math.max(0, Math.hypot(dx, dz) - k.R * k.lens.scale.x);
   k.link.visible = op > .05 && len > 2; k.link.position.set(from[0] + dx / Math.hypot(dx, dz || 1e-6) * len / 2, lift - 2, from[1] + dz / Math.hypot(dx, dz || 1e-6) * len / 2);
   k.link.rotation.y = -Math.atan2(dz, dx); k.link.scale.set(Math.max(.01, len), 1, 1);
+  // (review 3) its name fades as the lens shrinks back to its die, gone by half way
+  if (k.tag) { const ta = DS.clamp01((E - .5) * 2); k.tag.visible = ta > .01; k.tag.traverse(m => { if (m.material) { m.material.transparent = true; m.material.opacity = ta; } }); }
   k.dot.visible = op > .02; k.dot.position.set(from[0], 3, from[1]);
   DS.reprint(k.pr, { c: Math.round(DS.clamp01(ch.cells ?? 0) * 80) / 80 });
 }

@@ -34,5 +34,6 @@
   "where-it-went": "close@desk",
   "as-is-tradition": "close@desk"
  },
- "lookPatch": {"$file":"look/patch.json"}
+ "lookPatch": {"$file":"look/patch.json"},
+ "lookHistory": {"$lines":"look/history.jsonl"}
 }

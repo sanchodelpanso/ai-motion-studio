@@ -2,10 +2,24 @@
  "$name": "mobo",
  "about": "A motherboard as a PC builder sees it (processor in its socket, heat sinks, four memory slots with latches, a graphics slot); the kit’s two black sticks hang over slots 2 and 4 and press home.",
  "size": [300,240],
- "params": {},
+ "params": {
+  "caption": {"kind":"text","default":"32 GB KIT","about":"the caption written behind the sticks"},
+  "capZ": {"kind":"number","default":-6,"about":"the caption's place, mm toward the frame's bottom on the board"},
+  "capPx": {"kind":"number","default":9,"about":"the caption's height, mm"}
+ },
  "channels": {
   "seat": {"kind":"number","default":0,"about":"0 the sticks hang over their slots → 1 pressed home"},
-  "latch": {"kind":"number","default":0,"about":"the slots’ latches swing shut, 0 → 1"}
+  "latch": {"kind":"number","default":0,"about":"the slots’ latches swing shut, 0 → 1"},
+  "glow": {
+   "kind": "number",
+   "default": 0,
+   "about": "a soft red marker outline drawn round the kit on the board, 0 → 1 (the sticks keep their black)"
+  },
+  "mark": {
+   "kind": "number",
+   "default": 0,
+   "about": "the caption \"32 GB KIT\" written on the board behind the sticks, 0 → 1"
+  }
  },
  "code": {"file":"parts/mobo/mobo.js"},
  "made": {"by":"hand","at":1794918827845}

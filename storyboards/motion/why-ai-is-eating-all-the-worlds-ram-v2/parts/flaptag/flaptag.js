@@ -52,7 +52,15 @@ function build(p) {
     back = DS.print(W - 20, H - 20, (c, w, h, s) => { c.fillStyle = COL.tag; c.fillRect(0, 0, w, h); VOX.grain(c, w, h, 23, .05); DS.logo(c, String(p.back), w * .24, h * .2, w * .66, h * .6); }, { ppu: 4, y: 0, state: { r: DS.ready(String(p.back)) } });
     back.rotation.x = Math.PI; back.position.set(10, LIFT - .75, 0); tag.add(back); // (under the card's bevel, which reaches .35 below it)
   }
-  o.userData.k = { tag, K, under, n: R.length, back, backId: String(p.back || '') };
+  // its string (params.cord: points [x, y, z] mm in the tag's frame): a twine cord from the eyelet to what the tag is
+  // tied to, drawn from the eyelet out (channel cord)
+  let cord = null;
+  if (Array.isArray(p.cord) && p.cord.length) {
+    const pts = [[hx, top + .8, 0], ...p.cord].map(([a, b, c]) => new THREE.Vector3(Number(a), Number(b), Number(c)));
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 1.8, 8, false);
+    cord = new THREE.Mesh(geo, DS.mat('#c49a62', { material: 'satin' })); cord.castShadow = true; cord.visible = false; tag.add(DS.named(cord, 'tag-cord'));
+  }
+  o.userData.k = { cord, tag, K, under, n: R.length, back, backId: String(p.back || '') };
   return o;
 }
 function update(o, p, ch, x) {
@@ -67,6 +75,7 @@ function update(o, p, ch, x) {
       for (const mesh of [t.top, t.bot, t.flap, r.bodies[j]]) if (mesh) { mesh.visible = vis && (mesh !== t.flap || t.flap.visible); mesh.scale.y = Math.max(.001, s); }
     });
   }
+  if (k.cord) { const f = DS.clamp01(ch.cord ?? 0); k.cord.visible = f > .002; k.cord.geometry.setDrawRange(0, Math.round(f * 96) * 8 * 6); }
   if (k.under) DS.reprint(k.under, { k: Math.round(DS.clamp01(ch.under ?? 0) * 48) / 48 });
   // turned over about its long axis, lifting a little as it turns
   const tu = DS.clamp01(ch.turn ?? 0), E = tu * tu * (3 - 2 * tu);

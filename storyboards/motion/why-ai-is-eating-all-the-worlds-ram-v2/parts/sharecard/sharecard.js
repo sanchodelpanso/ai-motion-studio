@@ -13,11 +13,12 @@ function build(p) {
     const vg = c.createRadialGradient(w * .3, h * .3, 0, w * .5, h * .5, w * .75); vg.addColorStop(0, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(120,100,70,.10)'); c.fillStyle = vg; c.fillRect(0, 0, w, h);
     DS.text(c, "WHO MAKES THE WORLD'S MEMORY", 44, 62, 30, { face: 'strong', col: '#1c1815' });
     DS.text(c, 'each chip: a tenth of all memory sold (Q3 2026)', 44, 92, 14, { face: 'label', col: '#5a5249' });
+    // (review 3) '9 IN 10' sits on its own line under the rule, right over the last chips, clear of the title
     // a thin rule under the headline, and the chips' shadows printed as soft squares (so the row reads at once)
     c.fillStyle = 'rgba(28,24,21,.75)'; c.fillRect(44, 108, w - 88, 1.6);
     const X = (x) => x + w / 2, Z = (z) => z + h / 2;
     const f9 = s?.f ?? 0;
-    if (f9 > 8.4) { c.save(); c.globalAlpha = Math.min(1, (f9 - 8.4) / .6); DS.text(c, '9 IN 10', w - 44, 98, 34, { face: 'numeral', col: COL.red, align: 'right' }); c.restore(); }
+    if (f9 > 8.4) { c.save(); c.globalAlpha = Math.min(1, (f9 - 8.4) / .6); DS.text(c, '9 IN 10', w - 44, 145, 32, { face: 'numeral', col: COL.red, align: 'right' }); c.restore(); }
     groups.forEach(([i0, i1, pc], gi) => {
       const k = [s?.a, s?.b, s?.c][gi] ?? 0; if (k <= 0) return;
       const x0 = X(SCX(i0) - SC.chip / 2), x1 = X(SCX(i1) + SC.chip / 2), y = Z(SC.z + SC.chip / 2 + 22);

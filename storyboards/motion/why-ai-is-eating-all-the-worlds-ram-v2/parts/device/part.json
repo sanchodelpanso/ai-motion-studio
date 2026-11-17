@@ -5,7 +5,12 @@
  "params": {
   "kind": {"kind":"text","default":"laptop","about":"laptop | phone | console | xbox | gpu"},
   "logo": {"kind":"text","default":"","about":"a brand logo on it"},
-  "cpu": {"kind":"text","default":"","about":"the processor’s logo (laptop)"}
+  "cpu": {"kind":"text","default":"","about":"the processor’s logo (laptop)"},
+  "beside": {
+   "kind": "number",
+   "default": 0,
+   "about": "laptop: 1 sets the lifted deck down clear beside the base, square to it (fewer-pcs); 0 slides it half under the base"
+  }
  },
  "channels": {
   "open": {"kind":"number","default":0,"about":"the cover lifted off"},

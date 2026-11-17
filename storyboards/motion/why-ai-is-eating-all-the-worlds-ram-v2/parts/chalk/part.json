@@ -36,7 +36,10 @@
   "step": {"kind":"number","default":26,"about":"a flow's packet spacing, mm"},
   "desk": {"kind":"number","default":0,"about":"1: lies on the desk, not the board"},
   "dies": {"kind":"number","default":6,"about":"a round tray's dies across"},
-  "slots": {"kind":"number","default":0,"about":"an oven's shelves side by side"}
+  "slots": {"kind":"number","default":0,"about":"an oven's shelves side by side"},
+  "heads": {"kind":"number","default":0,"about":"1: a flow's packets drawn as arrowheads pointing along it"},
+  "fillCol": {"kind":"text","default":"","about":"a stack's fill: coral (default) | cobalt | gold"},
+  "tpx": {"kind":"number","default":0,"about":"a timeline's label size (0: 14)"}
  },
  "channels": {
   "draw": {"kind":"number","default":0,"about":"its lines drawn on, 0 → 1"},

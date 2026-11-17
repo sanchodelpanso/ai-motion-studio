@@ -26,7 +26,12 @@
   {"ch":{},"id":"mine","type":"chalk","about":"mine","at":{"x":-650,"y":0,"z":200,"a":1},"params":{"kind":"mine","w":240,"h":170,"col":"pencil"}},
   {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,0,0,0,90,2552.1,20]}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"the-kit","at":0,"file":"clips/01-the-kit.jsonl"},
+   {"scene":"more-than-ever","at":15.705,"file":"clips/02-more-than-ever.jsonl"}
+  ]
+ },
  "made": {"by":"hand","at":1794918906143,"notes":"Review 1 bench: every new part once."},
  "span": ["the-kit","more-than-ever"]
 }

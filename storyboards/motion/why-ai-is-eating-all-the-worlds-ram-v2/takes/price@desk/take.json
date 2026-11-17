@@ -5,25 +5,30 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"ch":{},"id":"mobo","type":"mobo","about":"The motherboard, the kit pressed into slots 2 and 4.","at":{"x":-330,"y":0,"z":-60,"sc":2.3,"a":1}},
-  {"ch":{},"id":"tag","type":"flaptag","about":"The kit's price tag: MID-2025 / $108, then TODAY / $450.","at":{"x":175,"y":0,"z":205,"rot":0.035,"a":0},"params":{"w":520,"h":230,"rows":[{"h":64},{"h":84}],"readings":[["MID-2025","$108"],["TODAY","$450"]],"under":1}},
-  {"ch":{},"id":"x4","type":"chalk","about":"x4, in red marker by the price.","at":{"x":-212,"y":0,"z":272,"rot":-0.06,"a":1},"params":{"kind":"text","text":"x4","px":64,"w":120,"h":80,"col":"red","desk":1}},
+  {"ch":{},"id":"mobo","type":"mobo","about":"The motherboard, the kit pressed into slots 2 and 4, captioned 32 GB KIT; a red marker outline rings the kit while the price flips and on SAME CHIPS.","at":{"x":-330,"y":0,"z":-60,"sc":2.3,"a":1}},
+  {"ch":{},"id":"tag","type":"flaptag","about":"The kit's price tag, tied to the kit's sticks by its string: MID-2025 / $108, then TODAY / $450.","at":{"x":175,"y":0,"z":205,"rot":0.035,"a":0},"params":{"w":520,"h":230,"rows":[{"h":64},{"h":84}],"readings":[["MID-2025","$108"],["TODAY","$450"]],"under":1,"cord":[[-232,30,-28],[-268,72,-72],[-300,92,-100],[-312,94,-108]]}},
+  {"ch":{},"id":"x4","type":"chalk","about":"x4, in red marker by the price.","at":{"x":-170,"y":0,"z":272,"rot":-0.06,"a":1},"params":{"kind":"text","text":"x4","px":64,"w":120,"h":80,"col":"red","desk":1}},
   {"ch":{},"id":"fac","type":"chalk","about":"The real factory, in ink: smoking, turning out chips.","at":{"x":30,"y":0,"z":-190,"a":1},"params":{"kind":"factory","w":300,"h":220,"col":"ink"}},
   {"ch":{},"id":"stream","type":"stream","about":"The chips it turns out, flowing past the kit and off the desk.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"pts":[[-9,-78],[-23,8],[-49,98],[1,218],[81,328],[121,478]],"gap":62,"size":34}},
   {"ch":{},"id":"clip","type":"clipping","about":"Memory made, by year: more than ever.","at":{"x":478,"y":0,"z":196,"rot":-0.04,"a":0},"params":{"w":560,"d":400,"title":"memory made, by year","source":"industry estimates, illustrative","points":[[0,0.14],[0.1,0.18],[0.2,0.24],[0.3,0.27],[0.4,0.34],[0.5,0.33],[0.6,0.42],[0.7,0.5],[0.8,0.58],[0.9,0.68],[1,0.92]],"from":9,"years":[[0,"2016"],[0.5,"2021"],[0.9,"2025"]],"mark":"2026"}},
   {"ch":{},"id":"ask","type":"note","about":"Where is it all going? A question mark where the chips leave.","at":{"x":-104,"y":0,"z":270,"rot":0.05,"a":1},"params":{"lines":["?"],"px":110}},
   {"ch":{},"id":"facD","type":"chalk","about":"Another factory? Sketched in dashed pencil.","at":{"x":440,"y":0,"z":-190,"a":1},"params":{"kind":"factory","w":300,"h":220,"col":"pencil","dash":1}},
-  {"ch":{},"id":"askD","type":"note","about":"Its question mark.","at":{"x":625,"y":0,"z":-280,"rot":-0.04,"a":1},"params":{"lines":["?"],"px":96}},
+  {"ch":{},"id":"askD","type":"note","about":"Its label, over it: NEW FACTORY?","at":{"x":300,"y":0,"z":-395,"rot":-0.02,"a":1},"params":{"lines":["NEW FACTORY?"],"px":28}},
   {"ch":{},"id":"gb","type":"note","about":"32 GB, with an arrow to the sticks.","at":{"x":-20,"y":9,"z":-165,"rot":-0.03,"a":1},"params":{"lines":["32 GB"],"px":44,"arrow":[[-12,30],[-60,95],[-112,160]]}},
-  {"ch":{},"id":"same","type":"note","about":"SAME CHIPS / SAME FACTORIES, with an arrow to the chips.","at":{"x":-600,"y":9,"z":262,"rot":-0.02,"a":1},"params":{"lines":["SAME CHIPS","SAME FACTORIES"],"px":34,"arrow":[[250,-24],[290,-80],[300,-128]]}},
-  {"ch":{},"id":"facP","type":"chalk","about":"The guess: a factory, in pencil.","at":{"x":30,"y":0,"z":-190,"a":1},"params":{"kind":"factory","w":300,"h":220,"col":"pencil"}},
+  {"ch":{},"id":"same","type":"note","about":"SAME CHIPS / SAME FACTORIES, with an arrow to the chips on the kit's sticks.","at":{"x":-600,"y":9,"z":262,"rot":-0.02,"a":1},"params":{"lines":["SAME CHIPS","SAME FACTORIES"],"px":34,"arrow":[[250,-24],[290,-88],[304,-170]],"halo":1}},
+  {"ch":{},"id":"facP","type":"chalk","about":"The guess: a factory, in pencil; it gives way to the real factory in ink, crossfading, never blank.","at":{"x":30,"y":0,"z":-190,"a":1},"params":{"kind":"factory","w":300,"h":220,"col":"pencil"}},
   {"ch":{},"id":"fire","type":"chalk","about":"It burns.","at":{"x":-9,"y":0,"z":-285,"a":1},"params":{"kind":"flames","w":220,"h":110,"desk":1}},
   {"ch":{},"id":"smoke","type":"chalk","about":"Smoke over it.","at":{"x":-9,"y":0,"z":-395,"a":1},"params":{"kind":"smoke","w":240,"h":170,"desk":1}},
   {"ch":{},"id":"mine","type":"chalk","about":"The guess: a mine, in pencil, boarded up.","at":{"x":440,"y":0,"z":-190,"a":1},"params":{"kind":"mine","w":280,"h":200,"col":"pencil"}},
   {"ch":{},"id":"closed","type":"stamp","about":"CLOSED, across the mine.","at":{"x":446,"y":0,"z":-138,"rot":-0.16,"a":1},"params":{"text":"CLOSED","px":40,"y":4}},
   {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[-285,105,45,-16,32,1150,28]}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"the-kit","at":0,"file":"clips/01-the-kit.jsonl"},
+   {"scene":"more-than-ever","at":15.705,"file":"clips/02-more-than-ever.jsonl"}
+  ]
+ },
  "made": {
   "by": "hand",
   "at": 1794922922575,

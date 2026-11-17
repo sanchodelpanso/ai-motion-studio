@@ -360,3 +360,18 @@ New: `mobo`, `stream`, `loupe`, `sharecard`, `blueprint` (the dark sheet), `aisc
 
 - The devices' close-ups (ch 5) and the x-ray were checked at frame size, not yet played at full resolution in the app.
 - Sound effects and music are not in yet.
+
+## Review 2 (2026-11-17, evening): the creator's 15 notes (169–183), chapters 2–4
+
+Applied by hand to the takes as they stand in the project (the review loop had changed them since `scripts/ram2-takes.mjs` last wrote them, so that script no longer writes these takes; `scripts/ram2-review2.mjs` holds this pass and can be run again without changing more). Part code changed: `parts/chalk` (phone, window), `parts/xray` (labels, layers).
+
+- **Numbers on the trays (176, 173, 169, 170):** chapter 2 counts the ten trays; the numbers are rubbed out in the first second of chapter 3 and stay off to the end. Blue and coral carry the count from there.
+- **The board (177):** 80 mm taller at its top in every chapter (740 deep, centre z −20; its foot and everything drawn on it unchanged), so the makers' logo cards lie inside it.
+- **One oven for three-for-one (182):** at "Here's the catch" the logo cards slide off the top, the outer ovens are rubbed out and the middle one grows to 270 × 189 mm; the two trays bake inside it side by side; the camera stays close until "Today", when the three ovens and the cards return.
+- **Months tags (171):** ORDINARY RAM / 2 MONTHS / IN THE OVEN left of the oven over the blue wafer, HBM / 3 MONTHS / IN THE OVEN right of it over the coral ones. They count up together; ordinary stops at 2.
+- **HBM x-ray (178–181):** the stack's layers fade where they are when it is pulled into the box (the thinned chips still drop on); "(High Bandwidth Memory)" under both HBM labels; 288 GB above the chip; the laptop count at the end of the laptops' middle row, ending "18 × 16 GB = 288 GB".
+- **Phone (172):** an all-screen slab with the pill, the bar and side buttons.
+- **Windows (174):** each a kiosk (awning, opening, counter), numbered WINDOW 1 and WINDOW 2; the buyer stands in the opening, the kit and the contracts lie on the counters. A first try (a frame over a slanted counter) read as a laptop.
+- **World map (175):** the nine small ovens stand on every continent, in a heavier line. This is the creator's call against the real places (memory is made in East Asia and the US); the card is still titled "memory factories, 2026".
+- **The kit in chapter 4 (183):** it floated 5 mm up on a 0.3 tilt, so its near stick sank through the desk and the two read as one; float 16 clears it.
+- **Found on the way:** under the tilted camera the board's trays and ovens showed through the dark sheet beside the chip; they are hidden while the sheet covers the board.

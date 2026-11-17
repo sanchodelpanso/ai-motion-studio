@@ -5,9 +5,17 @@
  "params": {
   "logo": {"kind":"text","default":"","about":"the logo asset"},
   "w": {"kind":"number","default":160,"about":"width, mm"},
-  "d": {"kind":"number","default":60,"about":"depth, mm"}
+  "d": {"kind":"number","default":60,"about":"depth, mm"},
+  "edge": {"kind":"number","default":0,"about":"1: lighter card with a thin warm edge (for a card loose on the desk)"},
+  "lift": {"kind":"number","default":1.2,"about":"how high the card sits off the desk, mm (its shadow)"},
+  "torn": {"kind":"number","default":0,"about":"1: a torn sheet: deckled edge, a strip of tape, a deeper shadow"},
+  "band": {
+   "kind": "number",
+   "default": 0,
+   "about": "the logo only along the top, this fraction of the depth (the rest free for what stands on it)"
+  }
  },
  "channels": {"strike":{"kind":"number","default":0,"about":"struck through in red, 0 → 1"}},
  "code": {"file":"parts/logocard/logocard.js"},
- "made": {"by":"hand","at":1794876003767}
+ "made": {"by":"hand","at":1794936850183}
 }

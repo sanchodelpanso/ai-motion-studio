@@ -21,7 +21,17 @@
   "dot": {"kind":"list","default":[0.39,0.3],"about":"a map's dot"},
   "zero": {"kind":"text","default":"","about":"a zero line at this height"},
   "redFrom": {"kind":"number","default":-1,"about":"the line red after this point"},
-  "crosses": {"kind":"list","default":[],"about":"red crosses at these points"}
+  "fig": {"kind":"text","default":"","about":"a figure set large in red at its head"},
+  "crosses": {"kind":"list","default":[],"about":"red crosses at these points"},
+  "pin": {"kind":"text","default":"","about":"a map: the name set beside its dot"},
+  "foot": {"kind":"text","default":"","about":"a map: a line along its foot, an empty dashed box after it"},
+  "markPx": {"kind":"number","default":0,"about":"the last point's label size, mm (0: the default, 17 at most)"},
+  "markCol": {"kind":"text","default":"ink","about":"the last point's label ink: ink or red"},
+  "markBelow": {"kind":"number","default":0,"about":"1: the last point's label under it, right-aligned to it"},
+  "labelPx": {"kind":"number","default":0,"about":"the axis years' size, mm (0: the default, 14 at most)"},
+  "sourcePx": {"kind":"number","default":0,"about":"the source line's size, mm (0: the default)"},
+  "sourceLeft": {"kind":"number","default":0,"about":"1: the source line at the bottom left instead of the right"},
+  "lift": {"kind":"number","default":1.4,"about":"how high the paper sits off the desk, mm (its shadow)"}
  },
  "channels": {
   "line": {"kind":"number","default":0,"about":"the ink line (or the bars) drawn, 0 → 1"},

@@ -13,7 +13,7 @@ function build(p) {
   const m = DS.print(W, D, (c, w, h, s) => {
     const k = s?.k ?? 0, tl = arrow ? .78 : 1;
     COL.hand(c, lines, ox, oz + px, px, Math.min(1, k / tl), { lead });
-    if (path && k > tl) { const f = (k - tl) / (1 - tl); COL.reveal(c, [path], f, (cc, pts) => COL.inkStroke(cc, pts, { w: Math.max(1.4, px * .075) })); if (f > .85) COL.head(c, path, px * .55, { w: Math.max(1.4, px * .075), k: (f - .85) / .15 }); }
+    if (path && k > tl) { const f = (k - tl) / (1 - tl); if (p.halo) COL.reveal(c, [path], f, (cc, pts) => COL.inkStroke(cc, pts, { w: Math.max(1.4, px * .075) * 3.2, col: COL.chalk, alpha: .95 })); COL.reveal(c, [path], f, (cc, pts) => COL.inkStroke(cc, pts, { w: Math.max(1.4, px * .075) })); if (f > .85) { if (p.halo) COL.head(c, path, px * .55, { w: Math.max(1.4, px * .075) * 3.2, col: COL.chalk, k: (f - .85) / .15 }); COL.head(c, path, px * .55, { w: Math.max(1.4, px * .075), k: (f - .85) / .15 }); } }
   }, { ppu: 8, y: .25, state: { k: 0 } });
   m.position.x = x0 + W / 2; m.position.z = z0 + D / 2;
   m.renderOrder = 3;

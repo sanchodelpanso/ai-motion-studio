@@ -8,12 +8,18 @@
   "rows": {"kind":"list","default":[{"h":50}],"about":"[{h: tile height mm}]"},
   "readings": {"kind":"list","default":[[""]],"about":"[[row text, …], …]"},
   "under": {"kind":"text","default":"","about":"the row a red marker underlines"},
-  "back": {"kind":"text","default":"","about":"a logo on its back"}
+  "back": {"kind":"text","default":"","about":"a logo on its back"},
+  "cord": {
+   "kind": "list",
+   "default": [],
+   "about": "its string: points [x, y, z] mm in the tag's frame after the eyelet, to what it is tied to"
+  }
  },
  "channels": {
   "i": {"kind":"number","default":0,"about":"the reading (the tiles flip between whole values)"},
   "under": {"kind":"number","default":0,"about":"the underline drawn, 0 → 1"},
-  "turn": {"kind":"number","default":0,"about":"turned over, 0 → 1"}
+  "turn": {"kind":"number","default":0,"about":"turned over, 0 → 1"},
+  "cord": {"kind":"number","default":0,"about":"the string drawn from the eyelet out, 0 → 1"}
  },
  "code": {"file":"parts/flaptag/flaptag.js"},
  "made": {"by":"hand","at":1794875398267}

@@ -5,7 +5,7 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"ch":{},"id":"board","type":"board","about":"The board.","at":{"x":0,"y":0,"z":20,"a":1},"params":{"w":900,"d":660}},
+  {"ch":{},"id":"board","type":"board","about":"The board.","at":{"x":0,"y":0,"z":-20,"a":1},"params":{"w":900,"d":740}},
   {"ch":{},"id":"oven1","type":"chalk","about":"The oven, in chalk, with three shelves.","at":{"x":-260,"y":0,"z":-170,"sc":0.567,"a":1},"params":{"kind":"oven","w":300,"h":210,"slots":3},"ch0":{"draw":1}},
   {"ch":{},"id":"oven2","type":"chalk","about":"Oven 2, in chalk.","at":{"x":0,"y":0,"z":-170,"a":1},"params":{"kind":"oven","w":170.1,"h":119.07,"lw":1.45,"slots":3},"ch0":{"draw":1}},
   {"ch":{},"id":"oven3","type":"chalk","about":"Oven 3, in chalk.","at":{"x":260,"y":0,"z":-170,"a":1},"params":{"kind":"oven","w":170.1,"h":119.07,"lw":1.45,"slots":3},"ch0":{"draw":1}},
@@ -76,8 +76,8 @@
   {"ch":{},"id":"xB2","type":"chalk","about":"No room: crossed out.","at":{"x":121.82694736842106,"y":0,"z":54.77894736842105,"a":1},"params":{"kind":"cross","w":34,"h":34,"lw":3.2,"layer":3}},
   {"ch":{},"id":"xB3","type":"chalk","about":"No room: crossed out.","at":{"x":151.38484210526315,"y":0,"z":54.77894736842105,"a":1},"params":{"kind":"cross","w":34,"h":34,"lw":3.2,"layer":3}},
   {"ch":{},"id":"crack","type":"chalk","about":"A red cross: one bad bond.","at":{"x":43.72571428571429,"y":0,"z":41.05714285714286,"a":1},"params":{"kind":"cross","w":40,"h":40,"lw":3.6,"layer":3}},
-  {"ch":{},"id":"months3","type":"flaptag","about":"Months in the oven.","at":{"x":-170,"y":4.2,"z":-236,"rot":-0.02,"a":0},"params":{"w":380,"h":112,"rows":[{"h":56}],"readings":[["1 MONTH"],["2 MONTHS"],["3 MONTHS"]]}},
-  {"ch":{},"id":"still","type":"flaptag","about":"STILL BAKING.","at":{"x":260,"y":4.2,"z":-236,"rot":0.02,"a":0},"params":{"w":330,"h":150,"rows":[{"h":46},{"h":46}],"readings":[["STILL","BAKING"]]}},
+  {"ch":{},"id":"months3","type":"flaptag","about":"Ordinary memory, left of the oven over the blue wafer: ORDINARY RAM / 2 MONTHS / IN THE OVEN (it counts 1 month, 2 months).","at":{"x":-335,"y":4.2,"z":-205,"rot":-0.02,"a":0},"params":{"w":310,"h":146,"rows":[{"h":26},{"h":40},{"h":26}],"readings":[["ORDINARY RAM","1 MONTH","IN THE OVEN"],["ORDINARY RAM","2 MONTHS","IN THE OVEN"]]}},
+  {"ch":{},"id":"still","type":"flaptag","about":"HBM, right of the oven over the coral wafers: HBM / 3 MONTHS / IN THE OVEN (it counts on past 2 months to 3).","at":{"x":335,"y":4.2,"z":-205,"rot":0.02,"a":0},"params":{"w":310,"h":146,"rows":[{"h":26},{"h":40},{"h":26}],"readings":[["HBM","1 MONTH","IN THE OVEN"],["HBM","2 MONTHS","IN THE OVEN"],["HBM","3 MONTHS","IN THE OVEN"]]}},
   {"ch":{},"id":"bC10","type":"chalk","about":"A block of HBM.","at":{"x":161.6142857142857,"y":0,"z":5.61428571428571,"sc":1.130952380952381,"a":1},"params":{"kind":"block","w":25.419789473684208,"h":25.419789473684208,"col":"coral","lw":1.2,"layer":2}},
   {"ch":{},"id":"bC11","type":"chalk","about":"A block of HBM.","at":{"x":198.3857142857143,"y":0,"z":5.61428571428571,"sc":1.130952380952381,"a":1},"params":{"kind":"block","w":25.419789473684208,"h":25.419789473684208,"col":"coral","lw":1.2,"layer":2}},
   {"ch":{},"id":"bC12","type":"chalk","about":"A block of HBM.","at":{"x":161.6142857142857,"y":0,"z":42.385714285714286,"sc":1.130952380952381,"a":1},"params":{"kind":"block","w":25.419789473684208,"h":25.419789473684208,"col":"coral","lw":1.2,"layer":2}},
@@ -86,16 +86,25 @@
   {"ch":{},"id":"bC21","type":"chalk","about":"A block of HBM.","at":{"x":358.3857142857143,"y":0,"z":5.61428571428571,"sc":1.130952380952381,"a":1},"params":{"kind":"block","w":25.419789473684208,"h":25.419789473684208,"col":"coral","lw":1.2,"layer":2}},
   {"ch":{},"id":"bC22","type":"chalk","about":"A block of HBM.","at":{"x":321.6142857142857,"y":0,"z":42.385714285714286,"sc":1.130952380952381,"a":1},"params":{"kind":"block","w":25.419789473684208,"h":25.419789473684208,"col":"coral","lw":1.2,"layer":2}},
   {"ch":{},"id":"bC23","type":"chalk","about":"A block of HBM.","at":{"x":358.3857142857143,"y":0,"z":42.385714285714286,"sc":1.130952380952381,"a":1},"params":{"kind":"block","w":25.419789473684208,"h":25.419789473684208,"col":"coral","lw":1.2,"layer":2}},
-  {"ch":{},"id":"equal","type":"chalk","about":"1 TRAY = 3 TRAYS, in chalk.","at":{"x":-70,"y":0,"z":310,"a":1},"params":{"kind":"text","text":"1 TRAY = 3 TRAYS","px":30,"w":470,"h":44,"layer":3}},
+  {"ch":{},"id":"equal","type":"chalk","about":"1 TRAY ORDINARY, in white chalk, under the blue box.","at":{"x":-272,"y":0,"z":310,"a":1},"params":{"kind":"text","text":"1 TRAY ORDINARY","px":24,"w":330,"h":34,"layer":3,"col":"chalk"}},
+  {"ch":{},"id":"equal2","type":"chalk","about":"3 TRAYS OF HBM, in white chalk, under the orange box.","at":{"x":180,"y":0,"z":310,"a":1},"params":{"kind":"text","text":"3 TRAYS OF HBM","px":24,"w":300,"h":34,"layer":3,"col":"chalk"}},
   {"ch":{},"id":"today","type":"flaptag","about":"TODAY / 2 OF 10.","at":{"x":-480,"y":0,"z":-120,"rot":-0.03,"a":0},"params":{"w":400,"h":190,"rows":[{"h":56},{"h":66}],"readings":[["TODAY","2 OF 10"]]}},
-  {"ch":{},"id":"next","type":"flaptag","about":"NEXT YEAR / 3.","at":{"x":-480,"y":0,"z":140,"rot":0.025,"a":0},"params":{"w":420,"h":190,"rows":[{"h":56},{"h":66}],"readings":[["NEXT YEAR","3"]]}},
-  {"ch":{},"id":"line-coral","type":"chalk","about":"The rack draws on the coral trays.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"path","pts":[[273,94],[273,172],[350,172],[350,206]],"lw":3,"col":"coral"}},
-  {"ch":{},"id":"line-cobalt","type":"chalk","about":"And on the blue ones, by the terabyte.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"path","pts":[[110,114],[110,188],[336,188],[336,206]],"lw":7,"col":"cobalt"}},
-  {"ch":{},"id":"pour-coral","type":"chalk","about":"HBM pouring to the rack.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"flow","packets":1,"pts":[[273,94],[273,172],[350,172],[350,206]],"step":14,"lw":3}},
-  {"ch":{},"id":"pour-cobalt","type":"chalk","about":"Ordinary memory pouring to the rack, by the terabyte.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"flow","packets":1,"pts":[[110,114],[110,188],[336,188],[336,206]],"step":10,"lw":7}},
+  {"ch":{},"id":"next","type":"flaptag","about":"NEXT YEAR / 3 OF 10.","at":{"x":-480,"y":0,"z":140,"rot":0.025,"a":0},"params":{"w":420,"h":190,"rows":[{"h":56},{"h":66}],"readings":[["NEXT YEAR","3 OF 10"]]}},
+  {"ch":{},"id":"tb","type":"flaptag","about":"+ ORDINARY / TB PER RACK, the third tag under TODAY and NEXT YEAR.","at":{"x":-480,"y":0,"z":335,"rot":0.02,"a":0},"params":{"w":470,"h":160,"rows":[{"h":50},{"h":50}],"readings":[["+ ORDINARY","TB PER RACK"]]}},
+  {"ch":{},"id":"line-coral","type":"chalk","about":"The rack draws on the coral trays: 8, 9 and 10 feed into it.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"paths","paths":[[[195,94],[195,172],[350,172],[350,206]],[[273,94],[273,172]],[[351,94],[351,172]]],"lw":4,"col":"coral"}},
+  {"ch":{},"id":"line-cobalt","type":"chalk","about":"And on the shared blue trays, by the terabyte: a thick blue line along the bus that feeds the phone, laptop, console and car, into the rack.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"path","pts":[[-351,108],[150,108],[150,188],[336,188],[336,206]],"lw":12,"col":"cobalt"}},
+  {"ch":{},"id":"pour-coral","type":"chalk","about":"HBM pouring to the rack.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"flow","packets":1,"pts":[[195,94],[195,172],[350,172],[350,206]],"step":14,"lw":3}},
+  {"ch":{},"id":"pour-cobalt","type":"chalk","about":"Ordinary memory pouring to the rack, by the terabyte.","at":{"x":0,"y":0,"z":0,"a":1},"params":{"kind":"flow","packets":1,"pts":[[-351,108],[150,108],[150,188],[336,188],[336,206]],"step":16,"lw":12}},
   {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,0,0,0,90,2552.1,20]}}
  ],
- "clips": {"$lines":"clips.jsonl"},
+ "clips": {
+  "$scenes": [
+   {"scene":"the-bottleneck","at":0,"file":"clips/01-the-bottleneck.jsonl"},
+   {"scene":"hbm","at":22.831,"file":"clips/02-hbm.jsonl"},
+   {"scene":"three-for-one","at":48.358,"file":"clips/03-three-for-one.jsonl"},
+   {"scene":"two-of-ten","at":81.012,"file":"clips/04-two-of-ten.jsonl"}
+  ]
+ },
  "made": {
   "by": "hand",
   "at": 1794921078125,

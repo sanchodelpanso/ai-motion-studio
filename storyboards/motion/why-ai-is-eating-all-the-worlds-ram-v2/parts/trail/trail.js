@@ -8,7 +8,10 @@ function build(p) {
   const path = COL.curve(pts.map(([x, z]) => [x - x0, z - z0]), 16), dots = COL.resample(path, Number(p.step) || 11);
   const m = DS.print(W, D, (c, w, h, s) => {
     const k = s?.k ?? 0, n = Math.floor(dots.length * k), colr = p.col === 'red' ? COL.red : COL.ink;
-    if (Number(p.solid)) COL.reveal(c, [path], k, (cc, q) => COL.inkStroke(cc, q, { col: colr, w: Number(p.lw) || 3.2 }));
+    // (review 3) params.col 'chalk': a cream line with a thin ink edge, read on the cream desk and on the dark board alike, and
+    // on neither coral nor cobalt (which mean the trays' customers)
+    if (Number(p.solid) && p.col === 'chalk') { const lw = Number(p.lw) || 3.2; COL.reveal(c, [path], k, (cc, q) => COL.inkStroke(cc, q, { col: COL.ink, w: lw + 2.4 })); COL.reveal(c, [path], k, (cc, q) => COL.inkStroke(cc, q, { col: COL.chalk, w: lw })); }
+    else if (Number(p.solid)) COL.reveal(c, [path], k, (cc, q) => COL.inkStroke(cc, q, { col: colr, w: Number(p.lw) || 3.2 }));
     else { c.fillStyle = colr; for (let i = 0; i < n; i++) { c.beginPath(); c.arc(dots[i][0], dots[i][1], 1.9, 0, 6.283); c.fill(); } }
     if (qm && (s?.q ?? 0) > 0) COL.hand(c, ['?'], qm[0] - x0, qm[1] - z0, qm[2], s.q, { align: 'center' });
   }, { ppu: 4, y: Number(p.y ?? 3.6), state: { k: 0, q: 0 } });

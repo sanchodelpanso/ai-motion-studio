@@ -17,7 +17,9 @@ function build(p) {
     c.fillStyle = COL.clip; c.fillRect(0, 0, w, h); VOX.grain(c, w, h, 31, .05);
     const vg = c.createRadialGradient(w * .3, h * .3, 0, w * .5, h * .5, w * .75); vg.addColorStop(0, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(120,100,70,.10)'); c.fillStyle = vg; c.fillRect(0, 0, w, h);
     // a logo at the head of a line chart (params.logo), the title after it
-    let tx = L; if (p.logo && kind === 'line') { DS.logo(c, String(p.logo), L, T * .2, W * .24, T * .5, { align: 'left' }); tx = L + W * .27; }
+    let tx = L; if (p.logo && kind === 'line') { if (p.fig) DS.logo(c, String(p.logo), L * .6, T * .1, W * .4, T * .8, { align: 'left' }); else DS.logo(c, String(p.logo), L, T * .2, W * .24, T * .5, { align: 'left' }); tx = L + W * .27; }
+    // (review 1) params.fig: a figure set large in red at the head (a fall a muted viewer can read)
+    if (p.fig) DS.text(c, String(p.fig), W - R, T * .78, Math.min(T * .78, W * .16), { face: "numeral", col: COL.red, align: "right" });
     if (p.title) DS.text(c, String(p.title), tx, T * .55, Math.min(D * .065, 20), { face: kind === 'line' && p.logo ? 'numeral' : 'label', col: '#2a2622' });
     if (kind === 'doc') {
       // a printed page: params.lines (its text, small print), params.mark the line the highlighter runs over (channel
@@ -41,6 +43,10 @@ function build(p) {
       for (const q of [E, UK, SC]) COL.inkStroke(c, pts(q), { w: 1.6, col: '#2a2420' });
       const dk = s?.d ?? 0, dot = (Array.isArray(p.dot) ? p.dot : [.39, .3]).map(Number);
       if (dk > 0) { c.fillStyle = COL.red; c.beginPath(); c.arc(L + dot[0] * pw, T + dot[1] * ph, 6 * Math.min(1, dk * 1.5), 0, 6.283); c.fill(); }
+      // (review 1) params.pin: the name set beside the dot (one pin, one maker); params.foot: a line along the foot
+      // with an empty dashed box after it (no other supplier), both coming with the dot
+      if (p.pin && dk > .3) { const px = L + dot[0] * pw, py = T + dot[1] * ph; c.globalAlpha = Math.min(1, (dk - .3) / .4); c.strokeStyle = COL.red; c.lineWidth = 1.4; c.beginPath(); c.moveTo(px + 6, py - 4); c.lineTo(px + 22, py - 16); c.stroke(); DS.text(c, String(p.pin), px + 25, py - 13, Math.min(D * .07, 22), { face: 'strong', col: '#1c1815' }); c.globalAlpha = 1; }
+      if (p.foot && dk > .55) { const fy = D - B * .42, sz = Math.min(D * .05, 15); c.globalAlpha = Math.min(1, (dk - .55) / .45); DS.text(c, String(p.foot), L, fy, sz, { face: 'label', col: '#4a443d' }); const fx = L + DS.textWidth(String(p.foot), sz, { face: 'label' }) + 10; c.strokeStyle = 'rgba(60,54,48,.6)'; c.lineWidth = 1.2; c.setLineDash([4, 3]); c.strokeRect(fx, fy - sz * 1.05, Math.min(W - R - fx, W * .26), sz * 1.4); c.setLineDash([]); c.globalAlpha = 1; }
     } else if (kind === 'cabinet') {
       // a 1970 computer: a tall cabinet with two tape reels and a panel of lamps, and a slot where the memory sits
       const x0 = W * .3, cw = W * .4, y0 = T * .9, ch = D - y0 - B * .6;
@@ -62,7 +68,7 @@ function build(p) {
       // axes and years
       c.strokeStyle = 'rgba(40,34,28,.7)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(L, T - 6); c.lineTo(L, T + ph); c.lineTo(L + pw + 6, T + ph); c.stroke();
       c.strokeStyle = 'rgba(40,34,28,.12)'; c.lineWidth = .7; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(L, T + ph * i / 4); c.lineTo(L + pw, T + ph * i / 4); c.stroke(); }
-      for (const [x, lab] of (Array.isArray(p.years) ? p.years : [])) DS.text(c, String(lab), L + Number(x) * pw, T + ph + Math.min(D * .075, 20), Math.min(D * .05, 14), { face: 'label', col: '#3a342e', align: 'center' });
+      for (const [x, lab] of (Array.isArray(p.years) ? p.years : [])) DS.text(c, String(lab), L + Number(x) * pw, T + ph + Math.min(D * .075, 20) + Math.max(0, (Number(p.labelPx) || 0) - 14) * .8, Number(p.labelPx) || Math.min(D * .05, 14), { face: 'label', col: '#3a342e', align: 'center' });
       // the pencil guess, dashed graphite, then rubbed out to a smudge
       const gk = s?.g ?? 0, rub = s?.r ?? 0;
       if (guess && gk > 0 && rub < 1) COL.reveal(c, [guess], gk, (cc, q) => COL.inkStroke(cc, q, { col: 'rgba(58,54,50,.92)', w: 2, dash: [6, 4.5], alpha: 1 - rub * .93 }));
@@ -78,11 +84,15 @@ function build(p) {
       const xs2 = (Array.isArray(p.crosses) ? p.crosses : []).map(Number), nk = Math.round((s?.d2 ?? 0) * xs2.length * 4) / 4;
       xs2.forEach((ix, i) => { const f = Math.max(0, Math.min(1, nk - i)); if (f <= 0 || !line[ix]) return; const [x, y] = line[ix], r = 9; COL.reveal(c, [[[x - r, y - r], [x + r, y + r]], [[x + r, y - r], [x - r, y + r]]], f, (cc, q) => COL.inkStroke(cc, q, { w: 3, col: COL.red })); });
       const dk = s?.d ?? 0, end = line[line.length - 1];
-      if (dk > 0) { c.fillStyle = COL.ink; c.beginPath(); c.arc(end[0], end[1], 4.2 * Math.min(1, dk * 1.6), 0, 6.283); c.fill(); if (p.mark && dk > .4) DS.text(c, String(p.mark), end[0], end[1] - 13, Math.min(D * .06, 17), { face: 'numeral', col: COL.ink, align: 'center' }); }
+      if (dk > 0) { c.fillStyle = COL.ink; c.beginPath(); c.arc(end[0], end[1], 4.2 * Math.min(1, dk * 1.6), 0, 6.283); c.fill(); if (p.mark && dk > .4) { const mpx = Number(p.markPx) || Math.min(D * .06, 17), mcol = p.markCol === 'red' ? COL.red : COL.ink;
+        // (review 4) params.markBelow: the label set under the last point, right-aligned to it, clear of the line above
+        if (p.markBelow) DS.text(c, String(p.mark), end[0] + 6, end[1] + mpx * 1.15, mpx, { face: 'numeral', col: mcol, align: 'right' });
+        else DS.text(c, String(p.mark), end[0], end[1] - 13, mpx, { face: 'numeral', col: mcol, align: 'center' }); } }
     }
-    if (p.source) DS.text(c, String(p.source), W - R, h - B * .35, Math.min(D * .035, 9), { face: 'label', col: 'rgba(60,52,44,.7)', align: 'right' });
+    // (review 3) the source note at the axis labels' ink and near their size: at 9 mm, pale, it read as noise at video size
+    if (p.source) { const spx = Number(p.sourcePx) || Math.min(D * .032, 12.5); DS.text(c, String(p.source), p.sourceLeft ? L : W - R, h - B * .3 + Math.max(0, spx - 12.5) * .5, spx, { face: 'label', col: '#3a342e', align: p.sourceLeft ? 'left' : 'right' }); }
   };
-  const piece = VOX.piece(W, D, draw, { color: COL.clip, ppu: 5, lift: 1.4, state: { k: 0, r: DS.ready(String(p.logo || '')) } });
+  const piece = VOX.piece(W, D, draw, { color: COL.clip, ppu: 5, lift: Number(p.lift) || 1.4, state: { k: 0, r: DS.ready(String(p.logo || '')) } });
   const o = new THREE.Group(); o.add(DS.named(piece, 'clipping'));
   piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; });
   o.userData.k = { print: piece.userData.print, upto, end: line[line.length - 1], W, D };

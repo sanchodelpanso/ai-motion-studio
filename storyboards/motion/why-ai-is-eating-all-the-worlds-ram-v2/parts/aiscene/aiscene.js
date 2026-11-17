@@ -11,12 +11,12 @@
 const AW = 1600, AH = 900;
 const NETX = [140, 230, 320, 410, 500, 590], NETN = [4, 6, 7, 7, 6, 3], NETY = (n, i) => 470 + (i - (n - 1) / 2) * 62;
 const CARD = (k) => ({ x: 112 + k * 58, y: 236 + k * 30, w: 300, h: 330 });
-const GPU = { x: 1250, y: 560, s: 240 }, PATH0 = [744, 566], PATH1 = [GPU.x - GPU.s / 2 - 14, 560];
+const GPU = { x: 1250, y: 560, s: 240 }, PATH0 = [702, 566], PATH1 = [GPU.x - GPU.s / 2 - 14, 560];
 const ANSWER = 'Prices rose because AI reads every number'.split(' ');
 const DRAM = [380, 470, 560, 650].map(y => ({ x: 560, y, w: 130, h: 66 }));
 function numsRow(seed, n) { const r = DS.rng(seed), out = []; for (let i = 0; i < n; i++) out.push(((r() - .5) * 4).toFixed(2)); return out.join(' '); }
 function build(p) {
-  const rows = Array.from({ length: 6 }, (_, k) => Array.from({ length: 16 }, (_, j) => numsRow(k * 97 + j * 13 + 5, 5)));
+  const rows = Array.from({ length: 6 }, (_, k) => Array.from({ length: 16 }, (_, j) => numsRow(k * 97 + j * 13 + 5, 4)));
   const m = DS.print(AW, AH, (c, w, h, s) => draw(c, s || {}, rows), { ppu: 1.4, y: Number(p.y ?? 6.8), lit: false, state: {} });
   m.renderOrder = 5;
   const o = new THREE.Group(); o.add(DS.named(m, 'aiscene')); o.userData.k = { m };
@@ -26,8 +26,10 @@ const E3 = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v);
 const lerp = (a, b, t) => a + (b - a) * t;
 function draw(c, s, rows) {
   const net = s.n ?? 0, cards = s.c ?? 0, lab = s.l ?? 0, chat = s.h ?? 0, gpu = s.g ?? 0, scan = s.s ?? 0, inst = s.i ?? 0, wait = s.w ?? 0, neck = s.k ?? 0, flow = s.f ?? 0, pcb = s.p ?? 0, miles = s.m ?? 0;
-  const W = Math.floor(scan + 1e-6), F = scan - W, reading = gpu > .9 && scan > 0 && F < .8 && pcb < .5, ci = reading ? Math.min(5, Math.floor(F / .8 * 6)) : -1;
-  const words = Math.min(ANSWER.length, W + (scan > 0 && F >= .9 ? 1 : 0)), flash = scan > 0 && F >= .8 ? Math.sin((F - .8) / .2 * Math.PI) : 0;
+  const W = Math.floor(scan + 1e-6), F = scan - W, reading = gpu > .9 && scan > 0 && F > .004 && F < .8 && pcb < .5, ci = reading ? Math.min(5, Math.floor(F / .8 * 6)) : -1;
+  // the read's highlight, continuous: it eases in on layer 1, slides from layer to layer and eases out after layer 6
+  const env = reading ? Math.max(0, Math.min(1, F / .08, (.8 - F) / .08)) : 0, pos = Math.max(0, Math.min(5, F / .8 * 6 - .5)), heat = (k) => env * Math.max(0, 1 - Math.abs(pos - k));
+  const words = Math.min(ANSWER.length, W + (scan > 0 && F >= .9 ? 1 : 0)), flash = scan > 0 && F >= .8 && F < .96 ? Math.sin((F - .8) / .16 * Math.PI) : 0;
   // ── the model: a network ──
   const na = net * (1 - E3(cards * 1.6));
   if (na > 0.01) {
@@ -43,19 +45,32 @@ function draw(c, s, rows) {
     const t = E3(cards); c.save(); c.globalAlpha = 1 - E3(pcb * 2);
     for (let k = 0; k < 6; k++) {
       const n = NETN[k], fin = CARD(k), st = { x: NETX[k] - 14, y: NETY(n, 0) - 18, w: 28, h: (n - 1) * 62 + 36 };
-      const r = { x: lerp(st.x, fin.x, t), y: lerp(st.y, fin.y, t), w: lerp(st.w, fin.w, t), h: lerp(st.h, fin.h, t) }, hot = k === ci;
-      c.fillStyle = hot ? 'rgba(52,64,70,1)' : '#303135'; DS.rr(c, r.x, r.y, r.w, r.h, 6); c.fill();
-      BP.glow(c, COL.rrect(r.x, r.y, r.w, r.h, 6), { w: hot ? 2.4 : 1.4, col: hot ? BP.cyan : BP.line, glow: hot ? 10 : 3, alpha: Math.min(1, t * 2) });
+      const r = { x: lerp(st.x, fin.x, t), y: lerp(st.y, fin.y, t), w: lerp(st.w, fin.w, t), h: lerp(st.h, fin.h, t) }, hk = heat(k);
+      c.fillStyle = `rgb(${Math.round(48 + 4 * hk)},${Math.round(49 + 15 * hk)},${Math.round(53 + 17 * hk)})`; DS.rr(c, r.x, r.y, r.w, r.h, 6); c.fill();
+      BP.glow(c, COL.rrect(r.x, r.y, r.w, r.h, 6), { w: 1.4, col: BP.line, glow: 3, alpha: Math.min(1, t * 2) * (1 - hk) });
+      if (hk > .01) BP.glow(c, COL.rrect(r.x, r.y, r.w, r.h, 6), { w: 2.4, col: BP.cyan, glow: 10, alpha: Math.min(1, t * 2) * hk });
       if (t > .55) {
         c.save(); c.globalAlpha = Math.min(1, (t - .55) / .45); c.beginPath(); c.rect(r.x + 4, r.y + 4, r.w - 8, r.h - 8); c.clip();
-        BP.mono(c, `LAYER ${k + 1}`, r.x + 14, r.y + 26, 14, { col: hot ? BP.cyan : BP.soft });
-        rows[k].forEach((row, j) => BP.mono(c, row, r.x + 14, r.y + 52 + j * 17.5, 12.5, { col: hot ? 'rgba(160,226,236,.95)' : 'rgba(238,234,224,.42)' }));
+        const ga = c.globalAlpha;
+        if (hk < .99) { c.globalAlpha = ga * (1 - hk); BP.mono(c, `LAYER ${k + 1}`, r.x + 14, r.y + 26, 14, { col: BP.soft }); rows[k].forEach((row, j) => BP.mono(c, row, r.x + 14, r.y + 52 + j * 17.5, 12.5, { col: 'rgba(238,234,224,.42)' })); }
+        if (hk > .01) { c.globalAlpha = ga * hk; BP.mono(c, `LAYER ${k + 1}`, r.x + 14, r.y + 26, 14, { col: BP.cyan }); rows[k].forEach((row, j) => BP.mono(c, row, r.x + 14, r.y + 52 + j * 17.5, 12.5, { col: 'rgba(160,226,236,.95)' })); }
+        c.globalAlpha = ga;
         c.restore();
       }
     }
     c.restore();
   }
   if (lab > 0) { c.save(); c.globalAlpha = lab * (1 - E3(pcb * 2)); BP.mono(c, '400 GB OF NUMBERS', 420, 640 + 150, 26, { align: 'center', col: BP.line }); c.restore(); }
+  // one full pass per word: which word, which layer the read is on, six ticks filling as it goes down the stack
+  // each caption fades: the finished word's "ALL 6 LAYERS READ" holds, then gives way to the next word's read
+  if (gpu > .9 && scan > 0 && pcb < .5 && neck < .08 && W <= ANSWER.length) {
+    const na = Math.min(1, gpu) * Math.max(0, 1 - neck / .08), cl = (v) => Math.max(0, Math.min(1, v));
+    const cap = (txt, done, cur, a) => { if (a <= .01) return; c.save(); c.globalAlpha = a; BP.mono(c, txt, 420, 842, 18, { align: 'center', col: BP.cyan });
+      for (let k = 0; k < 6; k++) { const x = 420 - 3 * 34 + k * 34 + 4; c.fillStyle = k < done ? 'rgba(120,214,228,.9)' : (k === cur ? 'rgba(120,214,228,.55)' : 'rgba(238,234,224,.14)'); c.fillRect(x, 858, 26, 8); } c.restore(); };
+    if (W >= 1 && F < .06) cap(`WORD ${W} · ALL 6 LAYERS READ`, 6, -1, na * (1 - cl(F / .03)));
+    if (reading && W < ANSWER.length) cap(`WORD ${W + 1} · READING LAYER ${ci + 1} OF 6`, ci, ci, na * cl((F - .03) / .04));
+    if (F >= .8 && W < ANSWER.length) cap(`WORD ${W + 1} · ALL 6 LAYERS READ`, 6, -1, na);
+  }
   // ── the circuit board: the stack becomes the memory chips beside the board's edge ──
   if (pcb > 0) {
     const t = E3(pcb);
@@ -76,8 +91,7 @@ function draw(c, s, rows) {
       BP.mono(c, '4 CM', (x0 + x1) / 2, y - 18, 26, { align: 'center' });
       if (miles > 0) {
         const tw = DS.textWidth('4 CM', 26, { face: 'code' }), mx = (x0 + x1) / 2;
-        COL.reveal(c, [[[mx - tw * .65, y - 26], [mx + tw * .65, y - 30]]], Math.min(1, miles * 2), (cc, q) => COL.inkStroke(cc, q, { col: BP.red, w: 4 }));
-        if (miles > .4) COL.hand(c, ['= MILES'], mx + tw * .8, y - 14, 44, (miles - .4) / .6, { col: BP.red });
+        COL.hand(c, ['= MILES'], mx + tw * .8, y - 14, 44, Math.min(1, miles * 1.4), { col: BP.red });
       }
       c.restore();
     }
@@ -112,20 +126,20 @@ function draw(c, s, rows) {
     const tx = ['0.27', '1.30', '0.08', '2.41', '0.66', '3.02', '0.91', '1.75'];
     if (reading && neck < .05) { const run = F / .8; for (let i = 0; i < 7; i++) { const t = run * 1.4 - i * .1; if (t < 0 || t > 1) continue; pk(lerp(ax, bx, t), lerp(ay, by, t), tx[i], BP.cyan); } }
     if (neck > .05 && pcb < .5) {
-      const q = Math.round(lerp(0, 7, nk)), L = bx - ax;
-      for (let i = 0; i < q; i++) pk(mx - 40 - i * 52, lerp(ay, by, .5) + (i % 2 ? 4 : -4), tx[i % 8], BP.cyan);
+      const qf = lerp(0, 7, nk), q = Math.ceil(qf - .001), L = bx - ax;
+      for (let i = 0; i < q; i++) { c.save(); c.globalAlpha *= Math.max(0, Math.min(1, qf - i)); pk(mx - 40 - i * 52, lerp(ay, by, .5) + (i % 2 ? 4 : -4), tx[i % 8], BP.cyan); c.restore(); }
       const ph = flow - Math.floor(flow), x = mx + ph * (bx - mx - 20); pk(x, lerp(ay, by, .5 + ph * .5), tx[(Math.floor(flow)) % 8], BP.cyan);
       if (nk > .3) { c.save(); c.globalAlpha = Math.min(1, (nk - .3) / .4); BP.mono(c, 'BOTTLENECK', mx, lerp(ay, by, .5) - 48, 22, { align: 'center', col: BP.red }); c.restore(); }
     }
     if (pcb > .5) { for (let i = 0; i < 4; i++) { const t = ((flow * .08 + i * .25) % 1); const y = 480 + i * 30; pk(lerp(820, PATH1[0] - 30, t), y, tx[i], BP.cyan); } }
   }
   // ── the chip's two clocks: its math takes an instant; most of the time it waits ──
-  if (inst > 0 && pcb < .5) BP.callout(c, [GPU.x + 40, GPU.y - 40], [GPU.x + 170, GPU.y - 170], ['MATH:', 'AN INSTANT'], 20, inst * (1 - E3(pcb * 2)), { col: BP.amber });
+  if (inst > 0 && pcb < .5) BP.callout(c, [GPU.x + 30, GPU.y - 30], [GPU.x + 60, GPU.y - 196], ['MATH:', 'AN INSTANT'], 20, inst * (1 - E3(pcb * 2)), { col: BP.amber });
   if (wait > 0 && pcb < .5) {
-    const x0 = GPU.x - GPU.s / 2, y = GPU.y + GPU.s / 2 + 74, bw = GPU.s, a = Math.min(1, wait * 1.5) * (1 - E3(pcb * 2));
+    const bw = 330, x0 = GPU.x - bw / 2, y = GPU.y + GPU.s / 2 + 74, a = Math.min(1, wait * 1.5) * (1 - E3(pcb * 2));
     c.save(); c.globalAlpha = a;
     BP.glow(c, COL.rrect(x0, y, bw, 18, 3), { w: 1.4, glow: 0 }); c.fillStyle = BP.amber; c.fillRect(x0 + 2, y + 2, bw * .04, 14);
-    c.fillStyle = 'rgba(226,96,76,.25)'; c.fillRect(x0 + 2 + bw * .04, y + 2, (bw - 4 - bw * .04) * Math.min(1, wait), 14);
+    c.fillStyle = 'rgba(226,96,76,.25)'; c.fillRect(x0 + 6 + bw * .04, y + 2, (bw - 8 - bw * .04) * Math.min(1, wait), 14);
     BP.mono(c, 'BUSY 4%', x0, y + 44, 16, { col: BP.amber }); BP.mono(c, 'WAITING 96%', x0 + bw, y + 44, 16, { col: BP.red, align: 'right' });
     c.restore();
   }

@@ -14,9 +14,9 @@ function build(p) {
   if (cpu) { for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const a = new THREE.Mesh(pinG, gold); a.position.set(-W * .4 + i * W * .1, .5, s * (D / 2 + .8)); spin.add(a); const b = new THREE.Mesh(pinG, gold); b.rotation.y = Math.PI / 2; b.position.set(s * (W / 2 + .8), .5, -D * .4 + i * D * .1); spin.add(b); } }
   else for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.BoxGeometry(.55, .25, 2.6), gold); a.position.set(-W * .43 + i * W * .107, 1.3, s * (D / 2 + 1.1)); spin.add(a); const leg = new THREE.Mesh(new THREE.BoxGeometry(.5, 2, .25), gold); leg.position.set(a.position.x, .35, s * (D / 2 + 2.3)); spin.add(leg); }
   const id = p.logo || '';
-  const mark = DS.print(lidW - .6, lidD - .6, (c, w, h, s) => { const a = DS.asset(id); if (a) DS.logo(c, id, w * .08, h * .1, w * .84, h * .45); DS.text(c, String(p.text ?? '1103'), w / 2, h * .86, h * .26, { face: 'numeral', col: '#3a2e1c', align: 'center' }); }, { ppu: 30, y: 1.2 + T + .26, state: { r: DS.ready(id) } });
+  const mark = DS.print(lidW - .6, lidD - .6, (c, w, h, s) => { const a = DS.asset(id), bare = String(p.text ?? '1103') === ''; if (bare) { if (a) DS.logo(c, id, w * .08, h * .18, w * .84, h * .64); return; } if (a) DS.logo(c, id, w * .08, h * .1, w * .84, h * .45); DS.text(c, String(p.text ?? '1103'), w / 2, h * .86, h * .26, { face: 'numeral', col: '#3a2e1c', align: 'center' }); }, { ppu: 30, y: 1.2 + T + .26, state: { r: DS.ready(id) } });
   mark.position.x = lid.position.x; mark.renderOrder = 3; spin.add(mark);
-  if (!cpu) { const tx = DS.print(W - lidW - 3, D * .7, (c, w, h) => DS.text(c, 'C' + String(p.text ?? '1103'), w / 2, h * .62, h * .3, { face: 'numeral', col: '#5a5246', align: 'center' }), { ppu: 30, y: 1.2 + T + .02 }); tx.position.x = lid.position.x + lidW / 2 + (W - lidW - 3) / 2 + .6; spin.add(tx); }
+  if (!cpu && String(p.text ?? '1103') !== '') { const tx = DS.print(W - lidW - 3, D * .7, (c, w, h) => DS.text(c, 'C' + String(p.text ?? '1103'), w / 2, h * .62, h * .3, { face: 'numeral', col: '#5a5246', align: 'center' }), { ppu: 30, y: 1.2 + T + .02 }); tx.position.x = lid.position.x + lidW / 2 + (W - lidW - 3) / 2 + .6; spin.add(tx); }
   o.userData.k = { tilt, spin, mark, id };
   return o;
 }

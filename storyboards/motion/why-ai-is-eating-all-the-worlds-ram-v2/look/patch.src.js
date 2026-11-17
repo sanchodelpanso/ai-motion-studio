@@ -597,9 +597,11 @@ COL.hand = (c, lines, x, y, px, frac, o) => {
   const q = o || {}, gap = px * (q.lead ?? 1.35), ws = lines.map(l => DS.textWidth(l, px, { font: 'hand', face: 'strong' })), total = ws.reduce((a, b) => a + b, 0);
   let left = Math.max(0, Math.min(1, frac)) * total;
   lines.forEach((l, i) => {
-    if (left <= 0) return; const w = ws[i], show = Math.min(w, left); left -= w;
+    if (left <= 0) return; const w = ws[i], show = Math.min(w, left), done = left >= w; left -= w;
     const x0 = q.align === 'center' ? x - w / 2 : q.align === 'right' ? x - w : x;
-    c.save(); c.beginPath(); c.rect(x0 - px, y + i * gap - px * 1.3, show + px, px * 2.2); c.clip();
+    // (review 3) the measured width runs short of Caveat's last glyph: the reveal's edge runs past it (w + .8 px), and a
+    // finished line is drawn whole, unclipped
+    c.save(); if (!done) { c.beginPath(); c.rect(x0 - px, y + i * gap - px * 1.3, px + show * (1 + px * .8 / Math.max(1, w)), px * 2.2); c.clip(); }
     DS.text(c, l, x0, y + i * gap, px, { font: 'hand', face: 'strong', col: q.col ?? COL.ink }); c.restore();
   });
   return { w: Math.max(...ws), h: gap * (lines.length - 1) + px };

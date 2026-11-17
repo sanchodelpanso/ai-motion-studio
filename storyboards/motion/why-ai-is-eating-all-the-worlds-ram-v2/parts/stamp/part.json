@@ -7,7 +7,14 @@
   "px": {"kind":"number","default":40,"about":"its capitals' height"},
   "y": {"kind":"number","default":4.2,"about":"height above the desk"}
  },
- "channels": {"on":{"kind":"number","default":0,"about":"lands, 0 → 1"}},
+ "channels": {
+  "on": {"kind":"number","default":0,"about":"lands, 0 → 1"},
+  "gone": {
+   "kind": "number",
+   "default": 0,
+   "about": "0 the ink as landed → 1 faded away (eased; the stamp's own fade, since it sets its own opacity)"
+  }
+ },
  "code": {"file":"parts/stamp/stamp.js"},
  "made": {"by":"hand","at":1794877977105}
 }
