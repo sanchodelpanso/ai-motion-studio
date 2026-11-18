@@ -7,7 +7,7 @@
   "kicker": "9 minutes · one price tag, ten trays, and where the world's memory went",
   "lede": "A kit of RAM went from $108 to $450, and nothing about it changed. Each chapter answers the \"why\" the last one raised: the world's memory is ten trays from three makers' ovens; AI memory takes three trays for what ordinary RAM gets from one; the biggest buyers signed for the trays years ahead; the same trays now sell for more, and the bill reaches consoles, phones, PCs and Intel; and the makers will not build fast, because the last forty years taught them, starting with Intel in 1985.",
   "source": "Rewritten on 2026-11-17 from the creator's review of the first video (docs/ram-story-v2.md, draft 7): one hero (the price tag), one picture that grows (ten trays on a board), guided discovery (the viewer's guess said, then broken), a flat paper collage with four objects in 3D.",
-  "duration": 528.971,
+  "duration": 529.291,
   "legend": [
     {
       "color": "#2B4699",
@@ -2007,7 +2007,7 @@
       "title": "As is tradition",
       "short": "Tradition",
       "start": 518.274,
-      "end": 528.971,
+      "end": 529.291,
       "category": "close",
       "chapter": "close",
       "camera": {
@@ -2022,6 +2022,11 @@
           "say": "There was one more idea on that same podcast for where new memory could come from: Intel could get back into the memory game."
         },
         {
+          "id": "p2201b",
+          "pause": "A beat before the punchline.",
+          "seconds": 0.5
+        },
+        {
           "id": "p2202",
           "say": "As is tradition."
         },
@@ -2033,8 +2038,8 @@
       ],
       "visuals": [
         "0.0s On \"There\": The kit settles and the board slides aside. The Intel logo card. The 1103's print slides back across the desk toward it.",
-        "7.2s On \"As\": It reaches the logo and lifts off into 3D, turning slowly.",
-        "8.2s The 1103 turns slowly on the Intel logo card; the video ends on it."
+        "7.5s On \"As\": It reaches the logo and lifts off into 3D, turning slowly.",
+        "8.5s The 1103 turns slowly on the Intel logo card; the video ends on it."
       ],
       "beats": [
         [
@@ -2045,14 +2050,14 @@
           }
         ],
         [
-          7.2,
+          7.52,
           "On \"As\": It reaches the logo and lifts off into 3D, turning slowly.",
           {
             "part": "p2202"
           }
         ],
         [
-          8.197,
+          8.517,
           "The 1103 turns slowly on the Intel logo card; the video ends on it.",
           {
             "part": "p2203"
@@ -2069,8 +2074,8 @@
       "keep": [],
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p2201\",\"say\":\"There was one more idea on that same podcast for where new memory could come from: Intel could get back into the memory game.\"},{\"id\":\"p2202\",\"say\":\"As is tradition.\"},{\"id\":\"p2203\",\"pause\":\"The 1103 turns slowly on the Intel logo card.\",\"seconds\":2.5}]",
-        "duration": 10.697,
+        "signature": "[{\"id\":\"p2201\",\"say\":\"There was one more idea on that same podcast for where new memory could come from: Intel could get back into the memory game.\"},{\"id\":\"p2201b\",\"pause\":\"A beat before the punchline.\",\"seconds\":0.5},{\"id\":\"p2202\",\"say\":\"As is tradition.\"},{\"id\":\"p2203\",\"pause\":\"The 1103 turns slowly on the Intel logo card.\",\"seconds\":2.5}]",
+        "duration": 11.017,
         "parts": [
           {
             "id": "p2201",
@@ -2078,14 +2083,19 @@
             "end": 7.02
           },
           {
+            "id": "p2201b",
+            "start": 7.02,
+            "end": 7.52
+          },
+          {
             "id": "p2202",
-            "start": 7.2,
-            "end": 8.197
+            "start": 7.52,
+            "end": 8.517
           },
           {
             "id": "p2203",
-            "start": 8.197,
-            "end": 10.697
+            "start": 8.517,
+            "end": 11.017
           }
         ]
       },
@@ -4422,8 +4432,8 @@
       {
         "id": "mwkrc6vxvrs2",
         "n": 69,
-        "start": 528.93,
-        "end": 528.97,
+        "start": 529.25,
+        "end": 529.29,
         "text": "[Teacher] [content] [Teacher] The joke (\"Intel could get back into memory... as is tradition\") depends on the viewer knowing the 1103 was Intel's first memory chip and that Intel later left memory. The frame shows only a logo and a chip, with nothing saying what the 1103 is or that it is old/former. Add a short caption by the chip (e.g. \"1103 · Intel's first DRAM, 1970\") so \"get back into\" lands; the bare chip on an empty grid reads as an unrelated history aside.\n[Area: x 33–73%, y 36–68% of the frame; covers logocard \"logo-intel2\", chip1103 \"chip\"]",
         "at": 1794923886813,
         "by": "Reviewer",
@@ -4647,7 +4657,7 @@
         "id": "mwkv7envxdmh",
         "n": 85,
         "start": 0,
-        "end": 528.97,
+        "end": 529.29,
         "text": "[Art director] [Art director] Handwritten/chalk text is cut off on its right edge, by one glyph, even in settled frames: \"EVERYDAY RAM\" (M), \"WINDO(W)\", \"YOU\", \"THE QUIET\", \"THEIR OWN COMPUTER\", \"5%\", \"LEFT FOR YOU: 2 OF 1(0)\", \"NOT ENOUGH TRAYS FO\". It reads as a bug, not a write-on. Fix once in the shared chalk/note handwriting type: the text's reveal mask/box must end past the last glyph's width, and a finished label must show whole.\n[Across every scene the loop reviews]",
         "at": 1794930382075,
         "by": "Reviewer",
@@ -4932,8 +4942,8 @@
       {
         "id": "mwkvdephb0g9",
         "n": 107,
-        "start": 528.93,
-        "end": 528.97,
+        "start": 529.25,
+        "end": 529.29,
         "text": "[Art director] [material] The Intel logo card is a flat, near-white rectangle with no torn paper edge, no shadow and no tape, almost dissolving into the cream ground. The Samsung/Hynix/Micron/CXMT cards in the scene before have a torn deckle edge, a soft drop shadow and sit as pinned paper. Draw the intel card with the same logocard finish (edge, shadow, slight tilt) so it reads as the same object and has presence next to the chip.\n[Area: x 33–48%, y 44–56% of the frame; covers logocard \"logo-intel2\"]",
         "at": 1794930662069,
         "by": "Reviewer",
@@ -5322,8 +5332,8 @@
       {
         "id": "mwkvnqpijsua",
         "n": 138,
-        "start": 528.93,
-        "end": 528.97,
+        "start": 529.25,
+        "end": 529.29,
         "text": "[Staging] [layout] The narration says the 1103 turns on the Intel logo card, but the chip stands off to the right of the card, with a gap between them, and its leader arrow points at empty paper. Put the chip on the card (centre it on the logo card, with the card large enough to hold the chip's turn), or move the card under the chip, so the chip visibly stands on it. The chip must also not overlap the caption block below it (the plan shows chip and cap1103 overlapping).\n[Area: x 32–74%, y 36–68% of the frame; covers logocard \"logo-intel2\", chip1103 \"chip\", note \"cap1103\"]",
         "at": 1794931144182,
         "by": "Reviewer",
@@ -5699,8 +5709,8 @@
       {
         "id": "mwkw1740p7tk",
         "n": 167,
-        "start": 519.66,
-        "end": 520.63,
+        "start": 519.7,
+        "end": 520.7,
         "text": "[Motion] [motion] The board, the RAM sticks and the tags leave in a hard, linear whip. From 1.05 to 1.55 s they travel about 5% of the frame per 0.05 s at constant speed (39 jumps measured, one every 0.05 s). The move starts abruptly, has no easing, and the board is gone in half a second. It reads as a glitch more than a hand-off. Stretch it to ~1.2–1.5 s with ease-in-out so the sticks and the board drift off together. Start the Intel card sliding in while the board is still leaving, so the frame is not left empty around 1.6–1.8 s.\n[Area: x 0–100%, y 14–90% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", logocard \"logo-samsung\", logocard \"logo-hynix\", chalk \"t0\", chalk \"t2\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\", chalk \"buy-console\"]",
         "at": 1794931771968,
         "by": "Reviewer",
@@ -5712,8 +5722,8 @@
       {
         "id": "mwkw18tgdohq",
         "n": 168,
-        "start": 523.57,
-        "end": 524.55,
+        "start": 523.73,
+        "end": 524.74,
         "text": "[Motion] [motion] Hold: from about 2.5 s to 6.5 s (while \"Intel could get back into the memory game. As is tradition.\" is spoken) the only thing in the frame is the Intel card. It barely drifts, so the frame sits still for about 4 s. Give it a small continuing move: a slow push-in on the card, or the 1103 chip coming in earlier on \"As is tradition\" and settling with a small slide, so the picture follows the narration.\n[Area: x 30–50%, y 40–60% of the frame; covers logocard \"logo-intel2\"]",
         "at": 1794931774180,
         "by": "Reviewer",
@@ -10867,8 +10877,8 @@
       {
         "id": "mwmnrt71y0j5",
         "n": 465,
-        "start": 518.917,
-        "end": 518.958,
+        "start": 518.94,
+        "end": 518.98,
         "text": "look messy\n[Area: x 55–92%, y 58–72% of the frame; frame 12454 at 24 fps; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"drop-car\", chalk \"rack\", chalk \"line-coral\"; take close@desk]",
         "at": 1795038829453,
         "done": {
