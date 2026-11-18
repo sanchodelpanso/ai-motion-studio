@@ -97,3 +97,14 @@ export function normalizeYoutube(raw: unknown, chapterCount: number): Omit<Youtu
 export function fullDescription(description: string, chapters: YoutubeChapter[], hashtags: string[]): string {
   return [description.trim(), chapters.length ? chapterLines(chapters) : '', hashtags.join(' ')].filter(Boolean).join('\n\n');
 }
+
+/**
+ * Whether an export is of the whole board (ExportPanel names it `<board>[-<dub>]-<2d|3d|mixed>-<date>-<time>.mp4`),
+ * not a scene, chapter, review copy or Short, nor another board whose name starts with this one. Only such an export
+ * goes up as the board's long video (tools/video-publish.ts).
+ */
+export function wholeBoardExport(board: string, file: string, dubs: string[]): boolean {
+  const escaped = board.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const m = new RegExp(`^${escaped}-(?:([a-z0-9]+)-)?(?:2d|3d|mixed)-\\d{8}-\\d{6}\\.mp4$`).exec(file);
+  return !!m && (!m[1] || dubs.includes(m[1]));
+}

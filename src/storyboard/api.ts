@@ -315,6 +315,14 @@ export const shortsApi = {
   removeComment: (board: string, id: string, comment: string) => apiFetch(shortsUrl(board, `/${id}/comments/${comment}`), { method: 'DELETE' }).then(r => json<ShortsState>(r)),
 };
 
+/** The board's long video sent to YouTube as a new video (tools/video-publish.ts): a job, followed through uploadStatus. */
+export interface VideoUploadRequest { file: string; title: string; description: string; tags: string[]; privacy: Privacy; thumbnail?: { type: 'image/jpeg' | 'image/png'; data: string } }
+export const videoPublishApi = {
+  upload: (board: string, request: VideoUploadRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/youtube/upload`, send('POST', request)).then(r => json<UploadJob>(r)),
+  status: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/youtube/upload`).then(r => json<{ job: UploadJob | null; last: UploadJob | null }>(r)),
+  cancel: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/youtube/upload/cancel`, send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+};
+
 /** The YouTube sign-in (tools/vite-youtube.ts): the OAuth client, the connection, and the channel's uploads. */
 export interface YoutubeConnection { client: { set: boolean; id?: string }; connected: boolean; canUpload: boolean; channel?: { id: string; title: string; thumbnail?: string }; redirect: string }
 export const youtubeApi = {

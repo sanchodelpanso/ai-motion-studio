@@ -415,7 +415,7 @@ export function UploadTimeline({ job, live, onAgain }: { job: UploadJob; live: b
   const samples = useRef<{ t: number; sent: number }[]>([]);
   useEffect(() => { samples.current = [...samples.current, { t: Date.now(), sent: job.sent }].slice(-6); }, [job.sent]);
   const s = samples.current, rate = s.length > 1 ? (s[s.length - 1].sent - s[0].sent) / Math.max(0.5, (s[s.length - 1].t - s[0].t) / 1000) : 0;
-  const LABEL: Record<UploadStep['id'], string> = { upload: tr('Send the video to YouTube'), process: tr('YouTube processes it'), link: tr('Link it to this Short') };
+  const LABEL: Record<UploadStep['id'], string> = { upload: tr('Send the video to YouTube'), process: tr('YouTube processes it'), thumbnail: tr('Set the thumbnail'), link: job.short ? tr('Link it to this Short') : tr('Link it to this board') };
   const kept = job.ok && job.privacy && job.privacy !== job.requested;
   return <div className="pub-timeline">
     <ol>{job.steps.map(st => {
@@ -435,7 +435,7 @@ export function UploadTimeline({ job, live, onAgain }: { job: UploadJob; live: b
       {kept && <span>{tr('Uploads from a Google project YouTube has not verified stay private until the project passes Google\'s audit. Make it {p} in Studio: one click.', { p: job.requested })}</span>}
       <span className="pub-result-links">
         <a className="go" href={`https://studio.youtube.com/video/${job.videoId}/edit`} target="_blank" rel="noreferrer">{kept ? tr('Make it {p} in Studio', { p: job.requested }) : tr('Open in Studio')} ↗</a>
-        <a className="quiet" href={`https://www.youtube.com/shorts/${job.videoId}`} target="_blank" rel="noreferrer">{tr('Watch on YouTube')} ↗</a>
+        <a className="quiet" href={job.short ? `https://www.youtube.com/shorts/${job.videoId}` : `https://www.youtube.com/watch?v=${job.videoId}`} target="_blank" rel="noreferrer">{tr('Watch on YouTube')} ↗</a>
       </span>
     </div>}
     {job.ok === false && <div className="pub-result failed">

@@ -5,7 +5,9 @@
 // (TagExplorer), not in the storyboard; the link and the edits are kept with the Shorts (renders/shorts/<board>/).
 import { useEffect, useMemo, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { shortsApi, tagExplorerApi, type ShortsView } from './api.ts';
+import { shortsApi, tagExplorerApi, videoPublishApi, type ShortsView } from './api.ts';
+import type { UploadJob } from './shorts.ts';
+import VideoPublishDialog from './VideoPublishDialog.tsx';
 import { chaptersOnYoutube, piecesOf, uploadLength } from './upload.ts';
 import YouTubeUpload from './YouTubeUpload.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
@@ -59,6 +61,27 @@ export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 
   const chapters = useMemo(() => chaptersOnYoutube(youtubeChapters(doc, doc.chapters.map(c => saved.chapters[c.id] ?? '')), pieces, doc.duration), [doc, saved.chapters, pieces]);
   const problems = useMemo(() => chapterProblems(chapters, uploaded), [chapters, uploaded]);
   const full = fullDescription(saved.description, problems.length ? [] : chapters, saved.hashtags);
+  // A video published from here is the whole board: its chapters sit at the board's own times.
+  const wholeChapters = useMemo(() => youtubeChapters(doc, doc.chapters.map(c => saved.chapters[c.id] ?? '')), [doc, saved.chapters]);
+  const wholeProblems = useMemo(() => chapterProblems(wholeChapters, doc.duration), [wholeChapters, doc.duration]);
+
+  // The long video's upload: read when the tab opens, followed while it goes, the link read again when it ends.
+  const [publishing, setPublishing] = useState(false);
+  const [sending, setSending] = useState<{ job: UploadJob | null; last: UploadJob | null }>({ job: null, last: null });
+  const readSending = () => videoPublishApi.status(doc.id).then(setSending, () => undefined);
+  useEffect(() => { readSending(); }, [doc.id]);
+  const live = !!sending.job;
+  useEffect(() => {
+    if (!live) return;
+    const t = setInterval(readSending, 1500);
+    return () => { clearInterval(t); shortsApi.get(doc.id).then(setUpload, () => undefined); };
+  }, [live, doc.id]);
+  const pct = sending.job ? Math.round(sending.job.sent / Math.max(1, sending.job.bytes) * 100) : 0;
+  const publishButton = <button className="go" onClick={() => setPublishing(true)} data-tooltip={tr('Upload the whole board as a new video, with this title, description, chapters and tags')}>
+    {sending.job ? tr('Uploading {p}%…', { p: pct }) : tr('Publish to YouTube…')}</button>;
+  const dialog = publishing && <VideoPublishDialog doc={doc} title={saved.title} titles={saved.titles} onTitle={t => edit({ title: t })}
+    description={fullDescription(saved.description, wholeProblems.length ? [] : wholeChapters, saved.hashtags)} chapterProblems={wholeProblems} hashtags={saved.hashtags}
+    upload={sending} onUploading={readSending} onClose={() => setPublishing(false)} />;
 
   const generate = async () => {
     setBusy('all'); setAbout('all'); setError(''); setMessage(tr('Writing titles, a description, chapter titles and hashtags from the whole video…'));
@@ -94,8 +117,9 @@ export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 
   };
 
   if (view === 'channel') return <div className="youtube-panel">
-    <YouTubeUpload doc={doc} view={upload} onView={setUpload} />
+    <YouTubeUpload doc={doc} view={upload} onView={setUpload} publish={publishButton} />
     {error && <p className="error" role="alert">{error}</p>}
+    {dialog}
   </div>;
 
   return <div className="youtube-panel">
@@ -106,6 +130,7 @@ export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 
         <button className="go" onClick={generate} disabled={!!busy || !choice.ready}>{saved.description ? tr('Write again') : tr('Write the YouTube details')}</button>
         <button className="quiet" onClick={() => copy(full, tr('the full description'))} disabled={!saved.description}>{tr('Copy full description')}</button>
         <Count n={full.length} max={DESCRIPTION_MAX} />
+        <span className="yt-publish">{publishButton}</span>
       </div>
       {about === 'all' && message && <p className="hint" role="status">{message}</p>}
       {about === 'all' && error && <p className="error" role="alert">{error}</p>}
@@ -156,5 +181,6 @@ export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 
       <h2 id="yt-tags-h" className="yt-head yt-tags-h">{tr('Tags')}<span className="hint">{tr('the hidden tag field, up to 500 characters')}</span></h2>
       <TagExplorer doc={doc} />
     </section>
+    {dialog}
   </div>;
 }

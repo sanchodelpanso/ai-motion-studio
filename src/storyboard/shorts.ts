@@ -83,10 +83,12 @@ export interface ShortPublish {
   uploaded?: { videoId: string; at: number; requested: Privacy; privacy: string };
 }
 /** A step of an upload: sending the file, YouTube's processing, linking the Short to its new video. */
-export interface UploadStep { id: 'upload' | 'process' | 'link'; state: 'pending' | 'active' | 'done' | 'failed'; detail?: string; started?: number; ended?: number }
+export interface UploadStep { id: 'upload' | 'process' | 'thumbnail' | 'link'; state: 'pending' | 'active' | 'done' | 'failed'; detail?: string; started?: number; ended?: number }
 /** An upload going on in the API process, or how the last one ended. */
 export interface UploadJob {
-  id: string; short: string; title: string; file: string; bytes: number; sent: number; started: number; steps: UploadStep[];
+  /** The Short it is of; none for the board's long video (tools/video-publish.ts). */
+  short?: string;
+  id: string; title: string; file: string; bytes: number; sent: number; started: number; steps: UploadStep[];
   requested: Privacy;
   /** The new video, and the privacy YouTube gave it (an unverified API project's uploads are kept private). */
   videoId?: string; privacy?: string;

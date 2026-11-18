@@ -3,7 +3,7 @@
 // upload was cut from the board (upload.ts: stretches of the board in order, footage only on YouTube), checked against
 // YouTube's own length, so retention and chapter times land on what the board shows there; then the video's numbers
 // and its retention, read from YouTube's APIs on demand. The Shorts tab reads the same link, edits and retention.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { lang, tr } from '../i18n/index.ts';
 import { shortsApi, youtubeApi, type ShortsView, type YoutubeConnection } from './api.ts';
 import RetentionChart from './RetentionChart.tsx';
@@ -15,13 +15,13 @@ import {
 } from './upload.ts';
 import { youtubeChapters, youtubeTime } from './youtube.ts';
 
-interface Props { doc: StoryboardDoc; view: ShortsView | null; onView(view: ShortsView): void }
+interface Props { doc: StoryboardDoc; view: ShortsView | null; onView(view: ShortsView): void; /** The button that publishes the board as a new video. */ publish?: ReactNode }
 
 const hours = (minutes: number) => minutes >= 600 ? `${compact(minutes / 60)} h` : minutes >= 60 ? `${(minutes / 60).toFixed(1)} h` : `${Math.round(minutes)} min`;
 const dateOf = (iso: string) => new Date(iso).toLocaleDateString(lang, { year: 'numeric', month: 'short', day: 'numeric' });
 const seconds1 = (v: number) => Math.round(v * 10) / 10;
 
-export default function YouTubeUpload({ doc, view, onView }: Props) {
+export default function YouTubeUpload({ doc, view, onView, publish }: Props) {
   const [conn, setConn] = useState<YoutubeConnection | null>(null);
   const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -81,7 +81,7 @@ export default function YouTubeUpload({ doc, view, onView }: Props) {
           onRefresh={() => run('refresh', () => shortsApi.refreshYoutube(doc.id))}
           onUnlink={() => { if (confirm(tr('Unlink “{title}” from this board? Its numbers are forgotten; the retention stays until replaced.', { title: video.title }))) run('unlink', () => shortsApi.setup(doc.id, { video: null })); }} />
         : <p className="yt-video-head"><span className="hint">{conn?.connected ? tr('Not linked yet.') : tr('Connect YouTube first, then link the video.')}</span>
-          <span className="row-actions"><button className="go" onClick={() => setPicking(true)} disabled={!conn?.connected || !!busy}>{busy === 'link' ? tr('Linking…') : tr('Pick the video…')}</button></span></p>}
+          <span className="row-actions"><button className={publish ? 'quiet' : 'go'} onClick={() => setPicking(true)} disabled={!conn?.connected || !!busy}>{busy === 'link' ? tr('Linking…') : tr('Pick the video…')}</button>{conn?.connected && publish}</span></p>}
       {picking && <VideoPicker kind="long" title={tr('Which upload is this board?')} seconds={length}
         linked={Object.fromEntries(shorts.filter(p => p.youtube).map(p => [p.youtube!.video.id, p.title]))}
         onClose={() => setPicking(false)} onPick={id => { setPicking(false); run('link', () => shortsApi.setup(doc.id, { video: id })); }} />}
