@@ -102,7 +102,8 @@
   {"ch":{},"id":"law","type":"flaptag","about":"US LAWMAKERS WANT IT CUT OFF.","at":{"x":-470,"y":0,"z":315,"rot":0.02,"a":0},"params":{"w":420,"h":180,"rows":[{"h":40},{"h":40},{"h":40}],"readings":[["US LAWMAKERS","WANT IT","CUT OFF"]]}},
   {"ch":{},"id":"nrej","type":"note","about":"CHINA REJECTS THIS LABEL: a marker note above the list, its arrow to the list.","at":{"x":-640,"y":0,"z":-270,"rot":-0.02,"a":1},"params":{"lines":["CHINA REJECTS","THIS LABEL"],"px":24,"arrow":[[150,70],[175,112],[165,150]]}},
   {"ch":{},"id":"scar","type":"trail","about":"A scar: a red line, jagged, under Intel.","at":{"x":-420,"y":0,"z":30,"a":1},"params":{"pts":[[0,0],[40,-14],[80,12],[120,-10],[160,16],[200,-8],[240,14],[280,-6],[320,10],[360,-4],[440,8]],"col":"red","solid":1,"lw":5,"y":0.5}},
-  {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,0,0,0,90,2552.1,20]}}
+  {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,0,0,0,90,2552.1,20]}},
+  {"ch":{},"id":"grade","type":"grade","about":"The grade: the 1968–1985 flashback look across the-scar.","at":{"x":0,"y":0,"z":0,"a":1},"params":{}}
  ],
  "clips": {
   "$scenes": [

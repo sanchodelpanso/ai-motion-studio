@@ -8,8 +8,9 @@
 // a flow's packets, a swarm's gathering, a half disc's sizes, a timeline's marks, a coin's share, a chat's words).
 // Kinds: oven tray phone laptop console car server rack chat chip box path paths text sheets flow swarm block cross
 // arrow bars halves coin coins window pc timeline stack person forecast.
-const FILL = { cobalt: [86, 103, 154], coral: [192, 106, 85], gold: [201, 162, 94], chalk: [226, 221, 210] }; // (review 4) chalk: a neutral fill, for what is neither AI's nor consumers'
-const INK = { chalk: '241,236,226', cobalt: '120,140,196', coral: '214,124,100', red: '226,92,70', gold: '214,180,112', pencil: '52,47,42', ink: '28,24,21', amber: '226,150,62' };
+const FILL = { cobalt: [93, 114, 175], coral: [210, 122, 100],   // (2026-11-19, final touches) ~20% more saturation, ~12% more light: the trays pop on the deeper board, on a phone
+  gold: [201, 162, 94], chalk: [226, 221, 210] }; // (review 4) chalk: a neutral fill, for what is neither AI's nor consumers'
+const INK = { chalk: '241,236,226', cobalt: '140,160,214', coral: '231,144,121', red: '226,92,70', gold: '214,180,112', pencil: '52,47,42', ink: '28,24,21', amber: '226,150,62' };
 // (2026-11-17, review 1) kinds drawn in clean ink or pencil on the desk (col ink | pencil), not chalk
 const CLEAN = ['pencil', 'ink'];
 // a rough world map (lon, lat), for "every oven on Earth" (review 1): coarse coastlines, enough to read as the world

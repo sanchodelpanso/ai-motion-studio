@@ -1,0 +1,9 @@
+{
+ "$name": "grade",
+ "about": "Invisible: the grade a take turns. Channel past eases the picture into the 1968–1985 flashback look (warm sepia midtones, lower contrast, film grain).",
+ "size": [10,10],
+ "params": {},
+ "channels": {"past":{"kind":"number","default":0,"about":"0 present day → 1 flashback grade"}},
+ "code": {"file":"parts/grade/grade.js"},
+ "made": {"by":"hand","at":1795046400000}
+}

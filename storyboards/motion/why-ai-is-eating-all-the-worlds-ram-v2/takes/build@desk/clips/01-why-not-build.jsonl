@@ -364,3 +364,4 @@
 {"id":"t6-hot-r5","target":"t6","verb":"keys","channel":"hot","keys":[[0,1]],"start":{"at":0},"length":116.006,"by":"hand","moment":"at-0"}
 {"id":"line-cobalt-hot-r5","target":"line-cobalt","verb":"keys","channel":"hot","keys":[[0,1]],"start":{"at":0},"length":116.006,"by":"hand","moment":"at-0"}
 {"id":"rack-coins-ata-r4","target":"rack-coins","verb":"keys","channel":"at.a","keys":[[0,0]],"start":{"at":0},"length":116.006,"by":"hand","moment":"at-0"}
+{"id":"grade-past","target":"grade","verb":"keys","channel":"past","keys":[[0,0],[0.405979,0],[0.418047,1,"eio"],[0.784365,1],[0.796433,0,"eio"]],"start":{"at":0},"length":116.006,"by":"hand","moment":"at-0"}

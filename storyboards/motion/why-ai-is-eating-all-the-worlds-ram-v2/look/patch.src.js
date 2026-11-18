@@ -26,12 +26,14 @@ Object.assign(TUNE, {
   room: .78, roomColor: '#f6efe2', softKey: 1.0, softKeySize: 1.25, softTop: .55, softTopSize: 1.4,
   ao: 0, aoRadius: 5, bloom: .12, bloomRadius: .4, bloomThreshold: 1.4,
   vignette: .22, vignetteColor: '#9a7a52', vignetteX: .36, vignetteY: .64, dof: 0, aperture: .000012, maxBlur: .006, focusK: 1, focusY: 0,
-  sat: .96, lift: .02, liftColor: '#6b5238',
+  sat: .96, lift: .02, liftColor: '#6b5238', clarity: .35,
 });
+// (2026-11-19) the grade a take can turn: the grade part writes its channels here each frame
+DS.grade = DS.grade || { past: 0, t: 0 };
 // the desk: one sheet of graph paper (cells of 40 mm, as the frames show about forty across), larger than any frame
 // (2026-11-17, measured) the shade a little greyer: at #d6c09a the paper's shaded third measured s .32 against the
 // frame's .21
-const DESK = { w: 5200, d: 3200, cell: 40, frame: [1600, 900], lit: '#fbf6e6', shade: '#d3c4ab' };
+const DESK = { w: 5200, d: 3200, cell: 40, frame: [1600, 900], lit: '#fdf5e2', shade: '#cdc5b6' };   // (2026-11-19) warm daylight top left, the far corner a little cooler
 
 // ── the studio (the memory video's, as it stood on 2026-11-15) ──
 const __B = { comp: null, size: [0, 0], seen: new WeakSet() };
@@ -57,20 +59,27 @@ function __warmRoom() {
 }
 const __VIGNETTE = {
   uniforms: { tDiffuse: { value: null }, strength: { value: .45 }, tint: { value: new THREE.Color() }, center: { value: new THREE.Vector2(.56, .42) }, aspect: { value: 16 / 9 },
-    sat: { value: 1 }, lift: { value: 0 }, liftColor: { value: new THREE.Color() } },
+    sat: { value: 1 }, lift: { value: 0 }, liftColor: { value: new THREE.Color() }, texel: { value: new THREE.Vector2(1 / 1920, 1 / 1080) }, clarity: { value: 0 }, past: { value: 0 }, seed: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float strength; uniform vec3 tint; uniform vec2 center; uniform float aspect; uniform float sat; uniform float lift; uniform vec3 liftColor; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float strength; uniform vec3 tint; uniform vec2 center; uniform float aspect; uniform float sat; uniform float lift; uniform vec3 liftColor; uniform vec2 texel; uniform float clarity; uniform float past; uniform float seed; varying vec2 vUv;
     void main() {
       vec4 c = texture2D(tDiffuse, vUv);
+      // (2026-11-19) a touch of micro-contrast: the paper's fibre and the chalk lines a little crisper (unsharp, 2 px)
+      vec3 bl = (texture2D(tDiffuse, vUv + vec2(texel.x * 2.0, 0.0)).rgb + texture2D(tDiffuse, vUv - vec2(texel.x * 2.0, 0.0)).rgb + texture2D(tDiffuse, vUv + vec2(0.0, texel.y * 2.0)).rgb + texture2D(tDiffuse, vUv - vec2(0.0, texel.y * 2.0)).rgb) * .25;
+      c.rgb = max(vec3(0.0), c.rgb + (c.rgb - bl) * clarity);
       // the grade, in linear light before the tone mapping (OutputPass comes after)
       float l = dot(c.rgb, vec3(.2126, .7152, .0722));
       c.rgb = mix(vec3(l), c.rgb, sat);
       c.rgb = liftColor * lift + c.rgb * (1.0 - lift);
+      // (2026-11-19) the 1968–1985 flashback (channel past of the grade part): amber-sepia midtones, lower contrast
+      float lp = dot(c.rgb, vec3(.2126, .7152, .0722));
+      vec3 sep = vec3(lp * 1.12 + .02, lp * .97 + .008, lp * .68);
+      c.rgb = mix(c.rgb, mix(c.rgb, sep, .72) * .87 + vec3(.055, .036, .01), past);
       vec2 d = (vUv - center) * vec2(aspect / 1.78, 1.0) / vec2(.62, .56);
       float k = smoothstep(.35, 1.25, length(d)) * strength;
       // a photograph's grain, which also keeps the long soft gradients from banding into rings
-      float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
-      gl_FragColor = vec4(c.rgb * mix(vec3(1.0), tint, k) * (1.0 + n * .018), c.a);
+      float n = fract(sin(dot(gl_FragCoord.xy + seed * past * vec2(17.0, 31.0), vec2(12.9898, 78.233))) * 43758.5453) - .5;
+      gl_FragColor = vec4(c.rgb * mix(vec3(1.0), tint, k) * (1.0 + n * (.018 + past * .07)), c.a);
     }`,
 };
 // the paper's grain: a fibre texture that repeats every 400 mm, so the table reads as paper close up
@@ -298,6 +307,7 @@ function __render(renderer, scene, camera) {
   const u = __B.dof.uniforms; u.focus.value = focus; u.aperture.value = TUNE.aperture * Math.min(1, Math.pow(650 / focus, 1.6)); u.maxblur.value = TUNE.maxBlur; __B.dof.enabled = TUNE.dof > 0;
   __B.bloom.strength = TUNE.bloom; __B.bloom.radius = TUNE.bloomRadius; __B.bloom.threshold = TUNE.bloomThreshold; __B.bloom.enabled = TUNE.bloom > 0;
   const vu = __B.vig.uniforms; vu.strength.value = TUNE.vignette; vu.tint.value.set(TUNE.vignetteColor); vu.center.value.set(TUNE.vignetteX, TUNE.vignetteY); vu.aspect.value = size.x / size.y;
+  vu.texel.value.set(1 / size.x, 1 / size.y); vu.clarity.value = TUNE.clarity ?? 0; vu.past.value = DS.grade?.past ?? 0; vu.seed.value = ((DS.grade?.t ?? 0) * 24) % 97; if (DS.grade) DS.grade.past = 0;   // the grade part sets it again before the next frame; a take without one stays in the present
   vu.sat.value = TUNE.sat ?? 1; vu.lift.value = TUNE.lift ?? 0; vu.liftColor.value.set(TUNE.liftColor ?? '#000000');
   __B.comp.render();
 }

@@ -4,11 +4,11 @@
 function build(p) {
   const W = Number(p.w) || 960, D = Number(p.d) || 660, T = 2.2, LIFT = 1.2, B = Math.min(22, W * .022);
   const o = new THREE.Group();
-  const body = DS.box(W - 4, T, D - 4, '#3a3a3c', { bevel: 0 }); body.position.y = LIFT; body.castShadow = true; body.receiveShadow = true; o.add(DS.named(body, 'board-card'));
+  const body = DS.box(W - 4, T, D - 4, '#2d2d2f', { bevel: 0 }); body.position.y = LIFT; body.castShadow = true; body.receiveShadow = true; o.add(DS.named(body, 'board-card'));
   const m = DS.print(W, D, (c, w, h) => {
     c.fillStyle = '#e8dfca'; COL.deckle(c, 1.2, 1.2, w - 2.4, h - 2.4, 2.4, 13); c.fill();
     VOX.grain(c, w, h, 61, .02);
-    c.fillStyle = '#3d3d3f'; c.fillRect(B, B, w - B * 2, h - B * 2);
+    c.fillStyle = '#2f2f31'; c.fillRect(B, B, w - B * 2, h - B * 2);
     const g = c.createRadialGradient(w * .35, h * .3, 0, w * .5, h * .5, w * .7); g.addColorStop(0, 'rgba(255,255,255,.035)'); g.addColorStop(1, 'rgba(0,0,0,.12)'); c.fillStyle = g; c.fillRect(B, B, w - B * 2, h - B * 2);
     c.save(); c.beginPath(); c.rect(B, B, w - B * 2, h - B * 2); c.clip(); COL.halftone(c, B, B, w - B * 2, h - B * 2, 5.5, 'rgba(255,255,255,.045)'); c.restore();
     c.strokeStyle = 'rgba(30,28,26,.35)'; c.lineWidth = .8; c.strokeRect(B, B, w - B * 2, h - B * 2);
