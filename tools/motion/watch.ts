@@ -381,6 +381,15 @@ export function screenText(frames: CraftFrame[], most = 40): string[] {
  * boards and over things by design; every other node is an object. One line for each finding, with the moments it shows.
  */
 export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set(), onBoard = false): string[] {
+  return craftFound(frames, frame, drawn, onBoard).map(f => `${f.line} At ${f.at.slice(0, 6).join(', ')} s.`);
+}
+
+/**
+ * craftOf's findings with their keys: what each is about (its kind and the nodes it names: "edge|note", "tiny|stage"),
+ * the same however the moments or the pixels move, so the review loop's gate can tell a fault a fix made from one
+ * that was there before it.
+ */
+export function craftFound(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set(), onBoard = false): { key: string; line: string; at: number[] }[] {
   const [FW, FH] = frame, area = (r: Rect) => r[2] * r[3];
   const meet = (a: Rect, b: Rect) => { const x0 = Math.max(a[0], b[0]), y0 = Math.max(a[1], b[1]), x1 = Math.min(a[0] + a[2], b[0] + b[2]), y1 = Math.min(a[1] + a[3], b[1] + b[3]); return x1 > x0 && y1 > y0 ? (x1 - x0) * (y1 - y0) : 0; };
   const pct = (r: Rect) => `x ${Math.round(r[0] / FW * 100)}–${Math.round((r[0] + r[2]) / FW * 100)}%, y ${Math.round(r[1] / FH * 100)}–${Math.round((r[1] + r[3]) / FH * 100)}%`;
@@ -442,5 +451,5 @@ export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 9
     }
     for (const [by, ws] of tiny) add(`tiny|${by}`, f.t, () => `${ws.length > 1 ? `${ws.length} words of ${by}` : `"${clip(ws[0], 50)}" (${by})`} ${ws.length > 1 ? `(${ws.slice(0, 2).map(x => `"${clip(x, 24)}"`).join(', ')}…) are` : 'is'} under ${Math.round(FH * 0.016)} px tall in a ${FH} px frame: too small to read on a phone; make ${ws.length > 1 ? 'them' : 'it'} larger, or take ${ws.length > 1 ? 'them' : 'it'} away if ${ws.length > 1 ? 'they carry' : 'it carries'} nothing.`);
   }
-  return [...found.values()].map(f => `${f.line} At ${[...new Set(f.at.map(r1))].slice(0, 6).join(', ')} s.`);
+  return [...found].map(([key, f]) => ({ key, line: f.line, at: [...new Set(f.at.map(r1))] }));
 }

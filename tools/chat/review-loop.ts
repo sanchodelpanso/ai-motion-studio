@@ -12,15 +12,15 @@
 import { appendFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { SPECIALIST_LABEL, SPECIALISTS, specialistOf, type ChatImage, type ChatLoop, type LoopAgent, type Specialist } from '../../src/chat/types.ts';
+import { SPECIALIST_LABEL, SPECIALISTS, specialistOf, specialistTag, type ChatImage, type ChatLoop, type LoopAgent, type Specialist } from '../../src/chat/types.ts';
 import { cameraCuts } from '../../src/mg/camcuts.ts';
 import { solveTiming } from '../../src/mg/time.ts';
 import { timedNarration } from '../../src/storyboard/animatic-review.ts';
-import { beatsOf, durationOf, isPause, NOTE_REVIEWER, type EditNote, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { beatsOf, durationOf, frameOf, isPause, NOTE_REVIEWER, type EditNote, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
 import { changingMoments, settledMoments } from '../motion/frames.ts';
-import { readMotion, spanOf, takeVoice, voiceWords } from '../motion/store.ts';
-import { clockOf, watchOf, watchText, type SceneWatch, type Sig } from '../motion/watch.ts';
+import { componentsOf, readMotion, spanOf, takeVoice, voiceWords } from '../motion/store.ts';
+import { clockOf, craftFound, watchOf, watchText, type CraftFrame, type SceneWatch, type Sig } from '../motion/watch.ts';
 import { readRules, scanParts, scanText } from '../motion/rules.ts';
 import { API_PORT } from '../api-process.ts';
 import { ROOT } from '../paths.ts';
@@ -33,8 +33,12 @@ const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…`
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 /** The most moments the reviewer is pointed at in one scene, and the most halfway through a change. */
 const MOMENTS = 6, CHANGES = 4;
-/** The most comments the fixer is given in one answer. */
+/** The most comments the fixer is given in one answer: whole scenes while they fit (nextBatch). */
 const FIX_BATCH = 8;
+/** The most comments of one scene in one answer: a scene with more is fixed in answers one after another. */
+const SCENE_MOST = 12;
+/** How many more answers the fixer gets to clear the faults the gate finds its batch made, before they go to the reviewers. */
+const GATE_TRIES = 2;
 
 /** The reviewer's comments of this loop: on its scenes, written since it started. */
 export function loopNotes(doc: StoryboardDoc, loop: Pick<ChatLoop, 'scenes' | 'started'>): EditNote[] {
@@ -391,20 +395,24 @@ export function checkMoments(doc: StoryboardDoc, notes: EditNote[], motion?: Mot
 }
 
 /** `frames`: the scenes as they are now at the comments' moments, drawn up front, which come with the task. */
-export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[], group?: LoopGroup, frames?: string[], spec?: Specialist, motion?: MotionDoc | null, measured?: Map<string, SceneWatch>, scan?: string[]): string {
+export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[], group?: LoopGroup, frames?: string[], spec?: Specialist, motion?: MotionDoc | null, measured?: Map<string, SceneWatch>, scan?: string[], others: EditNote[] = []): string {
   const judged = notes.filter(n => !settled(n)), last = loop.round > loop.max;
+  const bare = (n: EditNote) => clip(n.text.split('\n')[0].replace(/^(\[[A-Z][a-z ]+\] )?(\[[a-z]+\] )?/, ''), 170);
   return [`Check ${loop.round - 1} of ${loop.max}${group ? ` on ${group.label}` : ''}: the fixer has worked through your comments. Check ${judged.length === 1 ? 'it' : `each of the ${judged.length}`} against the scene as it is now (${frames ? 'the frames with this message, at its moment' : 'look_at at its moment'}${group?.all ? '; a comment across every scene, on several scenes, one of each chapter at least' : ''}), and judge ${judged.length === 1 ? 'it' : 'each'} with review_note (accept, reopen, or creator: still wrong, but only the creator can settle it, as a re-voice or a change against one of their decisions the fixer rightly left):`,
     ...judged.map(n => `- Comment ${n.n} on ${where(doc, n)}: "${clip(n.text, 700)}". ${stands(n)}.`),
     ...(!spec || spec === 'art' ? aimOf(loop, !!frames) : []), ...versionOf(loop, 'reviewer'), ...(frames?.length ? framesPart(frames) : []),
     ...((loop.brief || loop.refs?.length) && (!spec || spec === 'art') ? [`Accept a comment only when that area now looks like the creator's picture beside it, not because its words are met: for a part, look_at with part and ref (the picture's area) shows how much its silhouette overlaps the picture's. A thing still built unlike the picture is opened again as a redraw.`] : []),
     `Judge each comment first from its frames with this message: where it names an area, its close-up shows that area drawn finer, and its words are measured. look_at only where these leave it open.`,
+    // (2026-11-18: in the C++ chapter's check five of the 17 new comments were the art director and staging filing the
+    // same fault, the cut line, the tag against the panel, the leader across the blocks, each twice)
+    ...(others.length ? [`Comments of the other specialists still open on these scenes, some left in this check (filed already: a fault one of them names is never commented again, even in your own words; where you see it, say so in your answer):`, ...others.map(n => `- Comment ${n.n}, ${sceneOf(doc, n)?.id ?? ''} at ${r1(n.start - (sceneOf(doc, n)?.start ?? 0))} s: "${bare(n)}"`)] : []),
     `Then look over every frame with this message (the comments' moments, and halfway through each scene's changes) for what the fixes broke or brought in, above all in what the fixer changed or made: each fault a new comment (review_note add). A fault you see is commented, not let pass as small or brief.`,
     ...(spec ? [`You are ${YOU[spec]}: check your own comments, and look over the fixes for what they broke in what you judge.`, ...eyesOf(spec, doc, motion ?? null, loop, group ?? { label: '', scenes: doc.scenes.filter(x => notes.some(n => sceneOf(doc, n)?.id === x.id)) }, { frames: !!frames, check: true, measured, scan })] : [LOOK_FOR]),
     last ? `This is the last check: a comment you open again, or leave new, stays open for the creator. Say for each what is still wrong.` : ''].filter(Boolean).join('\n');
 }
 
 /** The fixer's work: the reviewer's comments still open in one part, with what it said on those it opened again. */
-export function fixTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, open: EditNote[], group = groupsOf(doc, loop)[0]): string {
+export function fixTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, open: EditNote[], group = groupsOf(doc, loop)[0], rules = true): string {
   return [`Round ${loop.round} of at most ${loop.max}: carry out the reviewer's ${open.length} open comment${open.length === 1 ? '' : 's'} on ${group.label} of @board:${doc.id}:`,
     ...open.map(n => {
       const s = across(n) ? undefined : sceneOf(doc, n), take = s && takeOf(doc, motion, s, loop.take), again = lastReopen(n), ref = refOf(n);
@@ -417,8 +425,131 @@ export function fixTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: Chat
     ...(motion && open.some(n => { const s = across(n) ? undefined : sceneOf(doc, n); return !!s && !!takeOf(doc, motion, s, loop.take); }) ? [`Where a comment is about something popping in, out or snapping (not smooth), look_at with jumps: true before and after: it measures every jump in the scene with what the graph does there; the comment is done when its jump is gone from the list, and no new one came in.`] : []),
     ...(open.some(n => specialistOf(n.text)) ? [`Each comment is from one of the reviewer's specialists, named at its start: [Teacher] (what the scene explains), [Art director] (colour, finish, the same thing drawn the same), [Staging] (what stands where, words, tags), [Motion] (between frames). Do the Teacher's first: where two disagree, what the scene explains wins; a colour another asks for keeps to the look's palette and its one-colour-one-meaning (the Art director's).`] : []),
     ...(open.some(n => /camera cut|\bcut\b/i.test(n.text) && specialistOf(n.text) === 'motion') ? [`Where a comment is about a camera cut (the camera in one place on one frame and another on the next), let the camera travel on through where the two places are near, or give the take its cuts: ops set "cuts" to [{kind: "zoom" | "dissolve", length: seconds, scale?}], one for each cut in the take in order (look_at with jumps: true lists them), a zoom pushing on into the old view as it fades into the new; then look_at the frames round it: the old view holds until it, the new comes readable.`] : []),
-    ...(open.some(n => /^(\[[A-Z][a-z ]+\] )?\[(colour|style|language|layout|text|material|light)\]/.test(n.text) || specialistOf(n.text) === 'art') ? [`A comment about how something is drawn (a colour, a shape, a size, a layout) is fixed where every scene takes it from, by the video's design rules (above): the palette name, the look's helper, the rule. Never a value typed into one part. If the fix needs a colour, a shape or a rule the rules do not have, add it to look/rules.json first, then to the palette or helper, then use it. After the fix, sweep: api GET /api/storyboards/${doc.id}/motion/rules?types=<the parts you touched> lists every part still typing that colour or drawing that box by hand; bring every one in line in this turn, not only the one in the comment.`] : []),
+    ...(open.some(n => /^(\[[A-Z][a-z ]+\] )?\[(colour|style|language|layout|text|material|light)\]/.test(n.text) || specialistOf(n.text) === 'art') ? [rules
+      ? `A comment about how something is drawn (a colour, a shape, a size, a layout) is fixed where every scene takes it from, by the video's design rules (above): the palette name, the look's helper, the rule. Never a value typed into one part. If the fix needs a colour, a shape or a rule the rules do not have, add it to look/rules.json first, then to the palette or helper, then use it. After the fix, sweep: api GET /api/storyboards/${doc.id}/motion/rules?types=<the parts you touched> lists every part still typing that colour or drawing that box by hand; bring every one in line in this turn, not only the one in the comment.`
+      : `A comment about how something is drawn (a colour, a shape, a size, a layout) is fixed where every scene takes it from: the look's palette name, the look's helper, never a value typed into one part. (This video has no design rules file yet: don't write one, the creator picks its values.) After the fix, sweep: api GET /api/storyboards/${doc.id}/motion/rules?types=<the parts you touched> lists every part typing colours by hand and drawing boxes itself; bring each that types the same value, or draws the same kind of thing another way, in line in this turn, not only the one in the comment.`] : []),
+    `After your answer the loop measures each scene you worked on as the reviewers do (frame craft and words on its watch strip, still stretches, endings, said and shown, the cut into it) against how it measured before your answer, and hands every fault your fixes made back to you. So look at the whole scene after a change, not only the comment's moment: a camera moved in can cut a line at the frame's edge, a part made smaller can leave its words too small, a thing moved can land on another.`,
     `Answer each with answer_note once its change is made and looked at: done, or declined with why.`].join('\n');
+}
+
+/**
+ * The fixer's next batch from a part's open comments: whole scenes in story order, so one answer settles all the
+ * specialists said about a scene together (2026-11-18: batched by specialist, all nine of the C++ chapter's batches
+ * edited the same take, later ones re-framing and re-timing what earlier ones had set). The first scene's comments (at
+ * most SCENE_MOST: how a thing is drawn first, then what the scene explains, then the rest), then the scenes after it
+ * while they fit whole in FIX_BATCH.
+ */
+export function nextBatch(doc: StoryboardDoc, open: EditNote[], specs: Specialist[]): EditNote[] {
+  const first = (n: EditNote) => { const s = ownerOf(n, specs); return s === 'art' ? 0 : s === 'teacher' ? 1 : s === 'staging' ? 2 : 3; };
+  const byScene = new Map<string, EditNote[]>();
+  for (const n of [...open].sort((a, b) => a.start - b.start || a.n - b.n)) { const k = across(n) ? '' : sceneOf(doc, n)?.id ?? ''; byScene.set(k, [...byScene.get(k) ?? [], n]); }
+  const out: EditNote[] = [];
+  for (const ns of byScene.values()) {
+    const sorted = ns.sort((a, b) => first(a) - first(b) || a.start - b.start);
+    // (a scene with more than SCENE_MOST in even answers, a few over rather than one answer for the last two or three)
+    if (!out.length) { const parts = Math.max(1, Math.ceil((sorted.length - 3) / SCENE_MOST)); out.push(...sorted.slice(0, Math.ceil(sorted.length / parts))); continue; }
+    if (out.length + sorted.length > FIX_BATCH) break;
+    out.push(...sorted);
+  }
+  return out;
+}
+
+// ── the gate: what a batch of fixes made (2026-11-18) ──
+// On the C++ chapter about ten of the 17 new faults the checks found were made by the fixes themselves: the camera moved
+// in and cut the refused line at the frame's edge, devices scaled down until their screen words were too small to read,
+// a moved note crowded the rack, a widened tag hung off the board. The fixer had looked at the moment it fixed; the
+// checks came only after all nine batches. So after each batch its scenes are measured as the reviewers measure them,
+// against the same measures taken before it, and whatever is new goes straight back to the fixer.
+
+/**
+ * A fault the gate measures in a scene. `key`: what it is about (its kind and the things it names, never where or when,
+ * so the same fault keeps its key when a fix moves it a little); `line`: as the reviewers read it; `at`: the moments it
+ * shows, seconds into the scene; a still stretch's span; whose lens it is.
+ */
+export interface Fault { key: string; scene: string; line: string; at: number[]; from?: number; to?: number; spec: Specialist }
+
+/** A crossing's key (src/mg/crossings.ts): a line through or into a print's words by the two prints, else the line without where it is. */
+export const crossKey = (c: string) => {
+  const m = /^a line drawn by (\S+).*?(runs through|starts inside).*?\(?([^\s("]+?)'s words?\b/.exec(c);
+  return m ? `${m[2] === 'runs through' ? 'line' : 'touch'}|${m[1]}|${m[3]}` : c.replace(/ at x -?\d+%, y -?\d+%.*$/, '');
+};
+
+/** The faults of a scene's watch with the voice (watch.ts): said and not shown, an ending without its hold, a question without its beat, still stretches, the cut into it undoing the scene before. */
+export function watchFaults(w: SceneWatch, scene: StoryScene): Fault[] {
+  const secs = (s: string) => [...s.matchAll(/(\d+):(\d{2}(?:\.\d)?)/g)].map(m => r1(Number(m[1]) * 60 + Number(m[2]) - scene.start));
+  const out: Fault[] = [];
+  const add = (key: string, line: string, extra: Partial<Fault> = {}) => out.push({ key, scene: scene.id, line, at: secs(line).slice(0, 1), spec: 'motion', ...extra });
+  for (const l of w.sync) { const q = /^"([^"]+)"/.exec(l)?.[1]; if (q) add(`sync|${q}`, l); }
+  for (const l of w.endings) {
+    const q = /^The question "(.+?)"/.exec(l)?.[1];
+    if (q) { if (/needs about a second/.test(l)) add(`question|${q}`, l); continue; }
+    if (/lands after the voice has ended/.test(l)) add('ending|late', l);
+    else if (/gets no hold to land/.test(l)) add('ending|nohold', l);
+    else if (/no beat for the line to land/.test(l)) add('ending|nobeat', l);
+  }
+  for (const l of w.stills) { const [from, to] = secs(l); if (from !== undefined && to !== undefined) add('still', l, { from, to, at: [from] }); }
+  for (const l of w.cuts) add('cut', l);
+  return out;
+}
+
+/** The faults in `after` that were not in `before`: by key, in the same scene; a still stretch by its span (one overlapping a still stretch before by half its length is that one). */
+export function newFaults(before: Fault[], after: Fault[]): Fault[] {
+  return after.filter(f => (f.key === 'still'
+    ? !before.some(b => b.key === 'still' && b.scene === f.scene && Math.min(b.to!, f.to!) - Math.max(b.from!, f.from!) >= 0.5 * (f.to! - f.from!))
+    : !before.some(b => b.key === f.key && b.scene === f.scene)));
+}
+
+/** A take's frames as their brightness at moments of its clock (the frames route with sig): still stretches as a viewer sees them. */
+const sigsFrom = (board: string) => async (key: string, times: number[]): Promise<Sig[]> => {
+  const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times, width: 320, sig: true }) });
+  const j = await r.json() as { frames?: { t: number; sig?: number[] }[] };
+  return (j.frames ?? []).flatMap(f => (f.sig ? [{ t: f.t, sig: f.sig }] : []));
+};
+
+/**
+ * The gate's measures of scenes as they are now (in the loop's `version` where it plays them): each scene's watch strip
+ * drawn with its nodes and words (its frame craft; words crossed, run together or cut by the frame's edge), and its
+ * watch with the voice, all keyed (Fault).
+ */
+export async function measureFaults(board: string, scenes: StoryScene[], version?: string): Promise<Fault[]> {
+  const doc = await readStoryboard(board), motion = await readMotion(board).catch(() => null);
+  if (!motion || !scenes.length) return [];
+  const { defs } = await componentsOf(board, motion);
+  const drawn = new Set(Object.entries(defs).filter(([, d]) => 'write' in (d.channels ?? {}) || 'draw' in (d.channels ?? {})).map(([k]) => k));
+  const onBoard = !!(await readRules(board).catch(() => null))?.layout?.onBoard, out: Fault[] = [];
+  for (const s of scenes) {
+    const take = takeOf(doc, motion, s, version); if (!take || take.seq.dim !== '3d') continue;
+    const times = stripOf(s), frames: (CraftFrame & { crossings?: string[] })[] = [];
+    for (let k = 0; k < times.length; k += 12) {
+      const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(take.key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times: times.slice(k, k + 12).map(t => Math.round((t + take.off) * 100) / 100), width: 960, rects: true, crossings: true, words: true }) });
+      if (!r.ok) throw new Error(`${take.key}'s frames did not draw (${r.status})`);
+      const j = await r.json() as { frames?: (CraftFrame & { crossings?: string[]; error?: string })[] };
+      frames.push(...(j.frames ?? []).filter(f => !f.error).map(f => ({ t: r1(f.t - take.off), nodes: f.nodes, words: f.words, crossings: f.crossings })));
+    }
+    for (const f of craftFound(frames, frameOf(doc), drawn, onBoard)) out.push({ key: `craft|${f.key}`, scene: s.id, line: f.line, at: f.at, spec: 'staging' });
+    const words = new Map<string, Fault>();
+    for (const f of frames) for (const c of f.crossings ?? []) { const key = `words|${crossKey(c)}`, e = words.get(key); if (e) e.at.push(f.t); else words.set(key, { key, scene: s.id, line: c, at: [f.t], spec: 'staging' }); }
+    out.push(...words.values());
+  }
+  const ws = await watchOf(doc, motion, scenes, s => takeOf(doc, motion, s, version)?.key, sigsFrom(board));
+  for (const s of scenes) { const w = ws.get(s.id); if (w) out.push(...watchFaults(w, s)); }
+  return out;
+}
+
+/** The fixer's task when the gate finds faults its batch made (each loop answer starts afresh: the batch's comments and answers come with it). */
+export function gateTask(doc: StoryboardDoc, batch: EditNote[], fresh: Fault[], again: boolean): string {
+  const scenes = new Set(fresh.map(f => f.scene)).size;
+  return [`The gate${again ? ', again' : ''}: measured after the fixer's last answer, ${scenes === 1 ? 'the scene it worked on has' : `the ${scenes} scenes it worked on have`} ${fresh.length === 1 ? 'a fault' : `${fresh.length} faults`} not there before that answer (the reviewers' own measures: each scene's watch strip drawn with its nodes and words, and its watch with the voice):`,
+    ...fresh.map(f => `- @board:${doc.id}/${f.scene}${f.at.length ? ` at ${f.at.slice(0, 4).join(', ')} s` : ''}: ${clip(f.line, 420)}`),
+    `The comments that answer carried out (keep what each asked for):`,
+    ...batch.map(n => `- Comment ${n.n}: "${clip(n.text.split('\n')[0], 220)}"${n.done ? `: done, "${clip(n.done.reply ?? '', 220)}"` : n.declined ? `: left as it was, "${clip(n.declined.reason, 160)}"` : ''}`),
+    `Fix each fault in this answer without undoing what the comments asked for: where a fix itself made the fault (the camera moved in and a line is cut by the frame's edge; a part made smaller and its words too small to read; a thing moved onto another's place), take another way to the same result. look_at each moment before and after. Where one is meant (a thing passing in front of another as it moves), leave it and say why in a line. Don't answer the comments again: they stand as answered. The gate measures again after this answer, and a fault still new goes to the reviewers as a comment.`].join('\n');
+}
+
+/** A fault the gate still finds after the fixer's tries, as its specialist's comment: what was measured, said as the reviewers read it. */
+export function gateNoteText(f: Fault, specs: Specialist[]): string {
+  const kind = f.spec !== 'motion' ? (/^craft\|tiny|^words\|/.test(f.key) ? 'text' : 'layout') : f.key === 'cut' ? 'continuity' : f.key.startsWith('sync') ? 'sync' : 'motion';
+  return `${specs.includes(f.spec) ? `${specialistTag(f.spec)} ` : ''}[${kind}] Made by this round's fixes (measured after them; the scene did not have it before): ${f.line}${f.at.length && !/ At [\d., ]+ s\.$/.test(f.line) ? ` At ${f.at.slice(0, 4).join(', ')} s.` : ''}`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -595,6 +726,21 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
     }
     return watches.get(key);
   };
+  const faultsOf = (scenes: StoryScene[]) => measureFaults(board, scenes, loop?.take);
+  /** The faults the gate still finds after the fixer's tries, each its specialist's comment at its first moment: the next check sees them, the creator after the last round. Their ids. */
+  const fileFaults = async (faults: Fault[]): Promise<string[]> => {
+    const doc = await readStoryboard(board), r2 = (v: number) => Math.round(v * 100) / 100;
+    const add = faults.flatMap((f, i) => {
+      const s = doc.scenes.find(x => x.id === f.scene); if (!s) return [];
+      // (an ending's fault at the scene's last second)
+      const t = Math.min(durationOf(s) - 0.05, Math.max(0, f.at[0] ?? (f.key.startsWith('ending') ? durationOf(s) - 1 : 0)));
+      return [{ id: `${Date.now().toString(36)}${i.toString(36)}${Math.random().toString(36).slice(2, 5)}`, start: r2(s.start + t), end: r2(Math.min(s.end, s.start + t + 1)), text: gateNoteText(f, specs), at: Date.now(), by: NOTE_REVIEWER }];
+    });
+    if (!add.length) return [];
+    const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ notes: { add } }) });
+    if (!r.ok) throw new Error(`the gate's comments were not saved (${r.status})`);
+    return add.map(a => a.id);
+  };
   /**
    * One answer of one agent: the loop's task for it, then its turn. The creator's pictures go with the first task, and
    * with every reviewer task whose frames go with it (each answer starts afresh, so it sees them again there).
@@ -668,7 +814,10 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
           const scenesOf = now.scenes.filter(x => mine.some(n => sceneOf(now, n)?.id === x.id));
           const measured = spec === 'teacher' || spec === 'motion' ? await watched(round, now, motion, scenesOf) : undefined;
           const scan = spec === 'art' ? await scanned(now, motion, scenesOf) : undefined;
-          await ask('reviewer', checkTask(now, loop, mine, groups.length > 1 || g.all ? g : undefined, shown?.lines.length ? shown.lines : undefined, spec, motion, measured, scan), shown?.frames, spec);
+          // the other specialists' comments still open there (reopened, left new in this check, or filed by the gate):
+          // one fault, one comment
+          const others = loopNotes(now, loop).filter(n => ownerOf(n, specs) !== spec && !across(n) && !n.done && !n.declined && !forCreator(n) && scenesOf.some(x => sceneOf(now, n)?.id === x.id));
+          await ask('reviewer', checkTask(now, loop, mine, groups.length > 1 || g.all ? g : undefined, shown?.lines.length ? shown.lines : undefined, spec, motion, measured, scan, others), shown?.frames, spec);
         }
       }
       // then the first review of each specialist whose turn has come: the teacher first, the others once none of its comments is open
@@ -694,20 +843,37 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       // nothing this round's fixer may take, and specialists still to come: they review in the next round
       if (!fixable.length) continue;
       loop = (await setLoop({ step: 'fix' })).loop!;
-      // what holds across every scene is fixed first, once, then each part's own; a part's comments in batches of
-      // FIX_BATCH (2026-11-18: reviewers that watch closely leave 35–70 on a chapter, too many to fix well in one
-      // answer), how a thing is drawn first (one fix at the source can settle several), then what the scene explains,
-      // then the rest, scene by scene; each batch read again after the one before, which may have settled some
+      // what holds across every scene is fixed first, once, then each part's own, scene by scene (nextBatch: a scene's
+      // comments from every specialist in one answer; 2026-11-18: reviewers that watch closely leave 35–70 on a
+      // chapter, too many to fix well in one answer), each batch read again after the one before, which may have
+      // settled some. After each batch, the gate: its scenes measured again as before it, each fault it made handed
+      // back to the fixer (at most GATE_TRIES more answers), what is still new filed as a comment for the reviewers
+      const rules = !!(await readRules(board).catch(() => null));
       for (const g of parts) {
         const tried = new Set<string>();
         for (let k = 0; ; k++) {
           const now = await readStoryboard(board), open: EditNote[] = loopNotes(now, loop).filter(n => !n.done && !n.declined && !forCreator(n) && inGroup(now, g, n) && !spent(ownerOf(n, specs), round) && !tried.has(n.id));
           if (!open.length) break;
-          const first = (n: EditNote) => { const s = ownerOf(n, specs); return s === 'art' ? 0 : s === 'teacher' ? 1 : s === 'staging' ? 2 : 3; };
-          const batch = [...open].sort((a, b) => first(a) - first(b) || a.start - b.start).slice(0, FIX_BATCH);
+          const batch = nextBatch(now, open, specs);
           batch.forEach(n => tried.add(n.id));
-          loop = (await setLoop({ on: `${g.label}${open.length > FIX_BATCH || k ? `, comments ${k * FIX_BATCH + 1}–${k * FIX_BATCH + batch.length}` : ''}` })).loop!;
-          await ask('fixer', fixTask(now, await readMotion(board).catch(() => null), loop, batch, g));
+          // (a change across every scene is measured on a few: the first scene of each chapter, else of the loop)
+          const scenes = g.all ? (groups.length > 1 ? groups.map(x => x.scenes[0]) : g.scenes).slice(0, 8) : now.scenes.filter(s => batch.some(n => sceneOf(now, n)?.id === s.id));
+          const label = `${g.all ? g.label : scenes.map(s => `"${s.title}"`).join(', ')}${batch.length < open.length || k ? `, ${batch.length} of the ${open.length} comments left` : ''}`;
+          loop = (await setLoop({ on: label })).loop!;
+          const measure = (when: string) => faultsOf(scenes).catch(e => { log(`the gate could not measure ${when}: ${(e as Error).message}`); return null; });
+          const before = await measure('before the batch');
+          await ask('fixer', fixTask(now, await readMotion(board).catch(() => null), loop, batch, g, rules));
+          if (!before) continue;
+          let after = await measure('after the batch'), fresh = after ? newFaults(before, after) : [];
+          for (let t = 0; fresh.length && t < GATE_TRIES; t++) {
+            log(`the gate: ${fresh.length} new fault${fresh.length === 1 ? '' : 's'} after the batch (${fresh.map(f => f.key).join(', ')})`);
+            loop = (await setLoop({ on: `${label}: the gate, ${fresh.length} fault${fresh.length === 1 ? '' : 's'} the fixes made` })).loop!;
+            const cur = await readStoryboard(board), answered = batch.map(n => cur.sequence?.notes?.find(x => x.id === n.id) ?? n);
+            await ask('fixer', gateTask(cur, answered, fresh, t > 0));
+            after = await measure('after the gate'); fresh = after ? newFaults(before, after) : [];
+          }
+          if (fresh.length) { (await fileFaults(fresh)).forEach(id => tried.add(id)); log(`the gate: ${fresh.length} still new, filed as comments`); }
+          else if (after) log('the gate: nothing new');
         }
       }
     }
