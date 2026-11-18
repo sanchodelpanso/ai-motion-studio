@@ -519,17 +519,30 @@ export async function measureFaults(board: string, scenes: StoryScene[], version
   const onBoard = !!(await readRules(board).catch(() => null))?.layout?.onBoard, out: Fault[] = [];
   for (const s of scenes) {
     const take = takeOf(doc, motion, s, version); if (!take || take.seq.dim !== '3d') continue;
-    const times = stripOf(s), frames: (CraftFrame & { crossings?: string[] })[] = [];
-    for (let k = 0; k < times.length; k += 12) {
-      const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(take.key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times: times.slice(k, k + 12).map(t => Math.round((t + take.off) * 100) / 100), width: 960, rects: true, crossings: true, words: true }) });
-      if (!r.ok) throw new Error(`${take.key}'s frames did not draw (${r.status})`);
-      const j = await r.json() as { frames?: (CraftFrame & { crossings?: string[]; error?: string })[] };
-      frames.push(...(j.frames ?? []).filter(f => !f.error).map(f => ({ t: r1(f.t - take.off), nodes: f.nodes, words: f.words, crossings: f.crossings })));
-    }
-    for (const f of craftFound(frames, frameOf(doc), drawn, onBoard)) out.push({ key: `craft|${f.key}`, scene: s.id, line: f.line, at: f.at, spec: 'staging' });
-    const words = new Map<string, Fault>();
-    for (const f of frames) for (const c of f.crossings ?? []) { const key = `words|${crossKey(c)}`, e = words.get(key); if (e) e.at.push(f.t); else words.set(key, { key, scene: s.id, line: c, at: [f.t], spec: 'staging' }); }
-    out.push(...words.values());
+    const draw = async (times: number[]) => {
+      const got: (CraftFrame & { crossings?: string[] })[] = [];
+      for (let k = 0; k < times.length; k += 12) {
+        const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(take.key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times: times.slice(k, k + 12).map(t => Math.round((t + take.off) * 100) / 100), width: 960, rects: true, crossings: true, words: true }) });
+        if (!r.ok) throw new Error(`${take.key}'s frames did not draw (${r.status})`);
+        const j = await r.json() as { frames?: (CraftFrame & { crossings?: string[]; error?: string })[] };
+        got.push(...(j.frames ?? []).filter(f => !f.error).map(f => ({ t: r1(f.t - take.off), nodes: f.nodes, words: f.words, crossings: f.crossings })));
+      }
+      return got;
+    };
+    // the frame faults of some frames: their craft, and their words crossed, run together or cut by the frame's edge
+    const faultsIn = (frames: (CraftFrame & { crossings?: string[] })[]): Fault[] => {
+      const words = new Map<string, Fault>();
+      for (const f of frames) for (const c of f.crossings ?? []) { const key = `words|${crossKey(c)}`, e = words.get(key); if (e) e.at.push(f.t); else words.set(key, { key, scene: s.id, line: c, at: [f.t], spec: 'staging' }); }
+      return [...craftFound(frames, frameOf(doc), drawn, onBoard).map(f => ({ key: `craft|${f.key}`, scene: s.id, line: f.line, at: f.at, spec: 'staging' as const })), ...words.values()];
+    };
+    const found = faultsIn(await draw(stripOf(s)));
+    // a fault in one frame of the strip is a fault when it holds: there 0.3 s before it and after it too (2026-11-18:
+    // split-flap tiles caught mid-flip in one frame read as words printed over each other; the fixer shortened the
+    // flip from 1 s to 0.4 s to dodge the frame, and one was filed as a comment)
+    const lone = [...new Set(found.filter(f => f.at.length === 1).map(f => f.at[0]))], d = durationOf(s);
+    const near = lone.length ? await draw(lone.flatMap(t => [r1(t - 0.3), r1(t + 0.3)]).filter(x => x >= 0 && x <= d - 0.05)) : [];
+    const keysAt = new Map(near.map(f => [f.t, new Set(faultsIn([f]).map(x => x.key))]));
+    out.push(...found.filter(f => f.at.length > 1 || [r1(f.at[0] - 0.3), r1(f.at[0] + 0.3)].filter(x => keysAt.has(x)).every(x => keysAt.get(x)!.has(f.key))));
   }
   const ws = await watchOf(doc, motion, scenes, s => takeOf(doc, motion, s, version)?.key, sigsFrom(board));
   for (const s of scenes) { const w = ws.get(s.id); if (w) out.push(...watchFaults(w, s)); }
