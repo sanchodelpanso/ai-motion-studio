@@ -18,9 +18,9 @@ function build(p) {
     c.fillStyle = COL.clip; c.fillRect(0, 0, w, h); VOX.grain(c, w, h, 31, .05);
     const vg = c.createRadialGradient(w * .3, h * .3, 0, w * .5, h * .5, w * .75); vg.addColorStop(0, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(120,100,70,.10)'); c.fillStyle = vg; c.fillRect(0, 0, w, h);
     // a logo at the head of a line chart (params.logo), the title after it
-    let tx = L; if (p.logo && kind === 'line') { if (p.fig) DS.logo(c, String(p.logo), L * .6, T * .1, W * .4, T * .8, { align: 'left' }); else DS.logo(c, String(p.logo), L, T * .2, W * .24, T * .5, { align: 'left' }); tx = L + W * .27; }
+    let tx = L; if (p.logo && kind === 'line') { if (p.fig) DS.logo(c, String(p.logo), L * .6, T * .1 + (Number(p.headDy) || 0), W * .4, T * .8, { align: 'left' }); else DS.logo(c, String(p.logo), L, T * .2, W * .24, T * .5, { align: 'left' }); tx = L + W * .27; }
     // (review 1) params.fig: a figure set large in red at the head (a fall a muted viewer can read)
-    if (p.fig) DS.text(c, String(p.fig), W - R, T * .78, Math.min(T * .78, W * .16), { face: "numeral", col: COL.red, align: "right" });
+    if (p.fig) DS.text(c, String(p.fig), W - R, T * .78 + (Number(p.headDy) || 0), Math.min(T * .78, W * .16), { face: "numeral", col: COL.red, align: "right" });
     // (review 2) params.titlePx: a title set larger than the default (a small card that must still read on a phone)
     if (p.title) DS.text(c, String(p.title), tx, (Number(p.titleDy) || 0) + (Number(p.titlePx) ? Math.max(T * .55, Number(p.titlePx) * 1.05) : T * .55), Number(p.titlePx) || Math.min(D * .065, 20), { face: kind === 'line' && p.logo ? 'numeral' : 'label', col: '#2a2622' });
     if (kind === 'doc') {
@@ -37,21 +37,33 @@ function build(p) {
         if (i === hi || mi >= 0 || (big && hi === -2)) { const k = s?.k ?? 0, part = mi >= 0 ? Math.max(0, Math.min(1, k * marks.length - mi)) : big ? Math.max(0, Math.min(1, k * lines.length - i)) : k; if (part > 0) { c.fillStyle = COL.hi; c.fillRect(L - 3, y - sz * 1.1, (Math.min(tw, W - L - R) + 6) * part, sz * 1.45); } }
         // a line of '~' is greyed placeholder text (a document shown for its one real line)
         if (/^~+$/.test(ln)) { c.fillStyle = 'rgba(70,64,58,.28)'; c.fillRect(L, y - sz * .72, (W - L - R) * (.55 + ((i * 41) % 40) / 100), sz * .5); }
-        else DS.text(c, ln, L, y, sz, { face, col: i === hi || mi >= 0 || big ? '#1c1815' : '#4a443d' });
+        else DS.text(c, ln, L, y, sz * (i === hi && p.ring ? 1.5 : 1), { face: i === hi && p.ring ? 'strong' : face, col: i === hi || mi >= 0 || big ? '#1c1815' : '#4a443d' });
+        // (2026-11-18, note 460) params.ring: the marked line set large and ringed in red marker as the highlighter finishes
+        if (i === hi && p.ring) { const k = Math.max(0, Math.min(1, ((s?.k ?? 0) - .6) / .4)); if (k > 0) { const tw2 = DS.textWidth(ln, sz * 1.5, { face: 'strong' }), cx = L + tw2 / 2, cy = y - sz * .5, rx = tw2 / 2 + 16, ry = sz * 1.25; c.strokeStyle = COL.red; c.lineWidth = 3; c.beginPath(); for (let j = 0; j <= 48 * k; j++) { const a = -2.6 + j / 48 * 6.6, wob = 1 + .05 * Math.sin(j * .9); const X = cx + Math.cos(a) * rx * wob, Y = cy + Math.sin(a) * ry * wob; j ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); } y += sz * .6; }
         y += big ? sz * 1.7 : lead;
       });
     } else if (kind === 'map') {
       // a rough map of Europe in ink, one dot (params.dot [x, y] shares) drawn by channel dot
-      const E = [[.08,.78],[.04,.66],[.1,.6],[.2,.58],[.25,.62],[.23,.5],[.27,.45],[.24,.4],[.3,.37],[.34,.33],[.38,.31],[.42,.3],[.43,.24],[.47,.22],[.48,.28],[.55,.29],[.6,.26],[.66,.25],[.7,.2],[.71,.12],[.76,.06],[.84,.08],[.86,.2],[.9,.3],[.94,.42],[.9,.52],[.84,.56],[.8,.64],[.72,.64],[.68,.72],[.64,.66],[.58,.7],[.56,.8],[.52,.78],[.5,.68],[.46,.64],[.42,.7],[.44,.82],[.4,.86],[.36,.74],[.34,.64],[.3,.66],[.26,.7],[.22,.74],[.18,.84],[.08,.78]];
-      const UK = [[.27,.18],[.31,.14],[.33,.22],[.34,.3],[.29,.32],[.26,.27],[.27,.18]], SC = [[.5,.2],[.53,.08],[.6,.02],[.66,.04],[.62,.12],[.58,.2],[.54,.26],[.5,.2]];
-      const pts = (q) => q.map(([x, y]) => [L + x * pw, T + y * ph]);
-      for (const q of [E, UK, SC]) COL.inkStroke(c, pts(q), { w: 1.6, col: '#2a2420' });
+      // (2026-11-18, note 456) a recognizable Europe: coastlines from real longitude/latitude (lon −11…32, lat 35…61,
+      // drawn at cos 50° so the shapes keep their proportions), mainland, Scandinavia, Britain, Ireland, Sicily
+      const EU = [[-9,37],[-8.9,38.7],[-9.4,39.4],[-8.7,41.2],[-8.9,42.9],[-9.2,43.2],[-7.7,43.7],[-5,43.5],[-1.8,43.4],[-1.2,44.6],[-1.2,46.2],[-2.2,47.2],[-4.7,47.9],[-4.6,48.6],[-3,48.8],[-1.6,48.7],[-1.4,49.7],[0.2,49.5],[1.6,50.2],[2.5,51.1],[3.4,51.4],[4.1,52],[4.7,52.9],[5.3,53.4],[6.9,53.4],[8,53.6],[8.6,53.9],[8.9,54.9],[8.3,55.5],[8.1,56.6],[8.6,57.1],[10.5,57.7],[10.3,56.6],[10.9,56.4],[9.9,55],[10.9,54.4],[11,54],[12.5,54.4],[14.2,53.9],[16,54.3],[18.6,54.7],[19.6,54.4],[21.1,55.7],[21,56.8],[21.6,57.4],[22.6,57.7],[23.6,57],[24.4,57.3],[24.3,58.3],[23.5,58.9],[25,59.5],[28,59.5],[30,59.9],[32,60],[32,46.6],[30.7,46.5],[29.7,45.2],[28.7,44.2],[28,43],[27.9,42],[29,41.2],[26.2,40.6],[24,40.7],[23.7,40.2],[22.6,40.5],[22.9,39.4],[23.2,38.2],[24,38],[22.7,37.6],[23.1,36.5],[22.4,36.4],[21.7,36.9],[21.1,37.8],[21.3,38.4],[20.2,39.6],[19.4,40.4],[19.4,41.8],[18.5,42.5],[17,43.2],[15.9,43.6],[15.2,44.3],[14,44.8],[13.6,45.2],[13.7,45.6],[12.3,45.3],[12.4,44.2],[13.6,43.5],[14.7,42.1],[16.1,41.9],[15.9,41.5],[18.5,40.1],[18.4,39.8],[17.1,40.5],[16.5,39.6],[17.1,38.9],[16,38],[15.6,38.3],[16.2,39.4],[15.6,40.1],[14.3,40.6],[13,41.2],[11.2,42.4],[10.1,43.9],[8.8,44.4],[7.5,43.8],[6.2,43.1],[4.7,43.4],[3.2,43],[3.2,41.9],[0.9,41],[0,39.9],[-0.3,39.4],[0.2,38.7],[-0.7,37.6],[-2.1,36.7],[-4.4,36.7],[-5.6,36],[-6.4,36.8],[-7.4,37.2],[-9,37]];
+      const SCA = [[5,61],[5.5,59.3],[6.6,58.1],[8,58.1],[10.5,59.1],[11.2,59],[11.9,57.7],[12.6,56.2],[14.3,55.5],[14.7,56.2],[16.4,56.6],[16.7,57.9],[18.1,59.4],[17.3,60.6],[17.4,61]];
+      const GB = [[-5.7,50.1],[-3,50.6],[1.4,51.2],[1.7,52.6],[0.3,53.4],[-0.3,54.5],[-1.5,55.6],[-2.1,56],[-3,58.6],[-5,58.6],[-5.6,57],[-6.2,56.3],[-4.9,55],[-3,54.5],[-3,53.3],[-4.6,53.2],[-4,52.3],[-5.2,51.8],[-3.2,51.4],[-5.7,50.1]];
+      const IE = [[-6,52.2],[-6.2,53.5],[-5.6,54.6],[-7.4,55.3],[-8.5,54.5],[-10,54.1],[-9.5,53],[-10.4,51.9],[-8.3,51.6],[-6,52.2]], SI = [[12.4,38.1],[15.6,38.3],[15.1,36.7],[12.4,37.8],[12.4,38.1]];
+      const kx = .643, sc = Math.min(pw / (43 * kx), ph / 26), ox = L + (pw - 43 * kx * sc) / 2;
+      const geo = ([lo, la]) => [ox + (lo + 11) * kx * sc, T + (61 - la) * sc];
+      c.save(); c.beginPath(); c.rect(L, T, pw, ph); c.clip();
+      for (const q of [EU, SCA, GB, IE, SI]) { const P = q.map(geo); c.fillStyle = 'rgba(214,200,170,.55)'; c.beginPath(); P.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.fill(); COL.inkStroke(c, P, { w: 1.5, col: '#2a2420' }); }
+      c.restore();
+      if (Array.isArray(p.lonlat)) { const g = geo(p.lonlat.map(Number)); p = { ...p, dot: [(g[0] - L) / pw, (g[1] - T) / ph] }; }
+      // a Dutch flag beside the title (params.flag)
+      if (p.flag && p.title) { const fx = L + DS.textWidth(String(p.title), Math.min(D * .065, 20), { face: 'label' }) + 12, fh = Math.min(D * .065, 20) * 1.05, fw = fh * 1.5, fy = T * .55 - fh * .85; ['#ae1c28', '#ffffff', '#21468b'].forEach((col, i) => { c.fillStyle = col; c.fillRect(fx, fy + i * fh / 3, fw, fh / 3 + .5); }); c.strokeStyle = 'rgba(40,34,28,.5)'; c.lineWidth = 1; c.strokeRect(fx, fy, fw, fh); }
       const dk = s?.d ?? 0, dot = (Array.isArray(p.dot) ? p.dot : [.39, .3]).map(Number);
       if (dk > 0) { c.fillStyle = COL.red; c.beginPath(); c.arc(L + dot[0] * pw, T + dot[1] * ph, 6 * Math.min(1, dk * 1.5), 0, 6.283); c.fill(); }
       // (review 1) params.pin: the name set beside the dot (one pin, one maker); params.foot: a line along the foot
       // with an empty dashed box after it (no other supplier), both coming with the dot
       if (p.pin && dk > .3) { const px = L + dot[0] * pw, py = T + dot[1] * ph; c.globalAlpha = Math.min(1, (dk - .3) / .4); c.strokeStyle = COL.red; c.lineWidth = 1.4; c.beginPath(); c.moveTo(px + 6, py - 4); c.lineTo(px + 22, py - 16); c.stroke(); DS.text(c, String(p.pin), px + 25, py - 13, Math.min(D * .07, 22), { face: 'strong', col: '#1c1815' }); c.globalAlpha = 1; }
-      if (p.foot && dk > .55) { const fy = D - B * .42, sz = Math.min(D * .05, 15); c.globalAlpha = Math.min(1, (dk - .55) / .45); DS.text(c, String(p.foot), L, fy, sz, { face: 'label', col: '#4a443d' }); const fx = L + DS.textWidth(String(p.foot), sz, { face: 'label' }) + 10; c.strokeStyle = 'rgba(60,54,48,.6)'; c.lineWidth = 1.2; c.setLineDash([4, 3]); c.strokeRect(fx, fy - sz * 1.05, Math.min(W - R - fx, W * .26), sz * 1.4); c.setLineDash([]); c.globalAlpha = 1; }
+      if (p.foot && dk > .55) { const fy = D - B * .42, sz = Math.min(D * .05, 15); c.globalAlpha = Math.min(1, (dk - .55) / .45); DS.text(c, String(p.foot), L, fy, sz, { face: 'label', col: '#4a443d' }); const fx = L + DS.textWidth(String(p.foot), sz, { face: 'label' }) + 10; if (p.footBox !== 0) { c.strokeStyle = 'rgba(60,54,48,.6)'; c.lineWidth = 1.2; c.setLineDash([4, 3]); c.strokeRect(fx, fy - sz * 1.05, Math.min(W - R - fx, W * .26), sz * 1.4); c.setLineDash([]); } c.globalAlpha = 1; }
     } else if (kind === 'cabinet') {
       // a 1970 computer: a tall cabinet with two tape reels and a panel of lamps, and a slot where the memory sits
       const x0 = W * .3, cw = W * .4, y0 = T * .9, ch = D - y0 - B * .6;

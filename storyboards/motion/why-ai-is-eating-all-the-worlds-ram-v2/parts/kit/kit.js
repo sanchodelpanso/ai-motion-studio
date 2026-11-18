@@ -24,6 +24,9 @@ function update(o, p, ch, x) {
     k.b.position.y = d * (Number(p.float) || 30);
     k.b.rotation.z = d * .35; k.b.rotation.y = (Number(ch.sway2) || 0);
   } else { k.b.position.y = 0; k.b.rotation.z = 0; k.b.rotation.y = 0; }
+  // (2026-11-18, note 445) channels dx1, dx2: each stick slid along its length on its own, so the two travel apart
+  // (the far stick lags: parallax), mm before at.sc
+  k.a.position.x = Number(ch.dx1) || 0; k.b.position.x = -4 + (Number(ch.dx2) || 0);
   // a chip missing from the first stick (params.gap its place, 0 → 7), until channel gap goes to 0
   const g = Number(p.gap), chips = k.a.userData.chips ?? [];
   chips.forEach((c, i) => { c.visible = !(i === g && (Number(ch.gap) || 0) > .5); });

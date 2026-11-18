@@ -189,7 +189,7 @@
 {"id":"ring-rack-atx","target":"ring-rack","verb":"keys","channel":"at.x","keys":[[0,617],[0.564821,617],[0.626817,1917,"eio"]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
 {"id":"cap1103-write","target":"cap1103","verb":"keys","channel":"write","keys":[[0,0],[0.818986,0],[0.869592,1,"linear"]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
 {"id":"bid-rack-sc","target":"bid-rack","channel":"at.sc","keys":[[0,0.08],[0.459581,0.08],[0.477349,1,"eout"]],"verb":"keys","start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
-{"id":"bid-rack-cord","target":"bid-rack","channel":"cord","keys":[[0,0],[0.48179,0],[0.512882,1,"eio"]],"verb":"keys","start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
+{"id":"bid-rack-cord","target":"bid-rack","channel":"cord","keys":[[0,0]],"verb":"keys","start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
 {"id":"t1-hot-r5","target":"t1","verb":"keys","channel":"hot","keys":[[0,1]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
 {"id":"t3-hot-r5","target":"t3","verb":"keys","channel":"hot","keys":[[0,1]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
 {"id":"t4-hot-r5","target":"t4","verb":"keys","channel":"hot","keys":[[0,1]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
@@ -198,3 +198,5 @@
 {"id":"line-cobalt-hot-r5","target":"line-cobalt","verb":"keys","channel":"hot","keys":[[0,1]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
 {"id":"k1-hot-r5","target":"k1","verb":"keys","channel":"hot","keys":[[0,0],[0.186888,0],[0.219672,1,"eio"]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
 {"id":"k2-hot-r5","target":"k2","verb":"keys","channel":"hot","keys":[[0,0],[0.207378,0],[0.240162,1,"eio"]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
+{"id":"run-cobalt-ata-r4","target":"run-cobalt","verb":"keys","channel":"at.a","keys":[[0,0]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}
+{"id":"rack-coins-ata-r4","target":"rack-coins","verb":"keys","channel":"at.a","keys":[[0,0]],"start":{"at":0},"length":23.242,"by":"hand","moment":"at-0"}

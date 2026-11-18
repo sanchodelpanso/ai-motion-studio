@@ -35,7 +35,7 @@
   {"ch":{},"id":"drop-server","type":"chalk","about":"The line to the server.","at":{"x":-110,"y":0,"z":0,"a":1},"params":{"kind":"path","pts":[[570,108],[570,215]],"lw":1.5},"ch0":{"draw":1}},
   {"ch":{},"id":"rack","type":"chalk","about":"The new customer: an AI rack, seventy-two chips, AI written under it, clear of its foot and of the board's edge.","at":{"x":578,"y":0,"z":172.4,"a":1,"sc":1.2},"params":{"kind":"ai","w":62,"h":104},"ch0":{"draw":1,"fill":1}},
   {"ch":{},"id":"line-coral","type":"chalk","about":"The rack draws on the coral trays.","at":{"x":250,"y":0,"z":0,"a":1},"params":{"kind":"path","pts":[[273,94],[273,100],[328,100],[328,110]],"lw":3,"col":"coral"},"ch0":{"draw":1,"fill":1}},
-  {"ch":{},"id":"line-cobalt","type":"chalk","about":"And on the blue ones, by the terabyte.","at":{"x":250,"y":0,"z":0,"a":1},"params":{"kind":"path","pts":[[110,114],[110,133],[350,133],[350,140]],"lw":7,"col":"cobalt"},"ch0":{"draw":1,"fill":1}},
+  {"ch":{},"id":"line-cobalt","type":"chalk","about":"And on the blue ones, by the terabyte.","at":{"x":250,"y":0,"z":0,"a":1},"params":{"kind":"path","pts":[[110,114],[110,133],[204,133]],"lw":7,"col":"cobalt"},"ch0":{"draw":1,"fill":1}},
   {"ch":{},"id":"bus2","type":"chalk","about":"The line under the trays left to everyone else.","at":{"x":250,"y":0,"z":0,"a":1},"params":{"kind":"paths","paths":[[[-410,114],[210,114]],[[-351,94],[-351,114]],[[-273,94],[-273,114]]],"lw":1.5},"ch0":{"draw":1,"fill":1}},
   {"ch":{},"id":"rack-coins","type":"chalk","about":"Coins beside the rack.","at":{"x":645,"y":0,"z":150,"a":1,"sc":1},"params":{"kind":"coins","w":26,"h":50,"n":5},"ch0":{"draw":1,"fill":1}},
   {"ch":{},"id":"ai-cust","type":"chalk","about":"AI CUSTOMERS, in coral chalk (the AI colour) right over the red trays and the rack under them. Carried from the-trays-move, rubbed out on \"Look at what's left\".","at":{"x":512,"y":0,"z":-88,"a":1},"params":{"kind":"text","text":"AI CUSTOMERS","px":24,"w":270,"h":36,"col":"coral","layer":1}},
@@ -104,7 +104,8 @@
   {"ch":{},"id":"sam-stack","type":"chalk","about":"Samsung HBM: behind, then catching up.","at":{"x":250,"y":0,"z":-205,"a":1},"params":{"kind":"stack","w":100,"h":145,"fillCol":"chalk"}},
   {"ch":{},"id":"lbl-sk","type":"chalk","about":"SK Hynix.","at":{"x":10,"y":0,"z":-302,"a":1},"params":{"kind":"text","text":"SK HYNIX","px":22,"w":130,"h":30,"col":"chalk","layer":1}},
   {"ch":{},"id":"lbl-sam","type":"chalk","about":"Samsung.","at":{"x":250,"y":0,"z":-302,"a":1},"params":{"kind":"text","text":"SAMSUNG","px":22,"w":130,"h":30,"col":"chalk","layer":1}},
-  {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,0,0,0,90,2552.1,20]}}
+  {"ch":{},"id":"camera","type":"camera","about":"The camera: straight above the desk, tilting down into a scene where it needs depth.","at":{"x":0,"y":0,"z":0},"params":{"orbit":[0,0,0,0,90,2552.1,20]}},
+  {"ch":{},"id":"broke","type":"stamp","about":"BROKEN UP, stamped across the torn HBM team.","at":{"x":-488,"y":6,"z":222,"rot":-0.12,"a":0},"params":{"text":"BROKEN UP","px":40,"y":4}}
  ],
  "clips": {
   "$scenes": [

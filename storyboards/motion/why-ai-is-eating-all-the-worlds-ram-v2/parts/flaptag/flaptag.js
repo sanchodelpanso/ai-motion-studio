@@ -52,7 +52,7 @@ function build(p) {
   let back = null;
   if (p.back) {
     back = DS.print(W - 20, H - 20, (c, w, h, s) => { c.fillStyle = COL.tag; c.fillRect(0, 0, w, h); VOX.grain(c, w, h, 23, .05); DS.logo(c, String(p.back), w * .24, h * .2, w * .66, h * .6); }, { ppu: 4, y: 0, state: { r: DS.ready(String(p.back)) } });
-    back.rotation.x = Math.PI; back.position.set(10, LIFT - .75, 0); tag.add(back); // (under the card's bevel, which reaches .35 below it)
+    back.rotation.x = Math.PI; back.position.set(10, .2, 0);   // (2026-11-18, note 448) well below the card: at LIFT − .75 the bevel covered it once the tag lay flat, and the tag read empty tag.add(back); // (under the card's bevel, which reaches .35 below it)
   }
   // its string (params.cord: points [x, y, z] mm in the tag's frame): a twine cord from the eyelet to what the tag is
   // tied to, drawn from the eyelet out (channel cord)
