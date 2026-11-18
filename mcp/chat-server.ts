@@ -16,7 +16,7 @@ import { scriptOf } from '../src/storyboard/graph-plan.ts';
 import { ownCode, scenesOn, sharedLine } from '../src/storyboard/shared-code.ts';
 import { stillMoments } from '../src/storyboard/still-moments.ts';
 import { ENGINE_IDS } from '../src/agents/engines.ts';
-import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, NOTE_REVIEWER, noteImages, sceneLookOf, type EditNote, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { durationOf, frameOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, NOTE_REVIEWER, noteImages, sceneLookOf, type EditNote, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import { currentVersion } from '../src/looks/library.ts';
 import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
@@ -36,6 +36,8 @@ import { stillsCode } from '../tools/stills-store.ts';
 import { changed, closeFrames, cropPicture, renderStill, sheet, shrinkPictures } from '../tools/sg/frames.ts';
 import { grepBoard } from '../tools/chat/grep.ts';
 import { codeFile, codePath, motionPath, overlayFile, readMotion, readMotionFile, spanOf } from '../tools/motion/store.ts';
+import { componentsOf } from '../tools/motion/store.ts';
+import { craftOf, screenText, watchOf, watchText, type Sig } from '../tools/motion/watch.ts';
 import type { MotionDoc } from '../src/mg/types.ts';
 import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
 import { existsSync as fileThere } from 'node:fs';
@@ -216,6 +218,14 @@ function editCode(code: string, edits: { find: string; replace: string }[]): str
 }
 
 const ready = (doc: StoryboardDoc) => readyAssets(doc);
+/** The types of a board that are drawings or writing (a write or draw channel): they lie over boards and things by design (tools/motion/watch.ts craftOf). */
+async function drawnTypes(b: string, motion: MotionDoc): Promise<Set<string>> {
+  const { defs } = await componentsOf(b, motion).catch(() => ({ defs: {} as Record<string, { channels?: Record<string, unknown> }> }));
+  return new Set(Object.entries(defs).filter(([, d]) => 'write' in (d.channels ?? {}) || 'draw' in (d.channels ?? {})).map(([k]) => k));
+}
+/** A take's frames as their brightness at moments of its clock (frames route, sig): for still stretches as a viewer sees them. */
+const sigsOf = (b: string) => async (key: string, times: number[]): Promise<Sig[]> =>
+  (await api<{ frames: { t: number; sig?: number[] }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(key)}/frames`, { times, width: 320, sig: true }, 'application/json', 300_000)).frames.flatMap(f => (f.sig ? [{ t: f.t, sig: f.sig }] : []));
 /** look_at: the most frames one look takes, how many a stretch takes by default, how far into a scene its cut is
  *  looked through, and how wide each frame of a contact sheet is. */
 const MAX_LOOK = 12, STRETCH_COUNT = 6, CUT_SPAN = 2.5, SHEET_FRAME = 640;
@@ -462,13 +472,14 @@ function createServer() {
         .describe('On a 3D motion graph: a close-up of this area of the frame (percent), drawn finer, at most 4 moments.'),
       key: z.string().max(120).optional().describe('On a storyboard made as a motion graph: the take to look at ("<scene>@<take>"); left out, the take the scene plays in the video.'),
       jumps: z.boolean().optional().describe('On a motion graph, instead of the frames: where the scene jumps, measured at every point of its graph where something starts, ends, lands on a key or crosses a whole number (a jump: part of the frame changing within one frame, 1/24 s, while the frames either side hold still: something popping in or out, a value snapping), each with what happens in the graph there, and a sheet of each as the frame before and the frame after. Still stretches and smooth transitions are skipped: they are not jumps.'),
+      measure: z.boolean().optional().describe('On a 3D take, instead of the frames: the scene watched with its voice, measured (no pictures): a number or name said that no words or logo on screen show (or show only after it is said), the hold after the last word and after a question, what lands just before the cut, stretches where nothing on screen changes for 2 s or more, and what the cut into it undoes. Look again after changing timing, holds or what a scene carries over.'),
       plan: z.boolean().optional().describe('On a 3D take, instead of the frames: the plan from straight above at those moments (at most 4; left out, its last settled one): each part\'s own shape from above, its footprint outlined and named, what parts stand on shaded by height, red where parts overlap, orange where a part runs past the edge of what it stands on; with the same measured in words, and the room each crowded surface needs for what stands on it set apart. For whether things fit and keep clear of each other, which the camera\'s frames hide.'),
       part: z.string().max(80).optional().describe('On a motion graph, instead of the scene: one of its parts (a type) on its specimen sheet, and held up to the creator\'s picture: beside the area of it the part\'s "// ref:" line names (or ref), at the same height, then laid over it, under a grid of tenths, with the main colours of each and their hex. key: a take\'s own copy of it.'),
       ref: z.object({ image: z.string().regex(/^img-[a-z0-9-]{4,40}$/), area: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), w: z.number().min(0.5).max(100), h: z.number().min(0.5).max(100) }).optional() }).optional()
         .describe('With part: the picture to hold it up to instead (one of this chat\'s, img-…, such as a comment\'s "How it should look"), and the area of it in percent (whole when left out).'),
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan, jumps, area }) => {
+  }, async ({ board: b, scene, times, stretch, cut, look, key, part, ref, plan, jumps, area, measure }) => {
     try {
       // a review's looks, counted and never drawn twice (a check once spent 29 minutes on 63 looks, the same moments again
       // and again, judging nothing): the same look again says where it was; past the budget, judge from what was seen
@@ -476,7 +487,7 @@ function createServer() {
         const step = CHAT ? (await readChat(SCOPE, CHAT).catch(() => null))?.loop : undefined, most = step?.status === 'running' ? LOOK_BUDGET[step.step === 'check' ? 'check' : step.step === 'review' ? 'review' : 'fix'] : undefined;
         // (a reviewer changes nothing, so the same look shows the same: a fixer or a chat looks again after each change)
         const judging = step?.status === 'running' && step.step !== 'fix';
-        const sig = JSON.stringify([b, scene, key ?? '', times ?? null, stretch ?? null, !!cut, look ?? '', !!plan, !!jumps, area ?? null]), was = LOOKED.get(sig);
+        const sig = JSON.stringify([b, scene, key ?? '', times ?? null, stretch ?? null, !!cut, look ?? '', !!plan, !!jumps, area ?? null, !!measure]), was = LOOKED.get(sig);
         if (judging && was) return done(text(`This look was drawn already in this turn (look ${was}): it is above. Judge from it, or look at other moments or a close-up (area).`));
         if (most !== undefined && LOOKED.size >= most) return fail(`This ${step!.step}'s ${most} looks are spent. Judge from the frames you have: a fault you saw is a comment, a comment you could not settle stays open with what you saw.`);
         if (!was) LOOKED.set(sig, LOOKED.size + 1);
@@ -511,6 +522,11 @@ function createServer() {
           const mine = settledMoments(doc, seq, 48).filter(t => t >= off && t < off + d).map(t => r1(t - off));
           at = mine.length > 6 ? Array.from({ length: 6 }, (_v: unknown, k: number) => mine[Math.round(k * (mine.length - 1) / 5)]) : mine.length ? mine : [d * 0.2, d * 0.6, d * 0.95].map(r1);
         }
+        if (measure) {
+          if (seq.dim !== '3d') return fail(`${take} is a 2D take: the watch is measured on 3D takes.`);
+          const ws = await watchOf(doc, motion, [s], () => take, sigsOf(b));
+          return done(text(`${boardRef(b, scene)}, take ${take}, watched with its voice (times in the video):\n${watchText(doc, ws, [s], ['sync', 'endings', 'stills', 'cuts'])}`));
+        }
         if (jumps) {
           const got = await api<{ text: string; sheet: string | null }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/jumps`, { scene });
           const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}.\n${got.text}`;
@@ -529,13 +545,17 @@ function createServer() {
         if (area && seq.dim !== '3d') return fail(`${take} is a 2D take: a close-up (area) is for 3D takes; look at it whole.`);
         const zoom = area ? (at ?? []).slice(0, 4) : at;
         if (area && !zoom?.length) return fail('A close-up needs its moments: times (at most 4).');
-        const drawn = await api<{ frames: { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: number[] }[]; crossings?: string[] }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { ...(zoom?.length && { times: zoom.map(t => Math.round((t + off) * 100) / 100) }), width: 960, rects: !area, crossings: seq.dim === '3d', ...(area && { area: [area.x, area.y, area.w, area.h] }) });
+        const drawn = await api<{ frames: { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number]; off?: true }[]; crossings?: string[]; words?: { s: string; box: [number, number, number, number]; by: string }[] }[] }>('POST', `${boardPath(b)}/motion/${encodeURIComponent(take)}/frames`, { ...(zoom?.length && { times: zoom.map(t => Math.round((t + off) * 100) / 100) }), width: 960, rects: !area, crossings: seq.dim === '3d', ...(seq.dim === '3d' && !area && { words: true }), ...(area && { area: [area.x, area.y, area.w, area.h] }) });
         const got = { frames: drawn.frames.map(f => ({ ...f, t: Math.round((f.t - off) * 100) / 100 })) };
         const ok = got.frames.filter(f => f.jpeg && !f.error), broken = got.frames.flatMap(f => f.error ?? []);
         const where = area ? '' : whereNodes(got.frames);
         // its words, measured in each frame (a line through a word, words over words, a word cut by the edge)
         const words = seq.dim === '3d' ? got.frames.filter(f => !f.error).map(f => `${f.t} s: ${f.crossings?.length ? f.crossings.join('; ') : 'none'}`).join('\n') : '';
-        const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}, drawn in its look at ${got.frames.map(f => f.t).join(', ')} s into the scene${off ? ` (${off} s later on the shot's clock: ${take} starts with ${seq.span![0]})` : ''}${area ? `, a close-up of x ${area.x}–${area.x + area.w}%, y ${area.y}–${area.y + area.h}% of the frame` : ''}.${broken.length ? ` It failed to draw: ${broken.join('; ')}` : ''}${area ? '' : `\nWhere each node shows (in percent of the frame${got.frames.length > 1 ? '; where it moves, at each moment' : ''}):\n${where || '(none)'}`}${words ? `\nIts words, measured in the whole frame (a line through a word, words over words, a word cut by the frame's edge):\n${words}` : ''}\nA change to it: ops on its graph (api POST …/motion/ops) for places, text and timing; edit_motion for code, a scene's own copy of a part, a one-off part, an overlay or the look; or a new take.`;
+        // the frame's craft, measured from where its nodes and words are; what its words say, as written (watch.ts)
+        const fine = got.frames.filter(f => !f.error);
+        const craft = seq.dim === '3d' && !area ? craftOf(fine, frameOf(doc), await drawnTypes(b, motion)) : [];
+        const screen = seq.dim === '3d' && !area ? screenText(fine) : [];
+        const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}, drawn in its look at ${got.frames.map(f => f.t).join(', ')} s into the scene${off ? ` (${off} s later on the shot's clock: ${take} starts with ${seq.span![0]})` : ''}${area ? `, a close-up of x ${area.x}–${area.x + area.w}%, y ${area.y}–${area.y + area.h}% of the frame` : ''}.${broken.length ? ` It failed to draw: ${broken.join('; ')}` : ''}${words ? `\nIts words, measured in the whole frame (a line through a word, words over words, a word cut by the frame's edge):\n${words}` : ''}${craft.length ? `\nIts frame craft, measured (things over things, over a board's edge or pressed against an edge, words onto things, words too small for a phone; judge each, some are meant):\n${craft.map(l => `- ${l}`).join('\n')}` : ''}${screen.length ? `\nOn screen, as written (each line of words once, when it shows, whose it is):\n${screen.join('; ')}` : ''}${area ? '' : `\nWhere each node shows (in percent of the frame${got.frames.length > 1 ? '; where it moves, at each moment' : ''}):\n${where || '(none)'}`}\nA change to it: ops on its graph (api POST …/motion/ops) for places, text and timing; edit_motion for code, a scene's own copy of a part, a one-off part, an overlay or the look; or a new take.`;
         const shown = ok.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, ''));
         if (shown.length <= 4) return done(text(said), ...shown.map(f => ({ type: 'image' as const, data: f, mimeType: 'image/jpeg' })));
         const rows = Array.from({ length: Math.ceil(shown.length / 3) }, (_, r) => ({ label: ok.slice(r * 3, r * 3 + 3).map(f => `${f.t} s`).join('   ·   '), frames: shown.slice(r * 3, r * 3 + 3) }));
@@ -1278,11 +1298,11 @@ function createServer() {
 
   server.registerTool('review_note', {
     title: 'Comment on an area of a frame, or judge a fix',
-    description: `For the review loop's reviewer. action "add": a comment on an area of a scene's frame at a moment of it, as the creator leaves one in the player: at (seconds into the scene: a moment you looked at), area {x, y, w, h} in percent of the frame from its top left (put it on the thing you mean: look_at lists where each node shows), kind, and text: what is wrong there and what right looks like, in a sentence or two, concrete enough to act on without you. Kind "redraw": what is built or finished unlike the creator's picture, to be drawn again from it rather than adjusted. Left without a scene (and without at and area), it is a comment on everything the loop reviews: what holds across all of its scenes (the look's light, materials, colour, finish), said once. ref {image, area?}: a picture that shows how it should look, given to the fixer with the comment: one the creator gave the loop (img-…) or an asset of the storyboard, and area {x, y, w, h} in percent of that picture to cut out the part that shows it (the answer shows you the cut). It answers with the comment's number. action "accept" (note: its number): the fix of one of your comments is right, or its reason for leaving it is sound; text says what you checked. action "reopen": it is not fixed, or the fix broke something: text says what is still wrong; the comment opens again for the next round. action "creator": still wrong, but only the creator can settle it (a re-voice, or a change against one of their decisions, which the fixer rightly left): text says what they should decide; it stays open for them, no fixer works on it again, and it holds up no other specialist. Only your own comments are judged.`,
+    description: `For the review loop's reviewer. action "add": a comment on an area of a scene's frame at a moment of it, as the creator leaves one in the player: at (seconds into the scene: a moment you looked at), area {x, y, w, h} in percent of the frame from its top left (put it on the thing you mean: look_at lists where each node shows), kind (the lens it is found by: story, the narration and what it tells; sync, picture against voice; continuity, what carries from frame to frame and scene to scene; language, what a picture means and that one thing is drawn one way; retention, where attention drops; or what is wrong: layout, content, text, artifact, colour, light, material, style, motion, cut, redraw), and text: what is wrong there and what right looks like, in a sentence or two, concrete enough to act on without you. Kind "redraw": what is built or finished unlike the creator's picture, to be drawn again from it rather than adjusted. Left without a scene (and without at and area), it is a comment on everything the loop reviews: what holds across all of its scenes (the look's light, materials, colour, finish), said once. ref {image, area?}: a picture that shows how it should look, given to the fixer with the comment: one the creator gave the loop (img-…) or an asset of the storyboard, and area {x, y, w, h} in percent of that picture to cut out the part that shows it (the answer shows you the cut). It answers with the comment's number. action "accept" (note: its number): the fix of one of your comments is right, or its reason for leaving it is sound; text says what you checked. action "reopen": it is not fixed, or the fix broke something: text says what is still wrong; the comment opens again for the next round. action "creator": still wrong, but only the creator can settle it (a re-voice, or a change against one of their decisions, which the fixer rightly left): text says what they should decide; it stays open for them, no fixer works on it again, and it holds up no other specialist. Only your own comments are judged.`,
     inputSchema: z.object({
       board: boardArg, action: z.enum(['add', 'accept', 'reopen', 'creator']),
       scene: sceneArg.optional(), at: z.number().min(0).max(600).optional(), area: pctBox.optional(),
-      kind: z.enum(['layout', 'content', 'light', 'material', 'colour', 'style', 'artifact', 'text', 'motion', 'cut', 'redraw']).optional(),
+      kind: z.enum(['story', 'sync', 'continuity', 'language', 'retention', 'layout', 'content', 'light', 'material', 'colour', 'style', 'artifact', 'text', 'motion', 'cut', 'redraw']).optional(),
       ref: z.object({ image: z.string().min(1).max(120), area: pctBox.optional() }).optional(),
       note: noteArg.optional(), text: z.string().min(1).max(1500),
     }),
@@ -1347,7 +1367,9 @@ function createServer() {
       }
       // (the area last: the player reads it off the end)
       const version = await takeOfLoop();
-      const lines = [`${SPECIALIST ? `${specialistTag(SPECIALIST)} ` : ''}${kind ? `[${kind}] ` : ''}${words.trim()}`,
+      // (the reviewer's own tag at the start of its words is said once: "[Teacher] [story] [Teacher] …" read twice)
+      const body = words.trim().replace(/^(\[(?:Teacher|Art director|Staging|Motion)\]\s*)+(\[[a-z]+\]\s*)?/, '');
+      const lines = [`${SPECIALIST ? `${specialistTag(SPECIALIST)} ` : ''}${kind ? `[${kind}] ` : ''}${body}`,
         ...(picked ? [`[Reference: ${picked}, ${ref!.area ? 'cut from' : 'the whole of'} ${ref!.image}]`] : []),
         ...(version ? [`[Take: ${version}]`] : []),
         box ? `[Area: x ${box.x}–${box.x + box.w}%, y ${box.y}–${box.y + box.h}% of the frame${covers.length ? `; covers ${covers.join(', ')}` : ''}]` : '[Across every scene the loop reviews]'];

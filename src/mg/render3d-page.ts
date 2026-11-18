@@ -9,7 +9,7 @@ import type { SpecimenResult } from './render-page.ts';
 import { Renderer3D, compile3D, look3dSource, modelsLoading, modelsReady } from './render3d.ts';
 import type { Overlay3D } from './source3d.ts';
 import { planOf, type Plan3D } from './plan3d.ts';
-import { crossingsOf, forgetPrints, recordPrints } from './crossings.ts';
+import { forgetPrints, measurePrints, recordPrints, type ShownWord } from './crossings.ts';
 import { solveTiming } from './time.ts';
 import { loadAssetImages } from '../storyboard/asset-images.ts';
 import type { StoryAsset } from '../storyboard/types.ts';
@@ -31,17 +31,23 @@ export interface Frames3DInput {
   frame?: [number, number];
   /** Also measure each frame's words (crossings.ts): a line running through one, two over each other, one cut by the frame's edge. */
   crossings?: boolean;
+  /** Also every word each frame shows (crossings.ts measurePrints): its text, box in frame px and whose print it is. */
+  words?: boolean;
+  /** Instead of a picture, each frame as a 48 px wide grid of its brightness (0–255): what a review compares frame to
+   *  frame to find where nothing a viewer sees changes (tools/motion/watch.ts). */
+  sig?: boolean;
   /** Send back only this area of each frame, [x, y, w, h] as fractions of it: a close-up, drawn at `width` and cut out. */
   crop?: [number, number, number, number];
 }
-export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number] }[]; plan?: Plan3D; crossings?: string[] }
+export interface Frame3D { t: number; jpeg: string; ms: number; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number]; off?: true }[]; plan?: Plan3D; crossings?: string[]; words?: ShownWord[]; sig?: number[] }
 /** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
 export interface Specimen3DInput { style: string; codes: ComponentCode[]; type: string; def: ComponentDef; samples: { label: string; params: Record<string, Value> }[] }
 declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]>; specimens(input: Specimen3DInput): Promise<SpecimenResult> } } }
 
 window.__mg3d = {
   ready: true,
-  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, plan, frame = [1600, 900], crossings, crop }) {
+  async frames({ style, labels, codes, seq, defs, times, width = 1600, height = 900, assets, laid, solved, overlay, rects, plan, frame = [1600, 900], crossings: crossing, words: wording, sig, crop }) {
+    const crossings = crossing || wording;
     if (assets) await loadAssetImages({ assets });
     // what every print prints, recorded from before the parts are built (they print as they build)
     if (crossings) recordPrints(true);
@@ -75,9 +81,9 @@ window.__mg3d = {
           const ms = performance.now() - a;
           let planned: Plan3D | undefined;
           if (plan) try { planned = planOf(r); } catch (e) { planned = { jpeg: '', text: `The plan from above failed: ${(e as Error).message}` }; }
-          let crossed: string[] | undefined;
-          if (crossings) try { crossed = crossingsOf(r, frame, { canvas: out, scale: frame[0] / width }); } catch (e) { crossed = [`(the words could not be measured: ${(e as Error).message})`]; }
-          shots.push({ t, ms, jpeg: crop ? cropped(out, crop) : out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }), ...(planned && { plan: planned }), ...(crossed && { crossings: crossed }) });
+          let crossed: string[] | undefined, shown: ShownWord[] | undefined;
+          if (crossings) try { const m = measurePrints(r, frame, { canvas: out, scale: frame[0] / width }); crossed = m.crossings; if (wording) shown = m.words; } catch (e) { crossed = [`(the words could not be measured: ${(e as Error).message})`]; }
+          shots.push({ t, ms, jpeg: sig ? '' : crop ? cropped(out, crop) : out.toDataURL('image/jpeg', .9), ...(rects && { nodes: r.nodes(state) }), ...(planned && { plan: planned }), ...(crossed && crossing && { crossings: crossed }), ...(shown && { words: shown }), ...(sig && { sig: brightness(out) }) });
         } catch (e) { shots.push({ t, ms: 0, jpeg: '', error: (e as Error).message }); }
       }
       return shots;
@@ -147,4 +153,13 @@ function cropped(src: HTMLCanvasElement, [x, y, w, h]: [number, number, number, 
   const k = document.createElement('canvas'); k.width = sw; k.height = sh;
   k.getContext('2d')!.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
   return k.toDataURL('image/jpeg', .9);
+}
+
+/** A frame as a 48 px wide grid of its brightness, 0–255 (Frames3DInput.sig). */
+function brightness(src: HTMLCanvasElement): number[] {
+  const k = document.createElement('canvas'); k.width = 48; k.height = Math.max(1, Math.round(48 * src.height / src.width));
+  const g = k.getContext('2d')!; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, k.width, k.height);
+  const d = g.getImageData(0, 0, k.width, k.height).data, out: number[] = [];
+  for (let i = 0; i < d.length; i += 4) out.push(Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]));
+  return out;
 }

@@ -288,15 +288,25 @@ export class Renderer3D {
     }
   }
 
-  /** Every node the last frame showed, with where it is in the picture (frame px), for picking by area or point. */
-  nodes(frame: FrameState): { id: string; type: string; rect: [number, number, number, number] }[] {
-    const out: { id: string; type: string; rect: [number, number, number, number] }[] = [], [FW, FH] = this.framePx;
-    const walk = (l: LayerState) => {
-      const b = this.built.get(l.id);
-      if (b && b.obj.visible && l.type !== 'camera' && l.type !== 'group') { const r = this.rectOf(l.id); if (r) { const x0 = Math.max(0, r[0]), y0 = Math.max(0, r[1]), x1 = Math.min(FW, r[0] + r[2]), y1 = Math.min(FH, r[1] + r[3]); if (x1 > x0 && y1 > y0) out.push({ id: l.id, type: l.type, rect: [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)] }); } }
-      for (const k of l.children) walk(k);
+  /**
+   * Every node the last frame showed, with where it is in the picture (frame px), for picking by area or point. A node
+   * faded out (its alpha, times its parents', under 0.05) is not shown, though its object stays built (2026-11-18: the
+   * review loop's lists named Altman's name card in a scene it had not come into yet).
+   */
+  nodes(frame: FrameState): { id: string; type: string; rect: [number, number, number, number]; off?: true }[] {
+    const out: { id: string; type: string; rect: [number, number, number, number]; off?: true }[] = [], [FW, FH] = this.framePx, grids = new Map<object, { w: number; h: number; a: Uint8ClampedArray } | null>();
+    const walk = (l: LayerState, up: number) => {
+      const b = this.built.get(l.id), a = up * (l.at?.a ?? 1);
+      if (a < 0.05) return;
+      // (nor one not drawn yet or wiped: its reveal channel at 0, or erased whole)
+      const reveal = l.ch?.write ?? l.ch?.draw;
+      if (!l.children.length && ((reveal !== undefined && reveal <= 0.001) || (l.ch?.erase ?? 0) >= 0.999)) return;
+      // (off: part of it runs past the frame's edge, its rect cut there; a node covered wherever it is looked at, by
+      // something solid in front of it, a dark sheet over a board, is not shown)
+      if (b && b.obj.visible && l.type !== 'camera' && l.type !== 'group') { const r = this.rectOf(l.id); if (r) { const x0 = Math.max(0, r[0]), y0 = Math.max(0, r[1]), x1 = Math.min(FW, r[0] + r[2]), y1 = Math.min(FH, r[1] + r[3]); if (x1 > x0 && y1 > y0 && !this.covered(b.obj, [x0, y0, x1, y1], grids)) out.push({ id: l.id, type: l.type, rect: [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)], ...((r[0] < -2 || r[1] < -2 || r[0] + r[2] > FW + 2 || r[1] + r[3] > FH + 2) && { off: true as const }) }); } }
+      for (const k of l.children) walk(k, a);
     };
-    for (const l of frame.layers) walk(l);
+    for (const l of frame.layers) walk(l, 1);
     return out;
   }
 
@@ -311,6 +321,39 @@ export class Renderer3D {
     if (this.canvas.width === w && this.canvas.height === h) return;
     this.canvas.width = w; this.canvas.height = h;
     this.renderer.setSize(w, h, false);
+  }
+
+  /**
+   * Whether a node is covered at every point of its box looked at (its middle and four points round it): the first
+   * thing a ray from the camera meets there that shows (opaque, or a print or picture whose pixel there is not clear:
+   * chalk on a board is a mostly clear print over it) is something else's, or the ray meets nothing of it that shows.
+   */
+  private covered(obj: THREE.Object3D, [x0, y0, x1, y1]: [number, number, number, number], grids: Map<object, { w: number; h: number; a: Uint8ClampedArray } | null>): boolean {
+    const [FW, FH] = this.framePx, ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    const mine = (o: THREE.Object3D | null) => { for (let p = o; p; p = p.parent) if (p === obj) return true; return false; };
+    const seen = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    // a printed or pictured surface's alpha where the ray meets it, from a small copy of its picture made once a frame
+    const shows = (h: THREE.Intersection, least: number) => {
+      const m = h.object as THREE.Mesh; if (!m.isMesh || !seen(m)) return false;
+      const mt = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshBasicMaterial | undefined;
+      if (!mt || mt.visible === false || (mt.transparent && mt.opacity < 0.1)) return false;
+      if (!mt.transparent || !h.uv) return true;
+      const img = mt.map?.image as (CanvasImageSource & { width?: number }) | undefined; if (!img || !img.width) return mt.opacity >= 0.6;
+      let g = grids.get(img);
+      if (g === undefined) {
+        try { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d', { willReadFrequently: true })!; x.drawImage(img, 0, 0, 64, 64); g = { w: 64, h: 64, a: x.getImageData(0, 0, 64, 64).data }; } catch { g = null; }
+        grids.set(img, g);
+      }
+      if (!g) return mt.opacity >= 0.6;
+      const u = h.uv.x, v = mt.map!.flipY !== false ? 1 - h.uv.y : h.uv.y;
+      return g.a[(Math.min(g.h - 1, Math.max(0, Math.floor(v * g.h))) * g.w + Math.min(g.w - 1, Math.max(0, Math.floor(u * g.w)))) * 4 + 3] * mt.opacity > least;
+    };
+    for (const [u, v] of [[0.5, 0.5], [0.25, 0.3], [0.75, 0.3], [0.25, 0.7], [0.75, 0.7]]) {
+      ndc.set((x0 + (x1 - x0) * u) / FW * 2 - 1, 1 - (y0 + (y1 - y0) * v) / FH * 2); ray.setFromCamera(ndc, this.camera);
+      const first = ray.intersectObject(this.scene, true).find(h => (mine(h.object) ? shows(h, 20) : shows(h, 140)));
+      if (first && mine(first.object)) return false;
+    }
+    return true;
   }
 
   /** Where a node is in the picture, in frame px: the bounds of what it built as the camera sees them. */

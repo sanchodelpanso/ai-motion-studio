@@ -143,7 +143,8 @@ function ReviewLoopDialog({ doc, start, onClose }: { doc: StoryboardDoc; start: 
     </div>
     <label className="review-loop-rounds">
       <span className="field-label">{tr('Rounds of fixes')}</span>
-      <select value={rounds} disabled={busy} onChange={e => setRounds(Number(e.target.value))}>{Array.from({ length: LOOP_ROUNDS }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select>
+      {/* 0: review only, the comments wait for you and nothing is changed */}
+      <select value={rounds} disabled={busy} onChange={e => setRounds(Number(e.target.value))}>{Array.from({ length: LOOP_ROUNDS + 1 }, (_, i) => <option key={i} value={i}>{i ? i : tr('0 · review only')}</option>)}</select>
     </label>
     <fieldset className="review-loop-scope review-loop-specs">
       <legend className="field-label">{tr('Reviewers')}</legend>

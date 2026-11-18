@@ -76,6 +76,9 @@ DS.text = (c, text, x, y, px, o) => {
   let cx = x - (q.align === 'center' ? w / 2 : q.align === 'right' ? w : 0), prev = '';
   const by = q.base === 'middle' ? y + px / 2 : q.base === 'top' ? y + px : y;
   c.save(); if (q.col) c.fillStyle = DS.color(q.col);
+  // the words a frame prints are measured while a take is drawn for tools (src/mg/crossings.ts): glyphs filled as paths
+  // never reach fillText, so the word is told where it lands (a no-op anywhere else)
+  if (typeof globalThis.__mgPrinted === 'function') globalThis.__mgPrinted(c, str, cx, by, w, px);
   for (const ch of str) {
     const [F, g] = __glyph(q.font, face, ch);
     if (prev) cx += (F0.k[prev + ch] || 0) * s + track;

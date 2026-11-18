@@ -19,7 +19,9 @@ import { timedNarration } from '../../src/storyboard/animatic-review.ts';
 import { beatsOf, durationOf, isPause, NOTE_REVIEWER, type EditNote, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
 import { changingMoments, settledMoments } from '../motion/frames.ts';
-import { readMotion, spanOf, takeVoice } from '../motion/store.ts';
+import { readMotion, spanOf, takeVoice, voiceWords } from '../motion/store.ts';
+import { clockOf, watchOf, watchText, type SceneWatch, type Sig } from '../motion/watch.ts';
+import { API_PORT } from '../api-process.ts';
 import { ROOT } from '../paths.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { imagesDir, newId, readChat, updateChat } from './store.ts';
@@ -86,6 +88,28 @@ export function changesOf(doc: StoryboardDoc, motion: MotionDoc | null, scene: S
   all = [...new Set(all)].filter(t => t > 0 && t < d && !settled.has(t)).sort((a, b) => a - b);
   return all.length <= CHANGES ? all : Array.from({ length: CHANGES }, (_, k) => all[Math.round(k * (all.length - 1) / (CHANGES - 1))]);
 }
+/** The most frames of one scene's watch strip. */
+const STRIP = 24;
+/**
+ * A scene's watch strip, in seconds into it: a frame every second and a half or so, from its first moment to its last,
+ * at least six and at most STRIP (2026-11-18: an outside review of the RAM video's chapter 4 watched so and found about
+ * 25 faults the loop had passed; the loop's reviewers had three frames a scene, at a fifth, three fifths and the end,
+ * because that video's clips are keys across the whole take and its settled moments found none).
+ */
+export function stripOf(scene: StoryScene): number[] {
+  const d = durationOf(scene), n = Math.max(6, Math.min(STRIP, Math.round(d / 1.6) + 1));
+  return Array.from({ length: n }, (_, k) => r1(Math.min(d - 0.1, 0.1 + (d - 0.2) * k / (n - 1))));
+}
+/** What the voice says around a moment of a scene (seconds into it), as a viewer hears it there; "(silence)" between sentences. */
+export function saidAt(doc: StoryboardDoc, scene: StoryScene, t: number): string {
+  let words: { text: string; start: number; end: number }[] = [];
+  try { words = voiceWords(doc, scene.id).flatMap(p => p.words); } catch { return ''; }
+  const near = words.filter(w => w.end >= t - 0.9 && w.start <= t + 0.9);
+  if (!near.length) return '(silence)';
+  const on = near.find(w => w.start <= t && w.end >= t);
+  return `${near[0] !== words[0] ? '…' : ''}${near.map(w => (w === on ? `[${w.text}]` : w.text)).join(' ')}${near.at(-1) !== words.at(-1) ? '…' : ''}`;
+}
+
 /**
  * The moment a scene's plan from straight above is drawn at (look_at plan: true), on a 3D take: its last settled
  * moment, where everything stands in place, or `at`. A 2D take has none.
@@ -148,13 +172,13 @@ const cutStrip = (doc: StoryboardDoc, motion: MotionDoc | null, s: StoryScene, v
 
 /** What a specialist's first review draws of one scene up front. */
 export function wantedFor(spec: Specialist, doc: StoryboardDoc, motion: MotionDoc | null, s: StoryScene, version?: string): Wanted {
-  const settled = momentsOf(doc, motion, s, version);
-  if (spec === 'teacher') return { scene: s, times: settled };
-  if (spec === 'art') return { scene: s, times: spread(settled, 4) };
-  if (spec === 'staging') return { scene: s, times: settled, plan: planAt(doc, motion, s, version) };
-  // halfway through its changes, or (a scene of driven channels, with none) a few of its moments, and round each camera cut
-  const changes = changesOf(doc, motion, s, version);
-  return { scene: s, times: [...(changes.length ? changes : spread(settled, 3)), ...cutStrip(doc, motion, s, version)], jumps: !!takeOf(doc, motion, s, version) };
+  // every specialist watches the scene through, a frame every second and a half with what is said there
+  const strip = stripOf(s);
+  if (spec === 'teacher') return { scene: s, times: strip, strip: true };
+  if (spec === 'art') return { scene: s, times: strip.filter((_, k) => k % 2 === 0 || k === strip.length - 1), strip: true };
+  if (spec === 'staging') return { scene: s, times: strip, plan: planAt(doc, motion, s, version), strip: true };
+  // and halfway through its changes, and round each camera cut
+  return { scene: s, times: [...strip, ...changesOf(doc, motion, s, version), ...cutStrip(doc, motion, s, version)], jumps: !!takeOf(doc, motion, s, version), strip: true };
 }
 /** The scenes either side of a part the art director holds it up to (outside the loop): one settled frame of each. */
 function neighbours(doc: StoryboardDoc, motion: MotionDoc | null, g: LoopGroup, version?: string): Wanted[] {
@@ -169,18 +193,27 @@ export function silentTask(wanted: Wanted[], frames: number): string {
 }
 
 /** What a specialist reviews a part for, in its task: its own eyes, measures and evidence. */
-function eyesOf(spec: Specialist, doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, g: LoopGroup, o: { silent?: string; frames: boolean; check?: boolean }): string[] {
+/** What the watch measured (watch.ts) that a specialist judges, as a block of its task. */
+function measuredPart(doc: StoryboardDoc, spec: Specialist, g: LoopGroup, measured?: Map<string, SceneWatch>): string[] {
+  if (!measured?.size || (spec !== 'teacher' && spec !== 'motion')) return [];
+  const parts: ('sync' | 'endings' | 'stills' | 'cuts')[] = spec === 'teacher' ? ['sync', 'cuts'] : ['sync', 'endings', 'stills', 'cuts'];
+  return [`MEASURED WITH THE VOICE (from the take's graph, its frames' brightness and the voice's words; times are in the video; each one is a comment at its moment unless it is meant, and say why when you let one pass):`, watchText(doc, measured, g.scenes, parts)];
+}
+
+function eyesOf(spec: Specialist, doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, g: LoopGroup, o: { silent?: string; frames: boolean; check?: boolean; measured?: Map<string, SceneWatch> }): string[] {
   if (spec === 'teacher') return [
+    ...measuredPart(doc, spec, g, o.measured),
     ...(o.check ? [] : [o.silent ? `YOUR SILENT READ, before you heard a word (the evidence: where it missed what a scene is for, find what in the pictures caused it):\n${clip(o.silent, 4000)}` : `First, from the frames alone, before you read the narration below, write in your answer what they show step by step (the silent read), then review with the words.`]),
     `WHAT EACH SCENE IS FOR, and what is said over it:`,
     ...g.scenes.map(s => [`- @board:${doc.id}/${s.id} "${s.title}"${s.purpose ? `: ${s.purpose}` : ''}${s.establishes?.length ? `\n  Afterwards the viewer knows: ${s.establishes.join('; ')}` : ''}${s.assumes?.length ? `\n  It assumes: ${s.assumes.join('; ')}` : ''}`, `  The narration, at its seconds:\n${timedNarration(s).split('\n').map(l => `    ${l}`).join('\n')}`].join('\n')),
-    `For each scene write its chain (the steps it must get across, from what it establishes), each step with the frame it shows in or MISSING, then leave a comment for each missing step, each moment the words and picture disagree, each number or claim a programmer would correct.`];
+    `For each scene write its chain (the steps it must get across, from what it establishes), each step with the strip frame it shows in (#n) or MISSING, then leave a comment for each missing step, each moment the words and picture disagree, each number or claim someone who knows the field would correct.`,
+    `Then read the chapter as one story (THE STORY in your guide): write in a few lines what the viewer is told, in order (when, who, how many, what happens because of what), and check it: dates and their years, a word or a "you" that changes meaning, a name said with nothing on screen for it, a metaphor the picture contradicts, a picture of the wrong kind of quantity, a consequence not shown, a board not recognisable, every line on screen as written. Each a comment (kind story or language).`];
   if (spec === 'art') return [
     ...(o.check ? [] : [`The frames with this message include one settled frame of the scene before and after (outside the loop, not yours to comment on): hold these scenes up to them for what should look the same.`]),
     `First write, in your answer, the colours that mark something in these frames and what each means there (a table: colour, meaning, where); a colour with two meanings, or a meaning drawn two ways, is a comment.`,
     ...(aimOf(loop, o.frames).length ? [WHOLE_FIRST] : [])];
   if (spec === 'staging') return [STAGING_LOOK];
-  return [MOTION_LOOK, ...g.scenes.map(s => cutLine(doc, motion, s, loop.take))];
+  return [MOTION_LOOK, ...g.scenes.map(s => cutLine(doc, motion, s, loop.take)), ...measuredPart(doc, spec, g, o.measured)];
 }
 
 const said = (s: StoryScene) => clip(s.narration.map(p => (isPause(p) ? `[pause: ${p.pause}]` : p.say)).join(' '), 400);
@@ -201,6 +234,29 @@ export const forCreator = (n: EditNote) => !n.done && [...(n.replies ?? [])].rev
 export const settled = (n: EditNote) => accepted(n) || forCreator(n);
 /** The picture the reviewer gave with a comment, by the id the fixer looks at it by (review_note keeps it as refs/review-<id>). */
 const refOf = (n: EditNote) => (n.images ?? (n.image ? [n.image] : [])).map(p => /review-(img-[a-z0-9-]+)\.\w+$/.exec(p)?.[1]).find(Boolean);
+
+/** The sections an outside review is written in (2026-11-18), and the comment kinds each gathers. */
+const LENSES: { title: string; kinds: string[]; spec?: Specialist }[] = [
+  { title: 'Story and narration', kinds: ['story'], spec: 'teacher' },
+  { title: 'Narration and picture in sync', kinds: ['sync', 'content'] },
+  { title: 'Continuity', kinds: ['continuity', 'cut'] },
+  { title: 'Visual language', kinds: ['language', 'style', 'colour', 'light', 'material', 'redraw'], spec: 'art' },
+  { title: 'Per-frame craft', kinds: ['layout', 'text', 'artifact'], spec: 'staging' },
+  { title: 'Retention and motion', kinds: ['retention', 'motion'], spec: 'motion' },
+];
+/**
+ * The loop's comments written up as a review, section by section (story, sync, continuity, visual language, craft,
+ * retention), each a line with its scene and moment: how the creator reads an outside review, so the loop's reads the same.
+ */
+export function reviewDigest(doc: StoryboardDoc, notes: EditNote[]): string {
+  const kindOf = (n: EditNote) => /^(?:\[[A-Z][a-z ]+\] )?\[([a-z]+)\]/.exec(n.text)?.[1];
+  const lensOf = (n: EditNote) => { const k = kindOf(n); return LENSES.find(l => k && l.kinds.includes(k)) ?? LENSES.find(l => l.spec === specialistOf(n.text)) ?? LENSES[4]; };
+  const line = (n: EditNote) => {
+    const s = sceneOf(doc, n), body = n.text.split('\n')[0].replace(/^(\[[A-Z][a-z ]+\] )?(\[[a-z]+\] )?/, ''), first = /^.{20,}?[.!?](\s|$)/.exec(body)?.[0]?.trim() ?? body;
+    return `- Comment ${n.n}${across(n) ? ', every scene' : s ? `, ${s.title} (${clockOf(n.start)})` : ''}: ${clip(first, 260)}${forCreator(n) ? ' (for you to decide)' : ''}`;
+  };
+  return LENSES.map(l => { const ns = notes.filter(n => lensOf(n) === l); return ns.length ? `${l.title}\n${ns.map(line).join('\n')}` : ''; }).filter(Boolean).join('\n\n');
+}
 
 /** What a loop reviews, in words. */
 export function scopeLabel(doc: StoryboardDoc, loop: Pick<ChatLoop, 'scope' | 'chapter' | 'scenes'>): string {
@@ -253,7 +309,7 @@ const drawnBy = (motion: MotionDoc | null, s: StoryScene, take: NonNullable<Retu
 
 const sceneLine = (doc: StoryboardDoc, motion: MotionDoc | null, s: StoryScene, version?: string) => {
   const take = takeOf(doc, motion, s, version);
-  return `- @board:${doc.id}/${s.id} "${s.title}" (${clock(s.start)}–${clock(s.end)}, ${r1(durationOf(s))} s)${take ? `, ${drawnBy(motion, s, take)}${take.off ? ` (one shot from ${take.seq.span![0]}, the scene ${take.off} s into it)` : ''}` : ''}. Important moments: ${momentsOf(doc, motion, s, version).join(', ')} s into it.${(ch => (ch.length ? ` Halfway through a change (an entrance, exit or fade): ${ch.join(', ')} s.` : ''))(changesOf(doc, motion, s, version))} It says: "${said(s)}"`;
+  return `- @board:${doc.id}/${s.id} "${s.title}" (${clock(s.start)}–${clock(s.end)}, ${r1(durationOf(s))} s)${take ? `, ${drawnBy(motion, s, take)}${take.off ? ` (one shot from ${take.seq.span![0]}, the scene ${take.off} s into it)` : ''}` : ''}. Watched through: ${stripOf(s).length} frames, #1 at its start to #${stripOf(s).length} at its end.${(ch => (ch.length ? ` Halfway through a change (an entrance, exit or fade): ${ch.join(', ')} s.` : ''))(changesOf(doc, motion, s, version))} It says: "${said(s)}"`;
 };
 
 /**
@@ -289,14 +345,18 @@ export function surveyTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: C
 }
 
 /** A review of the loop's scenes, or of one chapter of them, at their important moments. */
-export function reviewTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, group = groupsOf(doc, loop)[0], at: { k: number; n: number; across: EditNote[] } = { k: 1, n: 1, across: [] }, frames?: string[], spec?: Specialist, silent?: string): string {
+export function reviewTask(doc: StoryboardDoc, motion: MotionDoc | null, loop: ChatLoop, group = groupsOf(doc, loop)[0], at: { k: number; n: number; across: EditNote[] } = { k: 1, n: 1, across: [] }, frames?: string[], spec?: Specialist, silent?: string, measured?: Map<string, SceneWatch>): string {
   const aim = spec && spec !== 'art' ? [] : aimOf(loop, !!frames);
-  return [`Review ${group.label} of @board:${doc.id}${at.n > 1 ? `, part ${at.k} of ${at.n} of ${scopeLabel(doc, loop)}` : ''}: round 1 of at most ${loop.max}. Its scenes, in order:`, ...group.scenes.map(s => sceneLine(doc, motion, s, loop.take)),
+  // what the other specialists said already on these scenes: one fault, one comment (2026-11-18: the RAM test left 200
+  // comments on 9 scenes, the "YOU" arrow three times, "+8 MORE" four)
+  const others = spec ? loopNotes(doc, loop).filter(n => !across(n) && inGroup(doc, group, n) && specialistOf(n.text) !== spec) : [];
+  return [`Review ${group.label} of @board:${doc.id}${at.n > 1 ? `, part ${at.k} of ${at.n} of ${scopeLabel(doc, loop)}` : ''}: ${loop.max ? `round 1 of at most ${loop.max}` : 'a review only: nothing is fixed after it, your comments go to the creator as they are, so make each one exact'}. Its scenes, in order:`, ...group.scenes.map(s => sceneLine(doc, motion, s, loop.take)),
     ...aim, ...versionOf(loop, 'reviewer', motion),
     ...(at.across.length ? [`Comments across every scene left already (don't repeat them; comment on what is particular to these scenes):`, ...at.across.map(n => `- Comment ${n.n}: "${clip(n.text.split('\n')[0], 300)}"`)] : []),
+    ...(others.length ? [`Comments the other specialists left on these scenes already. Never leave one on the same fault again, even in your own words: the creator reads every comment. Comment where you see something they missed, or a fault of yours they only touched:`, ...others.map(n => `- Comment ${n.n}, ${sceneOf(doc, n)?.id ?? ''} at ${r1(n.start - (sceneOf(doc, n)?.start ?? 0))} s: "${clip(n.text.split('\n')[0].replace(/^(\[[A-Z][a-z ]+\] )?(\[[a-z]+\] )?/, ''), 170)}"`)] : []),
     ...(aim.length && !spec ? [WHOLE_FIRST] : []),
     ...(frames ? framesPart(frames) : [`Look at each scene at its important moments and halfway through its changes (look_at with those times, at most four at a time), through a stretch wherever things move, and at the cut into each scene (cut: true).`]),
-    ...(spec ? [`You are ${YOU[spec]}: judge only what is yours (the guide above); the other specialists judge the rest.`, ...eyesOf(spec, doc, motion, loop, group, { silent, frames: !!frames })] : [LOOK_FOR]),
+    ...(spec ? [`You are ${YOU[spec]}: judge only what is yours (the guide above); the other specialists judge the rest.`, ...eyesOf(spec, doc, motion, loop, group, { silent, frames: !!frames, measured })] : [LOOK_FOR]),
     `Leave a comment on each area of a frame that is wrong${spec ? ' in what you judge' : ''} (review_note add)${aim.length ? ', or that falls short of the aim: then with ref, the creator\'s picture and the area of it that shows how that area should look' : ''}.${at.n === 1 ? ' What holds across all of these scenes, say once, in a comment without a scene.' : ''} Then say, scene by scene, what you found.`].join('\n');
 }
 
@@ -307,8 +367,11 @@ export function checkMoments(doc: StoryboardDoc, notes: EditNote[], motion?: Mot
   const by = new Map<string, Wanted>();
   for (const n of notes.filter(x => !settled(x) && !across(x))) {
     const s = sceneOf(doc, n); if (!s) continue;
-    const w = by.get(s.id) ?? by.set(s.id, { scene: s, times: [] }).get(s.id)!, t = r1(n.start - s.start);
+    const w = by.get(s.id) ?? by.set(s.id, { scene: s, times: [], strip: true }).get(s.id)!, t = r1(n.start - s.start);
     w.times.push(t);
+    // and the watch strip's frames from three seconds before it to three after: a fix judged in motion, beside what
+    // comes before and after it, not on its one frame (2026-11-18: fixes accepted on their moment broke the scene round them)
+    w.times.push(...stripOf(s).filter(x => Math.abs(x - t) <= 3 && Math.abs(x - t) > 0.2));
     // a close-up of the area it names, at its moment: what it asked about, drawn fine enough to judge (a 3D take's)
     const area = closeUpOf(n.text);
     if (area && motion && takeOf(doc, motion, s, version) && spec !== 'teacher' && spec !== 'motion') (w.zooms ??= []).push({ t, area, n: n.n });
@@ -324,7 +387,7 @@ export function checkMoments(doc: StoryboardDoc, notes: EditNote[], motion?: Mot
 }
 
 /** `frames`: the scenes as they are now at the comments' moments, drawn up front, which come with the task. */
-export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[], group?: LoopGroup, frames?: string[], spec?: Specialist, motion?: MotionDoc | null): string {
+export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[], group?: LoopGroup, frames?: string[], spec?: Specialist, motion?: MotionDoc | null, measured?: Map<string, SceneWatch>): string {
   const judged = notes.filter(n => !settled(n)), last = loop.round > loop.max;
   return [`Check ${loop.round - 1} of ${loop.max}${group ? ` on ${group.label}` : ''}: the fixer has worked through your comments. Check ${judged.length === 1 ? 'it' : `each of the ${judged.length}`} against the scene as it is now (${frames ? 'the frames with this message, at its moment' : 'look_at at its moment'}${group?.all ? '; a comment across every scene, on several scenes, one of each chapter at least' : ''}), and judge ${judged.length === 1 ? 'it' : 'each'} with review_note (accept, reopen, or creator: still wrong, but only the creator can settle it, as a re-voice or a change against one of their decisions the fixer rightly left):`,
     ...judged.map(n => `- Comment ${n.n} on ${where(doc, n)}: "${clip(n.text, 700)}". ${stands(n)}.`),
@@ -332,7 +395,7 @@ export function checkTask(doc: StoryboardDoc, loop: ChatLoop, notes: EditNote[],
     ...((loop.brief || loop.refs?.length) && (!spec || spec === 'art') ? [`Accept a comment only when that area now looks like the creator's picture beside it, not because its words are met: for a part, look_at with part and ref (the picture's area) shows how much its silhouette overlaps the picture's. A thing still built unlike the picture is opened again as a redraw.`] : []),
     `Judge each comment first from its frames with this message: where it names an area, its close-up shows that area drawn finer, and its words are measured. look_at only where these leave it open.`,
     `Then look over every frame with this message (the comments' moments, and halfway through each scene's changes) for what the fixes broke or brought in, above all in what the fixer changed or made: each fault a new comment (review_note add). A fault you see is commented, not let pass as small or brief.`,
-    ...(spec ? [`You are ${YOU[spec]}: check your own comments, and look over the fixes for what they broke in what you judge.`, ...eyesOf(spec, doc, motion ?? null, loop, group ?? { label: '', scenes: doc.scenes.filter(x => notes.some(n => sceneOf(doc, n)?.id === x.id)) }, { frames: !!frames, check: true })] : [LOOK_FOR]),
+    ...(spec ? [`You are ${YOU[spec]}: check your own comments, and look over the fixes for what they broke in what you judge.`, ...eyesOf(spec, doc, motion ?? null, loop, group ?? { label: '', scenes: doc.scenes.filter(x => notes.some(n => sceneOf(doc, n)?.id === x.id)) }, { frames: !!frames, check: true, measured })] : [LOOK_FOR]),
     last ? `This is the last check: a comment you open again, or leave new, stays open for the creator. Say for each what is still wrong.` : ''].filter(Boolean).join('\n');
 }
 
@@ -362,7 +425,7 @@ export interface Shown { text: string; images: { data: string; mime: string }[] 
 /** Draws a scene at moments into it as look_at does (the loop's version, when it has one, as look_at takes it). */
 export type Looker = (a: { board: string; scene: string; times: number[]; plan?: boolean; jumps?: boolean; area?: Area }) => Promise<Shown>;
 /** What a reviewer's task draws of one scene up front: its moments, the plan from above, its jumps, and close-ups. */
-export interface Wanted { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean; zooms?: { t: number; area: Area; n: number }[] }
+export interface Wanted { scene: StoryScene; times: number[]; plan?: number; jumps?: boolean; zooms?: { t: number; area: Area; n: number }[]; /** its frames numbered as a watch strip, each with what is said there */ strip?: boolean }
 /** How far back a comment's fix counts as recent for the art director's close-ups: two days before the loop started. */
 const RECENT = 48 * 3600e3;
 /**
@@ -389,7 +452,7 @@ export function closeUpOf(text: string): Area | undefined {
 /** A reviewer's own looks in one turn, as look_at counts them (mcp/chat-server.ts LOOK_BUDGET). */
 const LOOKS = { review: 24, check: 12 };
 /** The most moments drawn of one scene up front: look_at's own most; the most close-ups of one scene. */
-const LOOK_MOST = 12, ZOOM_MOST = 6;
+const LOOK_MOST = 40, ZOOM_MOST = 6;
 
 /** look_at itself, from the chat's own tool server with that tool alone: the frames are drawn as the reviewer would draw them. */
 export async function toolLooker(board: string, chat: string): Promise<{ look: Looker; close(): Promise<void> }> {
@@ -413,11 +476,13 @@ export async function toolLooker(board: string, chat: string): Promise<{ look: L
  * Frames for a reviewer's task, drawn up front: each scene at its moments, kept in the chat's images (so the chat keeps
  * what the reviewer saw), with a line for each naming its pictures and what look_at said of them.
  */
-export async function drawFrames(board: string, chat: string, look: Looker, wanted: Wanted[]): Promise<{ lines: string[]; frames: ChatImage[] }> {
+export async function drawFrames(board: string, chat: string, look: Looker, wanted: Wanted[], said?: (scene: StoryScene, t: number) => string): Promise<{ lines: string[]; frames: ChatImage[] }> {
   const dir = imagesDir(board, chat), lines: string[] = [], frames: ChatImage[] = [];
   await mkdir(dir, { recursive: true });
   for (const w of wanted) {
     const every = [...new Set(w.times)].filter(t => t >= 0).sort((a, b) => a - b).slice(0, LOOK_MOST);
+    // a strip's frames numbered through the scene (#1 its first), each with its moment in the video and what is said there
+    const number = new Map(every.map((t, i) => [t, i + 1]));
     // four at a time: look_at puts more into one contact sheet of small frames
     for (let k = 0; k < every.length; k += 4) {
       const times = every.slice(k, k + 4);
@@ -433,7 +498,8 @@ export async function drawFrames(board: string, chat: string, look: Looker, want
         frames.push({ id, file, mime: img.mime, name: `${w.scene.id} at ${times.join(', ')} s` });
       }
       const n = frames.length - first + 1, which = !n ? 'no picture' : n === 1 ? `frame picture ${first}` : `frame pictures ${first}–${frames.length}`;
-      lines.push(`- ${which}: ${clip(shown.text.replace(/\nA change to it:[^\n]*/, ''), 1800)}`);
+      lines.push(`- ${which}: ${clip(shown.text.replace(/\nA change to it:[^\n]*/, ''), 5000)}`);
+      if (w.strip && n === times.length) lines.push(...times.map((t, i) => `  frame picture ${first + i}: #${number.get(t)} of ${w.scene.id}, ${clockOf(w.scene.start + t)} in the video (${t} s into it)${said ? `; said: ${said(w.scene, t)}` : ''}`));
     }
     // a 3D scene's plan from straight above: whether its parts fit and keep clear of each other
     if (w.plan !== undefined) {
@@ -493,9 +559,29 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
   /** The frames for one reviewer task, or none when they are not drawn up front (the reviewer calls look_at). */
   const framesFor = async (wanted: Wanted[]) => {
     if (!upFront || !wanted.length) return undefined;
-    const got = await drawFrames(board, chat, looker, wanted);
+    const doc = await readStoryboard(board);
+    const got = await drawFrames(board, chat, looker, wanted, (scene, t) => saidAt(doc, scene, t));
     log(`drew ${got.frames.length} frame pictures of ${wanted.length} scene${wanted.length === 1 ? '' : 's'} for the reviewer`);
     return got;
+  };
+  /**
+   * A part's scenes watched with the voice (watch.ts): what the teacher and motion are given besides the frames, once a
+   * round for each part (nothing changes between the reviews of a round; the fixer works after them).
+   */
+  const watches = new Map<string, Map<string, SceneWatch>>();
+  const sigsOf = async (key: string, times: number[]): Promise<Sig[]> => {
+    const r = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(key)}/frames`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ times, width: 320, sig: true }) });
+    const j = await r.json() as { frames?: { t: number; sig?: number[] }[] };
+    return (j.frames ?? []).flatMap(f => (f.sig ? [{ t: f.t, sig: f.sig }] : []));
+  };
+  const watched = async (round: number, doc: StoryboardDoc, motion: MotionDoc | null, scenes: StoryScene[]) => {
+    if (!motion || !scenes.length) return undefined;
+    const key = `${round}|${scenes.map(x => x.id).join(',')}`;
+    if (!watches.has(key)) {
+      try { watches.set(key, await watchOf(doc, motion, scenes, s => takeOf(doc, motion, s, loop?.take)?.key, sigsOf)); log(`watched ${scenes.length} scene${scenes.length === 1 ? '' : 's'} with the voice`); }
+      catch (e) { log(`the watch failed: ${(e as Error).message}`); return undefined; }
+    }
+    return watches.get(key);
   };
   /**
    * One answer of one agent: the loop's task for it, then its turn. The creator's pictures go with the first task, and
@@ -515,6 +601,11 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
   const lastAnswer = async () => (await readChat(board, chat)).messages.filter(m => m.role === 'assistant').at(-1)?.text ?? '';
   const end = async (status: ChatLoop['status'], text: string, error?: string) => {
     await setLoop({ status, ended: Date.now(), ...(error && { error }) });
+    // the loop's comments still open, written up as a review in its sections
+    try {
+      const doc = await readStoryboard(board), open = loopNotes(doc, (await readChat(board, chat)).loop!).filter(n => !accepted(n));
+      if (open.length && status !== 'failed') await note(`The review, as an outside reviewer writes it up (the ${open.length} comment${open.length === 1 ? '' : 's'} still open):\n\n${reviewDigest(doc, open)}`);
+    } catch { /* the review's write-up is a courtesy; the comments stand without it */ }
     await note(text);
     log(`review loop ${status}`);
     return status;
@@ -538,7 +629,8 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       const shown = await framesFor(spec === 'art' ? [...wanted, ...neighbours(now, motion, g, loop.take)] : wanted);
       let silent: string | undefined;
       if (spec === 'teacher' && shown?.frames.length) { await ask('reviewer', silentTask(wanted, shown.frames.length), shown.frames, spec); silent = await lastAnswer(); }
-      await ask('reviewer', reviewTask(now, motion, loop, g, { k: k + 1, n: groups.length, across: loopNotes(now, loop).filter(across) }, shown?.lines, spec, silent), shown?.frames, spec);
+      const measured = spec === 'teacher' || spec === 'motion' ? await watched(round, now, motion, g.scenes) : undefined;
+      await ask('reviewer', reviewTask(now, motion, loop, g, { k: k + 1, n: groups.length, across: loopNotes(now, loop).filter(across) }, shown?.lines, spec, silent, measured), shown?.frames, spec);
     }
     loop = (await setLoop({ reviewed: [...new Set([...(loop!.reviewed ?? []), spec])], reviewedIn: { ...(loop!.reviewedIn ?? {}), [spec]: round } })).loop!;
   };
@@ -560,7 +652,9 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
           if (!mine.length) continue;
           loop = (await setLoop({ on: `${SPECIALIST_LABEL[spec]} on ${g.label}` })).loop!;
           const motion = await readMotion(board).catch(() => null), shown = await framesFor(checkMoments(now, mine, motion, loop!.take, spec));
-          await ask('reviewer', checkTask(now, loop, mine, groups.length > 1 || g.all ? g : undefined, shown?.lines.length ? shown.lines : undefined, spec, motion), shown?.frames, spec);
+          const scenesOf = now.scenes.filter(x => mine.some(n => sceneOf(now, n)?.id === x.id));
+          const measured = spec === 'teacher' || spec === 'motion' ? await watched(round, now, motion, scenesOf) : undefined;
+          await ask('reviewer', checkTask(now, loop, mine, groups.length > 1 || g.all ? g : undefined, shown?.lines.length ? shown.lines : undefined, spec, motion, measured), shown?.frames, spec);
         }
       }
       // then the first review of each specialist whose turn has come: the teacher first, the others once none of its comments is open
@@ -580,7 +674,9 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       if (next === 'accepted' && !waiting.length) return await end('accepted', (notes.length
         ? `Review loop done: nothing is open (${notes.length} comment${notes.length === 1 ? '' : 's'} from ${specs.map(sp => SPECIALIST_LABEL[sp]).join(', ')} in ${round - 1} round${round === 2 ? '' : 's'}${unjudged.length ? `; not judged by their specialist: ${unjudged.map(n => `comment ${n.n}`).join(', ')}, marked done by the fixer` : ', every fix accepted'}).`
         : 'Review loop done: no specialist found anything to change.') + yours);
-      if ((next === 'rounds' && !waiting.length) || round > roundsMost) return await end('rounds', `Review loop out of rounds after ${loop.max}: ${open.length} of the ${notes.length} comments stay open for you${open.length ? ` (${open.map(n => `comment ${n.n}`).join(', ')})` : ''}${waiting.length ? `; ${waiting.map(sp => SPECIALIST_LABEL[sp]).join(', ')} did not get to review (waiting on the Teacher's comments)` : ''}.${yours}`);
+      if ((next === 'rounds' && !waiting.length) || round > roundsMost) return await end('rounds', loop.max === 0
+        ? `Review done (review only, nothing changed): ${open.length} comment${open.length === 1 ? '' : 's'} wait for you on the timeline, from ${specs.map(sp => SPECIALIST_LABEL[sp]).join(', ')}.${yours}`
+        : `Review loop out of rounds after ${loop.max}: ${open.length} of the ${notes.length} comments stay open for you${open.length ? ` (${open.map(n => `comment ${n.n}`).join(', ')})` : ''}${waiting.length ? `; ${waiting.map(sp => SPECIALIST_LABEL[sp]).join(', ')} did not get to review (waiting on the Teacher's comments)` : ''}.${yours}`);
       // nothing this round's fixer may take, and specialists still to come: they review in the next round
       if (!fixable.length) continue;
       loop = (await setLoop({ step: 'fix' })).loop!;

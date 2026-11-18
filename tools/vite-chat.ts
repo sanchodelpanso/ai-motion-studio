@@ -9,7 +9,7 @@
 //   GET  /api/chat/<scope>/<chat>/files/<file>  a file the creator attached to a message
 //   GET  /api/chat/<scope>/<chat>              the chat, and the answer being written ({chat, turn, live})
 //   POST /api/chat/<scope>/review-loop         {scope?: scene | chapter (the default) | video, chapter?, scene?, brief?, images?,
-//                                              rounds?, engine?, reviewer?, take?}: a scene, a chapter or the whole video (its drawn scenes)
+//                                              rounds? (0: review only), engine?, reviewer?, take?}: a scene, a chapter or the whole video (its drawn scenes)
 //                                              reviewed and improved by two agents in turn, against the creator's aim and
 //                                              pictures when given, in a chat of its own (tools/chat/review-loop.ts): {chat};
 //                                              take: one version ("<scene>@<take>") in the scenes of the scope it plays, changed
@@ -631,7 +631,8 @@ export function chatApi(): Plugin {
             const brief = typeof b.brief === 'string' ? b.brief.trim() : '';
             if (brief.length > MAX_LOOP_BRIEF) throw fail(400, `Keep the aim under ${MAX_LOOP_BRIEF} characters.`);
             if (Array.isArray(b.images) && b.images.length > LOOP_REFS) throw fail(400, `At most ${LOOP_REFS} pictures.`);
-            const rounds = typeof b.rounds === 'number' && Number.isInteger(b.rounds) ? Math.min(LOOP_ROUNDS, Math.max(1, b.rounds)) : LOOP_ROUNDS;
+            // (0: review only, every specialist looks and comments, nothing is fixed: the comments wait for the creator)
+            const rounds = typeof b.rounds === 'number' && Number.isInteger(b.rounds) ? Math.min(LOOP_ROUNDS, Math.max(0, b.rounds)) : LOOP_ROUNDS;
             // what it reviews: one scene, a chapter's scenes, or every scene of the video drawn so far
             let scenes: string[], title: string, chapter: string | undefined;
             if (kind === 'scene') {

@@ -17,14 +17,14 @@ import { mgPageAlive, readyMgPage } from './page.ts';
 /** A picture `long` px along the frame's longer side: its size, and the frame it is drawn in. */
 const sized = (frame: [number, number], long: number) => { const [width, height] = frameSize(frame, long); return { width, height, frame }; };
 
-export interface DrawnFrame { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number] }[]; plan?: { jpeg: string; text: string }; crossings?: string[] }
+export interface DrawnFrame { t: number; jpeg: string; error?: string; nodes?: { id: string; type: string; rect: [number, number, number, number]; off?: true }[]; plan?: { jpeg: string; text: string }; crossings?: string[]; words?: { s: string; box: [number, number, number, number]; by: string }[]; sig?: number[] }
 
 /**
  * The sequence's frames at `times` (seconds into the scene), `width` px along the longer side of the board's frame
  * (16:9 unless the board is vertical), as JPEG data URLs. A sequence not
  * in the board's motion graph (a still, a take being written) draws with the board's code for the types it shares.
  */
-export async function drawSequenceFrames(doc: StoryboardDoc, motion: MotionDoc, seq: Sequence, defs: Record<string, ComponentDef>, times: number[], { width = 960, timing, look: extra, rects, plan, codes: own, overlay: ownOverlay, crossings, crop }: { width?: number; timing?: Timing; look?: LookPatch | null; rects?: boolean; plan?: boolean; crossings?: boolean; crop?: [number, number, number, number]; codes?: { type: string; code: string }[]; overlay?: string | null } = {}): Promise<DrawnFrame[]> {
+export async function drawSequenceFrames(doc: StoryboardDoc, motion: MotionDoc, seq: Sequence, defs: Record<string, ComponentDef>, times: number[], { width = 960, timing, look: extra, rects, plan, codes: own, overlay: ownOverlay, crossings, words, sig, crop }: { width?: number; timing?: Timing; look?: LookPatch | null; rects?: boolean; plan?: boolean; crossings?: boolean; words?: boolean; sig?: boolean; crop?: [number, number, number, number]; codes?: { type: string; code: string }[]; overlay?: string | null } = {}): Promise<DrawnFrame[]> {
   if (!times.length) return [];
   const scene = doc.scenes.find(s => s.id === seq.scene), { duration: d, wordAt } = takeVoice(doc, seq);
   const solved = timing ?? solveTiming(seq, { duration: d, wordAt });
@@ -41,10 +41,10 @@ export async function drawSequenceFrames(doc: StoryboardDoc, motion: MotionDoc, 
       if (ownOverlay?.trim()) look.overlay = overlayOf(doc, seq, ownOverlay);
       const input: Frames3DInput = {
         style: look.style, labels: look.labels, codes: codes.filter(k => !(k.type in KIT_DEFS)), seq, defs, times, ...sized(frameOf(doc), width),
-        assets: readyAssets(doc), laid: [...solved.laid], solved: [...solved.solved], ...(look.overlay && { overlay: look.overlay }), ...(rects && { rects: true }), ...(plan && { plan: true }), ...(crossings && { crossings: true }), ...(crop && { crop }),
+        assets: readyAssets(doc), laid: [...solved.laid], solved: [...solved.solved], ...(look.overlay && { overlay: look.overlay }), ...(rects && { rects: true }), ...(plan && { plan: true }), ...(crossings && { crossings: true }), ...(words && { words: true }), ...(sig && { sig: true }), ...(crop && { crop }),
       };
       const got = await page.evaluate(i => window.__mg3d!.frames(JSON.parse(i) as Frames3DInput), JSON.stringify(input));
-      return got.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }), ...(f.crossings && { crossings: f.crossings }) }));
+      return got.map(f => ({ t: f.t, jpeg: f.jpeg, ...(f.error && { error: f.error }), ...(f.nodes && { nodes: f.nodes }), ...(f.plan && { plan: f.plan }), ...(f.crossings && { crossings: f.crossings }), ...(f.words && { words: f.words }), ...(f.sig && { sig: f.sig }) }));
     }
     const look = await lookCodeOf(doc, motion);
     const input: FramesInput = {
