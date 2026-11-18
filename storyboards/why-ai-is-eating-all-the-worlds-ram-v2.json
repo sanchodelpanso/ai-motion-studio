@@ -7,7 +7,7 @@
   "kicker": "9 minutes · one price tag, ten trays, and where the world's memory went",
   "lede": "A kit of RAM went from $108 to $450, and nothing about it changed. Each chapter answers the \"why\" the last one raised: the world's memory is ten trays from three makers' ovens; AI memory takes three trays for what ordinary RAM gets from one; the biggest buyers signed for the trays years ahead; the same trays now sell for more, and the bill reaches consoles, phones, PCs and Intel; and the makers will not build fast, because the last forty years taught them, starting with Intel in 1985.",
   "source": "Rewritten on 2026-11-17 from the creator's review of the first video (docs/ram-story-v2.md, draft 7): one hero (the price tag), one picture that grows (ten trays on a board), guided discovery (the viewer's guess said, then broken), a flat paper collage with four objects in 3D.",
-  "duration": 528.455,
+  "duration": 528.912,
   "legend": [
     {
       "color": "#2B4699",
@@ -951,7 +951,7 @@
       "title": "The buyers know",
       "short": "The warnings",
       "start": 213.105,
-      "end": 247.704,
+      "end": 248.024,
       "category": "auction",
       "chapter": "auction",
       "camera": {
@@ -971,7 +971,7 @@
         },
         {
           "id": "p1103",
-          "say": "Quote: from a global allocation perspective, it's quite terrible to have everybody have a bunch of the world's limited supply of D-RAM sitting in their own computer, being used five percent of the time."
+          "say": "In his words: from a global allocation perspective, it's quite terrible to have everybody have a bunch of the world's limited supply of D-RAM sitting in their own computer, being used five percent of the time."
         }
       ],
       "visuals": [
@@ -981,8 +981,8 @@
         "13.4s On \"Three\": the filing leaves; the tag moves to the corner, lies flat, flips to 29 OCT. The podcast card: CHEEKY PINT set large, 'the podcast' under it. OpenAI card on \"OpenAI's\", Altman's cut-out and SAM ALTMAN on \"Sam\".",
         "17.5s An ink PC: tower, RAM stick, a hatched day ring (idle): THEIR OWN COMPUTER. THE QUIET PART, OUT LOUD below the photo, clear of the OpenAI card, its arrow to the photo.",
         "22.6s On \"loud\": labels, tag and podcast card fade; the photo travels and shrinks to the top-left; the quote fades in on a short slide. Each line is highlighted as it is said.",
-        "29.0s On \"world's limited supply of D-RAM\" the RAM stick is underlined in red; on \"sitting in their own computer\" a red arrow runs from the stick into the tower.",
-        "33.0s On \"five percent\", 5% of the day ring lights cobalt, the rest stays hatched: IN USE 5% OF THE TIME / IDLE THE REST, finished before the sentence ends and held to the cut."
+        "29.1s On \"world's limited supply of D-RAM\" the RAM stick is underlined in red; on \"sitting in their own computer\" a red arrow runs from the stick into the tower.",
+        "33.3s On \"five percent\", 5% of the day ring lights cobalt, the rest stays hatched: IN USE 5% OF THE TIME / IDLE THE REST, finished before the sentence ends and held to the cut."
       ],
       "beats": [
         [
@@ -1010,11 +1010,11 @@
           "On \"loud\": labels, tag and podcast card fade; the photo travels and shrinks to the top-left; the quote fades in on a short slide. Each line is highlighted as it is said."
         ],
         [
-          28.957,
+          29.118,
           "On \"world's limited supply of D-RAM\" the RAM stick is underlined in red; on \"sitting in their own computer\" a red arrow runs from the stick into the tower."
         ],
         [
-          33.023,
+          33.299,
           "On \"five percent\", 5% of the day ring lights cobalt, the rest stays hatched: IN USE 5% OF THE TIME / IDLE THE REST, finished before the sentence ends and held to the cut."
         ]
       ],
@@ -1025,8 +1025,8 @@
       "link": "Continues on the same desk.",
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p1101\",\"say\":\"Even the AI companies know there aren't enough trays for both. When Anthropic filed to sell its shares to the public, it warned investors that the three memory makers may not be able to make enough, fast enough.\"},{\"id\":\"p1102\",\"say\":\"Three days later, on a podcast, OpenAI's Sam Altman was asked about people who run AI on their own computers, and explained why he thinks that is a waste.\"},{\"id\":\"p1103\",\"say\":\"Quote: from a global allocation perspective, it's quite terrible to have everybody have a bunch of the world's limited supply of D-RAM sitting in their own computer, being used five percent of the time.\"}]",
-        "duration": 34.599,
+        "signature": "[{\"id\":\"p1101\",\"say\":\"Even the AI companies know there aren't enough trays for both. When Anthropic filed to sell its shares to the public, it warned investors that the three memory makers may not be able to make enough, fast enough.\"},{\"id\":\"p1102\",\"say\":\"Three days later, on a podcast, OpenAI's Sam Altman was asked about people who run AI on their own computers, and explained why he thinks that is a waste.\"},{\"id\":\"p1103\",\"say\":\"In his words: from a global allocation perspective, it's quite terrible to have everybody have a bunch of the world's limited supply of D-RAM sitting in their own computer, being used five percent of the time.\"}]",
+        "duration": 34.919,
         "parts": [
           {
             "id": "p1101",
@@ -1041,7 +1041,7 @@
           {
             "id": "p1103",
             "start": 23.209,
-            "end": 34.249
+            "end": 34.569
           }
         ]
       },
@@ -1051,8 +1051,8 @@
       "id": "the-trays-move",
       "title": "The trays moved",
       "short": "Crucial",
-      "start": 247.704,
-      "end": 264.437,
+      "start": 248.024,
+      "end": 264.757,
       "category": "auction",
       "chapter": "auction",
       "camera": {
@@ -1144,8 +1144,8 @@
       "id": "same-trays",
       "title": "The same trays, sold for more",
       "short": "Same trays",
-      "start": 264.437,
-      "end": 287.134,
+      "start": 264.757,
+      "end": 287.454,
       "category": "bill",
       "chapter": "bill",
       "camera": {
@@ -1246,8 +1246,8 @@
       "id": "everything",
       "title": "The bill lands everywhere",
       "short": "Everything",
-      "start": 287.134,
-      "end": 305.614,
+      "start": 287.454,
+      "end": 305.934,
       "category": "bill",
       "chapter": "bill",
       "camera": {
@@ -1318,8 +1318,8 @@
       "id": "other-side",
       "title": "The other side of the price tag",
       "short": "SK Hynix",
-      "start": 305.614,
-      "end": 336.019,
+      "start": 305.934,
+      "end": 336.339,
       "category": "bill",
       "chapter": "bill",
       "camera": {
@@ -1397,8 +1397,8 @@
       "id": "fewer-pcs",
       "title": "A company that sells no memory",
       "short": "Fewer PCs",
-      "start": 336.019,
-      "end": 365.914,
+      "start": 336.339,
+      "end": 366.234,
       "category": "casualty",
       "chapter": "casualty",
       "camera": {
@@ -1492,8 +1492,8 @@
       "id": "the-crash",
       "title": "Twenty-nine percent in a day",
       "short": "The crash",
-      "start": 365.914,
-      "end": 389.627,
+      "start": 366.234,
+      "end": 389.664,
       "category": "casualty",
       "chapter": "casualty",
       "camera": {
@@ -1505,7 +1505,7 @@
       "narration": [
         {
           "id": "p1701",
-          "say": "On October twenty-ninth, the same day that podcast came out, Intel warned that its next quarter would come in about a billion and a half dollars short."
+          "say": "On October twenty-ninth, the same day as Altman's podcast, Intel warned that its next quarter would come in about a billion and a half dollars short."
         },
         {
           "id": "p1702",
@@ -1518,8 +1518,8 @@
       ],
       "visuals": [
         "0.0s On \"On\": A tag: 29 OCT. Beside the board, Intel's forecast bar (INTEL · NEXT QUARTER), taped at both ends, fills in the board's cobalt; its missing part fills coral, reading -$1.5B in cream; a tag slides in and settles: $1.5B / SHORT.",
-        "8.3s On \"By\": Intel's share clipping slides in at the left; its red line falls off a cliff and off the paper. A tag: WORST DAY / SINCE 1974. On \"Dell\" it leaves; Dell and AMD clippings come in at the lower left, logos large, big red −13% and −10%.",
-        "19.5s On \"Even\": Dell and AMD leave. The line off Intel's chart runs on across the board in cream chalk with an ink edge (not coral or cobalt), falling under trays 1 and 2, and ends at the five trays by the AI rack, crossing none. The chart stays to the end."
+        "8.0s On \"By\": Intel's share clipping slides in at the left; its red line falls off a cliff and off the paper. A tag: WORST DAY / SINCE 1974. On \"Dell\" it leaves; Dell and AMD clippings come in at the lower left, logos large, big red −13% and −10%.",
+        "19.3s On \"Even\": Dell and AMD leave. The line off Intel's chart runs on across the board in cream chalk with an ink edge (not coral or cobalt), falling under trays 1 and 2, and ends at the five trays by the AI rack, crossing none. The chart stays to the end."
       ],
       "beats": [
         [
@@ -1527,11 +1527,11 @@
           "On \"On\": A tag: 29 OCT. Beside the board, Intel's forecast bar (INTEL · NEXT QUARTER), taped at both ends, fills in the board's cobalt; its missing part fills coral, reading -$1.5B in cream; a tag slides in and settles: $1.5B / SHORT."
         ],
         [
-          8.321,
+          8.038,
           "On \"By\": Intel's share clipping slides in at the left; its red line falls off a cliff and off the paper. A tag: WORST DAY / SINCE 1974. On \"Dell\" it leaves; Dell and AMD clippings come in at the lower left, logos large, big red −13% and −10%."
         ],
         [
-          19.539,
+          19.256,
           "On \"Even\": Dell and AMD leave. The line off Intel's chart runs on across the board in cream chalk with an ink edge (not coral or cobalt), falling under trays 1 and 2, and ends at the five trays by the AI rack, crossing none. The chart stays to the end."
         ]
       ],
@@ -1542,23 +1542,23 @@
       "link": "Hands the board, as it stands, to the next chapter.",
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p1701\",\"say\":\"On October twenty-ninth, the same day that podcast came out, Intel warned that its next quarter would come in about a billion and a half dollars short.\"},{\"id\":\"p1702\",\"say\":\"By the next evening, almost twenty-nine percent of the company was gone: its worst day since nineteen seventy-four. Dell fell thirteen percent with it. AMD, ten.\"},{\"id\":\"p1703\",\"say\":\"Even the giants of the chip industry are hostage to those ten trays.\"}]",
-        "duration": 23.713,
+        "signature": "[{\"id\":\"p1701\",\"say\":\"On October twenty-ninth, the same day as Altman's podcast, Intel warned that its next quarter would come in about a billion and a half dollars short.\"},{\"id\":\"p1702\",\"say\":\"By the next evening, almost twenty-nine percent of the company was gone: its worst day since nineteen seventy-four. Dell fell thirteen percent with it. AMD, ten.\"},{\"id\":\"p1703\",\"say\":\"Even the giants of the chip industry are hostage to those ten trays.\"}]",
+        "duration": 23.43,
         "parts": [
           {
             "id": "p1701",
             "start": 0,
-            "end": 8.129
+            "end": 7.846
           },
           {
             "id": "p1702",
-            "start": 8.309,
-            "end": 19.333
+            "start": 8.026,
+            "end": 19.05
           },
           {
             "id": "p1703",
-            "start": 19.513,
-            "end": 23.363
+            "start": 19.23,
+            "end": 23.08
           }
         ]
       },
@@ -1568,8 +1568,8 @@
       "id": "why-not-build",
       "title": "Why not build more ovens?",
       "short": "New ovens",
-      "start": 389.627,
-      "end": 436.103,
+      "start": 389.664,
+      "end": 436.56,
       "category": "build",
       "chapter": "build",
       "camera": {
@@ -1592,6 +1592,11 @@
           "say": "And the machines that print their finest layers come from a single company in the Netherlands."
         },
         {
+          "id": "p1803b",
+          "pause": "A beat before China: the Netherlands line settles.",
+          "seconds": 0.6
+        },
+        {
           "id": "p1804",
           "say": "One maker is building flat out anyway: CXMT, in China. When its shares began trading, they rose four hundred and sixty-six percent in a day."
         },
@@ -1604,8 +1609,8 @@
         "0.0s On \"Which\": A fourth oven is drawn beside the three in dashed chalk, and an eleventh tray in the empty middle of the row: the guess.",
         "8.2s On \"Part\": A tag beside the dashed oven: $20 / BILLION. A second tag flips 2027, 2028, 2029; the oven is still dashed.",
         "19.7s On \"And\": Map clipping titled Netherlands (outline of Europe); on \"come\" one red pin named ASML, and \"Other suppliers:\" with an empty dashed box. The ASML logo card. One line from the pin to the dashed oven.",
-        "24.5s On \"One\": A fourth oven is drawn solid at the end of the row, under a CXMT logo card. Tag: +466%.",
-        "34.3s On \"It\": Dashed arrow from CXMT's oven to the middle tray: MORE SUPPLY, LOWER PRICES. Clipping \"Pentagon list\" of firms it says work with China's military, CXMT highlighted. Note: CHINA REJECTS THIS LABEL. Tag: US LAWMAKERS / WANT IT / CUT OFF; a red cross cuts the arrow."
+        "24.9s On \"One\": A fourth oven is drawn solid at the end of the row, under a CXMT logo card. Tag: +466%.",
+        "34.7s On \"It\": Dashed arrow from CXMT's oven to the middle tray: MORE SUPPLY, LOWER PRICES. Clipping \"Pentagon list\" of firms it says work with China's military, CXMT highlighted. Note: CHINA REJECTS THIS LABEL. Tag: US LAWMAKERS / WANT IT / CUT OFF; a red cross cuts the arrow."
       ],
       "beats": [
         [
@@ -1630,14 +1635,14 @@
           }
         ],
         [
-          24.473,
+          24.893,
           "On \"One\": A fourth oven is drawn solid at the end of the row, under a CXMT logo card. Tag: +466%.",
           {
             "part": "p1804"
           }
         ],
         [
-          34.277,
+          34.697,
           "On \"It\": Dashed arrow from CXMT's oven to the middle tray: MORE SUPPLY, LOWER PRICES. Clipping \"Pentagon list\" of firms it says work with China's military, CXMT highlighted. Note: CHINA REJECTS THIS LABEL. Tag: US LAWMAKERS / WANT IT / CUT OFF; a red cross cuts the arrow.",
           {
             "part": "p1805"
@@ -1651,8 +1656,8 @@
       "link": "Continues on the same desk.",
       "thumb": 0.5,
       "voiceTiming": {
-        "signature": "[{\"id\":\"p1801\",\"say\":\"Which raises the last question on the board: if a maker can keep eighty cents of every dollar, why isn't everyone building new ovens as fast as they can?\"},{\"id\":\"p1802\",\"say\":\"Part of the answer is physical. One oven costs around twenty billion dollars and takes years. The big ones under construction open between twenty twenty-seven and twenty twenty-nine.\"},{\"id\":\"p1803\",\"say\":\"And the machines that print their finest layers come from a single company in the Netherlands.\"},{\"id\":\"p1804\",\"say\":\"One maker is building flat out anyway: CXMT, in China. When its shares began trading, they rose four hundred and sixty-six percent in a day.\"},{\"id\":\"p1805\",\"say\":\"It may be the one company that could bring prices down. It is also on the Pentagon's list of firms it says work with China's military, a label China rejects, and American lawmakers want it cut off.\"}]",
-        "duration": 46.476,
+        "signature": "[{\"id\":\"p1801\",\"say\":\"Which raises the last question on the board: if a maker can keep eighty cents of every dollar, why isn't everyone building new ovens as fast as they can?\"},{\"id\":\"p1802\",\"say\":\"Part of the answer is physical. One oven costs around twenty billion dollars and takes years. The big ones under construction open between twenty twenty-seven and twenty twenty-nine.\"},{\"id\":\"p1803\",\"say\":\"And the machines that print their finest layers come from a single company in the Netherlands.\"},{\"id\":\"p1803b\",\"pause\":\"A beat before China: the Netherlands line settles.\",\"seconds\":0.6},{\"id\":\"p1804\",\"say\":\"One maker is building flat out anyway: CXMT, in China. When its shares began trading, they rose four hundred and sixty-six percent in a day.\"},{\"id\":\"p1805\",\"say\":\"It may be the one company that could bring prices down. It is also on the Pentagon's list of firms it says work with China's military, a label China rejects, and American lawmakers want it cut off.\"}]",
+        "duration": 46.896,
         "parts": [
           {
             "id": "p1801",
@@ -1670,14 +1675,19 @@
             "end": 24.293
           },
           {
+            "id": "p1803b",
+            "start": 24.293,
+            "end": 24.893
+          },
+          {
             "id": "p1804",
-            "start": 24.473,
-            "end": 34.097
+            "start": 24.893,
+            "end": 34.517
           },
           {
             "id": "p1805",
-            "start": 34.277,
-            "end": 46.126
+            "start": 34.697,
+            "end": 46.546
           }
         ]
       },
@@ -1687,8 +1697,8 @@
       "id": "the-scar",
       "title": "It starts at Intel",
       "short": "Intel 1985",
-      "start": 436.103,
-      "end": 480.398,
+      "start": 436.56,
+      "end": 480.855,
       "category": "build",
       "chapter": "build",
       "camera": {
@@ -1823,8 +1833,8 @@
       "id": "the-lesson",
       "title": "Never build too much",
       "short": "The lesson",
-      "start": 480.398,
-      "end": 505.213,
+      "start": 480.855,
+      "end": 505.67,
       "category": "build",
       "chapter": "build",
       "camera": {
@@ -1908,8 +1918,8 @@
       "id": "where-it-went",
       "title": "Where the memory went",
       "short": "Nowhere",
-      "start": 505.213,
-      "end": 517.758,
+      "start": 505.67,
+      "end": 518.215,
       "category": "close",
       "chapter": "close",
       "camera": {
@@ -1996,8 +2006,8 @@
       "id": "as-is-tradition",
       "title": "As is tradition",
       "short": "Tradition",
-      "start": 517.758,
-      "end": 528.455,
+      "start": 518.215,
+      "end": 528.912,
       "category": "close",
       "chapter": "close",
       "camera": {
@@ -3743,8 +3753,8 @@
       {
         "id": "mwkr3zhcll5j",
         "n": 37,
-        "start": 220.01,
-        "end": 221.07,
+        "start": 220.07,
+        "end": 221.14,
         "text": "[Teacher] [content] [Teacher] The filing card is clear and readable, but it carries no date, and the next beat says \"three days later\". The viewer can't see the three days, so the link between the two pieces of evidence is lost. Add a date tag on the filing (the same flap tag style as \"29 OCT\", with the filing date), so the later \"29 OCT\" reads as three days on. Also, the board and trays vanish here: say what this card says about the trays (\"not enough trays for both\") with a short cue, e.g. a small tray icon with a question mark, so the warning ties back to the auction.\n[Area: x 20–73%, y 19–78% of the frame; covers clipping \"filing\", stamp \"risk\", chalk \"pc\", note \"npc\", note \"loud\", stamp \"closed\"]",
         "at": 1794923503968,
         "by": "Reviewer",
@@ -3764,8 +3774,8 @@
       {
         "id": "mwkr41e81pfr",
         "n": 38,
-        "start": 233.91,
-        "end": 234.96,
+        "start": 234.1,
+        "end": 235.16,
         "text": "[Teacher] [content] [Teacher] While the narration names \"OpenAI's Sam Altman\", the cut-out only carries an OpenAI tag; his name appears only later on the quote card, and the handwriting \"THE QUI…\" is still unfinished. Put \"Sam Altman\" with the OpenAI tag when the name is spoken. The faint ghost tower beside \"THEIR OWN COMPUTER\" is unexplained at this point; it only makes sense later, so either show it as the \"pool\" at the same time as it's spoken or drop it from this frame.\n[Area: x 35–58%, y 26–77% of the frame; covers photo \"altman\", logocard \"oai\", note \"loud\"]",
         "at": 1794923506448,
         "by": "Reviewer",
@@ -3785,8 +3795,8 @@
       {
         "id": "mwkr43bgh972",
         "n": 39,
-        "start": 245.94,
-        "end": 246.99,
+        "start": 246.24,
+        "end": 247.3,
         "text": "[Teacher] [content] [Teacher] The quote says the RAM is \"being used 5% of the time\", but the bar beside the tower is almost full of blue stripes (about 90%). The picture reads as the opposite: busy, or full of memory. Redraw it so 5% is lit/in use and about 95% is empty or greyed, with a \"5% in use\" label, and let it fill/empty on the words \"five percent of the time\". Show the idle share as the waste, since that is the point (RAM sitting in PCs while the makers can't supply enough).\n[Area: x 72–94%, y 33–75% of the frame; covers chalk \"pc\", note \"five\"]",
         "at": 1794923508940,
         "by": "Reviewer",
@@ -3806,8 +3816,8 @@
       {
         "id": "mwkr453kogzm",
         "n": 40,
-        "start": 264.4,
-        "end": 264.45,
+        "start": 264.72,
+        "end": 264.77,
         "text": "[Teacher] [content] [Teacher] The narration is about Micron shutting down Crucial in December 2025 and sending the chips to bigger customers, but nothing on the board shows Micron, Crucial, or the date. The frame only shows trays moving; the viewer can't tell whose trays they are. Show a \"Crucial\" tag (and \"Dec 2025\") struck out/dropped from the Micron logo, with the Micron trays being the ones that go to the rack. Add it as it is spoken (about 2–6 s).\n[Area: x 44–88%, y 13–40% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\"]",
         "at": 1794923511248,
         "by": "Reviewer",
@@ -3827,8 +3837,8 @@
       {
         "id": "mwkr4983v8lu",
         "n": 41,
-        "start": 264.4,
-        "end": 264.45,
+        "start": 264.72,
+        "end": 264.77,
         "text": "[Teacher] [content] [Teacher] The result (\"sent those chips to bigger customers\") lands in a tiny rack in the corner: the moved trays are small, their numbers are barely readable, and the \"A1\" label and the blue vs coral lines are not explained. The viewer sees trays disappearing into a box but not that this is the AI customer taking them while the five consumer devices (phone, laptop, console, car, PC) are left with trays 1 and 2 only. Make the rack larger and label it \"AI customers\" (matching the logos from the auction), and add a short \"left for you: 2 of 10\" cue by the device row, so the before/after of the shift reads on its own.\n[Area: x 76–94%, y 68–90% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"buy-server\", chalk \"drop-server\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"rack-coins\"]",
         "at": 1794923516595,
         "by": "Reviewer",
@@ -3848,8 +3858,8 @@
       {
         "id": "mwkr6zfodpus",
         "n": 42,
-        "start": 286.01,
-        "end": 287.05,
+        "start": 286.33,
+        "end": 287.37,
         "text": "[Teacher] [content] The payoff line \"the same ten trays, sold for more\" has no picture. The dashed ghost trays (the viewer's guess of more memory) appear at 15 s and are gone by 17.7 s. At 20.7 s the board shows the ×5 stack and the $200 BILLION tag, and nothing marks that the tray count is unchanged. A viewer keeps \"5× money\" and does not see \"not 5× memory\". Fix: at 20.7 s, light up all ten trays (1–10) with a count \"10 trays → still 10\", or keep the ghost trays crossed out beside the real ten, so the unchanged count sits next to the ×5.\n[Area: x 38–93%, y 36–88% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\"]",
         "at": 1794923643876,
         "by": "Reviewer",
@@ -3869,8 +3879,8 @@
       {
         "id": "mwkr70wm57ev",
         "n": 43,
-        "start": 278.09,
-        "end": 279.14,
+        "start": 278.41,
+        "end": 279.46,
         "text": "[Teacher] [content] \"Grew almost five times\" is not readable as growth. One tall coin stack sits under the SK hynix oven with \"×5\" and no reference, so the viewer can't tell what it is five times of. The dotted gold line has no arrowhead, so it could be money going to A1 or from A1. The stack is also about as tall as the A1 coin stack, which looks like \"equal\", not \"five times\". Fix: keep a small \"a year ago\" stack beside the tall one (it is in the frame at 10 s, then disappears), label them \"a year ago\" and \"now\", and put arrowheads on the dotted line showing money flowing from the buyer (A1) to the makers.\n[Area: x 55–93%, y 36–86% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\"]",
         "at": 1794923645782,
         "by": "Reviewer",
@@ -3890,8 +3900,8 @@
       {
         "id": "mwkr72a3neqa",
         "n": 44,
-        "start": 269.03,
-        "end": 270.07,
+        "start": 269.35,
+        "end": 270.39,
         "text": "[Teacher] [content] \"Everyone else is bidding for the few blue trays that remain\" is only half drawn. The $ groups hover over the devices with thin ticks to the bus, and the two red arrows run up from trays 1 and 2 toward the Samsung oven. That reads as \"trays going back into the oven\", not \"buyers competing for the last two trays\". Fix: draw the $ groups converging on trays 1 and 2 (arrowheads into the trays), and drop or reverse the red arrows. Optionally label 1–2 \"the only ones left\".\n[Area: x 39–63%, y 36–86% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"t0\", chalk \"t2\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\", chalk \"buy-console\", chalk \"drop-console\", chalk \"buy-car\"]",
         "at": 1794923647563,
         "by": "Reviewer",
@@ -3911,8 +3921,8 @@
       {
         "id": "mwkr73ncyrwn",
         "n": 45,
-        "start": 290.84,
-        "end": 291.79,
+        "start": 291.16,
+        "end": 292.11,
         "text": "[Teacher] [content] The scene says \"raised by fifty\" and \"by as much as a hundred and fifty\", but the tags only flip digits ($449.99 → $499.99, $649.99 → $799.99). The old price vanishes and the size of the rise is never on screen. The laptop ($1,199) and phone ($899) tags are never mentioned in the narration, so they compete with the two that matter. Fix: leave the old price struck through beside the new one, add a \"+$50\" and \"+$150\" chip on the Switch and Xbox tags, and dim or remove the laptop and phone tags.\n[Area: x 0–100%, y 50–80% of the frame; covers device \"dev-laptop\", device \"dev-phone\", device \"dev-switch\", device \"dev-xbox\", flaptag \"p-laptop\", flaptag \"p-phone\", flaptag \"p-switch\", flaptag \"p-xbox\", chalk \"phones\", chalk \"timeline\", chalk \"waiting\", chalk \"coin\"]",
         "at": 1794923649336,
         "by": "Reviewer",
@@ -3932,8 +3942,8 @@
       {
         "id": "mwkr74zyccm5",
         "n": 46,
-        "start": 298.24,
-        "end": 299.19,
+        "start": 298.56,
+        "end": 299.51,
         "text": "[Teacher] [content] \"Named memory as the biggest reason\" is lost. The handwritten note starts at about 9 s next to the Nintendo logo, but only \"MEM…\" shows and the end of the word runs behind the black Xbox. By 11.7 s the note is gone. The viewer never reads \"memory\" as Nintendo's stated reason. Fix: place the note in clear space (above or left of the Switch, away from the Xbox), let it finish (\"MEMORY — biggest reason\") and hold it until the Xbox line starts.\n[Area: x 50–80%, y 10–45% of the frame; covers device \"dev-xbox\", logocard \"logo-xbox\", chalk \"phones\"]",
         "at": 1794923651086,
         "by": "Reviewer",
@@ -3953,8 +3963,8 @@
       {
         "id": "mwkr76c8gv1x",
         "n": 47,
-        "start": 304.69,
-        "end": 305.62,
+        "start": 305.01,
+        "end": 305.94,
         "text": "[Teacher] [content] The chart and the icons disagree. The line falls to roughly 40% of its 2025 height (axis with no numbers), but the six phone icons with one crossed out say \"one in six\", about 17%. The chart also has no earlier fall to compare against \"sharpest ever\", and nothing links it to the price rises just shown. Fix: redraw the 2026 drop so it is about one sixth of the 2025 level (or label it \"−1 in 6\"), and add a short \"pricier → fewer sold\" link, such as a price tag turning into the falling line.\n[Area: x 10–50%, y 24–74% of the frame; covers clipping \"sales\"]",
         "at": 1794923652824,
         "by": "Reviewer",
@@ -3974,8 +3984,8 @@
       {
         "id": "mwkr77tccg00",
         "n": 48,
-        "start": 335.97,
-        "end": 336.02,
+        "start": 336.29,
+        "end": 336.34,
         "text": "[Teacher] [content] Samsung's story (\"broke up its HBM team… has spent the years since catching up\") is carried almost only by the narration. At 26 s the \"HBM\" and \"team\" notes are small and unreadable. By 28.8 s everything is gone and the board is the plain base board, with nothing for \"catching up\". The viewer sees \"Samsung, 2019\" and no consequence. Fix: make the torn HBM/team notes large enough to read and hold them. Then show the effect on the board: Samsung's oven or tray row stays behind SK hynix's red stack, with a small gap, then a rising line, so \"went the other way\" and \"catching up\" each have a visible state.\n[Area: x 4–38%, y 24–88% of the frame; covers board \"board\"]",
         "at": 1794923654736,
         "by": "Reviewer",
@@ -4001,8 +4011,8 @@
       {
         "id": "mwkr79204he6",
         "n": 49,
-        "start": 329.86,
-        "end": 330.91,
+        "start": 330.18,
+        "end": 331.23,
         "text": "[Teacher] [content] The gold \"80 cents of $1\" pie stays on the board during the Samsung part, sitting over chips 9 and 10 and the A1 wires. With no label it reads as Samsung's share, or as a mystery chart. Fix: clear the pie (and the SK hynix red stack) when the Samsung logo arrives, or label the pie \"SK hynix: 80¢ of $1 kept\" while it stays.\n[Area: x 76–90%, y 55–79% of the frame; covers board \"board\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"bus2\"]",
         "at": 1794923656344,
         "by": "Reviewer",
@@ -4022,8 +4032,8 @@
       {
         "id": "mwkr7ahsu788",
         "n": 50,
-        "start": 320.38,
-        "end": 321.43,
+        "start": 320.7,
+        "end": 321.75,
         "text": "[Teacher] [content] The \"2013 … ten years while nobody was buying\" step is weak. The timeline is a thin strip whose year labels (\"2013\", \"2019\") are cut in half at the bottom edge and buried among the A1 trays. It stops at 2019, not ten years later. The marker also jumps: past 2019 at 20.5 s, then back before it at 23 s. The red bar stack beside it is unlabeled, so \"almost nobody was buying\" never shows. Fix: make a clear, uncropped timeline from 2013 to about 2023 with the marker sweeping along it, and label the red stack (\"HBM: few buyers\") or add a tiny buyer count.\n[Area: x 58–88%, y 62–86% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"buy-server\", chalk \"drop-server\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"bus2\"]",
         "at": 1794923658208,
         "by": "Reviewer",
@@ -4043,8 +4053,8 @@
       {
         "id": "mwkr8qbjhju3",
         "n": 51,
-        "start": 353.94,
-        "end": 354.91,
+        "start": 354.26,
+        "end": 355.23,
         "text": "[Teacher] [text] [Teacher] The two halves of Intel's disc are named by labels printed on top of each other: \"PCs\" overprints \"DATA CENTRES\" and reads as garbled noise. \"Half of Intel's money from PCs / the other half from data centres\" is the point of this beat, and the viewer cannot tell which half is which. Fix: one legible label per half (blue \"PCs\", red \"DATA CENTRES\"), set apart or on its own half, plus \"≈ half\" on the disc at 16 s where the split is 50/50.\n[Area: x 48–62%, y 78–86% of the frame; covers board \"board\", chalk \"halves\"]",
         "at": 1794923725375,
         "by": "Reviewer",
@@ -4064,8 +4074,8 @@
       {
         "id": "mwkr8si24uyt",
         "n": 52,
-        "start": 364.4,
-        "end": 365.37,
+        "start": 364.72,
+        "end": 365.69,
         "text": "[Teacher] [content] [Teacher] The scene's result, \"Intel was losing on one side and winning on the other. It wasn't enough\", is not on screen. The blue half shrinks and the red half grows, but the whole disc ends about the size it started, so it reads as a share shifting, not as a company that lost. Nothing marks which side is down or up. Also the red lines near the rack end in a tangled dotted loop that explains nothing. Fix: mark the blue half with a down mark and the red half with an up mark. Keep a faint outline of the starting disc and let the finished disc sit visibly inside it. Replace the red loop with one clean line from the red half to the rack.\n[Area: x 44–74%, y 62–86% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"buy-server\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"bus2\", chalk \"rack-coins\"]",
         "at": 1794923728202,
         "by": "Reviewer",
@@ -4091,8 +4101,8 @@
       {
         "id": "mwkr8ungf9vq",
         "n": 53,
-        "start": 342.03,
-        "end": 343,
+        "start": 342.35,
+        "end": 343.32,
         "text": "[Teacher] [content] [Teacher] \"When a laptop costs more, fewer people buy one\" has no cause and effect on screen. The tag just reads $1,199 and never rises, and the 5×4 grid of 20 laptop outlines has no name, so it could be a fleet or units sold. The grid then drops to about 14 icons by 13 s. That is a ~30% cut against the spoken 12% and 10%. Fix: make the price visibly go up (an old price struck through, a new one, a chalk arrow) and label the grid (\"PCs sold\"). Shrink it by roughly the stated amount, or tie it to the chart and tag so the numbers agree.\n[Area: x 62–97%, y 48–85% of the frame; covers chalk \"halves\", chalk \"dcline\", chalk \"forecast\", device \"lap6\", chalk \"crowd6\", chalk \"dcflow\"]",
         "at": 1794923730988,
         "by": "Reviewer",
@@ -4112,8 +4122,8 @@
       {
         "id": "mwkr8wyr4h1k",
         "n": 54,
-        "start": 389.56,
-        "end": 389.63,
+        "start": 389.6,
+        "end": 389.67,
         "text": "[Teacher] [content] [Teacher] The closing line, \"hostage to those ten trays\", lands on a bare red curl. It comes in from off-screen and ends at the left of the bus next to wafer 1, one tray and not the row of ten. The Intel card, the tags and the share chart are all gone, so nothing says whose line it is or what it is tied to. The viewer sees an unexplained squiggle. Fix: keep a small Intel card at the line's start (or the falling share line itself) and run the red line along the whole row of ten trays. It could touch each one or loop a ring round all of them, so the line visibly ties Intel to the trays. Then drop the other elements.\n[Area: x 33–47%, y 53–73% of the frame; covers board \"board\", chalk \"t0\", chalk \"t2\", chalk \"drop-phone\", chalk \"drop-laptop\", chalk \"bus2\", trail \"redline\"]",
         "at": 1794923733987,
         "by": "Reviewer",
@@ -4133,8 +4143,8 @@
       {
         "id": "mwkr8yxw7b19",
         "n": 55,
-        "start": 384.11,
-        "end": 385.12,
+        "start": 384.21,
+        "end": 385.21,
         "text": "[Teacher] [content] [Teacher] The Dell and AMD clippings are too small to read: the \"-13%\" and \"-10%\" are tiny, and Dell's logo is not legible. The numbers are spoken, but a muted viewer cannot get them. The clippings also cover the Micron logo, oven 3 and wafer 10, which hides part of the row of ten trays just before the line about \"those ten trays\". Fix: show each clipping larger with a big \"−13%\" and \"−10%\" figure and a readable logo, placed off the board in the empty left or top margin so the trays stay visible.\n[Area: x 79–95%, y 16–53% of the frame; covers board \"board\", chalk \"oven3\", logocard \"logo-micron\", chalk \"t7\", chalk \"t8\", chalk \"t9\", clipping \"dell\", clipping \"amd\"]",
         "at": 1794923736548,
         "by": "Reviewer",
@@ -4154,8 +4164,8 @@
       {
         "id": "mwkr90tr8hrr",
         "n": 56,
-        "start": 372.99,
-        "end": 374,
+        "start": 373.23,
+        "end": 374.22,
         "text": "[Teacher] [content] [Teacher] \"About a billion and a half dollars short\" is not readable as a shortfall. The tag says only \"$1.5 BILLION\", with no \"short\". The forecast bar is drawn over the board's bottom among the devices and bus, so it reads as part of the memory diagram. Its missing part is an empty outline, not the red gap the beat promises. Fix: colour the missing part of the bar red and label it \"$1.5B SHORT\" (or \"MISS\"). Set the bar apart from the board, on the paper beside it, so it reads as Intel's forecast and not another board part.\n[Area: x 56–79%, y 68–78% of the frame; covers board \"board\", chalk \"buy-car\", chalk \"buy-server\", chalk \"drop-server\", chalk \"line-cobalt\", chalk \"forecast\"]",
         "at": 1794923738991,
         "by": "Reviewer",
@@ -4175,8 +4185,8 @@
       {
         "id": "mwkrar73owtz",
         "n": 57,
-        "start": 433.77,
-        "end": 434.76,
+        "start": 434.21,
+        "end": 435.2,
         "text": "[Teacher] [content] [Teacher] The red \"REJECTED\" stamp on the \"Section 1260H list\" card reads as \"CXMT was rejected from the list\", or \"the list was rejected\". The narration says the opposite: the Pentagon put CXMT on the list and China rejects the label. The jargon \"Section 1260H\" is never explained, and \"US LAWMAKERS CUT IT OFF\" states as done what the narration says is only wanted (\"want it cut off\"). Fix: title the card \"Pentagon list: firms said to work with China's military\", put CXMT on it with no stamp (or a small \"China: rejects this label\" note beside it), and have the tag read \"US lawmakers want it cut off\".\n[Area: x 10–34%, y 37–72% of the frame; covers clipping \"list\", note \"note-grove\", stamp \"rejected\", trail \"scar\"]",
         "at": 1794923819823,
         "by": "Reviewer",
@@ -4196,8 +4206,8 @@
       {
         "id": "mwkrat5l0n50",
         "n": 58,
-        "start": 433.77,
-        "end": 434.76,
+        "start": 434.21,
+        "end": 435.2,
         "text": "[Teacher] [content] [Teacher] \"It may be the one company that could bring prices down\" has no picture. The only thing on the board is an unlabeled dashed line and arrow from the CXMT oven pointing down toward the red AI tray 10, which reads as \"CXMT's chips go to AI\", the opposite of \"lower prices\". Fix: have the CXMT oven's output flow toward the blue everyday-device side (or toward the empty middle tray), with a small \"more supply, lower prices\" label or a falling price tick. Then the cut-off line can visibly sever that flow.\n[Area: x 80–92%, y 36–54% of the frame; covers board \"board\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"oven4s\", chalk \"conn\", chalk \"cut\", chalk \"cheaper\"]",
         "at": 1794923822361,
         "by": "Reviewer",
@@ -4217,8 +4227,8 @@
       {
         "id": "mwkrauywrjlt",
         "n": 59,
-        "start": 410.41,
-        "end": 411.4,
+        "start": 410.63,
+        "end": 411.63,
         "text": "[Teacher] [content] [Teacher] The narration says \"a single company in the Netherlands\". The card shows an outline of all of Europe, labelled \"Europe\", with nothing marked. The viewer can't see the Netherlands or the company, and \"single company\" (one supplier, a chokepoint) isn't shown. Fix: label the card \"Netherlands\" or highlight the country on the map with a pin and the maker's name (ASML), and show that no other supplier exists (for example one pin and the empty \"other suppliers\" space), so that the point reads as a bottleneck.\n[Area: x 8–34%, y 37–74% of the frame; covers clipping \"map\", note \"nasml\", trail \"euv\", note \"note-grove\", stamp \"rejected\", trail \"scar\"]",
         "at": 1794923824712,
         "by": "Reviewer",
@@ -4238,8 +4248,8 @@
       {
         "id": "mwkrax20logn",
         "n": 60,
-        "start": 462.65,
-        "end": 463.65,
+        "start": 463.11,
+        "end": 464.11,
         "text": "[Teacher] [content] [Teacher] At 26.6 s the chip beside the Intel logo is printed \"NEC\" and the chip beside the NEC logo is printed \"Intel 1103\". The two rows swapped their chips as the scene moved on (they were correct at 20 s). A viewer reads it as an error or as \"copying\" without being told. The beat is \"a chip from one company works just like a chip from another\", so keep each chip on its own maker's row, and show the sameness another way, for example an \"=\" between them or the same part number. Also the NEC chip's number \"C\" is cut off.\n[Area: x 30–70%, y 34–72% of the frame; covers age \"age\", logocard \"logo-intel\", chip1103 \"chip\", note \"note1103\", logocard \"logo-nec\", chip1103 \"chip-nec\", note \"note-grove\", note \"note-moore\", chalk \"boss\", chalk \"what\"]",
         "at": 1794923827416,
         "by": "Reviewer",
@@ -4259,8 +4269,8 @@
       {
         "id": "mwkrayusxhir",
         "n": 61,
-        "start": 462.65,
-        "end": 463.65,
+        "start": 463.11,
+        "end": 464.11,
         "text": "[Teacher] [content] [Teacher] The \"$2\" tag has no unit and no link to anything: the viewer can't tell if $2 is the Japanese price, Intel's price, or the price in 1968. The narration at this moment is \"built them cheaper, the only way left to compete was price\". Fix: attach it to the Japanese chips and show it against Intel's higher price (for example \"Intel $__ → Japan $2, per chip\"), with the year it applies to, so that \"cheaper\" is a visible number gap.\n[Area: x 5–24%, y 72–87% of the frame; covers age \"age\", flaptag \"price\"]",
         "at": 1794923829748,
         "by": "Reviewer",
@@ -4286,8 +4296,8 @@
       {
         "id": "mwkrb0mveu14",
         "n": 62,
-        "start": 467.06,
-        "end": 468.06,
+        "start": 467.52,
+        "end": 468.52,
         "text": "[Teacher] [layout] [Teacher] \"Intel's memory business was bleeding money\" is the payoff of the scene, but the \"Intel memory, profit\" chart slides in underneath the two chips: its title is cut to \"tel memory, profit\", the axis start is hidden, and only the red falling tail can be read. The chips should clear away (or shrink to the side) before the chart arrives, so the whole chart, with its title, the 0 line and 1985, is readable while the words are spoken.\n[Area: x 50–90%, y 34–76% of the frame; covers age \"age\", chip1103 \"chip\", note \"note1103\", chip1103 \"chip-nec\", clipping \"profit\", note \"note-moore\", chalk \"boss\", chalk \"what\"]",
         "at": 1794923832055,
         "by": "Reviewer",
@@ -4307,8 +4317,8 @@
       {
         "id": "mwkrb2fwxkk2",
         "n": 63,
-        "start": 483.4,
-        "end": 484.4,
+        "start": 483.86,
+        "end": 484.86,
         "text": "[Teacher] [content] [Teacher] The \"1985 GET OUT OF MEMORY\" tag from the last scene is still on screen while the narration moves on to \"the same thing again and again\" over a 1985–2015 price chart. It labels the whole chart as Intel leaving, which isn't the point. Fix: change the tag to match the beat (e.g. \"BOOM → GLUT → A MAKER DIES\", or \"Dozens of makers → 3\") or remove it, so the chart's four red crosses read as repeated gluts, each killing a maker.\n[Area: x 0–30%, y 9–35% of the frame; covers age \"age\", flaptag \"year\", clipping \"boom\"]",
         "at": 1794923834396,
         "by": "Reviewer",
@@ -4328,8 +4338,8 @@
       {
         "id": "mwkrb49oyw8v",
         "n": 64,
-        "start": 493.4,
-        "end": 494.4,
+        "start": 493.86,
+        "end": 494.86,
         "text": "[Teacher] [content] [Teacher] The scene's thesis, \"those three all carry the same lesson: never build too much\", is only spoken. At 13 s the viewer sees the same board as before with the fourth oven removed, and no words. The dashed fourth oven also disappears with no cue as to why. Fix: put the lesson on the paper as a chalk line or tag at this moment (\"NEVER BUILD TOO MUCH\"), and mark the three ovens as the survivors, so the lesson reads as the reason the board has no fourth oven.\n[Area: x 38–94%, y 16–89% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\"]",
         "at": 1794923836764,
         "by": "Reviewer",
@@ -4347,31 +4357,10 @@
         ]
       },
       {
-        "id": "mwkrb6ka70b9",
-        "n": 65,
-        "start": 505.17,
-        "end": 505.22,
-        "text": "[Teacher] [content] [Teacher] The two tags (\"1985 TOO CHEAP\", \"2026 TOO EXPENSIVE\") sit on either side of an Intel logo that is already struck through in red. That reads as \"Intel was killed\", but the narration says 2026 \"took a quarter of Intel\", so only a part of the company. \"A quarter of Intel\" has no picture and no unit (a quarter of what? its share price, its sales, its stake?). Fix: keep the strike only at the 1985 tag (Intel leaves memory) and show the 2026 effect with a number, for example a quarter of the logo shaded or \"−25%\" with what it measures. Also make sure the claim is stated precisely in the narration, because a programmer would ask what was taken.\n[Area: x 1–30%, y 16–89% of the frame; covers logocard \"logo-intel\", flaptag \"cheap\", flaptag \"dear\"]",
-        "at": 1794923839738,
-        "by": "Reviewer",
-        "replies": [
-          {
-            "by": "Reviewer",
-            "at": 1794930142647,
-            "text": "The strike is gone and the tags now carry \"INTEL QUITS MEMORY\" and \"SHARES -29%\", so the two events read apart. One mismatch is left: the narration says \"a quarter of Intel\" but the screen shows -29%. A programmer would also ask what was taken, since a one-day share drop is not a quarter of the company. This needs a re-voice, so it stays open for the creator: reword to \"knocked nearly thirty percent off Intel's shares\" or change the tag to match.",
-            "verdict": "reopened"
-          }
-        ],
-        "declined": {
-          "at": 1794947196653,
-          "reason": "The creator chose to leave it as it is. The narration keeps \"a quarter of Intel\" and the tag keeps \"INTEL SHARES -29%\", so there is no re-voice and no tag change."
-        }
-      },
-      {
         "id": "mwkrc2p7jefv",
         "n": 66,
-        "start": 507.74,
-        "end": 508.71,
+        "start": 508.2,
+        "end": 509.17,
         "text": "[Teacher] [content] [Teacher] Words say \"Nowhere. The ovens are baking more than ever\", but the chip stream swoops in from off-screen top-left (from the \"?\") and crosses the board over the ovens. It reads as memory arriving from outside and being swallowed, not as the ovens' own output being redirected. The ovens are idle outlines with nothing leaving them. Make the stream start at ovens 1–3 (chips/trays coming out of them, visibly more than before) and then travel to A1, so \"ovens still baking, trays just go elsewhere\" is what the eye sees. The \"?\" can stay but should clear before the stream starts.\n[Area: x 0–82%, y 11–67% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\", chalk \"t0\", chalk \"t2\", chalk \"t7\", chalk \"t8\", chalk \"drop-phone\"]",
         "at": 1794923881387,
         "by": "Reviewer",
@@ -4391,8 +4380,8 @@
       {
         "id": "mwkrc46cuhwr",
         "n": 67,
-        "start": 512.69,
-        "end": 513.67,
+        "start": 513.15,
+        "end": 514.13,
         "text": "[Teacher] [content] [Teacher] \"The trays just stopped going where they used to\" is the key change, and it is hard to see. The routes to A1 are thin lines with tiny arrows, and the old route (trays 1–2 down the bus to phone/laptop/console/car/server) shows only a faint arrow. Show the swap: the blue trays on the left sit still (or visibly thin to a trickle) while the trays heading to A1 move along a thick, clearly moving path. The blue wafers inside the A1 cluster also make it unclear whether A1 already holds consumer trays; make them clearly the ones taken.\n[Area: x 71–92%, y 59–88% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\"]",
         "at": 1794923883300,
         "by": "Reviewer",
@@ -4412,8 +4401,8 @@
       {
         "id": "mwkrc5nlhj4z",
         "n": 68,
-        "start": 517.16,
-        "end": 517.76,
+        "start": 517.62,
+        "end": 518.22,
         "text": "[Teacher] [text] [Teacher] \"Your next laptop is bidding against a data centre\": the two BID tags ($490, $520) have no labels, so the viewer can't tell who is bidding. The left tag floats by two RAM sticks that don't connect to the board's laptop icon, and the right tag sits on A1 but A1 is never named a data centre. Add a small label to each tag (e.g. \"YOUR LAPTOP\" on $490, \"DATA CENTRE\" on $520) and tie each to its icon (laptop icon highlights, A1 rack highlights) so the higher bid reads as the data centre winning the RAM.\n[Area: x 8–97%, y 56–82% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"buy-phone\"]",
         "at": 1794923885217,
         "by": "Reviewer",
@@ -4433,8 +4422,8 @@
       {
         "id": "mwkrc6vxvrs2",
         "n": 69,
-        "start": 528.41,
-        "end": 528.45,
+        "start": 528.87,
+        "end": 528.91,
         "text": "[Teacher] [content] [Teacher] The joke (\"Intel could get back into memory... as is tradition\") depends on the viewer knowing the 1103 was Intel's first memory chip and that Intel later left memory. The frame shows only a logo and a chip, with nothing saying what the 1103 is or that it is old/former. Add a short caption by the chip (e.g. \"1103 · Intel's first DRAM, 1970\") so \"get back into\" lands; the bare chip on an empty grid reads as an unrelated history aside.\n[Area: x 33–73%, y 36–68% of the frame; covers logocard \"logo-intel2\", chip1103 \"chip\"]",
         "at": 1794923886813,
         "by": "Reviewer",
@@ -4658,7 +4647,7 @@
         "id": "mwkv7envxdmh",
         "n": 85,
         "start": 0,
-        "end": 528.45,
+        "end": 528.91,
         "text": "[Art director] [Art director] Handwritten/chalk text is cut off on its right edge, by one glyph, even in settled frames: \"EVERYDAY RAM\" (M), \"WINDO(W)\", \"YOU\", \"THE QUIET\", \"THEIR OWN COMPUTER\", \"5%\", \"LEFT FOR YOU: 2 OF 1(0)\", \"NOT ENOUGH TRAYS FO\". It reads as a bug, not a write-on. Fix once in the shared chalk/note handwriting type: the text's reveal mask/box must end past the last glyph's width, and a finished label must show whole.\n[Across every scene the loop reviews]",
         "at": 1794930382075,
         "by": "Reviewer",
@@ -4683,8 +4672,8 @@
       {
         "id": "mwkv7jzqvvq8",
         "n": 87,
-        "start": 245.94,
-        "end": 246.99,
+        "start": 246.24,
+        "end": 247.3,
         "text": "[Art director] [artifact] [Art director] The yellow highlight on the quote stops in the middle of the word \"being\" (\"be|ing\") and leaves \"being used 5% of the time.\" bare, at the scene's last frame. It reads as a broken reveal. Let the sweep finish to the end of the quote, so it holds whole, or end it at a word boundary on purpose. The yellow means \"quoted emphasis\" and should be one even tone.\n[Area: x 19–67%, y 44–74% of the frame; covers photo \"altman\", clipping \"quote\", stamp \"closed\"]",
         "at": 1794930388982,
         "by": "Reviewer",
@@ -4709,8 +4698,8 @@
       {
         "id": "mwkv8w0vhx3d",
         "n": 89,
-        "start": 290.84,
-        "end": 291.79,
+        "start": 291.16,
+        "end": 292.11,
         "text": "[Art director] [light] The laptop's screen and lid are blown out to flat white with a hot glare. The blue RAM strip is the only thing that reads, and the lid's edge is lost against the cream ground. Lower the key and spec on that screen so it keeps a visible grey ramp and a clear edge, in the same exposure as the dark Switch and Xbox beside it.\n[Area: x 0–48%, y 3–76% of the frame; covers device \"dev-laptop\", device \"dev-phone\", device \"dev-switch\", note \"nmem\", chalk \"timeline\", note \"why-fewer\"]",
         "at": 1794930451231,
         "by": "Reviewer",
@@ -4722,8 +4711,8 @@
       {
         "id": "mwkv8x48vpvj",
         "n": 90,
-        "start": 298.24,
-        "end": 299.19,
+        "start": 298.56,
+        "end": 299.51,
         "text": "[Art director] [colour] The struck old price ($449.99) is dark ink drawn over the black slab behind the Switch tag, so it is nearly unreadable. The \"+$50\" beside it is cut off at the tag's right edge. Put the old-price and increase notes on clear cream, below the slab, or write them in light ink where they cross the dark slab. The Xbox \"$649.99 +\" next to it has the same problem.\n[Area: x 8–36%, y 86–99% of the frame; covers device \"dev-switch\", flaptag \"p-switch\", chalk \"old-sw\", chalk \"strike-sw\", chalk \"up-sw\"]",
         "at": 1794930452648,
         "by": "Reviewer",
@@ -4735,8 +4724,8 @@
       {
         "id": "mwkv8ygi67xr",
         "n": 91,
-        "start": 290.84,
-        "end": 291.79,
+        "start": 291.16,
+        "end": 292.11,
         "text": "[Art director] [artifact] Loose black slabs sit under the Switch tag and stand edge-on at the right of the Xbox, with a long hard shadow. Nothing names them, so they read as stray geometry. Give them a clear identity (a Switch box with a printed face, or a thin Xbox box), or remove them. At the least, soften their shadow so they don't sit behind the price tags as dark patches.\n[Area: x 50–98%, y 52–74% of the frame; covers device \"dev-switch\", device \"dev-xbox\", flaptag \"p-switch\", flaptag \"p-xbox\", chalk \"phones\", chalk \"timeline\", chalk \"coin\", chalk \"old-sw\", chalk \"strike-sw\", chalk \"up-sw\", chalk \"old-xb\", chalk \"strike-xb\"]",
         "at": 1794930454386,
         "by": "Reviewer",
@@ -4748,8 +4737,8 @@
       {
         "id": "mwkv8zjjyvmw",
         "n": 92,
-        "start": 304.69,
-        "end": 305.62,
+        "start": 305.01,
+        "end": 305.94,
         "text": "[Art director] [layout] Hierarchy is inverted. The scene's punchline is \"one phone in six, gone\", but \"-1 in 6\" is a tiny label at the chart's end. The axis years and \"IDC forecast, illustrative\" are about 8 px and unreadable. Enlarge \"-1 in 6\" to the size of the \"PRICIER PHONES = FEWER SOLD\" note, in the coral/red of the falling segment. Drop or enlarge the tiny source line. The flat chart card also has no shadow, unlike the other paper cards, so it floats off the desk.\n[Area: x 10–50%, y 24–74% of the frame; covers clipping \"sales\", chalk \"timeline\", note \"why-fewer\"]",
         "at": 1794930455791,
         "by": "Reviewer",
@@ -4761,8 +4750,8 @@
       {
         "id": "mwkv90q1sq6n",
         "n": 93,
-        "start": 286.01,
-        "end": 287.05,
+        "start": 286.33,
+        "end": 287.37,
         "text": "[Art director] [colour] The five \"no new trays\" ghost circles are drawn with dashed coral outlines and coral X's. On this board coral/red means AI's trays (8, 9, 10 and the HBM line), so this reads as five more AI trays being cancelled. Draw these ghosts in neutral chalk white/grey (dashed, with a white X). Keep coral for AI and gold for money.\n[Area: x 59–75%, y 52–60% of the frame; covers board \"board\", chalk \"t7\", chalk \"bus2\", chalk \"pay\", chalk \"stack5\", chalk \"guess2\", chalk \"guess3\", chalk \"guess4\", chalk \"guess5\", chalk \"guess6\", chalk \"phones\", chalk \"timeline\"]",
         "at": 1794930457321,
         "by": "Reviewer",
@@ -4774,8 +4763,8 @@
       {
         "id": "mwkv91zj3h6l",
         "n": 94,
-        "start": 335.97,
-        "end": 336.02,
+        "start": 336.29,
+        "end": 336.34,
         "text": "[Art director] [colour] One colour carries two meanings. The coral stack is SK Hynix and the blue stack is Samsung, yet on this same board coral means AI/HBM trays and blue means consumer trays. Samsung in blue implies \"consumer\", which muddies the story. Draw both stacks in a neutral chalk white (or each maker's own logo tone). Also the \"SK HYNIX\" label touches the \"2013\" tick label directly under it. Separate them.\n[Area: x 51–65%, y 38–60% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"t2\", chalk \"bus2\", chalk \"timeline\", chalk \"waiting\", chalk \"sam-stack\", chalk \"lbl-sk\", chalk \"lbl-sam\"]",
         "at": 1794930458959,
         "by": "Reviewer",
@@ -4787,8 +4776,8 @@
       {
         "id": "mwkv935mozo0",
         "n": 95,
-        "start": 335.97,
-        "end": 336.02,
+        "start": 336.29,
+        "end": 336.34,
         "text": "[Art director] [material] The loose \"SAMSUNG\" logo card has almost no paper edge or shadow and is nearly the colour of the desk, so it floats as bare grey type. The 2019 tag and the HBM/TEAM clippings below it have visible edges and shadow. Give the card the same paper stock as the other logo cards (lighter fill, soft contact shadow, slight edge), so it reads as an object and the subject doesn't weaken.\n[Area: x 7–24%, y 26–36% of the frame; covers logocard \"logo-samsung2\"]",
         "at": 1794930460474,
         "by": "Reviewer",
@@ -4800,8 +4789,8 @@
       {
         "id": "mwkva6wdoq0k",
         "n": 96,
-        "start": 388.15,
-        "end": 389.16,
+        "start": 388.2,
+        "end": 389.2,
         "text": "[Art director] [colour] [Art director] The stock-crash redline is the same red-orange as the coral wafers 8–10 and the coral data-centre line. Here coral means \"data centre demand\" and the red means \"Intel's loss\", yet the thick stroke runs straight over blue wafers 1–2 and merges into coral wafers 8–10 and the A1 cluster, so it reads as another coral flow, not a falling price. Draw the crash line in a colour that is not coral or cobalt (cream/white chalk, or ink) and route it so it does not cover the wafers. It can end on the ten trays without painting over them.\n[Area: x 33–89%, y 52–87% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"buy-phone\"]",
         "at": 1794930511981,
         "by": "Reviewer",
@@ -4813,8 +4802,8 @@
       {
         "id": "mwkva8qf16mb",
         "n": 97,
-        "start": 371.88,
-        "end": 372.89,
+        "start": 372.13,
+        "end": 373.13,
         "text": "[Art director] [colour] [Art director] The \"INTEL · NEXT QUARTER\" bar is filled with a dusty lavender-grey that is on no palette colour (it is not the cobalt of the wafers, the coral or the cream), and it is drawn as a plain UI bar with a thin outline and a sans caption. Nothing else in the chapter looks like it. Fill it with the board's cobalt (or coral for the shortfall, since it means \"missing\") and draw it in the tape/chalk style of the 29 OCT tag, with a value on it such as \"−$1.5B\", so it reads as part of the same set.\n[Area: x 8–31%, y 65–77% of the frame; covers chalk \"forecast\"]",
         "at": 1794930514359,
         "by": "Reviewer",
@@ -4826,8 +4815,8 @@
       {
         "id": "mwkvaas9hhpz",
         "n": 98,
-        "start": 364.4,
-        "end": 365.37,
+        "start": 364.72,
+        "end": 365.69,
         "text": "[Art director] [text] [Art director] The caption \"NET: SMALLER\" (and \"PCs / DATA CENTRES\" at 18.5 s) is tiny, thin red or blue chalk on the dark board, and it is hard to read at frame size. It is the payoff of the scene, but it is the smallest text on the board. Make it about 1.5× larger, in white or cream chalk, keeping only a small colour mark (the blue or coral dot) for the meaning. The coral disc at 29.3 s also changes what coral means, from \"data-centre half\" to \"Intel's net loss\". Keep the disc split blue/coral, or make the loss a neutral outlined ring.\n[Area: x 48–60%, y 80–87% of the frame; covers board \"board\", chalk \"halves\", trail \"redline\"]",
         "at": 1794930517017,
         "by": "Reviewer",
@@ -4839,8 +4828,8 @@
       {
         "id": "mwkvackbw8tt",
         "n": 99,
-        "start": 342.03,
-        "end": 343,
+        "start": 342.35,
+        "end": 343.32,
         "text": "[Art director] [artifact] [Art director] On the laptop screen there is a flat saturated blue rectangle with blurred, unreadable text, next to a small grey \"intel\" sticker. It reads as a texture or render bug, and it is the brightest, most saturated spot on the laptop, so it pulls the eye away from the price tag and the crowd. Remove it, or replace it with a readable screen graphic in cobalt at the palette's own saturation (e.g. a few lines of chalk text), and give the \"intel\" sticker the same logocard treatment (paper tape, soft shadow) as the intel card top left.\n[Area: x 20–42%, y 46–56% of the frame; covers trail \"redline\", device \"lap6\"]",
         "at": 1794930519323,
         "by": "Reviewer",
@@ -4852,8 +4841,8 @@
       {
         "id": "mwkvbzmpmnzd",
         "n": 100,
-        "start": 433.77,
-        "end": 434.76,
+        "start": 434.21,
+        "end": 435.2,
         "text": "[Art director] [style] The \"US LAWMAKERS WANT IT CUT OFF\" tag is drawn unlike every other tag in the video. It has no eyelet and no chamfered corner, and its left edge runs off the frame. The first letters sit about 10 px from the edge, and its top touches the Pentagon card above it. Draw it with the same flaptag shape as the \"$5 BILLION\", \"1985\" and \"TODAY $450\" tags: eyelet, clipped corner, torn edge fully inside the frame (move it right to about x 3–27%). Keep a gap between it and the Pentagon card.\n[Area: x 0–24%, y 71–94% of the frame; covers clipping \"list\", flaptag \"law\"]",
         "at": 1794930595873,
         "by": "Reviewer",
@@ -4865,8 +4854,8 @@
       {
         "id": "mwkvc0tnv5qx",
         "n": 101,
-        "start": 445,
-        "end": 445.99,
+        "start": 445.46,
+        "end": 446.45,
         "text": "[Art director] [artifact] The \"age\" layer leaves a few round dark blotches on the paper (about x 47% y 82%, x 16% y 62%, x 68% y 10%). At frame size they read as dirt or dead pixels, not paper wear. They sit at the same spot in every frame of the scene. Soften them into a broad vignette or mottling with no hard round edges, or remove them. The grid and paper should read as clean aged paper.\n[Area: x 43–53%, y 77–88% of the frame; covers age \"age\"]",
         "at": 1794930597419,
         "by": "Reviewer",
@@ -4878,8 +4867,8 @@
       {
         "id": "mwkvc2c00m18",
         "n": 102,
-        "start": 462.65,
-        "end": 463.65,
+        "start": 463.11,
+        "end": 464.11,
         "text": "[Art director] [content] Hierarchy: on the \"PER CHIP / INTEL $20 / JAPAN $2\" tag, the $20 vs $2 comparison is the point of the scene. It is set at the same small size as the label words, so the numbers don't read first. Make \"$20\" and \"$2\" the largest lines on the tag, in the same size and treatment as the \"TODAY $450\" figure. Keep \"PER CHIP / INTEL / JAPAN\" smaller. The tiny Hitachi, Toshiba and Fujitsu chips on the right, with their unreadable \"C1103\" text, are noise at this size. Make them bigger or drop the text.\n[Area: x 2–28%, y 67–92% of the frame; covers age \"age\", flaptag \"price\", note \"note-grove\"]",
         "at": 1794930599376,
         "by": "Reviewer",
@@ -4891,8 +4880,8 @@
       {
         "id": "mwkvc3sn8cin",
         "n": 103,
-        "start": 505.17,
-        "end": 505.22,
+        "start": 505.63,
+        "end": 505.68,
         "text": "[Art director] [layout] The two paired tags are set differently. The top one reads \"TOO CHEAP\" on one line. The bottom one splits \"TOO\" and \"EXPENSIVE\" onto two lines, with \"EXPENSIVE\" almost wall to wall on the tag. The punchline \"SHARES -29%\" is the smallest line on the tag. Set both tags with the same structure: year, then \"TOO CHEAP\" / \"TOO EXPENSIVE\" at one size, then the consequence line. Make \"-29%\" at least as large as \"INTEL QUITS MEMORY\" on the sibling tag. Give both the same margins.\n[Area: x 1–29%, y 62–91% of the frame; covers flaptag \"dear\"]",
         "at": 1794930601271,
         "by": "Reviewer",
@@ -4904,8 +4893,8 @@
       {
         "id": "mwkvc4xplron",
         "n": 104,
-        "start": 505.17,
-        "end": 505.22,
+        "start": 505.63,
+        "end": 505.68,
         "text": "[Art director] [style] The Intel logocard here has lost its card. In the 1968 and 1980s frames it is a crisp white torn-paper card with a soft shadow. Here it is a faint pale patch with no edge or shadow, floating between the two tags. Draw it with the same logocard look as the other logo cards (white paper, edge, shadow, slight tilt) so it reads as the same object. Align it with the tags' column.\n[Area: x 10–26%, y 44–57% of the frame; covers logocard \"logo-intel\"]",
         "at": 1794930602749,
         "by": "Reviewer",
@@ -4917,8 +4906,8 @@
       {
         "id": "mwkvdcag0o7d",
         "n": 105,
-        "start": 517.16,
-        "end": 517.76,
+        "start": 517.62,
+        "end": 518.22,
         "text": "[Art director] [layout] The DATA CENTRE $520 tag lies on top of the picture it prices: it hides the bottom of trays 8–10, the cobalt pipe's end and trays 7/4, and half the A1 rack. The final frame loses the \"trays go to the data centre\" image. Move the tag clear of the trays and rack (e.g. above-right of the board edge or beside the rack, string running to the rack) so the tray cluster and rack stay visible, as YOUR LAPTOP's tag keeps clear of its laptop.\n[Area: x 78–98%, y 55–79% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\"]",
         "at": 1794930658936,
         "by": "Reviewer",
@@ -4930,8 +4919,8 @@
       {
         "id": "mwkvddgtss87",
         "n": 106,
-        "start": 517.16,
-        "end": 517.76,
+        "start": 517.62,
+        "end": 518.22,
         "text": "[Art director] [artifact] A dark scribble/slash sits across the \"4\" of \"$490\" on the YOUR LAPTOP tag (it was a clean \"$450\" at 9.1 s). It reads as a rendering glitch over the key number. Remove it (likely the string or a leftover stroke crossing the digit tile); the price should show as clean cream-on-ink tiles like the $520 tag.\n[Area: x 13–28%, y 70–80% of the frame; covers flaptag \"bid-kit\"]",
         "at": 1794930660461,
         "by": "Reviewer",
@@ -4943,8 +4932,8 @@
       {
         "id": "mwkvdephb0g9",
         "n": 107,
-        "start": 528.41,
-        "end": 528.45,
+        "start": 528.87,
+        "end": 528.91,
         "text": "[Art director] [material] The Intel logo card is a flat, near-white rectangle with no torn paper edge, no shadow and no tape, almost dissolving into the cream ground. The Samsung/Hynix/Micron/CXMT cards in the scene before have a torn deckle edge, a soft drop shadow and sit as pinned paper. Draw the intel card with the same logocard finish (edge, shadow, slight tilt) so it reads as the same object and has presence next to the chip.\n[Area: x 33–48%, y 44–56% of the frame; covers logocard \"logo-intel2\"]",
         "at": 1794930662069,
         "by": "Reviewer",
@@ -4956,8 +4945,8 @@
       {
         "id": "mwkvdfuot089",
         "n": 108,
-        "start": 507.74,
-        "end": 508.71,
+        "start": 508.2,
+        "end": 509.17,
         "text": "[Art director] [text] The big \"?\" at top-left reads as a broken \"!\" at 2.6 s: only a dot and a couple of stray dark fragments show, the hook of the question mark is missing, and it is small and dark against the large empty cream area. For the opening question it should be a complete, legible \"?\" in the same ink as the other handwritten notes, large enough to be read first.\n[Area: x 8–17%, y 8–26% of the frame; covers note \"ask\"]",
         "at": 1794930663552,
         "by": "Reviewer",
@@ -5164,8 +5153,8 @@
       {
         "id": "mwkvixemqlvj",
         "n": 124,
-        "start": 233.91,
-        "end": 234.96,
+        "start": 234.1,
+        "end": 235.16,
         "text": "[Staging] [layout] [Staging] \"THE QUIET\" runs under the OpenAI logo card: the card's lower-left corner sits on the end of the word, covering its last letters, and the plan puts both on one spot. Move the label left or down, or the logo card up and right, so the card does not touch the words. (The label also runs on across the photo's bottom area, so keep it one line clear of the card.)\n[Area: x 29–46%, y 72–82% of the frame; covers logocard \"oai\", note \"loud\"]",
         "at": 1794930919582,
         "by": "Reviewer",
@@ -5175,23 +5164,10 @@
         }
       },
       {
-        "id": "mwkviym745mn",
-        "n": 125,
-        "start": 220.01,
-        "end": 221.07,
-        "text": "[Staging] [text] [Staging] The filing's header reads \"ANTHROP\\C\": the I is drawn as a backslash-like glyph, so the company name is misspelled on screen. Draw it as a normal \"ANTHROPIC\" (a plain upright I).\n[Area: x 26–44%, y 22–29% of the frame; covers clipping \"filing\"]",
-        "at": 1794930921151,
-        "by": "Reviewer",
-        "declined": {
-          "at": 1794934217836,
-          "reason": "The header is the real Anthropic logo asset, not typed text. Anthropic's own wordmark is styled \"ANTHROP\\C\", with that slanted I. Redrawing it as a plain I would misrepresent the company's logo."
-        }
-      },
-      {
         "id": "mwkvj07hjsi2",
         "n": 126,
-        "start": 264.4,
-        "end": 264.45,
+        "start": 264.72,
+        "end": 264.77,
         "text": "[Staging] [layout] [Staging] The trays that moved to the AI rack do not sit in it: the 7/4/6/3/5 cluster (x 80–87%) straddles the rack's left edge, with their small number labels crowded against the circles and each other, and the coin stack (rack-coins) sticks out 13 units past the rack's right side onto the board border. Place the trays inside the rack outline in an even grid with their numbers clear, and keep rack-coins within the rack.\n[Area: x 79–99%, y 64–90% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"buy-server\", chalk \"drop-server\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"bus2\"]",
         "at": 1794930923213,
         "by": "Reviewer",
@@ -5203,8 +5179,8 @@
       {
         "id": "mwkvk1haggs9",
         "n": 127,
-        "start": 298.24,
-        "end": 299.19,
+        "start": 298.56,
+        "end": 299.51,
         "text": "[Staging] [layout] [Staging] The struck-out old Switch price (\"$449.99\") is half hidden: the Switch tag and the dark box card behind it stand over its top half, so it reads \"$4??.99\". Move the old price (and its strike) clear of the tag and card, e.g. lower or further left, so it is fully visible beside \"+$50\".\n[Area: x 8–24%, y 86–96% of the frame; covers device \"dev-switch\", flaptag \"p-switch\", chalk \"old-sw\", chalk \"strike-sw\", chalk \"up-sw\"]",
         "at": 1794930971518,
         "by": "Reviewer",
@@ -5216,8 +5192,8 @@
       {
         "id": "mwkvk2xa3eaw",
         "n": 128,
-        "start": 304.69,
-        "end": 305.62,
+        "start": 305.01,
+        "end": 305.94,
         "text": "[Staging] [layout] [Staging] The curved \"PRICIER PHONES = FEWER SOLD\" arrow runs through the chart's \"2025\" axis label and the \"IDC forecast, illustrative\" source line before reaching the end dot. Re-route the leader (e.g. reach the dot from below-right, outside the axis labels and source line) or move the source line, so no text is crossed.\n[Area: x 34–48%, y 58–72% of the frame; covers clipping \"sales\", chalk \"timeline\", note \"why-fewer\"]",
         "at": 1794930973390,
         "by": "Reviewer",
@@ -5229,8 +5205,8 @@
       {
         "id": "mwkvk4dxtcrm",
         "n": 129,
-        "start": 298.24,
-        "end": 299.19,
+        "start": 298.56,
+        "end": 299.51,
         "text": "[Staging] [artifact] [Staging] A tall thin black slanted plane floats beside the Xbox (already at 3.9 s at the right edge), casting its own shadow. It reads as a stray or broken part, not part of the console. Remove it, or put it where it belongs (e.g. flat against the Xbox's side) if it is meant to be a panel.\n[Area: x 66–76%, y 3–58% of the frame; covers device \"dev-xbox\"]",
         "at": 1794930975285,
         "by": "Reviewer",
@@ -5242,8 +5218,8 @@
       {
         "id": "mwkvlb74dzth",
         "n": 130,
-        "start": 342.03,
-        "end": 343,
+        "start": 342.35,
+        "end": 343.32,
         "text": "[Staging] [artifact] [Staging] The blue bar on the laptop screen (left of the small intel sticker) is a smeared, unreadable blue rectangle with garbled marks inside. It reads as a broken texture or text. Either give it legible content (a clear chip or label) or remove it. It shows at 3.9 s and 6.2 s.\n[Area: x 20–33%, y 46–53% of the frame; covers device \"lap6\"]",
         "at": 1794931030768,
         "by": "Reviewer",
@@ -5255,8 +5231,8 @@
       {
         "id": "mwkvlckh73zp",
         "n": 131,
-        "start": 342.03,
-        "end": 343,
+        "start": 342.35,
+        "end": 343.32,
         "text": "[Staging] [layout] [Staging] The laptop is built in pieces that don't connect. The open lid and the screen-face panel are joined at the top, but the keyboard deck is a separate slab, rotated about 15 degrees. It slides under the bottom-right corner of the screen panel and touches no hinge. It reads as a broken laptop, not as one laptop opened flat. Seat the deck on the same hinge line and the same angle as the screen panel, or separate the two pieces on purpose, with no overlap. This shows at 3.9 s and 6.2 s.\n[Area: x 11–63%, y 24–84% of the frame; covers chalk \"halves\", chalk \"forecast\", trail \"redline\", device \"lap6\", flaptag \"p6\", chalk \"crowd6\", note \"was6\", note \"crowdlab\"]",
         "at": 1794931032545,
         "by": "Reviewer",
@@ -5268,8 +5244,8 @@
       {
         "id": "mwkvle3o1j6n",
         "n": 132,
-        "start": 364.4,
-        "end": 365.37,
+        "start": 364.72,
+        "end": 365.69,
         "text": "[Staging] [layout] [Staging] The data-centre wafer cluster is crowded. The numerals \"6\" and \"3\" sit on the outlines of wafers 7 and 4 directly above them. The red dotted arrow into A1 runs straight through the \"6\" and \"3\" numerals and the tops of wafers 6 and 3. Wafer 5 sits on the bottom edge of the board, and its circle touches the paper border. Leave a clear gap between wafer rows so each numeral sits in the clear. Route the arrow through the gap between rows, or below the wafers. Pull wafer 5 up inside the board. This holds from 18.5 s to 30.5 s.\n[Area: x 62–80%, y 67–93% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"rack-coins\", chalk \"halves\", chalk \"dcline\"]",
         "at": 1794931034532,
         "by": "Reviewer",
@@ -5281,8 +5257,8 @@
       {
         "id": "mwkvmxd4zq6b",
         "n": 133,
-        "start": 478.93,
-        "end": 479.92,
+        "start": 479.39,
+        "end": 480.38,
         "text": "[Staging] [layout] [Staging] While the 1103 chip slides to its 386 swap spot it rides on top of the intel logo card and covers \"tel\", so the card reads \"in\" (the settled frame at 43–44 s is clean, side by side). Route the chip so it never crosses the card, or fade the card out while it passes.\n[Area: x 39–67%, y 75–87% of the frame; covers age \"age\", logocard \"logo-intel\", chip1103 \"chip\"]",
         "at": 1794931106152,
         "by": "Reviewer",
@@ -5294,8 +5270,8 @@
       {
         "id": "mwkvmyq6g8yr",
         "n": 134,
-        "start": 488.49,
-        "end": 489.49,
+        "start": 488.95,
+        "end": 489.95,
         "text": "[Staging] [layout] [Staging] The five maker logo cards are not one row: Elpida, Samsung, SK hynix and Micron stand at one height (y≈72–78%), but Qimonda is dropped ~8% lower and left, so it reads as a misplaced card. Put Qimonda on the same baseline, left of Elpida (same pitch and gap), and keep the red strike lines the same on both crossed-out cards.\n[Area: x 45–95%, y 70–88% of the frame; covers age \"age\", note \"note1103\", logocard \"lc-qimonda\", logocard \"lc-elpida\", logocard \"lc-samsung\", logocard \"lc-sk-hynix\", logocard \"lc-micron\"]",
         "at": 1794931107918,
         "by": "Reviewer",
@@ -5307,8 +5283,8 @@
       {
         "id": "mwkvnmcgiiur",
         "n": 135,
-        "start": 517.16,
-        "end": 517.76,
+        "start": 517.62,
+        "end": 518.22,
         "text": "[Staging] [layout] The \"DATA CENTRE $520\" tag lies over what it names: it covers the lower halves of wafers 8–10, the tray stack's top (trays 7 and 4 and their numbers), the end of the blue stream and the rack's top. Its flap also hangs past the board's right edge. Move the tag into the empty board area (about x 55–75%, y 42–58%), or just above the wafers, with its hole and string pointing at the rack, so the wafers and trays stay visible.\n[Area: x 78–98%, y 56–78% of the frame; covers board \"board\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"bus2\"]",
         "at": 1794931138528,
         "by": "Reviewer",
@@ -5320,8 +5296,8 @@
       {
         "id": "mwkvnno8qyfq",
         "n": 136,
-        "start": 517.16,
-        "end": 517.76,
+        "start": 517.62,
+        "end": 518.22,
         "text": "[Staging] [layout] The ring round the laptop icon is too wide: its right side runs through the game controller icon next to it, and the left side touches the phone. Make the ring tighter, so it holds only the laptop (about 7% wide, centred on the laptop), or the console stays clear of it.\n[Area: x 41–53%, y 74–86% of the frame; covers board \"board\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\", chalk \"buy-console\", chalk \"drop-console\", chalk \"buy-car\", chalk \"run-thin\", flaptag \"bid-kit\", chalk \"ring-laptop\", note \"cap1103\"]",
         "at": 1794931140248,
         "by": "Reviewer",
@@ -5333,8 +5309,8 @@
       {
         "id": "mwkvnp1g7u89",
         "n": 137,
-        "start": 512.69,
-        "end": 513.67,
+        "start": 513.15,
+        "end": 514.13,
         "text": "[Staging] [layout] The animated arrows of the blue stream and the red feed run over the tray stack's number labels (\"7\", \"4\") and sit on top of the top trays, so the numbers are hidden. Stop the stream at the stack's edge, or route it so it ends beside the stack, leaving the numbers 7, 4, 6, 3, 5 readable.\n[Area: x 71–89%, y 62–92% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"rack\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"bus2\", chalk \"run-cobalt\", chalk \"run-coral\"]",
         "at": 1794931142020,
         "by": "Reviewer",
@@ -5346,8 +5322,8 @@
       {
         "id": "mwkvnqpijsua",
         "n": 138,
-        "start": 528.41,
-        "end": 528.45,
+        "start": 528.87,
+        "end": 528.91,
         "text": "[Staging] [layout] The narration says the 1103 turns on the Intel logo card, but the chip stands off to the right of the card, with a gap between them, and its leader arrow points at empty paper. Put the chip on the card (centre it on the logo card, with the card large enough to hold the chip's turn), or move the card under the chip, so the chip visibly stands on it. The chip must also not overlap the caption block below it (the plan shows chip and cap1103 overlapping).\n[Area: x 32–74%, y 36–68% of the frame; covers logocard \"logo-intel2\", chip1103 \"chip\", note \"cap1103\"]",
         "at": 1794931144182,
         "by": "Reviewer",
@@ -5554,8 +5530,8 @@
       {
         "id": "mwkvvqjmnqhp",
         "n": 154,
-        "start": 216.46,
-        "end": 217.5,
+        "start": 216.49,
+        "end": 217.54,
         "text": "[Motion] [motion] The whole board whips off to the right in about 0.35 s (3.1–3.45 s), moving 5–8% of the frame per frame, so it reads as stepped and a snap. Right then the red \"NOT ENOUGH FOR BOTH\" is on screen for under a second and is cut mid-word as it goes. Give the exit ~0.8 s with ease-in/ease-out, and let \"NOT ENOUGH FOR BOTH\" settle and read before it starts.\n[Area: x 38–100%, y 14–90% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", logocard \"logo-micron\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\"]",
         "at": 1794931517218,
         "by": "Reviewer",
@@ -5567,8 +5543,8 @@
       {
         "id": "mwkvvrtleg57",
         "n": 155,
-        "start": 213.75,
-        "end": 214.8,
+        "start": 213.76,
+        "end": 214.82,
         "text": "[Motion] [motion] The six customer logo cards leave in 0.3 s (0.5–0.8 s) as a clipped train sliding right over the board's frame. They overlap each other and are cut off mid-word (\"Micro\", \"Googl\", \"Me\", \"Open\"), and they stop at the board edge as slivers. Let them leave as a stagger, one card at a time and not overlapping, each sliding or fading out clean over ~0.4 s, not clipped.\n[Area: x 62–100%, y 62–75% of the frame; covers board \"board\", chalk \"t6\", chalk \"bus\", chalk \"win-right\", logocard \"rich-microsoft\", logocard \"rich-google\", logocard \"rich-aws\", logocard \"rich-meta\", logocard \"rich-openai\", logocard \"rich-nvidia\", chalk \"claims\", stamp \"risk\"]",
         "at": 1794931518873,
         "by": "Reviewer",
@@ -5580,8 +5556,8 @@
       {
         "id": "mwkvvt2jvcyp",
         "n": 156,
-        "start": 248.02,
-        "end": 249.07,
+        "start": 248.34,
+        "end": 249.39,
         "text": "[Motion] [motion] The board sweeps in from the right in about 0.35 s (0.15–0.5 s), 5–8% of the frame per frame, again stepped and too fast. Meanwhile the quote card and the idle bar are still leaving the other way, so two things cross at once. Slow the entrance to ~0.8 s with an ease-out, and start it only once the Altman quote has mostly left.\n[Area: x 38–100%, y 14–90% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", logocard \"logo-samsung\", logocard \"logo-hynix\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"bus\"]",
         "at": 1794931520491,
         "by": "Reviewer",
@@ -5593,8 +5569,8 @@
       {
         "id": "mwkvvu3tr6v0",
         "n": 157,
-        "start": 260.66,
-        "end": 261.71,
+        "start": 260.98,
+        "end": 262.03,
         "text": "[Motion] [motion] The red CLOSED stamp on the Crucial logo vanishes in one frame at 12.42 s, while the logo card starts sliding out to the left. Fade the stamp or let it travel out with the card over ~0.3 s, and don't strip it off the logo mid-move.\n[Area: x 12–32%, y 36–60% of the frame; covers logocard \"logo-crucial\", flaptag \"crucial-years\"]",
         "at": 1794931521833,
         "by": "Reviewer",
@@ -5606,8 +5582,8 @@
       {
         "id": "mwkvx6l41xbp",
         "n": 158,
-        "start": 269.3,
-        "end": 270.34,
+        "start": 269.62,
+        "end": 270.66,
         "text": "[Motion] [motion] The two RAM sticks and the price tag cross the frame in 3–4 frames. At 4.66 s the stick's right edge jumps a whole chip width per frame, and at 9.26–9.38 s it leaves the same way, faster each frame. It reads as a pop, not a slide. Give the entrance (about 4.4–5.2 s) and the exit (about 9.0–9.7 s) 0.5–0.7 s each, eased. The stick should glide in from off-frame left and go out the same way, with the tag moving with it.\n[Area: x 3–27%, y 25–55% of the frame; covers kit \"kit\", note \"why-fewer\"]",
         "at": 1794931584664,
         "by": "Reviewer",
@@ -5619,8 +5595,8 @@
       {
         "id": "mwkvx7vnbkpu",
         "n": 159,
-        "start": 287.4,
-        "end": 288.35,
+        "start": 287.72,
+        "end": 288.67,
         "text": "[Motion] [motion] The blackboard is thrown off to the right in about 0.3 s. It moves 8–12% of the frame every 0.05 s, from 0.08 s to 0.45 s. The laptop then pops up from the bottom edge within 0.28–0.5 s. The previous scene's whole board vanishes before the eye can follow it, and every part's at.x key lands as a jump. Stretch the swing to about 1 s with ease-in-out. The board should slide out while the laptop and phone settle in, not snap.\n[Area: x 40–100%, y 15–90% of the frame; covers board \"board\", chalk \"oven1\", logocard \"logo-samsung\", chalk \"t0\", chalk \"t2\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\", chalk \"buy-console\", chalk \"drop-console\", chalk \"buy-car\"]",
         "at": 1794931586339,
         "by": "Reviewer",
@@ -5632,8 +5608,8 @@
       {
         "id": "mwkvx98o3hr8",
         "n": 160,
-        "start": 299.68,
-        "end": 300.63,
+        "start": 300,
+        "end": 300.95,
         "text": "[Motion] [motion] The swing from the desk to the phones-sold chart at 13.17–13.5 s lasts about 0.3 s. At 13.0 s the Switch and Xbox tags are in frame. At 13.33 s the chart and chalk already sit where they will end, with the whole desk gone. It's a whip-pan with 87+ measured jumps in a row, and the new chart can't be read as it arrives. Spread the travel over 0.8–1 s with ease-out, so the chart is readable before the \"one phone in six\" words land.\n[Area: x 0–100%, y 0–100% of the frame; covers device \"dev-switch\", device \"dev-xbox\", flaptag \"p-switch\", flaptag \"p-xbox\", clipping \"sales\", chalk \"phones\", chalk \"timeline\", chalk \"waiting\", chalk \"coin\", note \"why-fewer\", chalk \"few\", chalk \"sam-stack\"]",
         "at": 1794931588104,
         "by": "Reviewer",
@@ -5645,8 +5621,8 @@
       {
         "id": "mwkvxahif2q9",
         "n": 161,
-        "start": 305.94,
-        "end": 306.99,
+        "start": 306.26,
+        "end": 307.31,
         "text": "[Motion] [motion] The blackboard flies back in from the right edge in about 0.3 s (0.15–0.4 s). It crosses 50% of the frame in 6 steps of 5–10% each, then stops dead at 0.4 s. The chart paper leaves at the same time, so the frame is briefly empty, with a stray X and a clipped \"6\" scrap at the left edge. Make it a 0.8–1 s eased glide, and keep the outgoing chart on screen until the board is mostly in.\n[Area: x 38–100%, y 15–90% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", logocard \"logo-samsung\", logocard \"logo-hynix\", chalk \"t0\", chalk \"t2\", chalk \"t7\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\"]",
         "at": 1794931589718,
         "by": "Reviewer",
@@ -5658,8 +5634,8 @@
       {
         "id": "mwkvy9eo5t6y",
         "n": 162,
-        "start": 336.56,
-        "end": 337.53,
+        "start": 336.88,
+        "end": 337.85,
         "text": "[Motion] [motion] The whole chalkboard (board, ovens, trays, crowd, redline) is flung off to the right in about 0.35 s (0.3 s: x 39–95%, 0.53 s: x 58–100%, gone by ~0.65 s), in a few large steps (the jumps at 0.45–0.65 s: board/oven1/oven2 at.x keys). It reads as a whip-pan/pop, not a hand-off to the laptop. Give the exit one smooth ease over ~0.8–1.0 s (ease-in-out on board at.x, oven1/oven2/oven3 and the other child clips sharing the same curve), starting as the narration says \"a company that sells no memory\", with the laptop rising only as the board clears.\n[Area: x 40–100%, y 14–90% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", chalk \"oven3\", logocard \"logo-samsung\", logocard \"logo-hynix\", chalk \"t0\", chalk \"t2\", chalk \"t7\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\"]",
         "at": 1794931634976,
         "by": "Reviewer",
@@ -5671,8 +5647,8 @@
       {
         "id": "mwkvyabvetkp",
         "n": 163,
-        "start": 349.79,
-        "end": 350.75,
+        "start": 350.11,
+        "end": 351.07,
         "text": "[Motion] [motion] The chalkboard comes back in from the right in ~0.3 s (14.13 s: x 80–100%, 14.37 s: x 43–100%, then still drifting to 36–93% at 14.6 s) with stepped jumps at 14.06, 14.16, 14.21, 14.26 s (pcs at.a/x/z keys and board at.x key). It slams in and then keeps creeping, so the arrival is neither fast-and-settled nor smooth. Make it one continuous ease-out over ~0.8–1.0 s that lands where it stays (no later drift), overlapping the \"PCS SOLD\" crowd leaving so the two don't hard-swap.\n[Area: x 43–100%, y 14–90% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", logocard \"logo-samsung\", logocard \"logo-hynix\", chalk \"t0\", chalk \"t2\", chalk \"t7\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\"]",
         "at": 1794931636171,
         "by": "Reviewer",
@@ -5684,8 +5660,8 @@
       {
         "id": "mwkvyces5mfz",
         "n": 164,
-        "start": 372.47,
-        "end": 373.48,
+        "start": 372.71,
+        "end": 373.71,
         "text": "[Motion] [motion] The \"$1.5B SHORT\" flap tag snaps at 6.48 s (key of forecast v2 as it lands): the hole ring, the \"$1.\" tiles and the \"5B\" tiles shift a few pixels in one frame, and the B is cut by the tag's right edge on the frame after. The tag arrives sliding from the left (6.13 s) and then jerks as it settles. Remove the extra key so the slide eases into its final place with no step (end the travel and the tile layout on the same frame), and keep the tag edge clear of the last tile.\n[Area: x 8–32%, y 40–60% of the frame; covers flaptag \"short\"]",
         "at": 1794931638868,
         "by": "Reviewer",
@@ -5697,8 +5673,8 @@
       {
         "id": "mwkw13zod9gp",
         "n": 165,
-        "start": 513.64,
-        "end": 514.61,
+        "start": 514.1,
+        "end": 515.07,
         "text": "[Motion] [motion] The two RAM sticks arrive from the left edge with a jump: their right end moves about 2% of the frame in one frame at 8.67 s (a key of bid-kit/kit at.a, at.x, at.z), and they sit half off-screen at 8.7 s. Let them travel in on one eased move (~0.5 s) from past the left edge to their resting place, with no hold or snap in the middle. Land them on the words \"your next laptop\", not before.\n[Area: x 1–31%, y 26–56% of the frame; covers kit \"kit\"]",
         "at": 1794931767924,
         "by": "Reviewer",
@@ -5710,8 +5686,8 @@
       {
         "id": "mwkw152gut6u",
         "n": 166,
-        "start": 514.22,
-        "end": 515.19,
+        "start": 514.68,
+        "end": 515.65,
         "text": "[Motion] [motion] The \"DATA CENTRE\" price tag (bid-rack) pops into the frame at 9.27 s: its left corner next to wafer 9 appears whole within one frame (keys of bid-kit/bid-rack at.x, at.z, at.rot). It should swing or slide in from the board edge, or grow and fade in over ~0.3–0.4 s, easing into its resting angle. The $450 laptop tag next to it should come the same way.\n[Area: x 79–97%, y 52–66% of the frame; covers board \"board\", chalk \"t4\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"line-coral\", chalk \"line-cobalt\", chalk \"bus2\", chalk \"run-cobalt\", chalk \"run-coral\", flaptag \"bid-rack\"]",
         "at": 1794931769320,
         "by": "Reviewer",
@@ -5723,8 +5699,8 @@
       {
         "id": "mwkw1740p7tk",
         "n": 167,
-        "start": 519.14,
-        "end": 520.11,
+        "start": 519.6,
+        "end": 520.57,
         "text": "[Motion] [motion] The board, the RAM sticks and the tags leave in a hard, linear whip. From 1.05 to 1.55 s they travel about 5% of the frame per 0.05 s at constant speed (39 jumps measured, one every 0.05 s). The move starts abruptly, has no easing, and the board is gone in half a second. It reads as a glitch more than a hand-off. Stretch it to ~1.2–1.5 s with ease-in-out so the sticks and the board drift off together. Start the Intel card sliding in while the board is still leaving, so the frame is not left empty around 1.6–1.8 s.\n[Area: x 0–100%, y 14–90% of the frame; covers board \"board\", chalk \"oven1\", chalk \"oven2\", logocard \"logo-samsung\", logocard \"logo-hynix\", chalk \"t0\", chalk \"t2\", chalk \"buy-phone\", chalk \"drop-phone\", chalk \"buy-laptop\", chalk \"drop-laptop\", chalk \"buy-console\"]",
         "at": 1794931771968,
         "by": "Reviewer",
@@ -5736,8 +5712,8 @@
       {
         "id": "mwkw18tgdohq",
         "n": 168,
-        "start": 523.05,
-        "end": 524.03,
+        "start": 523.51,
+        "end": 524.49,
         "text": "[Motion] [motion] Hold: from about 2.5 s to 6.5 s (while \"Intel could get back into the memory game. As is tradition.\" is spoken) the only thing in the frame is the Intel card. It barely drifts, so the frame sits still for about 4 s. Give it a small continuing move: a slow push-in on the card, or the 1103 chip coming in earlier on \"As is tradition\" and settling with a small slide, so the picture follows the narration.\n[Area: x 30–50%, y 40–60% of the frame; covers logocard \"logo-intel2\"]",
         "at": 1794931774180,
         "by": "Reviewer",
@@ -5917,8 +5893,8 @@
       {
         "id": "mwl5uhh9v95l",
         "n": 183,
-        "start": 255.64,
-        "end": 255.69,
+        "start": 255.96,
+        "end": 256.01,
         "text": "memory goes beyond screen, also make 2 ram sticks not more like one it looks unnatural\n[Area: x 10–26%, y 72–90% of the frame; frame 5874 at 24 fps; covers kit \"kit\"; take auction@desk]",
         "at": 1794948254973,
         "done": {
@@ -6036,8 +6012,8 @@
       {
         "id": "mwlacnl48s6u",
         "n": 210,
-        "start": 273.27,
-        "end": 273.31,
+        "start": 273.59,
+        "end": 273.63,
         "text": "make this 2 dram  plates not move syncronuosly it look too artificial like its 1 thig not 2\n[Area: x 3–35%, y 25–55% of the frame; frame 6280 at 24 fps; covers kit \"kit\", note \"nmem\", note \"why-fewer\"; take bill@desk]",
         "at": 1794955821160,
         "done": {
@@ -6501,8 +6477,8 @@
       {
         "id": "mwlckqqq4pt0",
         "n": 238,
-        "start": 219.8,
-        "end": 220.84,
+        "start": 219.86,
+        "end": 220.91,
         "text": "[Teacher] [story] [Teacher] The dates \"26 OCT\", \"27 OCT\" and \"29 OCT\" have no year. The next scene jumps to \"DEC 2025\", so the viewer cannot tell if the Oct events came before it or almost a year after it. In a story that spans years, every date needs its year: \"26 OCT 2025\" (or whichever is right) on all three flaps, so the order Oct → Dec 2025 reads in sequence.\n[Area: x 56–82%, y 6–25% of the frame; covers clipping \"filing\", flaptag \"date\"]",
         "at": 1794959557730,
         "by": "Reviewer",
@@ -6522,8 +6498,8 @@
       {
         "id": "mwlcks2ivlkg",
         "n": 239,
-        "start": 224.72,
-        "end": 225.76,
+        "start": 224.83,
+        "end": 225.88,
         "text": "[Teacher] [sync] [Teacher] The warning itself is never highlighted. At 9.5 s and 11.1 s the voice says \"may not be able to make enough, fast enough\", but the yellow marker is still on the first line (\"We depend on SK … Samsung and\"). The line that carries the point, \"they may not be able to make enough, fast enough.\", never gets lit before the card leaves. Run the marker over the voiced words, ending on the last line at 10–12 s, and let the first-line highlight finish with the maker logos.\n[Area: x 18–80%, y 16–86% of the frame; covers clipping \"filing\", flaptag \"date\"]",
         "at": 1794959559450,
         "by": "Reviewer",
@@ -6543,8 +6519,8 @@
       {
         "id": "mwlcktfw40jw",
         "n": 240,
-        "start": 221.36,
-        "end": 222.41,
+        "start": 221.44,
+        "end": 222.5,
         "text": "[Teacher] [content] [Teacher] The margin note (\"NOT ENOUGH TRAYS FOR BOTH\", an empty circle and a \"?\") repeats the sentence already written on the board at 1.7–3.2 s. It lands while the voice is on a different idea (the filing, \"warned investors\"). The empty circle reads as an unexplained shape, and the note first shows cut off (\"NOT ENOUGH TR\") against the edge. It adds no step, so remove it. If the point is that one tray has two claimants, draw it as one tray with two hands on it.\n[Area: x 70–100%, y 30–61% of the frame; covers clipping \"filing\", chalk \"cue-tray\", chalk \"cue-q\", note \"cue-note\"]",
         "at": 1794959561228,
         "by": "Reviewer",
@@ -6564,8 +6540,8 @@
       {
         "id": "mwlckutlkgml",
         "n": 241,
-        "start": 234.55,
-        "end": 235.6,
+        "start": 234.75,
+        "end": 235.81,
         "text": "[Teacher] [story] [Teacher] For the creator: \"THE QUIET PART, OUT LOUD\" (and the voice's \"said the quiet part out loud\") is editorial. It tells the viewer Altman admitted a hidden agenda, but in the quote he argues for efficiency of allocation, i.e. using cloud compute rather than idle local RAM. Decide whether to keep the label as it stands, or make it neutral, e.g. \"ALTMAN'S CASE: IDLE RAM\", so the quote is shown as he meant it.\n[Area: x 18–46%, y 59–90% of the frame; covers photo \"altman\", logocard \"oai\", note \"loud\"]",
         "at": 1794959563018,
         "by": "Reviewer",
@@ -6585,8 +6561,8 @@
       {
         "id": "mwlckw3j6y2e",
         "n": 242,
-        "start": 247.62,
-        "end": 247.7,
+        "start": 247.94,
+        "end": 248.02,
         "text": "[Teacher] [language] [Teacher] \"Used 5% of the time\" is drawn as a RAM block with a thin bar filling 5% of its height. That reads as 5% of the memory in use and 95% of the chips empty, which is a different claim (capacity, not time). Draw time instead: a clock or day ring with 5% lit (about 1 hour of 24) beside the RAM, with \"IN USE 5% OF THE TIME / IDLE THE REST\". Drop the filled-bar look.\n[Area: x 70–97%, y 35–85% of the frame; covers chalk \"pc\"]",
         "at": 1794959564671,
         "by": "Reviewer",
@@ -6606,8 +6582,8 @@
       {
         "id": "mwlckxe2vfrj",
         "n": 243,
-        "start": 218.13,
-        "end": 219.18,
+        "start": 218.18,
+        "end": 219.24,
         "text": "[Teacher] [story] [Teacher] For the creator: the card is set as the filing's own wording (header \"Form S-1 · Risk factors\", text without quote marks or an ellipsis). If that sentence is a paraphrase of Anthropic's actual risk-factor language, the viewer reads it as the company's words. Either use the verbatim sentence, or mark it as a paraphrase (e.g. a small \"ABRIDGED\" tag), so it holds up for someone who knows the filing.\n[Area: x 21–71%, y 20–76% of the frame; covers clipping \"filing\", flaptag \"date\"]",
         "at": 1794959566346,
         "by": "Reviewer",
@@ -6627,8 +6603,8 @@
       {
         "id": "mwlckyph218p",
         "n": 244,
-        "start": 251.15,
-        "end": 252.2,
+        "start": 251.47,
+        "end": 252.52,
         "text": "[Teacher] [sync] [Teacher] Two blue trays leave the shelf and sit by the AI rack at 3.3 s, while the voice is still on \"In December twenty twenty-five, Micron\". The result is shown before the cause (Crucial shutting, \"sent those chips to bigger customers\", which is said at about 9.5 s). Hold the trays on the shelf until Crucial is stamped CLOSED and the voice says \"sent those chips\". Then move them, so the viewer sees close → chips redirected.\n[Area: x 78–88%, y 64–83% of the frame; covers board \"board\", chalk \"t5\", chalk \"t6\", chalk \"buy-server\", chalk \"rack\", chalk \"line-coral\", chalk \"bus2\"]",
         "at": 1794959568053,
         "by": "Reviewer",
@@ -6648,8 +6624,8 @@
       {
         "id": "mwlckzzevxi6",
         "n": 245,
-        "start": 262.72,
-        "end": 263.77,
+        "start": 263.04,
+        "end": 264.09,
         "text": "[Teacher] [language] [Teacher] The voice says \"the ovens just went where the money was\" but no ovens are on screen. The picture shows trays moving to the AI rack, so the metaphor is not on the board. Make one of them change. Picture first: bring the three ovens (as at the start of the chapter) back above the trays and slide or point them toward the \"AI CUSTOMERS\" side as the trays move. If that is not possible, the creator re-voices to \"the trays just went where the money was\".\n[Area: x 38–94%, y 40–89% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"buy-laptop\"]",
         "at": 1794959569706,
         "by": "Reviewer",
@@ -6669,8 +6645,8 @@
       {
         "id": "mwlcl1md7d3m",
         "n": 246,
-        "start": 264.29,
-        "end": 264.45,
+        "start": 264.61,
+        "end": 264.77,
         "text": "[Teacher] [story] [Teacher] \"LEFT FOR YOU: 2 OF 10\" is the chapter's closing number, but it is never spoken (the voice ends on \"where the money was\"). It reuses \"2 OF 10\" from the opening \"TODAY 2 OF 10 / NEXT YEAR 3\" tag with a different meaning, and the board does not add up to it: 5 blue trays beside the rack plus 3 red is 8 of 10 to AI, against \"NEXT YEAR 3\". \"You\" has also become the consumer, where earlier it was the maker. Reword to e.g. \"LEFT FOR EVERYDAY BUYERS: 2 OF 10\", and make the opening tag and this count mean the same thing, or make clear that this is after the shift.\n[Area: x 40–64%, y 29–40% of the frame; covers board \"board\"]",
         "at": 1794959571829,
         "by": "Reviewer",
@@ -6690,8 +6666,8 @@
       {
         "id": "mwlcl2yhj01x",
         "n": 247,
-        "start": 257.72,
-        "end": 258.77,
+        "start": 258.04,
+        "end": 259.09,
         "text": "[Teacher] [sync] [Teacher] The voice says \"twenty-nine years\" (about 8.7 s) and \"Micron\" (about 4:01, 4.0 s). On screen, \"1996–2025\" has not resolved at 8 s, the viewer must subtract to get 29, and the Micron/Crucial logo only lands at 4.9 s. Show \"29 YRS\" on the tag when \"twenty-nine\" is said, and bring the Micron/Crucial card in on the word \"Micron\".\n[Area: x 4–32%, y 33–69% of the frame; covers logocard \"logo-crucial\", flaptag \"crucial-years\", stamp \"closed\"]",
         "at": 1794959573561,
         "by": "Reviewer",
@@ -6712,7 +6688,7 @@
         "id": "mwlcl49x8h2p",
         "n": 248,
         "start": 213.22,
-        "end": 214.26,
+        "end": 214.27,
         "text": "[Teacher] [continuity] [Teacher] Across the cut the whole auction (both windows, logos, \"SOLD OUT THROUGH 2029\", the \"?\") is cleared, and tray t6 snaps back to the row. The \"sold out\" result the viewer was just shown is undone without a move. Let it clear as a visible action: trays slide up from Window 2 back into the row, windows and logos fade. Or keep \"SOLD OUT THROUGH 2029\" on the board while \"NOT ENOUGH FOR BOTH\" is written.\n[Area: x 22–78%, y 7–89% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"bus\"]",
         "at": 1794959575269,
         "by": "Reviewer",
@@ -6732,8 +6708,8 @@
       {
         "id": "mwlcodd0e6dk",
         "n": 249,
-        "start": 279.03,
-        "end": 280.07,
+        "start": 279.35,
+        "end": 280.39,
         "text": "[Teacher] [content] The \"$200 BILLION\" tag has no subject and no period. The voice says \"money flowing to memory makers… in a single quarter\". The tag and the two coin stacks (\"a year ago\" / \"now\") say neither. A viewer could read the stacks as memory, not money. Fix: caption the tag \"$200 BILLION in one quarter\" and add a short chalk label on the stacks: \"money to memory makers\". Also the tag lands about 0.5 s after \"two hundred billion\" is spoken (4:26.7); bring it in on the word.\n[Area: x 7–33%, y 27–51% of the frame; covers flaptag \"money\"]",
         "at": 1794959727012,
         "by": "Reviewer",
@@ -6753,8 +6729,8 @@
       {
         "id": "mwlcoeldp2n7",
         "n": 250,
-        "start": 282.26,
-        "end": 283.3,
+        "start": 282.58,
+        "end": 283.62,
         "text": "[Teacher] [story] Five dashed circles are drawn and crossed out with no label. They appear at 14 s, two seconds before \"almost none of that is more memory\" is said. They read as \"5 of the 10 trays lost\", which is the opposite of the claim and contradicts \"trays: still 10\". Fix: label them in chalk as the trays you would expect if five times the money bought five times the memory (\"more trays?\"). Draw them only when the voice says \"more memory\", then cross them out. They must not look like part of the existing ten.\n[Area: x 58–75%, y 52–60% of the frame; covers board \"board\", chalk \"t7\", chalk \"bus2\", chalk \"guess2\", chalk \"guess3\", chalk \"guess4\", chalk \"guess5\", chalk \"guess6\"]",
         "at": 1794959728609,
         "by": "Reviewer",
@@ -6774,8 +6750,8 @@
       {
         "id": "mwlcofx9vjoh",
         "n": 251,
-        "start": 285.39,
-        "end": 286.43,
+        "start": 285.71,
+        "end": 286.75,
         "text": "[Teacher] [story] The payoff \"trays: still 10\" sits directly over the crossed-out ghost circles, so it points at the crossed ones, not at the ten real trays (2 blue left, 3 orange, 5 small blue by the AI box). The viewer never sees ten counted, and it holds only about 1.5 s before the board slides away. Fix: at \"the same ten trays\", pulse or number the ten real trays 1–10 on the board, and put the label beside that count, away from the crossed circles. Hold it for a beat before the slide.\n[Area: x 58–75%, y 45–53% of the frame; covers board \"board\", chalk \"t7\", chalk \"stack5\", chalk \"guess2\", chalk \"guess3\", chalk \"guess4\", chalk \"guess5\", chalk \"guess6\", chalk \"guess-x\", chalk \"still10\"]",
         "at": 1794959730333,
         "by": "Reviewer",
@@ -6795,8 +6771,8 @@
       {
         "id": "mwlcoh51h62m",
         "n": 252,
-        "start": 272.57,
-        "end": 273.61,
+        "start": 272.89,
+        "end": 273.93,
         "text": "[Teacher] [text] \"MID-2025\" carries a year but \"TODAY\" does not. The story spans 2025 to 2026 (the phone chart later ends at 2026), so $108 → $450 has no stated end date. Fix: give the second tag a year, in the same format as the first (e.g. \"TODAY · 2026\" or the actual month and year). Keep the two tags worded as a pair.\n[Area: x 3–37%, y 57–85% of the frame; covers flaptag \"tag\"]",
         "at": 1794959731909,
         "by": "Reviewer",
@@ -6816,8 +6792,8 @@
       {
         "id": "mwlcoialrv85",
         "n": 253,
-        "start": 267.78,
-        "end": 268.82,
+        "start": 268.1,
+        "end": 269.14,
         "text": "[Teacher] [language] The bids (\"$$\", \"$$$\"…) are cut through by the vertical stems of the device lines. A line through a word reads as \"cancelled\", the opposite of \"bidding\". The uneven dollar counts are also unexplained. Fix: end the stems above the \"$\" rows, or lift the bids clear of them. Give the unequal counts a meaning, or make them equal if they mean nothing.\n[Area: x 40–63%, y 66–76% of the frame; covers board \"board\", chalk \"buy-laptop\", chalk \"buy-server\", chalk \"bid1\"]",
         "at": 1794959733405,
         "by": "Reviewer",
@@ -6837,8 +6813,8 @@
       {
         "id": "mwlcojjgjrvk",
         "n": 254,
-        "start": 288.75,
-        "end": 289.7,
+        "start": 289.07,
+        "end": 290.02,
         "text": "[Teacher] [content] \"Memory is in everything\" is shown only by a tiny \"MEMORY\" label on the laptop (under 14 px). The phone lies on top of the laptop's keyboard and is unreadable as a phone. The Switch and Xbox show no memory at all. Fix: give every device the same visible memory marker (the blue chip outlines with a readable label), and set the phone apart from the laptop so it reads as a phone. The point is the same part inside each thing.\n[Area: x 0–50%, y 4–75% of the frame; covers device \"dev-laptop\", device \"dev-phone\", device \"dev-switch\"]",
         "at": 1794959735020,
         "by": "Reviewer",
@@ -6858,8 +6834,8 @@
       {
         "id": "mwlcokxsyn3r",
         "n": 255,
-        "start": 290.27,
-        "end": 291.22,
+        "start": 290.59,
+        "end": 291.54,
         "text": "[Teacher] [story] The laptop ($1,1xx) and phone ($799) tags appear and then never change or get mentioned. They vanish at the next move, so they read as \"these were raised too\" with no proof. The phone price is needed: the chart later says \"PRICIER PHONES = FEWER SOLD\", yet no pricier phone is ever shown. Fix: either flip the phone tag up (strike the old price, write the new one, as with the Switch) before the chart, or drop the laptop and phone tags. Also let the tags settle on a readable number; they are caught mid-flip.\n[Area: x 6–50%, y 60–78% of the frame; covers device \"dev-laptop\", device \"dev-phone\", device \"dev-switch\", flaptag \"p-laptop\", flaptag \"p-phone\"]",
         "at": 1794959736832,
         "by": "Reviewer",
@@ -6879,8 +6855,8 @@
       {
         "id": "mwlcom560svx",
         "n": 256,
-        "start": 291.79,
-        "end": 292.74,
+        "start": 292.11,
+        "end": 293.06,
         "text": "[Teacher] [content] The voice says \"Nintendo… the Switch Two\" (said at 4:40.0). The picture has a Nintendo logo, shown twice (a big card above and a small one under the console), but nothing says \"Switch 2\". The console is the first-generation shape. Fix: keep one Nintendo logo and add a \"Switch 2\" label by it, on the word. Remove the duplicate small logo.\n[Area: x 39–57%, y 13–24% of the frame; covers logocard \"logo-nintendo\"]",
         "at": 1794959738394,
         "by": "Reviewer",
@@ -6900,8 +6876,8 @@
       {
         "id": "mwlconhc4t80",
         "n": 257,
-        "start": 294.82,
-        "end": 295.77,
+        "start": 295.14,
+        "end": 296.09,
         "text": "[Teacher] [story] \"MEMORY: THE BIGGEST REASON\" is handwritten over the laptop, away from the Switch it is about. It has no attribution and reads as a quote or as the video's own editorial. It is still being written at 8.1 s and is gone by 9.7 s, before the voice has finished \"named memory as the biggest reason\". Fix: put it next to the Nintendo logo and Switch tag, attributed (\"Nintendo: memory is the biggest reason\", worded as Nintendo said it), and hold it until the sentence ends.\n[Area: x 8–34%, y 14–24% of the frame; covers device \"dev-laptop\"]",
         "at": 1794959740128,
         "by": "Reviewer",
@@ -6921,8 +6897,8 @@
       {
         "id": "mwlcooqpatfg",
         "n": 258,
-        "start": 296.34,
-        "end": 297.29,
+        "start": 296.66,
+        "end": 297.61,
         "text": "[Teacher] [content] \"Microsoft\" is said at 4:44.3 and nothing on screen names Microsoft. The Xbox shape has only a tiny logo. The Switch got a Nintendo logo card, so the two raises are not shown alike. Fix: add a Microsoft/Xbox name or logo card, in the same style as the Nintendo one, entering on \"Microsoft\".\n[Area: x 48–82%, y 0–64% of the frame; covers device \"dev-xbox\", flaptag \"p-xbox\"]",
         "at": 1794959741761,
         "by": "Reviewer",
@@ -6942,8 +6918,8 @@
       {
         "id": "mwlcopzb7lgv",
         "n": 259,
-        "start": 299.47,
-        "end": 300.42,
+        "start": 299.79,
+        "end": 300.74,
         "text": "[Teacher] [story] The Xbox rise is not written as a number. The Switch got a red \"+$50\", but the Xbox gets no \"+$150\" or \"up to +$150\", though the voice says \"as much as a hundred and fifty\". At 13 s the two tags ($499.99, $799.99) float alone: no device, no name, and the old prices are faded out. Fix: write \"up to +$150\" beside the Xbox tag in the same red chalk as \"+$50\", and keep each tag next to its console and name until the cut to the chart.\n[Area: x 24–72%, y 17–36% of the frame; covers flaptag \"p-switch\", flaptag \"p-xbox\"]",
         "at": 1794959743367,
         "by": "Reviewer",
@@ -6963,8 +6939,8 @@
       {
         "id": "mwlcor9cveuv",
         "n": 260,
-        "start": 304.03,
-        "end": 304.98,
+        "start": 304.35,
+        "end": 305.3,
         "text": "[Teacher] [content] \"The sharpest fall in sales ever recorded\" is not shown. The chart has no y-axis or numbers. The 2025→2026 drop is a short red segment that does not look bigger than the 2020 dip. The only figure is \"-1 in 6\". Fix: give the chart a scale or a marked comparison, e.g. label the 2020 dip with its size, so the viewer sees 2026 is the biggest drop. Keep \"IDC forecast, illustrative\", since the voice says \"heading for\".\n[Area: x 10–48%, y 24–72% of the frame; covers clipping \"sales\"]",
         "at": 1794959745024,
         "by": "Reviewer",
@@ -6984,8 +6960,8 @@
       {
         "id": "mwlcosd2iz1u",
         "n": 261,
-        "start": 305.54,
-        "end": 305.62,
+        "start": 305.86,
+        "end": 305.94,
         "text": "[Teacher] [content] On the last frame (\"gone\") the six-phone grid has faded to almost nothing and only a faint X is left. \"One in six\" no longer reads, and the video ends on a ghost. At 17.8 s the grid was clear: five phones plus one struck through. Fix: hold the six phones with the one crossed out until the end of the line, and fade it only after the line is finished.\n[Area: x 61–89%, y 28–72% of the frame; covers chalk \"phones\"]",
         "at": 1794959746454,
         "by": "Reviewer",
@@ -7626,8 +7602,8 @@
       {
         "id": "mwlcy6z1am6h",
         "n": 291,
-        "start": 216.46,
-        "end": 217.5,
+        "start": 216.49,
+        "end": 217.54,
         "text": "[Art director] [layout] \"NOT ENOUGH FOR BOTH\" runs almost the full width of the board: the N is 15 px from the left border and the H about 18 px from the right. It looks cramped. Reduce the size so it has about 6% margin each side, or break it onto two lines. It stays coral, which is right for the shortage.\n[Area: x 23–78%, y 47–61% of the frame; covers board \"board\", chalk \"short\"]",
         "at": 1794960185293,
         "by": "Reviewer",
@@ -7647,8 +7623,8 @@
       {
         "id": "mwlcy883an0x",
         "n": 292,
-        "start": 219.8,
-        "end": 220.84,
+        "start": 219.86,
+        "end": 220.91,
         "text": "[Art director] [layout] The \"26 OCT\" tag lands on the filing's top-right corner. The paper covers about a third of the tag's lower edge and clips the bottom of the \"6\" flap, so it reads as a collision, not as a tag attached to the page. Move the tag up and right so it clears the filing, or clip it to the paper with a clear overlap. Digits must stay whole at every moment it is on screen.\n[Area: x 54–80%, y 8–27% of the frame; covers clipping \"filing\", flaptag \"date\"]",
         "at": 1794960186915,
         "by": "Reviewer",
@@ -7668,8 +7644,8 @@
       {
         "id": "mwlcy9e87l0l",
         "n": 293,
-        "start": 229.63,
-        "end": 230.68,
+        "start": 229.78,
+        "end": 230.84,
         "text": "[Art director] [artifact] Small dark dashes hang under the bottom edge of the date tag (\"27 OCT\" / \"29 OCT\"), a row of fragments about 3 px tall. They look like the lower halves of the flap tiles leaking out, and they never appear in the other tags. Clip them to the tag, or hide the tile halves that are not showing.\n[Area: x 5–27%, y 21–28% of the frame; covers flaptag \"date\"]",
         "at": 1794960188432,
         "by": "Reviewer",
@@ -7689,8 +7665,8 @@
       {
         "id": "mwlcyahvqq8n",
         "n": 294,
-        "start": 229.63,
-        "end": 230.68,
+        "start": 229.78,
+        "end": 230.84,
         "text": "[Art director] [text] The podcast clipping (\"Cheeky Pint · the podcast\") is cream on a cream ground with almost no edge, and its title is under 14 px high. It reads as a smudge. Give the card a stronger paper edge and shadow (like the quote card later) and a larger title, about 20 px or more. If it cannot carry a readable title, drop it.\n[Area: x 6–29%, y 28–48% of the frame; covers clipping \"podcast\"]",
         "at": 1794960189859,
         "by": "Reviewer",
@@ -7710,8 +7686,8 @@
       {
         "id": "mwlcybzabszi",
         "n": 295,
-        "start": 245.94,
-        "end": 246.99,
+        "start": 246.24,
+        "end": 247.3,
         "text": "[Art director] [colour] The RAM block is a translucent tan scan-lined rectangle on the cream ground, so the subject sinks into the background. Its \"5% in use\" sliver is a dusty violet-grey, not the board's cobalt blue for everyday RAM. At about 3 px it is nearly invisible, and the 95% idle remainder has no colour. Draw the block with a definite ink or pale-blue outline and a light fill. Make the 5% band the same cobalt blue as the everyday trays and thick enough to see. Leave the idle part pale or hatched, so the 5% / 95% split is read from colour.\n[Area: x 82–95%, y 33–73% of the frame; covers chalk \"pc\"]",
         "at": 1794960191782,
         "by": "Reviewer",
@@ -7731,8 +7707,8 @@
       {
         "id": "mwlcydbjbv5d",
         "n": 296,
-        "start": 254.38,
-        "end": 255.42,
+        "start": 254.7,
+        "end": 255.74,
         "text": "[Art director] [material] The micron/crucial logo card has no visible paper: it is the same cream as the ground, with no shadow, and only a dashed, aliased right edge shows. The other logo cards (Samsung, Hynix, Micron, the rich buyers) are cream cards with edge and shadow. Draw this one the same way. The CLOSED stamp (a red different from the board's coral) then sits on a real card. Keep the stamp translucent, and keep the \"crucial\" wordmark readable under it.\n[Area: x 6–30%, y 31–56% of the frame; covers logocard \"logo-crucial\", stamp \"closed\"]",
         "at": 1794960193519,
         "by": "Reviewer",
@@ -7752,8 +7728,8 @@
       {
         "id": "mwlcyeg7w1er",
         "n": 297,
-        "start": 257.72,
-        "end": 258.77,
+        "start": 258.04,
+        "end": 259.09,
         "text": "[Art director] [text] In the \"1996-2025\" tag the digit tiles run right up to the tag's right edge (the last \"5\" is almost touching it), with a much larger left margin. The DEC 2025 tag above has even padding. Widen the tag, or reduce the tile size, so the left and right padding match and the tag looks like the others.\n[Area: x 4–32%, y 54–70% of the frame; covers flaptag \"crucial-years\", stamp \"closed\"]",
         "at": 1794960194983,
         "by": "Reviewer",
@@ -7773,8 +7749,8 @@
       {
         "id": "mwlcyfmsxely",
         "n": 298,
-        "start": 264.29,
-        "end": 264.45,
+        "start": 264.61,
+        "end": 264.77,
         "text": "[Art director] [layout] The gold coin stack sits right against the top-right corner of the rack. It touches the coral line's landing point and is 19 px from the board's right edge. It is small, with no label, and reads as a stray fragment. Give it clear space (about 2% from the coral line and the board edge), make it larger so it reads as coins, or put it beside the rack with room around it. Gold is also the kit's pin colour, so it has to look like money.\n[Area: x 86–95%, y 59–72% of the frame; covers board \"board\", chalk \"t4\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"rack-coins\"]",
         "at": 1794960196516,
         "by": "Reviewer",
@@ -7794,8 +7770,8 @@
       {
         "id": "mwlcygvjkfak",
         "n": 299,
-        "start": 264.29,
-        "end": 264.45,
+        "start": 264.61,
+        "end": 264.77,
         "text": "[Art director] [style] The two chalk labels compete. \"AI CUSTOMERS\" is the larger, and it floats at upper right with no link to the rack far below. The payoff \"LEFT FOR YOU: 2 OF 10\" is smaller and sits beside it. Make \"2 OF 10\" the biggest, brightest line, on the two remaining blue trays. Move \"AI CUSTOMERS\" next to the rack, or add a chalk pointer, so each label has a clear subject.\n[Area: x 39–92%, y 28–45% of the frame; covers board \"board\", chalk \"ai-cust\"]",
         "at": 1794960198127,
         "by": "Reviewer",
@@ -7815,8 +7791,8 @@
       {
         "id": "mwld1alqqan7",
         "n": 300,
-        "start": 267.78,
-        "end": 268.82,
+        "start": 268.1,
+        "end": 269.14,
         "text": "[Art director] [continuity] The device row was rebuilt. In the scene before, the five icons sat spread along the bus, each under its own drop line. Here they are squeezed into the left 20% and the game pad and the car overlap into one doodle. The icons no longer sit under their drop lines, and the right two thirds of the bus are empty. Keep the viewer's row: restore the earlier even spacing, or at least give each icon its own space under its line with no overlap.\n[Area: x 39–61%, y 74–85% of the frame; covers board \"board\", chalk \"buy-laptop\", chalk \"buy-server\", chalk \"bid1\"]",
         "at": 1794960329966,
         "by": "Reviewer",
@@ -7836,8 +7812,8 @@
       {
         "id": "mwld1bgysmbi",
         "n": 301,
-        "start": 271.01,
-        "end": 272.05,
+        "start": 271.33,
+        "end": 272.37,
         "text": "[Art director] [layout] The gold \"$$\" bids sit on the white drop lines, so each line cuts through its dollar signs. The last two bids (\"$$$$\" and \"$$$\") run together into one string of seven $, so the five separate bidders no longer read. Put each bid word clear of the lines with a clear gap between neighbours, one word per drop line, and keep the arrows starting from the word's top.\n[Area: x 39–61%, y 66–76% of the frame; covers board \"board\", chalk \"buy-laptop\", chalk \"buy-server\", chalk \"bid1\", chalk \"bid4\", chalk \"arrow2\", chalk \"arrow3\", chalk \"arrow4\"]",
         "at": 1794960331090,
         "by": "Reviewer",
@@ -7857,8 +7833,8 @@
       {
         "id": "mwld1cr2aeyo",
         "n": 302,
-        "start": 274.24,
-        "end": 275.28,
+        "start": 274.56,
+        "end": 275.6,
         "text": "[Art director] [layout] The lower-right corner is jammed: the AI rack, five small blue trays, the coin stack, two wires and the \"AI\" word are all pressed against the board's right and bottom edges (about 16–19 px). The \"AI\" word hangs below the rack almost on the board's bottom edge, and the fifth blue tray sits 16 px from the edge. Pull the cluster in, or shrink it, so there is a margin of at least 30–40 px to the edge.\n[Area: x 80–95%, y 58–90% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"rack-coins\"]",
         "at": 1794960332750,
         "by": "Reviewer",
@@ -7884,8 +7860,8 @@
       {
         "id": "mwld1dxqt5gd",
         "n": 303,
-        "start": 271.01,
-        "end": 272.05,
+        "start": 271.33,
+        "end": 272.37,
         "text": "[Art director] [colour] Blue means the consumers' trays, and coral means the trays AI took. Yet the five small blue wafers beside the rack, and the thick blue wire into it, are blue and belong to the AI side. So blue marks two owners in the same frame. Either draw the AI-side trays coral (or in the neutral chalk white), or keep blue only for trays that remain with the other buyers.\n[Area: x 80–88%, y 66–88% of the frame; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"rack\", chalk \"line-coral\"]",
         "at": 1794960334286,
         "by": "Reviewer",
@@ -7905,8 +7881,8 @@
       {
         "id": "mwld1f4ev9a1",
         "n": 304,
-        "start": 277.37,
-        "end": 278.41,
+        "start": 277.69,
+        "end": 278.73,
         "text": "[Art director] [layout] The dotted gold arrow that returns the money to the \"now\" stack runs straight down the board's right edge. It lies on the coin stack and rubs the rack's outline, and its corner arrowhead is bent. The path has no air on either side and reads as clutter. Move the vertical run 20–30 px in from the edge, start it clear of the coin stack and the rack, and turn the corner with a single clean arrowhead.\n[Area: x 88–94%, y 38–76% of the frame; covers board \"board\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"rack-coins\"]",
         "at": 1794960335822,
         "by": "Reviewer",
@@ -7932,8 +7908,8 @@
       {
         "id": "mwld1g8ubntc",
         "n": 305,
-        "start": 271.01,
-        "end": 272.05,
+        "start": 271.33,
+        "end": 272.37,
         "text": "[Art director] [style] The chalk caption \"the only ones left\" is only about 12 px tall and sits at the top left of a half-empty board, so it is easy to miss. It is the scene's key claim. Set it larger (like \"a year ago\" / \"now\" at least), or bring it close to the two blue trays it is about.\n[Area: x 39–56%, y 40–46% of the frame; covers board \"board\", chalk \"t0\", chalk \"t2\"]",
         "at": 1794960337278,
         "by": "Reviewer",
@@ -7953,8 +7929,8 @@
       {
         "id": "mwld1hdod4ua",
         "n": 306,
-        "start": 283.82,
-        "end": 284.87,
+        "start": 284.14,
+        "end": 285.19,
         "text": "[Art director] [style] The five struck-out ghost trays are dashed grey wafers with an inner grid, crossed by a thick white X that spills past each outline and touches its neighbours. The crossing lines on top of the grid are noise at this size. Draw each ghost as a plain dashed outline (no inner grid) with a short X that stays inside it, with a small gap between the five.\n[Area: x 58–75%, y 52–60% of the frame; covers board \"board\", chalk \"t7\", chalk \"bus2\", chalk \"guess2\", chalk \"guess3\", chalk \"guess4\", chalk \"guess5\", chalk \"guess6\", chalk \"guess-x\"]",
         "at": 1794960338749,
         "by": "Reviewer",
@@ -7974,8 +7950,8 @@
       {
         "id": "mwld1ih371fu",
         "n": 307,
-        "start": 296.34,
-        "end": 297.29,
+        "start": 296.66,
+        "end": 297.61,
         "text": "[Art director] [style] The strike through the old \"$449.99\" is a thin, fuzzy, dotted-looking red line that runs along the tops of the digits, starts before the \"$\" and stops before the last \"9\". It reads as a dirty edge, not a strike-out. Draw it solid, a bit thicker, through the middle of the digits and covering the whole price.\n[Area: x 13–30%, y 82–97% of the frame; covers flaptag \"p-switch\", chalk \"old-sw\"]",
         "at": 1794960340167,
         "by": "Reviewer",
@@ -7995,8 +7971,8 @@
       {
         "id": "mwld1jutvm0j",
         "n": 308,
-        "start": 290.27,
-        "end": 291.22,
+        "start": 290.59,
+        "end": 291.54,
         "text": "[Art director] [material] The phone is a flat grey slab with two blue-outlined chips, with no screen, camera or buttons. It lies half on the laptop's keyboard and half on its tag, so it does not read as a phone and does not match the finish of the laptop, the Switch and the Xbox. The tiny \"MEMORY\" print on the laptop is also unreadable. Build the phone as a recognisable object (screen, camera bump, rounded frame), set it clear of the laptop and its own tag, and enlarge or drop the \"MEMORY\" word.\n[Area: x 30–50%, y 38–68% of the frame; covers device \"dev-laptop\", device \"dev-phone\", device \"dev-switch\", flaptag \"p-phone\"]",
         "at": 1794960341957,
         "by": "Reviewer",
@@ -8016,8 +7992,8 @@
       {
         "id": "mwld1kuomxz6",
         "n": 309,
-        "start": 296.34,
-        "end": 297.29,
+        "start": 296.66,
+        "end": 297.61,
         "text": "[Art director] [style] The Nintendo logo is drawn twice in one frame: the large logo card above the Switch, and a small red logo on the desk under the Switch. One thing is drawn two ways. Keep a single logo (the card), and remove the small one.\n[Area: x 23–32%, y 61–66% of the frame; covers device \"dev-switch\", flaptag \"p-switch\"]",
         "at": 1794960343248,
         "by": "Reviewer",
@@ -8037,8 +8013,8 @@
       {
         "id": "mwld1lv15mym",
         "n": 310,
-        "start": 296.34,
-        "end": 297.29,
+        "start": 296.66,
+        "end": 297.61,
         "text": "[Art director] [artifact] A blank cream card sticks out behind the Xbox at the top, left of its body. It looks like a logo card with no logo (the Microsoft logo missing). Either show the logo on it or remove the card until it is needed.\n[Area: x 44–50%, y 14–24% of the frame; covers device \"dev-xbox\"]",
         "at": 1794960344557,
         "by": "Reviewer",
@@ -8058,8 +8034,8 @@
       {
         "id": "mwld1n4f18f0",
         "n": 311,
-        "start": 299.47,
-        "end": 300.42,
+        "start": 299.79,
+        "end": 300.74,
         "text": "[Art director] [layout] In the price-change shot the two flip tags ($499.99, $799.99) sit alone in the upper half. The Switch is cut off along the bottom edge (only its top shows), the Xbox is half out of the frame, and faint ghosts of the old price and \"+$50\" linger on the desk. The tags are far from the things they price and the frame has no clear subject. Keep each tag over its device with the device whole in the frame, and clear the ghost text.\n[Area: x 20–95%, y 15–100% of the frame; covers device \"dev-switch\", device \"dev-xbox\", flaptag \"p-switch\", flaptag \"p-xbox\", chalk \"strike-sw\"]",
         "at": 1794960346191,
         "by": "Reviewer",
@@ -8079,8 +8055,8 @@
       {
         "id": "mwld1o9cl97v",
         "n": 312,
-        "start": 305.54,
-        "end": 305.62,
+        "start": 305.86,
+        "end": 305.94,
         "text": "[Art director] [text] The chart card's small type is crowded. \"2014\" sits right on top of the \"IDC forecast, illustrative\" caption, \"2025\" and \"2026\" nearly touch, and the red \"-1 in 6\" is pressed against the end dot of the line. Give the caption its own line below the axis labels, space the year labels apart, and lift \"-1 in 6\" clear of the dot.\n[Area: x 10–48%, y 55–73% of the frame; covers clipping \"sales\"]",
         "at": 1794960347664,
         "by": "Reviewer",
@@ -8100,8 +8076,8 @@
       {
         "id": "mwld1penjbgx",
         "n": 313,
-        "start": 305.54,
-        "end": 305.62,
+        "start": 305.86,
+        "end": 305.94,
         "text": "[Art director] [colour] The final beat, \"one phone in six, gone\", is the faintest thing in the frame. The phone outlines fade to nearly nothing on the cream and the coral X is a pale pink thin cross, so the payoff has less contrast than the chart. Keep the phones in dark ink, and draw the X in the same strong red as \"-1 in 6\" with a thicker stroke.\n[Area: x 62–90%, y 30–72% of the frame; covers chalk \"phones\"]",
         "at": 1794960349151,
         "by": "Reviewer",
@@ -8121,8 +8097,8 @@
       {
         "id": "mwld1qgcc4xf",
         "n": 314,
-        "start": 302.51,
-        "end": 303.46,
+        "start": 302.83,
+        "end": 303.78,
         "text": "[Art director] [layout] The leader of \"PRICIER PHONES = FEWER SOLD\" starts inside the letters (at the end of \"PHONES\"), so it looks like a stroke through the word. Start the line 10–15 px clear of the last letter, and let the arrow leave the text block from its right side.\n[Area: x 14–37%, y 76–86% of the frame]",
         "at": 1794960350508,
         "by": "Reviewer",
@@ -8877,8 +8853,8 @@
       {
         "id": "mwlda4ou9ou4",
         "n": 350,
-        "start": 221.36,
-        "end": 222.41,
+        "start": 221.44,
+        "end": 222.5,
         "text": "[Staging] [layout] [Staging] The note \"NOT ENOUGH / TRAYS FOR BOTH\" is pressed against the frame's right edge: the box runs to x 100% (8 px) and the text ends about 20 px from the edge. Move the whole note (tray circle, \"?\" and label) left by about 4% of the frame width, so it keeps at least 5% margin and still clears the paper.\n[Area: x 72–100%, y 41–61% of the frame; covers clipping \"filing\", chalk \"cue-tray\", chalk \"cue-q\", note \"cue-note\"]",
         "at": 1794960742206,
         "by": "Reviewer",
@@ -8898,8 +8874,8 @@
       {
         "id": "mwlda5sg2zmh",
         "n": 351,
-        "start": 221.36,
-        "end": 222.41,
+        "start": 221.44,
+        "end": 222.5,
         "text": "[Staging] [layout] [Staging] The little leader tick at the left of \"NOT ENOUGH TRAYS FOR BOTH\" points left at the edge of the Anthropic paper, not at the tray circle the label names (the circle is above the text, to the right). Redraw it so it runs from the label to the circle, or drop it.\n[Area: x 73–79%, y 47–55% of the frame; covers clipping \"filing\", note \"cue-note\"]",
         "at": 1794960743632,
         "by": "Reviewer",
@@ -8919,8 +8895,8 @@
       {
         "id": "mwlda71tzmz8",
         "n": 352,
-        "start": 224.72,
-        "end": 225.76,
+        "start": 224.83,
+        "end": 225.88,
         "text": "[Staging] [layout] [Staging] The three maker cards (Samsung, SK hynix, Micron) are pressed against the frame's right edge: they end at x 99% (about 9 px from the edge). Shift the column left by about 4% of the frame width (the paper's right side can move too), so the cards sit at least 4% inside the frame, as the date tag above them does.\n[Area: x 84–99%, y 27–67% of the frame; covers logocard \"f-samsung\", logocard \"f-hynix\", logocard \"f-micron\"]",
         "at": 1794960745265,
         "by": "Reviewer",
@@ -8940,8 +8916,8 @@
       {
         "id": "mwlda860l5pb",
         "n": 353,
-        "start": 227.96,
-        "end": 229.01,
+        "start": 228.1,
+        "end": 229.16,
         "text": "[Staging] [text] [Staging] \"Cheeky Pint · the podcast\" on the podcast card is under 14 px tall in a 900 px frame, unreadable on a phone, and the card carries only two grey placeholder lines. It stays 8 s on screen. Make the card larger with the title at least 28 px tall, or drop it, since the OpenAI card and Altman's name already say who is speaking.\n[Area: x 7–28%, y 29–47% of the frame; covers clipping \"podcast\"]",
         "at": 1794960746712,
         "by": "Reviewer",
@@ -8961,8 +8937,8 @@
       {
         "id": "mwlda9aahg9m",
         "n": 354,
-        "start": 226.29,
-        "end": 227.34,
+        "start": 226.41,
+        "end": 227.47,
         "text": "[Staging] [artifact] [Staging] Short dark dashes sit under the bottom edge of the \"27 OCT\" tag (and later along the right edge of the podcast card), like stray specks or a broken outline. Remove them, or make the tag's torn edge continuous and light, as on the other tags.\n[Area: x 4–26%, y 21–26% of the frame; covers flaptag \"date\"]",
         "at": 1794960748162,
         "by": "Reviewer",
@@ -8982,8 +8958,8 @@
       {
         "id": "mwldaagx1atl",
         "n": 355,
-        "start": 234.55,
-        "end": 235.6,
+        "start": 234.75,
+        "end": 235.81,
         "text": "[Staging] [layout] [Staging] \"THE QUIET PART, OUT LOUD\" is set against the lower-left corner of the OpenAI logo card: the top of \"PART,\" touches the card's bottom edge. The note floats below the card, away from Altman, whom it is about. Move it down and left about 3% of the frame height so it clears the card, or put it beside the portrait.\n[Area: x 18–45%, y 59–89% of the frame; covers photo \"altman\", logocard \"oai\", note \"loud\"]",
         "at": 1794960749697,
         "by": "Reviewer",
@@ -9003,8 +8979,8 @@
       {
         "id": "mwldabli8gmb",
         "n": 356,
-        "start": 216.46,
-        "end": 217.5,
+        "start": 216.49,
+        "end": 217.54,
         "text": "[Staging] [layout] [Staging] \"NOT ENOUGH FOR BOTH\" runs almost the whole width of the board, with about 15 px between the \"N\" and the board's left edge (measured as pressed against it) and a similar gap on the right. Set it smaller, about 80% of the board width, centred, so the margins are at least 40 px.\n[Area: x 23–77%, y 49–60% of the frame; covers board \"board\", chalk \"short\"]",
         "at": 1794960751158,
         "by": "Reviewer",
@@ -9024,8 +9000,8 @@
       {
         "id": "mwldacs6sy4n",
         "n": 357,
-        "start": 261.06,
-        "end": 262.1,
+        "start": 261.38,
+        "end": 262.42,
         "text": "[Staging] [layout] [Staging] The stack of small blue trays beside the AI rack runs down to 16 px from the board's bottom edge, and its column is crowded against the rack's left side (gap under 10 px), so it reads as stuck to the rack. Shorten or re-space the stack and move it clear of the board's bottom edge and the rack outline.\n[Area: x 79–88%, y 61–88% of the frame; covers board \"board\", chalk \"t1\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"buy-server\", chalk \"rack\", chalk \"line-coral\", chalk \"bus2\"]",
         "at": 1794960752694,
         "by": "Reviewer",
@@ -9045,8 +9021,8 @@
       {
         "id": "mwldadyid7gt",
         "n": 358,
-        "start": 262.72,
-        "end": 263.77,
+        "start": 263.04,
+        "end": 264.09,
         "text": "[Staging] [layout] [Staging] The coin stack (rack-coins) sits on the top right corner of the AI rack, over the rack's outline and the end of the coral line, and is 19 px from the board's right edge. Stand it on a clear spot, or on the rack's top edge with its base on it, and keep it at least 30 px from the board's edge.\n[Area: x 87–94%, y 61–72% of the frame; covers board \"board\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"rack-coins\"]",
         "at": 1794960754218,
         "by": "Reviewer",
@@ -9066,8 +9042,8 @@
       {
         "id": "mwldaf76g5sp",
         "n": 359,
-        "start": 254.38,
-        "end": 255.42,
+        "start": 254.7,
+        "end": 255.74,
         "text": "[Staging] [layout] [Staging] The red \"CLOSED\" stamp lies over the lower right of the \"crucial\" wordmark (55% of the stamp's words sit on the card) and hides the \"al.\" of \"crucial\", so the brand name being closed is partly unreadable. Shift the stamp down and right so it covers only a corner of the logo and \"crucial\" stays readable.\n[Area: x 7–30%, y 33–55% of the frame; covers logocard \"logo-crucial\", stamp \"closed\"]",
         "at": 1794960755826,
         "by": "Reviewer",
@@ -9087,8 +9063,8 @@
       {
         "id": "mwldagawojhs",
         "n": 360,
-        "start": 257.72,
-        "end": 258.77,
+        "start": 258.04,
+        "end": 259.09,
         "text": "[Staging] [text] [Staging] On the \"1996-2025\" tag the last digit \"5\" runs to the tag's right edge (about 4 px of margin), while the left has the ring and a wide gap. Make the tag longer, or the digits tighter, so the text has equal padding of about 15 px at both ends.\n[Area: x 4–31%, y 55–69% of the frame; covers flaptag \"crucial-years\"]",
         "at": 1794960757256,
         "by": "Reviewer",
@@ -9108,8 +9084,8 @@
       {
         "id": "mwldd35a737v",
         "n": 361,
-        "start": 267.78,
-        "end": 268.82,
+        "start": 268.1,
+        "end": 269.14,
         "text": "[Staging] [layout] The five vertical drop lines (drop-phone, drop-laptop, drop-console, drop-car, drop-server) run straight through the \"$$ / $$$ / $$ / $$$$ / $$$\" bid words, at x 41, 45, 50, 54 and 59%, y 71%. The lines cut the dollar signs, and this stays through 7.8 s. Right: end each drop line above the bids (at about y 66%), or shift each bid beside its line so no line crosses a glyph. A stray short tick also shows beside bid1 at 3.2 s; it should not be left over.\n[Area: x 40–62%, y 66–76% of the frame; covers board \"board\", chalk \"buy-laptop\", chalk \"buy-server\", chalk \"bid1\"]",
         "at": 1794960880174,
         "by": "Reviewer",
@@ -9129,8 +9105,8 @@
       {
         "id": "mwldd4b58hgy",
         "n": 362,
-        "start": 266.11,
-        "end": 267.15,
+        "start": 266.43,
+        "end": 267.47,
         "text": "[Staging] [layout] After the device row shrinks, the game controller icon and the car icon overlap each other (the controller's right grip is drawn over the car's rear), and the laptop sits almost against the controller. The five icons should be evenly spaced, one pitch (about 42 px) with a gap between them, each centred under its own drop line. This holds from 1.6 s to the end of the scene.\n[Area: x 47–58%, y 75–84% of the frame; covers board \"board\", chalk \"buy-laptop\", chalk \"buy-server\"]",
         "at": 1794960881681,
         "by": "Reviewer",
@@ -9150,8 +9126,8 @@
       {
         "id": "mwldd5mgbhs3",
         "n": 363,
-        "start": 272.57,
-        "end": 273.61,
+        "start": 272.89,
+        "end": 273.93,
         "text": "[Staging] [artifact] After \"MID-2025\" flips to \"TODAY\", the three spare flap cells to its right keep half-flipped glyph remnants (a struck \"5 2 5\" shape); the measured words list \"A\"/\"-\" and \"0\"/\"8\" printing over each other here. The tag then sits at 7.8 s with garbled cells beside TODAY. The spare cells should flip to blank, or the tag should shrink to five cells, so the row reads only \"TODAY\".\n[Area: x 24–35%, y 62–69% of the frame; covers flaptag \"tag\"]",
         "at": 1794960883384,
         "by": "Reviewer",
@@ -9171,8 +9147,8 @@
       {
         "id": "mwldd6zkqru7",
         "n": 364,
-        "start": 275.8,
-        "end": 276.84,
+        "start": 276.12,
+        "end": 277.16,
         "text": "[Staging] [layout] The dotted yellow arrow that runs up from the AI rack travels along x ~91%, over the small coin stack (rack-coins) and the rack's right edge, so the arrowheads are drawn on top of the coins and the rack. The arrow should rise from clear space beside the coin stack, or start from the top of the stack. Also the coin stack (19 px from the board's right edge) and the tray cluster (t1 is 16 px from the board bottom, with the \"AI\" label beside it) are crowded against the board's edges; move the rack group about 20 px in from the right and bottom.\n[Area: x 88–94%, y 40–80% of the frame; covers board \"board\", chalk \"t9\", chalk \"rack\", chalk \"line-coral\", chalk \"rack-coins\"]",
         "at": 1794960885152,
         "by": "Reviewer",
@@ -9192,8 +9168,8 @@
       {
         "id": "mwldd8a9e8b6",
         "n": 365,
-        "start": 296.34,
-        "end": 297.29,
+        "start": 296.66,
+        "end": 297.61,
         "text": "[Staging] [layout] The red strike-through of the old Switch price \"$449.99\" is stranded at its left end: it shows as a short dash before the \"$\" while the digits are clean. The strike (strike-sw) is not following old-sw as it moves (measured at x 15%, y 90% at 11.3 s). The same happens to \"$649.99\" at 11.3 s (strike-xb is a short dash at the left, x 40–54%). Each strike should cross its whole old price, at mid-height, and travel with it.\n[Area: x 14–28%, y 86–94% of the frame; covers chalk \"old-sw\"]",
         "at": 1794960886833,
         "by": "Reviewer",
@@ -9213,8 +9189,8 @@
       {
         "id": "mwldd9d392vk",
         "n": 366,
-        "start": 296.34,
-        "end": 297.29,
+        "start": 296.66,
+        "end": 297.61,
         "text": "[Staging] [artifact] A blank cream card pokes out from behind the top-left corner of the Xbox, with no logo or word on it (it persists at 11.3 s). It reads as a missing Xbox logo card or a leftover part. Put the Xbox logo on it, as the Nintendo card has, or remove it.\n[Area: x 43–49%, y 15–24% of the frame; covers device \"dev-xbox\"]",
         "at": 1794960888231,
         "by": "Reviewer",
@@ -9234,8 +9210,8 @@
       {
         "id": "mwlddalvnaqv",
         "n": 367,
-        "start": 299.47,
-        "end": 300.42,
+        "start": 299.79,
+        "end": 300.74,
         "text": "[Staging] [layout] At 13 s the \"$499.99\" and \"$799.99\" tags float at the top of the frame, about 40% of the frame's height from the Switch and Xbox they name. The Switch is cut off at the bottom edge and the Xbox is shoved to the bottom right. A price tag should stand beside its device. Keep each tag close to its device through the camera move, or fade the tags out before the camera leaves the devices.\n[Area: x 24–72%, y 17–37% of the frame; covers flaptag \"p-switch\", flaptag \"p-xbox\"]",
         "at": 1794960889843,
         "by": "Reviewer",
@@ -9255,8 +9231,8 @@
       {
         "id": "mwlddbvm1ew3",
         "n": 368,
-        "start": 290.27,
-        "end": 291.22,
+        "start": 290.59,
+        "end": 291.54,
         "text": "[Staging] [layout] The phone lies on top of the laptop's keyboard deck (100% of it covered by the laptop), and the \"$1,1xx\" and \"$799\" tags sit on the laptop's base too. The phone hides the keys and looks like a trackpad cover. The measured overlaps list dev-laptop/dev-phone and the two tags over dev-laptop. Move the phone clear of the laptop, onto the desk, with its \"$799\" tag under it. Keep the laptop tag under the laptop, off the keyboard.\n[Area: x 6–50%, y 38–80% of the frame; covers device \"dev-laptop\", device \"dev-phone\", device \"dev-switch\", flaptag \"p-laptop\", flaptag \"p-phone\"]",
         "at": 1794960891490,
         "by": "Reviewer",
@@ -9276,8 +9252,8 @@
       {
         "id": "mwlddeq88ovk",
         "n": 369,
-        "start": 302.51,
-        "end": 303.46,
+        "start": 302.83,
+        "end": 303.78,
         "text": "[Staging] [layout] The curved arrow from the \"PRICIER PHONES = FEWER SOLD\" note starts inside the last letters of \"PRICIER PHONES\" (x 32%, y 79%), so its tail runs into the \"S\". Start the line clear of the letters, with a gap of about 10 px past the end of the word. The same holds at 17.8 and 19.4 s.\n[Area: x 15–35%, y 77–83% of the frame]",
         "at": 1794960895184,
         "by": "Reviewer",
@@ -9297,8 +9273,8 @@
       {
         "id": "mwlddg6kvzak",
         "n": 370,
-        "start": 304.03,
-        "end": 304.98,
+        "start": 304.35,
+        "end": 305.3,
         "text": "[Staging] [layout] The \"-1 in 6\" label is jammed under the red end of the chart line: its top touches the line and the end dot, and it sits on the plot area with no gap. Move it clear, to the empty plot area above the line or beside the dot, with at least 10 px between its letters and the line. The small \"IDC forecast, illustrative\" credit under the \"2014\" axis label and the tight \"2025 2026\" labels are also crowded together on the card.\n[Area: x 38–47%, y 46–54% of the frame; covers clipping \"sales\"]",
         "at": 1794960897068,
         "by": "Reviewer",
@@ -9318,8 +9294,8 @@
       {
         "id": "mwlddhj5mo4a",
         "n": 371,
-        "start": 288.75,
-        "end": 289.7,
+        "start": 289.07,
+        "end": 290.02,
         "text": "[Staging] [text] The \"MEMORY\" caption on the laptop is under 14 px tall in a 900 px frame, too small to read on a phone, and it is the one word that tells the viewer what the blue chips are. Make it at least 18 px, or enlarge the label so it reads at phone size (holds at 1.7 and 3.3 s).\n[Area: x 9–18%, y 43–48% of the frame; covers device \"dev-laptop\"]",
         "at": 1794960898817,
         "by": "Reviewer",
@@ -9339,8 +9315,8 @@
       {
         "id": "mwlddiyu6alc",
         "n": 372,
-        "start": 291.79,
-        "end": 292.74,
+        "start": 292.11,
+        "end": 293.06,
         "text": "[Staging] [content] The Switch shows the Nintendo logo twice: a large logo card at the top (logo-nintendo, x 39–57%, y 13–24%) and the small logo still printed on the desk just under the console (x 48%, y 59%). The small one sits right above the price tag, in the way. Keep one: remove the small logo when the big card arrives, or drop the card.\n[Area: x 40–58%, y 12–63% of the frame; covers device \"dev-switch\", flaptag \"p-switch\", logocard \"logo-nintendo\"]",
         "at": 1794960900678,
         "by": "Reviewer",
@@ -10038,8 +10014,8 @@
       {
         "id": "mwldly725y0i",
         "n": 405,
-        "start": 239.46,
-        "end": 240.51,
+        "start": 239.7,
+        "end": 240.76,
         "text": "[Motion] [sync] [Motion] The quote highlight runs ahead of the voice through the middle of the quote. At 25.2 s the voice is on \"quite\" but the highlight already reaches \"terrible to ha\"; at 26.7 s the voice is on \"have a bunch\" and the highlight has finished \"have a bunch of\"; at 28.3 s it is ahead on \"DRAM\". Pace the highlight line by line to the words (about 1 line per 2.5 s), so each word is marked as it is said, not after or before.\n[Area: x 19–67%, y 34–79% of the frame; covers photo \"altman\", clipping \"quote\"]",
         "at": 1794961293662,
         "by": "Reviewer",
@@ -10059,8 +10035,8 @@
       {
         "id": "mwldlzu5ttmb",
         "n": 406,
-        "start": 241.03,
-        "end": 242.07,
+        "start": 241.29,
+        "end": 242.34,
         "text": "[Motion] [retention] [Motion] From about 3:46.3 to 3:55.3 (9 s) nothing but the highlight changes: the photo, the quote card, the computer and the RAM bar hold still while the voice reads the quote. Start building the computer/RAM picture during the quote (the RAM bar filling, the \"5%\" drawing on \"used five percent\"), so the drawing moves with the words instead of waiting for the last second.\n[Area: x 68–96%, y 32–76% of the frame; covers chalk \"pc\"]",
         "at": 1794961295789,
         "by": "Reviewer",
@@ -10080,8 +10056,8 @@
       {
         "id": "mwldm1bdugmu",
         "n": 407,
-        "start": 216.46,
-        "end": 217.5,
+        "start": 216.49,
+        "end": 217.54,
         "text": "[Motion] [motion] [Motion] Between 3.2 and 4.3 s the whole chalkboard disappears with hard steps (jumps at 3.48 s on its left edge and 3.74 s on its right), with the \"NOT ENOUGH FOR BOTH\" line still on it. Slide the board away (or fade it over about 0.5 s) as the filing paper comes in, so the viewer sees it leave.\n[Area: x 22–78%, y 7–89% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"bus\"]",
         "at": 1794961297705,
         "by": "Reviewer",
@@ -10102,7 +10078,7 @@
         "id": "mwldm78l761s",
         "n": 408,
         "start": 213.32,
-        "end": 214.37,
+        "end": 214.38,
         "text": "[Motion] [continuity] [Motion] Across the cut from two-windows (3:24.1) the whole built picture is undone within 1.5 s: both windows, the logo cards, the kit, the customers tag and the \"SOLD OUT\" line leave (the \"years\" tag jumps at 0.2 s) and the tray t6 goes back to the row at the top. The viewer sees a reset, not a move. Carry it through a visible move: slide the windows and cards off together over about 0.6 s while t6 travels back up into the row, and let the \"NOT ENOUGH FOR BOTH\" line grow out of that.\n[Area: x 22–100%, y 7–89% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"bus\"]",
         "at": 1794961305381,
         "by": "Reviewer",
@@ -10122,8 +10098,8 @@
       {
         "id": "mwldm8u27guc",
         "n": 409,
-        "start": 223.05,
-        "end": 224.09,
+        "start": 223.14,
+        "end": 224.19,
         "text": "[Motion] [sync] [Motion] The filing highlight does not follow the voice. At 9.5 s the voice says \"may not be able to make\" but the highlight is on \"We depend on SK Hynix, Samsung and\", the makers' names, which were said about 2 s earlier. The key phrase \"may not be able to make enough, fast enough\" is never marked. Mark the makers' names on \"SK Hynix, Samsung and Micron\" (about 7.9–9 s), then move the highlight to \"may not be able to make enough, fast enough\" at 9.5–11.1 s.\n[Area: x 19–71%, y 38–60% of the frame; covers clipping \"filing\"]",
         "at": 1794961307450,
         "by": "Reviewer",
@@ -10143,8 +10119,8 @@
       {
         "id": "mwldmabfzccy",
         "n": 410,
-        "start": 227.96,
-        "end": 229.01,
+        "start": 228.1,
+        "end": 229.16,
         "text": "[Motion] [sync] [Motion] \"OpenAI's\" is said at about 14.0 s, but the screen shows only the date tag and the podcast card; the OpenAI logo and Altman's photo arrive at 15.8 s, about 1.5 s later, on \"Altman\". Bring in the OpenAI logo on \"OpenAI's\" (about 14.0 s) and the photo and name on \"Sam Altman\".\n[Area: x 35–60%, y 26–78% of the frame]",
         "at": 1794961309371,
         "by": "Reviewer",
@@ -10164,8 +10140,8 @@
       {
         "id": "mwldmc8624ad",
         "n": 411,
-        "start": 236.12,
-        "end": 237.16,
+        "start": 236.33,
+        "end": 237.38,
         "text": "[Motion] [motion] [Motion] Between 21.5 and 22.0 s the layout changes in one beat: Altman's photo snaps from the middle to the top-left (jump at 21.88 s, it changes size and crop in one frame) and the quote card appears at once (jump at 22.18 s) while the \"loud\" note, the OpenAI card and the labels vanish. Let the photo travel and shrink to its corner over about 0.5 s, and let the quote card slide or fade in over 0.3–0.5 s while the old labels fade out.\n[Area: x 3–67%, y 18–80% of the frame; covers photo \"altman\", clipping \"quote\"]",
         "at": 1794961311846,
         "by": "Reviewer",
@@ -10185,8 +10161,8 @@
       {
         "id": "mwldmdyqltnq",
         "n": 412,
-        "start": 247.62,
-        "end": 247.7,
+        "start": 247.94,
+        "end": 248.02,
         "text": "[Motion] [sync] [Motion] The last picture change (\"5% IN USE / 95% IDLE\", with the photo and quote card sliding) lands at 33 s, after the voice has said \"five percent\" and ends at 3:56.7, 0.4 s before the cut at 3:57.1. The viewer has about 0.1 s to read the result. Start \"5% IN USE\" on \"five percent\" (about 31 s) and \"95% IDLE\" before the end of the sentence, and hold the finished frame 1.5–2 s before the cut (a pause after the quote, or trim the cut later).\n[Area: x 19–95%, y 11–91% of the frame; covers photo \"altman\", chalk \"pc\", clipping \"quote\"]",
         "at": 1794961314098,
         "by": "Reviewer",
@@ -10206,8 +10182,8 @@
       {
         "id": "mwldmfa4hspo",
         "n": 413,
-        "start": 249.48,
-        "end": 250.53,
+        "start": 249.8,
+        "end": 250.85,
         "text": "[Motion] [motion] [Motion] The chalkboard pops into the frame at 0.96 s (its left edge jumps within one frame while the quote card is still leaving at the bottom). Slide the board in from the side, or fade it up over about 0.5 s, together with the old quote's exit so the swap reads as one move.\n[Area: x 38–94%, y 7–89% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"buy-laptop\"]",
         "at": 1794961315804,
         "by": "Reviewer",
@@ -10227,8 +10203,8 @@
       {
         "id": "mwldmgnub4lx",
         "n": 414,
-        "start": 252.81,
-        "end": 253.85,
+        "start": 253.13,
+        "end": 254.17,
         "text": "[Motion] [sync] [Motion] \"Micron\" is said at about 4.1 s, but nothing shows it: the micron/crucial logo card only appears at about 4.9 s on \"down\", and the \"CLOSED\" stamp lands at 6.4 s. Bring the Micron Crucial card in on \"Micron\" (about 4.1 s) and stamp CLOSED on \"shut down\" / \"Crucial\".\n[Area: x 5–31%, y 30–55% of the frame; covers logocard \"logo-crucial\", stamp \"closed\"]",
         "at": 1794961317594,
         "by": "Reviewer",
@@ -10248,8 +10224,8 @@
       {
         "id": "mwldmi9onbhs",
         "n": 415,
-        "start": 256.05,
-        "end": 257.09,
+        "start": 256.37,
+        "end": 257.41,
         "text": "[Motion] [sync] [Motion] \"twenty-nine years\" is said at about 8.6–9.4 s, but the tag at 8.0 s only shows \"1996\" and fills to \"1996-2025\" at about 9.6 s, after the words. The number said, 29, is never shown. Show \"29 YEARS\" (or flip the tag from 1996 to 2025 so it reads 29 years) as \"twenty-nine\" is said at about 8.6 s.\n[Area: x 4–32%, y 52–72% of the frame; covers kit \"kit\", flaptag \"crucial-years\", stamp \"closed\"]",
         "at": 1794961319676,
         "by": "Reviewer",
@@ -10269,8 +10245,8 @@
       {
         "id": "mwldmjyufkb4",
         "n": 416,
-        "start": 264.29,
-        "end": 264.45,
+        "start": 264.61,
+        "end": 264.77,
         "text": "[Motion] [sync] [Motion] The last change, \"LEFT FOR YOU: 2 OF 10\", finishes at 4:12.1 and the voice ends at 4:12.7, just 0.5 s before the cut, so the result gets about 1.1 s of hold. The label starts at 13.8 s (\"ovens just went\"), before the sentence it answers. Hold the finished frame 1.5–2 s before the cut, either by a pause after \"money was\" or by starting the label a beat later so it lands on \"money was\" and the picture stays still afterwards.\n[Area: x 38–92%, y 33–88% of the frame; covers board \"board\", chalk \"t0\", chalk \"t1\", chalk \"t2\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"buy-laptop\"]",
         "at": 1794961321878,
         "by": "Reviewer",
@@ -10353,8 +10329,8 @@
       {
         "id": "mwmallaszu2q",
         "n": 421,
-        "start": 296.34,
-        "end": 297.29,
+        "start": 296.66,
+        "end": 297.61,
         "text": "[Art director] [layout] The Microsoft card was moved right of the Xbox, but at 9.7 s, on the word \"Microsoft\", it sits on the frame's top edge with its top cut off, and its corner touches the tower. Place it lower (about y 15–25%, as it sits at 11.3 s) and clear of the tower, so it is whole in frame when its name is said, as the Nintendo card is.\n[Area: x 63–84%, y 0–10% of the frame; covers device \"dev-xbox\", logocard \"logo-xbox\"]",
         "at": 1795016704276,
         "by": "Reviewer",
@@ -10366,8 +10342,8 @@
       {
         "id": "mwmarp9vyeyt",
         "n": 422,
-        "start": 272.56,
-        "end": 273.6,
+        "start": 272.88,
+        "end": 273.92,
         "text": "[Staging] [layout] The price tag got wider for \"LATE-2026\" (9 tiles), and its right edge now reaches about x 37%. That leaves only a hair of a gap before the chalkboard's cream frame at x 38% (6.3–7.8 s), so the tag reads as pressed against the board. Move the kit and tag group about 30 px left, or shorten the tag, so at least about 25 px of desk shows between the tag's right edge and the board.\n[Area: x 33–40%, y 56–86% of the frame; covers board \"board\", chalk \"bus2\", flaptag \"tag\"]",
         "at": 1795016989363,
         "by": "Reviewer",
@@ -10431,8 +10407,8 @@
       {
         "id": "mwmbj5xenenc",
         "n": 427,
-        "start": 227.96,
-        "end": 229.01,
+        "start": 228.1,
+        "end": 229.16,
         "text": "[Staging] [layout] On the enlarged podcast card, the tops of \"Cheeky Pint\" sit 2–3 px under the card's top edge (the \"P\" nearly touches it, because the card tilts), while there is wide empty space under \"the podcast\". Centre the two lines on the card, or move them down, so the title has at least 12 px above it. The card shows like this from 14.2 to 20.5 s.\n[Area: x 6–34%, y 34–44% of the frame; covers clipping \"podcast\"]",
         "at": 1795018270658,
         "by": "Reviewer",
@@ -10444,8 +10420,8 @@
       {
         "id": "mwmbj7vyyufr",
         "n": 428,
-        "start": 224.72,
-        "end": 225.76,
+        "start": 224.83,
+        "end": 225.88,
         "text": "[Staging] [layout] The date tag was moved, and the camera's push-in now brings it to about 11 px from the frame's top edge (y 2% at 11.1 s; 4% at 9.5 s). Lower the tag about 3% of the frame height, still pinned on the paper's top right corner, so it keeps at least 5% from the top edge through the push-in, until it slides to the corner at 12 s.\n[Area: x 57–85%, y 0–27% of the frame; covers clipping \"filing\", flaptag \"date\"]",
         "at": 1795018273198,
         "by": "Reviewer",
@@ -10457,8 +10433,8 @@
       {
         "id": "mwmbmmzvg3ex",
         "n": 429,
-        "start": 247.62,
-        "end": 247.7,
+        "start": 247.94,
+        "end": 248.02,
         "text": "[Motion] [motion] New since the exits moved: at 33.0 s the whole ink PC (tower, RAM stick, 24 H dial, IN USE 5% / IDLE THE REST) vanishes in one frame (measured jump). The photo and quote are still on screen and slide off afterwards, so the drawing seems to blink out. Let the PC slide right off the frame, or fade over about 0.4 s, together with the photo and quote exits.\n[Area: x 70–96%, y 33–85% of the frame; covers chalk \"pc\"]",
         "at": 1795018432747,
         "by": "Reviewer",
@@ -10483,8 +10459,8 @@
       {
         "id": "mwmbmroni3p5",
         "n": 431,
-        "start": 252.34,
-        "end": 253.31,
+        "start": 252.66,
+        "end": 253.63,
         "text": "[Motion] [motion] New with the earlier entrance: the Micron/Crucial card comes out from behind the chalkboard's left edge and snaps its rotation at 3.53 s (measured jump, x 38–40%). It reads as crossing through the board, then twitching. Bring it in from the frame's left edge (or fade it up in place) over about 0.6 s, with its rotation eased to rest. It should still be settled by 3.9 s, before \"Micron\".\n[Area: x 5–42%, y 29–53% of the frame; covers board \"board\", chalk \"t0\", logocard \"logo-crucial\"]",
         "at": 1795018438823,
         "by": "Reviewer",
@@ -10496,8 +10472,8 @@
       {
         "id": "mwmbmtpqgald",
         "n": 432,
-        "start": 257.66,
-        "end": 258.63,
+        "start": 257.98,
+        "end": 258.95,
         "text": "[Motion] [motion] The RAM kit steps instead of travelling on \"sent those chips\". At 10.1 s its lower stick shifts in one frame, and at 10.26 s both sticks leap right in one frame (measured jumps, keyed to t5 and t1). By 10.3 s it lies half over the board's left edge, and by 11 s it is gone. Ease the kit along one continuous path to the board over about 0.6 s, then fade or shrink it as the trays leave, with no frame where it jumps.\n[Area: x 10–46%, y 70–88% of the frame; covers board \"board\", kit \"kit\", flaptag \"crucial-years\"]",
         "at": 1795018441454,
         "by": "Reviewer",
@@ -10637,7 +10613,7 @@
         }
       }
     ],
-    "lastNote": 442
+    "lastNote": 443
   },
   "review": {
     "findings": [],

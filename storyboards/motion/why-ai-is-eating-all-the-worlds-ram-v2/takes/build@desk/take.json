@@ -1,7 +1,7 @@
 {
  "$name": "build@desk",
  "scene": "why-not-build",
- "length": 115.586,
+ "length": 116.006,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
@@ -107,8 +107,8 @@
  "clips": {
   "$scenes": [
    {"scene":"why-not-build","at":0,"file":"clips/01-why-not-build.jsonl"},
-   {"scene":"the-scar","at":46.476,"file":"clips/02-the-scar.jsonl"},
-   {"scene":"the-lesson","at":90.771,"file":"clips/03-the-lesson.jsonl"}
+   {"scene":"the-scar","at":46.896,"file":"clips/02-the-scar.jsonl"},
+   {"scene":"the-lesson","at":91.191,"file":"clips/03-the-lesson.jsonl"}
   ]
  },
  "made": {
