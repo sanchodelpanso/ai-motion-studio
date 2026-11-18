@@ -90,7 +90,9 @@ export async function scanParts(board: string, motion: MotionDoc | null, rules: 
     if (only && !only.includes(type.split('/')[0]) && !only.includes(type)) continue;
     const code = await readFile(file, 'utf8').catch(() => ''); if (!code) continue;
     const colours: PartScan['colours'] = [];
-    code.split('\n').forEach((l, i) => { for (const m of l.matchAll(HEX)) {
+    // (a colour built from numbers, rgba(47,191,113,…), is a colour typed too: the scan reads it as its hex)
+    const RGB = /\brgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*[,)]/g, hx = (n: string) => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0');
+    code.split('\n').forEach((l, i) => { for (const m of [...l.matchAll(HEX), ...[...l.matchAll(RGB)].map(r => Object.assign([r[0], `#${hx(r[1])}${hx(r[2])}${hx(r[3])}`], { index: r.index }) as unknown as RegExpMatchArray)]) {
       const hex = m[1].toLowerCase(); let best: string | undefined, d = Infinity;
       for (const [n, v] of names) { const e = deltaE(hex, v); if (e < d) { d = e; best = n; } }
       colours.push({ hex, line: i + 1, ...(best && { nearest: best, d: Math.round(d * 10) / 10 }) });

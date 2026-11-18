@@ -644,7 +644,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
   const ru = /^\/api\/storyboards\/([^/]+)\/motion\/rules(?:\?(.*))?$/.exec(url);
   if (ru) {
     if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' });
-    const board = decodeURIComponent(ru[1]), q = new URLSearchParams(ru[2] ?? ''), unknown = [...q.keys()].filter(k => k !== 'types');
+    const board = decodeURIComponent(ru[1]), q = new URL(req.url ?? url, 'http://localhost').searchParams, unknown = [...q.keys()].filter(k => k !== 'types');
     if (unknown.length) return reply(res, 400, { error: `?types=<type>,<type>: the parts to scan (left out, every part); not ${unknown.map(k => `?${k}=`).join(', ')}.` });
     const motion = await readMotion(board), rules = await readRules(board), types = q.get('types')?.split(',').filter(Boolean);
     const scan = scanText(await scanParts(board, motion, rules, types), types ? 80 : 30);
