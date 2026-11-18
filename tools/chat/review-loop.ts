@@ -33,6 +33,8 @@ const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…`
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 /** The most moments the reviewer is pointed at in one scene, and the most halfway through a change. */
 const MOMENTS = 6, CHANGES = 4;
+/** The most comments the fixer is given in one answer. */
+const FIX_BATCH = 8;
 
 /** The reviewer's comments of this loop: on its scenes, written since it started. */
 export function loopNotes(doc: StoryboardDoc, loop: Pick<ChatLoop, 'scenes' | 'started'>): EditNote[] {
@@ -692,12 +694,21 @@ export async function runLoop(board: string, chat: string, signal: AbortSignal, 
       // nothing this round's fixer may take, and specialists still to come: they review in the next round
       if (!fixable.length) continue;
       loop = (await setLoop({ step: 'fix' })).loop!;
-      // what holds across every scene is fixed first, once, then each part's own
+      // what holds across every scene is fixed first, once, then each part's own; a part's comments in batches of
+      // FIX_BATCH (2026-11-18: reviewers that watch closely leave 35–70 on a chapter, too many to fix well in one
+      // answer), how a thing is drawn first (one fix at the source can settle several), then what the scene explains,
+      // then the rest, scene by scene; each batch read again after the one before, which may have settled some
       for (const g of parts) {
-        const now = await readStoryboard(board), mine = loopNotes(now, loop).filter(n => !n.done && !forCreator(n) && inGroup(now, g, n) && !spent(ownerOf(n, specs), round));
-        if (!mine.length) continue;
-        loop = (await setLoop({ on: g.label })).loop!;
-        await ask('fixer', fixTask(now, await readMotion(board).catch(() => null), loop, mine, g));
+        const tried = new Set<string>();
+        for (let k = 0; ; k++) {
+          const now = await readStoryboard(board), open: EditNote[] = loopNotes(now, loop).filter(n => !n.done && !n.declined && !forCreator(n) && inGroup(now, g, n) && !spent(ownerOf(n, specs), round) && !tried.has(n.id));
+          if (!open.length) break;
+          const first = (n: EditNote) => { const s = ownerOf(n, specs); return s === 'art' ? 0 : s === 'teacher' ? 1 : s === 'staging' ? 2 : 3; };
+          const batch = [...open].sort((a, b) => first(a) - first(b) || a.start - b.start).slice(0, FIX_BATCH);
+          batch.forEach(n => tried.add(n.id));
+          loop = (await setLoop({ on: `${g.label}${open.length > FIX_BATCH || k ? `, comments ${k * FIX_BATCH + 1}–${k * FIX_BATCH + batch.length}` : ''}` })).loop!;
+          await ask('fixer', fixTask(now, await readMotion(board).catch(() => null), loop, batch, g));
+        }
       }
     }
   } catch (e) {
