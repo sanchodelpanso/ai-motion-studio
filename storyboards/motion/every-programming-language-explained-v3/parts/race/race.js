@@ -6,7 +6,7 @@ function build(p) {
   const draw = (c, cw, cd, s) => {
     c.fillStyle = P.card; rr(c, 0, 0, cw, cd, 3); c.fill();
     txt(c, 'COUNT TO 1,000,000', 6, 10, 6, { font: 'cond', weight: 800, col: P.inkSoft, track: .08 });
-    const x0 = 34, L = cw - x0 - 8, lane = (y, k, col) => { c.fillStyle = '#e8e3d8'; c.fillRect(x0, y, L, 11); c.fillStyle = col; c.fillRect(x0, y, L * k, 11); };
+    const x0 = 34, L = cw - x0 - 8, lane = (y, k, col) => { c.fillStyle = P.paper; c.fillRect(x0, y, L, 11); c.fillStyle = col; c.fillRect(x0, y, L * k, 11); };
     logo(c, 'c-logo-2', 6, 17, 22, 16); lane(19, Math.min(1, s.run * 8), P.ink);
     logo(c, 'python-logo', 6, 38, 22, 16);
     const py = s.ride > 0 ? .02 + (.96 - .02) * s.ride : .02 * s.run;

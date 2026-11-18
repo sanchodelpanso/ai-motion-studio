@@ -22,7 +22,7 @@ function build(p) {
       const a = Math.max(0, Math.min(1, shown - i)); if (a <= 0) return;
       const [x, y] = [lerp(loose[i][0], spec(i)[0]), lerp(loose[i][1], spec(i)[1])];
       c.globalAlpha = a;
-      if (k < .5) { c.fillStyle = '#fbf9f4'; rr(c, x - 3, y - 8, 84, 12, 2); c.fill(); c.strokeStyle = name === 'likes' ? P.signal : P.inkSoft; c.lineWidth = .5; rr(c, x - 3, y - 8, 84, 12, 2); c.stroke(); }
+      if (k < .5) { c.fillStyle = P.card; rr(c, x - 3, y - 8, 84, 12, 2); c.fill(); c.strokeStyle = name === 'likes' ? P.signal : P.inkSoft; c.lineWidth = .5; rr(c, x - 3, y - 8, 84, 12, 2); c.stroke(); }
       txt(c, name, x, y, 7.4, { font: 'mono', weight: 600, col: name === 'likes' ? P.signal : P.ink });
       txt(c, val, x + 78 + k * 46, y, name === 'likes' ? 8 : 6.6, { font: 'mono', weight: name === 'likes' ? 700 : 600, col: name === 'likes' ? P.signal : P.ink, align: 'right', max: 44 });
       c.globalAlpha = 1;

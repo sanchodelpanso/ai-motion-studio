@@ -1,7 +1,7 @@
 // A shader card (chapter 10, scene 38 "you write the math for one pixel … no loop at all"): a white code card, SHADER ·
 // METAL / CUDA at its head, four lines of code for one pixel in large mono, NO LOOP struck under them.
 // on 0 → 1 the card slides in from the left; lines 0 → 4 the lines appear in turn; none 0 → 1 NO LOOP, struck.
-const __scdK = { CARD: '#ffffff', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', ORA: '#ff6a3d', RED: '#e0343f' };
+const __scdK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong };
 const __scdL = ['fn pixel(p) {', '  let d = dist(p, thumb);', '  return d < r ? ORANGE : WHITE;', '}'];
 function __scdC(v) { return Math.max(0, Math.min(1, v)); }
 function __scdE(k) { const t = __scdC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

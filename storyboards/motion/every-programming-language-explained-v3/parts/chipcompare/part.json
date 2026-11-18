@@ -1,7 +1,7 @@
 {
  "$name": "chipcompare",
  "code": {"file":"parts/chipcompare/chipcompare.js"},
- "made": {"by":"hand","at":1794437955254},
+ "made": {"by":"hand","at":1794963665108},
  "about": "Two chip families side by side as a flat comparison table: two logos and captions, one word, two rows of cells that do not match; the phone's rows slide across and read as noise.",
  "size": [150,86],
  "params": {

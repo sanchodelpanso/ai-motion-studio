@@ -11,7 +11,7 @@
 // tick beside the like's locker; xa, xb 0 → 1 the red cross beside 0x406–0x407, 0x10–0x11.
 // (scene 22) wait 0 → 1 a grey WAIT bar comes down and lies over the memory's PROGRAM rows (your program paused while the
 // collector walks); 1 → 2 it lifts off and goes (prog: [x, z, w, d] of the PROGRAM rows from the node).
-const __gcK = { LT: '#e6e8ec', LTS: '#8a9098', GRN: '#2fbf71', RED: '#e0343f', LED: '#ff6a3d', CAR: '#2b2d31', CARS: '#1b1c1f' };
+const __gcK = { LT: P.memoryInk, LTS: '#8a9098', GRN: P.right, RED: P.wrong, LED: P.signal, CAR: P.ink, CARS: P.board };
 const __gcLEN = 346, __gcZ0 = -4, __gcSTOP = [372 - 30, 230, 128, 34];
 function __gcC(v) { return Math.max(0, Math.min(1, v)); }
 function __gcE(k) { const t = __gcC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

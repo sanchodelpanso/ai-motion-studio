@@ -9,7 +9,7 @@
 // line from line 0; blocked 0 → 1 a blue line from line 1 reaches out and stops short, a red cross where it stops.
 // mark: a line underlined red, SECOND WRITER beside it (-1 none); errs 0 → n the error messages (errors: [text, …])
 // appear under the code in red, one by one; fixed 0 → n they turn green, one by one.
-const __rcK = { CARD: '#f4efe4', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', ORA: '#ff6a3d', BLU: '#3d7bff', RED: '#e0343f', GRN: '#2fa266' };
+const __rcK = { CARD: P.paperHi, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, BLU: '#3d7bff', RED: P.wrong, GRN: P.right };
 const __rcW = 360, __rcD = 270, __rcL0 = 46, __rcLP = 31, __rcLX = 20, __rcLS = 17;
 const __rcV = new THREE.Vector3(), __rcY = new THREE.Vector3(0, 1, 0), __rcS = new THREE.Vector3();
 function __rcC(v) { return Math.max(0, Math.min(1, v)); }
@@ -38,7 +38,7 @@ function __rcDraw(c, W, H, s) {
   // the OWNER tag at the end of its line, sliding down to the brace line as the block ends
   if ((s.own || 0) > .01 && (s.tagA ?? 1) > .01) { const ln = lines[s.ownLine] || '', y0 = __rcL0 + s.ownLine * __rcLP, y1 = bi >= 0 ? __rcL0 + bi * __rcLP : y0, y = y0 + (y1 - y0) * (s.tagY || 0);
     const x = Math.min(W - 84, __rcLX + ln.length * cw + 12);
-    c.save(); c.globalAlpha = __rcC(s.own * 2) * (s.tagA ?? 1); c.fillStyle = __rcK.ORA; rr(c, x, y - 11, 66, 22, 5); c.fill(); txt(c, 'OWNER', x + 33, y + 1, 12, { font: 'cond', weight: 800, col: '#fff', align: 'center', base: 'middle', track: .12 }); c.restore(); }
+    c.save(); c.globalAlpha = __rcC(s.own * 2) * (s.tagA ?? 1); c.fillStyle = __rcK.ORA; rr(c, x, y - 11, 66, 22, 5); c.fill(); txt(c, 'OWNER', x + 33, y + 1, 12, { font: 'cond', weight: 800, col: P.crease, align: 'center', base: 'middle', track: .12 }); c.restore(); }
   // the error messages under the code: red as they come, green once fixed
   (s.errors || []).forEach((e, i) => { const a = __rcC((s.errs || 0) - i); if (a <= .01) return; const ok = __rcC((s.fixed || 0) - i) > .5, y = H - 66 + i * 26;
     c.save(); c.globalAlpha = a; txt(c, ok ? '✓ ' + e.replace(/^error:/, 'fixed:') : '✗ ' + e, __rcLX, y, 13, { font: 'mono', weight: 600, col: ok ? __rcK.GRN : __rcK.RED, base: 'middle' }); c.restore(); });

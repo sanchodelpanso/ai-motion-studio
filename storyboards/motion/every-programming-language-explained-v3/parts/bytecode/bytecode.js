@@ -7,7 +7,7 @@
 // their places (the second a little after); wire 0 → 1 the traces draw out; ride 0 → 1 a signal runs along both traces and
 // the tiles land in each runtime's slots; turn 0 → 1 each runtime's cells fill (its own chip's pattern), then 42 and its
 // tick, green.
-const __bcK = { LT: '#e6e8ec', LTS: '#c4c9d0', LED: '#ff6a3d', GRN: '#2fbf71', PAPER: '#e0dfdb', TAPE: '#2a2c30', ON: '#2c54c6', OFF: '#060607', TILE: '#efe9dc', TILES: '#cfc6b2', INK: '#26282c' };
+const __bcK = { LT: P.memoryInk, LTS: P.core, LED: P.signal, GRN: P.right, PAPER: '#e0dfdb', TAPE: P.ink, ON: P.blue, OFF: '#060607', TILE: P.paper, TILES: '#cfc6b2', INK: P.ink };
 const __bcWORDS = ['iload', 'iadd', 'istore'];
 const __bcRW = 260, __bcRD = 150, __bcPW = 236, __bcPD = 130;
 // each runtime's chip: its name and its cells for the same tiles
@@ -50,7 +50,7 @@ function __bcLight(R, k, fade) {
 // a tape in a slot: a value sliding in from above, white while live
 function __bcTape(c, W, H, s) {
   s = s || {}; const r = Math.min(W, H) * .2, k = s.k ?? 1, lv = s.live ?? 1;
-  const face = s.grn > .01 ? __bcMix(__bcMix(__bcK.TAPE, __bcK.PAPER, lv), '#d9f2e3', s.grn) : __bcMix(__bcK.TAPE, __bcK.PAPER, lv), col = s.grn > .5 ? '#13703f' : __bcMix('#8a9098', '#1c1d20', lv);
+  const face = s.grn > .01 ? __bcMix(__bcMix(__bcK.TAPE, __bcK.PAPER, lv), '#d9f2e3', s.grn) : __bcMix(__bcK.TAPE, __bcK.PAPER, lv), col = s.grn > .5 ? '#13703f' : __bcMix('#8a9098', P.board, lv);
   c.save(); rr(c, 0, 0, W, H, r); c.fillStyle = face; c.fill(); c.clip();
   const put = (v, dy) => { if (v) txt(c, v, W / 2, H / 2 + 1 + dy, s.size ?? H * .55, { font: s.font || 'mono', weight: 600, col, align: 'center', base: 'middle' }); };
   if (k >= 1) put(s.v, 0); else if (k > 0) { const e = k * k * (3 - 2 * k); put(s.v, H * e - H); }
@@ -71,20 +71,20 @@ function build(p) {
   const docks = (Array.isArray(p.docks) && p.docks.length === 2 ? p.docks : [[730, 120], [1470, 120]]).map(q => q.map(Number));
   // the tiles at the compiler's corner: uniform, a word on each face
   U.tiles = __bcWORDS.map((w, i) => { const t = new THREE.Group(); const b = rbox(40, 12, 40, __bcK.TILE, { r: 4, side: __bcK.TILES }); t.add(b); const f = ink(36, 36, __bcTileDraw(w), { ppu: 12, state: 1 }); f.position.y = 12.1; t.add(f); t.position.set(i * 48, 0, 0); g.add(t); return t; });
-  U.trayPrint = ink(160, 26, (c, W, H) => txt(c, 'BYTECODE', 2, H / 2, 13, { font: 'cond', weight: 800, col: '#6f695d', base: 'middle', track: .18 }), { ppu: 8, state: 1 }); U.trayPrint.position.set(48, .05, -38); U.trayPrint.material.depthWrite = false; g.add(U.trayPrint);
+  U.trayPrint = ink(160, 26, (c, W, H) => txt(c, 'BYTECODE', 2, H / 2, 13, { font: 'cond', weight: 800, col: P.inkSoft, base: 'middle', track: .18 }), { ppu: 8, state: 1 }); U.trayPrint.position.set(48, .05, -38); U.trayPrint.material.depthWrite = false; g.add(U.trayPrint);
   // the runtimes: a small board each, slots for the three tiles, a row of eight cells, 42
   U.runs = docks.map(([dx, dz], r) => {
     const R = new THREE.Group(); R.position.set(dx, 0, dz); g.add(R);
     const body = new THREE.Group(); R.add(body);
     body.add(pcbBoard(__bcRW, 8, __bcRD, { r: 9, tile: 180, notches: [[60, 1, 6]] }));
     const pockets = [...[0, 1, 2].map(i => ({ key: 's' + i, x: 12 + i * 70, y: 26, w: 64, h: 28, r: 6 })), { key: 'out', x: 166, y: 74, w: 56, h: 30, r: 6 }];
-    const panel = pocketBox(__bcPW, 10, __bcPD, '#232428', { r: 6, side: '#18191b', depth: 4, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
+    const panel = pocketBox(__bcPW, 10, __bcPD, P.ink, { r: 6, side: P.boardSide, depth: 4, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
     const pk = {}; for (const q of pockets) pk[q.key] = pocketInk(panel, q, __bcTape, { gap: 3 });
     const top = ink(__bcPW - 4, __bcPD - 4, __bcRunTop(__bcCHIP[r].name), { ppu: 8, lit: false, state: {} }); top.position.y = 8 + 10 + .2; top.material.depthWrite = false; body.add(top);
     const cellG = __shared('kcell', () => rbox(14, 4, 14, '#060607', { r: 2, bevel: .6 }).geometry);
     const cells = [...__bcCHIP[r].bits].map((b, j) => { const m = new THREE.Mesh(cellG, mat(b === '1' ? __bcK.ON : __bcK.OFF)); m.position.set(-__bcPW / 2 + 22 + j * 18, 18.4, -__bcPD / 2 + 2 + 89); m.visible = false; body.add(m); return m; });
     // (chapter 6) off: a dark strike laid across the board, its panel dimmed
-    const strike = rbox(__bcRW + 40, 3, 16, '#1a1b1e', { r: 1.5, side: '#101113' }); strike.position.set(0, 21, 0); strike.rotation.y = -.42; strike.visible = false; body.add(strike);
+    const strike = rbox(__bcRW + 40, 3, 16, P.board, { r: 1.5, side: P.boardSide }); strike.position.set(0, 21, 0); strike.rotation.y = -.42; strike.visible = false; body.add(strike);
     return { R, body, pk, top, cells, strike };
   });
   // the traces: from beside the tiles along the paper to each runtime's near edge

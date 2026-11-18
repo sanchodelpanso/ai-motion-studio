@@ -3,7 +3,7 @@
 // light (the one a line of code calls).
 // params: libs [[name, logo], …]. channels: on 0 → 1 the shelf slides in; n 0 → N crates land in turn; count 0 → 1 the
 // number at the end; hi (the lit crate, -1 none).
-const __shK = { SHELF: '#2b2d31', SHELFS: '#1b1c1f', WOOD: '#c79b68', WOODS: '#94703f', INK: '#26282c', SOFT: '#6b6f74', ORA: '#ff6a3d', LID: '#f4efe4' };
+const __shK = { SHELF: P.ink, SHELFS: P.board, WOOD: '#c79b68', WOODS: '#94703f', INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, LID: P.paperHi };
 function __shC(v) { return Math.max(0, Math.min(1, v)); }
 function __shE(k) { const t = __shC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {

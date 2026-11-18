@@ -4,7 +4,7 @@
 // count changes, the old number rolls up out of the window and the new one rolls in.
 // on 0 → 1 the clip comes down onto the edge and snaps shut (a small dip and settle, never popping in); count: the number
 // shown (whole numbers; between two the roll).
-const __tyK = { BODY: '#2b2d31', BODYS: '#1b1c1f', JAW: '#c9ccd1', JAWS: '#9da1a8', WIN: '#f6f4ee', INK: '#26282c' };
+const __tyK = { BODY: P.ink, BODYS: P.board, JAW: P.core, JAWS: P.memorySide, WIN: P.card, INK: P.ink };
 const __tyW = 64, __tyD = 50, __tyH = 14;
 function __tyC(v) { return Math.max(0, Math.min(1, v)); }
 function __tyE(k) { const t = __tyC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

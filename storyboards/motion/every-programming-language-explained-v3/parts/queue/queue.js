@@ -15,7 +15,7 @@ function build(p) {
     const list = tasks.slice(Math.floor(s.done)).filter((t, i) => !(s.away && t === 'TAP')); if (s.back && !s.ok) list.push('DONE');
     list.slice(-5).forEach((t, i) => {
       const x = 44 + i * 21, hot = t === 'TAP' || t === 'DONE';
-      c.fillStyle = t === 'DONE' ? P.rightSoft : hot ? P.signalSoft : '#ece8de'; rr(c, x, 24, 19, 16, 2); c.fill();
+      c.fillStyle = t === 'DONE' ? P.rightSoft : hot ? P.signalSoft : P.paper; rr(c, x, 24, 19, 16, 2); c.fill();
       c.strokeStyle = t === 'DONE' ? P.right : hot ? P.signal : P.inkSoft; c.lineWidth = .6; rr(c, x, 24, 19, 16, 2); c.stroke();
       txt(c, t, x + 9.5, 34.4, 4.2, { font: 'cond', weight: 800, col: t === 'DONE' ? P.right : hot ? P.signal : P.ink, align: 'center', max: 17 });
     });

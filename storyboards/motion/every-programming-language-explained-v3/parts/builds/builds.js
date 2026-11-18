@@ -2,7 +2,7 @@
 // BUILD 1 ✗ and its error code, BUILD 2 ✗, BUILD 3 ✗, then each error fixed (its mark turns to a green tick), BUILD 4 ✓
 // PASSED. params: rows [[label, code], …] (the failed builds' errors). channels: n 0 → N+1 rows appear in turn (the last
 // is the pass); fixed 0 → N the failed rows turn green in turn.
-const __bdK = { CARD: '#ffffff', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6f695d', RED: '#e0343f', GRN: '#2fa266' };
+const __bdK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, RED: P.wrong, GRN: P.right };
 function build(p) {
   const g = new THREE.Group(), U = {}, rows = Array.isArray(p.rows) && p.rows.length ? p.rows : [['E0382', 'use of moved value'], ['E0499', 'two mutable borrows'], ['E0597', 'does not live long enough']];
   U.rows = rows; const H = 44 * (rows.length + 1) + 20;

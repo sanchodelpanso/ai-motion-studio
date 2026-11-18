@@ -7,7 +7,7 @@
 // → IN → the table's ADD row → out. rise 0 → 1 it grows up in place; read 0 → 1 the line rides in from the edge and
 // IN's tape slides to it; look 0 → 1 it rides from IN into the table and the word's row rings; out 0 → 1 the row's cells
 // ride out along the trace to its end (the memory shows them landing: memcore w01). Each lit path fades as its ride lands.
-const __aK = { LT: '#e6e8ec', DIM: '#b9bec6', ON: '#2c54c6', OFFP: '#4e4e4e', LED: '#ff6a3d', GOLD: '#c9a24e' };
+const __aK = { LT: P.memoryInk, DIM: '#b9bec6', ON: P.blue, OFFP: '#4e4e4e', LED: P.signal, GOLD: P.pad };
 const __aOPC = [['10', 'LOAD'], ['11', 'ADD'], ['01', 'STORE'], ['00', 'JUMP']];
 const __aZ = -15, __aTOP = 20.1;
 function __aC(v) { return Math.max(0, Math.min(1, v)); }
@@ -61,7 +61,7 @@ function build(p) {
   const body = new THREE.Group(); g.add(body); U.body = body;
   const board = pcbBoard(320, 8, 180, { r: 10, tile: 200, notches: [[90, 1, 7]] }); board.position.x = -10; body.add(board);
   const pockets = [{ key: 'in', x: 13, y: 43, w: 104, h: 40, r: 8 }, { key: 'tab', x: 141, y: 16, w: 128, h: 124, r: 8 }];
-  const panel = pocketBox(290, 12, 160, '#232428', { r: 6, side: '#18191b', depth: 5, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
+  const panel = pocketBox(290, 12, 160, P.ink, { r: 6, side: P.boardSide, depth: 5, inset: 2, pockets }); panel.position.y = 8; body.add(panel);
   U.in = pocketInk(panel, pockets[0], tapeDraw, { gap: 3 });
   U.tab = pocketInk(panel, pockets[1], __aTab, { gap: 0 });
   const top = ink(286, 156, (c) => {
@@ -70,7 +70,7 @@ function build(p) {
   }, { ppu: 8, lit: false, state: 1 });
   top.position.y = 8 + 12 + .2; top.material.depthWrite = false; body.add(top);
   // the reading edge: a gold contact strip along the board's left edge, where the sheet lies against it
-  { const bar = rbox(10, 2.4, 72, '#121315', { r: 1.5 }); bar.position.set(-163, 8, __aZ); body.add(bar);
+  { const bar = rbox(10, 2.4, 72, P.boardSide, { r: 1.5 }); bar.position.set(-163, 8, __aZ); body.add(bar);
     const st = box(4, .6, 66, __aK.GOLD); st.material = pinMat(); st.position.set(-163, 10.4, __aZ); body.add(st); }
   const pIn = [[-163, 10.9, __aZ], [-146, 8.6, __aZ], [-145.6, 8.6, __aZ], [-145.6, __aTOP, __aZ], [-130, __aTOP, __aZ]];
   const pTab = [[-26, __aTOP, __aZ], [-2, __aTOP, __aZ]];

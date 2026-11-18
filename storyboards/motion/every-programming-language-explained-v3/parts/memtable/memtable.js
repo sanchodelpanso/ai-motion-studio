@@ -33,7 +33,7 @@ function build(p) {
       const inBlock = blocks.some(([f, n, , t]) => t && i >= f && i < f + n); txt(c, r[0], 50, y + RH * .68, RH * (inBlock ? .46 : .34), { font: 'mono', weight: inBlock ? 600 : 400, col: inBlock ? P.ink : P.inkSoft });
       const red = s.bad === i; for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (red ? P.wrong : P.ink) : '#dcd9d1'; rr(c, CX + k * CS, y + RH * .17, RH * .66, RH * .66, .8); c.fill(); }
       txt(c, val, w - 6, y + RH * .74, RH * .62, { font: 'sans', weight: 700, col: red ? P.wrong : P.ink, align: 'right' });
-      c.fillStyle = '#e6e2d9'; c.fillRect(48, y + RH - .15, w - 50, .3);
+      c.fillStyle = P.paper; c.fillRect(48, y + RH - .15, w - 50, .3);
     });
     for (const [row, col] of [[s.hot, P.signal], [s.bad, P.wrong]]) if (row >= 0) { c.strokeStyle = col; c.lineWidth = 1.3; rr(c, 48.5, head + row * RH + .5, w - 51, RH - 1, 1.5); c.stroke(); }
   };

@@ -4,14 +4,14 @@
 // when the function returns the page tears off and slides away out of the frame, its values with it.
 // params: slots [[name, value], …].
 // page 0 → 1 a fresh page lands; fill 0 → n values written, in order; tear 0 → 1 the page tears off and slides away.
-const __spK = { PAD: '#f3eee3', PADS: '#d9d1c1', BIND: '#2b2d31', LT: '#e6e8ec', INK: '#26282c', SOFT: '#6b6f74', BOX: '#ffffff', ORA: '#ff6a3d' };
+const __spK = { PAD: P.paperHi, PADS: P.paperEdge, BIND: P.ink, LT: P.memoryInk, INK: P.ink, SOFT: P.inkSoft, BOX: P.crease, ORA: P.signal };
 const __spW = 190, __spD = 220;
 function __spC(v) { return Math.max(0, Math.min(1, v)); }
 function __spE(k) { const t = __spC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function build(p) {
   const g = new THREE.Group(), U = {}, slots = (Array.isArray(p.slots) && p.slots.length ? p.slots : [['count', '42']]).map(s => s.map(String));
   g.add(rbox(__spW, 10, __spD, __spK.PAD, { r: 3, side: __spK.PADS }));
-  const bind = rbox(__spW + 6, 14, 30, __spK.BIND, { r: 4, side: '#1b1c1f' }); bind.position.z = -__spD / 2 + 12; g.add(bind);
+  const bind = rbox(__spW + 6, 14, 30, __spK.BIND, { r: 4, side: P.board }); bind.position.z = -__spD / 2 + 12; g.add(bind);
   const bt = ink(__spW, 26, (c, W, H) => txt(c, 'SCRATCHPAD', W / 2, H / 2 + 1, 13, { font: 'cond', weight: 800, col: __spK.LT, align: 'center', base: 'middle', track: .24 }), { ppu: 8, lit: false, state: 1 });
   bt.position.set(0, 14.2, -__spD / 2 + 12); bt.material.depthWrite = false; g.add(bt);
   // the page: slots of name and box
@@ -21,7 +21,7 @@ function build(p) {
       txt(c, name, 14, y, 15, { font: 'mono', weight: 600, col: __spK.SOFT, base: 'middle' });
       c.fillStyle = __spK.BOX; c.strokeStyle = 'rgba(38,40,44,.5)'; c.lineWidth = 1.4; c.beginPath(); c.roundRect(14, y + 10, W - 28, 30, 5); c.fill(); c.stroke();
       const k = __spC((s.fill || 0) - i); if (k > .01) { c.save(); c.globalAlpha = k; txt(c, val, W / 2, y + 26, 20, { font: 'mono', weight: 700, col: __spK.INK, align: 'center', base: 'middle' }); c.restore(); } });
-  }, { t: .8, col: '#ffffff', side: '#e2dccf', r: 2, ppu: 8, state: {} });
+  }, { t: .8, col: P.crease, side: '#e2dccf', r: 2, ppu: 8, state: {} });
   U.page.add(pg); U.print = pg.userData.print; U.page.position.set(0, 10.2, 14);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); bt.castShadow = false;
   g.userData = U;

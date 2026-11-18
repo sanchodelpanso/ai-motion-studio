@@ -1,7 +1,7 @@
 {
  "$name": "compiler",
  "code": {"file":"parts/compiler/compiler.js"},
- "made": {"by":"hand","at":1794480480435},
+ "made": {"by":"hand","at":1794963667776},
  "about": "The compiler (chapter 3, C), in the video's black PCB kit like the assembler and the CPUs, standing behind the memory and the processors for the rest of the video. The C card lies against its left (reading) edge: a paper card with lines of C typed in DM Mono and the C logo. Its panel has pockets: a TREE (= at the root, likes and + below, likes and 1 below +) the line breaks into, piece by piece down lit branches; STEPS (LOAD R1 0x0D, ADD R1 1, STORE R1 0x0D); two banks of raised cells, X86 and ARM, three rows of eight. Two gold exits on the paper: ARM down to the memory's far edge, X86 behind the CPUs to the other family's processor.",
  "size": [1030,220],
  "params": {

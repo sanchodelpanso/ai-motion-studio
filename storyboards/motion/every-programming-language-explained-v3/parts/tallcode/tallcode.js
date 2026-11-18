@@ -1,6 +1,6 @@
 // Thirty lines of C (2026-11-16 rebuild, chapter 9): a tall white card, C's tab, its lines small and scrolling up as it
 // is read; 30 LINES at its foot. channels: on 0 → 1 slides in; scroll 0 → 1 the lines scroll by; dim 0 → 1 greys back.
-const __tcK = { CARD: '#ffffff', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', TAB: '#f4efe4' };
+const __tcK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, TAB: P.paperHi };
 const __tcL = ['#include <stdio.h>', '#include <stdlib.h>', '#include <string.h>', '', 'typedef struct {', '    char video[64];', '    int count;', '} Row;', '', 'int main(void) {', '    FILE *f = fopen("likes.csv", "r");', '    if (!f) return 1;', '    Row rows[1024];', '    int n = 0;', '    char line[256];', '    while (fgets(line, sizeof line, f)) {', '        char *v = strtok(line, ",");', '        int found = 0;', '        for (int i = 0; i < n; i++) {', '            if (strcmp(rows[i].video, v) == 0) {', '                rows[i].count++;', '                found = 1; break;', '            }', '        }', '        if (!found) {', '            strcpy(rows[n].video, v);', '            rows[n++].count = 1;', '        }', '    }', '    /* …and now draw a chart */', '}'];
 function __tcC(v) { return Math.max(0, Math.min(1, v)); }
 function build(p) {

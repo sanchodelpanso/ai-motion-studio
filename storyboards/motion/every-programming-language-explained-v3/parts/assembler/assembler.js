@@ -10,7 +10,7 @@ function build(p) {
     c.fillStyle = P.card; rr(c, 0, 0, cw, cd, 3); c.fill(); c.strokeStyle = P.ink; c.lineWidth = .8; rr(c, .5, .5, cw - 1, cd - 1, 3); c.stroke();
     txt(c, 'ASSEMBLER', cw / 2, 8.6, 6.4, { font: 'cond', weight: 800, col: P.ink, align: 'center', track: .1 });
     // the slot, with the word sliding in
-    c.fillStyle = '#e9e5db'; c.fillRect(3, 22, 22, 12); c.strokeStyle = P.inkSoft; c.lineWidth = .5; c.strokeRect(3, 22, 22, 12);
+    c.fillStyle = P.paper; c.fillRect(3, 22, 22, 12); c.strokeStyle = P.inkSoft; c.lineWidth = .5; c.strokeRect(3, 22, 22, 12);
     const i = Math.min(words.length - 1, Math.floor(s.run)), f = s.run - Math.floor(s.run), on = s.run > 0 && s.run < words.length;
     if (on) { const k = Math.min(1, f / .33); c.save(); c.beginPath(); c.rect(3, 22, 22, 12); c.clip(); c.globalAlpha = Math.min(1, k * 2); txt(c, words[i], -6 + k * 20, 30.8, 7, { font: 'mono', weight: 500, col: P.signal, align: 'center' }); c.restore(); }
     // the lookup table

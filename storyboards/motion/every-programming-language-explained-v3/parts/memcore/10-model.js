@@ -51,9 +51,9 @@
 // blue board under it; the panels cream ceramic; the memory a dark board with raised
 // cells and light type (comment 219), PCB edges and gold fingers (comment 220)
 // (OFFP: an off bit as printed, the grey the 3D off cells render as, so a printed one and a built one match: 2026-11-15)
-const __mK = { ON: '#2c54c6', OFF: '#060607', OFFP: '#4e4e4e', LT: '#e6e8ec', LTS: '#8a9098', RING: '#efece4', SAGE: '#efe9dc', SAGES: '#d6cdb8', CH: '#3b4046', CHS: '#272b30', CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: '#fbf6ea', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', LED: '#ff6a3d', PALE: '#f2b9a2', INK: '#26282c', SOFT: '#6b6f74', MEM: '#3b3e44', MEMS: '#2a2d32', SLATE: '#5b6b7a',
-  PCB: '#2a2d32', PCBS: '#1d2024', TRACE: '#3c4047', PAD: '#d8b866', HOLE: '#efe6d1', CHIP: '#28292c', CHIPS: '#18191b', SMDR: '#2b2d31', SMDC: '#c4a374', SMDE: '#cfb27a', BUS: '#b9a26a',
-  SUB: '#20262a', SUBS: '#14181b', LID: '#1b1d21', LIDS: '#101114', DIE: '#33393c', DIES: '#24292b', SILK: '#eef1f8', BAND: '#45494f', IRW: '#2f3438' };
+const __mK = { ON: P.blue, OFF: '#060607', OFFP: '#4e4e4e', LT: P.memoryInk, LTS: '#8a9098', RING: P.paperHi, SAGE: P.paper, SAGES: P.paperEdge, CH: P.trace, CHS: P.ink, CREAM: '#f4ecd8', CREAMS: '#d9ccad', WIN: P.card, GOLD: P.pad, GOLDS: '#a2803a', RED: P.wrong, GRN: P.right, LED: P.signal, PALE: '#f2b9a2', INK: P.ink, SOFT: P.inkSoft, MEM: P.trace, MEMS: P.ink, SLATE: '#5b6b7a',
+  PCB: P.ink, PCBS: P.board, TRACE: P.trace, PAD: '#d8b866', HOLE: '#efe6d1', CHIP: P.ink, CHIPS: P.boardSide, SMDR: P.ink, SMDC: '#c4a374', SMDE: P.legs, BUS: '#b9a26a',
+  SUB: P.ink, SUBS: P.boardSide, LID: P.board, LIDS: P.boardSide, DIE: P.trace, DIES: P.ink, SILK: '#eef1f8', BAND: '#45494f', IRW: P.caseSide };
 const __mN = 16, __mNX = 90, __mNXC = 150, __mRP = 34, __mNUM = 30;
 // a row's words beside its cells (DM Mono, __mWS units: the longest, "STORE R2 0x09", runs from x -262 to about -137),
 // and every outline round a row from x __mRX0 to __mRX1: round its address, its cells and its words, clear of the
@@ -111,7 +111,7 @@ const __mRG = { x0: 20, z0: -40, w: 240, d: 240 }, __mRZ = (i) => __mRG.z0 + 50 
 const __mALU = [430, 0, 75];
 // the buses: address at z -230, data at z -55, both from the rail along the memory's edge (x -104) to the CPU
 const __mBUSA = -230, __mBUSD = -55, __mRX = -104;
-const __mFIELD = [[0, 2, '#ec6240'], [2, 4, '#c9a24e'], [4, 8, '#2c54c6']];
+const __mFIELD = [[0, 2, P.signal], [2, 4, P.pad], [4, 8, P.blue]];
 // chapter 3 (scene 12): a C function's scratchpad, the free rows 0x04–0x0B, holds its working values while it runs (the
 // tap's 41, its 1, its 42 among them) and is wiped the instant the step ends
 const __mSCR = ['00101001', '00000001', '00101010', '00001101', '01100100', '00010011', '10000000', '00000111'];

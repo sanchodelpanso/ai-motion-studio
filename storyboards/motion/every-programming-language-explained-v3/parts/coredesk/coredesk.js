@@ -1,4 +1,4 @@
-const __dK = { ON: '#e07a5c', OFF: '#7d8895', SAGE: '#86937a', SAGES: '#5f6854', CH: '#3b4046', CHS: '#272b30', CREAM: '#f1e9d3', CREAMS: '#d9ccad', GOLD: '#c9a24e', GOLDS: '#a2803a', RED: '#d0402c', GRN: '#3f9a5a', PALE: '#f2b9a2', LED: '#ff6a3d', DARK: '#1d2024', INK: '#26282c', IDLE: '#8a8f94' };
+const __dK = { ON: '#e07a5c', OFF: P.coreSide, SAGE: '#86937a', SAGES: '#5f6854', CH: P.trace, CHS: P.ink, CREAM: '#f1e9d3', CREAMS: '#d9ccad', GOLD: P.pad, GOLDS: '#a2803a', RED: P.wrong, GRN: P.right, PALE: '#f2b9a2', LED: P.signal, DARK: P.board, INK: P.ink, IDLE: '#8a8f94' };
 const __dP = 12; // core desk: chapter 2
 const __dINST = ['11100101', '10110010', '11100100', '11101010', '01001101', '10010110'];
 const __dOPS = ['LDR', 'ADD', 'STR'];
@@ -64,8 +64,8 @@ function __dSetRow(R, bits, o) {
 }
 function __dX86(c, W, H, s) {
   s = s || {}; const K = __dK, hit = !!s.hit, bits = '10110010', perm = [3, 6, 0, 5, 1, 7, 2, 4], xs = (j) => 22 + j * 15.1;
-  rr(c, 1, 1, W - 2, H - 2, 4); c.fillStyle = P.card || '#fbf7ee'; c.fill(); c.lineWidth = .9; c.strokeStyle = K.INK; c.stroke();
-  for (let j = 0; j < 8; j++) { rr(c, xs(j) - 5, 9, 10, 10, 1.5); c.fillStyle = hit ? (bits[j] === '1' ? K.ON : K.OFF) : '#e6dfcc'; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }
+  rr(c, 1, 1, W - 2, H - 2, 4); c.fillStyle = P.card || P.card; c.fill(); c.lineWidth = .9; c.strokeStyle = K.INK; c.stroke();
+  for (let j = 0; j < 8; j++) { rr(c, xs(j) - 5, 9, 10, 10, 1.5); c.fillStyle = hit ? (bits[j] === '1' ? K.ON : K.OFF) : P.fillShade; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }
   c.lineWidth = .8;
   for (let j = 0; j < 8; j++) { const t = perm[j]; c.strokeStyle = hit && bits[j] === '1' ? K.RED : K.INK; c.beginPath(); c.moveTo(xs(j), 20); c.bezierCurveTo(xs(j), 36, xs(t), 40, xs(t), 54); c.stroke(); }
   for (let t = 0; t < 8; t++) { const j = perm.indexOf(t), on = hit && bits[j] === '1'; rr(c, xs(t) - 5.5, 54, 11, 9, 1.5); c.fillStyle = on ? K.RED : K.OFF; c.fill(); c.lineWidth = .6; c.strokeStyle = K.INK; c.stroke(); }

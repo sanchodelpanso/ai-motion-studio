@@ -1,14 +1,14 @@
 // A notebook cell (2026-11-16 rebuild, chapter 9): a white cell on the paper, In [1]: and three lines of Python typed,
 // a run mark; run draws its output under it: a bar chart of likes per video, bars growing one after another.
 // params: lines, bars (heights 0–1), labels. channels: on 0 → 1; type 0 → n lines typed; run 0 → 1 the chart draws.
-const __nbK = { CARD: '#ffffff', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', ORA: '#ff6a3d', BAR: '#3b5ba5', GRID: '#e6e1d6' };
+const __nbK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, BAR: '#3b5ba5', GRID: P.paper };
 function __nbC(v) { return Math.max(0, Math.min(1, v)); }
 function build(p) {
   const g = new THREE.Group(), U = {}, lines = Array.isArray(p.lines) && p.lines.length ? p.lines.map(String) : ['import pandas as pd', 'likes = pd.read_csv("likes.csv")', 'likes.groupby("video").size().plot()'];
   const bars = Array.isArray(p.bars) && p.bars.length ? p.bars.map(Number) : [.35, .62, .48, .9, .55, .74, .3], W = 480, H = 330;
   U.card = card(W, H, (c, cw, ch, s) => { s = s || {}; const t = s.type ?? 99, r = s.run || 0;
     txt(c, 'In [1]:', 14, 26, 14, { font: 'mono', weight: 600, col: r > .05 ? __nbK.ORA : __nbK.SOFT, base: 'middle' });
-    c.fillStyle = '#f6f4ef'; rr(c, 80, 10, cw - 92, 104, 6); c.fill();
+    c.fillStyle = P.card; rr(c, 80, 10, cw - 92, 104, 6); c.fill();
     lines.forEach((ln, i) => { const n = Math.max(0, Math.min(ln.length, Math.round(__nbC(t - i) * ln.length))); if (n <= 0) return; txt(c, ln.slice(0, n), 92, 32 + i * 30, 15, { font: 'mono', weight: 500, col: __nbK.INK, base: 'middle' }); });
     if (r <= .01) return;
     txt(c, 'Out[1]:', 14, 142, 14, { font: 'mono', weight: 600, col: __nbK.SOFT, base: 'middle' });

@@ -9,7 +9,7 @@ function build(p) {
   const names = (Array.isArray(p.names) ? p.names : ['LDR', 'ADD', 'STR']).map(String);
   const N = Number(p.n) || 8, RH = 11, w = 120, head = 16, d = head + N * RH + 6, first = Number(p.first) || 40;
   const draw = (c, cw, cd, s) => {
-    c.fillStyle = '#fdfcf8'; c.fillRect(0, 0, cw, cd);
+    c.fillStyle = P.card; c.fillRect(0, 0, cw, cd);
     c.strokeStyle = '#9fb6cf'; c.lineWidth = .35;
     txt(c, 'CODING SHEET', 5, 10, 6.4, { font: 'cond', weight: 800, col: '#4d6f96', track: .08 });
     txt(c, 'ROW', 5, head - 1.2, 3.4, { font: 'cond', weight: 700, col: '#4d6f96' }); txt(c, 'PATTERN', 26, head - 1.2, 3.4, { font: 'cond', weight: 700, col: '#4d6f96' });
@@ -29,11 +29,11 @@ function build(p) {
     }
     c.strokeRect(1, 1, cw - 2, cd - 2);
   };
-  const g = new THREE.Group(), body = card(w, d, draw, { ppu: 18, state: {}, col: '#fdfcf8', t: .4 });
+  const g = new THREE.Group(), body = card(w, d, draw, { ppu: 18, state: {}, col: P.card, t: .4 });
   g.add(body);
   // the strip running on past the sheet's far edge, toward the back of the desk and out of frame
   const L = 900, strip = ink(w * .82, L, (c, cw, cd) => {
-    c.fillStyle = '#fdfcf8'; c.fillRect(0, 0, cw, cd);
+    c.fillStyle = P.card; c.fillRect(0, 0, cw, cd);
     const r = rng(7); c.strokeStyle = '#9fb6cf'; c.lineWidth = .3;
     for (let y = 0; y < cd; y += RH) { c.beginPath(); c.moveTo(2, y); c.lineTo(cw - 2, y); c.stroke(); for (let k = 0; k < 8; k++) { if (r() < .45) { c.fillStyle = '#1d2a3a'; c.fillRect(18 + k * 8.2 + .8, y + 2.8, 4.8, 4.8); } c.strokeRect(18 + k * 8.2, y + 2, 6.4, 6.4); } }
   }, { ppu: 6 });

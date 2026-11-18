@@ -1,7 +1,7 @@
 {
  "$name": "crate",
  "code": {"file":"parts/crate/crate.js"},
- "made": {"by":"hand","at":1794442553797},
+ "made": {"by":"hand","at":1794963670577},
  "about": "Forty-one in C (four cells) beside forty-one in Python (a crate of 28 cells with its paperwork), acting out one add.",
  "size": [220,110],
  "params": {},

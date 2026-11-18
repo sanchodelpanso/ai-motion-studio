@@ -1,7 +1,7 @@
 {
  "$name": "borrow",
  "code": {"file":"parts/borrow/borrow.js"},
- "made": {"by":"hand","at":1794440860891},
+ "made": {"by":"hand","at":1794963662718},
  "about": "Rust's rule on the memory row: three thin blue reader lines, or one thick orange writer, a reader stopped short with a red cross, an OWNER tag.",
  "size": [130,70],
  "params": {"len":{"kind":"number","default":90}},

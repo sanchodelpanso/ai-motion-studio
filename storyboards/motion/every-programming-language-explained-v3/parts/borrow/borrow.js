@@ -12,7 +12,7 @@ function build(p) {
     if (s.blocked) { line(8, P.blue, 1, 1, true); const bx = 2 + ex * .62, by = 8 + (ey - 8) * .55; c.strokeStyle = P.wrong; c.lineWidth = 1.6; c.beginPath(); c.moveTo(bx - 4, by - 4); c.lineTo(bx + 4, by + 4); c.moveTo(bx + 4, by - 4); c.lineTo(bx - 4, by + 4); c.stroke(); }
   }, { ppu: 14, state: {} });
   m.position.set(-(L + 40) / 2 + 38, 6.5, 0); g.add(m);
-  const tag = card(36, 12, (c, w, d) => { c.fillStyle = P.signal; rr(c, 0, 0, w, d, 2); c.fill(); txt(c, 'OWNER', w / 2, d * .74, 7, { font: 'cond', weight: 800, col: '#fff', align: 'center', track: .1 }); }, { ppu: 20, col: P.signal, side: P.heroSide });
+  const tag = card(36, 12, (c, w, d) => { c.fillStyle = P.signal; rr(c, 0, 0, w, d, 2); c.fill(); txt(c, 'OWNER', w / 2, d * .74, 7, { font: 'cond', weight: 800, col: P.crease, align: 'center', track: .1 }); }, { ppu: 20, col: P.signal, side: P.heroSide });
   tag.position.set(110, .2, 13); g.add(tag);
   g.userData = { m, tag };
   return g;

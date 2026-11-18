@@ -1,7 +1,7 @@
 {
  "$name": "slab",
  "code": {"file":"parts/slab/slab.js"},
- "made": {"by":"hand","at":1794442553797},
+ "made": {"by":"hand","at":1794963688682},
  "about": "The fast code under Python: a slab with NumPy and PyTorch, written in C and C++.",
  "size": [170,46],
  "params": {},

@@ -10,5 +10,5 @@
   "fill": {"kind":"progress","default":0,"about":"0 → 1 every pixel set at once (a quick sweep, then set)"}
  },
  "code": {"file":"parts/pxgrid/pxgrid.js"},
- "made": {"by":"hand","at":1794850000000}
+ "made": {"by":"hand","at":1794963681277}
 }

@@ -10,7 +10,7 @@
 // stamp 0 → 3, one row per whole step: the slot slides to the type's name (T → Video → Comment → Pixel, comment 324), a
 // signal runs from the card into the compiler and out of its ARM exit down to the row, the row's name shows, its cells
 // drop in element by element; the slot keeps the last type.
-const __vtK = { INK: '#26282c', GREY: '#6f695d', ON: '#2c54c6', OFF: '#060607', PANE: '#2f3438', LED: '#ff6a3d', PAPER: '#f4efe4', SIDE: '#dcd4c4' };
+const __vtK = { INK: P.ink, GREY: P.inkSoft, ON: P.blue, OFF: '#060607', PANE: P.caseSide, LED: P.signal, PAPER: P.paperHi, SIDE: P.paperEdge };
 const __vtCW = 230, __vtCD = 64, __vtROWX = 168, __vtCELLX = 330, __vtPITCH = 20.1, __vtHAIR = 8;
 // the compiler, from the stencil's place: its bottom edge (z) and its ARM exit (where it leaves the board, and its corner)
 const __vtKZ = -349, __vtARM = [578, -350, -280], __vtTRUNK = 290, __vtUP = 154, __vtLBL = 30;

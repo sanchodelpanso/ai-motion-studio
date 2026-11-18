@@ -9,16 +9,16 @@ function build(p) {
   const T = [[0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0],[0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0],[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0],[1,1,1,1,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0]];
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const ty = y - 2, tx = x; mask.push(ty >= 0 && ty < T.length && T[ty][tx] ? 1 : 0); }
   const draw = (c, cw, cd, s) => {
-    c.fillStyle = '#16171a'; rr(c, 0, 0, cw, cd, 2); c.fill();
+    c.fillStyle = P.boardSide; rr(c, 0, 0, cw, cd, 2); c.fill();
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       const idx = y * n + x, painted = s.paint > 0 && idx < s.paint * n * n, on = mask[idx], filled = (on && (s.stamp || (n - y) / n <= s.fill)) || (painted && on);
-      c.fillStyle = filled ? P.signal : on ? '#5a5d63' : '#26282c';
+      c.fillStyle = filled ? P.signal : on ? '#5a5d63' : P.ink;
       c.fillRect(4 + x * cell + .35, 4 + y * cell + .35, cell - .7, cell - .7);
     }
     if (s.paint > 0 && !s.stamp) { const h = Math.floor(s.paint * n * n), hx = h % n, hy = Math.floor(h / n); c.fillStyle = P.signal; c.beginPath(); c.arc(4 + hx * cell + cell / 2, 4 + hy * cell + cell / 2, cell * .7, 0, 7); c.fill(); }
     if (s.ok) { c.strokeStyle = P.right; c.lineWidth = 1.2; rr(c, .6, .6, cw - 1.2, cd - 1.2, 2); c.stroke(); }
   };
-  const m = card(w, w, draw, { ppu: 16, state: {}, col: '#16171a', side: '#0e0f11' }); g.add(m);
+  const m = card(w, w, draw, { ppu: 16, state: {}, col: P.boardSide, side: P.boardSide }); g.add(m);
   g.userData = { print: m.userData.print };
   return g;
 }

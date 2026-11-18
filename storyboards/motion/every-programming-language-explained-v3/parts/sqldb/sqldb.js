@@ -9,7 +9,7 @@
 // the struck list under the SQL; wake 0 → 1 the planner wakes (C++ lit) and route A sweeps the rows, greying out at the
 // end; hops 0 → 3 the dot's hops (3: it reaches the row); lock 0 → 1 the latch closes; pass 0 → 2 the two likes pass in
 // turn; done 0 → 1 TAPS 2 · LIKES +2.
-const __sdK = { CARD: '#ffffff', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', ORA: '#ff6a3d', RED: '#e0343f', GRN: '#2fa266', BLK: '#2b2d31', BLKS: '#1b1c1f', LT: '#e6e8ec', ROW: '#f3efe6', HI: '#fff1e6' };
+const __sdK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, BLK: P.ink, BLKS: P.board, LT: P.memoryInk, ROW: P.paperHi, HI: '#fff1e6' };
 const __sdW = 390, __sdD = 336, __sdRH = 26, __sdR0 = -__sdD / 2 + 66;
 const __sdROWS = [['1', 'Cats vs. Cucumbers', '9,812'], ['2', 'How to Fold a Shirt', '3,104'], ['3', 'Lo-fi Beats to Code To', '88,321'], ['⋮', '', ''], ['941', 'The Moon, Up Close', '12,007'], ['942', 'Every Programming Language…', 'LIKES'], ['943', 'Tiny Desk: Live', '5,566'], ['⋮', '', ''], ['800,000,000', 'Newest Upload', '0']];
 const __sdMINE = 5;
@@ -72,7 +72,7 @@ function build(p) {
   U.dot = new THREE.Mesh(__shared('sdDot', () => new THREE.SphereGeometry(7, 16, 12)), glow(__sdK.ORA).clone()); U.dot.userData.flat = true; g.add(U.dot);
   // the latch on row 942's west edge, and two likes waiting at it
   U.latch = new THREE.Group(); U.latch.position.set(-__sdW / 2 - 4, 0, __sdRowZ(__sdMINE)); g.add(U.latch);
-  U.bar = rbox(10, 14, 34, '#9da1a8', { r: 2, side: '#7d8288' }); U.bar.position.set(0, 0, -17); U.latch.add(U.bar);
+  U.bar = rbox(10, 14, 34, P.memorySide, { r: 2, side: P.aluDark }); U.bar.position.set(0, 0, -17); U.latch.add(U.bar);
   U.likes = [0, 1].map(() => { const m = new THREE.Mesh(__shared('sdLike', () => new THREE.SphereGeometry(6, 16, 12)), glow(__sdK.ORA).clone()); m.userData.flat = true; m.visible = false; g.add(m); return m; });
   U.done = ink(200, 30, (c, W, H) => txt(c, 'TAPS 2 · LIKES +2', W / 2, H / 2 + 1, 18, { font: 'cond', weight: 800, col: __sdK.GRN, align: 'center', base: 'middle', track: .08 }), { ppu: 8, state: 1 });
   U.done.position.set(0, .05, __sdD / 2 + 24); U.done.material.depthWrite = false; U.done.material.transparent = true; g.add(U.done);

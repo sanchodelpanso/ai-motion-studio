@@ -4,7 +4,7 @@
 // same moment (fill).
 // on 0 → 1 the grid comes up; num 0 → 1 the numeral; paint 0 → 1 the dot's progress through the pixels (it covers
 // only `reach` of them by 1); fill 0 → 1 every pixel set at once (a quick flash across, then set).
-const __pxK = { PANE: '#2a2d32', PANES: '#1d2024', OFF: '#eef0f3', ON: '#ff6a3d', INK: '#26282c', SOFT: '#6b6f74', DOT: '#ff6a3d' };
+const __pxK = { PANE: P.ink, PANES: P.board, OFF: '#eef0f3', ON: P.signal, INK: P.ink, SOFT: P.inkSoft, DOT: P.signal };
 const __pxN = 24, __pxS = 12;
 function __pxC(v) { return Math.max(0, Math.min(1, v)); }
 function __pxE(k) { const t = __pxC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -20,7 +20,7 @@ function build(p) {
   const g = new THREE.Group(), U = {}, W = __pxN * __pxS;
   U.pane = rbox(W + 16, 5, W + 16, __pxK.PANE, { r: 6, side: __pxK.PANES }); g.add(U.pane);
   const geo = new THREE.BoxGeometry(__pxS - 2.4, 3, __pxS - 2.4);
-  U.px = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .6 }), __pxN * __pxN); U.px.castShadow = false; U.px.receiveShadow = true; g.add(U.px);
+  U.px = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: P.crease, roughness: .6 }), __pxN * __pxN); U.px.castShadow = false; U.px.receiveShadow = true; g.add(U.px);
   const M = new THREE.Matrix4(); U.mask = [];
   for (let j = 0; j < __pxN; j++) for (let i = 0; i < __pxN; i++) { const k = j * __pxN + i; M.makeTranslation(-W / 2 + (i + .5) * __pxS, 6.5, -W / 2 + (j + .5) * __pxS); U.px.setMatrixAt(k, M); U.mask.push(__pxMask(i, j)); }
   U.px.instanceMatrix.needsUpdate = true; U.col = new THREE.Color(); U.on = new THREE.Color(__pxK.ON); U.off = new THREE.Color(__pxK.OFF);

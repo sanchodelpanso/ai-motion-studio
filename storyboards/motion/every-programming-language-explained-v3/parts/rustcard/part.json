@@ -34,5 +34,5 @@
   "fixed": {"kind":"number","default":0,"about":"0 → n the error messages turn green"}
  },
  "code": {"file":"parts/rustcard/rustcard.js"},
- "made": {"by":"hand","at":1794810100000}
+ "made": {"by":"hand","at":1794963683889}
 }

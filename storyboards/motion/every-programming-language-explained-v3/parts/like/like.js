@@ -3,7 +3,7 @@
 // of the video (wider frames need a bigger dot).
 function build(p) {
   const g = new THREE.Group(), d = likeDot(Number(p.r) || 2.4); g.add(d);
-  const grey = new THREE.Mesh(new THREE.SphereGeometry((Number(p.r) || 2.4) * 1.02, 20, 12), glow('#9a9ea5'));
+  const grey = new THREE.Mesh(new THREE.SphereGeometry((Number(p.r) || 2.4) * 1.02, 20, 12), glow(P.memorySide));
   grey.position.y = (Number(p.r) || 2.4) * .6; g.add(grey);
   const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.25, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.signal), transparent: true, opacity: 1, depthWrite: false }));
   ring.position.y = .3; ring.userData.flat = true; g.add(ring);

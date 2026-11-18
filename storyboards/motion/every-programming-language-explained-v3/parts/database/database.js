@@ -37,12 +37,12 @@ function build(p) {
       if (mine && hop >= 3) { c.fillStyle = P.signalSoft; c.fillRect(4, y, cw - 8, rh - 2); }
       // the thumbnail: this video's is the opening frame, a phone on graph paper
       c.fillStyle = mine ? '#f1ede3' : ['#3d4a5c', '#8a5a44', '#4b6b4a', '', '#5b4a7a', '#7a6a3a', '#3a6a7a'][i]; c.fillRect(8, y + 1, 28, 14);
-      if (mine) { c.strokeStyle = '#d9d2c2'; c.lineWidth = .2; for (let x = 8; x < 36; x += 3) { c.beginPath(); c.moveTo(x, y + 1); c.lineTo(x, y + 15); c.stroke(); } c.save(); c.translate(22, y + 8); c.rotate(-.5); c.fillStyle = '#0f0f0f'; rr(c, -3, -5, 6, 10, 1.2); c.fill(); c.restore(); }
+      if (mine) { c.strokeStyle = P.paperEdge; c.lineWidth = .2; for (let x = 8; x < 36; x += 3) { c.beginPath(); c.moveTo(x, y + 1); c.lineTo(x, y + 15); c.stroke(); } c.save(); c.translate(22, y + 8); c.rotate(-.5); c.fillStyle = '#0f0f0f'; rr(c, -3, -5, 6, 10, 1.2); c.fill(); c.restore(); }
       txt(c, title, 40, y + 10.5, 6.4, { font: 'sans', weight: mine ? 700 : 500, col: P.ink, max: cw - 90 });
       const count = mine ? String(s.likes) : n;
       txt(c, count, cw - 8, y + 11, mine ? 9 : 6.6, { font: 'sans', weight: 800, col: mine ? (s.ok ? P.right : P.signal) : P.inkSoft, align: 'right' });
       if (mine && s.lock) { c.strokeStyle = P.ink; c.lineWidth = 1.8; rr(c, 2.5, y - 1.2, cw - 5, rh + .6, 2); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(7, y - 1.2); c.lineTo(2.5, y - 1.2); c.lineTo(2.5, y + rh - .6); c.lineTo(7, y + rh - .6); c.stroke(); c.beginPath(); c.moveTo(cw - 7, y - 1.2); c.lineTo(cw - 2.5, y - 1.2); c.lineTo(cw - 2.5, y + rh - .6); c.lineTo(cw - 7, y + rh - .6); c.stroke(); }
-      c.fillStyle = '#ebe6db'; c.fillRect(4, y + rh - 1.5, cw - 8, .4);
+      c.fillStyle = P.paper; c.fillRect(4, y + rh - 1.5, cw - 8, .4);
     });
     logo(c, 'mysql-logo', 60, 2, 50, 14);
   };

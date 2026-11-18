@@ -1,7 +1,7 @@
 // Lifetimes as bars (2026-11-16 rebuild, chapter 6, scene 26): on a time line, the locker's life and the note's as two
 // bars; the note's runs on past the locker's end (a dashed line: freed), and that part turns red when it is refused.
 // channels: on 0 → 1; grow 0 → 1 the bars draw left to right; refuse 0 → 1 the overrun turns red, OUTLIVES under it.
-const __lbK = { INK: '#26282c', SOFT: '#6f695d', BAR: '#3a3d42', RED: '#e0343f', LANE: '#ece7dc' };
+const __lbK = { INK: P.ink, SOFT: P.inkSoft, BAR: P.trace, RED: P.wrong, LANE: P.paper };
 function build(p) {
   const g = new THREE.Group(), U = {};
   U.print = ink(560, 170, (c, W, D, s) => {

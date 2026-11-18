@@ -5,7 +5,7 @@
 // Node: the slab's middle; card: [x, z] of the card from it; grid: [x, z] of the grid.
 // card 0 → 1 the card comes in; line 0 → 1 the line draws from the card to the slab; busy 0 → 1 the slab's cells run;
 // learn 0 → 1 likes flow from the slab into the grid and its weights shift tint.
-const __psK = { CARD: '#ffffff', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', PIPE: '#d9d1bf', PIPES: '#bfb6a2', SLAB: '#2b2d31', SLABS: '#1b1c1f', LT: '#e6e8ec', ON: '#2c54c6', OFF: '#060607', LED: '#ff6a3d' };
+const __psK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, PIPE: P.paperEdge, PIPES: '#bfb6a2', SLAB: P.ink, SLABS: P.board, LT: P.memoryInk, ON: P.blue, OFF: '#060607', LED: P.signal };
 function __psC(v) { return Math.max(0, Math.min(1, v)); }
 function __psWn(v, a, b) { return __psC((v - a) / (b - a)); }
 function __psE(k) { const t = __psC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -39,7 +39,7 @@ function build(p) {
   U.cells = [...Array(10)].map((_, j) => { const m = new THREE.Mesh(cellG, mat(__psK.OFF)); m.position.set(-81 + j * 18, 30.5, 20); m.scale.setScalar(.8); U.slab.add(m); return m; });
   // the grid of weights
   U.grid = new THREE.Group(); U.grid.position.set(gp[0], 0, gp[1]); g.add(U.grid);
-  U.w = []; for (let r = 0; r < 6; r++) for (let q = 0; q < 8; q++) { const m = new THREE.Mesh(__shared('psW', () => rbox(16, 4, 16, '#ffffff', { r: 2 }).geometry), mat('#cfd6e4')); m.position.set(-70 + q * 20, 0, -50 + r * 20); U.grid.add(m); U.w.push(m); }
+  U.w = []; for (let r = 0; r < 6; r++) for (let q = 0; q < 8; q++) { const m = new THREE.Mesh(__shared('psW', () => rbox(16, 4, 16, P.crease, { r: 2 }).geometry), mat('#cfd6e4')); m.position.set(-70 + q * 20, 0, -50 + r * 20); U.grid.add(m); U.w.push(m); }
   U.gl = ink(170, 24, (c, W, H) => txt(c, 'MODEL WEIGHTS', W / 2, H / 2 + 1, 12, { font: 'cond', weight: 800, col: __psK.SOFT, align: 'center', base: 'middle', track: .16 }), { ppu: 8, state: 1 }); U.gl.position.set(0, .05, 76); U.gl.material.depthWrite = false; U.grid.add(U.gl);
   U.dots = [...Array(6)].map(() => { const m = new THREE.Mesh(__shared('psDot', () => new THREE.SphereGeometry(4.5, 12, 8)), glow(__psK.LED).clone()); m.userData.flat = true; m.visible = false; g.add(m); return m; });
   g.traverse(o => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } }); U.seg.forEach(m => { m.castShadow = false; }); st.castShadow = false; U.gl.castShadow = false;

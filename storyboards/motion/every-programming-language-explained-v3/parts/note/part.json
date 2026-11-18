@@ -46,5 +46,5 @@
   "send": {"kind":"number","default":0,"about":"0 → 1 a pulse of the like's light runs along its line to the row"}
  },
  "code": {"file":"parts/note/note.js"},
- "made": {"by":"hand","at":1794436413434}
+ "made": {"by":"hand","at":1794963678325}
 }

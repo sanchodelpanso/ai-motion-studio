@@ -55,7 +55,7 @@ function build(p) {
     const q = place(k), tall = k.floor < 0, half = k.half !== undefined;
     const draw = (c, cw, cd, s) => {
       c.fillStyle = s.lit ? P.signalSoft : s.dim ? '#c9d3e2' : P.card; rr(c, 0, 0, cw, cd, 1.5); c.fill();
-      const ink2 = s.dim ? '#8796ad' : P.cardInk, soft = s.dim ? '#a7b3c5' : '#4a5f80', GOOD = '#178a50', BAD = '#d23434', sh = s.show ?? 3;
+      const ink2 = s.dim ? '#8796ad' : P.cardInk, soft = s.dim ? '#a7b3c5' : '#4a5f80', GOOD = '#178a50', BAD = P.wrong, sh = s.show ?? 3;
       if (tall) {
         if (sh >= 1) { txt(c, k.name, cw / 2, 18, 13, { font: 'cond', weight: 800, col: ink2, align: 'center' });
         txt(c, 'CUDA · SHADERS', cw / 2, 28, 4.6, { font: 'cond', weight: 800, col: soft, align: 'center', max: cw - 4 }); }

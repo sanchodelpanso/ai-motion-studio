@@ -1,7 +1,7 @@
 {
  "$name": "sheet",
  "code": {"file":"parts/sheet/sheet.js"},
- "made": {"by":"hand","at":1794437955254},
+ "made": {"by":"hand","at":1794963686172},
  "about": "A paper coding sheet: rows of eight hand-inked cells with row numbers; runs on into a long strip; nicknames can be written beside its rows.",
  "size": [120,110],
  "params": {

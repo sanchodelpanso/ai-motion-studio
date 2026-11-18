@@ -4,7 +4,7 @@
 // the answer (per page: answers [[text, tone], …], tone 'wrong' red, 'right' green); stencil 0 → 1 TypeScript's stencil,
 // a pale blue sheet with TypeScript's logo, slides over the card (its labels are the page's : number); caught 0 → 1 the
 // text value underlined red, the stencil's complaint beside it; peel 0 → 1 the stencil peels off the way it came.
-const __jcK = { CARD: '#ffffff', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6b6f74', ORA: '#ff6a3d', RED: '#e0343f', GRN: '#2fa266', TS: '#3178c6' };
+const __jcK = { CARD: P.crease, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft, ORA: P.signal, RED: P.wrong, GRN: P.right, TS: '#3178c6' };
 const __jcW = 400, __jcD = 190, __jcL0 = 48, __jcLP = 34, __jcLX = 22, __jcLS = 19;
 function __jcC(v) { return Math.max(0, Math.min(1, v)); }
 function __jcE(k) { const t = __jcC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

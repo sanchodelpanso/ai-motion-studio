@@ -5,7 +5,7 @@
 // [x, z] (the counter, from the node).
 // channels: on 0 → 1 the counter plate comes up; run (seconds, drive it linearly): the dots' clock; go 0 → 1 how many are
 // in flight (a trickle, then a crowd); count: the number on the plate.
-const __tdK = { LED: '#ff6a3d', CARD: '#f7f4ee', SIDE: '#dcd4c4', INK: '#26282c', SOFT: '#6f695d' };
+const __tdK = { LED: P.signal, CARD: P.card, SIDE: P.paperEdge, INK: P.ink, SOFT: P.inkSoft };
 const __tdN = 40, __tdT = .9;
 function __tdC(v) { return Math.max(0, Math.min(1, v)); }
 function __tdE(k) { const t = __tdC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

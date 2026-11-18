@@ -7,7 +7,7 @@
 // on 0 → 1 the card switches on (the box in, then its line); gives, costs 0 → 1 each line comes in (its mark drawn, then
 // its words).
 const __skV = new THREE.Vector3(), __skQ = new THREE.Quaternion(), __skR = new THREE.Vector3(), __skS = new THREE.Vector3(), __skU = new THREE.Vector3(), __skY = new THREE.Vector3(0, 1, 0);
-const __skGRN = '#2fbf71', __skRED = '#e0343f';
+const __skGRN = P.right, __skRED = P.wrong;
 function __skPx(cam, pos) {
   if (cam.isOrthographicCamera) return 900 * cam.zoom / (cam.top - cam.bottom);
   const z = -__skV.copy(pos).applyMatrix4(cam.matrixWorldInverse).z;
@@ -60,8 +60,8 @@ function build(p) {
   const U = { face, body, to, f: 0, px: Number(p.px) || 26, t: 0, seed: labelSeed(`card|${name}|${id}`) };
   if (to) {
     U.l2 = __skOver(rod([0, 0, 0], [0, 1, 0], .22, P.ink));
-    U.end = __skOver(new THREE.Mesh(__shared('cRing', () => new THREE.RingGeometry(.62, 1, 28)), new THREE.MeshBasicMaterial({ color: '#34363a' })));
-    const fill = __skOver(new THREE.Mesh(__shared('cRingIn', () => new THREE.CircleGeometry(.64, 28)), new THREE.MeshBasicMaterial({ color: '#f6f4ee' }))); fill.renderOrder = 41; U.end.add(fill);
+    U.end = __skOver(new THREE.Mesh(__shared('cRing', () => new THREE.RingGeometry(.62, 1, 28)), new THREE.MeshBasicMaterial({ color: P.batterySide })));
+    const fill = __skOver(new THREE.Mesh(__shared('cRingIn', () => new THREE.CircleGeometry(.64, 28)), new THREE.MeshBasicMaterial({ color: P.card }))); fill.renderOrder = 41; U.end.add(fill);
     g.add(U.l2, U.end);
   }
   const A = new THREE.Vector3(), O = new THREE.Vector3();

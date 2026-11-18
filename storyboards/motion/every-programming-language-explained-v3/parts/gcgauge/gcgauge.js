@@ -3,7 +3,7 @@
 // PROGRAM rows), and PROGRAM + RUNTIME, the same sage block with a block of the runtime's black PCB on top, about twice
 // as tall. Their names lie on the paper in front of them, MEMORY USED under the names.
 // grow 0 → 1 both sage blocks rise together, then the runtime's block rises on the second (never popping in).
-const __ggK = { SAGE: '#efe9dc', SAGES: '#d6cdb8', RUN: '#2a2d32', RUNS: '#1d2024', INK: '#26282c', SOFT: '#6b6f74' };
+const __ggK = { SAGE: P.paper, SAGES: P.paperEdge, RUN: P.ink, RUNS: P.board, INK: P.ink, SOFT: P.inkSoft };
 const __ggW = 54, __ggH = 78, __ggGAP = 46;
 function __ggC(v) { return Math.max(0, Math.min(1, v)); }
 function __ggE(k) { const t = __ggC(k); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

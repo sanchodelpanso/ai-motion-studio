@@ -12,5 +12,5 @@
   "on": {"kind":"progress","default":1,"about":"1 → 0 the gauge fades away"}
  },
  "code": {"file":"parts/gcgauge/gcgauge.js"},
- "made": {"by":"hand","at":1794800100000}
+ "made": {"by":"hand","at":1794963672692}
 }

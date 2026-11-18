@@ -1,0 +1,152 @@
+{
+ "about": "The design rules of Every Programming Language Explained v3 (One Like), from the creator's decisions (colour 2026-11-13/14, finish 2026-11-14, labels 2026-11-14, craft-01 to craft-13) and their consistency pass of 2026-11-18: one value per colour meaning (the most-used one: wrong #e0343f, right #2fa266, a 1 cell #2c54c6, secondary grey #6b6f74, gold #c9a24e) and one coral for the like and for a switch that is on. Every part draws with these names and helpers; a fix that needs a colour, a shape or a rule that is not here adds it here first.",
+ "colours": [
+  {
+   "role": "signal",
+   "palette": "signal",
+   "means": "the like and its line, what is happening now, a switch that is on; glows softly from within; never fills a part",
+   "glows": true,
+   "also": [
+    "signalHot",
+    "signalSoft"
+   ]
+  },
+  {
+   "role": "net",
+   "palette": "net",
+   "means": "the network: the line to the server and the server answering",
+   "glows": true,
+   "also": [
+    "netHot"
+   ]
+  },
+  {
+   "role": "one",
+   "palette": "blue",
+   "means": "a 1 in memory: a lit cell; a 0 is a black cell, an off switch empty glass",
+   "also": [
+    "blueSoft"
+   ]
+  },
+  {
+   "role": "wrong",
+   "palette": "wrong",
+   "means": "something going wrong: the wrong thing turns its own face this colour and blinks slowly",
+   "also": [
+    "wrongSoft"
+   ]
+  },
+  {
+   "role": "right",
+   "palette": "right",
+   "means": "fixed or right",
+   "also": [
+    "rightSoft"
+   ]
+  },
+  {
+   "role": "ink",
+   "palette": "ink",
+   "means": "text and the thin outlines of tags and cards on cream",
+   "also": [
+    "inkSoft",
+    "inkFaint"
+   ]
+  },
+  {
+   "role": "metal",
+   "palette": "pad",
+   "means": "gold is only metal: pads, traces, pins; never a ring or a highlight"
+  },
+  {
+   "role": "paper",
+   "palette": "paper",
+   "means": "the desk; cards lie on it",
+   "also": [
+    "paperHi",
+    "paperEdge"
+   ]
+  },
+  {
+   "role": "card",
+   "palette": "card",
+   "means": "the face of every flat card and label",
+   "also": [
+    "cardSide",
+    "cardInk"
+   ]
+  },
+  {
+   "role": "board",
+   "palette": "board",
+   "means": "the one black PCB and dark satin parts",
+   "also": [
+    "boardSide",
+    "boardRim",
+    "trace"
+   ]
+  },
+  {
+   "role": "highlight on dark",
+   "palette": "memoryInk",
+   "means": "text and the thin highlight outline on dark parts (the look's zoneRing)"
+  }
+ ],
+ "shapes": [
+  {
+   "kind": "label",
+   "helper": "tagLabel(c, x, y, w, h, o)",
+   "means": "every text label with a leader (languages, companies, MACHINE CODE): warm off-white rounded box, thin dark outline, condensed capitals, a thin leader ending in a small hollow ring; it swings slowly (labelSwing)"
+  },
+  {
+   "kind": "card",
+   "helper": "flatCard(c, x, y, w, h, o)",
+   "means": "every flat card, key, slot or panel face: corners rounded at a fifth of its height; never a square box (fillRect) for a card"
+  },
+  {
+   "kind": "pocket",
+   "helper": "pocketBox(w, h, d, col, o) with pocketInk and tapeDraw",
+   "means": "a value in the machine: a hole cut straight down, rounded only at its corners, the value on a tape on its floor"
+  },
+  {
+   "kind": "highlight",
+   "helper": "zoneRing(c, x, y, w, h, r, pad)",
+   "means": "a highlight is a thin light outline sized from what it goes round; on cream cards a thin warm-grey outline; never coral strokes, never a fill or band"
+  },
+  {
+   "kind": "block",
+   "helper": "the look's rounded boxes (eased bevel)",
+   "means": "3D parts: satin with a small eased bevel that catches the light; one model per thing"
+  }
+ ],
+ "type": [
+  {
+   "role": "label",
+   "means": "every callout tag is the size of MACHINE CODE, readable with the frame 400 px wide",
+   "min": 16
+  },
+  {
+   "role": "code",
+   "means": "at most six lines on a card, large, read square-on",
+   "min": 16
+  },
+  {
+   "role": "value",
+   "means": "numerals large; one role one size, never shrunk to fit its box: the box fits the longest word with a margin"
+  }
+ ],
+ "layout": {
+  "rules": [
+   "Every 2D drawing is flat to the screen; a 3D object becomes a drawing only by the camera turning square-on to it.",
+   "The world never changes behind the story: the phone, its layers, the board, the chip, the memory, the compiler, the stack stay where they are; they only change state.",
+   "What the voice names is whole in the frame with a margin, settled before its line; words are never cut by the frame's edge."
+  ]
+ },
+ "rules": [
+  "An alert is the thing itself turning red and blinking slowly, never a red outline drawn round it (craft-10).",
+  "Outlines clear what they go round; a leader ends beside a word or on the part, never through text (craft-05).",
+  "Nothing pops: whatever appears, leaves or changes moves over several frames (craft-01); parts come and go whole (craft-02).",
+  "No heading or note panels; words on screen are only callout tags and names on parts.",
+  "Every company, product and language by its real logo, in its own colours."
+ ]
+}

@@ -18,7 +18,7 @@ function build(p) {
     if (s.ok) { [[L, 0], [R, cw / 2]].forEach(([[, , ], x0], col) => { const bits = col ? R[2] : L[2]; for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? P.right : '#dcd9d1'; rr(c, x0 + cw / 4 - 30 + k * 7.6, 52, 6, 6, .8); c.fill(); } txt(c, '42', x0 + cw / 4, 78, 9, { font: 'sans', weight: 800, col: P.right, align: 'center' }); }); }
     if (s.slide > 0 && !s.ok) {
       const x = cw / 4 + s.slide * cw / 2, bits = L[2];
-      for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (s.noise ? P.wrong : P.signal) : '#ece7dc'; rr(c, x - 30 + k * 7.6, 66, 6, 6, .8); c.fill(); }
+      for (let k = 0; k < 8; k++) { c.fillStyle = bits[k] === '1' ? (s.noise ? P.wrong : P.signal) : P.paper; rr(c, x - 30 + k * 7.6, 66, 6, 6, .8); c.fill(); }
       if (s.noise) { c.strokeStyle = P.wrong; c.lineWidth = 1; rr(c, cw / 2 + 4, 48, cw / 2 - 8, 26, 2); c.stroke(); txt(c, 'NOISE', cw * .75, 82, 5.4, { font: 'cond', weight: 800, col: P.wrong, align: 'center', track: .1 }); }
     }
   };

@@ -15,5 +15,5 @@
   "dimOthers": {"kind":"number","default":0,"about":"over 0.5 all but the lit card greyed"}
  },
  "code": {"file":"parts/stack/stack.js"},
- "made": {"by":"hand","at":1794509099955}
+ "made": {"by":"hand","at":1794963691360}
 }
