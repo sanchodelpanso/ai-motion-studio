@@ -1,7 +1,7 @@
 {
  "$name": "auction@desk",
  "scene": "two-windows",
- "length": 75.671,
+ "length": 75.958,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
@@ -95,7 +95,7 @@
   "$scenes": [
    {"scene":"two-windows","at":0,"file":"clips/01-two-windows.jsonl"},
    {"scene":"the-warnings","at":24.019,"file":"clips/02-the-warnings.jsonl"},
-   {"scene":"the-trays-move","at":58.938,"file":"clips/03-the-trays-move.jsonl"}
+   {"scene":"the-trays-move","at":59.225,"file":"clips/03-the-trays-move.jsonl"}
   ]
  },
  "made": {

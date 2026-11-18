@@ -1,7 +1,7 @@
 {
  "$name": "casualty@desk",
  "scene": "fewer-pcs",
- "length": 53.325,
+ "length": 53.097,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
