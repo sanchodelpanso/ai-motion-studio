@@ -4,7 +4,7 @@
  "size": [300,240],
  "params": {
   "caption": {"kind":"text","default":"32 GB KIT","about":"the caption written behind the sticks"},
-  "capZ": {"kind":"number","default":-6,"about":"the caption's place, mm toward the frame's bottom on the board"},
+  "capZ": {"kind":"number","default":-12,"about":"the caption's place, mm toward the frame's bottom on the board"},
   "capPx": {"kind":"number","default":9,"about":"the caption's height, mm"}
  },
  "channels": {
@@ -13,7 +13,7 @@
   "glow": {
    "kind": "number",
    "default": 0,
-   "about": "a soft red marker outline drawn round the kit on the board, 0 → 1 (the sticks keep their black)"
+   "about": "a closed chalk outline round the kit (this kit, the same), drawn over the board, 0 → 1"
   },
   "mark": {
    "kind": "number",

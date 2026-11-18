@@ -1,7 +1,7 @@
 {
  "$name": "lab@review1",
  "scene": "the-kit",
- "length": 33.026,
+ "length": 36.456,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
@@ -20,7 +20,7 @@
   {"ch":{},"id":"tw2","type":"chalk","about":"tw2","at":{"x":-94,"y":0,"z":-138,"a":1},"params":{"kind":"tray","w":72,"h":72,"layer":1}},
   {"ch":{},"id":"fab","type":"chalk","about":"fab","at":{"x":300,"y":0,"z":-60,"a":1},"params":{"kind":"fab","w":360,"h":420}},
   {"ch":{},"id":"world","type":"chalk","about":"world","at":{"x":-200,"y":0,"z":180,"a":1},"params":{"kind":"world","w":420,"h":152}},
-  {"ch":{},"id":"aib","type":"chalk","about":"aib","at":{"x":60,"y":0,"z":200,"a":1},"params":{"kind":"ai","w":90,"h":120}},
+  {"ch":{},"id":"aib","type":"chalk","about":"aib","at":{"x":60,"y":0,"z":200,"a":1},"params":{"kind":"ai","w":65,"h":120}},
   {"ch":{},"id":"fac","type":"chalk","about":"fac","at":{"x":-650,"y":0,"z":-120,"a":1},"params":{"kind":"factory","w":260,"h":190,"col":"ink"}},
   {"ch":{},"id":"fire","type":"chalk","about":"fire","at":{"x":-680,"y":0,"z":-235,"a":1},"params":{"kind":"flames","w":200,"h":90}},
   {"ch":{},"id":"mine","type":"chalk","about":"mine","at":{"x":-650,"y":0,"z":200,"a":1},"params":{"kind":"mine","w":240,"h":170,"col":"pencil"}},
@@ -29,7 +29,7 @@
  "clips": {
   "$scenes": [
    {"scene":"the-kit","at":0,"file":"clips/01-the-kit.jsonl"},
-   {"scene":"more-than-ever","at":15.705,"file":"clips/02-more-than-ever.jsonl"}
+   {"scene":"more-than-ever","at":17.183,"file":"clips/02-more-than-ever.jsonl"}
   ]
  },
  "made": {"by":"hand","at":1794918906143,"notes":"Review 1 bench: every new part once."},

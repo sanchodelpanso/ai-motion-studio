@@ -11,7 +11,9 @@
  "channels": {
   "lift": {"kind":"number","default":0,"about":"0 flat on the desk → 1 floating, tilted"},
   "spin": {"kind":"number","default":0,"about":"turns on its tilt (1 = a whole revolution)"},
-  "gap": {"kind":"number","default":0,"about":"1: the chip at params.gap is missing"}
+  "gap": {"kind":"number","default":0,"about":"1: the chip at params.gap is missing"},
+  "lift2": {"kind":"number","default":-1,"about":"the second stick on its own lift (0→1); -1 follows lift"},
+  "sway2": {"kind":"number","default":0,"about":"the second stick turned on its own, radians"}
  },
  "code": {"file":"parts/kit/kit.js"},
  "made": {"by":"hand","at":1794875356042}

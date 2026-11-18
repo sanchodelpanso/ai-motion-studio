@@ -1,6 +1,6 @@
 {
  "$name": "aiscene",
- "about": "How an AI model uses memory, full frame on the dark sheet: the model as a network, then a stack of layers of numbers; the AI chip; a chat answered one word per full read of the stack; the chip waiting at a bottleneck; the circuit board where 4 CM might as well be miles.",
+ "about": "How an AI model uses memory, full frame on the dark sheet: the model as a network, then a stack of layers of numbers; the AI chip; a chat answered one word per full read of the stack; the chip waiting at a bottleneck; the stack marked IN MEMORY (RAM); the circuit board where 4 CM feels like miles.",
  "size": [1600,900],
  "params": {"y":{"kind":"number","default":6.8,"about":"height of its print"}},
  "channels": {
@@ -15,7 +15,7 @@
   "neck": {"kind":"number","default":0,"about":"the bottleneck"},
   "flow": {"kind":"number","default":0,"about":"numbers moving, in places"},
   "pcb": {"kind":"number","default":0,"about":"the circuit board"},
-  "miles": {"kind":"number","default":0,"about":"4 CM struck, = MILES"}
+  "miles": {"kind":"number","default":0,"about":"4 CM feels like MILES, written beside it"}
  },
  "code": {"file":"parts/aiscene/aiscene.js"},
  "made": {"by":"hand","at":1794918827845}

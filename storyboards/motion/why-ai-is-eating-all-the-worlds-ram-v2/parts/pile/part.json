@@ -1,11 +1,17 @@
 {
  "$name": "pile",
- "about": "A pile of contracts: small white sheets with a heading, grey terms and a signature.",
+ "about": "A pile of contracts: small white sheets with a heading, grey terms and a signature; with params.title and params.sub the heading is two printed lines large enough to read (CONTRACT / 2026–2029).",
  "size": [120,150],
  "params": {
   "max": {"kind":"number","default":14,"about":"how many it holds"},
   "w": {"kind":"number","default":120,"about":"width"},
-  "d": {"kind":"number","default":150,"about":"depth"}
+  "d": {"kind":"number","default":150,"about":"depth"},
+  "title": {
+   "kind": "text",
+   "default": "",
+   "about": "what the sheets are, printed large as their heading (CONTRACT); empty: a heading bar and lines of terms"
+  },
+  "sub": {"kind":"text","default":"","about":"a second large line under the title (the years they cover)"}
  },
  "channels": {"n":{"kind":"number","default":0,"about":"how many are on it"}},
  "code": {"file":"parts/pile/pile.js"},

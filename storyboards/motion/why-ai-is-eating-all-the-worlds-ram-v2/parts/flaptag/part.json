@@ -13,13 +13,28 @@
    "kind": "list",
    "default": [],
    "about": "its string: points [x, y, z] mm in the tag's frame after the eyelet, to what it is tied to"
+  },
+  "swap": {
+   "kind": "text",
+   "default": "flap",
+   "about": "how a tile changes: flap (split flap, new top over old bottom mid-flip) | fold (the old character folds away, then the new unfolds)"
   }
  },
  "channels": {
   "i": {"kind":"number","default":0,"about":"the reading (the tiles flip between whole values)"},
   "under": {"kind":"number","default":0,"about":"the underline drawn, 0 → 1"},
   "turn": {"kind":"number","default":0,"about":"turned over, 0 → 1"},
-  "cord": {"kind":"number","default":0,"about":"the string drawn from the eyelet out, 0 → 1"}
+  "cord": {"kind":"number","default":0,"about":"the string drawn from the eyelet out, 0 → 1"},
+  "r0": {
+   "kind": "number",
+   "default": -1,
+   "about": "the first row’s own reading, when it flips apart from the rest (−1: follows i)"
+  },
+  "r1": {
+   "kind": "number",
+   "default": -1,
+   "about": "the second row’s own reading, when it flips apart from the rest (−1: follows i)"
+  }
  },
  "code": {"file":"parts/flaptag/flaptag.js"},
  "made": {"by":"hand","at":1794875398267}

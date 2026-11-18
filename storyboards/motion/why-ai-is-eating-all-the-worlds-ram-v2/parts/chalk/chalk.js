@@ -82,7 +82,10 @@ function icon(kind, w, h, p) {
   } else if (kind === 'ai') {
     // the new customer (review 1: "does not even close give a hint that this is AI"): a rack of servers marked with the
     // sparkle every AI product wears, AI written under it
-    const x = w * .18, bw = w * .64, bh = h * .74;
+    // (params.side 1 / -1: the box fills the part's height, h × .6 wide at its left / right, and AI is written beside it, 16 mm clear of the
+    // outline; without it the box fills the part's width but for a 6% margin, so the part's box is the rack's, and AI is written
+    // under it, a quarter of its height under the foot: never over the rack's own line)
+    const sd = Number(p?.side), bw = sd ? Math.min(w * .64, h * .6) : w * .88, x = sd > 0 ? 0 : sd < 0 ? w - bw : w * .06, bh = h * (sd ? 1 : .74);
     S.push(R(x, 0, bw, bh, 3));
     for (let i = 1; i <= 5; i++) S.push([[x + bw * .1, bh * i / 6], [x + bw * .9, bh * i / 6]]);
   } else if (kind === 'tray') {
@@ -116,7 +119,7 @@ function icon(kind, w, h, p) {
   // hem, the opening between two posts, a counter slab and the booth under it; who buys stands in the opening, what
   // they buy lies on the counter (the arch with a line read as a doorway; a frame over a slanted counter read as a laptop)
   else if (kind === 'window') { const ah = h * .2, n = 8, x0 = -w * .04, x1 = w * 1.04, sw = (x1 - x0) / n, r = sw / 2; S.push([[x0, ah], [w * .07, 0], [w * .93, 0], [x1, ah]]); for (let k = 0; k < n; k++) S.push(COL.circle(x0 + sw * (k + .5), ah, r, 8, Math.PI, -Math.PI)); for (let k = 1; k < n; k++) S.push([[w * .07 + w * .86 * k / n, 0], [x0 + sw * k, ah]]); S.push([[w * .03, ah + r], [w * .03, h * .7]], [[w * .97, ah + r], [w * .97, h * .7]]); S.push(R(-w * .05, h * .7, w * 1.1, h * .07, 1.5)); S.push([[w * .03, h * .77], [w * .03, h], [w * .97, h], [w * .97, h * .77]]); }
-  else if (kind === 'stack') { for (let i = 0; i < 6; i++) S.push(R(0, h - (i + 1) * h / 6.4, w, h / 7.4, 1.5)); }
+  else if (kind === 'stack') { const NL = Math.max(1, Number(p?.layers) || 6); for (let i = 0; i < NL; i++) S.push(R(0, h - (i + 1) * h / (NL + .4), w, h / (NL + 1.4), 1.5)); } // (params.layers: its layers, 6 when left out)
   else if (kind === 'person') { S.push(C(w / 2, h * .22, h * .17, 20)); S.push(COL.curve([[w * .08, h], [w * .14, h * .62], [w * .5, h * .5], [w * .86, h * .62], [w * .92, h]], 8)); }
   else if (kind === 'forecast') { S.push(R(0, h * .3, w, h * .42, 2)); }
   return S;
@@ -142,7 +145,8 @@ function build(p) {
     const e = s?.e ?? 0, d = s?.d ?? 0, dim = 1 - (s?.m ?? 0) * .7, hot = s?.h ?? 0, f = s?.f ?? 0, v1 = s?.a ?? 0, v2 = s?.b ?? 0, A = (1 - e * .94) * dim;
     c.save(); c.translate(M, M + top); c.globalAlpha = 1;
     // pencil (on the desk) is a clean graphite line, not chalk
-    const line = (strk, o) => CLEAN.includes(col) ? COL.reveal(c, strk, d, (cc, q) => COL.inkStroke(cc, q, { col: rgba(col, (1 - e) * dim * (col === 'ink' ? .92 : 1)), w: Math.max(lw, col === 'ink' ? 2.4 : 3), dash })) : COL.chalkDraw(c, strk, d, { w: lw, seed, dash, erase: e, box: [0, 0, w, h], smudge: .004, col: rgba(col, 1), alpha: dim, ...o });
+    // (review: a strike-out in chalk read as a dotted, dirty edge) params.solid 1: any colour drawn as one clean solid stroke
+    const line = (strk, o) => (CLEAN.includes(col) || Number(p.solid)) ? COL.reveal(c, strk, d, (cc, q) => COL.inkStroke(cc, q, { col: rgba(col, (1 - e) * dim * (col === 'ink' ? .92 : 1)), w: Math.max(lw, col === 'ink' ? 2.4 : 3), dash })) : COL.chalkDraw(c, strk, d, { w: lw, seed, dash, erase: e, box: [0, 0, w, h], smudge: .004, col: rgba(col, 1), alpha: dim, ...o });
     if (kind === 'tray') {
       // (review 1) a round wafer: its dies a grid clipped to the disc (params.dies across), filled row by row (fill);
       // v2 turns them coral from the bottom up, like an hourglass; v1 lights the cut lines
@@ -198,7 +202,7 @@ function build(p) {
         c.save(); c.translate(x - iw * k / 2, y - ih * k / 2); const ic = icon(p.icon || 'laptop', iw * k, ih * k, p);
         if (CLEAN.includes(col)) for (const q of ic) COL.inkStroke(c, q, { col: rgba(col, a * dim * (1 - g * .6) * (1 - e)), w: Math.max(1.6, lw) }); else COL.chalkDraw(c, ic, 1, { w: Math.max(.8, lw * .6), seed: seed + i, col: rgba(col, 1), alpha: a * dim * (1 - g * .6) }); c.restore();
       }
-      const xk = Number(p.cross); if (xk >= 0 && v2 > 0 && xk < n) { const cx = (xk % gc + .5) * iw, cy = (Math.floor(xk / gc) + .5) * ih; c.save(); c.translate(cx - iw * .32, cy - ih * .32); COL.reveal(c, icon('cross', iw * .64, ih * .64), v2, (cc, q) => COL.inkStroke(cc, q, { col: rgba('red', 1), w: 3.4 })); c.restore(); }
+      const xk = Number(p.cross); if (xk >= 0 && v2 > 0 && xk < n) { const cx = (xk % gc + .5) * iw, cy = (Math.floor(xk / gc) + .5) * ih; c.save(); c.translate(cx - iw * .32, cy - ih * .32); COL.reveal(c, icon('cross', iw * .64, ih * .64), v2, (cc, q) => COL.inkStroke(cc, q, { col: rgba('red', (1 - e) * dim), w: 7 })); c.restore(); }
     } else if (kind === 'bars') {
       // bars from a baseline (params.values: −.12 is twelve percent down), grown by fill; labels under each
       const vals = (p.values ?? [-.12, -.1]).map(Number), n = vals.length, bw = w / (n * 1.6), base = h * .25, sc = h * .7 / Math.max(...vals.map(Math.abs));
@@ -249,14 +253,41 @@ function build(p) {
       const n = Number(p.n) || 20, k = Math.round(f * n), ch2 = h / n;
       for (let i = 0; i < k; i++) { const y = h - (i + 1) * ch2; c.fillStyle = `rgba(${FILL.gold.join(',')},${(.8 * A).toFixed(3)})`; DS.rr(c, 0, y + ch2 * .1, w, ch2 * .82, ch2 * .4); c.fill(); c.strokeStyle = rgba('chalk', .7 * A); c.lineWidth = .9; DS.rr(c, 0, y + ch2 * .1, w, ch2 * .82, ch2 * .4); c.stroke(); }
     } else if (kind === 'pc') {
-      // a tower and its memory: a bar of cells, v1 of them lit
+      // (review 2) a tower, its RAM stick, and a day ring beside them: v1 of the day lit in cobalt (the time the RAM is
+      // in use), the rest of the ring pale and hatched (idle). Time, not capacity: the stick itself is never filled.
       line(icon('pc', w * .5, h, p));
-      const n = 20, bx = w * .58, bw = w * .38, bh = h - 30, cellH = bh / n;
-      c.strokeStyle = rgba('chalk', .9 * A * Math.min(1, d * 1.4)); c.lineWidth = 1.4; c.strokeRect(bx, 0, bw, bh);
-      for (let i = 0; i < n; i++) { const lit = Math.max(0, Math.min(1, v1 * n - i)); const y = bh - (i + 1) * cellH; if (lit > 0) { c.fillStyle = `rgba(${FILL.cobalt.join(',')},${(.95 * lit * A).toFixed(3)})`; c.fillRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); }
-        // (review 1: "5% of the time" read as full) the memory not in use is there but idle: grey cells, the waste
-        if (lit < 1 && d > .5) { const g = Math.min(1, (d - .5) * 2) * (1 - lit); c.fillStyle = rgba('pencil', .22 * A * g); c.fillRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); c.strokeStyle = rgba(col, .35 * A * g); c.lineWidth = .6; c.strokeRect(bx + 2, y + 1.2, bw - 4, cellH - 2.4); } }
-      if (d > .7) COL.hand(c, ['RAM'], bx + bw / 2, h - 4, 22, (d - .7) / .3, { align: 'center', col: rgba(col, A) });
+      const k = Math.min(1, d * 1.4) * A, ink = (a) => rgba(col === 'chalk' ? 'ink' : col, a), cb = FILL.cobalt.join(',');
+      // the RAM stick: a definite ink outline, a light cobalt fill, its chips and its gold pins
+      const sx = w * .52, sw = w * .46, sy = h * .02, sh = h * .17;
+      if (k > 0) {
+        c.fillStyle = `rgba(${cb},${(.16 * k).toFixed(3)})`; DS.rr(c, sx, sy, sw, sh, 3); c.fill();
+        c.strokeStyle = ink(.9 * k); c.lineWidth = 2.2; DS.rr(c, sx, sy, sw, sh, 3); c.stroke();
+        for (let i = 0; i < 4; i++) { const cw2 = sw * .17, cx2 = sx + sw * .07 + i * (sw * .86 - cw2) / 3; c.fillStyle = ink(.55 * k); c.fillRect(cx2, sy + sh * .2, cw2, sh * .46); }
+        c.fillStyle = `rgba(${FILL.gold.join(',')},${(.9 * k).toFixed(3)})`; for (let x = sx + 6; x < sx + sw - 6; x += 6) c.fillRect(x, sy + sh * .78, 3, sh * .16);
+      }
+      if (d > .5) COL.hand(c, ['RAM'], sx + sw / 2, sy + sh + 26, 22, Math.min(1, (d - .5) / .3), { align: 'center', col: ink(A) });
+      // (review 5) v2: the stick marked in red as the quote names it: 0 → .45 an underline under RAM, .5 → 1 an arrow
+      // from the stick into the tower (the memory sitting in their own computer)
+      if (v2 > 0 && k > 0) {
+        const u = Math.min(1, v2 / .45), ay = sy + sh + 34;
+        COL.reveal(c, [COL.curve([[sx + sw * .3, ay], [sx + sw * .5, ay + 2], [sx + sw * .7, ay - 1]])], u, (cc, q) => COL.inkStroke(cc, q, { w: 5, col: COL.red, alpha: .9 * A }));
+        const a = Math.max(0, Math.min(1, (v2 - .5) / .5));
+        if (a > 0) { const tx = w * .37 + 10, ty = h * .32, path = COL.curve([[sx - 6, sy + sh * .55], [sx - (sx - tx) * .45, sy + sh * .55 + (ty - sy - sh * .55) * .2], [tx, ty]]);
+          COL.reveal(c, [path], a, (cc, q) => COL.inkStroke(cc, q, { w: 4.5, col: COL.red, alpha: .9 * A }));
+          if (a > .85) COL.head(c, path, 16, { k: (a - .85) / .15, w: 4.5, col: COL.red, alpha: .9 * A }); }
+      }
+      // the day ring: 24 hours, idle hatched; v1 of it lit cobalt from midnight (the top), clockwise
+      const R = Math.min(w * .23, h * .3), cx = sx + sw / 2, cy = h - R - 4, rw = R * .42, a0 = -Math.PI / 2;
+      if (k > 0) {
+        c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.arc(cx, cy, R - rw, 0, 6.283, true); c.clip('evenodd');
+        c.fillStyle = rgba('pencil', .1 * k); c.fillRect(cx - R, cy - R, R * 2, R * 2);
+        c.strokeStyle = ink(.3 * k); c.lineWidth = 1.2; // the hatch as segments inside the band only (never across the hours in the middle)
+        const r0 = R - rw, q = Math.SQRT1_2; for (let o = -R; o <= R; o += 5) { const hc = (r) => Math.sqrt(Math.max(0, r * r - o * o)), ho = hc(R), hi2 = Math.abs(o) < r0 ? hc(r0) : 0, seg = (u0, u1) => { c.beginPath(); c.moveTo(cx + o * q + u0 * q, cy + o * q - u0 * q); c.lineTo(cx + o * q + u1 * q, cy + o * q - u1 * q); c.stroke(); }; if (hi2 > 0) { seg(-ho, -hi2); seg(hi2, ho); } else seg(-ho, ho); }
+        if (v1 > 0) { c.fillStyle = `rgba(${cb},${(.95 * k).toFixed(3)})`; const a1 = a0 + Math.max(v1, .002) * 6.283; c.beginPath(); c.arc(cx, cy, R, a0, a1); c.arc(cx, cy, R - rw, a1, a0, true); c.closePath(); c.fill(); }
+        c.restore();
+        c.strokeStyle = ink(.9 * k); c.lineWidth = 2.4; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.stroke(); c.beginPath(); c.arc(cx, cy, R - rw, 0, 6.283); c.stroke();
+        DS.text(c, '24 H', cx, cy + 8, 20, { face: 'numeral', col: ink(.85 * k), align: 'center' });
+      }
     } else if (kind === 'timeline') {
       // an axis (params.pts), ticks with labels (params.ticks [[0 → 1, label]]), marks moving on it (params.marks
       // [[label, colour]]: v1 the first one's place, v2 the second's)
@@ -267,7 +298,7 @@ function build(p) {
     } else if (kind === 'arrow') {
       const pts = COL.curve(strokes[0], 10); line([pts]); if (d > .85) COL.head(c, pts, Math.max(10, lw * 6), { col: rgba(col, A), w: lw, k: (d - .85) / .15 });
     } else if (kind === 'stack') {
-      for (let i = 0; i < 6; i++) { const a = Math.max(0, Math.min(1, f * 6 - i)); if (a > 0) { c.fillStyle = `rgba(${(FILL[p.fillCol] || FILL.coral).join(',')},${(.85 * a * A).toFixed(3)})`; DS.rr(c, 0, h - (i + 1) * h / 6.4, w, h / 7.4, 1.5); c.fill(); } }
+      const NL = Math.max(1, Number(p.layers) || 6); for (let i = 0; i < NL; i++) { const a = Math.max(0, Math.min(1, f * NL - i)); if (a > 0) { c.fillStyle = `rgba(${(FILL[p.fillCol] || FILL.coral).join(',')},${(.85 * a * A).toFixed(3)})`; DS.rr(c, 0, h - (i + 1) * h / (NL + .4), w, h / (NL + 1.4), 1.5); c.fill(); } }
       line(strokes);
     } else if (kind === 'forecast') {
       // what was expected (the outline) against what came (filled to v1); the gap filled red (v2)
@@ -316,14 +347,16 @@ function build(p) {
     } else if (kind === 'ai') {
       line(strokes);
       // its seventy-two chips in the drawers, lit coral by fill
-      { const x0 = w * .18, bw = w * .64, bh = h * .74, n = 72, dc = 12, dr = 6;
+      const side = Number(p.side) || 0, sbw = Math.min(w * .64, h * .6);
+      { const bw = side ? sbw : w * .88, x0 = side > 0 ? 0 : side < 0 ? w - bw : w * .06, bh = h * (side ? 1 : .74), n = 72, dc = 12, dr = 6;
         for (let i = 0; i < n; i++) { const lit = Math.max(0, Math.min(1, f * n - i)), r = Math.floor(i / dc), q = i % dc, cx = x0 + bw * (.08 + .84 * (q + .5) / dc), cy = bh * ((Math.floor(r) + 1) / 6) - bh / 12 + (r % 1);
           if (d > .3) { c.fillStyle = lit > 0 ? `rgba(${FILL.coral.join(',')},${(lit * A * .9).toFixed(3)})` : rgba('chalk', .18 * A); c.beginPath(); c.arc(cx, cy, Math.min(bw / dc, bh / 6) * .22, 0, 6.283); c.fill(); } } }
       // the sparkle on the rack, coral inside a chalk outline; AI written under it
-      const sx = w / 2, sy = h * .37, R = Math.min(w * .26, h * .2), k = Math.max(0, Math.min(1, (d - .4) / .4));
+      const sx = side > 0 ? sbw / 2 : side < 0 ? w - sbw / 2 : w / 2, sy = h * (side ? .5 : .37), R = Math.min(side ? w * .26 : w * .88 * .4, h * .2), k = Math.max(0, Math.min(1, (d - .4) / .4));
       if (k > 0) { const star = []; for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4, rr = (i % 2 ? .3 : 1) * R * k; star.push([sx + Math.cos(a) * rr, sy + Math.sin(a) * rr]); }
         c.fillStyle = `rgba(${FILL.coral.join(',')},${(.95 * A).toFixed(3)})`; COL.path(c, COL.curve(star, 3)); c.fill(); COL.chalkStroke(c, COL.curve(star, 3), { w: 1.4, seed, col: rgba('chalk', 1), alpha: A }); }
-      if (d > .7) COL.hand(c, ['AI'], w / 2, h * .74 + Math.min(h * .2, 34) * .95, Math.min(h * .2, 34), (d - .7) / .3, { align: 'center', col: rgba('chalk', A) });
+      if (d > .7) { if (side) COL.hand(c, ['AI'], side > 0 ? sbw + 16 : w - sbw - 16, h * .92, 27, (d - .7) / .3, { col: rgba('chalk', A), align: side > 0 ? 'left' : 'right' });
+        else COL.hand(c, ['AI'], w / 2, h * .74 + Math.min(h * .2, 34) * 1.25, Math.min(h * .2, 34), (d - .7) / .3, { align: 'center', col: rgba('chalk', A) }); }
     } else if (kind === 'fab') {
       // (review 1: "2d blueprint like animation of machine going on top of wafer to make layer by layer, and in same time
       // we show months pass by") inside the oven, enlarged: a gantry runs over the wafer, laying one layer each pass
@@ -381,8 +414,13 @@ function build(p) {
       else COL.chalkDraw(c, polys, d, { w: lw || 1.6, seed, col: rgba(col, 1), alpha: dim * .9, erase: e, box: [0, 0, w, h], smudge: .004 });
     } else if (kind === 'text') {
       if (d > 0 && e < 1) COL.hand(c, String(p.text ?? '').split('\n'), w / 2, (Number(p.px) || 30), Number(p.px) || 30, d, { align: 'center', col: rgba(col, A) });
+    } else if ((kind === 'path' || kind === 'paths') && hot > 0 && col !== 'coral' && !CLEAN.includes(col)) {
+      // (review 5) hot on a line: it turns coral along its length (a wire changing owner: AI's), its old colour fading
+      // under the coral as it goes, so nothing of it is left at 1
+      if (hot < 1) line(strokes, { alpha: dim * (1 - hot) });
+      COL.chalkDraw(c, strokes, Math.min(d, hot), { w: lw, seed, dash, erase: e, box: [0, 0, w, h], smudge: .004, col: rgba('coral', 1), alpha: dim });
     } else line(strokes);
-    if (lab && (s?.l ?? 0) > 0) COL.hand(c, [lab], w / 2, -labPx * .45, labPx, s.l, { align: 'center', col: rgba('chalk', .9 * (1 - e) * dim) });
+    if (lab &&(s?.l ?? 0) > 0) COL.hand(c, [lab], w / 2, -labPx * .45, labPx, s.l, { align: 'center', col: rgba('chalk', .9 * (1 - e) * dim) });
     c.restore();
   };
   const onDesk = CLEAN.includes(col) || Number(p.desk);

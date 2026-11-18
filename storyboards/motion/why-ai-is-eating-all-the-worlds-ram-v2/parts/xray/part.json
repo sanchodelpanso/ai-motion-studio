@@ -1,6 +1,6 @@
 {
  "$name": "xray",
- "about": "HBM as an x-ray schematic on the dark sheet: an AI chip, its memory moving in against it and building upward; one stack in a red dotted box built from chips ground thinner than paper, twelve high, wires drilled through; the whole chip with eight stacks (288 GB), eighteen laptops folding into it, a rack of 72.",
+ "about": "HBM as an x-ray schematic on the dark sheet: an AI chip, its memory moving in against it and building upward; one stack framed by soft corner brackets (ONE STACK) built from chips ground thinner than paper, twelve high, wires drilled through with the numbers pouring down them; the whole chip with eight coral stacks (288 GB), eighteen laptops folding into it, a rack of 72.",
  "size": [1500,900],
  "params": {
   "pitch": {"kind":"number","default":45,"about":"the callouts face a camera pitched this much, degrees"},
@@ -10,7 +10,7 @@
   "on": {"kind":"number","default":0,"about":"drawn"},
   "near": {"kind":"number","default":0,"about":"the memory moves in against the chip"},
   "up": {"kind":"number","default":0,"about":"built upward into stacks"},
-  "box": {"kind":"number","default":0,"about":"the red inspection box"},
+  "box": {"kind":"number","default":0,"about":"the soft corner-bracket frame round the one stack, labelled ONE STACK"},
   "xr": {"kind":"number","default":0,"about":"the rest dimmed, the hero stack opened"},
   "demo": {"kind":"number","default":0,"about":"one ordinary chip"},
   "thin": {"kind":"number","default":0,"about":"ground thinner than paper"},

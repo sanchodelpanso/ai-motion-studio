@@ -6,7 +6,13 @@
   "w": {"kind":"number","default":960,"about":"width, mm"},
   "d": {"kind":"number","default":660,"about":"depth, mm"}
  },
- "channels": {},
+ "channels": {
+  "wx": {
+   "kind": "number",
+   "default": 1,
+   "about": "its width stretched by this factor, 1 as built (a scene needing more room across)"
+  }
+ },
  "code": {"file":"parts/board/board.js"},
  "made": {"by":"hand","at":1794876003767}
 }

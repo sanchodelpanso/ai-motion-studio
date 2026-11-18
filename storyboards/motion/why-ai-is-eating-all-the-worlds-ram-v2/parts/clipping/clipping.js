@@ -8,7 +8,8 @@
 function build(p) {
   const W = Number(p.w) || 420, D = Number(p.d) || 300, kind = p.kind || 'line';
   const pts = (Array.isArray(p.points) ? p.points : [[0, .2], [1, .8]]).map(([x, y]) => [Number(x), Number(y)]);
-  const L = W * .1, R = W * .06, T = D * .24, B = D * .16, pw = W - L - R, ph = D - T - B;
+  const L = W * .1, R = W * .06, T = D * .24, B = D * (.16 + (Number(p.foot) || 0)), // (review) params.foot: more room under the axis, the source on a line of its own below the years
+    pw = W - L - R, ph = D - T - B;
   const at = ([x, y]) => [L + x * pw, T + (1 - y) * ph];
   const line = pts.map(at), from = Math.max(0, Math.min(pts.length - 1, Number(p.from ?? pts.length - 2)));
   const guess = Array.isArray(p.guess) ? [line[from], ...p.guess.map(q => at([Number(q[0]), Number(q[1])]))] : null;
@@ -20,19 +21,23 @@ function build(p) {
     let tx = L; if (p.logo && kind === 'line') { if (p.fig) DS.logo(c, String(p.logo), L * .6, T * .1, W * .4, T * .8, { align: 'left' }); else DS.logo(c, String(p.logo), L, T * .2, W * .24, T * .5, { align: 'left' }); tx = L + W * .27; }
     // (review 1) params.fig: a figure set large in red at the head (a fall a muted viewer can read)
     if (p.fig) DS.text(c, String(p.fig), W - R, T * .78, Math.min(T * .78, W * .16), { face: "numeral", col: COL.red, align: "right" });
-    if (p.title) DS.text(c, String(p.title), tx, T * .55, Math.min(D * .065, 20), { face: kind === 'line' && p.logo ? 'numeral' : 'label', col: '#2a2622' });
+    // (review 2) params.titlePx: a title set larger than the default (a small card that must still read on a phone)
+    if (p.title) DS.text(c, String(p.title), tx, (Number(p.titleDy) || 0) + (Number(p.titlePx) ? Math.max(T * .55, Number(p.titlePx) * 1.05) : T * .55), Number(p.titlePx) || Math.min(D * .065, 20), { face: kind === 'line' && p.logo ? 'numeral' : 'label', col: '#2a2622' });
     if (kind === 'doc') {
       // a printed page: params.lines (its text, small print), params.mark the line the highlighter runs over (channel
       // line), params.logo a logo at its head, params.big a line set large (a quote)
-      const lines = (Array.isArray(p.lines) ? p.lines : []).map(String), px = Number(p.px) || Math.min(D * .05, 13), lead = px * 1.65, hi = Number(p.mark ?? -1), big = Number(p.big ?? 0);
+      const lines = (Array.isArray(p.lines) ? p.lines : []).map(String), px = Number(p.px) || Math.min(D * .05, 13), lead = px * 1.65, big = Number(p.big ?? 0);
+      // (review 2) params.mark: one line, or a list of lines the highlighter runs over in turn (channel line 0 → 1 across them)
+      const marks = Array.isArray(p.mark) ? p.mark.map(Number) : null, hi = marks ? -1 : Number(p.mark ?? -1);
       if (p.logo) DS.logo(c, String(p.logo), L, T * .25, W * .3, T * .4, { align: 'left' });
       let y = T + px;
       lines.forEach((ln, i) => {
         const sz = big ? px * 1.35 : px, face = big ? 'strong' : 'label', tw = DS.textWidth(ln, sz, { face });
-        if (i === hi || (big && hi === -2)) { const k = s?.k ?? 0, part = big ? Math.max(0, Math.min(1, k * lines.length - i)) : k; if (part > 0) { c.fillStyle = COL.hi; c.fillRect(L - 3, y - sz * 1.1, (Math.min(tw, W - L - R) + 6) * part, sz * 1.45); } }
+        const mi = marks ? marks.indexOf(i) : -1;
+        if (i === hi || mi >= 0 || (big && hi === -2)) { const k = s?.k ?? 0, part = mi >= 0 ? Math.max(0, Math.min(1, k * marks.length - mi)) : big ? Math.max(0, Math.min(1, k * lines.length - i)) : k; if (part > 0) { c.fillStyle = COL.hi; c.fillRect(L - 3, y - sz * 1.1, (Math.min(tw, W - L - R) + 6) * part, sz * 1.45); } }
         // a line of '~' is greyed placeholder text (a document shown for its one real line)
         if (/^~+$/.test(ln)) { c.fillStyle = 'rgba(70,64,58,.28)'; c.fillRect(L, y - sz * .72, (W - L - R) * (.55 + ((i * 41) % 40) / 100), sz * .5); }
-        else DS.text(c, ln, L, y, sz, { face, col: i === hi || big ? '#1c1815' : '#4a443d' });
+        else DS.text(c, ln, L, y, sz, { face, col: i === hi || mi >= 0 || big ? '#1c1815' : '#4a443d' });
         y += big ? sz * 1.7 : lead;
       });
     } else if (kind === 'map') {
@@ -90,14 +95,19 @@ function build(p) {
       }
       const xs2 = (Array.isArray(p.crosses) ? p.crosses : []).map(Number), nk = Math.round((s?.d2 ?? 0) * xs2.length * 4) / 4;
       xs2.forEach((ix, i) => { const f = Math.max(0, Math.min(1, nk - i)); if (f <= 0 || !line[ix]) return; const [x, y] = line[ix], r = 9; COL.reveal(c, [[[x - r, y - r], [x + r, y + r]], [[x + r, y - r], [x - r, y + r]]], f, (cc, q) => COL.inkStroke(cc, q, { w: 3, col: COL.red })); });
+      // (review: "the sharpest fall ever" must read as bigger than the dips before it) params.notes [[point index, text, dx, dy]]:
+      // a small ink label at a point of the line (its size, as "-6%"), shown once the line has been drawn past that point
+      for (const nt of (Array.isArray(p.notes) ? p.notes : [])) { const q = line[Number(nt[0])]; if (!q || lk <= 0) continue; const hl = COL.len(line.slice(0, Number(nt[0]) + 1)), tl2 = COL.len(line); if (lk * tl2 < hl) continue; DS.text(c, String(nt[1]), q[0] + (Number(nt[2]) || 0), q[1] + (Number(nt[3]) || 22), tpx, { face: 'numeral', col: '#3a342e', align: 'center' }); }
       const dk = s?.d ?? 0, end = line[line.length - 1];
       if (dk > 0) { c.fillStyle = COL.ink; c.beginPath(); c.arc(end[0], end[1], 4.2 * Math.min(1, dk * 1.6), 0, 6.283); c.fill(); if (p.mark && dk > .4) { const mpx = Number(p.markPx) || Math.min(D * .06, 17), mcol = p.markCol === 'red' ? COL.red : COL.ink;
         // (review 4) params.markBelow: the label set under the last point, right-aligned to it, clear of the line above
         // (review 3) params.markLeft: the label left of the last point and above the line that climbs to it
         if (p.markLeft) DS.text(c, String(p.mark), end[0] - 12, end[1] - 4, mpx, { face: 'numeral', col: mcol, align: 'right' });
-        else if (p.markBelow) DS.text(c, String(p.mark), end[0] + 6, end[1] + mpx * 1.15, mpx, { face: 'numeral', col: mcol, align: 'right' });
+        else if (p.markBelow) DS.text(c, String(p.mark), end[0] - 14 - (Number(p.markDx) || 0), end[1] + mpx * 1.4 + (Number(p.markDy) || 0), mpx, { face: 'numeral', col: mcol, align: 'right' });
         else DS.text(c, String(p.mark), end[0], end[1] - 13, mpx, { face: 'numeral', col: mcol, align: 'center' }); } }
     }
+    // (review 2) params.edge: a firm paper edge (a card that must stand off the cream desk)
+    if (Number(p.edge)) { c.strokeStyle = 'rgba(92,74,52,.55)'; c.lineWidth = 2.4; c.strokeRect(1.2, 1.2, w - 2.4, h - 2.4); c.strokeStyle = 'rgba(92,74,52,.18)'; c.lineWidth = 6; c.strokeRect(5, 5, w - 10, h - 10); }
     // (review 3) the source note at the axis labels' ink and near their size: at 9 mm, pale, it read as noise at video size
     if (p.source) { const spx = Number(p.sourcePx) || Math.min(D * .032, 12.5); DS.text(c, String(p.source), p.sourceLeft ? L : W - R, h - B * .3 + Math.max(0, spx - 12.5) * .5, spx, { face: 'label', col: '#3a342e', align: p.sourceLeft ? 'left' : 'right' }); }
   };

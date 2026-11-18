@@ -10,8 +10,9 @@ function build(p) {
   const R = (Array.isArray(p.readings) && p.readings.length ? p.readings : [['']]).map(r => [].concat(r).map(x => DS.say(String(x ?? '')).toUpperCase()));
   const o = new THREE.Group(), tag = DS.named(new THREE.Group(), 'tag'); o.add(tag);
   const { shape, hole } = COL.tagShape(W, H, { cut: H * .24, hole: Math.min(9, H * .07), holeX: Math.min(H * .28, 46) });
-  const body = new THREE.Mesh(COL.flatShape(shape, T, .35), DS.mat(COL.tag, { material: 'ceramic' }));
-  body.position.y = LIFT; body.castShadow = true; body.receiveShadow = true; tag.add(DS.named(body, 'tag-card'));
+  // (review 4) a rounded rim, three bevel segments: the paper's edge as clean as the board's
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: true, bevelThickness: .8, bevelSize: .9, bevelSegments: 3, curveSegments: 16 }).rotateX(-Math.PI / 2), DS.mat(COL.tag, { material: 'ceramic' }));
+  body.position.y = LIFT; body.castShadow = true; body.receiveShadow = false; tag.add(DS.named(body, 'tag-card'));
   // the card's face: a faint grain and a soft darker edge, as a print just above it
   const face = DS.print(W, H, (c, w, h) => { VOX.grain(c, w, h, 21, .05); const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(120,96,64,.07)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }, { ppu: 4, y: LIFT + T + .7, rough: .9 });
   face.material.alphaMap = null; tag.add(face); face.visible = false;
@@ -31,7 +32,8 @@ function build(p) {
     const f = DS.flaps({ readings, h: rh, gap: rh * .07, face: 'numeral', size: .64, ink: '#f1e8d4', plain: '#2d2b29', paper: '#2a2826', depth: .9, ppu: 16, min: .7, pad: .18 });
     const holder = new THREE.Group(); holder.rotation.x = -Math.PI / 2; holder.add(f);
     // DS.flaps stands its row centred on x with its foot on y = 0: laid flat, its foot is the row's bottom edge (+z)
-    const rw = f.userData.ds.w, sc = Math.min(1, (W / 2 - x0 - 10) / rw);
+    // (review: a row squeezed to fit keeps a right margin like the gap left of its first tile, never a hairline)
+    const rw = f.userData.ds.w, sc = Math.min(1, (W / 2 - x0 - Math.max(16, H * .13)) / rw);
     holder.scale.setScalar(sc); holder.position.set(x0 + rw * sc / 2, top + .1, z + rh * sc);
     tag.add(holder);
     const bodies = f.userData.ds.tiles.map((_, j) => f.getObjectByName(`flap-tile-${j + 1}`));
@@ -42,9 +44,9 @@ function build(p) {
   let under = null;
   const u = K[Number(p.under)];
   if (p.under !== undefined && p.under !== '' && u) {
-    const uw = u.rw * u.sc + 16, uh = 22;
-    under = DS.print(uw, uh, (c, w, h, s) => { const k = s?.k ?? 0; if (k <= 0) return; c.save(); c.beginPath(); c.rect(0, 0, w * k, h); c.clip(); COL.inkStroke(c, COL.curve([[4, h * .5], [w * .35, h * .36], [w * .7, h * .54], [w - 4, h * .4]]), { col: COL.red, w: 6.5, alpha: .9 }); COL.inkStroke(c, COL.curve([[w * .14, h * .74], [w * .6, h * .62], [w - 8, h * .7]]), { col: COL.red, w: 4, alpha: .8 }); c.restore(); }, { ppu: 10, y: top + 1.2, state: { k: 0 } });
-    under.renderOrder = 3; under.position.x = u.x0 - 8 + uw / 2; under.position.z = u.z + u.rh * u.sc + 5; tag.add(under);
+    const uw = u.rw * u.sc, uh = 16, lw = 5.5;
+    under = DS.print(uw, uh, (c, w, h, s) => { const k = s?.k ?? 0; if (k <= 0) return; c.save(); c.beginPath(); c.rect(0, 0, w * k, h); c.clip(); COL.inkStroke(c, COL.curve([[lw / 2, h * .55], [w * .4, h * .45], [w - lw / 2, h * .5]]), { col: COL.red, w: lw, alpha: .92 }); c.restore(); }, { ppu: 10, y: top + 1.2, state: { k: 0 } });
+    under.renderOrder = 3; under.position.x = u.x0 + uw / 2; under.position.z = u.z + u.rh * u.sc + 10; tag.add(under);
   }
   // its back (params.back: a logo asset), shown when channel turn takes the tag over
   let back = null;
@@ -64,8 +66,26 @@ function build(p) {
   return o;
 }
 function update(o, p, ch, x) {
-  const k = o.userData.k, v = Math.max(0, Math.min(k.n - 1, Number(ch.i) || 0)), lo = Math.floor(v), hi = Math.min(k.n - 1, lo + 1), f = v - lo;
-  for (const r of k.K) {
+  const k = o.userData.k, vi = Math.max(0, Math.min(k.n - 1, Number(ch.i) || 0));
+  k.K.forEach((r, ri) => {
+    // channels r0, r1: a row flipping on its own word, apart from the others (−1, the default: it follows i)
+    const own = Number(ch['r' + ri]), v = Number.isFinite(own) && own >= 0 ? Math.min(k.n - 1, own) : vi;
+    const lo = Math.floor(v), hi = Math.min(k.n - 1, lo + 1), f = v - lo;
+    // params.swap "fold": a changing tile folds its old character away, then unfolds the new one, so the two never
+    // show on one tile at once (a split flap shows the new top over the old bottom mid-flip)
+    if (p.swap === 'fold') {
+      DS.flapsSet(r.f, f < .5 ? lo : hi);
+      r.f.userData.ds.tiles.forEach((t, j) => {
+        const a = r.readings[lo][j], b = r.readings[hi][j];
+        const s = a === b ? (a ? 1 : 0) : f < .5 ? (a ? 1 - 2 * f : 0) : (b ? 2 * f - 1 : 0), vis = s > .001;
+        // (review: the halves squashed each round its own middle, so a folding tile showed its character twice) both
+        // halves fold toward the tile's split line, as one character
+        for (const h of [t.top, t.bot]) if (h) h.userData.y0 ??= h.position.y;
+        const cy = t.top && t.bot ? (t.top.userData.y0 + t.bot.userData.y0) / 2 : 0;
+        for (const mesh of [t.top, t.bot, t.flap, r.bodies[j]]) if (mesh) { mesh.visible = vis && (mesh !== t.flap || t.flap.visible); mesh.scale.y = Math.max(.001, s); if (mesh === t.top || mesh === t.bot) mesh.position.y = cy + (mesh.userData.y0 - cy) * Math.max(.001, s); }
+      });
+      return;
+    }
     DS.flapsSet(r.f, v);
     // a tile with no character folds away (or unfolds) over the flip, instead of showing a blank tile
     const tiles = r.f.userData.ds.tiles, m = tiles.length, lag = m > 1 ? Math.min(.08, .4 / (m - 1)) : 0;
@@ -74,7 +94,7 @@ function update(o, p, ch, x) {
       const s = a && b ? 1 : a ? 1 - fj : b ? fj : 0, vis = s > .001;
       for (const mesh of [t.top, t.bot, t.flap, r.bodies[j]]) if (mesh) { mesh.visible = vis && (mesh !== t.flap || t.flap.visible); mesh.scale.y = Math.max(.001, s); }
     });
-  }
+  });
   if (k.cord) { const f = DS.clamp01(ch.cord ?? 0); k.cord.visible = f > .002; k.cord.geometry.setDrawRange(0, Math.round(f * 96) * 8 * 6); }
   if (k.under) DS.reprint(k.under, { k: Math.round(DS.clamp01(ch.under ?? 0) * 48) / 48 });
   // turned over about its long axis, lifting a little as it turns

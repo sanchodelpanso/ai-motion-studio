@@ -39,12 +39,17 @@
   "slots": {"kind":"number","default":0,"about":"an oven's shelves side by side"},
   "heads": {"kind":"number","default":0,"about":"1: a flow's packets drawn as arrowheads pointing along it"},
   "fillCol": {"kind":"text","default":"","about":"a stack's fill: coral (default) | cobalt | gold"},
-  "tpx": {"kind":"number","default":0,"about":"a timeline's label size (0: 14)"}
+  "tpx": {"kind":"number","default":0,"about":"a timeline's label size (0: 14)"},
+  "layers": {"kind":"number","default":0,"about":"a stack's layers (0: 6)"}
  },
  "channels": {
   "draw": {"kind":"number","default":0,"about":"its lines drawn on, 0 → 1"},
   "fill": {"kind":"number","default":0,"about":"a tray's chips filled, 0 → 1"},
-  "hot": {"kind":"number","default":0,"about":"the fill from cobalt to coral, 0 → 1"},
+  "hot": {
+   "kind": "number",
+   "default": 0,
+   "about": "the fill from cobalt to coral, 0 → 1 (a path: the line turns coral along its length)"
+  },
   "erase": {"kind":"number","default":0,"about":"rubbed out to a smudge, 0 → 1"},
   "lab": {"kind":"number","default":0,"about":"its number written, 0 → 1"},
   "dim": {"kind":"number","default":0,"about":"dimmed, 0 → 1"},

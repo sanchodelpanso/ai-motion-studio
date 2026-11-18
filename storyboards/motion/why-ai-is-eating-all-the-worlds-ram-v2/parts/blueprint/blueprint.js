@@ -17,6 +17,17 @@ function build(p) {
     c.restore();
   }, { ppu: .8, y: LIFT + T + .02, rough: .95 });
   m.renderOrder = 1; o.add(DS.named(m, 'blueprint'));
+  o.userData.k = { mats: [body.material, m.material].flat(), meshes: [body, m] };
   return o;
 }
-function update() {}
+// channel gone: the sheet dissolves (0 → 1) into what lies under it; while it fades it stops hiding what is beneath
+// (a plain at.a fade still wrote depth, so the board's chalk and the logo cards stayed blank under it)
+function update(o, p, ch) {
+  const k = o.userData.k; if (!k) return;
+  const g = DS.clamp01(Number(ch.gone ?? 0) || 0), fading = g > .001;
+  for (const mt of k.mats) { if (!mt) continue; mt.transparent = fading || mt.userData?.wasT || false; mt.opacity = 1 - g; mt.depthWrite = !fading; mt.needsUpdate = true; }
+  // drawn last while it fades, so it lies over the board's prints at its own opacity instead of under them
+  k.meshes[0].castShadow = !fading; // (it covers the frame when it starts to fade, so its shadow can go unseen)
+  k.meshes[0].renderOrder = fading ? 20 : 0; k.meshes[1].renderOrder = fading ? 21 : 1;
+  o.visible = g < .999;
+}

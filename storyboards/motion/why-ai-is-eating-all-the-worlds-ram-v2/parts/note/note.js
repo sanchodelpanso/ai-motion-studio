@@ -17,6 +17,7 @@ function build(p) {
   }, { ppu: 8, y: .25, state: { k: 0 } });
   m.position.x = x0 + W / 2; m.position.z = z0 + D / 2;
   m.renderOrder = 3;
+  if (Number(p.over)) { m.material.depthTest = false; m.renderOrder = 7; } // (review 4) drawn over what stands on the desk, as a marker on the picture, so its arrow can land on a raised thing
   const o = new THREE.Group(); o.add(DS.named(m, 'note')); o.userData.k = { m };
   return o;
 }

@@ -6,7 +6,7 @@
   "w": {"kind":"number","default":3800,"about":"width, mm"},
   "d": {"kind":"number","default":2600,"about":"depth, mm"}
  },
- "channels": {},
+ "channels": {"gone":{"kind":"number","default":0,"about":"dissolved into what lies under it, 0 → 1"}},
  "code": {"file":"parts/blueprint/blueprint.js"},
  "made": {"by":"hand","at":1794918827845}
 }

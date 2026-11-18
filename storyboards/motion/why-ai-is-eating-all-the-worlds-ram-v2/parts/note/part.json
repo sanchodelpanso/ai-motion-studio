@@ -6,7 +6,12 @@
   "lines": {"kind":"list","default":["NOTE"],"about":"its lines"},
   "px": {"kind":"number","default":22,"about":"the capitals' height, mm"},
   "arrow": {"kind":"list","default":[],"about":"the arrow, [[x, z]] mm from the text’s top-left"},
-  "halo": {"kind":"number","default":0,"about":"1: a pale halo under the arrow, so it reads over a dark board"}
+  "halo": {"kind":"number","default":0,"about":"1: a pale halo under the arrow, so it reads over a dark board"},
+  "over": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: drawn over what stands on the desk (a marker on the picture), so its arrow can land on a raised thing"
+  }
  },
  "channels": {"write":{"kind":"number","default":0,"about":"written: the words, then the arrow, 0 → 1"}},
  "code": {"file":"parts/note/note.js"},

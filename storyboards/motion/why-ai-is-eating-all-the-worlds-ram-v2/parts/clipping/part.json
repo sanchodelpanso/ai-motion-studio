@@ -12,7 +12,11 @@
   "from": {"kind":"number","default":-1,"about":"the point the guess starts from"},
   "guess": {"kind":"list","default":[],"about":"the pencil guess after it, [[x, y]]"},
   "years": {"kind":"list","default":[],"about":"[[x, label]]"},
-  "mark": {"kind":"text","default":"","about":"the last point's label"},
+  "mark": {
+   "kind": "text",
+   "default": "",
+   "about": "kind line: the last point’s label; kind doc: the line index the highlighter runs over, or a list of them in turn"
+  },
   "bars": {"kind":"list","default":[],"about":"[[share, label]]"},
   "lines": {"kind":"list","default":[],"about":"a document's lines ('~' a grey placeholder line)"},
   "big": {"kind":"number","default":0,"about":"1: lines set large (a quote)"},
@@ -31,7 +35,9 @@
   "labelPx": {"kind":"number","default":0,"about":"the axis years' size, mm (0: the default, 14 at most)"},
   "sourcePx": {"kind":"number","default":0,"about":"the source line's size, mm (0: the default)"},
   "sourceLeft": {"kind":"number","default":0,"about":"1: the source line at the bottom left instead of the right"},
-  "lift": {"kind":"number","default":1.4,"about":"how high the paper sits off the desk, mm (its shadow)"}
+  "lift": {"kind":"number","default":1.4,"about":"how high the paper sits off the desk, mm (its shadow)"},
+  "titlePx": {"kind":"number","default":0,"about":"the title size in mm (0: the default, at most 20)"},
+  "edge": {"kind":"number","default":0,"about":"1: a firm darker paper edge, for a small card on the cream desk"}
  },
  "channels": {
   "line": {"kind":"number","default":0,"about":"the ink line (or the bars) drawn, 0 → 1"},

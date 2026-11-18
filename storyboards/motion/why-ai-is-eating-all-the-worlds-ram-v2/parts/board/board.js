@@ -14,6 +14,12 @@ function build(p) {
     c.strokeStyle = 'rgba(30,28,26,.35)'; c.lineWidth = .8; c.strokeRect(B, B, w - B * 2, h - B * 2);
   }, { ppu: 2.4, y: LIFT + T + .02, rough: .95 });
   m.renderOrder = 1; o.add(DS.named(m, 'board'));
+  o.userData.k = { body, m };
   return o;
 }
-function update() {}
+// channel wx: the card stretched across (1 as built), for a scene that needs more room left to right
+function update(o, p, ch) {
+  const k = o.userData.k; if (!k) return;
+  const sx = Math.max(.5, Number(ch.wx ?? 1) || 1);
+  k.body.scale.x = sx; k.m.scale.x = sx;
+}

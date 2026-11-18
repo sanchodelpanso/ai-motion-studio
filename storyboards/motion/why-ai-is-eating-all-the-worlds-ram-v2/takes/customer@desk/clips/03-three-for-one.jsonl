@@ -1,0 +1,2 @@
+{"id":"stk-atrot-delicate","target":"stk","verb":"keys","channel":"at.rot","keys":[[0,0],[0.14,0.09,"eio"],[0.32,-0.075,"eio"],[0.5,0.055,"eio"],[0.68,-0.035,"eio"],[0.84,0.015,"eio"],[1,0,"eio"]],"start":{"at":69.911967},"length":0.95}
+{"id":"equal-pulse-one","target":"equal","verb":"keys","channel":"at.sc","keys":[[0,1],[0.45,1.06,"eio"],[1,1,"eio"]],"start":{"part":"p0805","word":20,"said":"from","by":"hand","at":82.120887},"length":0.55,"moment":"lands-one"}

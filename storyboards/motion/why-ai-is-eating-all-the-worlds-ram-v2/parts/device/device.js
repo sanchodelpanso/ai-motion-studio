@@ -26,6 +26,10 @@ function build(p) {
     return k;
   };
   const matte = (c, rough = .66) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: .05 });
+  // (review: "memory is in everything" read only from a tiny label on the laptop) the one memory marker every device
+  // carries: MEMORY printed in chalk beside its socket, its letters filling the print's depth so they read at video size;
+  // front: 1 stands it up facing +z (a wall's board), else it lies flat
+  const memTag = (w, d, front) => { const f = (c, cw, cd) => { const px = cd * .82; DS.text(c, 'MEMORY', cw / 2 - DS.textWidth('MEMORY', px, { face: 'strong' }) / 2, cd * .86, px, { face: 'strong', col: COL.chalk }); }; return front ? DS.printFront(w, d, f, { ppu: 10, lit: false }) : DS.print(w, d, f, { ppu: 10, lit: false }); };
   let cover = null, coverRest = null, coverOpen = null, cpuCard = null;
   const id = String(p.logo || ''), cpuId = String(p.cpu || '');
   const logoPrint = (w, d, tint) => { const m = DS.print(w, d, (c, cw, cd) => { DS.logo(c, id, 0, 0, cw, cd, tint ? { tint } : undefined); }, { ppu: 12, state: { r: '' } }); m.userData.logoId = id; return m; };
@@ -40,7 +44,8 @@ function build(p) {
     // (review: the bare chips under a wide cobalt halo read as a blurred blue bar) two memory sockets as the phone's, each a
     // dark well with its chip and a thin cobalt rim, and MEMORY printed under them in chalk
     for (let i = 0; i < 2; i++) { const k = socket(40, 20); k.position.set(-78 + i * 54, T0 + 1.6, -46); g.add(k); }
-    const memLab = DS.print(96, 12, (c, cw, cd) => DS.text(c, 'MEMORY', cw / 2 - DS.textWidth('MEMORY', cd * .8, { face: 'strong' }) / 2, cd * .82, cd * .8, { face: 'strong', col: COL.chalk }), { ppu: 10, lit: false }); memLab.position.set(-51, T0 + 1.9, -22); g.add(memLab);
+    // (review: at 21 deep it printed under 14 px at video size) a larger MEMORY under the sockets
+    const memLab = memTag(150, 30); memLab.position.set(-51, T0 + 1.9, -12); g.add(memLab);
     // (review) the processor's maker as the desk's logo cards draw it: a cream paper card with the real logo, its own soft shadow
     if (cpuId) { const cpu = DS.box(44, 3, 44, 'alu', { bevel: .6 }); cpu.position.set(60, T0 + 1.6, -36); g.add(cpu); const lc = VOX.piece(50, 22, (c, w, h) => { c.fillStyle = COL.card; c.fillRect(0, 0, w, h); VOX.grain(c, w, h, 41, .04); DS.logo(c, cpuId, w * .12, h * .18, w * .76, h * .64); }, { color: COL.card, ppu: 10, lift: 1.2, state: { ready: DS.ready(cpuId) } }); lc.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; }); lc.position.set(60, T0 + 4.8, -36); lc.rotation.y = .04; g.add(lc); cpuCard = lc; }
     const deckY = T0 + 3.6, lid = new THREE.Group(); lid.position.set(0, deckY + 4, -D / 2 + 3); lid.rotation.x = -(1.95 - Math.PI / 2); g.add(lid);
@@ -48,7 +53,8 @@ function build(p) {
     const glassM = new THREE.MeshStandardMaterial({ color: '#0c0d0f', roughness: .32, metalness: .2 }); glassM.userData.env = .45; // (v2: a softer screen; the glossy one blew out under this desk's light)
     const face = new THREE.Mesh(new THREE.ShapeGeometry(DS.rshape(W - 6, D - 6, 9)), glassM); face.position.set(0, D / 2, 5.15); lid.add(face);
     const scrM = new THREE.MeshStandardMaterial({ color: '#131519', roughness: .38, metalness: .1 }); scrM.userData.env = .4; const scr = new THREE.Mesh(new THREE.PlaneGeometry(W - 22, D - 26), scrM); scr.position.set(0, D / 2 + 2, 5.25); lid.add(scr);
-    cover = new THREE.Group(); coverRest = [0, deckY, 0, 0]; coverOpen = Number(p.beside) ? [W + 24, 0, 30, .08] : [W * .62 + 30, 0, 40, .3]; g.add(cover); // (review) params.beside: set down clear of the base, beside it and square to it, not slid under its corner
+    // (review) params.beside −1: the deck lifted up and away as the other devices' covers are, so nothing lies beside it
+    cover = new THREE.Group(); coverRest = [0, deckY, 0, 0]; coverOpen = Number(p.beside) < 0 ? [0, 30, 0, 0] : Number(p.beside) ? [W + 24, 0, 30, .08] : [W * .62 + 30, 0, 40, .3]; g.add(cover); // (review) params.beside: set down clear of the base, beside it and square to it, not slid under its corner
     const deck = DS.rbox(W * .99, 4, D * .98, alu, { r: 11, bevel: 1.2 }); cover.add(deck);
     // the keys' well, a dark tray under the keys, and the keys themselves (rows as a MacBook's: a short function row,
     // four rows, a bottom row with the space bar)
@@ -73,9 +79,21 @@ function build(p) {
   } else if (kind === 'phone') {
     // (2026-11-16, sheet B2's phone) a graphite slab lying on its face, its back off: two memory sockets side by side,
     // each a dark recess with its chip, its rim lit when the memory glows
-    const PW = 160, PD = 78, PT = 8, body = DS.rbox(PW, PT, PD, '#3d3c3a', { r: 14, bevel: 2 }); g.add(body);
-    for (const sx of [-1, 1]) { const k = socket(40, 46); k.position.set(sx * 25, PT - .2, 0); g.add(k); }
-    cover = DS.rbox(PW - 4, 3, PD - 4, '#4a4946', { r: 12, bevel: 1 }); coverRest = [0, PT + 2.6, 0, 0]; coverOpen = [0, 0, 120, -.2]; g.add(cover);
+    // (review: "a flat grey slab, it does not read as a phone") a phone as the laptop and the Switch are finished: a
+    // rounded aluminium frame with its side buttons, the dark inside its back opens onto, the triple camera in its corner
+    // (three glass lenses in a raised island), the battery, and the memory socket with MEMORY printed under it
+    const PW = 160, PD = 80, PT = 9, frameM = new THREE.MeshStandardMaterial({ color: '#bdbcb8', metalness: .5, roughness: .42 }); frameM.userData.env = .6;
+    const body = DS.rbox(PW, PT, PD, frameM, { r: 16, bevel: 2 }); g.add(body);
+    const inner = DS.rbox(PW - 7, 1.2, PD - 7, matte('#232426', .7), { r: 13, bevel: .3 }); inner.position.y = PT - .4; g.add(inner);
+    for (const [bx, bw, bz] of [[-38, 14, -1], [-18, 14, -1], [30, 22, 1]]) { const b = DS.box(bw, 3.6, 2.2, frameM, { bevel: .6 }); b.position.set(bx, 2.6, bz * (PD / 2 + .6)); g.add(b); }
+    const isl = DS.rbox(38, 3.2, 38, matte('#2c2d30', .45), { r: 9, bevel: .8 }); isl.position.set(-PW / 2 + 25, PT + .6, -PD / 2 + 25); g.add(isl);
+    const lensGlass = new THREE.MeshStandardMaterial({ color: '#07080a', roughness: .08, metalness: .3 }); lensGlass.userData.env = 1.3;
+    for (const [lx, lz] of [[-8, -8], [-8, 8], [8, 0]]) { const ring = DS.cyl(7.2, 2.4, frameM, { seg: 28 }); ring.position.set(-PW / 2 + 25 + lx, PT + 3.6, -PD / 2 + 25 + lz); g.add(ring); const gl = DS.cyl(5.4, 1, lensGlass, { seg: 28 }); gl.position.set(-PW / 2 + 25 + lx, PT + 5.8, -PD / 2 + 25 + lz); g.add(gl); }
+    const flash = DS.cyl(2.4, 1, matte('#e8e2cf', .4), { seg: 16 }); flash.position.set(-PW / 2 + 37, PT + 3.8, -PD / 2 + 37); g.add(flash);
+    const batt = DS.rbox(40, 3, PD - 22, matte("#55534f", .6), { r: 4, bevel: .5 }); batt.position.set(PW / 2 - 28, PT, 0); g.add(batt);
+    const k = socket(46, 22, 2); k.position.set(-4, PT + .6, -9); g.add(k);
+    const lab = memTag(60, 13); lab.position.set(-4, PT + 1, 15); g.add(lab);
+    cover = DS.rbox(PW - 4, 3, PD - 4, '#4a4946', { r: 14, bevel: 1 }); coverRest = [0, PT + 2.6, 0, 0]; coverOpen = [0, 0, 120, -.2]; g.add(cover);
   } else if (kind === 'console') {
     // (2026-11-16, sheet B2's finish) the Switch 2 as a model kit: a matte black tablet between two Joy-Con 2s (matte
     // black, rounded outside, a thin blue / red strip on each inner rail, a stick and four buttons each, minus / plus,
@@ -83,7 +101,8 @@ function build(p) {
     const TW = 204, TD = 116, TT = 9, JW = 34, top = TT + 7, body = matte('#25262a');
     const tab = DS.rbox(TW, TT, TD, body, { r: 8, bevel: 1.4 }); g.add(tab);
     const board = DS.box(TW * .82, 1.4, TD * .74, 'board', { bevel: .3 }); board.position.set(0, TT, 0); g.add(board);
-    const k = socket(74, 36, 2, '#3b3c40'); k.position.set(-10, TT + 1.4, -4); g.add(k);
+    const k = socket(74, 34, 2, '#3b3c40'); k.position.set(-10, TT + 1.4, -13); g.add(k);
+    const lab = memTag(84, 17); lab.position.set(-10, TT + 1.7, 22); g.add(lab);
     const proc = DS.box(30, 2.2, 30, 'alu', { bevel: .5 }); proc.position.set(52, TT + 1.4, 4); g.add(proc);
     const jcShape = (s) => { const sh = new THREE.Shape(), x0 = -JW / 2, x1 = JW / 2, z0 = -TD / 2, z1 = TD / 2, ro = 17, ri = 2.5, rL = s < 0 ? ro : ri, rR = s < 0 ? ri : ro;
       sh.moveTo(x0 + rL, z0); sh.lineTo(x1 - rR, z0); sh.quadraticCurveTo(x1, z0, x1, z0 + rR); sh.lineTo(x1, z1 - rR); sh.quadraticCurveTo(x1, z1, x1 - rR, z1);
@@ -132,7 +151,8 @@ function build(p) {
     const pair = DS.cyl(2.6, 1.6, '#2c2d31', { seg: 16 }); pair.rotation.x = Math.PI / 2; pair.position.set(XW * .3, 40, XW / 2 + .8); g.add(pair);
     // the side (+x): a board on the inner wall and its memory in two sockets, facing out
     const board = DS.box(1.6, 250, 128, 'board', { bevel: .3 }); board.position.set(XW / 2 + .8, 26, 0); g.add(board);
-    for (const [y, z] of [[110, -24], [190, 24]]) { const k = socket(70, 34, 2, '#3b3c40'); k.rotation.z = -Math.PI / 2; k.position.set(XW / 2 + 1.6, y, z); g.add(k); }
+    for (const [y, z] of [[150, -24], [230, 24]]) { const k = socket(70, 34, 2, '#3b3c40'); k.rotation.z = -Math.PI / 2; k.position.set(XW / 2 + 1.6, y, z); g.add(k); }
+    const lab = memTag(116, 30, 1); lab.rotation.y = Math.PI / 2; lab.position.set(XW / 2 + 2.2, 80, 0); g.add(lab);
     cover = DS.rbox(5, XH - 22, XW - 12, body, { r: 2, bevel: 1 }); coverRest = [XW / 2 + 6, F + 8, 0, 0]; coverOpen = [190, 0, 30, -.5]; g.add(cover);
   } else {
     const card = DS.pcb(240, 2, 110, { role: 'board' }); g.add(card);
@@ -144,7 +164,7 @@ function build(p) {
   if (id) { const lp = logoPrint(60, 22, kind === 'xbox' ? '#e9e9e9' : null); lp.position.set(0, .5, kind === 'laptop' ? 140 : kind === 'console' ? 90 : kind === 'phone' ? 110 : kind === 'xbox' ? 110 : 90); g.add(lp); prints.push(lp); }
   // (v3) a cover other than the laptop's keyboard deck is lifted off and away as it opens, not left lying on the desk
   // as a loose dark slab
-  o.userData.k = { cover, coverRest, coverOpen, glows, prints, cpuCard, away: kind !== 'laptop' };
+  o.userData.k = { cover, coverRest, coverOpen, glows, prints, cpuCard, away: kind !== 'laptop' || Number(p.beside) < 0 };
   return o;
 }
 function update(o, p, ch) {
