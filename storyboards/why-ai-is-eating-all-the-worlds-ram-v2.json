@@ -10618,7 +10618,11 @@
         "start": 12.625,
         "end": 12.667,
         "text": "move  x4 to badge near $450\n[Area: x 71–83%, y 26–40% of the frame; frame 303 at 24 fps; covers flaptag \"tag\"; take price@desk]",
-        "at": 1795037514436
+        "at": 1795037514436,
+        "done": {
+          "at": 1795039362778,
+          "reply": "x4 now sits on the tag beside $450 and moves with it."
+        }
       },
       {
         "id": "mwmn5fdqewlu",
@@ -10626,10 +10630,254 @@
         "start": 256.417,
         "end": 256.458,
         "text": "animate its movements as 2 separate dram with paralax liek animation\n[Area: x 9–26%, y 72–91% of the frame; frame 6154 at 24 fps; covers kit \"kit\"; take auction@desk]",
-        "at": 1795037785118
+        "at": 1795037785118,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The two sticks now travel as separate pieces: the far one lags on the way in (parallax), then they drift apart and settle."
+        }
+      },
+      {
+        "id": "mwmn6079luwi",
+        "n": 446,
+        "start": 274.208,
+        "end": 274.25,
+        "text": "dive below background\n[Area: x 21–33%, y 24–37% of the frame; frame 6581 at 24 fps; covers kit \"kit\"; take bill@desk]",
+        "at": 1795037812101,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The kit now leaves floating; it no longer sinks into the desk."
+        }
+      },
+      {
+        "id": "mwmn76o92euo",
+        "n": 447,
+        "start": 308.625,
+        "end": 308.667,
+        "text": "visually overlap\n[Area: x 71–90%, y 61–68% of the frame; frame 7407 at 24 fps; covers board \"board\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"rack\", chalk \"bus2\", chalk \"rack-coins\"; take bill@desk]",
+        "at": 1795037867145,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The thick wire now stops at the trays AI took instead of running through them; the coins beside the rack go once the payment is told."
+        }
+      },
+      {
+        "id": "mwmn7tokhojk",
+        "n": 448,
+        "start": 309.292,
+        "end": 309.333,
+        "text": "logo disapears too early and for few seconds badge empty\n[Area: x 12–31%, y 55–73% of the frame; frame 7423 at 24 fps; covers flaptag \"tag\"; take bill@desk]",
+        "at": 1795037896964,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Fixed: the logo on the tag back was hidden by the card edge once it lay flat. It now stays for the whole hold."
+        }
+      },
+      {
+        "id": "mwmn968yte6k",
+        "n": 449,
+        "start": 330.875,
+        "end": 330.917,
+        "text": "unclear what this means\n[Area: x 3–35%, y 59–91% of the frame; frame 7941 at 24 fps; covers clipping \"torn-l\", clipping \"torn-r\"; take bill@desk]",
+        "at": 1795037959906,
+        "done": {
+          "at": 1795039362778,
+          "reply": "It is now one page, HBM | TEAM, torn in two with BROKEN UP stamped across the tear."
+        }
+      },
+      {
+        "id": "mwmnat139c4w",
+        "n": 450,
+        "start": 385.417,
+        "end": 385.458,
+        "text": "increase spacing from top\n[Area: x 73–91%, y 46–59% of the frame; frame 9250 at 24 fps; covers clipping \"amd\"; take casualty@desk]",
+        "at": 1795038036087,
+        "done": {
+          "at": 1795039362778,
+          "reply": "More room above the logo and the figure."
+        }
+      },
+      {
+        "id": "mwmnaz1ai35y",
+        "n": 451,
+        "start": 385.417,
+        "end": 385.458,
+        "text": "increase spacing from top\n[Area: x 16–27%, y 45–59% of the frame; frame 9250 at 24 fps; covers clipping \"dell\"; take casualty@desk]",
+        "at": 1795038043870,
+        "done": {
+          "at": 1795039362778,
+          "reply": "More room above the logo and the figure."
+        }
+      },
+      {
+        "id": "mwmnbfa8rtkr",
+        "n": 452,
+        "start": 388.625,
+        "end": 388.667,
+        "text": "this line looks weird\n[Area: x 32–81%, y 66–74% of the frame; frame 9327 at 24 fps; covers board \"board\", chalk \"t1\", chalk \"t5\", chalk \"t6\", chalk \"drop-phone\", chalk \"drop-laptop\", chalk \"drop-console\", clipping \"share\", trail \"redline\"; take casualty@desk]",
+        "at": 1795038064928,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The line running on across the board is removed."
+        }
+      },
+      {
+        "id": "mwmncxs2a1eu",
+        "n": 453,
+        "start": 404.333,
+        "end": 404.375,
+        "text": "crane shoudl be on the left of oven now it goes outside or card\n[Area: x 80–96%, y 15–44% of the frame; frame 9704 at 24 fps; covers board \"board\"; take build@desk]",
+        "at": 1795038135554,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The crane now stands over the new oven, inside the board."
+        }
+      },
+      {
+        "id": "mwmnditct6cg",
+        "n": 454,
+        "start": 386.583,
+        "end": 386.625,
+        "text": "i guess element is leftover from other scene and does not have any value\n[Area: x 93–96%, y 59–67% of the frame; frame 9278 at 24 fps; covers board \"board\", chalk \"t9\", chalk \"rack\", chalk \"rack-coins\"; take casualty@desk]",
+        "at": 1795038162816,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Leftover coins removed."
+        }
+      },
+      {
+        "id": "mwmndsagv8yn",
+        "n": 455,
+        "start": 392.167,
+        "end": 392.208,
+        "text": "same as prev comment\n[Area: x 88–92%, y 59–68% of the frame; frame 9412 at 24 fps; covers board \"board\", chalk \"t9\", chalk \"rack\", chalk \"rack-coins\"; take build@desk]",
+        "at": 1795038175096,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Leftover coins removed."
+        }
+      },
+      {
+        "id": "mwmnejwwbvms",
+        "n": 456,
+        "start": 411.875,
+        "end": 411.917,
+        "text": "make it more recognizable as europe map and add flag near netherlands text\n[Area: x 10–31%, y 42–67% of the frame; frame 9885 at 24 fps; covers clipping \"map\", note \"nasml\"; take build@desk]",
+        "at": 1795038210896,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Real Europe coastline (Britain, Scandinavia, Italy), pin on the Netherlands, Dutch flag by the title."
+        }
+      },
+      {
+        "id": "mwmneugmpvrw",
+        "n": 457,
+        "start": 412.625,
+        "end": 412.667,
+        "text": "what this means? not clear\n[Area: x 10–28%, y 67–73% of the frame; frame 9903 at 24 fps; covers clipping \"map\", note \"nasml\"; take build@desk]",
+        "at": 1795038224566,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The \"Other suppliers\" line is removed."
+        }
+      },
+      {
+        "id": "mwmnfls9y6vk",
+        "n": 458,
+        "start": 426.958,
+        "end": 427,
+        "text": "line has gap\n[Area: x 84–89%, y 40–47% of the frame; frame 10247 at 24 fps; covers board \"board\", chalk \"t8\", chalk \"t9\"; take build@desk]",
+        "at": 1795038259977,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The dashed line now bends smoothly, with no gap."
+        }
+      },
+      {
+        "id": "mwmnfxp1l2az",
+        "n": 459,
+        "start": 429.833,
+        "end": 429.875,
+        "text": "line has gap\n[Area: x 60–63%, y 45–50% of the frame; frame 10316 at 24 fps; covers board \"board\", chalk \"tray11\", chalk \"cheaper\"; take build@desk]",
+        "at": 1795038275414,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Same fix: smooth line, no gap."
+        }
+      },
+      {
+        "id": "mwmngfz3c59f",
+        "n": 460,
+        "start": 428.833,
+        "end": 428.875,
+        "text": "it should visualy bring attention that its on pentagon list\n[Area: x 8–33%, y 32–79% of the frame; frame 10292 at 24 fps; covers clipping \"list\"; take build@desk]",
+        "at": 1795038299103,
+        "done": {
+          "at": 1795039362778,
+          "reply": "CXMT is now set large and ringed in red marker."
+        }
+      },
+      {
+        "id": "mwmnk3495rq4",
+        "n": 461,
+        "start": 449.125,
+        "end": 449.167,
+        "text": "make chip a bit better fidelity\n[Area: x 47–70%, y 29–57% of the frame; frame 10779 at 24 fps; covers age \"age\", chip1103 \"chip\", note \"note1103\"; take build@desk]",
+        "at": 1795038469065,
+        "done": {
+          "at": 1795039362778,
+          "reply": "More detail: ceramic seam, pin-1 notch, lid frame, side-brazed pins."
+        }
+      },
+      {
+        "id": "mwmnlazcrio7",
+        "n": 462,
+        "start": 458.667,
+        "end": 458.708,
+        "text": "same\n[Area: x 47–69%, y 54–77% of the frame; frame 11008 at 24 fps; covers age \"age\", chip1103 \"chip-nec\"; take build@desk]",
+        "at": 1795038525913,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Same detail pass on the NEC chip."
+        }
+      },
+      {
+        "id": "mwmnm4bcasyd",
+        "n": 463,
+        "start": 480.875,
+        "end": 480.917,
+        "text": "also a bit better fidelity, jsut a bit\n[Area: x 54–64%, y 72–91% of the frame; frame 11541 at 24 fps; covers age \"age\", chip1103 \"cpu\"; take build@desk]",
+        "at": 1795038563929,
+        "done": {
+          "at": 1795039362778,
+          "reply": "The CPU now has a substrate, a gold ring round the die, and finer pins on all four sides."
+        }
+      },
+      {
+        "id": "mwmnmit3rx97",
+        "n": 464,
+        "start": 497.333,
+        "end": 497.375,
+        "text": "same leftover\n[Area: x 88–91%, y 60–66% of the frame; frame 11936 at 24 fps; covers board \"board\", chalk \"t9\", chalk \"rack\", chalk \"rack-coins\"; take build@desk]",
+        "at": 1795038582711,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Leftover coins removed."
+        }
+      },
+      {
+        "id": "mwmnrt71y0j5",
+        "n": 465,
+        "start": 518.917,
+        "end": 518.958,
+        "text": "look messy\n[Area: x 55–92%, y 58–72% of the frame; frame 12454 at 24 fps; covers board \"board\", chalk \"t1\", chalk \"t3\", chalk \"t4\", chalk \"t5\", chalk \"t6\", chalk \"t7\", chalk \"t8\", chalk \"t9\", chalk \"drop-car\", chalk \"rack\", chalk \"line-coral\"; take close@desk]",
+        "at": 1795038829453,
+        "done": {
+          "at": 1795039362778,
+          "reply": "Cleared: the wire stops at AI trays, its packet run and the coins are gone, and the data-centre tag has no string across the board."
+        }
       }
     ],
-    "lastNote": 445
+    "lastNote": 465
   },
   "review": {
     "findings": [],
