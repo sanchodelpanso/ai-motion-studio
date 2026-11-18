@@ -380,7 +380,7 @@ export function screenText(frames: CraftFrame[], most = 40): string[] {
  * words too small to read on a phone. `drawn`: the types that are drawings or writing (a reveal channel), which lie on
  * boards and over things by design; every other node is an object. One line for each finding, with the moments it shows.
  */
-export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set()): string[] {
+export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 900], drawn: Set<string> = new Set(), onBoard = false): string[] {
   const [FW, FH] = frame, area = (r: Rect) => r[2] * r[3];
   const meet = (a: Rect, b: Rect) => { const x0 = Math.max(a[0], b[0]), y0 = Math.max(a[1], b[1]), x1 = Math.min(a[0] + a[2], b[0] + b[2]), y1 = Math.min(a[1] + a[3], b[1] + b[3]); return x1 > x0 && y1 > y0 ? (x1 - x0) * (y1 - y0) : 0; };
   const pct = (r: Rect) => `x ${Math.round(r[0] / FW * 100)}–${Math.round((r[0] + r[2]) / FW * 100)}%, y ${Math.round(r[1] / FH * 100)}–${Math.round((r[1] + r[3]) / FH * 100)}%`;
@@ -420,6 +420,14 @@ export function craftOf(frames: CraftFrame[], frame: [number, number] = [1600, 9
         const gb = [n.rect[0] - b.rect[0], n.rect[1] - b.rect[1], b.rect[0] + b.rect[2] - (n.rect[0] + n.rect[2]), b.rect[1] + b.rect[3] - (n.rect[1] + n.rect[3])], kb = gb.findIndex((v, q) => v < FW * 0.012 && e[sides[q]]);
         if (kb >= 0) add(`bedge|${n.id}|${b.id}`, f.t, () => `${n.id} (${n.type}) is pressed against the ${sides[kb]} edge of ${b.id} (${Math.round(gb[kb])} px from it): give it room, or the frame reads cramped.`);
       }
+    }
+    // the video's rule that everything lies on its board (look/rules.json layout.onBoard): a piece left outside a board
+    // that does not fill the frame, which could grow to hold it (2026-11-18: the memory video kept its grey board small
+    // and one tag outside it)
+    const main = boards.slice().sort((a, b) => area(b.rect) - area(a.rect))[0];
+    if (onBoard && main && area(main.rect) < 0.85 * FW * FH) for (const n of small) {
+      if (n.off || boards.some(b => meet(n.rect, b.rect) >= 0.4 * area(n.rect))) continue;
+      add(`offboard|${n.id}`, f.t, () => `${n.id} (${n.type}) lies off the board, which covers only ${Math.round(area(main.rect) / (FW * FH) * 100)}% of the frame: put it on the board, and when the board has no room for it, grow the board to fill the frame (the video's layout rule).`);
     }
     // words onto another thing; words too small for a phone (one line for each print, however many words it has)
     const tiny = new Map<string, string[]>();

@@ -25,6 +25,7 @@ import { listLibraryLooks } from '../look-library-store.ts';
 import { listLooks3d } from '../motion/looks3d.ts';
 import { applyStillParts, makeStill, stillCode, type StillRequest } from '../motion/still3d.ts';
 import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
+import { paletteOf, readRules, rulesText, scanParts, scanText } from '../motion/rules.ts';
 import { scanJumps } from '../motion/pops.ts';
 import { addLocalType, applyLook, copyTake, newBoardType, ownLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
 import { during } from '../activity.ts';
@@ -75,6 +76,8 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         frame shows, [{s, box (frame px), by}]; sig: true (3D) no
  *                                                         picture, each frame's brightness on a 48 px grid; area: [x, y, w, h]
  *                                                         (percent of the frame, 3D) only that area, drawn finer (a close-up)
+ *   GET   /api/storyboards/<name>/motion/rules?types=     the video's design rules (look/rules.json) as text, and its parts'
+ *                                                         code scanned against them (?types= only those): {rules, text, scan}
  *   POST  /api/storyboards/<name>/motion/<key>/jumps      {scene?}: where that scene of the take jumps (part of the frame
  *                                                         changing within one frame at a point of its graph): {points,
  *                                                         jumps: [{t, box, nodes, causes, size}], sheet, text}
@@ -635,6 +638,17 @@ export const motionRoutes: Routes = async (req, res, url) => {
       || !body.nodes.every(n => n && typeof n.id === 'string' && typeof n.type === 'string' && n.at && typeof n.at.x === 'number'))
       return reply(res, 400, { error: 'A 3D still is {scene, title, about?, at?, camera: {orbit: [target x, y, z, yaw°, pitch°, distance, lens°, ortho span]}, nodes: [{id, type, about?, params?, at: {x, y?, z?, rot?, sc?}, ch?: {<channel>: value}}], replace?: <asset>}, or from: {key, at} (a take frozen at that moment) with camera and nodes optional.' });
     return reply(res, 200, await makeStill(decodeURIComponent(st[1]), body as StillRequest));
+  }
+  // the video's design rules (look/rules.json) and its parts' code scanned against them: colours typed as hex (the
+  // palette colour each is, or nearly is), boxes drawn by hand, the rules' helpers used (tools/motion/rules.ts)
+  const ru = /^\/api\/storyboards\/([^/]+)\/motion\/rules(?:\?(.*))?$/.exec(url);
+  if (ru) {
+    if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' });
+    const board = decodeURIComponent(ru[1]), q = new URLSearchParams(ru[2] ?? ''), unknown = [...q.keys()].filter(k => k !== 'types');
+    if (unknown.length) return reply(res, 400, { error: `?types=<type>,<type>: the parts to scan (left out, every part); not ${unknown.map(k => `?${k}=`).join(', ')}.` });
+    const motion = await readMotion(board), rules = await readRules(board), types = q.get('types')?.split(',').filter(Boolean);
+    const scan = scanText(await scanParts(board, motion, rules, types), types ? 80 : 30);
+    return reply(res, 200, { rules: rules ?? null, text: rules ? rulesText(rules, paletteOf(motion)) : 'This video has no design rules yet (look/rules.json).', scan });
   }
   const fr = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/frames$/.exec(url);
   if (fr) {

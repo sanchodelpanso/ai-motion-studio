@@ -38,6 +38,7 @@ import { grepBoard } from '../tools/chat/grep.ts';
 import { codeFile, codePath, motionPath, overlayFile, readMotion, readMotionFile, spanOf } from '../tools/motion/store.ts';
 import { componentsOf } from '../tools/motion/store.ts';
 import { craftOf, screenText, watchOf, watchText, type Sig } from '../tools/motion/watch.ts';
+import { readRules } from '../tools/motion/rules.ts';
 import type { MotionDoc } from '../src/mg/types.ts';
 import { readLook3d, type Look3D } from '../tools/motion/looks3d.ts';
 import { existsSync as fileThere } from 'node:fs';
@@ -553,7 +554,7 @@ function createServer() {
         const words = seq.dim === '3d' ? got.frames.filter(f => !f.error).map(f => `${f.t} s: ${f.crossings?.length ? f.crossings.join('; ') : 'none'}`).join('\n') : '';
         // the frame's craft, measured from where its nodes and words are; what its words say, as written (watch.ts)
         const fine = got.frames.filter(f => !f.error);
-        const craft = seq.dim === '3d' && !area ? craftOf(fine, frameOf(doc), await drawnTypes(b, motion)) : [];
+        const craft = seq.dim === '3d' && !area ? craftOf(fine, frameOf(doc), await drawnTypes(b, motion), !!(await readRules(b).catch(() => null))?.layout?.onBoard) : [];
         const screen = seq.dim === '3d' && !area ? screenText(fine) : [];
         const said = `${boardRef(b, scene)}, take ${take}${motion.play?.[scene] === take ? ' (plays in the video)' : ''}, drawn in its look at ${got.frames.map(f => f.t).join(', ')} s into the scene${off ? ` (${off} s later on the shot's clock: ${take} starts with ${seq.span![0]})` : ''}${area ? `, a close-up of x ${area.x}–${area.x + area.w}%, y ${area.y}–${area.y + area.h}% of the frame` : ''}.${broken.length ? ` It failed to draw: ${broken.join('; ')}` : ''}${words ? `\nIts words, measured in the whole frame (a line through a word, words over words, a word cut by the frame's edge):\n${words}` : ''}${craft.length ? `\nIts frame craft, measured (things over things, over a board's edge or pressed against an edge, words onto things, words too small for a phone; judge each, some are meant):\n${craft.map(l => `- ${l}`).join('\n')}` : ''}${screen.length ? `\nOn screen, as written (each line of words once, when it shows, whose it is):\n${screen.join('; ')}` : ''}${area ? '' : `\nWhere each node shows (in percent of the frame${got.frames.length > 1 ? '; where it moves, at each moment' : ''}):\n${where || '(none)'}`}\nA change to it: ops on its graph (api POST …/motion/ops) for places, text and timing; edit_motion for code, a scene's own copy of a part, a one-off part, an overlay or the look; or a new take.`;
         const shown = ok.map(f => f.jpeg.replace(/^data:image\/\w+;base64,/, ''));

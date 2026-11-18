@@ -10,6 +10,7 @@ import { FIGURE_KIT_DOCS } from '../../src/storyboard/kit-figures.ts';
 import { decisionsText, readDecisions } from './decisions.ts';
 import { board, catalog, describeRef } from './index.ts';
 import { readMotion } from '../motion/store.ts';
+import { paletteOf, readRules, rulesText } from '../motion/rules.ts';
 import type { MotionDoc } from '../../src/mg/types.ts';
 
 export const CHAT_GUIDE = `You are the creator's collaborator inside Explanation Motion Studio, the app where they make explainer videos. They talk to you in a chat beside their work, the way they would with someone in the room: they ask, you look, answer, and make the changes they ask for.
@@ -194,6 +195,16 @@ const MAX_TURNS = 40, MAX_TEXT = 6000, MAX_OLD = 1500, MAX_REFS = 6, MAX_REF = 7
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const clock = (at: number) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
+/**
+ * The video's design rules (look/rules.json, tools/motion/rules.ts) as a section of the prompt: what every change draws
+ * with and every review judges against (2026-11-18: fixes kept typing their own colours and radii).
+ */
+async function rulesPart(board: string | undefined, motion: MotionDoc | null, judging = false): Promise<string> {
+  const rules = board ? await readRules(board).catch(() => null) : null;
+  if (!rules) return '';
+  return `THE VIDEO'S DESIGN RULES (look/rules.json): ${judging ? 'judge every frame and every fix against them; a part that breaks one is a comment that names the rule' : 'follow them in everything you change. Colours by their palette name (P.<name>), never typed as hex; shapes by the look\'s helpers; a change that needs a colour, a shape or a rule that is not here adds it to look/rules.json first, then uses it. GET /api/storyboards/' + board + '/motion/rules scans every part against them'}.\n${rulesText(rules, paletteOf(motion))}`;
+}
+
 /** A board's graphs as the guide lists them: each take, the shot it is when it spans scenes, and what it plays. */
 function takesText(motion: MotionDoc): string {
   const plays = (key: string) => Object.entries(motion.play ?? {}).filter(([, k]) => k === key).map(([scene]) => scene);
@@ -269,7 +280,8 @@ export async function projectSystemFor(chat: Chat): Promise<string> {
     ...(chat.auto ? [AUTO_GUIDE] : []),
     `THE STORYBOARD THIS CHAT IS ON: @board:${here.id} "${here.title}". "This video", "here" and a bare @t: range mean it.`,
     `THE CREATOR'S DECISIONS FOR THIS STORYBOARD (kept with remember, by any chat on it: follow them in everything you change, and say so when a request goes against one)\n${decided.length ? decisionsText(decided) : '(none kept yet)'}`,
-  ].join('\n\n');
+    await rulesPart(here.id, await readMotion(here.id).catch(() => null)),
+  ].filter(Boolean).join('\n\n');
 }
 
 /** A review loop's two agents (tools/chat/review-loop.ts): what each one's answers are for, after the whole guide. */
@@ -296,7 +308,7 @@ A COMMENT: one problem, on the smallest area that holds it (put it on the thing 
 CHECKING FIXES: when the loop asks you to check, look again at each of your comments' moments, the scene as it is now, and judge each with review_note: accept when the area now looks right (or the fixer's reason for leaving it as it was holds), reopen with what is still wrong when it does not; creator when it is still wrong but only the creator can settle it (a re-voice, or against one of their decisions, which the fixer rightly left): it waits for them and holds up no one. Then look over those scenes once for what the fixes broke, and comment on that only: not on what was there before and you let pass.
 End your answer with how many comments you left, accepted and opened again, scene by scene, in a few lines.`,
   fixer: `YOU ARE THE FIXER OF A REVIEW LOOP
-This chat is a review loop on a scene, a chapter or the whole video: a reviewer looked at its frames and left comments on areas of them (notes on the timeline by the Reviewer; each names the area of the frame and what it covers). You carry them out by hand, as you would the creator's, each with the cheapest edit that does it (the guide above; a redraw comment is not: the thing is drawn again from the picture), without asking: this chat runs by itself (what the guide says waits for the creator's OK runs at once when you call api; only deleting waits), and the creator can take each change back. On a motion graph, read a take with api GET …/motion/<key>/summary: a shot's clips scene by scene (?scene=<id>), a node whole with its clips (?node=<id>), clips whole before you change them with ops (?clip=<id>,…); a part's code with api GET …/motion/code?type=<type> (a long one as an outline, then &find=<words> or &lines=<first>-<last>). For each comment: look_at its scene at its moment, make the change, look_at it again, then answer_note: done with what you changed, in a line, or declined with why (the comment is wrong, it goes against the creator's decisions, or it would break another scene). A comment the reviewer opened again has a reply saying what is still wrong: start there. A comment given with a picture (How it should look: img-…) is matched to it: look at it with attachment beside the frame before you change anything, and again after; for a part, look_at with part and ref: that picture holds the part up to it, with the main colours of each. A comment across every scene is a change made once where every scene takes it from: the look's turn (in a 3D world: GET …/motion/look/knobs for its palette and knobs, try the turn on a 3D still (still3d with look, and ref: the creator's picture saved once as an asset with attachment's asset, so the still comes back beside it), then edit_motion apply_look from that still; in a 2D look: edit_motion apply_look own: [the helpers of the look that draw it], then edits on them), the board's types (edit_motion code) and shared parts; never scene by scene, and never by wrapping the canvas inside a part. The creator's aim and pictures, when the task gives them, are what the comments serve: match the look, keep what the scenes show and say. Keep to the loop's scenes; a board type changed shows in every scene that places it, so look at the others that show it. Start nothing that runs on in the background (components, drawing runs): the loop does not wait for them. End your answer with one line per comment: its number, done or declined, and what changed.`,
+This chat is a review loop on a scene, a chapter or the whole video: a reviewer looked at its frames and left comments on areas of them (notes on the timeline by the Reviewer; each names the area of the frame and what it covers). You carry them out by hand, as you would the creator's, each with the cheapest edit that does it (the guide above; a redraw comment is not: the thing is drawn again from the picture), without asking: this chat runs by itself (what the guide says waits for the creator's OK runs at once when you call api; only deleting waits), and the creator can take each change back. On a motion graph, read a take with api GET …/motion/<key>/summary: a shot's clips scene by scene (?scene=<id>), a node whole with its clips (?node=<id>), clips whole before you change them with ops (?clip=<id>,…); a part's code with api GET …/motion/code?type=<type> (a long one as an outline, then &find=<words> or &lines=<first>-<last>). For each comment: look_at its scene at its moment, make the change, look_at it again, then answer_note: done with what you changed, in a line, or declined with why (the comment is wrong, it goes against the creator's decisions, or it would break another scene). A comment the reviewer opened again has a reply saying what is still wrong: start there. A comment given with a picture (How it should look: img-…) is matched to it: look at it with attachment beside the frame before you change anything, and again after; for a part, look_at with part and ref: that picture holds the part up to it, with the main colours of each. A comment across every scene is a change made once where every scene takes it from: the look's turn (in a 3D world: GET …/motion/look/knobs for its palette and knobs, try the turn on a 3D still (still3d with look, and ref: the creator's picture saved once as an asset with attachment's asset, so the still comes back beside it), then edit_motion apply_look from that still; in a 2D look: edit_motion apply_look own: [the helpers of the look that draw it], then edits on them), the board's types (edit_motion code) and shared parts; never scene by scene, and never by wrapping the canvas inside a part. The creator's aim and pictures, when the task gives them, are what the comments serve: match the look, keep what the scenes show and say. Keep to the loop's scenes; a board type changed shows in every scene that places it, so look at the others that show it. Start nothing that runs on in the background (components, drawing runs): the loop does not wait for them. The video's design rules, when it has them, are what every fix draws with: a colour by its palette name, a shape by the look's helper, a size by its role; a fix that needs something they lack adds it to look/rules.json first, and a fix of how a thing is drawn is swept through every part that draws it the same wrong way (api GET …/motion/rules lists them). A fix is looked at through the stretch round it (look_at stretch from 3 s before to 3 s after), not only on its moment: fixed there and broken a second later is not fixed. End your answer with one line per comment: its number, done or declined, and what changed.`,
 };
 
 /** The guide's parts a review loop's agents leave out: the creator's workflows (stills first, plan changes, runs to approve, sketches) and the chat's budget. */
@@ -400,6 +412,7 @@ export async function systemFor(chat: Chat, agent?: LoopAgent, specialist?: Spec
       here ? `THE STORYBOARD THIS CHAT IS ON: @board:${here.id} "${here.title}". "This video", "here" and a bare @t: range mean it.` : '',
       ...(motion ? [withoutParts(motionGuide(here!.id, typeof motion.look === 'string' ? motion.look : motion.look.dim === '3d' ? `the 3D world ${motion.look.library} (library/looks3d)` : `@${motion.look.library}/${motion.look.version}`, takesText(motion), typeof motion.look === 'object' && motion.look.dim === '3d'), leaves)] : []),
       `THE CREATOR'S DECISIONS FOR THIS STORYBOARD (follow them in everything you ${agent === 'reviewer' ? 'judge' : 'change'})\n${decided.length ? decisionsText(decided) : '(none kept yet)'}`,
+      await rulesPart(here?.id, motion, agent === 'reviewer'),
       agent === 'reviewer' && specialist ? reviewerAs(specialist) : LOOP_GUIDE[agent],
     ].filter(Boolean).join('\n\n');
   }
@@ -411,8 +424,9 @@ export async function systemFor(chat: Chat, agent?: LoopAgent, specialist?: Spec
     here ? `THE STORYBOARD THIS CHAT IS ON: @board:${here.id} "${here.title}". "This video", "here" and a bare @t: range mean it.` : 'This chat is on the library, not on one storyboard.',
     ...(motion ? [motionGuide(here!.id, typeof motion.look === 'string' ? motion.look : motion.look.dim === '3d' ? `the 3D world ${motion.look.library} (library/looks3d)` : `@${motion.look.library}/${motion.look.version}`, takesText(motion), typeof motion.look === 'object' && motion.look.dim === '3d')] : here && !here.look2d ? [newMotionGuide(here.id), ...(here.plan === 'graph' ? [PLANNED_AS_GRAPH] : [])] : []),
     `THE CREATOR'S DECISIONS FOR ${here ? 'THIS STORYBOARD' : 'THE LIBRARY'} (kept with remember, by any chat on it: follow them in everything you change, and say so when a request goes against one)\n${decided.length ? decisionsText(decided) : '(none kept yet)'}`,
+    await rulesPart(here?.id, motion),
     `THE CATALOG\n${await catalog()}`,
-  ].join('\n\n');
+  ].filter(Boolean).join('\n\n');
 }
 
 function said(m: ChatMessage, full: boolean): string {
