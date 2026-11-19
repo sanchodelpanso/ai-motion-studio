@@ -1151,7 +1151,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
     setError('');
     try { await start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look, [scene.id]), ...engineOf(choice), ...(quick && { quick: true }) }); } catch (e) { setError((e as Error).message); }
   };
-  const notes = sceneNotes(doc, index), openCount = notes.filter(n => !n.done).length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
+  const notes = sceneNotes(doc, index), openCount = notes.filter(n => noteState(n) === 'open').length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
   const reviewersOpen = reviewerComments(doc, scene.id).filter(f => !f.resolved).length;
   const commentsTitle = [`${openCount} ${tr('for the agent')}${declinedCount ? ` (${declinedCount} ${tr('not applied')})` : ''}`, reviewersOpen ? `${reviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ');
   const style = { '--cat': doc.categories[scene.category]?.color } as CSSProperties;

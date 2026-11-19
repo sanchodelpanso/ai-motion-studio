@@ -1072,10 +1072,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const openPlan = () => { setPlanView('overview'); openWorkspace('plan'); };
   // The whole video's open comments, in the top row: its icon opens them all, every scene's (a scene's own open from
   // its player). Your own comments and reviewers' comments are counted apart, one badge each.
-  const reviewersOpen = reviewerComments(doc).filter(f => !f.resolved).length, commentsOpen = openNotes(doc).length;
+  const reviewersOpen = reviewerComments(doc).filter(f => !f.resolved).length, commentsOpen = openNotes(doc).filter(n => noteState(n) === 'open').length;
   const commentsTitle = `${tr('Comments on the whole video')} · ${tr('your open ones')}: ${commentsOpen}${reviewersOpen ? ` · ${tr('from reviewers')}: ${reviewersOpen}` : ''}`;
   // The scene's open comments, on its comments button among the board frame's controls.
-  const sceneAgentOpen = sceneNotes(doc, index).filter(n => !n.done).length, sceneReviewersOpen = s ? reviewerComments(doc, s.id).filter(f => !f.resolved).length : 0;
+  const sceneAgentOpen = sceneNotes(doc, index).filter(n => noteState(n) === 'open').length, sceneReviewersOpen = s ? reviewerComments(doc, s.id).filter(f => !f.resolved).length : 0;
   // The paused frame rendered in Blender, when the scene at the playhead plays a 3D take: its take, and where on the
   // take's clock the playhead is (a scene of a span starts partway into its take)
   const blenderFrame = useBlenderFrame();
@@ -1211,7 +1211,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           onCloseDock={() => { setInspectorOpen(false); setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p); }} dock={<>
           {editing && dockInspector && <SidePanel id="editor-inspector" kicker={tr('Timeline')} title={tr('Inspector')} docked open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>{inspectorBody}</SidePanel>}
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
-            <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
+            <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => noteState(n) === 'open').length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
               agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} selected={selectedNote} onSelect={n => setSelectedNote(n.id)} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
               reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => setPlayerSeek(p => ({ at: onPlay(at), k: (p?.k ?? 0) + 1 }))} />} />
           </SidePanel>
@@ -1221,7 +1221,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           </>} />}
         </>}
         {frameShown && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
-          <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
+          <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => noteState(n) === 'open').length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
             agent={<SceneComments doc={doc} index={index} run={look2d} status={commentStatus} onStatus={setCommentStatus} selected={selectedNote} onSelect={selectNote} onEditArea={editNoteArea} areaEditing={areaEdit?.id ?? null} onPatch={onPatch} onReplace={onReplace} onSeek={n => { setPlaying(false); seek(onPlay(n.start)); }} />}
             reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => { setPlaying(false); seek(onPlay(at)); }} />} />
         </SidePanel>}
