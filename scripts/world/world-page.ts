@@ -369,17 +369,11 @@ async function recordTake(times: number[]) {
         }
         // a node that shows only later (or has gone) has a frame at every moment, hidden where it is not
         while (e.frames.length < i) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
-        if (!model && !e.glb) {
-          const copy = o.clone(true); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = l.id;
-          copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) x.opacity = x.userData.base; });
-          // each mesh numbered (in the same order as the player's own, so each frame can say which are hidden there: the
-          // copy shows them all), and the player's preview lamps left out: Cycles lights from the glowing traces themselves
-          { let k = 0; copy.traverse(n => { if ((n as THREE.Mesh).isMesh) n.userData.vis = k++; });
-            const lights: THREE.Object3D[] = []; copy.traverse(n => { if ((n as THREE.Light).isLight) lights.push(n); }); lights.forEach(n => n.removeFromParent()); }
-          splitByInstanceColour(copy);
+        // (2026-11-20) a code node's glTF is its look on the last frame it shows in, copied once after the frames: the copy
+        // here was made again on every frame (e.glb = '' read as no glTF yet), 2.2 s a frame for the AI app's 110 nodes
+        if (!model) {
           const own: THREE.Mesh[] = []; o.traverse(n => { if ((n as THREE.Mesh).isMesh) own.push(n as THREE.Mesh); }); (e as unknown as { meshes: THREE.Mesh[] }).meshes = own;
-          e.glb = '';   // (filled below, after the frames: a code node's model is its first look)
-          (e as unknown as { obj: THREE.Object3D }).obj = copy;
+          (e as unknown as { last: number }).last = i;
         }
         const parts: Record<string, number[]> = {};
         root.traverse(n => { if (n === root || !n.name || !n.parent) return; parts[n.name] = n.matrix.elements.slice(); if (!n.matrixAutoUpdate) n.updateMatrix(); });
@@ -406,10 +400,24 @@ async function recordTake(times: number[]) {
   (window as unknown as { __recAt?: [number, number] }).__recAt = [times.length, times.length];
   for (const e of Object.values(nodes)) while (e.frames.length < times.length) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
   void opacity;
-  for (const e of Object.values(nodes)) {
-    delete (e as unknown as { meshes?: unknown }).meshes;
-    const obj = (e as unknown as { obj?: THREE.Object3D }).obj;
-    if (obj) { e.glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(finite(obj), { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer)); delete (e as unknown as { obj?: THREE.Object3D }).obj; }
+  // each code node copied as it looks on the last frame it shows in (the world drawn at that moment again, once for each
+  // such moment, the last frame's nodes last), and its glTF made at once, while its canvases still show that moment
+  const lastOf = new Map<number, string[]>();
+  for (const [id, e] of Object.entries(nodes)) { const k = (e as unknown as { last?: number }).last; if (k !== undefined) lastOf.set(k, [...lastOf.get(k) ?? [], id]); delete (e as unknown as { meshes?: unknown }).meshes; delete (e as unknown as { last?: unknown }).last; }
+  for (const k of [...lastOf.keys()].sort((a, b) => a - b)) {
+    if (k !== times.length - 1 || lastOf.size > 1) { await at(times[k]); r!.scene.updateMatrixWorld(true); }
+    for (const id of lastOf.get(k)!) {
+      const o = r!.objectOf(id);
+      if (!o) continue;
+      const copy = o.clone(true); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = id;
+      copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) x.opacity = x.userData.base; });
+      // each mesh numbered (in the same order as the player's own, so each frame can say which are hidden there: the
+      // copy shows them all), and the player's preview lamps left out: Cycles lights from the glowing traces themselves
+      { let n2 = 0; copy.traverse(n => { if ((n as THREE.Mesh).isMesh) { n.userData.vis = n2++; n.userData.cast = n.castShadow ? 1 : 0; } });
+        const lights: THREE.Object3D[] = []; copy.traverse(n => { if ((n as THREE.Light).isLight) lights.push(n); }); lights.forEach(n => n.removeFromParent()); }
+      splitByInstanceColour(copy);
+      nodes[id].glb = b64(new Uint8Array(await new GLTFExporter().parseAsync(finite(copy), { binary: true, onlyVisible: false, maxTextureSize: 4096 }) as ArrayBuffer));
+    }
   }
   return { camera, nodes, times };
 }

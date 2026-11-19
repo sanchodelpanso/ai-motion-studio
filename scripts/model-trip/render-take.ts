@@ -42,20 +42,21 @@ type PageRec = { nodes: Record<string, { glb?: string; canvases?: Record<string,
 type Page = typeof page;
 // (2026-11-20) the frames recorded in several pages at once, each its own renderer process on a core of its own, each
 // a stretch of the take: one page used one core for minutes (a canvas redrawn each frame is encoded each frame).
-// --pages n (default: one per 12 frames, at most the performance cores less two, 10 at most)
+// --pages n (default: one per 60 frames, at most the performance cores less two, 10 at most; a page records ~10 frames
+// a second once the per-frame copy was gone, and costs ~10 s to start)
 const cores = Number(spawnSync('sysctl', ['-n', 'hw.perflevel0.physicalcpu'], { encoding: 'utf8' }).stdout.trim()) || 8;
-const pagesN = Math.max(1, Math.min(Number(flag('--pages', '0')) || Math.min(10, Math.max(1, cores - 2)), Math.ceil(times.length / 12)));
+const pagesN = Math.max(1, Math.min(Number(flag('--pages', '0')) || Math.min(10, Math.max(1, cores - 2)), Math.ceil(times.length / 60)));
 const per = Math.ceil(times.length / pagesN), chunks = Array.from({ length: pagesN }, (_, c) => times.slice(c * per, (c + 1) * per)).filter(c => c.length);
 let rec: Rec;
 try {
   const url = new URL(page.url()), pages: Page[] = [page];
-  for (let c = 1; c < chunks.length; c++) {
+  pages.push(...await Promise.all(chunks.slice(1).map(async () => {
     const p = await browser.newPage({ viewport: { width: 800, height: 600 } });
     p.on('pageerror', e => errors.push(e.message));
     await p.goto(url.href);
     await p.waitForFunction(() => window.__world?.ready === true, null, { timeout: 60_000 });
-    pages.push(p);
-  }
+    return p;
+  })));
   // how far each page has got (window.__recAt [frame, of]), said every 2 s as [record] frame d/N
   let asking = false;
   const ticker = setInterval(() => {
@@ -73,7 +74,7 @@ try {
   }, [JSON.stringify(input), chunks[c]] as const) as Promise<Rec>)).finally(() => clearInterval(ticker));
   console.log(`[record] frame ${times.length}/${times.length}`);
   // the stretches joined: frames one after another (a node a stretch never showed is hidden through it), its glTF from
-  // the first stretch it shows in (its first look), canvas captures numbered on the whole take's frames
+  // the last stretch it shows in, canvas captures numbered on the whole take's frames
   const HIDDEN = { m: null, a: 0, parts: {}, ch: {} };
   const from: Record<string, { page: number; caps: Record<string, { page: number; k: number }[]> }> = {};
   rec = { camera: [], nodes: {}, times };
@@ -83,7 +84,7 @@ try {
     for (const [id, n] of Object.entries(part.nodes)) {
       let e = rec.nodes[id];
       if (!e) { e = rec.nodes[id] = { ...n, frames: [], canvases: undefined, glb: n.glb }; from[id] = { page: c, caps: {} }; }
-      else if (!e.glb && n.glb) { e.glb = true; from[id].page = c; }
+      else if (n.glb) { e.glb = true; from[id].page = c; }   // (its glTF is its look on the last frame it shows in: the last stretch's)
       while (e.frames.length < off) e.frames.push(HIDDEN);
       e.frames.push(...n.frames);
       for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
@@ -107,19 +108,30 @@ try {
     }
   };
   await rm(path.join(dir, 'canvas'), { recursive: true, force: true });
+  // every file to bring out, by the page that holds it: the pages give theirs up side by side
+  const work: { page: number; at: [string, string?, number?]; file: string }[][] = pages.map(() => []);
+  for (const [id, n] of Object.entries(rec.nodes)) {
+    for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
+      const d = path.join(dir, 'canvas', id, mesh);
+      await mkdir(d, { recursive: true });
+      caps.forEach((c, k) => { const src = from[id].caps[mesh][k]; work[src.page].push({ page: src.page, at: [id, mesh, src.k], file: path.join(d, `cap-${c.i}.${c.ext}`) }); });
+    }
+    if (n.glb) work[from[id].page].push({ page: from[id].page, at: [id], file: path.join(dir, 'nodes', `${id}.glb`) });
+  }
+  await Promise.all(work.map(async list => { for (const w of list) await writeFile(w.file, await pull(pages[w.page], w.at)); }));
   for (const [id, n] of Object.entries(rec.nodes)) {
     // each redrawing canvas as an image sequence, one file a frame (a link to the last capture where it did not change)
     for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
       const d = path.join(dir, 'canvas', id, mesh), shots: string[] = [];
-      await mkdir(d, { recursive: true });
-      for (const [k, c] of caps.entries()) { const src = from[id].caps[mesh][k], f = path.join(d, `cap-${c.i}.${c.ext}`); await writeFile(f, await pull(pages[src.page], [id, mesh, src.k])); shots[c.i] = f; }
+      for (const c of caps) shots[c.i] = path.join(d, `cap-${c.i}.${c.ext}`);
       const ext = path.extname(shots.find(Boolean)!);
       let last = shots.find(Boolean)!;
-      for (let i = 0; i < times.length; i++) { if (shots[i]) last = shots[i]; await symlink(path.basename(last), path.join(d, `${String(i + 1).padStart(4, '0')}${ext}`)); }
+      const links: Promise<void>[] = [];
+      for (let i = 0; i < times.length; i++) { if (shots[i]) last = shots[i]; links.push(symlink(path.basename(last), path.join(d, `${String(i + 1).padStart(4, '0')}${ext}`))); }
+      await Promise.all(links);
       (n.sequences ??= {})[mesh] = path.relative(dir, path.join(d, `0001${ext}`));
     }
     delete n.canvases;
-    if (n.glb) await writeFile(path.join(dir, 'nodes', `${id}.glb`), await pull(pages[from[id].page], [id]));
     delete n.glb;
     if (n.model) {
       const side = path.join(ROOT, n.model.replace(/^\//, '').replace(/\.glb$/, '.json'));
