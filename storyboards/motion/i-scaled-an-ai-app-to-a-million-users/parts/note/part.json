@@ -3,6 +3,7 @@
  "about": "A short note written in ink straight on the desk paper, typed in.",
  "size": [260,50],
  "params": {
+  "under": {"kind":"text","default":"","about":"a marker underline colour (and a status dot at its end)"},
   "text": {"kind":"text","default":"","about":"the words"},
   "px": {"kind":"number","default":26,"about":"letter size, mm"},
   "font": {"kind":"text","default":"","about":"a font of the look's (hand); default typewriter"},
@@ -13,7 +14,11 @@
   "w": {"kind":"number","default":260,"about":"mm"},
   "d": {"kind":"number","default":50,"about":"mm"}
  },
- "channels": {"typed":{"kind":"number","default":1,"about":"0 → 1"}},
+ "channels": {
+  "typed": {"kind":"number","default":1,"about":"0 → 1"},
+  "under": {"kind":"number","default":0,"about":"the marker underline drawn, 0 → 1 (params.under)"},
+  "ok": {"kind":"number","default":0,"about":"the status dot red → sage, 0 → 1"}
+ },
  "code": {"file":"parts/note/note.js"},
  "made": {"by":"hand","at":1795105420878}
 }

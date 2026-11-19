@@ -92,7 +92,7 @@ def icon_segments(kind, cx, cy, s):
     return seg
 
 
-def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None, font=None, label_y=None, icon_y=None, label_size=None, label_x=0, align='CENTER'):
+def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None, font=None, label_y=None, icon_y=None, label_size=None, label_x=0, align='CENTER', solver='EXACT'):
     """cut a name and a line icon into the top face at top_z: boolean difference, real geometry"""
     cutters = []
     s = size
@@ -102,7 +102,7 @@ def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None,
     if label:
         cutters.append(_cutter_text(label, label_size or s * 15, label_x, label_y if label_y is not None else -s * 16, top_z - depth, depth * 2, font, align))
     for c in cutters:
-        bm = o.modifiers.new('cut', 'BOOLEAN'); bm.operation = 'DIFFERENCE'; bm.object = c; bm.solver = 'EXACT'; bm.use_self = True
+        bm = o.modifiers.new('cut', 'BOOLEAN'); bm.operation = 'DIFFERENCE'; bm.object = c; bm.solver = solver; bm.use_self = solver == 'EXACT'
         bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='cut')
         bpy.data.objects.remove(c, do_unlink=True)
     # smooth by angle: the clay's rounded edges smooth, the cut walls crisp (a smooth-shaded boolean smears into ramps)
@@ -213,6 +213,8 @@ def handmade(o, size, amt=.042, seed=0, mode='box', lean=.02, top=.45, voxel=Non
     bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='dense')
     zs = [v.co.z for v in o.data.vertices]; z0, z1 = min(zs), max(zs); H = max(1e-3, z1 - z0)
     c = Vector(centre) if centre else Vector((0, 0, (z0 + z1) / 2))
+    xs = [v.co.x for v in o.data.vertices]; ys = [v.co.y for v in o.data.vertices]
+    hx, hy, hz = max(1e-3, (max(xs) - min(xs)) / 2), max(1e-3, (max(ys) - min(ys)) / 2), H / 2
     off = Vector((rnd.uniform(0, 100), rnd.uniform(0, 100), rnd.uniform(0, 100)))
     off2 = Vector((rnd.uniform(0, 100), rnd.uniform(0, 100), rnd.uniform(0, 100)))
     sx, sy = rnd.uniform(-1, 1) * lean * size, rnd.uniform(-1, 1) * lean * size
@@ -225,7 +227,9 @@ def handmade(o, size, amt=.042, seed=0, mode='box', lean=.02, top=.45, voxel=Non
             n = d / r if r > 1e-6 else Vector((0, 0, 0)); fall = min(1.0, r / (size * .35))
         else:
             d = p - c; n = d.normalized() if d.length > 1e-6 else Vector((0, 0, 1)); fall = 1.0
-            if n.z > .75: fall = top + (1 - top) * (1 - (n.z - .75) / .25)
+            # the top face by the form's own proportions (a wide flat block's whole top, not just its middle)
+            b = Vector((d.x / hx, d.y / hy, d.z / hz)); bz = b.z / b.length if b.length > 1e-6 else 1
+            if bz > .7: fall = top + (1 - top) * max(0, 1 - (bz - .7) / .2)
         q = p + Vector((0, 0, zoff))
         k = noise.noise(q * f1 + off) * .8 + noise.noise(q * f2 + off2) * .2
         p += n * (k * amt * size * fall)

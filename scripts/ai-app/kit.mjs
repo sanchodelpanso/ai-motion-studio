@@ -115,8 +115,8 @@ export const TYPES = {
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
-    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
-    channels: { typed: num(1, '0 → 1') },
+    params: { under: text('', 'a marker underline colour (and a status dot at its end)'), text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
+    channels: { typed: num(1, '0 → 1'), under: num(0, 'the marker underline drawn, 0 → 1 (params.under)'), ok: num(0, 'the status dot red → sage, 0 → 1') },
   },
   ink: {
     about: 'A marker arrow drawn on the desk: a curve through points, an open head at its end.', size: [100, 10],

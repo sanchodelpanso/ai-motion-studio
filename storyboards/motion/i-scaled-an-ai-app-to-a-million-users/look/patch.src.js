@@ -477,13 +477,13 @@ COL.handmade = (geo, size, o = {}) => {
   const f1 = 6.283 * .5 / size, f2 = 6.283 * 1.4 / size;
   const nz = (x, y, z) => { let k = 0; for (let i = 0; i < 4; i++) { const d = dirs[i]; k += Math.sin((x * d[0] + y * d[1] + z * d[2]) * f1 + ph[i]) * .22; } for (let i = 4; i < 6; i++) { const d = dirs[i]; k += Math.sin((x * d[0] + y * d[1] + z * d[2]) * f2 + ph[i]) * .1; } return k; };
   const sx = (R() * 2 - 1) * lean * size, sz = (R() * 2 - 1) * lean * size, tx = (R() * 2 - 1) * .85 * lean, tz = (R() * 2 - 1) * .85 * lean;
-  geo.computeBoundingBox(); const bb = geo.boundingBox, y0 = bb.min.y, y1 = bb.max.y, H = Math.max(1e-3, y1 - y0), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, cy = (y0 + y1) / 2;
+  geo.computeBoundingBox(); const bb = geo.boundingBox, y0 = bb.min.y, y1 = bb.max.y, H = Math.max(1e-3, y1 - y0), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, cy = (y0 + y1) / 2, hx = Math.max(1e-3, (bb.max.x - bb.min.x) / 2), hy = Math.max(1e-3, H / 2), hz = Math.max(1e-3, (bb.max.z - bb.min.z) / 2);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
     let dx = x - cx, dy = radial ? 0 : y - cy, dz = z - cz, l = Math.hypot(dx, dy, dz), fall = 1;
     if (radial) fall = Math.min(1, l / (size * .35));
-    else if (l > 1e-6 && dy / l > .75) fall = top + (1 - top) * (1 - (dy / l - .75) / .25);
+    else { const bx = dx / hx, by = dy / hy, bz = dz / hz, bl = Math.hypot(bx, by, bz), t = bl > 1e-6 ? by / bl : 1; if (t > .7) fall = top + (1 - top) * Math.max(0, 1 - (t - .7) / .2); }   // the top face by the form's proportions
     if (l > 1e-6) { const k = nz(x, y + yoff, z) * amt * size * fall / l; x += dx * k; y += dy * k; z += dz * k; }
     const h = (y - y0) / H; x += sx * h; z += sz * h; y += (x * tx + z * tz) * h;
     pos.setXYZ(i, x, y, z);
