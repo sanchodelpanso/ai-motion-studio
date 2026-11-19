@@ -71,11 +71,8 @@ export function build(X) {
   for (const id of ['to-slot', 'to-phone']) { key(id, 'draw', o0, 1); key(id, 'draw', o1, 0, 'eio'); }
   for (const ch of ['draw', 'open', 'done']) { key('slot', ch, o0, 1); key('slot', ch, o1, 0, 'eio'); }
   for (const id of ['slot-name', 'challenge']) { key(id, 'typed', o0, 1); key(id, 'typed', o1, 0); }
-  // ── the title and the pinned card ──
-  node({ id: 'title3', type: 'note', about: 'The title, typewriter caps, top left: VIBELENS.', at: { a: 0 }, params: { text: 'VIBELENS', face: 'code', px: 44, scale: 1, stand: 0, w: 420, d: 64, align: 'left' } });
-  const tVL = T(A, 'vibelens');
-  key('title3', 'typed', 0, 0); key('title3', 'typed', tVL, 0); key('title3', 'typed', tVL + .5, 1); key('title3', 'typed', o0, 1); key('title3', 'typed', o1, 0);
-  holdToFrame(X, 'title3', tVL, L, { wf: .2, w: 420, aspect: 64 / 420, mx: .025, my: .05, left: true });
+  // ── the pinned card, from "viral" (the first scene with users) ──
+  // (2026-11-19, the creator) no heading on screen
   node({ id: 'hud3', type: 'hud', about: 'The pinned card: USERS: 10 → 1,000,000 / STATUS: GET READY.', at: { a: 0 }, params: { texts: ['USERS: 10 → 1,000,000', 'STATUS: GET READY'], w: 440, d: 100, px: 24 } });
   key('hud3', 'rows', 0, 0); key('hud3', 'rows', tMil, 0); key('hud3', 'rows', tMil + .4, 1); key('hud3', 'rows', T(A, "let's"), 1); key('hud3', 'rows', T(A, "let's") + .4, 2);
   holdToFrame(X, 'hud3', +(tv - .05).toFixed(2), L, { wf: .23, w: 472, aspect: 132 / 472, mx: .02, my: .03, slide: [tv, .4] });

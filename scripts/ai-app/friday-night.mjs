@@ -77,8 +77,6 @@ export function build(X) {
   node({ id: 'stage-line', type: 'ink', about: 'The underline under Weekend Launch.', at: { x: sx, y: 0, z: sz, rot: ROT }, params: { pts: [[-90, 30], [10, 32], [110, 29]], w: 2.4, head: 0, y: .4 } });
   key('slot', 'label', tThree + .2, 1); key('slot', 'label', tThree + .4, 0);
   key('stage-line', 'draw', 0, 0); key('stage-line', 'draw', tThree + .8, 0); key('stage-line', 'draw', tThree + 1.1, 1, 'eio'); key('stage-line', 'draw', 9.0, 1); key('stage-line', 'draw', 9.4, 0, 'eio');
-  node({ id: 'title4', type: 'note', about: 'The title, typewriter caps, top left: THREE THINGS.', at: { a: 0 }, params: { text: 'THREE THINGS', face: 'code', px: 44, scale: 1, stand: 0, w: 520, d: 64, align: 'left' } });
-  key('title4', 'typed', 0, 0); key('title4', 'typed', tThree, 0); key('title4', 'typed', tThree + .5, 1); key('title4', 'typed', 9.0, 1); key('title4', 'typed', 9.4, 0);
-  X.held = [...(X.held ?? []), ['title4', tThree, 9.45, { wf: .25, w: 520, aspect: 64 / 520, mx: .025, my: .05, left: true }]];
-  return 'Scene 4 (scripts/ai-app/friday-night.mjs, the creator\'s target frame THREE THINGS): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots on "three" with the API server, Postgres and the S3 bucket landing on them, names by hand, the phone\'s dashed arrow and teal arcs, the stage note, THREE THINGS.';
+  // (2026-11-19, the creator) no heading on screen
+  return 'Scene 4 (scripts/ai-app/friday-night.mjs, the creator\'s target frame THREE THINGS): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots on "three" with the API server, Postgres and the S3 bucket landing on them, names by hand, the phone\'s dashed arrow and teal arcs, the stage note.';
 }

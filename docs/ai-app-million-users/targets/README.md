@@ -6,6 +6,8 @@ add the images to this folder).
 
 ## Shared across the targets
 
+**Not copied (the creator, 2026-11-19):** the top-left heading on each target (THE ROADMAP TRAP, YOU DON'T, …) and the USERS card while it only says "USERS: ?" (scenes 1–2). The card first appears in scene 3. Scene 1 was rebuilt to a second, denser picture: about 46 clay logo tiles on a jittered grid that fills the frame, a large LOGIN PAGE card in the middle, many crossing arrows.
+
 - **A title top left** in black typewriter caps: THE ROADMAP TRAP, YOU DON'T, VIBELENS, THREE THINGS.
 - **A pinned paper card top right**: cream paper, slightly tilted, a grey pushpin, typewriter type, two or three lines:
   - USERS and a STATUS ("USERS: ? |" / "STATUS: OVERWHELMED");

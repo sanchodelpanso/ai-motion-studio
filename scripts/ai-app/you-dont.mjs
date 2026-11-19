@@ -7,7 +7,7 @@
 // No cube, no HUD here (2026-11-19, the creator: "this empty cube has 0 value for the viewer"): they arrive where the
 // voice names them.
 import { TOOLS, LOGO } from './kit.mjs';
-import { clayParams, GLB, holdToFrame } from './desk.mjs';
+import { clayParams, GLB } from './desk.mjs';
 
 const deg = d => +(d * Math.PI / 180).toFixed(4);
 
@@ -38,7 +38,7 @@ export function build(X, { LG }) {
   // ── from beat 2 on, the creator's target frame (docs/ai-app-million-users/targets/02-you-dont.png): one row seen from
   // the front, the LOGIN PAGE card at its left, three puffy clay tiles (Redis, Kafka, Kubernetes) with their names under
   // them and their outages written above with arrows down, stitched scars on "scar", a dotted line and "+47 MORE" under
-  // the row; the title YOU DON'T top left, the pinned card USERS: ? | / STATUS: YOU DON'T top right. World places (x
+  // the row (no heading, no USERS card: the creator, 2026-11-19). World places (x
   // right, z toward the camera, mm) for a camera straight on (yaw 0).
   const ROWZ = 0, CX = -60, front = (x, y, z, d, p = 28) => [x, y, z, 0, p, d, 20];
   // the card glides to the middle and lies flat as the chart goes; on "none" it steps to the row's left end
@@ -54,14 +54,7 @@ export function build(X, { LG }) {
   cam(24.4, front(0, 30, 20, 1250, 44), 'eout'); cam(26.7, front(0, 30, 20, 1150, 44), 'eio');
   cam(28.0, front(-50, 40, 0, 1900, 40), 'eio'); cam(34.0, front(-50, 40, 0, 1800, 40));
   cam(L, front(-50, 40, 0, 1700, 40));
-  // ── the title and the pinned card, held to the frame from beat 3 ──
-  node({ id: 'title2', type: 'note', about: 'The title, typewriter caps, top left: YOU DON\'T.', at: { a: 0 }, params: { text: 'YOU DON\'T', face: 'code', px: 44, scale: 1, stand: 0, w: 420, d: 64, align: 'left' } });
-  key('title2', 'typed', 0, 0); key('title2', 'typed', 24.3, 0); key('title2', 'typed', 24.8, 1); key('title2', 'typed', 34.3, 1); key('title2', 'typed', 34.6, 0);
-  holdToFrame(X, 'title2', 24.3, L, { wf: .2, w: 420, aspect: 64 / 420, mx: .025, my: .05, left: true });
-  node({ id: 'hud2', type: 'hud', about: 'The pinned card: USERS: ? | / STATUS: YOU DON\'T.', at: { a: 0 }, params: { texts: ['USERS: ? |', 'STATUS: YOU DON\'T'], w: 400, d: 100, px: 24 } });
-  key('hud2', 'rows', 0, 2);
-  for (const id of ['hud2', 'title2']) { key(id, 'at.a', L, 1); key(id, 'at.a', L + .01, 0); }
-  holdToFrame(X, 'hud2', 24.3, L, { wf: .21, w: 432, aspect: 132 / 432, mx: .02, my: .03 });
+  // (2026-11-19, the creator) no heading and no USERS card: nobody uses the app yet
   // ── beat 4: three puffy tiles drop into the row on "tools", their names under them, the dotted line ──
   const ROW = [['redis', -220, 'DB MELTED'], ['kafka', 60, 'SITE FROZE'], ['kubernetes', 340, 'SERVER DIED\nAT 3 AM']];
   const tTools = T(A, 'tools'), COUNT = [T(A, 'every'), T(A, 'single'), T(A, 'one')], tScar = T(A, 'scar');
