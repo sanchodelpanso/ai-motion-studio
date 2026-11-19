@@ -1,0 +1,56 @@
+// The one desk of the AI app video (docs/ai-app-million-users-plan.md, "The desk map"): every piece's fixed place,
+// in the desk view's own terms (yaw -30, pitch 35, the style frames' three-quarter): u to the frame's right, v toward
+// the camera, mm from the desk's middle. The map only grows: a piece keeps its place to the end. Chapter takes join
+// frame to frame, so each take builds what stood on the desk when it starts (what came before it) from here.
+export const YAW = -30;
+const yr = YAW * Math.PI / 180, R = [Math.cos(yr), 0, -Math.sin(yr)], G = [Math.sin(yr), 0, Math.cos(yr)];
+/** a desk place (u, v) as world [x, 0, z] */
+export const W = (u, v) => [+(u * R[0] + v * G[0]).toFixed(1), 0, +(u * R[2] + v * G[2]).toFixed(1)];
+/** the view's yaw as a node's rot (a card or tag lying square to the view) */
+export const ROT = +yr.toFixed(4);
+/** a camera orbit onto a desk place: [x, y, z, yaw, pitch, dist, lens] */
+export const VIEW = (u, v, dist, pitch = 35) => [...W(u, v), YAW, pitch, dist, 20];
+
+// where each piece stands (u, v), lanes as on the map: the middle lane (v 0) phone → gate → API → queue → GPU, the front
+// row (v 420) Redis → Postgres → bucket → prism → vector DB, the back (v -520) CDN, laptops, the Kubernetes tower
+export const PLOT = {
+  phone: [-1250, 0], balancer: [-900, 0], gate: [-600, 0], api: [-250, 0], queue: [300, -40], gpu: [900, -40],
+  redis: [-420, 420], postgres: [-120, 420], bucket: [180, 420], prism: [520, 420], vectordb: [860, 420],
+  cdn: [-1250, -520], laptops: [-700, -520], tower: [0, -560], hud: null,
+};
+
+/** Euler XYZ (three.js) for a piece turned ψ about the vertical and then tipped θ about its own x (θ = π/2 stands a
+ *  lying piece up facing the camera): { rx, rot, rz } */
+export function stand(psi, theta) {
+  const cy = Math.cos(psi), sy = Math.sin(psi), cx = Math.cos(theta), sx = Math.sin(theta);
+  const m11 = cy, m12 = sy * sx, m13 = sy * cx, m23 = -sx, m33 = cy * cx;
+  const ry = Math.asin(Math.max(-1, Math.min(1, m13)));
+  return { rx: +Math.atan2(-m23, m33).toFixed(4), rot: +ry.toFixed(4), rz: +Math.atan2(-m12, m11).toFixed(4) };
+}
+
+/** Hold a flat card to the frame, top right, facing the eye, one size on screen whatever the camera does (the engine
+ *  has no overlay): keys every 0.1 s from t0 to t1 made from the camera's own keys. o.wf its share of the frame's
+ *  width, o.w its width in mm, o.mx / o.my margins (share of width / height), o.aspect its d / w, o.slide [t, s]: it
+ *  slides in from the right over s seconds from t. Hidden before t0. */
+export function holdToFrame(X, id, t0, t1, o) {
+  const { key, valueAt } = X, wf = o.wf ?? .18, w = o.w ?? 340, asp = o.aspect ?? .4, mx = o.mx ?? .045, my = o.my ?? .06;
+  const SY = 1 - 2 * my - wf * 16 / 9 * asp, X0 = 1 - 2 * mx - wf;
+  const SX = t => { if (!o.slide) return X0; const [ts, sd] = o.slide; if (t <= ts) return 1.7; if (t >= ts + sd) return X0; const f = 1 - Math.pow(1 - (t - ts) / sd, 3); return 1.7 + (X0 - 1.7) * f; };
+  for (let t = t0; t <= t1 + 1e-6; t = +(t + .1).toFixed(2)) {
+    const [tx, ty, tz, yawD, pitchD, dist, lens] = valueAt('camera', 'orbit', t), y = yawD * Math.PI / 180, p = pitchD * Math.PI / 180;
+    const d = [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], E = [tx + d[0] * dist, ty + d[1] * dist, tz + d[2] * dist];
+    const f = d.map(v => -v), up = [-Math.sin(y) * Math.sin(p), Math.cos(p), -Math.cos(y) * Math.sin(p)];
+    const r = [f[1] * up[2] - f[2] * up[1], f[2] * up[0] - f[0] * up[2], f[0] * up[1] - f[1] * up[0]];
+    const tv = Math.tan(lens / 2 * Math.PI / 180), th = tv * 16 / 9, D = .45 * dist, sx = SX(t);
+    const P = [0, 1, 2].map(k => E[k] + D * (f[k] + sx * th * r[k] + SY * tv * up[k]));
+    const nv = [E[0] - P[0], E[1] - P[1], E[2] - P[2]], nl = Math.hypot(...nv), n = nv.map(v => v / nl);
+    const rn = r[0] * n[0] + r[1] * n[1] + r[2] * n[2], ra = r.map((v, k) => v - rn * n[k]), rl = Math.hypot(...ra), X1 = ra.map(v => v / rl);
+    const Z1 = [X1[1] * n[2] - X1[2] * n[1], X1[2] * n[0] - X1[0] * n[2], X1[0] * n[1] - X1[1] * n[0]];
+    key(id, 'at.x', t, +P[0].toFixed(1)); key(id, 'at.y', t, +P[1].toFixed(1)); key(id, 'at.z', t, +P[2].toFixed(1));
+    key(id, 'at.rot', t, +Math.asin(Math.max(-1, Math.min(1, Z1[0]))).toFixed(4)); key(id, 'at.rx', t, +Math.atan2(-Z1[1], Z1[2]).toFixed(4)); key(id, 'at.rz', t, +Math.atan2(-n[0], X1[0]).toFixed(4));
+    key(id, 'at.sc', t, +(2 * wf * D * th / w).toFixed(4));
+  }
+  key(id, 'at.a', 0, 0); key(id, 'at.a', +(t0 - .01).toFixed(2), 0); key(id, 'at.a', t0, 1);
+}
+/** a camera orbit onto a desk place at a height: [x, y, z, yaw, pitch, dist, lens] */
+export const AIM = (u, v, y, dist, pitch = 35) => { const [x, , z] = W(u, v); return [x, y, z, YAW, pitch, dist, 20]; };

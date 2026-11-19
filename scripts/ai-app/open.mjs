@@ -7,6 +7,7 @@
 // chart and settles back. Then a slow push to 135% toward the half-buried LOGIN PAGE card, ringed in red on "login".
 import { TOOLS, CATS, LOGO } from './kit.mjs';
 import { build as youDont } from './you-dont.mjs';
+import { build as vibeLens } from './vibelens.mjs';
 
 const deg = d => +(d * Math.PI / 180).toFixed(4);
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -117,6 +118,6 @@ export function build(X) {
   key('camera', 'orbit', tFull + .15, [0, 0, 0, 0, 90, 3300, 20], 'eio'); key('camera', 'orbit', tOut, [48, 0, 32, 0, 90, 2560, 20], 'eio');
   // onto the login card as it comes up, still drifting in to the end
   key('camera', 'orbit', tUp + .3, [LG.x, 0, LG.z, 0, 90, 1500, 20], 'eio'); key('camera', 'orbit', L, [LG.x, 0, LG.z, 0, 90, 1380, 20]);
-  const two = X.scenes.some(sc => sc.id === 'you-dont') ? ` ${youDont(X, { LG })}` : '';
+  const two = (X.scenes.some(sc => sc.id === 'you-dont') ? ` ${youDont(X, { LG })}` : '') + (X.scenes.some(sc => sc.id === 'vibelens') ? ` ${vibeLens(X)}` : '');
   return 'Scene 1 (scripts/ai-app/open.mjs): a paper search typed with the voice, the roadmap growing out of the first result, fifty real logos flooding in on "Fifty", named tools lifting, the count on "Fifty", a slow push, then the LOGIN PAGE card pulled out of the pile, three times its size, the camera onto it, ringed on "login".' + two;
 }

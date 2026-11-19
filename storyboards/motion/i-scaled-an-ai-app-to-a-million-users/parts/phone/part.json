@@ -1,0 +1,21 @@
+{
+ "$name": "phone",
+ "about": "The phone running VibeLens: a thick black outline, a white screen (title, search bar, the photo, three style chips, LAUNCH/LIVE). Stood up by the take. A tap shows on the UI, never a finger.",
+ "size": [180,360],
+ "params": {
+  "photo": {"kind":"text","default":"","about":"the photo asset"},
+  "styles": {"kind":"list","default":["90S ANIME","RETRO PIXEL","CYBERPUNK NOIR"],"about":"the chips"},
+  "w": {"kind":"number","default":180,"about":"mm"},
+  "h": {"kind":"number","default":360,"about":"mm"}
+ },
+ "channels": {
+  "app": {"kind":"number","default":0,"about":"0 → 1"},
+  "photo": {"kind":"number","default":0,"about":"0 → 1"},
+  "chips": {"kind":"number","default":0,"about":"0 → 3"},
+  "pick": {"kind":"number","default":0,"about":"0 none, 1–3 a chip (cross-fades between)"},
+  "tap": {"kind":"number","default":0,"about":"a ripple across the picked chip, 0 → 1"},
+  "launch": {"kind":"number","default":0,"about":"LAUNCH rises and fills; 1: LIVE"}
+ },
+ "code": {"file":"parts/phone/phone.js"},
+ "made": {"by":"hand","at":1795110107731}
+}

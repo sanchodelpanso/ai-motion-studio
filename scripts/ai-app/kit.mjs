@@ -30,17 +30,42 @@ export const TYPES = {
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
-    params: { w: num(300, 'mm'), d: num(150, 'mm') },
-    channels: { rows: num(0, 'rows typed, 0 → 3'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down') },
+    params: { w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
+    channels: { rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
   },
   outage: {
     about: 'A small cream paper tag on the desk, an outage typed in ink.', size: [240, 60],
     params: { text: text('', 'the words (" / " breaks a line)'), fit: text('', 'the longest line of its set: one size for all'), w: num(240, 'mm'), d: num(60, 'mm') },
     channels: { typed: num(1, 'the words typed in, 0 → 1') },
   },
+  phone: {
+    about: 'The phone running VibeLens: a thick black outline, a white screen (title, search bar, the photo, three style chips, LAUNCH/LIVE). Stood up by the take. A tap shows on the UI, never a finger.', size: [180, 360],
+    params: { photo: text('', 'the photo asset'), styles: list(['90S ANIME', 'RETRO PIXEL', 'CYBERPUNK NOIR'], 'the chips'), w: num(180, 'mm'), h: num(360, 'mm') },
+    channels: { app: num(0, '0 → 1'), photo: num(0, '0 → 1'), chips: num(0, '0 → 3'), pick: num(0, '0 none, 1–3 a chip (cross-fades between)'), tap: num(0, 'a ripple across the picked chip, 0 → 1'), launch: num(0, 'LAUNCH rises and fills; 1: LIVE') },
+  },
+  sheet: {
+    about: 'A typed paper sheet on the desk: a heading and lines typed in.', size: [260, 330],
+    params: { title: text('', 'the heading'), lines: list([], 'the lines'), w: num(260, 'mm'), d: num(330, 'mm') },
+    channels: { typed: num(1, '0 → 1') },
+  },
+  plot: {
+    about: 'A place a tool will land: a paper patch with a dashed ink rectangle, a solid ink padlock (opens, a sage tick disc), pencil words written in.', size: [420, 300],
+    params: { w: num(420, 'mm'), d: num(300, 'mm'), label: text('', 'pencil words written into it') },
+    channels: { draw: num(0, '0 → 1'), open: num(0, 'the padlock opens, 0 → 1'), label: num(0, 'the words written, 0 → 1') },
+  },
+  dashline: {
+    about: 'A dashed ink line straight along the desk (the app\'s path), drawn from its start along +x.', size: [1500, 20],
+    params: { len: num(1500, 'mm'), w: num(5, 'stroke mm'), dash: list([30, 20], '[on, off] mm') },
+    channels: { draw: num(0, '0 → 1') },
+  },
+  mark: {
+    about: 'A mark on the desk paper: a red ink starburst (a crash) or a sage disc with a white tick (saved).', size: [150, 150],
+    params: { kind: text('burst', 'burst | tick'), size: num(150, 'mm across') },
+    channels: { k: num(0, '0 → 1') },
+  },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
-    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), w: num(260, 'mm'), d: num(50, 'mm') },
+    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), w: num(260, 'mm'), d: num(50, 'mm') },
     channels: { typed: num(1, '0 → 1') },
   },
   ink: {

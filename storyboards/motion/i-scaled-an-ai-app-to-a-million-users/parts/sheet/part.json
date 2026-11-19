@@ -1,0 +1,14 @@
+{
+ "$name": "sheet",
+ "about": "A typed paper sheet on the desk: a heading and lines typed in.",
+ "size": [260,330],
+ "params": {
+  "title": {"kind":"text","default":"","about":"the heading"},
+  "lines": {"kind":"list","default":[],"about":"the lines"},
+  "w": {"kind":"number","default":260,"about":"mm"},
+  "d": {"kind":"number","default":330,"about":"mm"}
+ },
+ "channels": {"typed":{"kind":"number","default":1,"about":"0 → 1"}},
+ "code": {"file":"parts/sheet/sheet.js"},
+ "made": {"by":"hand","at":1795110107731}
+}

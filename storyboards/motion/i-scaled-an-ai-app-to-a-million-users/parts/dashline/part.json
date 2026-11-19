@@ -1,0 +1,13 @@
+{
+ "$name": "dashline",
+ "about": "A dashed ink line straight along the desk (the app's path), drawn from its start along +x.",
+ "size": [1500,20],
+ "params": {
+  "len": {"kind":"number","default":1500,"about":"mm"},
+  "w": {"kind":"number","default":5,"about":"stroke mm"},
+  "dash": {"kind":"list","default":[30,20],"about":"[on, off] mm"}
+ },
+ "channels": {"draw":{"kind":"number","default":0,"about":"0 → 1"}},
+ "code": {"file":"parts/dashline/dashline.js"},
+ "made": {"by":"hand","at":1795110107731}
+}

@@ -1,0 +1,17 @@
+{
+ "$name": "plot",
+ "about": "A place a tool will land: a paper patch with a dashed ink rectangle, a solid ink padlock (opens, a sage tick disc), pencil words written in.",
+ "size": [420,300],
+ "params": {
+  "w": {"kind":"number","default":420,"about":"mm"},
+  "d": {"kind":"number","default":300,"about":"mm"},
+  "label": {"kind":"text","default":"","about":"pencil words written into it"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":0,"about":"0 → 1"},
+  "open": {"kind":"number","default":0,"about":"the padlock opens, 0 → 1"},
+  "label": {"kind":"number","default":0,"about":"the words written, 0 → 1"}
+ },
+ "code": {"file":"parts/plot/plot.js"},
+ "made": {"by":"hand","at":1795110107731}
+}

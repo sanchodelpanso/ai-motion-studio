@@ -11,7 +11,7 @@ import { TOOLS, LOGO } from './kit.mjs';
 const deg = d => +(d * Math.PI / 180).toFixed(4);
 
 export function build(X, { LG }) {
-  const { T, L, node, key, valueAt } = X, A = 'you-dont';
+  const { T, S1, node, key, valueAt } = X, A = 'you-dont', L = S1('you-dont');
   const tDont = T(A, "don't");
   // the desk view (the style frames' three-quarter): u to the frame's right, v toward the camera
   const YAW = -30, yr = YAW * Math.PI / 180, R = [Math.cos(yr), 0, -Math.sin(yr)], G = [Math.sin(yr), 0, Math.cos(yr)];

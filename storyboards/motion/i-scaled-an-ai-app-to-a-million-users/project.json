@@ -7,8 +7,11 @@
   "dim": "3d",
   "system": {"id":"studio","theme":"berlin","fonts":["marker","hand"]}
  },
- "components": {"$files":"parts/*/part.json","order":["toolcard","roadmap","searchcard","block","hud","ink","outage","note"]},
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark"]
+ },
  "sequences": {"$files":"takes/*/take.json","order":["open@desk"]},
- "play": {"roadmap-wall":"open@desk","you-dont":"open@desk"},
+ "play": {"roadmap-wall":"open@desk","you-dont":"open@desk","vibelens":"open@desk"},
  "lookPatch": {"$file":"look/patch.json"}
 }

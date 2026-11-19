@@ -5,6 +5,7 @@
  "params": {
   "text": {"kind":"text","default":"","about":"the words"},
   "px": {"kind":"number","default":26,"about":"letter size, mm"},
+  "font": {"kind":"text","default":"","about":"a font of the look's (hand); default typewriter"},
   "w": {"kind":"number","default":260,"about":"mm"},
   "d": {"kind":"number","default":50,"about":"mm"}
  },
