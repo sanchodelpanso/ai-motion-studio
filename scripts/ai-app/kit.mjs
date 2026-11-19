@@ -18,6 +18,11 @@ export const TYPES = {
     params: { w: num(2000, 'mm'), d: num(1125, 'mm'), title: text('', 'the title block'), sub: text('', 'under the title'), cats: list([], '[{name, x, z}] mm from the middle'), links: list([], '[{pts: [[x, z], …], dash}] mm from the middle') },
     channels: { n: num(0, 'tools counted (the count shows once over 0)'), c: num(0, 'categories counted') },
   },
+  searchcard: {
+    about: 'A web search as a sheet of paper: a search box with a magnifier and caret, the query typed in, result rows (title, address, snippet), one keeping room for a picture. No real engine\'s marks.', size: [1000, 640],
+    params: { query: text('', 'the query'), results: list([], '[{title, url, text, thumb}]'), w: num(1000, 'mm'), d: num(640, 'mm') },
+    channels: { typed: num(0, 'characters of the query shown'), caret: num(0, 'over .5: the caret shows'), results: num(0, 'rows shown, 0 → n') },
+  },
 };
 
 // the tools on the roadmap and through the video: [key, name, Simple Icons slug or a source, brand colour, category]

@@ -7,7 +7,7 @@
   "dim": "3d",
   "system": {"id":"studio","theme":"berlin","fonts":["marker","hand"]}
  },
- "components": {"$files":"parts/*/part.json","order":["toolcard","roadmap"]},
+ "components": {"$files":"parts/*/part.json","order":["toolcard","roadmap","searchcard"]},
  "sequences": {"$files":"takes/*/take.json","order":["open@desk"]},
  "play": {"roadmap-wall":"open@desk"},
  "lookPatch": {"$file":"look/patch.json"}

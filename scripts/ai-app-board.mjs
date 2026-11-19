@@ -24,12 +24,13 @@ function S(id, title, short, chapter, o) { scenes.push({ id, title, short, chapt
 // ───────────────────────────── THE ROADMAP TRAP ─────────────────────────────
 S('roadmap-wall', 'Fifty logos', 'The roadmap', 'open', {
   hero: true,
-  camera: ['A printed roadmap chart lying on the desk, filling the frame', 'Straight down onto the chart', 'A slow push from 100% to 135% while more cards crowd in from the edges', 'Opens the video'],
+  camera: ['A paper search sheet on the desk, then the printed roadmap growing out of its first result to fill the frame', 'Straight down onto the desk', 'Close on the search box, back as the roadmap grows, then a slow push from 100% to 135% while the cards crowd in', 'Opens the video'],
   say: [`If you have ever searched "how to learn backend development," you have probably seen a chart that looks like this.`, `Fifty logos. Twenty categories.`,
     `Spring Boot, Docker, Kafka, Redis, Kubernetes, Vector Databases, Prometheus, and a sinking feeling that you are supposed to memorize all of them before you are allowed to build a login page.`],
   see: [
-    [0, `A big printed chart lies flat on the cream desk: rows of small cream cards, each with a real logo (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more), joined by a tangle of thin ink lines.`],
-    [1, `More cards slide in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.`, 'Fifty'],
+    [0, `A paper search sheet lies on the cream desk, a caret blinking in its empty search box. "how to learn backend development" types itself word by word with the voice; three results drop in under it, the first with a small picture of a tangled chart.`],
+    [0, `The chart picture grows out of the first result onto the desk while the camera pulls back: a big printed roadmap, twenty charcoal category labels joined by a tangle of thin ink lines, no cards yet.`, 'that'],
+    [1, `Fifty cards with real logos (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more) flood in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.`, 'Fifty'],
     [2, `Each logo lifts a few millimetres off the chart as it is named: Spring Boot, Docker, Kafka, Redis, Kubernetes, Qdrant, Prometheus.`, 'Spring'],
     [2, `The push closes in until the cards fill the frame edge to edge. One small card in the bottom corner, half buried, reads LOGIN PAGE.`, 'login'],
   ],

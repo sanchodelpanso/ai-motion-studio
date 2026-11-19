@@ -177,22 +177,30 @@
         }
       ],
       "visuals": [
-        "0.0s On \"If\": A big printed chart lies flat on the cream desk: rows of small cream cards, each with a real logo (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more), joined by a tangle of thin ink lines.",
-        "6.8s On \"Fifty\": More cards slide in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.",
+        "0.0s On \"If\": A paper search sheet lies on the cream desk, a caret blinking in its empty search box. \"how to learn backend development\" types itself word by word with the voice; three results drop in under it, the first with a small picture of a tangled chart.",
+        "5.5s On \"that\": The chart picture grows out of the first result onto the desk while the camera pulls back: a big printed roadmap, twenty charcoal category labels joined by a tangle of thin ink lines, no cards yet.",
+        "6.8s On \"Fifty\": Fifty cards with real logos (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more) flood in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.",
         "9.3s On \"Spring\": Each logo lifts a few millimetres off the chart as it is named: Spring Boot, Docker, Kafka, Redis, Kubernetes, Qdrant, Prometheus.",
         "15.7s On \"login\": The push closes in until the cards fill the frame edge to edge. One small card in the bottom corner, half buried, reads LOGIN PAGE."
       ],
       "beats": [
         [
           0,
-          "On \"If\": A big printed chart lies flat on the cream desk: rows of small cream cards, each with a real logo (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more), joined by a tangle of thin ink lines.",
+          "On \"If\": A paper search sheet lies on the cream desk, a caret blinking in its empty search box. \"how to learn backend development\" types itself word by word with the voice; three results drop in under it, the first with a small picture of a tangled chart.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          5.52,
+          "On \"that\": The chart picture grows out of the first result onto the desk while the camera pulls back: a big printed roadmap, twenty charcoal category labels joined by a tangle of thin ink lines, no cards yet.",
           {
             "part": "p0101"
           }
         ],
         [
           6.75,
-          "On \"Fifty\": More cards slide in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.",
+          "On \"Fifty\": Fifty cards with real logos (PostgreSQL, Redis, Kafka, Docker, Kubernetes, NGINX, Prometheus, Pinecone, AWS and more) flood in from every edge and pin themselves down. A typed count in the corner ticks up: 50 TOOLS · 20 CATEGORIES.",
           {
             "part": "p0102"
           }

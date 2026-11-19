@@ -1,0 +1,18 @@
+{
+ "$name": "searchcard",
+ "about": "A web search as a sheet of paper: a search box with a magnifier and caret, the query typed in, result rows (title, address, snippet), one keeping room for a picture. No real engine's marks.",
+ "size": [1000,640],
+ "params": {
+  "query": {"kind":"text","default":"","about":"the query"},
+  "results": {"kind":"list","default":[],"about":"[{title, url, text, thumb}]"},
+  "w": {"kind":"number","default":1000,"about":"mm"},
+  "d": {"kind":"number","default":640,"about":"mm"}
+ },
+ "channels": {
+  "typed": {"kind":"number","default":0,"about":"characters of the query shown"},
+  "caret": {"kind":"number","default":0,"about":"over .5: the caret shows"},
+  "results": {"kind":"number","default":0,"about":"rows shown, 0 → n"}
+ },
+ "code": {"file":"parts/searchcard/searchcard.js"},
+ "made": {"by":"hand","at":1795088714951}
+}
