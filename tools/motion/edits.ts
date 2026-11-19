@@ -20,6 +20,7 @@ import { checkAnimaticCode } from '../animatic-check.ts';
 import { currentVersion } from '../../src/looks/library.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readLook3d, is3d } from './looks3d.ts';
+import { systemOf } from './systems3d.ts';
 import { codeFile, codePath, componentsOf, lookCodeOf, overlayFile, readCode, readMotion, sheetFile, writeCode, writeMotion } from './store.ts';
 import { mgPageAlive, readyMgPage } from './page.ts';
 import { partCheck } from './component-agent.ts';
@@ -339,12 +340,171 @@ export async function lookHelpers(board: string, name?: string, from = 0) {
   return { name, owned: owned.some(x => x.name === name), chars: d.text.length, code: part, ...(next < d.text.length && { next: `read on with from=${next}` }) };
 }
 
-/** The 3D look's knobs: its palette (P) and its tunable settings (TUNE) as its code has them, and the board's turn now. */
+// ---------------------------------------------------------------------------------------------------------------
+// The look's knobs as the board draws them. A 3D look's settings (TUNE) and palette (P) pass through layers of code:
+// the library look's, its design system's, the board's turn (its tune, then its code, which may set them again or
+// replace the look's functions whole), then the knobs set by hand. What a knob is worth is the last layer's say; whether
+// it does anything is whether code still standing reads it, and nothing after sets it back each frame.
+
+/** Each character's brace depth (outside strings and comments), and the source with its comments blanked. */
+function scanCode(src: string): { depth: Int32Array; bare: string } {
+  const depth = new Int32Array(src.length + 1), out = src.split('');
+  let d = 0, i = 0;
+  while (i < src.length) {
+    const c = src[i], n = src[i + 1];
+    if (c === '/' && n === '/') { while (i < src.length && src[i] !== '\n') { out[i] = ' '; depth[i++] = d; } continue; }
+    if (c === '/' && n === '*') { const e = src.indexOf('*/', i + 2), stop = e < 0 ? src.length : e + 2; while (i < stop) { if (src[i] !== '\n') out[i] = ' '; depth[i++] = d; } continue; }
+    if (c === '\'' || c === '"' || c === '`') {
+      depth[i++] = d;
+      while (i < src.length && src[i] !== c) { if (src[i] === '\\') depth[i++] = d; if (c === '`' && src[i] === '$' && src[i + 1] === '{') { let k = 1; depth[i++] = d; depth[i++] = d; while (i < src.length && k) { if (src[i] === '{') k++; else if (src[i] === '}') k--; depth[i++] = d; } continue; } depth[i++] = d; }
+      depth[i++] = d; continue;
+    }
+    if (c === '{') d++;
+    depth[i++] = d;
+    if (c === '}') d--;
+  }
+  return { depth, bare: out.join('') };
+}
+
+/** Where the brace opened at `open` closes (outside strings and comments). */
+function closeOf(scan: { depth: Int32Array }, open: number): number {
+  const d = scan.depth[open];
+  for (let i = open + 1; i < scan.depth.length; i++) if (scan.depth[i] < d) return i;
+  return scan.depth.length - 1;
+}
+
+/** `key: value` pairs of an object literal's own level (numbers and quoted colours or names). */
+function literal(body: string): Record<string, number | string> {
+  const out: Record<string, number | string> = {}, scan = scanCode(body);
+  for (const m of scan.bare.matchAll(/(\w+):\s*(?:'([^']*)'|"([^"]*)"|(-?\d*\.?\d+(?:e-?\d+)?))/g)) if (scan.depth[m.index!] === 0) out[m[1]] = m[2] ?? m[3] ?? Number(m[4]);
+  return out;
+}
+
+/** What a layer of code sets a table to as it loads: its `const NAME = {…}`, each Object.assign(NAME, {…}) and each `NAME.k = <literal>` at the top level. */
+function setsOf(src: string, name: 'TUNE' | 'P'): Record<string, number | string> {
+  const scan = scanCode(src), out: Record<string, number | string> = {};
+  const re = new RegExp(`(?:const ${name}\\s*=\\s*|Object\\.assign\\(\\s*${name}\\s*,\\s*)\\{|\\b${name}\\.(\\w+)\\s*=(?!=)\\s*(?:'([^']*)'|(-?\\d*\\.?\\d+))\\s*[;,\\n]`, 'g');
+  for (const m of scan.bare.matchAll(re)) {
+    if (scan.depth[m.index!] !== 0) continue;
+    if (m[1]) { out[m[1]] = m[2] ?? Number(m[3]); continue; }
+    const open = m.index! + m[0].length - 1;
+    Object.assign(out, literal(src.slice(open + 1, closeOf(scan, open))));
+  }
+  return out;
+}
+
+/** The function names a layer declares at its top level. */
+const declared = (src: string) => { const scan = scanCode(src); return [...scan.bare.matchAll(/\bfunction\s+([\w$]+)\s*\(/g)].filter(m => scan.depth[m.index!] === 0).map(m => m[1]); };
+
+/** A layer with the named top-level functions taken out (a later layer declares them again: theirs are the ones that run). */
+function without(src: string, names: Set<string>): string {
+  if (!names.size) return src;
+  const scan = scanCode(src), cuts: [number, number][] = [];
+  for (const m of scan.bare.matchAll(/\bfunction\s+([\w$]+)\s*\(/g)) {
+    if (scan.depth[m.index!] !== 0 || !names.has(m[1])) continue;
+    const open = scan.bare.indexOf('{', m.index! + m[0].length);
+    if (open >= 0) cuts.push([m.index!, closeOf(scan, open) + 1]);
+  }
+  let out = src;
+  for (const [a, b] of cuts.reverse()) out = out.slice(0, a) + out.slice(b);
+  return out;
+}
+
+export interface KnobsReading {
+  /** each knob's value as the board draws it (the last layer that sets it, else the default its code reads it with) */
+  values: Record<string, number | string>;
+  /** the knobs that change the picture */
+  live: string[];
+  /** knobs with a value that change nothing: set again by code as it draws, nothing standing reads them, or what they set is set again later */
+  hidden: { setByCode: string[]; unread: string[]; overridden: string[] };
+  /** the library look's own values (what a Blender studio without a board file of its own was matched to) */
+  base: Record<string, number | string>;
+  palette: Record<string, string>;
+}
+
+/** Reads a 3D look's layers of code (the library's, its system's, the board's turn, the knobs by hand) for what each knob is and does. */
+export function readKnobs(layers: { style: string; system: string; patch?: LookPatch | null; hand?: { tune?: Record<string, number | string>; palette?: Record<string, string> } | null }): KnobsReading {
+  const code = [layers.style, layers.system, layers.patch?.code ?? ''];
+  // a function a later layer declares again runs as that layer has it: the earlier one reads nothing
+  const standing = code.map((c, i) => without(c, new Set(code.slice(i + 1).flatMap(declared))));
+  const base = setsOf(layers.style, 'TUNE');
+  const set: Record<string, number | string> = { ...base, ...setsOf(layers.system, 'TUNE'), ...layers.patch?.tune, ...setsOf(code[2], 'TUNE'), ...layers.hand?.tune };
+  const palette = { ...setsOf(layers.style, 'P'), ...setsOf(layers.system, 'P'), ...layers.patch?.palette, ...setsOf(code[2], 'P'), ...layers.hand?.palette } as Record<string, string>;
+  const read = new Set<string>(), defaults: Record<string, number> = {}, setByCode = new Set<string>(), lastRead = new Map<string, number>();
+  const writes: { layer: number; at: number; suffix: string; stmt: string; once: boolean }[] = [];
+  standing.forEach((src, layer) => {
+    const scan = scanCode(src), bare = scan.bare;
+    for (const m of bare.matchAll(/\bTUNE\.(\w+)(\s*=(?!=))?/g)) {
+      if (m[2]) { if (scan.depth[m.index!] > 0) setByCode.add(m[1]); continue; }
+      read.add(m[1]); lastRead.set(m[1], layer);
+      const dflt = /^\s*(?:\?\?|\|\|)\s*(-?\d*\.?\d+)/.exec(bare.slice(m.index! + m[0].length, m.index! + m[0].length + 24));
+      if (dflt && defaults[m[1]] === undefined) defaults[m[1]] = Number(dflt[1]);
+    }
+    // property writes three deep or more (key.shadow.radius = …): what sets a light's or a material's setting; those in
+    // setup() run once, before any frame, so they set nothing back
+    const once: [number, number][] = [];
+    for (const m of bare.matchAll(/\bfunction\s+setup\s*\(/g)) { const open = bare.indexOf('{', m.index!); if (open >= 0 && scan.depth[m.index!] === 0) once.push([open, closeOf(scan, open)]); }
+    for (const m of bare.matchAll(/([\w$]+(?:\.[\w$]+){2,})\s*=(?!=)([^;\n]*)/g)) {
+      if (scan.depth[m.index!] === 0) continue;
+      const parts = m[1].split('.');
+      writes.push({ layer, at: m.index!, suffix: parts.slice(-2).join('.'), stmt: m[2], once: once.some(([a, b]) => m.index! > a && m.index! < b) });
+    }
+  });
+  // a knob whose every write is set again, in its last reading layer or after, by code that reads no knob
+  const overridden = new Set<string>();
+  for (const k of read) {
+    const mine = writes.filter(w => new RegExp(`\\bTUNE\\.${k}\\b`).test(w.stmt));
+    if (!mine.length) continue;
+    // (a write fed by another knob is not counted: which of two knobs' writes runs last, code alone does not say; in one
+    // layer only a write further down counts: code that makes things comes before code that draws each frame)
+    const others = (s: string) => writes.filter(w => w.suffix === s && !w.once && w.layer >= (lastRead.get(k) ?? 0) && !/\bTUNE\./.test(w.stmt));
+    if (mine.every(w => others(w.suffix).some(o => o.layer > w.layer || (o.layer === w.layer && o.at > w.at)))) {
+      // …unless the knob is also read somewhere that sets nothing three deep (a light made with it, a uniform fed from it)
+      const direct = standing.some(src => { const sc = scanCode(src); return [...sc.bare.matchAll(new RegExp(`\\bTUNE\\.${k}\\b`, 'g'))].some(m => !/[\w$]+(?:\.[\w$]+){2,}\s*=(?!=)[^;\n]*$/.test(sc.bare.slice(sc.bare.lastIndexOf('\n', m.index!) + 1, m.index!))); });
+      if (!direct) overridden.add(k);
+    }
+  }
+  const values: Record<string, number | string> = { ...defaults, ...set };
+  const live = Object.keys(values).filter(k => read.has(k) && !setByCode.has(k) && !overridden.has(k));
+  const hidden = {
+    setByCode: Object.keys(values).filter(k => setByCode.has(k)),
+    unread: Object.keys(values).filter(k => !read.has(k) && !setByCode.has(k)),
+    overridden: [...overridden].filter(k => !setByCode.has(k) && values[k] !== undefined),
+  };
+  return { values, live, hidden, base, palette };
+}
+
+/** The 3D look's knobs as the board draws them: each one's value, which change the picture, and the knobs set by hand. */
 export async function lookKnobs(board: string) {
-  const motion = await motionOf(board), lib = typeof motion.look === 'object' && motion.look.dim === '3d' ? motion.look.library : motion.look3d?.library;
-  if (!lib) throw fail(400, 'This storyboard is not a 3D world.');
-  const style = (await readLook3d(lib)).style, block = (name: string) => new RegExp(`const ${name} = \\{[\\s\\S]*?\\n\\};`).exec(style)?.[0] ?? null;
-  return { look: lib, palette: block('P'), tune: block('TUNE'), patch: motion.lookPatch ?? null, earlier: motion.lookHistory?.length ?? 0 };
+  const motion = await motionOf(board), ref = typeof motion.look === 'object' && motion.look.dim === '3d' ? motion.look : motion.look3d;
+  if (!ref?.library) throw fail(400, 'This storyboard is not a 3D world.');
+  const style = (await readLook3d(ref.library)).style, system = await systemOf(ref);
+  const r = readKnobs({ style, system, patch: motion.lookPatch, hand: motion.lookKnobs });
+  return { look: ref.library, ...r, hand: motion.lookKnobs ?? null, turned: motion.lookPatch ? motion.lookPatch.name ?? 'by hand' : null, earlier: motion.lookKnobsHistory?.length ?? 0 };
+}
+
+/**
+ * Knobs set by hand, kept for the whole video ({tune?, palette?} merged over those kept before), the ones before them
+ * put back ({back: true}), or all of them taken off ({clear: true}): the look then draws as its code says.
+ */
+export async function keepKnobs(board: string, r: { tune?: Record<string, number | string>; palette?: Record<string, string>; back?: boolean; clear?: boolean }) {
+  const motion = await motionOf(board), had = motion.lookKnobs ?? null, history = [...motion.lookKnobsHistory ?? []];
+  if (!world(motion)) throw fail(400, 'Knobs by hand are for a 3D world.');
+  let next: MotionDoc['lookKnobs'] | null;
+  if (r.back) { if (!history.length) throw fail(409, 'There are no earlier knobs to go back to.'); next = history.pop() ?? null; }
+  else if (r.clear) { if (!had) throw fail(409, 'No knobs are set by hand.'); next = null; }
+  else {
+    const ok = (o: unknown) => o && typeof o === 'object' && Object.values(o).every(v => typeof v === 'string' || (typeof v === 'number' && Number.isFinite(v)));
+    if (!ok(r.tune ?? {}) || !ok(r.palette ?? {}) || !Object.keys({ ...r.tune, ...r.palette }).length) throw fail(400, '{tune?: {knob: value}, palette?: {name: colour}} | {back: true} | {clear: true}.');
+    const tune = { ...had?.tune, ...r.tune }, palette = { ...had?.palette, ...r.palette };
+    next = { ...(Object.keys(tune).length && { tune }), ...(Object.keys(palette).length && { palette }), at: Date.now() };
+  }
+  if (!r.back) history.push(had);
+  if (next) motion.lookKnobs = next; else delete motion.lookKnobs;
+  motion.lookKnobsHistory = history.slice(-20);
+  if (!motion.lookKnobsHistory.length) delete motion.lookKnobsHistory;
+  await writeMotion(board, motion);
+  return { hand: motion.lookKnobs ?? null, earlier: motion.lookKnobsHistory?.length ?? 0 };
 }
 
 /** A type's earlier code (for a take's own copy with key, else the board's): each version kept, the latest first. */

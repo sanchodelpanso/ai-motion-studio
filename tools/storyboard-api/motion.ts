@@ -27,7 +27,7 @@ import { applyStillParts, makeStill, stillCode, type StillRequest } from '../mot
 import { drawSequenceFrames, settledMoments } from '../motion/frames.ts';
 import { paletteOf, readRules, rulesText, scanParts, scanText } from '../motion/rules.ts';
 import { scanJumps } from '../motion/pops.ts';
-import { addLocalType, applyLook, copyTake, newBoardType, ownLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
+import { addLocalType, applyLook, keepKnobs, copyTake, newBoardType, ownLook, editTypeCode, forkType, lookHelpers, lookKnobs, readTypeCode, restoreTypeCode, setOverlay, setSceneLook, takesOf, typeHistory } from '../motion/edits.ts';
 import { during } from '../activity.ts';
 import { codePart } from '../chat/code-read.ts';
 import type { ChannelSpec, Clip, Instance, MotionDoc, MotionSceneView, MotionView } from '../../src/mg/types.ts';
@@ -150,7 +150,11 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         picture, function draw(c, s, d) in frame px
  *   POST  /api/storyboards/<name>/motion/scene-look       {key, look: {palette?, tune?, code?} | null}: the take's own turn of
  *                                                         the 3D look, on top of the board's
- *   GET   /api/storyboards/<name>/motion/look/knobs       the 3D look's palette and knobs as its code has them, and the turn
+ *   GET   /api/storyboards/<name>/motion/look/knobs       the 3D look's knobs as the board draws them (values: each one's worth
+ *                                                         after every layer of code; live: the ones that change the picture;
+ *                                                         hidden: set again by code, unread or overridden), palette, hand
+ *   POST  /api/storyboards/<name>/motion/look/knobs       {tune?, palette?} | {back: true} | {clear: true}: knobs set by hand,
+ *                                                         run after all the look's code (Blender renders read them too)
  *   GET   /api/storyboards/<name>/motion/look/helpers     what the look's code defines (P, LOOK, its helpers) and what the board
  *                                                         owns of it in its turn; ?name=<helper>: one as code (&from=)
  *   POST  /api/storyboards/<name>/motion/look/apply       {from: <still asset>} | {look, name?} | {own: [helpers], edits?} |
@@ -593,6 +597,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
         if (!str(b.key) || !('look' in b)) return reply(res, 400, { error: '{key, look: {palette?, tune?, code?} | null}.' });
         return reply(res, 200, await setSceneLook(board, b.key as string, (b.look ?? null) as never));
       }
+      if (what === 'look/knobs') return reply(res, 200, await keepKnobs(board, b as never));
       return reply(res, 200, await applyLook(board, b as never));
     });
   }

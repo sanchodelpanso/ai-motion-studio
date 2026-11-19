@@ -270,6 +270,14 @@ export interface MotionDoc {
   lookPatch?: LookPatch & { name?: string; from?: string; at?: number };
   /** The turns it had before, the latest last, to go back to. */
   lookHistory?: ((LookPatch & { name?: string; from?: string; at?: number }) | null)[];
+  /**
+   * The look's knobs set by hand (the player's Lighting panel, the graph's Look knobs): run after the look's code and
+   * its turn's, so what was tried on the stage is what is kept. Apart from lookPatch: a board whose turn is code a
+   * script writes (look/patch.src.js) keeps these through every rewrite. Blender renders read them too (render-take).
+   */
+  lookKnobs?: { tune?: Record<string, number | string>; palette?: Record<string, string>; at?: number };
+  /** The knobs set by hand before, the latest last, to go back to. */
+  lookKnobsHistory?: ({ tune?: Record<string, number | string>; palette?: Record<string, string>; at?: number } | null)[];
 }
 
 /** The camera: the point at the centre of the frame and the zoom, as the kit's camera() keys have it. */

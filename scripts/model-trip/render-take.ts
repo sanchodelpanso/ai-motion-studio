@@ -12,6 +12,7 @@ import { mkdir, rm, symlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { RENDERS_DIR, ROOT } from '../../tools/paths.ts';
 import { bakeInput, bakePage } from '../world/probe3d.ts';
+import { lookKnobs } from '../../tools/motion/edits.ts';
 
 const args = process.argv.slice(2);
 const flag = (name: string, d?: string) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : d; };
@@ -80,7 +81,9 @@ try {
   }
 } finally { await browser.close(); }
 if (errors.length) console.log('page errors:', errors.slice(0, 3).join(' | '));
-await writeFile(path.join(dir, 'record.json'), JSON.stringify({ ...rec, fps, board, key }));
+// the look's knobs as the board draws them (its code's layers and the knobs set by hand): blender_take lights the take by them
+const knobs = await lookKnobs(board).then(k => ({ look: k.look, values: k.values, live: k.live, base: k.base }), e => { console.log(`no look knobs for Blender: ${(e as Error).message}`); return null; });
+await writeFile(path.join(dir, 'record.json'), JSON.stringify({ ...rec, fps, board, key, ...(knobs && { knobs }) }));
 console.log(`recorded ${times.length} frames of ${key} (${Object.keys(rec.nodes).length} nodes) in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
 if (!skipBlender) {

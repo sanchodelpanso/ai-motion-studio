@@ -31,8 +31,8 @@ const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.i
 
 /** Where each large field of the graph is kept, and how: a collection of files, one file, or one entry per line. */
 const COLLECTIONS: Record<string, string> = { components: 'parts/*/part.json', sequences: 'takes/*/take.json', stills: 'stills/*.json' };
-const SINGLE: Record<string, string> = { lookPatch: 'look/patch.json' };
-const LINES: Record<string, string> = { lookHistory: 'look/history.jsonl' };
+const SINGLE: Record<string, string> = { lookPatch: 'look/patch.json', lookKnobs: 'look/knobs.json' };
+const LINES: Record<string, string> = { lookHistory: 'look/history.jsonl', lookKnobsHistory: 'look/knobs-history.jsonl' };
 /** Inside a take: its clips, one per line. */
 const TAKE_LINES: Record<string, string> = { clips: 'clips.jsonl' };
 

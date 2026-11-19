@@ -182,6 +182,71 @@ elif LOOK.get("world") == "sunlit":
 else:
     mtlib.studio()
     cam.data.clip_start, cam.data.clip_end = .5, 2e5
+
+# The look's knobs as the board draws them (record.json "knobs", from GET …/motion/look/knobs: every layer of the look's
+# code and the knobs set by hand), so Blender lights the take as the player does. The key's direction and colour carry
+# as the board has them once they move from where the studio was matched to them; strengths, softness, the room, exposure and the finish scale by how far each knob is from the values the
+# studio was matched to: the board file's "tune" (look/blender.json), else, for the plain Cream Studio, the library
+# look's own. A knob with nothing to scale from, or with no Blender counterpart (the grade), is named, not guessed.
+KN = REC.get("knobs") or {}
+KV, KLIVE = KN.get("values") or {}, set(KN.get("live") or [])
+KBASE = LOOK.get("tune") if "tune" in LOOK else (KN.get("base") or {}) if not LOOK and KN.get("look") == "cream-studio" else {}
+KUSED = set()
+
+
+def knob(*names):
+    """The first of these knobs that changes the picture, and its name; none when it is where the studio was matched to
+    it (the studio's own direction or colour may differ on purpose: a warmer key in Cycles, say)."""
+    for n in names:
+        if n in KLIVE and isinstance(KV.get(n), (int, float, str)):
+            return (None, None) if KBASE.get(n) == KV[n] else (n, KV[n])
+    return None, None
+
+
+def ratio(*names):
+    """How far the knob has moved from what the studio was matched to (1 when nothing to scale from)."""
+    for n in names:
+        if n in KLIVE and isinstance(KV.get(n), (int, float)) and isinstance(KBASE.get(n), (int, float)) and KBASE[n] > 0:
+            KUSED.add(n)
+            return KV[n] / KBASE[n]
+    return 1.0
+
+
+if WORLD == "studio" and KN:
+    sun_o = bpy.data.objects.get("studio-key")
+    yk, yaw = knob("keyYaw", "sunYaw")
+    pk, pitch = knob("keyPitch", "sunPitch")
+    if sun_o is not None and (yaw is not None or pitch is not None):
+        # (one moved alone: the other as the studio has it)
+        KUSED.update(k for k in (yk, pk) if k)
+        yaw = yaw if yaw is not None else (LOOK.get("key") or {}).get("yaw", KV.get("keyYaw", KV.get("sunYaw", -60)))
+        pitch = pitch if pitch is not None else (LOOK.get("key") or {}).get("pitch", KV.get("keyPitch", KV.get("sunPitch", 58)))
+        y, p = math.radians(yaw), math.radians(pitch)
+        d = mtlib.to_b((math.sin(y) * math.cos(p), math.sin(p), math.cos(y) * math.cos(p)))
+        sun_o.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+        # the key's softbox goes round with it (as the studio placed it: above the key, by its own pitch offset)
+        box = bpy.data.objects.get("studio-softbox")
+        if box is not None:
+            span = box.location.length
+            p2 = math.radians(pitch + (10 if LOOK.get("world") == "sunlit" else -8))
+            c = mtlib.to_b((math.sin(y) * math.cos(p2) * span, math.sin(p2) * span, math.cos(y) * math.cos(p2) * span))
+            box.location = c; box.rotation_euler = (-c).to_track_quat("Z", "Y").to_euler()
+    ck, col = knob("keyColor", "sunColor")
+    if sun_o is not None and isinstance(col, str) and col.startswith("#"):
+        KUSED.add(ck); sun_o.data.color = mtlib.lin(col)[:3]
+    if sun_o is not None:
+        sun_o.data.energy *= ratio("key", "sun")
+        sun_o.data.angle *= ratio("penumbra", "shadowSoft", "shadowBlur", "keySoft")
+    w = scene.world
+    bg = next((n for n in w.node_tree.nodes if n.type == "BACKGROUND"), None) if w and w.use_nodes else None
+    if bg is not None:
+        bg.inputs["Strength"].default_value *= ratio("room", "sky", "hemi")
+    if LOOK.get("finish"):
+        LOOK["finish"] = json.loads(json.dumps(LOOK["finish"]))
+        if "vignette" in LOOK["finish"]:
+            LOOK["finish"]["vignette"]["strength"] = LOOK["finish"]["vignette"].get("strength", .35) * ratio("vignette")
+        if "bloom" in LOOK["finish"]:
+            LOOK["finish"]["bloom"]["strength"] = LOOK["finish"]["bloom"].get("strength", .35) * ratio("bloom", "glow")
 fps = REC["fps"]
 scene.render.fps = fps
 scene.frame_start, scene.frame_end = 1, len(REC["times"])
@@ -290,7 +355,12 @@ say(f"keyed {len(REC['times'])} frames at {fps} fps in {time.time() - t0:.1f} s"
 
 if LOOK:   # the board's exposure for this engine and its view (the --exposure flag is the library studio's)
     EXPOSURE = (LOOK.get("exposure") or {}).get(ENGINE, EXPOSURE)
-mtlib.cycles(SAMPLES, exposure=EXPOSURE)
+mtlib.cycles(SAMPLES, exposure=EXPOSURE + (math.log2(ratio("exposure")) if WORLD == "studio" and KN else 0))
+if WORLD == "studio" and KN:
+    moved = sorted(k for k in KLIVE - KUSED if isinstance(KV.get(k), (int, float)) and isinstance(KBASE.get(k), (int, float)) and abs(KV[k] - KBASE[k]) > 1e-6)
+    say(f"the look's knobs: {', '.join(f'{k} {KV[k]}' for k in sorted(KUSED)) or 'none carried'}"
+        + (f"; not carried (no Blender counterpart): {', '.join(moved)}" if moved else "")
+        + ("" if KBASE else "; strengths unscaled (no tune to scale from: add \"tune\" to look/blender.json)"))
 if LOOK.get("view"):
     scene.view_settings.view_transform = LOOK["view"]; scene.view_settings.look = LOOK.get("view_look", "None")
 if LOOK.get("finish"):

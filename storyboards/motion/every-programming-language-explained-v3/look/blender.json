@@ -6,7 +6,7 @@
   "key": {
     "yaw": -55,
     "pitch": 36,
-    "strength": 3.0,
+    "strength": 3,
     "angle": 5,
     "color": "#fffaf0"
   },
@@ -23,7 +23,7 @@
     ],
     "overhead": [
       0.25,
-      1.0
+      1
     ],
     "strip": 0
   },
@@ -49,14 +49,28 @@
   "finish": {
     "bloom": {
       "strength": 0.3,
-      "threshold": 1.0,
+      "threshold": 1,
       "size": 0.6
     },
     "vignette": {
       "strength": 0.25,
       "color": "#8a6a44",
-      "size": 1.0,
+      "size": 1,
       "blur": 0.22
     }
-  }
+  },
+  "tune": {
+    "sun": 3.6,
+    "sunYaw": -55,
+    "sunPitch": 36,
+    "sunColor": "#ffffff",
+    "penumbra": 0.05,
+    "shadowSoft": 30,
+    "shadowBlur": 2.1,
+    "keySoft": 1,
+    "sky": 1.6,
+    "vignette": 0.16,
+    "glow": 0.3
+  },
+  "tune_about": "The look's knobs this studio was matched to (2026-11-19): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these."
 }

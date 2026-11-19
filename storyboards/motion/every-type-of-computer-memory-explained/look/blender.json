@@ -21,7 +21,7 @@
     ],
     "overhead": [
       0.25,
-      1.0
+      1
     ],
     "strip": 0
   },
@@ -46,10 +46,22 @@
     "vignette": {
       "strength": 0.45,
       "color": "#8a6a44",
-      "size": 1.0,
+      "size": 1,
       "blur": 0.22,
       "x": 0.56,
       "y": 0.58
     }
-  }
+  },
+  "tune": {
+    "key": 3.2,
+    "keyYaw": -100,
+    "keyPitch": 38,
+    "keyColor": "#fffbf4",
+    "shadowSoft": 9,
+    "room": 0.6,
+    "exposure": 1.12,
+    "vignette": 0.45,
+    "bloom": 0.45
+  },
+  "tune_about": "The look's knobs this studio was matched to (2026-11-19): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these."
 }
