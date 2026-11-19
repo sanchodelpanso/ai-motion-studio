@@ -33,7 +33,10 @@ DS.grade = DS.grade || { past: 0, t: 0 };
 // the desk: one sheet of graph paper (cells of 40 mm, as the frames show about forty across), larger than any frame
 // (2026-11-17, measured) the shade a little greyer: at #d6c09a the paper's shaded third measured s .32 against the
 // frame's .21
-const DESK = { w: 5200, d: 3200, cell: 40, frame: [1600, 900], lit: '#fdf5e2', shade: '#cdc5b6' };   // (2026-11-19) warm daylight top left, the far corner a little cooler
+const DESK = { w: 5200, d: 3200, cell: 20, frame: [1600, 900], lit: '#fdf5e2', shade: '#ddd3c2',   // (2026-11-19) warm top left, the far corner a little cooler; cells 20 mm (the creator: a denser grid)
+  // (2026-11-19) the lamp: centre (u, v) and radii (ru, rv) in frame halves, full light inside `inner`, `edge` (a warm
+  // brown, sampled from the reference's dark corners against its lit paper) past `outer`
+  lamp: { u: -.05, v: -.2, ru: .8, rv: 1.42, inner: .35, outer: 1.75, edge: '#7a6b58' } };   // a round pool, 640 mm radius
 
 // ── the studio (the memory video's, as it stood on 2026-11-15) ──
 const __B = { comp: null, size: [0, 0], seen: new WeakSet() };
@@ -122,13 +125,13 @@ function setup(scene, renderer) {
   const desk = __S.desk = new THREE.Mesh(g, dm); desk.receiveShadow = true; desk.userData.flat = true; desk.name = 'desk'; desk.position.y = -.05;
   scene.add(desk);
 }
-// the grid tile: 400 mm square, ten cells, fine warm-grey lines with a little wobble in their ink
+// the grid tile: 400 mm square, DESK.cell cells (twenty since 2026-11-19), fine warm-grey lines with a little wobble in their ink
 function __gridTex() {
   const N = 2048, k = N / 400, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), r = rng(19);
   x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N);
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 400 / DESK.cell; i++) {
     const p = i * DESK.cell * k;
-    x.fillStyle = `rgba(132,118,98,${.30 + r() * .06})`; x.fillRect(p, 0, 1.6 * k / 2.2, N); x.fillRect(0, p, N, 1.6 * k / 2.2);
+    x.fillStyle = `rgba(132,118,98,${.26 + r() * .05})`; x.fillRect(p, 0, .5 * k, N); x.fillRect(0, p, N, .5 * k);
   }
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
@@ -182,7 +185,33 @@ const __SOFT_PARS = (() => {
   const src = THREE.ShaderChunk.shadowmap_pars_fragment, a = src.indexOf('float getShadow( sampler2DShadow shadowMap'), b = src.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', a);
   return a > 0 && b > a ? src.slice(0, a) + __SOFT_PCF + src.slice(b) : null;
 })();
+// ── the lamp (2026-11-19, the creator's reference picture): a warm pool of light on the desk from a lamp above the
+// frame's top, falling off into brown corners. In the world, not the frame: every lit surface (paper, cards, the
+// sticks) takes its light, direct and ambient, times the pool at its own position, so a thing moved into the corner
+// darkens with the paper under it. The pool is an ellipse round DESK.lamp (frame halves), its edge colour warm brown.
+const __LAMP = { c: { value: new THREE.Vector2() }, r: { value: new THREE.Vector2(1, 1) }, edge: { value: new THREE.Vector3(1, 1, 1) }, inner: { value: .3 }, outer: { value: 1.4 } };
+function __lampSet() {
+  const L = DESK.lamp, hx = DESK.frame[0] / 2, hz = DESK.frame[1] / 2;
+  __LAMP.c.value.set(L.u * hx, L.v * hz); __LAMP.r.value.set(L.ru * hx, L.rv * hz);
+  const e = new THREE.Color(L.edge); __LAMP.edge.value.set(e.r, e.g, e.b); __LAMP.inner.value = L.inner; __LAMP.outer.value = L.outer;
+}
+function __lampShader(sh) {
+  if (!DESK.lamp || !sh.vertexShader.includes('#include <project_vertex>') || !sh.fragmentShader.includes('#include <lights_fragment_end>')) return;
+  sh.uniforms.lampC = __LAMP.c; sh.uniforms.lampR = __LAMP.r; sh.uniforms.lampEdge = __LAMP.edge; sh.uniforms.lampIn = __LAMP.inner; sh.uniforms.lampOut = __LAMP.outer;
+  sh.vertexShader = 'varying vec3 vLampW;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+    { vec4 lw = vec4( transformed, 1.0 );
+      #ifdef USE_INSTANCING
+      lw = instanceMatrix * lw;
+      #endif
+      vLampW = ( modelMatrix * lw ).xyz; }`);
+  sh.fragmentShader = 'varying vec3 vLampW; uniform vec2 lampC; uniform vec2 lampR; uniform vec3 lampEdge; uniform float lampIn; uniform float lampOut;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+    { float ld = length( ( vLampW.xz - lampC ) / lampR );
+      vec3 lk = mix( vec3( 1.0 ), lampEdge, smoothstep( lampIn, lampOut, ld ) );
+      reflectedLight.directDiffuse *= lk; reflectedLight.directSpecular *= lk;
+      reflectedLight.indirectDiffuse *= lk; reflectedLight.indirectSpecular *= mix( vec3( 1.0 ), lk, .7 ); }`);
+}
 function __casMaterials(scene) {
+  __lampSet();
   if (!__CAS_CHUNK) return;
   scene.traverse(o => {
     if (!o.isMesh) return;
@@ -193,9 +222,10 @@ function __casMaterials(scene) {
       m.onBeforeCompile = function (sh, r) {
         was?.call(this, sh, r);
         sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', __CAS_CHUNK);
+        __lampShader(sh);
         if (__SOFT_PARS) sh.fragmentShader = sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', __SOFT_PARS);
       };
-      m.customProgramCacheKey = function () { return (key ? key.call(this) : '') + '|cas3'; };
+      m.customProgramCacheKey = function () { return (key ? key.call(this) : '') + '|cas3|lamp'; };
       m.needsUpdate = true;
     }
   });

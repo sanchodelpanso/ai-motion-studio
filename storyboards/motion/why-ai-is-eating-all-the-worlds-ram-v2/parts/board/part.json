@@ -1,6 +1,6 @@
 {
  "$name": "board",
- "about": "The board: a charcoal card with a cream deckled border and a fine halftone texture; chalk is drawn on it.",
+ "about": "The board: a torn sheet of black paper (uneven edges, grey core at the tear, pastel-paper tooth); chalk is drawn on it.",
  "size": [960,660],
  "params": {
   "w": {"kind":"number","default":960,"about":"width, mm"},
