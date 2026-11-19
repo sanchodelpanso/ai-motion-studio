@@ -10885,9 +10885,33 @@
           "at": 1795039362778,
           "reply": "Cleared: the wire stops at AI trays, its packet run and the coins are gone, and the data-centre tag has no string across the board."
         }
+      },
+      {
+        "id": "mwmu4cumq6aw",
+        "n": 466,
+        "start": 57.292,
+        "end": 57.333,
+        "text": "no shades\n[Area: x 1–27%, y 29–68% of the frame; frame 1375 at 24 fps; covers wafer \"wafer\", kit \"kit\"; take trays@desk]",
+        "at": 1795049492494,
+        "done": {
+          "at": 1795049899615,
+          "reply": "Fixed: the sticks (and the wafer) now throw a soft shadow down-right. Two causes: the shadow maps ignored anything closer than 1.2 mm to the paper (now 0.35 mm), and the shadow pass draws a board's underside, which sits on the paper. Every thin slab (boards, sticks, discs, cards, tags) now also casts from an unseen twin 8 mm toward the shadow side."
+        }
+      },
+      {
+        "id": "mwmu4zbxoa67",
+        "n": 467,
+        "start": 17.167,
+        "end": 17.208,
+        "text": "pcd does not shade casted\n[Area: x 13–56%, y 17–67% of the frame; frame 412 at 24 fps; covers mobo \"mobo\", flaptag \"tag\", note \"same\", note \"same2\"; take price@desk]",
+        "at": 1795049521629,
+        "done": {
+          "at": 1795049899615,
+          "reply": "Fixed: the motherboard casts its shadow now (same cause as the sticks: it lay within the shadow tolerance of the paper). Checked across every take: every 3D object and paper piece casts."
+        }
       }
     ],
-    "lastNote": 465
+    "lastNote": 467
   },
   "review": {
     "findings": [],

@@ -24,7 +24,7 @@ Object.assign(TUNE, {
   // (2026-11-19, the creator's sticks reference) lower and tighter: flat cards 1–3 mm off the paper throw a visible soft
   // shadow down-right; at pitch 52 with a 14 mm blur their shadows had blurred away
   keyYaw: -135, keyPitch: 40, shadowSoft: 9,
-  penumbra: 3, penumbraK: .0015, shadowDark: 1,
+  penumbra: 3, penumbraK: .0015, shadowDark: 1, biasMm: .35,
   room: .62, roomColor: '#f6efe2', softKey: 1.0, softKeySize: 1.25, softTop: .55, softTopSize: 1.4,
   ao: 0, aoRadius: 5, bloom: .12, bloomRadius: .4, bloomThreshold: 1.4,
   vignette: .22, vignetteColor: '#9a7a52', vignetteX: .36, vignetteY: .64, dof: 0, aperture: .000012, maxBlur: .006, focusK: 1, focusY: 0,
@@ -274,9 +274,10 @@ function __wideShadow(scene, camera, half, box) {
   // PCF lets light through under a step where the receiver's lookup is pushed far along its normal: the sharp map
   // keeps a small push too
   __S.key.shadow.normalBias = TUNE.normalBias ?? .03;
-  // and a depth bias of a few units at most, whatever the box's depth
-  __S.key.shadow.bias = -1.2 / Math.max(1, __S.key.shadow.camera.far - __S.key.shadow.camera.near);
-  w.shadow.bias = -1.2 / Math.max(1, s.far - s.near);
+  // and a depth bias of a few units at most, whatever the box's depth (2026-11-19: 1.2 mm let nothing closer than that
+  // to the paper shade it, the sticks' and the motherboard's boards among them; now TUNE.biasMm)
+  __S.key.shadow.bias = -(TUNE.biasMm ?? 1.2) / Math.max(1, __S.key.shadow.camera.far - __S.key.shadow.camera.near);
+  w.shadow.bias = -(TUNE.biasMm ?? 1.2) / Math.max(1, s.far - s.near);
   w.intensity = 0;
   __casMaterials(scene);
 }
@@ -291,18 +292,32 @@ function __deskFit() {
   return { half, tg };
 }
 // ── drop shadows for flat pieces (2026-11-19, the creator's sticks reference) ──
-// A card, tag or the black board lies 1–3 mm off the paper: even with a tight key its shadow showed 2–4 px, where the
-// reference's things throw a clear soft one down-right. Each flat piece gets an unseen twin (no colour, no depth: only
-// the shadow maps draw it), a little below its top so it never shades its own face, set DROP.off mm toward where the
-// shadows fall. Its shadow is a real one: soft, under the lamp, on whatever lies beneath; it follows the piece's
-// fade (render3d turns castShadow off under a third) and its turns.
-const __DROP = { names: new Set(['paper', 'tag-card', 'board-card']), off: 8, sink: .35, b: new THREE.Vector3() };
+// A card, tag, the black board, a stick, the motherboard or the wafer lies 1–3 mm off the paper: even with a tight key
+// its shadow showed 2–4 px, where the reference's things throw a clear soft one down-right. Every thin slab that casts
+// (a mesh whose geometry is under DROP.thin mm one way and over DROP.wide mm the other two: boards, sticks, discs,
+// cards, tags, die-cut photos) gets an unseen twin (no colour, no depth: only the shadow maps draw it, with the slab's
+// own cut-out), DROP.sink mm below it so it never shades its own face, set DROP.off mm toward where the shadows fall.
+// Its shadow is a real one: soft, under the lamp, on whatever lies beneath. It follows the slab's fade (render3d turns
+// castShadow off under a third) and its turns; a slab tilted past ~20° (a tag flipping, a stick in flight) drops it.
+const __DROP = { off: 8, sink: .6, thin: 4.5, wide: 18, b: new THREE.Vector3(), n: new THREE.Vector3(), q: new THREE.Quaternion(), size: new THREE.Vector3() };
+function __isSlab(m) {
+  if (!m.isMesh || m.isInstancedMesh || m === __S.desk || m.name === 'drop-proxy' || m.userData.flat || !m.castShadow || !m.geometry) return null;
+  const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox();
+  const d = g.boundingBox.getSize(__DROP.size).multiply(new THREE.Vector3(Math.abs(m.scale.x), Math.abs(m.scale.y), Math.abs(m.scale.z)));
+  const v = [d.x, d.y, d.z], k = v.indexOf(Math.min(...v)), o = v.filter((_, i) => i !== k);
+  return v[k] <= __DROP.thin && o[0] >= __DROP.wide && o[1] >= __DROP.wide ? k : null;
+}
 function __dropShadows(scene) {
   const add = [];
-  scene.traverse(o => { if (o.isMesh && __DROP.names.has(o.name) && !o.userData.drop && o.parent) add.push(o); });
-  for (const src of add) {
-    const p = new THREE.Mesh(src.geometry, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
-    p.name = 'drop-proxy'; p.receiveShadow = false; p.frustumCulled = false; p.userData.src = src; p.userData.flat = true;
+  scene.traverse(o => { if (o.userData.drop === undefined && o.isMesh && o.parent) { const k = __isSlab(o); if (k !== null) add.push([o, k]); else if (o.castShadow && !o.userData.flat) o.userData.drop = null; } });
+  for (const [src, k] of add) {
+    const sm = [].concat(src.material)[0] || {};
+    const p = new THREE.Mesh(src.geometry, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, map: sm.map ?? null, alphaMap: sm.alphaMap ?? null, alphaTest: sm.alphaTest || 0, side: sm.side ?? THREE.FrontSide }));
+    // the shadow pass draws a front-sided mesh's back faces: a board lying on the paper has its underside at the paper,
+    // and cast nothing; the twin's top face is its shadow instead (DROP.sink below the slab's own top, above the paper's
+    // bias)
+    p.material.shadowSide = THREE.FrontSide;
+    p.name = 'drop-proxy'; p.receiveShadow = false; p.frustumCulled = false; p.userData.src = src; p.userData.axis = k; p.userData.flat = true;
     src.userData.drop = p; src.parent.add(p);
   }
   const y = TUNE.keyYaw * Math.PI / 180, dx = -Math.sin(y) * __DROP.off, dz = -Math.cos(y) * __DROP.off;
@@ -310,11 +325,12 @@ function __dropShadows(scene) {
     if (o.name !== 'drop-proxy') return;
     const src = o.userData.src;
     if (!src || src.parent !== o.parent) { o.visible = false; o.castShadow = false; return; }
-    o.visible = src.visible; o.castShadow = src.castShadow;
+    src.updateWorldMatrix(true, false);
+    // the slab's thin axis in the world: lying flat it points up or down
+    const n = __DROP.n.set(0, 0, 0).setComponent(o.userData.axis, 1).applyQuaternion(src.getWorldQuaternion(__DROP.q));
+    o.visible = src.visible; o.castShadow = src.castShadow && Math.abs(n.y) > .94;
     o.quaternion.copy(src.quaternion); o.scale.copy(src.scale);
-    src.parent.updateWorldMatrix(true, false);
-    const b = __DROP.b.copy(src.position); b.y -= __DROP.sink;
-    src.parent.localToWorld(b); b.x += dx; b.z += dz; src.parent.worldToLocal(b); o.position.copy(b);
+    const b = src.parent.localToWorld(__DROP.b.copy(src.position)); b.x += dx; b.y -= __DROP.sink; b.z += dz; src.parent.worldToLocal(b); o.position.copy(b);
   });
 }
 function __render(renderer, scene, camera) {
