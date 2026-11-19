@@ -11,7 +11,7 @@ export const TYPES = {
   toolcard: {
     about: 'A tool\'s card: a small cream paper card, the tool\'s real logo and its name typed under it (or a pencil sketch, e.g. a login form).', size: [120, 84],
     params: { logo: text('', 'the logo asset'), name: text('', 'typed under the logo'), word: num(0, '1: the logo carries the name already'), sketch: text('', "'login': a pencil login form instead of a logo"), w: num(120, 'mm'), d: num(84, 'mm'), lift: num(.4, 'mm off what it lies on') },
-    channels: { ring: num(0, 'a red marker ring drawn round it, 0 → 1') },
+    channels: { ring: num(0, 'a red marker ring drawn round it, 0 → 1'), scar: num(0, 'a red stitched cut along its lower edge, 0 → 1') },
   },
   roadmap: {
     about: 'The backend roadmap: a big generic printed chart, a title block, charcoal category labels, printed lines between them and to their tools, a typed count.', size: [2000, 1125],
@@ -22,6 +22,26 @@ export const TYPES = {
     about: 'A web search as a sheet of paper: a search box with a magnifier and caret, the query typed in, result rows (title, address, snippet), one keeping room for a picture. No real engine\'s marks.', size: [1000, 640],
     params: { query: text('', 'the query'), results: list([], '[{title, url, text, thumb}]'), w: num(1000, 'mm'), d: num(640, 'mm') },
     channels: { typed: num(0, 'characters of the query shown'), caret: num(0, 'over .5: the caret shows'), results: num(0, 'rows shown, 0 → n') },
+  },
+  block: {
+    about: 'A sand-coloured wooden block: matte, a soft bevel, a faint grain on top (the style frames\' wood cubes). The app\'s one server at the start.', size: [150, 150],
+    params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s wood') },
+    channels: {},
+  },
+  hud: {
+    about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
+    params: { w: num(300, 'mm'), d: num(150, 'mm') },
+    channels: { rows: num(0, 'rows typed, 0 → 3'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down') },
+  },
+  outage: {
+    about: 'A small cream paper tag on the desk, an outage typed in ink.', size: [240, 60],
+    params: { text: text('', 'the words'), w: num(240, 'mm'), d: num(60, 'mm') },
+    channels: { typed: num(1, 'the words typed in, 0 → 1') },
+  },
+  ink: {
+    about: 'A marker arrow drawn on the desk: a curve through points, an open head at its end.', size: [100, 10],
+    params: { pts: list([], '[[x, z], …] mm from the node'), w: num(4, 'stroke mm'), col: text('ink', 'colour'), head: num(1, '0: no head'), y: num(.3, 'mm above the ground') },
+    channels: { draw: num(1, '0 → 1') },
   },
 };
 
@@ -86,6 +106,15 @@ export function take({ ROOT, scenes: ids }) {
   // a value stepped to new levels at moments ([[t, v], …], each eased over dur)
   X.steps = (id, ch, list, dur = .5, e = 'eio', v0 = 0) => { if (!K.has(`${id}|${ch}`)) X.key(id, ch, 0, v0); let last = v0; for (const [t, v] of list) { X.key(id, ch, t, last); X.key(id, ch, t + dur, v, e); last = v; } };
   X.draw = (id, ch, t, dur = .5, from = 0, to = 1) => { if (!K.has(`${id}|${ch}`)) X.key(id, ch, 0, from); X.key(id, ch, t, from); X.key(id, ch, t + dur, to, 'eio'); };
+  // a channel's value at a moment from the keys laid so far, with the engine's eases (src/mg/evaluate.ts): what the
+  // camera does at t, for a thing the take holds to the frame
+  const EASE = { linear: p => p, ein: p => p * p * p, eout: p => 1 - Math.pow(1 - p, 3), eio: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2 };
+  X.valueAt = (id, ch, t) => {
+    const pts = [...(K.get(`${id}|${ch}`) ?? [])].sort((a, b) => a[0] - b[0]); if (!pts.length) return undefined;
+    if (t <= pts[0][0]) return pts[0][1]; if (t >= pts.at(-1)[0]) return pts.at(-1)[1];
+    const i = pts.findIndex(q => q[0] >= t), [t0, a] = pts[i - 1], [t1, b, e] = pts[i], f = EASE[e ?? 'linear'](t1 > t0 ? (t - t0) / (t1 - t0) : 1);
+    return Array.isArray(a) ? a.map((v, k) => v + (b[k] - v) * f) : a + (b - a) * f;
+  };
   return X;
 }
 

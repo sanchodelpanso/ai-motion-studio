@@ -6,12 +6,13 @@
 // tool cards (real logos) flood in from the edges and the count types itself. Each tool the voice names lifts off the
 // chart and settles back. Then a slow push to 135% toward the half-buried LOGIN PAGE card, ringed in red on "login".
 import { TOOLS, CATS, LOGO } from './kit.mjs';
+import { build as youDont } from './you-dont.mjs';
 
 const deg = d => +(d * Math.PI / 180).toFixed(4);
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
 export function build(X) {
-  const { T, L, node, key, steps, draw } = X, A = 'roadmap-wall', r = rng(20261119);
+  const { T, S1, node, key, steps, draw } = X, L = S1('roadmap-wall'), A = 'roadmap-wall', r = rng(20261119);
   // ── the chart: 2000 × 1125 mm (16:9), the categories in a snake of five rows of four ──
   const CW = 2000, CD = 1125, COLS = [-750, -250, 250, 750], ROWS = [-350, -165, 20, 205, 390];
   const at = CATS.map((name, i) => { const row = Math.floor(i / 4), c = i % 4; return { name, x: COLS[row % 2 ? 3 - c : c], z: ROWS[row] }; });
@@ -116,5 +117,6 @@ export function build(X) {
   key('camera', 'orbit', tFull + .15, [0, 0, 0, 0, 90, 3300, 20], 'eio'); key('camera', 'orbit', tOut, [48, 0, 32, 0, 90, 2560, 20], 'eio');
   // onto the login card as it comes up, still drifting in to the end
   key('camera', 'orbit', tUp + .3, [LG.x, 0, LG.z, 0, 90, 1500, 20], 'eio'); key('camera', 'orbit', L, [LG.x, 0, LG.z, 0, 90, 1380, 20]);
-  return 'Scene 1 (scripts/ai-app/open.mjs): a paper search typed with the voice, the roadmap growing out of the first result, fifty real logos flooding in on "Fifty", named tools lifting, the count on "Fifty", a slow push, then the LOGIN PAGE card pulled out of the pile, three times its size, the camera onto it, ringed on "login".';
+  const two = X.scenes.some(sc => sc.id === 'you-dont') ? ` ${youDont(X, { LG })}` : '';
+  return 'Scene 1 (scripts/ai-app/open.mjs): a paper search typed with the voice, the roadmap growing out of the first result, fifty real logos flooding in on "Fifty", named tools lifting, the count on "Fifty", a slow push, then the LOGIN PAGE card pulled out of the pile, three times its size, the camera onto it, ringed on "login".' + two;
 }

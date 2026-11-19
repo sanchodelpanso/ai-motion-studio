@@ -2,7 +2,7 @@
 // real logo (params.logo, an asset) in its upper part and its name typed under it (params.name; params.word 1 when the
 // logo already carries the name). With no logo the card can carry a pencil sketch: params.sketch 'login' (a login form:
 // two fields and a button). params.w, params.d (mm), params.lift (mm off what it lies on: its shadow).
-// Channels: ring (0 → 1: a red marker ring drawn round it).
+// Channels: ring (0 → 1: a red marker ring drawn round it), scar (0 → 1: a red stitched cut along its lower edge).
 function build(p) {
   const W = Number(p.w) || 120, D = Number(p.d) || 84, id = String(p.logo || ''), name = String(p.name || '').toUpperCase(), word = Number(p.word) || 0, sketch = String(p.sketch || '');
   const draw = (c, w, h, s) => {
@@ -19,16 +19,26 @@ function build(p) {
     }
     // (2026-11-19) a sketch card's name sits higher and smaller, so its ring passes round the words, never through them
     if (name && !word) DS.text(c, name, w / 2, h * (sketch ? .8 : .86), Math.min(h * (sketch ? .095 : .12), w * 1.15 / Math.max(6, name.length)), { face: 'code', col: P.ink, align: 'center' });
+    // (2026-11-19, scene 2) a scar: a short red stitched cut along the card's lower edge, clear of the logo; drawn 0 → 1
+    const sc = s?.scar ?? 0;
+    // (2026-11-19, frames: along the bottom it struck through the name) a short diagonal cut across the top-right corner,
+    // clear of the logo and the name, closed with cross-stitches
+    if (sc > 0) {
+      const a0 = [w * .79, h * .07], a1 = [w * .95, h * .36], line = [a0, a1];
+      COL.reveal(c, [line], Math.min(1, sc * 1.6), (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.4, h * .028), col: COL.red }));
+      const n = 4, dx = a1[0] - a0[0], dy = a1[1] - a0[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, k2 = h * .045;
+      for (let i = 0; i < n; i++) { const f = (i + .5) / n; if (sc < .45 + f * .55) break; const x = a0[0] + dx * f, y = a0[1] + dy * f; COL.inkStroke(c, [[x - nx * k2, y - ny * k2], [x + nx * k2, y + ny * k2]], { w: Math.max(1.2, h * .022), col: COL.red }); }
+    }
     const k = s?.ring ?? 0;
     if (k > 0) {
       const pts = Array.from({ length: 30 }, (_, i) => { const a = -2.2 + i / 29 * 6.9; const rx = sketch ? .485 : .47, ry = sketch ? .47 : .45; return [w / 2 + Math.cos(a) * w * rx * (1 + .03 * Math.sin(i * 1.7)), h / 2 + Math.sin(a) * h * ry]; });
       COL.reveal(c, [pts], k, (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .035), col: COL.red }));
     }
   };
-  const piece = VOX.piece(W, D, draw, { color: P.card, ppu: 7, t: .7, lift: Number(p.lift) || .4, state: { ready: DS.ready(id), ring: 0 } });
+  const piece = VOX.piece(W, D, draw, { color: P.card, ppu: 7, t: .7, lift: Number(p.lift) || .4, state: { ready: DS.ready(id), ring: 0, scar: 0 } });
   piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; });
   const o = new THREE.Group(); o.add(DS.named(piece, 'toolcard'));
   o.userData.k = { print: piece.userData.print, id };
   return o;
 }
-function update(o, p, ch) { const k = o.userData.k; DS.reprint(k.print, { ready: DS.ready(k.id), ring: Math.round(DS.clamp01(ch.ring ?? 0) * 30) / 30 }); }
+function update(o, p, ch) { const k = o.userData.k; DS.reprint(k.print, { ready: DS.ready(k.id), ring: Math.round(DS.clamp01(ch.ring ?? 0) * 30) / 30, scar: Math.round(DS.clamp01(ch.scar ?? 0) * 20) / 20 }); }

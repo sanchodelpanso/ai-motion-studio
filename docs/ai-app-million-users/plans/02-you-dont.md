@@ -1,5 +1,8 @@
 # Scene 2 · you-dont: staging plan (before code)
 
+**v2, after review 1** (the four specialists on v1; their comments and what changed are at the end). v1's beats are kept
+below the v2 table for the record.
+
 Board `i-scaled-an-ai-app-to-a-million-users`, scene 2 of 47, 22.32–34.75 s in the video (12.4 s). Same take as scene 1
 (`open@desk` grows to span `roadmap-wall` + `you-dont`), so the chart clears on camera, no cut.
 
@@ -29,7 +32,27 @@ scar 32.64 · specific 33.37 · outage 33.92 · end 34.75
 - `tag`: a small cream paper strip, 110 × 26 mm, typed red text (red = a fault, the bible's meaning). Channel `typed`.
 - `toolcard` gets a channel `scar` (0 → 1: a red stitched marker cut drawn across the card's face).
 
-## Beats
+## v2 beats (after review 1)
+
+| # | Time | Voice | The one thing | What moves | Leaves | Camera |
+|---|---|---|---|---|---|---|
+| 1 | 22.54–23.15 | "You don't." | You don't need all that before the login page | The LOGIN PAGE card stays face up, ring kept: 3× → 1×, 70 → 80 mm high (above the pile, 22.54–22.85). The other 50 cards flip face down about their long axis in a ripple out from it (0.015 s per 100 mm from 22.6, 0.3 s each, 50 mm lift mid-flip), all down by 23.15 | logos turn face down | Rises without tilting: dist 1380 → 3000, centred on the chart (22.55–23.1) |
+| 2 | 23.1–24.15 | (pause) | The slate wiped, the goal kept | The chart is thrown left with every face-down card riding on it (centre x 0 → -2600, 23.1–23.75, eased in). The login card glides to desk (0, 0) and lies down (23.2–23.8). The 150 mm wooden cube drops onto it (23.75–24.0, small settle by 24.15); the login card goes, hidden under the cube | chart, 50 cards; the login card becomes the cube | Tilts to the desk view: pitch 90 → 35, dist 3000 → 2300 (23.3–24.3) |
+| 3 | 24.1–26.8 | "Here is the secret nobody tells beginners:" | Your app today: one box, one user, healthy | The HUD (standing, facing the camera, held top right at 19% of the frame's width, 6% margins, no shadow) slides in from the right (24.1–24.5) and types all three rows by "secret" (24.5–25.0), then holds | — | Drift in 2300 → 2200, never still |
+| 4 | 26.8–30.6 | "none of these tools were invented to make roadmaps look intimidating." | These tools weren't made to scare you | Redis, Kafka, Kubernetes slide in from the desk's front edge into a row at the front, (-300, 360), (0, 360), (300, 360), 1.4× (27.45 / 27.6 / 27.75, 0.6 s each). The cube stands small behind them. On "intimidating" a small shudder, ±1.5°, staggered 0.1 s | — | Onto the row: target (0, 0, 330), dist 1400 (27.2–28.6), then a steady drift to 1340 until 33.9 |
+| 5 | 30.6–34.75 | "Every single one of them is a scar from a specific outage." | Each tool answers one outage | "Every" / "single" / "one": each card in turn lifts 15 mm, straightens and grows to 1.5× (30.64 / 31.0 / 31.42). On "scar": an ink-typed cream tag lands behind each card, DB MELTED / SITE FROZE / 3 AM SPIKE (32.64 / 32.84 / 33.04), an ink arrow is drawn from it into the card, then a short red stitched scar along the card's lower edge (the LOGIN ring's red marker). Held to 34.3 | cards, tags and arrows lift and shrink away, 34.3–34.7, staggered 0.1 s (Kubernetes first) | From 33.9 eases back toward the desk view (dist → 1800) and is still moving at the cut, for scene 3's pan |
+
+End state: the cube and the HUD.
+
+## Review 1: comments and what changed
+
+- **Teacher.** (1) A red line across a logo plus a red tag read as "this tool is crossed out" or "this tool broke". So now the tag lands first, an arrow runs from the outage into the tool, and the scar is a healed stitch at the card's edge. (2) The LOGIN PAGE card was flipped away with the clutter, but it is the goal. It now stays face up and becomes the cube. (3) Cards ringed round the cube read as "your app needs these now", and they belong to later chapters. They are now a row at the front with the camera on them. Minor point taken: the HUD rows are typed by "secret".
+- **Art director.** (1) Too much red, and red over red on Redis. Now the one red mark per card is the stitch, the tags have ink type, and the stitch stays clear of the logo. (2) The HUD, as in the frames, stands facing the camera top right instead of lying flat; it is about 19% of the frame. (3) The cube goes from 90 to 150 mm, matte, with a soft bevel and no end-grain rings.
+- **Staging.** (1) The HUD would be torn by the frame edge or unreadable. It is now held to the frame, keyed with the camera. (2) Flips passed through the chart, the login card dropped through the pile, and the ripple overlapped the throw. Fixed with a 50 mm lift, the login card held above the pile, a 0.015 s/100 mm ripple ending by 23.15, the throw at 23.1 to x -2600. (3) Kafka's tag would be hidden behind the cube and the tags were too small. The row is now at the front, the tags are 240 × 60 mm, and the camera aims at the row.
+- **Motion.** (1) A 4 s still stretch from 28.6 to 32.6. Now the drift runs on, there is a shudder on "intimidating", and the cards are counted on "every single one". (2) The payoff was cleared before it could be read, and the cards moved in lockstep. Now the tags land from "scar", are held to 34.3, and clear staggered; the camera is still moving at the cut. (3) The ripple played off screen and collided with the throw. Now the camera rises first, then the ripple, then the throw, then the tilt.
+
+## v1 beats (reviewed)
+
 
 | # | Time | Voice | The one thing explained | On screen / what moves | Enters | Leaves (cleared) | Camera |
 |---|---|---|---|---|---|---|---|

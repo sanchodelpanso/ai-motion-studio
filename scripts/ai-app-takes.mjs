@@ -6,7 +6,7 @@
 //   node --import tsx scripts/ai-app-takes.mjs write <take…>           write take(s) and play them on their scenes
 //   node --import tsx scripts/ai-app-takes.mjs frames <take> [t…]      draw it at moments → renders/ai-app/<take>
 //
-// Takes: open@desk (scripts/ai-app/open.mjs: scene 1, roadmap-wall).
+// Takes: open@desk (scripts/ai-app/open.mjs + you-dont.mjs: scenes 1–2, roadmap-wall and you-dont).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { readGraph, writeGraph } from '../tools/motion/project-files.ts';
@@ -15,7 +15,7 @@ import { BOARD, TYPES, TOOLS, LOGO, take, finish } from './ai-app/kit.mjs';
 const API = process.env.API ?? 'http://127.0.0.1:5845', ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIR = path.join(ROOT, 'storyboards/motion'), MY = path.join(DIR, BOARD), OUT = path.join(ROOT, 'renders/ai-app');
 const LOOK = { library: 'cream-studio', version: 'v1', dim: '3d', system: { id: 'studio', theme: 'berlin', fonts: ['marker', 'hand'] } };
-const TAKES = { 'open@desk': ['open', ['roadmap-wall']] };
+const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont']] };
 const post = async (url, body, type = 'application/json') => { const r = await fetch(`${API}${url}`, { method: 'POST', headers: { 'content-type': type }, body }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${url}: ${r.status} ${JSON.stringify(j).slice(0, 300)}`); return j; };
 
 async function logos() {
@@ -47,6 +47,8 @@ async function write(keys) {
   motion.look = LOOK;
   motion.lookPatch = { code: readFileSync(path.join(MY, 'look/patch.src.js'), 'utf8') };
   motion.components = motion.components ?? {};
+  // (2026-11-19) 'tag' is the engine's own type: the outage tag part is 'outage'
+  if (motion.components.tag?.made?.by === 'hand') delete motion.components.tag;
   for (const [type, def] of Object.entries(TYPES)) if (existsSync(path.join(MY, 'parts', type, `${type}.js`))) {
     const was = motion.components[type] ?? {};
     motion.components[type] = { ...def, code: { file: `parts/${type}/${type}.js` }, made: { by: 'hand', at: was.made?.at ?? Date.now() } };

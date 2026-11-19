@@ -1,0 +1,13 @@
+{
+ "$name": "outage",
+ "about": "A small cream paper tag on the desk, an outage typed in ink.",
+ "size": [240,60],
+ "params": {
+  "text": {"kind":"text","default":"","about":"the words"},
+  "w": {"kind":"number","default":240,"about":"mm"},
+  "d": {"kind":"number","default":60,"about":"mm"}
+ },
+ "channels": {"typed":{"kind":"number","default":1,"about":"the words typed in, 0 → 1"}},
+ "code": {"file":"parts/outage/outage.js"},
+ "made": {"by":"hand","at":1795103535375}
+}

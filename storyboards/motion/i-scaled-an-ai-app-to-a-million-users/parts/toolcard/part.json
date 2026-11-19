@@ -11,7 +11,10 @@
   "d": {"kind":"number","default":84,"about":"mm"},
   "lift": {"kind":"number","default":0.4,"about":"mm off what it lies on"}
  },
- "channels": {"ring":{"kind":"number","default":0,"about":"a red marker ring drawn round it, 0 → 1"}},
+ "channels": {
+  "ring": {"kind":"number","default":0,"about":"a red marker ring drawn round it, 0 → 1"},
+  "scar": {"kind":"number","default":0,"about":"a red stitched cut along its lower edge, 0 → 1"}
+ },
  "code": {"file":"parts/toolcard/toolcard.js"},
  "made": {"by":"hand","at":1795070339828}
 }

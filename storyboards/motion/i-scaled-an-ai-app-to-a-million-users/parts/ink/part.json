@@ -1,0 +1,15 @@
+{
+ "$name": "ink",
+ "about": "A marker arrow drawn on the desk: a curve through points, an open head at its end.",
+ "size": [100,10],
+ "params": {
+  "pts": {"kind":"list","default":[],"about":"[[x, z], …] mm from the node"},
+  "w": {"kind":"number","default":4,"about":"stroke mm"},
+  "col": {"kind":"text","default":"ink","about":"colour"},
+  "head": {"kind":"number","default":1,"about":"0: no head"},
+  "y": {"kind":"number","default":0.3,"about":"mm above the ground"}
+ },
+ "channels": {"draw":{"kind":"number","default":1,"about":"0 → 1"}},
+ "code": {"file":"parts/ink/ink.js"},
+ "made": {"by":"hand","at":1795103520683}
+}

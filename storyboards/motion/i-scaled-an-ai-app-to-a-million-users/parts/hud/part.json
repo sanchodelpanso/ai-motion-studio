@@ -1,0 +1,14 @@
+{
+ "$name": "hud",
+ "about": "The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.",
+ "size": [300,150],
+ "params": {"w":{"kind":"number","default":300,"about":"mm"},"d":{"kind":"number","default":150,"about":"mm"}},
+ "channels": {
+  "rows": {"kind":"number","default":0,"about":"rows typed, 0 → 3"},
+  "users": {"kind":"number","default":1,"about":"users"},
+  "latency": {"kind":"number","default":35,"about":"ms"},
+  "state": {"kind":"number","default":0,"about":"0 healthy, 1 down"}
+ },
+ "code": {"file":"parts/hud/hud.js"},
+ "made": {"by":"hand","at":1795103520683}
+}

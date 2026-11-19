@@ -1,0 +1,14 @@
+{
+ "$name": "block",
+ "about": "A sand-coloured wooden block: matte, a soft bevel, a faint grain on top (the style frames' wood cubes). The app's one server at the start.",
+ "size": [150,150],
+ "params": {
+  "w": {"kind":"number","default":150,"about":"mm"},
+  "h": {"kind":"number","default":150,"about":"mm"},
+  "d": {"kind":"number","default":150,"about":"mm"},
+  "color": {"kind":"text","default":"","about":"default the look's wood"}
+ },
+ "channels": {},
+ "code": {"file":"parts/block/block.js"},
+ "made": {"by":"hand","at":1795103520683}
+}

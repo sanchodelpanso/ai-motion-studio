@@ -7,8 +7,8 @@
   "dim": "3d",
   "system": {"id":"studio","theme":"berlin","fonts":["marker","hand"]}
  },
- "components": {"$files":"parts/*/part.json","order":["toolcard","roadmap","searchcard"]},
+ "components": {"$files":"parts/*/part.json","order":["toolcard","roadmap","searchcard","block","hud","ink","outage"]},
  "sequences": {"$files":"takes/*/take.json","order":["open@desk"]},
- "play": {"roadmap-wall":"open@desk"},
+ "play": {"roadmap-wall":"open@desk","you-dont":"open@desk"},
  "lookPatch": {"$file":"look/patch.json"}
 }
