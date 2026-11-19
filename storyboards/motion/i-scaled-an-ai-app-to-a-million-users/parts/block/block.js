@@ -24,8 +24,8 @@ function build(p) {
       // solid (below); here only what it casts: its own shape, soft and dark, pushed toward where shadows fall. Until
       // the solid has loaded the flat logo is printed, so a tile never shows bare
       if (logo && DS.asset(logo)) {
-        if (s?.raised) { const k = 6, cv = document.createElement('canvas'); cv.width = cv.height = Math.round(isz * k); const cc = cv.getContext('2d'); cc.scale(k, k); DS.logo(cc, logo, 0, 0, isz, isz); cc.globalCompositeOperation = 'source-in'; cc.fillStyle = 'rgba(48,34,22,.62)'; cc.fillRect(0, 0, isz, isz);
-          c.save(); c.filter = 'blur(5px)'; c.drawImage(cv, ix - isz / 2 + COL.SHADOW_DIR[0] * 2.2, iy - isz / 2 + COL.SHADOW_DIR[1] * 2.2, isz, isz); c.restore(); }
+        if (s?.raised) { const k = 6, cv = document.createElement('canvas'); cv.width = cv.height = Math.round(isz * k); const cc = cv.getContext('2d'); cc.scale(k, k); DS.logo(cc, logo, 0, 0, isz, isz); cc.globalCompositeOperation = 'source-in'; cc.fillStyle = 'rgba(40,28,18,.8)'; cc.fillRect(0, 0, isz, isz);
+          c.save(); c.filter = 'blur(6px)'; c.drawImage(cv, ix - isz / 2 + COL.SHADOW_DIR[0] * 4.2, iy - isz / 2 + COL.SHADOW_DIR[1] * 4.2, isz, isz); c.restore(); }
         else { c.save(); c.globalAlpha = .9; DS.logo(c, logo, ix - isz / 2, iy - isz / 2, isz, isz); c.restore(); }
       }
       else if (icon) COL.engrave(c, (cc, col) => COL.icon(cc, icon, ix, iy, isz, col, isz * .075));
@@ -40,7 +40,8 @@ function build(p) {
         m.traverse(x => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; x.material = x.material.clone(); x.material.roughness = .9; x.material.metalness = 0; x.material.envMapIntensity = .3; if (p.logoCol) x.material.color.set(String(p.logoCol)); } });   // params.logoCol: the raised logo in one colour (white on a brand-coloured tile)
         o.userData.raised = 1; DS.reprint(top, { ready: DS.ready(logo), raised: 1 });
       });
-      holder.scale.set(isz, 3.6, isz); holder.position.set(hand.sx, H - .7, hand.sz); core.add(DS.named(holder, 'block-logo'));
+      // 6 mm proud ("not all logos extruded": thin-line marks did not read as raised at 3 mm)
+      holder.scale.set(isz, 7, isz); holder.position.set(hand.sx, H - .8, hand.sz); core.add(DS.named(holder, 'block-logo'));
     }
     // (comment 23: "motion blur so it gives a sense of speed") ghosts of the body trailing behind it along params.dir
     // (its own space), shown by channel smear

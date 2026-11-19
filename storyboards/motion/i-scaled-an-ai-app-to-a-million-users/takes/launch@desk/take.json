@@ -34,7 +34,7 @@
   {"params":{"pts":[[-153,10],[-234,212],[-93,377]],"w":3,"y":0.4,"col":"#5fa3b8"},"id":"cube-s3","type":"ink","about":"A curved teal arrow from the API server to S3 storage: data passing.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"text":"Start of \"Weekend Launch\" stage","font":"pen","px":38,"w":640,"stand":0},"id":"stage","type":"note","about":"The stage note: Start of \"Weekend Launch\" stage, Weekend Launch underlined.","at":{"x":30.6,"y":0,"z":-338,"a":1,"rot":-0.5236}},
   {"params":{"pts":[[-90,30],[10,32],[110,29]],"w":2.4,"head":0,"y":0.4},"id":"stage-line","type":"ink","about":"The underline under Weekend Launch.","at":{"x":30.6,"y":0,"z":-338,"a":1,"rot":-0.5236}},
-  {"params":{"w":160,"model":"/scenes/models/ai-backend-f5802acc.glb","modelW":160},"id":"cube","type":"block","about":"The backend: a sand clay cube on plot 1, Backend cut into its top.","at":{"x":-171,"y":900,"z":-98.7,"a":0,"rot":-0.5236}},
+  {"params":{"w":160,"model":"/scenes/models/ai-backend-f5f67436.glb","modelW":160},"id":"cube","type":"block","about":"The backend: a sand clay cube on plot 1, Backend cut into its top.","at":{"x":-171,"y":900,"z":-98.7,"a":0,"rot":-0.5236}},
   {"params":{"text":"BACKEND\nFRAMEWORK","font":"inter","px":34},"id":"lbl-1","type":"note","about":"BACKEND, in printed caps: the cube's name.","at":{"x":-302.2,"y":0.4,"z":-212.6,"a":1,"rot":-0.5236}},
   {"params":{"text":"FRAMEWORK","font":"inter","px":34,"w":340,"d":60},"id":"lbl-2","type":"note","about":"FRAMEWORK, in printed caps under BACKEND.","at":{"x":-291.4,"y":0.4,"z":-187.3,"a":1,"rot":-0.5236}},
   {"params":{"pts":[[-231,-33],[-211.8,-22],[-203.5,-5.5]],"w":2.4,"y":0.3},"id":"lbl-arrow","type":"ink","about":"An ink arrow from the label to the cube.","at":{"x":-52,"y":0,"z":-30,"a":1,"rot":-0.5236}},
@@ -54,7 +54,7 @@
   {"params":{"len":550,"w":2.4},"id":"to-ai","type":"dashline","about":"A dashed ink line from the backend to the AI model.","at":{"x":-127.1,"y":0,"z":-92.4,"a":1,"rot":-0.5236}},
   {"params":{"text":"RELATIONAL\nDATABASE","font":"pen","px":40},"id":"rel","type":"note","about":"RELATIONAL, written in ink over the plot: the kind of database.","at":{"x":-523.8,"y":0.4,"z":-92.8,"a":1,"rot":-0.5236}},
   {"params":{"text":"DATABASE","font":"pen","px":40,"w":360,"d":66},"id":"db","type":"note","about":"DATABASE, written under RELATIONAL.","at":{"x":-326.2,"y":0.4,"z":-39.1,"a":1,"rot":-0.5236}},
-  {"params":{"model":"/scenes/models/ai-postgres-f564c48c.glb","base":110,"w":110,"color":"#a85d48"},"id":"pg","type":"clay","about":"PostgreSQL: a terracotta clay cylinder on plot 2, its name cut into its lid.","at":{"x":-195,"y":700,"z":217.7,"a":0,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-postgres-f5f6877a.glb","base":110,"w":110,"color":"#a85d48"},"id":"pg","type":"clay","about":"PostgreSQL: a terracotta clay cylinder on plot 2, its name cut into its lid.","at":{"x":-195,"y":700,"z":217.7,"a":0,"rot":-0.5236}},
   {"params":{"text":"POSTGRESQL","font":"inter","px":30,"w":420,"d":56},"id":"pg-lbl","type":"note","about":"POSTGRESQL, in printed caps beside the cylinder.","at":{"x":-356.4,"y":0.4,"z":13.3,"a":1,"rot":-0.5236}},
   {"params":{"logo":"logo-postgresql","name":"PostgreSQL"},"id":"pg-logo","type":"toolcard","about":"PostgreSQL's logo card.","at":{"x":-409.8,"y":50,"z":61.9,"a":0,"rot":-0.5236,"sc":0.001}},
   {"params":{"title":"SHORT-TERM MEMORY","lines":["maya","CYBERPUNK NOIR","photo 40%"],"w":190,"d":120},"id":"mem","type":"memcard","about":"A small standing card beside the cube: SHORT-TERM MEMORY, what the server holds right now.","at":{"x":5.3,"y":61,"z":123.7,"a":0,"rx":1.5708,"rot":0,"rz":0.5236}},
@@ -74,7 +74,7 @@
  "span": ["friday-night","the-brain","long-memory"],
  "made": {
   "by": "hand",
-  "at": 1795127708583,
+  "at": 1795127953118,
   "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, the creator's target frame THREE THINGS): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots on \"three\" with the API server, Postgres and the S3 bucket landing on them, names by hand, the phone's dashed arrow and teal arcs, the stage note. Scene 5 (scripts/ai-app/the-brain.mjs, plan v2): the cube drops as BACKEND FRAMEWORK, four framework cards, the glow on \"brain\", GENERATE and the photo riding out (HTTP REQUEST), VALIDATE PHOTO / CALL AI MODEL / SEND BACK on their words, the photo to the AI MODEL block and back CYBERPUNK NOIR, home to the phone. Scene 6 (scripts/ai-app/long-memory.mjs, plan v2): RELATIONAL DATABASE, the POSTGRESQL cylinder, SHORT-TERM MEMORY lost on RESTART (RAM evaporates), the same lines kept and returned from Postgres on \"long-term\", tables out of the lid on their words (photo_url outlined)."
  }
 }

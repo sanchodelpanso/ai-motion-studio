@@ -33,8 +33,8 @@ function build(p) {
     if (marker && marks.length) {
       const R = DS.rng(7 + all); c.save(); c.globalCompositeOperation = 'source-atop';
       for (const [str, x0, y] of marks) DS.text(c, str, x0, y, px, { ...face, ...font, col: 'rgba(128,122,114,.5)', base: 'middle' });
-      const n = Math.round(all * 7);
-      for (let i = 0; i < n; i++) { const bx = R() * w, by = h * (.1 + R() * .8), rr = px * (.14 + R() * .22), dark = R() < .6, g = c.createRadialGradient(bx, by, 0, bx, by, rr); g.addColorStop(0, dark ? `rgba(6,5,4,${.5 + R() * .3})` : `rgba(165,158,150,${.25 + R() * .2})`); g.addColorStop(1, dark ? 'rgba(8,6,5,0)' : 'rgba(150,144,136,0)'); c.fillStyle = g; c.fillRect(bx - rr, by - rr, rr * 2, rr * 2); }
+      const n = Math.round(all * 5);
+      for (let i = 0; i < n; i++) { const bx = R() * w, by = h * (.1 + R() * .8), rr = px * (.14 + R() * .22), dark = R() < .6, g = c.createRadialGradient(bx, by, 0, bx, by, rr); g.addColorStop(0, dark ? `rgba(6,5,4,${.32 + R() * .22})` : `rgba(165,158,150,${.2 + R() * .16})`); g.addColorStop(1, dark ? 'rgba(8,6,5,0)' : 'rgba(150,144,136,0)'); c.fillStyle = g; c.fillRect(bx - rr, by - rr, rr * 2, rr * 2); }
       for (let i = 0; i < all * 3; i++) { c.fillStyle = `rgba(160,154,146,${.1 + R() * .14})`; const sx = R() * w, sy = R() * h; c.fillRect(sx, sy, px * (.15 + R() * .5), .35 + R() * .5); }
       for (let i = 0; i < w * h / 26; i++) { c.fillStyle = R() < .7 ? `rgba(130,124,116,${.06 + R() * .1})` : `rgba(10,8,6,${.1 + R() * .12})`; c.fillRect(R() * w, R() * h, .4 + R() * 1.2, .4 + R() * .7); }
       c.restore();
@@ -73,5 +73,5 @@ function build(p) {
 }
 function update(o, p, ch) {
   const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); // (comment 17) the ball rolls along the paper and the red line is its trail: it ends on the line's end
-    const rl = o.userData.k.roll, sh = o.userData.k.ballShadow, bx = rl.x0 + (rl.x1 - rl.x0) * u; b.visible = u > 0; b.position.x = bx; b.rotation.z = -(bx - rl.x0) / rl.r; const s = Math.min(1, Math.max(.001, u / .06)); b.scale.setScalar(s); if (sh) { sh.visible = u > 0; sh.position.x += bx - (sh.userData.bx ?? rl.x1); sh.userData.bx = bx; } const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
+    const rl = o.userData.k.roll, sh = o.userData.k.ballShadow, bx = rl.x0 + (rl.x1 - rl.x0) * u; b.visible = u > 0; b.position.x = bx; b.rotation.z = -(bx - rl.x0) / rl.r; const s = Math.min(1, Math.max(.001, u / .06)); b.scale.setScalar(s); if (sh) { sh.visible = u > 0; sh.scale.setScalar(s); sh.position.x += bx - (sh.userData.bx ?? rl.x1); sh.userData.bx = bx; } const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
   DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 20) / 20, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }

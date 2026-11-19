@@ -15,7 +15,7 @@ def build(M):
     # one noise for both, pushed only sideways, so the lid meets the body at the same uneven ring
     kit.handmade(body, 2 * r, seed=13, mode='radial', lean=0)
     kit.handmade(lid, 2 * r, seed=13, mode='radial', lean=0, zoff=h - lh)
-    kit.engrave_top(lid, lh, label='PostgreSQL', icon='db', size=.62, depth=1.8, line=3.6, font=kit.bold(), label_size=12.5, label_y=-16, icon_y=14)
+    kit.emboss_top(lid, lh, label='PostgreSQL', icon='db', icon_size=24.8, icon_y=14, line=3.6, font=kit.bold(), label_size=12.5, label_y=-16, height=2.2, sink=1.2)   # raised, not cut
     m = kit.clay('ai-clay-terracotta', '#a85d48')
     kit.set_mat(body, m); kit.set_mat(lid, m)
     lid.parent = body; lid.location = (0, 0, h - lh)

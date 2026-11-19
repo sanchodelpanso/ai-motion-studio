@@ -258,12 +258,14 @@ def _raise(o, m, top_z, height, sink, soft=.6):
     bpy.data.objects.remove(m, do_unlink=True)
 
 
-def emboss_top(o, top_z, label=None, svg=None, logo_size=80, logo_y=18, label_size=20, label_y=-48, font=None, height=2.6, sink=1.6):
+def emboss_top(o, top_z, label=None, svg=None, logo_size=80, logo_y=18, label_size=20, label_y=-48, font=None, height=2.6, sink=1.6, icon=None, icon_size=40, icon_y=14, line=4.0):
     """(2026-11-19, the creator: "logos extruded, not intruded") a logo and a name standing up out of the top as raised
     clay, their edges softened, joined to the piece"""
     if svg:
         m = svg_cutter(svg, logo_size, 0, logo_y, top_z, 2.0)
         if m: _raise(o, m, top_z, height, sink)
+    if icon:   # a line icon (icon_segments) raised as bars
+        _raise(o, _cutter_lines(icon_segments(icon, 0, icon_y, icon_size), line, 2.0, top_z), top_z, height, sink, soft=.5)
     if label:
         t = _cutter_text(label, label_size, 0, label_y, top_z, 2.0, font)
         _raise(o, t, top_z, height * .8, sink, soft=.35)

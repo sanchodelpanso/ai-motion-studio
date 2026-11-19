@@ -12,6 +12,6 @@ def build(M):
     S = 160.0
     o = kit.rounded_box('ai-backend', S, S, S, S * .13, segs=8)
     kit.handmade(o, S, seed=12)
-    kit.engrave_top(o, S, label='Backend', icon='server', size=1.0, depth=2.6, line=5.5, font=kit.bold(), label_size=24, label_y=-34, icon_y=22)
+    kit.emboss_top(o, S, label='Backend', icon='server', icon_size=40, icon_y=22, line=5.5, font=kit.bold(), label_size=24, label_y=-34, height=3.2)   # raised, not cut
     kit.set_mat(o, kit.clay('ai-clay-sand', '#d9c8ac'))
     o.select_set(True)
