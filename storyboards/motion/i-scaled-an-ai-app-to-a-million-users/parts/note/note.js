@@ -67,12 +67,25 @@ function build(p) {
     const mat = COL.press(DS.mat('#a8503c').clone(), .5); mat.roughness = .85; mat.emissive = new THREE.Color('#a8503c'); mat.emissiveIntensity = .08;
     const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), mat); ball.castShadow = true; ball.receiveShadow = true;
     ball.position.set(cx - W / 2, r * .85, cy - D / 2); ball.visible = false;
-    pv.add(DS.named(ball, 'status-dot')); o.userData.k.ball = ball; o.userData.k.roll = { x0: lx0 - W / 2, x1: cx - W / 2, r };
+    // (the creator's comment 30: "not fully rigid … change shape a bit during acceleration / deceleration") the ball
+    // turns inside a holder; the holder travels and is stretched along its way while it is fast, pressed short as it
+    // brakes, and it runs a hair past the line's end and comes back (soft clay, not a marble)
+    const hold = new THREE.Group(); hold.position.copy(ball.position); ball.position.set(0, 0, 0); hold.add(ball); hold.visible = false;
+    pv.add(DS.named(hold, 'status-dot')); o.userData.k.ball = ball; o.userData.k.hold = hold; o.userData.k.roll = { x0: lx0 - W / 2, x1: cx - W / 2, r, y: hold.position.y };
     const sh = COL.softShadow(r * 2.3, r * 1.7, { round: 1, alpha: .78, off: r * .95, blur: r * .42, at: [cx - W / 2, cy - D / 2], y: .1 }); sh.visible = false; pv.add(DS.named(sh, 'status-dot-shadow')); o.userData.k.ballShadow = sh;
   }
   return o;
 }
 function update(o, p, ch) {
-  const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); // (comment 17) the ball rolls along the paper and the red line is its trail: it ends on the line's end
-    const rl = o.userData.k.roll, sh = o.userData.k.ballShadow, bx = rl.x0 + (rl.x1 - rl.x0) * u; b.visible = u > 0; b.position.x = bx; b.rotation.z = -(bx - rl.x0) / rl.r; const s = Math.min(1, Math.max(.001, u / .06)); b.scale.setScalar(s); if (sh) { sh.visible = u > 0; sh.scale.setScalar(s); sh.position.x += bx - (sh.userData.bx ?? rl.x1); sh.userData.bx = bx; } const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
+  const b = o.userData.k.ball; if (b) {
+    // (comment 17) the ball rolls along the paper and the red line is its trail; (comment 30) soft: under may run a
+    // little past 1 (the take's overshoot), the holder stretches with speed and presses short as it brakes
+    const raw = Math.max(0, Math.min(1.12, ch.under ?? 0)), u = Math.min(1, raw), k = DS.clamp01(ch.ok ?? 0), rl = o.userData.k.roll, h = o.userData.k.hold, sh = o.userData.k.ballShadow;
+    const bx = rl.x0 + (rl.x1 - rl.x0) * raw, s = Math.min(1, Math.max(.001, u / .06));
+    const fast = Math.sin(Math.PI * u) ** 1.5, brake = u > .78 && raw <= 1 ? Math.sin(Math.PI * (u - .78) / .22) : 0, over = Math.max(0, raw - 1) / .05;
+    const sx = 1 + .3 * fast - .2 * brake + .16 * Math.min(1, over), sy = 1 - .42 * (sx - 1);
+    h.visible = u > 0; b.visible = true; h.position.x = bx; h.scale.set(s * sx, s * sy, s * (1 - .2 * (sx - 1))); h.position.y = rl.y - rl.r * .85 * (1 - sy) * s;
+    b.rotation.z = -(bx - rl.x0) / rl.r;
+    if (sh) { sh.visible = u > 0; sh.scale.set(s * sx, 1, s); sh.position.x += bx - (sh.userData.bx ?? rl.x1); sh.userData.bx = bx; }
+    const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
   DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 80) / 80, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }

@@ -33,9 +33,9 @@ Object.assign(TUNE, {
 DS.grade = DS.grade || { past: 0, t: 0 };
 // the desk: one sheet of cream paper with a dot grid (the style frames: a dot every ~1/45 of the frame's width), larger
 // than any frame (2026-11-19, measured: rendered at #f4ecdc against the frames' #f3f0e6, so cooler), lit top left and only a little darker toward the bottom right (no lamp pool: the frames' light is even)
-// (2026-11-19, the creator's "+47 MORE" picture) warmer cream with a soft blotchy fibre, dots a mid warm grey and a
-// little irregular
-const DESK = { w: 9000, d: 6000, cell: 40, dot: 1.4, frame: [2200, 1240], lit: '#f3eee2', shade: '#e8e1d2',
+// (2026-11-19, the creator: "I asked for bg paper roughness only, no change in texture colour") the paper's colour and
+// its dots as they were before; only its surface changed (the grain's bump and the roughness map, in setup)
+const DESK = { w: 9000, d: 6000, cell: 40, dot: 1.3, frame: [2200, 1240], lit: '#f6f5f1', shade: '#eeede8',
   lamp: { u: -.3, v: -.4, ru: 1.6, rv: 2.2, inner: .7, outer: 2.6, edge: '#d9d2c4' } };
 
 // ── the studio (the memory video's, as it stood on 2026-11-15) ──
@@ -150,13 +150,9 @@ function setup(scene, renderer) {
 function __gridTex() {
   const N = 2048, k = N / 400, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), r = rng(19);
   x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N);
-  // the paper's soft blotches: big faint warm patches, drawn wrapped so the tile repeats with no seam
-  for (let i = 0; i < 70; i++) { const cx = r() * N, cy = r() * N, rr = N * (.04 + r() * .12), a = .025 + r() * .035, warm = r() < .7;
-    for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, rr); g.addColorStop(0, warm ? `rgba(176,150,112,${a})` : `rgba(255,253,246,${a * 1.6})`); g.addColorStop(1, 'rgba(176,150,112,0)'); x.fillStyle = g; x.fillRect(cx + ox - rr, cy + oy - rr, rr * 2, rr * 2); } }
   const n = 400 / DESK.cell;
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-    const jx = (r() - .5) * .9 * k, jy = (r() - .5) * .9 * k;
-    x.fillStyle = `rgba(104,96,86,${.4 + r() * .16})`; x.beginPath(); x.ellipse((i + .5) * DESK.cell * k + jx, (j + .5) * DESK.cell * k + jy, DESK.dot * k * (.8 + r() * .35), DESK.dot * k * (.75 + r() * .35), r() * 3, 0, 6.283); x.fill();
+    x.fillStyle = `rgba(120,110,96,${.34 + r() * .1})`; x.beginPath(); x.arc((i + .5) * DESK.cell * k, (j + .5) * DESK.cell * k, DESK.dot * k * (.9 + r() * .2), 0, 6.283); x.fill();
   }
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }

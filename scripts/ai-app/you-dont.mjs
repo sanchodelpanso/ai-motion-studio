@@ -45,8 +45,10 @@ export function build(X, { LG }) {
   // ink arrows pushing outward from the card while the tiles go (the picture's first frame)
   [[-1, -.55], [-1, .05], [-.8, .7], [1, -.55], [1, .1]].forEach(([ux, uz], i) => {
     const l = Math.hypot(ux, uz), a = [ux / l * 300, uz / l * 215], b = [ux / l * 560, uz / l * 420];
-    const id = ink(`sweep-${i}`, 'An ink arrow pushing outward from the card: the clutter swept away.', [a, [(a[0] + b[0]) / 2 + uz * 26, (a[1] + b[1]) / 2 - ux * 26], b], tS + .12 + i * .04, .3, { w: 3 });
-    out(id, 'draw', tS + 1.0, tS + 1.3);
+    // (the creator's comment 29: "animate arrows with the swipe, in parallel; now they appear too fast and too early")
+    // all five drawn together over the tiles' flight, and wiped once the last tile has gone
+    const id = ink(`sweep-${i}`, 'An ink arrow pushing outward from the card: the clutter swept away.', [a, [(a[0] + b[0]) / 2 + uz * 26, (a[1] + b[1]) / 2 - ux * 26], b], tS + .22, .68, { w: 3 });
+    out(id, 'draw', tS + 1.02, tS + 1.3);
   });
   // the card stays, large, while the tiles go; then it shrinks to the top middle
   const CZ = -360, tM0 = +(tS + 1.15).toFixed(3), tM1 = +(tS + 2.0).toFixed(3);
@@ -85,7 +87,7 @@ export function build(X, { LG }) {
     const x = COLS[i], t0 = +(tBack + i * .25).toFixed(3), tag = `fail-${k}`;
     node({ id: tag, type: 'note', about: `A failure written in marker and underlined in red: ${text.replace('\n', ' ')}.`, at: { x, y: 0, z: TZ }, params: { text, font: 'pen', px: 52, w: 330, under: '#c7432e', stand: 0 } });   // (the creator: on the paper; labels in the hand's capitals, as the DB MELTED picture)
     key(tag, 'typed', 0, 0); key(tag, 'typed', t0, 0); key(tag, 'typed', t0 + .4, 1);
-    key(tag, 'under', 0, 0); key(tag, 'under', t0 + .35, 0); key(tag, 'under', t0 + 1.05, 1, 'eio');   // the ball rolls, the line is its trail
+    key(tag, 'under', 0, 0); key(tag, 'under', t0 + .35, 0); key(tag, 'under', t0 + 1.0, 1.045, 'eio'); key(tag, 'under', t0 + 1.14, .985, 'eio'); key(tag, 'under', t0 + 1.26, 1, 'eio');   // the ball rolls (a hair past the end and back), the line is its trail
     const sq = ink(`square-${k}`, 'A dotted square under the failure: where its tool will land.', rectPts(210, 180, 8), t0 + .5, .5, { x, z: SZ, w: 2.2, col: '#6f685f', head: 0, dash: [2.5, 8] });
     // ── beat 4: the tool drops into its square; an arrow from the failure to it; the dot turns sage ──
     const td = +(tStop + i * .25).toFixed(3), id = `tool-${k}`;

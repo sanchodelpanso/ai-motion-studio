@@ -7477,9 +7477,25 @@
         "start": 23.875,
         "end": 23.917,
         "text": "animate arrows with animation of swipe of in parallel, now they apear too fast and too early\n[Area: x 18–38%, y 25–72% of the frame; frame 573 at 24 fps; covers block \"tile-gitlab\", block \"tile-opentelemetry\", block \"tile-elasticsearch\", block \"tile-mongodb\"; take open@desk]",
-        "at": 1795128365667
+        "at": 1795128365667,
+        "done": {
+          "at": 1795128883001,
+          "reply": "The five arrows are now drawn together over the tiles' flight (0.7 s, starting as the first tiles let go) and wiped once the last tile has gone."
+        }
+      },
+      {
+        "id": "mwo554zfb5eg",
+        "n": 30,
+        "start": 29.833,
+        "end": 29.875,
+        "text": "animate so when such balls moved cause its not fully rigit its should like in best animation practices change a shape a bit durring acceleration / de acceleration\n[Area: x 31–35%, y 46–54% of the frame; frame 716 at 24 fps; take open@desk]",
+        "at": 1795128470907,
+        "done": {
+          "at": 1795128883001,
+          "reply": "The balls are soft now: stretched along their path while fast, pressed short as they brake, running a hair past the line's end and settling back."
+        }
       }
     ],
-    "lastNote": 29
+    "lastNote": 30
   }
 }
