@@ -17,6 +17,12 @@ export const PLAN_FIELDS = ['title', 'kicker', 'lede', 'legend', 'categories', '
  */
 export const MAX_EXTRA_CHARS = 6000;
 export type PlanPart = Pick<StoryboardDoc, (typeof PLAN_FIELDS)[number] | 'scenes' | 'duration'>;
+/**
+ * Whether the plan is written and read in the graph planner's form (nodes and one tagged narration text). A board
+ * marked as a graph whose scenes were never drafted as graphs (written in full, by hand) is read in the full form: its
+ * scenes have no nodes to send, and the graph form would drop their camera, visuals, beats and the rest.
+ */
+export const plannedAsGraph = (doc: Pick<StoryboardDoc, 'plan' | 'scenes'>) => doc.plan === 'graph' && doc.scenes.some(s => s.draft);
 
 /** A note as it was sent: which review and note it came from, and its words then. */
 export interface SentNote { kind: string; severity: string; scenes: string[]; problem: string; fix: string; review: string; note: string }
@@ -79,7 +85,7 @@ export function planForPrompt(doc: StoryboardDoc, chapters?: string[]) {
  * the plan outside them is sent in outline, which is most of what a one-chapter change would otherwise read.
  */
 export function regeneratePrompt(request: BoardRequest, doc: StoryboardDoc, notes: SentNote[], extra?: string, chapters?: string[]): string {
-  if (doc.plan === 'graph') return graphRegeneratePrompt(request, doc, extra, chapters);
+  if (plannedAsGraph(doc)) return graphRegeneratePrompt(request, doc, extra, chapters);
   const name = (id: string) => `"${id}"`;
   const held = chapters?.length ? doc.chapters.filter(c => chapters.includes(c.id)) : [];
   // The brief's length was the first plan's target: a revision takes the time its changes need, and the creator trims.
@@ -163,7 +169,7 @@ export function planPart(doc: Pick<StoryboardDoc, (typeof PLAN_FIELDS)[number] |
 export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number, chapters?: string[], medium?: Medium): { plan?: PlanPart; applied: Regeneration['applied']; changes: SceneChange[]; errors: string[] } {
   const held = new Set(chapters ?? []), outside = (s: StoryScene) => held.size > 0 && !held.has(s.chapter);
   // A plan written as a graph is read in the graph planner's form: its scenes' narration with tags, and their nodes.
-  const graph = doc.plan === 'graph', sceneForm = graph ? graphSceneForPrompt : sceneForPrompt;
+  const graph = plannedAsGraph(doc), sceneForm = graph ? graphSceneForPrompt : sceneForPrompt;
   const sent = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, errors: string[] = [];
   const r = held.size && Array.isArray(sent.chapters)
     ? { ...sent, chapters: (sent.chapters as Record<string, unknown>[]).map(c => doc.chapters.find(d => d.id === text(c?.id) && !held.has(d.id)) ?? c) }

@@ -11,7 +11,7 @@ import { isClaude } from '../src/agents/engines.ts';
 import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson, planTokens, sceneForPrompt } from '../src/storyboard/generate.ts';
-import { MAX_EXTRA_CHARS, readRegeneration, regeneratePrompt, type Regeneration, type RegenerationStatus, type SentNote } from '../src/storyboard/regenerate.ts';
+import { MAX_EXTRA_CHARS, plannedAsGraph, readRegeneration, regeneratePrompt, type Regeneration, type RegenerationStatus, type SentNote } from '../src/storyboard/regenerate.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type GuidanceStamp, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
@@ -221,7 +221,7 @@ export async function reviseByHand(board: string, r: HandRevision): Promise<{ do
   if (unknown.length) throw fail(400, `No scene ${[...new Set(unknown)].map(id => `"${id}"`).join(', ')} in "${board}".`);
   const dropped = new Set(r.drop ?? []);
   let items: Record<string, unknown>[] = doc.scenes.filter(s => !dropped.has(s.id))
-    .map(s => r.change?.[s.id] ? { ...(doc.plan === 'graph' ? graphSceneForPrompt(s) : sceneForPrompt(s)), ...r.change[s.id], id: s.id } : { id: s.id });
+    .map(s => r.change?.[s.id] ? { ...(plannedAsGraph(doc) ? graphSceneForPrompt(s) : sceneForPrompt(s)), ...r.change[s.id], id: s.id } : { id: s.id });
   const place = (item: Record<string, unknown>, after: string | null) => {
     const at = after === null ? 0 : items.findIndex(x => x.id === after) + 1;
     if (after !== null && at === 0) throw fail(400, `"${after}" is not in the plan by then: nothing can go after it.`);
