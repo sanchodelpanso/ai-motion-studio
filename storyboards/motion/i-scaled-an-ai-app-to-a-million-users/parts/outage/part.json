@@ -3,7 +3,8 @@
  "about": "A small cream paper tag on the desk, an outage typed in ink.",
  "size": [240,60],
  "params": {
-  "text": {"kind":"text","default":"","about":"the words"},
+  "text": {"kind":"text","default":"","about":"the words (\" / \" breaks a line)"},
+  "fit": {"kind":"text","default":"","about":"the longest line of its set: one size for all"},
   "w": {"kind":"number","default":240,"about":"mm"},
   "d": {"kind":"number","default":60,"about":"mm"}
  },

@@ -1,14 +1,18 @@
-// A small cream paper tag lying on the desk, its words typed in ink (the HUD's typewriter face): an outage's name.
-// params.text, params.w, params.d (mm). Channel typed: 0 → 1, the words typed in.
+// A small cream paper tag lying on the desk, its words typed in ink (the typewriter face): an outage's name, on one
+// line or two ("DATABASE / MELTED": a " / " breaks the line). params.text, params.fit (the longest line of its set,
+// so every tag of a set types one size), params.w, params.d (mm). Channel typed: 0 → 1.
 function build(p) {
   const W = Number(p.w) || 240, D = Number(p.d) || 60, s0 = String(p.text || '').toUpperCase();
   const draw = (c, w, h, s) => {
     c.fillStyle = P.card; c.fillRect(0, 0, w, h);
     VOX.grain(c, w, h, DS.seed(s0) * 991, .05);
     c.strokeStyle = 'rgba(120,104,82,.38)'; c.lineWidth = 1; c.strokeRect(.6, .6, w - 1.2, h - 1.2);
-    const n = Math.round((s?.typed ?? 1) * s0.length), str = s0.slice(0, n);
-    const px = Math.min(h * .5, (w - 24) / Math.max(1, DS.textWidth(s0, 1, { face: 'code' })));
-    if (str) DS.text(c, str, w / 2 - DS.textWidth(s0, px, { face: 'code' }) / 2, h / 2, px, { face: 'code', col: P.ink, base: 'middle' });
+    // (2026-11-19, review 3) two lines, one size for every tag of a set: the size fits the longest line
+    const lines = s0.split(' / '), long = [...lines, String(p.fit || '')].reduce((a, b) => (b.length > a.length ? b : a), ''), all = lines.join('').length;
+    const px = Math.min(h * .78 / lines.length / 1.25, (w - 28) / Math.max(1, DS.textWidth(long, 1, { face: 'code' })));
+    let left = Math.round((s?.typed ?? 1) * all);
+    lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = h / 2 + (i - (lines.length - 1) / 2) * px * 1.3;
+      if (str) DS.text(c, str, w / 2 - DS.textWidth(ln, px, { face: 'code' }) / 2, y, px, { face: 'code', col: P.ink, base: 'middle' }); });
   };
   const piece = VOX.piece(W, D, draw, { color: P.card, ppu: 5, t: .6, lift: .3, state: { typed: 1 } });
   piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; });

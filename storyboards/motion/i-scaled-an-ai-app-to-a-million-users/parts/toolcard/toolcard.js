@@ -21,13 +21,14 @@ function build(p) {
     if (name && !word) DS.text(c, name, w / 2, h * (sketch ? .8 : .86), Math.min(h * (sketch ? .095 : .12), w * 1.15 / Math.max(6, name.length)), { face: 'code', col: P.ink, align: 'center' });
     // (2026-11-19, scene 2) a scar: a short red stitched cut along the card's lower edge, clear of the logo; drawn 0 → 1
     const sc = s?.scar ?? 0;
-    // (2026-11-19, frames: along the bottom it struck through the name) a short diagonal cut across the top-right corner,
+    // (2026-11-19, frames: along the bottom it struck through the name; review 3: in ink, never red beside a red logo) a
+    // short diagonal cut across the top-right corner,
     // clear of the logo and the name, closed with cross-stitches
     if (sc > 0) {
       const a0 = [w * .79, h * .07], a1 = [w * .95, h * .36], line = [a0, a1];
-      COL.reveal(c, [line], Math.min(1, sc * 1.6), (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.4, h * .028), col: COL.red }));
+      COL.reveal(c, [line], Math.min(1, sc * 1.6), (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .034), col: '#2a2622' }));
       const n = 4, dx = a1[0] - a0[0], dy = a1[1] - a0[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, k2 = h * .045;
-      for (let i = 0; i < n; i++) { const f = (i + .5) / n; if (sc < .45 + f * .55) break; const x = a0[0] + dx * f, y = a0[1] + dy * f; COL.inkStroke(c, [[x - nx * k2, y - ny * k2], [x + nx * k2, y + ny * k2]], { w: Math.max(1.2, h * .022), col: COL.red }); }
+      for (let i = 0; i < n; i++) { const f = (i + .5) / n; if (sc < .45 + f * .55) break; const x = a0[0] + dx * f, y = a0[1] + dy * f; COL.inkStroke(c, [[x - nx * k2, y - ny * k2], [x + nx * k2, y + ny * k2]], { w: Math.max(1.4, h * .028), col: '#2a2622' }); }
     }
     const k = s?.ring ?? 0;
     if (k > 0) {

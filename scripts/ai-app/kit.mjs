@@ -35,8 +35,13 @@ export const TYPES = {
   },
   outage: {
     about: 'A small cream paper tag on the desk, an outage typed in ink.', size: [240, 60],
-    params: { text: text('', 'the words'), w: num(240, 'mm'), d: num(60, 'mm') },
+    params: { text: text('', 'the words (" / " breaks a line)'), fit: text('', 'the longest line of its set: one size for all'), w: num(240, 'mm'), d: num(60, 'mm') },
     channels: { typed: num(1, 'the words typed in, 0 → 1') },
+  },
+  note: {
+    about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
+    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), w: num(260, 'mm'), d: num(50, 'mm') },
+    channels: { typed: num(1, '0 → 1') },
   },
   ink: {
     about: 'A marker arrow drawn on the desk: a curve through points, an open head at its end.', size: [100, 10],
