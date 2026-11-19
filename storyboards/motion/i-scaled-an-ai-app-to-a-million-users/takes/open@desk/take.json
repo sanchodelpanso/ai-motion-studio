@@ -82,9 +82,6 @@
   {"params":{"pts":[[-520,549],[-483,592],[-447,627],[-410,654],[-373,673],[-337,685],[-300,688],[-263,684],[-227,673],[-190,653],[-154,626],[-117,590],[-81,547]],"w":2.2,"y":0.3},"id":"link-7","type":"ink","about":"An ink arrow from one tool to another, round every other tile.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[408,351],[448,347],[486,340],[520,330],[552,317],[581,301],[607,281],[631,258],[651,231],[668,201],[683,168],[695,132],[704,92]],"w":2.2,"y":0.3},"id":"link-8","type":"ink","about":"An ink arrow from one tool to another, round every other tile.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[-629,142],[-632,124],[-635,106],[-640,88],[-646,71],[-653,55],[-661,39],[-670,24],[-680,10],[-691,-4],[-703,-18],[-716,-31],[-730,-43]],"w":2.2,"y":0.3},"id":"link-9","type":"ink","about":"An ink arrow from one tool to another, round every other tile.","at":{"x":0,"y":0,"z":0,"a":1}},
-  {"params":{"text":"?","font":"pen","px":52,"arrow":0,"w":120,"stand":0},"id":"n-q0","type":"note","about":"A question mark: which of these first?","at":{"x":394,"y":0,"z":-34,"a":1}},
-  {"params":{"text":"??","font":"pen","px":52,"arrow":0,"w":120,"stand":0},"id":"n-q1","type":"note","about":"A question mark: which of these first?","at":{"x":569,"y":0,"z":154,"a":1}},
-  {"params":{"text":"?","font":"pen","px":52,"arrow":0,"w":120,"stand":0},"id":"n-q2","type":"note","about":"A question mark: which of these first?","at":{"x":24,"y":0,"z":305,"a":1}},
   {"params":{"orbit":[0,40,-430,0,30,1650,20]},"id":"camera","type":"camera","about":"From the front: close on the search, back to the whole tangle, a slow push, onto the login card.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[-262.8647726029941,-103.61253120101352],[-391.0728407309582,-127.0092030526595],[-490.6809088589223,-202.40587490430548]],"w":3,"y":0.4},"id":"sweep-0","type":"ink","about":"An ink arrow pushing outward from the card: the clutter swept away.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[-299.62570166335337,10.73658764293683],[-428.16350571747313,41.85519337968579],[-559.301309771593,20.973799116434737]],"w":3,"y":0.4},"id":"sweep-1","type":"ink","about":"An ink arrow pushing outward from the card: the clutter swept away.","at":{"x":0,"y":0,"z":0,"a":1}},
@@ -127,7 +124,7 @@
  "span": ["roadmap-wall","you-dont","vibelens"],
  "made": {
   "by": "hand",
-  "at": 1795128208076,
+  "at": 1795128274305,
   "notes": "Scene 1 (scripts/ai-app/open.mjs, the creator's target frame \"THE ROADMAP TRAP\"): the query written by hand with the voice, thirty clay logo tiles dropping in round the LOGIN PAGE card with arrows converging on it, 50 logos / 20 categories by hand, named tools lifting, the tangle thickening on \"sinking\", the login card lifted and ringed. Scene 2 (scripts/ai-app/you-dont.mjs, the creator's four-frame picture): the tiles swept off away from LOGIN PAGE, the open workspace and USERS: 1 / 35 ms / HEALTHY, DATABASE MELTED / SITE FROZE / 3 AM SPIKE underlined in red with red dots over dotted squares, then Redis, Kafka and Kubernetes clay blocks dropped in, each dot turning sage, +47 MORE; all cleared before the cut. Scene 3 (scripts/ai-app/vibelens.mjs, the creator's target frame VIBELENS): DEFINITIONS swept off on \"build\", the phone large in the middle filling on the words, the title, the challenge with an arrow, USERS: 10 → 1,000,000, APP DIES burst on \"die\", a dashed arrow to the padlocked plot opening on \"unlock\", BACKEND TOOL, GET READY and LIVE on \"Let's launch\"."
  }
 }

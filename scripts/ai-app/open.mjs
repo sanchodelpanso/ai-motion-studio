@@ -117,8 +117,7 @@ export function build(X) {
     node({ id, type: 'note', about: o.about ?? text, at: { x, y: 0, z }, params: { text, font: 'pen', px: o.px ?? 36, arrow: o.arrow ?? 50, w: o.w ?? 300, stand: 0 } });
     key(id, 'typed', 0, 0); key(id, 'typed', t, 0); key(id, 'typed', t + .45, 1);
   };
-  const tMem = T(A, 'memorize');
-  ['kafka', 'aws', 'helm'].forEach((k, i) => { const s = spots.find(q => q.k === k); note(`n-q${i}`, i === 1 ? '??' : '?', s.x + 10, s.z - 60, tMem + i * .18, { px: 52, arrow: 0, w: 120, about: 'A question mark: which of these first?' }); });
+  // (the creator's comment 28: "remove question marks") no marks over the tools: the tangle itself is the overwhelm
   // each tool the voice names lifts off the desk and settles back
   for (const [k, word] of NAMED) {
     const id = `tile-${k}`, t = T(A, word);

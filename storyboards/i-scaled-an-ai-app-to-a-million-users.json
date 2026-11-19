@@ -7458,8 +7458,20 @@
           "at": 1795128208170,
           "reply": "Each line is its own row: the name small and grey on the left, the value larger and dark on the right, a thin rule between rows (USERS / LATENCY / STATUS)."
         }
+      },
+      {
+        "id": "mwo4zzb3ck9p",
+        "n": 28,
+        "start": 19,
+        "end": 19.042,
+        "text": "remove question marks\n[Area: x 75–81%, y 53–58% of the frame; frame 456 at 24 fps; covers block \"tile-aws\"; take open@desk]",
+        "at": 1795128230271,
+        "done": {
+          "at": 1795128274329,
+          "reply": "All three question marks over the tools are removed."
+        }
       }
     ],
-    "lastNote": 27
+    "lastNote": 28
   }
 }
