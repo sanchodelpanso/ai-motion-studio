@@ -106,3 +106,67 @@ def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None,
 def font(path='/System/Library/Fonts/Supplemental/Arial.ttf'):
     try: return bpy.data.fonts.load(path)
     except Exception: return None
+
+
+def lathe(name, profile, verts=96):
+    """a solid of revolution from a profile [(r, z), …] (Blender z up), smooth"""
+    bm = bmesh.new()
+    rings = []
+    for (r, z) in profile:
+        ring = [bm.verts.new((r * math.cos(2 * math.pi * i / verts), r * math.sin(2 * math.pi * i / verts), z)) for i in range(verts)]
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for i in range(verts): bm.faces.new((a[i], a[(i + 1) % verts], b[(i + 1) % verts], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    for f in o.data.polygons: f.use_smooth = True
+    return o
+
+
+def svg_cutter(path, size, x, y, z, depth):
+    """an SVG logo (the board's asset) as a solid cutter in the top plane, size across, centred at (x, y)"""
+    before = set(bpy.data.objects)
+    try: bpy.ops.wm.svg_import(filepath=path)
+    except Exception:
+        try: bpy.ops.import_curve.svg(filepath=path)
+        except Exception as e: print('svg import failed', e); return None
+    new = [o for o in bpy.data.objects if o not in before and o.type == 'CURVE']
+    if not new: return None
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in new: o.select_set(True); o.data.extrude = 1.0
+    bpy.context.view_layer.objects.active = new[0]
+    bpy.ops.object.convert(target='MESH'); bpy.ops.object.join() if len(new) > 1 else None
+    c = bpy.context.active_object
+    bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')
+    dx, dy = c.dimensions.x or 1, c.dimensions.y or 1
+    s = size / max(dx, dy); c.scale = (s, s, depth * 2 / max(c.dimensions.z or 1, 1e-4) * (1 / s) * s)
+    bpy.ops.object.transform_apply(scale=True)
+    c.location = (x, y, z); bpy.ops.object.transform_apply(location=True)
+    return c
+
+
+def cut(o, cutter):
+    if cutter is None: return o
+    bmd = o.modifiers.new('cut', 'BOOLEAN'); bmd.operation = 'DIFFERENCE'; bmd.object = cutter; bmd.solver = 'EXACT'; bmd.use_self = True
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='cut')
+    bpy.data.objects.remove(cutter, do_unlink=True)
+    return o
+
+
+def smooth_angle(o, deg=30):
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    try: bpy.ops.object.shade_auto_smooth(angle=math.radians(deg))
+    except Exception:
+        try: bpy.ops.object.shade_smooth_by_angle(angle=math.radians(deg))
+        except Exception: pass
+
+
+def bold():
+    return font('/System/Library/Fonts/Supplemental/Arial Bold.ttf')
+
+
+def set_mat(o, m):
+    """one material on every face (a boolean leaves the cutter's slots behind: the clay would land in an unused one)"""
+    o.data.materials.clear(); o.data.materials.append(m)
+    for f in o.data.polygons: f.material_index = 0
