@@ -109,8 +109,8 @@ and the bucket on the front row:
 ## Next
 
 1. Voice: `POST /api/voice/generate {"board":"i-scaled-an-ai-app-to-a-million-users"}`, then measure wpm.
-2. Look: cream dotted desk, key light and the block kit (cube, cylinder, bucket, belt, worker, prism, hexagon), held
-   to the two frames side by side and to `palette.py`.
+2. No separate look step: the look (cream dotted desk, key light, the block kit) is written in code while staging
+   the first scenes, held to the two frames side by side and to `palette.py`. Scene 1 is scheduled for 07:30.
 3. Block out the whole desk with every plot, so later chapters only ever add pieces.
 4. Pilot: chapter 4 (the queue). It is the style-queue frame, so it can be checked against it directly. Then review,
    then the chapters in order.
