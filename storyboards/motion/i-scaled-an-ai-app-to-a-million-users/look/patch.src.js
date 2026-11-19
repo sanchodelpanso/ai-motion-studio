@@ -617,6 +617,22 @@ COL.inkEdge = () => {
   c.fillStyle = g; c.fillRect(0, 0, N, 4);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8; return (COL.__inkEdge = t);
 };
+// the pen's ink along a stroke (parts/ink): across (u) the feathered edge as COL.inkEdge; along (v, repeating every
+// 90 mm) what makes a line read as drawn: lengthwise streaks where the tip ran dry (a few narrow tracks whose ink
+// thins and comes back), the whole line's density drifting slowly, and a fine grain. One texture for every arrow.
+COL.inkBrush = () => {
+  if (COL.__inkBrush) return COL.__inkBrush;
+  const NU = 64, NV = 512, cv = document.createElement('canvas'); cv.width = NU; cv.height = NV; const c = cv.getContext('2d'), R = rng(77), im = c.createImageData(NU, NV);
+  const edge = (u) => { const d = Math.abs(u - .5); return d < .14 ? 1 : d > .3 ? 0 : 1 - (d - .14) / .16; };
+  const tracks = Array.from({ length: 7 }, () => ({ u: .3 + R() * .4, w: .012 + R() * .03, f: 1 + Math.floor(R() * 4), ph: R() * 6.283, d: .35 + R() * .4 }));
+  const drift = [R() * 6.283, R() * 6.283];
+  for (let j = 0; j < NV; j++) { const v = j / NV, dens = .86 + .09 * Math.sin(v * 6.283 + drift[0]) + .05 * Math.sin(v * 6.283 * 3 + drift[1]);
+    for (let i = 0; i < NU; i++) { const u = (i + .5) / NU; let a = edge(u) * dens;
+      for (const t of tracks) { const k = Math.max(0, 1 - Math.abs(u - t.u) / t.w), dry = Math.max(0, Math.sin(v * 6.283 * t.f + t.ph)) ** 2; a *= 1 - t.d * k * dry; }
+      a *= .9 + R() * .1; const g = Math.round(Math.max(0, Math.min(1, a)) * 255), o = (j * NU + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = g; im.data[o + 3] = 255; } }
+  c.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return (COL.__inkBrush = t);
+};
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {
   const n = o.seg ?? 22, g = new THREE.BoxGeometry(w, h, d, n, Math.max(6, Math.round(n * h / Math.max(w, d))), n), p = g.attributes.position;

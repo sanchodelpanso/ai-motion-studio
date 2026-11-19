@@ -131,7 +131,7 @@ export function build(X) {
     for (const k of [.1, .2, .32, .45, .6]) for (const sgn of [first, -first]) { const bend = k * sgn, m = [(a[0] + b[0]) / 2 - dz / n * bend * n, (a[1] + b[1]) / 2 + dx / n * bend * n], pts = bez(a, m, b); if (clear(pts, skip, card)) return pts; }
     return null;
   };
-  const arrow = (id, pts, t, dur, o = {}) => { node({ id, type: 'ink', about: o.about ?? 'A thin ink arrow in the tangle.', at: { x: 0, y: 0, z: 0 }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: o.w ?? 2.7, y: .3 } }); draw(id, 'draw', +t.toFixed(3), dur); };
+  const arrow = (id, pts, t, dur, o = {}) => { node({ id, type: 'ink', about: o.about ?? 'A thin ink arrow in the tangle.', at: { x: 0, y: 0, z: 0 }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: o.w ?? 3.2, y: .3 } }); draw(id, 'draw', +t.toFixed(3), dur); };
   const tA0 = T(A, 'spring') - .2, tA1 = T(A, 'prometheus') + .7, made = [];
   spots.forEach((s) => {
     if (r() < .12 && !NAMED.some(n => n[0] === s.k)) return;

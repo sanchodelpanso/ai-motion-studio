@@ -1,17 +1,17 @@
 {
-  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it), matched to its WebGL look (look/patch.src.js): the desk as one sheet of cream paper lit from the frame's top left (DESK.lit → DESK.shade warmed to what the player shows after its warm key, room and grade: measured 2026-11-20, the same corner falloff), its 40 mm dot grid, the paper normal map (make_paper.py) and a roughness that varies, one soft warm key from the top left (TUNE.keyYaw -135, keyPitch 64) throwing short soft shadows down-right, a warm room filling them as TUNE.shadowDark .72 leaves them, a faint vignette and bloom.",
+  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it), matched to its WebGL look (look/patch.src.js): the desk as one sheet of cream paper lit from the frame's top left (DESK.lit → DESK.shade as the look has them, the same corner falloff: within a few levels of the player, measured 2026-11-20), its 40 mm dot grid, the paper's fine even tooth (make_paper.py → ai-paper-tooth.png, 200 mm tiles; strength .9 here reads as the player's 2.2, Cycles having no mipmaps to soften it) and a roughness that barely varies, one soft warm key from the top left (TUNE.keyYaw -135, keyPitch 64) throwing short soft shadows down-right, a warm room filling them as TUNE.shadowDark .72 leaves them, a faint vignette and bloom.",
   "world": "sunlit",
-  "paper": "#f6f0e2",
+  "paper": "#f6f5f1",
   "paper_rough": 0.9,
   "grain": 0,
   "paper_normal": {
-    "path": "scenes/models/ai-paper-normal.png",
-    "tile": 220,
-    "strength": 1.0
+    "path": "scenes/models/ai-paper-tooth.png",
+    "tile": 200,
+    "strength": 0.9
   },
   "rough_var": [
-    0.6,
-    1.0
+    0.82,
+    0.95
   ],
   "sheet": {
     "frame": [
@@ -26,21 +26,21 @@
       0.28,
       1.05
     ],
-    "lit": "#f6f0e2",
-    "shade": "#eee8da",
+    "lit": "#f6f5f1",
+    "shade": "#eeede8",
     "alpha": 0
   },
   "dots": {
     "cell": 40,
-    "r": 1.3,
+    "r": 1.5,
     "origin": [
       0,
       20
     ],
     "ink": "#786e60",
-    "alpha": 0.38
+    "alpha": 0.7
   },
-  "pale": "#f6f0e2",
+  "pale": "#f6f5f1",
   "key": {
     "yaw": -135,
     "pitch": 64,
@@ -95,5 +95,6 @@
     "vignette": 0.07,
     "bloom": 0.12
   },
-  "tune_about": "The look's knobs this studio was matched to (2026-11-20): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these."
+  "tune_about": "The look's knobs this studio was matched to (2026-11-20): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these.",
+  "dots_about": "Darker and a little larger than the WebGL print (alpha .34–.44, r 1.3): Cycles mixes the ink in linear light and a 2 px dot washes out, so these read as the player shows them (measured 2026-11-20)."
 }

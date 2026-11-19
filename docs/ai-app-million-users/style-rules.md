@@ -183,6 +183,9 @@ cards and tickets. It does not apply to words written straight on the desk (mark
   the classic stacked layers).
 - **Clay is dry pottery clay:** fully rough, almost no reflection.
 - **Lines never pass under a clay piece:** arrows are routed round every footprint, or left out.
+- **Every arrow is a drawn stroke** (parts/ink, the way a drawing app makes one): resampled path, a hand's slow
+  wander, width from speed (thin on straights, fuller in turns), tapered where the pen lands and lifts, ink that
+  streaks and drifts along its length, a head of two more strokes.
 - **Arrows are soft graphite, never pure black**, a little see-through, with feathered edges (no stair-steps), and
   they wander: through the gaps between pieces, with a loop here and there (the creator's second tangle picture).
 - **Arrows are drawn while the voice names what they join**, not all at once.
