@@ -63,12 +63,18 @@ export function build(X, { LG }) {
   const rect = ink('workspace', 'A pencil rectangle on the open paper: the workspace.', rectPts(760, 220, 10), tM1, .6, { z: RZ, w: 1.6, col: '#8b847a', head: 0 });
   const mid = ink('workspace-mid', 'A dashed pencil line down the rectangle\'s middle.', [[0, RZ - 105], [1, RZ], [0, RZ + 105]], tM1 + .4, .4, { w: 1.4, col: '#8b847a', head: 0, dash: [6, 8] });
   out(rect, 'draw', tBack + .4, tBack + .8); out(mid, 'draw', tBack + .2, tBack + .5);
-  // (the creator's comment) the note lies on the paper at the top right, bent, pinned; typed in as the card goes up
-  const HX = 470, HZ = -300;
-  node({ id: 'hud2', type: 'hud', about: 'A paper note pinned on the desk: USERS: 1, LATENCY: 35ms, a sage clay dot HEALTHY.', at: { x: HX, y: 0, z: HZ, rot: deg(-4), a: 0 }, params: { desk: 1, lines: ['users', 'latency', 'state'], w: 270, d: 140, px: 10.5 } });
-  key('hud2', 'at.a', 0, 0); key('hud2', 'at.a', tM1 - .01, 0); key('hud2', 'at.a', tM1, 1);
-  key('hud2', 'at.z', 0, HZ - 900); key('hud2', 'at.z', tM1, HZ - 900); key('hud2', 'at.z', tM1 + .5, HZ, 'eout');
-  key('hud2', 'rows', 0, 0); key('hud2', 'rows', tM1 + .4, 0); key('hud2', 'rows', tM1 + 1.2, 3); key('hud2', 'users', 0, 1); key('hud2', 'latency', 0, 35); key('hud2', 'state', 0, 0);
+  // (the creator's comment 26) the note falls flat onto the paper at the top right, its words already on it, and
+  // settles; the pin comes down and sticks; the status drop falls and spreads like half-liquid clay
+  const HX = 470, HZ = -300, tN = tM1, tL = +(tN + .42).toFixed(3);
+  node({ id: 'hud2', type: 'hud', about: 'A paper note pinned on the desk: USERS 1, LATENCY 35 ms, STATUS a sage clay drop HEALTHY.', at: { x: HX, y: 320, z: HZ, rot: deg(-4), a: 0 }, params: { desk: 1, lines: ['users', 'latency', 'state'], w: 290, d: 160, px: 10.5 } });
+  key('hud2', 'at.a', 0, 0); key('hud2', 'at.a', tN - .01, 0); key('hud2', 'at.a', tN, 1);
+  key('hud2', 'at.y', 0, 320); key('hud2', 'at.y', tN, 320); key('hud2', 'at.y', tL, 0, 'ein'); key('hud2', 'at.y', tL + .1, 5, 'eout'); key('hud2', 'at.y', tL + .22, 0, 'ein');
+  key('hud2', 'at.rz', 0, .07); key('hud2', 'at.rz', tN, .07); key('hud2', 'at.rz', tL, -.02, 'eio'); key('hud2', 'at.rz', tL + .25, 0, 'eio');
+  key('hud2', 'at.rot', 0, deg(-11)); key('hud2', 'at.rot', tN, deg(-11)); key('hud2', 'at.rot', tL + .2, deg(-4), 'eout');
+  key('hud2', 'rows', 0, 3); key('hud2', 'users', 0, 1); key('hud2', 'latency', 0, 35); key('hud2', 'state', 0, 0);
+  key('hud2', 'pin', 0, 0); key('hud2', 'pin', tL + .2, 0); key('hud2', 'pin', tL + .42, 1, 'ein');
+  key('hud2', 'drop', 0, 0); key('hud2', 'drop', tL + .6, 0); key('hud2', 'drop', tL + .85, 1, 'ein');
+  key('hud2', 'flat', 0, 0); key('hud2', 'flat', tL + .84, 0); key('hud2', 'flat', tL + .93, 1.3, 'eout'); key('hud2', 'flat', tL + 1.06, .82, 'eio'); key('hud2', 'flat', tL + 1.2, 1.06, 'eio'); key('hud2', 'flat', tL + 1.34, 1, 'eio');
   key('hud2', 'at.z', 34.3, HZ); key('hud2', 'at.z', 34.7, HZ - 1200, 'ein'); key('hud2', 'at.a', L, 1); key('hud2', 'at.a', L + .01, 0);
 
   // ── beat 3: three failures, each underlined in red with a red dot, a dotted square under each ──

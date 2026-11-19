@@ -7429,9 +7429,37 @@
         "start": 26.708,
         "end": 26.75,
         "text": "line moving ahead of ball\n[Area: x 39–47%, y 43–55% of the frame; frame 641 at 24 fps; covers note \"fail-kafka\"; take open@desk]",
-        "at": 1795127935137
+        "at": 1795127935137,
+        "done": {
+          "at": 1795128208170,
+          "reply": "The red line now ends under the ball, a little behind its middle, and updates as finely as the ball moves, so it never runs ahead."
+        }
+      },
+      {
+        "id": "mwo4vsg3tcyd",
+        "n": 26,
+        "start": 25.542,
+        "end": 25.583,
+        "text": "it should not slide from top but fall horizontally as it pinned like effect, text shoudl be already on paper, and grey ball should be animated like a drop thar falss and get flater like its half liquid\n[Area: x 71–96%, y 10–36% of the frame; frame 613 at 24 fps; covers hud \"hud2\"; take open@desk]",
+        "at": 1795128034755,
+        "done": {
+          "at": 1795128208170,
+          "reply": "The note falls flat from above with its words already on it and settles; then the pin comes down and sticks; then the status dot falls like a soft drop and spreads into a low dome with a small wobble."
+        }
+      },
+      {
+        "id": "mwo4wt3ujyrn",
+        "n": 27,
+        "start": 28.542,
+        "end": 28.583,
+        "text": "also use better text ux patterns now its all together meixd and hard to see that there are 3 lines of differnet meaning\n[Area: x 75–94%, y 25–36% of the frame; frame 685 at 24 fps; covers hud \"hud2\"; take open@desk]",
+        "at": 1795128082266,
+        "done": {
+          "at": 1795128208170,
+          "reply": "Each line is its own row: the name small and grey on the left, the value larger and dark on the right, a thin rule between rows (USERS / LATENCY / STATUS)."
+        }
       }
     ],
-    "lastNote": 25
+    "lastNote": 27
   }
 }

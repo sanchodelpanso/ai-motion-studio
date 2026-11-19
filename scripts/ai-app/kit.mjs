@@ -31,7 +31,7 @@ export const TYPES = {
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
     params: { desk: num(0, '1: a bent paper note lying on the desk, pinned, lit (placed by the take, not held)'), texts: list([], 'the card\'s own lines'), model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
-    channels: { rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
+    channels: { pin: num(1, 'the pushpin coming down and sticking, 0 → 1 (desk)'), drop: num(1, 'the status drop falling, 0 → 1 (desk)'), flat: num(1, 'the status drop spread flat, 0 → 1 (desk)'), rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
   },
   outage: {
     about: 'A small cream paper tag on the desk, an outage typed in ink.', size: [240, 60],

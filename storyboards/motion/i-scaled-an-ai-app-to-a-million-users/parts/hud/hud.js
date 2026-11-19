@@ -43,17 +43,25 @@ function build(p) {
   // (a corner lifting, a soft arch), held by a white pushpin, typed in the worn typewriter face in faded ink; its
   // status dot a small clay sphere. Placed in the world by the take, never held to the frame.
   if (p.desk) {
-    const px = Number(p.px) || 26, rowsN = kinds.length, step = (D - 26) / rowsN, x0 = 16;
+    // (the creator's comment 27: "better text UX patterns … hard to see there are 3 lines of different meaning") each
+    // line a row of its own: its name small and grey in a left column, its value larger and dark in a right column,
+    // a thin pencil rule between rows
+    const px = Number(p.px) || 26, rowsN = kinds.length, top = 24, step = (D - top - 8) / rowsN, x0 = 16, xv = W * .41;
+    const pair = (kind, i, s) => {
+      if (Array.isArray(p.texts) && p.texts[i] != null) { const t = String(p.texts[i]), j = t.indexOf(':'); return j > 0 ? [t.slice(0, j), t.slice(j + 1).trim()] : ['', t]; }
+      if (kind === 'users') return ['USERS', fmt(s?.users ?? 1)];
+      if (kind === 'latency') return ['LATENCY', `${fmt(s?.latency ?? 35)} ms`];
+      return ['STATUS', (s?.state ?? 0) ? 'DOWN' : 'HEALTHY'];
+    };
     const deskDraw = (c, w, h, s) => {
       c.fillStyle = '#f3efe5'; c.fillRect(0, 0, w, h);
       const k = s?.rows ?? 0;
       kinds.forEach((kind, i) => {
-        const a = DS.clamp01(k - i); if (a <= 0) return; const y = 20 + step * (i + .5), o = { font: 'pen', face: 'code', col: 'rgba(48,44,40,.9)', base: 'middle' };
+        const a = DS.clamp01(k - i); if (a <= 0) return; const y = top + step * (i + .5), [name, val] = pair(kind, i, s);
         c.save(); c.globalAlpha = a;
-        if (Array.isArray(p.texts) && p.texts[i] != null) DS.text(c, String(p.texts[i]), x0, y, px, o);
-        else if (kind === 'users') DS.text(c, `USERS: ${fmt(s?.users ?? 1)}`, x0, y, px, o);
-        else if (kind === 'latency') DS.text(c, `LATENCY: ${fmt(s?.latency ?? 35)}ms`, x0, y, px, o);
-        else DS.text(c, (s?.state ?? 0) ? 'DOWN' : 'HEALTHY', x0 + px * .95, y, px, o);
+        DS.text(c, name, x0, y + px * .06, px * .74, { font: 'pen', face: 'code', col: 'rgba(120,112,102,.95)', base: 'middle' });
+        DS.text(c, val, xv + (kind === 'state' ? px * 1.15 : 0), y, px * 1.04, { font: 'pen', face: 'code', col: 'rgba(40,36,33,.95)', base: 'middle' });
+        if (i < rowsN - 1) { c.strokeStyle = 'rgba(120,110,98,.6)'; c.lineWidth = .7; c.beginPath(); c.moveTo(x0, top + step * (i + 1)); c.lineTo(w - x0, top + step * (i + 1) + .4); c.stroke(); }
         c.restore();
       });
       // an old typewriter's ink: lighter where the ribbon was dry, only on the letters
@@ -71,17 +79,19 @@ function build(p) {
     MODELS.texture('/scenes/models/ai-paper-normal.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(W / COL.PAPER_MM, D / COL.PAPER_MM); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(.35, .35); m.needsUpdate = true; });
     sheet.castShadow = true; sheet.receiveShadow = false; sheet.userData.flat = false;   // (comment 15) no wedges of its own shadow
     const o = new THREE.Group(); o.add(DS.named(COL.softShadow(W, D, { alpha: .45, blur: 5, off: 6, y: .1 }), 'hud-note-shadow')); o.add(DS.named(sheet, 'hud-note'));
-    // the pushpin: white plastic, a little tilted, its needle in the paper
+    // the pushpin: white plastic, a little tilted, its needle in the paper. Channel pin (0 → 1): it comes down from
+    // above and sticks (comment 26: "as it is pinned")
     const pm = new THREE.MeshStandardMaterial({ color: '#efebe3', roughness: .42, metalness: 0 }), pin = new THREE.Group();
     const prof = [[0, 0], [1.1, 0], [1.1, 3.2], [5.6, 3.6], [6.2, 4.6], [5.4, 5.6], [3.0, 6.6], [2.3, 9], [2.2, 13], [2.9, 15.4], [6.6, 16.6], [7.4, 17.6], [7.4, 19], [6.4, 19.9], [0, 20.2]].map(([r, y]) => new THREE.Vector2(r, y));
     const head = new THREE.Mesh(new THREE.LatheGeometry(prof, 36), pm); head.castShadow = true; pin.add(head);
     const needle = new THREE.Mesh(new THREE.CylinderGeometry(.55, .3, 4, 8), new THREE.MeshStandardMaterial({ color: '#9a9a9e', metalness: .8, roughness: .3 })); needle.position.y = 1; pin.add(needle);
-    const pz = -D / 2 + 13; pin.position.set(W * .05, bend(W * .05, pz) + 1.8, pz); pin.rotation.set(.3, 0, -.34); pin.scale.setScalar(1.25); o.add(DS.named(pin, 'hud-pin'));
-    o.add(DS.named(COL.softShadow(30, 15, { round: 1, alpha: .6, blur: 3.4, off: 15, at: [W * .05, pz], bend: (x, z) => bend(x, z) + 1.95 }), 'hud-pin-shadow'));
-    // the status dot: a small clay sphere on the paper beside HEALTHY
-    let ball = null; const si = kinds.indexOf('state');
-    if (si >= 0) { const bm = COL.press(DS.mat('#8fa385').clone(), .4); bm.roughness = .85; const r = px * .42; ball = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), bm); ball.castShadow = true; const cx = x0 + px * .4 - W / 2, cz = 20 + step * (si + .5) - D / 2; ball.position.set(cx, bend(cx, cz) + 1.8 + r * .85, cz); o.add(DS.named(ball, 'hud-dot')); o.add(DS.named(COL.softShadow(r * 2.3, r * 1.7, { round: 1, alpha: .75, off: r * .95, blur: r * .42, at: [cx, cz], bend: (x, z) => bend(x, z) + 1.95 }), 'hud-dot-shadow')); }
-    o.userData.k = { print: sheet, ball, desk: true };
+    const pz = -D / 2 + 13, pinY = bend(W * .05, pz) + 1.8; pin.position.set(W * .05, pinY, pz); pin.rotation.set(.3, 0, -.34); pin.scale.setScalar(1.25); o.add(DS.named(pin, 'hud-pin'));
+    const pinSh = COL.softShadow(30, 15, { round: 1, alpha: .6, blur: 3.4, off: 15, at: [W * .05, pz], bend: (x, z) => bend(x, z) + 1.95 }); o.add(DS.named(pinSh, 'hud-pin-shadow'));
+    // the status dot (comment 26: "like a drop that falls and gets flatter, like it's half liquid"): a soft clay drop.
+    // Channel drop (0 → 1): it falls from above; channel flat (0 → 1, may overshoot): it spreads into a low dome
+    let ball = null, ballSh = null, by = 0, br = 0; const si = kinds.indexOf('state');
+    if (si >= 0) { const bm = COL.press(DS.mat('#8fa385').clone(), .4); bm.roughness = .85; br = px * .5; ball = new THREE.Mesh(new THREE.SphereGeometry(br, 28, 18).translate(0, br, 0), bm); ball.castShadow = true; const cx = xv + px * .45 - W / 2, cz = top + step * (si + .5) - D / 2; by = bend(cx, cz) + 1.8; ball.position.set(cx, by, cz); o.add(DS.named(ball, 'hud-dot')); ballSh = COL.softShadow(br * 2.6, br * 2, { round: 1, alpha: .7, off: br * .7, blur: br * .42, at: [cx, cz], bend: (x, z) => bend(x, z) + 1.95 }); o.add(DS.named(ballSh, 'hud-dot-shadow')); }
+    o.userData.k = { print: sheet, ball, ballSh, by, pin, pinSh, pinY, desk: true };
     return o;
   }
   const print = DS.print(W + 2 * M, D + 2 * M, draw, { ppu: 5, lit: false, state: { rows: 0, users: 1, latency: 35, state: 0, goal: 0 } });
@@ -104,5 +114,10 @@ function build(p) {
   return o;
 }
 function update(o, p, ch) {
-  if (o.userData.k.desk) { const k = o.userData.k; DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0) }); if (k.ball) { const r = Math.round(ch.state ?? 0); k.ball.material.color.set(r ? '#a8503c' : '#8fa385'); k.ball.visible = (ch.rows ?? 0) >= kindsOf(p).indexOf('state') + .9; } return; }
+  if (o.userData.k.desk) {
+    const k = o.userData.k; DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0) });
+    const pn = DS.clamp01(ch.pin ?? 1); k.pin.visible = pn > 0; k.pin.position.y = k.pinY + (1 - pn) * 150; k.pinSh.visible = pn > .6; k.pinSh.material.opacity = DS.clamp01((pn - .6) / .4);
+    if (k.ball) { const dr = DS.clamp01(ch.drop ?? 1), fl = Math.max(0, ch.flat ?? 1), r = Math.round(ch.state ?? 0); k.ball.material.color.set(r ? '#a8503c' : '#8fa385'); k.ball.visible = dr > 0; k.ball.position.y = k.by + (1 - dr) * 110; const sy = 1 - .55 * fl, sx = 1 + .32 * fl; k.ball.scale.set(sx, Math.max(.2, sy), sx); k.ballSh.visible = dr > .5; k.ballSh.material.opacity = DS.clamp01((dr - .5) * 2); k.ballSh.scale.setScalar(.7 + .3 * Math.min(1, fl)); }
+    return;
+  }
   if (o.userData.k.num) DS.reprint(o.userData.k.num, { users: Math.round(ch.users ?? 1) }); DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }

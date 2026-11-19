@@ -17,6 +17,9 @@
   "px": {"kind":"number","default":24,"about":"type size, mm"}
  },
  "channels": {
+  "pin": {"kind":"number","default":1,"about":"the pushpin coming down and sticking, 0 → 1 (desk)"},
+  "drop": {"kind":"number","default":1,"about":"the status drop falling, 0 → 1 (desk)"},
+  "flat": {"kind":"number","default":1,"about":"the status drop spread flat, 0 → 1 (desk)"},
   "rows": {"kind":"number","default":0,"about":"rows shown, 0 → n"},
   "users": {"kind":"number","default":1,"about":"users"},
   "latency": {"kind":"number","default":35,"about":"ms"},

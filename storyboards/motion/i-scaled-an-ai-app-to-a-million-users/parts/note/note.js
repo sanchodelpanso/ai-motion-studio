@@ -44,7 +44,8 @@ function build(p) {
     if (p.under && (s?.under ?? 0) > 0) {
       const u = s.under, last = lines[lines.length - 1], lw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font }))), x0 = w / 2 - lw / 2 - px * .3, x1 = w / 2 + lw / 2 + px * .3, yy = ty + (lines.length - 1) / 2 * px * 1.25 + px * .62;
       c.save(); c.strokeStyle = String(p.under); c.lineWidth = Math.max(2, px * .1); c.lineCap = 'round'; c.globalAlpha = .9;
-      c.beginPath(); c.moveTo(x0, yy + 1); c.quadraticCurveTo((x0 + x1) / 2, yy - 2, x0 + (x1 - x0) * u, yy + (u > .9 ? 1.5 : 0)); c.stroke(); c.restore();
+      // (comment 25: "line moving ahead of ball") the line is the ball's trail: it ends under the ball's middle, a little behind
+      const rb = px * .24, xe = x0 + (x1 + rb * .5 - x0) * u - rb * .35; if (xe > x0) { c.beginPath(); c.moveTo(x0, yy + 1); c.quadraticCurveTo((x0 + xe) / 2, yy - 2 * u, xe, yy + .6 * u); c.stroke(); } c.restore();
       if (u >= 1 && p.flatDot) { const k = s.ok ?? 0, a = [199, 67, 46], b = [134, 167, 122], col = a.map((v, i) => Math.round(v + (b[i] - v) * k)); c.save(); c.fillStyle = `rgb(${col})`; c.beginPath(); c.arc(x1 + px * .35, yy - px * .05, px * .2, 0, 6.283); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(x1 + px * .3, yy - px * .12, px * .07, 0, 6.283); c.fill(); c.restore(); }
     }
   }, { ppu: 6, y: 0, lit: false, state: { typed: -1, under: 0, ok: 0 } });
@@ -74,4 +75,4 @@ function build(p) {
 function update(o, p, ch) {
   const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); // (comment 17) the ball rolls along the paper and the red line is its trail: it ends on the line's end
     const rl = o.userData.k.roll, sh = o.userData.k.ballShadow, bx = rl.x0 + (rl.x1 - rl.x0) * u; b.visible = u > 0; b.position.x = bx; b.rotation.z = -(bx - rl.x0) / rl.r; const s = Math.min(1, Math.max(.001, u / .06)); b.scale.setScalar(s); if (sh) { sh.visible = u > 0; sh.scale.setScalar(s); sh.position.x += bx - (sh.userData.bx ?? rl.x1); sh.userData.bx = bx; } const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
-  DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 20) / 20, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }
+  DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 80) / 80, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }
