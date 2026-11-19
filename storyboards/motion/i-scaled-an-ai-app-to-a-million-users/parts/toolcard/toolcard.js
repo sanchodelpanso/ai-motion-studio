@@ -53,6 +53,15 @@ function build(p) {
     for (const [i, fz] of [[0, f1], [1, f2]]) { const f = COL.paperSheet(fw, fd, '#fffefb', { bend: at(2.0), emissive: .06, at: [(R() - .5) * 1.5, fz] }); f.rotation.y = (R() - .5) * .02; o.add(DS.named(COL.softShadow(fw, fd, { alpha: .5, blur: 1.4, off: 2.0, at: [0, fz], bend: at(.6) }), `login-field-shadow-${i + 1}`)); o.add(DS.named(f, `login-field-${i + 1}`)); }
     const label = 'SUBMIT', btn = COL.paperSheet(bw, bd, '#93a983', { bend: at(2.0), at: [0, bz], cut: (c, w, d) => { const px = Math.min(d * .5, w * .68 / Math.max(1, DS.textWidth(label, 1, { font: 'inter', face: 'strong' }))); DS.text(c, label, w / 2, d / 2, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
     btn.rotation.y = -.015; o.add(DS.named(COL.softShadow(bw, bd, { alpha: .5, blur: 1.4, off: 2.0, at: [0, bz], bend: at(.6) }), 'login-button-shadow')); o.add(DS.named(btn, 'login-button'));
+    // (the creator's picture, 2026-11-19) the form is held to the desk by two small dark metal pins across its top edge,
+    // each a little askew, half on the paper and half on the desk, with its own shadow
+    const pinMat = new THREE.MeshStandardMaterial({ color: '#1d1d20', metalness: .75, roughness: .32, envMapIntensity: 1.1 });
+    for (const [i, px0, ry] of [[0, -W * .27, .22], [1, W * .27, -.12]]) {
+      const pz = -D / 2 + .6, y0 = bend(px0, pz + 1.5) + .45 + .75;
+      const pin = new THREE.Mesh(new THREE.CapsuleGeometry(.6, 5.6, 4, 12), pinMat); pin.castShadow = true;
+      pin.rotation.set(Math.PI / 2 - .1, ry, 0, 'YXZ'); pin.position.set(px0, y0, pz); o.add(DS.named(pin, `login-pin-${i + 1}`));
+      const sh = COL.softShadow(1.6, 6.4, { alpha: .6, blur: .9, off: 1.3, at: [px0, pz], y: bend(px0, pz + 1.5) + .5 }); sh.rotation.y = ry; o.add(DS.named(sh, `login-pin-shadow-${i + 1}`));
+    }
     const BT = 0, TT = 0, GT = 0, lift = 3.2;
     const ring = DS.print(W * 1.12, D * 1.16, (c, w, h, s) => { c.clearRect(0, 0, w, h); const k = s?.ring ?? 0; if (k <= 0) return; const pts = Array.from({ length: 30 }, (_, i) => { const a = -2.2 + i / 29 * 6.9; return [w / 2 + Math.cos(a) * w * .47 * (1 + .03 * Math.sin(i * 1.7)), h / 2 + Math.sin(a) * h * .46 * (1 + .03 * Math.cos(i * 1.3))]; }); COL.reveal(c, [pts], k, (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .03), col: COL.red })); }, { ppu: 6, lit: false, y: lift + BT + TT + GT + .3, state: { ring: 0 } });
     o.add(DS.named(ring, 'login-ring'));
