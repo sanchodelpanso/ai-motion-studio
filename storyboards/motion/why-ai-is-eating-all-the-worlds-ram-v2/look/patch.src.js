@@ -33,10 +33,10 @@ DS.grade = DS.grade || { past: 0, t: 0 };
 // the desk: one sheet of graph paper (cells of 40 mm, as the frames show about forty across), larger than any frame
 // (2026-11-17, measured) the shade a little greyer: at #d6c09a the paper's shaded third measured s .32 against the
 // frame's .21
-const DESK = { w: 5200, d: 3200, cell: 20, frame: [1600, 900], lit: '#fdf5e2', shade: '#ddd3c2',   // (2026-11-19) warm top left, the far corner a little cooler; cells 20 mm (the creator: a denser grid)
+const DESK = { w: 5200, d: 3200, cell: 20, frame: [1600, 900], lit: '#fffcf6', shade: '#ece6dc',   // (2026-11-19) cells 20 mm (the creator: a denser grid); later the same day lighter and less yellow, so the cream tags (#f2e5c9) stand off it
   // (2026-11-19) the lamp: centre (u, v) and radii (ru, rv) in frame halves, full light inside `inner`, `edge` (a warm
   // brown, sampled from the reference's dark corners against its lit paper) past `outer`
-  lamp: { u: -.05, v: -.2, ru: .8, rv: 1.42, inner: .35, outer: 1.75, edge: '#7a6b58' } };   // a round pool, 640 mm radius
+  lamp: { u: -.05, v: -.2, ru: .8, rv: 1.42, inner: .42, outer: 1.85, edge: '#857664' } };   // a round pool, 640 mm radius
 
 // ── the studio (the memory video's, as it stood on 2026-11-15) ──
 const __B = { comp: null, size: [0, 0], seen: new WeakSet() };
