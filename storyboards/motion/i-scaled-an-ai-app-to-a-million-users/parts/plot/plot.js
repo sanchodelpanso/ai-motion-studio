@@ -12,7 +12,7 @@ function build(p) {
     const pts = COL.rrect(14, 14, w - 28, h - 28, 14, 6);
     c.save(); c.setLineDash([30, 20]); COL.reveal(c, [pts], d, (cc, q) => COL.inkStroke(cc, q, { w: 5, col: 'rgba(42,38,34,.6)' })); c.restore();
     // (frames) the words below the padlock's corner, never under it
-    if (lb > 0 && label) { const n = Math.round(lb * label.length), lp = Math.min(36, (w - 70) / Math.max(1, DS.textWidth(label, 1, { face: 'label' }))); DS.text(c, label.slice(0, n), 36, h * .66, lp, { face: 'label', col: 'rgba(78,72,66,.9)', base: 'middle' }); }
+    if (lb > 0 && label) { const n = Math.round(lb * label.length), lp = Math.min(36, (w - 70) / Math.max(1, DS.textWidth(label, 1, { font: 'inter' }))); DS.text(c, label.slice(0, n), 36, h * .66, lp, { font: 'inter', col: 'rgba(78,72,66,.9)', base: 'middle' }); }
     if (d < .98) return;
     // the padlock: a solid ink body with a cream keyhole, its shackle swinging open
     const lx = w - 70, ly = 44, bw = 64, bh = 54;

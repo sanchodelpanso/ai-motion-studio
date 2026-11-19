@@ -15,7 +15,7 @@ def hexrgb(h):
     return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c) + (1.0,)
 
 
-def clay(name, hexcol, rough=.82, tile=2.0, strength=.6):
+def clay(name, hexcol, rough=.82, tile=2.0, strength=.2):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = hexrgb(hexcol); b.inputs['Roughness'].default_value = rough

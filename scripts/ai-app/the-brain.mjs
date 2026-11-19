@@ -5,17 +5,17 @@
 // and the photo rides out on a bead (HTTP REQUEST) to wait on the cube. The steps written on their words, ticked when
 // done: VALIDATE PHOTO, CALL AI MODEL (the photo goes to the charcoal AI MODEL block and comes back CYBERPUNK NOIR),
 // SEND BACK (the card rides home; the phone's photo becomes it). Times on the take's clock.
-import { W, ROT, AIM, GLB, clayParams, KP, K } from './desk.mjs';
+import { W, ROT, AIM, GLB, clayParams, KP, K, DIAG } from './desk.mjs';
 import { TOOLS, LOGO } from './kit.mjs';
 
 export function build(X) {
   const { T, node, key, S1 } = X, A = 'the-brain', L = S1(A);
   const cam = (t, o, e) => key('camera', 'orbit', t, o, e);
-  const WIDE = AIM(-660, 60, 80, 2400, 36), AI = AIM(300, 0, 70, 2500, 36);
+  const WIDE = DIAG(), AI = AIM(300, 0, 70, 2500, 36);
   // ── the camera: scene 4's last frame held, a push as the cube drops; back wide before "phone"; to the AI block and
   // back with the photo ──
-  cam(8.55, AIM(-505, 230, 50, 3110, 38)); cam(10.0, AIM(-330, 60, 80, 1700, 35), 'eio'); cam(17.8, AIM(-335, 60, 80, 1640, 35));
-  cam(18.7, WIDE, 'eio'); cam(26.2, AIM(-655, 60, 80, 2370, 36)); cam(26.9, AI, 'eio'); cam(28.0, AIM(305, 0, 70, 2480, 36)); cam(29.0, WIDE, 'eio'); cam(L, AIM(-655, 60, 80, 2380, 36));
+  cam(8.55, DIAG()); cam(10.0, AIM(-330, 60, 80, 1700, 35), 'eio'); cam(17.8, AIM(-335, 60, 80, 1640, 35));
+  cam(18.7, WIDE, 'eio'); cam(26.2, DIAG()); cam(26.9, AI, 'eio'); cam(28.0, AIM(305, 0, 70, 2480, 36)); cam(29.0, WIDE, 'eio'); cam(L, DIAG());
   const at = (u, v) => ({ x: W(u, v)[0], z: W(u, v)[2] });
   const note = (id, about, u, v, p, rot = ROT) => node({ id, type: 'note', about, at: { ...at(u, v), y: .4, rot }, params: p });
   const typed = (id, t0, t1, out) => { key(id, 'typed', 0, 0); key(id, 'typed', t0, 0); key(id, 'typed', t1, 1); if (out) { key(id, 'typed', out[0], 1); key(id, 'typed', out[1], 0); } };

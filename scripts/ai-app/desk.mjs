@@ -74,3 +74,7 @@ export const GLB = (name) => JSON.parse(readFileSync(path.resolve(path.dirname(n
 /** a clay node: one of the Blender models at a width (built widths: cubes 160, tiles 200, Postgres 110, bucket 124) */
 export const CLAY = { 'ai-api-server': [160, '#d9c8ac'], 'ai-gpu': [160, '#38383b'], 'ai-postgres': [110, '#a85d48'], 'ai-bucket': [124, '#bdbcb7'], 'ai-tile-redis': [200, '#a7b796'], 'ai-tile-kafka': [200, '#e1aa3c'], 'ai-tile-kubernetes': [200, '#7d8ea3'] };
 export const clayParams = (name, w) => ({ model: GLB(name), base: CLAY[name][0], w: w ?? CLAY[name][0], color: CLAY[name][1] });
+
+/** (review ch1–2) the held diagram view of the launch chapter: phone, the backend, Postgres and storage at the
+ *  references' spacing, the camera returned to after every close-up (about 2.6 m at pitch 38) */
+export const DIAG = () => AIM(-380, -40, 60, 3000, 38);

@@ -28,7 +28,7 @@
   {"params":{"text":"2","font":"pen","px":48},"id":"n-slot-2","type":"note","about":"The number 2 written in ink in the plot's corner.","at":{"x":-257.1,"y":0.5,"z":83.4,"a":1,"rot":-0.5236}},
   {"params":{"w":420,"d":300},"id":"slot-3","type":"plot","about":"A place on the desk where one of the three things will land, padlocked.","at":{"x":-81.7,"y":0,"z":219.6,"a":1,"rot":-0.5236,"sc":0.4}},
   {"params":{"text":"3","font":"pen","px":48},"id":"n-slot-3","type":"note","about":"The number 3 written in ink in the plot's corner.","at":{"x":-114.2,"y":0.5,"z":165.9,"a":1,"rot":-0.5236}},
-  {"params":{"w":160,"model":"/scenes/models/ai-backend-f5281506.glb","modelW":160},"id":"cube","type":"block","about":"The backend: a sand clay cube on plot 1, Backend cut into its top.","at":{"x":-171,"y":900,"z":-98.7,"a":0,"rot":-0.5236}},
+  {"params":{"w":160,"model":"/scenes/models/ai-backend-f5334841.glb","modelW":160},"id":"cube","type":"block","about":"The backend: a sand clay cube on plot 1, Backend cut into its top.","at":{"x":-171,"y":900,"z":-98.7,"a":0,"rot":-0.5236}},
   {"params":{"text":"BACKEND\nFRAMEWORK","font":"inter","px":34},"id":"lbl-1","type":"note","about":"BACKEND, in printed caps: the cube's name.","at":{"x":-302.2,"y":0.4,"z":-212.6,"a":1,"rot":-0.5236}},
   {"params":{"text":"FRAMEWORK","font":"inter","px":34,"w":340,"d":60},"id":"lbl-2","type":"note","about":"FRAMEWORK, in printed caps under BACKEND.","at":{"x":-291.4,"y":0.4,"z":-187.3,"a":1,"rot":-0.5236}},
   {"params":{"pts":[[-231,-33],[-211.8,-22],[-203.5,-5.5]],"w":2.4,"y":0.3},"id":"lbl-arrow","type":"ink","about":"An ink arrow from the label to the cube.","at":{"x":-52,"y":0,"z":-30,"a":1,"rot":-0.5236}},
@@ -43,12 +43,12 @@
   {"params":{"text":"HTTP REQUEST","font":"pen","px":40,"w":330,"d":66},"id":"http","type":"note","about":"A handwritten tag: HTTP REQUEST.","at":{"x":-420.1,"y":0.4,"z":-96.4,"a":1,"rot":-0.4836}},
   {"params":{"text":"POST /generate","px":22,"w":260,"d":40},"id":"post","type":"note","about":"POST /generate, small, under HTTP REQUEST.","at":{"x":-435.2,"y":0.4,"z":-70.3,"a":1,"rot":-0.4836}},
   {"params":{"lines":["VALIDATE PHOTO","CALL AI MODEL","SEND BACK"],"px":30,"w":400,"d":165},"id":"steps","type":"checks","about":"The steps, written in ink on the words and ticked when done: VALIDATE PHOTO, CALL AI MODEL, SEND BACK.","at":{"x":-145.6,"y":0,"z":-439.7,"a":1,"rot":-0.5236}},
-  {"params":{"model":"/scenes/models/ai-gpu-f524dc10.glb","base":160,"w":160,"color":"#38383b"},"id":"ai","type":"clay","about":"The AI image model: a charcoal clay block with a chip on top.","at":{"x":387.7,"y":800,"z":198.4,"a":0,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-gpu-f53362be.glb","base":160,"w":160,"color":"#38383b"},"id":"ai","type":"clay","about":"The AI image model: a charcoal clay block with a chip on top.","at":{"x":387.7,"y":800,"z":198.4,"a":0,"rot":-0.5236}},
   {"params":{"text":"AI MODEL","font":"inter","px":34,"w":300,"d":60},"id":"ai-lbl","type":"note","about":"AI MODEL, in printed caps in front of the block.","at":{"x":305.2,"y":0.4,"z":341.3,"a":1,"rot":-0.5236}},
   {"params":{"len":550,"w":2.4},"id":"to-ai","type":"dashline","about":"A dashed ink line from the backend to the AI model.","at":{"x":-127.1,"y":0,"z":-92.4,"a":1,"rot":-0.5236}},
   {"params":{"text":"RELATIONAL\nDATABASE","font":"pen","px":40},"id":"rel","type":"note","about":"RELATIONAL, written in ink over the plot: the kind of database.","at":{"x":-523.8,"y":0.4,"z":-92.8,"a":1,"rot":-0.5236}},
   {"params":{"text":"DATABASE","font":"pen","px":40,"w":360,"d":66},"id":"db","type":"note","about":"DATABASE, written under RELATIONAL.","at":{"x":-326.2,"y":0.4,"z":-39.1,"a":1,"rot":-0.5236}},
-  {"params":{"model":"/scenes/models/ai-postgres-f524bc9b.glb","base":110,"w":110,"color":"#a85d48"},"id":"pg","type":"clay","about":"PostgreSQL: a terracotta clay cylinder on plot 2, its name cut into its lid.","at":{"x":-224.6,"y":700,"z":137.1,"a":0,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-postgres-f5335df0.glb","base":110,"w":110,"color":"#a85d48"},"id":"pg","type":"clay","about":"PostgreSQL: a terracotta clay cylinder on plot 2, its name cut into its lid.","at":{"x":-224.6,"y":700,"z":137.1,"a":0,"rot":-0.5236}},
   {"params":{"text":"POSTGRESQL","font":"inter","px":30,"w":420,"d":56},"id":"pg-lbl","type":"note","about":"POSTGRESQL, in printed caps beside the cylinder.","at":{"x":-356.4,"y":0.4,"z":13.3,"a":1,"rot":-0.5236}},
   {"params":{"logo":"logo-postgresql","name":"PostgreSQL"},"id":"pg-logo","type":"toolcard","about":"PostgreSQL's logo card.","at":{"x":-409.8,"y":50,"z":61.9,"a":0,"rot":-0.5236,"sc":0.001}},
   {"params":{"title":"SHORT-TERM MEMORY","lines":["maya","CYBERPUNK NOIR","photo 40%"],"w":190,"d":120},"id":"mem","type":"memcard","about":"A small standing card beside the cube: SHORT-TERM MEMORY, what the server holds right now.","at":{"x":5.3,"y":61,"z":123.7,"a":0,"rx":1.5708,"rot":0,"rz":0.5236}},
@@ -62,13 +62,13 @@
   {"params":{"text":"MEMORY","font":"pen","px":38,"w":300,"d":60},"id":"lt-2","type":"note","about":"MEMORY, under LONG-TERM.","at":{"x":-92.9,"y":0.4,"z":249.9,"a":1,"rot":-0.5236}},
   {"params":{"title":"USERS","cols":["id","name"],"rows":[[402,"maya"],[403,"leo"]],"w":300,"d":196},"id":"t-users","type":"table","about":"A typed table from Postgres: USERS.","at":{"x":-224.6,"y":110,"z":137.1,"a":0,"rot":-0.5934131700797731,"sc":0.3}},
   {"params":{"title":"FILTERS","cols":["id","filter"],"rows":[[1,"90S ANIME"],[2,"RETRO PIXEL"],[3,"CYBERPUNK NOIR"]],"colw":[1,3],"w":300,"d":196},"id":"t-filters","type":"table","about":"A typed table from Postgres: FILTERS.","at":{"x":-224.6,"y":110,"z":137.1,"a":0,"rot":-0.5061467074800566,"sc":0.3}},
-  {"params":{"title":"PHOTOS","cols":["id","user","photo_url"],"rows":[[99,402,"/p/99.jpg"]],"colw":[48,84,168],"w":300,"d":196,"hicol":2},"id":"t-photos","type":"table","about":"A typed table from Postgres: PHOTOS.","at":{"x":-224.6,"y":110,"z":137.1,"a":0,"rot":-0.4537868299202268,"sc":0.3}}
+  {"params":{"title":"PHOTOS","cols":["id","user","photo_url"],"rows":[[99,402,"/p/99.jpg"]],"colw":[40,70,200],"w":300,"d":196,"hicol":2},"id":"t-photos","type":"table","about":"A typed table from Postgres: PHOTOS.","at":{"x":-224.6,"y":110,"z":137.1,"a":0,"rot":-0.4537868299202268,"sc":0.3}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["friday-night","the-brain","long-memory"],
  "made": {
   "by": "hand",
-  "at": 1795114959432,
+  "at": 1795115188973,
   "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, plan v2): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots numbered 1 2 3 on \"three\", the beads left waiting. Scene 5 (scripts/ai-app/the-brain.mjs, plan v2): the cube drops as BACKEND FRAMEWORK, four framework cards, the glow on \"brain\", GENERATE and the photo riding out (HTTP REQUEST), VALIDATE PHOTO / CALL AI MODEL / SEND BACK on their words, the photo to the AI MODEL block and back CYBERPUNK NOIR, home to the phone. Scene 6 (scripts/ai-app/long-memory.mjs, plan v2): RELATIONAL DATABASE, the POSTGRESQL cylinder, SHORT-TERM MEMORY lost on RESTART (RAM evaporates), the same lines kept and returned from Postgres on \"long-term\", tables out of the lid on their words (photo_url outlined)."
  }
 }

@@ -4,14 +4,14 @@
 // by one, each sending a teal bead (a tap) out along the line to queue at the BACKEND TOOL plot, where nothing answers
 // ("10 TAPS"). On "three" two more plots ink in on the front row, all three drawn alike, numbered 1, 2, 3 in ink.
 // The beads stay waiting into scene 5. Times on the take's clock (0 = the video's 53.78 s).
-import { W, ROT, AIM, KP } from './desk.mjs';
+import { W, ROT, AIM, KP, DIAG } from './desk.mjs';
 
 export function build(X) {
   const { T, node, key } = X, A = 'friday-night';
   const cam = (t, o, e) => key('camera', 'orbit', t, o, e);
   // ── the camera: on out of scene 3 at its speed, easing to a hold on the phone; one pull out from 4.2 ──
   cam(.3, AIM(-1265, 10, 172, 1350, 26), 'eout'); cam(4.2, AIM(-1268, 12, 172, 1320, 26));
-  cam(6.8, AIM(-500, 230, 50, 3150, 38), 'eio'); cam(X.S1(A), AIM(-505, 230, 50, 3120, 38));
+  cam(6.8, DIAG(), 'eio'); cam(X.S1(A), DIAG());
 
   // ── beat 1: FRIDAY / NIGHT written on the clear paper above right of the phone ──
   node({ id: 'friday', type: 'note', about: 'A handwritten ink note: FRIDAY NIGHT.', at: { x: W(-1525, -40)[0], y: 0, z: W(-1525, -40)[2], rot: ROT + .04 }, params: { text: 'FRIDAY NIGHT', font: 'pen', px: 29, w: 300, d: 64 } });

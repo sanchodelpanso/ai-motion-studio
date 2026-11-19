@@ -3,7 +3,8 @@
 // params.w, params.d (mm, its area), params.align ('left' or centred), params.col. Unlit: its ink exact whether it
 // lies on the paper or stands facing the camera (style-rules.md: every word reads flat to the screen). Channel typed.
 function build(p) {
-  const s0 = String(p.text || ''), px = Number(p.px) || 26, face = p.font ? {} : { face: String(p.face || 'code') }, font = p.font ? { font: String(p.font) } : {};
+  // (review ch1–2: notes read ~2.4× the references' size) every note's letters at 0.72 of the asked size (≈ 28 mm)
+  const s0 = String(p.text || ''), px = (Number(p.px) || 26) * (p.scale ?? .72), face = p.font ? {} : { face: String(p.face || 'code') }, font = p.font ? { font: String(p.font) } : {};
   // (style-rules.md: no word wider than its area) lines on "\n"; the area grows to fit its longest line and its lines
   const lines = s0.split('\n'), tw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font })));
   const W = Math.max(Number(p.w) || 0, tw + px * .8), D = Math.max(Number(p.d) || 0, lines.length * px * 1.25 + px * .5), all = lines.join('').length;

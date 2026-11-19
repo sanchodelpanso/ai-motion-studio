@@ -5,7 +5,7 @@
 // and written, the lines evaporate. On "postgres" the lid ticks; on "long-term" an ink line joins them and the same
 // lines ride back from the cylinder: kept. Tables come out of the lid on their words (users, filters, photos with a
 // link). Times on the take's clock.
-import { W, ROT, AIM, stand, clayParams, KP } from './desk.mjs';
+import { W, ROT, AIM, stand, clayParams, KP, DIAG } from './desk.mjs';
 import { TOOLS, LOGO } from './kit.mjs';
 
 const deg = d => d * Math.PI / 180;
@@ -17,9 +17,9 @@ export function build(X) {
   const note = (id, about, u, v, p, rot = ROT) => node({ id, type: 'note', about, at: { ...at(u, v), y: .4, rot }, params: p });
   const typed = (id, t0, t1, out) => { key(id, 'typed', 0, 0); key(id, 'typed', t0, 0); key(id, 'typed', t1, 1); if (out) { key(id, 'typed', out[0], 1); key(id, 'typed', out[1], 0); } };
   // ── the camera ──
-  cam(30.6, AIM(-655, 60, 80, 2380, 36)); cam(32.4, AIM(-230, 230, 60, 1750, 38), 'eio'); cam(35.2, AIM(-235, 220, 60, 1720, 38));
-  cam(36.1, AIM(-270, -20, 110, 1300, 34), 'eio'); cam(40.2, AIM(-272, -20, 110, 1280, 34)); cam(41.3, AIM(-200, 280, 60, 1900, 38), 'eio');
-  cam(43.3, AIM(-195, 285, 60, 1880, 38)); cam(44.8, AIM(-110, 470, 50, 2600, 40), 'eio'); cam(L, AIM(-110, 470, 50, 2550, 40));
+  cam(30.6, DIAG()); cam(32.4, AIM(-230, 230, 60, 1750, 38), 'eio'); cam(35.2, AIM(-235, 220, 60, 1720, 38));
+  cam(36.1, AIM(-270, -20, 110, 1300, 34), 'eio'); cam(40.2, AIM(-272, -20, 110, 1280, 34)); cam(41.3, DIAG(), 'eio');
+  cam(43.3, DIAG()); cam(44.8, AIM(-110, 470, 50, 2600, 40), 'eio'); cam(L, AIM(-110, 470, 50, 2550, 40));
 
   // ── leftovers from scene 5 fade with the start ──
   key('steps', 'n', 30.0, 3); key('steps', 'n', 30.4, 0); key('steps', 't', 30.0, 3); key('steps', 't', 30.4, 0);
@@ -85,7 +85,7 @@ export function build(X) {
   const TABLES = [
     ['t-users', -600, -4, 'USERS', ['id', 'name'], [[402, 'maya'], [403, 'leo']], null, 45.18, [[45.9, .5], [46.6, 1]]],
     ['t-filters', -120, 1, 'FILTERS', ['id', 'filter'], [[1, '90S ANIME'], [2, 'RETRO PIXEL'], [3, 'CYBERPUNK NOIR']], [1, 3], 46.75, [[47.3, .4], [47.7, 1]]],
-    ['t-photos', 360, 4, 'PHOTOS', ['id', 'user', 'photo_url'], [[99, 402, '/p/99.jpg']], [48, 84, 168], 48.2, [[48.8, 2 / 3], [49.7, 1]]],
+    ['t-photos', 360, 4, 'PHOTOS', ['id', 'user', 'photo_url'], [[99, 402, '/p/99.jpg']], [40, 70, 200], 48.2, [[48.8, 2 / 3], [49.7, 1]]],
   ];
   for (const [id, u, rotd, title, cols, rows, colw, t0, steps] of TABLES) {
     const [x, , z] = W(u, 680), [sx, , sz] = W(-120, 420);

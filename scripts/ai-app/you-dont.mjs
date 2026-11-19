@@ -81,7 +81,7 @@ export function build(X, { LG }) {
     const tt = COUNT[i], tag = `tag-${k}`, arrow = `arrow-${k}`, [gx, , gz] = W(u, TV);
     // (style-rules.md) the outage written by hand above its tile, two lines, standing, an arrow down into it
     const [l1, l2] = outage.split(' / '); node({ id: tag, type: 'group', about: `The outage ${t.name} answers: ${outage.replace(' / ', ' ')}.`, at: { x: gx, y: 40, z: gz, rot: yr, sc: .001, a: 0 } });
-    node({ id: `${tag}-1`, type: 'note', parent: tag, about: l1, at: { x: 0, y: 50, z: 0 }, params: { text: l1, font: 'pen', px: 40, w: 330, d: 60 } });
+    node({ id: `${tag}-1`, type: 'note', parent: tag, about: l1, at: { x: 0, y: 62, z: 0 }, params: { text: l1, font: 'pen', px: 40, w: 330, d: 60 } });
     node({ id: `${tag}-2`, type: 'note', parent: tag, about: l2, at: { x: 0, y: 0, z: 0 }, params: { text: l2, font: 'pen', px: 40, w: 330, d: 60 } });
     key(tag, 'at.a', 0, 0); key(tag, 'at.a', tt - .01, 0); key(tag, 'at.a', tt, 1);
     key(tag, 'at.sc', 0, .001); key(tag, 'at.sc', tt, .001); key(tag, 'at.sc', tt + .3, 1, 'eout');
