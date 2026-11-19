@@ -1,0 +1,12 @@
+{
+ "$name": "pcard",
+ "about": "A small photo card riding on a request bead; can turn CYBERPUNK NOIR.",
+ "size": [70,55],
+ "params": {
+  "photo": {"kind":"text","default":"","about":"the photo asset"},
+  "w": {"kind":"number","default":70,"about":"mm"}
+ },
+ "channels": {"noir":{"kind":"number","default":0,"about":"the noir duotone, 0 → 1"}},
+ "code": {"file":"parts/pcard/pcard.js"},
+ "made": {"by":"hand","at":1795111467930}
+}

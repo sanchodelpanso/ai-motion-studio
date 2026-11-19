@@ -1,7 +1,7 @@
 {
  "$name": "launch@desk",
  "scene": "friday-night",
- "length": 8.25,
+ "length": 29.988,
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
@@ -27,13 +27,31 @@
   {"params":{"w":420,"d":300},"id":"slot-2","type":"plot","about":"A place on the desk where one of the three things will land, padlocked.","at":{"x":-313.9,"y":0,"z":303.7,"a":1,"rot":-0.5236,"sc":0.65}},
   {"params":{"text":"2","font":"hand","px":90,"w":90,"d":110},"id":"n-slot-2","type":"note","about":"The number 2 written in ink in the plot's corner.","at":{"x":-373,"y":0.5,"z":206.1,"a":1,"rot":-0.5236}},
   {"params":{"w":420,"d":300},"id":"slot-3","type":"plot","about":"A place on the desk where one of the three things will land, padlocked.","at":{"x":-54.1,"y":0,"z":453.7,"a":1,"rot":-0.5236,"sc":0.65}},
-  {"params":{"text":"3","font":"hand","px":90,"w":90,"d":110},"id":"n-slot-3","type":"note","about":"The number 3 written in ink in the plot's corner.","at":{"x":-113.2,"y":0.5,"z":356.1,"a":1,"rot":-0.5236}}
+  {"params":{"text":"3","font":"hand","px":90,"w":90,"d":110},"id":"n-slot-3","type":"note","about":"The number 3 written in ink in the plot's corner.","at":{"x":-113.2,"y":0.5,"z":356.1,"a":1,"rot":-0.5236}},
+  {"params":{"w":150},"id":"cube","type":"block","about":"The backend: a sand clay cube on plot 1.","at":{"x":-216.5,"y":900,"z":-125,"a":0,"rot":-0.5236}},
+  {"params":{"text":"BACKEND","face":"label","px":46,"w":300,"d":60},"id":"lbl-1","type":"note","about":"BACKEND, in printed caps: the cube's name.","at":{"x":-405.3,"y":0.4,"z":-337.9,"a":1,"rot":-0.5236}},
+  {"params":{"text":"FRAMEWORK","face":"label","px":46,"w":340,"d":60},"id":"lbl-2","type":"note","about":"FRAMEWORK, in printed caps under BACKEND.","at":{"x":-435.3,"y":0.4,"z":-286,"a":1,"rot":-0.5236}},
+  {"params":{"pts":[[-360,-60],[-340,-40],[-330,-12]],"w":4,"y":0.3},"id":"lbl-arrow","type":"ink","about":"An ink arrow from the label to the cube.","at":{"x":0,"y":0,"z":0,"a":1,"rot":-0.5236}},
+  {"params":{"logo":"logo-fastapi","name":"FastAPI","word":0},"id":"fw-fastapi","type":"toolcard","about":"FastAPI's card: one of the frameworks.","at":{"x":-594.7,"y":60,"z":-72,"a":0,"rot":-0.5236,"sc":0.001}},
+  {"params":{"logo":"logo-node","name":"Node.js","word":0},"id":"fw-node","type":"toolcard","about":"Node.js's card: one of the frameworks.","at":{"x":-462.2,"y":60,"z":4.5,"a":0,"rot":-0.5236,"sc":0.001}},
+  {"params":{"logo":"logo-express","name":"Express","word":0},"id":"fw-express","type":"toolcard","about":"Express's card: one of the frameworks.","at":{"x":-342.7,"y":60,"z":73.5,"a":0,"rot":-0.5236,"sc":0.001}},
+  {"params":{"logo":"logo-go","name":"Go","word":0},"id":"fw-go","type":"toolcard","about":"Go's card: one of the frameworks.","at":{"x":-210.2,"y":60,"z":150,"a":0,"rot":-0.5236,"sc":0.001}},
+  {"params":{"logo":"logo-springboot","name":"Spring Boot","word":0},"id":"fw-springboot","type":"toolcard","about":"Spring Boot's card: one of the frameworks.","at":{"x":-77.7,"y":60,"z":226.5,"a":0,"rot":-0.5236,"sc":0.001}},
+  {"params":{"logo":"logo-python","name":"Python"},"id":"fw-python","type":"toolcard","about":"Python's badge on the FastAPI card: FastAPI is written in Python.","at":{"x":-535.5,"y":3,"z":-72.5,"a":0,"rot":-0.40359999999999996,"sc":0.001}},
+  {"params":{"r":20},"id":"req","type":"bead","about":"A teal bead carrying the photo: the HTTP request.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"photo":"vibelens-photo","w":70},"id":"photo","type":"pcard","about":"The photo, riding on the request to the backend and on to the AI model.","at":{"x":-1085.2,"y":40,"z":-580.4,"a":0,"rot":-0.5236,"sc":0.001}},
+  {"params":{"text":"HTTP REQUEST","font":"hand","px":40,"w":330,"d":66},"id":"http","type":"note","about":"A handwritten tag: HTTP REQUEST.","at":{"x":-669.3,"y":0.4,"z":-120.8,"a":1,"rot":-0.4836}},
+  {"params":{"text":"POST /generate","px":22,"w":260,"d":40},"id":"post","type":"note","about":"POST /generate, small, under HTTP REQUEST.","at":{"x":-696.8,"y":0.4,"z":-73.2,"a":1,"rot":-0.4836}},
+  {"params":{"lines":["VALIDATE PHOTO","CALL AI MODEL","SEND BACK"],"px":40,"w":520,"d":215},"id":"steps","type":"checks","about":"The steps, written in ink on the words and ticked when done: VALIDATE PHOTO, CALL AI MODEL, SEND BACK.","at":{"x":50.3,"y":0,"z":-427.1,"a":1,"rot":-0.5236}},
+  {"params":{"w":165},"id":"ai","type":"chipblock","about":"The AI image model: a charcoal clay block with a chip on top.","at":{"x":799.4,"y":800,"z":415.4,"a":0,"rot":-0.5236}},
+  {"params":{"text":"AI MODEL","face":"label","px":46,"w":300,"d":60},"id":"ai-lbl","type":"note","about":"AI MODEL, in printed caps in front of the block.","at":{"x":704.4,"y":0.4,"z":579.9,"a":1,"rot":-0.5236}},
+  {"params":{"len":1000,"w":5},"id":"to-ai","type":"dashline","about":"A dashed ink line from the backend to the AI model.","at":{"x":-136.6,"y":0,"z":-113.5,"a":1,"rot":-0.5236}}
  ],
  "clips": {"$lines":"clips.jsonl"},
- "span": ["friday-night"],
+ "span": ["friday-night","the-brain"],
  "made": {
   "by": "hand",
-  "at": 1795110871584,
-  "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, plan v2): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots numbered 1 2 3 on \"three\", the beads left waiting."
+  "at": 1795111499897,
+  "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, plan v2): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots numbered 1 2 3 on \"three\", the beads left waiting. Scene 5 (scripts/ai-app/the-brain.mjs, plan v2): the cube drops as BACKEND FRAMEWORK, four framework cards, the glow on \"brain\", GENERATE and the photo riding out (HTTP REQUEST), VALIDATE PHOTO / CALL AI MODEL / SEND BACK on their words, the photo to the AI MODEL block and back CYBERPUNK NOIR, home to the phone."
  }
 }

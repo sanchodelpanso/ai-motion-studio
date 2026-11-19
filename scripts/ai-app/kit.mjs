@@ -26,7 +26,7 @@ export const TYPES = {
   block: {
     about: 'A sand-coloured clay block: abstract matte clay, a soft bevel (the style frames\' blocks). The app\'s one server once it is named.', size: [150, 150],
     params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s sand') },
-    channels: {},
+    channels: { glow: num(0, 'a warm light from inside, 0 → 1') },
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
@@ -41,7 +41,7 @@ export const TYPES = {
   phone: {
     about: 'The phone running VibeLens: a thick black outline, a white screen (title, search bar, the photo, three style chips, LAUNCH/LIVE). Stood up by the take. A tap shows on the UI, never a finger.', size: [180, 360],
     params: { photo: text('', 'the photo asset'), styles: list(['90S ANIME', 'RETRO PIXEL', 'CYBERPUNK NOIR'], 'the chips'), chatTitle: text('', 'the group chat\'s title'), link: text('vibelens.app', 'the link sent'), w: num(180, 'mm'), h: num(360, 'mm') },
-    channels: { app: num(0, '0 → 1'), photo: num(0, '0 → 1'), chips: num(0, '0 → 3'), pick: num(0, '0 none, 1–3 a chip (cross-fades between)'), tap: num(0, 'a ripple across the picked chip, 0 → 1'), chat: num(0, 'the group chat screen with the link, 0 → 1'), title: num(0, 'the chat title typed, 0 → 1'), replies: num(0, 'replies counted in, 0 → 10'), launch: num(0, 'LAUNCH rises and fills; 1: LIVE') },
+    channels: { app: num(0, '0 → 1'), photo: num(0, '0 → 1'), chips: num(0, '0 → 3'), pick: num(0, '0 none, 1–3 a chip (cross-fades between)'), tap: num(0, 'a ripple across the picked chip, 0 → 1'), chat: num(0, 'the group chat screen with the link, 0 → 1'), gen: num(0, 'a GENERATE button filling, 0 → 1'), title: num(0, 'the chat title typed, 0 → 1'), replies: num(0, 'replies counted in, 0 → 10'), launch: num(0, 'LAUNCH rises and fills; 1: LIVE') },
   },
   sheet: {
     about: 'A typed paper sheet on the desk: a heading and lines typed in.', size: [260, 330],
@@ -63,6 +63,21 @@ export const TYPES = {
     params: { kind: text('burst', 'burst | tick'), size: num(150, 'mm across') },
     channels: { k: num(0, '0 → 1') },
   },
+  chipblock: {
+    about: 'A charcoal clay block with a light chip on top: the AI model, later the GPU workers (the style frame).', size: [165, 165],
+    params: { w: num(165, 'mm') },
+    channels: { busy: num(0, 'the chip lifts, working, 0 → 1') },
+  },
+  checks: {
+    about: 'A short checklist written in ink on the desk: lines with boxes that tick.', size: [360, 160],
+    params: { lines: list([], 'the lines'), px: num(30, 'letter size mm'), w: num(360, 'mm'), d: num(0, 'mm (0: from the lines)') },
+    channels: { n: num(0, 'lines written, 0 → count'), t: num(0, 'boxes ticked, 0 → count') },
+  },
+  pcard: {
+    about: 'A small photo card riding on a request bead; can turn CYBERPUNK NOIR.', size: [70, 55],
+    params: { photo: text('', 'the photo asset'), w: num(70, 'mm') },
+    channels: { noir: num(0, 'the noir duotone, 0 → 1') },
+  },
   bead: {
     about: 'A request bead: a small matte clay sphere (teal a live request; sage a good reply or hit; red an attack or failure).', size: [22, 22],
     params: { r: num(11, 'mm'), color: text('', 'default the look\'s teal') },
@@ -70,7 +85,7 @@ export const TYPES = {
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
-    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), w: num(260, 'mm'), d: num(50, 'mm') },
+    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), w: num(260, 'mm'), d: num(50, 'mm') },
     channels: { typed: num(1, '0 → 1') },
   },
   ink: {

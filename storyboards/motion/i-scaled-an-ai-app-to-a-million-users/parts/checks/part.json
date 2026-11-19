@@ -1,0 +1,17 @@
+{
+ "$name": "checks",
+ "about": "A short checklist written in ink on the desk: lines with boxes that tick.",
+ "size": [360,160],
+ "params": {
+  "lines": {"kind":"list","default":[],"about":"the lines"},
+  "px": {"kind":"number","default":30,"about":"letter size mm"},
+  "w": {"kind":"number","default":360,"about":"mm"},
+  "d": {"kind":"number","default":0,"about":"mm (0: from the lines)"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":0,"about":"lines written, 0 → count"},
+  "t": {"kind":"number","default":0,"about":"boxes ticked, 0 → count"}
+ },
+ "code": {"file":"parts/checks/checks.js"},
+ "made": {"by":"hand","at":1795111467930}
+}

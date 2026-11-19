@@ -2,7 +2,7 @@
 // params.px (mm, the letters' size), params.font (a font of the look's, e.g. 'hand'; default the typewriter face),
 // params.w, params.d (mm, its area). Channel typed: 0 → 1.
 function build(p) {
-  const W = Number(p.w) || 260, D = Number(p.d) || 50, s0 = String(p.text || ''), px = Number(p.px) || 26, face = p.font ? {} : { face: 'code' }, font = p.font ? { font: String(p.font) } : {};
+  const W = Number(p.w) || 260, D = Number(p.d) || 50, s0 = String(p.text || ''), px = Number(p.px) || 26, face = p.font ? {} : { face: String(p.face || 'code') }, font = p.font ? { font: String(p.font) } : {};
   const print = DS.print(W, D, (c, w, h, s) => {
     c.clearRect(0, 0, w, h);
     const n = Math.round((s?.typed ?? 1) * s0.length), str = s0.slice(0, n);

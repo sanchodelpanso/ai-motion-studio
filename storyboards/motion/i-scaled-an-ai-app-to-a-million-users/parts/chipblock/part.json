@@ -1,0 +1,9 @@
+{
+ "$name": "chipblock",
+ "about": "A charcoal clay block with a light chip on top: the AI model, later the GPU workers (the style frame).",
+ "size": [165,165],
+ "params": {"w":{"kind":"number","default":165,"about":"mm"}},
+ "channels": {"busy":{"kind":"number","default":0,"about":"the chip lifts, working, 0 → 1"}},
+ "code": {"file":"parts/chipblock/chipblock.js"},
+ "made": {"by":"hand","at":1795111467930}
+}

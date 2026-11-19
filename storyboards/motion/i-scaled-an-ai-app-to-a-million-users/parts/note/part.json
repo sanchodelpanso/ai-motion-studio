@@ -6,6 +6,7 @@
   "text": {"kind":"text","default":"","about":"the words"},
   "px": {"kind":"number","default":26,"about":"letter size, mm"},
   "font": {"kind":"text","default":"","about":"a font of the look's (hand); default typewriter"},
+  "face": {"kind":"text","default":"code","about":"the face when no font: code | label | strong"},
   "w": {"kind":"number","default":260,"about":"mm"},
   "d": {"kind":"number","default":50,"about":"mm"}
  },

@@ -77,8 +77,17 @@ function build(p) {
         DS.text(c, words[i], bx + bw2 / 2, by + 11.5, 10, { face: 'label', col: '#16161a', align: 'center', base: 'middle' }); }
       c.restore();
     }
+    // generate (gen 0 → 1): a GENERATE button, as wide as the screen, filling; it takes LIVE's place
+    const gn = s?.gen ?? 0;
+    if (gn > 0 && !(cht > .5)) {
+      const bh = 34, y = sy + sh - bh - 10, f = DS.clamp01(gn);
+      c.fillStyle = '#fbfaf7'; DS.rr(c, L, y, R - L, bh, bh / 2); c.fill();
+      c.strokeStyle = '#16161a'; c.lineWidth = 1.8; DS.rr(c, L, y, R - L, bh, bh / 2); c.stroke();
+      c.save(); DS.rr(c, L, y, R - L, bh, bh / 2); c.clip(); c.fillStyle = '#16161a'; c.fillRect(L, y, (R - L) * f, bh); c.restore();
+      DS.text(c, 'GENERATE', w / 2, y + bh / 2 + .5, 15, { face: 'strong', col: f > .55 ? '#fbfaf7' : '#16161a', align: 'center', base: 'middle' });
+    }
     // launch: a button as wide as the screen, filling; at 1, LIVE with a sage dot
-    if (ln > 0) {
+    if (ln > 0 && !(gn > 0 && !(cht > .5))) {
       const bh = 34, y = sy + sh - bh - 10 + (1 - Math.min(1, ln * 4)) * 20, f = Math.max(0, Math.min(1, (ln - .25) / .75));
       c.save(); c.globalAlpha = Math.min(1, ln * 4);
       c.fillStyle = '#fbfaf7'; DS.rr(c, L, y, R - L, bh, bh / 2); c.fill();
@@ -92,7 +101,7 @@ function build(p) {
   // (2026-11-19, frames) the body a black slab; the screen unlit (standing to face the camera it faced away from the
   // key and printed grey), its colours exact
   const body = DS.box(Wd, 9, Ht, '#16161a', { bevel: 'soft' }); body.castShadow = true;
-  const screen = DS.print(Wd, Ht, draw, { ppu: 5, lit: false, y: 9.1, state: { app: 0, photo: 0, chips: 0, pick: 0, launch: 0, tap: 0, chat: 0, title: 0, replies: 0, ready: DS.ready(photo) } });
+  const screen = DS.print(Wd, Ht, draw, { ppu: 5, lit: false, y: 9.1, state: { app: 0, photo: 0, chips: 0, pick: 0, launch: 0, tap: 0, chat: 0, title: 0, replies: 0, gen: 0, ready: DS.ready(photo) } });
   screen.renderOrder = 1;
   const o = new THREE.Group(); o.add(DS.named(body, 'phone-body')); o.add(DS.named(screen, 'phone-screen'));
   o.userData.k = { print: screen, photo };
@@ -100,5 +109,5 @@ function build(p) {
 }
 function update(o, p, ch) {
   const q = (v, n) => Math.round((v ?? 0) * n) / n;
-  DS.reprint(o.userData.k.print, { app: q(ch.app, 10), photo: q(ch.photo, 10), chips: q(ch.chips, 10), pick: Math.round(ch.pick ?? 0), launch: q(ch.launch, 20), tap: q(ch.tap, 12), chat: q(ch.chat, 10), title: q(ch.title, 20), replies: Math.floor(ch.replies ?? 0), ready: DS.ready(o.userData.k.photo) });
+  DS.reprint(o.userData.k.print, { app: q(ch.app, 10), photo: q(ch.photo, 10), chips: q(ch.chips, 10), pick: Math.round(ch.pick ?? 0), launch: q(ch.launch, 20), tap: q(ch.tap, 12), chat: q(ch.chat, 10), title: q(ch.title, 20), replies: Math.floor(ch.replies ?? 0), gen: q(ch.gen, 20), ready: DS.ready(o.userData.k.photo) });
 }

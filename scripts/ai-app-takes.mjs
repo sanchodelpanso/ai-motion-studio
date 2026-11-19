@@ -15,7 +15,7 @@ import { BOARD, TYPES, TOOLS, LOGO, take, finish } from './ai-app/kit.mjs';
 const API = process.env.API ?? 'http://127.0.0.1:5845', ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIR = path.join(ROOT, 'storyboards/motion'), MY = path.join(DIR, BOARD), OUT = path.join(ROOT, 'renders/ai-app');
 const LOOK = { library: 'cream-studio', version: 'v1', dim: '3d', system: { id: 'studio', theme: 'berlin', fonts: ['marker', 'hand'] } };
-const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']], 'launch@desk': ['launch', ['friday-night']] };
+const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']], 'launch@desk': ['launch', ['friday-night', 'the-brain']] };
 const post = async (url, body, type = 'application/json') => { const r = await fetch(`${API}${url}`, { method: 'POST', headers: { 'content-type': type }, body }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${url}: ${r.status} ${JSON.stringify(j).slice(0, 300)}`); return j; };
 
 async function logos() {
