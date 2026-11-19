@@ -4,7 +4,7 @@ app board as a small solid in its own colours, one GLB each, for the tiles of sc
 tile's top). Normalised: 1 unit across its longer side, centred, standing from 0 to 1 high (the part gives it its
 size and height); a later shape of a logo stands a hair taller than the one under it, so colours never fight.
   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python blender/models/ai-logos/make_logos.py
-→ scenes/models/ai-logo3-<asset id>.glb
+→ scenes/models/ai-logo4-<asset id>.glb (a new number whenever they are rebuilt while the app is open: write the files first, then point parts/block at them)
 """
 import os, re
 import bpy
@@ -61,6 +61,6 @@ for aid, path in sorted(latest.items()):
     if len(meshes) > 1: bpy.ops.object.join()
     j = bpy.context.active_object; j.name = 'ai-logo'
     for f in j.data.polygons: f.use_smooth = False
-    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, f'ai-logo3-{aid}.glb'), use_selection=True, export_yup=True, export_apply=True)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, f'ai-logo4-{aid}.glb'), use_selection=True, export_yup=True, export_apply=True)
     done += 1; print('LOGO', aid, len(j.data.polygons))
 print('made', done, 'of', len(latest))

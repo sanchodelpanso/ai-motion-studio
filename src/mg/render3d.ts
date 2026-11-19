@@ -61,7 +61,7 @@ function track<T>(p: Promise<T>): Promise<T> {
 }
 const once = (files: Map<string, Promise<THREE.Texture>>, url: string, load: () => Promise<THREE.Texture>) => {
   let f = files.get(url);
-  if (!f) { f = load(); files.set(url, f); }
+  if (!f) { f = load(); files.set(url, f); const asked = f; void asked.catch(() => { if (files.get(url) === asked) files.delete(url); }); }   // a failed file is asked for again next time
   return track(f);
 };
 export const MODELS = {
@@ -79,6 +79,10 @@ export const MODELS = {
         return g.scene;
       });
       modelFiles.set(url, file);
+      // (2026-11-19: a part pointed at files still being written; the page kept their "not found" for as long as it
+      // lived, so half a scene's models never showed until a reload) a file that did not load is asked for again
+      // the next time something wants it
+      const asked = file; void asked.catch(() => { if (modelFiles.get(url) === asked) modelFiles.delete(url); });
     }
     const done = file.then(scene => {
       const copy = scene.clone(true);

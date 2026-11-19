@@ -36,7 +36,7 @@ function build(p) {
     o.userData.top = top; o.userData.logo = logo;
     // the raised logo (blender/models/ai-logos/make_logos.py: 1 across, 0 → 1 high): this tile's size, 3 mm proud
     if (logo && !label) {
-      const isz = Math.min(tw, td) * .66, holder = MODELS.load(`/scenes/models/ai-logo3-${logo}.glb`, (m) => {
+      const isz = Math.min(tw, td) * .66, holder = MODELS.load(`/scenes/models/ai-logo4-${logo}.glb`, (m) => {
         m.traverse(x => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; x.material = x.material.clone(); x.material.roughness = .9; x.material.metalness = 0; x.material.envMapIntensity = .3; if (p.logoCol) x.material.color.set(String(p.logoCol)); } });   // params.logoCol: the raised logo in one colour (white on a brand-coloured tile)
         o.userData.raised = 1; DS.reprint(top, { ready: DS.ready(logo), raised: 1 });
       });

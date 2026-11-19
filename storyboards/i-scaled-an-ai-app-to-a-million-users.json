@@ -7470,8 +7470,16 @@
           "at": 1795128274329,
           "reply": "All three question marks over the tools are removed."
         }
+      },
+      {
+        "id": "mwo52vs33xi5",
+        "n": 29,
+        "start": 23.875,
+        "end": 23.917,
+        "text": "animate arrows with animation of swipe of in parallel, now they apear too fast and too early\n[Area: x 18–38%, y 25–72% of the frame; frame 573 at 24 fps; covers block \"tile-gitlab\", block \"tile-opentelemetry\", block \"tile-elasticsearch\", block \"tile-mongodb\"; take open@desk]",
+        "at": 1795128365667
       }
     ],
-    "lastNote": 28
+    "lastNote": 29
   }
 }
