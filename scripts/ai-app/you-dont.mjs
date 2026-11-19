@@ -92,7 +92,7 @@ export function build(X, { LG }) {
   });
   // "+47 MORE" under the middle on "one"
   const tOne = COUNT[2];
-  node({ id: 'more', type: 'note', about: '+47 MORE: the rest of the roadmap\'s tools.', at: { x: 60, y: 0, z: 280 }, params: { text: '+47 MORE', font: 'inter', px: 34 } });
+  node({ id: 'more', type: 'note', about: '+47 MORE: the rest of the roadmap\'s tools.', at: { x: 60, y: 0, z: 280 }, params: { text: '+47 MORE', font: 'pen', px: 46 } });
   key('more', 'typed', 0, 0); key('more', 'typed', tOne + .1, 0); key('more', 'typed', tOne + .6, 1); key('more', 'typed', 34.1, 1); key('more', 'typed', 34.4, 0);
   // the login card leaves too, lifted away: a bare desk at the cut
   key('login', 'at.x', 34.42, -470); key('login', 'at.x', 34.75, 1500, 'ein');

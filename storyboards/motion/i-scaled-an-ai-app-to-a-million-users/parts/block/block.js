@@ -11,7 +11,7 @@ function build(p) {
   const hand = body.geometry.userData.hand ?? { sx: 0, sz: 0 };
   // (2026-11-19, the style frame: its shaded face only a little darker than its lit one) a little of its own colour
   // given back, so the faces away from the key stay sand, not brown
-  body.material = body.material.clone(); body.material.emissive = new THREE.Color(col); body.material.emissiveIntensity = .1;
+  body.material = COL.press(body.material.clone()); body.material.emissive = new THREE.Color(col); body.material.emissiveIntensity = .1;
   const o = new THREE.Group(); o.add(DS.named(body, 'block'));
   // (style-rules.md) its name, icon or logo pressed into its top face (params.label, params.icon, params.logo)
   const label = String(p.label || ''), icon = String(p.icon || ''), logo = String(p.logo || '');

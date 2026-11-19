@@ -15,14 +15,16 @@ def hexrgb(h):
     return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c) + (1.0,)
 
 
-def clay(name, hexcol, rough=.82, tile=2.0, strength=.2):
+def clay(name, hexcol, rough=.82, tile=1.0, strength=.8):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = hexrgb(hexcol); b.inputs['Roughness'].default_value = rough
     if 'Specular IOR Level' in b.inputs: b.inputs['Specular IOR Level'].default_value = .25
     # (2026-11-19) the clay's surface: the baked normal map (bake_normal.py), tiled, faint, so it travels in the GLB
     import os
-    nm = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clay-normal-512.png')
+    # (2026-11-19, the creator's tile pictures) the pressed-clay map (make_press.py: thumb dents, creases, a dusty grain),
+    # seamless, on UVs projected at 120 mm a tile (set_mat), so every piece shows the same size of finger marks
+    nm = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clay-press.png')
     if os.path.exists(nm):
         N, L = m.node_tree.nodes, m.node_tree.links
         uv = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (tile, tile, tile)
@@ -179,6 +181,21 @@ def set_mat(o, m):
     """one material on every face (a boolean leaves the cutter's slots behind: the clay would land in an unused one)"""
     o.data.materials.clear(); o.data.materials.append(m)
     for f in o.data.polygons: f.material_index = 0
+    press_uv(o)
+
+
+TILE_MM = 120.0
+
+
+def press_uv(o, size=TILE_MM):
+    """UVs by box projection at one tile per `size` mm (a remesh or boolean leaves none): the pressed-clay map tiles at
+    the same real size on every piece"""
+    bpy.ops.object.mode_set(mode='OBJECT') if bpy.context.object and bpy.context.object.mode != 'OBJECT' else None
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    if not o.data.uv_layers: o.data.uv_layers.new(name='UVMap')
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.cube_project(cube_size=size, correct_aspect=True, clip_to_bounds=False, scale_to_bounds=False)
+    bpy.ops.object.mode_set(mode='OBJECT')
 
 
 def handmade(o, size, amt=.042, seed=0, mode='box', lean=.02, top=.45, voxel=None, centre=None, zoff=0.0):

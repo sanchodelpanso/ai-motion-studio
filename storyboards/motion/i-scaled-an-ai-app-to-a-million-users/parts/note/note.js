@@ -8,6 +8,7 @@ function build(p) {
   // (style-rules.md: no word wider than its area) lines on "\n"; the area grows to fit its longest line and its lines
   const lines = s0.split('\n'), tw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font })));
   const arrow = Number(p.arrow) || 0, W = Math.max(Number(p.w) || 0, tw + px * .8), TD = lines.length * px * 1.25 + px * .5, D = Math.max(Number(p.d) || 0, TD + arrow), all = lines.join('').length;
+  const marker = (p.font === 'pen' || p.font === 'marker') && p.ink !== 0;
   const print = DS.print(W, D, (c, w, h, s) => {
     c.clearRect(0, 0, w, h);
     let left = Math.round((s?.typed ?? 1) * all);
@@ -15,7 +16,16 @@ function build(p) {
     const ty = arrow ? TD / 2 : h / 2;
     if (arrow && (s?.typed ?? 1) >= 1) { const ax = w / 2, a0 = TD - px * .1, a1 = h - 2, k = Math.min(1, ((s?.typed ?? 1) - 1) * 4 + 1); c.save(); c.strokeStyle = '#2a2622'; c.lineWidth = Math.max(2, px * .09); c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, a0); c.quadraticCurveTo(ax + 3, (a0 + a1) / 2, ax, a1); c.moveTo(ax - px * .3, a1 - px * .42); c.lineTo(ax, a1); c.lineTo(ax + px * .3, a1 - px * .42); c.stroke(); c.restore(); }
     lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = ty + (i - (lines.length - 1) / 2) * px * 1.25;
-      if (str) DS.text(c, str, p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, y, px, { ...face, ...font, col: String(p.col || '#2a2622'), base: 'middle' }); });
+      if (!str) return;
+      const x0 = p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, o = { ...face, ...font, col: String(p.col || '#2a2622'), base: 'middle' };
+      // (2026-11-19, the creator's "+47 MORE" picture) the hand notes in felt-tip marker: the letters thickened with
+      // round ends (drawn round a small circle), then the ink made uneven below
+      if (marker) for (let k = 0; k < 8; k++) DS.text(c, str, x0 + Math.cos(k * .785) * px * .016, y + Math.sin(k * .785) * px * .016, px, o);
+      DS.text(c, str, x0, y, px, o); });
+    // the marker's ink: lighter where the felt ran dry, a few darker pools, only on what is drawn (source-atop)
+    if (marker) { const R = DS.rng(7 + all); c.save(); c.globalCompositeOperation = 'source-atop';
+      for (let i = 0; i < w * h / 18; i++) { c.fillStyle = R() < .8 ? `rgba(120,112,104,${.08 + R() * .16})` : `rgba(10,8,6,${.12 + R() * .15})`; c.fillRect(R() * w, R() * h, .5 + R() * 1.8, .4 + R() * .9); }
+      c.restore(); }
   }, { ppu: 6, y: 0, lit: false, state: { typed: -1 } });
   // (frames) a note held to the frame (stand 0: a title) draws after everything, or the logo prints on tiles behind it
   // show through

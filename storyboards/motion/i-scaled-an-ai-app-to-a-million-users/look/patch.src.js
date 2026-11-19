@@ -33,7 +33,9 @@ Object.assign(TUNE, {
 DS.grade = DS.grade || { past: 0, t: 0 };
 // the desk: one sheet of cream paper with a dot grid (the style frames: a dot every ~1/45 of the frame's width), larger
 // than any frame (2026-11-19, measured: rendered at #f4ecdc against the frames' #f3f0e6, so cooler), lit top left and only a little darker toward the bottom right (no lamp pool: the frames' light is even)
-const DESK = { w: 9000, d: 6000, cell: 40, dot: 1.3, frame: [2200, 1240], lit: '#f6f5f1', shade: '#eeede8',
+// (2026-11-19, the creator's "+47 MORE" picture) warmer cream with a soft blotchy fibre, dots a mid warm grey and a
+// little irregular
+const DESK = { w: 9000, d: 6000, cell: 40, dot: 1.4, frame: [2200, 1240], lit: '#f3eee2', shade: '#e8e1d2',
   lamp: { u: -.3, v: -.4, ru: 1.6, rv: 2.2, inner: .7, outer: 2.6, edge: '#d9d2c4' } };
 
 // ── the studio (the memory video's, as it stood on 2026-11-15) ──
@@ -119,7 +121,7 @@ function setup(scene, renderer) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const grid = __gridTex(), grain = __paperGrain();
   grid.repeat.set(DESK.w / 400, DESK.d / 400); grain.repeat.set(DESK.w / 400, DESK.d / 400);
-  const dm = new THREE.MeshStandardMaterial({ map: grid, vertexColors: true, roughness: .95, metalness: 0, bumpMap: grain, bumpScale: .3, envMapIntensity: .9 });
+  const dm = new THREE.MeshStandardMaterial({ map: grid, vertexColors: true, roughness: .95, metalness: 0, bumpMap: grain, bumpScale: .55, envMapIntensity: .9 });
   const desk = __S.desk = new THREE.Mesh(g, dm); desk.receiveShadow = true; desk.userData.flat = true; desk.name = 'desk'; desk.position.y = -.05;
   scene.add(desk);
 }
@@ -127,9 +129,13 @@ function setup(scene, renderer) {
 function __gridTex() {
   const N = 2048, k = N / 400, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), r = rng(19);
   x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N);
+  // the paper's soft blotches: big faint warm patches, drawn wrapped so the tile repeats with no seam
+  for (let i = 0; i < 70; i++) { const cx = r() * N, cy = r() * N, rr = N * (.04 + r() * .12), a = .025 + r() * .035, warm = r() < .7;
+    for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, rr); g.addColorStop(0, warm ? `rgba(176,150,112,${a})` : `rgba(255,253,246,${a * 1.6})`); g.addColorStop(1, 'rgba(176,150,112,0)'); x.fillStyle = g; x.fillRect(cx + ox - rr, cy + oy - rr, rr * 2, rr * 2); } }
   const n = 400 / DESK.cell;
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-    x.fillStyle = `rgba(120,110,96,${.34 + r() * .1})`; x.beginPath(); x.arc((i + .5) * DESK.cell * k, (j + .5) * DESK.cell * k, DESK.dot * k * (.9 + r() * .2), 0, 6.283); x.fill();
+    const jx = (r() - .5) * .9 * k, jy = (r() - .5) * .9 * k;
+    x.fillStyle = `rgba(104,96,86,${.4 + r() * .16})`; x.beginPath(); x.ellipse((i + .5) * DESK.cell * k + jx, (j + .5) * DESK.cell * k + jy, DESK.dot * k * (.8 + r() * .35), DESK.dot * k * (.75 + r() * .35), r() * 3, 0, 6.283); x.fill();
   }
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
@@ -490,6 +496,27 @@ COL.handmade = (geo, size, o = {}) => {
   geo.userData.hand = { sx, sz };   // where its top went: a print on the top follows
   return geo;
 };
+// (2026-11-19, the creator's Kafka tile) the pressed-clay surface on a code-built piece: the same seamless normal map the
+// Blender clay carries (blender/models/ai-clay/make_press.py → /scenes/models/ai-clay-press.png), on UVs in real size
+// (one tile per 120 mm, as the Blender pieces' box projection), so finger marks are the same size on every piece
+COL.PRESS_MM = 120;
+COL.press = (mat, strength = .8) => {
+  MODELS.texture('/scenes/models/ai-clay-press.png').then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; mat.normalMap = t; mat.normalScale.set(strength, strength); mat.needsUpdate = true; });
+  return mat;
+};
+// UVs by box projection (each vertex by its dominant direction from the centre), in tiles of COL.PRESS_MM
+COL.boxUV = (geo) => {
+  geo.computeBoundingBox(); const bb = geo.boundingBox, c = [(bb.min.x + bb.max.x) / 2, (bb.min.y + bb.max.y) / 2, (bb.min.z + bb.max.z) / 2], hs = [(bb.max.x - bb.min.x) / 2 || 1, (bb.max.y - bb.min.y) / 2 || 1, (bb.max.z - bb.min.z) / 2 || 1];
+  const p = geo.attributes.position, uv = new Float32Array(p.count * 2), T = COL.PRESS_MM;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ax = Math.abs((x - c[0]) / hs[0]), ay = Math.abs((y - c[1]) / hs[1]), az = Math.abs((z - c[2]) / hs[2]);
+    const [u, v] = ax >= ay && ax >= az ? [z, y] : ay >= az ? [x, z] : [x, y];
+    uv[i * 2] = u / T; uv[i * 2 + 1] = v / T;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return geo;
+};
+// a lathe's own UVs (round, along the profile) put in real size
+COL.latheUV = (geo, r, len) => { const a = geo.attributes.uv; for (let i = 0; i < a.count; i++) a.setXY(i, a.getX(i) * 6.283 * r / COL.PRESS_MM, a.getY(i) * len / COL.PRESS_MM); a.needsUpdate = true; return geo; };
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {
   const n = o.seg ?? 22, g = new THREE.BoxGeometry(w, h, d, n, Math.max(6, Math.round(n * h / Math.max(w, d))), n), p = g.attributes.position;
@@ -498,6 +525,7 @@ COL.clayBox = (w, h, d, r, o = {}) => {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ix = cl(x, hx), iy = cl(y, hy), iz = cl(z, hz), dx = x - ix, dy = y - iy, dz = z - iz, l = Math.hypot(dx, dy, dz) || 1;
     p.setXYZ(i, ix + dx / l * r, iy + dy / l * r + h / 2, iz + dz / l * r);
   }
+  COL.boxUV(g);
   return o.flat ? (g.computeVertexNormals(), g) : COL.handmade(g, Math.max(w, h, d), o);
 };
 // a polyline's points along a rounded rectangle, a circle or an arc
