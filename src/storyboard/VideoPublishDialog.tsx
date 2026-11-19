@@ -181,17 +181,31 @@ function VideoStep({ files, file, onFile, privacy, onPrivacy, thumb, onThumb, on
   files: VideoFile[] | null; file: string; onFile(f: string): void; privacy: Privacy; onPrivacy(p: Privacy): void; thumb: Thumb | null; onThumb(t: Thumb | null): void; onError(e: string): void;
 }) {
   const input = useRef<HTMLInputElement>(null);
-  const pick = (f: File | undefined) => {
+  // YouTube's API takes only JPG or PNG thumbnails of at most 2 MB. Anything else the browser can open (WebP, AVIF,
+  // GIF), or a JPG/PNG over 2 MB, is redrawn here as a JPEG, at most 1920 wide, its quality lowered until it fits.
+  const pick = async (f: File | undefined) => {
     if (!f) return;
-    if (f.type !== 'image/jpeg' && f.type !== 'image/png') return onError(tr('The thumbnail is a JPG or PNG.'));
-    if (f.size > THUMB_MAX) return onError(tr('YouTube takes thumbnails of at most 2 MB; this one is {n}.', { n: mb(f.size) }));
-    const reader = new FileReader();
-    reader.onload = () => {
-      const url = String(reader.result);
+    try {
+      let blob: Blob = f, type = f.type as Thumb['type'];
+      if (!((f.type === 'image/jpeg' || f.type === 'image/png') && f.size <= THUMB_MAX)) {
+        const bitmap = await createImageBitmap(f).catch(() => { throw new Error(tr('This picture could not be opened: use a JPG, PNG or WebP.')); });
+        const scale = Math.min(1, 1920 / bitmap.width), canvas = document.createElement('canvas');
+        canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+        const ctx = canvas.getContext('2d')!;
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        for (const q of [0.92, 0.85, 0.75, 0.6, 0.45]) {
+          blob = await new Promise<Blob>((ok, no) => canvas.toBlob(b => b ? ok(b) : no(new Error(tr('The picture could not be converted.'))), 'image/jpeg', q));
+          if (blob.size <= THUMB_MAX) break;
+        }
+        if (blob.size > THUMB_MAX) throw new Error(tr('Even converted, the picture is over 2 MB: use a smaller one.'));
+        type = 'image/jpeg';
+      }
+      const url = await new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
       onError('');
-      onThumb({ type: f.type as Thumb['type'], data: url.slice(url.indexOf(',') + 1), url, name: f.name, bytes: f.size });
-    };
-    reader.readAsDataURL(f);
+      onThumb({ type, data: url.slice(url.indexOf(',') + 1), url, name: type === f.type ? f.name : `${f.name.replace(/\.\w+$/, '')}.jpg`, bytes: blob.size });
+    } catch (e) { onError((e as Error).message); }
   };
 
   return <div className="pub-video">
@@ -218,7 +232,7 @@ function VideoStep({ files, file, onFile, privacy, onPrivacy, thumb, onThumb, on
     </section>
 
     <section aria-labelledby="vpub-thumb-h">
-      <h4 id="vpub-thumb-h">{tr('Thumbnail')}<span className="hint">{tr('optional · JPG or PNG, 1280 × 720, at most 2 MB')}</span></h4>
+      <h4 id="vpub-thumb-h">{tr('Thumbnail')}<span className="hint">{tr('optional · 1280 × 720 · WebP and others go up as JPEG')}</span></h4>
       <div className="vpub-thumb">
         {thumb ? <img src={thumb.url} alt="" /> : <div className="vpub-thumb-empty">{tr('YouTube picks a frame')}</div>}
         <div className="vpub-thumb-actions">
@@ -226,7 +240,7 @@ function VideoStep({ files, file, onFile, privacy, onPrivacy, thumb, onThumb, on
           <button className="quiet" onClick={() => onThumb(null)} disabled={!thumb}>{tr('Remove')}</button>
           <span className="hint">{thumb ? `${thumb.name} · ${mb(thumb.bytes)}` : tr('Custom thumbnails need a verified channel; if YouTube refuses it, the video still goes up.')}</span>
         </div>
-        <input ref={input} type="file" accept="image/jpeg,image/png" hidden onChange={e => { pick(e.target.files?.[0]); e.target.value = ''; }} />
+        <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden onChange={e => { pick(e.target.files?.[0]); e.target.value = ''; }} />
       </div>
     </section>
   </div>;
