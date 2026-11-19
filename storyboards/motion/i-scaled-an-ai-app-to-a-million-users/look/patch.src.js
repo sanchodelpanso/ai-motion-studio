@@ -1,18 +1,18 @@
 // I Scaled an AI App From 1 to 1,000,000 Users: the board's turn of the cream-studio look. EDIT THIS FILE: look/patch.json
 // is built from it by `node scripts/ai-app-takes.mjs look` (its code is this file's text).
 // (2026-11-19) Written while staging scene 1 (the creator: no look step before staging). The creator's two style frames
-// (docs/ai-app-million-users/style-queue.png, style-vector.png): clay and wood blocks and paper cards on cream dotted
+// (docs/ai-app-million-users/style-queue.png, style-vector.png): clay blocks and paper cards on cream dotted
 // paper, ink notes, a pinned paper card. The studio (soft key, PCF shadows, drop-shadow twins for flat pieces, grade,
 // grain) is RAM v2's look/patch.src.js as it stood on 2026-11-19; the desk is one sheet of cream paper with a dot grid
 // at y = 0, lit from the top left. VOX (cut paper, grain) and COL (marker, pencil, rounded paths) are RAM v2's too.
 // ── the palette and the studio's settings ──
 // sampled from the creator's two style frames (2026-11-19): paper #f3f0e6 lit at the top left to #e5e2d7 at the bottom
-// right, its dots a soft warm grey; sand wood ~#d9c8ae, terracotta clay ~#c8664a, concrete grey, charcoal GPU cubes,
+// right, its dots a soft warm grey; sand clay ~#d9c8ae, terracotta clay ~#c8664a, concrete grey, charcoal GPU cubes,
 // mustard tickets ~#e3b23c, lilac ~#b9a6d6, sage ~#9db58f. Meanings (scripts/ai-app-board.mjs legend): teal beads are live
 // requests, mustard tickets queued jobs, lilac the AI layer, cobalt containers and DevOps, sage healthy, red marker a fault.
 Object.assign(P, {
   paper: '#f0ede6', paperFar: '#e6e3db', card: '#f6f4ef', cardSide: '#e4e0d8', ink: '#1f1d1a', char: '#2f2f31',
-  wood: '#d9c8ae', clay: '#c8664a', concrete: '#a9a8a3', mustard: '#e3b23c', lilac: '#b9a6d6', sage: '#9db58f', teal: '#5fa3b8', cobalt: '#3d6fb6', red: '#c0392b',
+  sand: '#d9c8ae', clay: '#c8664a', concrete: '#a9a8a3', mustard: '#e3b23c', lilac: '#b9a6d6', sage: '#9db58f', teal: '#5fa3b8', cobalt: '#3d6fb6', red: '#c0392b',
 });
 Object.assign(TUNE, {
   exposure: 1.0, key: 3.0, keyColor: '#fffaf2',

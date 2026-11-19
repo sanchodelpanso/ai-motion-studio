@@ -23,13 +23,13 @@ What they show, and this plan keeps:
 | Element | In the frames |
 |---|---|
 | Ground | Cream paper with a fine dot grid, soft warm key from the left, soft contact shadows |
-| API server | Sand-coloured wooden cube |
+| API server | Sand-coloured clay cube |
 | PostgreSQL | Terracotta clay cylinder |
 | Object storage | Grey concrete bucket |
-| Message queue | Rounded wooden conveyor running diagonally, carrying mustard tickets with typed lines |
+| Message queue | Rounded clay conveyor running diagonally, carrying mustard tickets with typed lines |
 | GPU workers | Charcoal cubes with a chip on top |
-| Embedding model | Wooden triangular prism |
-| Vector DB | Wooden hexagon with a lilac painted label |
+| Embedding model | Clay triangular prism |
+| Vector DB | Clay hexagon with a lilac painted label |
 | Vector space | Wireframe corner of three grid walls, clusters of clay balls (lilac, orange, grey), taped polaroids |
 | Phone | Black outline phone standing at the left |
 | Notes | Handwritten ink notes with curved arrows; thin dashed ink paths |
@@ -73,7 +73,7 @@ and the bucket on the front row:
 
 | # | Chapter | Crisis on the desk | Tool that lands | HUD |
 |---|---|---|---|---|
-| 1 | The roadmap trap | 50 logo cards crowd the frame | One wooden cube | 1 · 35 ms |
+| 1 | The roadmap trap | 50 logo cards crowd the frame | One clay cube | 1 · 35 ms |
 | 2 | Weekend launch | — | API, Postgres, bucket (JPEG bounces off Postgres) | 10 · 45 ms |
 | 3 | Free-credit pirates | `/user_12 → /user_89`; red bot swarm | Gate: WHO? / ALLOWED? + wristband (JWT) + 5/HOUR gauge | 500 · $420/hr → $12/hr |
 | 4 | Frozen upload screen | 8 thread slots jam on 12 s jobs | Café diorama → queue belt + 2 GPU workers | 3,000 · 14,200 → 32 ms |

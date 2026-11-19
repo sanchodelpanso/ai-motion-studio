@@ -24,8 +24,8 @@ export const TYPES = {
     channels: { typed: num(0, 'characters of the query shown'), caret: num(0, 'over .5: the caret shows'), results: num(0, 'rows shown, 0 → n') },
   },
   block: {
-    about: 'A sand-coloured wooden block: matte, a soft bevel, a faint grain on top (the style frames\' wood cubes). The app\'s one server at the start.', size: [150, 150],
-    params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s wood') },
+    about: 'A sand-coloured clay block: abstract matte clay, a soft bevel (the style frames\' blocks). The app\'s one server once it is named.', size: [150, 150],
+    params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s sand') },
     channels: {},
   },
   hud: {

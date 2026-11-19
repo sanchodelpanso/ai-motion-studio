@@ -13,7 +13,7 @@ frames. Each leaves at most 3 comments, most important first. The plan is revise
    the viewer doesn't.
 2. **Name every object.** For each object in each beat, write what a viewer would take it for from that picture and
    the words said at that moment. An object no one names, with no label and no action the viewer can read, is a fault
-   ("a plain wooden box": what is it?). So is a readout in terms the viewer hasn't been given yet. **This is a
+   ("a plain box": what is it?). So is a readout in terms the viewer hasn't been given yet. **This is a
    comment whatever your role:** in the first test (2026-11-19) the Art director, Staging and Motion all wrote "the
    block has no name" in their picture pass and then left it to someone else; only the Teacher, whose guide carries
    the rule ("Named or gone"), filed it.

@@ -6,7 +6,7 @@
   "title": "I Scaled an AI App From 1 to 1,000,000 Users",
   "kicker": "16 minutes · one app, one desk, and every backend tool unlocked by the outage it fixes",
   "lede": "VibeLens, an AI photo-filter app, goes from ten friends to a million users on one desk. Every time it is about to die, the exact backend tool built to save it snaps onto the map: a framework, Postgres and object storage; auth and rate limits; a queue and GPU workers; Redis and a CDN; embeddings and a vector database; a load balancer; then, once people start breaking it, Docker, Kubernetes on a cloud, CI/CD and observability. At the end everything leaves again, and three pieces remain.",
-  "source": "Planned by hand on 2026-11-19 from the creator's script and production bible, in the look of the creator's two style frames (cream dotted paper, clay and wood blocks, ink notes), on one persistent desk map.",
+  "source": "Planned by hand on 2026-11-19 from the creator's script and production bible, in the look of the creator's two style frames (cream dotted paper, clay blocks, ink notes), on one persistent desk map.",
   "duration": 1082.953,
   "legend": [
     {
@@ -271,7 +271,7 @@
       "chapter": "open",
       "hero": true,
       "camera": {
-        "shot": "The bare desk with one wooden cube in the middle",
+        "shot": "The bare desk with one clay cube in the middle",
         "angle": "The desk view, from the front about 35° down",
         "move": "Lifts from straight down to the desk view while the chart clears; then holds with a slow drift",
         "transition": "The chart clears on camera; no cut"
@@ -297,7 +297,7 @@
       ],
       "visuals": [
         "0.0s On \"You\": Every card flips face down in one ripple and slides off the desk at once, like a breaker thrown. The lamp dips for a moment.",
-        "0.5s Bare cream dotted paper. In the middle sits one small sand-coloured wooden cube under a soft key from the left. A paper card pins itself to the top right: USERS: 1 · LATENCY: 35 ms · ● HEALTHY.",
+        "0.5s Bare cream dotted paper. In the middle sits one small sand-coloured clay cube under a soft key from the left. A paper card pins itself to the top right: USERS: 1 · LATENCY: 35 ms · ● HEALTHY.",
         "1.7s On \"invented\": Three of the vanished cards drift back faintly round the cube: Redis, Kafka, Kubernetes.",
         "8.2s On \"scar\": A short red marker line is drawn across each card like a stitched cut, and a small tag settles under it: DB MELTED, SITE FROZE, 3 AM SPIKE. Then the three cards fade."
       ],
@@ -311,7 +311,7 @@
         ],
         [
           0.507,
-          "Bare cream dotted paper. In the middle sits one small sand-coloured wooden cube under a soft key from the left. A paper card pins itself to the top right: USERS: 1 · LATENCY: 35 ms · ● HEALTHY.",
+          "Bare cream dotted paper. In the middle sits one small sand-coloured clay cube under a soft key from the left. A paper card pins itself to the top right: USERS: 1 · LATENCY: 35 ms · ● HEALTHY.",
           {
             "part": "p0202"
           }
@@ -420,7 +420,7 @@
         "4.0s On \"VibeLens\": A phone, drawn in black outline as in the style frame, slides in at the left of the desk and stands up. On its screen: VibeLens, a selfie of a smiling young woman (generated, not a real person), and three style chips: 90S ANIME, RETRO PIXEL, CYBERPUNK NOIR.",
         "8.2s On \"viral\": The HUD rolls 1 → 10. A faint dashed pencil line runs from the phone across the empty desk to the right edge.",
         "11.9s On \"unlock\": Along it, dotted pencil rectangles appear on the paper, empty plots waiting to be built, like sites on a city map.",
-        "17.7s On \"Let's\": The pan settles on the wooden cube."
+        "17.7s On \"Let's\": The pan settles on the clay cube."
       ],
       "beats": [
         [
@@ -453,7 +453,7 @@
         ],
         [
           17.738,
-          "On \"Let's\": The pan settles on the wooden cube.",
+          "On \"Let's\": The pan settles on the clay cube.",
           {
             "part": "p0304"
           }
@@ -1179,7 +1179,7 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Authentication\": A wooden gate with two arches slides onto the path just in front of the cube and locks into the desk with a click. Ink labels: WHO? on the first arch, ALLOWED? on the second.",
+        "0.0s On \"Authentication\": A clay gate with two arches slides onto the path just in front of the cube and locks into the desk with a click. Ink labels: WHO? on the first arch, ALLOWED? on the second.",
         "7.0s On \"who\": The first arch lights.",
         "9.8s On \"Continue\": On the phone a CONTINUE WITH GOOGLE button (the Google logo) fills, and a small OK stamp lands beside it.",
         "15.9s On \"Cookie\": Beside the gate: a numbered coat-check ticket on a string, with a dashed line running to the Postgres cylinder.",
@@ -1188,7 +1188,7 @@
       "beats": [
         [
           0,
-          "On \"Authentication\": A wooden gate with two arches slides onto the path just in front of the cube and locks into the desk with a click. Ink labels: WHO? on the first arch, ALLOWED? on the second.",
+          "On \"Authentication\": A clay gate with two arches slides onto the path just in front of the cube and locks into the desk with a click. Ink labels: WHO? on the first arch, ALLOWED? on the second.",
           {
             "part": "p1001"
           }
@@ -1879,14 +1879,14 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Think\": A small wooden café counter slides onto the front of the desk, split in two halves. The map behind softens out of focus.",
+        "0.0s On \"Think\": A small clay café counter slides onto the front of the desk, split in two halves. The map behind softens out of focus.",
         "2.0s On \"stand\": Left half, tinted faintly red: the register's light goes AWAY while a milk jug steams on the espresso machine by itself. A row of order slips waits at the register, each with a patience bar shrinking to red.",
         "5.4s On \"ticket\": Right half, tinted sage: the register prints a numbered mustard ticket, the ticket clips onto a rail, and the next slip is served at once (1 s). Behind, three espresso machines each pull a ticket off the rail and brew."
       ],
       "beats": [
         [
           0,
-          "On \"Think\": A small wooden café counter slides onto the front of the desk, split in two halves. The map behind softens out of focus.",
+          "On \"Think\": A small clay café counter slides onto the front of the desk, split in two halves. The map behind softens out of focus.",
           {
             "part": "p1701"
           }
@@ -1979,7 +1979,7 @@
       ],
       "visuals": [
         "0.0s On \"drops\": The café slides away. A bead from the phone reaches the cube; a small photo drops from the cube into the bucket.",
-        "6.9s On \"ticket\": A rounded wooden conveyor belt builds itself along the diagonal plot from the cube toward the far right, as in the style frame; ink label MESSAGE QUEUE. A mustard ticket slides out of the cube onto the belt: USER 402 · CYBERPUNK NOIR · PHOTO 99.",
+        "6.9s On \"ticket\": A rounded clay conveyor belt builds itself along the diagonal plot from the cube toward the far right, as in the style frame; ink label MESSAGE QUEUE. A mustard ticket slides out of the cube onto the belt: USER 402 · CYBERPUNK NOIR · PHOTO 99.",
         "15.3s On \"thirty\": A sage bead flies straight back to the phone, which shows \"Generating…\". A marker note by the phone: 30 ms. HUD: LATENCY: 32 ms, green."
       ],
       "beats": [
@@ -1992,7 +1992,7 @@
         ],
         [
           6.94,
-          "On \"ticket\": A rounded wooden conveyor belt builds itself along the diagonal plot from the cube toward the far right, as in the style frame; ink label MESSAGE QUEUE. A mustard ticket slides out of the cube onto the belt: USER 402 · CYBERPUNK NOIR · PHOTO 99.",
+          "On \"ticket\": A rounded clay conveyor belt builds itself along the diagonal plot from the cube toward the far right, as in the style frame; ink label MESSAGE QUEUE. A mustard ticket slides out of the cube onto the belt: USER 402 · CYBERPUNK NOIR · PHOTO 99.",
           {
             "part": "p1802"
           }
@@ -2313,7 +2313,7 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Redis\": On the front row between the cube and the cylinder, a small wooden stand with a pad of yellow sticky notes lands on its plot. Logo card: Redis. Ink label: REDIS CACHE.",
+        "0.0s On \"Redis\": On the front row between the cube and the cylinder, a small clay stand with a pad of yellow sticky notes lands on its plot. Logo card: Redis. Ink label: REDIS CACHE.",
         "3.7s On \"RAM\": Two tags side by side: DISK · 0.1 ms under the cylinder, RAM · 0.0001 ms under the pad.",
         "13.7s On \"first\": A slip from the cube goes to the pad first.",
         "18.6s On \"hit\": The pad has the answer: a sage bead bounces straight back to the phone. Tag: 0.3 ms. The cylinder stays still and cool.",
@@ -2323,7 +2323,7 @@
       "beats": [
         [
           0,
-          "On \"Redis\": On the front row between the cube and the cylinder, a small wooden stand with a pad of yellow sticky notes lands on its plot. Logo card: Redis. Ink label: REDIS CACHE.",
+          "On \"Redis\": On the front row between the cube and the cylinder, a small clay stand with a pad of yellow sticky notes lands on its plot. Logo card: Redis. Ink label: REDIS CACHE.",
           {
             "part": "p2101"
           }
@@ -2446,13 +2446,13 @@
         }
       ],
       "visuals": [
-        "0.0s On \"CDN\": On the back left plot, a small wooden dome lands: CDN, with logo cards Cloudflare and Amazon CloudFront. A thin ink line runs from it back to the bucket.",
+        "0.0s On \"CDN\": On the back left plot, a small clay dome lands: CDN, with logo cards Cloudflare and Amazon CloudFront. A thin ink line runs from it back to the bucket.",
         "7.7s On \"Tokyo\": A paper world map lies beside it with three pins: TOKYO, WARSAW, NEW YORK. A photo is fetched once from the bucket, copied to each pin; then the phones near each pin get it from the pin. Tags: 180 ms → 20 ms."
       ],
       "beats": [
         [
           0,
-          "On \"CDN\": On the back left plot, a small wooden dome lands: CDN, with logo cards Cloudflare and Amazon CloudFront. A thin ink line runs from it back to the bucket.",
+          "On \"CDN\": On the back left plot, a small clay dome lands: CDN, with logo cards Cloudflare and Amazon CloudFront. A thin ink line runs from it back to the bucket.",
           {
             "part": "p2201"
           }
@@ -2804,7 +2804,7 @@
       ],
       "visuals": [
         "0.0s On \"Embeddings\": Logo cards slide in at the front right edge: Qdrant, Pinecone, pgvector.",
-        "15.0s On \"embedding\": A wooden triangular prism lands beside the GPU workers: EMBEDDING MODEL. A finished cyberpunk portrait, as a taped polaroid, slides from a worker into the prism.",
+        "15.0s On \"embedding\": A clay triangular prism lands beside the GPU workers: EMBEDDING MODEL. A finished cyberpunk portrait, as a taped polaroid, slides from a worker into the prism.",
         "19.9s On \"numbers\": Out of the prism comes a printed column of numbers in brackets: 0.82, −0.14, 0.91, …",
         "28.7s On \"coordinates\": A wireframe corner of three grid walls rises on the desk, axes inked STYLE, ATMOSPHERE, VIBE, and a small note: + 765 MORE. The column of numbers rolls up into a single lilac clay ball and drops into its place inside the corner."
       ],
@@ -2818,7 +2818,7 @@
         ],
         [
           15,
-          "On \"embedding\": A wooden triangular prism lands beside the GPU workers: EMBEDDING MODEL. A finished cyberpunk portrait, as a taped polaroid, slides from a worker into the prism.",
+          "On \"embedding\": A clay triangular prism lands beside the GPU workers: EMBEDDING MODEL. A finished cyberpunk portrait, as a taped polaroid, slides from a worker into the prism.",
           {
             "part": "p2503"
           }
@@ -3065,14 +3065,14 @@
         }
       ],
       "visuals": [
-        "0.0s On \"pattern\": The wireframe corner folds down into a wooden hexagonal block on the front right plot with a lilac painted label: VECTOR DATABASE.",
+        "0.0s On \"pattern\": The wireframe corner folds down into a clay hexagonal block on the front right plot with a lilac painted label: VECTOR DATABASE.",
         "4.4s On \"truth\": Above the cylinder a row reads: owner alex · likes 1,204 · public ✓.",
         "10.6s On \"beside\": A GPU worker finishes a job and three lines fork out of it: a row to the cylinder, the file to the bucket, the vector to the hexagon. HUD: SEARCH: 18 ms, green."
       ],
       "beats": [
         [
           0,
-          "On \"pattern\": The wireframe corner folds down into a wooden hexagonal block on the front right plot with a lilac painted label: VECTOR DATABASE.",
+          "On \"pattern\": The wireframe corner folds down into a clay hexagonal block on the front right plot with a lilac painted label: VECTOR DATABASE.",
           {
             "part": "p2701"
           }
@@ -3110,7 +3110,7 @@
       ],
       "link": "And yet the app freezes again.",
       "keep": [
-        "The vector database is the wooden hexagon with the lilac label"
+        "The vector database is the clay hexagon with the lilac label"
       ],
       "thumb": 0.5,
       "voiceTiming": {
@@ -3391,7 +3391,7 @@
       "visuals": [
         "0.0s On \"horizontal\": The cracked tall cube shrinks back and splits into four identical cubes standing in a column on its plot, numbered 1 to 4.",
         "9.1s On \"types\": A bead tagged vibelens.app stops on the path in front of the four, with a pencil question mark.",
-        "15.4s On \"Reverse\": A wooden block shaped like a card shoe drops onto the plot between the phone and the gate, with a small padlock badge: LOAD BALANCER. Logo cards: NGINX, HAProxy.",
+        "15.4s On \"Reverse\": A clay block shaped like a card shoe drops onto the plot between the phone and the gate, with a small padlock badge: LOAD BALANCER. Logo cards: NGINX, HAProxy.",
         "22.0s On \"front\": The bead goes in through the load balancer."
       ],
       "beats": [
@@ -3411,7 +3411,7 @@
         ],
         [
           15.406,
-          "On \"Reverse\": A wooden block shaped like a card shoe drops onto the plot between the phone and the gate, with a small padlock badge: LOAD BALANCER. Logo cards: NGINX, HAProxy.",
+          "On \"Reverse\": A clay block shaped like a card shoe drops onto the plot between the phone and the gate, with a small padlock badge: LOAD BALANCER. Logo cards: NGINX, HAProxy.",
           {
             "part": "p3003"
           }
@@ -4181,7 +4181,7 @@
         "0.0s On \"hundred\": A hundred pencil ghosts of GPU workers sketch themselves in a grid behind the two real ones, a bill tag beside them: $72,000 / DAY.",
         "9.5s On \"bankrupt\": The tag gets a red cross; the ghosts are rubbed out.",
         "11.4s On \"heal\": Three small cards line up: HEAL, SCALE UP, SCALE DOWN.",
-        "22.9s On \"Orchestration\": A large pale board slides under the whole compute zone, lifting it like a tray: CLOUD PROVIDER, logo cards AWS, Google Cloud, Azure. At the back centre a wooden control tower rises with the Kubernetes helm on top."
+        "22.9s On \"Orchestration\": A large pale board slides under the whole compute zone, lifting it like a tray: CLOUD PROVIDER, logo cards AWS, Google Cloud, Azure. At the back centre a clay control tower rises with the Kubernetes helm on top."
       ],
       "beats": [
         [
@@ -4207,7 +4207,7 @@
         ],
         [
           22.85,
-          "On \"Orchestration\": A large pale board slides under the whole compute zone, lifting it like a tray: CLOUD PROVIDER, logo cards AWS, Google Cloud, Azure. At the back centre a wooden control tower rises with the Kubernetes helm on top.",
+          "On \"Orchestration\": A large pale board slides under the whole compute zone, lifting it like a tray: CLOUD PROVIDER, logo cards AWS, Google Cloud, Azure. At the back centre a clay control tower rises with the Kubernetes helm on top.",
           {
             "part": "p3704"
           }
@@ -4673,7 +4673,7 @@
         }
       ],
       "visuals": [
-        "0.0s On \"Pipelines\": Along the back plot a second wooden belt builds itself, feeding the cloud tray, with four stations: GIT PUSH, TESTS, BUILD IMAGE, DEPLOY. Logo cards: GitHub Actions, GitLab, Jenkins.",
+        "0.0s On \"Pipelines\": Along the back plot a second clay belt builds itself, feeding the cloud tray, with four stations: GIT PUSH, TESTS, BUILD IMAGE, DEPLOY. Logo cards: GitHub Actions, GitLab, Jenkins.",
         "10.4s On \"pushes\": A commit card drops onto the belt at GIT PUSH.",
         "18.4s On \"runs\": At TESTS a row of small lamps lights green one by one; at BUILD IMAGE a cobalt box seals.",
         "27.3s On \"fails\": A second commit, carrying the prompt = None line, reaches TESTS: one lamp turns red, the belt stops, and the card tips into a chute at the side."
@@ -4681,7 +4681,7 @@
       "beats": [
         [
           0,
-          "On \"Pipelines\": Along the back plot a second wooden belt builds itself, feeding the cloud tray, with four stations: GIT PUSH, TESTS, BUILD IMAGE, DEPLOY. Logo cards: GitHub Actions, GitLab, Jenkins.",
+          "On \"Pipelines\": Along the back plot a second clay belt builds itself, feeding the cloud tray, with four stations: GIT PUSH, TESTS, BUILD IMAGE, DEPLOY. Logo cards: GitHub Actions, GitLab, Jenkins.",
           {
             "part": "p4101"
           }
@@ -5489,7 +5489,7 @@
     {
       "id": "api",
       "name": "API server(s)",
-      "means": "a sand-coloured wooden cube, one at first, with eight thread slots behind its front face; later four identical cubes in a column, numbered 1–4; later in cobalt container shells with version labels"
+      "means": "a sand-coloured clay cube, one at first, with eight thread slots behind its front face; later four identical cubes in a column, numbered 1–4; later in cobalt container shells with version labels"
     },
     {
       "id": "ai-model",
@@ -5509,7 +5509,7 @@
     {
       "id": "gate",
       "name": "The gate",
-      "means": "a wooden gate with two arches on the path in front of the API servers: WHO? (authentication) and ALLOWED? (authorization), with a 5 / HOUR dial gauge (rate limiter)"
+      "means": "a clay gate with two arches on the path in front of the API servers: WHO? (authentication) and ALLOWED? (authorization), with a 5 / HOUR dial gauge (rate limiter)"
     },
     {
       "id": "wristband",
@@ -5519,22 +5519,22 @@
     {
       "id": "queue",
       "name": "Message queue",
-      "means": "a rounded wooden conveyor belt running diagonally from the API servers to the GPU workers, as in the style frame"
+      "means": "a rounded clay conveyor belt running diagonally from the API servers to the GPU workers, as in the style frame"
     },
     {
       "id": "redis",
       "name": "Redis cache",
-      "means": "a small wooden stand holding a pad of yellow sticky notes, on the front row between the API servers and Postgres; each note can carry a ring timer (TTL)"
+      "means": "a small clay stand holding a pad of yellow sticky notes, on the front row between the API servers and Postgres; each note can carry a ring timer (TTL)"
     },
     {
       "id": "cdn",
       "name": "CDN",
-      "means": "a small wooden dome at the back left with a paper world map and three pins: Tokyo, Warsaw, New York"
+      "means": "a small clay dome at the back left with a paper world map and three pins: Tokyo, Warsaw, New York"
     },
     {
       "id": "prism",
       "name": "Embedding model",
-      "means": "a wooden triangular prism on the front right (as in style-vector.png): a picture or phrase goes in, a bracketed column of numbers comes out"
+      "means": "a clay triangular prism on the front right (as in style-vector.png): a picture or phrase goes in, a bracketed column of numbers comes out"
     },
     {
       "id": "meaning-map",
@@ -5544,12 +5544,12 @@
     {
       "id": "vector-db",
       "name": "Vector database",
-      "means": "a wooden hexagonal block with a lilac painted label on the front right, beside the bucket"
+      "means": "a clay hexagonal block with a lilac painted label on the front right, beside the bucket"
     },
     {
       "id": "load-balancer",
       "name": "Load balancer",
-      "means": "a wooden block shaped like a card shoe with a padlock badge, on the path between the phone and the gate; deals beads into one lane per server"
+      "means": "a clay block shaped like a card shoe with a padlock badge, on the path between the phone and the gate; deals beads into one lane per server"
     },
     {
       "id": "laptops",
@@ -5569,12 +5569,12 @@
     {
       "id": "tower",
       "name": "Kubernetes tower",
-      "means": "a wooden control tower at the back centre with the Kubernetes helm on top and a pinned rulebook card; it acts by cobalt beams"
+      "means": "a clay control tower at the back centre with the Kubernetes helm on top and a pinned rulebook card; it acts by cobalt beams"
     },
     {
       "id": "cicd",
       "name": "CI/CD belt",
-      "means": "a second wooden belt along the back of the desk feeding the cloud tray, with four stations: GIT PUSH, TESTS (a row of small lamps), BUILD IMAGE, DEPLOY; a chute at the side for rejected commits"
+      "means": "a second clay belt along the back of the desk feeding the cloud tray, with four stations: GIT PUSH, TESTS (a row of small lamps), BUILD IMAGE, DEPLOY; a chute at the side for rejected commits"
     },
     {
       "id": "panels",
@@ -5605,7 +5605,7 @@
     "heroShots": [
       {
         "title": "The roadmap trap",
-        "text": "roadmap-wall → you-dont: fifty logo cards crowding the frame, then one ripple and a bare desk with one wooden cube."
+        "text": "roadmap-wall → you-dont: fifty logo cards crowding the frame, then one ripple and a bare desk with one clay cube."
       },
       {
         "title": "The thirty-millisecond reply",
@@ -5648,7 +5648,7 @@
       "Four API servers from the scale chapter on; two GPU workers until Kubernetes, four after 06:00."
     ],
     "openQuestions": [
-      "LOOK: the production bible asks for a dark slate canvas with neon packets; the two style frames are cream paper with clay and wood blocks. This plan follows the style frames and keeps the bible's colour meanings, packet shapes and persistent map.",
+      "LOOK: the production bible asks for a dark slate canvas with neon packets; the two style frames are cream paper with clay blocks. This plan follows the style frames and keeps the bible's colour meanings, packet shapes and persistent map.",
       "HOST A-ROLL: the bible has the host on camera in seven places (0B, 1C, 4C, 6C, 8C, 11B and the end CTA). The studio has no host footage, so every A-roll line is played over the desk instead.",
       "NARRATION CHANGES (word for word otherwise): \"five identical copies\"/\"which of the five servers\" → four (the bible's map has four); \"Server #1, Server #5\" → server one, server four; \"standardized in the 1950s\" → \"arrived in the nineteen-fifties\" (McLean's first container ship was 1956; ISO sizes came in the late 1960s); \"orders placed after Tuesday\" → \"photos posted after Tuesday\"; \"pastel oil paintings\" → \"pastel watercolors\" (the style frame's cluster); \"(like Prometheus visualized in Grafana)\" moved into the sentence.",
       "MAP LAYOUT: the bible's five columns are adapted to the style frames, which put Postgres and object storage on the front row below the API and queue, and the vector database at the front right. Same rule: nothing is ever rearranged.",
@@ -5674,7 +5674,7 @@
       "text": "If you have ever searched \"how to learn backend development,\" you have probably seen a chart that looks like this. Fifty logos. Twenty categories. You don't. None of these tools were invented to make roadmaps look intimidating. Every single one of them is a scar from a specific outage."
     },
     "notes": [
-      "THE LOOK: the creator's two style frames (docs/ai-app-million-users/style-queue.png and style-vector.png): cream dotted paper, sand wooden blocks, a terracotta clay cylinder, a concrete bucket, black GPU cubes with chips, a wooden conveyor of mustard tickets, a wooden prism and hexagon, clay ball clusters with taped polaroids, handwritten ink notes with curved arrows, a pinned paper HUD card. Not the dark slate of the written bible.",
+      "THE LOOK: the creator's two style frames (docs/ai-app-million-users/style-queue.png and style-vector.png): cream dotted paper, sand clay blocks, a terracotta clay cylinder, a concrete bucket, black GPU cubes with chips, a clay conveyor of mustard tickets, a clay prism and hexagon, clay ball clusters with taped polaroids, handwritten ink notes with curved arrows, a pinned paper HUD card. Not the dark slate of the written bible.",
       "ONE DESK, ONE MAP THAT ONLY GROWS: every tool lands on its own fixed plot; nothing already there is moved. The camera travels and pushes; it never cuts.",
       "PACKET LANGUAGE: teal round beads are live requests, mustard rectangular tickets are queued jobs, lilac is the AI layer, cobalt is containers and DevOps, sage is healthy, red marker is a fault.",
       "THE HUD: a pinned paper card at the top right with USERS, one changing metric and STATUS. It is the only frame-fixed thing.",
@@ -6903,6 +6903,95 @@
         "how": "upload",
         "at": 1795070276424
       }
+    },
+    {
+      "id": "vibelens-photo",
+      "name": "vibelens photo",
+      "kind": "photo",
+      "description": "The photo VibeLens restyles on the phone: a happy dog portrait, phone-camera look (generated; no person)",
+      "scenes": [
+        "vibelens"
+      ],
+      "format": "jpg",
+      "query": "vibelens photo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795105203905,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-894872",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-photo-gen-mwnrdit9-894872.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-photo-gen-mwnrdit9-894872.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 894872",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "id": "gen-894873",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-photo-gen-mwnrdit9-894873.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-photo-gen-mwnrdit9-894873.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 894873",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "id": "gen-894874",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-photo-gen-mwnrdit9-894874.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-photo-gen-mwnrdit9-894874.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 894874",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        }
+      ],
+      "searched": 1795105347462,
+      "gen": {
+        "kind": "photo",
+        "prompt": "a happy corgi dog looking at the camera, close portrait taken on a phone, soft daylight, simple warm indoor background, natural colours, sharp focus",
+        "size": [
+          768,
+          1024
+        ],
+        "cut": false,
+        "seeds": [
+          894872,
+          894873,
+          894874
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1795105347462
+      },
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-photo-mwnrditn.png",
+        "mime": "image/png",
+        "width": 768,
+        "height": 1024,
+        "bytes": 1327828,
+        "how": "generated",
+        "at": 1795105347469,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 894872",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      }
     }
+  ],
+  "assetFolders": [
+    "Generated"
   ]
 }
