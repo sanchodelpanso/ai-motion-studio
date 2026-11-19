@@ -11,7 +11,7 @@ import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
 import { cameraCuts, cutPlaying, opening, throughCut, type CameraCut } from './camcuts.ts';
 import { compileComponents, paintFlat } from './flat.ts';
-import { Renderer3D, compile3D, onModelLanded } from './render3d.ts';
+import { Renderer3D, compile3D, onModelLanded, type Compiled3D } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
 import type { ComponentDef, LookPatch, MotionPart, Sequence } from './types.ts';
 import { lookPatchSource } from './source3d.ts';
@@ -76,9 +76,10 @@ export function setLookTrial(board: string, patch: LookPatch | null) {
   const had = boards.get(board);
   if (!had || had === 'loading') return;
   // each 3D take compiled again with it (its world is built anew when next drawn); 2D takes have no light to turn
+  const worlds: Worlds = new Map();
   for (const [id, sc] of had.scenes) {
     if (sc.played.seq.dim !== '3d') continue;
-    try { const next = motionScene3d(sc.played, board); sc.release?.(); had.scenes.set(id, next); }
+    try { const next = motionScene3d(sc.played, board, worlds); sc.release?.(); had.scenes.set(id, next); }
     catch (e) { console.warn(`[motion graph] ${sc.played.key} does not compile with the look tried: ${(e as Error).message}`); }
   }
   generation++;
@@ -86,8 +87,8 @@ export function setLookTrial(board: string, patch: LookPatch | null) {
 }
 
 /** A take as a scene the players draw: each frame is its graph evaluated at that second on the voice. */
-export function motionScene(p: PlayedScene, board?: string): MotionScene {
-  if (p.seq.dim === '3d') return motionScene3d(p, board);
+export function motionScene(p: PlayedScene, board?: string, worlds?: Worlds): MotionScene {
+  if (p.seq.dim === '3d') return motionScene3d(p, board, worlds);
   const made = compileComponents(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
   let now = { seq: p.seq, timing };
   const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), made, {
@@ -108,34 +109,70 @@ export function motionScene(p: PlayedScene, board?: string): MotionScene {
   };
 }
 
-/** The 3D worlds built and drawn lately, the most recent last; past MAX_WORLDS, the oldest lets its WebGL context go. */
-const LIVE_WORLDS: { release(): void }[] = [];
-const MAX_WORLDS = 6;
+/**
+ * The 3D worlds built and drawn lately, the most recent last; past MAX_WORLDS, the oldest lets its WebGL context go.
+ * Three: the scene playing, the one before it (drawn through a transition), and one more for a step back. A world keeps
+ * its prints' canvases (a v3 chapter ~360 of them, up to 400 × 4096), and with six kept every new world's first frame
+ * spent most of its time collecting garbage, 2.7 s by the last chapter against 0.35 s with three (2026-11-19).
+ */
+const LIVE_WORLDS: World[] = [];
+const MAX_WORLDS = 3;
+
+/**
+ * A take's 3D world, shared by every scene that plays the take (the scenes of a span): built when first drawn, and let
+ * go when other worlds have been drawn since (a browser keeps only about 16 WebGL contexts, and a video of many 3D
+ * scenes would lose its first worlds to its last).
+ *
+ * Let go, its compiled look goes too, and is compiled again when the world is next built. The look's code keeps what
+ * it last drew in its own state (its sun, so the whole scene, its passes' targets), and each scene used to keep its own
+ * compiled look for as long as the board was loaded: every world a playback had built stayed with every mesh and print
+ * canvas in it (2026-11-19, the v3 board: 24 worlds held while 2 drew, 4,300 canvases, the page 94% in GC), so each
+ * scene change took longer than the one before. One world a take also means a scene change inside a span builds nothing.
+ */
+class World {
+  private r: Renderer3D | null = null;
+  constructor(private readonly source: string, private readonly frame: [number, number], private compiled: Compiled3D | null) {}
+  /** Its renderer, built if it is not, and marked as drawn last. */
+  get(): Renderer3D {
+    if (!this.r) {
+      const glc = document.createElement('canvas'); [glc.width, glc.height] = this.frame;
+      this.r = new Renderer3D(glc, this.compiled ??= compile3D(this.source), this.frame);
+    }
+    // (not in the list yet is -1, as is the last place of an empty list: until 2026-11-19 the first world was never put
+    // in, nor any after it, so none was ever let go)
+    const i = LIVE_WORLDS.indexOf(this);
+    if (i < 0 || i !== LIVE_WORLDS.length - 1) {
+      if (i >= 0) LIVE_WORLDS.splice(i, 1);
+      LIVE_WORLDS.push(this);
+      while (LIVE_WORLDS.length > MAX_WORLDS) LIVE_WORLDS.shift()!.release();
+    }
+    return this.r;
+  }
+  /** Its renderer if it is built. */
+  peek() { return this.r; }
+  release() {
+    const i = LIVE_WORLDS.indexOf(this);
+    if (i >= 0) LIVE_WORLDS.splice(i, 1);
+    this.compiled = null;
+    if (!this.r) return;
+    this.r.dispose(); this.r.renderer.forceContextLoss(); this.r = null;
+  }
+}
+/** The worlds of one fetch (or one look tried) by take and source: what its scenes of one take share. */
+type Worlds = Map<string, World>;
 
 /**
  * A 3D take as a scene the players draw (MG-19): its world built and drawn by Three.js on a canvas of its own, which
- * each frame is laid into the player's frame, its labels over it, opening on its transition in (opening).
+ * each frame is laid into the player's frame, its labels over it, opening on its transition in (opening). The scenes of
+ * one take given the same `worlds` draw in one world.
  */
-function motionScene3d(p: PlayedScene, board?: string): MotionScene {
-  const compiled = compile3D(tried(board, p.source)), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
-  const frame: [number, number] = p.frame ?? [1600, 900];
-  // Its world is built when it is first drawn, and let go when other worlds have been drawn since: a browser keeps
-  // only about 16 WebGL contexts, and a video of many 3D scenes would lose its first worlds to its last.
-  let r: Renderer3D | null = null;
-  const live = { release: () => { if (!r) return; r.dispose(); r.renderer.forceContextLoss(); r = null; } };
-  const world = () => {
-    if (!r) {
-      const glc = document.createElement('canvas'); [glc.width, glc.height] = frame;
-      r = new Renderer3D(glc, compiled, frame);
-    }
-    const i = LIVE_WORLDS.indexOf(live);
-    if (i !== LIVE_WORLDS.length - 1) {
-      if (i >= 0) LIVE_WORLDS.splice(i, 1);
-      LIVE_WORLDS.push(live);
-      while (LIVE_WORLDS.length > MAX_WORLDS) LIVE_WORLDS.shift()!.release();
-    }
-    return r;
-  };
+function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map()): MotionScene {
+  const source = tried(board, p.source), frame: [number, number] = p.frame ?? [1600, 900], wkey = `${p.key}|${frame.join('x')}\n${source}`;
+  let shared = worlds.get(wkey);
+  // compiled at once, so a take that does not compile plays as before
+  if (!shared) { shared = new World(source, frame, compile3D(source)); worlds.set(wkey, shared); }
+  const timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
+  const held3d = shared, world = () => held3d.get();
   let now = { seq: p.seq, timing }, last: ReturnType<typeof evaluate> | null = null;
   // (a scene of a span draws the shot from where it has got to: s seconds into the scene is off + s into the take)
   const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world().draw(c, last); };
@@ -162,11 +199,11 @@ function motionScene3d(p: PlayedScene, board?: string): MotionScene {
       opening(c, p.transition, s, prev ?? null, k => paint(k, s), ground(), frame);
     },
     draw: (c, s) => paint(c, s),
-    nodes: () => (last && r ? r.nodes(last) : []),
+    nodes: () => { const r = held3d.peek(); return last && r ? r.nodes(last) : []; },
     world,
     background: () => {},
     palette: {},
-    release: () => { const i = LIVE_WORLDS.indexOf(live); if (i >= 0) LIVE_WORLDS.splice(i, 1); live.release(); },
+    release: () => held3d.release(),
   };
 }
 
@@ -190,8 +227,9 @@ async function fetchPlayback(board: string, since: number) {
   try {
     const res = await fetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`);
     const body = res.ok ? await res.json() as { scenes: PlayedScene[] } : { scenes: [] };
+    const worlds: Worlds = new Map();
     for (const p of body.scenes) {
-      try { scenes.set(p.scene, motionScene(p, board)); } catch (e) { console.warn(`[motion graph] ${p.key} does not compile: ${(e as Error).message}`); }
+      try { scenes.set(p.scene, motionScene(p, board, worlds)); } catch (e) { console.warn(`[motion graph] ${p.key} does not compile: ${(e as Error).message}`); }
     }
   } catch { /* no API here: the scenes play as before */ }
   const before = boards.get(board);
