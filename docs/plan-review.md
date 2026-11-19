@@ -26,6 +26,23 @@ The creator's standing faults weigh most:
 - leftovers from the explanation about 10 s back that compete with the present one;
 - parts from other parts of the video showing beside the subject.
 
+## Who reviews, and the merge (the creator's pick, 2026-11-19)
+
+All four reviewers run on **Sonnet** (agent model `sonnet`), on the plan, before any code. In the test on scene 2's
+plan v2, Sonnet's Teacher filed the same top two faults as Opus's (the bare cube, the meaningless HUD) and added
+layout and legibility points. It missed what Opus's Teacher caught: a shudder acting out a denied word, and a "DB"
+abbreviation. The guides now carry the first of these (Motion: "Moves that say the wrong thing").
+
+Then a **Sonnet merger** reads the four answers and writes one list:
+- **at most 8 items.** Faults that share one fix are one item. The test's uncapped merge turned 12 comments into 14;
+- each item says who raised it, and who only saw it in a picture pass;
+- conflicts are marked, with both options and a pick (meaning wins over polish);
+- **no fix may act out a word the voice denies or negates.** The test's merge kept a bigger shudder on
+  "intimidating" in a line that denies it;
+- the plan's own contradictions (two sizes for one part) are listed.
+
+The list goes into the plan as its next version. Art and Staging judge pixels again on the first frames.
+
 ## The plan's own form
 
 The "What moves" column describes only what is visible. Meanings go in a separate column ("Meant as"). Every object
