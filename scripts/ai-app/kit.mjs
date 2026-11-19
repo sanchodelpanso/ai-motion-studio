@@ -60,7 +60,7 @@ export const TYPES = {
   },
   mark: {
     about: 'A mark on the desk paper: a red ink starburst (a crash) or a sage disc with a white tick (saved).', size: [150, 150],
-    params: { kind: text('burst', 'burst | tick | stitch'), size: num(150, 'mm across') },
+    params: { kind: text('burst', 'burst | tick | stitch'), size: num(150, 'mm across'), col: text('', 'the burst\'s fill'), text: text('', 'words in the burst'), stand: num(0, 'degrees tipped up; 0 lies flat') },
     channels: { k: num(0, '0 → 1') },
   },
   chipblock: {

@@ -60,6 +60,7 @@ export function build(X, { LG }) {
   holdToFrame(X, 'title2', 24.3, L, { wf: .2, w: 420, aspect: 64 / 420, mx: .025, my: .05, left: true });
   node({ id: 'hud2', type: 'hud', about: 'The pinned card: USERS: ? | / STATUS: YOU DON\'T.', at: { a: 0 }, params: { texts: ['USERS: ? |', 'STATUS: YOU DON\'T'], w: 400, d: 100, px: 24 } });
   key('hud2', 'rows', 0, 2);
+  for (const id of ['hud2', 'title2']) { key(id, 'at.a', L, 1); key(id, 'at.a', L + .01, 0); }
   holdToFrame(X, 'hud2', 24.3, L, { wf: .21, w: 432, aspect: 132 / 432, mx: .02, my: .03 });
   // ── beat 4: three puffy tiles drop into the row on "tools", their names under them, the dotted line ──
   const ROW = [['redis', -220, 'DB MELTED'], ['kafka', 60, 'SITE FROZE'], ['kubernetes', 340, 'SERVER DIED\nAT 3 AM']];

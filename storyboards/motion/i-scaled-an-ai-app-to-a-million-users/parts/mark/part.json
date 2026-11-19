@@ -4,7 +4,10 @@
  "size": [150,150],
  "params": {
   "kind": {"kind":"text","default":"burst","about":"burst | tick | stitch"},
-  "size": {"kind":"number","default":150,"about":"mm across"}
+  "size": {"kind":"number","default":150,"about":"mm across"},
+  "col": {"kind":"text","default":"","about":"the burst's fill"},
+  "text": {"kind":"text","default":"","about":"words in the burst"},
+  "stand": {"kind":"number","default":0,"about":"degrees tipped up; 0 lies flat"}
  },
  "channels": {"k":{"kind":"number","default":0,"about":"0 → 1"}},
  "code": {"file":"parts/mark/mark.js"},
