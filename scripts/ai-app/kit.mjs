@@ -30,7 +30,7 @@ export const TYPES = {
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
-    params: { texts: list([], 'the card\'s own lines'), model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
+    params: { desk: num(0, '1: a bent paper note lying on the desk, pinned, lit (placed by the take, not held)'), texts: list([], 'the card\'s own lines'), model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
     channels: { rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
   },
   outage: {
@@ -115,7 +115,7 @@ export const TYPES = {
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
-    params: { under: text('', 'a marker underline colour (and a status dot at its end)'), text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
+    params: { slant: num(0, 'letters leaned like an italic (a skew)'), under: text('', 'a marker underline colour (and a status dot at its end)'), text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
     channels: { typed: num(1, '0 → 1'), under: num(0, 'the marker underline drawn, 0 → 1 (params.under)'), ok: num(0, 'the status dot red → sage, 0 → 1') },
   },
   ink: {

@@ -36,6 +36,23 @@ function build(p) {
       COL.reveal(c, [pts], k, (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .035), col: COL.red }));
     }
   };
+  // (the creator's comments, 2026-11-19: "where is text cutout, why fields and buttons not like layered paper; submit
+  // button green paper with cutout text", "remove outline", "paper borders closer to this") the login form as layered
+  // card stock (style-rules.md §8): a darker base card; a cream top sheet with the fields as windows cut through it and
+  // LOGIN PAGE cut out of it; a green paper button laid on top, its label cut out. Only the ring is drawn, on top.
+  if (sketch === 'login') {
+    const o = new THREE.Group(), BT = 1.4, TT = 1.1, GT = 1.0, lift = .5;
+    const base = COL.cardStock(W, D, BT, '#a99f8d'); base.position.y = lift; o.add(DS.named(base, 'login-base'));
+    const fw = W * .7, fd = D * .12, title = 'LOGIN PAGE', tz = -D * .3, f1 = -D * .08, f2 = D * .1, bz = D * .3, bw = W * .4, bd = D * .15;
+    const top = COL.cutSheet(W, D, TT, '#f3eee4', { holes: [[0, f1, fw, fd, 1.2], [0, f2, fw, fd, 1.2]], cut: (c, w, d) => { const px = Math.min(d * .1, w * .75 / Math.max(1, DS.textWidth(title, 1, { font: 'inter', face: 'strong' }))); DS.text(c, title, w / 2, d / 2 + tz, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
+    top.position.y = lift + BT; o.add(DS.named(top, 'login-sheet'));
+    const label = 'SUBMIT', btn = COL.cutSheet(bw, bd, GT, '#8fa77f', { r: 1.6, edge: .78, cut: (c, w, d) => { const px = Math.min(d * .5, w * .7 / Math.max(1, DS.textWidth(label, 1, { font: 'inter', face: 'strong' }))); DS.text(c, label, w / 2, d / 2, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
+    btn.position.set(0, lift + BT + TT, bz); o.add(DS.named(btn, 'login-button'));
+    const ring = DS.print(W * 1.12, D * 1.16, (c, w, h, s) => { c.clearRect(0, 0, w, h); const k = s?.ring ?? 0; if (k <= 0) return; const pts = Array.from({ length: 30 }, (_, i) => { const a = -2.2 + i / 29 * 6.9; return [w / 2 + Math.cos(a) * w * .47 * (1 + .03 * Math.sin(i * 1.7)), h / 2 + Math.sin(a) * h * .46 * (1 + .03 * Math.cos(i * 1.3))]; }); COL.reveal(c, [pts], k, (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .03), col: COL.red })); }, { ppu: 6, lit: false, y: lift + BT + TT + GT + .3, state: { ring: 0 } });
+    o.add(DS.named(ring, 'login-ring'));
+    o.userData.k = { print: ring, id };
+    return o;
+  }
   const piece = VOX.piece(W, D, draw, { color: P.card, ppu: 7, t: .7, lift: Number(p.lift) || .4, state: { ready: DS.ready(id), ring: 0, scar: 0 } });
   piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; });
   const o = new THREE.Group(); o.add(DS.named(piece, 'toolcard'));

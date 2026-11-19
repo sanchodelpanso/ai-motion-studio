@@ -7115,8 +7115,68 @@
         "end": 12.292,
         "text": "losen some arrows so its not that messy\n[Area: x 37–46%, y 34–50% of the frame; frame 294 at 24 fps; covers toolcard \"login\"; take open@desk]",
         "at": 1795122249643
+      },
+      {
+        "id": "mwo2vym0golz",
+        "n": 3,
+        "start": 22.667,
+        "end": 22.708,
+        "text": "where is text cutout, why fields and buttons not like layered paper\n\nsubmit button green paper like with cutout text\n[Area: x 29–71%, y 28–72% of the frame; frame 544 at 24 fps; covers toolcard \"login\"; take open@desk]",
+        "at": 1795124683512
+      },
+      {
+        "id": "mwo2z1bqhczh",
+        "n": 4,
+        "start": 22.667,
+        "end": 22.708,
+        "text": "paper borders should be closer to this\n[Area: x 24–32%, y 27–74% of the frame; frame 544 at 24 fps; covers toolcard \"login\"; take open@desk]",
+        "image": "refs/image-1795124825949.png",
+        "images": [
+          "refs/image-1795124825949.png"
+        ],
+        "at": 1795124826998
+      },
+      {
+        "id": "mwo2zcyeld4y",
+        "n": 5,
+        "start": 22.667,
+        "end": 22.708,
+        "text": "remove outline\n[Area: x 35–70%, y 26–73% of the frame; frame 544 at 24 fps; covers toolcard \"login\"; take open@desk]",
+        "at": 1795124842070
+      },
+      {
+        "id": "mwo2zqb2s9wl",
+        "n": 6,
+        "start": 23.083,
+        "end": 23.125,
+        "text": "moves u p too early\n[Area: x 31–65%, y 15–61% of the frame; frame 554 at 24 fps; covers toolcard \"login\", ink \"sweep-1\"; take open@desk]",
+        "at": 1795124859374
+      },
+      {
+        "id": "mwo323pgkgpf",
+        "n": 7,
+        "start": 27.417,
+        "end": 27.458,
+        "text": "text shoudl be on baground paper layer, and use font like this\n[Area: x 12–32%, y 31–49% of the frame; frame 658 at 24 fps; covers note \"fail-redis\"; take open@desk]",
+        "image": "refs/image-1795124962561.png",
+        "images": [
+          "refs/image-1795124962561.png"
+        ],
+        "at": 1795124970052
+      },
+      {
+        "id": "mwo34fhnq5gg",
+        "n": 8,
+        "start": 27.417,
+        "end": 27.458,
+        "text": "note like this in plane of bg with perspective, and bent a bit with pin, use same font like an old print machine color\n[Area: x 77–99%, y 1–24% of the frame; frame 658 at 24 fps; covers hud \"hud2\"; take open@desk]",
+        "image": "refs/image-1795125057411.png",
+        "images": [
+          "refs/image-1795125057411.png"
+        ],
+        "at": 1795125078635
       }
     ],
-    "lastNote": 2
+    "lastNote": 8
   }
 }

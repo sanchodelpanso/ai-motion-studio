@@ -517,6 +517,42 @@ COL.boxUV = (geo) => {
 };
 // a lathe's own UVs (round, along the profile) put in real size
 COL.latheUV = (geo, r, len) => { const a = geo.attributes.uv; for (let i = 0; i < a.count; i++) a.setXY(i, a.getX(i) * 6.283 * r / COL.PRESS_MM, a.getY(i) * len / COL.PRESS_MM); a.needsUpdate = true; return geo; };
+// ── paper pieces (style-rules.md §8; the creator 2026-11-19: "cut out", "layered paper", "text on a button cut out",
+// "remove outline", "paper borders closer to this", and normal maps so paper looks real) ──
+// The paper's surface: a seamless normal map (blender/models/ai-clay/make_paper.py: fibres, tooth, a faint cockle) in
+// tiles of COL.PAPER_MM on UVs in mm; each material its own copy of the texture (its own repeat).
+COL.PAPER_MM = 80;
+COL.paperMat = (col, o = {}) => {
+  const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(col), roughness: o.rough ?? .93, metalness: 0, envMapIntensity: .55 });
+  if (o.emissive) { m.emissive = new THREE.Color(col); m.emissiveIntensity = o.emissive; }
+  const rep = o.repeat ?? [1 / COL.PAPER_MM, 1 / COL.PAPER_MM], s = o.normal ?? .3;
+  MODELS.texture('/scenes/models/ai-paper-normal.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(rep[0], rep[1]); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(s, s); m.needsUpdate = true; });
+  return m;
+};
+// a shade of a paper colour for its cut edges
+COL.edgeOf = (col, k = .84) => new THREE.Color(col).multiplyScalar(k);
+// card stock: w × d (mm), t thick, its foot on y = 0; square-cut, the cut edges a shade darker, no outline
+COL.cardStock = (w, d, t, col, o = {}) => {
+  const g = new THREE.BoxGeometry(w, t, d); g.translate(0, t / 2, 0);
+  const top = COL.paperMat(col, { repeat: [w / COL.PAPER_MM, d / COL.PAPER_MM], ...o }), side = new THREE.MeshStandardMaterial({ color: COL.edgeOf(col, o.edge ?? .84), roughness: .95, metalness: 0 });
+  const m = new THREE.Mesh(g, [side, side, top, side, side, side]); m.castShadow = true; m.receiveShadow = true; return m;
+};
+// a sheet with real holes: w × d × t (mm), foot on y = 0. o.holes: [[x, z, w, d, r]] windows cut through (fields);
+// o.cut(c, w, d): what to cut out of it drawn in black on its own canvas (letters), (0, 0) its far-left corner, mm
+COL.cutSheet = (w, d, t, col, o = {}) => {
+  const rr = (s, x, y, ww, hh, r) => { r = Math.min(r, ww / 2, hh / 2); s.moveTo(x + r, y); s.lineTo(x + ww - r, y); s.quadraticCurveTo(x + ww, y, x + ww, y + r); s.lineTo(x + ww, y + hh - r); s.quadraticCurveTo(x + ww, y + hh, x + ww - r, y + hh); s.lineTo(x + r, y + hh); s.quadraticCurveTo(x, y + hh, x, y + hh - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); };
+  const shape = new THREE.Shape(); rr(shape, -w / 2, -d / 2, w, d, o.r ?? 0);
+  for (const [x, z, hw, hd, r] of o.holes ?? []) { const h = new THREE.Path(); rr(h, x - hw / 2, -z - hd / 2, hw, hd, r ?? 1.2); shape.holes.push(h); }
+  const g = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, curveSegments: 6 }); g.rotateX(-Math.PI / 2);
+  const cap = COL.paperMat(col, o), side = new THREE.MeshStandardMaterial({ color: COL.edgeOf(col, o.edge ?? .82), roughness: .95, metalness: 0 });
+  if (o.cut) {
+    const k = 12, cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(d * k);
+    const c = cv.getContext('2d'); c.scale(k, k); c.fillStyle = '#fff'; c.fillRect(0, 0, w, d); o.cut(c, w, d);
+    const a = new THREE.CanvasTexture(cv); a.colorSpace = THREE.NoColorSpace; a.repeat.set(1 / w, 1 / d); a.offset.set(.5, .5); a.needsUpdate = true;
+    cap.alphaMap = a; cap.alphaTest = .5; cap.side = THREE.DoubleSide;
+  }
+  const m = new THREE.Mesh(g, [cap, side]); m.castShadow = true; m.receiveShadow = true; return m;
+};
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {
   const n = o.seg ?? 22, g = new THREE.BoxGeometry(w, h, d, n, Math.max(6, Math.round(n * h / Math.max(w, d))), n), p = g.attributes.position;

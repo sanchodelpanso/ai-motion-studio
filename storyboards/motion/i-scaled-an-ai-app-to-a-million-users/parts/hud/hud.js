@@ -3,6 +3,7 @@
 // by params.lines (users, goal, latency, state). Held to the frame top right by the take (the engine has no overlay);
 // unlit and shadowless, its colours exact. params.w, params.d (mm, the card), params.px (type size), params.goal.
 // Channels: rows (rows shown, 0 → n), users, latency (ms), state (0 healthy), goal (0 → 1).
+function kindsOf(p) { return Array.isArray(p.texts) && p.texts.length ? p.texts.map(() => 'text') : Array.isArray(p.lines) && p.lines.length ? p.lines : ['users']; }
 function build(p) {
   const W = Number(p.w) || 300, D = Number(p.d) || 90, M = 16;
   const fmt = n => Math.round(n).toLocaleString('en-US');
@@ -37,6 +38,51 @@ function build(p) {
     rowsOf(c, cw, chh, s);
     c.restore();
   };
+  // (the creator's comment, 2026-11-19: "note like this in plane of bg with perspective, and bent a bit with pin, use
+  // same font like an old print machine colour") params.desk: a sheet of paper lying on the desk, lit, a little bent
+  // (a corner lifting, a soft arch), held by a white pushpin, typed in the worn typewriter face in faded ink; its
+  // status dot a small clay sphere. Placed in the world by the take, never held to the frame.
+  if (p.desk) {
+    const px = Number(p.px) || 26, rowsN = kinds.length, step = (D - 26) / rowsN, x0 = 16;
+    const deskDraw = (c, w, h, s) => {
+      c.fillStyle = '#f3efe5'; c.fillRect(0, 0, w, h);
+      const k = s?.rows ?? 0;
+      kinds.forEach((kind, i) => {
+        const a = DS.clamp01(k - i); if (a <= 0) return; const y = 20 + step * (i + .5), o = { font: 'pen', face: 'code', col: 'rgba(48,44,40,.9)', base: 'middle' };
+        c.save(); c.globalAlpha = a;
+        if (Array.isArray(p.texts) && p.texts[i] != null) DS.text(c, String(p.texts[i]), x0, y, px, o);
+        else if (kind === 'users') DS.text(c, `USERS: ${fmt(s?.users ?? 1)}`, x0, y, px, o);
+        else if (kind === 'latency') DS.text(c, `LATENCY: ${fmt(s?.latency ?? 35)}ms`, x0, y, px, o);
+        else DS.text(c, (s?.state ?? 0) ? 'DOWN' : 'HEALTHY', x0 + px * .95, y, px, o);
+        c.restore();
+      });
+      // an old typewriter's ink: lighter where the ribbon was dry, only on the letters
+      const R = DS.rng(11); c.save(); c.globalCompositeOperation = 'source-atop';
+      for (let i = 0; i < w * h / 6; i++) { c.fillStyle = `rgba(243,239,229,${.15 + R() * .3})`; c.fillRect(R() * w, R() * h, .4 + R() * 1.2, .4 + R() * .8); }
+      c.restore();
+    };
+    const sheet = DS.print(W, D, deskDraw, { ppu: 7, lit: true, rough: .93, state: { rows: 0, users: 1, latency: 35, state: 0 } });
+    // the paper bent: a soft arch across it, the lower right corner lifting
+    const g = new THREE.PlaneGeometry(W, D, 28, 14); g.rotateX(-Math.PI / 2);
+    const bend = (x, z) => { const u = x / W + .5, v = z / D + .5, cn = Math.max(0, (u - .62) / .38) * Math.max(0, (v - .5) / .5); return 1.6 * Math.sin(u * Math.PI) + 10 * cn * cn + 1.2 * (1 - u) * v; };
+    const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, bend(pos.getX(i), pos.getZ(i)) + .6);
+    g.computeVertexNormals(); sheet.geometry = g; sheet.position.y = 0;
+    const m = sheet.material; m.transparent = false; m.depthWrite = true; m.polygonOffset = false; m.side = THREE.DoubleSide;
+    MODELS.texture('/scenes/models/ai-paper-normal.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(W / COL.PAPER_MM, D / COL.PAPER_MM); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(.35, .35); m.needsUpdate = true; });
+    sheet.castShadow = true; sheet.receiveShadow = true; sheet.userData.flat = false;
+    const o = new THREE.Group(); o.add(DS.named(sheet, 'hud-note'));
+    // the pushpin: white plastic, a little tilted, its needle in the paper
+    const pm = new THREE.MeshStandardMaterial({ color: '#efebe3', roughness: .42, metalness: 0 }), pin = new THREE.Group();
+    const part = (geo, y) => { const mm = new THREE.Mesh(geo, pm); mm.position.y = y; mm.castShadow = true; pin.add(mm); };
+    part(new THREE.CylinderGeometry(7, 7.4, 4.5, 28), 14); part(new THREE.CylinderGeometry(2.6, 3.2, 8, 20), 8); part(new THREE.CylinderGeometry(5.4, 5.8, 2.2, 24), 3.4);
+    const needle = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, 3, 8), new THREE.MeshStandardMaterial({ color: '#9a9a9e', metalness: .8, roughness: .3 })); needle.position.y = 1.5; pin.add(needle);
+    const pz = -D / 2 + 13; pin.position.set(W * .05, bend(W * .05, pz) + .6, pz); pin.rotation.set(.12, 0, -.2); pin.scale.setScalar(1.35); o.add(DS.named(pin, 'hud-pin'));
+    // the status dot: a small clay sphere on the paper beside HEALTHY
+    let ball = null; const si = kinds.indexOf('state');
+    if (si >= 0) { const bm = COL.press(DS.mat('#8fa385').clone(), .4); bm.roughness = .85; const r = px * .42; ball = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), bm); ball.castShadow = true; const cx = x0 + px * .4 - W / 2, cz = 20 + step * (si + .5) - D / 2; ball.position.set(cx, bend(cx, cz) + .6 + r * .85, cz); o.add(DS.named(ball, 'hud-dot')); }
+    o.userData.k = { print: sheet, ball, desk: true };
+    return o;
+  }
   const print = DS.print(W + 2 * M, D + 2 * M, draw, { ppu: 5, lit: false, state: { rows: 0, users: 1, latency: 35, state: 0, goal: 0 } });
   print.castShadow = false; print.receiveShadow = false;
   print.renderOrder = 10;   // (frames) after the logo prints on tiles behind it, which showed through
@@ -56,4 +102,6 @@ function build(p) {
   }
   return o;
 }
-function update(o, p, ch) { if (o.userData.k.num) DS.reprint(o.userData.k.num, { users: Math.round(ch.users ?? 1) }); DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }
+function update(o, p, ch) {
+  if (o.userData.k.desk) { const k = o.userData.k; DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0) }); if (k.ball) { const r = Math.round(ch.state ?? 0); k.ball.material.color.set(r ? '#a8503c' : '#8fa385'); k.ball.visible = (ch.rows ?? 0) >= kindsOf(p).indexOf('state') + .9; } return; }
+  if (o.userData.k.num) DS.reprint(o.userData.k.num, { users: Math.round(ch.users ?? 1) }); DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }

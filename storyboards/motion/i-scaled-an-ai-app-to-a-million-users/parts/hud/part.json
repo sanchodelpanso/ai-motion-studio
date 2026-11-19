@@ -3,6 +3,11 @@
  "about": "The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.",
  "size": [300,150],
  "params": {
+  "desk": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: a bent paper note lying on the desk, pinned, lit (placed by the take, not held)"
+  },
   "texts": {"kind":"list","default":[],"about":"the card's own lines"},
   "model": {"kind":"text","default":"","about":"the clay pill GLB (USERS: engraved)"},
   "w": {"kind":"number","default":340,"about":"mm"},

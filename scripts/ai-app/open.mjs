@@ -44,7 +44,7 @@ export function build(X) {
   });
   // ── beat 1: the query written by hand at the top, each word while it is said ──
   const Q = '"how to learn backend development"', QZ = -470;
-  node({ id: 'query', type: 'note', about: 'The search, written by hand: "how to learn backend development", an arrow down into the tangle.', at: { x: 0, y: 0, z: QZ }, params: { text: Q, font: 'pen', px: 44, w: 900, d: 70, arrow: 70 } });
+  node({ id: 'query', type: 'note', about: 'The search, written by hand: "how to learn backend development", an arrow down into the tangle.', at: { x: 0, y: 0, z: QZ }, params: { text: Q, font: 'pen', px: 44, w: 900, d: 70, arrow: 70, stand: 40 } });
   const QW = ['how', 'to', 'learn', 'backend', 'development'];
   let typed = 1; key('query', 'typed', 0, 0); key('query', 'typed', T(A, 'how') - .05, 1 / Q.length);
   QW.forEach((w, i) => { const a = T(A, w), b = i < QW.length - 1 ? T(A, QW[i + 1]) : a + .45; key('query', 'typed', a, typed / Q.length); typed += w.length + 1; key('query', 'typed', b - .02, Math.min(1, typed / Q.length)); });
@@ -72,7 +72,7 @@ export function build(X) {
   };
   const IN = [];
   spots.forEach((s, i) => {
-    if (r() < .15) return;
+    if (r() < .5) return;   // (the creator: "loosen some arrows so it's not that messy")
     const d = Math.hypot(s.x, s.z), ux = -s.x / d, uz = -s.z / d, a = [s.x + ux * 66, s.z + uz * 66], end = Math.abs(ux) > Math.abs(uz) * 1.43 ? 132 / Math.abs(ux) : 96 / Math.abs(uz);
     const e = Math.min(end, 190), bb = [-ux * e, -uz * e];   // on the card's edge, on the tile's side
     arrow(`to-${s.k}`, a, bb, (r() > .5 ? 1 : -1) * (.12 + r() * .4), s.tf + .3, .6, { about: `An ink arrow from ${s.k}'s tile into the login card.` });
@@ -80,14 +80,14 @@ export function build(X) {
   });
   const tSink = T(A, 'sinking');
   const pairs = [];
-  for (let t = 0; pairs.length < 26 && t < 2000; t++) { const s = spots[Math.floor(r() * spots.length)], q = spots[Math.floor(r() * spots.length)], d = Math.hypot(q.x - s.x, q.z - s.z); if (s !== q && d > 240 && d < 760 && !pairs.some(p => p.includes(s) && p.includes(q))) pairs.push([s, q]); }
+  for (let t = 0; pairs.length < 10 && t < 2000; t++) { const s = spots[Math.floor(r() * spots.length)], q = spots[Math.floor(r() * spots.length)], d = Math.hypot(q.x - s.x, q.z - s.z); if (s !== q && d > 240 && d < 760 && !pairs.some(p => p.includes(s) && p.includes(q))) pairs.push([s, q]); }
   pairs.forEach(([s, q], i) => {
     const d = Math.hypot(q.x - s.x, q.z - s.z), ux = (q.x - s.x) / d, uz = (q.z - s.z) / d;
-    arrow(`link-${i}`, [s.x + ux * 66, s.z + uz * 66], [q.x - ux * 70, q.z - uz * 70], (r() > .5 ? 1 : -1) * (.25 + r() * .3), i < 12 ? spots.find(x => x === s).tf + .5 : tSink + (i - 12) * .1, .5);
+    arrow(`link-${i}`, [s.x + ux * 66, s.z + uz * 66], [q.x - ux * 70, q.z - uz * 70], (r() > .5 ? 1 : -1) * (.25 + r() * .3), i < 4 ? spots.find(x => x === s).tf + .5 : tSink + (i - 4) * .15, .5);
   });
   // ── hand notes with arrows: "50 logos" on "Fifty", "20 categories" on "Twenty"; question marks on "memorize" ──
   const note = (id, text, x, z, t, o = {}) => {
-    node({ id, type: 'note', about: o.about ?? text, at: { x, y: 0, z }, params: { text, font: 'pen', px: o.px ?? 36, arrow: o.arrow ?? 50, w: o.w ?? 300 } });
+    node({ id, type: 'note', about: o.about ?? text, at: { x, y: 0, z }, params: { text, font: 'pen', px: o.px ?? 36, arrow: o.arrow ?? 50, w: o.w ?? 300, stand: 24 } });
     key(id, 'typed', 0, 0); key(id, 'typed', t, 0); key(id, 'typed', t + .45, 1);
   };
   note('n-fifty', '50 logos', -760, -75, tFifty, { about: 'Fifty logos, written by hand.' });
@@ -113,8 +113,9 @@ export function build(X) {
   // onto the login card as it comes up ──
   node({ id: 'camera', type: 'camera', about: 'From the front: close on the search, back to the whole tangle, a slow push, onto the login card.', params: { orbit: front(0, 40, QZ + 40, 1650, 30) } });
   key('camera', 'orbit', 0, front(0, 40, QZ + 40, 1650, 30)); key('camera', 'orbit', tThat - .1, front(0, 40, QZ + 50, 1500, 30), 'eio');
-  key('camera', 'orbit', tThis + .6, front(0, 0, 130, 3400), 'eio'); key('camera', 'orbit', tOut, front(0, 0, 110, 3150), 'eio');
-  key('camera', 'orbit', tUp + .3, front(0, 60, 0, 1500, 56), 'eio'); key('camera', 'orbit', L, front(0, 60, 0, 1400, 56));
+  // (the creator's comment: "move camera top down")
+  key('camera', 'orbit', tThis + .6, front(0, 0, 90, 3500, 74), 'eio'); key('camera', 'orbit', tOut, front(0, 0, 70, 3250, 74), 'eio');
+  key('camera', 'orbit', tUp + .3, front(0, 60, 0, 1500, 66), 'eio'); key('camera', 'orbit', L, front(0, 60, 0, 1400, 66));
   const two = (X.scenes.some(sc => sc.id === 'you-dont') ? ` ${youDont(X, { LG })}` : '') + (X.scenes.some(sc => sc.id === 'vibelens') ? ` ${vibeLens(X)}` : '');
   // (2026-11-19, the creator) no heading and no USERS card here: nobody uses the app yet
   return `Scene 1 (scripts/ai-app/open.mjs, the creator's target frame "THE ROADMAP TRAP"): the query written by hand with the voice, thirty clay logo tiles dropping in round the LOGIN PAGE card with arrows converging on it, 50 logos / 20 categories by hand, named tools lifting, the tangle thickening on "sinking", the login card lifted and ringed.${two}`;

@@ -21,7 +21,9 @@ function build(p) {
       // (2026-11-19, the creator's "+47 MORE" picture) the hand notes in felt-tip marker: the letters thickened with
       // round ends (drawn round a small circle), then the ink made uneven below
       if (marker) for (let k = 0; k < 8; k++) DS.text(c, str, x0 + Math.cos(k * .785) * px * .016, y + Math.sin(k * .785) * px * .016, px, o);
-      DS.text(c, str, x0, y, px, o); });
+      // params.slant: the letters leaned like an italic (the creator's DATABASE MELTED picture), about the baseline
+      if (p.slant) { c.save(); c.translate(x0, y); c.transform(1, 0, -Number(p.slant), 1, 0, 0); DS.text(c, str, 0, 0, px, o); c.restore(); }
+      else DS.text(c, str, x0, y, px, o); });
     // the marker's ink: lighter where the felt ran dry, a few darker pools, only on what is drawn (source-atop)
     if (marker) { const R = DS.rng(7 + all); c.save(); c.globalCompositeOperation = 'source-atop';
       for (let i = 0; i < w * h / 18; i++) { c.fillStyle = R() < .8 ? `rgba(120,112,104,${.08 + R() * .16})` : `rgba(10,8,6,${.12 + R() * .15})`; c.fillRect(R() * w, R() * h, .5 + R() * 1.8, .4 + R() * .9); }

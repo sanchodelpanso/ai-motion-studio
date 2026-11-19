@@ -46,23 +46,28 @@ export function build(X, { LG }) {
   // the card: its ring wiped, shrinking to the top middle
   const CZ = -360;
   key('login', 'ring', tDont, 1); key('login', 'ring', tDont + .31, 0, 'eio');
-  key('login', 'at.sc', tDont, 3); key('login', 'at.sc', tDont + 1.1, 1.5, 'eio');
-  key('login', 'at.y', tDont, 70); key('login', 'at.y', tDont + 1.1, 1, 'eio');
-  key('login', 'at.z', tDont, LG.z); key('login', 'at.z', tDont + 1.1, CZ, 'eio');
+  // (the creator's comment: "moves up too early") it stays while the tiles go, then moves up
+  const tM0 = +(tDont + 1.0).toFixed(3), tM1 = +(tDont + 1.9).toFixed(3);
+  key('login', 'at.sc', tM0, 3); key('login', 'at.sc', tM1, 1.5, 'eio');
+  key('login', 'at.y', tM0, 70); key('login', 'at.y', tM1, 1, 'eio');
+  key('login', 'at.z', tM0, LG.z); key('login', 'at.z', tM1, CZ, 'eio');
   key('login', 'at.x', tDont, LG.x); key('login', 'at.rot', tDont, 0);
   // ── the camera: back from the card to the whole sheet as the tiles go, a slow push, still moving at the cut ──
-  cam(tDont, front(0, 60, 0, 1400, 56)); cam(tDont + 1.1, front(0, 0, -90, 1950, 44), 'eio'); cam(tStop - .2, front(0, 0, -70, 1880, 44));
+  cam(tDont, front(0, 60, 0, 1400, 66)); cam(tDont + .9, front(0, 40, 0, 2000, 60), 'eio'); cam(tM1 + .2, front(0, 0, -90, 1950, 44), 'eio'); cam(tStop - .2, front(0, 0, -70, 1880, 44));
   cam(tStop + .9, front(0, 0, 10, 2120, 44), 'eio'); cam(34.0, front(0, 0, 20, 2040, 44)); cam(L, front(0, 20, 30, 1900, 42), 'eio');
 
   // ── beat 2, the open workspace: one pencil rectangle on the clear paper; the pinned card ──
   const RZ = 130;
-  const rect = ink('workspace', 'A pencil rectangle on the open paper: the workspace.', rectPts(760, 220, 10), tDont + .9, .6, { z: RZ, w: 1.6, col: '#8b847a', head: 0 });
-  const mid = ink('workspace-mid', 'A dashed pencil line down the rectangle\'s middle.', [[0, RZ - 105], [1, RZ], [0, RZ + 105]], tDont + 1.4, .4, { w: 1.4, col: '#8b847a', head: 0, dash: [6, 8] });
+  const rect = ink('workspace', 'A pencil rectangle on the open paper: the workspace.', rectPts(760, 220, 10), tM1, .6, { z: RZ, w: 1.6, col: '#8b847a', head: 0 });
+  const mid = ink('workspace-mid', 'A dashed pencil line down the rectangle\'s middle.', [[0, RZ - 105], [1, RZ], [0, RZ + 105]], tM1 + .4, .4, { w: 1.4, col: '#8b847a', head: 0, dash: [6, 8] });
   out(rect, 'draw', tBack + .4, tBack + .8); out(mid, 'draw', tBack + .2, tBack + .5);
-  node({ id: 'hud2', type: 'hud', about: 'The pinned card: USERS: 1, LATENCY: 35 ms, a sage dot HEALTHY.', at: { a: 0 }, params: { lines: ['users', 'latency', 'state'], w: 360, d: 130, px: 24 } });
-  key('hud2', 'rows', 0, 3); key('hud2', 'users', 0, 1); key('hud2', 'latency', 0, 35); key('hud2', 'state', 0, 0);
-  holdToFrame(X, 'hud2', +(tDont + .3).toFixed(2), L, { wf: .19, w: 392, aspect: 162 / 392, mx: .02, my: .03, slide: [tDont + .3, .4] });
-  key('hud2', 'at.a', L, 1); key('hud2', 'at.a', L + .01, 0);
+  // (the creator's comment) the note lies on the paper at the top right, bent, pinned; typed in as the card goes up
+  const HX = 560, HZ = -300;
+  node({ id: 'hud2', type: 'hud', about: 'A paper note pinned on the desk: USERS: 1, LATENCY: 35ms, a sage clay dot HEALTHY.', at: { x: HX, y: 0, z: HZ, rot: deg(-4), a: 0 }, params: { desk: 1, lines: ['users', 'latency', 'state'], w: 270, d: 140, px: 10.5 } });
+  key('hud2', 'at.a', 0, 0); key('hud2', 'at.a', tM1 - .01, 0); key('hud2', 'at.a', tM1, 1);
+  key('hud2', 'at.z', 0, HZ - 900); key('hud2', 'at.z', tM1, HZ - 900); key('hud2', 'at.z', tM1 + .5, HZ, 'eout');
+  key('hud2', 'rows', 0, 0); key('hud2', 'rows', tM1 + .4, 0); key('hud2', 'rows', tM1 + 1.2, 3); key('hud2', 'users', 0, 1); key('hud2', 'latency', 0, 35); key('hud2', 'state', 0, 0);
+  key('hud2', 'at.z', 34.3, HZ); key('hud2', 'at.z', 34.7, HZ - 1200, 'ein'); key('hud2', 'at.a', L, 1); key('hud2', 'at.a', L + .01, 0);
 
   // ── beat 3: three failures, each underlined in red with a red dot, a dotted square under each ──
   const COLS = [-330, 0, 330], TZ = -110, SZ = 120;
@@ -70,7 +75,7 @@ export function build(X, { LG }) {
   const FAIL = [['DATABASE\nMELTED', 'redis', '#a27a72'], ['SITE FROZE', 'kafka', '#c3ab86'], ['3 AM SPIKE', 'kubernetes', '#8f98a3']];
   FAIL.forEach(([text, k, col], i) => {
     const x = COLS[i], t0 = +(tBack + i * .25).toFixed(3), tag = `fail-${k}`;
-    node({ id: tag, type: 'note', about: `A failure written in marker and underlined in red: ${text.replace('\n', ' ')}.`, at: { x, y: 0, z: TZ }, params: { text, font: 'pen', px: 50, w: 360, under: '#c7432e' } });
+    node({ id: tag, type: 'note', about: `A failure written in marker and underlined in red: ${text.replace('\n', ' ')}.`, at: { x, y: 0, z: TZ }, params: { text, font: 'inter', face: 'label', px: 42, w: 330, under: '#c7432e', slant: .2, stand: 0, col: '#2b2825' } });   // (the creator: on the paper, in a font like the picture's)
     key(tag, 'typed', 0, 0); key(tag, 'typed', t0, 0); key(tag, 'typed', t0 + .4, 1);
     key(tag, 'under', 0, 0); key(tag, 'under', t0 + .35, 0); key(tag, 'under', t0 + .7, 1, 'eio');
     const sq = ink(`square-${k}`, 'A dotted square under the failure: where its tool will land.', rectPts(210, 180, 8), t0 + .5, .5, { x, z: SZ, w: 2.2, col: '#6f685f', head: 0, dash: [2.5, 8] });
@@ -80,7 +85,7 @@ export function build(X, { LG }) {
     key(id, 'at.a', 0, 0); key(id, 'at.a', td - .01, 0); key(id, 'at.a', td, 1);
     key(id, 'at.y', 0, 600); key(id, 'at.y', td, 600); key(id, 'at.y', td + .3, 0, 'ein'); key(id, 'at.y', td + .37, 6, 'eout'); key(id, 'at.y', td + .44, 0, 'ein');
     out(sq, 'draw', td + .3, td + .5);
-    const ar = ink(`fail-arrow-${k}`, 'A short ink arrow from the failure down to its tool.', [[0, 0], [3, 30], [0, 58]], td + .35, .3, { x, z: TZ + 32, w: 2.6 });
+    const ar = ink(`fail-arrow-${k}`, 'A short ink arrow from the failure down to its tool.', [[0, 0], [3, 28], [0, 52]], td + .35, .3, { x, z: TZ + (i === 0 ? 62 : 42), w: 2.6 });
     key(tag, 'ok', 0, 0); key(tag, 'ok', td + .4, 0); key(tag, 'ok', td + .7, 1, 'eio');
     // they all leave before the cut: the tool lifts away, the failure and its arrow wipe
     const tc = +(34.25 + i * .07).toFixed(3);
