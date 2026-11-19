@@ -23,7 +23,7 @@ export function build(X) {
 
   // ── leftovers from scene 5 fade with the start ──
   key('steps', 'n', 30.0, 3); key('steps', 'n', 30.4, 0); key('steps', 't', 30.0, 3); key('steps', 't', 30.4, 0);
-  key('to-ai', 'draw', 30.0, 1); key('to-ai', 'draw', 30.4, 0, 'eio'); key('path', 'draw', 30.0, 1); key('path', 'draw', 30.4, 0, 'eio');
+  key('to-ai', 'draw', 30.0, 1); key('to-ai', 'draw', 30.4, 0, 'eio');
 
   // ── beat 1: plot 2 back on "second"; RELATIONAL DATABASE on the words; the cylinder lands on "PostgreSQL" ──
   key('slot-2', 'draw', T(A, 'second'), 0); key('slot-2', 'draw', T(A, 'second') + .38, 1, 'eio'); key('slot-2', 'draw', 33.5, 1); key('slot-2', 'draw', 33.9, 0, 'eio');
@@ -32,9 +32,12 @@ export function build(X) {
   note('db', 'DATABASE, written under RELATIONAL.', -440, 235, { text: 'DATABASE', font: 'pen', px: 40, w: 360, d: 66 });
   typed('rel', T(A, 'relational'), T(A, 'database') + .5, [34.0, 34.4]); key('db', 'at.a', 0, 0);
   const tPg = T(A, 'postgresql');
-  node({ id: 'pg', type: 'clay', about: 'PostgreSQL: a terracotta clay cylinder on plot 2, its name cut into its lid.', at: { ...at(-120, 420), y: 700, rot: ROT, a: 0 }, params: clayParams('ai-postgres') });
-  key('pg', 'at.a', 0, 0); key('pg', 'at.a', tPg - .41, 0); key('pg', 'at.a', tPg - .4, 1);
-  key('pg', 'at.y', 0, 700); key('pg', 'at.y', tPg - .4, 700); key('pg', 'at.y', tPg, 0, 'ein'); key('pg', 'at.y', tPg + .12, 5, 'eout'); key('pg', 'at.y', tPg + .27, 0, 'ein');
+  node({ id: 'pg', type: 'clay', about: 'PostgreSQL: a terracotta clay cylinder on plot 2, its name cut into its lid.', at: { ...at(0, 520), y: 700, rot: ROT, a: 0 }, params: clayParams('ai-postgres') });
+  // (the creator's target frame THREE THINGS) it lands in scene 4, on "three things"; here it lifts on its name
+  const tP = +(T('friday-night', 'three') + .5).toFixed(3);
+  key('pg', 'at.a', 0, 0); key('pg', 'at.a', tP - .01, 0); key('pg', 'at.a', tP, 1);
+  key('pg', 'at.y', 0, 700); key('pg', 'at.y', tP, 700); key('pg', 'at.y', tP + .33, 0, 'ein'); key('pg', 'at.y', tP + .4, 5, 'eout'); key('pg', 'at.y', tP + .47, 0, 'ein');
+  key('pg', 'at.y', tPg - .1, 0); key('pg', 'at.y', tPg + .2, 50, 'eout'); key('pg', 'at.y', tPg + .7, 50); key('pg', 'at.y', tPg + 1.1, 0, 'eio');
   note('pg-lbl', 'POSTGRESQL, in printed caps beside the cylinder.', -440, 345, { text: 'POSTGRESQL', font: 'inter', px: 30, w: 420, d: 56 });
   typed('pg-lbl', tPg + .05, tPg + .6); key('pg-lbl', 'at.a', 0, 0); // (style-rules.md) the name is cut into the lid: the floating one stays hidden
   const pgT = TOOLS.find(q => q.key === 'postgresql'), [lx, , lz] = W(-480, 470);
@@ -69,7 +72,7 @@ export function build(X) {
   const tLong = T(A, 'long-term');
   node({ id: 'kept-line', type: 'ink', about: 'A solid ink line joining the cube and the cylinder: the server and its long-term memory.', at: { ...at(0, 0), y: 0, rot: ROT }, params: { pts: KP([[-200, 80], [-170, 250], [-130, 360]]), w: 2.4, y: .3 } });
   key('kept-line', 'draw', 0, 0); key('kept-line', 'draw', tLong, 0); key('kept-line', 'draw', tLong + .5, 1, 'eio');
-  const [rx0, , rz0] = W(-120, 420);
+  const [rx0, , rz0] = W(0, 520);
   node({ id: 'mem-2', type: 'memcard', about: 'The same memory, returned from Postgres: maya / CYBERPUNK NOIR / photo 40%.', at: { x: rx0, y: 110, z: rz0, ...st, sc: .3, a: 0 }, params: { lines: ['maya', 'CYBERPUNK NOIR', 'photo 40%'], w: 190, d: 120 } });
   key('mem-2', 'at.a', 0, 0); key('mem-2', 'at.a', tLong - .01, 0); key('mem-2', 'at.a', tLong, 1); key('mem-2', 'at.a', 43.6, 1); key('mem-2', 'at.a', 43.61, 0);
   key('mem-2', 'at.x', 0, rx0); key('mem-2', 'at.x', tLong, rx0); key('mem-2', 'at.x', tLong + .8, mx, 'eio');
@@ -88,7 +91,7 @@ export function build(X) {
     ['t-photos', 360, 4, 'PHOTOS', ['id', 'user', 'photo_url'], [[99, 402, '/p/99.jpg']], [40, 70, 200], 48.2, [[48.8, 2 / 3], [49.7, 1]]],
   ];
   for (const [id, u, rotd, title, cols, rows, colw, t0, steps] of TABLES) {
-    const [x, , z] = W(u, 680), [sx, , sz] = W(-120, 420);
+    const [x, , z] = W(u, 680), [sx, , sz] = W(0, 520);
     node({ id, type: 'table', about: `A typed table from Postgres: ${title}.`, at: { x: sx, y: 110, z: sz, rot: ROT + deg(rotd), sc: .3, a: 0 }, params: { title, cols, rows, ...(colw && { colw }), w: 300, d: 196, ...(id === 't-photos' && { hicol: 2 }) } });
     key(id, 'at.a', 0, 0); key(id, 'at.a', t0 - .01, 0); key(id, 'at.a', t0, 1);
     key(id, 'at.x', 0, sx); key(id, 'at.x', t0, sx); key(id, 'at.x', t0 + .5, x, 'eio'); key(id, 'at.z', 0, sz); key(id, 'at.z', t0, sz); key(id, 'at.z', t0 + .5, z, 'eio');

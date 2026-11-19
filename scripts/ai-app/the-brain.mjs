@@ -14,7 +14,7 @@ export function build(X) {
   const WIDE = DIAG(), AI = AIM(300, 0, 70, 2500, 36);
   // ── the camera: scene 4's last frame held, a push as the cube drops; back wide before "phone"; to the AI block and
   // back with the photo ──
-  cam(8.55, DIAG()); cam(10.0, AIM(-330, 60, 80, 1700, 35), 'eio'); cam(17.8, AIM(-335, 60, 80, 1640, 35));
+  cam(10.0, AIM(-330, 60, 80, 1700, 35), 'eio'); cam(17.8, AIM(-335, 60, 80, 1640, 35));
   cam(18.7, WIDE, 'eio'); cam(26.2, DIAG()); cam(26.9, AI, 'eio'); cam(28.0, AIM(305, 0, 70, 2480, 36)); cam(29.0, WIDE, 'eio'); cam(L, DIAG());
   const at = (u, v) => ({ x: W(u, v)[0], z: W(u, v)[2] });
   const note = (id, about, u, v, p, rot = ROT) => node({ id, type: 'note', about, at: { ...at(u, v), y: .4, rot }, params: p });
@@ -22,9 +22,11 @@ export function build(X) {
 
   // ── beat 1: the cube drops onto plot 1; the plot's drawing fades under it; the ten taps shrink away ──
   node({ id: 'cube', type: 'block', about: 'The backend: a sand clay cube on plot 1, Backend cut into its top.', at: { ...at(-250, 0), y: 900, rot: ROT, a: 0 }, params: { w: 160, model: GLB('ai-backend'), modelW: 160 } });
-  key('cube', 'at.a', 0, 0); key('cube', 'at.a', 8.54, 0); key('cube', 'at.a', 8.55, 1);
-  key('cube', 'at.y', 0, 900); key('cube', 'at.y', 8.55, 900); key('cube', 'at.y', 8.88, 0, 'ein'); key('cube', 'at.y', 8.95, 5, 'eout'); key('cube', 'at.y', 9.02, 0, 'ein');
-  key('slot', 'draw', 8.6, 1); key('slot', 'draw', 9.0, 0, 'eio'); key('slot', 'label', 8.6, 1); key('slot', 'label', 8.9, 0); key('slot', 'open', 8.6, 1); key('slot', 'open', 9.0, 0);
+  // (the creator's target frame THREE THINGS) it lands in scene 4, on "three things"
+  const tC = +(T('friday-night', 'three') + .25).toFixed(3);
+  key('cube', 'at.a', 0, 0); key('cube', 'at.a', tC - .01, 0); key('cube', 'at.a', tC, 1);
+  key('cube', 'at.y', 0, 900); key('cube', 'at.y', tC, 900); key('cube', 'at.y', tC + .33, 0, 'ein'); key('cube', 'at.y', tC + .4, 5, 'eout'); key('cube', 'at.y', tC + .47, 0, 'ein');
+  key('slot', 'draw', 8.6, 1); key('slot', 'draw', 9.0, 0, 'eio'); key('slot', 'open', 8.6, 1); key('slot', 'open', 9.0, 0);
   for (let i = 0; i < 10; i++) { const id = `tap-${i}`, t = +(8.95 + .07 * i + (i % 3 - 1) * .01).toFixed(3); key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .25, .001, 'ein'); key(id, 'at.a', t + .26, 1); key(id, 'at.a', t + .27, 0); }
   // plots 2 and 3 step out of the close view and come back on the pull-back
   // (frames: back in the wide view they were cut by the frame's edge) they stay away until scene 6 needs them
