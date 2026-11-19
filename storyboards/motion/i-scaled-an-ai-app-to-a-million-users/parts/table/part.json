@@ -1,0 +1,20 @@
+{
+ "$name": "table",
+ "about": "A small typed paper table on the desk: title, header row, rows; one column can be outlined.",
+ "size": [230,150],
+ "params": {
+  "title": {"kind":"text","default":"","about":"the title"},
+  "cols": {"kind":"list","default":[],"about":"headers"},
+  "colw": {"kind":"list","default":[],"about":"column width shares"},
+  "rows": {"kind":"list","default":[],"about":"[[cells]]"},
+  "hicol": {"kind":"number","default":-1,"about":"the column outlined"},
+  "w": {"kind":"number","default":230,"about":"mm"},
+  "d": {"kind":"number","default":150,"about":"mm"}
+ },
+ "channels": {
+  "typed": {"kind":"number","default":1,"about":"title, header, rows typed in, 0 → 1"},
+  "hi": {"kind":"number","default":0,"about":"the column outlined, 0 → 1"}
+ },
+ "code": {"file":"parts/table/table.js"},
+ "made": {"by":"hand","at":1795112135197}
+}

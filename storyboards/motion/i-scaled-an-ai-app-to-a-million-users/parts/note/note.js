@@ -7,7 +7,7 @@ function build(p) {
     c.clearRect(0, 0, w, h);
     const n = Math.round((s?.typed ?? 1) * s0.length), str = s0.slice(0, n);
     if (str) DS.text(c, str, w / 2 - DS.textWidth(s0, px, { ...face, ...font }) / 2, h / 2, px, { ...face, ...font, col: '#2a2622', base: 'middle' });
-  }, { ppu: 5, y: .3, state: { typed: 1 } });
+  }, { ppu: 5, y: .3, state: { typed: -1 } });
   print.renderOrder = 2;
   const o = new THREE.Group(); o.add(DS.named(print, 'note'));
   o.userData.k = { print };

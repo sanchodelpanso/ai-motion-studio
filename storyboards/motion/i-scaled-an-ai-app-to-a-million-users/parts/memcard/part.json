@@ -1,0 +1,18 @@
+{
+ "$name": "memcard",
+ "about": "A small cream card standing up with a header and short typed lines (the server's memory); the lines can fade or evaporate.",
+ "size": [190,120],
+ "params": {
+  "title": {"kind":"text","default":"","about":"header"},
+  "lines": {"kind":"list","default":[],"about":"the lines"},
+  "w": {"kind":"number","default":190,"about":"mm"},
+  "d": {"kind":"number","default":120,"about":"mm"}
+ },
+ "channels": {
+  "typed": {"kind":"number","default":1,"about":"0 → 1"},
+  "fade": {"kind":"number","default":0,"about":"the ink drops, 0 → 1"},
+  "evap": {"kind":"number","default":0,"about":"the lines rise and fade, 0 → 1"}
+ },
+ "code": {"file":"parts/memcard/memcard.js"},
+ "made": {"by":"hand","at":1795112135197}
+}

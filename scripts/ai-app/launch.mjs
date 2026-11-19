@@ -4,6 +4,7 @@
 import { W, ROT, AIM, stand, holdToFrame } from './desk.mjs';
 import { build as fridayNight } from './friday-night.mjs';
 import { build as theBrain } from './the-brain.mjs';
+import { build as longMemory } from './long-memory.mjs';
 
 /** what stood on the desk when scene 3 ended */
 export function carry(X) {
@@ -26,6 +27,7 @@ export function build(X) {
   const notes = [];
   if (X.scenes.some(s => s.id === 'friday-night')) notes.push(fridayNight(X));
   if (X.scenes.some(s => s.id === 'the-brain')) notes.push(theBrain(X));
+  if (X.scenes.some(s => s.id === 'long-memory')) notes.push(longMemory(X));
   // the USERS card held to the frame over the whole take, once every camera key is laid
   holdToFrame(X, 'hud', 0, X.L, { wf: .19, w: 340, aspect: 124 / 340 });
   return `launch@desk (scripts/ai-app/launch.mjs): ${notes.join(' ')}`;

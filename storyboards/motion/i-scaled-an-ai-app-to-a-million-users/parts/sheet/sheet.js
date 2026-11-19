@@ -14,7 +14,7 @@ function build(p) {
     const long = lines.reduce((a, b) => (b.length > a.length ? b : a), ''), lp = Math.min(11.5 * k, (w - 44 * k) / Math.max(1, DS.textWidth(long, 1, { face: 'code' })));
     lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; if (str) DS.text(c, str, 22 * k, (90 + i * 46) * k, lp, { face: 'code', col: '#3a3631' }); });
   };
-  const piece = VOX.piece(W, D, draw, { color: '#f7f4ec', ppu: 5, t: .5, lift: .3, state: { typed: 1 } });
+  const piece = VOX.piece(W, D, draw, { color: '#f7f4ec', ppu: 5, t: .5, lift: .3, state: { typed: -1 } });
   piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; });
   const o = new THREE.Group(); o.add(DS.named(piece, 'sheet')); o.userData.k = { print: piece.userData.print };
   return o;

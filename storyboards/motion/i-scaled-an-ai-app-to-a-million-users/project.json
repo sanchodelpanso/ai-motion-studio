@@ -9,7 +9,7 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard"]
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard"]
  },
  "sequences": {"$files":"takes/*/take.json","order":["open@desk","launch@desk"]},
  "play": {
@@ -17,7 +17,8 @@
   "you-dont": "open@desk",
   "vibelens": "open@desk",
   "friday-night": "launch@desk",
-  "the-brain": "launch@desk"
+  "the-brain": "launch@desk",
+  "long-memory": "launch@desk"
  },
  "lookPatch": {"$file":"look/patch.json"}
 }

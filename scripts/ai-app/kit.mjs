@@ -26,7 +26,7 @@ export const TYPES = {
   block: {
     about: 'A sand-coloured clay block: abstract matte clay, a soft bevel (the style frames\' blocks). The app\'s one server once it is named.', size: [150, 150],
     params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s sand') },
-    channels: { glow: num(0, 'a warm light from inside, 0 → 1') },
+    channels: { glow: num(0, 'a warm light from inside, 0 → 1'), dim: num(0, 'switched off (greige), 0 → 1') },
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
@@ -72,6 +72,21 @@ export const TYPES = {
     about: 'A short checklist written in ink on the desk: lines with boxes that tick.', size: [360, 160],
     params: { lines: list([], 'the lines'), px: num(30, 'letter size mm'), w: num(360, 'mm'), d: num(0, 'mm (0: from the lines)') },
     channels: { n: num(0, 'lines written, 0 → count'), t: num(0, 'boxes ticked, 0 → count') },
+  },
+  cylinder: {
+    about: 'A matte clay cylinder with a lid (the style frame\'s terracotta POSTGRESQL).', size: [160, 130],
+    params: { r: num(80, 'mm'), h: num(130, 'mm'), lift: num(45, 'lid lift mm'), color: text('', 'default the look\'s clay') },
+    channels: { lid: num(0, 'the lid lifts and tips back, 0 → 1') },
+  },
+  table: {
+    about: 'A small typed paper table on the desk: title, header row, rows; one column can be outlined.', size: [230, 150],
+    params: { title: text('', 'the title'), cols: list([], 'headers'), colw: list([], 'column width shares'), rows: list([], '[[cells]]'), hicol: num(-1, 'the column outlined'), w: num(230, 'mm'), d: num(150, 'mm') },
+    channels: { typed: num(1, 'title, header, rows typed in, 0 → 1'), hi: num(0, 'the column outlined, 0 → 1') },
+  },
+  memcard: {
+    about: 'A small cream card standing up with a header and short typed lines (the server\'s memory); the lines can fade or evaporate.', size: [190, 120],
+    params: { title: text('', 'header'), lines: list([], 'the lines'), w: num(190, 'mm'), d: num(120, 'mm') },
+    channels: { typed: num(1, '0 → 1'), fade: num(0, 'the ink drops, 0 → 1'), evap: num(0, 'the lines rise and fade, 0 → 1') },
   },
   pcard: {
     about: 'A small photo card riding on a request bead; can turn CYBERPUNK NOIR.', size: [70, 55],

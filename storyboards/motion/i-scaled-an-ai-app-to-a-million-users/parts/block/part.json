@@ -8,7 +8,10 @@
   "d": {"kind":"number","default":150,"about":"mm"},
   "color": {"kind":"text","default":"","about":"default the look's sand"}
  },
- "channels": {"glow":{"kind":"number","default":0,"about":"a warm light from inside, 0 → 1"}},
+ "channels": {
+  "glow": {"kind":"number","default":0,"about":"a warm light from inside, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"switched off (greige), 0 → 1"}
+ },
  "code": {"file":"parts/block/block.js"},
  "made": {"by":"hand","at":1795103520683}
 }

@@ -1,0 +1,14 @@
+{
+ "$name": "cylinder",
+ "about": "A matte clay cylinder with a lid (the style frame's terracotta POSTGRESQL).",
+ "size": [160,130],
+ "params": {
+  "r": {"kind":"number","default":80,"about":"mm"},
+  "h": {"kind":"number","default":130,"about":"mm"},
+  "lift": {"kind":"number","default":45,"about":"lid lift mm"},
+  "color": {"kind":"text","default":"","about":"default the look's clay"}
+ },
+ "channels": {"lid":{"kind":"number","default":0,"about":"the lid lifts and tips back, 0 → 1"}},
+ "code": {"file":"parts/cylinder/cylinder.js"},
+ "made": {"by":"hand","at":1795112135197}
+}

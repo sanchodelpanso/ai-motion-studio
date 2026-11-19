@@ -14,7 +14,7 @@ function build(p) {
     lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = h / 2 + (i - (lines.length - 1) / 2) * px * 1.3;
       if (str) DS.text(c, str, w / 2 - DS.textWidth(ln, px, { face: 'code' }) / 2, y, px, { face: 'code', col: P.ink, base: 'middle' }); });
   };
-  const piece = VOX.piece(W, D, draw, { color: P.card, ppu: 5, t: .6, lift: .3, state: { typed: 1 } });
+  const piece = VOX.piece(W, D, draw, { color: P.card, ppu: 5, t: .6, lift: .3, state: { typed: -1 } });
   piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.castShadow = true; });
   const o = new THREE.Group(); o.add(DS.named(piece, 'outage'));
   o.userData.k = { print: piece.userData.print };
