@@ -62,3 +62,18 @@ add the images to this folder).
 - **Teal beads** arc between the pieces on curved teal arrows.
 - **A note at the top:** Start of "Weekend Launch" stage, with "Weekend Launch" underlined.
 - **The card** reads USERS: 10 / LATENCY: 35ms / ● HEALTHY.
+
+## 2 · you-dont, second version (2026-11-19, the creator's four-frame picture "Problem First, Tool Second")
+
+Supersedes the row of pillows above. On "You don't" every tile sweeps off away from LOGIN PAGE (outward ink arrows),
+the card shrinks to the top middle; the open workspace (a pencil rectangle) and the pinned card USERS: 1 / LATENCY:
+35 ms / ● HEALTHY. On "backwards": DATABASE MELTED, SITE FROZE, 3 AM SPIKE in marker, red underlines, red dots, a
+dotted square under each. On "stop one exact thing": sage REDIS, mustard KAFKA, slate KUBERNETES clay blocks (logo
+and name cut in) drop into the squares, each dot turns sage, +47 MORE in marker beneath.
+
+New narration (not yet voiced; the board still holds the recorded lines): "You don't. [1.2 s: the chart clears.]
+Learning tools before you've felt the problem is backwards. None of these exist for decoration. Each one was built to
+stop one exact thing from breaking." Until it is voiced the beats sit on the recorded "beginners" and "every".
+
+**Callback for scene 47:** as each tool lifts off the desk at the end, the exact failure tag it solved stays on the
+paper underneath for a beat before clearing.
