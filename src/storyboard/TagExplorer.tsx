@@ -20,12 +20,20 @@ const readRows = (board: string): Row[] => {
     return Array.isArray(raw) ? raw.filter(x => x && typeof x.tag === 'string').slice(0, TAG_COUNT) : [];
   } catch { return []; }
 };
+// the board's own scored tags (doc.youtube.tags) in place of this device's list, once each time the board's draft is newer
+const ADOPTED_KEY = (board: string) => `cs-motion.tags.adopted.${board}`;
+const fromBoard = (doc: StoryboardDoc): Row[] | null => {
+  const d = doc.youtube;
+  if (!d?.tags?.length || d.at <= Number(stored(localStorage, ADOPTED_KEY(doc.id)) || 0)) return null;
+  try { localStorage.setItem(ADOPTED_KEY(doc.id), String(d.at)); } catch { /* local convenience */ }
+  return d.tags.map(t => ({ tag: t.tag, ...(t.volume != null && { score: { Tag: t.tag, SearchVolume: t.volume, Competition: t.competition ?? null, Score: t.score ?? null, Volume: t.volume, Trending: null, WeightedScore: t.score ?? null, WeightedCompetition: t.competition ?? null, MedianViews: null } as TagScore }) }));
+};
 const valueOf = (row: Row, metric: Metric) => metric === 'weighted' ? row.score?.WeightedScore : metric === 'score' ? row.score?.Score : row.score?.SearchVolume;
 const shown = (value: number | null | undefined, digits = 1) => value == null ? '—' : value.toLocaleString(lang, { maximumFractionDigits: digits });
 
 export default function TagExplorer({ doc }: { doc: StoryboardDoc }) {
   const choice = useEngine({ tools: false });
-  const [rows, setRows] = useState<Row[]>(() => readRows(doc.id));
+  const [rows, setRows] = useState<Row[]>(() => fromBoard(doc) ?? readRows(doc.id));
   const [channelId, setChannelId] = useState(() => stored(localStorage, CHANNEL_KEY));
   const [channelToken, setChannelToken] = useState(() => readTubeBuddy().token || stored(sessionStorage, TOKEN_KEY));
   const [showToken, setShowToken] = useState(false);

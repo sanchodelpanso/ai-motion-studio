@@ -17,7 +17,7 @@ import {
   DESCRIPTION_MAX, HASHTAG_MAX, HASHTAG_SHOWN, TITLE_MAX, TITLE_SHOWN, chapterLines, chapterProblems, cleanHashtag, fullDescription, youtubeChapters, youtubeTime,
 } from './youtube.ts';
 
-interface Saved { titles: string[]; title: string; description: string; chapters: Record<string, string>; hashtags: string[] }
+interface Saved { titles: string[]; title: string; description: string; chapters: Record<string, string>; hashtags: string[]; at?: number }
 const EMPTY: Saved = { titles: [], title: '', description: '', chapters: {}, hashtags: [] };
 const KEY = (board: string) => `cs-motion.youtube.${board}`;
 
@@ -29,9 +29,15 @@ function read(board: string): Saved {
     return {
       titles: strings(raw.titles), title: typeof raw.title === 'string' ? raw.title : '', description: typeof raw.description === 'string' ? raw.description : '',
       chapters: raw.chapters && typeof raw.chapters === 'object' ? Object.fromEntries(Object.entries(raw.chapters).filter(([, v]) => typeof v === 'string')) as Record<string, string> : {},
-      hashtags: strings(raw.hashtags),
+      hashtags: strings(raw.hashtags), ...(typeof raw.at === 'number' && { at: raw.at }),
     };
   } catch { return EMPTY; }
+}
+
+/** The board's own YouTube draft (doc.youtube) in place of what this device saved, when the board's is newer. */
+function adopt(saved: Saved, draft: StoryboardDoc['youtube']): Saved {
+  if (!draft || typeof draft.at !== 'number' || draft.at <= (saved.at ?? 0)) return saved;
+  return { titles: draft.titles ?? [], title: draft.title ?? '', description: draft.description ?? '', chapters: draft.chapters ?? {}, hashtags: draft.hashtags ?? [], at: draft.at };
 }
 
 /** A count against YouTube's limit, warned past what shows and over the limit. */
@@ -42,7 +48,9 @@ function Count({ n, shown, max }: { n: number; shown?: number; max: number }) {
 /** `view`: the board's video on YouTube and its numbers, or what the video goes up with (title, description, chapters, tags). */
 export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 'channel' | 'details' }) {
   const choice = useEngine({ tools: false });
-  const [saved, setSaved] = useState<Saved>(() => read(doc.id));
+  const [saved, setSaved] = useState<Saved>(() => adopt(read(doc.id), doc.youtube));
+  // a draft written into the board while the tab is open lands too
+  useEffect(() => { setSaved(s => adopt(s, doc.youtube)); }, [doc.youtube?.at]); // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState<'all' | 'chapters' | null>(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -56,7 +64,7 @@ export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 
 
   // Mounted once per board (keyed by its id in Board), so what is saved is always this board's.
   useEffect(() => { try { localStorage.setItem(KEY(doc.id), JSON.stringify(saved)); } catch { /* local convenience */ } }, [doc.id, saved]);
-  const edit = (patch: Partial<Saved>) => setSaved(s => ({ ...s, ...patch }));
+  const edit = (patch: Partial<Saved>) => setSaved(s => ({ ...s, ...patch, at: Date.now() }));
 
   const chapters = useMemo(() => chaptersOnYoutube(youtubeChapters(doc, doc.chapters.map(c => saved.chapters[c.id] ?? '')), pieces, doc.duration), [doc, saved.chapters, pieces]);
   const problems = useMemo(() => chapterProblems(chapters, uploaded), [chapters, uploaded]);
@@ -88,7 +96,7 @@ export default function YouTubePanel({ doc, view }: { doc: StoryboardDoc; view: 
     try {
       const r = await tagExplorerApi.youtube(doc.id, { engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
       const titled = r.chapters.length ? Object.fromEntries(doc.chapters.map((c, i) => [c.id, r.chapters[i] ?? '']).filter(([, t]) => t)) : saved.chapters;
-      setSaved({ titles: r.titles, title: r.titles[0] ?? saved.title, description: r.description, chapters: titled, hashtags: r.hashtags });
+      setSaved({ titles: r.titles, title: r.titles[0] ?? saved.title, description: r.description, chapters: titled, hashtags: r.hashtags, at: Date.now() });
       setHashtagText(r.hashtags.join(' '));
       setMessage(tr('Written by {engine} {model} in {s} s.', { engine: r.engine, model: r.model, s: Math.round(r.seconds) }));
     } catch (e) { setError((e as Error).message); setMessage(''); }

@@ -291,6 +291,8 @@ export interface StoryboardDoc {
   lookVariants?: LookVariant[];
   /** What it was planned from on New storyboard: the topic, the sources, the length and the notes to the planner. */
   brief?: ExplanationBrief;
+  /** What the video goes up to YouTube with, written into the board so the YouTube tab and its tags open on it. */
+  youtube?: YoutubeDraft;
   /**
    * Planned as a motion graph (MG-20): each scene's narration with tags and the draft of its graph, no prose about the
    * picture. Boards from before have no such mark and keep their fields as they are.
@@ -2240,3 +2242,19 @@ export const hasOwnLook = (doc: Pick<StoryboardDoc, 'look2d' | 'looks2d' | 'scen
   const l = sceneLookOf(doc, sceneId);
   return !!l && l.id !== doc.look2d;
 };
+
+/**
+ * A YouTube draft kept in the board (2026-11-19): the title, the titles to pick from, the description, chapter titles by
+ * chapter id, hashtags and scored tags. The YouTube tab and the tag list keep their own copy on this device and adopt
+ * this one whenever it is newer (`at`), so a draft written outside the app shows up there, and edits made in the app
+ * after it win.
+ */
+export interface YoutubeDraft {
+  at: number;
+  title: string;
+  titles?: string[];
+  description: string;
+  chapters?: Record<string, string>;
+  hashtags?: string[];
+  tags?: { tag: string; volume?: number; competition?: number; score?: number }[];
+}
