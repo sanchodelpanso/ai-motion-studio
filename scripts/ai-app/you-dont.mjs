@@ -18,19 +18,19 @@ export function build(X, { LG }) {
   const YAW = -30, yr = YAW * Math.PI / 180, R = [Math.cos(yr), 0, -Math.sin(yr)], G = [Math.sin(yr), 0, Math.cos(yr)];
   const W = (u, v) => [+(u * R[0] + v * G[0]).toFixed(1), 0, +(u * R[2] + v * G[2]).toFixed(1)];
 
-  // ── beat 1: the login card's ring wipes, it shrinks to 1.6× and is held above the pile; the rest flip blank ──
-  const cards = X.I.filter(n => n.type === 'toolcard' && n.id.startsWith('card-'));
-  for (const n of cards) {
-    const fx = valueAt(n.id, 'at.x', 20) ?? n.at.x, fz = valueAt(n.id, 'at.z', 20) ?? n.at.z, y = n.at.y;
-    const s = +(22.6 + .045 * Math.hypot(fx - LG.x, fz - LG.z) / 100).toFixed(3);
+  // ── beat 1: the login card's ring wipes, it shrinks to 1.6× and is held above the tangle; every tile flips blank in a
+  // wave out from it, the arrows and notes wipe ──
+  const tiles = X.I.filter(n => n.id.startsWith('tile-'));
+  for (const n of tiles) {
+    const fx = n.at.x, fz = n.at.z, s = +(22.6 + .045 * Math.hypot(fx - LG.x, fz - LG.z) / 100).toFixed(3);
     key(n.id, 'at.rx', 0, 0); key(n.id, 'at.rx', s, 0); key(n.id, 'at.rx', s + .3, deg(180), 'eio');
-    key(n.id, 'at.y', s, y); key(n.id, 'at.y', s + .15, y + 50, 'eout'); key(n.id, 'at.y', s + .3, y + 1.3, 'ein');
-    // ── beat 2: thrown off with the chart, hidden once out of frame ──
+    key(n.id, 'at.y', s, 0); key(n.id, 'at.y', s + .15, 60, 'eout'); key(n.id, 'at.y', s + .3, 34, 'ein');
+    // ── beat 2: thrown off to the left, hidden once out of frame ──
     key(n.id, 'at.x', 23.55, fx); key(n.id, 'at.x', 24.15, fx - 3600, 'ein');
-    key(n.id, 'at.a', 0, 1); key(n.id, 'at.a', 24.2, 1); key(n.id, 'at.a', 24.21, 0);
+    key(n.id, 'at.a', 24.2, 1); key(n.id, 'at.a', 24.21, 0);
   }
-  key('chart', 'at.x', 23.55, 0); key('chart', 'at.x', 24.15, -3600, 'ein');
-  key('chart', 'at.a', 0, 1); key('chart', 'at.a', 24.2, 1); key('chart', 'at.a', 24.21, 0);
+  for (const n of X.I.filter(n => n.type === 'ink' && /^(to|link)-/.test(n.id))) { key(n.id, 'draw', 22.75, 1); key(n.id, 'draw', 23.2, 0, 'eio'); }
+  for (const n of X.I.filter(n => n.id.startsWith('n-q'))) { key(n.id, 'typed', 22.7, 1); key(n.id, 'typed', 23.1, 0); }
   // the ring wiped (red means a fault from here on); 3× → 1.6×; held at 150 mm while the wave passes, then lowered
   key('login', 'ring', tDont, 1); key('login', 'ring', tDont + .31, 0, 'eio');
   key('login', 'at.sc', tDont, 3); key('login', 'at.sc', 23.1, 1.6, 'eout');
@@ -50,7 +50,7 @@ export function build(X, { LG }) {
   key('login', 'at.x', tNone, 0); key('login', 'at.x', tNone + .7, -470, 'eio');
   // ── the camera: up over the whole chart, then down to the front view of the row, a slow push, still moving at the cut ──
   const cam = (t, o, e) => key('camera', 'orbit', t, o, e);
-  cam(22.55, [LG.x, 0, LG.z, 0, 90, 1380, 20]); cam(23.4, [0, 0, 0, 0, 90, 3400, 20], 'ein');
+  cam(22.55, front(0, 60, 0, 1400, 56)); cam(23.4, front(0, 0, 0, 2500, 50), 'eio');
   cam(24.4, front(0, 30, 20, 1250, 44), 'eout'); cam(26.7, front(0, 30, 20, 1150, 44), 'eio');
   cam(28.0, front(-50, 40, 0, 1900, 40), 'eio'); cam(34.0, front(-50, 40, 0, 1800, 40));
   cam(L, front(-50, 40, 0, 1700, 40));
@@ -60,7 +60,7 @@ export function build(X, { LG }) {
   holdToFrame(X, 'title2', 24.3, L, { wf: .2, w: 420, aspect: 64 / 420, mx: .025, my: .05, left: true });
   node({ id: 'hud2', type: 'hud', about: 'The pinned card: USERS: ? | / STATUS: YOU DON\'T.', at: { a: 0 }, params: { texts: ['USERS: ? |', 'STATUS: YOU DON\'T'], w: 400, d: 100, px: 24 } });
   key('hud2', 'rows', 0, 2);
-  holdToFrame(X, 'hud2', 24.3, L, { wf: .21, w: 432, aspect: 132 / 432, mx: .02, my: .03, slide: [24.3, .4] });
+  holdToFrame(X, 'hud2', 24.3, L, { wf: .21, w: 432, aspect: 132 / 432, mx: .02, my: .03 });
   // ── beat 4: three puffy tiles drop into the row on "tools", their names under them, the dotted line ──
   const ROW = [['redis', -220, 'DB MELTED'], ['kafka', 60, 'SITE FROZE'], ['kubernetes', 340, 'SERVER DIED\nAT 3 AM']];
   const tTools = T(A, 'tools'), COUNT = [T(A, 'every'), T(A, 'single'), T(A, 'one')], tScar = T(A, 'scar');

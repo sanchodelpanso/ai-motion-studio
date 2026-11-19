@@ -15,7 +15,7 @@ function build(p) {
     const tw = W * .84, td = D * .84;
     const top = DS.print(tw, td, (c, w, h, s) => {
       c.clearRect(0, 0, w, h);
-      const has = label ? 1 : 0, isz = Math.min(w, h) * (has ? .3 : .5), ix = has ? w * .5 : w / 2, iy = has ? h * .36 : h / 2;
+      const has = label ? 1 : 0, isz = Math.min(w, h) * (has ? .3 : .66), ix = has ? w * .5 : w / 2, iy = has ? h * .36 : h / 2;
       if (logo && DS.asset(logo)) { c.save(); c.globalAlpha = .9; DS.logo(c, logo, ix - isz / 2, iy - isz / 2, isz, isz); c.restore(); }
       else if (icon) COL.engrave(c, (cc, col) => COL.icon(cc, icon, ix, iy, isz, col, isz * .075));
       if (label) { const px = Math.min(h * .14, (w * .9) / Math.max(1, DS.textWidth(label, 1, { font: 'inter' }))); COL.engrave(c, (cc, col) => DS.text(cc, label, w / 2, h * .72, px, { font: 'inter', col, align: 'center', base: 'middle' })); }

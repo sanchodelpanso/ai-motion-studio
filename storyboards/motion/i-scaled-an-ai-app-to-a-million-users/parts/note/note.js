@@ -17,7 +17,9 @@ function build(p) {
     lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = ty + (i - (lines.length - 1) / 2) * px * 1.25;
       if (str) DS.text(c, str, p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, y, px, { ...face, ...font, col: String(p.col || '#2a2622'), base: 'middle' }); });
   }, { ppu: 6, y: 0, lit: false, state: { typed: -1 } });
-  print.renderOrder = 2;
+  // (frames) a note held to the frame (stand 0: a title) draws after everything, or the logo prints on tiles behind it
+  // show through
+  print.renderOrder = Number(p.stand) === 0 ? 10 : 2;
   // (style-rules.md §3) words stand facing the camera: the print tipped up by params.stand degrees (default 52, the
   // camera's pitch 38 from the other side) about its own x, its bottom edge resting on the paper; 0 lies flat
   const st = (p.stand ?? 52) * Math.PI / 180, pv = new THREE.Group(); pv.add(print); print.position.y = 0;

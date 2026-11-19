@@ -39,6 +39,7 @@ function build(p) {
   };
   const print = DS.print(W + 2 * M, D + 2 * M, draw, { ppu: 5, lit: false, state: { rows: 0, users: 1, latency: 35, state: 0, goal: 0 } });
   print.castShadow = false; print.receiveShadow = false;
+  print.renderOrder = 10;   // (frames) after the logo prints on tiles behind it, which showed through
   const o = new THREE.Group(); o.add(DS.named(print, 'hud'));
   o.userData.k = { print };
   // (2026-11-19, the creator's pick) params.model: the USERS card as the engraved clay pill (blender/models/ai-users-pill,
