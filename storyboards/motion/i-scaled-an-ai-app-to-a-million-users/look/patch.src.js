@@ -104,7 +104,7 @@ function __paperRough() {
     wrap((dx, dy) => { const g = x.createRadialGradient(cx + dx, cy + dy, 0, cx + dx, cy + dy, rad); g.addColorStop(0, `rgba(${v},${v},${v},.55)`); g.addColorStop(1, `rgba(${v},${v},${v},0)`); x.fillStyle = g; x.fillRect(cx + dx - rad, cy + dy - rad, rad * 2, rad * 2); });
   }
   // (the creator: the fibre strokes "do not look like paper") no glossier strokes: an even fine speckle only
-  for (let i = 0; i < 14000; i++) { const v = 180 + r() * 75; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(r() * N, r() * N, 1, 1); }
+  // (the creator's export: specks that sparkled) no single-pixel speckle: it glinted at a low angle and flickered
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; return t;
 }
 function setup(scene, renderer) {
@@ -133,7 +133,7 @@ function setup(scene, renderer) {
     c.copy(a).lerp(b, t * t * (3 - 2 * t)); col.set([c.r, c.g, c.b], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const grid = __gridTex(), grain = __paperGrain(), rough = __paperRough();
+  const grid = __gridTex(), grain = __paperGrain(), rough = __paperRough(); rough.anisotropy = grid.anisotropy = renderer.capabilities.getMaxAnisotropy();
   grid.repeat.set(DESK.w / 400, DESK.d / 400); grain.repeat.set(DESK.w / 400, DESK.d / 400); rough.repeat.set(DESK.w / 400, DESK.d / 400);
   // (2026-11-19, the creator: "bg paper still has no roughness texture") the desk is paper like the pieces on it: a
   // roughness map (sheen that varies with the fibres and soft blotches, read in wide shots too) and, once it loads, the
@@ -142,8 +142,11 @@ function setup(scene, renderer) {
   MODELS.texture('/scenes/models/ai-paper-tooth.png').then(t0 => {
     const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; // (the creator's two pictures: fibre strokes "do not look like paper"; paper is a fine even pebbly tooth) the tooth
     // only (make_paper.py), its tile 200 mm here so its grains are a pixel or two in a wide shot, gentle
-    t.repeat.set(DESK.w / 200, DESK.d / 200); t.needsUpdate = true;
-    dm.normalMap = t; dm.normalScale.set(2.2, 2.2); dm.bumpMap = null; dm.needsUpdate = true;
+    // (2026-11-20, the creator's export: "artifacts on paper as parallel lines", flicker) seen at a low angle the tooth
+    // was squeezed into horizontal streaks that shimmered as the camera moved: it is filtered along that squeeze now
+    // (the renderer's full anisotropy), and gentler
+    t.repeat.set(DESK.w / 200, DESK.d / 200); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true;
+    dm.normalMap = t; dm.normalScale.set(1.3, 1.3); dm.bumpMap = null; dm.needsUpdate = true;
   });
   const desk = __S.desk = new THREE.Mesh(g, dm); desk.receiveShadow = true; desk.userData.flat = true; desk.name = 'desk'; desk.position.y = -.05;
   scene.add(desk);
@@ -624,14 +627,14 @@ COL.inkBrush = () => {
   if (COL.__inkBrush) return COL.__inkBrush;
   const NU = 64, NV = 512, cv = document.createElement('canvas'); cv.width = NU; cv.height = NV; const c = cv.getContext('2d'), R = rng(77), im = c.createImageData(NU, NV);
   const edge = (u) => { const d = Math.abs(u - .5); return d < .14 ? 1 : d > .3 ? 0 : 1 - (d - .14) / .16; };
-  const tracks = Array.from({ length: 7 }, () => ({ u: .3 + R() * .4, w: .012 + R() * .03, f: 1 + Math.floor(R() * 4), ph: R() * 6.283, d: .35 + R() * .4 }));
+  const tracks = Array.from({ length: 7 }, () => ({ u: .3 + R() * .4, w: .012 + R() * .03, f: 1 + Math.floor(R() * 4), ph: R() * 6.283, d: .18 + R() * .26 }));
   const drift = [R() * 6.283, R() * 6.283];
   for (let j = 0; j < NV; j++) { const v = j / NV, dens = .86 + .09 * Math.sin(v * 6.283 + drift[0]) + .05 * Math.sin(v * 6.283 * 3 + drift[1]);
     for (let i = 0; i < NU; i++) { const u = (i + .5) / NU; let a = edge(u) * dens;
       for (const t of tracks) { const k = Math.max(0, 1 - Math.abs(u - t.u) / t.w), dry = Math.max(0, Math.sin(v * 6.283 * t.f + t.ph)) ** 2; a *= 1 - t.d * k * dry; }
       a *= .9 + R() * .1; const g = Math.round(Math.max(0, Math.min(1, a)) * 255), o = (j * NU + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = g; im.data[o + 3] = 255; } }
   c.putImageData(im, 0, 0);
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return (COL.__inkBrush = t);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; return (COL.__inkBrush = t);
 };
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {

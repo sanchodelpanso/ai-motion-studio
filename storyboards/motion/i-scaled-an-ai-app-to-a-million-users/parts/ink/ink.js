@@ -15,7 +15,7 @@
 //      (COL.inkBrush): streaks where the tip ran dry, the ink's density drifting, a fine grain;
 //   6. the head is two more strokes of the same pen, each tapered, never quite symmetrical.
 function build(p) {
-  const P = (p.pts && p.pts.length > 1 ? p.pts : [[0, 0], [100, 0]]).map(q => [Number(q[0]), Number(q[1])]), sw = Number(p.w) || 2.4, hd = p.head === 0 ? 0 : Math.max(14, sw * 6), y = Number(p.y) || .3, dash = Array.isArray(p.dash) && p.dash.length === 2 ? p.dash.map(Number) : null;
+  const P = (p.pts && p.pts.length > 1 ? p.pts : [[0, 0], [100, 0]]).map(q => [Number(q[0]), Number(q[1])]), sw = Number(p.w) || 2.4, hd = p.head === 0 ? 0 : Math.max(14, sw * 6), y = Math.max(.9, Number(p.y) || .9), dash =   // (the creator's export: "some lines flicker") clear of the paper: at .3 mm a far line fought the desk for depth Array.isArray(p.dash) && p.dash.length === 2 ? p.dash.map(Number) : null;
   const r = DS.rng(DS.seed(JSON.stringify(P)) * 1000), STEP = 2.5, FE = 2.2, plain = !!dash || p.plain;
   // the curve as a fine polyline (Catmull-Rom through the points) …
   const fine = [];
@@ -32,13 +32,13 @@ function build(p) {
     // curvature (1 / mm) → how slow the hand is here (0 fast … 1 slow), smoothed
     const slow = pts.map((q, i) => { if (i < 2 || i > n - 3) return .5; const a = pts[i - 2], b = pts[i + 2], h1 = Math.atan2(q[1] - a[1], q[0] - a[0]), h2 = Math.atan2(b[1] - q[1], b[0] - q[0]); let dA = Math.abs(h2 - h1); if (dA > Math.PI) dA = 6.283 - dA; return Math.min(1, dA / (4 * STEP) * 34); });
     const W = pts.map((q, i) => { let acc = 0, c = 0; for (let k = -5; k <= 5; k++) { const j = i + k; if (j >= 0 && j < n) { acc += slow[j]; c++; } } const s = i * STEP, press = .42 + .58 * (acc / c) + Math.sin(s * 6.283 / 47 + ph[3]) * .07;
-      const land = .42 + .58 * Math.min(1, s / 14) ** .7, lift = (o.liftTo ?? .55) + (1 - (o.liftTo ?? .55)) * Math.min(1, (L - s) / 10);
+      const land = .6 + .4 * Math.min(1, s / 14) ** .7, lift = (o.liftTo ?? .68) + (1 - (o.liftTo ?? .68)) * Math.min(1, (L - s) / 10);   // never thinner than ~60%: a hair-thin taper blinked in the export
       return sw * (.74 + .62 * press) * land * lift * (o.k ?? 1); });
     return { pts, W, L };
   };
   const base = resample(fine), hp = plain ? { pts: base, W: base.map(() => sw), L: (base.length - 1) * STEP } : hand(base);
   const col = p.col && p.col !== 'ink' ? DS.color(p.col) : new THREE.Color('#34312e');
-  const mat = new THREE.MeshStandardMaterial({ color: col, roughness: .95, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: p.col && p.col !== 'ink' ? .95 : .9, depthWrite: false, alphaMap: plain ? COL.inkEdge() : COL.inkBrush(), polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+  const mat = new THREE.MeshStandardMaterial({ color: col, roughness: .95, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: p.col && p.col !== 'ink' ? .95 : .9, depthWrite: false, alphaMap: plain ? COL.inkEdge() : COL.inkBrush(), polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
   // a ribbon along a polyline with a width at every point (feathered: built FE × as wide, the texture's alpha over the
   // stroke in its middle), its v the length along it (mm / 90) for the brush texture; a round cap at each end
   const ribbon = (line, W, v0 = 0) => {
