@@ -81,17 +81,17 @@
   {"params":{"text":"YOU DON'T","face":"code","px":44,"scale":1,"stand":0,"w":420,"d":64,"align":"left"},"id":"title2","type":"note","about":"The title, typewriter caps, top left: YOU DON'T.","at":{"x":0,"y":0,"z":0,"a":0}},
   {"params":{"texts":["USERS: ? |","STATUS: YOU DON'T"],"w":400,"d":100,"px":24},"id":"hud2","type":"hud","about":"The pinned card: USERS: ? | / STATUS: YOU DON'T.","at":{"x":0,"y":0,"z":0,"a":0}},
   {"params":{"len":1000,"w":3,"dash":[2,11]},"id":"rowline","type":"dashline","about":"A dotted ink line under the row.","at":{"x":-560,"y":0,"z":205,"a":1}},
-  {"params":{"model":"/scenes/models/ai-pillow-redis-f53de809.glb","base":150,"w":150,"color":"#c9b9a0"},"id":"row-redis","type":"clay","about":"Redis's tile: a square puffy clay pillow, no logo.","at":{"x":-220,"y":500,"z":0,"a":0}},
+  {"params":{"model":"/scenes/models/ai-pillow-redis-f559420c.glb","base":150,"w":150,"color":"#c9b9a0"},"id":"row-redis","type":"clay","about":"Redis's tile: a square puffy clay pillow, no logo.","at":{"x":-220,"y":500,"z":0,"a":0}},
   {"params":{"text":"REDIS","font":"inter","px":28},"id":"name-redis","type":"note","about":"Redis's name under its tile.","at":{"x":-220,"y":0,"z":135,"a":1}},
   {"params":{"text":"DB MELTED","font":"pen","px":34,"arrow":60},"id":"tag-redis","type":"note","about":"The outage Redis answers: DB MELTED.","at":{"x":-220,"y":95,"z":-90,"a":1}},
   {"params":{"kind":"stitch","size":62},"id":"stitch-redis-0","type":"mark","about":"A stitched scar on Redis's tile.","at":{"x":-190,"y":77,"z":-30,"a":1,"rot":0.5}},
   {"params":{"kind":"stitch","size":62},"id":"stitch-redis-1","type":"mark","about":"A stitched scar on Redis's tile.","at":{"x":-258,"y":77,"z":32,"a":1,"rot":0.3}},
-  {"params":{"model":"/scenes/models/ai-pillow-kafka-f53df566.glb","base":150,"w":150,"color":"#c9b9a0"},"id":"row-kafka","type":"clay","about":"Kafka's tile: a square puffy clay pillow, no logo.","at":{"x":60,"y":500,"z":0,"a":0}},
+  {"params":{"model":"/scenes/models/ai-pillow-kafka-f5594205.glb","base":150,"w":150,"color":"#c9b9a0"},"id":"row-kafka","type":"clay","about":"Kafka's tile: a square puffy clay pillow, no logo.","at":{"x":60,"y":500,"z":0,"a":0}},
   {"params":{"text":"KAFKA","font":"inter","px":28},"id":"name-kafka","type":"note","about":"Kafka's name under its tile.","at":{"x":60,"y":0,"z":135,"a":1}},
   {"params":{"text":"SITE FROZE","font":"pen","px":34,"arrow":60},"id":"tag-kafka","type":"note","about":"The outage Kafka answers: SITE FROZE.","at":{"x":60,"y":95,"z":-90,"a":1}},
   {"params":{"kind":"stitch","size":62},"id":"stitch-kafka-0","type":"mark","about":"A stitched scar on Kafka's tile.","at":{"x":90,"y":77,"z":-30,"a":1,"rot":0.5}},
   {"params":{"kind":"stitch","size":62},"id":"stitch-kafka-1","type":"mark","about":"A stitched scar on Kafka's tile.","at":{"x":22,"y":77,"z":32,"a":1,"rot":0.3}},
-  {"params":{"model":"/scenes/models/ai-pillow-kubernetes-f53e036d.glb","base":150,"w":150,"color":"#c9b9a0"},"id":"row-kubernetes","type":"clay","about":"Kubernetes's tile: a square puffy clay pillow, no logo.","at":{"x":340,"y":500,"z":0,"a":0}},
+  {"params":{"model":"/scenes/models/ai-pillow-kubernetes-f55941e4.glb","base":150,"w":150,"color":"#c9b9a0"},"id":"row-kubernetes","type":"clay","about":"Kubernetes's tile: a square puffy clay pillow, no logo.","at":{"x":340,"y":500,"z":0,"a":0}},
   {"params":{"text":"KUBERNETES","font":"inter","px":28},"id":"name-kubernetes","type":"note","about":"Kubernetes's name under its tile.","at":{"x":340,"y":0,"z":135,"a":1}},
   {"params":{"text":"SERVER DIED\nAT 3 AM","font":"pen","px":34,"arrow":60},"id":"tag-kubernetes","type":"note","about":"The outage Kubernetes answers: SERVER DIED AT 3 AM.","at":{"x":340,"y":95,"z":-90,"a":1}},
   {"params":{"kind":"stitch","size":62},"id":"stitch-kubernetes-0","type":"mark","about":"A stitched scar on Kubernetes's tile.","at":{"x":370,"y":77,"z":-30,"a":1,"rot":0.5}},
@@ -114,7 +114,7 @@
  "span": ["roadmap-wall","you-dont","vibelens"],
  "made": {
   "by": "hand",
-  "at": 1795117019898,
+  "at": 1795117657026,
   "notes": "Scene 1 (scripts/ai-app/open.mjs, the creator's target frame \"THE ROADMAP TRAP\"): the query written by hand with the voice, thirty clay logo tiles dropping in round the LOGIN PAGE card with arrows converging on it, 50 logos / 20 categories by hand, named tools lifting, the tangle thickening on \"sinking\", the login card lifted and ringed. Scene 2 (scripts/ai-app/you-dont.mjs, the creator's target frame): the ring wiped, every card but LOGIN PAGE flips blank, the chart thrown off; YOU DON'T and the pinned card; a front-view row of the login card and three puffy clay tiles named under, outages above with arrows, stitched scars on \"scar\", a dotted line and \"+47 MORE\". Scene 3 (scripts/ai-app/vibelens.mjs, the creator's target frame VIBELENS): DEFINITIONS swept off on \"build\", the phone large in the middle filling on the words, the title, the challenge with an arrow, USERS: 10 → 1,000,000, APP DIES burst on \"die\", a dashed arrow to the padlocked plot opening on \"unlock\", BACKEND TOOL, GET READY and LIVE on \"Let's launch\"."
  }
 }

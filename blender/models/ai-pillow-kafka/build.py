@@ -14,6 +14,7 @@ def build(M):
     # a little puff: the top swells a touch at its middle
     for v in o.data.vertices:
         if v.co.z > 50: v.co.z += 4 * max(0, 1 - (v.co.x ** 2 + v.co.y ** 2) / 75 ** 2)
+    kit.handmade(o, 150, seed=22, amt=.05, top=.8)
     kit.set_mat(o, kit.clay('ai-clay-kafka-pillow', '#c49b62'))
     kit.smooth_angle(o, 60)
     o.select_set(True)

@@ -5,7 +5,9 @@ function build(p) {
   const r = Number(p.r) || 62, h = Number(p.h) || 82, rb = r * .7, wall = 11;
   const mat = DS.mat('#b9b8b3').clone(); mat.emissive = new THREE.Color('#b9b8b3'); mat.emissiveIntensity = .22; mat.side = THREE.DoubleSide;
   const pts = [new THREE.Vector2(0, 0), new THREE.Vector2(rb, 0), new THREE.Vector2(r, h), new THREE.Vector2(r - wall, h), new THREE.Vector2(rb - wall, wall), new THREE.Vector2(0, wall)];
-  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), mat); body.castShadow = true; body.receiveShadow = true;
+  // (2026-11-19, the creator) pressed by hand: the walls cut into rings so they can wobble, then pushed sideways
+  const dense = []; pts.forEach((q, i) => { dense.push(q); const nx = pts[i + 1]; if (nx && Math.abs(nx.y - q.y) > 20) for (let k = 1; k < 8; k++) dense.push(new THREE.Vector2(q.x + (nx.x - q.x) * k / 8, q.y + (nx.y - q.y) * k / 8)); });
+  const body = new THREE.Mesh(COL.handmade(new THREE.LatheGeometry(dense, 72), 2 * r, { mode: 'radial', seed: 14, amt: .045 }), mat); body.castShadow = true; body.receiveShadow = true;
   const inside = new THREE.Mesh(new THREE.CircleGeometry(rb - wall, 40).rotateX(-Math.PI / 2).translate(0, wall + .2, 0), DS.mat('#8f8e89'));
   const prints = DS.print((r - wall) * 1.7, (r - wall) * 1.7, (c, w, h2, s) => {
     c.clearRect(0, 0, w, h2); const f = s?.fill ?? 0; if (f <= 0) return;

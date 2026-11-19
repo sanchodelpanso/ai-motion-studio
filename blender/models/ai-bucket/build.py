@@ -12,6 +12,7 @@ def build(M):
     r, h, rb, wall = 62.0, 82.0, 43.0, 10.0
     prof = [(0, 0), (rb - 6, 0), (rb, 3), (rb + 1, 8), (r - 1, h - 6), (r, h - 2), (r - 3, h), (r - wall + 3, h), (r - wall, h - 3), (rb - wall + 2, wall + 2), (rb - wall - 2, wall), (0, wall)]
     o = kit.lathe('ai-bucket', prof)
+    kit.handmade(o, 2 * r, seed=14, mode='radial', amt=.026)
     kit.set_mat(o, kit.clay('ai-clay-concrete', '#bdbcb7', rough=.9))
     kit.smooth_angle(o, 50)
     o.select_set(True)

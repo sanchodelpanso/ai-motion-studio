@@ -459,6 +459,47 @@ const COL = {
   chalk: '#f1ece2', ink: '#1c1815', pencil: 'rgba(78,72,66,.78)', red: '#c7432e', hi: 'rgba(240,214,92,.55)',
   cobalt: '#4a5a85', coral: '#b5604c', clip: '#f1ece1', tag: '#f2e5c9', card: '#f5ecda', copper: '#b98d68',
 };
+
+// ── hand-made clay (2026-11-19, the creator: "all cubes or cylinders … shaped like hand made with uneven surfaces"): the
+// same pressing as blender/models/ai-clay/kit.py handmade(). A form is pushed by soft low noise (big lumps, a finer
+// ripple) from its middle, its top leaning a little and never quite level; the base stays on the desk. Displacement is
+// a function of position only, so vertices shared by two faces move together (no cracks), then normals are averaged
+// over equal positions so the seams shade smooth. mode 'radial' pushes only sideways (a lid meets its body).
+COL.handmade = (geo, size, o = {}) => {
+  const seed = o.seed ?? 1, amt = o.amt ?? .042, lean = o.lean ?? .02, top = o.top ?? .45, radial = o.mode === 'radial', yoff = o.yoff ?? 0;
+  const R = DS.rng(seed), ph = Array.from({ length: 12 }, () => R() * 6.283), dirs = Array.from({ length: 6 }, () => { const a = R() * 6.283, b = Math.acos(R() * 2 - 1); return [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]; });
+  const f1 = 6.283 * .5 / size, f2 = 6.283 * 1.4 / size;
+  const nz = (x, y, z) => { let k = 0; for (let i = 0; i < 4; i++) { const d = dirs[i]; k += Math.sin((x * d[0] + y * d[1] + z * d[2]) * f1 + ph[i]) * .22; } for (let i = 4; i < 6; i++) { const d = dirs[i]; k += Math.sin((x * d[0] + y * d[1] + z * d[2]) * f2 + ph[i]) * .1; } return k; };
+  const sx = (R() * 2 - 1) * lean * size, sz = (R() * 2 - 1) * lean * size, tx = (R() * 2 - 1) * .85 * lean, tz = (R() * 2 - 1) * .85 * lean;
+  geo.computeBoundingBox(); const bb = geo.boundingBox, y0 = bb.min.y, y1 = bb.max.y, H = Math.max(1e-3, y1 - y0), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, cy = (y0 + y1) / 2;
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    let dx = x - cx, dy = radial ? 0 : y - cy, dz = z - cz, l = Math.hypot(dx, dy, dz), fall = 1;
+    if (radial) fall = Math.min(1, l / (size * .35));
+    else if (l > 1e-6 && dy / l > .75) fall = top + (1 - top) * (1 - (dy / l - .75) / .25);
+    if (l > 1e-6) { const k = nz(x, y + yoff, z) * amt * size * fall / l; x += dx * k; y += dy * k; z += dz * k; }
+    const h = (y - y0) / H; x += sx * h; z += sz * h; y += (x * tx + z * tz) * h;
+    pos.setXYZ(i, x, y, z);
+  }
+  pos.needsUpdate = true; geo.computeVertexNormals();
+  const nrm = geo.attributes.normal, key = i => `${Math.round(pos.getX(i) * 50)},${Math.round(pos.getY(i) * 50)},${Math.round(pos.getZ(i) * 50)}`, acc = new Map();
+  for (let i = 0; i < pos.count; i++) { const k = key(i), a = acc.get(k) ?? [0, 0, 0]; a[0] += nrm.getX(i); a[1] += nrm.getY(i); a[2] += nrm.getZ(i); acc.set(k, a); }
+  for (let i = 0; i < pos.count; i++) { const a = acc.get(key(i)), l = Math.hypot(...a) || 1; nrm.setXYZ(i, a[0] / l, a[1] / l, a[2] / l); }
+  nrm.needsUpdate = true; geo.computeBoundingBox(); geo.computeBoundingSphere();
+  geo.userData.hand = { sx, sz };   // where its top went: a print on the top follows
+  return geo;
+};
+// a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
+COL.clayBox = (w, h, d, r, o = {}) => {
+  const n = o.seg ?? 22, g = new THREE.BoxGeometry(w, h, d, n, Math.max(6, Math.round(n * h / Math.max(w, d))), n), p = g.attributes.position;
+  const hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r, cl = (v, m) => Math.max(-m, Math.min(m, v));
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ix = cl(x, hx), iy = cl(y, hy), iz = cl(z, hz), dx = x - ix, dy = y - iy, dz = z - iz, l = Math.hypot(dx, dy, dz) || 1;
+    p.setXYZ(i, ix + dx / l * r, iy + dy / l * r + h / 2, iz + dz / l * r);
+  }
+  return o.flat ? (g.computeVertexNormals(), g) : COL.handmade(g, Math.max(w, h, d), o);
+};
 // a polyline's points along a rounded rectangle, a circle or an arc
 COL.rrect = (x, y, w, h, r, n = 5) => {
   const k = Math.min(r, w / 2, h / 2), p = [], arc = (cx, cy, a0) => { for (let i = 0; i <= n; i++) { const a = a0 + i / n * Math.PI / 2; p.push([cx + Math.cos(a) * k, cy + Math.sin(a) * k]); } };

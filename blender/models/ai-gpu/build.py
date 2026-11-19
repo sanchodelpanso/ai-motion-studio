@@ -11,6 +11,7 @@ PREVIEW = {"orbit": ([0, 60, 0], -30, 38, 700, 26), "studio": {"paper": "#e9e6df
 def build(M):
     S = 160.0
     o = kit.rounded_box('ai-gpu', S, S, S, S * .11, segs=8)
+    kit.handmade(o, S, seed=15, top=.3)
     kit.set_mat(o, kit.clay('ai-clay-charcoal', '#38383b', rough=.75))
     chip = kit.rounded_box('ai-gpu-chip', S * .46, S * .07, S * .46, 2.0, segs=3)
     chip.scale = (1, 1, 1); chip.location.z = S - 1

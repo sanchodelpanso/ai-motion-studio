@@ -179,3 +179,42 @@ def set_mat(o, m):
     """one material on every face (a boolean leaves the cutter's slots behind: the clay would land in an unused one)"""
     o.data.materials.clear(); o.data.materials.append(m)
     for f in o.data.polygons: f.material_index = 0
+
+
+def handmade(o, size, amt=.042, seed=0, mode='box', lean=.02, top=.45, voxel=None, centre=None, zoff=0.0):
+    """(2026-11-19, the creator: "shape like hand made with uneven surfaces") a form pressed by hand: the mesh remeshed
+    dense, then pushed by low noise (big soft lumps, a finer ripple), the top leaning a little and never quite level.
+    mode 'box' pushes out from the centre; 'radial' only sideways (cylinders, lathes: parts stacked on one axis, a lid
+    on a body, keep meeting at the same ring). The top face is pushed less (top), so engraving cut afterwards stays
+    readable. Call before engrave_top. centre: the noise's origin in the form's own space; zoff: where the form will
+    stand (a lid built at z 0 and placed on its body samples the body's noise at its real height)."""
+    from mathutils import Vector, noise
+    import random
+    rnd = random.Random(seed)
+    vs = voxel or size / 48
+    rm = o.modifiers.new('dense', 'REMESH'); rm.mode = 'VOXEL'; rm.voxel_size = vs; rm.use_smooth_shade = True
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='dense')
+    zs = [v.co.z for v in o.data.vertices]; z0, z1 = min(zs), max(zs); H = max(1e-3, z1 - z0)
+    c = Vector(centre) if centre else Vector((0, 0, (z0 + z1) / 2))
+    off = Vector((rnd.uniform(0, 100), rnd.uniform(0, 100), rnd.uniform(0, 100)))
+    off2 = Vector((rnd.uniform(0, 100), rnd.uniform(0, 100), rnd.uniform(0, 100)))
+    sx, sy = rnd.uniform(-1, 1) * lean * size, rnd.uniform(-1, 1) * lean * size
+    tilt = (rnd.uniform(-1, 1) * .85 * lean, rnd.uniform(-1, 1) * .85 * lean)
+    f1, f2 = 1.6 / size, 4.5 / size
+    for v in o.data.vertices:
+        p = v.co.copy()
+        if mode == 'radial':
+            d = Vector((p.x - c.x, p.y - c.y, 0)); r = d.length
+            n = d / r if r > 1e-6 else Vector((0, 0, 0)); fall = min(1.0, r / (size * .35))
+        else:
+            d = p - c; n = d.normalized() if d.length > 1e-6 else Vector((0, 0, 1)); fall = 1.0
+            if n.z > .75: fall = top + (1 - top) * (1 - (n.z - .75) / .25)
+        q = p + Vector((0, 0, zoff))
+        k = noise.noise(q * f1 + off) * .8 + noise.noise(q * f2 + off2) * .2
+        p += n * (k * amt * size * fall)
+        h = (p.z - z0) / H                          # 0 at the base, 1 at the top: the base stays on the desk
+        p.x += sx * h; p.y += sy * h
+        p.z += (p.x * tilt[0] + p.y * tilt[1]) * h
+        v.co = p
+    for f in o.data.polygons: f.use_smooth = True
+    return o

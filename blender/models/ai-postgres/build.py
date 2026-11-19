@@ -12,6 +12,9 @@ def build(M):
     r, h, lh = 55.0, 100.0, 16.0
     body = kit.rounded_cylinder('ai-postgres', r, h - lh, r * .12)
     lid = kit.rounded_cylinder('ai-pg-lid', r, lh, r * .12)
+    # one noise for both, pushed only sideways, so the lid meets the body at the same uneven ring
+    kit.handmade(body, 2 * r, seed=13, mode='radial', lean=0)
+    kit.handmade(lid, 2 * r, seed=13, mode='radial', lean=0, zoff=h - lh)
     kit.engrave_top(lid, lh, label='PostgreSQL', icon='db', size=.62, depth=1.8, line=3.6, font=kit.bold(), label_size=12.5, label_y=-16, icon_y=14)
     m = kit.clay('ai-clay-terracotta', '#a85d48')
     kit.set_mat(body, m); kit.set_mat(lid, m)

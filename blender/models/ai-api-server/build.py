@@ -11,6 +11,7 @@ PREVIEW = {"orbit": ([0, 60, 0], -30, 38, 700, 26), "studio": {"paper": "#e9e6df
 def build(M):
     S = 160.0
     o = kit.rounded_box('ai-api-server', S, S, S, S * .13, segs=8)
+    kit.handmade(o, S, seed=11)
     kit.engrave_top(o, S, label='API Server', icon='server', size=1.0, depth=2.6, line=5.5, font=kit.bold(), label_size=21, label_y=-34, icon_y=22)
     kit.set_mat(o, kit.clay('ai-clay-sand', '#d9c8ac'))
     o.select_set(True)

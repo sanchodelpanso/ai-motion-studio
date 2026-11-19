@@ -3,9 +3,11 @@
 function build(p) {
   const r = Number(p.r) || 80, h = Number(p.h) || 130, lift = Number(p.lift) || 45, col = String(p.color || P.clay), lh = Math.min(22, h * .16);
   const mat = DS.mat(col).clone(); mat.emissive = new THREE.Color(col); mat.emissiveIntensity = .1;
-  const round = (rr, hh) => { const pts = []; const b = Math.min(rr * .16, hh / 3); pts.push(new THREE.Vector2(0, 0)); for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + i / 6 * Math.PI / 2; pts.push(new THREE.Vector2(rr - b + Math.cos(a) * b, b + Math.sin(a) * b)); } for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI / 2; pts.push(new THREE.Vector2(rr - b + Math.cos(a) * b, hh - b + Math.sin(a) * b)); } pts.push(new THREE.Vector2(0, hh)); return new THREE.LatheGeometry(pts, 48); };
-  const body = new THREE.Mesh(round(r, h - lh), mat); body.castShadow = true; body.receiveShadow = true;
-  const lid = new THREE.Mesh(round(r, lh), mat); lid.castShadow = true; lid.position.y = h - lh;
+  const round = (rr, hh) => { const pts = []; const b = Math.min(rr * .16, hh / 3); pts.push(new THREE.Vector2(0, 0)); for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + i / 6 * Math.PI / 2; pts.push(new THREE.Vector2(rr - b + Math.cos(a) * b, b + Math.sin(a) * b)); } for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI / 2; pts.push(new THREE.Vector2(rr - b + Math.cos(a) * b, hh - b + Math.sin(a) * b)); } pts.push(new THREE.Vector2(0, hh)); const side = []; pts.forEach((q, i) => { side.push(q); const nx = pts[i + 1]; if (nx && q.y < b + .01 && nx.y > hh - b - .01 && nx.y - q.y > 8) for (let k = 1; k < 8; k++) side.push(new THREE.Vector2(q.x + (nx.x - q.x) * k / 8, q.y + (nx.y - q.y) * k / 8)); }); return new THREE.LatheGeometry(side, 72); };
+  // (2026-11-19, the creator) pressed by hand: one noise for body and lid, pushed sideways, so the lid meets the body
+  const seed = DS.seed(String(p.label || p.color || 'cyl')) + 5, hand = (g, yoff) => COL.handmade(g, 2 * r, { mode: 'radial', seed, yoff, lean: 0 });
+  const body = new THREE.Mesh(hand(round(r, h - lh), 0), mat); body.castShadow = true; body.receiveShadow = true;
+  const lid = new THREE.Mesh(hand(round(r, lh), h - lh), mat); lid.castShadow = true; lid.position.y = h - lh;
   const pivot = new THREE.Group(); pivot.position.set(0, h - lh, -r); lid.position.set(0, 0, r); pivot.add(lid);
   const o = new THREE.Group(); o.add(DS.named(body, 'cylinder')); o.add(DS.named(pivot, 'lid'));
   // (style-rules.md) its name or icon pressed into the lid's top (params.label, params.icon)

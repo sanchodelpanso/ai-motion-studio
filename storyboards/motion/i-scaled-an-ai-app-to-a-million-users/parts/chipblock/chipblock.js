@@ -4,9 +4,10 @@
 function build(p) {
   const S = Number(p.w) || 165;
   const body = DS.box(S, S, S, '#3a3a3d', { bevel: Math.round(S * .1) }); body.castShadow = true; body.receiveShadow = true;
+  body.geometry = COL.clayBox(S, S, S, Math.round(S * .12), { seed: 15, top: .2 }); const hand = body.geometry.userData.hand;   // (2026-11-19) pressed by hand
   body.material = body.material.clone(); body.material.emissive = new THREE.Color('#4a4a4d'); body.material.emissiveIntensity = .12;
   const o = new THREE.Group(); o.add(DS.named(body, 'chipblock'));
-  const chip = DS.box(S * .46, S * .08, S * .46, '#2c2c2e', { bevel: 'soft' }); chip.position.y = S; chip.castShadow = true;
+  const chip = DS.box(S * .46, S * .08, S * .46, '#2c2c2e', { bevel: 'soft' }); chip.position.set(hand.sx, S - .5, hand.sz); chip.castShadow = true;
   chip.material = chip.material.clone(); chip.material.emissive = new THREE.Color('#5a5a5e'); chip.material.emissiveIntensity = .15; o.add(DS.named(chip, 'chip'));
   const pins = DS.print(S * .8, S * .8, (c, w, h) => {
     c.clearRect(0, 0, w, h); c.strokeStyle = '#6e6e72'; c.lineWidth = 3; c.lineCap = 'round'; const a = w * .225, b = w * .775, n = 9;
