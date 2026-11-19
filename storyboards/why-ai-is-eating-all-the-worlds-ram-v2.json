@@ -10892,5 +10892,115 @@
   "review": {
     "findings": [],
     "revision": 57
+  },
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -11,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "music": [
+      {
+        "id": "m-price",
+        "asset": "music/mwmtm0v2wy4.wav",
+        "start": 0,
+        "end": 36.46,
+        "anchor": {
+          "from": {
+            "chapter": "price"
+          }
+        },
+        "gain": 6,
+        "loop": false,
+        "duck": true,
+        "fadeIn": 1.5
+      },
+      {
+        "id": "m-explain",
+        "asset": "music/mwmtm41fv3l.wav",
+        "start": 36.46,
+        "end": 189.09,
+        "anchor": {
+          "from": {
+            "chapter": "trays"
+          },
+          "to": {
+            "chapter": "customer"
+          }
+        },
+        "gain": 2,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-tension",
+        "asset": "music/mwmtmb3icmq.wav",
+        "start": 189.09,
+        "end": 336.63,
+        "anchor": {
+          "from": {
+            "chapter": "auction"
+          },
+          "to": {
+            "chapter": "bill"
+          }
+        },
+        "gain": 1.5,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-somber",
+        "asset": "music/mwmtmk5eb8t.wav",
+        "start": 336.63,
+        "end": 389.72,
+        "anchor": {
+          "from": {
+            "chapter": "casualty"
+          }
+        },
+        "gain": 3,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-history",
+        "asset": "music/mwmtmp236j1.wav",
+        "start": 389.72,
+        "end": 505.73,
+        "anchor": {
+          "from": {
+            "chapter": "build"
+          }
+        },
+        "gain": 0,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3
+      },
+      {
+        "id": "m-close",
+        "asset": "music/mwmtmx8wkkm.wav",
+        "start": 505.73,
+        "end": 529.291,
+        "anchor": {
+          "from": {
+            "chapter": "close"
+          }
+        },
+        "gain": 5.5,
+        "loop": false,
+        "duck": true,
+        "crossfade": 3,
+        "srcIn": 5,
+        "fadeOut": 4
+      }
+    ]
   }
 }
