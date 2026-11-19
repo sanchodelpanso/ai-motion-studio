@@ -6,7 +6,12 @@
   "w": {"kind":"number","default":150,"about":"mm"},
   "h": {"kind":"number","default":150,"about":"mm"},
   "d": {"kind":"number","default":150,"about":"mm"},
-  "color": {"kind":"text","default":"","about":"default the look's sand"}
+  "color": {"kind":"text","default":"","about":"default the look's sand"},
+  "label": {"kind":"text","default":"","about":"engraved name"},
+  "icon": {"kind":"text","default":"","about":"engraved icon"},
+  "logo": {"kind":"text","default":"","about":"engraved logo asset"},
+  "model": {"kind":"text","default":"","about":"a Blender GLB to play instead"},
+  "modelW": {"kind":"number","default":160,"about":"the GLB's built width mm"}
  },
  "channels": {
   "glow": {"kind":"number","default":0,"about":"a warm light from inside, 0 → 1"},

@@ -7,7 +7,7 @@
  "instances": [
   {"params":{"orbit":[-201.9,60,-70.4,-30,38,2600,20]},"id":"camera","type":"camera","about":"The desk view.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"photo":"vibelens-photo","w":180,"h":360},"id":"phone","type":"phone","about":"The phone.","at":{"x":-603.5,"y":181,"z":-394.6,"a":1,"rx":1.5708,"rot":0,"rz":0.5236}},
-  {"params":{"w":160,"label":"API Server","icon":"server"},"id":"cube","type":"block","about":"API server.","at":{"x":-333.7,"y":0,"z":-262,"a":1,"rot":-0.5236}},
+  {"params":{"w":160,"label":"API Server","icon":"server","model":"/scenes/models/ai-api-server-f51cf729.glb"},"id":"cube","type":"block","about":"API server.","at":{"x":-333.7,"y":0,"z":-262,"a":1,"rot":-0.5236}},
   {"params":{"w":160},"id":"gpu1","type":"chipblock","about":"GPU worker.","at":{"x":222.2,"y":0,"z":-44.9,"a":1,"rot":-0.5236}},
   {"params":{"w":160},"id":"gpu2","type":"chipblock","about":"GPU worker.","at":{"x":254.8,"y":0,"z":158.7,"a":1,"rot":-0.5236}},
   {"params":{"r":55,"h":100,"label":"PostgreSQL","icon":"db"},"id":"pg","type":"cylinder","about":"Postgres.","at":{"x":-456.4,"y":0,"z":-9.5,"a":1,"rot":-0.5236}},
@@ -27,5 +27,5 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["friday-night"],
- "made": {"by":"hand","at":1795113228126,"notes":"style test: style-queue.png rebuilt with the board's parts"}
+ "made": {"by":"hand","at":1795113708600,"notes":"style test: style-queue.png rebuilt with the board's parts"}
 }

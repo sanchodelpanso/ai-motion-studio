@@ -13,7 +13,7 @@ export function build(X) {
   key('camera', 'orbit', 0, AIM(-210, 40, 60, 2600, 38));
   node({ id: 'phone', type: 'phone', about: 'The phone.', at: { ...at(-720, -40, 181), ...stand(ROT, Math.PI / 2) }, params: { photo: 'vibelens-photo', w: 180, h: 360 } });
   for (const [ch, v] of [['app', 1], ['photo', 1], ['chips', 3], ['pick', 1], ['launch', 1]]) key('phone', ch, 0, v);
-  node({ id: 'cube', type: 'block', about: 'API server.', at: { ...at(-420, -60), rot: ROT }, params: { w: 160, label: 'API Server', icon: 'server' } });
+  node({ id: 'cube', type: 'block', about: 'API server.', at: { ...at(-420, -60), rot: ROT }, params: { w: 160, label: 'API Server', icon: 'server', model: '/scenes/models/ai-api-server-f51cf729.glb' } });
   node({ id: 'gpu1', type: 'chipblock', about: 'GPU worker.', at: { ...at(170, -150), rot: ROT }, params: { w: 160 } });
   node({ id: 'gpu2', type: 'chipblock', about: 'GPU worker.', at: { ...at(300, 10), rot: ROT }, params: { w: 160 } });
   node({ id: 'pg', type: 'cylinder', about: 'Postgres.', at: { ...at(-400, 220), rot: ROT }, params: { r: 55, h: 100, label: 'PostgreSQL', icon: 'db' } });

@@ -25,7 +25,7 @@ export const TYPES = {
   },
   block: {
     about: 'A sand-coloured clay block: abstract matte clay, a soft bevel (the style frames\' blocks). The app\'s one server once it is named.', size: [150, 150],
-    params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s sand') },
+    params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s sand'), label: text('', 'engraved name'), icon: text('', 'engraved icon'), logo: text('', 'engraved logo asset'), model: text('', 'a Blender GLB to play instead'), modelW: num(160, 'the GLB\'s built width mm') },
     channels: { glow: num(0, 'a warm light from inside, 0 → 1'), dim: num(0, 'switched off (greige), 0 → 1') },
   },
   hud: {

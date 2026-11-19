@@ -1,0 +1,108 @@
+"""
+The AI app video's clay kit (2026-11-19, the creator: "creating models with blender tools … much higher fidelity and
+export them back to web view"; docs/ai-app-million-users/style-rules.md). Abstract matte clay forms with well-rounded
+edges and names cut into their tops as real geometry (not painted). Each model's build.py calls these. Built in mm
+(1 Blender unit = 1 mm), three.js axes turned to Blender's by the runner's export (y up).
+"""
+import math
+
+import bpy
+import bmesh
+
+
+def hexrgb(h):
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c) + (1.0,)
+
+
+def clay(name, hexcol, rough=.82):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = hexrgb(hexcol); b.inputs['Roughness'].default_value = rough
+    if 'Specular IOR Level' in b.inputs: b.inputs['Specular IOR Level'].default_value = .25
+    return m
+
+
+def rounded_box(name, w, h, d, radius, segs=8):
+    """a box standing on z = 0 (Blender up), centred, every edge rounded by radius"""
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, h / 2))
+    o = bpy.context.active_object; o.name = name; o.scale = (w, d, h); bpy.ops.object.transform_apply(scale=True)
+    bv = o.modifiers.new('round', 'BEVEL'); bv.width = radius; bv.segments = segs; bv.limit_method = 'NONE'; bv.profile = .5
+    bpy.ops.object.modifier_apply(modifier='round')
+    for f in o.data.polygons: f.use_smooth = True
+    return o
+
+
+def rounded_cylinder(name, r, h, radius, segs=6, verts=96):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, vertices=verts, location=(0, 0, h / 2))
+    o = bpy.context.active_object; o.name = name
+    bv = o.modifiers.new('round', 'BEVEL'); bv.width = radius; bv.segments = segs; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40)
+    bpy.ops.object.modifier_apply(modifier='round')
+    for f in o.data.polygons: f.use_smooth = True
+    return o
+
+
+def _cutter_text(text, size, x, y, z, depth, font=None, align='CENTER'):
+    bpy.ops.object.text_add(location=(x, y, z))
+    t = bpy.context.active_object; t.data.body = text; t.data.size = size; t.data.align_x = align; t.data.align_y = 'CENTER'
+    if font: t.data.font = font
+    t.data.extrude = depth; t.data.resolution_u = 6
+    bpy.ops.object.convert(target='MESH')
+    return bpy.context.active_object
+
+
+def _cutter_lines(segments, width, depth, z):
+    """polylines in the top plane as a solid cutter: [(x0, y0, x1, y1), …] each a bar width wide"""
+    bm = bmesh.new()
+    for (x0, y0, x1, y1) in segments:
+        dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy) or 1; nx, ny = -dy / L * width / 2, dx / L * width / 2
+        ex, ey = dx / L * width / 2, dy / L * width / 2
+        pts = [(x0 - ex + nx, y0 - ey + ny), (x1 + ex + nx, y1 + ey + ny), (x1 + ex - nx, y1 + ey - ny), (x0 - ex - nx, y0 - ey - ny)]
+        vb = [bm.verts.new((px, py, z - depth)) for px, py in pts]; vt = [bm.verts.new((px, py, z + depth)) for px, py in pts]
+        bm.faces.new(vb[::-1]); bm.faces.new(vt)
+        for i in range(4): bm.faces.new((vb[i], vb[(i + 1) % 4], vt[(i + 1) % 4], vt[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new('cutter'); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('cutter', me); bpy.context.collection.objects.link(o)
+    return o
+
+
+def icon_segments(kind, cx, cy, s):
+    """a line icon as segments in the top plane, centred (cx, cy), s across (the look's COL.icon, in 3D)"""
+    h = s / 2; seg = []
+    def rect(x0, y0, x1, y1): seg.extend([(x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)])
+    def arc(ax, ay, rx, ry, a0, a1, n=20):
+        for i in range(n): t0 = a0 + (a1 - a0) * i / n; t1 = a0 + (a1 - a0) * (i + 1) / n; seg.append((ax + rx * math.cos(t0), ay + ry * math.sin(t0), ax + rx * math.cos(t1), ay + ry * math.sin(t1)))
+    if kind == 'server': rect(cx - h, cy - h * .8, cx + h, cy + h * .8); seg.append((cx - h, cy + h * .4, cx + h, cy + h * .4))
+    elif kind == 'db': arc(cx, cy + h * .6, h * .8, h * .26, 0, 2 * math.pi, 32); arc(cx, cy - h * .6, h * .8, h * .26, math.pi, 2 * math.pi, 16); seg += [(cx - h * .8, cy + h * .6, cx - h * .8, cy - h * .6), (cx + h * .8, cy + h * .6, cx + h * .8, cy - h * .6)]
+    elif kind == 'bucket': arc(cx, cy + h * .6, h * .85, h * .25, 0, 2 * math.pi, 32); seg += [(cx - h * .85, cy + h * .6, cx - h * .6, cy - h * .75), (cx - h * .6, cy - h * .75, cx + h * .6, cy - h * .75), (cx + h * .6, cy - h * .75, cx + h * .85, cy + h * .6)]
+    elif kind == 'globe': arc(cx, cy, h * .8, h * .8, 0, 2 * math.pi, 40); arc(cx, cy, h * .35, h * .8, 0, 2 * math.pi, 32); seg.append((cx - h * .8, cy, cx + h * .8, cy))
+    elif kind == 'bolt': seg += [(cx + h * .2, cy + h * .8, cx - h * .3, cy), (cx - h * .3, cy, cx + h * .25, cy), (cx + h * .25, cy, cx - h * .2, cy - h * .8)]
+    return seg
+
+
+def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None, font=None, label_y=None, icon_y=None, label_size=None):
+    """cut a name and a line icon into the top face at top_z: boolean difference, real geometry"""
+    cutters = []
+    s = size
+    if icon:
+        lw = line or s * 4.0
+        cutters.append(_cutter_lines(icon_segments(icon, 0, icon_y if icon_y is not None else s * 14, s * 40), lw, depth, top_z))
+    if label:
+        cutters.append(_cutter_text(label, label_size or s * 15, 0, label_y if label_y is not None else -s * 16, top_z - depth, depth * 2, font))
+    for c in cutters:
+        bm = o.modifiers.new('cut', 'BOOLEAN'); bm.operation = 'DIFFERENCE'; bm.object = c; bm.solver = 'EXACT'; bm.use_self = True
+        bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='cut')
+        bpy.data.objects.remove(c, do_unlink=True)
+    # smooth by angle: the clay's rounded edges smooth, the cut walls crisp (a smooth-shaded boolean smears into ramps)
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    try: bpy.ops.object.shade_auto_smooth(angle=math.radians(30))
+    except Exception:
+        try: bpy.ops.object.shade_smooth_by_angle(angle=math.radians(30))
+        except Exception: pass
+    return o
+
+
+def font(path='/System/Library/Fonts/Supplemental/Arial.ttf'):
+    try: return bpy.data.fonts.load(path)
+    except Exception: return None

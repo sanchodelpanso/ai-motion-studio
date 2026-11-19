@@ -23,6 +23,19 @@ function build(p) {
     top.renderOrder = 1; o.add(DS.named(top, 'block-top'));
   }
   o.userData.k = { mat: body.material, base: .1, col: new THREE.Color(col), dim: new THREE.Color('#a89f90') };
+  o.userData.modelRoot = body;
+  // (2026-11-19, the creator: models made in Blender for higher fidelity) params.model: the piece modelled in Blender
+  // (blender/models/ai-*, built at 160 mm with its name cut into its top as geometry), scaled to this one's width; once
+  // it lands the code-built body and its painted top go, and the same channels (glow, dim) drive its clay material
+  if (p.model) {
+    const holder = MODELS.load(String(p.model), (m) => {
+      let mat = null;
+      m.traverse(x => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; x.material = x.material.clone(); x.material.userData.owner = x.uuid; mat = mat || x.material; } });
+      if (mat) { mat.emissive = new THREE.Color(col); mat.emissiveIntensity = .1; o.userData.k.mat = mat; o.userData.k.col = mat.color.clone(); }
+      body.visible = false; o.traverse(x => { if (x.name === 'block-top') x.visible = false; }); o.userData.modelRoot = m;
+    });
+    holder.scale.setScalar(W / (Number(p.modelW) || 160)); o.add(DS.named(holder, 'block-model'));
+  }
   return o;
 }
 // channel glow (0 → 1): a warm light from inside, its faces given back more of a warm colour
