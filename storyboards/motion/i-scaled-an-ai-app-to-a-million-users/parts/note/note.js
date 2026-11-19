@@ -15,19 +15,30 @@ function build(p) {
     // (the creator's target) params.arrow: a hand arrow straight down from the words, this many mm long
     const ty = arrow ? TD / 2 : h / 2;
     if (arrow && (s?.typed ?? 1) >= 1) { const ax = w / 2, a0 = TD - px * .1, a1 = h - 2, k = Math.min(1, ((s?.typed ?? 1) - 1) * 4 + 1); c.save(); c.strokeStyle = '#2a2622'; c.lineWidth = Math.max(2, px * .09); c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, a0); c.quadraticCurveTo(ax + 3, (a0 + a1) / 2, ax, a1); c.moveTo(ax - px * .3, a1 - px * .42); c.lineTo(ax, a1); c.lineTo(ax + px * .3, a1 - px * .42); c.stroke(); c.restore(); }
+    const marks = [];
     lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = ty + (i - (lines.length - 1) / 2) * px * 1.25;
       if (!str) return;
-      const x0 = p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, o = { ...face, ...font, col: String(p.col || '#2a2622'), base: 'middle' };
+      const x0 = p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, o = { ...face, ...font, col: String(p.col || (marker ? 'rgba(24,22,20,.94)' : '#2a2622')), base: 'middle' };
       // (2026-11-19, the creator's "+47 MORE" picture) the hand notes in felt-tip marker: the letters thickened with
       // round ends (drawn round a small circle), then the ink made uneven below
-      if (marker) for (let k = 0; k < 8; k++) DS.text(c, str, x0 + Math.cos(k * .785) * px * .016, y + Math.sin(k * .785) * px * .016, px, o);
-      // params.slant: the letters leaned like an italic (the creator's DATABASE MELTED picture), about the baseline
+      if (marker) for (let k = 0; k < 8; k++) DS.text(c, str, x0 + Math.cos(k * .785) * px * .02, y + Math.sin(k * .785) * px * .02, px, o);
+      // params.slant: the letters leaned like an italic, about the baseline
       if (p.slant) { c.save(); c.translate(x0, y); c.transform(1, 0, -Number(p.slant), 1, 0, 0); DS.text(c, str, 0, 0, px, o); c.restore(); }
-      else DS.text(c, str, x0, y, px, o); });
-    // the marker's ink: lighter where the felt ran dry, a few darker pools, only on what is drawn (source-atop)
-    if (marker) { const R = DS.rng(7 + all); c.save(); c.globalCompositeOperation = 'source-atop';
-      for (let i = 0; i < w * h / 18; i++) { c.fillStyle = R() < .8 ? `rgba(120,112,104,${.08 + R() * .16})` : `rgba(10,8,6,${.12 + R() * .15})`; c.fillRect(R() * w, R() * h, .5 + R() * 1.8, .4 + R() * .9); }
-      c.restore(); }
+      else DS.text(c, str, x0, y, px, o);
+      marks.push([str, x0, y]); });
+    // (2026-11-19, the creator's "+47 MORE" close-up: "custom font rendering like this on paper with marker") a felt
+    // tip's ink, only on what is drawn (source-atop): the middle of each stroke a little lighter than its rim (ink
+    // gathers at a stroke's edge), darker pools where the tip rested, lighter dry streaks, a fine grain; and the whole
+    // a translucent charcoal, so the paper's dots show faintly through it
+    if (marker && marks.length) {
+      const R = DS.rng(7 + all); c.save(); c.globalCompositeOperation = 'source-atop';
+      for (const [str, x0, y] of marks) DS.text(c, str, x0, y, px, { ...face, ...font, col: 'rgba(128,122,114,.5)', base: 'middle' });
+      const n = Math.round(all * 7);
+      for (let i = 0; i < n; i++) { const bx = R() * w, by = h * (.1 + R() * .8), rr = px * (.14 + R() * .22), dark = R() < .6, g = c.createRadialGradient(bx, by, 0, bx, by, rr); g.addColorStop(0, dark ? `rgba(6,5,4,${.5 + R() * .3})` : `rgba(165,158,150,${.25 + R() * .2})`); g.addColorStop(1, dark ? 'rgba(8,6,5,0)' : 'rgba(150,144,136,0)'); c.fillStyle = g; c.fillRect(bx - rr, by - rr, rr * 2, rr * 2); }
+      for (let i = 0; i < all * 3; i++) { c.fillStyle = `rgba(160,154,146,${.1 + R() * .14})`; const sx = R() * w, sy = R() * h; c.fillRect(sx, sy, px * (.15 + R() * .5), .35 + R() * .5); }
+      for (let i = 0; i < w * h / 26; i++) { c.fillStyle = R() < .7 ? `rgba(130,124,116,${.06 + R() * .1})` : `rgba(10,8,6,${.1 + R() * .12})`; c.fillRect(R() * w, R() * h, .4 + R() * 1.2, .4 + R() * .7); }
+      c.restore();
+    }
     // (the creator's scene 2 picture) params.under: a marker underline under the words (drawn by channel under) and a
     // status dot at its right end, red, turning sage by channel ok
     if (p.under && (s?.under ?? 0) > 0) {
@@ -56,9 +67,10 @@ function build(p) {
     const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), mat); ball.castShadow = true; ball.receiveShadow = true;
     ball.position.set(cx - W / 2, r * .85, cy - D / 2); ball.visible = false;
     pv.add(DS.named(ball, 'status-dot')); o.userData.k.ball = ball;
+    const sh = COL.softShadow(r * 2.3, r * 1.7, { round: 1, alpha: .78, off: r * .95, blur: r * .42, at: [cx - W / 2, cy - D / 2], y: .1 }); sh.visible = false; pv.add(DS.named(sh, 'status-dot-shadow')); o.userData.k.ballShadow = sh;
   }
   return o;
 }
 function update(o, p, ch) {
-  const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); b.visible = u > .97; const s = Math.min(1, Math.max(.001, (u - .97) / .03)); b.scale.setScalar(s); const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
+  const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); b.visible = u > .97; if (o.userData.k.ballShadow) o.userData.k.ballShadow.visible = u > .97; const s = Math.min(1, Math.max(.001, (u - .97) / .03)); b.scale.setScalar(s); const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
   DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 20) / 20, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }

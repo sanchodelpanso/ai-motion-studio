@@ -93,7 +93,7 @@ export function build(X) {
   node({ id: 'ai', type: 'clay', about: 'The AI image model: a charcoal clay block with a chip on top.', at: { ...at(900, -40), y: 800, rot: ROT, a: 0 }, params: clayParams('ai-gpu') });
   key('ai', 'at.a', 0, 0); key('ai', 'at.a', 26.69, 0); key('ai', 'at.a', 26.7, 1);
   key('ai', 'at.y', 0, 800); key('ai', 'at.y', 26.7, 800); key('ai', 'at.y', 27.05, 0, 'ein'); key('ai', 'at.y', 27.12, 5, 'eout'); key('ai', 'at.y', 27.2, 0, 'ein');
-  note('ai-lbl', 'AI MODEL, in printed caps in front of the block.', 900, 260, { text: 'AI MODEL', font: 'inter', px: 34, w: 300, d: 60 });
+  note('ai-lbl', 'AI MODEL, in printed caps in front of the block.', 900, 260, { text: 'AI MODEL', font: 'pen', px: 34, w: 300, d: 60 });
   typed('ai-lbl', 27.1, 27.6);
   node({ id: 'to-ai', type: 'dashline', about: 'A dashed ink line from the backend to the AI model.', at: { ...at(-175, -30), y: 0, rot: ROT }, params: { len: 1000 * K, w: 2.4 } });
   key('to-ai', 'draw', 0, 0); key('to-ai', 'draw', tCall, 0); key('to-ai', 'draw', 27.1, 1, 'eio');

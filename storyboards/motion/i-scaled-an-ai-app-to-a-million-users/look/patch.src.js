@@ -569,6 +569,23 @@ COL.paperSheet = (w, d, col, o = {}) => {
   }
   const mesh = new THREE.Mesh(g, m); mesh.position.set(ox, 0, oz); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
 };
+// (the creator, 2026-11-19: "make sure everything casts shadows, even the smallest object like the red sphere") the
+// soft key washes out what is smaller than its penumbra: a contact shadow laid under small and thin pieces. A soft
+// dark shape w × d (mm; o.round: an ellipse), pushed toward where the key's shadows fall (down-right of the frame),
+// bent with its surface when given o.bend (as COL.paperSheet), o.at its place, o.y its height.
+COL.SHADOW_DIR = [.62, .78];
+COL.softShadow = (w, d, o = {}) => {
+  const blur = o.blur ?? Math.max(1.2, Math.min(w, d) * .22), off = o.off ?? blur * .9, pad = blur * 2.4, W = w + 2 * pad, D = d + 2 * pad, k = Math.min(10, 1400 / Math.max(W, D));
+  const cv = document.createElement('canvas'); cv.width = Math.max(4, Math.round(W * k)); cv.height = Math.max(4, Math.round(D * k));
+  const c = cv.getContext('2d'); c.scale(k, k); c.filter = `blur(${(blur * k * .55).toFixed(1)}px)`; c.fillStyle = `rgba(52,38,24,${o.alpha ?? .34})`;
+  if (o.round) { c.beginPath(); c.ellipse(W / 2, D / 2, w / 2, d / 2, 0, 0, 6.283); c.fill(); } else c.fillRect(pad, pad, w, d);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const [ox, oz] = o.at ?? [0, 0], bend = o.bend ?? (() => o.y ?? .12), g = new THREE.PlaneGeometry(W, D, o.bend ? Math.max(4, Math.round(W / 8)) : 1, o.bend ? Math.max(3, Math.round(D / 8)) : 1); g.rotateX(-Math.PI / 2);
+  const sx = ox + COL.SHADOW_DIR[0] * off, sz = oz + COL.SHADOW_DIR[1] * off, pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, bend(pos.getX(i) + sx, pos.getZ(i) + sz));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+  m.position.set(sx, 0, sz); m.renderOrder = 1; m.userData.flat = true; return m;
+};
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {
   const n = o.seg ?? 22, g = new THREE.BoxGeometry(w, h, d, n, Math.max(6, Math.round(n * h / Math.max(w, d))), n), p = g.attributes.position;

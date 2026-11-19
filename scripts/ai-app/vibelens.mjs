@@ -62,7 +62,7 @@ export function build(X) {
   key('slot', 'open', 0, 0); key('slot', 'open', tUn + .3, 0); key('slot', 'open', tUn + .7, 1, 'eout');
   key('slot', 'done', 0, 0); key('slot', 'done', tUn + .5, 0); key('slot', 'done', tUn + .7, 1, 'eout');
   // BACKEND TOOL in Inter caps under the plot, written on "exact … tool"
-  node({ id: 'slot-name', type: 'note', about: 'BACKEND TOOL, under the plot: the tool built to save the app.', at: { x: 360, y: 0, z: 410 }, params: { text: 'BACKEND TOOL', font: 'inter', face: 'label', px: 30, w: 340, stand: 0, slant: .2, col: '#2b2825' } });
+  node({ id: 'slot-name', type: 'note', about: 'BACKEND TOOL, under the plot: the tool built to save the app.', at: { x: 360, y: 0, z: 410 }, params: { text: 'BACKEND TOOL', font: 'pen', px: 38, w: 340, stand: 0 } });
   key('slot-name', 'typed', 0, 0); key('slot-name', 'typed', T(A, 'exact'), 0); key('slot-name', 'typed', T(A, 'tool') + .1, 1);
 
   // ── what has been said leaves on "Let's launch" as the camera closes on the phone: the launch take starts on the phone

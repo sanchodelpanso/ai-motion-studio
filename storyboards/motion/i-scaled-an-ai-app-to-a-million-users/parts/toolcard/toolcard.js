@@ -45,13 +45,14 @@ function build(p) {
     const o = new THREE.Group(), R = DS.rng(DS.seed('login') + 3), ph = R() * 6.28;
     const bend = (x, z) => { const u = x / W + .5, v = z / D + .5, cn = Math.max(0, (u - .7) / .3) * Math.max(0, (v - .62) / .38); return .9 + 1.4 * Math.sin(u * Math.PI) + .5 * Math.sin(v * 3.1 + ph) + 5 * cn * cn; };
     const at = (dy) => (x, z) => bend(x, z) + dy;
+    o.add(DS.named(COL.softShadow(W, D, { alpha: .48, blur: 4, off: 5, y: .1 }), 'login-shadow'));
     o.add(DS.named(COL.paperSheet(W, D, '#c9c1b2', { bend: at(0) }), 'login-under'));
     const title = 'LOGIN PAGE', tz = -D * .3, f1 = -D * .08, f2 = D * .1, bz = D * .3, fw = W * .7, fd = D * .12, bw = W * .38, bd = D * .14;
     const top = COL.paperSheet(W * .985, D * .98, '#ece7dc', { bend: at(.45), at: [-W * .006, -D * .008], cut: (c, w, d) => { const px = Math.min(d * .1, w * .75 / Math.max(1, DS.textWidth(title, 1, { font: 'inter', face: 'strong' }))); DS.text(c, title, w / 2, d / 2 + tz, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
     o.add(DS.named(top, 'login-sheet'));
-    for (const [i, fz] of [[0, f1], [1, f2]]) { const f = COL.paperSheet(fw, fd, '#fffefb', { bend: at(2.0), emissive: .06, at: [(R() - .5) * 1.5, fz] }); f.rotation.y = (R() - .5) * .02; o.add(DS.named(f, `login-field-${i + 1}`)); }
+    for (const [i, fz] of [[0, f1], [1, f2]]) { const f = COL.paperSheet(fw, fd, '#fffefb', { bend: at(2.0), emissive: .06, at: [(R() - .5) * 1.5, fz] }); f.rotation.y = (R() - .5) * .02; o.add(DS.named(COL.softShadow(fw, fd, { alpha: .5, blur: 1.4, off: 2.0, at: [0, fz], bend: at(.6) }), `login-field-shadow-${i + 1}`)); o.add(DS.named(f, `login-field-${i + 1}`)); }
     const label = 'SUBMIT', btn = COL.paperSheet(bw, bd, '#93a983', { bend: at(2.0), at: [0, bz], cut: (c, w, d) => { const px = Math.min(d * .5, w * .68 / Math.max(1, DS.textWidth(label, 1, { font: 'inter', face: 'strong' }))); DS.text(c, label, w / 2, d / 2, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
-    btn.rotation.y = -.015; o.add(DS.named(btn, 'login-button'));
+    btn.rotation.y = -.015; o.add(DS.named(COL.softShadow(bw, bd, { alpha: .5, blur: 1.4, off: 2.0, at: [0, bz], bend: at(.6) }), 'login-button-shadow')); o.add(DS.named(btn, 'login-button'));
     const BT = 0, TT = 0, GT = 0, lift = 3.2;
     const ring = DS.print(W * 1.12, D * 1.16, (c, w, h, s) => { c.clearRect(0, 0, w, h); const k = s?.ring ?? 0; if (k <= 0) return; const pts = Array.from({ length: 30 }, (_, i) => { const a = -2.2 + i / 29 * 6.9; return [w / 2 + Math.cos(a) * w * .47 * (1 + .03 * Math.sin(i * 1.7)), h / 2 + Math.sin(a) * h * .46 * (1 + .03 * Math.cos(i * 1.3))]; }); COL.reveal(c, [pts], k, (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .03), col: COL.red })); }, { ppu: 6, lit: false, y: lift + BT + TT + GT + .3, state: { ring: 0 } });
     o.add(DS.named(ring, 'login-ring'));

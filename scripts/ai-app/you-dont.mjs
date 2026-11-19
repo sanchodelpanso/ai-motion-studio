@@ -75,7 +75,7 @@ export function build(X, { LG }) {
   const FAIL = [['DATABASE\nMELTED', 'redis', '#a27a72'], ['SITE FROZE', 'kafka', '#c3ab86'], ['3 AM SPIKE', 'kubernetes', '#8f98a3']];
   FAIL.forEach(([text, k, col], i) => {
     const x = COLS[i], t0 = +(tBack + i * .25).toFixed(3), tag = `fail-${k}`;
-    node({ id: tag, type: 'note', about: `A failure written in marker and underlined in red: ${text.replace('\n', ' ')}.`, at: { x, y: 0, z: TZ }, params: { text, font: 'inter', face: 'label', px: 42, w: 330, under: '#c7432e', slant: .2, stand: 0, col: '#2b2825' } });   // (the creator: on the paper, in a font like the picture's)
+    node({ id: tag, type: 'note', about: `A failure written in marker and underlined in red: ${text.replace('\n', ' ')}.`, at: { x, y: 0, z: TZ }, params: { text, font: 'pen', px: 52, w: 330, under: '#c7432e', stand: 0 } });   // (the creator: on the paper; labels in the hand's capitals, as the DB MELTED picture)
     key(tag, 'typed', 0, 0); key(tag, 'typed', t0, 0); key(tag, 'typed', t0 + .4, 1);
     key(tag, 'under', 0, 0); key(tag, 'under', t0 + .35, 0); key(tag, 'under', t0 + .7, 1, 'eio');
     const sq = ink(`square-${k}`, 'A dotted square under the failure: where its tool will land.', rectPts(210, 180, 8), t0 + .5, .5, { x, z: SZ, w: 2.2, col: '#6f685f', head: 0, dash: [2.5, 8] });

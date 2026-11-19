@@ -4,6 +4,8 @@ function build(p) {
   const r = Number(p.r) || 11, col = String(p.color || P.teal);
   const g = DS.shared(`bead${r}`, () => new THREE.SphereGeometry(r, 24, 16).translate(0, r, 0));
   const m = new THREE.Mesh(g, DS.mat(col)); m.castShadow = true; m.receiveShadow = true;
-  const o = new THREE.Group(); o.add(DS.named(m, 'bead')); return o;
+  const o = new THREE.Group(); o.add(DS.named(m, 'bead'));
+  o.add(DS.named(COL.softShadow(r * 2.2, r * 1.6, { round: 1, alpha: .7, off: r * .9, blur: r * .42 }), 'bead-shadow'));   // (the creator: even the smallest piece casts a shadow)
+  return o;
 }
 function update() {}

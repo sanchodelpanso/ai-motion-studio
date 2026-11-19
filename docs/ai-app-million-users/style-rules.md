@@ -158,6 +158,17 @@ cards and tickets. It does not apply to words written straight on the desk (mark
   normal map (make_press.py), with thumb dents, creases and a dusty grain. A flat top that carries words or a logo
   stays nearly level.
 
+## 8c. Type and shadows (the creator, 2026-11-19)
+
+- **Printed words (not cut out) use two faces only**, both the hand (`pen`): mixed case for notes ("Why do they
+  exist?"), capitals for labels and tags ("DB MELTED"). Typed documents keep the worn typewriter (the pinned USERS
+  note, typed sheets); screens keep their UI type; cut-out words are holes, not type.
+- **The hand is drawn as marker ink**, not flat black: a translucent charcoal, the middle of a stroke lighter than
+  its rim, darker pools where the tip rested, dry streaks, a fine grain (parts/note).
+- **Everything casts a shadow, down to the smallest piece.** The soft key washes out anything smaller than its
+  penumbra, so small and thin pieces carry a contact shadow (COL.softShadow): status spheres, beads, the pushpin,
+  paper sheets and strips stacked on each other. A new small piece gets one too.
+
 ## 9. How a frame is checked
 
 Every first frame of a beat is put side by side with the nearest reference: `scripts/palette.py` plus a contact sheet.

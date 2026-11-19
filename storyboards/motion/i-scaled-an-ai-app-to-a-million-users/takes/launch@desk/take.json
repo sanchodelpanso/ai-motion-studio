@@ -50,7 +50,7 @@
   {"params":{"text":"POST /generate","px":22,"w":260,"d":40},"id":"post","type":"note","about":"POST /generate, small, under HTTP REQUEST.","at":{"x":-435.2,"y":0.4,"z":-70.3,"a":1,"rot":-0.4836}},
   {"params":{"lines":["VALIDATE PHOTO","CALL AI MODEL","SEND BACK"],"px":30,"w":400,"d":165},"id":"steps","type":"checks","about":"The steps, written in ink on the words and ticked when done: VALIDATE PHOTO, CALL AI MODEL, SEND BACK.","at":{"x":-145.6,"y":0,"z":-439.7,"a":1,"rot":-0.5236}},
   {"params":{"model":"/scenes/models/ai-gpu-f57f6928.glb","base":160,"w":160,"color":"#38383b"},"id":"ai","type":"clay","about":"The AI image model: a charcoal clay block with a chip on top.","at":{"x":387.7,"y":800,"z":198.4,"a":0,"rot":-0.5236}},
-  {"params":{"text":"AI MODEL","font":"inter","px":34,"w":300,"d":60},"id":"ai-lbl","type":"note","about":"AI MODEL, in printed caps in front of the block.","at":{"x":305.2,"y":0.4,"z":341.3,"a":1,"rot":-0.5236}},
+  {"params":{"text":"AI MODEL","font":"pen","px":34,"w":300,"d":60},"id":"ai-lbl","type":"note","about":"AI MODEL, in printed caps in front of the block.","at":{"x":305.2,"y":0.4,"z":341.3,"a":1,"rot":-0.5236}},
   {"params":{"len":550,"w":2.4},"id":"to-ai","type":"dashline","about":"A dashed ink line from the backend to the AI model.","at":{"x":-127.1,"y":0,"z":-92.4,"a":1,"rot":-0.5236}},
   {"params":{"text":"RELATIONAL\nDATABASE","font":"pen","px":40},"id":"rel","type":"note","about":"RELATIONAL, written in ink over the plot: the kind of database.","at":{"x":-523.8,"y":0.4,"z":-92.8,"a":1,"rot":-0.5236}},
   {"params":{"text":"DATABASE","font":"pen","px":40,"w":360,"d":66},"id":"db","type":"note","about":"DATABASE, written under RELATIONAL.","at":{"x":-326.2,"y":0.4,"z":-39.1,"a":1,"rot":-0.5236}},
@@ -74,7 +74,7 @@
  "span": ["friday-night","the-brain","long-memory"],
  "made": {
   "by": "hand",
-  "at": 1795126057610,
+  "at": 1795126513222,
   "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, the creator's target frame THREE THINGS): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots on \"three\" with the API server, Postgres and the S3 bucket landing on them, names by hand, the phone's dashed arrow and teal arcs, the stage note. Scene 5 (scripts/ai-app/the-brain.mjs, plan v2): the cube drops as BACKEND FRAMEWORK, four framework cards, the glow on \"brain\", GENERATE and the photo riding out (HTTP REQUEST), VALIDATE PHOTO / CALL AI MODEL / SEND BACK on their words, the photo to the AI MODEL block and back CYBERPUNK NOIR, home to the phone. Scene 6 (scripts/ai-app/long-memory.mjs, plan v2): RELATIONAL DATABASE, the POSTGRESQL cylinder, SHORT-TERM MEMORY lost on RESTART (RAM evaporates), the same lines kept and returned from Postgres on \"long-term\", tables out of the lid on their words (photo_url outlined)."
  }
 }
