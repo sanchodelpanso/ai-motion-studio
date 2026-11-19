@@ -38,7 +38,7 @@ function build(p) {
   };
   const base = resample(fine), hp = plain ? { pts: base, W: base.map(() => sw), L: (base.length - 1) * STEP } : hand(base);
   const col = p.col && p.col !== 'ink' ? DS.color(p.col) : new THREE.Color('#34312e');
-  const mat = new THREE.MeshStandardMaterial({ color: col, roughness: .95, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: p.col && p.col !== 'ink' ? .95 : .9, depthWrite: false, alphaMap: plain ? COL.inkEdge() : COL.inkBrush(), polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
+  const mat = new THREE.MeshStandardMaterial({ color: col, roughness: .95, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: p.col && p.col !== 'ink' ? .95 : .9, depthWrite: false, map: plain ? COL.inkEdge() : COL.inkBrush(), polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
   // a ribbon along a polyline with a width at every point (feathered: built FE × as wide, the texture's alpha over the
   // stroke in its middle), its v the length along it (mm / 90) for the brush texture; a round cap at each end
   const ribbon = (line, W, v0 = 0) => {

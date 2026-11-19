@@ -78,7 +78,7 @@ function build(p) {
     const m = sheet.material; m.transparent = false; m.depthWrite = true; m.polygonOffset = false; m.side = THREE.DoubleSide;
     MODELS.texture('/scenes/models/ai-paper-tooth.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(W / COL.PAPER_MM, D / COL.PAPER_MM); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(.35, .35); m.needsUpdate = true; });
     sheet.castShadow = true; sheet.receiveShadow = false; sheet.userData.flat = false;   // (comment 15) no wedges of its own shadow
-    const o = new THREE.Group(); o.add(DS.named(COL.softShadow(W, D, { alpha: .45, blur: 5, off: 6, y: .1 }), 'hud-note-shadow')); o.add(DS.named(sheet, 'hud-note'));
+    const noteSh = COL.softShadow(W, D, { alpha: .45, blur: 5, off: 6, y: .1 }); const o = new THREE.Group(); o.add(DS.named(noteSh, 'hud-note-shadow')); o.add(DS.named(sheet, 'hud-note'));
     // the pushpin: white plastic, a little tilted, its needle in the paper. Channel pin (0 → 1): it comes down from
     // above and sticks (comment 26: "as it is pinned")
     const pm = new THREE.MeshStandardMaterial({ color: '#efebe3', roughness: .42, metalness: 0 }), pin = new THREE.Group();
@@ -91,7 +91,7 @@ function build(p) {
     // Channel drop (0 → 1): it falls from above; channel flat (0 → 1, may overshoot): it spreads into a low dome
     let ball = null, ballSh = null, by = 0, br = 0; const si = kinds.indexOf('state');
     if (si >= 0) { const bm = COL.press(DS.mat('#8fa385').clone(), .4); bm.roughness = .85; br = px * .5; ball = new THREE.Mesh(new THREE.SphereGeometry(br, 28, 18).translate(0, br, 0), bm); ball.castShadow = true; const cx = xv + px * .45 - W / 2, cz = top + step * (si + .5) - D / 2; by = bend(cx, cz) + 1.8; ball.position.set(cx, by, cz); o.add(DS.named(ball, 'hud-dot')); ballSh = COL.softShadow(br * 2.6, br * 2, { round: 1, alpha: .7, off: br * .7, blur: br * .42, at: [cx, cz], bend: (x, z) => bend(x, z) + 1.95 }); o.add(DS.named(ballSh, 'hud-dot-shadow')); }
-    o.userData.k = { print: sheet, ball, ballSh, by, pin, pinSh, pinY, desk: true };
+    o.userData.k = { print: sheet, ball, ballSh, by, pin, pinSh, pinY, noteSh, desk: true };
     return o;
   }
   const print = DS.print(W + 2 * M, D + 2 * M, draw, { ppu: 5, lit: false, state: { rows: 0, users: 1, latency: 35, state: 0, goal: 0 } });
@@ -115,7 +115,8 @@ function build(p) {
 }
 function update(o, p, ch) {
   if (o.userData.k.desk) {
-    const k = o.userData.k; DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0) });
+    const k = o.userData.k; COL.keepOnDesk(k.noteSh, o);   // the note's shadow waits on the desk while the note falls
+    DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0) });
     const pn = DS.clamp01(ch.pin ?? 1); k.pin.visible = pn > 0; k.pin.position.y = k.pinY + (1 - pn) * 150; k.pinSh.visible = pn > .6; k.pinSh.material.opacity = DS.clamp01((pn - .6) / .4);
     if (k.ball) { const dr = DS.clamp01(ch.drop ?? 1), fl = Math.max(0, ch.flat ?? 1), r = Math.round(ch.state ?? 0); k.ball.material.color.set(r ? '#a8503c' : '#8fa385'); k.ball.visible = dr > 0; k.ball.position.y = k.by + (1 - dr) * 110; const sy = 1 - .55 * fl, sx = 1 + .32 * fl; k.ball.scale.set(sx, Math.max(.2, sy), sx); k.ballSh.visible = dr > .5; k.ballSh.material.opacity = DS.clamp01((dr - .5) * 2); k.ballSh.scale.setScalar(.7 + .3 * Math.min(1, fl)); }
     return;

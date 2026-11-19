@@ -359,6 +359,9 @@ function __dropShadows(scene) {
   });
 }
 function __render(renderer, scene, camera) {
+  // (2026-11-20, the creator: "paper still has horizontal lines") seen low, the paper's tooth is squeezed into streaks
+  // whatever the filtering: its strength follows the camera's angle to the desk (full from above, a third at 25°)
+  if (__S.desk && __S.desk.material.normalMap) { const d = new THREE.Vector3(); camera.getWorldDirection(d); const g = Math.min(1, Math.max(0, (-d.y - .38) / .45)), k = .35 + .95 * g * g * (3 - 2 * g); __S.desk.material.normalScale.set(k, k); }
   TUNE.fill = 0; TUNE.shadow = 1;
   __fit(camera); const fit = __deskFit(); let half = fit.half, box = fit.tg;
   __wideShadow(scene, camera, half, box);
@@ -587,9 +590,17 @@ COL.paperSheet = (w, d, col, o = {}) => {
   g.computeVertexNormals();
   const m = COL.paperMat(col, { repeat: [w / COL.PAPER_MM, d / COL.PAPER_MM], normal: o.normal ?? .35, emissive: o.emissive }); m.side = THREE.DoubleSide;
   if (o.cut) {
-    const k = 12, cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(d * k);
-    const c = cv.getContext('2d'); c.scale(k, k); c.fillStyle = '#fff'; c.fillRect(0, 0, w, d); o.cut(c, w, d);
-    const a = new THREE.CanvasTexture(cv); a.colorSpace = THREE.NoColorSpace; m.alphaMap = a; m.alphaTest = .5;
+    // (2026-11-20, the creator: "on Blender text cutouts on paper are invisible") the cut is in the sheet's own colour
+    // map, which every renderer carries: the letters show the layer under the sheet (o.under) and, along their upper
+    // left edges, the shadow the sheet's cut edge throws onto it. (An alpha map cut real holes here but glTF has none.)
+    const k = 14, mk = () => { const cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(d * k); const c = cv.getContext('2d'); c.scale(k, k); return [cv, c]; };
+    const [mask, mc] = mk(); o.cut(mc, w, d);                                   // the letters, opaque on clear
+    const [lay, lc] = mk(); lc.drawImage(mask, 0, 0, w, d); lc.globalCompositeOperation = 'source-in'; lc.fillStyle = 'rgba(46,36,26,1)'; lc.fillRect(0, 0, w, d);   // the hole, all in shadow …
+    const [lit, tc] = mk(); tc.drawImage(mask, 0, 0, w, d); tc.globalCompositeOperation = 'source-in'; tc.fillStyle = String(o.under ?? '#c9c1b2'); tc.fillRect(0, 0, w, d);
+    lc.globalCompositeOperation = 'source-atop'; lc.globalAlpha = 1; lc.drawImage(lit, .32, .38, w, d);                                                                // … but where the light reaches the layer below
+    lc.globalAlpha = .28; lc.fillStyle = String(o.under ?? '#c9c1b2'); lc.fillRect(0, 0, w, d);                                                                        // the shadow soft, not black
+    const [cv, c] = mk(); c.fillStyle = '#' + new THREE.Color(col).getHexString(); c.fillRect(0, 0, w, d); c.drawImage(lay, 0, 0, w, d);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; m.map = tex; m.color.set('#ffffff');
   }
   // (comment 15, "artifact") a bent sheet took hard wedges of its own shadow: it takes none (contact shadows stand in)
   const mesh = new THREE.Mesh(g, m); mesh.position.set(ox, 0, oz); mesh.castShadow = true; mesh.receiveShadow = false; return mesh;
@@ -616,9 +627,11 @@ COL.softShadow = (w, d, o = {}) => {
 COL.inkEdge = () => {
   if (COL.__inkEdge) return COL.__inkEdge;
   const N = 64, cv = document.createElement('canvas'); cv.width = N; cv.height = 4; const c = cv.getContext('2d'), g = c.createLinearGradient(0, 0, N, 0);
-  for (const [t, a] of [[0, 0], [.2, 0], [.3, .55], [.36, 1], [.64, 1], [.7, .55], [.8, 0], [1, 0]]) g.addColorStop(t, `rgb(${Math.round(a * 255)},${Math.round(a * 255)},${Math.round(a * 255)})`);
-  c.fillStyle = g; c.fillRect(0, 0, N, 4);
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8; return (COL.__inkEdge = t);
+  // (2026-11-20) white with the profile in its ALPHA, used as the material's map: glTF (the Blender export) carries a
+  // colour map's alpha, not a separate alpha map, so an arrow is as thin and soft in the final render as here
+  for (const [t, a] of [[0, 0], [.2, 0], [.3, .55], [.36, 1], [.64, 1], [.7, .55], [.8, 0], [1, 0]]) g.addColorStop(t, `rgba(255,255,255,${a})`);
+  c.clearRect(0, 0, N, 4); c.fillStyle = g; c.fillRect(0, 0, N, 4);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8; return (COL.__inkEdge = t);
 };
 // the pen's ink along a stroke (parts/ink): across (u) the feathered edge as COL.inkEdge; along (v, repeating every
 // 90 mm) what makes a line read as drawn: lengthwise streaks where the tip ran dry (a few narrow tracks whose ink
@@ -632,9 +645,20 @@ COL.inkBrush = () => {
   for (let j = 0; j < NV; j++) { const v = j / NV, dens = .86 + .09 * Math.sin(v * 6.283 + drift[0]) + .05 * Math.sin(v * 6.283 * 3 + drift[1]);
     for (let i = 0; i < NU; i++) { const u = (i + .5) / NU; let a = edge(u) * dens;
       for (const t of tracks) { const k = Math.max(0, 1 - Math.abs(u - t.u) / t.w), dry = Math.max(0, Math.sin(v * 6.283 * t.f + t.ph)) ** 2; a *= 1 - t.d * k * dry; }
-      a *= .9 + R() * .1; const g = Math.round(Math.max(0, Math.min(1, a)) * 255), o = (j * NU + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = g; im.data[o + 3] = 255; } }
+      a *= .9 + R() * .1; const g = Math.round(Math.max(0, Math.min(1, a)) * 255), o = (j * NU + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = g; } }   // white, the ink in its alpha (as COL.inkEdge)
   c.putImageData(im, 0, 0);
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; return (COL.__inkBrush = t);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.premultiplyAlpha = false; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; return (COL.__inkBrush = t);
+};
+// (2026-11-20, the creator's comments 31–32: "flickering here", "fully cut, seems like some layer on top covers it")
+// a contact shadow is a child of its piece: when the piece lifted (the login card pulled 70 mm up and three times its
+// size) its shadow rose with it, a dark see-through sheet over the tiles and arrows below. A part's update calls this
+// each frame: the shadow goes back down to the desk under the piece (o: the part's root, placed by the engine), slides
+// away from the light and thins as the piece rises.
+COL.keepOnDesk = (sh, o) => {
+  if (!sh) return; const h = Math.max(0, o.position.y), sc = o.scale.y || 1, home = sh.userData.home ?? (sh.userData.home = sh.position.clone()), ry = o.rotation.y, c = Math.cos(ry), sn = Math.sin(ry);
+  const dx = COL.SHADOW_DIR[0] * h * .5, dz = COL.SHADOW_DIR[1] * h * .5;       // on the desk, away from the light (world)
+  sh.position.set(home.x + (dx * c - dz * sn) / sc, home.y - h / sc, home.z + (dx * sn + dz * c) / sc);
+  sh.material.opacity = 1 / (1 + h / 70);
 };
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {

@@ -45,13 +45,13 @@ function build(p) {
     const o = new THREE.Group(), R = DS.rng(DS.seed('login') + 3), ph = R() * 6.28;
     const bend = (x, z) => { const u = x / W + .5, v = z / D + .5, cn = Math.max(0, (u - .7) / .3) * Math.max(0, (v - .62) / .38); return 1.8 + 1.4 * Math.sin(u * Math.PI) + .5 * Math.sin(v * 3.1 + ph) + 5 * cn * cn; };
     const at = (dy) => (x, z) => bend(x, z) + dy;
-    o.add(DS.named(COL.softShadow(W, D, { alpha: .48, blur: 4, off: 5, y: .1 }), 'login-shadow'));
+    const cardShadow = COL.softShadow(W, D, { alpha: .48, blur: 4, off: 5, y: .1 }); o.add(DS.named(cardShadow, 'login-shadow'));
     o.add(DS.named(COL.paperSheet(W, D, '#c9c1b2', { bend: at(0) }), 'login-under'));
     const title = 'LOGIN PAGE', tz = -D * .3, f1 = -D * .08, f2 = D * .1, bz = D * .3, fw = W * .7, fd = D * .12, bw = W * .38, bd = D * .14;
-    const top = COL.paperSheet(W * .985, D * .98, '#ece7dc', { bend: at(.45), at: [-W * .006, -D * .008], cut: (c, w, d) => { const px = Math.min(d * .1, w * .75 / Math.max(1, DS.textWidth(title, 1, { font: 'inter', face: 'strong' }))); DS.text(c, title, w / 2, d / 2 + tz, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
+    const top = COL.paperSheet(W * .985, D * .98, '#ece7dc', { bend: at(.45), at: [-W * .006, -D * .008], under: '#b9b0a0', cut: (c, w, d) => { const px = Math.min(d * .1, w * .75 / Math.max(1, DS.textWidth(title, 1, { font: 'inter', face: 'strong' }))); DS.text(c, title, w / 2, d / 2 + tz, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
     o.add(DS.named(top, 'login-sheet'));
     for (const [i, fz] of [[0, f1], [1, f2]]) { const f = COL.paperSheet(fw, fd, '#cdc5b5', { bend: at(2.0), at: [(R() - .5) * 1.5, fz] }); f.rotation.y = (R() - .5) * .02; o.add(DS.named(COL.softShadow(fw, fd, { alpha: .5, blur: 1.4, off: 2.0, at: [0, fz], bend: at(.6) }), `login-field-shadow-${i + 1}`)); o.add(DS.named(f, `login-field-${i + 1}`)); }
-    const label = 'SUBMIT', btn = COL.paperSheet(bw, bd, '#55744d', { bend: at(2.0), at: [0, bz], cut: (c, w, d) => { const px = Math.min(d * .5, w * .68 / Math.max(1, DS.textWidth(label, 1, { font: 'inter', face: 'strong' }))); DS.text(c, label, w / 2, d / 2, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
+    const label = 'SUBMIT', btn = COL.paperSheet(bw, bd, '#55744d', { bend: at(2.0), at: [0, bz], under: '#ece7dc', cut: (c, w, d) => { const px = Math.min(d * .5, w * .68 / Math.max(1, DS.textWidth(label, 1, { font: 'inter', face: 'strong' }))); DS.text(c, label, w / 2, d / 2, px, { font: 'inter', face: 'strong', col: '#000', align: 'center', base: 'middle' }); } });
     btn.rotation.y = -.015; o.add(DS.named(COL.softShadow(bw, bd, { alpha: .5, blur: 1.4, off: 2.0, at: [0, bz], bend: at(.6) }), 'login-button-shadow')); o.add(DS.named(btn, 'login-button'));
     // (the creator's picture, 2026-11-19) the form is held to the desk by two small dark metal pins across its top edge,
     // each a little askew, half on the paper and half on the desk, with its own shadow
@@ -65,7 +65,7 @@ function build(p) {
     const BT = 0, TT = 0, GT = 0, lift = 3.2;
     const ring = DS.print(W * 1.12, D * 1.16, (c, w, h, s) => { c.clearRect(0, 0, w, h); const k = s?.ring ?? 0; if (k <= 0) return; const pts = Array.from({ length: 30 }, (_, i) => { const a = -2.2 + i / 29 * 6.9; return [w / 2 + Math.cos(a) * w * .47 * (1 + .03 * Math.sin(i * 1.7)), h / 2 + Math.sin(a) * h * .46 * (1 + .03 * Math.cos(i * 1.3))]; }); COL.reveal(c, [pts], k, (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .03), col: COL.red })); }, { ppu: 6, lit: false, y: lift + BT + TT + GT + .3, state: { ring: 0 } });
     o.add(DS.named(ring, 'login-ring'));
-    o.userData.k = { print: ring, id };
+    o.userData.k = { print: ring, id, shadow: cardShadow };
     return o;
   }
   const lift = Number(p.lift) || .4, T = 1.6, card = COL.cardStock(W, D, T, P.card); card.position.y = lift;
@@ -74,4 +74,5 @@ function build(p) {
   o.userData.k = { print, id };
   return o;
 }
-function update(o, p, ch) { const k = o.userData.k; DS.reprint(k.print, { ready: DS.ready(k.id), ring: Math.round(DS.clamp01(ch.ring ?? 0) * 30) / 30, scar: Math.round(DS.clamp01(ch.scar ?? 0) * 20) / 20 }); }
+function update(o, p, ch) { const k = o.userData.k; COL.keepOnDesk(k.shadow, o);   // (comments 31–32) the card's shadow stays on the desk when the card lifts
+  DS.reprint(k.print, { ready: DS.ready(k.id), ring: Math.round(DS.clamp01(ch.ring ?? 0) * 30) / 30, scar: Math.round(DS.clamp01(ch.scar ?? 0) * 20) / 20 }); }

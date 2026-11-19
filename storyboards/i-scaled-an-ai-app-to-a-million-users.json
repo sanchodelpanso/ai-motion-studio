@@ -7494,8 +7494,32 @@
           "at": 1795128883001,
           "reply": "The balls are soft now: stretched along their path while fast, pressed short as they brake, running a hair past the line's end and settling back."
         }
+      },
+      {
+        "id": "mwo6b4gs59gp",
+        "n": 31,
+        "start": 21.25,
+        "end": 21.292,
+        "text": "flickering here\n[Area: x 69–99%, y 53–93% of the frame; frame 510 at 24 fps; covers block \"tile-redis\", block \"tile-kafka\", block \"tile-celery\", toolcard \"login\", ink \"link-11\"; take open@desk]",
+        "at": 1795130429788,
+        "done": {
+          "at": 1795130724939,
+          "reply": "The flicker was the lifted card's contact shadow: a dark see-through sheet that rose with the card and fought the arrows and tiles under it. It now stays on the desk beneath the card. Arrows also sit 0.9 mm clear of the paper."
+        }
+      },
+      {
+        "id": "mwo6c1v9xv55",
+        "n": 32,
+        "start": 21.958,
+        "end": 22,
+        "text": "and fully cut so seems like some layer on top cevers it\n[Area: x 76–98%, y 69–89% of the frame; frame 527 at 24 fps; covers block \"tile-redis\", block \"tile-kafka\", block \"tile-celery\", toolcard \"login\"; take open@desk]",
+        "at": 1795130473077,
+        "done": {
+          "at": 1795130724939,
+          "reply": "Same cause: that floating shadow sheet covered and cut what was under it. It is on the desk now, sliding away from the light and thinning as the card rises."
+        }
       }
     ],
-    "lastNote": 30
+    "lastNote": 32
   }
 }
