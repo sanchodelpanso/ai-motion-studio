@@ -12,9 +12,11 @@ function build(p) {
       const tk = DS.clamp01(t - i); if (tk > 0) COL.reveal(c, [[[bx + bs * .15, y], [bx + bs * .42, y + bs * .32], [bx + bs * 1.05, y - bs * .55]]], tk, (cc, q) => COL.inkStroke(cc, q, { w: 4.5, col: '#4f6b44' }));
       c.restore();
     });
-  }, { ppu: 4, y: .3, state: { n: 0, t: 0 } });
+  }, { ppu: 4, y: 0, lit: false, state: { n: -1, t: 0 } });
   print.renderOrder = 2;
-  const o = new THREE.Group(); o.add(DS.named(print, 'checks')); o.userData.k = { print };
+  // (style-rules.md §3) standing, facing the camera, its bottom edge on the paper
+  const st = (p.stand ?? 52) * Math.PI / 180, pv = new THREE.Group(); pv.add(print); print.position.y = 0; pv.rotation.x = st; pv.position.y = Math.sin(st) * D / 2 + .3;
+  const o = new THREE.Group(); o.add(DS.named(pv, 'checks')); o.userData.k = { print };
   return o;
 }
 function update(o, p, ch) { DS.reprint(o.userData.k.print, { n: Math.round((ch.n ?? 0) * 20) / 20, t: Math.round((ch.t ?? 0) * 20) / 20 }); }

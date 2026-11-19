@@ -41,3 +41,17 @@ the vector chapter, 9:17). Then the creator reviews and the reviewers run on the
 | 25 | meaning-map | vector | 475.4–509.9 | — |
 | 26 | nearest | vector | 509.9–539.6 | — |
 | 27 | beside-postgres | vector | 539.6–557.0 | — |
+
+## Restage to style-rules.md (2026-11-19, the creator: chapters 1–2 to ~90% of the references)
+
+Done first: style-rules.md, the Blender clay set (blender/models/ai-*, clay part, USERS pill), the pen font.
+- [x] desk.mjs compact: W() maps old desk places ×0.55 (u −60); AIM() scales distance (×0.6 + 300)
+- [x] words: every note stands facing the camera (FACE), 'hand' → 'pen', printed caps → Inter
+- [x] thin lines: dashline 2.4 mm ink dashes 10/7; ink arrows default thin
+- [x] clay: cube → clay model (ai-backend engraved "Backend" for scene 5 on), Postgres → ai-postgres, AI block → ai-gpu,
+      bucket → ai-bucket; floating labels the engraving replaces go
+- [x] USERS card → clay pill, one row
+- [x] phone photo → the illustrated selfie (vibelens-selfie)
+- [x] scene 2: tools → clay tiles (ai-tile-*), outage tags → pen notes above with arrows, stitches drawn on the tiles
+- [ ] frames per chapter beside the references (opening sheet #1–#9, Stage 3/4/5) → fix → commit
+- [ ] then scene 7 (merged review parked) and 8

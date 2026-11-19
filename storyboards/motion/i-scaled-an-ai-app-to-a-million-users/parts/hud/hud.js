@@ -44,8 +44,12 @@ function build(p) {
   if (p.model) {
     const num = DS.print(270, 76, (c, w, h, s) => { c.clearRect(0, 0, w, h); const t = `USERS: ${Math.round(s?.users ?? 1).toLocaleString('en-US')}`, px = Math.min(36, (w - 8) / Math.max(1, DS.textWidth(t, 1, { font: 'inter', face: 'strong' }))); COL.engrave(c, (cc, col) => DS.text(cc, t, w / 2, h / 2, px, { font: 'inter', face: 'strong', col, align: 'center', base: 'middle' }), { depth: 1.4, lip: 'rgba(255,252,244,.85)', edge: 'rgba(60,50,40,.55)', floor: 'rgba(58,52,46,.62)' }); }, { ppu: 6, y: 34.2, state: { users: -1 } });
     num.renderOrder = 2;
-    const holder = MODELS.load(String(p.model), (m) => { m.traverse(x => { if (x.isMesh) { x.castShadow = false; x.receiveShadow = false; } }); print.visible = false; });
-    holder.add(num); o.add(DS.named(holder, 'hud-pill')); o.userData.k.num = num;
+    // (frames: the GLB's body didn't show when the card arrived mid-take) the pill built here: a soft clay slab, its edges
+    // rounded as the Blender one (blender/models/ai-users-pill keeps the reference shape)
+    const pill = DS.box(300, 34, 96, '#f3eee5', { bevel: 16 }); pill.castShadow = false; pill.receiveShadow = false;
+    pill.material = pill.material.clone(); pill.material.emissive = new THREE.Color('#f3eee5'); pill.material.emissiveIntensity = .32;
+    const holder = new THREE.Group(); holder.add(pill); holder.add(num); print.visible = false;
+    o.add(DS.named(holder, 'hud-pill')); o.userData.k.num = num;
   }
   return o;
 }

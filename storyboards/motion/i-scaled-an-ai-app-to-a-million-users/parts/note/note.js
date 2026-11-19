@@ -3,14 +3,22 @@
 // params.w, params.d (mm, its area), params.align ('left' or centred), params.col. Unlit: its ink exact whether it
 // lies on the paper or stands facing the camera (style-rules.md: every word reads flat to the screen). Channel typed.
 function build(p) {
-  const W = Number(p.w) || 260, D = Number(p.d) || 50, s0 = String(p.text || ''), px = Number(p.px) || 26, face = p.font ? {} : { face: String(p.face || 'code') }, font = p.font ? { font: String(p.font) } : {};
+  const s0 = String(p.text || ''), px = Number(p.px) || 26, face = p.font ? {} : { face: String(p.face || 'code') }, font = p.font ? { font: String(p.font) } : {};
+  // (style-rules.md: no word wider than its area) lines on "\n"; the area grows to fit its longest line and its lines
+  const lines = s0.split('\n'), tw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font })));
+  const W = Math.max(Number(p.w) || 0, tw + px * .8), D = Math.max(Number(p.d) || 0, lines.length * px * 1.25 + px * .5), all = lines.join('').length;
   const print = DS.print(W, D, (c, w, h, s) => {
     c.clearRect(0, 0, w, h);
-    const n = Math.round((s?.typed ?? 1) * s0.length), str = s0.slice(0, n);
-    if (str) DS.text(c, str, p.align === 'left' ? 2 : w / 2 - DS.textWidth(s0, px, { ...face, ...font }) / 2, h / 2, px, { ...face, ...font, col: String(p.col || '#2a2622'), base: 'middle' });
-  }, { ppu: 6, y: .3, lit: false, state: { typed: -1 } });
+    let left = Math.round((s?.typed ?? 1) * all);
+    lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = h / 2 + (i - (lines.length - 1) / 2) * px * 1.25;
+      if (str) DS.text(c, str, p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, y, px, { ...face, ...font, col: String(p.col || '#2a2622'), base: 'middle' }); });
+  }, { ppu: 6, y: 0, lit: false, state: { typed: -1 } });
   print.renderOrder = 2;
-  const o = new THREE.Group(); o.add(DS.named(print, 'note'));
+  // (style-rules.md §3) words stand facing the camera: the print tipped up by params.stand degrees (default 52, the
+  // camera's pitch 38 from the other side) about its own x, its bottom edge resting on the paper; 0 lies flat
+  const st = (p.stand ?? 52) * Math.PI / 180, pv = new THREE.Group(); pv.add(print); print.position.y = 0;
+  pv.rotation.x = st; pv.position.y = Math.sin(st) * D / 2 + .3;
+  const o = new THREE.Group(); o.add(DS.named(pv, 'note'));
   o.userData.k = { print };
   return o;
 }

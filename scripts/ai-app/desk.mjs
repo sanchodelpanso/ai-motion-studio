@@ -6,12 +6,20 @@ import path from 'node:path';
 // frame to frame, so each take builds what stood on the desk when it starts (what came before it) from here.
 export const YAW = -30;
 const yr = YAW * Math.PI / 180, R = [Math.cos(yr), 0, -Math.sin(yr)], G = [Math.sin(yr), 0, Math.cos(yr)];
+/** (2026-11-19, style-rules.md: the references' spacing) the desk compacted: a scene's places, written on the old desk
+ *  map, are drawn 0.55 as far apart (u moved 60 left), so pieces stand 0.8–1.5 widths apart as in the frames */
+export const K = .55, KU = -60;
+const ck = (u, v) => [u * K + KU, v * K];
 /** a desk place (u, v) as world [x, 0, z] */
-export const W = (u, v) => [+(u * R[0] + v * G[0]).toFixed(1), 0, +(u * R[2] + v * G[2]).toFixed(1)];
+export const W = (u0, v0) => { const [u, v] = ck(u0, v0); return [+(u * R[0] + v * G[0]).toFixed(1), 0, +(u * R[2] + v * G[2]).toFixed(1)]; };
+/** ink points written on the old desk map, on the compact desk (an ink node standing at W(0, 0)) */
+export const KP = (pts) => pts.map(([u, v]) => [+(u * K).toFixed(1), +(v * K).toFixed(1)]);
+/** a camera's distance on the compact desk: wide views come in with the pieces; close ones (≤ 1.6 m) stay */
+export const KD = (d) => Math.round(d <= 1600 ? d : 1600 + (d - 1600) * .55);
 /** the view's yaw as a node's rot (a card or tag lying square to the view) */
 export const ROT = +yr.toFixed(4);
 /** a camera orbit onto a desk place: [x, y, z, yaw, pitch, dist, lens] */
-export const VIEW = (u, v, dist, pitch = 35) => [...W(u, v), YAW, pitch, dist, 20];
+export const VIEW = (u, v, dist, pitch = 35) => [...W(u, v), YAW, pitch, KD(dist), 20];
 
 // where each piece stands (u, v), lanes as on the map: the middle lane (v 0) phone → gate → API → queue → GPU, the front
 // row (v 420) Redis → Postgres → bucket → prism → vector DB, the back (v -520) CDN, laptops, the Kubernetes tower
@@ -57,7 +65,9 @@ export function holdToFrame(X, id, t0, t1, o) {
   if (t0 <= 0) key(id, 'at.a', 0, 1); else { key(id, 'at.a', 0, 0); key(id, 'at.a', +(t0 - .01).toFixed(2), 0); key(id, 'at.a', t0, 1); }
 }
 /** a camera orbit onto a desk place at a height: [x, y, z, yaw, pitch, dist, lens] */
-export const AIM = (u, v, y, dist, pitch = 35) => { const [x, , z] = W(u, v); return [x, y, z, YAW, pitch, dist, 20]; };
+export const AIM = (u, v, y, dist, pitch = 35) => { const [x, , z] = W(u, v); return [x, y, z, YAW, pitch, KD(dist), 20]; };
+/** words stand up facing the camera (style-rules.md §3): a note's or a name's rotation */
+export const FACE = stand(ROT, 52 * Math.PI / 180);
 
 /** a Blender clay model's latest GLB (blender/models/<name>/latest.json), for a clay node's params.model */
 export const GLB = (name) => JSON.parse(readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'blender', 'models', name, 'latest.json'), 'utf8')).glb;

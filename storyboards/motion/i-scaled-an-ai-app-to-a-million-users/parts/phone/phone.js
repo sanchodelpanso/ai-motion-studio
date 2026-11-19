@@ -15,7 +15,7 @@ function build(p) {
     off.width = Math.max(2, Math.round(w * 4)); off.height = Math.max(2, Math.round(h * 4));
     const s = Math.max(off.width / img.w, off.height / img.h), dw = img.w * s, dh = img.h * s;
     oc.save(); oc.imageSmoothingEnabled = true; oc.filter = k === 1 ? 'contrast(1.5) brightness(1.08)' : k === 3 ? 'contrast(1.7) brightness(.9)' : 'none';
-    if (k === 2) { const tw = 26, th = Math.round(26 * h / w); off.width = tw; off.height = th; const s2 = Math.max(tw / img.w, th / img.h); oc.drawImage(img.img, (tw - img.w * s2) / 2, (th - img.h * s2) / 2, img.w * s2, img.h * s2); }
+    if (k === 2) { const tw = 46, th = Math.round(46 * h / w); off.width = tw; off.height = th; const s2 = Math.max(tw / img.w, th / img.h); oc.drawImage(img.img, (tw - img.w * s2) / 2, (th - img.h * s2) / 2, img.w * s2, img.h * s2); }
     else oc.drawImage(img.img, (off.width - dw) / 2, (off.height - dh) / 2, dw, dh);
     oc.restore();
     if (k === 1) { oc.globalCompositeOperation = 'soft-light'; const g = oc.createLinearGradient(0, 0, 0, off.height); g.addColorStop(0, '#f6a6b8'); g.addColorStop(1, '#ffd38a'); oc.fillStyle = g; oc.fillRect(0, 0, off.width, off.height); oc.globalCompositeOperation = 'source-over'; }
