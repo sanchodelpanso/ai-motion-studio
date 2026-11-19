@@ -1,6 +1,6 @@
 // A style test (2026-11-19, the creator: "current design far from reference"): style-queue.png rebuilt with the
 // board's parts, rendered beside it to tune the look and write docs/ai-app-million-users/style-rules.md. Never played.
-import { W, ROT, AIM, stand, holdToFrame } from './desk.mjs';
+import { W, ROT, AIM, stand, holdToFrame, GLB, clayParams } from './desk.mjs';
 
 const deg = d => d * Math.PI / 180;
 
@@ -13,11 +13,11 @@ export function build(X) {
   key('camera', 'orbit', 0, AIM(-210, 40, 60, 2600, 38));
   node({ id: 'phone', type: 'phone', about: 'The phone.', at: { ...at(-720, -40, 181), ...stand(ROT, Math.PI / 2) }, params: { photo: 'vibelens-photo', w: 180, h: 360 } });
   for (const [ch, v] of [['app', 1], ['photo', 1], ['chips', 3], ['pick', 1], ['launch', 1]]) key('phone', ch, 0, v);
-  node({ id: 'cube', type: 'block', about: 'API server.', at: { ...at(-420, -60), rot: ROT }, params: { w: 160, label: 'API Server', icon: 'server', model: '/scenes/models/ai-api-server-f51cf729.glb' } });
-  node({ id: 'gpu1', type: 'chipblock', about: 'GPU worker.', at: { ...at(170, -150), rot: ROT }, params: { w: 160 } });
-  node({ id: 'gpu2', type: 'chipblock', about: 'GPU worker.', at: { ...at(300, 10), rot: ROT }, params: { w: 160 } });
-  node({ id: 'pg', type: 'cylinder', about: 'Postgres.', at: { ...at(-400, 220), rot: ROT }, params: { r: 55, h: 100, label: 'PostgreSQL', icon: 'db' } });
-  node({ id: 'bucket', type: 'bucket', about: 'Object storage.', at: { ...at(-170, 260), rot: ROT }, params: { r: 62, h: 82 } });
+  node({ id: 'cube', type: 'clay', about: 'API server.', at: { ...at(-420, -60), rot: ROT }, params: clayParams('ai-api-server') });
+  node({ id: 'gpu1', type: 'clay', about: 'GPU worker.', at: { ...at(170, -150), rot: ROT }, params: clayParams('ai-gpu') });
+  node({ id: 'gpu2', type: 'clay', about: 'GPU worker.', at: { ...at(300, 10), rot: ROT }, params: clayParams('ai-gpu') });
+  node({ id: 'pg', type: 'clay', about: 'Postgres.', at: { ...at(-400, 220), rot: ROT }, params: clayParams('ai-postgres') });
+  node({ id: 'bucket', type: 'clay', about: 'Object storage.', at: { ...at(-170, 260), rot: ROT }, params: clayParams('ai-bucket') });
   // names: clean sans caps, upright, beside their pieces
   word('l-s3', 'OBJECT STORAGE (S3)', -150, 360, 20, { px: 19, w: 520 });
   word('l-gpu', 'GPU WORKERS', 400, -150, 240, { px: 20 });
@@ -34,8 +34,8 @@ export function build(X) {
   arrow('a-pg', [[-430, 30], [-425, 100], [-410, 160]], { dash: [3, 6] }); key('a-pg', 'draw', 0, 1);
   arrow('a-s3', [[-370, 20], [-270, 120], [-200, 190]], { dash: [4, 6] });
   arrow('a-gpu', [[-350, -110], [-120, -200], [80, -160]]);
-  node({ id: 'hud', type: 'hud', about: 'USERS: 3,000', at: { a: 0 }, params: { lines: ['users'], w: 300, d: 80, px: 30 } });
+  node({ id: 'hud', type: 'hud', about: 'USERS: 3,000', at: { a: 0 }, params: { lines: ['users'], w: 300, d: 80, px: 30, model: GLB('ai-users-pill') } });
   key('hud', 'rows', 0, 1); key('hud', 'users', 0, 3000);
-  holdToFrame(X, 'hud', 0, L, { wf: .135, w: 332, aspect: 112 / 332, mx: .03, my: .045 });
+  holdToFrame(X, 'hud', 0, L, { wf: .13, w: 300, aspect: 96 / 300, mx: .03, my: .045 });
   return 'style test: style-queue.png rebuilt with the board\'s parts';
 }

@@ -30,7 +30,7 @@ export const TYPES = {
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
-    params: { w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
+    params: { model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
     channels: { rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
   },
   outage: {
@@ -97,6 +97,11 @@ export const TYPES = {
     about: 'A small cream card standing up with a header and short typed lines (the server\'s memory); the lines can fade or evaporate.', size: [190, 120],
     params: { title: text('', 'header'), lines: list([], 'the lines'), w: num(190, 'mm'), d: num(120, 'mm') },
     channels: { typed: num(1, '0 → 1'), fade: num(0, 'the ink drops, 0 → 1'), evap: num(0, 'the lines rise and fade, 0 → 1') },
+  },
+  clay: {
+    about: 'A clay piece modelled in Blender (blender/models/ai-*): plays its GLB at a width; glow, dim, a lid that lifts, a chip that lights.', size: [160, 160],
+    params: { model: text('', 'the GLB'), base: num(160, 'its built width mm'), w: num(160, 'this one\'s width mm'), color: text('', 'its clay colour') },
+    channels: { glow: num(0, '0 → 1'), dim: num(0, '0 → 1'), lid: num(0, 'the lid lifts, 0 → 1'), busy: num(0, 'the chip lights, 0 → 1') },
   },
   pcard: {
     about: 'A small photo card riding on a request bead; can turn CYBERPUNK NOIR.', size: [70, 55],

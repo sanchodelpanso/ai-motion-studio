@@ -9,7 +9,7 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab"]
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab","clay"]
  },
  "sequences": {"$files":"takes/*/take.json","order":["open@desk","launch@desk","style@test"]},
  "play": {

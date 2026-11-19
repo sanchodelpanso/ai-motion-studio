@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 // The one desk of the AI app video (docs/ai-app-million-users-plan.md, "The desk map"): every piece's fixed place,
 // in the desk view's own terms (yaw -30, pitch 35, the style frames' three-quarter): u to the frame's right, v toward
 // the camera, mm from the desk's middle. The map only grows: a piece keeps its place to the end. Chapter takes join
@@ -56,3 +58,9 @@ export function holdToFrame(X, id, t0, t1, o) {
 }
 /** a camera orbit onto a desk place at a height: [x, y, z, yaw, pitch, dist, lens] */
 export const AIM = (u, v, y, dist, pitch = 35) => { const [x, , z] = W(u, v); return [x, y, z, YAW, pitch, dist, 20]; };
+
+/** a Blender clay model's latest GLB (blender/models/<name>/latest.json), for a clay node's params.model */
+export const GLB = (name) => JSON.parse(readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'blender', 'models', name, 'latest.json'), 'utf8')).glb;
+/** a clay node: one of the Blender models at a width (built widths: cubes 160, tiles 200, Postgres 110, bucket 124) */
+export const CLAY = { 'ai-api-server': [160, '#d9c8ac'], 'ai-gpu': [160, '#38383b'], 'ai-postgres': [110, '#a85d48'], 'ai-bucket': [124, '#bdbcb7'], 'ai-tile-redis': [200, '#a7b796'], 'ai-tile-kafka': [200, '#e1aa3c'], 'ai-tile-kubernetes': [200, '#7d8ea3'] };
+export const clayParams = (name, w) => ({ model: GLB(name), base: CLAY[name][0], w: w ?? CLAY[name][0], color: CLAY[name][1] });

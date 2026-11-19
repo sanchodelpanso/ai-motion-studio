@@ -39,6 +39,14 @@ function build(p) {
   print.castShadow = false; print.receiveShadow = false;
   const o = new THREE.Group(); o.add(DS.named(print, 'hud'));
   o.userData.k = { print };
+  // (2026-11-19, the creator's pick) params.model: the USERS card as the engraved clay pill (blender/models/ai-users-pill,
+  // 300 × 96 × 34 mm, plain); USERS: and the number pressed into its top as a print; the paper card goes
+  if (p.model) {
+    const num = DS.print(270, 76, (c, w, h, s) => { c.clearRect(0, 0, w, h); const t = `USERS: ${Math.round(s?.users ?? 1).toLocaleString('en-US')}`, px = Math.min(36, (w - 8) / Math.max(1, DS.textWidth(t, 1, { font: 'inter', face: 'strong' }))); COL.engrave(c, (cc, col) => DS.text(cc, t, w / 2, h / 2, px, { font: 'inter', face: 'strong', col, align: 'center', base: 'middle' }), { depth: 1.4, lip: 'rgba(255,252,244,.85)', edge: 'rgba(60,50,40,.55)', floor: 'rgba(58,52,46,.62)' }); }, { ppu: 6, y: 34.2, state: { users: -1 } });
+    num.renderOrder = 2;
+    const holder = MODELS.load(String(p.model), (m) => { m.traverse(x => { if (x.isMesh) { x.castShadow = false; x.receiveShadow = false; } }); print.visible = false; });
+    holder.add(num); o.add(DS.named(holder, 'hud-pill')); o.userData.k.num = num;
+  }
   return o;
 }
-function update(o, p, ch) { DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }
+function update(o, p, ch) { if (o.userData.k.num) DS.reprint(o.userData.k.num, { users: Math.round(ch.users ?? 1) }); DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }

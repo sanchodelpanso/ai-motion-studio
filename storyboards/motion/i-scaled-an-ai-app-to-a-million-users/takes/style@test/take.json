@@ -7,11 +7,11 @@
  "instances": [
   {"params":{"orbit":[-201.9,60,-70.4,-30,38,2600,20]},"id":"camera","type":"camera","about":"The desk view.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"photo":"vibelens-photo","w":180,"h":360},"id":"phone","type":"phone","about":"The phone.","at":{"x":-603.5,"y":181,"z":-394.6,"a":1,"rx":1.5708,"rot":0,"rz":0.5236}},
-  {"params":{"w":160,"label":"API Server","icon":"server","model":"/scenes/models/ai-api-server-f51cf729.glb"},"id":"cube","type":"block","about":"API server.","at":{"x":-333.7,"y":0,"z":-262,"a":1,"rot":-0.5236}},
-  {"params":{"w":160},"id":"gpu1","type":"chipblock","about":"GPU worker.","at":{"x":222.2,"y":0,"z":-44.9,"a":1,"rot":-0.5236}},
-  {"params":{"w":160},"id":"gpu2","type":"chipblock","about":"GPU worker.","at":{"x":254.8,"y":0,"z":158.7,"a":1,"rot":-0.5236}},
-  {"params":{"r":55,"h":100,"label":"PostgreSQL","icon":"db"},"id":"pg","type":"cylinder","about":"Postgres.","at":{"x":-456.4,"y":0,"z":-9.5,"a":1,"rot":-0.5236}},
-  {"params":{"r":62,"h":82},"id":"bucket","type":"bucket","about":"Object storage.","at":{"x":-277.2,"y":0,"z":140.2,"a":1,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-api-server-f52497e7.glb","base":160,"w":160,"color":"#d9c8ac"},"id":"cube","type":"clay","about":"API server.","at":{"x":-333.7,"y":0,"z":-262,"a":1,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-gpu-f524dc10.glb","base":160,"w":160,"color":"#38383b"},"id":"gpu1","type":"clay","about":"GPU worker.","at":{"x":222.2,"y":0,"z":-44.9,"a":1,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-gpu-f524dc10.glb","base":160,"w":160,"color":"#38383b"},"id":"gpu2","type":"clay","about":"GPU worker.","at":{"x":254.8,"y":0,"z":158.7,"a":1,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-postgres-f524bc9b.glb","base":110,"w":110,"color":"#a85d48"},"id":"pg","type":"clay","about":"Postgres.","at":{"x":-456.4,"y":0,"z":-9.5,"a":1,"rot":-0.5236}},
+  {"params":{"model":"/scenes/models/ai-bucket-f524cc4c.glb","base":124,"w":124,"color":"#bdbcb7"},"id":"bucket","type":"clay","about":"Object storage.","at":{"x":-277.2,"y":0,"z":140.2,"a":1,"rot":-0.5236}},
   {"params":{"text":"OBJECT STORAGE (S3)","px":19,"w":520,"d":56,"font":"inter"},"id":"l-s3","type":"note","about":"OBJECT STORAGE (S3)","at":{"x":-309.9,"y":20,"z":236.8,"a":1,"rx":0.9759,"rot":-0.3129,"rz":0.427}},
   {"params":{"text":"GPU WORKERS","px":20,"w":420,"d":56,"font":"inter"},"id":"l-gpu","type":"note","about":"GPU WORKERS","at":{"x":421.4,"y":240,"z":70.1,"a":1,"rx":0.9759,"rot":-0.3129,"rz":0.427}},
   {"params":{"text":"User taps \"Filter\"","px":27,"w":420,"d":56,"font":"pen"},"id":"n-taps","type":"note","about":"User taps \"Filter\"","at":{"x":-400,"y":300,"z":-427.2,"a":1,"rx":0.9759,"rot":-0.3129,"rz":0.427}},
@@ -23,9 +23,9 @@
   {"params":{"pts":[[-430,30],[-425,100],[-410,160]],"w":2.4,"y":0.3,"dash":[3,6]},"id":"a-pg","type":"ink","about":"an arrow","at":{"x":0,"y":0,"z":0,"a":1,"rot":-0.5236}},
   {"params":{"pts":[[-370,20],[-270,120],[-200,190]],"w":2.4,"y":0.3,"dash":[4,6]},"id":"a-s3","type":"ink","about":"an arrow","at":{"x":0,"y":0,"z":0,"a":1,"rot":-0.5236}},
   {"params":{"pts":[[-350,-110],[-120,-200],[80,-160]],"w":2.4,"y":0.3},"id":"a-gpu","type":"ink","about":"an arrow","at":{"x":0,"y":0,"z":0,"a":1,"rot":-0.5236}},
-  {"params":{"lines":["users"],"w":300,"d":80,"px":30},"id":"hud","type":"hud","about":"USERS: 3,000","at":{"x":0,"y":0,"z":0,"a":0}}
+  {"params":{"lines":["users"],"w":300,"d":80,"px":30,"model":"/scenes/models/ai-users-pill-f526d00d.glb"},"id":"hud","type":"hud","about":"USERS: 3,000","at":{"x":0,"y":0,"z":0,"a":0}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["friday-night"],
- "made": {"by":"hand","at":1795113708600,"notes":"style test: style-queue.png rebuilt with the board's parts"}
+ "made": {"by":"hand","at":1795114326881,"notes":"style test: style-queue.png rebuilt with the board's parts"}
 }

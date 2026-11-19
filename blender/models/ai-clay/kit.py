@@ -15,11 +15,20 @@ def hexrgb(h):
     return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c) + (1.0,)
 
 
-def clay(name, hexcol, rough=.82):
+def clay(name, hexcol, rough=.82, tile=2.0, strength=.6):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = hexrgb(hexcol); b.inputs['Roughness'].default_value = rough
     if 'Specular IOR Level' in b.inputs: b.inputs['Specular IOR Level'].default_value = .25
+    # (2026-11-19) the clay's surface: the baked normal map (bake_normal.py), tiled, faint, so it travels in the GLB
+    import os
+    nm = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clay-normal-512.png')
+    if os.path.exists(nm):
+        N, L = m.node_tree.nodes, m.node_tree.links
+        uv = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (tile, tile, tile)
+        it = N.new('ShaderNodeTexImage'); it.image = bpy.data.images.load(nm, check_existing=True); it.image.colorspace_settings.name = 'Non-Color'
+        nmap = N.new('ShaderNodeNormalMap'); nmap.inputs['Strength'].default_value = strength
+        L.new(uv.outputs['UV'], mp.inputs['Vector']); L.new(mp.outputs['Vector'], it.inputs['Vector']); L.new(it.outputs['Color'], nmap.inputs['Color']); L.new(nmap.outputs['Normal'], b.inputs['Normal'])
     return m
 
 
@@ -81,7 +90,7 @@ def icon_segments(kind, cx, cy, s):
     return seg
 
 
-def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None, font=None, label_y=None, icon_y=None, label_size=None):
+def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None, font=None, label_y=None, icon_y=None, label_size=None, label_x=0, align='CENTER'):
     """cut a name and a line icon into the top face at top_z: boolean difference, real geometry"""
     cutters = []
     s = size
@@ -89,7 +98,7 @@ def engrave_top(o, top_z, label=None, icon=None, size=1.0, depth=1.6, line=None,
         lw = line or s * 4.0
         cutters.append(_cutter_lines(icon_segments(icon, 0, icon_y if icon_y is not None else s * 14, s * 40), lw, depth, top_z))
     if label:
-        cutters.append(_cutter_text(label, label_size or s * 15, 0, label_y if label_y is not None else -s * 16, top_z - depth, depth * 2, font))
+        cutters.append(_cutter_text(label, label_size or s * 15, label_x, label_y if label_y is not None else -s * 16, top_z - depth, depth * 2, font, align))
     for c in cutters:
         bm = o.modifiers.new('cut', 'BOOLEAN'); bm.operation = 'DIFFERENCE'; bm.object = c; bm.solver = 'EXACT'; bm.use_self = True
         bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='cut')
