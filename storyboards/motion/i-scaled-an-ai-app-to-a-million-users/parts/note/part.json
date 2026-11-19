@@ -7,6 +7,9 @@
   "px": {"kind":"number","default":26,"about":"letter size, mm"},
   "font": {"kind":"text","default":"","about":"a font of the look's (hand); default typewriter"},
   "face": {"kind":"text","default":"code","about":"the face when no font: code | label | strong"},
+  "arrow": {"kind":"number","default":0,"about":"a hand arrow down from the words, mm"},
+  "stand": {"kind":"number","default":52,"about":"degrees tipped up to face the camera; 0 lies flat"},
+  "scale": {"kind":"number","default":0.72,"about":"letter size factor"},
   "w": {"kind":"number","default":260,"about":"mm"},
   "d": {"kind":"number","default":50,"about":"mm"}
  },

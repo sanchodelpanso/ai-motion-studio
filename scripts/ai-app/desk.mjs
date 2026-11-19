@@ -44,8 +44,8 @@ export function stand(psi, theta) {
  *  slides in from the right over s seconds from t. Hidden before t0. */
 export function holdToFrame(X, id, t0, t1, o) {
   const { key, valueAt } = X, wf = o.wf ?? .18, w = o.w ?? 340, asp = o.aspect ?? .4, mx = o.mx ?? .045, my = o.my ?? .06;
-  const SY = 1 - 2 * my - wf * 16 / 9 * asp, X0 = 1 - 2 * mx - wf;
-  const SX = t => { if (!o.slide) return X0; const [ts, sd] = o.slide; if (t <= ts) return 1.7; if (t >= ts + sd) return X0; const f = 1 - Math.pow(1 - (t - ts) / sd, 3); return 1.7 + (X0 - 1.7) * f; };
+  const SY = 1 - 2 * my - wf * 16 / 9 * asp, X0 = o.left ? -1 + 2 * mx + wf : 1 - 2 * mx - wf;
+  const SX = t => { if (!o.slide) return X0; const [ts, sd] = o.slide, OUT = o.left ? -1.7 : 1.7; if (t <= ts) return OUT; if (t >= ts + sd) return X0; const f = 1 - Math.pow(1 - (t - ts) / sd, 3); return OUT + (X0 - OUT) * f; };
   // (2026-11-19) a key every frame: at 0.1 s the card lagged a fast camera and slid off the frame's edge
   for (let t = t0; t <= t1 + 1e-6; t = +(t + .04).toFixed(2)) {
     const [tx, ty, tz, yawD, pitchD, dist, lens] = valueAt('camera', 'orbit', t), y = yawD * Math.PI / 180, p = pitchD * Math.PI / 180;

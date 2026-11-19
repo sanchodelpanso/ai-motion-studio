@@ -7,7 +7,7 @@
 // No cube, no HUD here (2026-11-19, the creator: "this empty cube has 0 value for the viewer"): they arrive where the
 // voice names them.
 import { TOOLS, LOGO } from './kit.mjs';
-import { clayParams } from './desk.mjs';
+import { clayParams, GLB, holdToFrame } from './desk.mjs';
 
 const deg = d => +(d * Math.PI / 180).toFixed(4);
 
@@ -35,79 +35,66 @@ export function build(X, { LG }) {
   key('login', 'ring', tDont, 1); key('login', 'ring', tDont + .31, 0, 'eio');
   key('login', 'at.sc', tDont, 3); key('login', 'at.sc', 23.1, 1.6, 'eout');
   key('login', 'at.y', tDont, 70); key('login', 'at.y', tDont + .2, 150, 'eout'); key('login', 'at.y', 22.95, 150); key('login', 'at.y', 23.3, 60, 'eio');
-  // it glides to the desk's middle and lies flat as the chart goes
-  const [hx, , hz] = W(0, 0);
-  key('login', 'at.x', 23.7, LG.x); key('login', 'at.x', 24.2, hx, 'eio');
-  key('login', 'at.z', 23.7, LG.z); key('login', 'at.z', 24.2, hz, 'eio');
+  // ── from beat 2 on, the creator's target frame (docs/ai-app-million-users/targets/02-you-dont.png): one row seen from
+  // the front, the LOGIN PAGE card at its left, three puffy clay tiles (Redis, Kafka, Kubernetes) with their names under
+  // them and their outages written above with arrows down, stitched scars on "scar", a dotted line and "+47 MORE" under
+  // the row; the title YOU DON'T top left, the pinned card USERS: ? | / STATUS: YOU DON'T top right. World places (x
+  // right, z toward the camera, mm) for a camera straight on (yaw 0).
+  const ROWZ = 0, CX = -60, front = (x, y, z, d, p = 28) => [x, y, z, 0, p, d, 20];
+  // the card glides to the middle and lies flat as the chart goes; on "none" it steps to the row's left end
+  key('login', 'at.x', 23.7, LG.x); key('login', 'at.x', 24.2, 0, 'eio');
+  key('login', 'at.z', 23.7, LG.z); key('login', 'at.z', 24.2, ROWZ, 'eio');
   key('login', 'at.y', 23.7, 60); key('login', 'at.y', 24.2, 1, 'eio');
-  key('login', 'at.rot', 23.7, deg(-1.5)); key('login', 'at.rot', 24.2, yr, 'eio');
-
-  // ── the camera: up over the whole chart (target to its middle), on without a stop into the desk view on the card ──
+  key('login', 'at.rot', 23.7, deg(-1.5)); key('login', 'at.rot', 24.2, 0, 'eio');
+  const tNone = T(A, 'none') + .08;
+  key('login', 'at.x', tNone, 0); key('login', 'at.x', tNone + .7, -470, 'eio');
+  // ── the camera: up over the whole chart, then down to the front view of the row, a slow push, still moving at the cut ──
   const cam = (t, o, e) => key('camera', 'orbit', t, o, e);
   cam(22.55, [LG.x, 0, LG.z, 0, 90, 1380, 20]); cam(23.4, [0, 0, 0, 0, 90, 3400, 20], 'ein');
-  cam(24.4, [...W(0, 0), YAW, 35, 1500, 20], 'eout');
-  // beat 3: a push that reads, onto the card
-  cam(26.7, [...W(0, 0), YAW, 35, 1150, 20], 'eio');
-  // beats 4–5: back to the row and its tags, the card behind them
-  cam(28.2, [...W(0, 175), YAW, 40, 1750, 20], 'eio'); cam(34.0, [...W(0, 175), YAW, 40, 1700, 20]);
-  cam(L, [...W(-200, 0), YAW, 40, 1900, 20], 'ein');
-
-  // ── beat 4: the login card steps back (still 1.6×, drifting); three blank cards slide into the row ──
-  const [bx, , bz] = W(0, -190), tNone = T(A, 'none') + .08;
-  key('login', 'at.x', tNone, hx); key('login', 'at.x', tNone + .8, bx, 'eio');
-  key('login', 'at.z', tNone, hz); key('login', 'at.z', tNone + .8, bz, 'eio');
-  // a slow drift, never frozen (±6 mm, ±1°), round wherever it rests
-  for (let t = 24.6, k = 0; t < 33.6; t += 1.6, k++) {
-    const at = t + .8; if (at > tNone - .1 && at < tNone + .9) continue;
-    const [cx, , cz] = at < tNone ? [hx, 0, hz] : [bx, 0, bz], [dx, , dz] = W(k % 2 ? 6 : -6, k % 3 ? 3 : -3);
-    key('login', 'at.x', +at.toFixed(2), +(cx + dx).toFixed(1), 'eio'); key('login', 'at.z', +at.toFixed(2), +(cz + dz).toFixed(1), 'eio'); key('login', 'at.rot', +at.toFixed(2), +(yr + deg(k % 2 ? 1 : -1)).toFixed(4), 'eio');
-  }
-  const ROW = [['redis', -320, 'DATABASE / MELTED'], ['kafka', 0, 'SITE / FROZE'], ['kubernetes', 320, 'SERVER DIED / AT 3 AM']], V = 330, TV = 110;
-  const tTools = T(A, 'tools'), tRoad = T(A, 'roadmaps'), COUNT = [T(A, 'every'), T(A, 'single'), T(A, 'one')], tScar = T(A, 'scar');
-  ROW.forEach(([k, u, outage], i) => {
-    const t = TOOLS.find(q => q.key === k), id = `row-${k}`, [x, , z] = W(u, V), [fx, , fz] = W(u - 1500, V), ta = +(tNone + i * .12).toFixed(3);
-    // (style-rules.md, the opening sheet's THE OUTAGE) each tool is a clay tile in its colour, its logo cut in (Blender)
-    node({ id, type: 'clay', about: `${t.name}'s clay tile, back from the roadmap: one tool, one outage.`, at: { x: fx, y: 46, z: fz, rot: yr, sc: 1, rx: deg(180), a: 0 }, params: clayParams(`ai-tile-${k}`, 230) });
-    key(id, 'at.a', 0, 0); key(id, 'at.a', ta - .01, 0); key(id, 'at.a', ta, 1);
-    // in from the left, face down, straight to its place in the row
-    key(id, 'at.x', 0, fx); key(id, 'at.x', ta, fx); key(id, 'at.x', ta + .55, x, 'eout'); key(id, 'at.z', 0, fz); key(id, 'at.z', ta, fz); key(id, 'at.z', ta + .55, z, 'eout');
-    // flipped face up on "tools", 0.12 s apart
-    const tf = +(tTools + i * .12).toFixed(3);
-    key(id, 'at.rx', 0, deg(180)); key(id, 'at.rx', tf, deg(180)); key(id, 'at.rx', tf + .3, 0, 'eio');
-    key(id, 'at.y', 0, 46); key(id, 'at.y', tf, 46); key(id, 'at.y', tf + .15, 140, 'eout'); key(id, 'at.y', tf + .3, 0, 'ein');
-    // grown calmly on "roadmaps", done before "intimidating"
-    key(id, 'at.sc', 0, 1); key(id, 'at.sc', tRoad, 1); key(id, 'at.sc', tRoad + .6, 1.12, 'eio');
-    // ── beat 5: its outage lands on "every" / "single" / "one", an arrow into it; an ink stitch on "scar" ──
-    const tt = COUNT[i], tag = `tag-${k}`, arrow = `arrow-${k}`, [gx, , gz] = W(u, TV);
-    // (style-rules.md) the outage written by hand above its tile, two lines, standing, an arrow down into it
-    const [l1, l2] = outage.split(' / '); node({ id: tag, type: 'group', about: `The outage ${t.name} answers: ${outage.replace(' / ', ' ')}.`, at: { x: gx, y: 40, z: gz, rot: yr, sc: .001, a: 0 } });
-    node({ id: `${tag}-1`, type: 'note', parent: tag, about: l1, at: { x: 0, y: 62, z: 0 }, params: { text: l1, font: 'pen', px: 40, w: 330, d: 60 } });
-    node({ id: `${tag}-2`, type: 'note', parent: tag, about: l2, at: { x: 0, y: 0, z: 0 }, params: { text: l2, font: 'pen', px: 40, w: 330, d: 60 } });
-    key(tag, 'at.a', 0, 0); key(tag, 'at.a', tt - .01, 0); key(tag, 'at.a', tt, 1);
-    key(tag, 'at.sc', 0, .001); key(tag, 'at.sc', tt, .001); key(tag, 'at.sc', tt + .3, 1, 'eout');
-    key(tag, 'at.y', 0, 40); key(tag, 'at.y', tt, 40); key(tag, 'at.y', tt + .3, 0, 'eout');
-    node({ id: arrow, type: 'ink', about: `An ink arrow from ${outage.replace(' / ', ' ')} into ${t.name}'s card.`, at: { x: W(u, 0)[0], y: 0, z: W(u, 0)[2], rot: yr }, params: { pts: [[0, TV + 30], [8, (TV + 30 + V - 110) / 2], [0, V - 110]], w: 2.6, y: 52 } });
-    key(arrow, 'draw', 0, 0); key(arrow, 'draw', tt + .15, 0); key(arrow, 'draw', tt + .5, 1, 'eio');
+  cam(24.4, front(0, 30, 20, 1250, 44), 'eout'); cam(26.7, front(0, 30, 20, 1150, 44), 'eio');
+  cam(28.0, front(-50, 40, 0, 1900, 40), 'eio'); cam(34.0, front(-50, 40, 0, 1800, 40));
+  cam(L, front(-50, 40, 0, 1700, 40));
+  // ── the title and the pinned card, held to the frame from beat 3 ──
+  node({ id: 'title2', type: 'note', about: 'The title, typewriter caps, top left: YOU DON\'T.', at: { a: 0 }, params: { text: 'YOU DON\'T', face: 'code', px: 44, scale: 1, stand: 0, w: 420, d: 64, align: 'left' } });
+  key('title2', 'typed', 0, 0); key('title2', 'typed', 24.3, 0); key('title2', 'typed', 24.8, 1); key('title2', 'typed', 34.3, 1); key('title2', 'typed', 34.6, 0);
+  holdToFrame(X, 'title2', 24.3, L, { wf: .2, w: 420, aspect: 64 / 420, mx: .025, my: .05, left: true });
+  node({ id: 'hud2', type: 'hud', about: 'The pinned card: USERS: ? | / STATUS: YOU DON\'T.', at: { a: 0 }, params: { texts: ['USERS: ? |', 'STATUS: YOU DON\'T'], w: 400, d: 100, px: 24 } });
+  key('hud2', 'rows', 0, 2);
+  holdToFrame(X, 'hud2', 24.3, L, { wf: .21, w: 432, aspect: 132 / 432, mx: .02, my: .03, slide: [24.3, .4] });
+  // ── beat 4: three puffy tiles drop into the row on "tools", their names under them, the dotted line ──
+  const ROW = [['redis', -220, 'DB MELTED'], ['kafka', 60, 'SITE FROZE'], ['kubernetes', 340, 'SERVER DIED\nAT 3 AM']];
+  const tTools = T(A, 'tools'), COUNT = [T(A, 'every'), T(A, 'single'), T(A, 'one')], tScar = T(A, 'scar');
+  node({ id: 'rowline', type: 'dashline', about: 'A dotted ink line under the row.', at: { x: -560, y: 0, z: 205 }, params: { len: 1000, w: 3, dash: [2, 11] } });
+  key('rowline', 'draw', 0, 0); key('rowline', 'draw', tTools, 0); key('rowline', 'draw', tTools + .9, 1, 'eio'); key('rowline', 'draw', 34.3, 1); key('rowline', 'draw', 34.6, 0);
+  ROW.forEach(([k, x, outage], i) => {
+    const t = TOOLS.find(q => q.key === k), id = `row-${k}`, tf = +(tTools - .1 + i * .15).toFixed(3);
+    node({ id, type: 'clay', about: `${t.name}'s tile: a square puffy clay pillow, no logo.`, at: { x, y: 500, z: ROWZ, a: 0 }, params: { model: GLB(`ai-pillow-${k}`), base: 150, w: 150, color: '#c9b9a0' } });
+    key(id, 'at.a', 0, 0); key(id, 'at.a', tf - .01, 0); key(id, 'at.a', tf, 1);
+    key(id, 'at.y', 0, 500); key(id, 'at.y', tf, 500); key(id, 'at.y', tf + .3, 0, 'ein'); key(id, 'at.y', tf + .38, 8, 'eout'); key(id, 'at.y', tf + .46, 0, 'ein');
+    const nm = `name-${k}`;
+    node({ id: nm, type: 'note', about: `${t.name}'s name under its tile.`, at: { x, y: 0, z: ROWZ + 135 }, params: { text: t.name.toUpperCase(), font: 'inter', px: 28 } });
+    key(nm, 'typed', 0, 0); key(nm, 'typed', tf + .2, 0); key(nm, 'typed', tf + .6, 1); key(nm, 'typed', 34.3, 1); key(nm, 'typed', 34.6, 0);
+    // ── beat 5: its outage above it with an arrow down, on "every" / "single" / "one"; two stitched scars on "scar" ──
+    const tg = `tag-${k}`, tt = COUNT[i];
+    node({ id: tg, type: 'note', about: `The outage ${t.name} answers: ${outage.replace('\n', ' ')}.`, at: { x, y: 95, z: ROWZ - 90 }, params: { text: outage, font: 'pen', px: 34, arrow: 60 } });
+    key(tg, 'typed', 0, 0); key(tg, 'typed', tt, 0); key(tg, 'typed', tt + .4, 1); key(tg, 'typed', 34.3, 1); key(tg, 'typed', 34.6, 0);
     const ts = +(tScar + i * .15).toFixed(3);
-    // the scar: a short ink stitch drawn on the tile's top-right corner
-    const st = `stitch-${k}`, [cx, , cz] = W(u + 80, V - 50);
-    node({ id: st, type: 'ink', about: `An ink stitch on ${t.name}'s tile: a healed scar.`, at: { x: cx, y: 0, z: cz, rot: yr }, params: { pts: [[-24, 20], [0, 0], [24, -20]], w: 3.6, y: 53, head: 0 } });
-    key(st, 'draw', 0, 0); key(st, 'draw', ts, 0); key(st, 'draw', ts + .35, 1, 'eio');
-    key(st, 'draw', 34.35 + i * .1, 1); key(st, 'draw', 34.45 + i * .1, 0);
-    // all slide out toward the camera before the cut, in the order they landed
-    const tc = +(34.35 + i * .1).toFixed(3), [ox, , oz] = W(u, V + 1300), [qx, , qz] = W(u, TV + 1300);
-    key(id, 'at.x', tc, x); key(id, 'at.x', tc + .35, ox, 'ein'); key(id, 'at.z', tc, z); key(id, 'at.z', tc + .35, oz, 'ein');
-    key(tag, 'at.x', 0, gx); key(tag, 'at.x', tc, gx); key(tag, 'at.x', tc + .35, qx, 'ein'); key(tag, 'at.z', 0, gz); key(tag, 'at.z', tc, gz); key(tag, 'at.z', tc + .35, qz, 'ein');
-    key(arrow, 'draw', tc - .1, 1); key(arrow, 'draw', tc + .1, 0, 'eio');
+    for (const [j, dx, dz, r] of [[0, 30, -30, .5], [1, -38, 32, .3]]) {
+      const sid = `stitch-${k}-${j}`;
+      node({ id: sid, type: 'mark', about: `A stitched scar on ${t.name}'s tile.`, at: { x: x + dx, y: 77, z: ROWZ + dz, rot: r }, params: { kind: 'stitch', size: 62 } });
+      key(sid, 'k', 0, 0); key(sid, 'k', ts + j * .12, 0); key(sid, 'k', ts + j * .12 + .4, 1, 'eio'); key(sid, 'k', 34.3, 1); key(sid, 'k', 34.6, 0);
+    }
+    // they leave before the cut, thrown off to the right as the chart was, the last one first, their scars with them
+    const tc = +(34.3 + (2 - i) * .08).toFixed(3);
+    key(id, 'at.x', 0, x); key(id, 'at.x', tc, x); key(id, 'at.x', tc + .35, x + 1800, 'ein');
+    for (const [j, dx] of [[0, 30], [1, -38]]) { const sid = `stitch-${k}-${j}`; key(sid, 'at.x', 0, x + dx); key(sid, 'at.x', tc, x + dx); key(sid, 'at.x', tc + .35, x + dx + 1800, 'ein'); }
   });
-  // "+47 MORE" under the row on "one": every single one means the whole chart
-  const [mx, , mz] = W(0, V + 140), tOne = COUNT[2];
-  node({ id: 'more', type: 'note', about: 'An ink note under the row: +47 MORE (the rest of the roadmap\'s tools).', at: { x: mx, y: 0, z: mz, rot: yr }, params: { text: '+47 MORE', font: 'inter', px: 34, w: 320, d: 56 } });
+  // "+47 MORE" under the middle on "one"
+  const tOne = COUNT[2];
+  node({ id: 'more', type: 'note', about: '+47 MORE: the rest of the roadmap\'s tools.', at: { x: 60, y: 0, z: 280 }, params: { text: '+47 MORE', font: 'inter', px: 34 } });
   key('more', 'typed', 0, 0); key('more', 'typed', tOne + .1, 0); key('more', 'typed', tOne + .6, 1); key('more', 'typed', 34.1, 1); key('more', 'typed', 34.4, 0);
-  // the login card leaves too, lifted away from the camera out of the frame's top: a bare desk at the cut
-  const [ux, , uz] = W(0, -1400);
-  key('login', 'at.x', 34.4, bx); key('login', 'at.x', 34.72, ux, 'ein'); key('login', 'at.z', 34.4, bz); key('login', 'at.z', 34.72, uz, 'ein');
-  key('login', 'at.y', 34.4, 1); key('login', 'at.y', 34.55, 30, 'eout');
-  key('login', 'at.a', 0, 1); key('login', 'at.a', 34.72, 1); key('login', 'at.a', 34.73, 0);
-  return 'Scene 2 (scripts/ai-app/you-dont.mjs, plan v4): the ring wiped, every card but LOGIN PAGE flips blank, the chart thrown off, the login card alone, three tools flip back on "tools", their outages counted on "every single one" with arrows and "+47 MORE", ink stitches on "scar", a bare desk at the cut.';
+  // the login card leaves too, lifted away: a bare desk at the cut
+  key('login', 'at.x', 34.42, -470); key('login', 'at.x', 34.75, 1500, 'ein');
+  key('login', 'at.a', 0, 1); key('login', 'at.a', 34.76, 1); key('login', 'at.a', 34.77, 0);
+  return 'Scene 2 (scripts/ai-app/you-dont.mjs, the creator\'s target frame): the ring wiped, every card but LOGIN PAGE flips blank, the chart thrown off; YOU DON\'T and the pinned card; a front-view row of the login card and three puffy clay tiles named under, outages above with arrows, stitched scars on "scar", a dotted line and "+47 MORE".';
 }

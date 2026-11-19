@@ -7,11 +7,14 @@ function build(p) {
   const s0 = String(p.text || ''), px = (Number(p.px) || 26) * (p.scale ?? .72), face = p.font ? {} : { face: String(p.face || 'code') }, font = p.font ? { font: String(p.font) } : {};
   // (style-rules.md: no word wider than its area) lines on "\n"; the area grows to fit its longest line and its lines
   const lines = s0.split('\n'), tw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font })));
-  const W = Math.max(Number(p.w) || 0, tw + px * .8), D = Math.max(Number(p.d) || 0, lines.length * px * 1.25 + px * .5), all = lines.join('').length;
+  const arrow = Number(p.arrow) || 0, W = Math.max(Number(p.w) || 0, tw + px * .8), TD = lines.length * px * 1.25 + px * .5, D = Math.max(Number(p.d) || 0, TD + arrow), all = lines.join('').length;
   const print = DS.print(W, D, (c, w, h, s) => {
     c.clearRect(0, 0, w, h);
     let left = Math.round((s?.typed ?? 1) * all);
-    lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = h / 2 + (i - (lines.length - 1) / 2) * px * 1.25;
+    // (the creator's target) params.arrow: a hand arrow straight down from the words, this many mm long
+    const ty = arrow ? TD / 2 : h / 2;
+    if (arrow && (s?.typed ?? 1) >= 1) { const ax = w / 2, a0 = TD - px * .1, a1 = h - 2, k = Math.min(1, ((s?.typed ?? 1) - 1) * 4 + 1); c.save(); c.strokeStyle = '#2a2622'; c.lineWidth = Math.max(2, px * .09); c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, a0); c.quadraticCurveTo(ax + 3, (a0 + a1) / 2, ax, a1); c.moveTo(ax - px * .3, a1 - px * .42); c.lineTo(ax, a1); c.lineTo(ax + px * .3, a1 - px * .42); c.stroke(); c.restore(); }
+    lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = ty + (i - (lines.length - 1) / 2) * px * 1.25;
       if (str) DS.text(c, str, p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, y, px, { ...face, ...font, col: String(p.col || '#2a2622'), base: 'middle' }); });
   }, { ppu: 6, y: 0, lit: false, state: { typed: -1 } });
   print.renderOrder = 2;

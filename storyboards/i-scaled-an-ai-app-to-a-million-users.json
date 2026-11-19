@@ -6989,6 +6989,110 @@
         },
         "model": "Qwen-Image 2.1 Turbo"
       }
+    },
+    {
+      "id": "vibelens-selfie",
+      "name": "vibelens selfie",
+      "kind": "photo",
+      "description": "The selfie VibeLens restyles on the phone: an ink-and-wash illustration of a fictional young woman smiling (generated; not a real person), as in the creator style frames",
+      "scenes": [
+        "vibelens"
+      ],
+      "format": "jpg",
+      "query": "vibelens selfie",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795114344142,
+      "folder": "Generated",
+      "candidates": [
+        {
+          "id": "gen-464529",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-gen-mwnwu8ay-464529.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-gen-mwnwu8ay-464529.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 464529",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "id": "gen-464530",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-gen-mwnwu8ay-464530.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-gen-mwnwu8ay-464530.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 464530",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "id": "gen-464531",
+          "source": "generated",
+          "url": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-gen-mwnwu8ay-464531.png",
+          "preview": "/scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-gen-mwnwu8ay-464531.png",
+          "title": "Qwen-Image 2.1 Turbo, seed 464531",
+          "author": "Qwen-Image 2.1 Turbo",
+          "license": "generated on this Mac",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024
+        }
+      ],
+      "searched": 1795114525070,
+      "gen": {
+        "kind": "photo",
+        "prompt": "hand-drawn ink illustration of a cheerful young woman with shoulder-length hair taking a selfie, clean black ink lines, soft warm watercolor wash, pale yellow background, simple friendly cartoon style, fictional character, head and shoulders",
+        "size": [
+          768,
+          1024
+        ],
+        "cut": false,
+        "seeds": [
+          464529,
+          464530,
+          464531
+        ],
+        "model": "Qwen-Image 2.1 Turbo",
+        "at": 1795114525070
+      },
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-mwnwvhkz.png",
+        "mime": "image/png",
+        "width": 768,
+        "height": 1024,
+        "bytes": 981238,
+        "how": "generated",
+        "at": 1795114583747,
+        "credit": {
+          "source": "generated",
+          "title": "Qwen-Image 2.1 Turbo, seed 464531",
+          "license": "generated on this Mac",
+          "author": "Qwen-Image 2.1 Turbo"
+        },
+        "model": "Qwen-Image 2.1 Turbo"
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/vibelens-selfie-mwnwu8b7.png",
+          "mime": "image/png",
+          "width": 768,
+          "height": 1024,
+          "bytes": 1087355,
+          "how": "generated",
+          "at": 1795114525075,
+          "credit": {
+            "source": "generated",
+            "title": "Qwen-Image 2.1 Turbo, seed 464529",
+            "license": "generated on this Mac",
+            "author": "Qwen-Image 2.1 Turbo"
+          },
+          "model": "Qwen-Image 2.1 Turbo"
+        }
+      ]
     }
   ],
   "assetFolders": [

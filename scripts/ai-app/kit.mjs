@@ -30,7 +30,7 @@ export const TYPES = {
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
-    params: { model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
+    params: { texts: list([], 'the card\'s own lines'), model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
     channels: { rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
   },
   outage: {
@@ -60,7 +60,7 @@ export const TYPES = {
   },
   mark: {
     about: 'A mark on the desk paper: a red ink starburst (a crash) or a sage disc with a white tick (saved).', size: [150, 150],
-    params: { kind: text('burst', 'burst | tick'), size: num(150, 'mm across') },
+    params: { kind: text('burst', 'burst | tick | stitch'), size: num(150, 'mm across') },
     channels: { k: num(0, '0 → 1') },
   },
   chipblock: {
@@ -115,7 +115,7 @@ export const TYPES = {
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
-    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), w: num(260, 'mm'), d: num(50, 'mm') },
+    params: { text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
     channels: { typed: num(1, '0 → 1') },
   },
   ink: {

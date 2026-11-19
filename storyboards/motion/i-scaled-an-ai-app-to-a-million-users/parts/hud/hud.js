@@ -6,14 +6,16 @@
 function build(p) {
   const W = Number(p.w) || 300, D = Number(p.d) || 90, M = 16;
   const fmt = n => Math.round(n).toLocaleString('en-US');
-  const kinds = Array.isArray(p.lines) && p.lines.length ? p.lines : ['users'];
+  // (the creator's target frames) params.texts: the card's own lines ("USERS: ? |", "STATUS: YOU DON'T")
+  const kinds = Array.isArray(p.texts) && p.texts.length ? p.texts.map(() => 'text') : Array.isArray(p.lines) && p.lines.length ? p.lines : ['users'];
   const rowsOf = (c, w, h, s) => {
     const k = s?.rows ?? 0, px = Number(p.px) || 30, x = 22, top = 24, step = (h - top - 10) / kinds.length;
     kinds.forEach((kind, i) => {
       const a = DS.clamp01(k - i); if (a <= 0) return;
       const y = top + step * (i + .5);
       c.save(); c.globalAlpha = a;
-      if (kind === 'users') DS.text(c, `USERS: ${fmt(s?.users ?? 1)}`, x, y, px, { face: 'code', col: '#3a3631', base: 'middle' });
+      if (Array.isArray(p.texts) && p.texts[i] != null) DS.text(c, String(p.texts[i]), x, y, px, { face: 'code', col: '#3a3631', base: 'middle' });
+      else if (kind === 'users') DS.text(c, `USERS: ${fmt(s?.users ?? 1)}`, x, y, px, { face: 'code', col: '#3a3631', base: 'middle' });
       else if (kind === 'goal') { const str = String(p.goal || ''), n = Math.round((s?.goal ?? 0) * str.length), gp = Math.min(px, (w - 2 * x) / Math.max(1, DS.textWidth(str, 1, { face: 'code' }))); DS.text(c, str.slice(0, n), x, y, gp, { face: 'code', col: 'rgba(78,72,66,.8)', base: 'middle' }); }
       else if (kind === 'latency') DS.text(c, `LATENCY: ${fmt(s?.latency ?? 35)} ms`, x, y, px, { face: 'code', col: '#3a3631', base: 'middle' });
       else { const st = s?.state ?? 0; c.fillStyle = st ? COL.red : P.sage; c.beginPath(); c.arc(x + 9, y, 8, 0, 6.283); c.fill(); DS.text(c, st ? 'DOWN' : 'HEALTHY', x + 28, y, px, { face: 'code', col: '#3a3631', base: 'middle' }); }

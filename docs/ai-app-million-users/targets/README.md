@@ -1,0 +1,62 @@
+# Target frames: the creator's own picture of each scene (2026-11-19)
+
+These override docs/ai-app-million-users/style-rules.md where they differ. A scene is built to look like its target.
+Only `02-you-dont.png` is saved on disk; the others are described here as precisely as they were seen (the creator may
+add the images to this folder).
+
+## Shared across the targets
+
+- **A title top left** in black typewriter caps: THE ROADMAP TRAP, YOU DON'T, VIBELENS, THREE THINGS.
+- **A pinned paper card top right**: cream paper, slightly tilted, a grey pushpin, typewriter type, two or three lines:
+  - USERS and a STATUS ("USERS: ? |" / "STATUS: OVERWHELMED");
+  - or USERS, LATENCY and a sage dot HEALTHY.
+  - This replaces the clay pill.
+- **Cream dotted paper.** The camera views fairly straight-on, with a low to medium pitch. Each scene is one composed
+  diagram, and its pieces are large.
+- **Hand notes:** handwritten, casual, mixed case or caps, black, each with a curved or straight hand-drawn arrow.
+
+## 1 · roadmap-wall: "THE ROADMAP TRAP"
+
+- **The roadmap is a tangle, not a printed chart.** About 30 small square clay tiles (rounded, muted colours: slate,
+  sage, terracotta, ochre, charcoal, cream), each with a tool's logo on its top (AWS, Docker, Redis, Kafka, Kubernetes,
+  Grafana…). They are scattered over the whole frame.
+- **Dozens of thin black curved arrows** run between them, many converging on a LOGIN PAGE paper card (a pencil login
+  form) in the centre.
+- **Hand notes around the tangle:** "AWS", "Kafka", "?" twice, "Overwhelming notes", "Hand notes" with an arrow.
+- **The search query** is written by hand at the top centre: "how to learn backend development" in quotes, with "search
+  result sketched above" under it.
+- **The card** reads USERS: ? | STATUS: OVERWHELMED.
+
+## 2 · you-dont: "YOU DON'T" (02-you-dont.png)
+
+- **One row parallel to the frame, seen from the front:**
+  - the LOGIN PAGE paper card at the left;
+  - three square, puffy clay tiles: Redis grey-green, Kafka ochre, Kubernetes slate. No logos; each has two stitched
+    scars (a line with cross-stitches).
+- **Names under each tile** in clean caps: REDIS, KAFKA, KUBERNETES.
+- **Above each tile** a caps note (DB MELTED / SITE FROZE / SERVER DIED AT 3 AM) with a straight hand arrow down to it.
+- **A dotted line** runs under the row; "+47 MORE" sits below the middle.
+- **The card** reads USERS: ? | / STATUS: YOU DON'T.
+
+## 3 · vibelens: "VIBELENS"
+
+- **The phone** stands large, straight-on, in the centre: VibeLens, the illustrated woman (line art), a row of round
+  filter outlines, and a small paper tag USERS: 1 on its lower screen.
+- **Left:** a hand note "The challenge: ten to a million users!" with an arrow to the phone, and "Cycling filter built
+  outlines" with an arrow to the circles.
+- **Right:** a filled terracotta starburst with "APP DIES" in it, a dashed arrow down to a dashed square with a padlock,
+  BACKEND TOOL under it, and the note "The backend bloom plot" with an arrow.
+- **The card** reads USERS: 10 → 1,000,000 / STATUS: GET READY.
+
+## 4 · friday-night: "THREE THINGS"
+
+- **Left:** the phone standing at a slight angle (VibeLens, the woman, a USERS: 1 tag).
+- **A diagonal row of three clay pieces, each on a square paper plot outline,** with a handwritten name under the plot
+  (API Server, Postgres, S3 Storage):
+  - a sand cube with API SERVER printed on its front face;
+  - a terracotta cylinder with POSTGRESQL (DATABASE) on its side;
+  - a concrete bucket with S3 STORAGE on its side.
+- **Dashed curved arrows** from the phone to the cube.
+- **Teal beads** arc between the pieces on curved teal arrows.
+- **A note at the top:** Start of "Weekend Launch" stage, with "Weekend Launch" underlined.
+- **The card** reads USERS: 10 / LATENCY: 35ms / ● HEALTHY.

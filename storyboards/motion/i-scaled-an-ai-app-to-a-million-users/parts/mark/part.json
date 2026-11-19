@@ -3,7 +3,7 @@
  "about": "A mark on the desk paper: a red ink starburst (a crash) or a sage disc with a white tick (saved).",
  "size": [150,150],
  "params": {
-  "kind": {"kind":"text","default":"burst","about":"burst | tick"},
+  "kind": {"kind":"text","default":"burst","about":"burst | tick | stitch"},
   "size": {"kind":"number","default":150,"about":"mm across"}
  },
  "channels": {"k":{"kind":"number","default":0,"about":"0 → 1"}},
