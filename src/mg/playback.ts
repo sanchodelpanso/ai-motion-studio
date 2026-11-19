@@ -166,6 +166,13 @@ type Worlds = Map<string, World>;
  * each frame is laid into the player's frame, its labels over it, opening on its transition in (opening). The scenes of
  * one take given the same `worlds` draw in one world.
  */
+/**
+ * Blender renders standing in for the WebGL picture of 3D takes (a Blender export, export-video.ts): the picture of a
+ * take at a moment on its own clock, or null where WebGL draws it. The take's labels and overlays still draw over it.
+ */
+let blenderPictures: ((key: string, t: number) => CanvasImageSource | null) | null = null;
+export function setBlenderPictures(fn: typeof blenderPictures) { blenderPictures = fn; }
+
 function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map()): MotionScene {
   const source = tried(board, p.source), frame: [number, number] = p.frame ?? [1600, 900], wkey = `${p.key}|${frame.join('x')}\n${source}`;
   let shared = worlds.get(wkey);
@@ -175,7 +182,7 @@ function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map(
   const held3d = shared, world = () => held3d.get();
   let now = { seq: p.seq, timing }, last: ReturnType<typeof evaluate> | null = null;
   // (a scene of a span draws the shot from where it has got to: s seconds into the scene is off + s into the take)
-  const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world().draw(c, last); };
+  const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world().draw(c, last, blenderPictures?.(p.key, s + off)); };
   // the look's sky, round the scene while a zoom grows it out of the scene before
   const ground = () => { const sky = world().scene.background as { getHexString?(): string } | null; return sky?.getHexString ? `#${sky.getHexString()}` : '#000'; };
   // the camera's cuts inside the take, each through its transition (Sequence.cuts): the last frame in the old place
@@ -185,7 +192,7 @@ function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map(
   const before = (cut: CameraCut) => {
     if (held?.of === now && held.t === cut.from) return held.img;
     const img = document.createElement('canvas'); [img.width, img.height] = frame;
-    world().draw(img.getContext('2d')!, evaluate(now.seq, cut.from, { timing: now.timing, defs: p.defs }));
+    world().draw(img.getContext('2d')!, evaluate(now.seq, cut.from, { timing: now.timing, defs: p.defs }), blenderPictures?.(p.key, cut.from));
     held = { of: now, t: cut.from, img };
     return img;
   };

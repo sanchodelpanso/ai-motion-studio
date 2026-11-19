@@ -3,7 +3,9 @@ import { voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useRef, useState } from 'react';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
-import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
+import { blenderWindows, exportVideo, type BlenderWindow, type ExportProgress, type VideoQuality } from './export-video.ts';
+import { loadMotionPlayback } from '../mg/playback.ts';
+import { apiFetch } from '../api-fetch.ts';
 import { exportFrameSheets, sheetsApi, type SheetsExport, type SheetsProgress } from './frame-sheets.ts';
 import { drawnInLook } from './sketches/index.ts';
 import { show3d } from './features.ts';
@@ -26,16 +28,26 @@ const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'low', label: tr
 const BPP: Record<VideoQuality, number> = { low: 0.035, draft: 0.05, standard: 0.1, high: 0.18 };
 
 /** Each section makes its own kind of video. A 3D export with some scenes not built yet is named 'mixed'. */
-type Mode = '2d' | '3d';
+type Mode = '2d' | '3d' | 'blender';
 type Named = Mode | 'mixed';
 const SECTION: Record<Mode, { title: string; button: string; about: string }> = {
+  blender: { title: 'Blender video', button: 'Blender', about: "The 3D takes rendered in Blender (Cycles or EEVEE), with the app's labels, transitions and sound over them. Scenes that are not 3D draw as in the 2D video." },
   '2d': { title: '2D video', button: '2D', about: 'The flat picture only: the 2D animatic, or the 2D in its look where a scene is drawn in it. No 3D shots.' },
   '3d': { title: '3D video', button: '3D', about: "Each scene's Blender render, where there is one. Scenes not built yet use the 2D picture." },
 };
 /** The mode an export was made in, read from its file name (exports made before the mode was named have none). */
-const modeTag = (name: string): Named | null => /-(2d|3d|mixed)-\d{8}-/.exec(name)?.[1] as Named | null;
-const belongsTo = (f: VideoFile, mode: Mode) => { const t = modeTag(f.name); return mode === '2d' ? t === '2d' : t === '3d' || t === 'mixed'; };
-const BADGE: Record<Named, string> = { '2d': '2D', '3d': '3D', mixed: '3D + 2D' };
+const modeTag = (name: string): Named | null => /-(2d|3d|mixed|blender)-\d{8}-/.exec(name)?.[1] as Named | null;
+const belongsTo = (f: VideoFile, mode: Mode) => { const t = modeTag(f.name); return mode === '2d' ? t === '2d' : mode === 'blender' ? t === 'blender' : t === '3d' || t === 'mixed'; };
+const BADGE: Record<Named, string> = { '2d': '2D', '3d': '3D', mixed: '3D + 2D', blender: 'Blender' };
+
+/** How long Blender spends on a frame: a fast look first, the final last (Cycles' samples and adaptive noise threshold, its denoiser, and the size it renders at before the export scales it). */
+type Noise = 'preview' | 'draft' | 'final' | 'custom';
+const NOISE: Record<Exclude<Noise, 'custom'>, { label: string; samples: number; noise: number; denoise: boolean; scale: .5 | .75 | 1; tip: string }> = {
+  preview: { label: 'Preview', samples: 16, noise: .1, denoise: true, scale: .5, tip: '16 samples, noise .1, denoised, half size: to see the light and framing fast' },
+  draft: { label: 'Draft', samples: 64, noise: .05, denoise: true, scale: 1, tip: '64 samples, noise .05, denoised, full size' },
+  final: { label: 'Final', samples: 512, noise: .01, denoise: true, scale: 1, tip: '512 samples, noise .01, denoised, full size: the slow one, best overnight' },
+};
+const SCALES = [.5, .75, 1] as const;
 
 interface Settings {
   size: (typeof SIZES)[number]['id'];
@@ -53,8 +65,12 @@ interface Settings {
   motionBlur: boolean;
   /** A copy to share for review: scene, title, time and narration drawn on every frame. */
   review: boolean;
+  /** The Blender video's render: engine, how much noise is left (a preset or custom), and the size it renders at. */
+  engine: 'cycles' | 'eevee';
+  noise: Noise; samples: number; threshold: number; denoise: boolean; scale: (typeof SCALES)[number];
 }
-const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false, review: false };
+const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false, review: false,
+  engine: 'cycles', noise: 'preview', samples: 16, threshold: .1, denoise: true, scale: .5 };
 const KEY = 'cs-motion.storyboard.export';
 // The mode is not a setting: each section sends its own. Settings saved before the sections existed may still hold shots3d; it is ignored.
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
@@ -129,6 +145,33 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice || withMusic || withEffects ? (settings.quality === 'low' ? 96_000 : 192_000) : 0)) / 8 * (to - from);
   const busy = !!running || !!sheets;
 
+  // whether the board plays any 3D take (the Blender video renders those)
+  const [has3d, setHas3d] = useState(false);
+  useEffect(() => { loadMotionPlayback(doc.id).then(m => setHas3d([...m.values()].some(x => x.played.seq.dim === '3d')), () => undefined); }, [doc.id]);
+
+  /** The range's 3D takes rendered in Blender (POST …/motion/blender-export), waited for: the windows the export draws from. */
+  const renderInBlender = async (signal: AbortSignal, onProgress: (p: ExportProgress) => void): Promise<{ fps: number; windows: BlenderWindow[] }> => {
+    const windows = blenderWindows(doc, await loadMotionPlayback(doc.id), from, to);
+    if (!windows.length) throw new Error(tr('No 3D take plays in this range: nothing to render in Blender.'));
+    const url = `/api/storyboards/${encodeURIComponent(doc.id)}/motion/blender-export`;
+    type Job = { state: string; error?: string; fps: number; windows: BlenderWindow[]; progress: { frame: number; frames: number } };
+    const ask = async (init?: RequestInit) => { const r = await apiFetch(url, init); const j = await r.json() as Job & { error?: string }; if (!r.ok) throw new Error(j.error ?? r.statusText); return j; };
+    const post = (body: unknown) => ask({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let job = await post({ windows, fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise });
+    const stop = () => { void post({ cancel: true }).catch(() => undefined); };
+    signal.addEventListener('abort', stop, { once: true });
+    try {
+      while (job.state === 'rendering') {
+        onProgress({ frame: Math.floor(job.progress.frame), frames: job.progress.frames, fps: 0, phase: 'blender' });
+        await new Promise(r => setTimeout(r, 2000));
+        if (signal.aborted) throw new DOMException('Export cancelled.', 'AbortError');
+        job = await ask();
+      }
+    } finally { signal.removeEventListener('abort', stop); }
+    if (job.state !== 'done') throw new Error(job.error ?? `${tr('The Blender render ended')}: ${job.state}`);
+    return { fps: job.fps, windows: job.windows };
+  };
+
   const run = async (mode: Mode) => {
     setErrors(e => ({ ...e, [mode]: '' }));
     const abort = new AbortController();
@@ -137,7 +180,8 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
     try {
       // The 2D comes from the look the video is produced in, when it has one and it is wanted.
       const flat = settings.look2d && produced ? drawnInLook(doc, produced, { video: true }) : doc;
-      const named: Named = mode === '2d' ? '2d' : built === doc.scenes.length ? '3d' : 'mixed';
+      const named: Named = mode === '2d' || mode === 'blender' ? mode : built === doc.scenes.length ? '3d' : 'mixed';
+      const blender = mode === 'blender' ? await renderInBlender(abort.signal, progress => setRunning(r => r && { ...r, progress })) : undefined;
       const file = await exportVideo(flat, {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: mode === '3d', subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
@@ -146,6 +190,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         ...(dub && { dub: dub.id }),
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
+        ...(blender && { blender }),
       }, { signal: abort.signal, onProgress: progress => setRunning(r => r && { ...r, progress }) });
       setShown(s => ({ ...s, [mode]: file }));
       reload();
@@ -241,7 +286,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         {running?.mode === mode && running.progress && (
           <div className="progress" role="status">
             <div className="bar"><i style={{ width: `${running.progress.frame / running.progress.frames * 100}%` }} /></div>
-            <span className="hint">{running.progress.phase === 'muxing' ? tr('Adding the voice-over and writing the MP4…') : `Frame ${running.progress.frame} of ${running.progress.frames}${running.progress.fps ? ` · ${running.progress.fps.toFixed(0)} frames/s` : ''}${running.progress.fps > 0 ? ` · about ${clock((running.progress.frames - running.progress.frame) / running.progress.fps)} left` : ''}`}</span>
+            <span className="hint">{running.progress.phase === 'blender' ? `${tr('Rendering in Blender: frame')} ${running.progress.frame} ${tr('of')} ${running.progress.frames}` : running.progress.phase === 'muxing' ? tr('Adding the voice-over and writing the MP4…') : `Frame ${running.progress.frame} of ${running.progress.frames}${running.progress.fps ? ` · ${running.progress.fps.toFixed(0)} frames/s` : ''}${running.progress.fps > 0 ? ` · about ${clock((running.progress.frames - running.progress.frame) / running.progress.fps)} left` : ''}`}</span>
           </div>
         )}
         {errors[mode] && <p className="error">{errors[mode]}</p>}
@@ -337,6 +382,42 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
           <p className="hint">{SECTION['2d'].about}</p>
           {lookCheck}
           {exportButton('2d', false)}
+        </div>
+
+        <div className="export-mode" id="export-blender">
+          <h3>{tr(SECTION.blender.title)}</h3>
+          <p className="hint">{tr(SECTION.blender.about)}</p>
+          <div className="export-grid">
+            <div className="vfield">
+              <span className="field-label">{tr('Engine')}</span>
+              <div className="seg-btns" role="radiogroup" aria-label={tr('Engine')}>
+                {(['cycles', 'eevee'] as const).map(e => <button key={e} role="radio" aria-checked={settings.engine === e} disabled={busy} onClick={() => set({ engine: e })}
+                  title={e === 'cycles' ? tr('Path traced: real light and shadow, slower') : tr('Fast, rasterised: samples only (no noise threshold or denoiser)')}>{e === 'cycles' ? 'Cycles' : 'EEVEE'}</button>)}
+              </div>
+            </div>
+            <div className="vfield">
+              <span className="field-label">{tr('Noise')}<span>{settings.samples} {tr('samples')}{settings.engine === 'cycles' ? ` · ${tr('threshold')} ${settings.threshold} · ${settings.denoise ? tr('denoised') : tr('raw')}` : ''}</span></span>
+              <div className="seg-btns" role="radiogroup" aria-label={tr('Noise')}>
+                {(Object.keys(NOISE) as (keyof typeof NOISE)[]).map(id => <button key={id} role="radio" aria-checked={settings.noise === id} disabled={busy} title={tr(NOISE[id].tip)}
+                  onClick={() => set({ noise: id, samples: NOISE[id].samples, threshold: NOISE[id].noise, denoise: NOISE[id].denoise, scale: NOISE[id].scale })}>{tr(NOISE[id].label)}</button>)}
+                <button role="radio" aria-checked={settings.noise === 'custom'} disabled={busy} onClick={() => set({ noise: 'custom' })} title={tr('Set the samples, threshold and denoiser below')}>{tr('Custom')}</button>
+              </div>
+              <div className="export-span">
+                <label title={tr('The most samples a pixel gets')}>{tr('Samples')} <input type="number" min={1} max={4096} step={1} value={settings.samples} disabled={busy}
+                  onChange={e => set({ noise: 'custom', samples: Math.max(1, Math.min(4096, Math.round(Number(e.target.value) || 1))) })} /></label>
+                <label title={tr('Cycles stops sampling a pixel once its noise is under this: higher is faster and noisier (.01 final, .1 preview)')}>{tr('Noise threshold')} <input type="number" min={0.001} max={0.5} step={0.005} value={settings.threshold} disabled={busy || settings.engine !== 'cycles'}
+                  onChange={e => set({ noise: 'custom', threshold: Math.max(0.001, Math.min(0.5, Number(e.target.value) || 0.01)) })} /></label>
+                <label className="check" title={tr('Off leaves the noise in, to judge how many samples a shot needs')}><input type="checkbox" checked={settings.denoise} disabled={busy || settings.engine !== 'cycles'} onChange={e => set({ noise: 'custom', denoise: e.target.checked })} /> {tr('Denoise')}</label>
+              </div>
+            </div>
+            <div className="vfield">
+              <span className="field-label">{tr('Render size')}<span>{Math.round(size.width * settings.scale / 2) * 2} × {Math.round(size.height * settings.scale / 2) * 2}{settings.scale < 1 ? `, ${tr('scaled up to')} ${size.id}` : ''}</span></span>
+              <div className="seg-btns" role="radiogroup" aria-label={tr('Render size')}>
+                {SCALES.map(k => <button key={k} role="radio" aria-checked={settings.scale === k} disabled={busy} onClick={() => set({ noise: settings.noise === 'custom' || NOISE[settings.noise].scale === k ? settings.noise : 'custom', scale: k })}>{Math.round(k * 100)}%</button>)}
+              </div>
+            </div>
+          </div>
+          {exportButton('blender', !has3d)}
         </div>
 
         <div className="export-mode" id="export-sheets">

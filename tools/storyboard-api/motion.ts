@@ -35,6 +35,14 @@ import { durationOf, type StoryboardDoc } from '../../src/storyboard/types.ts';
 
 /** The engine of the Blender frame rendering now, if one is (one at a time: each is a whole Blender). */
 let blenderFrame: string | null = null;
+/** A Blender export of a stretch of the video's 3D takes (POST …/motion/blender-export), the last one per board. */
+interface BlenderExportJob {
+  id: string; board: string; state: 'rendering' | 'done' | 'failed' | 'cancelled'; engine: 'cycles' | 'eevee'; fps: number; width: number; samples: number; noise: number; denoise: boolean;
+  windows: { key: string; from: number; to: number; frames: number; dir: string; done: boolean }[];
+  started: number; finished?: number; error?: string; child?: import('node:child_process').ChildProcess;
+  progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number };
+}
+const blenderExports = new Map<string, BlenderExportJob>();
 
 /** The take that plays a scene when it spans several scenes (one shot through them), if one does. */
 async function shotOf(board: string, scene: string): Promise<{ key: string; span: string[] } | null> {
@@ -85,6 +93,11 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         in Blender (scripts/model-trip/render-take.ts, its own folder
  *                                                         under renders/model-trip/<board>/frames): {url, seconds}; one at
  *                                                         a time (409 while one renders)
+ *   POST  /api/storyboards/<name>/motion/blender-export    {windows: [{key, from, to}] (each a 3D take's window on its own
+ *                                                         clock), fps, width, engine, samples, noise (Cycles' adaptive
+ *                                                         threshold), denoise}: those windows rendered in Blender, one after
+ *                                                         another, under renders/model-trip/<board>/export/<stamp>; {cancel:
+ *                                                         true} stops it; GET: the last job, its windows' frame folders
  *   GET   /api/storyboards/<name>/motion/map               the board's map: each scene's take, clips file and parts; each
  *                                                         part's files, functions by line, channels and who drives them;
  *                                                         what holds (shots, spans out of step): {full, short}
@@ -725,6 +738,82 @@ export const motionRoutes: Routes = async (req, res, url) => {
     } catch (e) {
       return reply(res, 500, { error: (e as Error).message });
     } finally { blenderFrame = null; }
+  }
+  // A stretch of the video's 3D takes rendered in Blender for an export (ExportPanel's Blender video): each window of a
+  // take (its own clock) recorded and rendered by render-take into a folder of its own, one window after another, at the
+  // noise the creator picks (a fast preview first, the final later). The export then draws these frames as the picture
+  // of those scenes, with the app's labels, transitions and sound over and round them.
+  const be = /^\/api\/storyboards\/([^/]+)\/motion\/blender-export$/.exec(url);
+  if (be) {
+    const board = decodeURIComponent(be[1]), job = blenderExports.get(board);
+    const view = (j: BlenderExportJob) => ({ id: j.id, state: j.state, engine: j.engine, fps: j.fps, width: j.width, samples: j.samples, noise: j.noise, denoise: j.denoise,
+      seconds: Math.round(((j.finished ?? Date.now()) - j.started) / 1000), ...(j.error && { error: j.error }), progress: j.progress,
+      windows: j.windows.map(w => ({ key: w.key, from: w.from, to: w.to, frames: w.frames, done: w.done, base: `/${w.dir}/${j.engine}/` })) });
+    if (req.method === 'GET') return reply(res, 200, job ? view(job) : { state: 'none' });
+    if (req.method !== 'POST') return reply(res, 405, { error: 'GET the job; POST {windows, fps, width, engine, samples, noise, denoise} | {cancel: true}.' });
+    const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
+    if (b.cancel === true) {
+      if (job?.state !== 'rendering') return reply(res, 409, { error: 'No Blender export is rendering.' });
+      job.state = 'cancelled'; job.child?.kill('SIGTERM');
+      return reply(res, 200, { ok: true });
+    }
+    if (job?.state === 'rendering') return reply(res, 409, { error: 'A Blender export is rendering already: wait for it or stop it.' });
+    if (blenderFrame) return reply(res, 409, { error: `A ${blenderFrame} frame is rendering in Blender; wait for it.` });
+    const motion = await readMotion(board);
+    if (!motion) return reply(res, 404, { error: 'This board has no motion graph.' });
+    const num = (v: unknown, lo: number, hi: number, d: number) => typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d;
+    const engine = b.engine === 'eevee' ? 'eevee' : 'cycles', fps = num(b.fps, 1, 60, 30), width = Math.round(num(b.width, 160, 7680, 1920) / 2) * 2;
+    const samples = Math.round(num(b.samples, 1, 4096, 64)), noise = num(b.noise, .001, .5, .05), denoise = b.denoise !== false;
+    const raw = Array.isArray(b.windows) ? b.windows as { key?: unknown; from?: unknown; to?: unknown }[] : [];
+    const windows: BlenderExportJob['windows'] = [];
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-');
+    for (const [i, w] of raw.entries()) {
+      const seq = typeof w.key === 'string' ? motion.sequences[w.key] : undefined;
+      if (!seq || seq.dim !== '3d') return reply(res, 400, { error: `windows[${i}]: no 3D take "${String(w.key)}".` });
+      const from = num(w.from, 0, seq.length, 0), to = num(w.to, from, seq.length, seq.length);
+      if (to - from < 1 / fps) continue;
+      windows.push({ key: w.key as string, from, to, frames: Math.round((to - from) * fps), done: false,
+        dir: path.join('renders/model-trip', board, 'export', stamp, `${String(i + 1).padStart(2, '0')}-${(w.key as string).replace(/[@/]/g, '_')}`) });
+    }
+    if (!windows.length) return reply(res, 400, { error: 'Send {windows: [{key: <3D take>, from, to} (seconds on the take\'s clock)], fps, width, engine, samples, noise, denoise}.' });
+    const j: BlenderExportJob = { id: stamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples } };
+    blenderExports.set(board, j);
+    const name = engine === 'cycles' ? 'Cycles' : 'EEVEE';
+    void during(board, `Rendering the export in ${name}`, async (say, act) => {
+      let before = 0;
+      for (const [k, w] of windows.entries()) {
+        if (j.state !== 'rendering') break;
+        j.progress.window = k + 1;
+        say(`${w.key}: recording ${w.frames} frames (${k + 1} of ${windows.length})`);
+        const args = ['--import', 'tsx', 'scripts/model-trip/render-take.ts', board, w.key, '--from', w.from.toFixed(4), '--to', w.to.toFixed(4), '--fps', String(fps),
+          '--engine', engine, '--samples', String(samples), '--width', String(width), '--noise', String(noise), ...(denoise ? [] : ['--no-denoise']),
+          '--exposure', engine === 'cycles' ? '-0.5' : '0', '--out', w.dir];
+        await new Promise<void>((done, fail) => {
+          const p = j.child = spawn(process.execPath, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+          const log: string[] = [];
+          let part = '';
+          p.stdout.on('data', d => {
+            log.push(String(d)); if (log.length > 400) log.splice(0, 200);
+            const lines = (part + d).split('\n'); part = lines.pop() ?? '';
+            for (const l of lines) {
+              const g = /^\[progress\] frame (\d+)\/\d+ sample (\d+)\/(\d+)/.exec(l);
+              if (g) {
+                j.progress.frame = before + Number(g[1]) - 1 + Number(g[2]) / Math.max(1, Number(g[3])); j.progress.sample = Number(g[2]); j.progress.samples = Number(g[3]);
+                act.progress = { done: Math.floor(j.progress.frame), of: j.progress.frames, unit: 'frames' };
+                say(`${w.key}: ${name} frame ${g[1]} of ${w.frames} (${k + 1} of ${windows.length})`);
+              } else if (l.startsWith('[model-trip] keyed')) say(`${w.key}: building it in Blender`);
+            }
+          });
+          p.stderr.on('data', d => { log.push(String(d)); if (log.length > 400) log.splice(0, 200); });
+          p.on('error', e => fail(e));
+          p.on('close', code => code === 0 ? done() : fail(new Error(j.state === 'cancelled' ? 'Stopped.' : `Blender could not render ${w.key}: ${log.join('').slice(-800)}`)));
+        });
+        w.done = true; before += w.frames;
+      }
+    }, { stop: { path: `/api/storyboards/${encodeURIComponent(board)}/motion/blender-export`, body: { cancel: true } } }).then(
+      () => { if (j.state === 'rendering') j.state = 'done'; j.finished = Date.now(); j.child = undefined; },
+      e => { if (j.state === 'rendering') { j.state = 'failed'; j.error = (e as Error).message; } j.finished = Date.now(); j.child = undefined; });
+    return reply(res, 200, view(j));
   }
   // What the board depends on (tools/motion/continuity.ts, lineage.ts; `studio deps`): copies and what changed since,
   // live links (carry, extends, a take's own copy of a part), and things that jump at a cut between takes

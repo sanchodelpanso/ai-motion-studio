@@ -27,6 +27,7 @@ DIR = os.path.abspath(argv[0])
 opt = lambda name, d: type(d)(argv[argv.index(name) + 1]) if name in argv else d  # noqa: E731
 SAMPLES, WIDTH, ENGINE, WORLD = opt("--samples", 48), opt("--width", 1920), opt("--engine", "cycles"), opt("--world", "studio")
 EXPOSURE = opt("--exposure", 0.0)   # the studio's exposure, in stops (a take of mostly white paper reads brighter than the players)
+NOISE, DENOISE = opt("--noise", .01), opt("--denoise", 1)   # Cycles' adaptive threshold and its denoiser (render-take --noise, --no-denoise)
 START, END = opt("--start", 1), opt("--end", 0)   # a part of the frames, for renders run side by side (render-take --jobs)
 K = .001 if WORLD == "desk" else 1.0   # the desk's millimetres as Blender's metres
 S = Matrix.Scale(K, 4)
@@ -356,6 +357,7 @@ say(f"keyed {len(REC['times'])} frames at {fps} fps in {time.time() - t0:.1f} s"
 if LOOK:   # the board's exposure for this engine and its view (the --exposure flag is the library studio's)
     EXPOSURE = (LOOK.get("exposure") or {}).get(ENGINE, EXPOSURE)
 mtlib.cycles(SAMPLES, exposure=EXPOSURE + (math.log2(ratio("exposure")) if WORLD == "studio" and KN else 0))
+scene.cycles.adaptive_threshold = NOISE; scene.cycles.use_denoising = bool(DENOISE)
 if WORLD == "studio" and KN:
     moved = sorted(k for k in KLIVE - KUSED if isinstance(KV.get(k), (int, float)) and isinstance(KBASE.get(k), (int, float)) and abs(KV[k] - KBASE[k]) > 1e-6)
     say(f"the look's knobs: {', '.join(f'{k} {KV[k]}' for k in sorted(KUSED)) or 'none carried'}"
@@ -378,7 +380,7 @@ if WORLD == "desk":
 if ENGINE == "eevee":
     scene.render.engine = "BLENDER_EEVEE"
     ee = scene.eevee
-    for k, v in (("taa_render_samples", max(16, SAMPLES)), ("use_raytracing", True), ("use_shadows", True), ("volumetric_start", .05), ("volumetric_end", 4.0),
+    for k, v in (("taa_render_samples", max(4, SAMPLES)), ("use_raytracing", True), ("use_shadows", True), ("volumetric_start", .05), ("volumetric_end", 4.0),
                  ("volumetric_tile_size", "4"), ("volumetric_samples", 96), ("use_volumetric_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 8)):
         try:
             setattr(ee, k, v)

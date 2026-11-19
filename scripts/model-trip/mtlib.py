@@ -348,7 +348,8 @@ def sunlit(cfg):
         nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
         bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = grain; bump.inputs["Distance"].default_value = .05
         nt.links.new(noise.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    if cfg.get("plaster") or cfg.get("pool"):
+    _paper_surface(paper, cfg)
+    if cfg.get("plaster") or cfg.get("pool") or cfg.get("dots"):
         _floor_paint(paper, cfg)
     fl.data.materials.append(paper)
     k = cfg.get("key", {})
@@ -392,6 +393,33 @@ def sunlit(cfg):
         nt.links.new(lp.outputs["Is Glossy Ray"], mx.inputs["Fac"]); nt.links.new(bg.outputs[0], mx.inputs[1]); nt.links.new(g.outputs[0], mx.inputs[2])
         nt.links.new(mx.outputs[0], out.inputs["Surface"])
     return fl
+
+
+def _paper_surface(paper, cfg):
+    """The paper's surface as the WebGL look gives it: its normal map (cfg.paper_normal {path from the repo root, tile in
+    three.js units, strength}: the board's make_paper.py map, under the grain's bump when there is one) and a roughness
+    that varies over it (cfg.rough_var [least, most]: soft blotches and fibres, as the look's roughness map)."""
+    import os
+    nt = paper.node_tree; N, L = nt.nodes, nt.links; bsdf = N["Principled BSDF"]
+    coord = N.new("ShaderNodeTexCoord")
+    pn = cfg.get("paper_normal")
+    if pn:
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / pn.get("tile", 220),) * 3; L.new(coord.outputs["Object"], mp.inputs["Vector"])
+        tex = N.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(os.path.join(root, pn["path"]), check_existing=True)
+        tex.image.colorspace_settings.name = "Non-Color"; L.new(mp.outputs["Vector"], tex.inputs["Vector"])
+        nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = pn.get("strength", 1.0); L.new(tex.outputs["Color"], nm.inputs["Color"])
+        bump = next((n for n in N if n.type == "BUMP"), None)
+        L.new(nm.outputs["Normal"], bump.inputs["Normal"] if bump else bsdf.inputs["Normal"])
+    rv = cfg.get("rough_var")
+    if rv:
+        lo, hi = rv
+        n1 = N.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 1 / 160; n1.inputs["Detail"].default_value = 6; n1.inputs["Roughness"].default_value = .6
+        L.new(coord.outputs["Object"], n1.inputs["Vector"])
+        mr = N.new("ShaderNodeMapRange"); L.new(n1.outputs["Fac"], mr.inputs["Value"])
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = .3, .7
+        mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = lo, hi
+        L.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
 
 
 def _floor_paint(paper, cfg):
@@ -439,6 +467,25 @@ def _floor_paint(paper, cfg):
         mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"
         L.new(math("SUBTRACT", 1.0, math("MULTIPLY", math("SUBTRACT", 1.0, lit), pool.get("k", .85))), mx.inputs["Factor"])
         L.new(dark, mx.inputs[6]); L.new(out, mx.inputs[7]); out = mx.outputs[2]
+    dots = cfg.get("dots")
+    if dots:   # a dot grid as the WebGL look prints its desk (the AI app's patch.src.js __gridTex): soft round ink dots
+        sx = N.new("ShaderNodeSeparateXYZ"); L.new(coord.outputs["Object"], sx.inputs[0])
+        X, Z = sx.outputs["X"], math("MULTIPLY", sx.outputs["Y"], -1.0)   # three.js x, z
+        cell, rad = dots.get("cell", 40), dots.get("r", 1.3)
+        ox, oz = dots.get("origin", [0, 20])   # where a dot sits (any one; the rest every `cell`)
+        def off(c, o):   # signed distance from the nearest dot's line, in mm
+            f = math("MODULO", math("SUBTRACT", c, o - cell / 2), cell); f = math("ADD", math("MULTIPLY", math("LESS_THAN", f, 0.0), cell), f)
+            return math("SUBTRACT", f, cell / 2)
+        dx, dz = off(X, ox), off(Z, oz)
+        d = math("SQRT", math("ADD", math("MULTIPLY", dx, dx), math("MULTIPLY", dz, dz)))
+        mr = N.new("ShaderNodeMapRange"); L.new(d, mr.inputs["Value"])
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = rad - .2, rad + .2
+        mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1, 0
+        ink = N.new("ShaderNodeRGB"); ink.outputs[0].default_value = lin(dots.get("ink", "#786e60"))
+        m2 = N.new("ShaderNodeMix"); m2.data_type = "RGBA"; L.new(math("MULTIPLY", mr.outputs["Result"], dots.get("alpha", .38)), m2.inputs["Factor"])
+        wh = N.new("ShaderNodeRGB"); wh.outputs[0].default_value = (1, 1, 1, 1)
+        L.new(wh.outputs[0], m2.inputs[6]); L.new(ink.outputs[0], m2.inputs[7])
+        out = mul(out, m2.outputs[2])
     L.new(out, bsdf.inputs["Base Color"])
 
 

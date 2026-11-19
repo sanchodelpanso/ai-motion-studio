@@ -3,7 +3,7 @@
 // muxes it with the voice-over into an MP4. Nothing drops, and the tab can sit in the background meanwhile.
 import { loadAssetImages } from './asset-images.ts';
 import { videoApi, type VideoFile, type VideoRequest } from '../voice/api.ts';
-import { loadMotionPlayback } from '../mg/playback.ts';
+import { loadMotionPlayback, setBlenderPictures, type MotionScene } from '../mg/playback.ts';
 import { QUALITY } from '../mg/render3d.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
@@ -31,6 +31,70 @@ export interface ExportSettings extends Omit<VideoRequest, 'board'> {
    * taller than the frame. width × height is then the vertical frame, and from–to only spans the stretches.
    */
   short?: { segments: ShortSegment[]; camera: CameraKey[] };
+  /**
+   * The 3D takes' picture from Blender (a Blender export): the windows rendered (POST …/motion/blender-export), each a
+   * take's stretch on its own clock with its frames under `base` (0001.png …). A 3D scene they cover draws its Blender
+   * frame with its labels and overlays over it; the rest draw as ever.
+   */
+  blender?: { fps: number; windows: BlenderWindow[] };
+}
+
+/** A take's stretch rendered in Blender: from (s, the take's clock), frames at the export's fps, and where they are. */
+export interface BlenderWindow { key: string; from: number; to: number; frames: number; base: string }
+
+/**
+ * The 3D takes a stretch of the video plays (from–to, board seconds), as windows on each take's own clock, joined
+ * where one take plays on (a shot with no cuts spans several scenes): what a Blender export renders.
+ */
+export function blenderWindows(doc: StoryboardDoc, played: Map<string, MotionScene>, from: number, to: number): { key: string; from: number; to: number }[] {
+  const out: { key: string; from: number; to: number }[] = [];
+  for (const sc of doc.scenes) {
+    const a = Math.max(from, sc.start), b = Math.min(to, sc.end), m = played.get(sc.id);
+    if (b <= a || !m || m.played.seq.dim !== '3d') continue;
+    const off = m.played.span?.offset ?? 0, w = { key: m.played.key, from: a - sc.start + off, to: b - sc.start + off };
+    const prev = out[out.length - 1];
+    if (prev && prev.key === w.key && Math.abs(prev.to - w.from) < 1e-3) prev.to = w.to; else out.push(w);
+  }
+  return out;
+}
+
+/** Blender frames of the export's windows, decoded a few ahead of the one drawn and closed once passed. */
+class BlenderFrames {
+  private cache = new Map<string, Promise<ImageBitmap>>();
+  private ready = new Map<string, ImageBitmap>();
+  private static AHEAD = 6;
+  constructor(private fps: number, private windows: BlenderWindow[]) {}
+  private url(key: string, t: number, ahead = 0): string | null {
+    const w = this.windows.find(x => x.key === key && t >= x.from - .5 / this.fps && t <= x.to + .5 / this.fps);
+    if (!w) return null;
+    const i = Math.round((t - w.from) * this.fps) + ahead;
+    if (ahead && i >= w.frames) return null;
+    return `${w.base}${String(Math.max(0, Math.min(w.frames - 1, i)) + 1).padStart(4, '0')}.png`;
+  }
+  private load(url: string) {
+    let hit = this.cache.get(url);
+    if (!hit) {
+      hit = fetch(url).then(async res => {
+        if (!res.ok) throw new Error(`A Blender frame is missing (${res.status}): ${url}. Render the export in Blender again.`);
+        const b = await createImageBitmap(await res.blob()); this.ready.set(url, b); return b;
+      });
+      hit.catch(() => undefined);
+      this.cache.set(url, hit);
+    }
+    return hit;
+  }
+  /** Has the frame of `key` at `t` in hand (and the next few on the way); false where no window covers it. */
+  async ensure(key: string, t: number): Promise<boolean> {
+    const url = this.url(key, t);
+    if (!url) return false;
+    for (let k = 1; k <= BlenderFrames.AHEAD; k++) { const u = this.url(key, t, k); if (u) this.load(u); }
+    const keep = new Set([url, ...Array.from({ length: BlenderFrames.AHEAD }, (_, k) => this.url(key, t, k + 1)).filter(Boolean)]);
+    for (const [u, b] of this.ready) if (!keep.has(u)) { b.close(); this.ready.delete(u); this.cache.delete(u); }
+    await this.load(url);
+    return true;
+  }
+  get(key: string, t: number): ImageBitmap | null { const u = this.url(key, t); return u ? this.ready.get(u) ?? null : null; }
+  dispose() { for (const b of this.ready.values()) b.close(); this.ready.clear(); this.cache.clear(); }
 }
 
 /**
@@ -128,7 +192,7 @@ class TakeFrames {
   }
 }
 
-export interface ExportProgress { frame: number; frames: number; fps: number; phase: 'rendering' | 'muxing' }
+export interface ExportProgress { frame: number; frames: number; fps: number; phase: 'rendering' | 'muxing' | 'blender' }
 
 /** High profile at the lowest level that fits, then Main and Baseline for encoders without High. */
 const CODECS = ['avc1.640034', 'avc1.640033', 'avc1.64002a', 'avc1.4d0034', 'avc1.4d0033', 'avc1.42e034', 'avc1.42e033'];
@@ -154,7 +218,14 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   // The pictures pic() draws (the video's logos and photos) must be in hand before the first frame.
   await loadAssetImages(doc).catch(() => undefined);
   // scenes played from their motion graph: fetched before the first frame, so none is drawn the old way
-  await loadMotionPlayback(doc.id, { fresh: true }).catch(() => undefined);
+  const played = await loadMotionPlayback(doc.id, { fresh: true }).catch(() => new Map<string, MotionScene>());
+  const blender = settings.blender ? new BlenderFrames(settings.blender.fps, settings.blender.windows) : null;
+  if (blender) setBlenderPictures((key, t) => blender.get(key, t));
+  /** Scene i's frame at `local` from Blender in hand (false: the scene has none, and draws as ever). */
+  const fromBlender = async (i: number, local: number) => {
+    const m = blender && played.get(doc.scenes[i].id);
+    return !!m && m.played.seq.dim === '3d' && blender!.ensure(m.played.key, local + (m.played.span?.offset ?? 0));
+  };
   const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label, ...(settings.short && { segments: settings.short.segments }),
     ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }), ...(settings.dub && { dub: settings.dub }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];
@@ -233,7 +304,8 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
         const t = Math.min(from + n / fps, doc.duration - 0.001);
         const i = sceneAt(doc, t), scene = doc.scenes[i], local = t - scene.start;
         if (last && last.scene !== i) { heldPainter.drawImage(last.source, 0, 0, sw, sh); held = i; }
-        if (settings.motionBlur && !(shots3d && activeTake(scene.shot))) {
+        const rendered = await fromBlender(i, local);
+        if (settings.motionBlur && !rendered && !(shots3d && activeTake(scene.shot))) {
           // A running mean: each sample over the ones before at 1/(k+1). Samples stay inside the scene.
           blurPainter.clearRect(0, 0, sw, sh);
           for (let k = 0; k < BLUR_SAMPLES; k++) {
@@ -272,6 +344,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   } finally {
     if (encoder.state !== 'closed') encoder.close();
     takeFrames.dispose();
+    if (blender) { setBlenderPictures(null); blender.dispose(); }
     Object.assign(QUALITY, quality3d);
   }
 }

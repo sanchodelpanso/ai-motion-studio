@@ -5,7 +5,7 @@
 // --engine eevee (or both) renders in EEVEE too; --world desk builds the Archive Desk (the scanned desk under the lamp
 // node's light) instead of the Cream Studio. A canvas that redraws (a page scrolling) is recorded each time it changes
 // and played in Blender as an image sequence.
-//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--out dir] [--webgl]
+//   node --import tsx scripts/model-trip/render-take.ts <board> <take> --from 0 --to 4 [--fps 30] [--samples 48] [--width 1920] [--engine cycles|eevee|both] [--world studio|desk] [--exposure ev] [--noise .01] [--no-denoise] [--out dir] [--webgl]
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, rm, symlink, writeFile } from 'node:fs/promises';
@@ -21,6 +21,9 @@ const from = Number(flag('--from', '0')), to = Number(flag('--to', '4')), fps = 
 const samples = flag('--samples', '48')!, width = Number(flag('--width', '1920')), webgl = bool('--webgl'), skipBlender = bool('--no-blender');
 // --jobs n runs n Blenders side by side, each on its own stretch of the frames (a small frame leaves the GPU idle
 // while one Blender does its CPU work; each costs a few GB of memory)
+// --noise: Cycles' adaptive sampling stops a pixel once its noise is under this (.01 final, .05 draft, .1 preview);
+// --no-denoise leaves the noise in (to judge how many samples a shot needs)
+const noise = flag('--noise', '0.01')!, denoise = !bool('--no-denoise');
 const exposure = flag('--exposure', '0')!, jobs = Math.max(1, Number(flag('--jobs', '1'))), engineFlag = flag('--engine', 'cycles')!, world = flag('--world', 'studio')!, engines = engineFlag === 'both' ? ['cycles', 'eevee'] : [engineFlag];
 const [board, key] = args;
 if (!board || !key) { console.log('render-take.ts <board> <take> --from s --to s [--fps 30] [--samples 48] [--width 1920] [--webgl] [--no-blender]'); process.exit(1); }
@@ -90,7 +93,7 @@ if (!skipBlender) {
   for (const engine of engines) {
     await rm(path.join(dir, engine), { recursive: true, force: true });
     const t1 = Date.now();
-    const base = ['-b', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure];
+    const base = ['-b', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts/model-trip/blender_take.py'), '--', dir, '--samples', samples, '--width', String(width), '--engine', engine, '--world', world, '--exposure', exposure, '--noise', noise, '--denoise', denoise ? '1' : '0'];
     if (jobs === 1) {
       // Blender's lines as they come: its [model-trip] lines, and its samples as [progress] frame f/F sample s/S
       // (what the app's status bar shows while one frame renders)

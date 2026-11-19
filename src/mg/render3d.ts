@@ -197,8 +197,9 @@ export class Renderer3D {
     compiled.setup?.(this.scene, this.renderer);
   }
 
-  /** The frame at its moment: every node built (once) and set, the camera where the sequence has it, drawn. */
-  frame(frame: FrameState) {
+  /** The frame at its moment: every node built (once) and set, the camera where the sequence has it, drawn (unless
+   *  `render` is false: the picture comes from elsewhere, a Blender render, and only the camera and nodes are wanted). */
+  frame(frame: FrameState, render = true) {
     const seen = new Set<string>(), x = { t: frame.t };
     const place = (l: LayerState, parent: THREE.Object3D) => {
       seen.add(l.id);
@@ -238,6 +239,7 @@ export class Renderer3D {
       b.obj.removeFromParent(); dispose(b.obj); this.built.delete(id);
     }
     this.aim(frame.view3d ?? [0, 60, 80, 0, 0, 0, 35], frame.up3d);
+    if (!render) return;
     if (this.compiled.render) this.compiled.render(this.renderer, this.scene, this.camera);
     else this.renderer.render(this.scene, this.camera);
   }
@@ -269,15 +271,16 @@ export class Renderer3D {
 
   /**
    * The frame drawn whole into a 2D canvas of the frame's size (framePx): the world, then the kit's 2D types over
-   * it, where the camera sees what they point at and ride on.
+   * it, where the camera sees what they point at and ride on. With `picture` (the same frame rendered in Blender), that
+   * is the world drawn, and the kit's 2D types go over it the same way.
    */
-  draw(c: CanvasRenderingContext2D, frame: FrameState) {
+  draw(c: CanvasRenderingContext2D, frame: FrameState, picture?: CanvasImageSource | null) {
     this.fit(c.canvas.width);
-    this.frame(frame);
+    this.frame(frame, !picture);
     const smooth = c.imageSmoothingQuality;
     c.imageSmoothingQuality = 'high';
     const [FW, FH] = this.framePx;
-    c.drawImage(this.canvas, 0, 0, FW, FH);
+    c.drawImage(picture ?? this.canvas, 0, 0, FW, FH);
     c.imageSmoothingQuality = smooth;
     const over = this.compiled.overlay, flat = over && overlaid(frame);
     if (over && flat) {
