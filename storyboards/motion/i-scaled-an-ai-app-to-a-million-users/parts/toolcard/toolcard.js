@@ -17,10 +17,11 @@ function build(p) {
       for (const y of [.16, .36]) { DS.rr(c, w * .2, h * y, w * .6, h * .13, 1.6); c.stroke(); }
       c.fillStyle = 'rgba(78,72,66,.5)'; DS.rr(c, w * .34, h * .56, w * .32, h * .1, 1.6); c.fill();
     }
-    if (name && !word) DS.text(c, name, w / 2, h * .86, Math.min(h * .12, w * 1.15 / Math.max(6, name.length)), { face: 'code', col: P.ink, align: 'center' });
+    // (2026-11-19) a sketch card's name sits higher and smaller, so its ring passes round the words, never through them
+    if (name && !word) DS.text(c, name, w / 2, h * (sketch ? .8 : .86), Math.min(h * (sketch ? .095 : .12), w * 1.15 / Math.max(6, name.length)), { face: 'code', col: P.ink, align: 'center' });
     const k = s?.ring ?? 0;
     if (k > 0) {
-      const pts = Array.from({ length: 30 }, (_, i) => { const a = -2.2 + i / 29 * 6.9; return [w / 2 + Math.cos(a) * w * .47 * (1 + .03 * Math.sin(i * 1.7)), h / 2 + Math.sin(a) * h * .45]; });
+      const pts = Array.from({ length: 30 }, (_, i) => { const a = -2.2 + i / 29 * 6.9; const rx = sketch ? .485 : .47, ry = sketch ? .47 : .45; return [w / 2 + Math.cos(a) * w * rx * (1 + .03 * Math.sin(i * 1.7)), h / 2 + Math.sin(a) * h * ry]; });
       COL.reveal(c, [pts], k, (cc, q) => COL.inkStroke(cc, q, { w: Math.max(1.6, h * .035), col: COL.red }));
     }
   };

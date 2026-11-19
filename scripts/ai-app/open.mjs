@@ -95,7 +95,15 @@ export function build(X) {
   // the login page: a small card half under Linux's, bottom right, ringed in red on "login"
   node({ id: 'login', type: 'toolcard', about: 'A small card half buried under the others: LOGIN PAGE, a pencil login form.', at: { x: 520, y: 1, z: 372, rot: deg(-4) }, params: { name: 'LOGIN PAGE', sketch: 'login' } });
   // it slides in first with the flood (from the bottom), so it is under every card that lands near it
-  key('login', 'at.z', 0, 372 + 1100); key('login', 'at.z', t0 - .15, 372 + 1100); key('login', 'at.z', t0 + .6, 372, 'eout');
+  // (2026-11-19, the creator: "login page in the end … more focused, now it's just shown in a pile of logos") on
+  // "allowed" it pulls itself out of the pile: up over every card (the top one lies at ~37 mm), three times its size,
+  // straightened, while the camera closes in on it; ringed on "login"
+  const tOut = T(A, 'allowed') - .1, tUp = T(A, 'build'), LG = { x: 470, z: 318 };
+  key('login', 'at.z', 0, 372 + 1100); key('login', 'at.z', t0 - .15, 372 + 1100); key('login', 'at.z', t0 + .6, 372, 'eout'); key('login', 'at.z', tOut, 372); key('login', 'at.z', tUp, LG.z, 'eio');
+  key('login', 'at.x', 0, 520); key('login', 'at.x', tOut, 520); key('login', 'at.x', tUp, LG.x, 'eio');
+  key('login', 'at.y', 0, 1); key('login', 'at.y', tOut, 1); key('login', 'at.y', tOut + .25, 70, 'eout');
+  key('login', 'at.sc', 0, 1); key('login', 'at.sc', tOut, 1); key('login', 'at.sc', tUp, 3, 'eio');
+  key('login', 'at.rot', 0, deg(-4)); key('login', 'at.rot', tOut, deg(-4)); key('login', 'at.rot', tUp, deg(-1.5), 'eio');
   draw('login', 'ring', T(A, 'login') - .05, .5);
 
   // ── the camera: the whole chart, pushed to 135% and drifting toward the login card ──
@@ -105,6 +113,8 @@ export function build(X) {
   // the search box central while it is typed into (a slow push, never still); down to the results as they come
   key('camera', 'orbit', 0, [0, 0, -228, 0, 90, 1650, 20]); key('camera', 'orbit', tYou, [0, 0, -218, 0, 90, 1540, 20], 'eio');
   key('camera', 'orbit', tYou + 1.3, [50, 0, -20, 0, 90, 1960, 20], 'eio'); key('camera', 'orbit', tThat - .1, [100, 0, -25, 0, 90, 1840, 20], 'eio');
-  key('camera', 'orbit', tFull + .15, [0, 0, 0, 0, 90, 3300, 20], 'eio'); key('camera', 'orbit', L, [60, 0, 40, 0, 90, Math.round(3300 / 1.35), 20], 'eio');
-  return 'Scene 1 (scripts/ai-app/open.mjs): a paper search typed with the voice, the roadmap growing out of the first result, fifty real logos flooding in on "Fifty", named tools lifting, the count on "Fifty", a 135% push to the half-buried LOGIN PAGE card ringed on "login".';
+  key('camera', 'orbit', tFull + .15, [0, 0, 0, 0, 90, 3300, 20], 'eio'); key('camera', 'orbit', tOut, [48, 0, 32, 0, 90, 2560, 20], 'eio');
+  // onto the login card as it comes up, still drifting in to the end
+  key('camera', 'orbit', tUp + .3, [LG.x, 0, LG.z, 0, 90, 1500, 20], 'eio'); key('camera', 'orbit', L, [LG.x, 0, LG.z, 0, 90, 1380, 20]);
+  return 'Scene 1 (scripts/ai-app/open.mjs): a paper search typed with the voice, the roadmap growing out of the first result, fifty real logos flooding in on "Fifty", named tools lifting, the count on "Fifty", a slow push, then the LOGIN PAGE card pulled out of the pile, three times its size, the camera onto it, ringed on "login".';
 }
