@@ -7097,5 +7097,26 @@
   ],
   "assetFolders": [
     "Generated"
-  ]
+  ],
+  "sequence": {
+    "notes": [
+      {
+        "id": "mwo1fboc6vag",
+        "n": 1,
+        "start": 7.042,
+        "end": 7.083,
+        "text": "move camera top down\n[Area: x 8–94%, y 10–85% of the frame; frame 169 at 24 fps; covers block \"tile-springboot\", block \"tile-kafka\", block \"tile-docker\", block \"tile-gitlab\", block \"tile-cassandra\", block \"tile-helm\", block \"tile-redis\", block \"tile-kubernetes\", block \"tile-prometheus\", block \"tile-qdrant\", block \"tile-git\", block \"tile-jenkins\"; take open@desk]",
+        "at": 1795122227676
+      },
+      {
+        "id": "mwo1fsmj2cqg",
+        "n": 2,
+        "start": 12.25,
+        "end": 12.292,
+        "text": "losen some arrows so its not that messy\n[Area: x 37–46%, y 34–50% of the frame; frame 294 at 24 fps; covers toolcard \"login\"; take open@desk]",
+        "at": 1795122249643
+      }
+    ],
+    "lastNote": 2
+  }
 }

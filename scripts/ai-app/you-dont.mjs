@@ -66,7 +66,8 @@ export function build(X, { LG }) {
 
   // ── beat 3: three failures, each underlined in red with a red dot, a dotted square under each ──
   const COLS = [-330, 0, 330], TZ = -110, SZ = 120;
-  const FAIL = [['DATABASE\nMELTED', 'redis', '#a7b796'], ['SITE FROZE', 'kafka', '#e1aa3c'], ['3 AM SPIKE', 'kubernetes', '#7d8ea3']];
+  // (the creator: less saturated, as the picture; Redis in its brand's red, muted)
+  const FAIL = [['DATABASE\nMELTED', 'redis', '#a27a72'], ['SITE FROZE', 'kafka', '#c3ab86'], ['3 AM SPIKE', 'kubernetes', '#8f98a3']];
   FAIL.forEach(([text, k, col], i) => {
     const x = COLS[i], t0 = +(tBack + i * .25).toFixed(3), tag = `fail-${k}`;
     node({ id: tag, type: 'note', about: `A failure written in marker and underlined in red: ${text.replace('\n', ' ')}.`, at: { x, y: 0, z: TZ }, params: { text, font: 'pen', px: 50, w: 360, under: '#c7432e' } });

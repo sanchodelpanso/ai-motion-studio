@@ -239,3 +239,31 @@ def handmade(o, size, amt=.042, seed=0, mode='box', lean=.02, top=.45, voxel=Non
         v.co = p
     for f in o.data.polygons: f.use_smooth = True
     return o
+
+
+def _raise(o, m, top_z, height, sink, soft=.6):
+    """fit a solid m to stand from top_z - sink to top_z + height, soften its edges, and join it to o (boolean union)"""
+    bpy.ops.object.select_all(action='DESELECT'); m.select_set(True); bpy.context.view_layer.objects.active = m
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    zs = [v.co.z for v in m.data.vertices]; z0, z1 = min(zs), max(zs); k = (height + sink) / max(1e-4, z1 - z0)
+    for v in m.data.vertices: v.co.z = top_z - sink + (v.co.z - z0) * k
+    if soft:
+        bv = m.modifiers.new('soft', 'BEVEL'); bv.width = soft; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40)
+        try: bpy.ops.object.modifier_apply(modifier='soft')
+        except Exception: m.modifiers.clear()
+    u = o.modifiers.new('raise', 'BOOLEAN'); u.operation = 'UNION'; u.object = m; u.solver = 'EXACT'; u.use_self = True
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='raise')
+    bpy.data.objects.remove(m, do_unlink=True)
+
+
+def emboss_top(o, top_z, label=None, svg=None, logo_size=80, logo_y=18, label_size=20, label_y=-48, font=None, height=2.6, sink=1.6):
+    """(2026-11-19, the creator: "logos extruded, not intruded") a logo and a name standing up out of the top as raised
+    clay, their edges softened, joined to the piece"""
+    if svg:
+        m = svg_cutter(svg, logo_size, 0, logo_y, top_z, 2.0)
+        if m: _raise(o, m, top_z, height, sink)
+    if label:
+        t = _cutter_text(label, label_size, 0, label_y, top_z, 2.0, font)
+        _raise(o, t, top_z, height * .8, sink, soft=.35)
+    smooth_angle(o, 30)
+    return o

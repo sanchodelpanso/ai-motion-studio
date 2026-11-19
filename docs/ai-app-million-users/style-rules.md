@@ -105,7 +105,60 @@ Use plain ASCII quotes and "->" in notes: the pen font has no curly quotes, "→
 - Washi-tape strips may hold paper pieces down.
 - No chapter captions on screen.
 
-## 8. How a frame is checked
+## 8. Paper pieces: cut card stock, forms as layered paper
+
+The creator, 2026-11-19, with the LOGIN PAGE card picture: "most of such papers should be like cut out, or if it's a
+form with fields or buttons, like layered paper; text on a button is also cut out". This applies to every paper piece
+that lies on the desk: the LOGIN PAGE card, the pinned USERS card, typed sheets (DEFINITIONS), the search card, logo
+cards and tickets. It does not apply to words written straight on the desk (marker notes, arrows), which stay ink.
+
+**Plain cards** (one sheet, only words on it, like LOGIN PAGE):
+- Thick cream card stock cut out of a sheet: about 2–3 mm thick, square-cut edges, the side faces a shade darker.
+- No rounding, bevel or grain on the cut.
+- It sits a few mm off the paper. Its soft drop shadow falls down-right and stays close: the reference's offset is
+  about 1/20 of the card's width.
+- Words are printed in clean dark sans caps (Inter, medium), centred, with a little letter spacing. They are not cut.
+- The colour is a warm off-white, a shade darker than the desk paper, so the card reads as a separate piece.
+
+**Forms** (anything with fields or buttons: the login form, a search box, a settings card):
+- Built as **layered paper**, each layer real thickness with its own small shadow on the layer below:
+  - the base card;
+  - each **field** a window cut through a top sheet, showing the darker layer under it (or a thin strip of paper laid
+    on top, never a drawn outline);
+  - each **button** a raised paper layer of its own.
+- **Button labels are cut out**: the letters are holes through the button layer, showing the layer beneath. They are
+  never printed.
+- Field labels and the form's title may be printed as on a plain card.
+- No pencil outlines for fields or buttons: the form's structure is the paper's layers.
+
+**How to build them:**
+- Real geometry, not a print with a fake shadow: a box mesh per layer, at the card's thickness.
+- Cut-out letters and windows are holes through the layer: an alpha-cut print, or holes in the mesh, so light and
+  shadow pass through them. Each layer's shadow falls on the next.
+- Tilt and position like a card dropped on the desk: never perfectly square to the frame (±1–3°).
+- One shared helper in the look builds every paper piece, so all of them agree ([[consistency-as-shared-kit]]).
+  Parts to move onto it:
+  - toolcard (LOGIN PAGE, logo cards);
+  - hud (the pinned card);
+  - sheet (DEFINITIONS);
+  - searchcard;
+  - the phone's paper tags.
+
+## 8b. Clay details (the creator, 2026-11-19)
+
+- **Logos and names stand up out of the clay** as raised relief ("extruded, not intruded"), their edges softened:
+  kit.emboss_top(). Cutting them in (kit.engrave_top) is the old way; move each piece to relief when it is next
+  touched.
+- **Colours are muted, like the references.** Sage-grey, soft ochre, grey-blue; the warm key adds saturation, so each
+  piece is checked in the scene, not in its Blender preview.
+- **A tool takes its brand's hue, muted:** Redis brick red (#a27a72), Kafka ochre, Kubernetes grey-blue.
+- **Status dots are small clay spheres**, lit by the scene's key and casting their own small shadow, never flat
+  painted dots. Examples: the failure tags' dots (red, turning sage) and later the HUD's HEALTHY dot.
+- **Every clay surface is hand-made:** a slightly uneven form (kit.handmade / COL.handmade) plus the pressed-clay
+  normal map (make_press.py), with thumb dents, creases and a dusty grain. A flat top that carries words or a logo
+  stays nearly level.
+
+## 9. How a frame is checked
 
 Every first frame of a beat is put side by side with the nearest reference: `scripts/palette.py` plus a contact sheet.
 The Art director's review lists each rule above as pass or fail for its frames. Any fail is a comment.

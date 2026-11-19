@@ -12,11 +12,11 @@ SVG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
 
 
 def build(M):
-    # (2026-11-19, the creator's scene 2 picture) a thick square block, pressed by hand, logo and name cut in
+    # (2026-11-19, the creator's scene 2 picture) a thick square block, pressed by hand, logo and name raised
     o = kit.rounded_box('ai-tile-kafka', 190, 64, 170, 20, segs=8)
     kit.handmade(o, 190, seed=32, amt=.035, top=.12, lean=0)
     svg = [os.path.join(SVG, f) for f in os.listdir(SVG) if f.startswith('logo-kafka') and f.endswith('.svg')]
-    if svg: kit.cut(o, kit.svg_cutter(svg[0], 80, 0, 18, 64 - 1.0, 4.0))
-    kit.engrave_top(o, 64, label='KAFKA', depth=1.8, font=kit.bold(), label_size=17, label_y=-44)
-    kit.set_mat(o, kit.clay('ai-clay-kafka', '#e1aa3c'))
+    # (the creator: logos and names raised out of the clay, not cut in)
+    kit.emboss_top(o, 64, label='KAFKA', svg=svg[0] if svg else None, logo_size=84, logo_y=20, label_size=30, label_y=-50, font=kit.bold())
+    kit.set_mat(o, kit.clay('ai-clay-kafka', '#c3ab86'))
     o.select_set(True)

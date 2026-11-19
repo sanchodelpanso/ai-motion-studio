@@ -13,6 +13,9 @@ add the images to this folder).
   - USERS and a STATUS ("USERS: ? |" / "STATUS: OVERWHELMED");
   - or USERS, LATENCY and a sage dot HEALTHY.
   - This replaces the clay pill.
+- **Paper pieces are cut card stock; forms are layered paper** (the creator, 2026-11-19): plain cards like LOGIN PAGE
+  are thick cut-out card with printed words and a close drop shadow. Forms are stacked paper layers: cut windows for
+  fields, raised layers for buttons, and button labels cut out as holes. See style-rules.md §8.
 - **Cream dotted paper.** The camera views fairly straight-on, with a low to medium pitch. Each scene is one composed
   diagram, and its pieces are large.
 - **Hand notes:** handwritten, casual, mixed case or caps, black, each with a curved or straight hand-drawn arrow.

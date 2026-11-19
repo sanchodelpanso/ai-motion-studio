@@ -32,7 +32,7 @@ function build(p) {
       const u = s.under, last = lines[lines.length - 1], lw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font }))), x0 = w / 2 - lw / 2 - px * .3, x1 = w / 2 + lw / 2 + px * .3, yy = ty + (lines.length - 1) / 2 * px * 1.25 + px * .62;
       c.save(); c.strokeStyle = String(p.under); c.lineWidth = Math.max(2, px * .1); c.lineCap = 'round'; c.globalAlpha = .9;
       c.beginPath(); c.moveTo(x0, yy + 1); c.quadraticCurveTo((x0 + x1) / 2, yy - 2, x0 + (x1 - x0) * u, yy + (u > .9 ? 1.5 : 0)); c.stroke(); c.restore();
-      if (u >= 1) { const k = s.ok ?? 0, a = [199, 67, 46], b = [134, 167, 122], col = a.map((v, i) => Math.round(v + (b[i] - v) * k)); c.save(); c.fillStyle = `rgb(${col})`; c.beginPath(); c.arc(x1 + px * .35, yy - px * .05, px * .2, 0, 6.283); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(x1 + px * .3, yy - px * .12, px * .07, 0, 6.283); c.fill(); c.restore(); }
+      if (u >= 1 && p.flatDot) { const k = s.ok ?? 0, a = [199, 67, 46], b = [134, 167, 122], col = a.map((v, i) => Math.round(v + (b[i] - v) * k)); c.save(); c.fillStyle = `rgb(${col})`; c.beginPath(); c.arc(x1 + px * .35, yy - px * .05, px * .2, 0, 6.283); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(x1 + px * .3, yy - px * .12, px * .07, 0, 6.283); c.fill(); c.restore(); }
     }
   }, { ppu: 6, y: 0, lit: false, state: { typed: -1, under: 0, ok: 0 } });
   // (frames) a note held to the frame (stand 0: a title) draws after everything, or the logo prints on tiles behind it
@@ -44,6 +44,19 @@ function build(p) {
   pv.rotation.x = st; pv.position.y = Math.sin(st) * D / 2 + .3;
   const o = new THREE.Group(); o.add(DS.named(pv, 'note'));
   o.userData.k = { print };
+  // (the creator, 2026-11-19: "this small sphere also like clay sphere and match light") the status dot at the
+  // underline's end is a small clay sphere, lit by the scene's key and casting its own shadow, resting on the tipped
+  // sheet; red, turning sage by channel ok
+  if (p.under) {
+    const lw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font }))), ty = arrow ? TD / 2 : D / 2, yy = ty + (lines.length - 1) / 2 * px * 1.25 + px * .62;
+    const r = px * .24, cx = W / 2 + lw / 2 + px * .3 + px * .45, cy = yy - px * .1;
+    const mat = COL.press(DS.mat('#a8503c').clone(), .5); mat.roughness = .85; mat.emissive = new THREE.Color('#a8503c'); mat.emissiveIntensity = .08;
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), mat); ball.castShadow = true; ball.receiveShadow = true;
+    ball.position.set(cx - W / 2, r * .85, cy - D / 2); ball.visible = false;
+    pv.add(DS.named(ball, 'status-dot')); o.userData.k.ball = ball;
+  }
   return o;
 }
-function update(o, p, ch) { DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 20) / 20, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }
+function update(o, p, ch) {
+  const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); b.visible = u > .97; const s = Math.min(1, Math.max(.001, (u - .97) / .03)); b.scale.setScalar(s); const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
+  DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 20) / 20, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }
