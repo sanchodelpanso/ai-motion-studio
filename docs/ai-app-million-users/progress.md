@@ -17,7 +17,7 @@ the vector chapter, 9:17). Then the creator reviews and the reviewers run on the
 | 1 | roadmap-wall | open | 0.0–22.3 | done (open@desk) |
 | 2 | you-dont | open | 22.3–34.8 | done (open@desk) |
 | 3 | vibelens | open | 34.8–53.8 | done (open@desk; plan v2 after review 1) |
-| 4 | friday-night | launch | 53.8–62.0 | — |
+| 4 | friday-night | launch | 53.8–62.0 | done (launch@desk; plan v2 after review 1) |
 | 5 | the-brain | launch | 62.0–83.8 | — |
 | 6 | long-memory | launch | 83.8–104.5 | — |
 | 7 | the-bucket | launch | 104.5–127.4 | — |

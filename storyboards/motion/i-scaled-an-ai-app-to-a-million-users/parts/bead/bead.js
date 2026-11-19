@@ -1,0 +1,9 @@
+// A request bead (the bible's live HTTP request): a small matte clay sphere, teal by default (params.color: sage for a
+// good reply or a cache hit, red for an attack or a failure). params.r (mm). It rests on the desk (y = r).
+function build(p) {
+  const r = Number(p.r) || 11, col = String(p.color || P.teal);
+  const g = DS.shared(`bead${r}`, () => new THREE.SphereGeometry(r, 24, 16).translate(0, r, 0));
+  const m = new THREE.Mesh(g, DS.mat(col)); m.castShadow = true; m.receiveShadow = true;
+  const o = new THREE.Group(); o.add(DS.named(m, 'bead')); return o;
+}
+function update() {}

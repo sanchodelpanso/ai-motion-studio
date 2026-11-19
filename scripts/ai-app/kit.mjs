@@ -40,8 +40,8 @@ export const TYPES = {
   },
   phone: {
     about: 'The phone running VibeLens: a thick black outline, a white screen (title, search bar, the photo, three style chips, LAUNCH/LIVE). Stood up by the take. A tap shows on the UI, never a finger.', size: [180, 360],
-    params: { photo: text('', 'the photo asset'), styles: list(['90S ANIME', 'RETRO PIXEL', 'CYBERPUNK NOIR'], 'the chips'), w: num(180, 'mm'), h: num(360, 'mm') },
-    channels: { app: num(0, '0 → 1'), photo: num(0, '0 → 1'), chips: num(0, '0 → 3'), pick: num(0, '0 none, 1–3 a chip (cross-fades between)'), tap: num(0, 'a ripple across the picked chip, 0 → 1'), launch: num(0, 'LAUNCH rises and fills; 1: LIVE') },
+    params: { photo: text('', 'the photo asset'), styles: list(['90S ANIME', 'RETRO PIXEL', 'CYBERPUNK NOIR'], 'the chips'), chatTitle: text('', 'the group chat\'s title'), link: text('vibelens.app', 'the link sent'), w: num(180, 'mm'), h: num(360, 'mm') },
+    channels: { app: num(0, '0 → 1'), photo: num(0, '0 → 1'), chips: num(0, '0 → 3'), pick: num(0, '0 none, 1–3 a chip (cross-fades between)'), tap: num(0, 'a ripple across the picked chip, 0 → 1'), chat: num(0, 'the group chat screen with the link, 0 → 1'), title: num(0, 'the chat title typed, 0 → 1'), replies: num(0, 'replies counted in, 0 → 10'), launch: num(0, 'LAUNCH rises and fills; 1: LIVE') },
   },
   sheet: {
     about: 'A typed paper sheet on the desk: a heading and lines typed in.', size: [260, 330],
@@ -51,7 +51,7 @@ export const TYPES = {
   plot: {
     about: 'A place a tool will land: a paper patch with a dashed ink rectangle, a solid ink padlock (opens, a sage tick disc), pencil words written in.', size: [420, 300],
     params: { w: num(420, 'mm'), d: num(300, 'mm'), label: text('', 'pencil words written into it') },
-    channels: { draw: num(0, '0 → 1'), open: num(0, 'the padlock opens, 0 → 1'), label: num(0, 'the words written, 0 → 1') },
+    channels: { draw: num(0, '0 → 1'), open: num(0, 'the padlock opens, 0 → 1'), done: num(0, 'a sage disc with a tick, 0 → 1'), label: num(0, 'the words written, 0 → 1') },
   },
   dashline: {
     about: 'A dashed ink line straight along the desk (the app\'s path), drawn from its start along +x.', size: [1500, 20],
@@ -62,6 +62,11 @@ export const TYPES = {
     about: 'A mark on the desk paper: a red ink starburst (a crash) or a sage disc with a white tick (saved).', size: [150, 150],
     params: { kind: text('burst', 'burst | tick'), size: num(150, 'mm across') },
     channels: { k: num(0, '0 → 1') },
+  },
+  bead: {
+    about: 'A request bead: a small matte clay sphere (teal a live request; sage a good reply or hit; red an attack or failure).', size: [22, 22],
+    params: { r: num(11, 'mm'), color: text('', 'default the look\'s teal') },
+    channels: {},
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],

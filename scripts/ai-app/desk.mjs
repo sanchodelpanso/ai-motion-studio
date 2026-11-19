@@ -29,14 +29,15 @@ export function stand(psi, theta) {
 }
 
 /** Hold a flat card to the frame, top right, facing the eye, one size on screen whatever the camera does (the engine
- *  has no overlay): keys every 0.1 s from t0 to t1 made from the camera's own keys. o.wf its share of the frame's
+ *  has no overlay): keys every frame (0.04 s) from t0 to t1 made from the camera's own keys. o.wf its share of the frame's
  *  width, o.w its width in mm, o.mx / o.my margins (share of width / height), o.aspect its d / w, o.slide [t, s]: it
  *  slides in from the right over s seconds from t. Hidden before t0. */
 export function holdToFrame(X, id, t0, t1, o) {
   const { key, valueAt } = X, wf = o.wf ?? .18, w = o.w ?? 340, asp = o.aspect ?? .4, mx = o.mx ?? .045, my = o.my ?? .06;
   const SY = 1 - 2 * my - wf * 16 / 9 * asp, X0 = 1 - 2 * mx - wf;
   const SX = t => { if (!o.slide) return X0; const [ts, sd] = o.slide; if (t <= ts) return 1.7; if (t >= ts + sd) return X0; const f = 1 - Math.pow(1 - (t - ts) / sd, 3); return 1.7 + (X0 - 1.7) * f; };
-  for (let t = t0; t <= t1 + 1e-6; t = +(t + .1).toFixed(2)) {
+  // (2026-11-19) a key every frame: at 0.1 s the card lagged a fast camera and slid off the frame's edge
+  for (let t = t0; t <= t1 + 1e-6; t = +(t + .04).toFixed(2)) {
     const [tx, ty, tz, yawD, pitchD, dist, lens] = valueAt('camera', 'orbit', t), y = yawD * Math.PI / 180, p = pitchD * Math.PI / 180;
     const d = [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], E = [tx + d[0] * dist, ty + d[1] * dist, tz + d[2] * dist];
     const f = d.map(v => -v), up = [-Math.sin(y) * Math.sin(p), Math.cos(p), -Math.cos(y) * Math.sin(p)];
@@ -50,7 +51,8 @@ export function holdToFrame(X, id, t0, t1, o) {
     key(id, 'at.rot', t, +Math.asin(Math.max(-1, Math.min(1, Z1[0]))).toFixed(4)); key(id, 'at.rx', t, +Math.atan2(-Z1[1], Z1[2]).toFixed(4)); key(id, 'at.rz', t, +Math.atan2(-n[0], X1[0]).toFixed(4));
     key(id, 'at.sc', t, +(2 * wf * D * th / w).toFixed(4));
   }
-  key(id, 'at.a', 0, 0); key(id, 'at.a', +(t0 - .01).toFixed(2), 0); key(id, 'at.a', t0, 1);
+  // (2026-11-19) held from the take's first frame: visible at once (a key "hidden" at 0 beat the "shown" one)
+  if (t0 <= 0) key(id, 'at.a', 0, 1); else { key(id, 'at.a', 0, 0); key(id, 'at.a', +(t0 - .01).toFixed(2), 0); key(id, 'at.a', t0, 1); }
 }
 /** a camera orbit onto a desk place at a height: [x, y, z, yaw, pitch, dist, lens] */
 export const AIM = (u, v, y, dist, pitch = 35) => { const [x, , z] = W(u, v); return [x, y, z, YAW, pitch, dist, 20]; };

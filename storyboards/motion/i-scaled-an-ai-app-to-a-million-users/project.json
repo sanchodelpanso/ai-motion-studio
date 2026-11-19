@@ -9,9 +9,9 @@
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark"]
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["open@desk"]},
- "play": {"roadmap-wall":"open@desk","you-dont":"open@desk","vibelens":"open@desk"},
+ "sequences": {"$files":"takes/*/take.json","order":["open@desk","launch@desk"]},
+ "play": {"roadmap-wall":"open@desk","you-dont":"open@desk","vibelens":"open@desk","friday-night":"launch@desk"},
  "lookPatch": {"$file":"look/patch.json"}
 }

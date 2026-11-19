@@ -3,7 +3,8 @@
 // app (0 → 1: the title VibeLens and a search bar), photo (0 → 1: the photo, params.photo, an asset), chips (0 → 3: the
 // style chips, params.styles), pick (0 none, 1…3: the chip filled and the photo restyled: 1 posterised warm, 2 a pixel
 // grid, 3 a magenta/cyan duotone), tap (0 → 1: a grey ripple across the picked chip), launch (0 → 1: a LAUNCH button
-// rises and fills; 1: LIVE with a sage dot). A tap shows on the UI itself, never a
+// rises and fills; 1: LIVE with a sage dot), chat (0 → 1: a group chat, params.chatTitle, with the link params.link
+// sent; 1 → 2: up to ten replies counted in). A tap shows on the UI itself, never a
 // finger. params.w, params.h (mm).
 function build(p) {
   const Wd = Number(p.w) || 180, Ht = Number(p.h) || 360, photo = String(p.photo || ''), styles = Array.isArray(p.styles) && p.styles.length ? p.styles : ['90S ANIME', 'RETRO PIXEL', 'CYBERPUNK NOIR'];
@@ -58,6 +59,24 @@ function build(p) {
       DS.text(c, styles[i], w / 2, y + chh / 2 + .4, 11, { face: 'label', col: on ? '#fbfaf7' : '#16161a', align: 'center', base: 'middle' });
       c.restore();
     }
+    // the group chat (the phone's own chip language): the title typed (title 0 → 1), the link sent, the friends'
+    // replies counted in as outlined pills with a word each (replies 0 → 10)
+    const cht = s?.chat ?? 0;
+    if (cht > 0) {
+      c.save(); c.globalAlpha = Math.min(1, cht);
+      c.fillStyle = '#fbfaf7'; DS.rr(c, sx, sy, sw, sh, 18); c.fill();
+      const tt = String(p.chatTitle || ''), tn = Math.round((s?.title ?? 0) * tt.length);
+      if (tn) DS.text(c, tt.slice(0, tn), w / 2 - DS.textWidth(tt, 13, { face: 'strong' }) / 2, sy + 36, 13, { face: 'strong', col: '#16161a', base: 'middle' });
+      c.strokeStyle = 'rgba(22,22,26,.3)'; c.lineWidth = 1; c.beginPath(); c.moveTo(L, sy + 52); c.lineTo(R, sy + 52); c.stroke();
+      const lk = String(p.link || 'vibelens.app'), lw = DS.textWidth(lk, 12, { face: 'label' }) + 26;
+      c.fillStyle = '#16161a'; DS.rr(c, R - lw, sy + 62, lw, 26, 13); c.fill();
+      DS.text(c, lk, R - lw / 2, sy + 75.5, 12, { face: 'label', col: '#fbfaf7', align: 'center', base: 'middle' });
+      const words = ['LOL', 'NICE', 'OMG', 'SEND ME', 'WOW', 'HOW?', 'SO GOOD', 'MORE', 'YES', 'COOL'], n = Math.max(0, Math.min(10, Math.floor((s?.replies ?? 0) + 1e-6)));
+      for (let i = 0; i < n; i++) { const col = i % 2, row = Math.floor(i / 2), bw2 = (R - L) / 2 - 4, bx = L + col * (bw2 + 8), by = sy + 98 + row * 28;
+        c.strokeStyle = '#16161a'; c.lineWidth = 1.4; DS.rr(c, bx, by, bw2, 22, 11); c.stroke();
+        DS.text(c, words[i], bx + bw2 / 2, by + 11.5, 10, { face: 'label', col: '#16161a', align: 'center', base: 'middle' }); }
+      c.restore();
+    }
     // launch: a button as wide as the screen, filling; at 1, LIVE with a sage dot
     if (ln > 0) {
       const bh = 34, y = sy + sh - bh - 10 + (1 - Math.min(1, ln * 4)) * 20, f = Math.max(0, Math.min(1, (ln - .25) / .75));
@@ -73,7 +92,7 @@ function build(p) {
   // (2026-11-19, frames) the body a black slab; the screen unlit (standing to face the camera it faced away from the
   // key and printed grey), its colours exact
   const body = DS.box(Wd, 9, Ht, '#16161a', { bevel: 'soft' }); body.castShadow = true;
-  const screen = DS.print(Wd, Ht, draw, { ppu: 5, lit: false, y: 9.1, state: { app: 0, photo: 0, chips: 0, pick: 0, launch: 0, tap: 0, ready: DS.ready(photo) } });
+  const screen = DS.print(Wd, Ht, draw, { ppu: 5, lit: false, y: 9.1, state: { app: 0, photo: 0, chips: 0, pick: 0, launch: 0, tap: 0, chat: 0, title: 0, replies: 0, ready: DS.ready(photo) } });
   screen.renderOrder = 1;
   const o = new THREE.Group(); o.add(DS.named(body, 'phone-body')); o.add(DS.named(screen, 'phone-screen'));
   o.userData.k = { print: screen, photo };
@@ -81,5 +100,5 @@ function build(p) {
 }
 function update(o, p, ch) {
   const q = (v, n) => Math.round((v ?? 0) * n) / n;
-  DS.reprint(o.userData.k.print, { app: q(ch.app, 10), photo: q(ch.photo, 10), chips: q(ch.chips, 10), pick: Math.round(ch.pick ?? 0), launch: q(ch.launch, 20), tap: q(ch.tap, 12), ready: DS.ready(o.userData.k.photo) });
+  DS.reprint(o.userData.k.print, { app: q(ch.app, 10), photo: q(ch.photo, 10), chips: q(ch.chips, 10), pick: Math.round(ch.pick ?? 0), launch: q(ch.launch, 20), tap: q(ch.tap, 12), chat: q(ch.chat, 10), title: q(ch.title, 20), replies: Math.floor(ch.replies ?? 0), ready: DS.ready(o.userData.k.photo) });
 }

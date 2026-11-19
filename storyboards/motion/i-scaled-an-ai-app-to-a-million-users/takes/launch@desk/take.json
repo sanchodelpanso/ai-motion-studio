@@ -1,0 +1,39 @@
+{
+ "$name": "launch@desk",
+ "scene": "friday-night",
+ "length": 8.25,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"photo":"vibelens-photo","w":180,"h":360,"chatTitle":"WEEKEND CREW · 10","link":"vibelens.app"},"id":"phone","type":"phone","about":"The phone running VibeLens: black outline, white screen.","at":{"x":-1082.5,"y":181,"z":-625,"a":1,"rx":1.5708,"rot":0,"rz":0.5236}},
+  {"params":{"lines":["users","goal"],"goal":"→ 1,000,000","w":340,"d":124,"px":34},"id":"hud","type":"hud","about":"The USERS card, pinned top right.","at":{"x":0,"y":0,"z":0,"a":0}},
+  {"params":{"len":1550,"w":5},"id":"path","type":"dashline","about":"The dashed ink line from the phone across the desk: the app's path.","at":{"x":-1065.9,"y":0,"z":-453.8,"a":1,"rot":-0.5236}},
+  {"params":{"w":420,"d":300,"label":"BACKEND TOOL"},"id":"slot","type":"plot","about":"The first plot: BACKEND TOOL, unlocked.","at":{"x":-216.5,"y":0,"z":-125,"a":1,"rot":-0.5236}},
+  {"params":{"orbit":[-1031.9,160,-572.7,-30,28,1500,20]},"id":"camera","type":"camera","about":"The desk view.","at":{"x":0,"y":0,"z":0,"a":1}},
+  {"params":{"text":"FRIDAY NIGHT","font":"hand","px":29,"w":300,"d":64},"id":"friday","type":"note","about":"A handwritten ink note: FRIDAY NIGHT.","at":{"x":-1300.7,"y":0,"z":-797.1,"a":1,"rot":-0.4836}},
+  {"params":{"r":20},"id":"tap-0","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-1","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-2","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-3","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-4","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-5","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-6","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-7","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-8","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"r":20},"id":"tap-9","type":"bead","about":"A teal bead: one friend's tap, a request sent from the phone.","at":{"x":-1085.2,"y":0,"z":-580.4,"a":0,"sc":0.001}},
+  {"params":{"text":"10 TAPS","font":"hand","px":44,"w":260,"d":76},"id":"taps","type":"note","about":"A handwritten ink note under the waiting beads: 10 TAPS.","at":{"x":-681.9,"y":0,"z":-58.9,"a":1,"rot":-0.4836}},
+  {"params":{"pts":[[-560,250],[-540,210],[-560,172]],"w":4,"y":0.3},"id":"taps-arrow","type":"ink","about":"An ink arrow from 10 TAPS up to the queue.","at":{"x":0,"y":0,"z":0,"a":1,"rot":-0.5236}},
+  {"params":{"text":"1","font":"hand","px":90,"w":90,"d":110},"id":"n-slot","type":"note","about":"The number 1 written in ink in the plot's corner.","at":{"x":-275.6,"y":0.5,"z":-222.6,"a":1,"rot":-0.5236}},
+  {"params":{"w":420,"d":300},"id":"slot-2","type":"plot","about":"A place on the desk where one of the three things will land, padlocked.","at":{"x":-313.9,"y":0,"z":303.7,"a":1,"rot":-0.5236,"sc":0.65}},
+  {"params":{"text":"2","font":"hand","px":90,"w":90,"d":110},"id":"n-slot-2","type":"note","about":"The number 2 written in ink in the plot's corner.","at":{"x":-373,"y":0.5,"z":206.1,"a":1,"rot":-0.5236}},
+  {"params":{"w":420,"d":300},"id":"slot-3","type":"plot","about":"A place on the desk where one of the three things will land, padlocked.","at":{"x":-54.1,"y":0,"z":453.7,"a":1,"rot":-0.5236,"sc":0.65}},
+  {"params":{"text":"3","font":"hand","px":90,"w":90,"d":110},"id":"n-slot-3","type":"note","about":"The number 3 written in ink in the plot's corner.","at":{"x":-113.2,"y":0.5,"z":356.1,"a":1,"rot":-0.5236}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["friday-night"],
+ "made": {
+  "by": "hand",
+  "at": 1795110871584,
+  "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, plan v2): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots numbered 1 2 3 on \"three\", the beads left waiting."
+ }
+}

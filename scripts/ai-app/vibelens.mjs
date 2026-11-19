@@ -66,6 +66,7 @@ export function build(X) {
   node({ id: 'slot', type: 'plot', about: 'The place the first backend tool will land, padlocked; BACKEND TOOL written in it.', at: { x: W(-250, 0)[0], y: 0, z: W(-250, 0)[2], rot: ROT }, params: { w: 420, d: 300, label: 'BACKEND TOOL' } });
   key('slot', 'draw', 0, 0); key('slot', 'draw', 49.0, 0); key('slot', 'draw', 49.5, 1, 'eio');
   key('slot', 'open', 0, 0); key('slot', 'open', tUn, 0); key('slot', 'open', tUn + .4, 1, 'eout');
+  key('slot', 'done', 0, 0); key('slot', 'done', tUn + .2, 0); key('slot', 'done', tUn + .4, 1, 'eout');
   key('slot', 'label', 0, 0); key('slot', 'label', T(A, 'exact'), 0); key('slot', 'label', T(A, 'tool') + .1, 1);
   node({ id: 'to-slot', type: 'ink', about: 'An ink arrow from the crash to the plot: the crash unlocks the tool.', at: { x: W(0, 0)[0], y: 0, z: W(0, 0)[2], rot: ROT }, params: { pts: [[-520, 245], [-462, 222], [-438, 170]], w: 5, y: .3 } });
   key('to-slot', 'draw', 0, 0); key('to-slot', 'draw', tUn, 0); key('to-slot', 'draw', tUn + .75, 1, 'eio'); key('to-slot', 'draw', out0, 1); key('to-slot', 'draw', out1, 0, 'eio');

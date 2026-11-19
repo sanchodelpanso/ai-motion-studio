@@ -1,0 +1,12 @@
+{
+ "$name": "bead",
+ "about": "A request bead: a small matte clay sphere (teal a live request; sage a good reply or hit; red an attack or failure).",
+ "size": [22,22],
+ "params": {
+  "r": {"kind":"number","default":11,"about":"mm"},
+  "color": {"kind":"text","default":"","about":"default the look's teal"}
+ },
+ "channels": {},
+ "code": {"file":"parts/bead/bead.js"},
+ "made": {"by":"hand","at":1795110775528}
+}
