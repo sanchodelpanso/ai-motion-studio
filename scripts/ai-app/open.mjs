@@ -44,7 +44,7 @@ export function build(X) {
   });
   // ── beat 1: the query written by hand at the top, each word while it is said ──
   const Q = '"how to learn backend development"', QZ = -470;
-  node({ id: 'query', type: 'note', about: 'The search, written by hand: "how to learn backend development", an arrow down into the tangle.', at: { x: 0, y: 0, z: QZ }, params: { text: Q, font: 'pen', px: 44, w: 900, d: 70, arrow: 70, stand: 40 } });
+  node({ id: 'query', type: 'note', about: 'The search, written by hand: "how to learn backend development", an arrow down into the tangle.', at: { x: 0, y: 0, z: QZ }, params: { text: Q, font: 'pen', px: 44, w: 900, d: 70, arrow: 70, stand: 0 } });
   const QW = ['how', 'to', 'learn', 'backend', 'development'];
   let typed = 1; key('query', 'typed', 0, 0); key('query', 'typed', T(A, 'how') - .05, 1 / Q.length);
   QW.forEach((w, i) => { const a = T(A, w), b = i < QW.length - 1 ? T(A, QW[i + 1]) : a + .45; key('query', 'typed', a, typed / Q.length); typed += w.length + 1; key('query', 'typed', b - .02, Math.min(1, typed / Q.length)); });
@@ -87,7 +87,7 @@ export function build(X) {
   });
   // ── hand notes with arrows: "50 logos" on "Fifty", "20 categories" on "Twenty"; question marks on "memorize" ──
   const note = (id, text, x, z, t, o = {}) => {
-    node({ id, type: 'note', about: o.about ?? text, at: { x, y: 0, z }, params: { text, font: 'pen', px: o.px ?? 36, arrow: o.arrow ?? 50, w: o.w ?? 300, stand: 24 } });
+    node({ id, type: 'note', about: o.about ?? text, at: { x, y: 0, z }, params: { text, font: 'pen', px: o.px ?? 36, arrow: o.arrow ?? 50, w: o.w ?? 300, stand: 0 } });
     key(id, 'typed', 0, 0); key(id, 'typed', t, 0); key(id, 'typed', t + .45, 1);
   };
   note('n-fifty', '50 logos', -760, -75, tFifty, { about: 'Fifty logos, written by hand.' });

@@ -16,9 +16,13 @@ export function carry(X) {
   hold('phone', 'app', 1); hold('phone', 'photo', 1); hold('phone', 'chips', 3); hold('phone', 'pick', 1); hold('phone', 'launch', 1);
   for (const [ch, a, b] of [['at.x', 0, px], ['at.z', 0, pz], ['at.y', py, 181], ['at.rx', s0.rx, s1.rx], ['at.rot', s0.rot, s1.rot], ['at.rz', s0.rz, s1.rz]]) { key('phone', ch, .1, a); key('phone', ch, 1.4, b, 'eio'); }
   // the card as scene 3 left it, then (on "Friday night") the launch card in its place: USERS / LATENCY / HEALTHY
-  node({ id: 'hud0', type: 'hud', about: 'The pinned card as scene 3 left it: USERS: 10 → 1,000,000 / STATUS: GET READY.', at: { a: 0 }, params: { texts: ['USERS: 10 → 1,000,000', 'STATUS: GET READY'], w: 440, d: 100, px: 24 } });
-  hold('hud0', 'rows', 2);
-  node({ id: 'hud', type: 'hud', about: 'The pinned card: USERS, LATENCY and a sage dot HEALTHY.', at: { a: 0 }, params: { lines: ['users', 'latency', 'state'], w: 360, d: 130, px: 24 } });
+  // (the creator's comments) the paper note as scene 3 left it on the desk; it slides away as the camera turns to the
+  // launch desk, where the launch's note lies (USERS / LATENCY / HEALTHY)
+  node({ id: 'hud0', type: 'hud', about: 'The paper note as scene 3 left it: USERS: 10 → 1,000,000 / STATUS: GET READY.', at: { x: 470, y: 0, z: -250, rot: -.06 }, params: { desk: 1, texts: ['USERS: 10 -> 1,000,000', 'STATUS: GET READY'], w: 330, d: 110, px: 9 } });
+  hold('hud0', 'rows', 2); key('hud0', 'at.z', .3, -250); key('hud0', 'at.z', 1.0, -1500, 'ein'); key('hud0', 'at.a', 1.0, 1); key('hud0', 'at.a', 1.01, 0);
+  const [nx, , nz] = W(460, -380);
+  node({ id: 'hud', type: 'hud', about: 'A paper note pinned on the desk: USERS, LATENCY and a sage clay dot HEALTHY.', at: { x: nx, y: 0, z: nz - 900, rot: ROT - .05, a: 0 }, params: { desk: 1, lines: ['users', 'latency', 'state'], w: 280, d: 150, px: 11 } });
+  key('hud', 'at.a', 0, 0); key('hud', 'at.a', 1.39, 0); key('hud', 'at.a', 1.4, 1); key('hud', 'at.z', 0, nz - 900); key('hud', 'at.z', 1.4, nz - 900); key('hud', 'at.z', 2.0, nz, 'eout');
   hold('hud', 'rows', 3); hold('hud', 'users', 10); hold('hud', 'latency', 35); hold('hud', 'state', 0);
   node({ id: 'slot', type: 'plot', about: 'The first plot: BACKEND TOOL, unlocked.', at: { x: W(-250, 0)[0], y: 0, z: W(-250, 0)[2], rot: ROT }, params: { w: 420, d: 300, label: 'BACKEND TOOL' } });
   key('slot', 'draw', 0, 0); key('slot', 'draw', 1.6, 0); key('slot', 'draw', 2.0, 1, 'eio'); hold('slot', 'open', 1); hold('slot', 'label', 1); hold('slot', 'at.sc', .62);
@@ -35,7 +39,5 @@ export function build(X) {
   if (X.scenes.some(s => s.id === 'long-memory')) notes.push(longMemory(X));
   // the USERS card held to the frame over the whole take, once every camera key is laid
   for (const [id, t0, t1, o] of X.held ?? []) { holdToFrame(X, id, t0, t1, o); key(id, 'at.a', t1, 1); key(id, 'at.a', t1 + .01, 0); }
-  holdToFrame(X, 'hud0', 0, .7, { wf: .23, w: 472, aspect: 132 / 472, mx: .02, my: .03 }); key('hud0', 'at.a', .7, 1); key('hud0', 'at.a', .71, 0);
-  holdToFrame(X, 'hud', .71, X.L, { wf: .19, w: 392, aspect: 162 / 392, mx: .02, my: .03 });
   return `launch@desk (scripts/ai-app/launch.mjs): ${notes.join(' ')}`;
 }

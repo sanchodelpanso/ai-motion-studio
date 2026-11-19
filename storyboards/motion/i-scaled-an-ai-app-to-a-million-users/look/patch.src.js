@@ -553,6 +553,22 @@ COL.cutSheet = (w, d, t, col, o = {}) => {
   }
   const m = new THREE.Mesh(g, [cap, side]); m.castShadow = true; m.receiveShadow = true; return m;
 };
+// (the creator's comments 9–11, 2026-11-19: "fields also like paper stacked on top", "make it look like paper not a
+// button", "form paper itself should look like this": a thin white sheet, gently bent) a thin sheet of paper: w × d
+// (mm), lying at y 0, its shape given by bend(x, z) in the parent's space (so stacked sheets bend together), offset by
+// [ox, oz]; o.cut draws what is cut out of it (black on white, mm, (0, 0) its far-left corner)
+COL.paperSheet = (w, d, col, o = {}) => {
+  const [ox, oz] = o.at ?? [0, 0], bend = o.bend ?? (() => 0), g = new THREE.PlaneGeometry(w, d, Math.max(4, Math.round(w / 8)), Math.max(3, Math.round(d / 8))); g.rotateX(-Math.PI / 2);
+  const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, bend(pos.getX(i) + ox, pos.getZ(i) + oz));
+  g.computeVertexNormals();
+  const m = COL.paperMat(col, { repeat: [w / COL.PAPER_MM, d / COL.PAPER_MM], normal: o.normal ?? .35, emissive: o.emissive }); m.side = THREE.DoubleSide;
+  if (o.cut) {
+    const k = 12, cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(d * k);
+    const c = cv.getContext('2d'); c.scale(k, k); c.fillStyle = '#fff'; c.fillRect(0, 0, w, d); o.cut(c, w, d);
+    const a = new THREE.CanvasTexture(cv); a.colorSpace = THREE.NoColorSpace; m.alphaMap = a; m.alphaTest = .5;
+  }
+  const mesh = new THREE.Mesh(g, m); mesh.position.set(ox, 0, oz); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+};
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {
   const n = o.seg ?? 22, g = new THREE.BoxGeometry(w, h, d, n, Math.max(6, Math.round(n * h / Math.max(w, d))), n), p = g.attributes.position;

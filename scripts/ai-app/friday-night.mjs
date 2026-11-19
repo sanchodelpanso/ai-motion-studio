@@ -15,7 +15,7 @@ export function build(X) {
   cam(6.8, AIM(-430, 250, 40, 3200, 45), 'eio'); cam(X.S1(A), AIM(-430, 250, 40, 3100, 45));
 
   // ── beat 1: FRIDAY / NIGHT written on the clear paper above right of the phone ──
-  node({ id: 'friday', type: 'note', about: 'A handwritten ink note: FRIDAY NIGHT.', at: { x: W(-1525, -40)[0], y: 0, z: W(-1525, -40)[2], rot: ROT + .04 }, params: { text: 'FRIDAY NIGHT', font: 'pen', px: 29, w: 300, d: 64 } });
+  node({ id: 'friday', type: 'note', about: 'A handwritten ink note: FRIDAY NIGHT.', at: { x: W(-1525, -40)[0], y: 0, z: W(-1525, -40)[2], rot: ROT + .04 }, params: { text: 'FRIDAY NIGHT', font: 'pen', px: 29, w: 300, d: 64, stand: 0 } });
   key('friday', 'typed', 0, 0); key('friday', 'typed', .6, 6 / 12); key('friday', 'typed', T(A, 'night'), 6 / 12); key('friday', 'typed', 1.2, 1); key('friday', 'typed', 2.4, 1); key('friday', 'typed', 2.65, 0);
 
   // ── beat 2: the group chat on the phone ──
@@ -37,7 +37,7 @@ export function build(X) {
     key(id, 'at.z', 0, sz); key(id, 'at.z', t + .1, sz); key(id, 'at.z', t + .4, lz, 'eio'); key(id, 'at.z', arrive, ez, 'eout');
     key(id, 'at.y', 0, 0); key(id, 'at.y', t + .1, 0); key(id, 'at.y', t + .25, 22, 'eout'); key(id, 'at.y', t + .4, 0, 'ein');
   }
-  node({ id: 'taps', type: 'note', about: 'A handwritten ink note under the waiting beads: 10 TAPS.', at: { x: W(-620, 290)[0], y: 0, z: W(-620, 290)[2], rot: ROT + .04 }, params: { text: '10 TAPS', font: 'pen', px: 44, w: 260, d: 76 } });
+  node({ id: 'taps', type: 'note', about: 'A handwritten ink note under the waiting beads: 10 TAPS.', at: { x: W(-620, 290)[0], y: 0, z: W(-620, 290)[2], rot: ROT + .04 }, params: { text: '10 TAPS', font: 'pen', px: 44, w: 260, d: 76, stand: 0 } });
   key('taps', 'typed', 0, 0); key('taps', 'typed', 5.4, 0); key('taps', 'typed', 5.9, 1); key('taps', 'typed', 7.4, 1); key('taps', 'typed', 7.8, 0);
   node({ id: 'taps-arrow', type: 'ink', about: 'An ink arrow from 10 TAPS up to the queue.', at: { x: W(0, 0)[0], y: 0, z: W(0, 0)[2], rot: ROT }, params: { pts: KP([[-600, 300], [-580, 230], [-600, 172]]), w: 2.4, y: .3 } });
   key('taps-arrow', 'draw', 0, 0); key('taps-arrow', 'draw', 5.7, 0); key('taps-arrow', 'draw', 6.1, 1, 'eio'); key('taps-arrow', 'draw', 7.4, 1); key('taps-arrow', 'draw', 7.7, 0);
@@ -54,7 +54,7 @@ export function build(X) {
     }
     // (the creator's target frame THREE THINGS) its name written by hand under the plot
     const nid = `n-${id}`, [nx, , nz] = id === 'slot' ? W(u - 340, v - 120) : W(u, v + 190);
-    node({ id: nid, type: 'note', about: `${name}, written by hand under its plot.`, at: { x: nx, y: 0, z: nz, rot: ROT }, params: { text: name, font: 'pen', px: 36, w: 300 } });
+    node({ id: nid, type: 'note', about: `${name}, written by hand under its plot.`, at: { x: nx, y: 0, z: nz, rot: ROT }, params: { text: name, font: 'pen', px: 40, w: 320, stand: 0 } });
     key(nid, 'typed', 0, 0); key(nid, 'typed', tn, 0); key(nid, 'typed', tn + .3, 1);
   }
   // ── (the creator's target frame THREE THINGS) the three pieces land on their plots on "three things" (the cube and
@@ -72,7 +72,7 @@ export function build(X) {
   { const a = toward(ph, c1, 90), b = toward(c1, ph, 120); arc('ph-cube', 'A dashed curved arrow from the phone to the API server: its requests.', [a, mid(a, b, .18), b].map(q => q.map(Math.round)), tThree + .45, { dash: [10, 7] }); }
   for (const [id, to, k] of [['cube-pg', c2, -.22], ['cube-s3', c3, .3]]) { const a = toward(c1, to, 110), b = toward(to, c1, 100); arc(id, `A curved teal arrow from the API server to ${id === 'cube-pg' ? 'Postgres' : 'S3 storage'}: data passing.`, [a, mid(a, b, k), b].map(q => q.map(Math.round)), tThree + .55, { col: '#5fa3b8', w: 3 }); }
   const [sx, , sz] = W(-150, -560);
-  node({ id: 'stage', type: 'note', about: 'The stage note: Start of "Weekend Launch" stage, Weekend Launch underlined.', at: { x: sx, y: 0, z: sz, rot: ROT }, params: { text: 'Start of "Weekend Launch" stage', font: 'pen', px: 38, w: 640 } });
+  node({ id: 'stage', type: 'note', about: 'The stage note: Start of "Weekend Launch" stage, Weekend Launch underlined.', at: { x: sx, y: 0, z: sz, rot: ROT }, params: { text: 'Start of "Weekend Launch" stage', font: 'pen', px: 38, w: 640, stand: 0 } });
   key('stage', 'typed', 0, 0); key('stage', 'typed', tThree + .2, 0); key('stage', 'typed', tThree + .8, 1); key('stage', 'typed', 9.0, 1); key('stage', 'typed', 9.4, 0);
   node({ id: 'stage-line', type: 'ink', about: 'The underline under Weekend Launch.', at: { x: sx, y: 0, z: sz, rot: ROT }, params: { pts: [[-90, 30], [10, 32], [110, 29]], w: 2.4, head: 0, y: .4 } });
   key('slot', 'label', tThree + .2, 1); key('slot', 'label', tThree + .4, 0);

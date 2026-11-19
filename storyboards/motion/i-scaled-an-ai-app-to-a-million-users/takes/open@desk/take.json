@@ -5,7 +5,7 @@
  "dim": "3d",
  "transition": {"kind":"cut","length":0},
  "instances": [
-  {"params":{"text":"\"how to learn backend development\"","font":"pen","px":44,"w":900,"d":70,"arrow":70,"stand":40},"id":"query","type":"note","about":"The search, written by hand: \"how to learn backend development\", an arrow down into the tangle.","at":{"x":0,"y":0,"z":-470,"a":1}},
+  {"params":{"text":"\"how to learn backend development\"","font":"pen","px":44,"w":900,"d":70,"arrow":70,"stand":0},"id":"query","type":"note","about":"The search, written by hand: \"how to learn backend development\", an arrow down into the tangle.","at":{"x":0,"y":0,"z":-470,"a":1}},
   {"params":{"w":105,"h":38,"d":105,"color":"#ece4d4","logo":"logo-springboot"},"id":"tile-springboot","type":"block","about":"Spring Boot's tile: a small square clay tile, its real logo on top.","at":{"x":-11,"y":400,"z":200,"a":0,"rot":-0.1169}},
   {"params":{"w":105,"h":38,"d":105,"color":"#d6a85e","logo":"logo-kafka"},"id":"tile-kafka","type":"block","about":"Kafka's tile: a small square clay tile, its real logo on top.","at":{"x":173,"y":400,"z":199,"a":0,"rot":-0.1693}},
   {"params":{"w":105,"h":38,"d":105,"color":"#e0d4bf","logo":"logo-docker"},"id":"tile-docker","type":"block","about":"Docker's tile: a small square clay tile, its real logo on top.","at":{"x":-218,"y":400,"z":223,"a":0,"rot":0.0227}},
@@ -90,11 +90,11 @@
   {"params":{"pts":[[-134,354],[22,359],[111,231]],"w":2.2,"y":0.3},"id":"link-7","type":"ink","about":"A thin ink arrow in the tangle.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[-261,571],[-489,685],[-706,552]],"w":2.2,"y":0.3},"id":"link-8","type":"ink","about":"A thin ink arrow in the tangle.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[-482,380],[-256,745],[112,524]],"w":2.2,"y":0.3},"id":"link-9","type":"ink","about":"A thin ink arrow in the tangle.","at":{"x":0,"y":0,"z":0,"a":1}},
-  {"params":{"text":"50 logos","font":"pen","px":36,"arrow":50,"w":300,"stand":24},"id":"n-fifty","type":"note","about":"Fifty logos, written by hand.","at":{"x":-760,"y":0,"z":-75,"a":1}},
-  {"params":{"text":"20 categories","font":"pen","px":36,"arrow":50,"w":300,"stand":24},"id":"n-twenty","type":"note","about":"Twenty categories, written by hand.","at":{"x":740,"y":0,"z":-75,"a":1}},
-  {"params":{"text":"?","font":"pen","px":52,"arrow":0,"w":120,"stand":24},"id":"n-q0","type":"note","about":"A question mark: which of these first?","at":{"x":183,"y":0,"z":139,"a":1}},
-  {"params":{"text":"??","font":"pen","px":52,"arrow":0,"w":120,"stand":24},"id":"n-q1","type":"note","about":"A question mark: which of these first?","at":{"x":569,"y":0,"z":154,"a":1}},
-  {"params":{"text":"?","font":"pen","px":52,"arrow":0,"w":120,"stand":24},"id":"n-q2","type":"note","about":"A question mark: which of these first?","at":{"x":195,"y":0,"z":-377,"a":1}},
+  {"params":{"text":"50 logos","font":"pen","px":36,"arrow":50,"w":300,"stand":0},"id":"n-fifty","type":"note","about":"Fifty logos, written by hand.","at":{"x":-760,"y":0,"z":-75,"a":1}},
+  {"params":{"text":"20 categories","font":"pen","px":36,"arrow":50,"w":300,"stand":0},"id":"n-twenty","type":"note","about":"Twenty categories, written by hand.","at":{"x":740,"y":0,"z":-75,"a":1}},
+  {"params":{"text":"?","font":"pen","px":52,"arrow":0,"w":120,"stand":0},"id":"n-q0","type":"note","about":"A question mark: which of these first?","at":{"x":183,"y":0,"z":139,"a":1}},
+  {"params":{"text":"??","font":"pen","px":52,"arrow":0,"w":120,"stand":0},"id":"n-q1","type":"note","about":"A question mark: which of these first?","at":{"x":569,"y":0,"z":154,"a":1}},
+  {"params":{"text":"?","font":"pen","px":52,"arrow":0,"w":120,"stand":0},"id":"n-q2","type":"note","about":"A question mark: which of these first?","at":{"x":195,"y":0,"z":-377,"a":1}},
   {"params":{"orbit":[0,40,-430,0,30,1650,20]},"id":"camera","type":"camera","about":"From the front: close on the search, back to the whole tangle, a slow push, onto the login card.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[-148.95670447503,-62.64943747038027],[-251.95937488607794,-83.61253120101352],[-332.9620452971259,-144.5756249316468]],"w":2.8,"y":0.4},"id":"sweep-0","type":"ink","about":"An ink arrow pushing outward from the card: the clutter swept away.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"pts":[[-169.7878976092336,6.49189020270599],[-273.6568931914073,30.73658764293683],[-379.52588877358096,14.98128508316767]],"w":2.8,"y":0.4},"id":"sweep-1","type":"ink","about":"An ink arrow pushing outward from the card: the clutter swept away.","at":{"x":0,"y":0,"z":0,"a":1}},
@@ -125,19 +125,19 @@
   {"params":{"pts":[[0,26],[22,35.1],[44,44.199999999999996]],"w":2.2,"y":0.4,"head":0},"id":"ray-r2","type":"ink","about":"A short ink ray beside +47 MORE.","at":{"x":270,"y":0,"z":345,"a":1}},
   {"params":{"title":"DEFINITIONS","w":480,"d":620,"lines":["API: an interface between two programs","CACHE: a store of answers kept close","QUEUE: a line of jobs waiting their turn","CONTAINER: a package of code and all it needs"]},"id":"sheet","type":"sheet","about":"A typed sheet headed DEFINITIONS: the list you would memorise.","at":{"x":1600,"y":0,"z":40,"a":0}},
   {"params":{"photo":"vibelens-selfie","w":180,"h":360},"id":"phone","type":"phone","about":"The phone running VibeLens: black outline, white screen, the round filter chips.","at":{"x":-1700,"y":167.9,"z":0,"a":0,"rx":1.1868,"rot":0,"rz":0}},
-  {"params":{"text":"The challenge:\nten to a million users!","font":"pen","px":38,"w":400,"d":120,"stand":62},"id":"challenge","type":"note","about":"The challenge, by hand: ten to a million users.","at":{"x":-360,"y":0,"z":20,"a":1}},
+  {"params":{"text":"The challenge:\nten to a million users!","font":"pen","px":38,"w":400,"d":120,"stand":0},"id":"challenge","type":"note","about":"The challenge, by hand: ten to a million users.","at":{"x":-360,"y":0,"z":20,"a":1}},
   {"params":{"pts":[[-200,58],[-150,72],[-108,40]],"w":2.6,"y":0.3},"id":"to-phone","type":"ink","about":"An ink arrow from the challenge to the phone.","at":{"x":0,"y":0,"z":0,"a":1}},
-  {"params":{"kind":"burst","size":200,"col":"#b9634b","text":"APP\nDIES","stand":62},"id":"crash","type":"mark","about":"A terracotta starburst with APP DIES in it: the app dies.","at":{"x":340,"y":0,"z":-30,"a":1}},
+  {"params":{"kind":"burst","size":200,"col":"#b9634b","text":"APP\nDIES"},"id":"crash","type":"mark","about":"A terracotta starburst with APP DIES in it: the app dies.","at":{"x":340,"y":0,"z":-30,"a":1}},
   {"params":{"pts":[[345,40],[370,95],[355,135]],"w":2.6,"y":0.3,"dash":[10,7]},"id":"to-slot","type":"ink","about":"A dashed arrow from the crash down to the plot: the crash unlocks the tool.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"w":260,"d":190},"id":"slot","type":"plot","about":"A dashed square with a padlock, BACKEND TOOL written in it: the tool built to save the app.","at":{"x":360,"y":0,"z":240,"a":1}},
-  {"params":{"text":"BACKEND TOOL","font":"inter","px":24,"w":300,"stand":62},"id":"slot-name","type":"note","about":"BACKEND TOOL, under the plot: the tool built to save the app.","at":{"x":360,"y":0,"z":410,"a":1}},
-  {"params":{"texts":["USERS: 10 → 1,000,000","STATUS: GET READY"],"w":440,"d":100,"px":24},"id":"hud3","type":"hud","about":"The pinned card: USERS: 10 → 1,000,000 / STATUS: GET READY.","at":{"x":0,"y":0,"z":0,"a":0}}
+  {"params":{"text":"BACKEND TOOL","font":"inter","face":"label","px":30,"w":340,"stand":0,"slant":0.2,"col":"#2b2825"},"id":"slot-name","type":"note","about":"BACKEND TOOL, under the plot: the tool built to save the app.","at":{"x":360,"y":0,"z":410,"a":1}},
+  {"params":{"desk":1,"texts":["USERS: 10 -> 1,000,000","STATUS: GET READY"],"w":330,"d":110,"px":9},"id":"hud3","type":"hud","about":"A paper note pinned on the desk: USERS: 10 → 1,000,000 / STATUS: GET READY.","at":{"x":470,"y":0,"z":-1150,"a":0,"rot":-0.06}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "span": ["roadmap-wall","you-dont","vibelens"],
  "made": {
   "by": "hand",
-  "at": 1795125534641,
+  "at": 1795126147936,
   "notes": "Scene 1 (scripts/ai-app/open.mjs, the creator's target frame \"THE ROADMAP TRAP\"): the query written by hand with the voice, thirty clay logo tiles dropping in round the LOGIN PAGE card with arrows converging on it, 50 logos / 20 categories by hand, named tools lifting, the tangle thickening on \"sinking\", the login card lifted and ringed. Scene 2 (scripts/ai-app/you-dont.mjs, the creator's four-frame picture): the tiles swept off away from LOGIN PAGE, the open workspace and USERS: 1 / 35 ms / HEALTHY, DATABASE MELTED / SITE FROZE / 3 AM SPIKE underlined in red with red dots over dotted squares, then Redis, Kafka and Kubernetes clay blocks dropped in, each dot turning sage, +47 MORE; all cleared before the cut. Scene 3 (scripts/ai-app/vibelens.mjs, the creator's target frame VIBELENS): DEFINITIONS swept off on \"build\", the phone large in the middle filling on the words, the title, the challenge with an arrow, USERS: 10 → 1,000,000, APP DIES burst on \"die\", a dashed arrow to the padlocked plot opening on \"unlock\", BACKEND TOOL, GET READY and LIVE on \"Let's launch\"."
  }
 }
