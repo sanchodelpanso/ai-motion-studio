@@ -40,7 +40,7 @@ interface BlenderExportJob {
   id: string; board: string; state: 'rendering' | 'done' | 'failed' | 'cancelled'; engine: 'cycles' | 'eevee'; fps: number; width: number; samples: number; noise: number; denoise: boolean;
   windows: { key: string; from: number; to: number; frames: number; dir: string; done: boolean }[];
   started: number; finished?: number; error?: string; child?: import('node:child_process').ChildProcess;
-  progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number };
+  progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number; recorded: number; phase: 'recording' | 'rendering' };
 }
 const blenderExports = new Map<string, BlenderExportJob>();
 
@@ -776,18 +776,20 @@ export const motionRoutes: Routes = async (req, res, url) => {
         dir: path.join('renders/model-trip', board, 'export', stamp, `${String(i + 1).padStart(2, '0')}-${(w.key as string).replace(/[@/]/g, '_')}`) });
     }
     if (!windows.length) return reply(res, 400, { error: 'Send {windows: [{key: <3D take>, from, to} (seconds on the take\'s clock)], fps, width, engine, samples, noise, denoise}.' });
-    const j: BlenderExportJob = { id: stamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples } };
+    const j: BlenderExportJob = { id: stamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples, recorded: 0, phase: 'recording' } };
     blenderExports.set(board, j);
     const name = engine === 'cycles' ? 'Cycles' : 'EEVEE';
     void during(board, `Rendering the export in ${name}`, async (say, act) => {
       let before = 0;
       for (const [k, w] of windows.entries()) {
         if (j.state !== 'rendering') break;
-        j.progress.window = k + 1;
+        j.progress.window = k + 1; j.progress.phase = 'recording';
         say(`${w.key}: recording ${w.frames} frames (${k + 1} of ${windows.length})`);
+        // several Blenders side by side, each on its own stretch of the frames (the GPU idles while one does its CPU work)
+        const jobs = Math.max(1, Math.min(engine === 'eevee' ? 3 : 2, Math.floor(w.frames / 8)));
         const args = ['--import', 'tsx', 'scripts/model-trip/render-take.ts', board, w.key, '--from', w.from.toFixed(4), '--to', w.to.toFixed(4), '--fps', String(fps),
           '--engine', engine, '--samples', String(samples), '--width', String(width), '--noise', String(noise), ...(denoise ? [] : ['--no-denoise']),
-          '--exposure', engine === 'cycles' ? '-0.5' : '0', '--out', w.dir];
+          '--exposure', engine === 'cycles' ? '-0.5' : '0', '--jobs', String(jobs), '--out', w.dir];
         await new Promise<void>((done, fail) => {
           const p = j.child = spawn(process.execPath, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
           const log: string[] = [];
@@ -796,8 +798,11 @@ export const motionRoutes: Routes = async (req, res, url) => {
             log.push(String(d)); if (log.length > 400) log.splice(0, 200);
             const lines = (part + d).split('\n'); part = lines.pop() ?? '';
             for (const l of lines) {
+              const rc = /^\[record\] frame (\d+)\/(\d+)/.exec(l);
+              if (rc) { j.progress.recorded = before + Number(rc[1]); act.progress = { done: j.progress.recorded, of: j.progress.frames, unit: 'frames recorded' }; say(`${w.key}: recording frame ${rc[1]} of ${rc[2]} (${k + 1} of ${windows.length})`); continue; }
               const g = /^\[progress\] frame (\d+)\/\d+ sample (\d+)\/(\d+)/.exec(l);
               if (g) {
+                j.progress.phase = 'rendering';
                 j.progress.frame = before + Number(g[1]) - 1 + Number(g[2]) / Math.max(1, Number(g[3])); j.progress.sample = Number(g[2]); j.progress.samples = Number(g[3]);
                 act.progress = { done: Math.floor(j.progress.frame), of: j.progress.frames, unit: 'frames' };
                 say(`${w.key}: ${name} frame ${g[1]} of ${w.frames} (${k + 1} of ${windows.length})`);

@@ -192,7 +192,7 @@ class TakeFrames {
   }
 }
 
-export interface ExportProgress { frame: number; frames: number; fps: number; phase: 'rendering' | 'muxing' | 'blender' }
+export interface ExportProgress { frame: number; frames: number; fps: number; phase: 'rendering' | 'muxing' | 'recording' | 'blender' }
 
 /** High profile at the lowest level that fits, then Main and Baseline for encoders without High. */
 const CODECS = ['avc1.640034', 'avc1.640033', 'avc1.64002a', 'avc1.4d0034', 'avc1.4d0033', 'avc1.42e034', 'avc1.42e033'];

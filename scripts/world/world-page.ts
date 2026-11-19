@@ -346,6 +346,9 @@ async function recordTake(times: number[]) {
   const canvasMeshes = (o: THREE.Object3D) => { const out: THREE.Mesh[] = []; o.traverse(n => { const m = n as THREE.Mesh; const map = m.isMesh && !Array.isArray(m.material) ? (m.material as THREE.MeshStandardMaterial).map : null; if (map && (map as THREE.CanvasTexture).isCanvasTexture) out.push(m); }); return out; };
   const seenVersion = new Map<THREE.Texture, number>();
   for (const [i, t] of times.entries()) {
+    // how far it has got, read by render-take every 2 s while several pages record at once
+    (window as unknown as { __recAt?: [number, number] }).__recAt = [i, times.length];
+    await new Promise(res => setTimeout(res, 0));   // (lets that read in between frames)
     const state = await at(t);
     r!.scene.updateMatrixWorld(true);
     const cam = r!.camera as THREE.PerspectiveCamera & THREE.OrthographicCamera;
@@ -400,6 +403,7 @@ async function recordTake(times: number[]) {
     };
     for (const l of state.layers) walk(l as never);
   }
+  (window as unknown as { __recAt?: [number, number] }).__recAt = [times.length, times.length];
   for (const e of Object.values(nodes)) while (e.frames.length < times.length) e.frames.push({ m: null, a: 0, parts: {}, ch: {} });
   void opacity;
   for (const e of Object.values(nodes)) {

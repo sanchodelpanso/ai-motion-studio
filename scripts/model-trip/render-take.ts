@@ -39,20 +39,65 @@ const t0 = Date.now(), input = await bakeInput(board, key), { page, browser, err
 type Caps = Record<string, { i: number; ext: string }[]>;
 type Rec = { camera: unknown[]; nodes: Record<string, { type: string; model?: string; root?: string; glb?: boolean; blend?: string; frames: unknown[]; canvases?: Caps; sequences?: Record<string, string> }>; times: number[] };
 type PageRec = { nodes: Record<string, { glb?: string; canvases?: Record<string, { i: number; url: string }[]> }> };
+type Page = typeof page;
+// (2026-11-20) the frames recorded in several pages at once, each its own renderer process on a core of its own, each
+// a stretch of the take: one page used one core for minutes (a canvas redrawn each frame is encoded each frame).
+// --pages n (default: one per 12 frames, at most the performance cores less two, 10 at most)
+const cores = Number(spawnSync('sysctl', ['-n', 'hw.perflevel0.physicalcpu'], { encoding: 'utf8' }).stdout.trim()) || 8;
+const pagesN = Math.max(1, Math.min(Number(flag('--pages', '0')) || Math.min(10, Math.max(1, cores - 2)), Math.ceil(times.length / 12)));
+const per = Math.ceil(times.length / pagesN), chunks = Array.from({ length: pagesN }, (_, c) => times.slice(c * per, (c + 1) * per)).filter(c => c.length);
 let rec: Rec;
 try {
-  // the recording stays in the page and comes over a piece at a time: every glTF and canvas capture in one message
+  const url = new URL(page.url()), pages: Page[] = [page];
+  for (let c = 1; c < chunks.length; c++) {
+    const p = await browser.newPage({ viewport: { width: 800, height: 600 } });
+    p.on('pageerror', e => errors.push(e.message));
+    await p.goto(url.href);
+    await p.waitForFunction(() => window.__world?.ready === true, null, { timeout: 60_000 });
+    pages.push(p);
+  }
+  // how far each page has got (window.__recAt [frame, of]), said every 2 s as [record] frame d/N
+  let asking = false;
+  const ticker = setInterval(() => {
+    if (asking) return;
+    asking = true;
+    void Promise.all(pages.map(p => p.evaluate(() => (window as unknown as { __recAt?: [number, number] }).__recAt?.[0] ?? 0).catch(() => 0)))
+      .then(done => console.log(`[record] frame ${done.reduce((a, b) => a + b, 0)}/${times.length}`)).finally(() => { asking = false; });
+  }, 2000);
+  // the recording stays in each page and comes over a piece at a time: every glTF and canvas capture in one message
   // went past the longest string Node can hold (a collage of 82 sheets came to 676 MB; the limit is 536 MB)
-  rec = await page.evaluate(async ([i, ts]) => {
+  const parts = await Promise.all(pages.map((p, c) => p.evaluate(async ([i, ts]) => {
     const r = await window.__world!.record(JSON.parse(i), ts) as PageRec & Omit<Rec, 'nodes'>;
     (window as unknown as { __rec: PageRec }).__rec = r;
     return { ...r, nodes: Object.fromEntries(Object.entries(r.nodes).map(([id, n]) => [id, { ...n, glb: !!n.glb, canvases: n.canvases && Object.fromEntries(Object.entries(n.canvases).map(([m, caps]) => [m, caps.map(c => ({ i: c.i, ext: c.url.startsWith('data:image/png') ? 'png' : 'jpg' }))])) }])) };
-  }, [JSON.stringify(input), times] as const) as Rec;
-  // one base64 string out of the page as bytes, in slices of 64 M characters (a multiple of 4, so each decodes alone)
-  const pull = async (at: [string, string?, number?]) => {
+  }, [JSON.stringify(input), chunks[c]] as const) as Promise<Rec>)).finally(() => clearInterval(ticker));
+  console.log(`[record] frame ${times.length}/${times.length}`);
+  // the stretches joined: frames one after another (a node a stretch never showed is hidden through it), its glTF from
+  // the first stretch it shows in (its first look), canvas captures numbered on the whole take's frames
+  const HIDDEN = { m: null, a: 0, parts: {}, ch: {} };
+  const from: Record<string, { page: number; caps: Record<string, { page: number; k: number }[]> }> = {};
+  rec = { camera: [], nodes: {}, times };
+  let off = 0;
+  for (const [c, part] of parts.entries()) {
+    rec.camera.push(...part.camera);
+    for (const [id, n] of Object.entries(part.nodes)) {
+      let e = rec.nodes[id];
+      if (!e) { e = rec.nodes[id] = { ...n, frames: [], canvases: undefined, glb: n.glb }; from[id] = { page: c, caps: {} }; }
+      else if (!e.glb && n.glb) { e.glb = true; from[id].page = c; }
+      while (e.frames.length < off) e.frames.push(HIDDEN);
+      e.frames.push(...n.frames);
+      for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
+        caps.forEach((cap, k) => { ((e.canvases ??= {})[mesh] ??= []).push({ i: cap.i + off, ext: cap.ext }); (from[id].caps[mesh] ??= []).push({ page: c, k }); });
+      }
+    }
+    off += chunks[c].length;
+  }
+  for (const e of Object.values(rec.nodes)) while (e.frames.length < times.length) e.frames.push(HIDDEN);
+  // one base64 string out of a page as bytes, in slices of 64 M characters (a multiple of 4, so each decodes alone)
+  const pull = async (p: Page, at: [string, string?, number?]) => {
     const SLICE = 1 << 26, bufs: Buffer[] = [];
     for (let o = 0; ; o += SLICE) {
-      const s = await page.evaluate(([[id, mesh, k], o, n]) => {
+      const s = await p.evaluate(([[id, mesh, k], o, n]) => {
         const node = (window as unknown as { __rec: PageRec }).__rec.nodes[id];
         const v = mesh === undefined ? node.glb! : node.canvases![mesh][k!].url.replace(/^data:image\/\w+;base64,/, '');
         return v.slice(o, o + n);
@@ -67,14 +112,14 @@ try {
     for (const [mesh, caps] of Object.entries(n.canvases ?? {})) {
       const d = path.join(dir, 'canvas', id, mesh), shots: string[] = [];
       await mkdir(d, { recursive: true });
-      for (const [k, c] of caps.entries()) { const f = path.join(d, `cap-${c.i}.${c.ext}`); await writeFile(f, await pull([id, mesh, k])); shots[c.i] = f; }
+      for (const [k, c] of caps.entries()) { const src = from[id].caps[mesh][k], f = path.join(d, `cap-${c.i}.${c.ext}`); await writeFile(f, await pull(pages[src.page], [id, mesh, src.k])); shots[c.i] = f; }
       const ext = path.extname(shots.find(Boolean)!);
       let last = shots.find(Boolean)!;
       for (let i = 0; i < times.length; i++) { if (shots[i]) last = shots[i]; await symlink(path.basename(last), path.join(d, `${String(i + 1).padStart(4, '0')}${ext}`)); }
       (n.sequences ??= {})[mesh] = path.relative(dir, path.join(d, `0001${ext}`));
     }
     delete n.canvases;
-    if (n.glb) await writeFile(path.join(dir, 'nodes', `${id}.glb`), await pull([id]));
+    if (n.glb) await writeFile(path.join(dir, 'nodes', `${id}.glb`), await pull(pages[from[id].page], [id]));
     delete n.glb;
     if (n.model) {
       const side = path.join(ROOT, n.model.replace(/^\//, '').replace(/\.glb$/, '.json'));
@@ -114,10 +159,21 @@ if (!skipBlender) {
       });
     } else {
       const per = Math.ceil(times.length / jobs), { spawn } = await import('node:child_process');
+      // each Blender's frames done (the frame it is on, less its first), summed into one [progress] line as they come
+      const done = new Array<number>(jobs).fill(0);
       await Promise.all(Array.from({ length: jobs }, (_, j) => new Promise<void>((ok, bad) => {
         const s = j * per + 1, e = Math.min(times.length, (j + 1) * per);
         const p = spawn(BLENDER, [...base, '--start', String(s), '--end', String(e)], { stdio: ['ignore', 'pipe', 'pipe'] });
-        let log = ''; p.stdout.on('data', d => { log += d; }); p.stderr.on('data', d => { log += d; });
+        let log = '', part = '';
+        p.stdout.on('data', d => {
+          log += d; if (log.length > 1e6) log = log.slice(-2e5);
+          const lines = (part + d).split('\n'); part = lines.pop() ?? '';
+          for (const l of lines) {
+            const g = /^\[progress\] frame (\d+) sample (\d+)\/(\d+)/.exec(l);
+            if (g) { done[j] = Number(g[1]) - s; console.log(`[progress] frame ${done.reduce((a, b) => a + b, 0) + 1}/${times.length} sample ${g[2]}/${g[3]}`); }
+          }
+        });
+        p.stderr.on('data', d => { log += d; });
         p.on('close', code => { if (code === 0) { console.log(log.split('\n').filter(l => l.startsWith('[model-trip]') && l.includes('rendered')).map(l => `${l} (job ${j + 1}: ${s}–${e})`).join('\n')); ok(); } else bad(new Error(`Blender job ${j + 1} failed: ${log.slice(-1500)}`)); });
       })));
     }

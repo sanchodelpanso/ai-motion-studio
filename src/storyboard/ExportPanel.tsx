@@ -154,7 +154,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
     const windows = blenderWindows(doc, await loadMotionPlayback(doc.id), from, to);
     if (!windows.length) throw new Error(tr('No 3D take plays in this range: nothing to render in Blender.'));
     const url = `/api/storyboards/${encodeURIComponent(doc.id)}/motion/blender-export`;
-    type Job = { state: string; error?: string; fps: number; windows: BlenderWindow[]; progress: { frame: number; frames: number } };
+    type Job = { state: string; error?: string; fps: number; windows: BlenderWindow[]; progress: { frame: number; frames: number; recorded: number; phase: 'recording' | 'rendering' } };
     const ask = async (init?: RequestInit) => { const r = await apiFetch(url, init); const j = await r.json() as Job & { error?: string }; if (!r.ok) throw new Error(j.error ?? r.statusText); return j; };
     const post = (body: unknown) => ask({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     let job = await post({ windows, fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise });
@@ -162,7 +162,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
     signal.addEventListener('abort', stop, { once: true });
     try {
       while (job.state === 'rendering') {
-        onProgress({ frame: Math.floor(job.progress.frame), frames: job.progress.frames, fps: 0, phase: 'blender' });
+        onProgress(job.progress.phase === 'recording' ? { frame: job.progress.recorded, frames: job.progress.frames, fps: 0, phase: 'recording' } : { frame: Math.floor(job.progress.frame), frames: job.progress.frames, fps: 0, phase: 'blender' });
         await new Promise(r => setTimeout(r, 2000));
         if (signal.aborted) throw new DOMException('Export cancelled.', 'AbortError');
         job = await ask();
@@ -286,7 +286,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         {running?.mode === mode && running.progress && (
           <div className="progress" role="status">
             <div className="bar"><i style={{ width: `${running.progress.frame / running.progress.frames * 100}%` }} /></div>
-            <span className="hint">{running.progress.phase === 'blender' ? `${tr('Rendering in Blender: frame')} ${running.progress.frame} ${tr('of')} ${running.progress.frames}` : running.progress.phase === 'muxing' ? tr('Adding the voice-over and writing the MP4…') : `Frame ${running.progress.frame} of ${running.progress.frames}${running.progress.fps ? ` · ${running.progress.fps.toFixed(0)} frames/s` : ''}${running.progress.fps > 0 ? ` · about ${clock((running.progress.frames - running.progress.frame) / running.progress.fps)} left` : ''}`}</span>
+            <span className="hint">{running.progress.phase === 'recording' ? `${tr('Recording the take for Blender: frame')} ${running.progress.frame} ${tr('of')} ${running.progress.frames}` : running.progress.phase === 'blender' ? `${tr('Rendering in Blender: frame')} ${running.progress.frame} ${tr('of')} ${running.progress.frames}` : running.progress.phase === 'muxing' ? tr('Adding the voice-over and writing the MP4…') : `Frame ${running.progress.frame} of ${running.progress.frames}${running.progress.fps ? ` · ${running.progress.fps.toFixed(0)} frames/s` : ''}${running.progress.fps > 0 ? ` · about ${clock((running.progress.frames - running.progress.frame) / running.progress.fps)} left` : ''}`}</span>
           </div>
         )}
         {errors[mode] && <p className="error">{errors[mode]}</p>}
