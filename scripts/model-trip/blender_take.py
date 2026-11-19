@@ -113,7 +113,9 @@ for nid, n in REC["nodes"].items():
                             if got is not None:
                                 return got
                 return None
-            canvas = source(bsdf.inputs["Base Color"]) if bsdf is not None else None
+            # (an unlit canvas, MeshBasicMaterial, comes in as an emission shader with no BSDF: its one picture is the canvas;
+            # without this its words stayed as its last look, blank once a tag had gone, for the whole video: 2026-11-20)
+            canvas = source(bsdf.inputs["Base Color"]) if bsdf is not None else next((x.image for x in nodes if x.type == "TEX_IMAGE" and x.image is not None), None)
             for node in nodes:
                 if node.type == "TEX_IMAGE" and canvas is not None and node.image == canvas:
                     node.image = seq
@@ -307,6 +309,21 @@ for i in range(len(REC["times"])):
             if o is not None and o is not b["root"]:
                 o.matrix_basis = C @ m4(e) @ Ci
                 key(o, f)
+        # a mesh's material colour where it changes (the recording says it on those frames): a step, the old colour held to
+        # the frame before (one material per node keyed once a frame, whichever of its meshes says it)
+        for k, rgb in (st.get("col") or {}).items():
+            for o in b["vis"].get(int(k), []):
+                for slot in o.material_slots:
+                    m = slot.material
+                    bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m and m.use_nodes else None
+                    if bsdf is None or bsdf.inputs["Base Color"].links or m.get("col_at") == f:
+                        continue
+                    sock = bsdf.inputs["Base Color"]
+                    if f > 1 and m.get("col_at") is not None:
+                        sock.keyframe_insert("default_value", frame=f - 1)
+                    sock.default_value = (rgb[0], rgb[1], rgb[2], 1.0)
+                    sock.keyframe_insert("default_value", frame=f)
+                    m["col_at"] = f
         a = st["a"]
         hidden = set(st.get("hid") or [])
         vis_objs = {o for os_ in b["vis"].values() for o in os_}

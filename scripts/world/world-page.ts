@@ -336,7 +336,7 @@ function splitByInstanceColour(root: THREE.Object3D) {
 }
 
 async function recordTake(times: number[]) {
-  type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number>; hid?: number[] }[]; canvases?: Record<string, { i: number; url: string }[]> };
+  type Rec = { type: string; params: Record<string, unknown>; model?: string; root?: string; glb?: string; frames: { m: number[] | null; a: number; parts: Record<string, number[]>; ch: Record<string, number>; hid?: number[]; col?: Record<number, number[]> }[]; canvases?: Record<string, { i: number; url: string }[]> };
   const nodes: Record<string, Rec> = {}, camera: { m: number[]; fov: number; ortho: number; focus?: number }[] = [];
   const b64 = (u: Uint8Array) => { let s2 = ''; for (let i = 0; i < u.length; i += 0x8000) s2 += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s2); };
   // (kept for reference: the old average, no longer used)
@@ -381,7 +381,16 @@ async function recordTake(times: number[]) {
         // clear glass dragged a solid board down to 0.65, so Blender drew it as smoked glass); which meshes are hidden now
         const fadeA = (l as unknown as { at?: { a?: number } }).at?.a ?? 1, meshes = (e as unknown as { meshes?: THREE.Mesh[] }).meshes ?? [], hid: number[] = [];
         meshes.forEach((mm, k) => { let seen = mm.visible; for (let p = mm.parent; p && seen && p !== o.parent; p = p.parent) seen = p.visible; if (!seen) hid.push(k); });
-        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? Math.max(0, Math.min(1, fadeA)) : 0, parts, ch: { ...(l as unknown as { ch: Record<string, number> }).ch }, hid });
+        // (2026-11-20) each mesh's material colour where it changes (a status ball turning red, then sage): the glTF has
+        // one look, the last; Blender keys these as steps. A stretch's first frame says every colour, so stretches join
+        const said = ((e as unknown as { cols?: Map<number, string> }).cols ??= new Map()), col: Record<number, number[]> = {};
+        meshes.forEach((mm, k) => {
+          const c = ((Array.isArray(mm.material) ? mm.material[0] : mm.material) as THREE.MeshStandardMaterial | undefined)?.color;
+          if (!c?.isColor) return;
+          const hex = c.getHexString();
+          if (said.get(k) !== hex) { said.set(k, hex); col[k] = [c.r, c.g, c.b]; }
+        });
+        e.frames.push({ m: root.matrixWorld.elements.slice(), a: o.visible ? Math.max(0, Math.min(1, fadeA)) : 0, parts, ch: { ...(l as unknown as { ch: Record<string, number> }).ch }, hid, ...(Object.keys(col).length && { col }) });
         if (!model) for (const m of canvasMeshes(o)) {
           const mat = m.material as THREE.MeshStandardMaterial, tex = mat.map as THREE.CanvasTexture;
           if (seenVersion.get(tex) === tex.version) continue;
@@ -403,7 +412,7 @@ async function recordTake(times: number[]) {
   // each code node copied as it looks on the last frame it shows in (the world drawn at that moment again, once for each
   // such moment, the last frame's nodes last), and its glTF made at once, while its canvases still show that moment
   const lastOf = new Map<number, string[]>();
-  for (const [id, e] of Object.entries(nodes)) { const k = (e as unknown as { last?: number }).last; if (k !== undefined) lastOf.set(k, [...lastOf.get(k) ?? [], id]); delete (e as unknown as { meshes?: unknown }).meshes; delete (e as unknown as { last?: unknown }).last; }
+  for (const [id, e] of Object.entries(nodes)) { const k = (e as unknown as { last?: number }).last; if (k !== undefined) lastOf.set(k, [...lastOf.get(k) ?? [], id]); delete (e as unknown as { meshes?: unknown }).meshes; delete (e as unknown as { last?: unknown }).last; delete (e as unknown as { cols?: unknown }).cols; }
   for (const k of [...lastOf.keys()].sort((a, b) => a - b)) {
     if (k !== times.length - 1 || lastOf.size > 1) { await at(times[k]); r!.scene.updateMatrixWorld(true); }
     for (const id of lastOf.get(k)!) {
