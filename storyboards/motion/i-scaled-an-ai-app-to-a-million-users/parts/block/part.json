@@ -10,12 +10,16 @@
   "label": {"kind":"text","default":"","about":"engraved name"},
   "icon": {"kind":"text","default":"","about":"engraved icon"},
   "logo": {"kind":"text","default":"","about":"engraved logo asset"},
+  "logoCol": {"kind":"text","default":"","about":"the raised logo in one colour"},
+  "dir": {"kind":"list","default":[],"about":"[x, z] the way it is swept, in its own space (for smear)"},
   "model": {"kind":"text","default":"","about":"a Blender GLB to play instead"},
   "modelW": {"kind":"number","default":160,"about":"the GLB's built width mm"}
  },
  "channels": {
   "glow": {"kind":"number","default":0,"about":"a warm light from inside, 0 → 1"},
-  "dim": {"kind":"number","default":0,"about":"switched off (greige), 0 → 1"}
+  "dim": {"kind":"number","default":0,"about":"switched off (greige), 0 → 1"},
+  "squash": {"kind":"number","default":0,"about":"pressed flat (+) or stretched tall (−) about its foot"},
+  "smear": {"kind":"number","default":0,"about":"ghosts trailing along params.dir, 0 → 1"}
  },
  "code": {"file":"parts/block/block.js"},
  "made": {"by":"hand","at":1795103520683}

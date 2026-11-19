@@ -169,6 +169,23 @@ cards and tickets. It does not apply to words written straight on the desk (mark
   penumbra, so small and thin pieces carry a contact shadow (COL.softShadow): status spheres, beads, the pushpin,
   paper sheets and strips stacked on each other. A new small piece gets one too.
 
+## 8d. Motion, logos and clay finish (the creator's comments 12–24, 2026-11-19)
+
+- **Animation follows the core principles.** A piece that lands falls accelerating, presses flat on impact (the
+  blocks' `squash`), rebounds with a small hop and settles in smaller swings. A piece that is thrown winds up first
+  (anticipation), then accelerates. Groups move in a ripple (overlapping action). Nothing starts or stops linearly.
+- **Speed is shown.** A fast throw trails ghosts (the blocks' `smear`, along `params.dir`), since the engine has no
+  motion blur. A sweep is staged after the camera has pulled back, so it is seen.
+- **Logos are raised solids** in their brand's colours (blender/models/ai-logos/make_logos.py), with a logo-shaped
+  contact shadow.
+- **Tile colours follow the brand where it has a strong one**: a muted tile in the brand's colour with the logo in
+  white. Otherwise a cream, sand or charcoal tile with the logo in the brand's colour. Recognisable marks only (Redis:
+  the classic stacked layers).
+- **Clay is dry pottery clay:** fully rough, almost no reflection.
+- **Lines never pass under a clay piece:** arrows are routed round every footprint, or left out.
+- **Arrows are drawn while the voice names what they join**, not all at once.
+- **Words lie on the paper** (hand notes, tags, +47 MORE), never turned to face the camera.
+
 ## 9. How a frame is checked
 
 Every first frame of a beat is put side by side with the nearest reference: `scripts/palette.py` plus a contact sheet.

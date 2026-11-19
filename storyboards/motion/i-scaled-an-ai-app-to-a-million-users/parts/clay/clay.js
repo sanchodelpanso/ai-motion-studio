@@ -14,7 +14,7 @@ function build(p) {
       m.traverse(x => {
         if (x.name === 'ai-pg-lid') { k.lid = x; k.lidBase = x.position.clone(); }
         if (x.name === 'ai-gpu-chip' && x.isMesh) { x.material = x.material.clone(); x.material.emissive = new THREE.Color('#9a9aa0'); x.material.emissiveIntensity = 0; k.chip = x.material; }
-        if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; if (x.material !== k.chip) { x.material = x.material.clone(); x.material.userData.owner = x.uuid; x.material.userData.base = x.material.color.clone(); k.mats.push(x.material); } }
+        if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; if (x.material !== k.chip) { x.material = x.material.clone(); x.material.roughness = .98; x.material.envMapIntensity = .22; if ('specularIntensity' in x.material) x.material.specularIntensity = .08; x.material.userData.owner = x.uuid; x.material.userData.base = x.material.color.clone(); k.mats.push(x.material); } }
       });
       stand.visible = false; o.userData.modelRoot = m;
     });

@@ -6111,14 +6111,25 @@
       "by": "creator",
       "at": 1795070273874,
       "file": {
-        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-redis-mwn6hrvb.svg",
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-redis-mwo4hit8.svg",
         "mime": "image/svg+xml",
         "width": 512,
         "height": 512,
-        "bytes": 778,
+        "bytes": 1181,
         "how": "upload",
-        "at": 1795070273879
-      }
+        "at": 1795127369084
+      },
+      "earlier": [
+        {
+          "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-redis-mwn6hrvb.svg",
+          "mime": "image/svg+xml",
+          "width": 512,
+          "height": 512,
+          "bytes": 778,
+          "how": "upload",
+          "at": 1795070273879
+        }
+      ]
     },
     {
       "id": "logo-kafka",
@@ -7247,8 +7258,172 @@
           "at": 1795126175444,
           "reply": "The form is thin, gently bent white paper now (stacked on a grey under-sheet), like the picture, instead of thick card."
         }
+      },
+      {
+        "id": "mwo42b85tdrf",
+        "n": 12,
+        "start": 13.208,
+        "end": 13.25,
+        "text": "remvoe\n[Area: x 79–91%, y 32–42% of the frame; frame 317 at 24 fps; covers block \"tile-mysql\", block \"tile-nginx\", block \"tile-argo\"; take open@desk]",
+        "at": 1795126659413,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Removed the \"20 categories\" note; a tile takes its place."
+        }
+      },
+      {
+        "id": "mwo42ei7gpjj",
+        "n": 13,
+        "start": 13.208,
+        "end": 13.25,
+        "text": "remove\n[Area: x 9–18%, y 33–42% of the frame; frame 317 at 24 fps; covers block \"tile-cloudflare\"; take open@desk]",
+        "at": 1795126663663,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Removed the \"50 logos\" note; a tile takes its place."
+        }
+      },
+      {
+        "id": "mwo430xgcuk7",
+        "n": 14,
+        "start": 13.208,
+        "end": 13.25,
+        "text": "lets make all logs extruded so it cast shades\n[Area: x 5–97%, y 12–95% of the frame; frame 317 at 24 fps; covers block \"tile-springboot\", block \"tile-kafka\", block \"tile-docker\", block \"tile-gitlab\", block \"tile-cassandra\", block \"tile-helm\", block \"tile-redis\", block \"tile-kubernetes\", block \"tile-prometheus\", block \"tile-qdrant\", block \"tile-git\", block \"tile-jenkins\"; take open@desk]",
+        "at": 1795126692724,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Every logo is now a raised solid on its tile (extruded in Blender, 3 mm proud) with its own logo-shaped shadow."
+        }
+      },
+      {
+        "id": "mwo43i7g7dod",
+        "n": 15,
+        "start": 26.625,
+        "end": 26.667,
+        "text": "artifact\n[Area: x 82–87%, y 22–30% of the frame; frame 639 at 24 fps; covers hud \"hud2\"; take open@desk]",
+        "at": 1795126715116,
+        "done": {
+          "at": 1795127708607,
+          "reply": "The grey wedges were the note's contact shadow drawing through the low parts of the paper; fixed (the sheet rides clear of it and takes no self-shadow)."
+        }
+      },
+      {
+        "id": "mwo44bq94htz",
+        "n": 16,
+        "start": 26.625,
+        "end": 26.667,
+        "text": "make pin more close to ref\n[Area: x 91–96%, y 21–27% of the frame; frame 639 at 24 fps; covers hud \"hud2\"; take open@desk]",
+        "image": "refs/image-1795126751537.png",
+        "images": [
+          "refs/image-1795126751537.png"
+        ],
+        "at": 1795126753377,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Pushpin rebuilt to the picture: wide flat head, narrow waist flaring to a collar, tilted, larger, with its shadow."
+        }
+      },
+      {
+        "id": "mwo45kr4f8jy",
+        "n": 17,
+        "start": 30.25,
+        "end": 30.292,
+        "text": "move balls on end of the line, and they balls sliding on paper shoudl create a red line path\n[Area: x 32–36%, y 47–54% of the frame; frame 726 at 24 fps; take open@desk]",
+        "at": 1795126811728,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Each ball now rolls along the paper and the red line is its trail; it comes to rest on the end of the line."
+        }
+      },
+      {
+        "id": "mwo45vf76ish",
+        "n": 18,
+        "start": 32.458,
+        "end": 32.5,
+        "text": "use recognizable redis logo\n[Area: x 19–28%, y 48–59% of the frame; frame 779 at 24 fps; covers clay \"tool-redis\", ink \"fail-arrow-redis\"; take open@desk]",
+        "at": 1795126825555,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Redis uses the classic stacked-layers logo, on the scene 2 block and on its scene 1 tile."
+        }
+      },
+      {
+        "id": "mwo47zlp8qs8",
+        "n": 19,
+        "start": 6.125,
+        "end": 6.167,
+        "text": "lets make animation of droping more professional with best animation principles like easing  and when they touch ground do smooth stabilizing on ground , not realistic ofc but close so it looks high fidelity animation studio work\n[Area: x 3–99%, y 4–99% of the frame; frame 147 at 24 fps; covers block \"tile-springboot\", block \"tile-kafka\", block \"tile-docker\", block \"tile-gitlab\", block \"tile-helm\", block \"tile-redis\", block \"tile-kubernetes\", block \"tile-prometheus\", block \"tile-qdrant\", block \"tile-git\", block \"tile-githubactions\", block \"tile-ubuntu\"; take open@desk]",
+        "at": 1795126924285,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Tiles fall accelerating and a little turned, press flat on impact, rebound with a small hop and settle in two smaller swings, landing in a ripple out from the card."
+        }
+      },
+      {
+        "id": "mwo496tjaryc",
+        "n": 20,
+        "start": 6.75,
+        "end": 6.792,
+        "text": "lets write arrows while we narrating frameworks, and make sure lines never go under a clay block\n[Area: x 22–85%, y 13–90% of the frame; frame 162 at 24 fps; covers block \"tile-springboot\", block \"tile-kafka\", block \"tile-docker\", block \"tile-gitlab\", block \"tile-cassandra\", block \"tile-helm\", block \"tile-redis\", block \"tile-kubernetes\", block \"tile-prometheus\", block \"tile-qdrant\", block \"tile-git\", block \"tile-jenkins\"; take open@desk]",
+        "at": 1795126980295,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Arrows are drawn from \"Spring Boot\" to \"Prometheus\" (a named tool's arrow on its word); every arrow is routed round all tiles, and one with no clear path is left out."
+        }
+      },
+      {
+        "id": "mwo49khfs8ie",
+        "n": 21,
+        "start": 21.833,
+        "end": 21.875,
+        "text": "remove red outline\n[Area: x 25–73%, y 27–76% of the frame; frame 524 at 24 fps; covers toolcard \"login\", ink \"to-springboot\", ink \"to-mysql\"; take open@desk]",
+        "at": 1795126998003,
+        "done": {
+          "at": 1795127708607,
+          "reply": "Red ring removed."
+        }
+      },
+      {
+        "id": "mwo4akijl8eo",
+        "n": 22,
+        "start": 21.833,
+        "end": 21.875,
+        "text": "make green button more like dark green paper , and same for fields so its more visinle cause now it blends a lot\n[Area: x 33–66%, y 41–72% of the frame; frame 524 at 24 fps; covers toolcard \"login\", ink \"to-springboot\", ink \"to-mysql\"; take open@desk]",
+        "at": 1795127044699,
+        "done": {
+          "at": 1795127708607,
+          "reply": "The button is dark green paper and the two field strips are a darker paper, so both stand out from the sheet."
+        }
+      },
+      {
+        "id": "mwo4d668t8dw",
+        "n": 23,
+        "start": 22.917,
+        "end": 22.958,
+        "text": "animation of clay blocks wiped out should be a bit later when camera zoomed out so we could see effect liek on ref, ideally with motion blur so it gives sense of speed, but again all animations should be with core rules of animation of easing etc\n[Area: x 5–98%, y 7–96% of the frame; frame 550 at 24 fps; covers block \"tile-redis\", block \"tile-kubernetes\", block \"tile-prometheus\", block \"tile-qdrant\", block \"tile-git\", block \"tile-ubuntu\", block \"tile-github\", block \"tile-express\", block \"tile-ansible\", block \"tile-grafana\", toolcard \"login\", ink \"sweep-1\"; take open@desk]",
+        "image": "refs/image-1795127135419.png",
+        "images": [
+          "refs/image-1795127135419.png"
+        ],
+        "at": 1795127166080,
+        "done": {
+          "at": 1795127708607,
+          "reply": "The camera pulls back over the whole tangle first; then each tile winds up toward the card and is thrown outward, accelerating, with ghost trails for speed."
+        }
+      },
+      {
+        "id": "mwo4e730rlkh",
+        "n": 24,
+        "start": 32.125,
+        "end": 32.167,
+        "text": "text also on bg plane not parallel to camera\n[Area: x 35–57%, y 76–93% of the frame; frame 771 at 24 fps; covers note \"more\"; take open@desk]",
+        "at": 1795127213916,
+        "done": {
+          "at": 1795127708607,
+          "reply": "+47 MORE lies on the paper now."
+        }
       }
     ],
-    "lastNote": 11
+    "lastNote": 24
   }
 }

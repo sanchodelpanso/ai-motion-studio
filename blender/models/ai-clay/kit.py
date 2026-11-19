@@ -19,7 +19,9 @@ def clay(name, hexcol, rough=.82, tile=1.0, strength=.8):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = hexrgb(hexcol); b.inputs['Roughness'].default_value = rough
-    if 'Specular IOR Level' in b.inputs: b.inputs['Specular IOR Level'].default_value = .25
+    # (the creator: "less reflective, closer to pottery clay") dry, matte
+    if 'Specular IOR Level' in b.inputs: b.inputs['Specular IOR Level'].default_value = .08
+    b.inputs['Roughness'].default_value = max(rough, .95)
     # (2026-11-19) the clay's surface: the baked normal map (bake_normal.py), tiled, faint, so it travels in the GLB
     import os
     # (2026-11-19, the creator's tile pictures) the pressed-clay map (make_press.py: thumb dents, creases, a dusty grain),

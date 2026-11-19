@@ -14,12 +14,22 @@ import { build as vibeLens } from './vibelens.mjs';
 const deg = d => +(d * Math.PI / 180).toFixed(4);
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-// the tiles' clay (muted: never the logo's own hue under it)
-const C = { cream: '#ece4d4', sand: '#e0d4bf', ochre: '#d6a85e', sage: '#a7b796', slate: '#8a99ad', concrete: '#c7c6c1', terra: '#b9735c', charcoal: '#46464a' };
-const PICK = [['sqlite', 'sage'], ['cassandra', 'cream'], ['jwt', 'ochre'], ['envoy', 'cream'], ['istio', 'sand'], ['argo', 'concrete'], ['opentelemetry', 'ochre'], ['googlecloud', 'cream'], ['fastapi', 'cream'], ['django', 'sage'], ['express', 'sand'], ['traefik', 'concrete'], ['ansible', 'sand'], ['gitlab', 'cream'], ['ubuntu', 'charcoal'], ['springboot', 'cream'], ['docker', 'sand'], ['kafka', 'ochre'], ['redis', 'sage'], ['kubernetes', 'slate'], ['qdrant', 'concrete'], ['prometheus', 'slate'],
-  ['aws', 'cream'], ['grafana', 'charcoal'], ['python', 'sand'], ['go', 'terra'], ['node', 'cream'], ['postgresql', 'sage'], ['mongodb', 'sand'], ['rabbitmq', 'slate'],
-  ['elasticsearch', 'ochre'], ['graphql', 'cream'], ['nginx', 'terra'], ['terraform', 'concrete'], ['githubactions', 'cream'], ['jenkins', 'concrete'], ['git', 'sand'],
-  ['github', 'sage'], ['datadog', 'cream'], ['linux', 'slate'], ['helm', 'ochre'], ['cloudflare', 'charcoal'], ['celery', 'sand'], ['mysql', 'ochre'], ['sentry', 'concrete']];
+// (the creator's picture, "make colours for brands match the ref, where possible") a brand with a strong colour of its
+// own gets a tile of that colour, muted like fired clay, its logo raised in white; the others a cream, sand or charcoal
+// tile with the logo raised in the brand's colour. [key, tile, logo colour or null for its own]
+const W_ = '#f6f2e8', K_ = '#26262a';
+const PICK = [
+  ['kubernetes', '#6c86b8', W_], ['postgresql', '#6f86a6', W_], ['helm', '#4a5687', W_], ['istio', '#7186b3', W_], ['datadog', '#8068a3', W_], ['sentry', '#5a4f73', W_],
+  ['springboot', '#86ab74', W_], ['node', '#7ba06c', W_], ['nginx', '#5f9a70', W_], ['django', '#41695a', W_], ['fastapi', '#4f9f93', W_], ['go', '#6cabb9', W_],
+  ['rabbitmq', '#d1814f', W_], ['git', '#c96a52', W_], ['ubuntu', '#cf6a4a', W_], ['ansible', '#c2564b', W_], ['gitlab', '#d4885a', W_],
+  ['aws', '#3a3a3e', W_], ['github', '#46464a', W_], ['grafana', '#46464a', null], ['cloudflare', '#46464a', null],
+  ['redis', '#d6a85e', null], ['linux', '#d6a85e', K_], ['opentelemetry', '#d6a85e', K_], ['jwt', '#d6a85e', K_],
+  ['docker', '#ece4d4', null], ['kafka', '#ece4d4', null], ['prometheus', '#ece4d4', null], ['python', '#e0d4bf', null], ['mongodb', '#ece4d4', null], ['elasticsearch', '#e0d4bf', null],
+  ['graphql', '#ece4d4', null], ['terraform', '#c7c6c1', null], ['githubactions', '#ece4d4', null], ['jenkins', '#c7c6c1', null], ['celery', '#e0d4bf', null], ['mysql', '#ece4d4', null],
+  ['qdrant', '#c7c6c1', null], ['express', '#e0d4bf', null], ['traefik', '#c7c6c1', null], ['sqlite', '#ece4d4', null], ['cassandra', '#e0d4bf', null], ['envoy', '#ece4d4', null],
+  ['argo', '#c7c6c1', null], ['googlecloud', '#ece4d4', null]];
+// fired clay under a warm key reads more saturated than its hex: every tile colour pulled a quarter toward its own grey
+const mute = (hex, k = .26) => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), l = .3 * v[0] + .59 * v[1] + .11 * v[2]; return '#' + v.map(c => Math.round(c + (l - c) * k).toString(16).padStart(2, '0')).join(''); };
 const NAMED = [['springboot', 'spring'], ['docker', 'docker'], ['kafka', 'kafka'], ['redis', 'redis'], ['kubernetes', 'kubernetes'], ['qdrant', 'vector'], ['prometheus', 'prometheus']];
 
 export function build(X) {
@@ -33,14 +43,13 @@ export function build(X) {
     const x = -760 + i * 190, z = -300 + j * 170;
     if (Math.abs(x) < 260 && Math.abs(z) < 190) continue;          // the login card
     if (j === 0 && x === 0) continue;                               // under the query
-    if ((x === -760 && z === -130) || (x === 760 && z === -130)) continue;   // the hand counts
     cells.push({ x, z, d: Math.hypot(x, z * 1.4) });
   }
   cells.sort((a, b) => a.d - b.d);
   const tools = [...PICK.filter(([k]) => NAMED.some(n => n[0] === k)), ...PICK.filter(([k]) => !NAMED.some(n => n[0] === k)).map(q => ({ q, o: r() })).sort((a, b) => a.o - b.o).map(x => x.q)];
   cells.slice(0, Math.min(cells.length, tools.length)).forEach((c, i) => {
-    const [k, col] = tools[i];
-    spots.push({ k, c: col, x: Math.round(c.x + (r() - .5) * 70), z: Math.round(c.z + (r() - .5) * 50), rot: +((r() - .5) * 24).toFixed(1) });
+    const [k, col, lc] = tools[i];
+    spots.push({ k, c: col, lc, x: Math.round(c.x + (r() - .5) * 70), z: Math.round(c.z + (r() - .5) * 50), rot: +((r() - .5) * 24).toFixed(1) });
   });
   // ── beat 1: the query written by hand at the top, each word while it is said ──
   const Q = '"how to learn backend development"', QZ = -470;
@@ -51,12 +60,21 @@ export function build(X) {
   // ── beat 2: on "a chart that looks like this" the tiles drop in, nearest the login card first; the arrows draw ──
   const tThat = T(A, 'that'), tThis = T(A, 'this'), tFifty = T(A, 'fifty');
   const order = [...spots].sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z));
+  // (the creator's comment 19: "dropping more professional, with the best animation principles … when they touch the
+  // ground a smooth stabilizing") each tile falls accelerating, a little turned; on impact it presses flat and wide,
+  // rebounds tall with a small hop, and settles in two smaller swings while its turn and tilt come to rest; they land
+  // in a ripple out from the card (overlapping action). Its dir (its own space) is the way scene 2 sweeps it.
   order.forEach((s, i) => {
-    const t = TOOLS.find(q => q.key === s.k), id = `tile-${s.k}`, tf = +(tThat + i * (tThis + .5 - tThat) / order.length).toFixed(3);
-    node({ id, type: 'block', about: `${t.name}'s tile: a small square clay tile, its real logo on top.`, at: { x: s.x, y: 400, z: s.z, rot: deg(s.rot), a: 0 }, params: { w: TILE, h: 38, d: TILE, color: C[s.c], logo: LOGO(t) } });
+    const t = TOOLS.find(q => q.key === s.k), id = `tile-${s.k}`, tf = +(tThat + i * (tThis + .5 - tThat) / order.length).toFixed(3), ti = +(tf + .34).toFixed(3);
+    const d = Math.hypot(s.x, s.z) || 1, wx = s.x / d, wz = s.z / d, th = s.rot * Math.PI / 180, dir = [+(wx * Math.cos(th) - wz * Math.sin(th)).toFixed(3), +(wx * Math.sin(th) + wz * Math.cos(th)).toFixed(3)];
+    const sg = i % 2 ? 1 : -1, r0 = deg(s.rot);
+    node({ id, type: 'block', about: `${t.name}'s tile: a small square clay tile, its real logo raised on top.`, at: { x: s.x, y: 300, z: s.z, rot: r0, a: 0 }, params: { w: TILE, h: 38, d: TILE, color: mute(s.c), logo: LOGO(t), dir, ...(s.lc && { logoCol: s.lc }) } });
     key(id, 'at.a', 0, 0); key(id, 'at.a', tf - .01, 0); key(id, 'at.a', tf, 1);
-    key(id, 'at.y', 0, 400); key(id, 'at.y', tf, 400); key(id, 'at.y', tf + .28, 0, 'ein'); key(id, 'at.y', tf + .36, 6, 'eout'); key(id, 'at.y', tf + .44, 0, 'ein');
-    s.tf = tf;
+    key(id, 'at.y', 0, 300); key(id, 'at.y', tf, 300); key(id, 'at.y', ti, 0, 'ein'); key(id, 'at.y', ti + .08, 0); key(id, 'at.y', ti + .18, 7, 'eout'); key(id, 'at.y', ti + .29, 0, 'ein');
+    key(id, 'squash', 0, 0); key(id, 'squash', ti - .02, -.06); key(id, 'squash', ti + .06, .26, 'eout'); key(id, 'squash', ti + .17, -.1, 'eio'); key(id, 'squash', ti + .29, .05, 'eio'); key(id, 'squash', ti + .39, -.018, 'eio'); key(id, 'squash', ti + .5, 0, 'eio');
+    key(id, 'at.rot', 0, +(r0 + sg * .4).toFixed(4)); key(id, 'at.rot', tf, +(r0 + sg * .4).toFixed(4)); key(id, 'at.rot', ti + .1, +(r0 - sg * .05).toFixed(4), 'eout'); key(id, 'at.rot', ti + .42, r0, 'eio');
+    key(id, 'at.rz', 0, 0); key(id, 'at.rz', ti, 0); key(id, 'at.rz', ti + .08, sg * .05, 'eout'); key(id, 'at.rz', ti + .2, -sg * .025, 'eio'); key(id, 'at.rz', ti + .38, 0, 'eio');
+    s.tf = tf; s.dir = [wx, wz];
   });
   // the login card in the middle, first of all
   node({ id: 'login', type: 'toolcard', about: 'LOGIN PAGE: a paper card, a pencil login form, in the middle of the tangle.', at: { x: 0, y: 1, z: 0, sc: 2, a: 0 }, params: { name: 'LOGIN PAGE', sketch: 'login' } });
@@ -65,33 +83,40 @@ export function build(X) {
   key('login', 'at.z', 0, 4000); key('login', 'at.z', tThat - .21, 4000); key('login', 'at.z', tThat - .2, 0);
   // arrows: from most tiles into the login card (curved, from the tile's edge to the card's), drawn as the tiles land;
   // more between tiles on "sinking feeling"
-  const arrow = (id, a, b, bend, t, dur, o = {}) => {
-    const dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1, m = [(a[0] + b[0]) / 2 - dz / n * bend * n, (a[1] + b[1]) / 2 + dx / n * bend * n];
-    node({ id, type: 'ink', about: o.about ?? 'A thin ink arrow in the tangle.', at: { x: 0, y: 0, z: 0 }, params: { pts: [a, m, b].map(q => q.map(v => Math.round(v))), w: o.w ?? 2.2, y: .3 } });
-    draw(id, 'draw', +t.toFixed(3), dur);
+  // (the creator's comment 20: "write arrows while we narrate the frameworks, and make sure lines never go under a
+  // clay block") every arrow is a curve checked against every tile's footprint and the card: the first bend that
+  // clears them all is taken, an arrow with none is left out. They are drawn from "Spring Boot" to "Prometheus": a
+  // named tool's arrow on its own word, the rest spread between.
+  const bez = (a, m, b, n = 12) => { const c = [2 * m[0] - (a[0] + b[0]) / 2, 2 * m[1] - (a[1] + b[1]) / 2]; return Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * v * u * c[0] + u * u * b[0], v * v * a[1] + 2 * v * u * c[1] + u * u * b[1]]; }); };
+  const clear = (pts, skip, card) => pts.every(([x, z], i) => spots.every(q => skip.includes(q) || Math.hypot(q.x - x, q.z - z) > 70) && (card || i > pts.length - 3 || !(Math.abs(x) < 136 && Math.abs(z) < 100)));
+  const route = (a, b, skip, card) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1, first = r() > .5 ? 1 : -1;
+    for (const k of [.1, .2, .32, .45, .6]) for (const sgn of [first, -first]) { const bend = k * sgn, m = [(a[0] + b[0]) / 2 - dz / n * bend * n, (a[1] + b[1]) / 2 + dx / n * bend * n], pts = bez(a, m, b); if (clear(pts, skip, card)) return pts; }
+    return null;
   };
-  const IN = [];
-  spots.forEach((s, i) => {
-    if (r() < .5) return;   // (the creator: "loosen some arrows so it's not that messy")
+  const arrow = (id, pts, t, dur, o = {}) => { node({ id, type: 'ink', about: o.about ?? 'A thin ink arrow in the tangle.', at: { x: 0, y: 0, z: 0 }, params: { pts: pts.map(q => q.map(v => Math.round(v))), w: o.w ?? 2.2, y: .3 } }); draw(id, 'draw', +t.toFixed(3), dur); };
+  const tA0 = T(A, 'spring') - .2, tA1 = T(A, 'prometheus') + .7, made = [];
+  spots.forEach((s) => {
+    if (r() < .35 && !NAMED.some(n => n[0] === s.k)) return;
     const d = Math.hypot(s.x, s.z), ux = -s.x / d, uz = -s.z / d, a = [s.x + ux * 66, s.z + uz * 66], end = Math.abs(ux) > Math.abs(uz) * 1.43 ? 132 / Math.abs(ux) : 96 / Math.abs(uz);
-    const e = Math.min(end, 190), bb = [-ux * e, -uz * e];   // on the card's edge, on the tile's side
-    arrow(`to-${s.k}`, a, bb, (r() > .5 ? 1 : -1) * (.12 + r() * .4), s.tf + .3, .6, { about: `An ink arrow from ${s.k}'s tile into the login card.` });
-    IN.push(s);
+    const e = Math.min(end, 190), pts = route(a, [-ux * e, -uz * e], [s], false);
+    if (pts) made.push({ id: `to-${s.k}`, pts, s, about: `An ink arrow from ${s.k}'s tile into the login card, round every other tile.` });
   });
-  const tSink = T(A, 'sinking');
   const pairs = [];
-  for (let t = 0; pairs.length < 10 && t < 2000; t++) { const s = spots[Math.floor(r() * spots.length)], q = spots[Math.floor(r() * spots.length)], d = Math.hypot(q.x - s.x, q.z - s.z); if (s !== q && d > 240 && d < 760 && !pairs.some(p => p.includes(s) && p.includes(q))) pairs.push([s, q]); }
-  pairs.forEach(([s, q], i) => {
-    const d = Math.hypot(q.x - s.x, q.z - s.z), ux = (q.x - s.x) / d, uz = (q.z - s.z) / d;
-    arrow(`link-${i}`, [s.x + ux * 66, s.z + uz * 66], [q.x - ux * 70, q.z - uz * 70], (r() > .5 ? 1 : -1) * (.25 + r() * .3), i < 4 ? spots.find(x => x === s).tf + .5 : tSink + (i - 4) * .15, .5);
-  });
+  for (let t = 0; pairs.length < 10 && t < 3000; t++) {
+    const s = spots[Math.floor(r() * spots.length)], q = spots[Math.floor(r() * spots.length)], d = Math.hypot(q.x - s.x, q.z - s.z);
+    if (s === q || d < 240 || d > 620 || pairs.some(p => p.includes(s) && p.includes(q))) continue;
+    const ux = (q.x - s.x) / d, uz = (q.z - s.z) / d, pts = route([s.x + ux * 66, s.z + uz * 66], [q.x - ux * 72, q.z - uz * 72], [s, q], false);
+    if (pts) { pairs.push([s, q]); made.push({ id: `link-${pairs.length - 1}`, pts, about: 'An ink arrow from one tool to another, round every other tile.' }); }
+  }
+  const rest = made.filter(m => !(m.s && NAMED.some(n => n[0] === m.s.k)));
+  made.forEach((m) => { const named = m.s && NAMED.find(n => n[0] === m.s.k), t = named ? T(A, named[1]) - .05 : tA0 + (rest.indexOf(m) + .5) / rest.length * (tA1 - tA0); arrow(m.id, m.pts, t, .55, { about: m.about }); });
+  const tSink = T(A, 'sinking');
   // ── hand notes with arrows: "50 logos" on "Fifty", "20 categories" on "Twenty"; question marks on "memorize" ──
   const note = (id, text, x, z, t, o = {}) => {
     node({ id, type: 'note', about: o.about ?? text, at: { x, y: 0, z }, params: { text, font: 'pen', px: o.px ?? 36, arrow: o.arrow ?? 50, w: o.w ?? 300, stand: 0 } });
     key(id, 'typed', 0, 0); key(id, 'typed', t, 0); key(id, 'typed', t + .45, 1);
   };
-  note('n-fifty', '50 logos', -760, -75, tFifty, { about: 'Fifty logos, written by hand.' });
-  note('n-twenty', '20 categories', 740, -75, T(A, 'twenty'), { about: 'Twenty categories, written by hand.' });
   const tMem = T(A, 'memorize');
   ['kafka', 'aws', 'helm'].forEach((k, i) => { const s = spots.find(q => q.k === k); note(`n-q${i}`, i === 1 ? '??' : '?', s.x + 10, s.z - 60, tMem + i * .18, { px: 52, arrow: 0, w: 120, about: 'A question mark: which of these first?' }); });
   // each tool the voice names lifts off the desk and settles back
@@ -107,8 +132,8 @@ export function build(X) {
   key('login', 'at.sc', 0, 2); key('login', 'at.sc', tOut, 2); key('login', 'at.sc', tUp, 3, 'eio');
   key('login', 'at.rot', 0, 0);
   // what has been read leaves as the camera closes in: the query, the counts, the title (scene 2 brings its own)
-  for (const id of ['query', 'n-fifty', 'n-twenty']) { key(id, 'typed', tOut, 1); key(id, 'typed', tOut + .4, 0); }
-  draw('login', 'ring', T(A, 'login') - .05, .5);
+  for (const id of ['query']) { key(id, 'typed', tOut, 1); key(id, 'typed', tOut + .4, 0); }
+  // (the creator's comment: "remove red outline") no ring: the card lifting out of the tangle is the emphasis
   // ── the camera: close on the query while it is written, back to the whole tangle as it lands, a slow push, then
   // onto the login card as it comes up ──
   node({ id: 'camera', type: 'camera', about: 'From the front: close on the search, back to the whole tangle, a slow push, onto the login card.', params: { orbit: front(0, 40, QZ + 40, 1650, 30) } });

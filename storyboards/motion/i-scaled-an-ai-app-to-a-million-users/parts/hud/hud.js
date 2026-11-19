@@ -65,22 +65,22 @@ function build(p) {
     // the paper bent: a soft arch across it, the lower right corner lifting
     const g = new THREE.PlaneGeometry(W, D, 28, 14); g.rotateX(-Math.PI / 2);
     const bend = (x, z) => { const u = x / W + .5, v = z / D + .5, cn = Math.max(0, (u - .62) / .38) * Math.max(0, (v - .5) / .5); return 1.6 * Math.sin(u * Math.PI) + 10 * cn * cn + 1.2 * (1 - u) * v; };
-    const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, bend(pos.getX(i), pos.getZ(i)) + .6);
+    const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, bend(pos.getX(i), pos.getZ(i)) + 1.8);
     g.computeVertexNormals(); sheet.geometry = g; sheet.position.y = 0;
     const m = sheet.material; m.transparent = false; m.depthWrite = true; m.polygonOffset = false; m.side = THREE.DoubleSide;
     MODELS.texture('/scenes/models/ai-paper-normal.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(W / COL.PAPER_MM, D / COL.PAPER_MM); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(.35, .35); m.needsUpdate = true; });
-    sheet.castShadow = true; sheet.receiveShadow = true; sheet.userData.flat = false;
+    sheet.castShadow = true; sheet.receiveShadow = false; sheet.userData.flat = false;   // (comment 15) no wedges of its own shadow
     const o = new THREE.Group(); o.add(DS.named(COL.softShadow(W, D, { alpha: .45, blur: 5, off: 6, y: .1 }), 'hud-note-shadow')); o.add(DS.named(sheet, 'hud-note'));
     // the pushpin: white plastic, a little tilted, its needle in the paper
     const pm = new THREE.MeshStandardMaterial({ color: '#efebe3', roughness: .42, metalness: 0 }), pin = new THREE.Group();
-    const part = (geo, y) => { const mm = new THREE.Mesh(geo, pm); mm.position.y = y; mm.castShadow = true; pin.add(mm); };
-    part(new THREE.CylinderGeometry(7, 7.4, 4.5, 28), 14); part(new THREE.CylinderGeometry(2.6, 3.2, 8, 20), 8); part(new THREE.CylinderGeometry(5.4, 5.8, 2.2, 24), 3.4);
-    const needle = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, 3, 8), new THREE.MeshStandardMaterial({ color: '#9a9a9e', metalness: .8, roughness: .3 })); needle.position.y = 1.5; pin.add(needle);
-    const pz = -D / 2 + 13; pin.position.set(W * .05, bend(W * .05, pz) + .6, pz); pin.rotation.set(.12, 0, -.2); pin.scale.setScalar(1.35); o.add(DS.named(pin, 'hud-pin'));
-    o.add(DS.named(COL.softShadow(20, 14, { round: 1, alpha: .62, blur: 3, off: 9, at: [W * .05, pz], bend: (x, z) => bend(x, z) + .75 }), 'hud-pin-shadow'));
+    const prof = [[0, 0], [1.1, 0], [1.1, 3.2], [5.6, 3.6], [6.2, 4.6], [5.4, 5.6], [3.0, 6.6], [2.3, 9], [2.2, 13], [2.9, 15.4], [6.6, 16.6], [7.4, 17.6], [7.4, 19], [6.4, 19.9], [0, 20.2]].map(([r, y]) => new THREE.Vector2(r, y));
+    const head = new THREE.Mesh(new THREE.LatheGeometry(prof, 36), pm); head.castShadow = true; pin.add(head);
+    const needle = new THREE.Mesh(new THREE.CylinderGeometry(.55, .3, 4, 8), new THREE.MeshStandardMaterial({ color: '#9a9a9e', metalness: .8, roughness: .3 })); needle.position.y = 1; pin.add(needle);
+    const pz = -D / 2 + 13; pin.position.set(W * .05, bend(W * .05, pz) + 1.8, pz); pin.rotation.set(.3, 0, -.34); pin.scale.setScalar(1.25); o.add(DS.named(pin, 'hud-pin'));
+    o.add(DS.named(COL.softShadow(30, 15, { round: 1, alpha: .6, blur: 3.4, off: 15, at: [W * .05, pz], bend: (x, z) => bend(x, z) + 1.95 }), 'hud-pin-shadow'));
     // the status dot: a small clay sphere on the paper beside HEALTHY
     let ball = null; const si = kinds.indexOf('state');
-    if (si >= 0) { const bm = COL.press(DS.mat('#8fa385').clone(), .4); bm.roughness = .85; const r = px * .42; ball = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), bm); ball.castShadow = true; const cx = x0 + px * .4 - W / 2, cz = 20 + step * (si + .5) - D / 2; ball.position.set(cx, bend(cx, cz) + .6 + r * .85, cz); o.add(DS.named(ball, 'hud-dot')); o.add(DS.named(COL.softShadow(r * 2.3, r * 1.7, { round: 1, alpha: .75, off: r * .95, blur: r * .42, at: [cx, cz], bend: (x, z) => bend(x, z) + .75 }), 'hud-dot-shadow')); }
+    if (si >= 0) { const bm = COL.press(DS.mat('#8fa385').clone(), .4); bm.roughness = .85; const r = px * .42; ball = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), bm); ball.castShadow = true; const cx = x0 + px * .4 - W / 2, cz = 20 + step * (si + .5) - D / 2; ball.position.set(cx, bend(cx, cz) + 1.8 + r * .85, cz); o.add(DS.named(ball, 'hud-dot')); o.add(DS.named(COL.softShadow(r * 2.3, r * 1.7, { round: 1, alpha: .75, off: r * .95, blur: r * .42, at: [cx, cz], bend: (x, z) => bend(x, z) + 1.95 }), 'hud-dot-shadow')); }
     o.userData.k = { print: sheet, ball, desk: true };
     return o;
   }

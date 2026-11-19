@@ -25,8 +25,8 @@ export const TYPES = {
   },
   block: {
     about: 'A sand-coloured clay block: abstract matte clay, a soft bevel (the style frames\' blocks). The app\'s one server once it is named.', size: [150, 150],
-    params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s sand'), label: text('', 'engraved name'), icon: text('', 'engraved icon'), logo: text('', 'engraved logo asset'), model: text('', 'a Blender GLB to play instead'), modelW: num(160, 'the GLB\'s built width mm') },
-    channels: { glow: num(0, 'a warm light from inside, 0 → 1'), dim: num(0, 'switched off (greige), 0 → 1') },
+    params: { w: num(150, 'mm'), h: num(150, 'mm'), d: num(150, 'mm'), color: text('', 'default the look\'s sand'), label: text('', 'engraved name'), icon: text('', 'engraved icon'), logo: text('', 'engraved logo asset'), logoCol: text('', 'the raised logo in one colour'), dir: list([], '[x, z] the way it is swept, in its own space (for smear)'), model: text('', 'a Blender GLB to play instead'), modelW: num(160, 'the GLB\'s built width mm') },
+    channels: { glow: num(0, 'a warm light from inside, 0 → 1'), dim: num(0, 'switched off (greige), 0 → 1'), squash: num(0, 'pressed flat (+) or stretched tall (−) about its foot'), smear: num(0, 'ghosts trailing along params.dir, 0 → 1') },
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],

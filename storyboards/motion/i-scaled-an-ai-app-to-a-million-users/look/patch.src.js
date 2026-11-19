@@ -501,6 +501,8 @@ COL.handmade = (geo, size, o = {}) => {
 // (one tile per 120 mm, as the Blender pieces' box projection), so finger marks are the same size on every piece
 COL.PRESS_MM = 120;
 COL.press = (mat, strength = .8) => {
+  // (the creator: "less reflective, closer to pottery clay") dry fired clay: fully rough, almost no room reflection
+  mat.roughness = .98; mat.metalness = 0; mat.envMapIntensity = .22; if ('specularIntensity' in mat) mat.specularIntensity = .08;
   MODELS.texture('/scenes/models/ai-clay-press.png').then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; mat.normalMap = t; mat.normalScale.set(strength, strength); mat.needsUpdate = true; });
   return mat;
 };
@@ -567,7 +569,8 @@ COL.paperSheet = (w, d, col, o = {}) => {
     const c = cv.getContext('2d'); c.scale(k, k); c.fillStyle = '#fff'; c.fillRect(0, 0, w, d); o.cut(c, w, d);
     const a = new THREE.CanvasTexture(cv); a.colorSpace = THREE.NoColorSpace; m.alphaMap = a; m.alphaTest = .5;
   }
-  const mesh = new THREE.Mesh(g, m); mesh.position.set(ox, 0, oz); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+  // (comment 15, "artifact") a bent sheet took hard wedges of its own shadow: it takes none (contact shadows stand in)
+  const mesh = new THREE.Mesh(g, m); mesh.position.set(ox, 0, oz); mesh.castShadow = true; mesh.receiveShadow = false; return mesh;
 };
 // (the creator, 2026-11-19: "make sure everything casts shadows, even the smallest object like the red sphere") the
 // soft key washes out what is smaller than its penumbra: a contact shadow laid under small and thin pieces. A soft
@@ -583,7 +586,7 @@ COL.softShadow = (w, d, o = {}) => {
   const [ox, oz] = o.at ?? [0, 0], bend = o.bend ?? (() => o.y ?? .12), g = new THREE.PlaneGeometry(W, D, o.bend ? Math.max(4, Math.round(W / 8)) : 1, o.bend ? Math.max(3, Math.round(D / 8)) : 1); g.rotateX(-Math.PI / 2);
   const sx = ox + COL.SHADOW_DIR[0] * off, sz = oz + COL.SHADOW_DIR[1] * off, pos = g.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setY(i, bend(pos.getX(i) + sx, pos.getZ(i) + sz));
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
   m.position.set(sx, 0, sz); m.renderOrder = 1; m.userData.flat = true; return m;
 };
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made

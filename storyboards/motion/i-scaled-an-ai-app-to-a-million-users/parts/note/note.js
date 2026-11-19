@@ -62,15 +62,16 @@ function build(p) {
   // sheet; red, turning sage by channel ok
   if (p.under) {
     const lw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font }))), ty = arrow ? TD / 2 : D / 2, yy = ty + (lines.length - 1) / 2 * px * 1.25 + px * .62;
-    const r = px * .24, cx = W / 2 + lw / 2 + px * .3 + px * .45, cy = yy - px * .1;
+    const r = px * .24, lx0 = W / 2 - lw / 2 - px * .3, lx1 = W / 2 + lw / 2 + px * .3, cx = lx1 + r * .5, cy = yy - px * .02;
     const mat = COL.press(DS.mat('#a8503c').clone(), .5); mat.roughness = .85; mat.emissive = new THREE.Color('#a8503c'); mat.emissiveIntensity = .08;
     const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), mat); ball.castShadow = true; ball.receiveShadow = true;
     ball.position.set(cx - W / 2, r * .85, cy - D / 2); ball.visible = false;
-    pv.add(DS.named(ball, 'status-dot')); o.userData.k.ball = ball;
+    pv.add(DS.named(ball, 'status-dot')); o.userData.k.ball = ball; o.userData.k.roll = { x0: lx0 - W / 2, x1: cx - W / 2, r };
     const sh = COL.softShadow(r * 2.3, r * 1.7, { round: 1, alpha: .78, off: r * .95, blur: r * .42, at: [cx - W / 2, cy - D / 2], y: .1 }); sh.visible = false; pv.add(DS.named(sh, 'status-dot-shadow')); o.userData.k.ballShadow = sh;
   }
   return o;
 }
 function update(o, p, ch) {
-  const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); b.visible = u > .97; if (o.userData.k.ballShadow) o.userData.k.ballShadow.visible = u > .97; const s = Math.min(1, Math.max(.001, (u - .97) / .03)); b.scale.setScalar(s); const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
+  const b = o.userData.k.ball; if (b) { const u = DS.clamp01(ch.under ?? 0), k = DS.clamp01(ch.ok ?? 0); // (comment 17) the ball rolls along the paper and the red line is its trail: it ends on the line's end
+    const rl = o.userData.k.roll, sh = o.userData.k.ballShadow, bx = rl.x0 + (rl.x1 - rl.x0) * u; b.visible = u > 0; b.position.x = bx; b.rotation.z = -(bx - rl.x0) / rl.r; const s = Math.min(1, Math.max(.001, u / .06)); b.scale.setScalar(s); if (sh) { sh.visible = u > 0; sh.position.x += bx - (sh.userData.bx ?? rl.x1); sh.userData.bx = bx; } const c = new THREE.Color('#a8503c').lerp(new THREE.Color('#8fa385'), k); b.material.color.copy(c); b.material.emissive.copy(c); }
   DS.reprint(o.userData.k.print, { typed: Math.round(DS.clamp01(ch.typed ?? 1) * 20) / 20, under: Math.round(DS.clamp01(ch.under ?? 0) * 20) / 20, ok: Math.round(DS.clamp01(ch.ok ?? 0) * 20) / 20 }); }

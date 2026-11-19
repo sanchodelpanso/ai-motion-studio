@@ -25,35 +25,37 @@ export function build(X, { LG }) {
   const R0 = rng(5), rectPts = (w, d, n = 7) => { const c = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2], [-w / 2, -d / 2]], pts = []; for (let s = 0; s < 4; s++) for (let i = 0; i < n; i++) { const f = i / n, [a, b] = [c[s], c[s + 1]]; pts.push([+(a[0] + (b[0] - a[0]) * f + (i ? (R0() - .5) * 1.6 : 0)).toFixed(1), +(a[1] + (b[1] - a[1]) * f + (i ? (R0() - .5) * 1.6 : 0)).toFixed(1)]); } pts.push(c[4]); return pts; };
   const out = (id, ch, t0, t1, from = 1) => { key(id, ch, t0, from); key(id, ch, t1, 0, 'eio'); };
 
-  // ── beat 1: the sweep. Every tile flies off away from the card, nearest first; the tangle's arrows wipe ──
+  // ── beat 1: the sweep (the creator's comment 23: "wiped out a bit later, when the camera has zoomed out, so we see
+  // the effect like on the ref, ideally with motion blur … with the core rules of animation"). The camera pulls back
+  // over the whole tangle first; then every tile winds up a little toward the card (anticipation) and is thrown off
+  // away from it, accelerating, ghosts trailing behind it (the blocks' smear), nearest first; the arrows wipe ──
+  const tS = +(tDont + .8).toFixed(3);
   const tiles = X.I.filter(n => n.id.startsWith('tile-'));
   for (const n of tiles) {
     const fx = n.at.x, fz = n.at.z, d = Math.hypot(fx - LG.x, fz - LG.z) || 1, ux = (fx - LG.x) / d, uz = (fz - LG.z) / d;
-    const s = +(tDont + .05 + d / 900 * .35).toFixed(3);
-    key(n.id, 'at.x', s, fx); key(n.id, 'at.x', s + .55, +(fx + ux * 2600).toFixed(1), 'ein');
-    key(n.id, 'at.z', s, fz); key(n.id, 'at.z', s + .55, +(fz + uz * 2600).toFixed(1), 'ein');
-    key(n.id, 'at.rot', s, n.at.rot ?? 0); key(n.id, 'at.rot', s + .55, +((n.at.rot ?? 0) + (ux > 0 ? -.9 : .9)).toFixed(3), 'ein');
-    key(n.id, 'at.a', s + .56, 1); key(n.id, 'at.a', s + .57, 0);
+    const s = +(tS + d / 900 * .32).toFixed(3), back = 16;
+    key(n.id, 'at.x', s, fx); key(n.id, 'at.x', s + .16, +(fx - ux * back).toFixed(1), 'eout'); key(n.id, 'at.x', s + .7, +(fx + ux * 2700).toFixed(1), 'ein');
+    key(n.id, 'at.z', s, fz); key(n.id, 'at.z', s + .16, +(fz - uz * back).toFixed(1), 'eout'); key(n.id, 'at.z', s + .7, +(fz + uz * 2700).toFixed(1), 'ein');
+    key(n.id, 'squash', s, 0); key(n.id, 'squash', s + .16, .1, 'eout'); key(n.id, 'squash', s + .3, -.06, 'eio'); key(n.id, 'squash', s + .5, 0);
+    key(n.id, 'smear', 0, 0); key(n.id, 'smear', s + .2, 0); key(n.id, 'smear', s + .42, 1, 'ein');
+    key(n.id, 'at.a', s + .71, 1); key(n.id, 'at.a', s + .72, 0);
   }
-  for (const n of X.I.filter(n => n.type === 'ink' && /^(to|link)-/.test(n.id))) out(n.id, 'draw', tDont, tDont + .25);
-  for (const n of X.I.filter(n => n.id.startsWith('n-q'))) out(n.id, 'typed', tDont, tDont + .2);
+  for (const n of X.I.filter(n => n.type === 'ink' && /^(to|link)-/.test(n.id))) out(n.id, 'draw', tS - .1, tS + .2);
+  for (const n of X.I.filter(n => n.id.startsWith('n-q'))) out(n.id, 'typed', tS - .1, tS + .1);
   // ink arrows pushing outward from the card while the tiles go (the picture's first frame)
   [[-1, -.55], [-1, .05], [-.8, .7], [1, -.55], [1, .1]].forEach(([ux, uz], i) => {
-    const l = Math.hypot(ux, uz), a = [ux / l * 170, uz / l * 130], b = [ux / l * 380, uz / l * 300];
-    const id = ink(`sweep-${i}`, 'An ink arrow pushing outward from the card: the clutter swept away.', [a, [(a[0] + b[0]) / 2 + uz * 20, (a[1] + b[1]) / 2 - ux * 20], b], tDont + .08 + i * .04, .3, { w: 2.8 });
-    out(id, 'draw', tDont + 1.0, tDont + 1.3);
+    const l = Math.hypot(ux, uz), a = [ux / l * 300, uz / l * 215], b = [ux / l * 560, uz / l * 420];
+    const id = ink(`sweep-${i}`, 'An ink arrow pushing outward from the card: the clutter swept away.', [a, [(a[0] + b[0]) / 2 + uz * 26, (a[1] + b[1]) / 2 - ux * 26], b], tS + .12 + i * .04, .3, { w: 3 });
+    out(id, 'draw', tS + 1.0, tS + 1.3);
   });
-  // the card: its ring wiped, shrinking to the top middle
-  const CZ = -360;
-  key('login', 'ring', tDont, 1); key('login', 'ring', tDont + .31, 0, 'eio');
-  // (the creator's comment: "moves up too early") it stays while the tiles go, then moves up
-  const tM0 = +(tDont + 1.0).toFixed(3), tM1 = +(tDont + 1.9).toFixed(3);
+  // the card stays, large, while the tiles go; then it shrinks to the top middle
+  const CZ = -360, tM0 = +(tS + 1.15).toFixed(3), tM1 = +(tS + 2.0).toFixed(3);
   key('login', 'at.sc', tM0, 3); key('login', 'at.sc', tM1, 1.5, 'eio');
   key('login', 'at.y', tM0, 70); key('login', 'at.y', tM1, 1, 'eio');
   key('login', 'at.z', tM0, LG.z); key('login', 'at.z', tM1, CZ, 'eio');
   key('login', 'at.x', tDont, LG.x); key('login', 'at.rot', tDont, 0);
-  // ── the camera: back from the card to the whole sheet as the tiles go, a slow push, still moving at the cut ──
-  cam(tDont, front(0, 60, 0, 1400, 66)); cam(tDont + .9, front(0, 40, 0, 2000, 60), 'eio'); cam(tM1 + .2, front(0, 0, -90, 1950, 44), 'eio'); cam(tStop - .2, front(0, 0, -70, 1880, 44));
+  // ── the camera: back over the whole tangle before the sweep, then down to the open sheet, a slow push to the cut ──
+  cam(tDont, front(0, 60, 0, 1400, 66)); cam(tS - .05, front(0, 0, 60, 3000, 68), 'eio'); cam(tM0, front(0, 0, 50, 2900, 66)); cam(tM1 + .2, front(0, 0, -90, 1950, 44), 'eio'); cam(tStop - .2, front(0, 0, -70, 1880, 44));
   cam(tStop + .9, front(0, 0, 10, 2120, 44), 'eio'); cam(34.0, front(0, 0, 20, 2040, 44)); cam(L, front(0, 20, 30, 1900, 42), 'eio');
 
   // ── beat 2, the open workspace: one pencil rectangle on the clear paper; the pinned card ──
@@ -62,7 +64,7 @@ export function build(X, { LG }) {
   const mid = ink('workspace-mid', 'A dashed pencil line down the rectangle\'s middle.', [[0, RZ - 105], [1, RZ], [0, RZ + 105]], tM1 + .4, .4, { w: 1.4, col: '#8b847a', head: 0, dash: [6, 8] });
   out(rect, 'draw', tBack + .4, tBack + .8); out(mid, 'draw', tBack + .2, tBack + .5);
   // (the creator's comment) the note lies on the paper at the top right, bent, pinned; typed in as the card goes up
-  const HX = 560, HZ = -300;
+  const HX = 470, HZ = -300;
   node({ id: 'hud2', type: 'hud', about: 'A paper note pinned on the desk: USERS: 1, LATENCY: 35ms, a sage clay dot HEALTHY.', at: { x: HX, y: 0, z: HZ, rot: deg(-4), a: 0 }, params: { desk: 1, lines: ['users', 'latency', 'state'], w: 270, d: 140, px: 10.5 } });
   key('hud2', 'at.a', 0, 0); key('hud2', 'at.a', tM1 - .01, 0); key('hud2', 'at.a', tM1, 1);
   key('hud2', 'at.z', 0, HZ - 900); key('hud2', 'at.z', tM1, HZ - 900); key('hud2', 'at.z', tM1 + .5, HZ, 'eout');
@@ -77,7 +79,7 @@ export function build(X, { LG }) {
     const x = COLS[i], t0 = +(tBack + i * .25).toFixed(3), tag = `fail-${k}`;
     node({ id: tag, type: 'note', about: `A failure written in marker and underlined in red: ${text.replace('\n', ' ')}.`, at: { x, y: 0, z: TZ }, params: { text, font: 'pen', px: 52, w: 330, under: '#c7432e', stand: 0 } });   // (the creator: on the paper; labels in the hand's capitals, as the DB MELTED picture)
     key(tag, 'typed', 0, 0); key(tag, 'typed', t0, 0); key(tag, 'typed', t0 + .4, 1);
-    key(tag, 'under', 0, 0); key(tag, 'under', t0 + .35, 0); key(tag, 'under', t0 + .7, 1, 'eio');
+    key(tag, 'under', 0, 0); key(tag, 'under', t0 + .35, 0); key(tag, 'under', t0 + 1.05, 1, 'eio');   // the ball rolls, the line is its trail
     const sq = ink(`square-${k}`, 'A dotted square under the failure: where its tool will land.', rectPts(210, 180, 8), t0 + .5, .5, { x, z: SZ, w: 2.2, col: '#6f685f', head: 0, dash: [2.5, 8] });
     // ── beat 4: the tool drops into its square; an arrow from the failure to it; the dot turns sage ──
     const td = +(tStop + i * .25).toFixed(3), id = `tool-${k}`;
@@ -94,7 +96,7 @@ export function build(X, { LG }) {
   });
   // +47 MORE in marker under the row, short ink rays either side
   const tM = +(tStop + 1.2).toFixed(3);
-  node({ id: 'more', type: 'note', about: '+47 MORE: the rest of the roadmap\'s tools, each built for its own failure.', at: { x: 0, y: 0, z: 360 }, params: { text: '+47 MORE', font: 'pen', px: 64, w: 460 } });
+  node({ id: 'more', type: 'note', about: '+47 MORE: the rest of the roadmap\'s tools, each built for its own failure.', at: { x: 0, y: 0, z: 360 }, params: { text: '+47 MORE', font: 'pen', px: 78, w: 520, stand: 0 } });   // (the creator: on the paper, not facing the camera)
   key('more', 'typed', 0, 0); key('more', 'typed', tM, 0); key('more', 'typed', tM + .5, 1); out('more', 'typed', 34.2, 34.45);
   [-1, 1].forEach(sd => [-.35, 0, .35].forEach((a, j) => {
     // short dashes fanning out beside the words, each its own stroke (never meeting in a point)
