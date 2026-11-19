@@ -18,12 +18,14 @@ DS.T.color.coral['500'] = DS.T.color.coral['600'];
 // a black memory board for the kit (2026-11-17: two bare black sticks, their chips showing)
 DS.T.role.boardBlack = { color: '#34363b', material: DS.T.role.boardMemory?.material };
 Object.assign(TUNE, {
-  exposure: 1.0, key: 2.6, keyColor: '#fffaf2',
+  exposure: 1.0, key: 3.0, keyColor: '#fffaf2',
   // the key from the frame's top left (the camera looks straight down, the frame's top is −z): its shadows fall toward
   // the bottom right, short and soft
-  keyYaw: -135, keyPitch: 52, shadowSoft: 9,
-  penumbra: 6, penumbraK: .006, shadowDark: .9,
-  room: .78, roomColor: '#f6efe2', softKey: 1.0, softKeySize: 1.25, softTop: .55, softTopSize: 1.4,
+  // (2026-11-19, the creator's sticks reference) lower and tighter: flat cards 1–3 mm off the paper throw a visible soft
+  // shadow down-right; at pitch 52 with a 14 mm blur their shadows had blurred away
+  keyYaw: -135, keyPitch: 40, shadowSoft: 9,
+  penumbra: 3, penumbraK: .0015, shadowDark: 1,
+  room: .62, roomColor: '#f6efe2', softKey: 1.0, softKeySize: 1.25, softTop: .55, softTopSize: 1.4,
   ao: 0, aoRadius: 5, bloom: .12, bloomRadius: .4, bloomThreshold: 1.4,
   vignette: .22, vignetteColor: '#9a7a52', vignetteX: .36, vignetteY: .64, dof: 0, aperture: .000012, maxBlur: .006, focusK: 1, focusY: 0,
   sat: .96, lift: .02, liftColor: '#6b5238', clarity: .35,
@@ -288,10 +290,38 @@ function __deskFit() {
   s.left = -half; s.right = half; s.top = half; s.bottom = -half; s.near = R * .2; s.far = R * 2; s.updateProjectionMatrix();
   return { half, tg };
 }
+// ── drop shadows for flat pieces (2026-11-19, the creator's sticks reference) ──
+// A card, tag or the black board lies 1–3 mm off the paper: even with a tight key its shadow showed 2–4 px, where the
+// reference's things throw a clear soft one down-right. Each flat piece gets an unseen twin (no colour, no depth: only
+// the shadow maps draw it), a little below its top so it never shades its own face, set DROP.off mm toward where the
+// shadows fall. Its shadow is a real one: soft, under the lamp, on whatever lies beneath; it follows the piece's
+// fade (render3d turns castShadow off under a third) and its turns.
+const __DROP = { names: new Set(['paper', 'tag-card', 'board-card']), off: 8, sink: .35, b: new THREE.Vector3() };
+function __dropShadows(scene) {
+  const add = [];
+  scene.traverse(o => { if (o.isMesh && __DROP.names.has(o.name) && !o.userData.drop && o.parent) add.push(o); });
+  for (const src of add) {
+    const p = new THREE.Mesh(src.geometry, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    p.name = 'drop-proxy'; p.receiveShadow = false; p.frustumCulled = false; p.userData.src = src; p.userData.flat = true;
+    src.userData.drop = p; src.parent.add(p);
+  }
+  const y = TUNE.keyYaw * Math.PI / 180, dx = -Math.sin(y) * __DROP.off, dz = -Math.cos(y) * __DROP.off;
+  scene.traverse(o => {
+    if (o.name !== 'drop-proxy') return;
+    const src = o.userData.src;
+    if (!src || src.parent !== o.parent) { o.visible = false; o.castShadow = false; return; }
+    o.visible = src.visible; o.castShadow = src.castShadow;
+    o.quaternion.copy(src.quaternion); o.scale.copy(src.scale);
+    src.parent.updateWorldMatrix(true, false);
+    const b = __DROP.b.copy(src.position); b.y -= __DROP.sink;
+    src.parent.localToWorld(b); b.x += dx; b.z += dz; src.parent.worldToLocal(b); o.position.copy(b);
+  });
+}
 function __render(renderer, scene, camera) {
   TUNE.fill = 0; TUNE.shadow = 1;
   __fit(camera); const fit = __deskFit(); let half = fit.half, box = fit.tg;
   __wideShadow(scene, camera, half, box);
+  __dropShadows(scene);
   __S.hemi.intensity = 0; __S.fill.intensity = 0;
   renderer.toneMappingExposure = TUNE.exposure;
   // every surface sees the room the way Blender's world lights it (a part's own env setting was the library studio's)
