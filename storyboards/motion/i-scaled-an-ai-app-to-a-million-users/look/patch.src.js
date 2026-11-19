@@ -100,10 +100,10 @@ function __paperRough() {
   x.fillStyle = 'rgb(205,205,205)'; x.fillRect(0, 0, N, N);
   const wrap = (f) => { for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) f(dx, dy); };
   for (let i = 0; i < 70; i++) {
-    const cx = r() * N, cy = r() * N, rad = 40 + r() * 160, v = 205 + (r() - .5) * 100;
+    const cx = r() * N, cy = r() * N, rad = 40 + r() * 160, v = 205 + (r() - .5) * 36;   // blotches barely there: paper is even
     wrap((dx, dy) => { const g = x.createRadialGradient(cx + dx, cy + dy, 0, cx + dx, cy + dy, rad); g.addColorStop(0, `rgba(${v},${v},${v},.55)`); g.addColorStop(1, `rgba(${v},${v},${v},0)`); x.fillStyle = g; x.fillRect(cx + dx - rad, cy + dy - rad, rad * 2, rad * 2); });
   }
-  for (let i = 0; i < 2600; i++) { const v = 140 + r() * 40; x.strokeStyle = `rgba(${v},${v},${v},.6)`; x.lineWidth = .5 + r() * .7; x.beginPath(); const a = r() * N, b = r() * N, t = r() * 6.283, L = 3 + r() * 12; x.moveTo(a, b); x.lineTo(a + Math.cos(t) * L, b + Math.sin(t) * L); x.stroke(); }
+  // (the creator: the fibre strokes "do not look like paper") no glossier strokes: an even fine speckle only
   for (let i = 0; i < 14000; i++) { const v = 180 + r() * 75; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(r() * N, r() * N, 1, 1); }
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; return t;
 }
@@ -139,9 +139,11 @@ function setup(scene, renderer) {
   // roughness map (sheen that varies with the fibres and soft blotches, read in wide shots too) and, once it loads, the
   // pieces' paper normal map (make_paper.py), its tiles 220 mm here so the tooth still reads in a wide shot, in place of the canvas bump (three.js uses one or the other)
   const dm = new THREE.MeshStandardMaterial({ map: grid, vertexColors: true, roughness: 1, roughnessMap: rough, metalness: 0, bumpMap: grain, bumpScale: .55, envMapIntensity: .9 });
-  MODELS.texture('/scenes/models/ai-paper-normal.png').then(t0 => {
-    const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(DESK.w / 220, DESK.d / 220); t.needsUpdate = true;
-    dm.normalMap = t; dm.normalScale.set(3, 3); dm.bumpMap = null; dm.needsUpdate = true;
+  MODELS.texture('/scenes/models/ai-paper-tooth.png').then(t0 => {
+    const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; // (the creator's two pictures: fibre strokes "do not look like paper"; paper is a fine even pebbly tooth) the tooth
+    // only (make_paper.py), its tile 200 mm here so its grains are a pixel or two in a wide shot, gentle
+    t.repeat.set(DESK.w / 200, DESK.d / 200); t.needsUpdate = true;
+    dm.normalMap = t; dm.normalScale.set(2.2, 2.2); dm.bumpMap = null; dm.needsUpdate = true;
   });
   const desk = __S.desk = new THREE.Mesh(g, dm); desk.receiveShadow = true; desk.userData.flat = true; desk.name = 'desk'; desk.position.y = -.05;
   scene.add(desk);
@@ -545,7 +547,7 @@ COL.paperMat = (col, o = {}) => {
   const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(col), roughness: o.rough ?? .93, metalness: 0, envMapIntensity: .55 });
   if (o.emissive) { m.emissive = new THREE.Color(col); m.emissiveIntensity = o.emissive; }
   const rep = o.repeat ?? [1 / COL.PAPER_MM, 1 / COL.PAPER_MM], s = o.normal ?? .3;
-  MODELS.texture('/scenes/models/ai-paper-normal.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(rep[0], rep[1]); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(s, s); m.needsUpdate = true; });
+  MODELS.texture('/scenes/models/ai-paper-tooth.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(rep[0], rep[1]); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(s, s); m.needsUpdate = true; });
   return m;
 };
 // a shade of a paper colour for its cut edges

@@ -76,7 +76,7 @@ function build(p) {
     const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, bend(pos.getX(i), pos.getZ(i)) + 1.8);
     g.computeVertexNormals(); sheet.geometry = g; sheet.position.y = 0;
     const m = sheet.material; m.transparent = false; m.depthWrite = true; m.polygonOffset = false; m.side = THREE.DoubleSide;
-    MODELS.texture('/scenes/models/ai-paper-normal.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(W / COL.PAPER_MM, D / COL.PAPER_MM); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(.35, .35); m.needsUpdate = true; });
+    MODELS.texture('/scenes/models/ai-paper-tooth.png').then(t0 => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.repeat.set(W / COL.PAPER_MM, D / COL.PAPER_MM); t.needsUpdate = true; m.normalMap = t; m.normalScale.set(.35, .35); m.needsUpdate = true; });
     sheet.castShadow = true; sheet.receiveShadow = false; sheet.userData.flat = false;   // (comment 15) no wedges of its own shadow
     const o = new THREE.Group(); o.add(DS.named(COL.softShadow(W, D, { alpha: .45, blur: 5, off: 6, y: .1 }), 'hud-note-shadow')); o.add(DS.named(sheet, 'hud-note'));
     // the pushpin: white plastic, a little tilted, its needle in the paper. Channel pin (0 → 1): it comes down from
