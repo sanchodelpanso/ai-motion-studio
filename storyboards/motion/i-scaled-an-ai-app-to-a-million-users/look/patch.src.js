@@ -608,6 +608,15 @@ COL.softShadow = (w, d, o = {}) => {
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
   m.position.set(sx, 0, sz); m.renderOrder = 1; m.userData.flat = true; return m;
 };
+// the ink ribbon's edge (parts/ink): alpha across its width, full over the stroke in its middle and feathered to
+// nothing at its two edges; one small texture shared by every arrow (mipmapped, so a thin far line softens, not steps)
+COL.inkEdge = () => {
+  if (COL.__inkEdge) return COL.__inkEdge;
+  const N = 64, cv = document.createElement('canvas'); cv.width = N; cv.height = 4; const c = cv.getContext('2d'), g = c.createLinearGradient(0, 0, N, 0);
+  for (const [t, a] of [[0, 0], [.2, 0], [.3, .55], [.36, 1], [.64, 1], [.7, .55], [.8, 0], [1, 0]]) g.addColorStop(t, `rgb(${Math.round(a * 255)},${Math.round(a * 255)},${Math.round(a * 255)})`);
+  c.fillStyle = g; c.fillRect(0, 0, N, 4);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8; return (COL.__inkEdge = t);
+};
 // a rounded box, dense enough to press: w × h × d (mm), its base on y = 0, every edge rounded by r, then hand-made
 COL.clayBox = (w, h, d, r, o = {}) => {
   const n = o.seg ?? 22, g = new THREE.BoxGeometry(w, h, d, n, Math.max(6, Math.round(n * h / Math.max(w, d))), n), p = g.attributes.position;

@@ -74,7 +74,7 @@
  "span": ["friday-night","the-brain","long-memory"],
  "made": {
   "by": "hand",
-  "at": 1795129049878,
+  "at": 1795129458968,
   "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, the creator's target frame THREE THINGS): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots on \"three\" with the API server, Postgres and the S3 bucket landing on them, names by hand, the phone's dashed arrow and teal arcs, the stage note. Scene 5 (scripts/ai-app/the-brain.mjs, plan v2): the cube drops as BACKEND FRAMEWORK, four framework cards, the glow on \"brain\", GENERATE and the photo riding out (HTTP REQUEST), VALIDATE PHOTO / CALL AI MODEL / SEND BACK on their words, the photo to the AI MODEL block and back CYBERPUNK NOIR, home to the phone. Scene 6 (scripts/ai-app/long-memory.mjs, plan v2): RELATIONAL DATABASE, the POSTGRESQL cylinder, SHORT-TERM MEMORY lost on RESTART (RAM evaporates), the same lines kept and returned from Postgres on \"long-term\", tables out of the lid on their words (photo_url outlined)."
  }
 }

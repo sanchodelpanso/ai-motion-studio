@@ -183,6 +183,8 @@ cards and tickets. It does not apply to words written straight on the desk (mark
   the classic stacked layers).
 - **Clay is dry pottery clay:** fully rough, almost no reflection.
 - **Lines never pass under a clay piece:** arrows are routed round every footprint, or left out.
+- **Arrows are soft graphite, never pure black**, a little see-through, with feathered edges (no stair-steps), and
+  they wander: through the gaps between pieces, with a loop here and there (the creator's second tangle picture).
 - **Arrows are drawn while the voice names what they join**, not all at once.
 - **Words lie on the paper** (hand notes, tags, +47 MORE), never turned to face the camera.
 

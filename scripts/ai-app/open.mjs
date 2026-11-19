@@ -88,29 +88,66 @@ export function build(X) {
   // clears them all is taken, an arrow with none is left out. They are drawn from "Spring Boot" to "Prometheus": a
   // named tool's arrow on its own word, the rest spread between.
   const bez = (a, m, b, n = 12) => { const c = [2 * m[0] - (a[0] + b[0]) / 2, 2 * m[1] - (a[1] + b[1]) / 2]; return Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * v * u * c[0] + u * u * b[0], v * v * a[1] + 2 * v * u * c[1] + u * u * b[1]]; }); };
-  const clear = (pts, skip, card) => pts.every(([x, z], i) => spots.every(q => skip.includes(q) || Math.hypot(q.x - x, q.z - z) > 70) && (card || i > pts.length - 3 || !(Math.abs(x) < 136 && Math.abs(z) < 100)));
+  // a tile's footprint is its own turned square (a named tool's a little larger: it grows when it lifts), with a margin
+  const FOOT = spots.map(q => { const th = q.rot * Math.PI / 180; return { q, c: Math.cos(th), s: Math.sin(th), h: (NAMED.some(n => n[0] === q.k) ? 62 : 52.5) + 9 }; });
+  const clear = (pts, skip, card) => pts.every(([x, z], i) => FOOT.every(f => { if (skip.includes(f.q)) return true; const dx = x - f.q.x, dz = z - f.q.z; return Math.max(Math.abs(dx * f.c - dz * f.s), Math.abs(dx * f.s + dz * f.c)) > f.h; }) && (card || i > pts.length - 3 || !(Math.abs(x) < 136 && Math.abs(z) < 100)));
+  // (2026-11-20, the creator's second picture: "arrows should do more loops") an arrow wanders: through one or two of
+  // the free places between the tiles (the corners where four tiles' gaps meet), set off to a side of the straight
+  // way, and at some of them it curls once round a small loop before going on; a smooth curve through those points,
+  // still checked against every tile's footprint and the card. A plain bend is the fallback.
+  const NODES = []; for (let j = 0; j <= 6; j++) for (let i = 0; i <= 9; i++) { const x = -855 + i * 190, z = -385 + j * 170, room = Math.min(...spots.map(q => Math.hypot(q.x - x, q.z - z))); if (room > 96 && !(Math.abs(x) < 215 && Math.abs(z) < 165) && !(z < -400 && Math.abs(x) < 430) && Math.abs(x) < 860 && z < 640) NODES.push([x, z, Math.min(54, room - 72)]); }
+  const smooth = (P, n = 9) => { const out = []; for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t; out.push([0, 1].map(m => .5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t2 + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t3))); } } out.push(P[P.length - 1]); return out; };
+  const wander = (a, b, skip) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L;
+    const near = NODES.map(q => { const t = ((q[0] - a[0]) * ux + (q[1] - a[1]) * uz) / L, off = (q[0] - a[0]) * -uz + (q[1] - a[1]) * ux; return { q, t, off }; }).filter(o => o.t > .12 && o.t < .88 && Math.abs(o.off) < 300);
+    for (let tries = 0; tries < 60 && near.length; tries++) {
+      const n = L > 420 && r() < .55 ? 2 : 1, pick = Array.from({ length: n }, () => near[Math.floor(r() * near.length)]).sort((p, q) => p.t - q.t);
+      if (n === 2 && (pick[0] === pick[1] || pick[1].t - pick[0].t < .2)) continue;
+      const P = [a]; let prev = a, looped = false;
+      for (const w of pick) {
+        const c = w.q;
+        if (!looped && r() < .65) {                     // once round a loop that fills this gap: it comes in along its
+          // own way (a lead-in), turns a little more than once round the gap's middle, and leaves along the tangent
+          const d0 = [c[0] - prev[0], c[1] - prev[1]], dl = Math.hypot(d0[0], d0[1]) || 1, d = [d0[0] / dl, d0[1] / dl], sg = r() > .5 ? 1 : -1, rho = c[2] * (.8 + r() * .2);
+          const p0 = [c[0] - sg * rho * -d[1], c[1] - sg * rho * d[0]], ph = Math.atan2(p0[1] - c[1], p0[0] - c[0]);
+          P.push([p0[0] - d[0] * rho * 1.3, p0[1] - d[1] * rho * 1.3]);
+          // one turn, drawing in a little as it goes (a hand's loop crosses itself once, it does not retrace a ring)
+          const turns = .9 + r() * .12, K = 10; let last = p0, an = ph;
+          for (let k = 0; k <= K; k++) { const f = k / K, rr = rho * (1 - .2 * f); an = ph + sg * f * turns * 6.283; last = [c[0] + Math.cos(an) * rr, c[1] + Math.sin(an) * rr]; P.push(last); }
+          const tg = [-Math.sin(an) * sg, Math.cos(an) * sg]; P.push([last[0] + tg[0] * rho * 1.3, last[1] + tg[1] * rho * 1.3]);
+          looped = true;
+        } else P.push([c[0], c[1]]);
+        prev = c;
+      }
+      P.push(b);
+      const pts = smooth(P);
+      if (clear(pts, skip, false)) return pts;
+    }
+    return null;
+  };
   const route = (a, b, skip, card) => {
+    const w = r() < .75 ? wander(a, b, skip) : null; if (w) return w;
     const dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1, first = r() > .5 ? 1 : -1;
     for (const k of [.1, .2, .32, .45, .6]) for (const sgn of [first, -first]) { const bend = k * sgn, m = [(a[0] + b[0]) / 2 - dz / n * bend * n, (a[1] + b[1]) / 2 + dx / n * bend * n], pts = bez(a, m, b); if (clear(pts, skip, card)) return pts; }
     return null;
   };
-  const arrow = (id, pts, t, dur, o = {}) => { node({ id, type: 'ink', about: o.about ?? 'A thin ink arrow in the tangle.', at: { x: 0, y: 0, z: 0 }, params: { pts: pts.map(q => q.map(v => Math.round(v))), w: o.w ?? 2.2, y: .3 } }); draw(id, 'draw', +t.toFixed(3), dur); };
+  const arrow = (id, pts, t, dur, o = {}) => { node({ id, type: 'ink', about: o.about ?? 'A thin ink arrow in the tangle.', at: { x: 0, y: 0, z: 0 }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: o.w ?? 2.7, y: .3 } }); draw(id, 'draw', +t.toFixed(3), dur); };
   const tA0 = T(A, 'spring') - .2, tA1 = T(A, 'prometheus') + .7, made = [];
   spots.forEach((s) => {
-    if (r() < .35 && !NAMED.some(n => n[0] === s.k)) return;
+    if (r() < .12 && !NAMED.some(n => n[0] === s.k)) return;
     const d = Math.hypot(s.x, s.z), ux = -s.x / d, uz = -s.z / d, a = [s.x + ux * 66, s.z + uz * 66], end = Math.abs(ux) > Math.abs(uz) * 1.43 ? 132 / Math.abs(ux) : 96 / Math.abs(uz);
     const e = Math.min(end, 190), pts = route(a, [-ux * e, -uz * e], [s], false);
     if (pts) made.push({ id: `to-${s.k}`, pts, s, about: `An ink arrow from ${s.k}'s tile into the login card, round every other tile.` });
   });
   const pairs = [];
-  for (let t = 0; pairs.length < 10 && t < 3000; t++) {
+  for (let t = 0; pairs.length < 16 && t < 4000; t++) {
     const s = spots[Math.floor(r() * spots.length)], q = spots[Math.floor(r() * spots.length)], d = Math.hypot(q.x - s.x, q.z - s.z);
     if (s === q || d < 240 || d > 620 || pairs.some(p => p.includes(s) && p.includes(q))) continue;
     const ux = (q.x - s.x) / d, uz = (q.z - s.z) / d, pts = route([s.x + ux * 66, s.z + uz * 66], [q.x - ux * 72, q.z - uz * 72], [s, q], false);
     if (pts) { pairs.push([s, q]); made.push({ id: `link-${pairs.length - 1}`, pts, about: 'An ink arrow from one tool to another, round every other tile.' }); }
   }
   const rest = made.filter(m => !(m.s && NAMED.some(n => n[0] === m.s.k)));
-  made.forEach((m) => { const named = m.s && NAMED.find(n => n[0] === m.s.k), t = named ? T(A, named[1]) - .05 : tA0 + (rest.indexOf(m) + .5) / rest.length * (tA1 - tA0); arrow(m.id, m.pts, t, .55, { about: m.about }); });
+  made.forEach((m) => { const named = m.s && NAMED.find(n => n[0] === m.s.k), t = named ? T(A, named[1]) - .05 : tA0 + (rest.indexOf(m) + .5) / rest.length * (tA1 - tA0); arrow(m.id, m.pts, t, m.pts.length > 30 ? .9 : .6, { about: m.about }); });
   const tSink = T(A, 'sinking');
   // ── hand notes with arrows: "50 logos" on "Fifty", "20 categories" on "Twenty"; question marks on "memorize" ──
   const note = (id, text, x, z, t, o = {}) => {

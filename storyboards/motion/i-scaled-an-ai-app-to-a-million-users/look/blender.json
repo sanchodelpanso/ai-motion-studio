@@ -1,0 +1,99 @@
+{
+  "about": "This board's studio in Blender (scripts/model-trip/blender_take.py reads it), matched to its WebGL look (look/patch.src.js): the desk as one sheet of cream paper lit from the frame's top left (DESK.lit → DESK.shade warmed to what the player shows after its warm key, room and grade: measured 2026-11-20, the same corner falloff), its 40 mm dot grid, the paper normal map (make_paper.py) and a roughness that varies, one soft warm key from the top left (TUNE.keyYaw -135, keyPitch 64) throwing short soft shadows down-right, a warm room filling them as TUNE.shadowDark .72 leaves them, a faint vignette and bloom.",
+  "world": "sunlit",
+  "paper": "#f6f0e2",
+  "paper_rough": 0.9,
+  "grain": 0,
+  "paper_normal": {
+    "path": "scenes/models/ai-paper-normal.png",
+    "tile": 220,
+    "strength": 1.0
+  },
+  "rough_var": [
+    0.6,
+    1.0
+  ],
+  "sheet": {
+    "frame": [
+      2200,
+      1240
+    ],
+    "corner": [
+      -1.25,
+      -1.35,
+      2.6,
+      2.4,
+      0.28,
+      1.05
+    ],
+    "lit": "#f6f0e2",
+    "shade": "#eee8da",
+    "alpha": 0
+  },
+  "dots": {
+    "cell": 40,
+    "r": 1.3,
+    "origin": [
+      0,
+      20
+    ],
+    "ink": "#786e60",
+    "alpha": 0.38
+  },
+  "pale": "#f6f0e2",
+  "key": {
+    "yaw": -135,
+    "pitch": 64,
+    "strength": 3.0,
+    "angle": 15,
+    "color": "#fffaf2"
+  },
+  "room": {
+    "color": "#f6efe2",
+    "strength": 0.7
+  },
+  "softboxes": {
+    "key": [
+      1.0,
+      1.25
+    ],
+    "overhead": [
+      0.55,
+      1.4
+    ],
+    "strip": 0
+  },
+  "exposure": {
+    "cycles": 0,
+    "eevee": 0
+  },
+  "view": "Khronos PBR Neutral",
+  "view_look": "None",
+  "finish": {
+    "bloom": {
+      "strength": 0.12,
+      "threshold": 1.4,
+      "size": 0.4
+    },
+    "vignette": {
+      "strength": 0.07,
+      "color": "#a49d92",
+      "size": 1.0,
+      "x": 0.36,
+      "y": 0.64,
+      "blur": 0.22
+    }
+  },
+  "tune": {
+    "key": 3,
+    "keyYaw": -135,
+    "keyPitch": 64,
+    "keyColor": "#fffaf2",
+    "penumbra": 8,
+    "room": 0.7,
+    "exposure": 1,
+    "vignette": 0.07,
+    "bloom": 0.12
+  },
+  "tune_about": "The look's knobs this studio was matched to (2026-11-20): blender_take.py carries the key's direction and colour as the board has them now, and scales strengths, softness, room, exposure and the finish by how far each knob has moved from these."
+}
