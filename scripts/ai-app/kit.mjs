@@ -1,0 +1,98 @@
+// I Scaled an AI App From 1 to 1,000,000 Users: what every take shares (docs/ai-app-million-users-plan.md). The parts'
+// definitions (their code is in storyboards/motion/<board>/parts/), the tools and their real logos, the voice's words
+// on a take's clock, the node and key helpers, and the writer. The look is the board's own look/patch.src.js (written
+// while staging scene 1, 2026-11-19: no look step before staging). scripts/ai-app/<chapter>.mjs build on it.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+
+export const BOARD = 'i-scaled-an-ai-app-to-a-million-users';
+const num = (d, about) => ({ kind: 'number', default: d, about }), list = (d, about) => ({ kind: 'list', default: d, about }), text = (d, about) => ({ kind: 'text', default: d, about });
+export const TYPES = {
+  toolcard: {
+    about: 'A tool\'s card: a small cream paper card, the tool\'s real logo and its name typed under it (or a pencil sketch, e.g. a login form).', size: [120, 84],
+    params: { logo: text('', 'the logo asset'), name: text('', 'typed under the logo'), word: num(0, '1: the logo carries the name already'), sketch: text('', "'login': a pencil login form instead of a logo"), w: num(120, 'mm'), d: num(84, 'mm'), lift: num(.4, 'mm off what it lies on') },
+    channels: { ring: num(0, 'a red marker ring drawn round it, 0 → 1') },
+  },
+  roadmap: {
+    about: 'The backend roadmap: a big generic printed chart, a title block, charcoal category labels, printed lines between them and to their tools, a typed count.', size: [2000, 1125],
+    params: { w: num(2000, 'mm'), d: num(1125, 'mm'), title: text('', 'the title block'), sub: text('', 'under the title'), cats: list([], '[{name, x, z}] mm from the middle'), links: list([], '[{pts: [[x, z], …], dash}] mm from the middle') },
+    channels: { n: num(0, 'tools counted (the count shows once over 0)'), c: num(0, 'categories counted') },
+  },
+};
+
+// the tools on the roadmap and through the video: [key, name, Simple Icons slug or a source, brand colour, category]
+// (logos fetched 2026-11-19: Simple Icons 14.0.0 for the marks; Qdrant from its own repository, Pinecone from its site,
+// AWS copied from the RAM v2 board, where it was found earlier)
+export const CATS = ['LANGUAGES', 'FRAMEWORKS', 'SQL DATABASES', 'NOSQL', 'CACHING', 'MESSAGE QUEUES', 'BACKGROUND JOBS', 'SEARCH', 'VECTOR DATABASES', 'APIS & AUTH',
+  'WEB SERVERS', 'CONTAINERS', 'ORCHESTRATION', 'CLOUD', 'INFRA AS CODE', 'CI/CD', 'VERSION CONTROL', 'MONITORING', 'TRACING', 'OPERATING SYSTEMS'];
+export const TOOLS = [
+  ['python', 'Python', 'python', '3776AB', 0], ['go', 'Go', 'go', '00ADD8', 0], ['node', 'Node.js', 'nodedotjs', '5FA04E', 0], ['java', 'Java', 'openjdk', '000000', 0],
+  ['springboot', 'Spring Boot', 'springboot', '6DB33F', 1], ['fastapi', 'FastAPI', 'fastapi', '009688', 1], ['express', 'Express', 'express', '000000', 1], ['django', 'Django', 'django', '092E20', 1], ['nestjs', 'NestJS', 'nestjs', 'E0234E', 1],
+  ['postgresql', 'PostgreSQL', 'postgresql', '4169E1', 2], ['mysql', 'MySQL', 'mysql', '4479A1', 2], ['sqlite', 'SQLite', 'sqlite', '003B57', 2], ['mariadb', 'MariaDB', 'mariadb', '003545', 2],
+  ['mongodb', 'MongoDB', 'mongodb', '47A248', 3], ['cassandra', 'Cassandra', 'apachecassandra', '1287B1', 3],
+  ['redis', 'Redis', 'redis', 'FF4438', 4],
+  ['kafka', 'Kafka', 'apachekafka', '231F20', 5], ['rabbitmq', 'RabbitMQ', 'rabbitmq', 'FF6600', 5],
+  ['celery', 'Celery', 'celery', '37814A', 6],
+  ['elasticsearch', 'Elasticsearch', 'elasticsearch', '005571', 7],
+  ['qdrant', 'Qdrant', 'url:https://raw.githubusercontent.com/qdrant/qdrant/master/docs/logo.svg', '', 8, 1], ['pinecone', 'Pinecone', 'url:https://www.pinecone.io/images/pinecone-logo.svg', '', 8, 1],
+  ['graphql', 'GraphQL', 'graphql', 'E10098', 9], ['jwt', 'JWT', 'jsonwebtokens', '000000', 9],
+  ['nginx', 'NGINX', 'nginx', '009639', 10], ['traefik', 'Traefik', 'traefikproxy', '24A1C1', 10], ['envoy', 'Envoy', 'envoyproxy', 'AC6199', 10],
+  ['docker', 'Docker', 'docker', '2496ED', 11],
+  ['kubernetes', 'Kubernetes', 'kubernetes', '326CE5', 12], ['helm', 'Helm', 'helm', '0F1689', 12], ['istio', 'Istio', 'istio', '466BB0', 12],
+  ['aws', 'AWS', 'copy:why-ai-is-eating-all-the-worlds-ram-v2:amazon-web-services-logo', '', 13, 1], ['googlecloud', 'Google Cloud', 'googlecloud', '4285F4', 13], ['cloudflare', 'Cloudflare', 'cloudflare', 'F38020', 13],
+  ['terraform', 'Terraform', 'terraform', '844FBA', 14], ['ansible', 'Ansible', 'ansible', 'EE0000', 14],
+  ['githubactions', 'GitHub Actions', 'githubactions', '2088FF', 15], ['gitlab', 'GitLab', 'gitlab', 'FC6D26', 15], ['jenkins', 'Jenkins', 'jenkins', 'D24939', 15], ['argo', 'Argo', 'argo', 'EF7B4D', 15],
+  ['git', 'Git', 'git', 'F05032', 16], ['github', 'GitHub', 'github', '181717', 16],
+  ['prometheus', 'Prometheus', 'prometheus', 'E6522C', 17], ['grafana', 'Grafana', 'grafana', 'F46800', 17], ['datadog', 'Datadog', 'datadog', '632CA6', 17], ['sentry', 'Sentry', 'sentry', '362D59', 17],
+  ['opentelemetry', 'OpenTelemetry', 'opentelemetry', '000000', 18], ['jaeger', 'Jaeger', 'jaeger', '66CFE3', 18],
+  ['linux', 'Linux', 'linux', 'FCC624', 19], ['ubuntu', 'Ubuntu', 'ubuntu', 'E95420', 19],
+].map(([key, name, src, hex, cat, word]) => ({ key, name, src, hex, cat, word: word ?? 0 }));
+// the asset id each logo is kept under on the board
+export const LOGO = (t) => t.src.startsWith('copy:') ? t.src.split(':')[2] : `logo-${t.key}`;
+
+// ── the voice: every spoken word of a scene on the take's clock (VoiceStudio leaves its word times in analysis/; Kokoro
+// leaves .align.json per clip) ──
+export function voiceWords(ROOT, scenes) {
+  const dir = path.join(ROOT, 'renders/voice', BOARD), man = JSON.parse(readFileSync(path.join(dir, 'manifest.json'), 'utf8')), t0 = scenes[0].start, out = {};
+  const ana = existsSync(path.join(dir, 'analysis')) ? readdirSync(path.join(dir, 'analysis')) : [];
+  for (const s of scenes) {
+    const words = out[s.id] = [], off = s.start - t0;
+    for (const c of man.clips.filter(c => c.id.startsWith(`${s.id}__`))) {
+      const f = ana.find(n => n.startsWith(`${c.id}.`));
+      if (!f) throw new Error(`no word times for ${c.id}`);
+      const a = JSON.parse(readFileSync(path.join(dir, 'analysis', f), 'utf8'));
+      // the clip's start is on the board's clock; its scene's own start comes off it
+      for (const w of a.words) words.push({ said: w.text.toLowerCase().replace(/[^a-z0-9'’-]+/g, ''), t: +(c.start - s.start + off + w.start).toFixed(3) });
+    }
+  }
+  return out;
+}
+
+// ── a take's builder: its scenes, words, nodes and keys ──
+export function take({ ROOT, scenes: ids }) {
+  const doc = JSON.parse(readFileSync(path.join(ROOT, 'storyboards', `${BOARD}.json`), 'utf8'));
+  const scenes = ids.map(id => doc.scenes.find(s => s.id === id) ?? (() => { throw new Error(`no scene ${id}`); })());
+  const L = +(scenes.at(-1).end - scenes[0].start).toFixed(3), V = voiceWords(ROOT, scenes);
+  const T = (scene, word, nth = 0) => { let seen = 0; const w = V[scene].find(x => x.said === word && seen++ === nth); if (!w) throw new Error(`"${word}" (${nth}) is not spoken in ${scene}: ${V[scene].map(x => x.said).join(' ')}`); return w.t; };
+  const S0 = id => +(scenes.find(s => s.id === id).start - scenes[0].start).toFixed(3), S1 = id => +(scenes.find(s => s.id === id).end - scenes[0].start).toFixed(3);
+  const I = [], K = new Map(), X = { doc, scenes, L, V, T, S0, S1, I, K };
+  X.node = (o) => { if (I.some(x => x.id === o.id)) throw new Error(`two nodes ${o.id}`); I.push({ params: {}, ...o, at: { x: 0, y: 0, z: 0, a: 1, ...o.at } }); return o.id; };
+  X.key = (id, ch, t, v, e) => { const k = `${id}|${ch}`; if (!K.has(k)) K.set(k, []); K.get(k).push(e ? [t, v, e] : [t, v]); };
+  // a value stepped to new levels at moments ([[t, v], …], each eased over dur)
+  X.steps = (id, ch, list, dur = .5, e = 'eio', v0 = 0) => { if (!K.has(`${id}|${ch}`)) X.key(id, ch, 0, v0); let last = v0; for (const [t, v] of list) { X.key(id, ch, t, last); X.key(id, ch, t + dur, v, e); last = v; } };
+  X.draw = (id, ch, t, dur = .5, from = 0, to = 1) => { if (!K.has(`${id}|${ch}`)) X.key(id, ch, 0, from); X.key(id, ch, t, from); X.key(id, ch, t + dur, to, 'eio'); };
+  return X;
+}
+
+// the tracks: one per node and channel, at moments on the take's clock (normalised to the take)
+export function clipsOf(K, L) {
+  let n = 0;
+  return [...K.entries()].map(([k, pts]) => {
+    const [target, channel] = k.split('|'); pts.sort((a, b) => a[0] - b[0]);
+    if (pts[0][0] > 0) pts.unshift([0, pts[0][1]]);
+    let last = 0;
+    const keys = pts.map(([t, v, e]) => { const f = Math.max(last, Math.min(1, +(t / L).toFixed(6))); last = f; return e ? [f, v, e] : [f, v]; });
+    return { id: `${target}-${channel}-k${++n}`, target, verb: 'keys', channel, keys, start: { at: 0 }, length: L, by: 'hand', moment: 'at-0' };
+  });
+}
+export const finish = (X, notes) => ({ scene: X.scenes[0].id, length: X.L, dim: '3d', transition: { kind: 'cut', length: 0 }, instances: X.I, clips: clipsOf(X.K, X.L), span: X.scenes.map(s => s.id), made: { by: 'hand', at: Date.now(), notes } });

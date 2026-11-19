@@ -1,0 +1,19 @@
+{
+ "$name": "roadmap",
+ "about": "The backend roadmap: a big generic printed chart, a title block, charcoal category labels, printed lines between them and to their tools, a typed count.",
+ "size": [2000,1125],
+ "params": {
+  "w": {"kind":"number","default":2000,"about":"mm"},
+  "d": {"kind":"number","default":1125,"about":"mm"},
+  "title": {"kind":"text","default":"","about":"the title block"},
+  "sub": {"kind":"text","default":"","about":"under the title"},
+  "cats": {"kind":"list","default":[],"about":"[{name, x, z}] mm from the middle"},
+  "links": {"kind":"list","default":[],"about":"[{pts: [[x, z], …], dash}] mm from the middle"}
+ },
+ "channels": {
+  "n": {"kind":"number","default":0,"about":"tools counted (the count shows once over 0)"},
+  "c": {"kind":"number","default":0,"about":"categories counted"}
+ },
+ "code": {"file":"parts/roadmap/roadmap.js"},
+ "made": {"by":"hand","at":1795070339828}
+}

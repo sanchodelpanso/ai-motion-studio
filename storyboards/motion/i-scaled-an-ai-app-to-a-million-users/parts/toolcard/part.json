@@ -1,0 +1,17 @@
+{
+ "$name": "toolcard",
+ "about": "A tool's card: a small cream paper card, the tool's real logo and its name typed under it (or a pencil sketch, e.g. a login form).",
+ "size": [120,84],
+ "params": {
+  "logo": {"kind":"text","default":"","about":"the logo asset"},
+  "name": {"kind":"text","default":"","about":"typed under the logo"},
+  "word": {"kind":"number","default":0,"about":"1: the logo carries the name already"},
+  "sketch": {"kind":"text","default":"","about":"'login': a pencil login form instead of a logo"},
+  "w": {"kind":"number","default":120,"about":"mm"},
+  "d": {"kind":"number","default":84,"about":"mm"},
+  "lift": {"kind":"number","default":0.4,"about":"mm off what it lies on"}
+ },
+ "channels": {"ring":{"kind":"number","default":0,"about":"a red marker ring drawn round it, 0 → 1"}},
+ "code": {"file":"parts/toolcard/toolcard.js"},
+ "made": {"by":"hand","at":1795070339828}
+}

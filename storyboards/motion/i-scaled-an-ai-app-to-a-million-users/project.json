@@ -1,0 +1,14 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {
+  "library": "cream-studio",
+  "version": "v1",
+  "dim": "3d",
+  "system": {"id":"studio","theme":"berlin","fonts":["marker","hand"]}
+ },
+ "components": {"$files":"parts/*/part.json","order":["toolcard","roadmap"]},
+ "sequences": {"$files":"takes/*/take.json","order":["open@desk"]},
+ "play": {"roadmap-wall":"open@desk"},
+ "lookPatch": {"$file":"look/patch.json"}
+}
