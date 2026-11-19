@@ -4,7 +4,7 @@
 // a clipping, its lift and thickness). Channel draw: 0 → 1. The stroke is its own flat mesh (a print's clear quad
 // stood off the wall and the contact shading drew its outline).
 function build(p) {
-  const P = (p.pts && p.pts.length > 1 ? p.pts : [[0, 0], [100, 0]]).map(q => [Number(q[0]), Number(q[1])]), sw = Number(p.w) || 4, hd = p.head === 0 ? 0 : sw * 4.2, y = Number(p.y) || .3;
+  const P = (p.pts && p.pts.length > 1 ? p.pts : [[0, 0], [100, 0]]).map(q => [Number(q[0]), Number(q[1])]), sw = Number(p.w) || 2.4, hd = p.head === 0 ? 0 : Math.max(14, sw * 6), y = Number(p.y) || .3, dash = Array.isArray(p.dash) && p.dash.length === 2 ? p.dash.map(Number) : null;
   // the curve as a fine polyline (Catmull-Rom through the points), with a hand's small wander
   const pts = [], r = DS.rng(DS.seed(JSON.stringify(P)) * 1000);
   for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c2 = P[i + 1], d = P[Math.min(P.length - 1, i + 2)];
@@ -25,17 +25,34 @@ function build(p) {
     g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(v.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3));
     const m = new THREE.Mesh(g, mat); m.userData.flat = true; m.receiveShadow = true; m.renderOrder = 3; return m;
   };
-  const o = new THREE.Group(), stroke = DS.named(ribbon(wob), 'ink'); o.add(stroke);
+  // (style-rules.md) dashed: the curve cut into short dashes, all in one mesh so the draw range still reveals it in order
+  let line = wob;
+  const o = new THREE.Group();
+  let stroke;
+  if (dash) {
+    const segs = []; let cur = [line[0]], acc = 0, on = true;
+    for (let i = 1; i < line.length; i++) { const a = line[i - 1], b = line[i]; let d = Math.hypot(b[0] - a[0], b[1] - a[1]), t0 = 0;
+      while (d - t0 > 0) { const left = (on ? dash[0] : dash[1]) - acc, step = Math.min(left, d - t0); const f = (t0 + step) / d, q = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+        if (on) cur.push(q); acc += step; t0 += step; if (acc >= (on ? dash[0] : dash[1]) - 1e-6) { if (on && cur.length > 1) segs.push(cur); on = !on; acc = 0; cur = [q]; } } }
+    if (on && cur.length > 1) segs.push(cur);
+    const g = new THREE.BufferGeometry(), pos = [], nor = [];
+    for (const sg of segs) { const m = ribbon(sg); const a = m.geometry.attributes.position.array; for (let i = 0; i < a.length; i++) { pos.push(a[i]); nor.push(i % 3 === 1 ? 1 : 0); } }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    stroke = new THREE.Mesh(g, mat); stroke.userData.flat = true; stroke.receiveShadow = true; stroke.renderOrder = 3;
+  } else stroke = ribbon(wob);
+  stroke = DS.named(stroke, 'ink'); o.add(stroke);
   let head = null;
   if (hd) {
     const e = wob[wob.length - 1], b = wob[wob.length - 8] || wob[0], a = Math.atan2(e[1] - b[1], e[0] - b[0]);
     head = new THREE.Group(); head.add(ribbon([[e[0] - Math.cos(a - .55) * hd, e[1] - Math.sin(a - .55) * hd], e]), ribbon([[e[0] - Math.cos(a + .5) * hd * .92, e[1] - Math.sin(a + .5) * hd * .92], e])); o.add(head);
   }
-  o.userData.k = { stroke, head, n: wob.length - 1 };
+  // (style-rules.md, the creator's example) small filled dots at the ends of a connector (params.dots: 1), no head
+  if (p.dots) { const dg = new THREE.CircleGeometry(sw * 1.6, 16).rotateX(-Math.PI / 2); for (const e of [wob[0], wob[wob.length - 1]]) { const m = new THREE.Mesh(dg, mat); m.position.set(e[0], y + .05, e[1]); m.renderOrder = 3; o.add(m); } }
+  o.userData.k = { stroke, head, n: wob.length - 1, total: stroke.geometry.attributes.position.count };
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, d = DS.clamp01(ch.draw ?? 1);
-  k.stroke.visible = d > 0; k.stroke.geometry.setDrawRange(0, 30 + Math.round(k.n * d) * 6);
+  k.stroke.visible = d > 0; k.stroke.geometry.setDrawRange(0, Math.round(k.total * d));
   if (k.head) k.head.visible = d > .92;
 }

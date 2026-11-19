@@ -1,0 +1,9 @@
+{
+ "$name": "bucket",
+ "about": "A concrete bucket (the style frame's OBJECT STORAGE): tapered, open, matte grey; photo prints show inside.",
+ "size": [150,120],
+ "params": {"r":{"kind":"number","default":75,"about":"top radius mm"},"h":{"kind":"number","default":120,"about":"mm"}},
+ "channels": {"fill":{"kind":"number","default":0,"about":"prints inside, 0 → 1"}},
+ "code": {"file":"parts/bucket/bucket.js"},
+ "made": {"by":"hand","at":1795112920154}
+}

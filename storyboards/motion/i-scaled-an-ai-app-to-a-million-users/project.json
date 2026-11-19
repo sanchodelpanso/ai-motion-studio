@@ -5,13 +5,13 @@
   "library": "cream-studio",
   "version": "v1",
   "dim": "3d",
-  "system": {"id":"studio","theme":"berlin","fonts":["marker","hand"]}
+  "system": {"id":"studio","theme":"berlin","fonts":["pen","inter","hand","marker"]}
  },
  "components": {
   "$files": "parts/*/part.json",
-  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard"]
+  "order": ["toolcard","roadmap","searchcard","block","hud","ink","outage","note","phone","sheet","plot","dashline","mark","bead","chipblock","checks","pcard","cylinder","table","memcard","bucket","slab"]
  },
- "sequences": {"$files":"takes/*/take.json","order":["open@desk","launch@desk"]},
+ "sequences": {"$files":"takes/*/take.json","order":["open@desk","launch@desk","style@test"]},
  "play": {
   "roadmap-wall": "open@desk",
   "you-dont": "open@desk",

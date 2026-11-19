@@ -14,8 +14,8 @@ import { BOARD, TYPES, TOOLS, LOGO, take, finish } from './ai-app/kit.mjs';
 
 const API = process.env.API ?? 'http://127.0.0.1:5845', ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIR = path.join(ROOT, 'storyboards/motion'), MY = path.join(DIR, BOARD), OUT = path.join(ROOT, 'renders/ai-app');
-const LOOK = { library: 'cream-studio', version: 'v1', dim: '3d', system: { id: 'studio', theme: 'berlin', fonts: ['marker', 'hand'] } };
-const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']], 'launch@desk': ['launch', ['friday-night', 'the-brain', 'long-memory']] };
+const LOOK = { library: 'cream-studio', version: 'v1', dim: '3d', system: { id: 'studio', theme: 'berlin', fonts: ['pen', 'inter', 'hand', 'marker'] } };
+const TAKES = { 'open@desk': ['open', ['roadmap-wall', 'you-dont', 'vibelens']], 'launch@desk': ['launch', ['friday-night', 'the-brain', 'long-memory']], 'style@test': ['style-test', ['friday-night']] };
 const post = async (url, body, type = 'application/json') => { const r = await fetch(`${API}${url}`, { method: 'POST', headers: { 'content-type': type }, body }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${url}: ${r.status} ${JSON.stringify(j).slice(0, 300)}`); return j; };
 
 async function logos() {
@@ -57,7 +57,8 @@ async function write(keys) {
     if (!TAKES[key]) throw new Error(`no take ${key}: ${Object.keys(TAKES).join(', ')}`);
     const [file, scenes] = TAKES[key], X = take({ ROOT, scenes }), m = await import(`./ai-app/${file}.mjs`), notes = m.build(X), seq = finish(X, notes);
     motion.sequences = motion.sequences ?? {}; motion.sequences[key] = seq;
-    motion.play = { ...motion.play, ...Object.fromEntries(seq.span.map(s => [s, key])) };
+    // a style test is drawn for comparison only, never played
+    if (!key.startsWith('style@')) motion.play = { ...motion.play, ...Object.fromEntries(seq.span.map(s => [s, key])) };
     console.log(`${key}: ${seq.instances.length} nodes · ${seq.clips.length} clips · ${seq.length} s · plays ${seq.span.join(', ')}`);
   }
   writeGraph(DIR, BOARD, motion);

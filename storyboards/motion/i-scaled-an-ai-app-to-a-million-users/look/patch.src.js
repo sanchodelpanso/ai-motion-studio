@@ -12,7 +12,7 @@
 // requests, mustard tickets queued jobs, lilac the AI layer, cobalt containers and DevOps, sage healthy, red marker a fault.
 Object.assign(P, {
   paper: '#f0ede6', paperFar: '#e6e3db', card: '#f6f4ef', cardSide: '#e4e0d8', ink: '#1f1d1a', char: '#2f2f31',
-  sand: '#d9c8ae', clay: '#c8664a', concrete: '#a9a8a3', mustard: '#e3b23c', lilac: '#b9a6d6', sage: '#9db58f', teal: '#5fa3b8', cobalt: '#3d6fb6', red: '#c0392b',
+  sand: '#e0d4bf', clay: '#a85d48', concrete: '#c7c6c1', mustard: '#e1aa3c', lilac: '#b9a6d6', sage: '#a7b796', slate: '#7d8ea3', teal: '#5fa3b8', cobalt: '#3d6fb6', red: '#c0392b',
 });
 Object.assign(TUNE, {
   exposure: 1.0, key: 3.0, keyColor: '#fffaf2',
@@ -20,18 +20,20 @@ Object.assign(TUNE, {
   // the bottom right, short and soft
   // (2026-11-19, the creator's sticks reference) lower and tighter: flat cards 1–3 mm off the paper throw a visible soft
   // shadow down-right; at pitch 52 with a 14 mm blur their shadows had blurred away
-  keyYaw: -135, keyPitch: 40, shadowSoft: 9,
-  penumbra: 3, penumbraK: .0015, shadowDark: 1, biasMm: .35,
-  room: .62, roomColor: '#f6efe2', softKey: 1.0, softKeySize: 1.25, softTop: .55, softTopSize: 1.4,
+  // (2026-11-19, the creator: "current design far from reference"; style-rules.md) the frames' light: high and soft,
+  // short contact shadows just under each piece toward the bottom right, an even bright desk
+  keyYaw: -135, keyPitch: 64, shadowSoft: 18,
+  penumbra: 8, penumbraK: .0015, shadowDark: .72, biasMm: .35,
+  room: .7, roomColor: '#f6efe2', softKey: 1.0, softKeySize: 1.25, softTop: .55, softTopSize: 1.4,
   ao: 0, aoRadius: 5, bloom: .12, bloomRadius: .4, bloomThreshold: 1.4,
-  vignette: .16, vignetteColor: '#8f8574', vignetteX: .36, vignetteY: .64, dof: 0, aperture: .000012, maxBlur: .006, focusK: 1, focusY: 0,
-  sat: .96, lift: .02, liftColor: '#5e5548', clarity: .35,
+  vignette: .07, vignetteColor: '#a49d92', vignetteX: .36, vignetteY: .64, dof: 0, aperture: .000012, maxBlur: .006, focusK: 1, focusY: 0,
+  sat: .94, lift: .012, liftColor: '#6e6a64', clarity: .3,
 });
 // (2026-11-19) the grade a take can turn: the grade part writes its channels here each frame
 DS.grade = DS.grade || { past: 0, t: 0 };
 // the desk: one sheet of cream paper with a dot grid (the style frames: a dot every ~1/45 of the frame's width), larger
 // than any frame (2026-11-19, measured: rendered at #f4ecdc against the frames' #f3f0e6, so cooler), lit top left and only a little darker toward the bottom right (no lamp pool: the frames' light is even)
-const DESK = { w: 9000, d: 6000, cell: 40, dot: 1.5, frame: [2200, 1240], lit: '#f5f4f0', shade: '#e7e5de',
+const DESK = { w: 9000, d: 6000, cell: 40, dot: 1.3, frame: [2200, 1240], lit: '#f6f5f1', shade: '#eeede8',
   lamp: { u: -.3, v: -.4, ru: 1.6, rv: 2.2, inner: .7, outer: 2.6, edge: '#d9d2c4' } };
 
 // ── the studio (the memory video's, as it stood on 2026-11-15) ──
@@ -312,7 +314,8 @@ function __dropShadows(scene) {
     // bias)
     p.material.shadowSide = THREE.FrontSide;
     p.name = 'drop-proxy'; p.receiveShadow = false; p.frustumCulled = false; p.userData.src = src; p.userData.axis = k; p.userData.flat = true;
-    src.userData.drop = p; src.parent.add(p);
+    // (2026-11-19) non-enumerable: Blender's recorder clones userData as JSON, and the twin points back into the scene
+    Object.defineProperty(src.userData, 'drop', { value: p, enumerable: false, writable: true, configurable: true }); src.parent.add(p);
   }
   const y = TUNE.keyYaw * Math.PI / 180, dx = -Math.sin(y) * __DROP.off, dz = -Math.cos(y) * __DROP.off;
   scene.traverse(o => {
@@ -588,3 +591,24 @@ COL.flatShape = (shape, t, bevel) => {
   g.rotateX(-Math.PI / 2); return g;
 };
 
+
+// ── engraving (2026-11-19, the creator: "on top of clay like shapes use intruded labels or logos"): a name, a line
+// icon or a logo pressed into a clay face. draw(c, col) paints the mark's shapes in col; it is painted three times: a
+// light lip on its lower right, a dark inner edge on its upper left, then the floor a little darker than the clay ──
+COL.engrave = (c, draw, o) => {
+  const q = o || {}, d = q.depth ?? 1.1;
+  c.save(); c.translate(d, d); draw(c, q.lip ?? 'rgba(255,252,244,.75)'); c.restore();
+  c.save(); c.translate(-d * .8, -d * .8); draw(c, q.edge ?? 'rgba(70,58,44,.42)'); c.restore();
+  draw(c, q.floor ?? 'rgba(80,66,50,.16)');
+};
+// line icons for engraving, centred on (x, y), s across: server (a window), db (a cylinder), bucket, chip, globe
+COL.icon = (c, kind, x, y, s, col, lw) => {
+  c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw ?? s * .07; c.lineJoin = 'round'; c.lineCap = 'round';
+  const h = s / 2;
+  if (kind === 'server') { DS.rr(c, x - h, y - h * .8, s, s * .8, s * .1); c.stroke(); c.beginPath(); c.moveTo(x - h, y - h * .45); c.lineTo(x + h, y - h * .45); c.stroke(); for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(x - h * .7 + i * h * .22, y - h * .62, s * .025, 0, 6.283); c.fill(); } }
+  else if (kind === 'db') { c.beginPath(); c.ellipse(x, y - h * .62, h * .8, h * .26, 0, 0, 6.283); c.stroke(); c.beginPath(); c.moveTo(x - h * .8, y - h * .62); c.lineTo(x - h * .8, y + h * .62); c.ellipse(x, y + h * .62, h * .8, h * .26, 0, Math.PI, 0, true); c.lineTo(x + h * .8, y - h * .62); c.stroke(); }
+  else if (kind === 'bucket') { c.beginPath(); c.ellipse(x, y - h * .6, h * .85, h * .25, 0, 0, 6.283); c.stroke(); c.beginPath(); c.moveTo(x - h * .85, y - h * .6); c.lineTo(x - h * .6, y + h * .75); c.lineTo(x + h * .6, y + h * .75); c.lineTo(x + h * .85, y - h * .6); c.stroke(); }
+  else if (kind === 'chip') { c.strokeRect(x - h * .55, y - h * .55, s * .55, s * .55); for (let i = 0; i < 3; i++) { const t = -h * .3 + i * h * .3; c.beginPath(); c.moveTo(x + t, y - h * .55); c.lineTo(x + t, y - h * .85); c.moveTo(x + t, y + h * .55); c.lineTo(x + t, y + h * .85); c.moveTo(x - h * .55, y + t); c.lineTo(x - h * .85, y + t); c.moveTo(x + h * .55, y + t); c.lineTo(x + h * .85, y + t); c.stroke(); } }
+  else if (kind === 'globe') { c.beginPath(); c.arc(x, y, h * .8, 0, 6.283); c.stroke(); c.beginPath(); c.ellipse(x, y, h * .35, h * .8, 0, 0, 6.283); c.stroke(); c.beginPath(); c.moveTo(x - h * .8, y); c.lineTo(x + h * .8, y); c.stroke(); }
+  c.restore();
+};

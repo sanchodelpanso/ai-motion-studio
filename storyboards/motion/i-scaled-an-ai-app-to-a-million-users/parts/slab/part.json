@@ -1,0 +1,15 @@
+{
+ "$name": "slab",
+ "about": "A big photo as a heavy block: the photo on a thick slab, its size stamped on its edge.",
+ "size": [220,165],
+ "params": {
+  "photo": {"kind":"text","default":"","about":"the photo asset"},
+  "stamp": {"kind":"text","default":"","about":"e.g. 5 MB · JPG"},
+  "w": {"kind":"number","default":220,"about":"mm"},
+  "d": {"kind":"number","default":165,"about":"mm"},
+  "t": {"kind":"number","default":45,"about":"mm"}
+ },
+ "channels": {},
+ "code": {"file":"parts/slab/slab.js"},
+ "made": {"by":"hand","at":1795112920154}
+}

@@ -3,12 +3,26 @@
 // name in ink beside it when it arrives. Channel glow (0 → 1): a warm light from inside.
 function build(p) {
   const W = Number(p.w) || 150, H = Number(p.h) || W, D = Number(p.d) || W, col = String(p.color || P.sand);
-  const body = DS.box(W, H, D, col, { bevel: 'round' }); body.castShadow = true; body.receiveShadow = true;
+  // (style-rules.md) the frames' clay: well-rounded edges, matte, faces stepped by the light (little glow of its own)
+  const body = DS.box(W, H, D, col, { bevel: Math.round(Math.min(W, H, D) * .12) }); body.castShadow = true; body.receiveShadow = true;
   // (2026-11-19, the style frame: its shaded face only a little darker than its lit one) a little of its own colour
   // given back, so the faces away from the key stay sand, not brown
-  body.material = body.material.clone(); body.material.emissive = new THREE.Color(col); body.material.emissiveIntensity = .34;
+  body.material = body.material.clone(); body.material.emissive = new THREE.Color(col); body.material.emissiveIntensity = .1;
   const o = new THREE.Group(); o.add(DS.named(body, 'block'));
-  o.userData.k = { mat: body.material, base: .34, col: new THREE.Color(col), dim: new THREE.Color('#a89f90') };
+  // (style-rules.md) its name, icon or logo pressed into its top face (params.label, params.icon, params.logo)
+  const label = String(p.label || ''), icon = String(p.icon || ''), logo = String(p.logo || '');
+  if (label || icon || logo) {
+    const tw = W * .84, td = D * .84;
+    const top = DS.print(tw, td, (c, w, h, s) => {
+      c.clearRect(0, 0, w, h);
+      const has = label ? 1 : 0, isz = Math.min(w, h) * (has ? .3 : .5), ix = has ? w * .5 : w / 2, iy = has ? h * .36 : h / 2;
+      if (logo && DS.asset(logo)) { c.save(); c.globalAlpha = .9; DS.logo(c, logo, ix - isz / 2, iy - isz / 2, isz, isz); c.restore(); }
+      else if (icon) COL.engrave(c, (cc, col) => COL.icon(cc, icon, ix, iy, isz, col, isz * .075));
+      if (label) { const px = Math.min(h * .14, (w * .9) / Math.max(1, DS.textWidth(label, 1, { font: 'inter' }))); COL.engrave(c, (cc, col) => DS.text(cc, label, w / 2, h * .72, px, { font: 'inter', col, align: 'center', base: 'middle' })); }
+    }, { ppu: 6, y: H + .08, state: { ready: logo ? DS.ready(logo) : 1 } });
+    top.renderOrder = 1; o.add(DS.named(top, 'block-top'));
+  }
+  o.userData.k = { mat: body.material, base: .1, col: new THREE.Color(col), dim: new THREE.Color('#a89f90') };
   return o;
 }
 // channel glow (0 → 1): a warm light from inside, its faces given back more of a warm colour

@@ -15,7 +15,10 @@ before any code is written. Your prompt names your role, the scene number NN and
      of view, the frame 16:9;
    - frames of the scenes already built: renders/ai-app/open_desk/*.jpg (file name = seconds into the video);
    - progress and rules: docs/ai-app-million-users/progress.md.
-4. There are no frames of this scene yet: judge what they WOULD show.
+4. Read docs/ai-app-million-users/style-rules.md (strict, 2026-11-19): every beat is held against it. A plan that
+   breaks a rule there (text lying flat, sparse frames, pieces far apart, thick dashes, a word without its arrow, wood,
+   the wrong font) gets a comment, whatever your role. The Art director lists each rule as pass or fail.
+5. There are no frames of this scene yet: judge what they WOULD show.
 
 Write your answer to renders/ai-app/reviews/NN/<role>.md:
 - first the picture-first pass (short);

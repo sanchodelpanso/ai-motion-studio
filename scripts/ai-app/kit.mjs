@@ -83,6 +83,16 @@ export const TYPES = {
     params: { title: text('', 'the title'), cols: list([], 'headers'), colw: list([], 'column width shares'), rows: list([], '[[cells]]'), hicol: num(-1, 'the column outlined'), w: num(230, 'mm'), d: num(150, 'mm') },
     channels: { typed: num(1, 'title, header, rows typed in, 0 → 1'), hi: num(0, 'the column outlined, 0 → 1') },
   },
+  bucket: {
+    about: 'A concrete bucket (the style frame\'s OBJECT STORAGE): tapered, open, matte grey; photo prints show inside.', size: [150, 120],
+    params: { r: num(75, 'top radius mm'), h: num(120, 'mm') },
+    channels: { fill: num(0, 'prints inside, 0 → 1') },
+  },
+  slab: {
+    about: 'A big photo as a heavy block: the photo on a thick slab, its size stamped on its edge.', size: [220, 165],
+    params: { photo: text('', 'the photo asset'), stamp: text('', 'e.g. 5 MB · JPG'), w: num(220, 'mm'), d: num(165, 'mm'), t: num(45, 'mm') },
+    channels: {},
+  },
   memcard: {
     about: 'A small cream card standing up with a header and short typed lines (the server\'s memory); the lines can fade or evaporate.', size: [190, 120],
     params: { title: text('', 'header'), lines: list([], 'the lines'), w: num(190, 'mm'), d: num(120, 'mm') },
