@@ -157,7 +157,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
     type Job = { state: string; error?: string; fps: number; windows: BlenderWindow[]; progress: { frame: number; frames: number; recorded: number; phase: 'recording' | 'rendering' } };
     const ask = async (init?: RequestInit) => { const r = await apiFetch(url, init); const j = await r.json() as Job & { error?: string }; if (!r.ok) throw new Error(j.error ?? r.statusText); return j; };
     const post = (body: unknown) => ask({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    let job = await post({ windows, fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise });
+    let job = await post({ windows, fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise, motionBlur: settings.motionBlur });
     const stop = () => { void post({ cancel: true }).catch(() => undefined); };
     signal.addEventListener('abort', stop, { once: true });
     try {
@@ -331,7 +331,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
           </div>
           <div className="vfield">
             <span className="field-label">{tr('Motion blur')}<span>{tr('8 samples a frame: about 8× as long to export')}</span></span>
-            <label className="check"><input type="checkbox" checked={settings.motionBlur} disabled={busy} onChange={e => set({ motionBlur: e.target.checked })} /> {tr('Blur what moves, as a film camera does (Blender renders keep their own)')}</label>
+            <label className="check"><input type="checkbox" checked={settings.motionBlur} disabled={busy} onChange={e => set({ motionBlur: e.target.checked })} /> {tr('Blur what moves, as a film camera does (a Blender video uses Blender\'s own, along the real motion)')}</label>
           </div>
           <div className="vfield">
             <span className="field-label">{tr('Review copy')}<span>{tr('to share a draft')}</span></span>

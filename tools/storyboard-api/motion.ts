@@ -37,7 +37,7 @@ import { durationOf, type StoryboardDoc } from '../../src/storyboard/types.ts';
 let blenderFrame: string | null = null;
 /** A Blender export of a stretch of the video's 3D takes (POST …/motion/blender-export), the last one per board. */
 interface BlenderExportJob {
-  id: string; board: string; state: 'rendering' | 'done' | 'failed' | 'cancelled'; engine: 'cycles' | 'eevee'; fps: number; width: number; samples: number; noise: number; denoise: boolean;
+  id: string; board: string; state: 'rendering' | 'done' | 'failed' | 'cancelled'; engine: 'cycles' | 'eevee'; fps: number; width: number; samples: number; noise: number; denoise: boolean; motionBlur: boolean;
   windows: { key: string; from: number; to: number; frames: number; dir: string; done: boolean }[];
   started: number; finished?: number; error?: string; child?: import('node:child_process').ChildProcess;
   progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number; recorded: number; phase: 'recording' | 'rendering' };
@@ -95,7 +95,7 @@ const inShotError = (scene: string, shot: { key: string; span: string[] }, what:
  *                                                         a time (409 while one renders)
  *   POST  /api/storyboards/<name>/motion/blender-export    {windows: [{key, from, to}] (each a 3D take's window on its own
  *                                                         clock), fps, width, engine, samples, noise (Cycles' adaptive
- *                                                         threshold), denoise}: those windows rendered in Blender, one after
+ *                                                         threshold), denoise, motionBlur (Blender's own)}: those windows rendered in Blender, one after
  *                                                         another, under renders/model-trip/<board>/export/<stamp>; {cancel:
  *                                                         true} stops it; GET: the last job, its windows' frame folders
  *   GET   /api/storyboards/<name>/motion/map               the board's map: each scene's take, clips file and parts; each
@@ -746,7 +746,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
   const be = /^\/api\/storyboards\/([^/]+)\/motion\/blender-export$/.exec(url);
   if (be) {
     const board = decodeURIComponent(be[1]), job = blenderExports.get(board);
-    const view = (j: BlenderExportJob) => ({ id: j.id, state: j.state, engine: j.engine, fps: j.fps, width: j.width, samples: j.samples, noise: j.noise, denoise: j.denoise,
+    const view = (j: BlenderExportJob) => ({ id: j.id, state: j.state, engine: j.engine, fps: j.fps, width: j.width, samples: j.samples, noise: j.noise, denoise: j.denoise, motionBlur: j.motionBlur,
       seconds: Math.round(((j.finished ?? Date.now()) - j.started) / 1000), ...(j.error && { error: j.error }), progress: j.progress,
       windows: j.windows.map(w => ({ key: w.key, from: w.from, to: w.to, frames: w.frames, done: w.done, base: `/${w.dir}/${j.engine}/` })) });
     if (req.method === 'GET') return reply(res, 200, job ? view(job) : { state: 'none' });
@@ -763,7 +763,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
     if (!motion) return reply(res, 404, { error: 'This board has no motion graph.' });
     const num = (v: unknown, lo: number, hi: number, d: number) => typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d;
     const engine = b.engine === 'eevee' ? 'eevee' : 'cycles', fps = num(b.fps, 1, 60, 30), width = Math.round(num(b.width, 160, 7680, 1920) / 2) * 2;
-    const samples = Math.round(num(b.samples, 1, 4096, 64)), noise = num(b.noise, .001, .5, .05), denoise = b.denoise !== false;
+    const samples = Math.round(num(b.samples, 1, 4096, 64)), noise = num(b.noise, .001, .5, .05), denoise = b.denoise !== false; const motionBlur = b.motionBlur === true;
     const raw = Array.isArray(b.windows) ? b.windows as { key?: unknown; from?: unknown; to?: unknown }[] : [];
     const windows: BlenderExportJob['windows'] = [];
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-');
@@ -776,7 +776,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
         dir: path.join('renders/model-trip', board, 'export', stamp, `${String(i + 1).padStart(2, '0')}-${(w.key as string).replace(/[@/]/g, '_')}`) });
     }
     if (!windows.length) return reply(res, 400, { error: 'Send {windows: [{key: <3D take>, from, to} (seconds on the take\'s clock)], fps, width, engine, samples, noise, denoise}.' });
-    const j: BlenderExportJob = { id: stamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples, recorded: 0, phase: 'recording' } };
+    const j: BlenderExportJob = { id: stamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, motionBlur, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples, recorded: 0, phase: 'recording' } };
     blenderExports.set(board, j);
     const name = engine === 'cycles' ? 'Cycles' : 'EEVEE';
     void during(board, `Rendering the export in ${name}`, async (say, act) => {
@@ -788,7 +788,7 @@ export const motionRoutes: Routes = async (req, res, url) => {
         // several Blenders side by side, each on its own stretch of the frames (the GPU idles while one does its CPU work)
         const jobs = Math.max(1, Math.min(engine === 'eevee' ? 3 : 2, Math.floor(w.frames / 8)));
         const args = ['--import', 'tsx', 'scripts/model-trip/render-take.ts', board, w.key, '--from', w.from.toFixed(4), '--to', w.to.toFixed(4), '--fps', String(fps),
-          '--engine', engine, '--samples', String(samples), '--width', String(width), '--noise', String(noise), ...(denoise ? [] : ['--no-denoise']),
+          '--engine', engine, '--samples', String(samples), '--width', String(width), '--noise', String(noise), ...(denoise ? [] : ['--no-denoise']), ...(motionBlur ? ['--motion-blur'] : []),
           '--exposure', engine === 'cycles' ? '-0.5' : '0', '--jobs', String(jobs), '--out', w.dir];
         await new Promise<void>((done, fail) => {
           const p = j.child = spawn(process.execPath, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });

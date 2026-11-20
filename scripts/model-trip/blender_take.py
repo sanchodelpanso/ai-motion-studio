@@ -27,7 +27,8 @@ DIR = os.path.abspath(argv[0])
 opt = lambda name, d: type(d)(argv[argv.index(name) + 1]) if name in argv else d  # noqa: E731
 SAMPLES, WIDTH, ENGINE, WORLD = opt("--samples", 48), opt("--width", 1920), opt("--engine", "cycles"), opt("--world", "studio")
 EXPOSURE = opt("--exposure", 0.0)   # the studio's exposure, in stops (a take of mostly white paper reads brighter than the players)
-NOISE, DENOISE = opt("--noise", .01), opt("--denoise", 1)   # Cycles' adaptive threshold and its denoiser (render-take --noise, --no-denoise)
+NOISE, DENOISE = opt("--noise", .01), opt("--denoise", 1)
+MOTION_BLUR = opt("--motion-blur", 0)   # Blender's own motion blur (render-take --motion-blur)   # Cycles' adaptive threshold and its denoiser (render-take --noise, --no-denoise)
 START, END = opt("--start", 1), opt("--end", 0)   # a part of the frames, for renders run side by side (render-take --jobs)
 K = .001 if WORLD == "desk" else 1.0   # the desk's millimetres as Blender's metres
 S = Matrix.Scale(K, 4)
@@ -375,6 +376,18 @@ if LOOK:   # the board's exposure for this engine and its view (the --exposure f
     EXPOSURE = (LOOK.get("exposure") or {}).get(ENGINE, EXPOSURE)
 mtlib.cycles(SAMPLES, exposure=EXPOSURE + (math.log2(ratio("exposure")) if WORLD == "studio" and KN else 0))
 scene.cycles.adaptive_threshold = NOISE; scene.cycles.use_denoising = bool(DENOISE)
+if MOTION_BLUR:
+    # over half a frame, centred on it (the app's 180° shutter): every frame is keyed with straight motion between keys,
+    # so the blur follows the take's own moves; EEVEE samples the shutter in steps (each a pass of the frame)
+    scene.render.use_motion_blur = True; scene.render.motion_blur_shutter = .5
+    try:
+        scene.render.motion_blur_position = "CENTER"
+    except (AttributeError, TypeError):
+        pass
+    try:
+        scene.eevee.motion_blur_steps = 4
+    except AttributeError:
+        pass
 if WORLD == "studio" and KN:
     moved = sorted(k for k in KLIVE - KUSED if isinstance(KV.get(k), (int, float)) and isinstance(KBASE.get(k), (int, float)) and abs(KV[k] - KBASE[k]) > 1e-6)
     say(f"the look's knobs: {', '.join(f'{k} {KV[k]}' for k in sorted(KUSED)) or 'none carried'}"
