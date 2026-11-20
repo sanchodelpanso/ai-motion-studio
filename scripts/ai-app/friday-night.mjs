@@ -1,88 +1,107 @@
-// Scene 4, friday-night, the first scene of launch@desk, built to the creator's pictures of it (2026-11-20: "THE GROUP
-// CHAT LINK", "THE BLUEPRINT PLOTS"; the wooden table under the paper left out; plan style-rules.md §0 throughout).
-//  · "Friday night. You build VibeLens and share the link in a group chat with ten friends": the phone, come from the
-//    middle of scene 3, shows the group chat with the link; on "ten friends" the link goes out as ten teal beads
-//    along five dashed curves fanning to the right. The status note falls and is pinned: USERS 10, LATENCY –,
-//    LAUNCHING.
-//  · "To make this work, you only need three things": "you only need" by hand, underlined; three numbered blueprint
-//    squares drawn in pencil-ink, each with its piece sketched in it (a wire cube, a cylinder, a bucket) and its name
-//    under it (API SERVER, POSTGRESQL, OBJECT STORAGE). LATENCY 35 ms, HEALTHY (the clay drop).
-// The clay pieces land on their blueprints as scene 5 begins (the creator's third picture): the cube and Postgres are
-// made by scenes 5 and 6, the bucket here. Times on the take's clock (0 = the video's 53.78 s).
-import { W, ROT, AIM, clayParams } from './desk.mjs';
+// Scene 4, friday-night, the first scene of launch@desk (2026-11-20: the creator's comments 33 and 36 with their
+// pictures; plan docs/ai-app-million-users/plans/04-08-launch-v3.md, review renders/ai-app/reviews/launch-v3/merged.md).
+//  · "Friday night. You build VibeLens": scene 3's pencil drawing of the app peels up off the paper on "build", becomes a
+//    slim black phone in the air and lands lying flat (a press, a small hop, a settle); its screen is the same drawing;
+//    "VibeLens" printed under it.
+//  · "and share the link in a group chat with ten friends": the screen turns to the group chat with the link; on "ten
+//    friends" ten small figures are drawn at the right and ten teal beads run to them along five dashed curves. The
+//    status note turns 35 ms / HEALTHY (its clay drop) under the fading beads, before the next sentence.
+//  · "To make this work, you only need three things": the camera glides to the blueprint view (the creator's picture:
+//    the row diagonal, OBJECT STORAGE nearest); "you only need" by hand; on "three" three dashed squares draw in a
+//    ripple with their pencil sketches (a wire cube, a dashed cylinder, a bucket), numbers in hand circles above them and
+//    hand capitals under them. Scene 5 raises the clay out of them.
+import { ROW, RZ, SQ, LZ, NAME, C, BLUEPRINT, PHONE_AWAY, kit } from './row.mjs';
+import { END3 } from './vibelens.mjs';
 
 export function build(X) {
-  const { T, node, key, S1 } = X, A = 'friday-night', L = S1(A);
-  const cam = (t, o, e) => key('camera', 'orbit', t, o, e), t = (w) => T(A, w);
-  const out = (id, ch, t0, t1, from = 1) => { key(id, ch, t0, from); key(id, ch, t1, 0, 'eio'); };
-  // the camera: on out of scene 3 onto the phone; back a little as the beads go out; over to the three blueprints
-  cam(1.4, AIM(-1265, 10, 172, 1350, 26), 'eio'); cam(3.9, AIM(-1050, 40, 90, 1750, 40), 'eio'); cam(5.6, AIM(-1030, 40, 90, 1700, 40));
-  cam(6.7, AIM(80, 40, 40, 3150, 50), 'eio'); cam(L, AIM(90, 40, 40, 3050, 50));
+  const { T, node, key, S1 } = X, A = 'friday-night', L = S1(A), t = (w) => T(A, w);
+  const { cam, out, ink, note } = kit(X);
+  // ── the camera: held on the drawing through its rise, back a little to hold the link going out, then the glide to
+  // the blueprint view ──
+  cam(1.9, END3); cam(2.9, C(232, 0, 30, 46, 1440), 'eio'); cam(5.6, C(236, 0, 30, 46, 1430));
+  cam(7.0, BLUEPRINT, 'eio'); cam(L, BLUEPRINT);
 
-  // ── beat 1: the group chat on the phone; the link goes out to ten friends as teal beads ──
+  // ── beat 1: the drawing peels up on "build", becomes the phone in the air, lands flat ──
+  const tB = t('build'), up = tB + .3, land = up + .2;
+  key('phone', 'solid', tB - .02, 0); key('phone', 'solid', up + .02, 1, 'eio');
+  key('phone', 'at.y', 0, 0); key('phone', 'at.y', tB - .02, 0); key('phone', 'at.y', up, 46, 'eout'); key('phone', 'at.y', land, 0, 'ein'); key('phone', 'at.y', land + .09, 6, 'eout'); key('phone', 'at.y', land + .18, 0, 'ein');
+  key('phone', 'at.rz', 0, 0); key('phone', 'at.rz', tB, 0); key('phone', 'at.rz', up, -.035, 'eout'); key('phone', 'at.rz', land, .012, 'ein'); key('phone', 'at.rz', land + .2, 0, 'eio');
+  note('lbl-phone', 'VibeLens, printed under the phone.', 'VibeLens', ROW.phone, LZ, t('vibelens') + .15, { font: 'inter', px: 28, slant: .18, w: 300, dur: .4 });
+
+  // ── beat 2: the group chat; the link going out to ten friends ──
   const tShare = t('share'), tGroup = t('group'), tTen = t('ten');
-  key('phone', 'chat', 0, 0); key('phone', 'chat', tShare, 0); key('phone', 'chat', tShare + .4, 1, 'eout');
+  key('phone', 'chat', tShare, 0); key('phone', 'chat', tShare + .3, 1, 'eout');
   key('phone', 'title', 0, 0); key('phone', 'title', tGroup, 0); key('phone', 'title', tGroup + .45, 12 / 17); key('phone', 'title', tTen, 12 / 17); key('phone', 'title', tTen + .25, 1);
   key('phone', 'replies', 0, 0);
-  const P = (u, v) => { const [x, , z] = W(u, v); return [x, z]; };
-  const fans = [[-120, -300], [-60, -150], [0, 0], [60, 150], [110, 300]].map(([dv, end], i) => { const a = P(-1140, dv * .4), m1 = P(-930, dv * .9 - 60), m2 = P(-680, end - 50), b = P(-500, end); return [a, m1, m2, b]; });
+  const ends = [[536, -150], [584, -76], [602, 0], [584, 76], [536, 150]];
   const smooth = (pts, u) => { const n = pts.length - 1, k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k, a = pts[Math.max(0, k - 1)], b = pts[k], c = pts[k + 1], d = pts[Math.min(n, k + 2)]; return [0, 1].map(m => .5 * (2 * b[m] + (c[m] - a[m]) * f + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * f * f + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * f * f * f)); };
+  const fans = ends.map(([ex, ez]) => { const z0 = ez * .32; return [[100, z0], [230, z0 + ez * .3 - 18], [400, ez * .9], [ex - 38, ez]]; });
+  const tOut = 5.4, tGone = 5.85;
   fans.forEach((pts, i) => {
     const id = `link-path-${i}`;
-    node({ id, type: 'ink', about: 'A dashed curve: the link going out to a friend.', at: { x: 0, y: 0, z: 0 }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: 2.6, dash: [9, 7], head: 0, dots: 0 } });
-    key(id, 'draw', 0, 0); key(id, 'draw', tTen - .2 + i * .06, 0); key(id, 'draw', tTen + .35 + i * .06, 1, 'eio');
-    out(id, 'draw', 6.2, 6.6);
+    node({ id, type: 'ink', about: 'A dashed curve: the link going out to a friend.', at: { x: 0, y: 0, z: 0 }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: 2.5, dash: [9, 7], head: 0 } });
+    key(id, 'draw', 0, 0); key(id, 'draw', tTen - .15 + i * .05, 0); key(id, 'draw', tTen + .3 + i * .05, 1, 'eio');
+    out(id, 'draw', tOut, tGone);
+    // two friends at its end, drawn in pencil as the voice says "friends"
+    const fid = `friends-${i}`, [ex, ez] = ends[i];
+    node({ id: fid, type: 'crowd', about: 'Two small figures drawn in pen: friends in the group chat.', at: { x: ex + 14, y: 0, z: ez }, params: { max: 2, r: 20, size: 26, seed: 11 + i } });
+    key(fid, 'n', 0, 0); key(fid, 'n', t('friends') - .12 + i * .05, 0); key(fid, 'n', t('friends') + .2 + i * .05, 1, 'eout');
+    out(fid, 'n', tOut + .05, tGone);
   });
   for (let i = 0; i < 10; i++) {
-    // two beads a curve, one behind the other; each rolls out (eased) and stops at its curve's end
-    const id = `tap-${i}`, pts = fans[i % 5], ts = +(tTen + .05 + i * .07).toFixed(3), stop = i < 5 ? 1 : .55, dur = .9;
-    node({ id, type: 'bead', about: 'A teal bead: the link reaching one of ten friends.', at: { x: pts[0][0], y: 0, z: pts[0][1], sc: .001, a: 0 }, params: { r: 11 } });
+    // two beads a curve, one behind the other; each rolls out (eased) and stops at its friends
+    const id = `tap-${i}`, pts = fans[i % 5], ts = +(tTen + .05 + i * .06).toFixed(3), stop = i < 5 ? .97 : .84, dur = .8;
+    node({ id, type: 'bead', about: 'A teal bead: the link reaching one of ten friends.', at: { x: pts[0][0], y: 0, z: pts[0][1], sc: .001, a: 0 }, params: { r: 10 } });
     key(id, 'at.a', 0, 0); key(id, 'at.a', ts - .01, 0); key(id, 'at.a', ts, 1);
-    key(id, 'at.sc', 0, .001); key(id, 'at.sc', ts, .001); key(id, 'at.sc', ts + .15, 1.12, 'eout'); key(id, 'at.sc', ts + .25, 1, 'eio');
-    for (let k = 0; k <= 10; k++) { const u = k / 10, e = 1 - (1 - u) ** 3, [x, z] = smooth(pts, e * stop), tt = +(ts + .1 + u * dur).toFixed(3); key(id, 'at.x', tt, +x.toFixed(1)); key(id, 'at.z', tt, +z.toFixed(1)); }
-    key(id, 'at.sc', 6.2 + i * .02, 1); key(id, 'at.sc', 6.5 + i * .02, .001, 'ein'); key(id, 'at.a', 6.52 + i * .02, 1); key(id, 'at.a', 6.53 + i * .02, 0);   // gone before the blueprints
+    key(id, 'at.sc', 0, .001); key(id, 'at.sc', ts, .001); key(id, 'at.sc', ts + .14, 1.12, 'eout'); key(id, 'at.sc', ts + .24, 1, 'eio');
+    for (let k = 0; k <= 10; k++) { const u = k / 10, e = 1 - (1 - u) ** 3, [x, z] = smooth(pts, e * stop), tt = +(ts + .08 + u * dur).toFixed(3); key(id, 'at.x', tt, +x.toFixed(1)); key(id, 'at.z', tt, +z.toFixed(1)); }
+    key(id, 'at.sc', tOut + i * .02, 1); key(id, 'at.sc', tOut + .3 + i * .02, .001, 'ein'); key(id, 'at.a', tOut + .32 + i * .02, 1); key(id, 'at.a', tOut + .33 + i * .02, 0);
   }
+  // the note settles under the fading beads, before the next sentence (review: nothing else moves on "three things")
+  key('hud', 'latency', 5.0, 0); key('hud', 'latency', 5.3, 35, 'eout');
+  key('hud', 'state', 5.04, 0); key('hud', 'state', 5.05, 1);
+  key('hud', 'drop', 5.1, 0); key('hud', 'drop', 5.34, 1, 'ein');
+  key('hud', 'flat', 5.33, 0); key('hud', 'flat', 5.42, 1.3, 'eout'); key('hud', 'flat', 5.55, .82, 'eio'); key('hud', 'flat', 5.69, 1.06, 'eio'); key('hud', 'flat', 5.83, 1, 'eio');
 
-  // ── beat 2: "you only need three things": three numbered blueprints ──
-  const tOnly = t('only'), tThree = t('three'), tThings = t('things');
-  const [nx, , nz] = W(140, -470);
-  node({ id: 'n-need', type: 'note', about: 'you only need, by hand, underlined.', at: { x: nx, y: 0, z: nz, rot: ROT }, params: { text: 'you only need', font: 'pen', px: 50, w: 480, stand: 0, under: '#2f2b28', nodot: 1 } });
-  key('n-need', 'typed', 0, 0); key('n-need', 'typed', tOnly - .1, 0); key('n-need', 'typed', tOnly + .5, 1); key('n-need', 'under', 0, 0); key('n-need', 'under', tOnly + .4, 0); key('n-need', 'under', tOnly + .75, 1, 'eio');
-  key('n-need', 'ok', 0, 0); key('n-need', 'typed', L + .1, 1); key('n-need', 'typed', L + .4, 0); key('n-need', 'under', L + .1, 1); key('n-need', 'under', L + .35, 0);
-  const PL = [['slot', -560, 120, 'API SERVER', 'cube'], ['slot-2', 140, 120, 'POSTGRESQL', 'cyl'], ['slot-3', 840, 120, 'OBJECT STORAGE', 'bucket']];   // in a row across the frame
+  // the phone and its name slide left while the camera is on the blueprints (out of the frame): room for scene 5
+  for (const id of ['phone', 'lbl-phone']) { key(id, 'at.x', 0, ROW.phone); key(id, 'at.x', 7.3, ROW.phone); key(id, 'at.x', 8.1, PHONE_AWAY, 'eio'); }
+  // ── beat 3: "you only need three things": three numbered blueprints ──
+  const tOnly = t('only'), tThree = t('three');
+  const rot = BLUEPRINT[3] * Math.PI / 180;
+  node({ id: 'n-need', type: 'note', about: 'you only need, by hand, underlined.', at: { x: 520, y: 0, z: -168, rot }, params: { text: 'you only need', font: 'pen', px: 46, w: 420, stand: 0, under: '#2f2b28', nodot: 1 } });
+  key('n-need', 'typed', 0, 0); key('n-need', 'typed', tOnly - .15, 0); key('n-need', 'typed', tOnly + .45, 1); key('n-need', 'under', 0, 0); key('n-need', 'under', tOnly + .35, 0); key('n-need', 'under', tOnly + .7, 1, 'eio');
+  // the sketches, mm from each square's middle (+z toward the viewer): the creator's picture
+  const E = (cx, cz, rx, rz, a0, a1, n = 16) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cz + Math.sin(a) * rz]; });
   const sketch = {
-    // a wire cube: the front square, the back square up and to the right (its hidden edges dashed), the connectors
-    cube: [[[-55, -10], [35, -10], [35, 78], [-55, 78], [-55, -10]], [[-27, -38], [63, -38], [63, 50]], [[-55, -10], [-27, -38]], [[35, -10], [63, -38]], [[35, 78], [63, 50]], ['d', [-27, -38], [-27, 50], [63, 50]], ['d', [-55, 78], [-27, 50]]],
-    cyl: (() => { const e = (cz, rz, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [Math.cos(a) * 58, cz + Math.sin(a) * rz]; }); return [e(-50, 18, 0, 2 * Math.PI, 24), e(62, 18, 0, Math.PI), ['d', ...e(62, 18, Math.PI, 2 * Math.PI)], [[-58, -50], [-58, 62]], [[58, -50], [58, 62]]]; })(),
-    bucket: (() => { const e = (cz, rx, rz, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [Math.cos(a) * rx, cz + Math.sin(a) * rz]; }); return [e(-42, 64, 20, 0, 2 * Math.PI, 24), e(-34, 56, 16, 0, Math.PI), e(66, 46, 14, 0, Math.PI), ['d', ...e(66, 46, 14, Math.PI, 2 * Math.PI)], [[-64, -42], [-46, 66]], [[64, -42], [46, 66]], e(-42, 70, 46, Math.PI * 1.08, Math.PI * 1.92, 12)]; })(),
+    // a wire cube: the front square, the back square up and to the right, hidden edges dashed, the right face hatched
+    api: [[[-62, -18], [34, -18], [34, 76], [-62, 76], [-62, -18]], [[-30, -50], [66, -50], [66, 44]], [[-62, -18], [-30, -50]], [[34, -18], [66, -50]], [[34, 76], [66, 44]],
+      ['d', [-30, -50], [-30, 44], [66, 44]], ['d', [-62, 76], [-30, 44]], ...[0, 1, 2, 3, 4].map(k => ['h', [38 + k * 6, -6 - k * 6], [38 + k * 6, 66 - k * 6]])],
+    // a cylinder all in dashes
+    pg: [['d', ...E(0, -46, 58, 18, 0, 2 * Math.PI, 26)], ['d', ...E(0, 60, 58, 18, 0, Math.PI)], ['d', ...E(0, 60, 58, 18, Math.PI, 2 * Math.PI)], ['d', [-58, -46], [-58, 60]], ['d', [58, -46], [58, 60]]],
+    // a bucket with a handle, a little shading
+    s3: [E(0, -40, 62, 19, 0, 2 * Math.PI, 26), E(0, -33, 54, 15, 0, Math.PI), E(0, 62, 44, 13, 0, Math.PI), ['d', ...E(0, 62, 44, 13, Math.PI, 2 * Math.PI)], [[-62, -40], [-44, 62]], [[62, -40], [44, 62]], E(0, -40, 70, 48, Math.PI * 1.06, Math.PI * 1.94, 12),
+      ...[0, 1, 2, 3].map(k => ['h', [30 + k * 7, -20 + k * 4], [24 + k * 6, 58 - k * 2]])],
   };
-  PL.forEach(([id, u, v, name, kind], i) => {
-    const [x, , z] = W(u, v), t0 = +(tThree + .02 + i * .2).toFixed(2);
-    node({ id, type: 'plot', about: `Blueprint ${i + 1}: a dashed square where the ${name.toLowerCase()} will land.`, at: { x, y: 0, z, rot: ROT }, params: { w: 300, d: 300, bare: 1 } });
-    key(id, 'draw', 0, 0); key(id, 'draw', t0, 0); key(id, 'draw', t0 + .4, 1, 'eio');
-    // its piece sketched in pencil-ink (hidden edges dashed); the sketch goes as the clay lands on it (scene 5)
-    sketch[kind].forEach((stroke, j) => {
-      const dashed = stroke[0] === 'd', raw = dashed ? stroke.slice(1) : stroke, sid = `${id}-sketch-${j}`;
-      const pts = kind === 'cube' || raw.length === 2 ? raw.flatMap((q, k) => k === raw.length - 1 ? [q] : Array.from({ length: 6 }, (_, m) => [q[0] + (raw[k + 1][0] - q[0]) * m / 6, q[1] + (raw[k + 1][1] - q[1]) * m / 6])) : raw;
-      node({ id: sid, type: 'ink', about: `The ${name.toLowerCase()} sketched in its blueprint.`, at: { x, y: 0, z, rot: ROT }, params: { pts, w: 2.4, head: 0, ...(dashed && { dash: [6, 5] }) } });
-      key(sid, 'draw', 0, 0); key(sid, 'draw', t0 + .15 + j * .03, 0); key(sid, 'draw', t0 + .38 + j * .03, 1, 'eio');
-      const tl = L + .12 + i * .2; key(sid, 'draw', tl + .2, 1); key(sid, 'draw', tl + .45, 0, 'eio');
+  ['api', 'pg', 's3'].forEach((k, i) => {
+    const x = ROW[k], t0 = +(tThree + i * .15).toFixed(2), id = `sq-${k}`;
+    node({ id, type: 'plot', about: `Blueprint ${i + 1}: a dashed square where the ${NAME[k].toLowerCase()} will stand.`, at: { x, y: 0, z: RZ }, params: { w: SQ, d: SQ, bare: 1 } });
+    key(id, 'draw', 0, 0); key(id, 'draw', t0, 0); key(id, 'draw', t0 + .5, 1, 'eio'); key(id, 'solid', 0, 0);
+    sketch[k].forEach((stroke, j) => {
+      const kind = typeof stroke[0] === 'string' ? stroke[0] : '', raw = kind ? stroke.slice(1) : stroke, sid = `${id}-sketch-${j}`;
+      // straight runs cut every ~5 mm (the stroke's spline rounds a corner it has only one point at); curves kept
+      const dense = (q) => q.length > 6 ? q : q.flatMap((pt, m) => { if (m === q.length - 1) return [pt]; const nx = q[m + 1], n = Math.max(2, Math.round(Math.hypot(nx[0] - pt[0], nx[1] - pt[1]) / 5)); return Array.from({ length: n }, (_, j) => [pt[0] + (nx[0] - pt[0]) * j / n, pt[1] + (nx[1] - pt[1]) * j / n]); });
+      const pts = dense(raw);
+      node({ id: sid, type: 'ink', about: `The ${NAME[k].toLowerCase()} sketched in pencil in its blueprint.`, at: { x, y: 0, z: RZ }, params: { pts: pts.map(q => q.map(v => +v.toFixed(1))), w: kind === 'h' ? 1.3 : 2.1, head: 0, col: kind === 'h' ? 'rgba(70,64,58,.5)' : 'rgba(58,53,48,.82)', ...(kind === 'd' && { dash: [6, 5] }) } });
+      key(sid, 'draw', 0, 0); key(sid, 'draw', t0 + .18 + j * .025, 0); key(sid, 'draw', t0 + .45 + j * .025, 1, 'eio');
     });
-    // its number in a hand-drawn circle at the top-left corner, and its name under the square
-    const [cx, , cz] = W(u - 300, v - 285), nid = `num-${i + 1}`;   // outside the square: a note inside it lay under its paper layer
-    node({ id: nid, type: 'note', about: `The number ${i + 1}, by hand.`, at: { x: cx, y: 1.2, z: cz, rot: ROT }, params: { text: String(i + 1), font: 'pen', px: 46, w: 90, stand: 0 } });
-    key(nid, 'typed', 0, 0); key(nid, 'typed', t0, 0); key(nid, 'typed', t0 + .15, 1);
-    const ring = Array.from({ length: 17 }, (_, k) => { const a = -1.9 + k / 16 * 6.6; return [Math.cos(a) * 30, Math.sin(a) * 26]; });
-    node({ id: `${nid}-ring`, type: 'ink', about: `A circle drawn round the number ${i + 1}.`, at: { x: cx, y: 0, z: cz, rot: ROT }, params: { pts: ring, w: 2.4, head: 0 } });
-    key(`${nid}-ring`, 'draw', 0, 0); key(`${nid}-ring`, 'draw', t0 + .05, 0); key(`${nid}-ring`, 'draw', t0 + .4, 1, 'eio');
-    const [lx, , lz] = W(u, v + 340), lid = `n-${id}`;
-    node({ id: lid, type: 'note', about: `${name}, by hand, under its blueprint.`, at: { x: lx, y: 1.2, z: lz, rot: ROT }, params: { text: name, font: 'pen', px: 42, w: 460, stand: 0 } });
-    key(lid, 'typed', 0, 0); key(lid, 'typed', t0 + .3, 0); key(lid, 'typed', t0 + .75, 1);
+    // its number in a hand circle above the square, its name in hand capitals under it
+    const nid = `num-${i + 1}`, nx = x + 46, nz = RZ - SQ / 2 - 42;
+    node({ id: nid, type: 'note', about: `The number ${i + 1}, by hand, in a circle.`, at: { x: nx, y: .4, z: nz }, params: { text: String(i + 1), font: 'pen', px: 38, w: 70, stand: 0 } });
+    key(nid, 'typed', 0, 0); key(nid, 'typed', t0 + .5, 0); key(nid, 'typed', t0 + .62, 1);
+    const ring = Array.from({ length: 17 }, (_, m) => { const a = -1.9 + m / 16 * 6.6; return [Math.cos(a) * 23, Math.sin(a) * 20.5]; });
+    node({ id: `${nid}-ring`, type: 'ink', about: `A circle drawn round the number ${i + 1}.`, at: { x: nx, y: 0, z: nz }, params: { pts: ring.map(q => q.map(v => +v.toFixed(1))), w: 2.2, head: 0 } });
+    key(`${nid}-ring`, 'draw', 0, 0); key(`${nid}-ring`, 'draw', t0 + .45, 0); key(`${nid}-ring`, 'draw', t0 + .8, 1, 'eio');
+    note(`hand-${k}`, `${NAME[k]}, by hand, under its blueprint.`, NAME[k], x - 8, LZ - 4, t0 + .55, { px: 38, w: 460, dur: .45 });
   });
-  // the bucket: lands on its blueprint as scene 5 begins (the cube and Postgres are scene 5's and 6's)
-  const [bx, , bz] = W(840, 120), tb = +(L + .52).toFixed(3);
-  node({ id: 'bucket', type: 'clay', about: 'S3 storage: a concrete clay bucket on blueprint 3.', at: { x: bx, y: 700, z: bz, rot: ROT, a: 0 }, params: clayParams('ai-bucket') });
-  key('bucket', 'at.a', 0, 0); key('bucket', 'at.a', tb - .01, 0); key('bucket', 'at.a', tb, 1);
-  key('bucket', 'at.y', 0, 700); key('bucket', 'at.y', tb, 700); key('bucket', 'at.y', tb + .33, 0, 'ein'); key('bucket', 'at.y', tb + .41, 6, 'eout'); key('bucket', 'at.y', tb + .5, 0, 'ein');
-  return 'Scene 4 (scripts/ai-app/friday-night.mjs, the creator\'s pictures): the group chat and the link going out to ten friends as teal beads on dashed curves; "you only need", three numbered blueprints with their pieces sketched (cube, cylinder, bucket) and named; the status note LAUNCHING then 35 ms HEALTHY; the clay lands on the blueprints as scene 5 begins.';
+  return 'Scene 4 (scripts/ai-app/friday-night.mjs, comments 33/36): the drawing peels up into the phone lying flat on "build", VibeLens under it; the chat and the link out to ten small figures as teal beads; the note 35 ms / HEALTHY under the fading beads; the blueprint view, "you only need", three numbered blueprints with pencil sketches and hand names.';
 }

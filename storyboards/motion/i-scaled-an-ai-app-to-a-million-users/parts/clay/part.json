@@ -12,7 +12,14 @@
   "glow": {"kind":"number","default":0,"about":"0 → 1"},
   "dim": {"kind":"number","default":0,"about":"0 → 1"},
   "lid": {"kind":"number","default":0,"about":"the lid lifts, 0 → 1"},
-  "busy": {"kind":"number","default":0,"about":"the chip lights, 0 → 1"}
+  "busy": {"kind":"number","default":0,"about":"the chip lights, 0 → 1"},
+  "rise": {"kind":"number","default":1,"about":"grows up out of the paper, layer by layer, 0 → 1"},
+  "spread": {"kind":"number","default":0,"about":"mm of gap opened under each layer"},
+  "leds": {
+   "kind": "number",
+   "default": 0,
+   "about": "a light runs down the server's slots, 0 → 1; past 1 they stay softly lit"
+  }
  },
  "code": {"file":"parts/clay/clay.js"},
  "made": {"by":"hand","at":1795114285917}

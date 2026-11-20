@@ -80,3 +80,28 @@ stop one exact thing from breaking." Until it is voiced the beats sit on the rec
 
 **Callback for scene 47:** as each tool lifts off the desk at the end, the exact failure tag it solved stays on the
 paper underneath for a beat before clearing.
+
+## The launch chapter (2026-11-20, the creator's chat pictures and comments 33/35/36)
+
+- **Comment 33** (scenes/refs/image-1795135969217.png, image-1795136042187.png): the app first a pencil wireframe on the
+  paper (VibeLens, a pencil portrait in a square frame, a heart and two squares, pills Anime / Pixel / Cyberpunk, a bar
+  with gallery, shutter and camera), then a slim black phone lying flat with the same drawing on its screen.
+- **Comment 35** (image-1795136218817.png): a terracotta starburst with a thin dark outline, APP DIES / SERVER CRASHES in
+  dark hand capitals, strokes flying off it; two curved arrows to a dashed square drawn on the paper with a line padlock
+  and BACKEND TOOL inside it; "Every time the app…" by hand.
+- **Comment 36** (image-1795136308413.png, -380823, -455753, -521755): three numbered dashed blueprint squares with
+  pencil sketches (wire cube, dashed cylinder, bucket), names in hand capitals; then 3D: the API server as stacked clay
+  slabs with slots like rack units (the comment says five layers, the chat pictures show three: built with three,
+  AI_SERVER_LAYERS in blender/models/ai-server-stack/build.py), Postgres "with 3 layers as a DB is drawn on diagrams"
+  and typed paper notes on its side, object storage a concrete cup.
+- **05-api-server-frameworks.png** (scene 5): the stack on a thin pencil square, API SERVER underlined with a curved
+  arrow, four framework cards at its left (FastAPI, Express, Go, Spring Boot), Postgres cut at the right edge.
+- **06-long-term-memory.png** (scene 6): the three pieces joined by double pencil lines, an arc round the cylinder's foot,
+  "Long-term memory" with arrows.
+- **07-not-raw-media.png** (scene 7): "searchable text & numbers!" / "Not raw media files!" round the cylinder; a cream
+  clay tile with a picture icon and 5 MB · JPG.
+- **08-launch-trio-to-crisis.png** (scenes 8–9): THE LAUNCH TRIO, FOR 90% OF PROJECTS, THE REDDIT SPIKE, CRISIS BEGINS
+  (scene 9, not built yet). Panel 2 leaves the cup out of the frame; the build keeps it (the line says three pieces are
+  enough) and puts the 90% cluster beside it.
+- **18-queue-gpu-workers.png** (the queue chapter, scenes 14–19): message queue belt with mustard tickets, charcoal GPU
+  workers, OBJECT STORAGE (S3) as the cup, "Worker 1–3" on a sage swatch.

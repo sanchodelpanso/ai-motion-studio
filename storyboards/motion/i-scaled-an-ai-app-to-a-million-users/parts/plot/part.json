@@ -13,7 +13,8 @@
   "draw": {"kind":"number","default":0,"about":"0 → 1"},
   "open": {"kind":"number","default":0,"about":"the padlock opens, 0 → 1"},
   "done": {"kind":"number","default":0,"about":"a sage disc with a tick, 0 → 1"},
-  "label": {"kind":"number","default":0,"about":"the words written, 0 → 1"}
+  "label": {"kind":"number","default":0,"about":"the words written, 0 → 1"},
+  "solid": {"kind":"number","default":0,"about":"bare: the dashes close into one thin pencil line, 0 → 1"}
  },
  "code": {"file":"parts/plot/plot.js"},
  "made": {"by":"hand","at":1795110107731}

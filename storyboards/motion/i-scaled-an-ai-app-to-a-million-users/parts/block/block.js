@@ -28,8 +28,10 @@ function build(p) {
           c.save(); c.filter = 'blur(6px)'; c.drawImage(cv, ix - isz / 2 + COL.SHADOW_DIR[0] * 4.2, iy - isz / 2 + COL.SHADOW_DIR[1] * 4.2, isz, isz); c.restore(); }
         else { c.save(); c.globalAlpha = .9; DS.logo(c, logo, ix - isz / 2, iy - isz / 2, isz, isz); c.restore(); }
       }
+      // (2026-11-20, the creator's picture 07) params.inked: the icon and the words printed in dark ink on the clay, not pressed in
+      else if (icon && p.inked) COL.icon(c, icon, ix, iy, isz, 'rgba(52,47,42,.88)', isz * .06);
       else if (icon) COL.engrave(c, (cc, col) => COL.icon(cc, icon, ix, iy, isz, col, isz * .075));
-      if (label) { const px = Math.min(h * .14, (w * .9) / Math.max(1, DS.textWidth(label, 1, { font: 'inter' }))); COL.engrave(c, (cc, col) => DS.text(cc, label, w / 2, h * .72, px, { font: 'inter', col, align: 'center', base: 'middle' })); }
+      if (label) { const px = Math.min(h * .14, (w * .9) / Math.max(1, DS.textWidth(label, 1, { font: 'inter' }))); if (p.inked) DS.text(c, label, w / 2, h * .74, px, { font: 'inter', face: 'strong', col: 'rgba(52,47,42,.9)', align: 'center', base: 'middle' }); else COL.engrave(c, (cc, col) => DS.text(cc, label, w / 2, h * .72, px, { font: 'inter', col, align: 'center', base: 'middle' })); }
     }, { ppu: 6, y: H + 1.1, state: { ready: logo ? DS.ready(logo) : 1, raised: 0 } });
     top.position.x += hand.sx; top.position.z += hand.sz;
     top.renderOrder = 1; core.add(DS.named(top, 'block-top'));

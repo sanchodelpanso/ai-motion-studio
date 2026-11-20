@@ -39,9 +39,9 @@ export const TYPES = {
     channels: { typed: num(1, 'the words typed in, 0 → 1') },
   },
   phone: {
-    about: 'The phone running VibeLens: a thick black outline, a white screen (title, search bar, the photo, three style chips, LAUNCH/LIVE). Stood up by the take. A tap shows on the UI, never a finger.', size: [180, 360],
-    params: { photo: text('', 'the photo asset'), styles: list(['90S ANIME', 'RETRO PIXEL', 'CYBERPUNK NOIR'], 'the chips'), chatTitle: text('', 'the group chat\'s title'), link: text('vibelens.app', 'the link sent'), w: num(180, 'mm'), h: num(360, 'mm') },
-    channels: { app: num(0, '0 → 1'), photo: num(0, '0 → 1'), chips: num(0, '0 → 3'), pick: num(0, '0 none, 1–3 a chip (cross-fades between)'), tap: num(0, 'a ripple across the picked chip, 0 → 1'), chat: num(0, 'the group chat screen with the link, 0 → 1'), gen: num(0, 'a GENERATE button filling, 0 → 1'), title: num(0, 'the chat title typed, 0 → 1'), replies: num(0, 'replies counted in, 0 → 10'), launch: num(0, 'LAUNCH rises and fills; 1: LIVE') },
+    about: 'The phone running VibeLens (comment 33): a pencil wireframe drawn on the paper that rises into a slim black phone lying flat, its screen the same pencil drawing (title, the photo, a heart and squares, three filter pills, the bottom bar). A tap shows on the UI, never a finger.', size: [180, 360],
+    params: { photo: text('', 'the photo asset'), styles: list(['Anime', 'Pixel', 'Cyberpunk'], 'the filter pills'), chatTitle: text('', 'the group chat\'s title'), link: text('vibelens.app', 'the link sent'), w: num(180, 'mm'), h: num(360, 'mm') },
+    channels: { sketch: num(1, 'the pencil wireframe drawn on the paper, 0 → 1 (outline .3, photo .5, row .62, pills .78, bar .88, title 1)'), solid: num(1, 'the black body rises out of the outline, the screen whitens, 0 → 1'), noir: num(0, 'the photo turns into its CYBERPUNK NOIR result, 0 → 1'), pick: num(0, '0 none, 1–3 a filter pill filled'), tap: num(0, 'a ripple across what was tapped, 0 → 1'), chat: num(0, 'the group chat screen with the link, 0 → 1'), gen: num(0, 'a Generate pill filling, 0 → 1'), title: num(0, 'the chat title typed, 0 → 1'), replies: num(0, 'replies counted in, 0 → 10'), launch: num(0, 'a LIVE tag, 0 → 1') },
   },
   sheet: {
     about: 'A typed paper sheet on the desk: a heading and lines typed in.', size: [260, 330],
@@ -51,7 +51,7 @@ export const TYPES = {
   plot: {
     about: 'A place a tool will land: a paper patch with a dashed ink rectangle, a solid ink padlock (opens, a sage tick disc), pencil words written in.', size: [420, 300],
     params: { w: num(420, 'mm'), d: num(300, 'mm'), label: text('', 'pencil words written into it'), centred: num(0, '1: padlock above, the words centred under it, a blue-grey wash'), bare: num(0, '1: a blueprint square only (thin dashed ink)') },
-    channels: { draw: num(0, '0 → 1'), open: num(0, 'the padlock opens, 0 → 1'), done: num(0, 'a sage disc with a tick, 0 → 1'), label: num(0, 'the words written, 0 → 1') },
+    channels: { draw: num(0, '0 → 1'), open: num(0, 'the padlock opens, 0 → 1'), done: num(0, 'a sage disc with a tick, 0 → 1'), label: num(0, 'the words written, 0 → 1'), solid: num(0, 'bare: the dashes close into one thin pencil line, 0 → 1') },
   },
   dashline: {
     about: 'A dashed ink line straight along the desk (the app\'s path), drawn from its start along +x.', size: [1500, 20],
@@ -101,7 +101,7 @@ export const TYPES = {
   clay: {
     about: 'A clay piece modelled in Blender (blender/models/ai-*): plays its GLB at a width; glow, dim, a lid that lifts, a chip that lights.', size: [160, 160],
     params: { model: text('', 'the GLB'), base: num(160, 'its built width mm'), w: num(160, 'this one\'s width mm'), color: text('', 'its clay colour') },
-    channels: { glow: num(0, '0 → 1'), dim: num(0, '0 → 1'), lid: num(0, 'the lid lifts, 0 → 1'), busy: num(0, 'the chip lights, 0 → 1') },
+    channels: { glow: num(0, '0 → 1'), dim: num(0, '0 → 1'), lid: num(0, 'the lid lifts, 0 → 1'), busy: num(0, 'the chip lights, 0 → 1'), rise: num(1, 'grows up out of the paper, layer by layer, 0 → 1'), spread: num(0, 'mm of gap opened under each layer'), leds: num(0, 'a light runs down the server\'s slots, 0 → 1; past 1 they stay softly lit') },
   },
   pcard: {
     about: 'A small photo card riding on a request bead; can turn CYBERPUNK NOIR.', size: [70, 55],
@@ -122,6 +122,16 @@ export const TYPES = {
     about: 'A crowd drawn by hand on the paper: tiny pen figures packed in a soft oval, filling outward as n rises.', size: [600, 430],
     params: { max: num(600, 'figures at most'), r: num(300, 'mm, the oval\'s half width'), size: num(11, 'mm, a figure\'s height'), seed: num(9, 'which crowd') },
     channels: { n: num(0, 'how many show, 0 → 1') },
+  },
+  wrap: {
+    about: 'A paper slip stuck round a cylinder\'s side (Postgres\'s notes): white paper bent to the clay, typed in the worn typewriter.', size: [70, 40],
+    params: { r: num(72, 'the cylinder\'s radius mm'), a: num(0, 'its middle, degrees about the vertical (0 faces the node\'s +z)'), w: num(70, 'along the side mm'), h: num(40, 'mm high'), y: num(0, 'its foot above the node mm'), title: text('', 'typed first, ruled under'), lines: list([], 'the lines'), px: num(0, 'type size mm (0: fits)'), tilt: num(0, 'the words turned, degrees') },
+    channels: { stick: num(1, 'comes in off the clay and settles, 0 → 1'), typed: num(1, '0 → 1'), hi: num(0, 'the last line outlined, 0 → 1'), flash: num(0, 'a highlighter band runs down it, 0 → 1') },
+  },
+  card: {
+    about: 'A plain paper card lying on the desk: cut card stock, a close soft shadow, words printed on it (and a logo).', size: [160, 70],
+    params: { w: num(160, 'mm'), d: num(70, 'mm'), lines: list([], '[{text, font, face, px, x, y, align, col}] ({n}: the channel n, short)'), logo: text('', 'a logo asset'), logoAt: list([], '[x, y, size] shares of the card'), tri: text('', 'a triangle after the {n} line (a colour)'), color: text('', 'its paper') },
+    channels: { typed: num(1, 'the lines written in, 0 → 1'), n: num(0, 'the number shown at {n}') },
   },
   ink: {
     about: 'A marker arrow drawn on the desk: a curve through points, an open head at its end.', size: [100, 10],

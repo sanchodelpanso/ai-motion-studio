@@ -2,25 +2,28 @@
 // docs/ai-app-million-users/style-rules.md §0 checked throughout: words on the paper, drawn strokes, soft shadows,
 // eased motion, no headings, nothing early). Seen from the front (yaw 0); one sheet of paper, three places on it.
 //  · "instead of memorizing a list of definitions": a typed DEFINITIONS sheet slides in at the left.
-//  · "build a tiny weekend project … VibeLens": an arrow from the sheet to the right, where the phone slides in and
-//    its screen fills; "A tiny weekend project…" by hand; the status note falls and is pinned (USERS 1, IDLE).
+//  · "build a tiny weekend project … VibeLens": an arrow from the sheet to the right, where the app is drawn in pencil
+//    on the paper as the voice names its parts (comment 33: a wireframe; scene 4 raises it into a phone lying flat);
+//    "A tiny weekend project…" by hand; the status note falls and is pinned (USERS 1, IDLE).
 //  · "watch it go viral, from ten users": the sheet is swept off; the camera moves right; three hand-drawn graphs
 //    (API, Postgres, Storage) rise; a dashed arrow to a handful of tiny figures; "From 10 users…" (USERS 10).
 //  · "to one million": the handful becomes a sea, teal request beads run along dashed arrows into it; "…to one
 //    million", "A massive scaling challenge!" under a marker swatch (USERS counts to 1,000,000, OVERLOADED).
-//  · "Every time the app is about to die": the camera moves back left; the pieces still to come as faint dashed
-//    outlines (API Server, PostgreSQL); APP DIES / SERVER CRASHES (CRASHING).
-//  · "we unlock the exact backend tool built to save it": an arrow to the padlocked BACKEND TOOL square, which opens;
-//    "Every time it breaks, we unlock the tool to save it!".
-//  · "Let's launch": "Stage 1: Weekend Launch", LIVE on the phone, the camera closes on it (scene 4 starts there).
-import { stand, holdToDesk } from './desk.mjs';
+//  · "Every time the app is about to die": the camera moves back left (comment 35, the creator's picture): requests
+//    pile into a terracotta starburst, APP DIES / SERVER CRASHES (CRASHING).
+//  · "we unlock the exact backend tool built to save it": two curved arrows to a dashed square with a padlock and
+//    BACKEND TOOL in it; the padlock opens; "Every time the app nearly dies, we unlock a tool to save it!".
+//  · "Let's launch": "Stage 1: Weekend Launch", the camera glides onto the drawing (scene 4 starts there).
+import { stand, holdToDesk, NOTE_D0 } from './desk.mjs';
 
 const deg = d => d * Math.PI / 180;
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
 /** the status note's words, shared with the launch take's carry (it starts on this scene's last frame) */
 export const STATUS3 = { desk: 1, lines: ['users', 'state'], states: [['IDLE'], ['GROWING'], ['OVERLOADED', '#f0a650'], ['CRASHING', '#e0775f'], ['LAUNCHING']], w: 310, d: 112, px: 10.5 };
-export const NOTE_AT = { sx: .74, sy: .7 };
+export const NOTE_AT = { sx: .74, sy: .7, scale: NOTE_D0 };
+/** where scene 3 leaves the camera: over the VibeLens drawing (the launch take starts on it) */
+export const END3 = [0, 0, 0, 0, 50, 1250, 20];
 
 export function build(X) {
   const { T, S1, node, key } = X, A = 'vibelens', L = S1(A), r = rng(303), tEvery0 = T(A, 'every');
@@ -37,8 +40,8 @@ export function build(X) {
   cam(39.0, front(-150, 40, 50, 1950, 48), 'eio'); cam(42.7, front(-140, 40, 50, 1880, 48));
   cam(43.9, front(560, 0, 40, 2000, 50), 'eio'); cam(45.6, front(600, 0, 40, 1950, 50));
   cam(46.3, front(560, 0, 70, 2500, 52), 'eio'); cam(47.15, front(560, 0, 70, 2440, 52));
-  cam(48.0, front(-650, 0, 40, 2000, 48), 'eio'); cam(52.4, front(-640, 0, 40, 1920, 48));
-  cam(L, [0, 150, 40, 0, 28, 1500, 20], 'eio');
+  cam(48.0, front(-790, 0, 40, 2000, 48), 'eio'); cam(52.85, front(-785, 0, 40, 1930, 48));
+  cam(L, END3, 'eio');
 
   // ── beat 1: the DEFINITIONS sheet slides in at the left, typed as the voice says it ──
   const SX = -470, SZ = 40;
@@ -55,17 +58,15 @@ export function build(X) {
   const tb = t('build');
   const toPhone = ink('to-phone', 'An arrow from the definitions to the phone: build instead.', [[-270, 40], [-200, -10], [-130, 10], [-95, 45]], tb - .05, .55, { w: 3.4 });
   out(toPhone, 'draw', 42.85, 43.2);
-  const lean = deg(68), py = +(Math.sin(lean) * 180 + 1).toFixed(1), st = stand(0, lean);
-  node({ id: 'phone', type: 'phone', about: 'The phone running VibeLens: black outline, white screen, the photo, the filter chips.', at: { x: 900, y: py, z: 0, ...st, a: 0 }, params: { photo: 'vibelens-selfie', w: 180, h: 360 } });
-  key('phone', 'at.a', 0, 0); key('phone', 'at.a', tb + .19, 0); key('phone', 'at.a', tb + .2, 1);
-  key('phone', 'at.x', 0, 900); key('phone', 'at.x', tb + .2, 900); key('phone', 'at.x', tb + .75, -14, 'eout'); key('phone', 'at.x', tb + 1.0, 0, 'eio');   // slides in, overshoots a hair, settles
-  const ph = (ch, t0, v, d = .3) => { key('phone', ch, t0, 0); key('phone', ch, t0 + d, v, 'eout'); };
-  key('phone', 'photo', 0, 0); ph('photo', t('photo'), 1);
-  key('phone', 'chips', 0, 0); key('phone', 'chips', t('filter'), 0); key('phone', 'chips', t('filter') + .6, 3);
-  key('phone', 'app', 0, 0); ph('app', t('vibelens'), 1, .4);
-  key('phone', 'pick', 0, 0); key('phone', 'tap', 0, 0);
-  let was = 0; for (const [tt, k] of [[41.5, 3], [t('watch'), 2], [44.3, 1]]) { key('phone', 'pick', tt - .01, was); key('phone', 'pick', tt, k); was = k; key('phone', 'tap', tt - .01, 1); key('phone', 'tap', tt, 0); key('phone', 'tap', tt + .4, 1); }
-  key('phone', 'launch', 0, 0); key('phone', 'launch', t("let's"), 0); key('phone', 'launch', t('launch'), 1);
+  // (2026-11-20, the creator's comment 33 and its first picture) the app is first a pencil wireframe drawn on the paper,
+  // in the order the voice names it: the outline on "build", the photo on "photo", the filters on "filter", the bar on
+  // "app", the title on "VibeLens". It stays a drawing through the scene (an idea); scene 4 raises it into a phone
+  // lying flat on "You build VibeLens"
+  node({ id: 'phone', type: 'phone', about: 'VibeLens drawn in pencil on the paper: a phone\'s outline, the photo, three filter pills, the bar, the title.', at: { x: 0, y: 0, z: 0, a: 0 }, params: { photo: 'vibelens-selfie', w: 180, h: 360, styles: ['Anime', 'Pixel', 'Cyberpunk'] } });
+  key('phone', 'at.a', 0, 0); key('phone', 'at.a', tb - .01, 0); key('phone', 'at.a', tb, 1);
+  key('phone', 'solid', 0, 0);
+  key('phone', 'sketch', 0, 0);
+  for (const [t0, t1, v0, v1] of [[tb, tb + 1.05, 0, .3], [t('photo') - .05, t('photo') + .45, .3, .5], [t('filter') - .05, t('filter') + .1, .5, .62], [t('filter') + .1, t('filter') + .55, .62, .78], [t('app'), t('app') + .3, .78, .88], [t('vibelens') - .02, t('vibelens') + .45, .88, 1]]) { key('phone', 'sketch', t0, v0); key('phone', 'sketch', t1, v1, 'eio'); }
   const tiny = note('n-tiny', 'A tiny weekend project, by hand, an arrow to the phone.', 'A tiny weekend\nproject...', 250, 260, t('weekend') - .05, { px: 38, w: 380 });
   const tinyA = ink('a-tiny', 'An arrow from the note to the phone.', [[170, 225], [130, 190], [112, 140]], t('weekend') + .5, .35);
   out(tiny, 'typed', 42.85, 43.15); out(tinyA, 'draw', 42.85, 43.1);
@@ -124,30 +125,31 @@ export function build(X) {
   out(mil, 'typed', tClr, tClr + .25); out(milA, 'draw', tClr, tClr + .25); out(big, 'typed', tClr, tClr + .3);
   key('crowd', 'n', tClr, 1); key('crowd', 'n', tClr + .5, 0, 'ein');
 
-  // ── beat 5: the pieces still to come, faint; the crash ──
-  const tEvery = t('every'), tDie = t('die'), tUn = t('unlock');
-  for (const [id, label, x, z] of [['ghost-api', 'API Server', -900, 240], ['ghost-pg', 'PostgreSQL', -520, -280]]) {
-    ink(`${id}-box`, `A faint dashed outline: where the ${label} will go.`, rectPts(200, 140), 47.8, .6, { x, z, w: 1.8, col: '#b8b0a4', head: 0, dash: [7, 6] });
-    note(`${id}-name`, `${label}, faint, in its outline.`, label, x - 30, z - 48, 48.0, { px: 22, w: 200, col: 'rgba(140,132,122,.75)' });
-  }
-  node({ id: 'crash', type: 'mark', about: 'A terracotta starburst: APP DIES, SERVER CRASHES.', at: { x: -870, y: 0, z: -30 }, params: { kind: 'burst', size: 250, col: '#b9634b', text: 'APP DIES\nSERVER\nCRASHES' } });
-  key('crash', 'k', 0, 0); key('crash', 'k', tDie - .1, 0); key('crash', 'k', tDie + .25, 1, 'eout');
-  // ── beat 6: an arrow to the padlocked BACKEND TOOL square, which opens; the note ──
-  node({ id: 'slot', type: 'plot', about: 'A dashed square with a padlock, BACKEND TOOL in it: the tool built to save the app.', at: { x: -520, y: 0, z: 100 }, params: { w: 230, d: 210, label: 'BACKEND TOOL', centred: 1 } });
-  key('slot', 'draw', 0, 0); key('slot', 'draw', tDie + .2, 0); key('slot', 'draw', tDie + .7, 1, 'eio');
-  key('slot', 'open', 0, 0); key('slot', 'open', tUn + .2, 0); key('slot', 'open', tUn + .55, 1, 'eout');
+  // ── beat 5: the crash (2026-11-20, the creator's comment 35 and its picture): requests pile into a terracotta
+  // starburst with a thin dark outline, APP DIES / SERVER CRASHES in dark hand capitals, strokes flying off it ──
+  const tEvery = t('every'), tDie = t('die'), tUn = t('unlock'), tAbout = t('about');
+  [[-1390, -160, -1150, -100], [-1405, -62, -1165, -62], [-1385, 36, -1150, -24]].forEach(([x0, z0, x1, z1], i) => {
+    ink(`in-${i}`, 'A short dashed arrow: requests piling into the crash.', [[x0, z0], [(x0 + x1) / 2, (z0 + z1) / 2 + (i - 1) * 6], [x1, z1]], tAbout - .1 + i * .1, .4, { dash: [9, 7], w: 2.6 });
+  });
+  node({ id: 'crash', type: 'mark', about: 'A terracotta starburst: APP DIES / SERVER CRASHES.', at: { x: -990, y: 0, z: -60 }, params: { kind: 'burst', size: 380, col: '#bf6b4d', text: 'APP DIES/\nSERVER\nCRASHES' } });
+  key('crash', 'k', 0, 0); key('crash', 'k', tDie - .12, 0); key('crash', 'k', tDie + .3, 1, 'eout');
+  // ── beat 6: the padlocked BACKEND TOOL square, two arrows to it from the crash; the padlock opens on "unlock" ──
+  node({ id: 'slot', type: 'plot', about: 'A dashed square drawn on the paper, a padlock in it, BACKEND TOOL under the padlock: the tool built to save the app.', at: { x: -580, y: 0, z: 175 }, params: { w: 260, d: 240, label: 'BACKEND TOOL', centred: 1 } });
+  key('slot', 'draw', 0, 0); key('slot', 'draw', tDie + .2, 0); key('slot', 'draw', tDie + .75, 1, 'eio');
+  key('slot', 'open', 0, 0); key('slot', 'open', tUn + .1, 0); key('slot', 'open', tUn + .45, 1, 'eout');
   key('slot', 'done', 0, 0);
   key('slot', 'label', 0, 0); key('slot', 'label', t('backend') - .05, 0); key('slot', 'label', t('tool') + .25, 1);
-  ink('a-unlock', 'An arrow from the crash to the tool: the crash unlocks it.', [[-745, -70], [-665, -70], [-620, -10], [-640, 20]], tUn - .1, .45, { w: 3.2 });
-  note('n-every', 'Every time it breaks, we unlock the tool to save it, by hand.', 'Every time it breaks, we\nunlock the tool to save it!', -860, 360, t('exact'), { px: 36, w: 560, dur: 1.3 });
-  ink('a-every', 'An arrow from the note up to the tool.', [[-640, 335], [-600, 290], [-560, 240]], t('save') - .1, .35);
+  ink('a-unlock', 'A curved arrow from the crash round to the top of the tool\'s square.', [[-835, -118], [-722, -136], [-622, -80], [-590, 36]], tUn - .2, .45, { w: 3 });
+  ink('a-unlock-2', 'A second curved arrow from the bottom of the crash to the tool\'s square.', [[-1000, 96], [-976, 182], [-860, 222], [-722, 206]], tUn + .05, .45, { w: 3 });
+  note('n-every', 'Every time the app nearly dies, we unlock a tool to save it, by hand.', 'Every time the app nearly dies,\nwe unlock a tool to save it!', -1030, 330, t('built') - .15, { px: 36, w: 600, dur: 1.0 });
+  ink('a-every', 'An arrow from the note up to the tool.', [[-738, 318], [-712, 304], [-694, 290]], t('save') + .05, .3);
   // ── beat 7: Stage 1, the launch ──
-  note('n-stage', 'Stage 1: Weekend Launch, by hand, underlined.', 'Stage 1:\nWeekend Launch', -880, -320, t("let's") - .25, { px: 40, w: 420, under: '#b9634b' });
+  note('n-stage', 'Stage 1: Weekend Launch, by hand, underlined.', 'Stage 1:\nWeekend Launch', -1010, -330, t("let's") - .45, { px: 40, w: 420, under: '#b9634b', dur: .6 });
   key('n-stage', 'under', 0, 0); key('n-stage', 'under', t('launch'), 0); key('n-stage', 'under', t('launch') + .45, 1, 'eio');
   // all of it goes as the camera closes on the phone: the launch take begins on the phone and the note
   const o0 = 53.05, o1 = 53.45;
-  for (const id of ['ghost-api-box', 'ghost-pg-box', 'a-unlock', 'a-every']) out(id, 'draw', o0, o1);
-  for (const id of ['ghost-api-name', 'ghost-pg-name', 'n-every', 'n-stage']) out(id, 'typed', o0, o1);
+  for (const id of ['in-0', 'in-1', 'in-2', 'a-unlock', 'a-unlock-2', 'a-every']) out(id, 'draw', o0, o1);
+  for (const id of ['n-every', 'n-stage']) out(id, 'typed', o0, o1);
   key('n-stage', 'under', o0, 1); key('n-stage', 'under', o1, 0, 'eio');
   key('crash', 'k', o0, 1); key('crash', 'k', o1, 0, 'eio');
   for (const ch of ['draw', 'open', 'label']) { key('slot', ch, o0, 1); key('slot', ch, o1, 0, 'eio'); }

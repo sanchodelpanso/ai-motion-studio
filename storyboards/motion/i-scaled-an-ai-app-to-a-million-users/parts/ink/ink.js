@@ -15,7 +15,8 @@
 //      (COL.inkBrush): streaks where the tip ran dry, the ink's density drifting, a fine grain;
 //   6. the head is two more strokes of the same pen, each tapered, never quite symmetrical.
 function build(p) {
-  const P = (p.pts && p.pts.length > 1 ? p.pts : [[0, 0], [100, 0]]).map(q => [Number(q[0]), Number(q[1])]), sw = Number(p.w) || 2.4, hd = p.head === 0 ? 0 : Math.max(14, sw * 6), y = Math.max(.9, Number(p.y) || .9), dash =   // (the creator's export: "some lines flicker") clear of the paper: at .3 mm a far line fought the desk for depth Array.isArray(p.dash) && p.dash.length === 2 ? p.dash.map(Number) : null;
+  const P = (p.pts && p.pts.length > 1 ? p.pts : [[0, 0], [100, 0]]).map(q => [Number(q[0]), Number(q[1])]), sw = Number(p.w) || 2.4, hd = p.head === 0 ? 0 : Math.max(14, sw * 6), y = Math.max(.9, Number(p.y) || .9), dash = Array.isArray(p.dash) && p.dash.length === 2 ? p.dash.map(Number) : null;
+  // (the creator's export: "some lines flicker") y at least .9 mm clear of the paper: at .3 mm a far line fought the desk for depth
   const r = DS.rng(DS.seed(JSON.stringify(P)) * 1000), STEP = 2.5, FE = 2.2, plain = !!dash || p.plain;
   // the curve as a fine polyline (Catmull-Rom through the points) …
   const fine = [];

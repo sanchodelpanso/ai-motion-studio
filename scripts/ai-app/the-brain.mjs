@@ -1,108 +1,145 @@
-// Scene 5, the-brain, in launch@desk (docs/ai-app-million-users/plans/05-the-brain.md, v2: v1 after review 1,
-// renders/ai-app/reviews/05/merged.md). The sand clay cube drops onto plot 1 as the push begins; the ten waiting taps
-// shrink away; BACKEND / FRAMEWORK written on the words. Four logo cards for the four options (FastAPI + Python,
-// Node.js + Express, Go, Spring Boot). The cube glows on "brain". The phone swaps back to VibeLens, GENERATE fills,
-// and the photo rides out on a bead (HTTP REQUEST) to wait on the cube. The steps written on their words, ticked when
-// done: VALIDATE PHOTO, CALL AI MODEL (the photo goes to the charcoal AI MODEL block and comes back CYBERPUNK NOIR),
-// SEND BACK (the card rides home; the phone's photo becomes it). Times on the take's clock.
-import { W, ROT, AIM, GLB, clayParams, KP, K, DIAG } from './desk.mjs';
+// Scene 5, the-brain, in launch@desk (2026-11-20: the creator's comment 36 and picture 05-api-server-frameworks; plan
+// docs/ai-app-million-users/plans/04-08-launch-v3.md, review renders/ai-app/reviews/launch-v3/merged.md).
+//  · "First, a Backend Framework": the camera holds the blueprint view while the drawings become clay: the server's
+//    three slabs grow up out of the cube's square one after another, then Postgres's three discs, then the cup; each
+//    sketch goes as its clay rises, the dashes close into one pencil line, the hand names become printed ones, the
+//    numbers move beside the names. "Backend framework" by hand with an arrow to the stack; the camera turns to the
+//    front onto it (the picture: the stack centre right, Postgres cut at the right edge); API SERVER underlined, a
+//    curved arrow up to the stack.
+//  · "something like FastAPI in Python, Node with Express, Go, or Spring Boot": four paper cards drop in a column at
+//    its left on their words.
+//  · "Think of this as the brain of your app": the cards slide off; the stack glows; "the brain of your app".
+//  · "When a phone taps Generate, it sends an HTTP request to your backend code": back to hold phone and server; the
+//    Generate pill fills (a tap on the UI); a teal bead carrying the photo rolls to the server on a dotted teal line
+//    drawn behind it; "HTTP request"; the photo waits on the server's top.
+//  · "which decides what to do next: validate the photo, call an AI image model, and send the result back": the
+//    server's slots light top to bottom (deciding); the checklist written on its words behind the phone; a tick on the
+//    photo; an AI model, charcoal clay, smaller, back off the row behind the request ("an outside service"), the photo there and back noir; the bead
+//    carries it home and the phone's photo turns noir. What the beat used fades as the camera leaves for Postgres.
+import { ROW, RZ, SQ, LZ, NAME, NUMX, C, BLUEPRINT, kit } from './row.mjs';
+import { clayParams, GLB } from './desk.mjs';
 import { TOOLS, LOGO } from './kit.mjs';
 
 export function build(X) {
-  const { T, node, key, S1 } = X, A = 'the-brain', L = S1(A);
-  const cam = (t, o, e) => key('camera', 'orbit', t, o, e);
-  const WIDE = DIAG(), AI = AIM(300, 0, 70, 2500, 36);
-  // ── the camera: scene 4's last frame held, a push as the cube drops; back wide before "phone"; to the AI block and
-  // back with the photo ──
-  cam(10.0, AIM(-330, 60, 80, 1700, 35), 'eio'); cam(17.8, AIM(-335, 60, 80, 1640, 35));
-  cam(18.7, WIDE, 'eio'); cam(26.2, DIAG()); cam(26.9, AI, 'eio'); cam(28.0, AIM(305, 0, 70, 2480, 36)); cam(29.0, WIDE, 'eio'); cam(L, DIAG());
-  const at = (u, v) => ({ x: W(u, v)[0], z: W(u, v)[2] });
-  const note = (id, about, u, v, p, rot = ROT) => node({ id, type: 'note', about, at: { ...at(u, v), y: .4, rot }, params: p });
-  const typed = (id, t0, t1, out) => { key(id, 'typed', 0, 0); key(id, 'typed', t0, 0); key(id, 'typed', t1, 1); if (out) { key(id, 'typed', out[0], 1); key(id, 'typed', out[1], 0); } };
+  const { T, node, key, S1, S0 } = X, A = 'the-brain', L = S1(A), t = (w, n = 0) => T(A, w, n);
+  const { cam, out, ink, note, name, bow, hop } = kit(X);
+  const FRONT = C(470, 60, 84, 38, 1180), PAIR = C(158, 20, -30, 44, 1560), PAIR_AI = C(150, 30, -90, 44, 1500);
+  // ── the camera: the blueprint view held while the clay rises (a slow drift), then onto the server; back to hold the
+  // phone and the server for the request; a small drift toward the AI model and back ──
+  // (frames) drifting back and up as the clay rises, so the stack never grows out of the frame
+  const b2 = C(822, 88, 100, 44, 1720, 22);
+  cam(8.4, BLUEPRINT); cam(9.9, b2, 'eio'); cam(11.2, FRONT, 'eio'); cam(17.9, C(472, 60, 84, 38, 1160));
+  cam(19.0, PAIR, 'eio'); cam(26.5, PAIR); cam(27.4, PAIR_AI, 'eio'); cam(28.3, PAIR_AI); cam(29.1, PAIR, 'eio');
 
-  // ── beat 1: the cube drops onto plot 1; the plot's drawing fades under it; the ten taps shrink away ──
-  node({ id: 'cube', type: 'block', about: 'The backend: a sand clay cube on plot 1, Backend cut into its top.', at: { ...at(-560, 120), y: 900, rot: ROT, a: 0 }, params: { w: 160, model: GLB('ai-backend'), modelW: 160 } });
-  // (the creator's target frame THREE THINGS) it lands in scene 4, on "three things"
-  const tC = +(X.S1('friday-night') + .12).toFixed(3);   // (the creator's scene 4 pictures) the clay lands as scene 5 begins, on the blueprints
-  key('cube', 'at.a', 0, 0); key('cube', 'at.a', tC - .01, 0); key('cube', 'at.a', tC, 1);
-  key('cube', 'at.y', 0, 900); key('cube', 'at.y', tC, 900); key('cube', 'at.y', tC + .33, 0, 'ein'); key('cube', 'at.y', tC + .4, 5, 'eout'); key('cube', 'at.y', tC + .47, 0, 'ein');
-  // plots 2 and 3 step out of the close view and come back on the pull-back
-  // (frames: back in the wide view they were cut by the frame's edge) they stay away until scene 6 needs them
-  // BACKEND / FRAMEWORK in printed caps behind-left, an ink arrow to the cube
-  note('lbl-1', 'BACKEND, in printed caps: the cube\'s name.', -560, -60, { text: 'BACKEND\nFRAMEWORK', font: 'inter', px: 34 });
-  note('lbl-2', 'FRAMEWORK, in printed caps under BACKEND.', -520, -30, { text: 'FRAMEWORK', font: 'inter', px: 34, w: 340, d: 60 });
-  typed('lbl-1', T(A, 'backend') - .02, 10.0); key('lbl-2', 'at.a', 0, 0);
-  // (frames: a standing name beside the cube hid behind it) the cube's own engraving names it; the floating name goes
-  key('lbl-1', 'at.a', 0, 0); key('lbl-arrow', 'at.a', 0, 0);
-  // (style-rules.md) the cube carries Backend cut into its top; the floating name says the voice's words, framework
-  node({ id: 'lbl-arrow', type: 'ink', about: 'An ink arrow from the label to the cube.', at: { ...at(0, 0), y: 0, rot: ROT }, params: { pts: KP([[-420, -60], [-385, -40], [-370, -10]]), w: 2.4, y: .3 } });
-  key('lbl-arrow', 'draw', 0, 0); key('lbl-arrow', 'draw', 9.7, 0); key('lbl-arrow', 'draw', 10.1, 1, 'eio');
-
-  // ── beat 2: four cards for the four options of the sentence ──
-  const CARDS = [['fastapi', -860, 11.16], ['node', -600, 12.8], ['express', -340, 13.43], ['go', -80, 14.18], ['springboot', 180, 14.57]];
-  CARDS.forEach(([k, u, t], i) => {
-    const tool = TOOLS.find(q => q.key === k), id = `fw-${k}`, [x, , z] = W(u, 235), [ox, , oz] = W(u + (i - 2) * 160, 1300), tl = +(16.2 + i * .12).toFixed(2);
-    node({ id, type: 'toolcard', about: `${tool.name}'s card: one of the frameworks.`, at: { x, y: 60, z, rot: ROT, sc: .001, a: 0 }, params: { logo: LOGO(tool), name: tool.name, word: tool.word } });
-    key(id, 'at.a', 0, 0); key(id, 'at.a', t - .01, 0); key(id, 'at.a', t, 1); key(id, 'at.sc', 0, .001); key(id, 'at.sc', t, .001); key(id, 'at.sc', t + .25, 1, 'eout');
-    key(id, 'at.y', 0, 60); key(id, 'at.y', t, 60); key(id, 'at.y', t + .25, 0, 'eout');
-    key(id, 'at.x', 0, x); key(id, 'at.x', tl, x); key(id, 'at.x', tl + .45, ox, 'ein'); key(id, 'at.z', 0, z); key(id, 'at.z', tl, z); key(id, 'at.z', tl + .45, oz, 'ein');
-    key(id, 'at.a', tl + .46, 1); key(id, 'at.a', tl + .47, 0);
+  // ── beat 1: the clay rises out of the blueprints, in a ripple ──
+  const P = { api: ['ai-server-stack', 9.0, .85], pg: ['ai-pg-stack', 9.28, .8], s3: ['ai-cup', 9.55, .45] };
+  for (const [k, [model, t0, dur]] of Object.entries(P)) {
+    node({ id: k, type: 'clay', about: k === 'api' ? 'The API server: three sand clay slabs stacked like rack units, two dark slots on each front.' : k === 'pg' ? 'PostgreSQL: a terracotta clay cylinder made of three discs.' : 'Object storage: a concrete clay cup.', at: { x: ROW[k], y: 0, z: RZ }, params: clayParams(model) });
+    key(k, 'rise', 0, 0); key(k, 'rise', t0, 0); key(k, 'rise', t0 + dur, 1, 'linear');
+    // its sketch goes as its clay comes up; its square's dashes close into one line
+    for (const n of X.I.filter(x => x.id.startsWith(`sq-${k}-sketch-`))) out(n.id, 'draw', t0 + .08, t0 + .45);
+    key(`sq-${k}`, 'solid', t0, 0); key(`sq-${k}`, 'solid', t0 + dur, 1, 'eio');
+  }
+  out('n-need', 'typed', 9.0, 9.3); out('n-need', 'under', 9.0, 9.25);
+  // the hand names become the printed ones; the numbers move beside them (each lit again on its ordinal)
+  const NX = NUMX;
+  ['api', 'pg', 's3'].forEach((k, i) => {
+    const x = ROW[k], t0 = 9.85 + i * .1;
+    out(`hand-${k}`, 'typed', t0, t0 + .25);
+    name(`nm-${k}`, `${NAME[k]}: the piece's name, printed under its square.`, NAME[k], x, t0 + .15);
+    const nid = `num-${i + 1}`, nx0 = x + 46, nz0 = RZ - SQ / 2 - 42;
+    for (const id of [nid, `${nid}-ring`]) { key(id, 'at.x', 0, nx0); key(id, 'at.z', 0, nz0); key(id, 'at.x', 9.95 + i * .08, nx0); key(id, 'at.z', 9.95 + i * .08, nz0); key(id, 'at.x', 10.45 + i * .08, NX[k], 'eio'); key(id, 'at.z', 10.45 + i * .08, LZ - 2, 'eio'); key(id, 'at.sc', 0, 1); key(id, 'at.sc', 9.95, 1); key(id, 'at.sc', 10.45 + i * .08, .8, 'eio'); }
   });
-  // the Python badge lands on FastAPI's card as "Python" is said
-  const py = TOOLS.find(q => q.key === 'python'), [bx, , bz] = W(-780, 205);
-  node({ id: 'fw-python', type: 'toolcard', about: 'Python\'s badge on the FastAPI card: FastAPI is written in Python.', at: { x: bx, y: 3, z: bz, rot: ROT + .12, sc: .001, a: 0 }, params: { logo: LOGO(py), name: 'Python' } });
-  key('fw-python', 'at.a', 0, 0); key('fw-python', 'at.a', 11.89, 0); key('fw-python', 'at.a', 11.9, 1); key('fw-python', 'at.sc', 0, .001); key('fw-python', 'at.sc', 11.9, .001); key('fw-python', 'at.sc', T(A, 'python'), .5, 'eout');
-  key('fw-python', 'at.a', 16.2, 1); key('fw-python', 'at.a', 16.21, 0);
+  // "First": the first number lit again (a little swell)
+  const lit = (i, t0) => { const id = `num-${i}`; for (const n of [id, `${id}-ring`]) { key(n, 'at.sc', t0, .8); key(n, 'at.sc', t0 + .18, 1.15, 'eout'); key(n, 'at.sc', t0 + .5, .8, 'eio'); } };
+  lit(1, 10.55);
+  // "Backend framework", by hand, an arrow down to the stack
+  note('n-backend', 'Backend framework, by hand, over the cards\' place.', 'Backend framework', 190, -112, 10.0, { px: 30, w: 320, dur: .6 });
+  ink('a-backend', 'A curved arrow from the note to the server.', bow([300, -104], [338, -6], -.3), 10.55, .35, { w: 2.5 });
+  // API SERVER underlined, a curved arrow up to the stack (the picture)
+  ink('u-api', 'API SERVER underlined.', [[366, LZ + 17], [440, LZ + 19], [514, LZ + 17]], 10.6, .3, { w: 2.2, head: 0 });
+  ink('a-api', 'A curved arrow from the name up to the stack.', bow([526, LZ + 4], [552, 152], .35), 10.75, .3, { w: 2.3 });
 
-  // ── beat 3: the glow on "brain"; one swell on "decides"; a lift at each tick ──
-  const tBrain = T(A, 'brain'), tDec = T(A, 'decides');
-  key('cube', 'glow', 0, 0); key('cube', 'glow', tBrain - .05, 0); key('cube', 'glow', tBrain + .45, .9, 'eout'); key('cube', 'glow', 17.6, .3, 'eio');
-  key('cube', 'glow', tDec, .3); key('cube', 'glow', tDec + .4, 1, 'eout'); key('cube', 'glow', 24.4, .3, 'eio');
-  for (const tk of [26.25, 28.45, 29.25]) { key('cube', 'glow', tk - .05, .3); key('cube', 'glow', tk + .15, .7, 'eout'); key('cube', 'glow', tk + .5, .3, 'eio'); }
+  // ── beat 2: the four frameworks, cards dropped in a column at the server's left on their words ──
+  const tool = (k) => TOOLS.find(q => q.key === k);
+  const CARDS = [
+    ['fastapi', 'fastapi', 238, -42, -.04, [{ text: 'FastAPI', face: 'strong', px: 18, x: .6, y: .4 }, { text: 'Python', px: 10, x: .6, y: .75, col: '#7a736b' }], [.19, .5, .62]],
+    ['express', 'node', 242, 28, .03, [{ text: 'Express', face: 'strong', px: 18, x: .6, y: .4 }, { text: 'Node.js', px: 10, x: .6, y: .75, col: '#7a736b' }], [.19, .5, .56]],
+    ['go', 'go', 234, 98, -.025, [], [.5, .5, .86]],
+    ['springboot', 'spring', 240, 168, .035, [{ text: 'Spring Boot', face: 'strong', px: 16, x: .62, y: .5 }], [.18, .5, .6]],
+  ];
+  CARDS.forEach(([k, word, x, z, r, lines, logoAt], i) => {
+    const id = `fw-${k}`, t0 = t(word), tl = +(16.05 + i * .07).toFixed(2);
+    node({ id, type: 'card', about: `${tool(k).name}'s card: one framework the backend could be written in.`, at: { x, y: 90, z, rot: r + .16, a: 0 }, params: { w: 156, d: 60, lines, logo: LOGO(tool(k)), logoAt } });
+    key(id, 'at.a', 0, 0); key(id, 'at.a', t0 - .01, 0); key(id, 'at.a', t0, 1);
+    key(id, 'at.y', 0, 90); key(id, 'at.y', t0, 90); key(id, 'at.y', t0 + .26, 0, 'ein'); key(id, 'at.y', t0 + .33, 1.5, 'eout'); key(id, 'at.y', t0 + .4, 0, 'ein');
+    key(id, 'at.rot', 0, r + .16); key(id, 'at.rot', t0, r + .16); key(id, 'at.rot', t0 + .3, r - .01, 'eout'); key(id, 'at.rot', t0 + .45, r, 'eio');
+    // "Python" typed on its word, the rest at once
+    if (k === 'fastapi') { key(id, 'typed', 0, 0); key(id, 'typed', t0, 7 / 13); key(id, 'typed', t('python') - .02, 7 / 13); key(id, 'typed', t('python') + .3, 1); }
+    // the cards slide off to the left together (a ripple) once the frameworks have been said
+    key(id, 'at.x', 0, x); key(id, 'at.x', tl, x); key(id, 'at.x', tl + .42, x - 620, 'ein'); key(id, 'at.a', tl + .43, 1); key(id, 'at.a', tl + .44, 0);
+  });
+  out('n-backend', 'typed', 16.0, 16.3); out('a-backend', 'draw', 16.0, 16.25);
 
-  // ── beat 4: the phone back on VibeLens with the photo; GENERATE fills; the photo rides out (HTTP REQUEST) ──
-  key('phone', 'chat', 18.4, 1); key('phone', 'chat', 18.7, 0, 'eio');
-  key('phone', 'pick', 18.39, 2); key('phone', 'pick', 18.4, 0);
-  key('phone', 'gen', 0, 0); key('phone', 'gen', T(A, 'taps'), 0); key('phone', 'gen', T(A, 'generate') + .05, 1, 'eout');
-  node({ id: 'req', type: 'bead', about: 'A teal bead carrying the photo: the HTTP request.', at: { ...at(-1230, 40), y: 0, sc: .001, a: 0 }, params: { r: 20 } });
-  node({ id: 'photo', type: 'pcard', about: 'The photo, riding on the request to the backend and on to the AI model.', at: { ...at(-1230, 40), y: 40, rot: ROT, sc: .001, a: 0 }, params: { photo: 'vibelens-photo', w: 70 } });
-  const ride = (pts) => { // pts: [t, u, v, yBead, yCard, ease]
-    for (const [t, u, v, yb, yc, e] of pts) { const [x, , z] = W(u, v); for (const id of ['req', 'photo']) { key(id, 'at.x', t, x, e); key(id, 'at.z', t, z, e); } key('req', 'at.y', t, yb, e); key('photo', 'at.y', t, yc, e); }
-  };
-  const tSend = T(A, 'sends');
-  for (const id of ['req', 'photo']) { key(id, 'at.a', 0, 0); key(id, 'at.a', tSend - .01, 0); key(id, 'at.a', tSend, 1); key(id, 'at.sc', 0, .001); key(id, 'at.sc', tSend, .001); key(id, 'at.sc', tSend + .2, 1, 'eout'); }
-  // out along the line to the cube; the card lifts onto the cube's top and waits there; the bead goes in
-  ride([[0, -1230, 40, 0, 40], [tSend, -1230, 40, 0, 40], [tSend + .35, -1130, 140, 0, 40, 'eio'], [21.6, -420, 140, 0, 40, 'eio'], [22.0, -250, 0, 0, 152, 'eout']]);
-  key('req', 'at.sc', 21.6, 1); key('req', 'at.sc', 22.0, .001, 'ein');
-  // HTTP REQUEST (POST /generate) in the hand, on "request"
-  note('http', 'A handwritten tag: HTTP REQUEST.', -640, 230, { text: 'HTTP REQUEST', font: 'pen', px: 40, w: 330, d: 66 }, ROT + .04);
-  note('post', 'POST /generate, small, under HTTP REQUEST.', -640, 285, { text: 'POST /generate', px: 22, w: 260, d: 40 }, ROT + .04);
-  typed('http', T(A, 'request'), T(A, 'request') + .45, [24.0, 24.3]); typed('post', T(A, 'request') + .35, T(A, 'request') + .75, [24.0, 24.3]);
+  // ── beat 3: the brain ──
+  const tBrain = t('brain'), tDec = t('decides');
+  key('api', 'glow', 0, 0); key('api', 'glow', tBrain - .05, 0); key('api', 'glow', tBrain + .45, .9, 'eout'); key('api', 'glow', 17.9, .3, 'eio');
+  note('n-brain', 'the brain of your app, by hand.', 'the brain of your app', 182, -112, 17.0, { px: 30, w: 330, dur: .7 });
+  ink('a-brain', 'A curved arrow from the note to the server.', bow([306, -104], [338, -4], -.3), 17.55, .35, { w: 2.5 });
+  out('n-brain', 'typed', 18.35, 18.6); out('a-brain', 'draw', 18.35, 18.55); out('u-api', 'draw', 18.35, 18.6); out('a-api', 'draw', 18.35, 18.6);
 
-  // ── beat 5: the steps on their words, ticked when done ──
-  node({ id: 'steps', type: 'checks', about: 'The steps, written in ink on the words and ticked when done: VALIDATE PHOTO, CALL AI MODEL, SEND BACK.', at: { ...at(-520, -560), y: 0, rot: ROT }, params: { lines: ['VALIDATE PHOTO', 'CALL AI MODEL', 'SEND BACK'], px: 30, w: 400, d: 165 } });
-  const tVal = T(A, 'validate'), tCall = T(A, 'call'), tBack = T(A, 'send');
-  key('steps', 'n', 0, 0); key('steps', 'n', tVal, 0); key('steps', 'n', tVal + .5, 1); key('steps', 'n', tCall, 1); key('steps', 'n', tCall + .5, 2); key('steps', 'n', tBack, 2); key('steps', 'n', tBack + .45, 3);
-  key('steps', 't', 0, 0); key('steps', 't', 26.25, 0); key('steps', 't', 26.45, 1); key('steps', 't', 28.45, 1); key('steps', 't', 28.65, 2); key('steps', 't', 29.25, 2); key('steps', 't', 29.45, 3);
-  // "call": the AI MODEL block drops at the far right; a second dashed line from the cube to it; the photo goes in
-  // and comes back CYBERPUNK NOIR
-  node({ id: 'ai', type: 'clay', about: 'The AI image model: a charcoal clay block with a chip on top.', at: { ...at(900, -40), y: 800, rot: ROT, a: 0 }, params: clayParams('ai-gpu') });
-  key('ai', 'at.a', 0, 0); key('ai', 'at.a', 26.69, 0); key('ai', 'at.a', 26.7, 1);
-  key('ai', 'at.y', 0, 800); key('ai', 'at.y', 26.7, 800); key('ai', 'at.y', 27.05, 0, 'ein'); key('ai', 'at.y', 27.12, 5, 'eout'); key('ai', 'at.y', 27.2, 0, 'ein');
-  note('ai-lbl', 'AI MODEL, in printed caps in front of the block.', 900, 260, { text: 'AI MODEL', font: 'pen', px: 34, w: 300, d: 60 });
-  typed('ai-lbl', 27.1, 27.6);
-  node({ id: 'to-ai', type: 'dashline', about: 'A dashed ink line from the backend to the AI model.', at: { ...at(-175, -30), y: 0, rot: ROT }, params: { len: 1000 * K, w: 2.4 } });
-  key('to-ai', 'draw', 0, 0); key('to-ai', 'draw', tCall, 0); key('to-ai', 'draw', 27.1, 1, 'eio');
-  ride([[26.7, -250, 0, 0, 152], [26.95, -150, -30, 0, 40, 'eio'], [27.35, 790, -30, 0, 40, 'eio'], [27.5, 860, -40, 0, 180, 'eout']]);
-  key('photo', 'at.sc', 27.35, 1); key('photo', 'at.sc', 27.5, .001, 'ein');
-  key('ai', 'busy', 0, 0); key('ai', 'busy', 27.35, 0); key('ai', 'busy', 27.5, 1); key('ai', 'busy', 27.7, .3); key('ai', 'busy', 27.8, 1); key('ai', 'busy', 28.0, 0);
-  key('photo', 'noir', 0, 0); key('photo', 'noir', 27.69, 0); key('photo', 'noir', 27.7, 1);
-  key('photo', 'at.sc', 27.7, .001); key('photo', 'at.sc', 27.85, 1, 'eout');
-  ride([[27.85, 790, -30, 0, 40, 'eout'], [28.3, -230, 0, 0, 152, 'eio']]);
-  // "send the result back": along the line to the phone; the phone's photo becomes it as it touches
-  ride([[tBack, -250, 0, 0, 152], [tBack + .3, -400, 140, 0, 40, 'eio'], [29.1, -1130, 140, 0, 40, 'eio'], [29.2, -1230, 40, 0, 60, 'eout']]);
-  key('photo', 'at.sc', 29.1, 1); key('photo', 'at.sc', 29.2, .001, 'ein'); key('photo', 'at.a', 29.21, 1); key('photo', 'at.a', 29.22, 0);
-  key('req', 'at.sc', tBack, .001); key('req', 'at.sc', tBack + .2, 1, 'eout'); key('req', 'at.sc', 29.1, 1); key('req', 'at.sc', 29.2, .001); key('req', 'at.a', 29.21, 1); key('req', 'at.a', 29.22, 0);
-  key('phone', 'pick', 29.19, 0); key('phone', 'pick', 29.2, 3);
-  return 'Scene 5 (scripts/ai-app/the-brain.mjs, plan v2): the cube drops as BACKEND FRAMEWORK, four framework cards, the glow on "brain", GENERATE and the photo riding out (HTTP REQUEST), VALIDATE PHOTO / CALL AI MODEL / SEND BACK on their words, the photo to the AI MODEL block and back CYBERPUNK NOIR, home to the phone.';
+  // ── beat 4: the phone taps Generate; the request rolls to the server ──
+  const tTap = t('taps'), tSend = t('sends'), tReq = t('request');
+  key('phone', 'chat', 18.3, 1); key('phone', 'chat', 18.6, 0, 'eio');
+  key('phone', 'gen', 0, 0); key('phone', 'gen', t('phone') - .05, 0); key('phone', 'gen', t('phone') + .1, .02); key('phone', 'gen', tTap, .02); key('phone', 'gen', tTap + .3, 1, 'eout');
+  key('phone', 'tap', 0, 0); key('phone', 'tap', tTap + .3, 0); key('phone', 'tap', tTap + .7, 1);
+  node({ id: 'req', type: 'bead', about: 'A teal bead carrying the photo: the request.', at: { x: -26, y: 0, z: 22, sc: .001, a: 0 }, params: { r: 13 } });
+  node({ id: 'photo', type: 'pcard', about: 'The photo, riding on the request to the server and on to the AI model.', at: { x: -26, y: 30, z: 22, rot: 0, sc: .001, a: 0 }, params: { photo: 'vibelens-selfie', w: 92 } });
+  const ride = (pts) => { for (const [tt, x, z, yb, yc, e] of pts) { for (const id of ['req', 'photo']) { key(id, 'at.x', tt, x, e); key(id, 'at.z', tt, z, e); } key('req', 'at.y', tt, yb, e); key('photo', 'at.y', tt, yc, e); } };
+  for (const id of ['req', 'photo']) { key(id, 'at.a', 0, 0); key(id, 'at.a', tSend - .01, 0); key(id, 'at.a', tSend, 1); key(id, 'at.sc', 0, .001); key(id, 'at.sc', tSend, .001); key(id, 'at.sc', tSend + .18, 1, 'eout'); }
+  ride([[0, -26, 22, 0, 30], [tSend + .1, -26, 22, 0, 30], [21.9, 316, 32, 0, 30, 'eio']]);
+  ink('req-line', 'A dotted teal line: the request from the phone to the server.', [[-26, 24], [146, 12], [318, 32]], tSend + .1, 21.9 - tSend - .1, { col: '#5fa3b8', dash: [2.6, 6.5], w: 3.6 });
+  note('n-http', 'HTTP request, by hand, over the line.', 'HTTP request', 146, -50, tReq - .25, { px: 34, w: 300, dur: .5 });
+  // the photo hops onto the server's top and waits; the bead goes in
+  ride([[22.0, 330, 34, 0, 60, 'eout'], [22.25, 418, 42, 0, 176, 'eio']]);
+  key('req', 'at.sc', 21.9, 1); key('req', 'at.sc', 22.05, .001, 'ein');
+  out('n-http', 'typed', 24.0, 24.3);
+
+  // ── beat 5: deciding; validate, call the AI model, send the result back ──
+  key('api', 'leds', 0, 0); key('api', 'leds', 22.15, 0); key('api', 'leds', 23.25, 1, 'linear'); key('api', 'leds', 23.45, 1.25);
+  key('api', 'glow', tDec - .05, .3); key('api', 'glow', tDec + .4, 1, 'eout'); key('api', 'glow', 24.4, .3, 'eio');
+  node({ id: 'steps', type: 'checks', about: 'A checklist written by hand on its words and ticked when done: validate photo, call AI model, send back.', at: { x: -150, y: 0, z: -300 }, params: { lines: ['validate photo', 'call AI model', 'send back'], px: 24, w: 270, d: 122, stand: 0 } });
+  const tVal = t('validate'), tCall = t('call'), tBack = t('send');
+  key('steps', 'n', 0, 0); key('steps', 'n', tVal - .08, 0); key('steps', 'n', tVal + .45, 1); key('steps', 'n', tCall - .08, 1); key('steps', 'n', tCall + .4, 2); key('steps', 'n', tBack - .05, 2); key('steps', 'n', tBack + .4, 3);
+  key('steps', 't', 0, 0); key('steps', 't', 25.95, 0); key('steps', 't', 26.15, 1); key('steps', 't', 28.05, 1); key('steps', 't', 28.25, 2); key('steps', 't', 29.25, 2); key('steps', 't', 29.45, 3);
+  // validated: a sage tick lands beside the photo on the server
+  node({ id: 'ok-photo', type: 'mark', about: 'A sage tick beside the photo: validated.', at: { x: 470, y: 174.5, z: 18 }, params: { kind: 'tick', size: 30 } });
+  key('ok-photo', 'k', 0, 0); key('ok-photo', 'k', 25.6, 0); key('ok-photo', 'k', 25.85, 1, 'eout');
+  // the AI model: charcoal clay with a chip, smaller, back off the row; its name by hand
+  node({ id: 'ai', type: 'clay', about: 'The AI image model: a small charcoal clay block with a chip, an outside service.', at: { x: 214, y: 0, z: -330 }, params: clayParams('ai-gpu', 108) });
+  key('ai', 'rise', 0, 0); key('ai', 'rise', tCall, 0); key('ai', 'rise', tCall + .42, 1, 'linear');
+  note('n-ai', 'AI image model (an outside service), by hand, in front of it.', 'AI image model (outside)', 214, -236, tCall + .25, { px: 24, w: 300, dur: .7 });
+  ink('to-ai', 'A dashed line from the server back to the AI model.', [[352, -30], [292, -150], [238, -268]], tCall + .05, .35, { dash: [9, 7], w: 2.3 });
+  // the photo to the model and back in noir colours
+  key('photo', 'at.y', 27.15, 176); key('photo', 'at.x', 27.15, 418); key('photo', 'at.z', 27.15, 42);
+  key('photo', 'at.x', 27.8, 214, 'eio'); key('photo', 'at.z', 27.8, -330, 'eio'); key('photo', 'at.y', 27.48, 236, 'eout'); key('photo', 'at.y', 27.8, 112, 'ein');
+  key('ai', 'busy', 0, 0); key('ai', 'busy', 27.8, 0); key('ai', 'busy', 27.95, 1); key('ai', 'busy', 28.05, .4); key('ai', 'busy', 28.12, 1); key('ai', 'busy', 28.3, 0);
+  key('photo', 'noir', 0, 0); key('photo', 'noir', 27.94, 0); key('photo', 'noir', 27.95, 1);
+  key('photo', 'at.x', 28.0, 214); key('photo', 'at.z', 28.0, -330); key('photo', 'at.y', 28.0, 112);
+  key('photo', 'at.x', 28.45, 418, 'eio'); key('photo', 'at.z', 28.45, 42, 'eio'); key('photo', 'at.y', 28.2, 222, 'eout'); key('photo', 'at.y', 28.45, 176, 'ein');
+  // "send the result back": the bead comes out, the photo onto it, home along the line; the phone's photo turns noir
+  key('req', 'at.x', 28.3, 322); key('req', 'at.z', 28.3, 32); key('req', 'at.sc', 28.3, .001); key('req', 'at.sc', 28.45, 1, 'eout');
+  key('photo', 'at.x', 28.5, 418); key('photo', 'at.z', 28.5, 42); key('photo', 'at.y', 28.5, 176);
+  key('photo', 'at.x', 28.66, 322, 'eio'); key('photo', 'at.z', 28.66, 32, 'eio'); key('photo', 'at.y', 28.58, 196, 'eout'); key('photo', 'at.y', 28.66, 30, 'ein');
+  key('req', 'at.x', 28.66, 322); key('req', 'at.z', 28.66, 32);
+  ride([[29.15, -26, 22, 0, 30, 'eio']]);
+  for (const id of ['req', 'photo']) { key(id, 'at.sc', 29.1, 1); key(id, 'at.sc', 29.25, .001, 'ein'); key(id, 'at.a', 29.26, 1); key(id, 'at.a', 29.27, 0); }
+  key('phone', 'gen', 28.9, 1); key('phone', 'gen', 29.15, 0, 'eio');
+  key('phone', 'noir', 29.1, 0); key('phone', 'noir', 29.35, 1, 'eout');
+  // what the beat used fades as the camera leaves for Postgres (scene 6)
+  const f0 = S0('long-memory') + .02, f1 = f0 + .45;
+  out('steps', 'n', f0, f1, 3); out('steps', 't', f0, f1, 3); out('ok-photo', 'k', f0, f1); out('n-ai', 'typed', f0, f1); out('to-ai', 'draw', f0, f1); out('req-line', 'draw', f0, f1);
+  key('ai', 'rise', f0, 1); key('ai', 'rise', f1, 0, 'eio');
+  key('api', 'leds', f0, 1.25); key('api', 'leds', f1, 0); key('api', 'glow', f0, .3); key('api', 'glow', f1, 0, 'eio');
+  return 'Scene 5 (scripts/ai-app/the-brain.mjs, comment 36, picture 05): the clay rises out of the blueprints (stack, discs, cup) under a held camera; Backend framework; four framework cards; the brain; Generate and the request on a dotted teal line; the slots light (deciding); validate / call AI model / send back written on their words; the outside AI model; the photo home in noir.';
 }

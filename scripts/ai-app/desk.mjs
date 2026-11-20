@@ -69,10 +69,13 @@ export const AIM = (u, v, y, dist, pitch = 35) => { const [x, , z] = W(u, v); re
 /** words stand up facing the camera (style-rules.md §3): a note's or a name's rotation */
 export const FACE = stand(ROT, 52 * Math.PI / 180);
 
+/** (2026-11-20) the status note's size on the screen: drawn at its 290 mm when the camera is this far, scaled with it */
+export const NOTE_D0 = 2000;
+
 /** a Blender clay model's latest GLB (blender/models/<name>/latest.json), for a clay node's params.model */
 export const GLB = (name) => JSON.parse(readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'blender', 'models', name, 'latest.json'), 'utf8')).glb;
 /** a clay node: one of the Blender models at a width (built widths: cubes 160, tiles 200, Postgres 110, bucket 124) */
-export const CLAY = { 'ai-api-server': [160, '#d9c8ac'], 'ai-gpu': [160, '#38383b'], 'ai-postgres': [110, '#a85d48'], 'ai-bucket': [124, '#bdbcb7'], 'ai-tile-redis': [200, '#a7b796'], 'ai-tile-kafka': [200, '#e1aa3c'], 'ai-tile-kubernetes': [200, '#7d8ea3'] };
+export const CLAY = { 'ai-server-stack': [190, '#dcd4c3'], 'ai-pg-stack': [144, '#a5674f'], 'ai-cup': [148, '#b9b8b3'], 'ai-api-server': [160, '#d9c8ac'], 'ai-gpu': [160, '#38383b'], 'ai-postgres': [110, '#a85d48'], 'ai-bucket': [124, '#bdbcb7'], 'ai-tile-redis': [200, '#a7b796'], 'ai-tile-kafka': [200, '#e1aa3c'], 'ai-tile-kubernetes': [200, '#7d8ea3'] };
 export const clayParams = (name, w) => ({ model: GLB(name), base: CLAY[name][0], w: w ?? CLAY[name][0], color: CLAY[name][1] });
 
 /** (review ch1–2) the held diagram view of the launch chapter: phone, the backend, Postgres and storage at the
@@ -83,7 +86,7 @@ export const DIAG = () => AIM(-380, -40, 60, 3000, 38);
  *  frame's middle, y up) whatever the camera does: each frame the desk point under that screen point, the note turned
  *  with the camera's yaw. Keys at.x, at.z and at.rot from t0 to t1 (at.y is the take's own: a note can still fall). */
 export function holdToDesk(X, id, t0, t1, o = {}) {
-  const { key, valueAt } = X, sx = o.sx ?? .78, sy = o.sy ?? .72, turn = o.rot ?? 0;
+  const { key, valueAt } = X, sx = o.sx ?? .78, sy = o.sy ?? .72, turn = o.rot ?? 0, D0 = o.scale ?? 0;
   for (let t = t0; t <= t1 + 1e-6; t = +(t + .04).toFixed(2)) {
     const [tx, ty, tz, yawD, pitchD, dist, lens] = valueAt('camera', 'orbit', t), y = yawD * Math.PI / 180, p = pitchD * Math.PI / 180;
     const d = [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], E = [tx + d[0] * dist, ty + d[1] * dist, tz + d[2] * dist];
@@ -93,5 +96,7 @@ export function holdToDesk(X, id, t0, t1, o = {}) {
     if (ray[1] >= -1e-4) continue;
     const s = -E[1] / ray[1];
     key(id, 'at.x', t, +(E[0] + ray[0] * s).toFixed(1)); key(id, 'at.z', t, +(E[2] + ray[2] * s).toFixed(1)); key(id, 'at.rot', t, +(y + turn).toFixed(4));
+    // (2026-11-20, staging review) o.scale: one size on the screen at any distance (its size at that camera distance)
+    if (D0) key(id, 'at.sc', t, +(dist / D0).toFixed(4));
   }
 }

@@ -1,113 +1,141 @@
-// The phone running VibeLens (the style frames: a thick black rounded outline, a white screen, standing at the left of
-// the desk). Built lying flat (its top toward -z); the take stands it up facing the camera. The screen, by channel:
-// app (0 → 1: the title VibeLens and a search bar), photo (0 → 1: the photo, params.photo, an asset), chips (0 → 3: the
-// style chips, params.styles), pick (0 none, 1…3: the chip filled and the photo restyled: 1 posterised warm, 2 a pixel
-// grid, 3 a magenta/cyan duotone), tap (0 → 1: a grey ripple across the picked chip), launch (0 → 1: a LAUNCH button
-// rises and fills; 1: LIVE with a sage dot), chat (0 → 1: a group chat, params.chatTitle, with the link params.link
-// sent; 1 → 2: up to ten replies counted in). A tap shows on the UI itself, never a
-// finger. params.w, params.h (mm).
+// The phone running VibeLens (2026-11-20, the creator's comment 33 and its two pictures): first a pencil wireframe drawn
+// on the paper, then a slim black phone lying flat on it whose screen is the same pencil drawing. Built lying flat, its
+// top toward -z. The screen: the status bar and notch, VibeLens, the photo in a square frame (params.photo, drawn as
+// graphite), a heart and two squares, three filter pills (params.styles), a bottom bar (gallery, shutter, camera).
+// Channels:
+//   sketch  0 → 1  the drawing made, in the order the voice names it: outline .3, photo .5, row .62, pills .78,
+//                  bottom bar .88, title 1 (default 1: drawn)
+//   solid   0 → 1  the body rises out of the outline and the screen whitens (may run past 1: an overshoot; default 1)
+//   chat    0 → 1  the group chat (params.chatTitle typed by title 0 → 1, the link params.link, replies 0 → 10)
+//   gen     0 → 1  a Generate pill filling (a tap shows on the UI, never a finger)
+//   pick    0 none, 1–3 a filter pill filled;  tap 0 → 1 a ripple across what was tapped
+//   noir    0 → 1  the photo turns into its CYBERPUNK NOIR result
+//   launch  0 → 1  a LIVE tag under the title
+// params.w, params.h (mm).
 function build(p) {
-  const Wd = Number(p.w) || 180, Ht = Number(p.h) || 360, photo = String(p.photo || ''), styles = Array.isArray(p.styles) && p.styles.length ? p.styles : ['90S ANIME', 'RETRO PIXEL', 'CYBERPUNK NOIR'];
-  const off = document.createElement('canvas'), oc = off.getContext('2d');
-  // the photo restyled into a box: k 0 the original, 1 anime, 2 pixel, 3 noir
-  const styled = (c, k, x, y, w, h, a) => {
-    const img = DS.asset(photo); if (!img || a <= 0) return;
-    off.width = Math.max(2, Math.round(w * 4)); off.height = Math.max(2, Math.round(h * 4));
-    const s = Math.max(off.width / img.w, off.height / img.h), dw = img.w * s, dh = img.h * s;
-    oc.save(); oc.imageSmoothingEnabled = true; oc.filter = k === 1 ? 'contrast(1.5) brightness(1.08)' : k === 3 ? 'contrast(1.7) brightness(.9)' : 'none';
-    if (k === 2) { const tw = 46, th = Math.round(46 * h / w); off.width = tw; off.height = th; const s2 = Math.max(tw / img.w, th / img.h); oc.drawImage(img.img, (tw - img.w * s2) / 2, (th - img.h * s2) / 2, img.w * s2, img.h * s2); }
-    else oc.drawImage(img.img, (off.width - dw) / 2, (off.height - dh) / 2, dw, dh);
-    oc.restore();
-    if (k === 1) { oc.globalCompositeOperation = 'soft-light'; const g = oc.createLinearGradient(0, 0, 0, off.height); g.addColorStop(0, '#f6a6b8'); g.addColorStop(1, '#ffd38a'); oc.fillStyle = g; oc.fillRect(0, 0, off.width, off.height); oc.globalCompositeOperation = 'source-over'; }
-    if (k === 2) { oc.globalCompositeOperation = 'color'; oc.fillStyle = '#7fb06a'; oc.fillRect(0, 0, off.width, off.height); oc.globalCompositeOperation = 'source-over'; }
-    if (k === 3) { oc.globalCompositeOperation = 'multiply'; const g = oc.createLinearGradient(0, 0, off.width, off.height); g.addColorStop(0, '#ff3fb0'); g.addColorStop(1, '#3fd8ff'); oc.fillStyle = g; oc.fillRect(0, 0, off.width, off.height); oc.globalCompositeOperation = 'source-over'; }
-    c.save(); c.globalAlpha = a; c.imageSmoothingEnabled = k !== 2; c.drawImage(off, x, y, w, h); c.restore();
+  const Wd = Number(p.w) || 180, Ht = Number(p.h) || 360, photo = String(p.photo || ''), styles = Array.isArray(p.styles) && p.styles.length === 3 ? p.styles : ['Anime', 'Pixel', 'Cyberpunk'];
+  const G = 'rgba(50,46,43,', R0 = DS.rng(DS.seed('vibelens-wire') * 1000);
+  // a pencil line: drawn twice a hair apart, the second fainter (graphite, not ink)
+  const pen = (c, pts, w, a) => { if (pts.length < 2) return; c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = G + (.86 * a) + ')'; c.lineWidth = w; COL.path(c, pts); c.stroke(); c.strokeStyle = G + (.28 * a) + ')'; c.lineWidth = w * .7; c.translate(.35, .25); COL.path(c, pts); c.stroke(); c.restore(); };
+  const rrPts = (x, y, w, h, r) => COL.rrect(x, y, w, h, r, 7);
+  const circle = (cx, cy, r) => COL.circle(cx, cy, r, 30);
+  // ── the layout (mm, (0, 0) the body's far-left corner) ──
+  const S = { x: 9, y: 9, w: Wd - 18, h: Ht - 18 }, L = S.x + 14, Rr = S.x + S.w - 14, cx = Wd / 2;
+  const F = { x: L + 2, y: 64, w: Rr - L - 4 }; F.h = Math.round(F.w * 1.14);              // the photo's frame (a portrait)
+  const rowY = F.y + F.h + 15, pillY = rowY + 14, pillH = 19, barY = Ht - 52;
+  // the pills are measured when drawn (the hand's glyphs arrive after build): widths from their words, spread evenly
+  const pillGeo = () => { const pw = styles.map(t => Math.max(18, DS.textWidth(t, 10.5, { font: 'pen' }) + 11)), sum = pw.reduce((a, b) => a + b, 0), k = Math.min(1, (Rr - L - 8) / sum), w2 = pw.map(v => v * k), gap = (Rr - L - w2.reduce((a, b) => a + b, 0)) / 2; return { pillW: w2, pillX: [L, L + w2[0] + gap, L + w2[0] + w2[1] + gap * 2] }; };
+  // the outline's strokes (the body, the screen, the notch, the side keys) and the drawn shadow (hatching, right and below)
+  const outline = [rrPts(1, 1, Wd - 2, Ht - 2, 26), rrPts(S.x, S.y, S.w, S.h, 18), rrPts(cx - 21, 15, 42, 9, 4.5), [[0, 82], [0, 104]], [[0, 112], [0, 134]], [[Wd, 96], [Wd, 136]]];
+  const hatch = []; for (let i = 0; i < 16; i++) { const t = 30 + i * 21; hatch.push([[Wd + 3, t], [Wd + 11, t - 8]]); } for (let i = 0; i < 8; i++) { const t = 30 + i * 18; hatch.push([[t, Ht + 3], [t + 9, Ht - 4 + 11]]); }
+  const frame = [rrPts(F.x, F.y, F.w, F.h, 3)];
+  const row = [rrPts(cx + 8, rowY - 4, 8, 8, 1.2), rrPts(cx + 22, rowY - 4, 8, 8, 1.2)];
+  const bar = [rrPts(L + 10, barY - 7, 15, 15, 2.5), circle(cx, barY, 13), circle(cx, barY, 9.5), rrPts(Rr - 27, barY - 6, 18, 13, 2.5), circle(Rr - 18, barY + .5, 3.6), [[cx - 22, Ht - 22], [cx + 22, Ht - 22]]];
+  const status = [[[S.x + 124, 21], [S.x + 124, 19]], [[S.x + 127, 21], [S.x + 127, 18]], [[S.x + 130, 21], [S.x + 130, 17]], rrPts(S.x + 134, 16.5, 10, 5, 1.2)];
+  // ── the photo as graphite: the drawing's paper keyed out, its lines kept (once, when the asset is in) ──
+  let wire = null, noirCv = null;
+  const prep = () => {
+    const a = DS.asset(photo); if (!a || wire) return wire;
+    const px = 520, cv = document.createElement('canvas'); cv.width = cv.height = px; const g = cv.getContext('2d');
+    // the face: the top of the portrait, square
+    const s = px / a.w, sh = a.h * s; g.drawImage(a.img, 0, -sh * .06, px, sh);
+    const id = g.getImageData(0, 0, px, px), d = id.data;
+    for (let i = 0; i < d.length; i += 4) { const l = (.3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]) / 255, k = Math.max(0, Math.min(1, (.88 - l) / .62)); d[i] = 48; d[i + 1] = 44; d[i + 2] = 41; d[i + 3] = Math.round(255 * Math.pow(k, .8)); }
+    g.putImageData(id, 0, 0); wire = cv;
+    // the CYBERPUNK NOIR result: the same face dark, lit magenta to cyan
+    const n = document.createElement('canvas'); n.width = n.height = px; const ng = n.getContext('2d');
+    ng.fillStyle = '#16131c'; ng.fillRect(0, 0, px, px); ng.filter = 'grayscale(1) contrast(1.9) brightness(.95)'; ng.drawImage(a.img, 0, -sh * .06, px, sh); ng.filter = 'none';
+    ng.globalCompositeOperation = 'multiply'; const gr = ng.createLinearGradient(0, 0, px, px); gr.addColorStop(0, '#ff3fb0'); gr.addColorStop(1, '#3fd8ff'); ng.fillStyle = gr; ng.fillRect(0, 0, px, px);
+    ng.globalCompositeOperation = 'source-over'; noirCv = n;
+    return wire;
   };
-  const draw = (c, w, h, s) => {
+  // part of a group of strokes, by its share k (0 → 1) of their length
+  const some = (c, strokes, k, w, a) => { if (k <= 0) return; COL.reveal(c, strokes, Math.min(1, k), (cc, q) => pen(cc, q, w, a)); };
+  const seg = (s, a, b) => Math.max(0, Math.min(1, (s - a) / (b - a)));
+  const draw = (c, w, h, st) => {
     c.clearRect(0, 0, w, h);
-    // the body: a thick black outline round a white screen
-    c.fillStyle = '#16161a'; DS.rr(c, 0, 0, w, h, 26); c.fill();
-    const sx = 10, sy = 14, sw = w - 20, sh = h - 28;
-    c.fillStyle = '#fbfaf7'; DS.rr(c, sx, sy, sw, sh, 18); c.fill();
-    c.fillStyle = '#16161a'; DS.rr(c, w / 2 - 22, sy + 4, 44, 9, 4.5); c.fill();
-    const app = s?.app ?? 0, ph = s?.photo ?? 0, ch = s?.chips ?? 0, pk = s?.pick ?? 0, ln = s?.launch ?? 0, tap = s?.tap ?? 0;
-    const L = sx + 12, R = sx + sw - 12;
-    if (app > 0) {
-      c.save(); c.globalAlpha = Math.min(1, app);
-      DS.text(c, 'VibeLens', w / 2, sy + 36, 19, { face: 'strong', col: '#16161a', align: 'center', base: 'middle' });
-      c.fillStyle = '#ebe8e1'; DS.rr(c, L, sy + 52, R - L, 16, 8); c.fill();
-      c.strokeStyle = '#8a857c'; c.lineWidth = 1.4; c.beginPath(); c.arc(L + 10, sy + 60, 3.6, 0, 6.283); c.stroke(); c.beginPath(); c.moveTo(L + 12.6, sy + 62.6); c.lineTo(L + 15.5, sy + 65.5); c.stroke();
-      c.restore();
+    const sk = st?.sketch ?? 1, so = Math.min(1, st?.solid ?? 1), white = Math.min(1, so * 1.6), edge = 1 - Math.min(1, so * 2.5);
+    const cht = st?.chat ?? 0, gn = st?.gen ?? 0, pk = Math.round(st?.pick ?? 0), tap = st?.tap ?? 0, nr = st?.noir ?? 0, ln = st?.launch ?? 0;
+    // the screen whitens as the body rises (on the paper it was the paper)
+    if (white > 0) { c.save(); c.globalAlpha = white; c.fillStyle = '#f7f6f2'; DS.rr(c, S.x, S.y, S.w, S.h, 18); c.fill(); c.restore(); }
+    // the outline and its drawn shadow belong to the drawing: they go as the black body takes their place
+    if (edge > 0) { some(c, outline, seg(sk, 0, .3), 1.5, edge); some(c, hatch, seg(sk, .18, .3), .9, edge * .7); }
+    else { c.save(); c.fillStyle = '#16161a'; DS.rr(c, cx - 21, 15, 42, 9, 4.5); c.fill(); c.restore(); }
+    // the status bar and the title, last, on its name
+    const tk = seg(sk, .88, 1);
+    if (tk > 0) {
+      c.save(); c.globalAlpha = Math.min(1, tk * 3); DS.text(c, '9:41', S.x + 14, 20, 7, { face: 'label', col: G + '.8)', base: 'middle' }); c.restore();
+      some(c, status, tk * 2, 1, 1);
+      const t = 'VibeLens', n = Math.round(tk * t.length); if (n) DS.text(c, t.slice(0, n), cx - DS.textWidth(t, 17, { face: 'strong' }) / 2, 46, 17, { face: 'strong', col: '#2c2926', base: 'middle' });
     }
-    // (review 1) the photo 4:3, a cream margin, its black lifted to a matte charcoal
-    const px = L, py = sy + 76, pw = R - L, phh = Math.round(pw * .75);
-    if (ph > 0) {
-      c.save(); DS.rr(c, px, py, pw, phh, 8); c.clip();
-      styled(c, Math.round(pk), px, py, pw, phh, ph);
-      c.globalCompositeOperation = 'lighten'; c.fillStyle = 'rgba(58,56,53,' + ph + ')'; c.fillRect(px, py, pw, phh);
-      c.restore();
+    if (ln > 0) { c.save(); c.globalAlpha = Math.min(1, ln * 2); DS.rr(c, Rr - 30, 38, 30, 13, 6.5); c.fillStyle = 'rgba(247,246,242,1)'; c.fill(); pen(c, rrPts(Rr - 30, 38, 30, 13, 6.5), 1, 1); c.fillStyle = '#8fae84'; c.beginPath(); c.arc(Rr - 23.5, 44.5, 2.6, 0, 6.283); c.fill(); DS.text(c, 'LIVE', Rr - 18.5, 44.8, 8, { face: 'strong', col: '#2c2926', base: 'middle' }); c.restore(); }
+    // the photo's frame, then the face drawn in from the top (a pencil working down the page)
+    const fk = seg(sk, .3, .5);
+    if (fk > 0) {
+      some(c, frame, fk * 1.6, 1.3, 1);
+      const img = prep();
+      if (img) { const k = Math.min(1, Math.max(0, fk * 1.25 - .15)); if (k > 0) { c.save(); c.beginPath(); c.rect(F.x + 1, F.y + 1, F.w - 2, (F.h - 2) * k); c.clip(); c.drawImage(img, F.x + 1, F.y + 1, F.w - 2, F.h - 2); c.restore(); } }
+      if (nr > 0 && noirCv) { c.save(); c.globalAlpha = Math.min(1, nr); DS.rr(c, F.x + 1, F.y + 1, F.w - 2, F.h - 2, 2); c.clip(); c.drawImage(noirCv, F.x + 1, F.y + 1, F.w - 2, F.h - 2); c.restore(); }
     }
-    // the chips, one column, ink fill with cream letters when picked; a grey ripple on the tap
-    const pick = Math.round(pk), cy0 = py + phh + 10, chh = 21, gap = 5;
-    for (let i = 0; i < 3; i++) {
-      const a = Math.max(0, Math.min(1, ch - i)); if (a <= 0) continue;
-      const y = cy0 + i * (chh + gap), on = pick === i + 1;
-      c.save(); c.globalAlpha = a;
-      c.fillStyle = on ? '#16161a' : '#fbfaf7'; DS.rr(c, L, y, R - L, chh, chh / 2); c.fill();
-      c.strokeStyle = '#16161a'; c.lineWidth = 1.4; DS.rr(c, L, y, R - L, chh, chh / 2); c.stroke();
-      if (on && tap > 0 && tap < 1) { c.save(); DS.rr(c, L, y, R - L, chh, chh / 2); c.clip(); c.fillStyle = `rgba(200,196,188,${.6 * (1 - tap)})`; c.beginPath(); c.arc(w / 2, y + chh / 2, 10 + tap * (R - L) * .6, 0, 6.283); c.fill(); c.restore(); }
-      DS.text(c, styles[i], w / 2, y + chh / 2 + .4, 11, { face: 'label', col: on ? '#fbfaf7' : '#16161a', align: 'center', base: 'middle' });
-      c.restore();
+    // a heart and two squares
+    const rk = seg(sk, .5, .62);
+    if (rk > 0) {
+      c.save(); c.globalAlpha = Math.min(1, rk * 2.2); c.fillStyle = '#2c2926'; const hx = cx - 13, hy = rowY; c.beginPath(); c.moveTo(hx, hy + 4.2); c.bezierCurveTo(hx - 7, hy - .5, hx - 4, hy - 6, hx, hy - 2.6); c.bezierCurveTo(hx + 4, hy - 6, hx + 7, hy - .5, hx, hy + 4.2); c.fill(); c.restore();
+      some(c, row, rk * 1.5, 1.2, 1);
     }
-    // the group chat (the phone's own chip language): the title typed (title 0 → 1), the link sent, the friends'
-    // replies counted in as outlined pills with a word each (replies 0 → 10)
-    const cht = s?.chat ?? 0;
+    // the filter pills, their words written in; the picked one filled
+    const pkk = seg(sk, .62, .78);
+    if (pkk > 0) {
+      const { pillW, pillX } = pillGeo(), pills = pillX.map((x, i) => rrPts(x, pillY, pillW[i], pillH, pillH / 2)), fs = Math.min(10.5, ...styles.map((t, i) => (pillW[i] - 8) / Math.max(1, DS.textWidth(t, 1, { font: 'pen' }))));
+      some(c, pills, pkk * 1.4, 1.2, 1);
+      styles.forEach((t, i) => {
+        const on = pk === i + 1, tx = pillX[i] + pillW[i] / 2, ty = pillY + pillH / 2 + .5, n = Math.round(Math.min(1, Math.max(0, pkk * 1.6 - .6 + i * 0)) * t.length);
+        if (on) { c.save(); c.fillStyle = 'rgba(44,41,38,.92)'; DS.rr(c, pillX[i], pillY, pillW[i], pillH, pillH / 2); c.fill(); if (tap > 0 && tap < 1) { DS.rr(c, pillX[i], pillY, pillW[i], pillH, pillH / 2); c.clip(); c.fillStyle = `rgba(247,246,242,${.4 * (1 - tap)})`; c.beginPath(); c.arc(tx, ty, 4 + tap * pillW[i], 0, 6.283); c.fill(); } c.restore(); }
+        if (n) DS.text(c, t.slice(0, n), tx - DS.textWidth(t, fs, { font: 'pen' }) / 2, ty, fs, { font: 'pen', col: on ? '#f7f6f2' : '#2c2926', base: 'middle' });
+      });
+    }
+    // the bottom bar: gallery, shutter, camera, the home line
+    some(c, bar, seg(sk, .78, .88), 1.2, 1);
+    // Generate: a wide pill above the bar, filling on the tap
+    if (gn > 0 && cht < .5) {
+      const y = barY - 40, bh = 21, f = DS.clamp01(gn); c.save();
+      c.fillStyle = '#f7f6f2'; DS.rr(c, L, y, Rr - L, bh, bh / 2); c.fill(); pen(c, rrPts(L, y, Rr - L, bh, bh / 2), 1.4, 1);
+      DS.rr(c, L, y, Rr - L, bh, bh / 2); c.clip(); c.fillStyle = 'rgba(44,41,38,.94)'; c.fillRect(L, y, (Rr - L) * f, bh);
+      if (tap > 0 && tap < 1 && f >= 1) { c.fillStyle = `rgba(247,246,242,${.4 * (1 - tap)})`; c.beginPath(); c.arc(cx, y + bh / 2, 6 + tap * (Rr - L) * .6, 0, 6.283); c.fill(); }
+      c.restore();
+      DS.text(c, 'Generate', cx - DS.textWidth('Generate', 12, { face: 'strong' }) / 2, y + bh / 2 + .5, 12, { face: 'strong', col: f > .55 ? '#f7f6f2' : '#2c2926', base: 'middle' });
+    }
+    // the group chat over the app: its title typed, the link sent, the friends' replies counted in
     if (cht > 0) {
       c.save(); c.globalAlpha = Math.min(1, cht);
-      c.fillStyle = '#fbfaf7'; DS.rr(c, sx, sy, sw, sh, 18); c.fill();
-      const tt = String(p.chatTitle || ''), tn = Math.round((s?.title ?? 0) * tt.length);
-      if (tn) DS.text(c, tt.slice(0, tn), w / 2 - DS.textWidth(tt, 13, { face: 'strong' }) / 2, sy + 36, 13, { face: 'strong', col: '#16161a', base: 'middle' });
-      c.strokeStyle = 'rgba(22,22,26,.3)'; c.lineWidth = 1; c.beginPath(); c.moveTo(L, sy + 52); c.lineTo(R, sy + 52); c.stroke();
-      const lk = String(p.link || 'vibelens.app'), lw = DS.textWidth(lk, 12, { face: 'label' }) + 26;
-      c.fillStyle = '#16161a'; DS.rr(c, R - lw, sy + 62, lw, 26, 13); c.fill();
-      DS.text(c, lk, R - lw / 2, sy + 75.5, 12, { face: 'label', col: '#fbfaf7', align: 'center', base: 'middle' });
-      const words = ['LOL', 'NICE', 'OMG', 'SEND ME', 'WOW', 'HOW?', 'SO GOOD', 'MORE', 'YES', 'COOL'], n = Math.max(0, Math.min(10, Math.floor((s?.replies ?? 0) + 1e-6)));
-      for (let i = 0; i < n; i++) { const col = i % 2, row = Math.floor(i / 2), bw2 = (R - L) / 2 - 4, bx = L + col * (bw2 + 8), by = sy + 98 + row * 28;
-        c.strokeStyle = '#16161a'; c.lineWidth = 1.4; DS.rr(c, bx, by, bw2, 22, 11); c.stroke();
-        DS.text(c, words[i], bx + bw2 / 2, by + 11.5, 10, { face: 'label', col: '#16161a', align: 'center', base: 'middle' }); }
-      c.restore();
-    }
-    // generate (gen 0 → 1): a GENERATE button, as wide as the screen, filling; it takes LIVE's place
-    const gn = s?.gen ?? 0;
-    if (gn > 0 && !(cht > .5)) {
-      const bh = 34, y = sy + sh - bh - 10, f = DS.clamp01(gn);
-      c.fillStyle = '#fbfaf7'; DS.rr(c, L, y, R - L, bh, bh / 2); c.fill();
-      c.strokeStyle = '#16161a'; c.lineWidth = 1.8; DS.rr(c, L, y, R - L, bh, bh / 2); c.stroke();
-      c.save(); DS.rr(c, L, y, R - L, bh, bh / 2); c.clip(); c.fillStyle = '#16161a'; c.fillRect(L, y, (R - L) * f, bh); c.restore();
-      DS.text(c, 'GENERATE', w / 2, y + bh / 2 + .5, 15, { face: 'strong', col: f > .55 ? '#fbfaf7' : '#16161a', align: 'center', base: 'middle' });
-    }
-    // launch: a button as wide as the screen, filling; at 1, LIVE with a sage dot
-    if (ln > 0 && !(gn > 0 && !(cht > .5))) {
-      const bh = 34, y = sy + sh - bh - 10 + (1 - Math.min(1, ln * 4)) * 20, f = Math.max(0, Math.min(1, (ln - .25) / .75));
-      c.save(); c.globalAlpha = Math.min(1, ln * 4);
-      c.fillStyle = '#fbfaf7'; DS.rr(c, L, y, R - L, bh, bh / 2); c.fill();
-      c.strokeStyle = '#16161a'; c.lineWidth = 1.8; DS.rr(c, L, y, R - L, bh, bh / 2); c.stroke();
-      c.save(); DS.rr(c, L, y, R - L, bh, bh / 2); c.clip(); c.fillStyle = '#16161a'; c.fillRect(L, y, (R - L) * f, bh); c.restore();
-      if (ln >= 1) { c.fillStyle = '#9db58f'; c.beginPath(); c.arc(w / 2 - 30, y + bh / 2, 5.5, 0, 6.283); c.fill(); DS.text(c, 'LIVE', w / 2 + 6, y + bh / 2 + .5, 17, { face: 'strong', col: '#fbfaf7', align: 'center', base: 'middle' }); }
-      else DS.text(c, 'LAUNCH', w / 2, y + bh / 2 + .5, 17, { face: 'strong', col: f > .55 ? '#fbfaf7' : '#16161a', align: 'center', base: 'middle' });
+      c.fillStyle = '#f7f6f2'; c.fillRect(S.x + 2, 30, S.w - 4, S.h - 30);
+      const tt = String(p.chatTitle || ''), tn = Math.round((st?.title ?? 0) * tt.length);
+      if (tn) DS.text(c, tt.slice(0, tn), cx - DS.textWidth(tt, 11, { face: 'strong' }) / 2, 46, 11, { face: 'strong', col: '#2c2926', base: 'middle' });
+      pen(c, [[L, 58], [Rr, 58]], .8, .7);
+      const lk = String(p.link || 'vibelens.app'), lw = DS.textWidth(lk, 10.5, { font: 'pen' }) + 18;
+      c.fillStyle = 'rgba(44,41,38,.94)'; DS.rr(c, Rr - lw, 68, lw, 22, 11); c.fill();
+      DS.text(c, lk, Rr - lw / 2 - DS.textWidth(lk, 10.5, { font: 'pen' }) / 2, 79.5, 10.5, { font: 'pen', col: '#f7f6f2', base: 'middle' });
+      const words = ['LOL', 'NICE', 'OMG', 'SEND ME', 'WOW', 'HOW?', 'SO GOOD', 'MORE', 'YES', 'COOL'], n = Math.max(0, Math.min(10, Math.floor((st?.replies ?? 0) + 1e-6)));
+      for (let i = 0; i < n; i++) { const col = i % 2, rw = (Rr - L) / 2 - 4, bx = L + col * (rw + 8), by = 102 + Math.floor(i / 2) * 26; pen(c, rrPts(bx, by, rw, 19, 9.5), 1.1, 1); DS.text(c, words[i], bx + rw / 2 - DS.textWidth(words[i], 9.5, { font: 'pen' }) / 2, by + 10, 9.5, { font: 'pen', col: '#2c2926', base: 'middle' }); }
       c.restore();
     }
   };
-  // (2026-11-19, frames) the body a black slab; the screen unlit (standing to face the camera it faced away from the
-  // key and printed grey), its colours exact
-  const body = DS.box(Wd, 9, Ht, '#16161a', { bevel: 'soft' }); body.castShadow = true;
-  const screen = DS.print(Wd, Ht, draw, { ppu: 5, lit: false, y: 9.1, state: { app: 0, photo: 0, chips: 0, pick: 0, launch: 0, tap: 0, chat: 0, title: 0, replies: 0, gen: 0, ready: DS.ready(photo) } });
+  // the body: a slim black slab that rises out of the outline (scaled up from the paper), the screen riding on it
+  const body = DS.box(Wd, 9, Ht, '#16161a', { bevel: 'soft' }); body.castShadow = true; body.receiveShadow = true;
+  const screen = DS.print(Wd, Ht, draw, { ppu: 5.5, lit: false, y: 9.1, state: { sketch: 1, solid: 1, chat: 0, title: 0, replies: 0, gen: 0, pick: 0, tap: 0, noir: 0, launch: 0, ready: DS.ready(photo) } });
   screen.renderOrder = 1;
   const o = new THREE.Group(); o.add(DS.named(body, 'phone-body')); o.add(DS.named(screen, 'phone-screen'));
-  o.userData.k = { print: screen, photo };
+  // its contact shadow stays on the paper (the soft key washes a 9 mm slab's own shadow out)
+  const sh = COL.softShadow(Wd * 1.02, Ht * 1.01, { alpha: .4, off: 7, blur: 15, y: .08 }); o.add(DS.named(sh, 'phone-shadow'));
+  o.userData.k = { print: screen, body, sh, photo };
   return o;
 }
 function update(o, p, ch) {
-  const q = (v, n) => Math.round((v ?? 0) * n) / n;
-  DS.reprint(o.userData.k.print, { app: q(ch.app, 10), photo: q(ch.photo, 10), chips: q(ch.chips, 10), pick: Math.round(ch.pick ?? 0), launch: q(ch.launch, 20), tap: q(ch.tap, 12), chat: q(ch.chat, 10), title: q(ch.title, 20), replies: Math.floor(ch.replies ?? 0), gen: q(ch.gen, 20), ready: DS.ready(o.userData.k.photo) });
+  const k = o.userData.k, q = (v, n) => Math.round((v ?? 0) * n) / n, so = Math.max(0, ch.solid ?? 1);
+  // the body rises from the paper: 0 → its 9 mm (an overshoot past 1 runs a little taller and settles)
+  k.body.visible = so > .015; k.body.scale.y = Math.max(.02, so); k.print.position.y = 9.1 * Math.max(0, Math.min(1.2, so)) + .32;
+  // (review: the rise reads as a lift) the drawing peels up off the paper as the body forms and lands back: its contact
+  // shadow stays on the paper, softer and further off the higher it is
+  COL.keepOnDesk(k.sh, o); k.sh.visible = so > .05; k.sh.material.opacity *= Math.min(1, so);
+  DS.reprint(k.print, { sketch: q(DS.clamp01(ch.sketch ?? 1), 60), solid: q(Math.min(1, so), 20), chat: q(ch.chat, 10), title: q(ch.title, 20), replies: Math.floor(ch.replies ?? 0), gen: q(ch.gen, 20), pick: Math.round(ch.pick ?? 0), tap: q(ch.tap, 12), noir: q(ch.noir, 10), launch: q(ch.launch, 10), ready: DS.ready(k.photo) });
 }

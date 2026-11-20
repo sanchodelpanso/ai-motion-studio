@@ -7,8 +7,8 @@ function build(p) {
     lines.forEach((ln, i) => {
       const a = DS.clamp01(n - i); if (a <= 0) return;
       const y = 10 + step * (i + .5), bx = 8, bs = px * .9;
-      c.save(); c.strokeStyle = '#2a2622'; c.lineWidth = 3; c.strokeRect(bx, y - bs / 2, bs, bs);
-      const k = Math.round(a * ln.length); DS.text(c, ln.slice(0, k), bx + bs + 14, y, px, { font: 'hand', col: '#2a2622', base: 'middle' });
+      c.save(); c.strokeStyle = 'rgba(42,38,34,.85)'; c.lineWidth = 2.2; c.strokeRect(bx, y - bs / 2, bs, bs);
+      const k = Math.round(a * ln.length); DS.text(c, ln.slice(0, k), bx + bs + 14, y, px, { font: 'pen', col: '#2a2622', base: 'middle' });   // (style-rules.md §0: the pen hand, never Caveat)
       const tk = DS.clamp01(t - i); if (tk > 0) COL.reveal(c, [[[bx + bs * .15, y], [bx + bs * .42, y + bs * .32], [bx + bs * 1.05, y - bs * .55]]], tk, (cc, q) => COL.inkStroke(cc, q, { w: 4.5, col: '#4f6b44' }));
       c.restore();
     });

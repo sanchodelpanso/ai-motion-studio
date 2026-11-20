@@ -85,6 +85,18 @@ fix once; none should need making again. Where a later section says otherwise, t
 - Lines sit 0.9 mm clear of the paper (closer, they fight it for depth and flicker). No hair-thin tapers.
 - New asset files are written completely before anything points at them, with a new name each time.
 
+**The launch pictures (2026-11-20, comments 33/35/36 and the chat pictures)**
+- Each beat's frame is held against its picture, and the voice's subject is the largest, most central thing in it.
+- Pieces are clay that rises out of its pencil blueprint, layer by layer: the API server as stacked slabs with dark slots
+  (rack units), Postgres as three terracotta discs with typed paper slips on its side (one table a disc), object
+  storage as a concrete cup.
+- Piece names are printed capitals (Inter, ~20 mm) on one line under the squares, a circled number beside each; hand
+  capitals only on the blueprints.
+- The status note keeps one size on the screen and owns the frame's top right: nothing else is staged there.
+- Clay hides the paper behind it: a note, label or block placed behind a piece goes far enough back to clear its
+  silhouette, or beside it, or in front.
+- No slivers: a neighbour piece is either whole in the frame or out of it; a word is never cut by the edge.
+
 **Working with the creator's comments**
 - Read sequence.notes, with their pictures under scenes/refs/.
 - Fix every comment, mark each done with a reply saying what changed, and read the notes again before finishing: new

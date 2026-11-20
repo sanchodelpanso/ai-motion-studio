@@ -1,0 +1,24 @@
+{
+ "$name": "wrap",
+ "about": "A paper slip stuck round a cylinder's side (Postgres's notes): white paper bent to the clay, typed in the worn typewriter.",
+ "size": [70,40],
+ "params": {
+  "r": {"kind":"number","default":72,"about":"the cylinder's radius mm"},
+  "a": {"kind":"number","default":0,"about":"its middle, degrees about the vertical (0 faces the node's +z)"},
+  "w": {"kind":"number","default":70,"about":"along the side mm"},
+  "h": {"kind":"number","default":40,"about":"mm high"},
+  "y": {"kind":"number","default":0,"about":"its foot above the node mm"},
+  "title": {"kind":"text","default":"","about":"typed first, ruled under"},
+  "lines": {"kind":"list","default":[],"about":"the lines"},
+  "px": {"kind":"number","default":0,"about":"type size mm (0: fits)"},
+  "tilt": {"kind":"number","default":0,"about":"the words turned, degrees"}
+ },
+ "channels": {
+  "stick": {"kind":"number","default":1,"about":"comes in off the clay and settles, 0 → 1"},
+  "typed": {"kind":"number","default":1,"about":"0 → 1"},
+  "hi": {"kind":"number","default":0,"about":"the last line outlined, 0 → 1"},
+  "flash": {"kind":"number","default":0,"about":"a highlighter band runs down it, 0 → 1"}
+ },
+ "code": {"file":"parts/wrap/wrap.js"},
+ "made": {"by":"hand","at":1795139324217}
+}

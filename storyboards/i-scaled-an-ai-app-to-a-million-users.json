@@ -7104,10 +7104,30 @@
           "model": "Qwen-Image 2.1 Turbo"
         }
       ]
+    },
+    {
+      "id": "logo-reddit",
+      "name": "logo reddit",
+      "kind": "logo",
+      "description": "Reddit's logo (https://cdn.jsdelivr.net/npm/simple-icons@14.0.0/icons/reddit.svg)",
+      "scenes": [
+        "stop-here"
+      ],
+      "format": "svg",
+      "query": "Reddit logo",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1795140032749,
+      "file": {
+        "src": "scenes/assets/i-scaled-an-ai-app-to-a-million-users/logo-reddit-mwoc0y60.svg",
+        "mime": "image/svg+xml",
+        "width": 512,
+        "height": 512,
+        "bytes": 1273,
+        "how": "upload",
+        "at": 1795140032760
+      }
     }
-  ],
-  "assetFolders": [
-    "Generated"
   ],
   "sequence": {
     "notes": [
@@ -7518,8 +7538,63 @@
           "at": 1795130724939,
           "reply": "Same cause: that floating shadow sheet covered and cut what was under it. It is on the desk now, sliding away from the light and thinning as the card rises."
         }
+      },
+      {
+        "id": "mwo9oq9tnyk5",
+        "n": 33,
+        "start": 43.042,
+        "end": 43.083,
+        "text": "here app is just drawing on paper like wireframe , as on ref, and then we animate it to 3d phone layon on surface not vertical stending like on second ref\n[Area: x 46–67%, y 1–60% of the frame; frame 1033 at 24 fps; covers ink \"to-phone\", phone \"phone\"; take open@desk]",
+        "image": "refs/image-1795135969217.png",
+        "images": [
+          "refs/image-1795135969217.png",
+          "refs/image-1795136042187.png"
+        ],
+        "at": 1795136103425,
+        "done": {
+          "at": 1795141460822,
+          "reply": "The app is now a pencil wireframe drawn on the paper as the voice names it (outline on \"build\", the photo, the Anime / Pixel / Cyberpunk pills, the bar, then VibeLens), like your first picture. It stays a drawing through scene 3; on \"You build VibeLens\" (scene 4) it peels up off the paper and lands as a slim black phone lying flat, its screen the same drawing (your second picture)."
+        }
+      },
+      {
+        "id": "mwo9rbyks97f",
+        "n": 35,
+        "start": 52.625,
+        "end": 52.667,
+        "text": "make it as on ref\n[Area: x 21–73%, y 26–74% of the frame; frame 1263 at 24 fps; covers note \"ghost-api-name\", mark \"crash\", plot \"slot\", ink \"a-every\"; take open@desk]",
+        "image": "refs/image-1795136218817.png",
+        "images": [
+          "refs/image-1795136218817.png"
+        ],
+        "at": 1795136224844,
+        "done": {
+          "at": 1795141460822,
+          "reply": "Rebuilt to your picture: requests pile in from the left, a terracotta burst with a thin dark outline, APP DIES / SERVER CRASHES in dark hand capitals, strokes flying off it; two curved arrows to a dashed square drawn on the paper with a line padlock (it opens on \"unlock\") and BACKEND TOOL inside it. The faint outlines of the pieces are gone."
+        }
+      },
+      {
+        "id": "mwo9xzvcewzw",
+        "n": 36,
+        "start": 52.625,
+        "end": 52.667,
+        "text": "for api postgres and storage use this ref\n\nand then we we animate it into 3d like on next refs\n\n- api should be stacks of 5 layers, with intruded holes resemembling data center racks\n-postret like on ref, but with 3 layers as usually db depicted on diagrams, pare notes on side use as well\n- object storage like on ref\n[Area: x 10–69%, y 8–84% of the frame; frame 1263 at 24 fps; covers note \"ghost-api-name\", note \"ghost-pg-name\", mark \"crash\", plot \"slot\", note \"n-every\", ink \"a-every\"; take open@desk]",
+        "image": "refs/image-1795136308413.png",
+        "images": [
+          "refs/image-1795136308413.png",
+          "refs/image-1795136380823.png",
+          "refs/image-1795136455753.png",
+          "refs/image-1795136521755.png"
+        ],
+        "at": 1795136535768,
+        "done": {
+          "at": 1795141460822,
+          "reply": "Scene 4 ends on your blueprint: three numbered dashed squares with the pencil sketches, names in hand capitals, the row diagonal. As scene 5 begins they rise into clay, layer by layer: the API server as stacked sand slabs with two dark slots on each front (your launch pictures show three; five is a one-number change if you want it), Postgres as three terracotta discs with typed paper slips stuck on its side (one table per disc: users, filters, photo_url), object storage as a concrete cup. Scenes 5–8 are built to your other pictures."
+        }
       }
     ],
-    "lastNote": 32
-  }
+    "lastNote": 36
+  },
+  "assetFolders": [
+    "Generated"
+  ]
 }

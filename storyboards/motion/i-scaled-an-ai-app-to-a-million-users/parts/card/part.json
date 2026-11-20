@@ -1,0 +1,20 @@
+{
+ "$name": "card",
+ "about": "A plain paper card lying on the desk: cut card stock, a close soft shadow, words printed on it (and a logo).",
+ "size": [160,70],
+ "params": {
+  "w": {"kind":"number","default":160,"about":"mm"},
+  "d": {"kind":"number","default":70,"about":"mm"},
+  "lines": {"kind":"list","default":[],"about":"[{text, font, face, px, x, y, align, col}] ({n}: the channel n, short)"},
+  "logo": {"kind":"text","default":"","about":"a logo asset"},
+  "logoAt": {"kind":"list","default":[],"about":"[x, y, size] shares of the card"},
+  "tri": {"kind":"text","default":"","about":"a triangle after the {n} line (a colour)"},
+  "color": {"kind":"text","default":"","about":"its paper"}
+ },
+ "channels": {
+  "typed": {"kind":"number","default":1,"about":"the lines written in, 0 → 1"},
+  "n": {"kind":"number","default":0,"about":"the number shown at {n}"}
+ },
+ "code": {"file":"parts/card/card.js"},
+ "made": {"by":"hand","at":1795139324217}
+}

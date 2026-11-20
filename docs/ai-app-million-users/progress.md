@@ -16,12 +16,12 @@ the vector chapter, 9:17). Then the creator reviews and the reviewers run on the
 |---|---|---|---|---|
 | 1 | roadmap-wall | open | 0.0–22.3 | done (open@desk) |
 | 2 | you-dont | open | 22.3–34.8 | done (open@desk) |
-| 3 | vibelens | open | 34.8–53.8 | done (open@desk; plan v2 after review 1) |
-| 4 | friday-night | launch | 53.8–62.0 | done (launch@desk; plan v2 after review 1) |
-| 5 | the-brain | launch | 62.0–83.8 | done (launch@desk; plan v2 after review 1) |
-| 6 | long-memory | launch | 83.8–104.5 | done (launch@desk; plan v2 after review 1) |
-| 7 | the-bucket | launch | 104.5–127.4 | — |
-| 8 | stop-here | launch | 127.4–141.6 | — |
+| 3 | vibelens | open | 34.8–53.8 | done (open@desk; comments 33/35, 2026-11-20) |
+| 4 | friday-night | launch | 53.8–62.0 | done (launch@desk; plan 04-08 v3 + review, 2026-11-20) |
+| 5 | the-brain | launch | 62.0–83.8 | done (launch@desk; plan 04-08 v3 + review) |
+| 6 | long-memory | launch | 83.8–104.5 | done (launch@desk; plan 04-08 v3 + review) |
+| 7 | the-bucket | launch | 104.5–127.4 | done (launch@desk; plan 04-08 v3 + review) |
+| 8 | stop-here | launch | 127.4–141.6 | done (launch@desk; plan 04-08 v3 + review) |
 | 9 | two-nightmares | pirates | 141.6–167.0 | — |
 | 10 | who-are-you | pirates | 167.0–194.3 | — |
 | 11 | the-wristband | pirates | 194.3–208.5 | — |
@@ -55,3 +55,18 @@ Done first: style-rules.md, the Blender clay set (blender/models/ai-*, clay part
 - [x] scene 2: tools → clay tiles (ai-tile-*), outage tags → pen notes above with arrows, stitches drawn on the tiles
 - [ ] frames per chapter beside the references (opening sheet #1–#9, Stage 3/4/5) → fix → commit
 - [ ] then scene 7 (merged review parked) and 8
+
+## Chapter 2 (launch) rebuilt to the creator's pictures (2026-11-20)
+
+The creator's comments 33/35/36 and five more pictures (targets/05–08, 18). Plan
+docs/ai-app-million-users/plans/04-08-launch-v3.md, four Sonnet reviews and the merge in renders/ai-app/reviews/launch-v3/.
+- Scene 3: the app is a pencil wireframe drawn on the paper word by word (parts/phone: channels sketch, solid); the crash
+  corner as the picture (parts/mark burst, parts/plot centred); the faint piece outlines gone.
+- Scene 4: the drawing peels up into a phone lying flat on "build"; the link to ten small drawn friends; the blueprint view
+  (yaw 22) with three numbered squares, pencil sketches and hand names.
+- Scenes 5–8: the clay rises out of the blueprints layer by layer (parts/clay channel rise; Blender models ai-server-stack,
+  ai-pg-stack, ai-cup); the launch desk is one row front-on in world mm (scripts/ai-app/row.mjs: phone 0, server 440,
+  Postgres 740, cup 1040, 220 mm squares, names at z 212); the phone slides to x −130 for scenes 5–7 while off screen.
+- New parts: wrap (paper slips round Postgres), card (paper cards: frameworks, logos, Reddit, 90%). The status note now
+  keeps one size on the screen (holdToDesk scale).
+- Not built: scene 9 on (CRISIS BEGINS starts from scene 8's last frame).
