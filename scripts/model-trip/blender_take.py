@@ -269,12 +269,16 @@ def kp(o, prop, f, value=None):
     """o.prop keyed at frame f only where it changes, the old value held on the frame before (so straight interpolation
     between keys is the recording, frame for frame). Keying every property on every frame took the v3 chapter's 1 099
     meshes × 1 741 frames past 40 minutes before a frame rendered (2026-11-20)."""
+    k = (o.as_pointer(), prop)
+    prev = _last.get(k)
+    # an unchanged value is not set again: setting hide_render rebuilds the view layer's object table (every object), so
+    # setting it on every mesh on every frame kept the-tap@ch building for many minutes on one core (2026-11-20)
+    if value is not None and prev is not None and _same(prev[0], tuple(value) if isinstance(value, (list, tuple)) else value):
+        return
     if value is not None:
         setattr(o, prop, value)
     cur = getattr(o, prop)
     cur = tuple(cur) if not isinstance(cur, (bool, int, float)) else cur
-    k = (o.as_pointer(), prop)
-    prev = _last.get(k)
     if prev is not None and _same(prev[0], cur):
         return
     if prev is not None and prev[1] < f - 1:
