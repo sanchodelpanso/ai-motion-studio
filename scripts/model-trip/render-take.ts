@@ -33,6 +33,11 @@ if (!board || !key) { console.log('render-take.ts <board> <take> --from s --to s
 const out = flag('--out'), dir = out ? path.resolve(ROOT, out) : path.join(RENDERS_DIR, 'model-trip', board, key.replace(/[@/]/g, '_'));
 const times = Array.from({ length: Math.round((to - from) * fps) }, (_, i) => +(from + i / fps).toFixed(4));
 const BLENDER = '/Applications/Blender.app/Contents/MacOS/Blender';
+// the Blenders this run starts, ended with it: the app stops an export with SIGTERM to this script, and its Blenders
+// (--jobs 2) kept rendering on their own, holding the GPU (2026-11-20)
+const blenders = new Set<import('node:child_process').ChildProcess>();
+for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP'] as const) process.on(sig, () => { for (const b of blenders) b.kill('SIGKILL'); process.exit(130); });
+process.on('exit', () => { for (const b of blenders) b.kill('SIGKILL'); });
 const run = (cmd: string, a: string[]) => { const r = spawnSync(cmd, a, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) throw new Error(`${path.basename(cmd)} failed: ${(r.stderr || r.stdout).slice(-2000)}`); return r.stdout; };
 
 await mkdir(path.join(dir, 'nodes'), { recursive: true });
@@ -161,7 +166,7 @@ if (!skipBlender) {
       // (what the app's status bar shows while one frame renders)
       const { spawn } = await import('node:child_process');
       await new Promise<void>((ok, bad) => {
-        const p = spawn(BLENDER, base, { stdio: ['ignore', 'pipe', 'pipe'] });
+        const p = spawn(BLENDER, base, { stdio: ['ignore', 'pipe', 'pipe'] }); blenders.add(p); p.on('close', () => blenders.delete(p));
         let log = '', part = '';
         p.stdout.on('data', d => {
           log += d; const lines = (part + d).split('\n'); part = lines.pop() ?? '';
@@ -180,7 +185,7 @@ if (!skipBlender) {
       const done = new Array<number>(jobs).fill(0);
       await Promise.all(Array.from({ length: jobs }, (_, j) => new Promise<void>((ok, bad) => {
         const s = j * per + 1, e = Math.min(times.length, (j + 1) * per);
-        const p = spawn(BLENDER, [...base, '--start', String(s), '--end', String(e)], { stdio: ['ignore', 'pipe', 'pipe'] });
+        const p = spawn(BLENDER, [...base, '--start', String(s), '--end', String(e)], { stdio: ['ignore', 'pipe', 'pipe'] }); blenders.add(p); p.on('close', () => blenders.delete(p));
         let log = '', part = '';
         p.stdout.on('data', d => {
           log += d; if (log.length > 1e6) log = log.slice(-2e5);
