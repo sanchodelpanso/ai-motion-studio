@@ -287,11 +287,23 @@ function finite(root: THREE.Object3D) {
   return root;
 }
 
+// a deep copy that survives parts keeping objects in userData (a gate's userData.print = its mesh, a tower's .mat):
+// three's clone() copies userData through JSON, which throws on such references, so the copy carries only the plain keys
+function cloneLoose(root: THREE.Object3D) {
+  const kept = new Map<THREE.Object3D, Record<string, unknown>>();
+  root.traverse(n => {
+    const plain: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(n.userData)) { try { JSON.stringify(v); plain[k] = v; } catch { /* a reference: left out */ } }
+    kept.set(n, n.userData); n.userData = plain;
+  });
+  try { return root.clone(true); } finally { for (const [n, u] of kept) n.userData = u; }
+}
+
 async function partExport(id: string, t: number) {
   await at(t);
   const o = r!.objectOf(id);
   if (!o) throw new Error(`No node "${id}" is shown at ${t} s.`);
-  const root = (o.userData.modelRoot as THREE.Object3D | undefined) ?? o, copy = root.clone(true);
+  const root = (o.userData.modelRoot as THREE.Object3D | undefined) ?? o, copy = cloneLoose(root);
   copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1);
   copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) { x.opacity = x.userData.base; x.transparent = !!x.userData.clear || !!x.userData.seeThrough; } });
   const names: string[] = []; copy.traverse(n => { if (n.name) names.push(n.name); });
@@ -418,7 +430,7 @@ async function recordTake(times: number[]) {
     for (const id of lastOf.get(k)!) {
       const o = r!.objectOf(id);
       if (!o) continue;
-      const copy = o.clone(true); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = id;
+      const copy = cloneLoose(o); copy.position.set(0, 0, 0); copy.rotation.set(0, 0, 0); copy.scale.setScalar(1); copy.name = id;
       copy.traverse(n => { n.visible = true; const m = n as THREE.Mesh; if (m.isMesh) for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.userData.base !== undefined) x.opacity = x.userData.base; });
       // each mesh numbered (in the same order as the player's own, so each frame can say which are hidden there: the
       // copy shows them all), and the player's preview lamps left out: Cycles lights from the glowing traces themselves
