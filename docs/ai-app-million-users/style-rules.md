@@ -8,6 +8,89 @@
 A rule broken is a fault, not a taste. Written 2026-11-19 after six rounds of a style test that rebuilt Stage 3 with the
 board's parts (`scripts/ai-app/style-test.mjs`, take `style@test`, never played).
 
+## 0. The creator's standing rules: check every scene against these before showing it
+
+Collected 2026-11-20 from the creator's 32 review comments on scenes 1–2 and the chat around them. Each line was a
+fix once; none should need making again. Where a later section says otherwise, this list wins.
+
+**Staging and composition**
+- No headings or titles on screen. A heading in a reference picture is not a request.
+- No status card until it holds a real value: no "USERS: ?".
+- No placeholder notes (the references' "Hand notes", "search result sketched above"), no question marks over things.
+- Words lie on the paper in perspective, never turned to face the camera: notes, labels, tags, counts.
+- Nothing overlaps text: arrows start below the words they leave, and pieces never sit on a label.
+- Lines never pass under a clay piece. Route them round each piece's real (turned) footprint, or leave the line out.
+- A big move is staged where it can be seen: pull the camera back first, then sweep.
+- Nothing arrives early: an arrow or mark is drawn while the voice says what it shows, together with the motion it
+  describes, never before it.
+- Clear what has been read before the next beat. A close-up never keeps a far scene's leftovers.
+
+**Paper**
+- A form is thin, gently bent white paper, stacked:
+  - an under-sheet, then the sheet;
+  - fields as strips of paper laid on it, in a darker paper so they read;
+  - a button as a dark green paper strip, never a rounded button.
+- Cut-out words (LOGIN PAGE, SUBMIT) are painted into the sheet's colour map: the layer under it shows through, with
+  a shadow along the cut edge. Never alpha holes: they vanish in Blender.
+- No outlines on any paper.
+- A form is held by two small dark metal pins at its top edge. A note is held by a white pushpin (wide flat head,
+  narrow waist, collar), tilted.
+- The surface is a fine, even pebbly tooth (make_paper.py → ai-paper-tooth.png). Never fibre strokes or specks.
+- The desk paper's colour and dots never change unless asked. Its roughness is its own.
+- A status note is a bent paper note lying on the desk:
+  - it falls flat with its words already on it, settles, then the pin comes down;
+  - its status dot is a soft clay drop that falls and spreads;
+  - its rows are the name small and grey on the left, the value larger and dark on the right, with a rule between rows;
+  - it uses the worn typewriter face.
+
+**Clay**
+- Hand-made forms (kit.handmade / COL.handmade) with the pressed-clay map: thumb dents, short creases, a dusty grain.
+- Matte like dry pottery, almost no reflection.
+- Brand colours where the brand has a strong one, muted toward grey, with the logo in white; otherwise cream, sand or
+  charcoal with the logo in the brand's colour.
+- Logos and names are raised (extruded), about 6 mm on a tile, with a logo-shaped shadow. Use recognisable marks
+  (Redis: the classic stacked layers).
+
+**Type**
+- Printed words that aren't cut out use the hand only: capitals for labels and tags, mixed case for notes.
+- The hand is drawn as felt-tip marker ink, not flat black: translucent charcoal, darker rims and pools, dry streaks.
+- Typed documents (the status note, typed sheets) use the worn typewriter face, in faded ink.
+
+**Lines**
+- Every arrow is a drawn stroke (parts/ink, a drawing app's brush):
+  - a hand's wander, width from speed, tapered ends;
+  - ink that streaks along its length;
+  - soft graphite, never black;
+  - the head as two more strokes.
+- In a tangle, arrows wander through the gaps between pieces and curl into loops.
+
+**Motion** (the principles of animation, always)
+- **Landing:** fall accelerating, press flat on impact, rebound with a small hop, settle in smaller swings.
+- **Throwing:** wind up first (anticipation), then accelerate, with ghost trails for speed (no motion blur in the
+  engine).
+- **Groups:** move in a ripple (overlapping action).
+- **Soft things stay soft:** a rolling ball stretches when fast, presses short when braking, overshoots a hair.
+- **A trail follows what draws it:** the red line under a tag ends under its ball, never ahead of it.
+
+**Shadows**
+- Everything casts a shadow, down to the smallest bead. The soft key washes small things out, so they carry a contact
+  shadow (COL.softShadow).
+- A contact shadow stays on the desk when its piece lifts (COL.keepOnDesk). A shadow that rose with its piece became a
+  dark sheet over everything below, and flickered.
+
+**The final render (Blender) must match the app**
+- Anything soft or cut is in a colour map's alpha, never an alpha map, which glTF does not carry.
+- Fine textures are filtered with full anisotropy and eased off at low camera angles: they turn into horizontal
+  streaks.
+- Lines sit 0.9 mm clear of the paper (closer, they fight it for depth and flicker). No hair-thin tapers.
+- New asset files are written completely before anything points at them, with a new name each time.
+
+**Working with the creator's comments**
+- Read sequence.notes, with their pictures under scenes/refs/.
+- Fix every comment, mark each done with a reply saying what changed, and read the notes again before finishing: new
+  ones arrive meanwhile.
+- When the creator says something is missing, look at their live app before answering.
+
 ## 1. The frame is a diagram
 
 - A settled frame reads like the references: the pieces of the current stage laid out in reading order (phone at the
