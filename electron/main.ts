@@ -39,6 +39,27 @@ let server: ChildProcess | undefined;
 let studioUrl: string | undefined;
 let paths: Paths | undefined;
 let quitting = false;
+/**
+ * The hidden jobs window (jobs.html, src/jobs/runner.ts): it runs the long jobs pages queue (a video export, key-frame
+ * sheets, a Short's MP4) apart from the windows the creator uses, so a job goes on when they open another storyboard
+ * or reload. Opened once the studio is up; opened again if it crashes.
+ */
+let jobsWin: BrowserWindow | null = null;
+/** The creator's windows: every window but the hidden jobs window. */
+const shownWindows = () => BrowserWindow.getAllWindows().filter(w => w !== jobsWin);
+function openJobsWindow() {
+  if (!studioUrl || quitting || jobsWin) return;
+  const win = jobsWin = new BrowserWindow({ show: false, width: 1280, height: 800, title: 'AI Motion Studio jobs',
+    webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false } });
+  win.webContents.on('render-process-gone', (_e, d) => {
+    bootLog(`jobs window gone: ${d.reason} (exit ${d.exitCode}); opened again`);
+    if (jobsWin === win) jobsWin = null;
+    if (!win.isDestroyed()) win.destroy();
+    setTimeout(openJobsWindow, 2000);
+  });
+  win.on('closed', () => { if (jobsWin === win) jobsWin = null; });
+  void win.loadURL(`${studioUrl}/jobs.html`);
+}
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -269,7 +290,7 @@ function notifyEndedJobs(work: string) {
         body: (j.ok ? j.summary ?? 'It finished' : j.error ?? 'It did not finish.').slice(0, 240) + (j.ok ? took(j.seconds) : ''),
       });
       n.on('click', () => {
-        const win = BrowserWindow.getAllWindows()[0] ?? openWindow();
+        const win = shownWindows()[0] ?? openWindow();
         if (win.isMinimized()) win.restore();
         win.show();
         win.focus();
@@ -297,6 +318,8 @@ function openWindow() {
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   win.once('ready-to-show', () => win.show());
+  // the hidden jobs window would keep the app open on Windows and Linux: the last of the creator's windows quits it
+  win.on('closed', () => { if (process.platform !== 'darwin' && !quitting && !shownWindows().length) app.quit(); });
   // ready-to-show never comes where the GPU process fails (some virtual machines, old graphics drivers): the window
   // would stay hidden, holding the single-instance lock, and every later launch would quit at once without a word.
   setTimeout(() => { if (!win.isDestroyed() && !win.isVisible()) { bootLog('ready-to-show did not come in 4 s: shown anyway'); win.show(); } }, 4000);
@@ -447,6 +470,7 @@ async function start() {
     bootLog('starting the studio server');
     studioUrl = await startStudio(paths);
     bootLog(`studio up at ${studioUrl}`);
+    openJobsWindow();
     notifyEndedJobs(paths.data ?? paths.code);
     await win.loadURL(`${studioUrl}${FIRST_PAGE}`);
     bootLog('first page loaded');
@@ -468,12 +492,12 @@ if (!app.requestSingleInstanceLock()) {
   // window may be made; start() opens the first one then.
   app.on('second-instance', () => {
     if (!app.isReady()) return;
-    const win = BrowserWindow.getAllWindows()[0];
+    const win = shownWindows()[0];
     if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } else openWindow();
   });
   app.on('child-process-gone', (_e, d) => bootLog(`${d.type} process gone: ${d.reason} (exit ${d.exitCode})`));
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
-  app.on('activate', () => { if (app.isReady() && !BrowserWindow.getAllWindows().length) openWindow(); });
+  app.on('activate', () => { if (app.isReady() && !shownWindows().length) openWindow(); });
   app.on('before-quit', () => { quitting = true; jobWatch?.close(); stopStudio(); });
   void app.whenReady().then(start);
 }

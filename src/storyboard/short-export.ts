@@ -1,12 +1,14 @@
-// A Short rendered to an MP4 in this page, as the Export popover and the publish dialog do it: the board drawn through
+// A Short rendered to an MP4 in the app's jobs window (src/jobs/runner.ts), as the Export popover and the publish dialog
+// ask for it, so it goes on when the page is left: the board drawn through
 // the Short's camera, its stretches one after another, with the voice-over (and its subtitles), music and sound effects
 // it has (export-video.ts). The choices made are remembered on this device.
 import { useEffect, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import type { VideoFile, VoiceStatus } from '../voice/api.ts';
-import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
-import { prepareBoard } from './shorts-render.ts';
+import type { ExportProgress, VideoQuality } from './export-video.ts';
+import type { VideoJob } from '../jobs/kinds.ts';
+import { isActive, pageJobs, usePageJobs, waitForJob } from '../jobs/page-jobs.ts';
 import { shortLabel, shortSpan, type ShortPlan } from './shorts.ts';
 import type { StoryboardDoc } from './types.ts';
 import { voiceTrackMatchesIn } from './voice-timing.ts';
@@ -28,13 +30,21 @@ export function useShortRender(plan: ShortPlan, doc: StoryboardDoc, board: Story
   const hasTrack = voiceTrackMatchesIn(doc, voice?.manifest, plan.segments), hasMusic = !!sound?.manifest?.music;
   const effects = currentSoundEffects(doc, sound?.manifest).filter(e => plan.segments.some(g => e.at >= g.from && e.at < g.to)).length;
   const size = SIZES.find(s => s.id === settings.size) ?? SIZES[1];
+  // this Short's export going in the jobs window, if one is (shown again when the page comes back to it)
+  const active = usePageJobs(doc.id).find(j => j.kind === 'video' && j.meta.short === plan.id && isActive(j));
+  /** Queued, then waited for; stopping the wait (the page closing) leaves it running: cancel() stops it. */
   const render = async (onProgress: (p: ExportProgress) => void, signal: AbortSignal): Promise<VideoFile> => {
-    const flat = board ?? await prepareBoard(doc), withVoice = settings.voice && hasTrack, span = shortSpan(plan.segments);
-    return exportVideo(flat, {
+    const withVoice = settings.voice && hasTrack, span = shortSpan(plan.segments);
+    const request: VideoJob = { doc: board ?? doc, look2d: !board, settings: {
       width: size.width, height: size.height, fps: settings.fps, from: span.from, to: span.to, quality: settings.quality, shots3d: false,
       subtitles: withVoice && settings.subtitles, ...(withVoice && { volume: 1 }), music: settings.music && hasMusic, effects: settings.effects && effects > 0,
       label: `${shortLabel(doc.id, plan.id)}-${slug(plan.title)}`, short: { segments: plan.segments, camera: plan.camera },
-    }, { signal, onProgress });
+    } };
+    const job = await pageJobs.queue({ board: doc.id, kind: 'video', label: `Exporting the Short “${plan.title}”`, meta: { short: plan.id }, request });
+    return waitForJob<VideoFile>(job, p => onProgress(p as unknown as ExportProgress), signal);
   };
-  return { settings, setSettings, hasTrack, hasMusic, effects, size, render };
+  const cancel = () => { if (active) void pageJobs.cancel(active); };
+  /** The export going, as progress, whether or not this page started it. */
+  const going = active ? ((active.progress ?? { frame: 0, frames: 1, fps: 0, phase: 'rendering' }) as unknown as ExportProgress) : null;
+  return { settings, setSettings, hasTrack, hasMusic, effects, size, render, cancel, going };
 }

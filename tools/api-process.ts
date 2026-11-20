@@ -28,7 +28,7 @@ export interface ApiHealth {
 
 /** The routes it answers. Every other /api/ path is the scenes API's, in the dev server itself. */
 const ROUTES = [
-  '/api/storyboards', '/api/shots/', '/api/looks/', '/api/animatics/', '/api/library/', '/api/blender-shots/', '/api/blender-sequences/',
+  '/api/storyboards', '/api/page-jobs', '/api/shots/', '/api/looks/', '/api/animatics/', '/api/library/', '/api/blender-shots/', '/api/blender-sequences/',
   '/api/blender-renders/', '/api/claude/', '/api/codex/', '/api/voice/', '/api/video/', '/api/webgl/',
   '/api/sound/', '/api/dev/', '/api/providers/', '/api/edit/', '/api/share/', '/api/chat/', '/api/interior/', '/api/youtube/', '/api/setup/',
 ];

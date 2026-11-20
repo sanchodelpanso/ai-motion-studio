@@ -83,7 +83,8 @@ export default function PublishDialog({ n, plan, doc, board, voice, sound, files
 
   // Escape closes, unless a render in this window would be lost.
   const rendering = useRef(false);
-  const close = () => { if (!rendering.current || confirm(tr('Stop rendering the video?'))) onClose(); };
+  // (a render goes on in the app's jobs window when the dialog closes)
+  const close = () => onClose();
   useEffect(() => { const esc = (e: KeyboardEvent) => e.key === 'Escape' && close(); window.addEventListener('keydown', esc); return () => window.removeEventListener('keydown', esc); }, []);
 
   const chosen = draft.tags.filter(t => t.on).map(t => t.tag);
@@ -296,8 +297,9 @@ function VideoStep({ plan, doc, board, voice, sound, files, onFiles, draft, edit
   plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; voice: VoiceStatus | null; sound: SoundStatus | null; files: VideoFile[]; onFiles(): void;
   draft: ShortPublish; edit(p: Partial<ShortPublish>): void; rendering: { current: boolean };
 }) {
-  const { settings, setSettings, size, render } = useShortRender(plan, doc, board, voice, sound);
-  const [progress, setProgress] = useState<ExportProgress | null>(null), [renderError, setRenderError] = useState('');
+  const { settings, setSettings, size, render, cancel, going } = useShortRender(plan, doc, board, voice, sound);
+  const [waiting, setProgress] = useState<ExportProgress | null>(null), [renderError, setRenderError] = useState('');
+  const progress = waiting ?? going;
   const abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
   // The newest export is picked when none is.
@@ -332,10 +334,10 @@ function VideoStep({ plan, doc, board, voice, sound, files, onFiles, draft, edit
             <div className="seg-btns" role="radiogroup" aria-label={tr('Size')}>{SIZES.map(s => <button key={s.id} role="radio" aria-checked={settings.size === s.id} disabled={!!progress} onClick={() => setSettings(v => ({ ...v, size: s.id }))}>{s.id}</button>)}</div>
             <div className="seg-btns" role="radiogroup" aria-label={tr('Frame rate')}>{RATES.map(r => <button key={r} role="radio" aria-checked={settings.fps === r} disabled={!!progress} onClick={() => setSettings(v => ({ ...v, fps: r }))}>{r}</button>)}</div>
             <div className="seg-btns" role="radiogroup" aria-label={tr('Quality')}>{QUALITIES.map(q => <button key={q.id} role="radio" aria-checked={settings.quality === q.id} disabled={!!progress} onClick={() => setSettings(v => ({ ...v, quality: q.id }))}>{q.label}</button>)}</div>
-            {progress ? <button className="quiet" onClick={() => abort.current?.abort()}>{tr('Stop')}</button> : <button className="go" onClick={renderNow}>{tr('Render')}</button>}
+            {progress ? <button className="quiet" onClick={cancel}>{tr('Stop')}</button> : <button className="go" onClick={renderNow}>{tr('Render')}</button>}
           </div>
           {progress && <div className="pub-progress" role="status">
-            <span>{progress.phase === 'muxing' ? tr('Adding the sound and writing the MP4…') : tr('Rendering frame {n} of {of} in this window: keep it open', { n: progress.frame, of: progress.frames })}</span>
+            <span>{progress.phase === 'muxing' ? tr('Adding the sound and writing the MP4…') : tr('Rendering frame {n} of {of}', { n: progress.frame, of: progress.frames })}</span>
             <span className="run-bar static"><b style={{ width: `${progress.frame / Math.max(1, progress.frames) * 100}%` }} /><i /></span>
           </div>}
           {renderError && <p className="error">{renderError}</p>}

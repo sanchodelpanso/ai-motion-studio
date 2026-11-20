@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jobs</title>
+    <script>
+      // The jobs window (src/jobs/runner.ts) is not live-reloaded: Vite's reload of every page on an edit would end the
+      // export it is running. Vite's own socket is given a stand-in that never connects; the runner reloads itself
+      // between jobs instead, so each job still runs the code as it is then.
+      (function () {
+        var Real = window.WebSocket;
+        function Socket(url, protocols) {
+          if (protocols === 'vite-hmr' || (Array.isArray(protocols) && protocols.indexOf('vite-hmr') >= 0) || protocols === 'vite-ping')
+            return { readyState: 0, url: String(url), protocol: '', addEventListener: function () {}, removeEventListener: function () {}, send: function () {}, close: function () {} };
+          return protocols === undefined ? new Real(url) : new Real(url, protocols);
+        }
+        Socket.prototype = Real.prototype;
+        Socket.CONNECTING = 0; Socket.OPEN = 1; Socket.CLOSING = 2; Socket.CLOSED = 3;
+        window.WebSocket = Socket;
+      })();
+    </script>
+    <style>body { margin: 0; background: #111; }</style>
+  </head>
+  <body><script type="module" src="/src/jobs/runner.ts"></script></body>
+</html>

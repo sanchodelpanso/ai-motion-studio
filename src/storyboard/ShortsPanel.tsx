@@ -484,13 +484,15 @@ function ShortOnYoutube({ plan, doc, running, act }: { plan: ShortPlan; doc: Sto
 
 /** The Short's export: size, frame rate, quality and sound, its progress, and the files made. */
 function ShortExport({ plan, doc, board, voice, sound, running, files, onFiles }: { plan: ShortPlan; doc: StoryboardDoc; board: StoryboardDoc | null; voice: VoiceStatus | null; sound: SoundStatus | null; running: boolean; files: VideoFile[]; onFiles(): void }) {
-  const [exporting, setExporting] = useState<ExportProgress | null>(null);
+  const [waiting, setExporting] = useState<ExportProgress | null>(null);
   const [exportError, setExportError] = useState('');
   const [shown, setShown] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
   const duration = shortDuration(plan.segments);
-  const { settings, setSettings, hasTrack, hasMusic, effects, size, render } = useShortRender(plan, doc, board, voice, sound);
+  const { settings, setSettings, hasTrack, hasMusic, effects, size, render, cancel, going } = useShortRender(plan, doc, board, voice, sound);
+  // (it runs in the jobs window: leaving the page only stops the wait, and the export shows again when the page is back)
+  const exporting = waiting ?? going;
   const latest = files.find(f => f.name === shown) ?? files[0];
 
   const runExport = async () => {
@@ -517,7 +519,7 @@ function ShortExport({ plan, doc, board, voice, sound, running, files, onFiles }
     <label className="check"><input type="checkbox" checked={settings.effects && effects > 0} disabled={!!exporting || !effects} onChange={e => setSettings(v => ({ ...v, effects: e.target.checked }))} /> {tr('Sound effects')} · {effects}</label>
     <div className="actions">
       {exporting
-        ? <button className="go stop" onClick={() => abort.current?.abort()}>{tr('Cancel')}</button>
+        ? <button className="go stop" onClick={cancel}>{tr('Cancel')}</button>
         : <button className="go" onClick={runExport} disabled={running}>{tr('Export the Short')} · {size.id}</button>}
       {exporting && <span className="hint" role="status">{exporting.phase === 'muxing' ? tr('Adding the sound and writing the MP4…') : tr('Frame {n} of {of}', { n: exporting.frame, of: exporting.frames })}</span>}
     </div>

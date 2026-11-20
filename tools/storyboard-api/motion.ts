@@ -1,6 +1,7 @@
 // The motion graph (docs/motion-graph-plan.md): a board's scenes as graphs of nodes, for the Motion graph workspace.
 import { spawn } from 'node:child_process';
 import { existsSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { readBody, reply, type Routes } from '../http.ts';
 import { ROOT } from '../paths.ts';
@@ -296,7 +297,7 @@ export function takeSummary(doc: StoryboardDoc, view: MotionView, sv: MotionScen
   }];
 }
 
-export const motionRoutes: Routes = async (req, res, url) => {
+export const motionRoutes: Routes = async (req, res, url, query) => {
   const apr = /^\/api\/storyboards\/([^/]+)\/approach$/.exec(url);
   if (apr) {
     // how the board is shown (MG-20): changeable until the first take is written in it
@@ -750,7 +751,16 @@ export const motionRoutes: Routes = async (req, res, url) => {
       seconds: Math.round(((j.finished ?? Date.now()) - j.started) / 1000), ...(j.error && { error: j.error }), progress: j.progress,
       windows: j.windows.map(w => ({ key: w.key, from: w.from, to: w.to, frames: w.frames, done: w.done, base: `/${w.dir}/${j.engine}/` })) });
     if (req.method === 'GET') return reply(res, 200, job ? view(job) : { state: 'none' });
-    if (req.method !== 'POST') return reply(res, 405, { error: 'GET the job; POST {windows, fps, width, engine, samples, noise, denoise} | {cancel: true}.' });
+    // the frames of a finished render, deleted once its MP4 is written (?id=<the render's id>, its export folder)
+    if (req.method === 'DELETE') {
+      const id = new URLSearchParams(query ?? '').get('id') ?? '';
+      if (!/^\d{8}-\d{6}$/.test(id)) return reply(res, 400, { error: 'DELETE ?id=<the render id, as yyyymmdd-hhmmss>.' });
+      if (job?.id === id && job.state === 'rendering') return reply(res, 409, { error: 'That render is still going.' });
+      await rm(path.join(ROOT, 'renders/model-trip', board, 'export', id), { recursive: true, force: true });
+      if (job?.id === id) blenderExports.delete(board);
+      return reply(res, 200, { ok: true });
+    }
+    if (req.method !== 'POST') return reply(res, 405, { error: 'GET the job; POST {windows, fps, width, engine, samples, noise, denoise} | {cancel: true}; DELETE ?id= its frames.' });
     const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
     if (b.cancel === true) {
       if (job?.state !== 'rendering') return reply(res, 409, { error: 'No Blender export is rendering.' });

@@ -6,6 +6,7 @@ import { boardRoutes } from './storyboard-api/boards.ts';
 import { exploreRoutes } from './storyboard-api/explore.ts';
 import { look2dRoutes } from './storyboard-api/look2d.ts';
 import { motionRoutes } from './storyboard-api/motion.ts';
+import { pageJobRoutes } from './storyboard-api/page-jobs.ts';
 import { lookTestRoutes } from './storyboard-api/look-tests.ts';
 import { newBoardRoutes } from './storyboard-api/new-board.ts';
 import { objectRoutes } from './storyboard-api/objects.ts';
@@ -17,7 +18,7 @@ import { shotRoutes } from './storyboard-api/shots.ts';
 import { stillsRoutes } from './storyboard-api/stills.ts';
 
 // the project routes first: /api/storyboards/import-project would otherwise read as a board named so
-const ROUTES: Routes[] = [projectRoutes, boardRoutes,newBoardRoutes, publishingRoutes, shortsRoutes, assetRoutes, objectRoutes, exploreRoutes, look2dRoutes, motionRoutes, stillsRoutes, reviewRoutes, animaticRoutes, shotRoutes, lookTestRoutes];
+const ROUTES: Routes[] = [pageJobRoutes, projectRoutes, boardRoutes,newBoardRoutes, publishingRoutes, shortsRoutes, assetRoutes, objectRoutes, exploreRoutes, look2dRoutes, motionRoutes, stillsRoutes, reviewRoutes, animaticRoutes, shotRoutes, lookTestRoutes];
 
 /**
  * Storyboards and everything made from them: the plan and its review, the sketch, 2D looks, stills, assets,
@@ -31,7 +32,7 @@ export function storyboardApi(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const [url, query] = (req.url ?? '').split('?');
-        if (!url.startsWith('/api/storyboards') && !url.startsWith('/api/shots/') && !url.startsWith('/api/looks/') && !url.startsWith('/api/animatics/')) return next();
+        if (!url.startsWith('/api/storyboards') && !url.startsWith('/api/page-jobs') && !url.startsWith('/api/shots/') && !url.startsWith('/api/looks/') && !url.startsWith('/api/animatics/')) return next();
         // A build runs a language model and writes files, and a storyboard is the brief it follows: only this
         // server's own pages may ask for either.
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });

@@ -1,13 +1,13 @@
 import { lang, tr } from '../i18n/index.ts';
 import { voiceTrackMatches } from './voice-timing.ts';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
-import { blenderWindows, exportVideo, type BlenderWindow, type ExportProgress, type VideoQuality } from './export-video.ts';
+import type { ExportProgress, VideoQuality } from './export-video.ts';
+import { isActive, pageJobs, useJobEnds, usePageJobs } from '../jobs/page-jobs.ts';
+import type { SheetsJob, VideoJob } from '../jobs/kinds.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
-import { apiFetch } from '../api-fetch.ts';
-import { exportFrameSheets, sheetsApi, type SheetsExport, type SheetsProgress } from './frame-sheets.ts';
-import { drawnInLook } from './sketches/index.ts';
+import { sheetsApi, type SheetsExport, type SheetsProgress } from './frame-sheets.ts';
 import { show3d } from './features.ts';
 import { activeTake, fpsOf, frameOf, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
 
@@ -96,29 +96,39 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   const boardFps = fpsOf(doc) as Settings['fps'];
   const [settings, setSettings] = useState<Settings>(() => ({ ...load(), fps: boardFps }));
   useEffect(() => setSettings(s => ({ ...s, fps: boardFps })), [boardFps]);
-  const [running, setRunning] = useState<{ mode: Mode; progress: ExportProgress | null } | null>(null);
   const [errors, setErrors] = useState<Partial<Record<Mode, string>>>({});
   const [files, setFiles] = useState<VideoFile[]>([]);
   /** Per section, the video shown in its player: the one just made, or one picked from its history. */
   const [shown, setShown] = useState<Partial<Record<Mode, VideoFile>>>({});
-  const controller = useRef<AbortController | null>(null);
   /** The first and last scene of a 'scenes' range, both included; it starts at the scene open in the board. */
   const [span, setSpan] = useState<[number, number]>([index, index]);
   /** The chapter of a 'chapter' range: it starts at the open scene's. */
   const [chapter, setChapter] = useState(doc.scenes[index]?.chapter ?? '');
   /** Key-frame sheets for a review (frame-sheets.ts): the run going, its exports, and the one shown. */
-  const [sheets, setSheets] = useState<{ progress: SheetsProgress | null } | null>(null);
   const [sheetsError, setSheetsError] = useState('');
   const [sheetsList, setSheetsList] = useState<SheetsExport[]>([]);
   const [sheetsShown, setSheetsShown] = useState<SheetsExport | null>(null);
-  const sheetsController = useRef<AbortController | null>(null);
 
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* a convenience */ } }, [settings]);
   // A Short's exports are listed with it, in the Shorts workspace.
   const reload = () => videoApi.list(doc.id).then(f => setFiles(f.filter(x => !x.name.startsWith(`${doc.id}-short-`)))).catch(() => undefined);
   const reloadSheets = () => sheetsApi.list(doc.id).then(setSheetsList).catch(() => undefined);
   useEffect(() => { reload(); reloadSheets(); }, [doc.id]);
-  useEffect(() => () => { controller.current?.abort(); sheetsController.current?.abort(); }, []);
+  // The exports going for this board, in the jobs window: shown here while they run, their file or error when they end.
+  const jobs = usePageJobs(doc.id), [queuing, setQueuing] = useState(false);
+  const videoJob = jobs.find(j => j.kind === 'video' && j.meta.panel === 'export' && isActive(j));
+  const sheetsJob = jobs.find(j => j.kind === 'sheets' && j.meta.panel === 'export' && isActive(j));
+  const running = videoJob ? { mode: videoJob.meta.mode as Mode, progress: (videoJob.progress ?? null) as unknown as ExportProgress | null } : null;
+  const sheets = sheetsJob ? { progress: (sheetsJob.progress ?? null) as unknown as SheetsProgress | null } : null;
+  useJobEnds(jobs, j => {
+    if (j.meta.panel !== 'export') return;
+    if (j.kind === 'video') {
+      const mode = j.meta.mode as Mode;
+      if (j.state === 'done') { setShown(s => ({ ...s, [mode]: j.result as VideoFile })); reload(); } else if (j.state === 'failed') setErrors(e => ({ ...e, [mode]: j.error ?? '' }));
+    } else if (j.kind === 'sheets') {
+      if (j.state === 'done') { setSheetsShown(j.result as SheetsExport); reloadSheets(); } else if (j.state === 'failed') setSheetsError(j.error ?? '');
+    }
+  });
 
   const set = (change: Partial<Settings>) => setSettings(s => ({ ...s, ...change }));
   const size = shaped(SIZES.find(s => s.id === settings.size) ?? SIZES[2], doc);
@@ -143,46 +153,20 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
   // A Blender draft is rendered small: scaled up into a bigger export it goes soft.
   const drafts = takes.filter(t => t && (t.width < size.width || t.height < size.height)).length;
   const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice || withMusic || withEffects ? (settings.quality === 'low' ? 96_000 : 192_000) : 0)) / 8 * (to - from);
-  const busy = !!running || !!sheets;
+  const busy = !!running || !!sheets || queuing;
 
   // whether the board plays any 3D take (the Blender video renders those)
   const [has3d, setHas3d] = useState(false);
   useEffect(() => { loadMotionPlayback(doc.id).then(m => setHas3d([...m.values()].some(x => x.played.seq.dim === '3d')), () => undefined); }, [doc.id]);
 
-  /** The range's 3D takes rendered in Blender (POST …/motion/blender-export), waited for: the windows the export draws from. */
-  const renderInBlender = async (signal: AbortSignal, onProgress: (p: ExportProgress) => void): Promise<{ fps: number; windows: BlenderWindow[] }> => {
-    const windows = blenderWindows(doc, await loadMotionPlayback(doc.id), from, to);
-    if (!windows.length) throw new Error(tr('No 3D take plays in this range: nothing to render in Blender.'));
-    const url = `/api/storyboards/${encodeURIComponent(doc.id)}/motion/blender-export`;
-    type Job = { state: string; error?: string; fps: number; windows: BlenderWindow[]; progress: { frame: number; frames: number; recorded: number; window: number; windows: number; phase: 'recording' | 'building' | 'rendering' } };
-    const ask = async (init?: RequestInit) => { const r = await apiFetch(url, init); const j = await r.json() as Job & { error?: string }; if (!r.ok) throw new Error(j.error ?? r.statusText); return j; };
-    const post = (body: unknown) => ask({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    let job = await post({ windows, fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise, motionBlur: settings.motionBlur });
-    const stop = () => { void post({ cancel: true }).catch(() => undefined); };
-    signal.addEventListener('abort', stop, { once: true });
-    try {
-      while (job.state === 'rendering') {
-        onProgress(job.progress.phase === 'recording' ? { frame: job.progress.recorded, frames: job.progress.frames, fps: 0, phase: 'recording' } : job.progress.phase === 'building' ? { frame: job.progress.window, frames: job.progress.windows, fps: 0, phase: 'building' } : { frame: Math.floor(job.progress.frame), frames: job.progress.frames, fps: 0, phase: 'blender' });
-        await new Promise(r => setTimeout(r, 2000));
-        if (signal.aborted) throw new DOMException('Export cancelled.', 'AbortError');
-        job = await ask();
-      }
-    } finally { signal.removeEventListener('abort', stop); }
-    if (job.state !== 'done') throw new Error(job.error ?? `${tr('The Blender render ended')}: ${job.state}`);
-    return { fps: job.fps, windows: job.windows };
-  };
-
+  // An export runs in the app's jobs window (src/jobs/runner.ts), not in this page: it goes on when another storyboard
+  // is opened or the page reloads, and shows here again when it is back (2026-11-20).
   const run = async (mode: Mode) => {
     setErrors(e => ({ ...e, [mode]: '' }));
-    const abort = new AbortController();
-    controller.current = abort;
-    setRunning({ mode, progress: null });
-    try {
-      // The 2D comes from the look the video is produced in, when it has one and it is wanted.
-      const flat = settings.look2d && produced ? drawnInLook(doc, produced, { video: true }) : doc;
-      const named: Named = mode === '2d' || mode === 'blender' ? mode : built === doc.scenes.length ? '3d' : 'mixed';
-      const blender = mode === 'blender' ? await renderInBlender(abort.signal, progress => setRunning(r => r && { ...r, progress })) : undefined;
-      const file = await exportVideo(flat, {
+    const named: Named = mode === '2d' || mode === 'blender' ? mode : built === doc.scenes.length ? '3d' : 'mixed';
+    const request: VideoJob = {
+      doc, look2d: settings.look2d && !!produced,
+      settings: {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: mode === '3d', subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
         // The mode stays last before the date: the file list reads it from there.
@@ -190,36 +174,22 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
         ...(dub && { dub: dub.id }),
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
-        ...(blender && { blender }),
-      }, { signal: abort.signal, onProgress: progress => setRunning(r => r && { ...r, progress }) });
-      setShown(s => ({ ...s, [mode]: file }));
-      reload();
-    } catch (e) {
-      if ((e as Error).name !== 'AbortError') setErrors(er => ({ ...er, [mode]: (e as Error).message }));
-    } finally {
-      setRunning(null);
-      controller.current = null;
-    }
+      },
+      ...(mode === 'blender' && { blender: { fps: settings.fps, width: Math.round(size.width * settings.scale), engine: settings.engine, samples: settings.samples, noise: settings.threshold, denoise: settings.denoise, motionBlur: settings.motionBlur } }),
+    };
+    setQueuing(true);
+    try { await pageJobs.queue({ board: doc.id, kind: 'video', label: `Exporting the ${tr(SECTION[mode].title)}`, meta: { panel: 'export', mode }, request }); }
+    catch (e) { setErrors(er => ({ ...er, [mode]: (e as Error).message })); }
+    finally { setQueuing(false); }
   };
 
   const runSheets = async () => {
     setSheetsError('');
-    const abort = new AbortController();
-    sheetsController.current = abort;
-    setSheets({ progress: null });
-    try {
-      // drawn as the 2D video is: in the look it is produced in, when it has one and it is wanted
-      const flat = settings.look2d && produced ? drawnInLook(doc, produced, { video: true }) : doc;
-      const made = await exportFrameSheets(flat, { first: a, last: b, label: `${stretch}${dub ? `-${dub.id}` : ''}`, ...(dub && { dub: dub.id }) },
-        { signal: abort.signal, onProgress: progress => setSheets({ progress }) });
-      setSheetsShown(made);
-      reloadSheets();
-    } catch (e) {
-      if ((e as Error).name !== 'AbortError') setSheetsError((e as Error).message);
-    } finally {
-      setSheets(null);
-      sheetsController.current = null;
-    }
+    const request: SheetsJob = { doc, look2d: settings.look2d && !!produced, settings: { first: a, last: b, label: `${stretch}${dub ? `-${dub.id}` : ''}`, ...(dub && { dub: dub.id }) } };
+    setQueuing(true);
+    try { await pageJobs.queue({ board: doc.id, kind: 'sheets', label: 'Exporting key frames', meta: { panel: 'export' }, request }); }
+    catch (e) { setSheetsError((e as Error).message); }
+    finally { setQueuing(false); }
   };
   const reveal = (x: SheetsExport) => sheetsApi.reveal(x.name).catch(e => alert((e as Error).message));
   const removeSheets = async (x: SheetsExport) => {
@@ -279,7 +249,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
       <>
         <div className="actions">
           {here
-            ? <button className="go stop" onClick={() => controller.current?.abort()}>{tr('Cancel')}</button>
+            ? <button className="go stop" onClick={() => { if (videoJob) void pageJobs.cancel(videoJob); }}>{tr('Cancel')}</button>
             : <button className="go" onClick={() => run(mode)} disabled={busy || disabled} title={busy && !here ? tr('Another export is running') : undefined}>{tr('Export')} {SECTION[mode].button} {tr('MP4 ·')} {size.id}</button>}
           <span className="hint">{size.width} × {size.height} · {settings.fps} {tr('fps · H.264')}{withVoice || withMusic || withEffects ? tr(' + AAC sound') : tr(', silent')} · {timecode(from)}–{timecode(to)}</span>
         </div>
@@ -425,7 +395,7 @@ export default function ExportPanel({ doc, index, voice, sound, dub, languages, 
           <p className="hint">{tr('One image per scene in the range: up to 16 frames where the picture changes, one where it holds still, each with its time. The narration goes beside them as narration.txt, naming the frames on screen while each line plays. Hand both to another model for a visual review. Drawn as the 2D video is.')}</p>
           <div className="actions">
             {sheets
-              ? <button className="go stop" onClick={() => sheetsController.current?.abort()}>{tr('Cancel')}</button>
+              ? <button className="go stop" onClick={() => { if (sheetsJob) void pageJobs.cancel(sheetsJob); }}>{tr('Cancel')}</button>
               : <button className="go" onClick={runSheets} disabled={busy} title={running ? tr('Another export is running') : undefined}>{tr('Export key frames')} · {b - a + 1} {b === a ? tr('scene') : tr('scenes')}</button>}
             <span className="hint">{tr('JPEG per scene + narration.txt')} · {timecode(from)}–{timecode(to)}</span>
           </div>
