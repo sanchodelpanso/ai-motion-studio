@@ -40,7 +40,7 @@ interface BlenderExportJob {
   id: string; board: string; state: 'rendering' | 'done' | 'failed' | 'cancelled'; engine: 'cycles' | 'eevee'; fps: number; width: number; samples: number; noise: number; denoise: boolean; motionBlur: boolean;
   windows: { key: string; from: number; to: number; frames: number; dir: string; done: boolean }[];
   started: number; finished?: number; error?: string; child?: import('node:child_process').ChildProcess;
-  progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number; recorded: number; phase: 'recording' | 'rendering' };
+  progress: { window: number; windows: number; frame: number; frames: number; sample: number; samples: number; recorded: number; phase: 'recording' | 'building' | 'rendering' };
 }
 const blenderExports = new Map<string, BlenderExportJob>();
 
@@ -806,7 +806,10 @@ export const motionRoutes: Routes = async (req, res, url) => {
                 j.progress.frame = before + Number(g[1]) - 1 + Number(g[2]) / Math.max(1, Number(g[3])); j.progress.sample = Number(g[2]); j.progress.samples = Number(g[3]);
                 act.progress = { done: Math.floor(j.progress.frame), of: j.progress.frames, unit: 'frames' };
                 say(`${w.key}: ${name} frame ${g[1]} of ${w.frames} (${k + 1} of ${windows.length})`);
-              } else if (l.startsWith('[model-trip] keyed')) say(`${w.key}: building it in Blender`);
+              } else if (l.startsWith('recorded ') || l.startsWith('[model-trip] keyed')) {
+                // recorded: Blender now imports and keys the take before its first sample (minutes on a long chapter)
+                j.progress.phase = 'building'; say(`${w.key}: building it in Blender (${k + 1} of ${windows.length})`);
+              }
             }
           });
           p.stderr.on('data', d => { log.push(String(d)); if (log.length > 400) log.splice(0, 200); });

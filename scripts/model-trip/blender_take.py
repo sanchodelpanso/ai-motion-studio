@@ -256,11 +256,41 @@ scene.render.fps = fps
 scene.frame_start, scene.frame_end = 1, len(REC["times"])
 
 
+_last = {}
+
+
+def _same(a, b):
+    if isinstance(a, tuple):
+        return len(a) == len(b) and all(abs(x - y) < 1e-6 for x, y in zip(a, b))
+    return a == b if isinstance(a, bool) else abs(a - b) < 1e-6
+
+
+def kp(o, prop, f, value=None):
+    """o.prop keyed at frame f only where it changes, the old value held on the frame before (so straight interpolation
+    between keys is the recording, frame for frame). Keying every property on every frame took the v3 chapter's 1 099
+    meshes × 1 741 frames past 40 minutes before a frame rendered (2026-11-20)."""
+    if value is not None:
+        setattr(o, prop, value)
+    cur = getattr(o, prop)
+    cur = tuple(cur) if not isinstance(cur, (bool, int, float)) else cur
+    k = (o.as_pointer(), prop)
+    prev = _last.get(k)
+    if prev is not None and _same(prev[0], cur):
+        return
+    if prev is not None and prev[1] < f - 1:
+        setattr(o, prop, prev[0]); o.keyframe_insert(prop, frame=f - 1); setattr(o, prop, cur)
+    o.keyframe_insert(prop, frame=f)
+    _last[k] = (cur, f)
+
+
 def key(o, f):
-    o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_quaternion", frame=f); o.keyframe_insert("scale", frame=f)
+    kp(o, "location", f); kp(o, "rotation_quaternion", f); kp(o, "scale", f)
 
 
-for i in range(len(REC["times"])):
+# only this job's frames are keyed (render-take --jobs: each Blender its own stretch), a frame either side for the shutter
+I0 = max(0, START - 2) if END else 0
+I1 = min(len(REC["times"]), END + 1) if END else len(REC["times"])
+for i in range(I0, I1):
     f = i + 1
     c = REC["camera"][i]
     cm = C @ m4(c["m"])   # a camera's own axes are the same in both (it looks down its -z)
@@ -288,8 +318,7 @@ for i in range(len(REC["times"])):
             continue
         if st["m"] is None:   # not shown yet, or gone
             for o in b["all"]:
-                o.hide_render = True
-                o.keyframe_insert("hide_render", frame=f)
+                kp(o, "hide_render", f, bool(True))
             continue
         b["root"].matrix_world = S @ C @ m4(st["m"]) @ Ci
         key(b["root"], f)
@@ -298,13 +327,11 @@ for i in range(len(REC["times"])):
             for m in b["mats"]:
                 bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
                 if bsdf is not None and bsdf.inputs["Emission Color"].links:
-                    bsdf.inputs["Emission Strength"].default_value = glow * 1.6
-                    bsdf.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+                    kp(bsdf.inputs["Emission Strength"], "default_value", f, glow * 1.6)
         if b.get("pale"):
             pv = max(0.0, min(1.0, (st.get("ch") or {}).get("pale", 0)))
             for mix in b["pale"]:
-                mix.inputs[0].default_value = pv
-                mix.inputs[0].keyframe_insert("default_value", frame=f)
+                kp(mix.inputs[0], "default_value", f, pv)
         for name, e in st["parts"].items():
             o = b["parts"].get(name)
             if o is not None and o is not b["root"]:
@@ -312,7 +339,12 @@ for i in range(len(REC["times"])):
                 key(o, f)
         # a mesh's material colour where it changes (the recording says it on those frames): a step, the old colour held to
         # the frame before (one material per node keyed once a frame, whichever of its meshes says it)
-        for k, rgb in (st.get("col") or {}).items():
+        cols = st.get("col") or {}
+        if i == I0 and I0 > 0:   # a stretch that starts later starts from the colours said before it
+            cols = {}
+            for s2 in fr[:I0 + 1]:
+                cols.update(s2.get("col") or {})
+        for k, rgb in cols.items():
             for o in b["vis"].get(int(k), []):
                 for slot in o.material_slots:
                     m = slot.material
@@ -331,12 +363,10 @@ for i in range(len(REC["times"])):
         for o in b["all"]:
             if o in vis_objs:
                 continue
-            o.hide_render = a < .01
-            o.keyframe_insert("hide_render", frame=f)
+            kp(o, "hide_render", f, bool(a < .01))
         for k, os_ in b["vis"].items():
             for o in os_:
-                o.hide_render = a < .01 or k in hidden
-                o.keyframe_insert("hide_render", frame=f)
+                kp(o, "hide_render", f, bool(a < .01 or k in hidden))
         if any(s["a"] < .999 for s in fr):
             for m in b["mats"]:
                 bsdf = next((x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
@@ -349,11 +379,9 @@ for i in range(len(REC["times"])):
                         mul = m.node_tree.nodes.new("ShaderNodeMath"); mul.name = "fade alpha"; mul.operation = "MULTIPLY"
                         src = bsdf.inputs["Alpha"].links[0].from_socket
                         m.node_tree.links.new(src, mul.inputs[0]); m.node_tree.links.new(mul.outputs[0], bsdf.inputs["Alpha"])
-                    mul.inputs[1].default_value = a
-                    mul.inputs[1].keyframe_insert("default_value", frame=f)
+                    kp(mul.inputs[1], "default_value", f, a)
                 else:
-                    bsdf.inputs["Alpha"].default_value = m.get("base_alpha", 1.0) * a
-                    bsdf.inputs["Alpha"].keyframe_insert("default_value", frame=f)
+                    kp(bsdf.inputs["Alpha"], "default_value", f, m.get("base_alpha", 1.0) * a)
     # the lamp: its energy from the lamp node's "on", stuttering as the filament catches (as desk-lamp-3d does)
     if lamp is not None:
         ln = next(n for n in REC["nodes"].values() if n["type"] in LAMPS)
@@ -435,4 +463,5 @@ def progress(stats, *_):
 
 bpy.app.handlers.render_stats.append(progress)
 bpy.ops.render.render(animation=True)
-say(f"{ENGINE}: rendered {len(REC['times'])} frames at {SAMPLES} samples in {time.time() - t1:.0f} s ({(time.time() - t1) / len(REC['times']):.1f} s a frame)")
+_n = (END or len(REC['times'])) - START + 1   # this job's frames, not the take's
+say(f"{ENGINE}: rendered {_n} frames at {SAMPLES} samples in {time.time() - t1:.0f} s ({(time.time() - t1) / max(1, _n):.1f} s a frame)")
