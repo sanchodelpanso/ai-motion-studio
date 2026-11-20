@@ -63,7 +63,7 @@ function build(p) {
   // (the creator, 2026-11-19: "this small sphere also like clay sphere and match light") the status dot at the
   // underline's end is a small clay sphere, lit by the scene's key and casting its own shadow, resting on the tipped
   // sheet; red, turning sage by channel ok
-  if (p.under) {
+  if (p.under && !p.nodot) {
     const lw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font }))), ty = arrow ? TD / 2 : D / 2, yy = ty + (lines.length - 1) / 2 * px * 1.25 + px * .62;
     const r = px * .24, lx0 = W / 2 - lw / 2 - px * .3, lx1 = W / 2 + lw / 2 + px * .3, cx = lx1 + r * .5, cy = yy - px * .02;
     const mat = COL.press(DS.mat('#a8503c').clone(), .5); mat.roughness = .85; mat.emissive = new THREE.Color('#a8503c'); mat.emissiveIntensity = .08;

@@ -21,17 +21,13 @@ export function build(X) {
   const typed = (id, t0, t1, out) => { key(id, 'typed', 0, 0); key(id, 'typed', t0, 0); key(id, 'typed', t1, 1); if (out) { key(id, 'typed', out[0], 1); key(id, 'typed', out[1], 0); } };
 
   // ── beat 1: the cube drops onto plot 1; the plot's drawing fades under it; the ten taps shrink away ──
-  node({ id: 'cube', type: 'block', about: 'The backend: a sand clay cube on plot 1, Backend cut into its top.', at: { ...at(-250, 0), y: 900, rot: ROT, a: 0 }, params: { w: 160, model: GLB('ai-backend'), modelW: 160 } });
+  node({ id: 'cube', type: 'block', about: 'The backend: a sand clay cube on plot 1, Backend cut into its top.', at: { ...at(-560, 120), y: 900, rot: ROT, a: 0 }, params: { w: 160, model: GLB('ai-backend'), modelW: 160 } });
   // (the creator's target frame THREE THINGS) it lands in scene 4, on "three things"
-  const tC = +(T('friday-night', 'three') + .25).toFixed(3);
+  const tC = +(X.S1('friday-night') + .12).toFixed(3);   // (the creator's scene 4 pictures) the clay lands as scene 5 begins, on the blueprints
   key('cube', 'at.a', 0, 0); key('cube', 'at.a', tC - .01, 0); key('cube', 'at.a', tC, 1);
   key('cube', 'at.y', 0, 900); key('cube', 'at.y', tC, 900); key('cube', 'at.y', tC + .33, 0, 'ein'); key('cube', 'at.y', tC + .4, 5, 'eout'); key('cube', 'at.y', tC + .47, 0, 'ein');
-  key('slot', 'draw', 8.6, 1); key('slot', 'draw', 9.0, 0, 'eio'); key('slot', 'open', 8.6, 1); key('slot', 'open', 9.0, 0);
-  for (let i = 0; i < 10; i++) { const id = `tap-${i}`, t = +(8.95 + .07 * i + (i % 3 - 1) * .01).toFixed(3); key(id, 'at.sc', t, 1); key(id, 'at.sc', t + .25, .001, 'ein'); key(id, 'at.a', t + .26, 1); key(id, 'at.a', t + .27, 0); }
   // plots 2 and 3 step out of the close view and come back on the pull-back
   // (frames: back in the wide view they were cut by the frame's edge) they stay away until scene 6 needs them
-  for (const id of ['slot-2', 'slot-3']) { key(id, 'draw', 8.4, 1); key(id, 'draw', 9.0, 0, 'eio'); }
-  for (const id of ['n-slot', 'n-slot-2', 'n-slot-3']) { key(id, 'typed', 8.4, 1); key(id, 'typed', 8.8, 0); }
   // BACKEND / FRAMEWORK in printed caps behind-left, an ink arrow to the cube
   note('lbl-1', 'BACKEND, in printed caps: the cube\'s name.', -560, -60, { text: 'BACKEND\nFRAMEWORK', font: 'inter', px: 34 });
   note('lbl-2', 'FRAMEWORK, in printed caps under BACKEND.', -520, -30, { text: 'FRAMEWORK', font: 'inter', px: 34, w: 340, d: 60 });

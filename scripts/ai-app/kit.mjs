@@ -50,7 +50,7 @@ export const TYPES = {
   },
   plot: {
     about: 'A place a tool will land: a paper patch with a dashed ink rectangle, a solid ink padlock (opens, a sage tick disc), pencil words written in.', size: [420, 300],
-    params: { w: num(420, 'mm'), d: num(300, 'mm'), label: text('', 'pencil words written into it'), centred: num(0, '1: padlock above, the words centred under it, a blue-grey wash') },
+    params: { w: num(420, 'mm'), d: num(300, 'mm'), label: text('', 'pencil words written into it'), centred: num(0, '1: padlock above, the words centred under it, a blue-grey wash'), bare: num(0, '1: a blueprint square only (thin dashed ink)') },
     channels: { draw: num(0, '0 → 1'), open: num(0, 'the padlock opens, 0 → 1'), done: num(0, 'a sage disc with a tick, 0 → 1'), label: num(0, 'the words written, 0 → 1') },
   },
   dashline: {
@@ -115,7 +115,7 @@ export const TYPES = {
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
-    params: { hl: text('', 'a marker highlight behind the words (a colour)'), slant: num(0, 'letters leaned like an italic (a skew)'), under: text('', 'a marker underline colour (and a status dot at its end)'), text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
+    params: { nodot: num(0, '1: an underline without its status ball'), hl: text('', 'a marker highlight behind the words (a colour)'), slant: num(0, 'letters leaned like an italic (a skew)'), under: text('', 'a marker underline colour (and a status dot at its end)'), text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
     channels: { typed: num(1, '0 → 1'), under: num(0, 'the marker underline drawn, 0 → 1 (params.under)'), ok: num(0, 'the status dot red → sage, 0 → 1') },
   },
   crowd: {

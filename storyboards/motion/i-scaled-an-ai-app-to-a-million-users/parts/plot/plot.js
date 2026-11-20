@@ -8,6 +8,9 @@ function build(p) {
   const draw = (c, w, h, s) => {
     c.clearRect(0, 0, w, h);
     const d = s?.draw ?? 0, op = s?.open ?? 0, lb = s?.label ?? 0, dn = s?.done ?? 0; if (d <= 0) return;
+    if (p.bare) {   // (scene 4 picture) a blueprint square: thin dashed ink on the paper, nothing else
+      const pts = COL.rrect(10, 10, w - 20, h - 20, 4, 6); c.save(); c.setLineDash([12, 9]); COL.reveal(c, [pts], d, (cc, q) => COL.inkStroke(cc, q, { w: 2.2, col: 'rgba(52,48,44,.72)' })); c.restore(); return;
+    }
     c.fillStyle = p.centred ? `rgba(214,219,226,${Math.min(1, d * 3)})` : `rgba(247,245,240,${Math.min(1, d * 3)})`; c.fillRect(0, 0, w, h);
     const pts = COL.rrect(14, 14, w - 28, h - 28, 14, 6);
     c.save(); c.setLineDash([30, 20]); COL.reveal(c, [pts], d, (cc, q) => COL.inkStroke(cc, q, { w: 5, col: 'rgba(42,38,34,.6)' })); c.restore();
@@ -27,13 +30,13 @@ function build(p) {
   };
   const piece = VOX.piece(W, D, draw, { color: '#f7f5f0', ppu: 3, t: .4, lift: .2, state: { draw: 0, open: 0, label: 0, done: 0 } });
   // the patch's body only once drawn (its print starts clear)
-  piece.traverse(m => { if (m.isMesh && m.name === 'paper') { m.castShadow = true; m.visible = false; } });
+  piece.traverse(m => { if (m.isMesh && m.name === 'paper') { m.castShadow = !p.bare; m.visible = false; } });
   const o = new THREE.Group(); o.add(DS.named(piece, 'plot'));
   o.userData.k = { print: piece.userData.print, piece };
   return o;
 }
 function update(o, p, ch) {
   const k = o.userData.k, d = DS.clamp01(ch.draw ?? 0);
-  k.piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.visible = d > .35; });
+  k.piece.traverse(m => { if (m.isMesh && m.name === 'paper') m.visible = !p.bare && d > .35; });
   DS.reprint(k.print, { draw: Math.round(d * 30) / 30, open: Math.round(DS.clamp01(ch.open ?? 0) * 20) / 20, label: Math.round(DS.clamp01(ch.label ?? 0) * 24) / 24, done: Math.round(DS.clamp01(ch.done ?? 0) * 20) / 20 });
 }

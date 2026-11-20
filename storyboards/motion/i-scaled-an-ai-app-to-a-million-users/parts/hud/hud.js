@@ -50,7 +50,7 @@ function build(p) {
     const pair = (kind, i, s) => {
       if (Array.isArray(p.texts) && p.texts[i] != null) { const t = String(p.texts[i]), j = t.indexOf(':'); return j > 0 ? [t.slice(0, j), t.slice(j + 1).trim()] : ['', t]; }
       if (kind === 'users') return ['USERS', fmt(s?.users ?? 1)];
-      if (kind === 'latency') return ['LATENCY', `${fmt(s?.latency ?? 35)} ms`];
+      if (kind === 'latency') return ['LATENCY', (s?.latency ?? 35) > 0 ? `${fmt(s?.latency ?? 35)} ms` : '–'];
       if (Array.isArray(p.states) && p.states.length) { const e = p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))]; return ['STATUS', String(Array.isArray(e) ? e[0] : e)]; }
       return ['STATUS', (s?.state ?? 0) ? 'DOWN' : 'HEALTHY'];
     };
@@ -61,7 +61,8 @@ function build(p) {
         const a = DS.clamp01(k - i); if (a <= 0) return; const y = top + step * (i + .5), [name, val] = pair(kind, i, s);
         c.save(); c.globalAlpha = a;
         DS.text(c, name, x0, y + px * .06, px * .74, { font: 'pen', face: 'code', col: 'rgba(120,112,102,.95)', base: 'middle' });
-        const vx = xv + (kind === 'state' && !(Array.isArray(p.states) && p.states.length) ? px * 1.15 : 0);
+        const st0 = Array.isArray(p.states) && p.states.length ? p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))] : null;
+        const vx = xv + (kind === 'state' && (!st0 || (Array.isArray(st0) && st0[2])) ? px * 1.15 : 0);
         // (scene 3 picture) a status word may carry a marker highlight behind it (OVERLOADED orange, CRASHING red)
         const hl = kind === 'state' && Array.isArray(p.states) && p.states.length ? (p.states[Math.max(0, Math.min(p.states.length - 1, Math.round(s?.state ?? 0)))] || [])[1] : null;
         if (hl) { c.save(); c.fillStyle = hl; c.globalAlpha = .5; c.fillRect(vx - px * .2, y - px * .55, DS.textWidth(val, px * 1.04, { font: 'pen', face: 'code' }) + px * .4, px * 1.1); c.restore(); }
@@ -94,7 +95,7 @@ function build(p) {
     const pinSh = COL.softShadow(30, 15, { round: 1, alpha: .6, blur: 3.4, off: 15, at: [W * .05, pz], bend: (x, z) => bend(x, z) + 1.95 }); o.add(DS.named(pinSh, 'hud-pin-shadow'));
     // the status dot (comment 26: "like a drop that falls and gets flatter, like it's half liquid"): a soft clay drop.
     // Channel drop (0 → 1): it falls from above; channel flat (0 → 1, may overshoot): it spreads into a low dome
-    let ball = null, ballSh = null, by = 0, br = 0; const si = Array.isArray(p.states) && p.states.length ? -1 : kinds.indexOf('state');
+    let ball = null, ballSh = null, by = 0, br = 0; const si = Array.isArray(p.states) && p.states.length && !p.states.some(e => Array.isArray(e) && e[2]) ? -1 : kinds.indexOf('state');
     if (si >= 0) { const bm = COL.press(DS.mat('#8fa385').clone(), .4); bm.roughness = .85; br = px * .5; ball = new THREE.Mesh(new THREE.SphereGeometry(br, 28, 18).translate(0, br, 0), bm); ball.castShadow = true; const cx = xv + px * .45 - W / 2, cz = top + step * (si + .5) - D / 2; by = bend(cx, cz) + 1.8; ball.position.set(cx, by, cz); o.add(DS.named(ball, 'hud-dot')); ballSh = COL.softShadow(br * 2.6, br * 2, { round: 1, alpha: .7, off: br * .7, blur: br * .42, at: [cx, cz], bend: (x, z) => bend(x, z) + 1.95 }); o.add(DS.named(ballSh, 'hud-dot-shadow')); }
     o.userData.k = { print: sheet, ball, ballSh, by, pin, pinSh, pinY, noteSh, desk: true };
     return o;
@@ -123,7 +124,7 @@ function update(o, p, ch) {
     const k = o.userData.k; COL.keepOnDesk(k.noteSh, o);   // the note's shadow waits on the desk while the note falls
     DS.reprint(k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0) });
     const pn = DS.clamp01(ch.pin ?? 1); k.pin.visible = pn > 0; k.pin.position.y = k.pinY + (1 - pn) * 150; k.pinSh.visible = pn > .6; k.pinSh.material.opacity = DS.clamp01((pn - .6) / .4);
-    if (k.ball) { const dr = DS.clamp01(ch.drop ?? 1), fl = Math.max(0, ch.flat ?? 1), r = Math.round(ch.state ?? 0); k.ball.material.color.set(r ? '#a8503c' : '#8fa385'); k.ball.visible = dr > 0; k.ball.position.y = k.by + (1 - dr) * 110; const sy = 1 - .55 * fl, sx = 1 + .32 * fl; k.ball.scale.set(sx, Math.max(.2, sy), sx); k.ballSh.visible = dr > .5; k.ballSh.material.opacity = DS.clamp01((dr - .5) * 2); k.ballSh.scale.setScalar(.7 + .3 * Math.min(1, fl)); }
+    if (k.ball) { const dr = DS.clamp01(ch.drop ?? 1), fl = Math.max(0, ch.flat ?? 1), r = Math.round(ch.state ?? 0), se = Array.isArray(p.states) && p.states.length ? p.states[Math.max(0, Math.min(p.states.length - 1, r))] : null; k.ball.material.color.set(se ? (typeof se[2] === 'string' ? se[2] : '#8fa385') : r ? '#a8503c' : '#8fa385'); k.ball.visible = dr > 0; k.ball.position.y = k.by + (1 - dr) * 110; const sy = 1 - .55 * fl, sx = 1 + .32 * fl; k.ball.scale.set(sx, Math.max(.2, sy), sx); k.ballSh.visible = dr > .5; k.ballSh.material.opacity = DS.clamp01((dr - .5) * 2); k.ballSh.scale.setScalar(.7 + .3 * Math.min(1, fl)); }
     return;
   }
   if (o.userData.k.num) DS.reprint(o.userData.k.num, { users: Math.round(ch.users ?? 1) }); DS.reprint(o.userData.k.print, { rows: Math.round((ch.rows ?? 0) * 10) / 10, users: Math.round(ch.users ?? 1), latency: Math.round(ch.latency ?? 35), state: Math.round(ch.state ?? 0), goal: Math.round(DS.clamp01(ch.goal ?? 0) * 20) / 20 }); }
