@@ -1,6 +1,6 @@
 // The motion graph (docs/motion-graph-plan.md): a board's scenes as graphs of nodes, for the Motion graph workspace.
 import { spawn } from 'node:child_process';
-import { openSync } from 'node:fs';
+import { existsSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { readBody, reply, type Routes } from '../http.ts';
 import { ROOT } from '../paths.ts';
@@ -776,6 +776,29 @@ export const motionRoutes: Routes = async (req, res, url) => {
         dir: path.join('renders/model-trip', board, 'export', stamp, `${String(i + 1).padStart(2, '0')}-${(w.key as string).replace(/[@/]/g, '_')}`) });
     }
     if (!windows.length) return reply(res, 400, { error: 'Send {windows: [{key: <3D take>, from, to} (seconds on the take\'s clock)], fps, width, engine, samples, noise, denoise}.' });
+    // a render already finished with the same settings and stretches, its frames all on disk, is used as it is: the MP4
+    // is drawn by the page after Blender, so leaving the Export panel lost it, and exporting again rendered it all again
+    // (2026-11-20). Each finished render leaves a job.json beside its windows' folders.
+    {
+      const root = path.join(ROOT, 'renders/model-trip', board, 'export');
+      const same = (x: number, y: number) => Math.abs(x - y) < 1e-3;
+      for (const stamp0 of existsSync(root) ? readdirSync(root).sort().reverse() : []) {
+        const f = path.join(root, stamp0, 'job.json');
+        if (!existsSync(f)) continue;
+        try {
+          const o = JSON.parse(readFileSync(f, 'utf8')) as Pick<BlenderExportJob, 'engine' | 'fps' | 'width' | 'samples' | 'noise' | 'denoise' | 'motionBlur' | 'windows'>;
+          if (o.engine !== engine || o.fps !== fps || o.width !== width || o.samples !== samples || o.denoise !== denoise || o.motionBlur !== motionBlur || (engine === 'cycles' && !same(o.noise, noise))) continue;
+          if (o.windows.length !== windows.length || o.windows.some((w, i) => w.key !== windows[i].key || !same(w.from, windows[i].from) || !same(w.to, windows[i].to) || w.frames !== windows[i].frames)) continue;
+          const full = o.windows.every(w => { const d = path.join(ROOT, w.dir, engine); return existsSync(d) && readdirSync(d).filter(n => n.endsWith('.png')).length >= w.frames; });
+          if (!full) continue;
+          const now = Date.now(), frames = o.windows.reduce((t, w) => t + w.frames, 0);
+          const j: BlenderExportJob = { id: stamp0, board, state: 'done', engine, fps, width, samples, noise, denoise, motionBlur, windows: o.windows.map(w => ({ ...w, done: true })), started: now, finished: now,
+            progress: { window: o.windows.length, windows: o.windows.length, frame: frames, frames, sample: samples, samples, recorded: frames, phase: 'rendering' } };
+          blenderExports.set(board, j);
+          return reply(res, 200, view(j));
+        } catch { /* an unreadable job.json: render anew */ }
+      }
+    }
     const j: BlenderExportJob = { id: stamp, board, state: 'rendering', engine, fps, width, samples, noise, denoise, motionBlur, windows, started: Date.now(), progress: { window: 0, windows: windows.length, frame: 0, frames: windows.reduce((t, w) => t + w.frames, 0), sample: 0, samples, recorded: 0, phase: 'recording' } };
     blenderExports.set(board, j);
     const name = engine === 'cycles' ? 'Cycles' : 'EEVEE';
@@ -819,7 +842,13 @@ export const motionRoutes: Routes = async (req, res, url) => {
         w.done = true; before += w.frames;
       }
     }, { stop: { path: `/api/storyboards/${encodeURIComponent(board)}/motion/blender-export`, body: { cancel: true } } }).then(
-      () => { if (j.state === 'rendering') j.state = 'done'; j.finished = Date.now(); j.child = undefined; },
+      () => {
+        if (j.state === 'rendering') {
+          j.state = 'done';
+          try { writeFileSync(path.join(ROOT, path.dirname(windows[0].dir), 'job.json'), JSON.stringify({ engine, fps, width, samples, noise, denoise, motionBlur, windows })); } catch { /* reuse only */ }
+        }
+        j.finished = Date.now(); j.child = undefined;
+      },
       e => { if (j.state === 'rendering') { j.state = 'failed'; j.error = (e as Error).message; } j.finished = Date.now(); j.child = undefined; });
     return reply(res, 200, view(j));
   }
