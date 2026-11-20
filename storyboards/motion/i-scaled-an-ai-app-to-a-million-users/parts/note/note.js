@@ -16,6 +16,8 @@ function build(p) {
     const ty = arrow ? TD / 2 : h / 2;
     if (arrow && (s?.typed ?? 1) >= 1) { const ax = w / 2, a0 = TD - px * .1, a1 = h - 2, k = Math.min(1, ((s?.typed ?? 1) - 1) * 4 + 1); c.save(); c.strokeStyle = '#2a2622'; c.lineWidth = Math.max(2, px * .09); c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, a0); c.quadraticCurveTo(ax + 3, (a0 + a1) / 2, ax, a1); c.moveTo(ax - px * .3, a1 - px * .42); c.lineTo(ax, a1); c.lineTo(ax + px * .3, a1 - px * .42); c.stroke(); c.restore(); }
     const marks = [];
+    // params.hl: a soft marker swatch behind the words (the creator's "A massive scaling challenge!"), drawn as they type
+    if (p.hl && (s?.typed ?? 1) > 0) { const R = DS.rng(5 + all), lw = Math.max(...lines.map(l => DS.textWidth(l, px, { ...face, ...font }))), x0 = w / 2 - lw / 2 - px * .25, yb = (arrow ? TD / 2 : h / 2) + (lines.length - 1) / 2 * px * 1.25, u = Math.min(1, (s?.typed ?? 1) * 1.15); c.save(); c.fillStyle = String(p.hl); c.globalAlpha = .55; c.beginPath(); c.moveTo(x0, yb - px * .05); for (let k = 0; k <= 10; k++) c.lineTo(x0 + (lw + px * .5) * u * k / 10, yb - px * .08 + (R() - .5) * px * .08); for (let k = 10; k >= 0; k--) c.lineTo(x0 + (lw + px * .5) * u * k / 10, yb + px * .42 + (R() - .5) * px * .08); c.closePath(); c.fill(); c.restore(); }
     lines.forEach((ln, i) => { const str = ln.slice(0, Math.max(0, left)); left -= ln.length; const y = ty + (i - (lines.length - 1) / 2) * px * 1.25;
       if (!str) return;
       const x0 = p.align === 'left' ? 2 : w / 2 - DS.textWidth(ln, px, { ...face, ...font }) / 2, o = { ...face, ...font, col: String(p.col || (marker ? 'rgba(24,22,20,.94)' : '#2a2622')), base: 'middle' };

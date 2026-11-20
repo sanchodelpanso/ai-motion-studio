@@ -30,7 +30,7 @@ export const TYPES = {
   },
   hud: {
     about: 'The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.', size: [300, 150],
-    params: { desk: num(0, '1: a bent paper note lying on the desk, pinned, lit (placed by the take, not held)'), texts: list([], 'the card\'s own lines'), model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
+    params: { states: list([], 'the STATUS row\'s words by channel state: [[word, highlight colour?], …]'), desk: num(0, '1: a bent paper note lying on the desk, pinned, lit (placed by the take, not held)'), texts: list([], 'the card\'s own lines'), model: text('', 'the clay pill GLB (USERS: engraved)'), w: num(340, 'mm'), d: num(150, 'mm'), lines: list(['users', 'latency', 'state'], 'the rows shown (users, goal, latency, state)'), goal: text('', 'the goal row\'s words'), px: num(24, 'type size, mm') },
     channels: { pin: num(1, 'the pushpin coming down and sticking, 0 → 1 (desk)'), drop: num(1, 'the status drop falling, 0 → 1 (desk)'), flat: num(1, 'the status drop spread flat, 0 → 1 (desk)'), rows: num(0, 'rows shown, 0 → n'), users: num(1, 'users'), latency: num(35, 'ms'), state: num(0, '0 healthy, 1 down'), goal: num(0, 'the pencil goal written, 0 → 1') },
   },
   outage: {
@@ -50,7 +50,7 @@ export const TYPES = {
   },
   plot: {
     about: 'A place a tool will land: a paper patch with a dashed ink rectangle, a solid ink padlock (opens, a sage tick disc), pencil words written in.', size: [420, 300],
-    params: { w: num(420, 'mm'), d: num(300, 'mm'), label: text('', 'pencil words written into it') },
+    params: { w: num(420, 'mm'), d: num(300, 'mm'), label: text('', 'pencil words written into it'), centred: num(0, '1: padlock above, the words centred under it, a blue-grey wash') },
     channels: { draw: num(0, '0 → 1'), open: num(0, 'the padlock opens, 0 → 1'), done: num(0, 'a sage disc with a tick, 0 → 1'), label: num(0, 'the words written, 0 → 1') },
   },
   dashline: {
@@ -115,8 +115,13 @@ export const TYPES = {
   },
   note: {
     about: 'A short note written in ink straight on the desk paper, typed in.', size: [260, 50],
-    params: { slant: num(0, 'letters leaned like an italic (a skew)'), under: text('', 'a marker underline colour (and a status dot at its end)'), text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
+    params: { hl: text('', 'a marker highlight behind the words (a colour)'), slant: num(0, 'letters leaned like an italic (a skew)'), under: text('', 'a marker underline colour (and a status dot at its end)'), text: text('', 'the words'), px: num(26, 'letter size, mm'), font: text('', 'a font of the look\'s (hand); default typewriter'), face: text('code', 'the face when no font: code | label | strong'), arrow: num(0, 'a hand arrow down from the words, mm'), stand: num(52, 'degrees tipped up to face the camera; 0 lies flat'), scale: num(.72, 'letter size factor'), w: num(260, 'mm'), d: num(50, 'mm') },
     channels: { typed: num(1, '0 → 1'), under: num(0, 'the marker underline drawn, 0 → 1 (params.under)'), ok: num(0, 'the status dot red → sage, 0 → 1') },
+  },
+  crowd: {
+    about: 'A crowd drawn by hand on the paper: tiny pen figures packed in a soft oval, filling outward as n rises.', size: [600, 430],
+    params: { max: num(600, 'figures at most'), r: num(300, 'mm, the oval\'s half width'), size: num(11, 'mm, a figure\'s height'), seed: num(9, 'which crowd') },
+    channels: { n: num(0, 'how many show, 0 → 1') },
   },
   ink: {
     about: 'A marker arrow drawn on the desk: a curve through points, an open head at its end.', size: [100, 10],

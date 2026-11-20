@@ -1,0 +1,14 @@
+{
+ "$name": "crowd",
+ "about": "A crowd drawn by hand on the paper: tiny pen figures packed in a soft oval, filling outward as n rises.",
+ "size": [600,430],
+ "params": {
+  "max": {"kind":"number","default":600,"about":"figures at most"},
+  "r": {"kind":"number","default":300,"about":"mm, the oval's half width"},
+  "size": {"kind":"number","default":11,"about":"mm, a figure's height"},
+  "seed": {"kind":"number","default":9,"about":"which crowd"}
+ },
+ "channels": {"n":{"kind":"number","default":0,"about":"how many show, 0 → 1"}},
+ "code": {"file":"parts/crowd/crowd.js"},
+ "made": {"by":"hand","at":1795135212576}
+}

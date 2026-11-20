@@ -13,7 +13,7 @@ function build(p) {
     for (let i = 0; i <= n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, rr = (i % 2 ? .22 : .46 + r() * .04) * w * Math.min(1, k * 1.3); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
     c.fillStyle = String(p.col || '#c7432e'); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill();
     // (the creator's target, scene 3) words inside the burst: params.text, cream Inter caps, one or two lines
-    if (p.text && k > .6) { const lines = String(p.text).split('\n'), px = Math.min(w * .13, (w * .56) / Math.max(1, ...lines.map(l => DS.textWidth(l, 1, { font: 'inter', face: 'strong' })))); c.save(); c.globalAlpha = Math.min(1, (k - .6) * 2.5); lines.forEach((l, i) => DS.text(c, l, cx, cy + (i - (lines.length - 1) / 2) * px * 1.1, px, { font: 'inter', face: 'strong', col: '#fbf7ee', align: 'center', base: 'middle' })); c.restore(); }
+    if (p.text && k > .6) { const lines = String(p.text).split('\n'), px = Math.min(w * .1, (w * .42) / Math.max(1, ...lines.map(l => DS.textWidth(l, 1, { font: 'inter', face: 'strong' })))); c.save(); c.globalAlpha = Math.min(1, (k - .6) * 2.5); lines.forEach((l, i) => DS.text(c, l, cx, cy + (i - (lines.length - 1) / 2) * px * 1.1, px, { font: 'inter', face: 'strong', col: '#fbf7ee', align: 'center', base: 'middle' })); c.restore(); }
   }, { ppu: 4, y: .35, state: { k: 0 } });
   print.renderOrder = 3;
   // params.stand (degrees): tipped up to face the camera like a note, its bottom edge on the paper (0 lies flat)

@@ -8,14 +8,15 @@ function build(p) {
   const draw = (c, w, h, s) => {
     c.clearRect(0, 0, w, h);
     const d = s?.draw ?? 0, op = s?.open ?? 0, lb = s?.label ?? 0, dn = s?.done ?? 0; if (d <= 0) return;
-    c.fillStyle = `rgba(247,245,240,${Math.min(1, d * 3)})`; c.fillRect(0, 0, w, h);
+    c.fillStyle = p.centred ? `rgba(214,219,226,${Math.min(1, d * 3)})` : `rgba(247,245,240,${Math.min(1, d * 3)})`; c.fillRect(0, 0, w, h);
     const pts = COL.rrect(14, 14, w - 28, h - 28, 14, 6);
     c.save(); c.setLineDash([30, 20]); COL.reveal(c, [pts], d, (cc, q) => COL.inkStroke(cc, q, { w: 5, col: 'rgba(42,38,34,.6)' })); c.restore();
     // (frames) the words below the padlock's corner, never under it
-    if (lb > 0 && label) { const n = Math.round(lb * label.length), lp = Math.min(36, (w - 70) / Math.max(1, DS.textWidth(label, 1, { font: 'inter' }))); DS.text(c, label.slice(0, n), 36, h * .66, lp, { font: 'inter', col: 'rgba(78,72,66,.9)', base: 'middle' }); }
+    if (lb > 0 && label && p.centred) { const n = Math.round(lb * label.length), parts = label.split(' '), lp = Math.min(h * .14, (w - 60) / Math.max(1, ...parts.map(q => DS.textWidth(q, 1, { font: 'pen' })))); let acc = 0; parts.forEach((q, i) => { const shown = q.slice(0, Math.max(0, n - acc)); acc += q.length + 1; DS.text(c, shown, w / 2 - DS.textWidth(q, lp, { font: 'pen' }) / 2, h * (.66 + i * .17), lp, { font: 'pen', col: 'rgba(40,36,33,.92)', base: 'middle' }); }); }
+    else if (lb > 0 && label) { const n = Math.round(lb * label.length), lp = Math.min(36, (w - 70) / Math.max(1, DS.textWidth(label, 1, { font: 'inter' }))); DS.text(c, label.slice(0, n), 36, h * .66, lp, { font: 'inter', col: 'rgba(78,72,66,.9)', base: 'middle' }); }
     if (d < .98) return;
     // the padlock: a solid ink body with a cream keyhole, its shackle swinging open
-    const lx = w - 70, ly = 44, bw = 64, bh = 54;
+    const lx = p.centred ? w / 2 + 20 : w - 70, ly = p.centred ? h * .06 : 44, bw = 64, bh = 54;
     c.save(); c.translate(lx, ly + 50);
     c.strokeStyle = '#2a2622'; c.lineWidth = 9; c.lineCap = 'round';
     c.save(); c.translate(bw / 2 - 12, 0); c.rotate(-op * .8); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -22); c.arc(-20, -22, 20, 0, Math.PI, true); c.lineTo(-40, 0); c.stroke(); c.restore();

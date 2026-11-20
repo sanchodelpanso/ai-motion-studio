@@ -3,6 +3,7 @@
  "about": "The HUD card: a cream card with a pushpin, typewriter rows USERS, LATENCY and a status dot. Stands facing the camera, held top right by the take; no shadow.",
  "size": [300,150],
  "params": {
+  "states": {"kind":"list","default":[],"about":"the STATUS row's words by channel state: [[word, highlight colour?], …]"},
   "desk": {
    "kind": "number",
    "default": 0,

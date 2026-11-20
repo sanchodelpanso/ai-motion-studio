@@ -6,7 +6,7 @@
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"photo":"vibelens-selfie","w":180,"h":360,"chatTitle":"WEEKEND CREW · 10","link":"vibelens.app"},"id":"phone","type":"phone","about":"The phone running VibeLens: black outline, white screen.","at":{"x":0,"y":167.9,"z":0,"a":1,"rx":1.1868,"rot":0,"rz":0}},
-  {"params":{"desk":1,"texts":["USERS: 10 -> 1,000,000","STATUS: GET READY"],"w":330,"d":110,"px":9},"id":"hud0","type":"hud","about":"The paper note as scene 3 left it: USERS: 10 → 1,000,000 / STATUS: GET READY.","at":{"x":470,"y":0,"z":-250,"a":1,"rot":-0.06}},
+  {"params":{"desk":1,"lines":["users","state"],"states":[["IDLE"],["GROWING"],["OVERLOADED","#f0a650"],["CRASHING","#e0775f"],["LAUNCHING"]],"w":310,"d":112,"px":10.5},"id":"hud0","type":"hud","about":"The status note as scene 3 left it: USERS 10, STATUS LAUNCHING.","at":{"x":0,"y":0,"z":0,"a":1}},
   {"params":{"desk":1,"lines":["users","latency","state"],"w":280,"d":150,"px":11},"id":"hud","type":"hud","about":"A paper note pinned on the desk: USERS, LATENCY and a sage clay dot HEALTHY.","at":{"x":271.6,"y":0,"z":-984.5,"a":0,"rot":-0.5736}},
   {"params":{"w":420,"d":300,"label":"BACKEND TOOL"},"id":"slot","type":"plot","about":"The first plot: BACKEND TOOL, unlocked.","at":{"x":-171,"y":0,"z":-98.7,"a":1,"rot":-0.5236}},
   {"params":{"orbit":[0,150,40,0,28,1500,20]},"id":"camera","type":"camera","about":"The desk view.","at":{"x":0,"y":0,"z":0,"a":1}},
@@ -74,7 +74,7 @@
  "span": ["friday-night","the-brain","long-memory"],
  "made": {
   "by": "hand",
-  "at": 1795130695612,
+  "at": 1795135292324,
   "notes": "launch@desk (scripts/ai-app/launch.mjs): Scene 4 (scripts/ai-app/friday-night.mjs, the creator's target frame THREE THINGS): FRIDAY NIGHT, the group chat and ten replies, each a teal bead queuing at the BACKEND TOOL plot (10 TAPS), three plots on \"three\" with the API server, Postgres and the S3 bucket landing on them, names by hand, the phone's dashed arrow and teal arcs, the stage note. Scene 5 (scripts/ai-app/the-brain.mjs, plan v2): the cube drops as BACKEND FRAMEWORK, four framework cards, the glow on \"brain\", GENERATE and the photo riding out (HTTP REQUEST), VALIDATE PHOTO / CALL AI MODEL / SEND BACK on their words, the photo to the AI MODEL block and back CYBERPUNK NOIR, home to the phone. Scene 6 (scripts/ai-app/long-memory.mjs, plan v2): RELATIONAL DATABASE, the POSTGRESQL cylinder, SHORT-TERM MEMORY lost on RESTART (RAM evaporates), the same lines kept and returned from Postgres on \"long-term\", tables out of the lid on their words (photo_url outlined)."
  }
 }

@@ -78,3 +78,20 @@ export const clayParams = (name, w) => ({ model: GLB(name), base: CLAY[name][0],
 /** (review ch1–2) the held diagram view of the launch chapter: phone, the backend, Postgres and storage at the
  *  references' spacing, the camera returned to after every close-up (about 2.6 m at pitch 38) */
 export const DIAG = () => AIM(-380, -40, 60, 3000, 38);
+
+/** (2026-11-20, scene 3) Keep a paper note lying ON the desk, flat, at a place on the screen (sx, sy in −1 … 1 from the
+ *  frame's middle, y up) whatever the camera does: each frame the desk point under that screen point, the note turned
+ *  with the camera's yaw. Keys at.x, at.z and at.rot from t0 to t1 (at.y is the take's own: a note can still fall). */
+export function holdToDesk(X, id, t0, t1, o = {}) {
+  const { key, valueAt } = X, sx = o.sx ?? .78, sy = o.sy ?? .72, turn = o.rot ?? 0;
+  for (let t = t0; t <= t1 + 1e-6; t = +(t + .04).toFixed(2)) {
+    const [tx, ty, tz, yawD, pitchD, dist, lens] = valueAt('camera', 'orbit', t), y = yawD * Math.PI / 180, p = pitchD * Math.PI / 180;
+    const d = [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], E = [tx + d[0] * dist, ty + d[1] * dist, tz + d[2] * dist];
+    const f = d.map(v => -v), up = [-Math.sin(y) * Math.sin(p), Math.cos(p), -Math.cos(y) * Math.sin(p)];
+    const r = [f[1] * up[2] - f[2] * up[1], f[2] * up[0] - f[0] * up[2], f[0] * up[1] - f[1] * up[0]];
+    const tv = Math.tan(lens / 2 * Math.PI / 180), th = tv * 16 / 9, ray = [0, 1, 2].map(k => f[k] + sx * th * r[k] + sy * tv * up[k]);
+    if (ray[1] >= -1e-4) continue;
+    const s = -E[1] / ray[1];
+    key(id, 'at.x', t, +(E[0] + ray[0] * s).toFixed(1)); key(id, 'at.z', t, +(E[2] + ray[2] * s).toFixed(1)); key(id, 'at.rot', t, +(y + turn).toFixed(4));
+  }
+}

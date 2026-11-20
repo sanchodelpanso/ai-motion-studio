@@ -3,6 +3,7 @@
  "about": "A short note written in ink straight on the desk paper, typed in.",
  "size": [260,50],
  "params": {
+  "hl": {"kind":"text","default":"","about":"a marker highlight behind the words (a colour)"},
   "slant": {"kind":"number","default":0,"about":"letters leaned like an italic (a skew)"},
   "under": {"kind":"text","default":"","about":"a marker underline colour (and a status dot at its end)"},
   "text": {"kind":"text","default":"","about":"the words"},

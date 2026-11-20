@@ -5,7 +5,8 @@
  "params": {
   "w": {"kind":"number","default":420,"about":"mm"},
   "d": {"kind":"number","default":300,"about":"mm"},
-  "label": {"kind":"text","default":"","about":"pencil words written into it"}
+  "label": {"kind":"text","default":"","about":"pencil words written into it"},
+  "centred": {"kind":"number","default":0,"about":"1: padlock above, the words centred under it, a blue-grey wash"}
  },
  "channels": {
   "draw": {"kind":"number","default":0,"about":"0 → 1"},

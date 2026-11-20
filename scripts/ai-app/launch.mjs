@@ -1,7 +1,8 @@
 // The chapter "launch" (scenes 4–8) as one take, launch@desk, joined to open@desk's last frame: it starts with the
 // camera and every desk piece exactly where scene 3 left them (carry), then each scene's own module adds its beats.
 // Times are on this take's clock (0 = the video's 53.78 s).
-import { W, ROT, stand, holdToFrame } from './desk.mjs';
+import { W, ROT, stand, holdToFrame, holdToDesk } from './desk.mjs';
+import { STATUS3, NOTE_AT } from './vibelens.mjs';
 import { build as fridayNight } from './friday-night.mjs';
 import { build as theBrain } from './the-brain.mjs';
 import { build as longMemory } from './long-memory.mjs';
@@ -18,8 +19,9 @@ export function carry(X) {
   // the card as scene 3 left it, then (on "Friday night") the launch card in its place: USERS / LATENCY / HEALTHY
   // (the creator's comments) the paper note as scene 3 left it on the desk; it slides away as the camera turns to the
   // launch desk, where the launch's note lies (USERS / LATENCY / HEALTHY)
-  node({ id: 'hud0', type: 'hud', about: 'The paper note as scene 3 left it: USERS: 10 → 1,000,000 / STATUS: GET READY.', at: { x: 470, y: 0, z: -250, rot: -.06 }, params: { desk: 1, texts: ['USERS: 10 -> 1,000,000', 'STATUS: GET READY'], w: 330, d: 110, px: 9 } });
-  hold('hud0', 'rows', 2); key('hud0', 'at.z', .3, -250); key('hud0', 'at.z', 1.0, -1500, 'ein'); key('hud0', 'at.a', 1.0, 1); key('hud0', 'at.a', 1.01, 0);
+  node({ id: 'hud0', type: 'hud', about: 'The status note as scene 3 left it: USERS 10, STATUS LAUNCHING.', at: { x: 0, y: 0, z: 0 }, params: STATUS3 });
+  hold('hud0', 'rows', 2); hold('hud0', 'users', 10); hold('hud0', 'state', 4); hold('hud0', 'pin', 1);
+  X.deskHold = [['hud0', 0, .3]];   // laid where scene 3 left it once the camera's keys are in (build, below); it slides away as the camera turns
   const [nx, , nz] = W(460, -380);
   node({ id: 'hud', type: 'hud', about: 'A paper note pinned on the desk: USERS, LATENCY and a sage clay dot HEALTHY.', at: { x: nx, y: 0, z: nz - 900, rot: ROT - .05, a: 0 }, params: { desk: 1, lines: ['users', 'latency', 'state'], w: 280, d: 150, px: 11 } });
   key('hud', 'at.a', 0, 0); key('hud', 'at.a', 1.39, 0); key('hud', 'at.a', 1.4, 1); key('hud', 'at.z', 0, nz - 900); key('hud', 'at.z', 1.4, nz - 900); key('hud', 'at.z', 2.0, nz, 'eout');
@@ -38,6 +40,8 @@ export function build(X) {
   if (X.scenes.some(s => s.id === 'the-brain')) notes.push(theBrain(X));
   if (X.scenes.some(s => s.id === 'long-memory')) notes.push(longMemory(X));
   // the USERS card held to the frame over the whole take, once every camera key is laid
+  for (const [id, t0, t1] of X.deskHold ?? []) holdToDesk(X, id, t0, t1, NOTE_AT);
+  { const x = X.valueAt('hud0', 'at.x', .3), z = X.valueAt('hud0', 'at.z', .3); key('hud0', 'at.z', .32, z); key('hud0', 'at.z', 1.0, z - 1300, 'ein'); key('hud0', 'at.x', .32, x); key('hud0', 'at.a', 1.0, 1); key('hud0', 'at.a', 1.01, 0); }
   for (const [id, t0, t1, o] of X.held ?? []) { holdToFrame(X, id, t0, t1, o); key(id, 'at.a', t1, 1); key(id, 'at.a', t1 + .01, 0); }
   return `launch@desk (scripts/ai-app/launch.mjs): ${notes.join(' ')}`;
 }
