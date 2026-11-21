@@ -31,6 +31,7 @@
     "mg3d:check": "node --import tsx scripts/mg3d-check.ts",
     "mg3d:board-lab": "node --import tsx scripts/mg3d-board-lab.ts",
     "voice": "node --import tsx scripts/voice.ts",
+    "meditation": "node --import tsx scripts/meditation.ts",
     "voice:setup": "bash scripts/setup-voice.sh",
     "voice:setup:qwen": "bash scripts/setup-voice.sh qwen",
     "voice:setup:silero": "bash scripts/setup-voice.sh silero",
