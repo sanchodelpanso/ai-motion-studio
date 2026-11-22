@@ -32,7 +32,6 @@ TARGET = {
     'phone-ripple-37': ('p0101', 12, 'tap', 0, 'the-tap/p0101/12', None),
     'phone-dot-1':     ('p0101', 12, 'tap', 0, 'the-tap/p0101/12', None),
     'phone-count-36':  ('p0206', 9, 'forty-two.', 0, M('p0206', 9), None),
-    'phone-surface':   ('p0101', 16, 'video.', -0.35, None, 3.9),   # the screen rebuilt from its wireframe, through the pause and "On the surface…"
     # the long sentence
     'phone-stand-38':   ('p0201', 0, 'Underneath,', 0, M('p0201', 0), None),
     'camera-orbit-39':  ('p0201', 0, 'Underneath,', 0, M('p0201', 0), None),
@@ -77,11 +76,12 @@ for c in c1:
     if c['id'] == 'camera-orbit-34':
         c['length'] = 7.5
         c['about'] = 'Music-only open (1.5 s): the phone whole while the feed lands, then one slow push to the like row through "Pause for a second…": the press shows on "tap"; settled in the pause.'
-# "On the surface,": the glass catches the light while the narrator names it (creator, 2026-11-22)
-if not any(c['id'] == 'phone-surface' for c in c2):
-    c2.insert(0, {'id': 'phone-surface', 'target': 'phone', 'verb': 'drive', 'channel': 'surface', 'from': 0, 'to': 1, 'ease': 'linear', 'length': 2.6, 'by': 'hand',
-                  'start': {'part': 'p0206', 'scene': S, 'word': 0, 'said': 'On', 'lead': 0, 'by': 'hand', 'at': 0},
-                  'about': 'On the surface: the screen drawn again from its wireframe, layer by layer, from the pause to just before the tick.'})
+# "On the surface,": the phone turns to wireframe, the like pill alone stays solid; solid again before "Underneath," (creator, 2026-11-22)
+c2 = [c for c in c2 if c['id'] != 'phone-surface']
+if not any(c['id'] == 'phone-xray' for c in c2):
+    c2.insert(0, {'id': 'phone-xray', 'target': 'phone', 'verb': 'keys', 'channel': 'xray', 'keys': [[0, 0], [0.15, 1, 'eio'], [0.82, 1, 'linear'], [1, 0, 'eio']],
+                  'length': 4.0, 'by': 'hand', 'start': {'part': 'p0206', 'scene': S, 'word': 0, 'said': 'On', 'lead': 0.1, 'by': 'hand', 'at': 0},
+                  'about': 'On the surface: the phone in wireframe, only the like pill and its count solid; through the tick, solid again before "Underneath,".'})
 n = 0
 for c in c1 + c2:
     s = c['start']

@@ -588,3 +588,8 @@ heart of it all can't understand a single word of any of them." Backup before: `
   fills back by brightness, darkest first (backgrounds, the picture and pills, last text and icons), and fades into the page.
   The clip starts in the pause after "…on a video." (6.37 s, on "video." with a lead of −0.35) and runs 3.9 s, ending at
   10.27 s, before the tick (10.58 s). ppu 10, redrawn in 72 steps; the edge pass is cached per page state.
+- **Then "effect is not good, make like and count focused and rest go transparent like phone wireframe on opening":** the
+  screen build was replaced by phone channel `xray` 0 → 1: the opening's ink wireframe (the `mat` items and their edge lines)
+  over the whole phone at once, every surface fading to see-through, and the like pill (thumb + count, cut out of the page on
+  its own sheet) kept solid; the like's dot stops casting while the glass is see-through. Clip `phone-xray` from "On"
+  (7.46 s, 4.0 s): in by 8.1, held through the tick (10.58), solid again by 11.46, before "Underneath," (11.61).
