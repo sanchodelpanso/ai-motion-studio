@@ -534,8 +534,9 @@ opening the video keeps is the creator's to say.
   moment…", "…D: Consider something small…"), made by `opening-dubs.mjs`: the board's own audio except the option's
   sentences, spoken in the board's voice. B's long sentence is cut by clause over the Swift, C and assembly slots so the
   pictures that name them keep their places; C and D put their sentence on "And yet…" where the phone stands up. They run
-  +4.3 s (B), +2.3 s (C), +0.5 s (D) against the board; picture events stay at the board's word offsets, so these are for
-  hearing the words. The four voice-direction dubs (warm and wonder, take 1 and 2) spoke the old script, so they were taken
+  +5.2 s (B), +2.3 s (C), +0.5 s (D) against the board (B's and D's first sentences were spoken again until they ran at
+  a pace in the middle, 4.5–4.6 syllables a second, not 5.5); picture events stay at the board's word offsets, so these are
+  for hearing the words. The four voice-direction dubs (warm and wonder, take 1 and 2) spoke the old script, so they were taken
   out of the board; their folders and the samples stay on disk.
 - **To use another opening:** `plan.py --opening C --json plan.json` → `remap.py plan.json edits.json anchors.json` →
   `apply-narration.mjs edits.json` → `POST /api/voice/generate {board, only: [the changed clips]}` → `remap-takes.py
