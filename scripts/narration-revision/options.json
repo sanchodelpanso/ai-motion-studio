@@ -1,0 +1,130 @@
+{
+ "A": [
+  {
+   "scene": 1,
+   "text": "Suppose you reach down and tap the like button on this video.",
+   "reuse": "the-tap__p0101"
+  },
+  {
+   "scene": 1,
+   "text": "Just one tap.",
+   "reuse": "the-tap__p0102"
+  },
+  {
+   "scene": 2,
+   "text": "It feels like the simplest thing a phone can do.",
+   "reuse": "seven-languages__p0206"
+  },
+  {
+   "scene": 2,
+   "text": "And yet, in that fraction of a second, your tap runs code written in at least seven programming languages.",
+   "reuse": "seven-languages__p0201"
+  },
+  {
+   "scene": 2,
+   "text": "Swift drew the button.",
+   "reuse": "seven-languages__p0202"
+  },
+  {
+   "scene": 2,
+   "text": "C and C++ carried your tap through the phone.",
+   "reuse": "seven-languages__p0203"
+  },
+  {
+   "scene": 2,
+   "text": "Assembly, right next to the hardware, drives the wireless radio that sent it to a data centre far away, where Go, SQL and Python take over.",
+   "reuse": "seven-languages__p0204"
+  },
+  {
+   "scene": 2,
+   "text": "And the physical chip that did the work can't read a single one of them.",
+   "reuse": "seven-languages__p0205"
+  }
+ ],
+ "B": [
+  {
+   "scene": 1,
+   "text": "Pause for a second and think about what actually happens when you tap like on a video.",
+   "reuse": null
+  },
+  {
+   "scene": 2,
+   "text": "On the surface, a counter ticks from forty-one to forty-two.",
+   "reuse": null
+  },
+  {
+   "scene": 2,
+   "text": "Underneath, that single tap sets off a chain reaction across at least seven different programming languages—Swift on the screen, C and C++ inside the phone, assembly driving the wireless radio, and Go, SQL and Python in a data centre miles away.",
+   "reuse": null
+  },
+  {
+   "scene": 2,
+   "text": "Yet the chip at the heart of it all can't understand a single word of any of them.",
+   "reuse": null
+  }
+ ],
+ "C": [
+  {
+   "scene": 1,
+   "text": "Let's trace a single moment: you tap the like button on this video.",
+   "reuse": null
+  },
+  {
+   "scene": 2,
+   "text": "If you open up the phone and follow that tap from the glass all the way to the servers, you'll watch it pass through at least seven programming languages.",
+   "reuse": null
+  },
+  {
+   "scene": 2,
+   "text": "Swift drew the button.",
+   "reuse": "seven-languages__p0202"
+  },
+  {
+   "scene": 2,
+   "text": "C and C++ carried your tap through the phone.",
+   "reuse": "seven-languages__p0203"
+  },
+  {
+   "scene": 2,
+   "text": "Assembly, right next to the hardware, drives the wireless radio that sent it to a data centre far away, where Go, SQL and Python take over.",
+   "reuse": "seven-languages__p0204"
+  },
+  {
+   "scene": 2,
+   "text": "And the physical chip that did the work can't read a single one of them.",
+   "reuse": "seven-languages__p0205"
+  }
+ ],
+ "D": [
+  {
+   "scene": 1,
+   "text": "Consider something small: one tap on the like button.",
+   "reuse": null
+  },
+  {
+   "scene": 2,
+   "text": "Before that number even shifts from forty-one to forty-two, your tap passes through at least seven programming languages.",
+   "reuse": null
+  },
+  {
+   "scene": 2,
+   "text": "Swift drew the button.",
+   "reuse": "seven-languages__p0202"
+  },
+  {
+   "scene": 2,
+   "text": "C and C++ carried your tap through the phone.",
+   "reuse": "seven-languages__p0203"
+  },
+  {
+   "scene": 2,
+   "text": "Assembly, right next to the hardware, drives the wireless radio that sent it to a data centre far away, where Go, SQL and Python take over.",
+   "reuse": "seven-languages__p0204"
+  },
+  {
+   "scene": 2,
+   "text": "And the physical chip that did the work can't read a single one of them.",
+   "reuse": "seven-languages__p0205"
+  }
+ ]
+}

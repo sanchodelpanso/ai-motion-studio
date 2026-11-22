@@ -498,3 +498,46 @@ The creator asked to compare the emotion-direction samples in the 2D animatic ra
   Checked in headless Chrome by what the page really starts (the audio buffers, per option): playing from 0:00 and scene 3
   give each option's own sentences, switching while playing works, V works after clicking Play or a scene, a stale page
   recovers; each variant's program has all 165 sentences, none dropped. Not tried: exporting a variant.
+
+### The creator's revised narration (2026-11-22, evening)
+
+The creator pasted `every_programming_language_explained_revised_narration.md` (kept in ~/Downloads): four openings for
+scenes 1–2 (A–D) and the whole 40-scene script with option A as its placeholder, and asked to update the narration "(option
+for opening)". Applied with **option A**; B, C and D are in the animatic's voice menu to hear against the pictures. Which
+opening the video keeps is the creator's to say.
+- **What changed.** `scripts/narration-revision/plan.py` lays each sentence of the script on the board's parts (a part keeps
+  its number of sentences; the pauses between them all matched the board's): 41 parts reworded, 1 new, none removed,
+  24 of 40 scenes touched (the other 16 are word for word what the board said). The new sentence is seven-languages
+  p0206, "It feels like the simplest thing a phone can do.", before "And yet, in that fraction of a second…". Opening A:
+  "Suppose you reach down and tap the like button on this video. Just one tap." Made through the edit route
+  (`apply-narration.mjs`, one revision per scene, 183–206) and three visual notes that quoted a word that changed
+  (207–209: "stale" ×2, "declared"). The-tap's own note at 0 s still says "Imagine": the edit route refuses a beats list in
+  which one beat is over 300 characters, and that scene has one.
+- **Voice.** Only the 42 changed or new sentences were spoken (VoxCPM2, the board's profile, 1×); every other clip is the
+  file it was. They run at a median 4.27 syllables a second (the video's was 4.05); the fastest are "In Java you ask for new
+  memory…" 5.18 (3.67 s, was 2.88) and "You don't write a single loop…" 5.04, the slowest "Fetch, run, next." (2.0 s) and
+  "Just one tap." (1.07 s). The video is 15:06.0 (905.98 s), 14:45.2 before. Not listened to by anyone yet.
+- **Takes.** A word clip finds its word by number in the sentence, so a reworded sentence moves the words after the first
+  change. `remap.py` works out, for each reworded sentence, where each old word went (words both have stay together, a dashed
+  word counts as its parts, the first and last word stay first and last) and `remap-takes.py` moved the 67 anchors of 12
+  played takes (only those lines rewritten). Two clips of the pointer sentence were set by hand afterwards: `c12-r5` on
+  "doesn't" and the wall door on the second "holds" (the old rhythm: the verb after "that", then the door a beat before
+  "address"). Then `takes-pin.ts pin --before <backup> --anchors <file>`: the takes' hand-timed clips are laid on the
+  voice of the backup (original-pace/ is older than the closing line), carried through the old words to the new ones; both
+  options are new in the script, and `--words-only` pins only the clips on words and can be repeated. After: 0 of 2,337
+  clips more than 50 ms off their word; "words let go" per take as before (20, 17, 9, 42, 18, 39, 37, 40, 18, 14, 25, 67).
+- **Music and cuts.** Cue 2 plays the file from 778.514 (was 777.508) to the new end; the voice's last sound is at
+  903.98 s and 2.00 s of music follow. The cut check shows the same three old jumps (SC05→06, SC14→15, SC18→19).
+- **Looked at:** the opening at twelve moments (the like flips on "tap.", the new sentence plays over the zoom on the 42,
+  the labels land on their words) and one frame in each of the 24 touched scenes: nothing missing or wrong.
+- **Openings B, C, D** are dubs `en-openb`, `en-openc`, `en-opend` ("Opening B: Pause for a second…", "…C: Let's trace a single
+  moment…", "…D: Consider something small…"), made by `opening-dubs.mjs`: the board's own audio except the option's
+  sentences, spoken in the board's voice. B's long sentence is cut by clause over the Swift, C and assembly slots so the
+  pictures that name them keep their places; C and D put their sentence on "And yet…" where the phone stands up. They run
+  +4.3 s (B), +2.3 s (C), +0.5 s (D) against the board; picture events stay at the board's word offsets, so these are for
+  hearing the words. The four voice-direction dubs (warm and wonder, take 1 and 2) spoke the old script, so they were taken
+  out of the board; their folders and the samples stay on disk.
+- **To use another opening:** `plan.py --opening C --json plan.json` → `remap.py plan.json edits.json anchors.json` →
+  `apply-narration.mjs edits.json` → `POST /api/voice/generate {board, only: [the changed clips]}` → `remap-takes.py
+  anchors.json` → `takes-pin.ts pin … --before <a backup taken first> --anchors anchors.json` → the music cue → the checks above.
+  Backup of the board before this change: `renders/backups/v3-before-revised-narration-2026-11-22/`.
