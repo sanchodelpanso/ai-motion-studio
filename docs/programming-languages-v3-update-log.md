@@ -579,3 +579,7 @@ heart of it all can't understand a single word of any of them." Backup before: `
   words. The press (ring, fill, coral dot) now shows on "tap" in scene 1 ("…when you tap like on a video"), the count stays 41
   and ticks to 42 on "forty-two." in scene 2; the push-in is 7.5 s. The radio arcs fan out on "wireless" (were on "driving",
   before the radio is named) and the road runs on "radio," to reach the rack as "Go" is said. Notes updated (revisions 214–215).
+- **"On the surface" on screen** (creator: seconds 6–10 felt long): a new phone channel `surface` 0 → 1 (parts/phone/phone.js,
+  a clear canvas sheet just over the page): a fine glint round the glass edge and a soft sheen sweeping corner to corner
+  across the title and like row, aimed at what the close shot shows. Clip `phone-surface` from "On" (7.56 s), 2.6 s, so the
+  sheen crosses the shot for about 2 s under "On the surface, a counter ticks…" and is gone before the count ticks at 10.6 s.

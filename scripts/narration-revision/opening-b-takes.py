@@ -76,6 +76,11 @@ for c in c1:
     if c['id'] == 'camera-orbit-34':
         c['length'] = 7.5
         c['about'] = 'Music-only open (1.5 s): the phone whole while the feed lands, then one slow push to the like row through "Pause for a second…": the press shows on "tap"; settled in the pause.'
+# "On the surface,": the glass catches the light while the narrator names it (creator, 2026-11-22)
+if not any(c['id'] == 'phone-surface' for c in c2):
+    c2.insert(0, {'id': 'phone-surface', 'target': 'phone', 'verb': 'drive', 'channel': 'surface', 'from': 0, 'to': 1, 'ease': 'linear', 'length': 2.6, 'by': 'hand',
+                  'start': {'part': 'p0206', 'scene': S, 'word': 0, 'said': 'On', 'lead': 0, 'by': 'hand', 'at': 0},
+                  'about': 'On the surface: a glint round the glass and a sheen across it, under "On the surface, a counter ticks".'})
 n = 0
 for c in c1 + c2:
     s = c['start']
