@@ -4065,6 +4065,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .scene-more > summary { padding: 0 10px; }
 .sb .scene-more .direction-menu-panel { min-width: 230px; }
 .sb .scene-more .menu-check { width: 14px; color: var(--cyan); }
+/* The voice menu in the animatic's head row: its check mark, and the icon's tip held open for a moment after V changes the voice */
+.sb .voice-menu .menu-check { width: 14px; flex: none; color: var(--cyan); }
+.sb .voice-menu .menu-check svg { width: 14px; height: 14px; }
+.sb .board-context-actions .head-icon.show-tip[data-tooltip]::after { content: attr(data-tooltip); opacity: 1; transform: none; }
 .sb .scene-more .direction-tool .badge { margin-left: auto; }
 /* The status pill as a button when it opens what changed. */
 .sb button.status-pill:hover { filter: brightness(1.15); }

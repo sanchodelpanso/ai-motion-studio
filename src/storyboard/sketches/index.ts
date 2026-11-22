@@ -200,8 +200,9 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
   let drawn = false;
   if (generated) {
     try {
-      // a graph is solved on the voice: it plays on the scene's own seconds, with none of a drawing's clocks
-      const code = doc.animatic?.scenes[s.id] ?? '', clock = (generated as MotionScene).motion ? { seconds: t * d, duration: d } : visualTime(s, code, t * d, sceneRetime(doc, s, code));
+      // a graph is solved on the voice: it plays on the scene's own seconds, with none of a drawing's clocks, except a dub's
+      // (its sentences start where the board's do, the picture slowed evenly between them, so a word still lands on its moment)
+      const code = doc.animatic?.scenes[s.id] ?? '', clock = (generated as MotionScene).motion ? (s.dubClock ? visualTime(s, '', t * d) : { seconds: t * d, duration: d }) : visualTime(s, code, t * d, sceneRetime(doc, s, code));
       // Only the opening needs the scene before (every transition in is over within its first 0.6 s). It is drawn
       // before Inspect starts listing, so none of its parts are listed as this scene's.
       const prev = joined && index > 0 && clock.seconds < ((generated as MotionScene).motion ? Math.max(.6, (generated as MotionScene).inFor) : 0.6) ? joined === true ? lastFrame(doc, index - 1, c.canvas.width) : joined : null;

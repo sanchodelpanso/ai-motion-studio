@@ -465,3 +465,26 @@ The creator found 0.965× "still weird" and asked to return to 1×, and whether 
   wonder" change the measurable delivery little (pitch SD 3.42 → 3.67 / 3.55, pace 4.24 → 4.26 / 4.10 syllables a second, pauses
   and loudness the same) and move the voice slightly (colour 0.6 → 1.6 / 1.2 dB from the plain takes, median pitch +6 Hz);
   take-to-take variation in the plain voice is as large. Whether it sounds warmer is for the ear.
+
+### Voice-over variants in the 2D animatic (2026-11-22)
+
+The creator asked to compare the emotion-direction samples in the 2D animatic rather than as files.
+- **The variants** are dubs of the board (src/storyboard/dub.ts), the app's way of playing another voice-over over the same
+  pictures, in the same voice and words: "B warm, take 1 / 2" and "C wonder, take 1 / 2" (ids en-warm1, en-warm2,
+  en-wonder1, en-wonder2). Every sentence plays the board's own audio (hard links in renders/voice/<board>/dubs/<id>/, so
+  a variant costs a few clips) except the seven sentences of the three test passages (what-it-reads p0301–p0302;
+  the-same-promise p4001–p4003 and p4004 + the closing line p4006), which are cut out of the sample takes
+  (forced alignment, cut in the middle of the gaps) and keep the direction in the dub's `instructions`. Made by
+  `scripts/vo-variants.ts <board> <spec.json>`; a new set of takes is another run. A dub is removed with
+  `PATCH /api/storyboards/<board> {dubs: {"<id>": null}}` and its folder.
+- **The picker.** A voice menu in the 2D animatic's head row, by the Timeline icon (src/storyboard/VoiceVariants.tsx):
+  Original voice and the variants; the icon lights while a variant plays. V in the player steps through them and Shift+V
+  back, the playhead staying at the same moment (so a passage can be heard in each variant in turn), and the icon's tip
+  shows the voice for a moment after. It is the same choice as the Voice-over tab's language bar. Always in its place:
+  shown off when the board has no variants.
+- **Playback.** A graph (3D take) scene did not follow a dub's picture clock, so under a variant that runs longer the
+  picture ran ahead of the words (up to 2.6 s by the closing line). It does now (src/storyboard/sketches/index.ts): each
+  sentence starts on its own moment of the picture and the picture is slowed evenly between them, as 2D scenes always were.
+- Each variant's passages run a little longer than the original voice's, so the video is 1.2–2.9 s longer under one.
+  Checked in headless Chrome: the menu lists the five voices, choosing one and V work, the variant's clips are requested
+  and played, no errors; each variant's program has all 165 sentences, none dropped. Not tried: exporting a variant.

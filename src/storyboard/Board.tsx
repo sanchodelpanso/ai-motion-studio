@@ -7,6 +7,7 @@ import { takeClock, visualTime } from './voice-timing.ts';
 import { narrationJob } from '../voice/api.ts';
 import { dubSpokenWhole, dubbedBoard, sameMoment } from './dub.ts';
 import { DubPanel, LanguageBar } from './DubPanel.tsx';
+import { VoiceMenu } from './VoiceVariants.tsx';
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
@@ -365,6 +366,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   };
   /** A moment of the board's own timing, on the timing it plays now. */
   const onPlay = (t: number) => dubbed ? sameMoment(t, null, dubbed) : t;
+  /** V in the player steps the voice-over through the board's own and its variants (Shift+V back), at the same moment, to compare them. */
+  const [voiceFlash, setVoiceFlash] = useState(0);
+  const stepVoice = useRef<(by: number) => void>(() => undefined);
+  stepVoice.current = by => {
+    const ids = ['', ...(doc.dubs ?? []).map(d => d.id)];
+    if (ids.length < 2) return;
+    chooseDub(ids[(Math.max(0, ids.indexOf(dubId)) + by + ids.length) % ids.length]);
+    setVoiceFlash(n => n + 1);
+  };
   /** A patch from what plays the dub: the notes it adds are at moments of the dub, saved at the board's. */
   const patchFromPlay = useCallback((patch: StoryboardPatch) => {
     if (!dubbed || !patch.notes?.add) return onPatch(patch);
@@ -820,6 +830,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       else if (e.key === 'f' || e.key === 'F') toggleFull();
       else if (e.key === '<' || e.key === '>') { const k = RATES.indexOf(live.current.rate) + (e.key === '>' ? 1 : -1); if (RATES[k]) setRate(RATES[k]); }
       else if ((e.key === 't' || e.key === 'T') && document.fullscreenElement === animaticFit.current) setTimelineFull(!timelineFullRef.current);
+      else if (e.key === 'v' || e.key === 'V') stepVoice.current(e.shiftKey ? -1 : 1);
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
@@ -1110,6 +1121,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <PanelToggle iconOnly panel="animatic-timeline" open={timelineOpen} onToggle={() => { revealTimeline.current = !timelineOpen; setTimelineOpen(!timelineOpen); }} label={tr('Timeline')} icon={<Scissors />} />
         <button type="button" className="panel-toggle head-icon" aria-pressed={shownView === 'camera'} disabled={!graphBased} onClick={toggleCamera}
           aria-label={tr('Camera')} data-tooltip={graphBased ? tr('Camera: the scene’s camera from outside, its path and moves, beside what it sees; its moves on a timeline to comment on (C)') : tr('This video has no motion graph: it was made before videos were planned as graphs')}>
+        <VoiceMenu doc={doc} dub={dub} flash={voiceFlash} onChoose={chooseDub} />
           <CameraIcon />
         </button>
         <BlenderMenu busy={blenderFrame.busy} onRender={renderFrame} disabledWhy={take3d ? undefined : tr('The scene at the playhead plays no 3D take: only a 3D take renders in Blender')} />
