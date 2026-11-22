@@ -542,3 +542,35 @@ opening the video keeps is the creator's to say.
   `apply-narration.mjs edits.json` → `POST /api/voice/generate {board, only: [the changed clips]}` → `remap-takes.py
   anchors.json` → `takes-pin.ts pin … --before <a backup taken first> --anchors anchors.json` → the music cue → the checks above.
   Backup of the board before this change: `renders/backups/v3-before-revised-narration-2026-11-22/`.
+
+### Opening B chosen (2026-11-22, late)
+
+The creator picked **B** of the openings: "Pause for a second and think about what actually happens
+when you tap like on a video." / "On the surface, a counter ticks from forty-one to forty-two." / "Underneath, that single
+tap sets off a chain reaction across at least seven different programming languages—Swift on the screen, C and C++ inside
+the phone, assembly driving the wireless radio, and Go, SQL and Python in a data centre miles away." / "Yet the chip at the
+heart of it all can't understand a single word of any of them." Backup before: `renders/backups/v3-before-opening-b-2026-11-22/`.
+- **Narration** (`apply-opening-b.mjs`, edit-route revisions 210–213): scene 1 is one sentence (p0101; "Just one tap." is
+  gone, its pause now holds on the like button); scene 2 is three parts: the tick (p0206), the long sentence (p0201, which
+  takes the place of p0202–p0204) and the chip (p0205). The long sentence is one part spoken in one take, not cut by clause as in
+  the audition. Scene 1's opening note was shortened to fit the 300-character limit on a beat, and the notes of both scenes
+  follow the new words (times measured on the new voice).
+- **Voice** (`speak-clips.mjs`, the voice job for four sentences; a take over 4.75 syllables a second is spoken again):
+  p0101 4.94 s (the first take ran at 5.3, the fourth at 4.65), p0206 3.84 s, p0201 16.38 s, p0205 4.83 s. The video is
+  15:05.5 (905.51 s; option A was 905.98). The four removed sentences' clip files are deleted (the backup has them).
+- **Pictures** (`opening-b-takes.py`, then `takes-pin.ts pin --before <backup>`): the take's clips are set to their words by
+  clip id. The tap moved from scene 1 to scene 2's first sentence, because the sentence says the counter ticks: the press
+  (ring, fill, dot) on "to", the count 41 → 42 on "forty-two."; scene 1 is the feed landing and one slow push to the like row
+  (3.4 s → 9.6 s, so the shot is never still: it arrives as the count ticks). In the long sentence the phone stands on
+  "Underneath,", opens on "seven", the tags land on "Swift", "C", "assembly," and "Go," / "SQL" / "Python", the data centre
+  comes in on "assembly", the camera pulls wide on "driving", the radio arcs and the road follow on "driving" and "radio,"
+  (arcs 2.4 → 1.5 s and road 1.9 → 1.2 s, because the words come faster than in A). "languages—Swift" is one word to the voice
+  (aligned by word, 1.2 s long), so the Swift tag has a lead of −0.75 s to land on "Swift". The chip sentence's clips moved to
+  B's words ("Yet", "chip", "can't", "them."). After the pin: 0 of 2,337 clips more than 50 ms off; words let go in the
+  opening take 20 as before (tied moments on the same word); the same three old cut jumps; the music cue unchanged (2.00 s of
+  music after the last word).
+- **Looked at:** the opening at 32 moments (the push, the ring and the 42 with the narration, the phone standing, opening, each tag
+  on its word, the rack, the chip going see-through, the tags greying) and the first 21 s played in the app (clips start at
+  the right sentences). Not listened to.
+- The three opening dubs (en-openb, en-openc, en-opend) were taken out of the board and their folders deleted. The voice menu
+  is empty again (it shows disabled when a board has no variants); the old warm and wonder dubs' folders are still on disk.
