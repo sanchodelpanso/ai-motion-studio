@@ -599,3 +599,8 @@ heart of it all can't understand a single word of any of them." Backup before: `
   own texture (alpha-tested, so it stays the same opaque surface and the like's dot and the shading are unchanged; an extra
   sheet over the page had shown AO blocks and a swollen dot). Clip `phone-xray` in scene 1 on "video." (6.02 s), 5.4 s:
   closing 6.6–7.8 s in shot, held through the tick, reopening 10.9–11.4 s, before "Underneath,".
+- **Then "make this card chip and highlight like tap, rest of phone wireframe, without circle squeeze":** no iris. `xray`
+  runs the opening's sweep backwards: a line runs up the phone from its foot to its top (soft 14 mm edge), behind it each
+  part goes see-through to its ink edges and the page is cut away (in its own texture); the whole like card (thumb, count,
+  divider, dislike) stays, with a coral rim and a soft outer one, lit from the start. Same clip: from "video." (6.02 s),
+  swept through the shot by ~7.8 s, held through the tick, swept back by 11.4 s.
