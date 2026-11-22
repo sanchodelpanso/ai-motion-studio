@@ -412,3 +412,24 @@ The music file is 880 s and the video 952 s, so the music is two cues now: `musi
 `music-2` playing the file's own last 106 s so its natural ending lands on the video's end, with a 5 s fade-out on top.
 Both follow their scenes (cue anchors), so a later change of the voice moves them along. The last take's `length` is the
 new 60.0 s, so the end card's moments stay beside the words instead of being spread over the extra seconds.
+
+### Later the same day: a pace in the middle, a closing line, a 2 s end
+
+The creator found 0.93× too slow ("something in the middle where it was and now") and asked for a soft, not pushy,
+call to like and subscribe in the last scene, with the silence at the end cut to 2 s. This replaces the numbers above.
+- **Pace.** `scripts/voice-pace.ts apply … --speed 0.965 --cap 3.6`, from the same originals: 173 wpm in the speech
+  (179 as spoken, 166 at 0.93×), 162 wpm overall (168, 157), the narration 14.4 min. Seven sentences keep a speed of their
+  own (0.82–0.95: seven-languages p0205, boxes p3501, the-tap-again p3912, one-owner p2506, readers-or-writer p2601,
+  by-hand p0603, the-note p1309); nothing runs above about 3.8 words a second. The takes were put back to their state at
+  the original pace (from the backup) and pinned again, since `takes-pin` carries clips at seconds from the original
+  layout and cannot run twice. 0 of the 2,337 clips more than 50 ms from their word; the cut check as before.
+- **Closing line** (new part p4006 of `the-same-promise`, after "…now you know what it does."): "If this was useful,
+  press it, and subscribe if you'd like more videos like this one." A condition and an invitation rather than an order,
+  in plain words. Spoken first it came out at 229 wpm (VoxCPM2's own pace varies), which sounds like pressure, so it has a
+  speed of its own (0.8): 5.6 s, 171 wpm. The end card still arrives as the like rings; its Subscribe press (`ec-sub`) now
+  starts on the word "subscribe" instead of after the card (about 2.6 s into the sentence, scene second 20.2).
+  The scene's visual notes were brought up to date (they still said "the frame holds on 42").
+- **End.** The pause after the closing line (p4005) is 2.0 s, no longer 8.5; the video is 15:18.5. The second music cue
+  plays the file 5 s earlier than before so the last 2 s are music at its normal level instead of the file's own taper,
+  and its fade-out is 2 s: the music comes back when the voice stops and fades over exactly those 2 s.
+- `scripts/voice-pace.ts`'s summary now counts from the length as spoken (it said "grows from" the stretched length).

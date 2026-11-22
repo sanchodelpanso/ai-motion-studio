@@ -62,10 +62,16 @@ function plan(original: VoiceManifest): Row[] {
 function summary(rows: Row[], total: number) {
   const W = rows.reduce((n, r) => n + words(r.clip.text), 0), was = rows.reduce((n, r) => n + r.clip.seconds, 0), now = rows.reduce((n, r) => n + r.clip.seconds * r.stretch, 0);
   console.log(`${rows.length} sentences, ${W} words. Spoken as they are: ${(was / 60).toFixed(2)} min of speech, ${Math.round(W / was * 60)} wpm in the speech.`);
-  console.log(`Stretched: ${(now / 60).toFixed(2)} min of speech, ${Math.round(W / now * 60)} wpm; the video grows from ${(total / 60).toFixed(2)} to about ${((total + now - was) / 60).toFixed(2)} min (+${(now - was).toFixed(0)} s), ${Math.round(W / (total + now - was) * 60)} wpm overall.`);
+  console.log(`Stretched: ${(now / 60).toFixed(2)} min of speech, ${Math.round(W / now * 60)} wpm; the video, as it was spoken ${(total / 60).toFixed(2)} min, becomes about ${((total + now - was) / 60).toFixed(2)} min (+${(now - was).toFixed(0)} s), ${Math.round(W / (total + now - was) * 60)} wpm overall (the end and any hold not counted).`);
   const slowed = rows.filter(r => r.partSpeed !== undefined);
   console.log(`\n${slowed.length} sentences slowed more than the rest (they ran faster than ${CAP} words a second once slowed):`);
   for (const r of slowed) console.log(`  ${r.clip.id.padEnd(40)} ${r.wps.toFixed(2)} → ${(r.wps / r.stretch).toFixed(2)} w/s   x${r.stretch.toFixed(2)}  speed ${r.speed.toFixed(3)} (sentence ${r.partSpeed})  "${r.clip.text.slice(0, 56)}"`);
+}
+
+/** The video's length before the narration was stretched: the board kept with the originals, else the board as it is. */
+async function lengthAsSpoken(doc: { duration: number }): Promise<number> {
+  const file = path.join(originals, 'board.json');
+  return existsSync(file) ? (JSON.parse(await readFile(file, 'utf8')) as { duration: number }).duration : doc.duration;
 }
 
 async function readOriginal(doc: unknown): Promise<VoiceManifest> {
@@ -93,7 +99,7 @@ async function apply() {
   const changed = current.clips.filter(c => original.clips.find(o => o.id === c.id)?.text !== c.text);
   if (changed.length) throw new Error(`${changed.length} sentences were spoken again since the originals were kept (${changed.slice(0, 3).map(c => c.id).join(', ')}…). Their audio is not stretched here: delete ${originals} to start from today's clips.`);
   const rows = plan(original);
-  summary(rows, doc.duration);
+  summary(rows, await lengthAsSpoken(doc));
 
   // 1. the speeds, where the app keeps them
   await call(`/api/storyboards/${board}`, { voice: { ...doc.voice, speed: SPEED } }, 'PATCH');
@@ -148,7 +154,7 @@ async function apply() {
   if (!board || !['plan', 'apply'].includes(step)) { console.log('npx tsx scripts/voice-pace.ts plan|apply <board> [--speed 0.93] [--cap 3.4] [--max 1.3]'); return; }
   if (step === 'plan') {
     const original = existsSync(path.join(originals, 'manifest.json')) ? JSON.parse(await readFile(path.join(originals, 'manifest.json'), 'utf8')) : JSON.parse(await readFile(path.join(dir, 'manifest.json'), 'utf8'));
-    return summary(plan(original), (await call(`/api/storyboards/${board}`)).duration);
+    return summary(plan(original), await lengthAsSpoken(await call(`/api/storyboards/${board}`)));
   }
   await apply();
 })().catch(e => { console.error(`✗ ${(e as Error).message}`); process.exit(1); });
