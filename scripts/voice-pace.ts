@@ -94,11 +94,12 @@ async function apply() {
   const status = await call('/api/voice/status');
   if (status.job) throw new Error(`A voice job is running for "${status.job.board}". Wait for it.`);
   const doc = await call(`/api/storyboards/${board}`), original = await readOriginal(doc);
-  // A sentence spoken again since the originals were kept is not theirs to stretch.
+  // A sentence spoken since the originals were kept (new, or spoken again) is not theirs to stretch: it keeps its audio and
+  // its own speed, and is said so at the end when that is not the pace asked for.
   const current = JSON.parse(await readFile(path.join(dir, 'manifest.json'), 'utf8')) as VoiceManifest;
-  const changed = current.clips.filter(c => original.clips.find(o => o.id === c.id)?.text !== c.text);
-  if (changed.length) throw new Error(`${changed.length} sentences were spoken again since the originals were kept (${changed.slice(0, 3).map(c => c.id).join(', ')}…). Their audio is not stretched here: delete ${originals} to start from today's clips.`);
-  const rows = plan(original);
+  const since = new Set(current.clips.filter(c => original.clips.find(o => o.id === c.id)?.text !== c.text).map(c => c.id));
+  const kept = current.clips.filter(c => since.has(c.id));
+  const rows = plan(original).filter(r => !since.has(r.clip.id) && current.clips.some(c => c.id === r.clip.id));
   summary(rows, await lengthAsSpoken(doc));
 
   // 1. the speeds, where the app keeps them
@@ -107,7 +108,7 @@ async function apply() {
   let revision = doc.review?.revision ?? 0;
   for (const scene of doc.scenes as { id: string; narration: ({ id: string; say?: string; speed?: number } & Record<string, unknown>)[] }[]) {
     const next = scene.narration.map(n => {
-      if (n.say === undefined) return n;
+      if (n.say === undefined || since.has(`${scene.id}__${n.id}`)) return n;
       const { speed: _, ...rest } = n, want = speeds.get(`${scene.id}__${n.id}`);
       return want !== undefined ? { ...rest, speed: want } : rest;
     });
@@ -120,9 +121,12 @@ async function apply() {
   // 2. the audio: every clip from its original, stretched
   const clips: SpokenClip[] = [];
   for (const r of rows) {
-    const pcm = decodeWav(await readFile(path.join(originals, r.clip.file))), out = await stretchPcm(pcm, r.speed);
+    const pcm = decodeWav(await readFile(path.join(originals, r.clip.file))), asSpoken = Math.abs(r.speed - 1) < 0.004;
+    const out = asSpoken ? pcm : await stretchPcm(pcm, r.speed);
     const file = path.join(dir, r.clip.file), seconds = ms(out.samples.length / out.rate), ratio = out.samples.length / out.rate / (pcm.samples.length / pcm.rate);
-    await writeFile(`${file}.tmp`, encodeWav(out)); await rename(`${file}.tmp`, file);
+    // at speed 1 the file is the one that was spoken, byte for byte; otherwise the stretched clip
+    if (asSpoken) await copyFile(path.join(originals, r.clip.file), `${file}.tmp`); else await writeFile(`${file}.tmp`, encodeWav(out));
+    await rename(`${file}.tmp`, file);
     // word times move with the audio (an even stretch), so no clip needs aligning again
     const align = r.clip.file.replace(/\.wav$/, '.align.json');
     if (existsSync(path.join(originals, align))) {
@@ -133,7 +137,7 @@ async function apply() {
     const { silences: _, ...rest } = r.clip;
     clips.push({ ...rest, seconds, speed: r.speed });
   }
-  await writeFile(path.join(dir, 'manifest.json.tmp'), `${JSON.stringify({ ...original, clips }, null, 2)}\n`);
+  await writeFile(path.join(dir, 'manifest.json.tmp'), `${JSON.stringify({ ...original, clips: [...clips, ...kept] }, null, 2)}\n`);
   await rename(path.join(dir, 'manifest.json.tmp'), path.join(dir, 'manifest.json'));
 
   // 3. the layout and the track, worked out on the new lengths by the app's own voice job (speaks nothing)
@@ -147,6 +151,8 @@ async function apply() {
     if (!s.job && s.last?.id !== job.id && s.last?.finished > job.started) break;
   }
   const after = await call(`/api/storyboards/${board}`);
+  const off = kept.filter(c => { const part = (after.scenes as { id: string; narration: { id: string; speed?: number }[] }[]).find(x => x.id === c.id.slice(0, c.id.lastIndexOf('__')))?.narration.find(n => n.id === c.id.slice(c.id.lastIndexOf('__') + 2)); return Math.abs(c.speed - SPEED * (part?.speed ?? 1)) > 0.001; });
+  if (off.length) console.log(`\nSpoken since the originals, left as they are, and not at the pace the board now says: ${off.map(c => c.id).join(', ')}. Speak them again (POST /api/voice/generate {only}).`);
   console.log(`\nDone: the video is ${(after.duration / 60).toFixed(2)} min (${after.duration.toFixed(1)} s), was ${(doc.duration / 60).toFixed(2)} min.`);
 }
 

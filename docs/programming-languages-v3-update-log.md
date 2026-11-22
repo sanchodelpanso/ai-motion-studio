@@ -433,3 +433,35 @@ call to like and subscribe in the last scene, with the silence at the end cut to
   plays the file 5 s earlier than before so the last 2 s are music at its normal level instead of the file's own taper,
   and its fade-out is 2 s: the music comes back when the voice stops and fades over exactly those 2 s.
 - `scripts/voice-pace.ts`'s summary now counts from the length as spoken (it said "grows from" the stretched length).
+
+### Later still the same day: back to 1×, and what the pace and emotion measurements showed
+
+The creator found 0.965× "still weird" and asked to return to 1×, and whether VoiceStudio's emotion control is used
+(it was not).
+- **1×.** `voice-pace apply --speed 1 --cap 0`: all 164 clips are the files the voice made, byte for byte (the script
+  copies the originals at speed 1 instead of decoding and encoding them), the board's speed is 1, no sentence has a
+  speed of its own, the clips are not stretched. The closing line was spoken again at speed 1: eight takes all ran
+  4.1–4.6 s, the slowest (4.6 s) is the one in the video. The music cue and the takes were laid on this timeline again
+  (takes restored from the first backup, `ec-sub` back on the word "subscribe", pinned: 0 of 2,337 clips off their
+  word). The video is 14:45.2 (885.2 s): the 14:42 as spoken, the closing line, and 2 s at the end. The stretch code
+  (`tools/audio-stretch.ts`, the VoxCPM2 speed in `tools/voice-voicestudio.ts`) stays; nothing uses it at speed 1.
+  `scripts/voice-pace.ts` now leaves a sentence spoken after the originals were kept alone (it used to stop).
+- **The "too fast" rule was wrong.** It counted words a second, which flags lines of short words. In syllables a second
+  the narration runs at a median 4.05 (p10 3.4, p90 4.75, fastest 5.47), and of the nine sentences it slowed only three
+  were in the fastest ten percent: "You put the like inside, and it stays." (4.35), "Why is it so slow on its own?"
+  (4.36) and "When you're done with the locker…" (4.22) were slowed up to 28% although they run below average. The
+  really fast lines (5.0 or more) are: "And the physical chip…" 5.47, "On a server, nobody notices a millisecond blink."
+  5.39, "Imagine you like this video." 5.14, "Every so often, its garbage collector sweeps the room." 5.10, "Open YouTube in
+  a web browser…" 5.08, "Every single turn of the loop." 5.07, "And when the owner's job ends…" 5.05, and a few more.
+- **What the voice clones from.** VoiceStudio uses at most the first 30 s of a profile's reference clip and then drops
+  its transcript (its log says "reference capped at 30s; ignoring its whole-clip transcript" on every line), so the
+  profile's 70 s clip is a plain voice reference, not a continuation. The first 24 s of "3b1b+Economics v4" is the
+  economics narrator and the 3b1b part follows: the narration's long-term voice colour is 1.0 dB from the economics part and
+  2.7 dB from the 3b1b part, so only the first part is heard. The pitch movement of the narration (3.2–3.5 semitones, loudness
+  5.8–6.1 dB) equals that of the reference clips (3.3–3.4, 5.6–5.8): the delivery is not flat by these measures.
+- **Emotion direction.** For VoxCPM2 it is the `instruct` field of `/v1/audio/speech` (the "(direction)text" prefix);
+  `speakStudio` has never sent it. Tried on three passages of the video, two takes each (samples in
+  `renders/voice-samples/emotion-test-2026-11-22/`): "warm, curious, conversational" and "quietly enthusiastic, with a sense of
+  wonder" change the measurable delivery little (pitch SD 3.42 → 3.67 / 3.55, pace 4.24 → 4.26 / 4.10 syllables a second, pauses
+  and loudness the same) and move the voice slightly (colour 0.6 → 1.6 / 1.2 dB from the plain takes, median pitch +6 Hz);
+  take-to-take variation in the plain voice is as large. Whether it sounds warmer is for the ear.
