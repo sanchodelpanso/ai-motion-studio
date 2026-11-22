@@ -50,9 +50,8 @@ TARGET = {
     'beam-from-asm':    ('p0201', 25, 'assembly', -0.35, None, None),
     'phone-pulseback-1': ('p0201', 25, 'assembly', -0.2, None, None),
     'camera-orbit-51':  ('p0201', 26, 'driving', 0, M('p0201', 26), None),
-    'phone-radio':      ('p0201', 28, 'wireless', 0, None, 1.2),
+    'phone-radio':      ('p0201', 28, 'wireless', -0.1, None, 1.3),   # reaches the rack (radioReach 300) as "Go," lights it
     'phone-pulseback-2': ('p0201', 26, 'driving', -0.05, None, None),
-    'road-draw-53':     ('p0201', 29, 'radio,', -0.25, M('p0201', 29), 1.0),
     'dc-go-on-55':      ('p0201', 31, 'Go,', 0.25, M('p0201', 31), None),
     'dc-out2-go':       ('p0201', 31, 'Go,', 0.15, None, None),
     'dc-sql-on-56':     ('p0201', 32, 'SQL', 0.25, M('p0201', 32), None),
@@ -66,6 +65,8 @@ A_SAID = {0: 'And', 3: 'chip', 8: "can't", 14: 'them.'}
 TAP = ['phone-liked-35', 'phone-count-36', 'phone-ripple-37', 'phone-dot-1']
 
 c1, c2 = read(F1), read(F2)
+# (comment 943, "remove aquamarine line, show longer radio signal reaching the server"): the road stays undrawn
+c2 = [c for c in c2 if c['id'] not in ('road-draw-53', 'road-quiet-61')]
 # the press (ring, fill, dot) is on "tap" in scene 1; the count ticks on "forty-two." in scene 2
 PRESS = ['phone-liked-35', 'phone-ripple-37', 'phone-dot-1']
 allc = {c['id']: c for c in c1 + c2}

@@ -604,3 +604,10 @@ heart of it all can't understand a single word of any of them." Backup before: `
   part goes see-through to its ink edges and the page is cut away (in its own texture); the whole like card (thumb, count,
   divider, dislike) stays, with a coral rim and a soft outer one, lit from the start. Same clip: from "video." (6.02 s),
   swept through the shot by ~7.8 s, held through the tick, swept back by 11.4 s.
+- **Comments 941–943 (creator, in the app):** 941 "make this a light emitter and a bit higher above the like button": in
+  the x-ray the like's dot rises 4.5 mm, its halo widens a little and a coral point light in it (420, range 45 mm) lights
+  the card and the paper. 942 "fix this outline shift": the card was an estimated rectangle; it is now the pill's real
+  geometry from the look's videoPage (x 3.6, y 73.825, 31 × 8.6 mm), the coral rim on its edge. 943 "remove the
+  aquamarine line, show a longer radio signal reaching the server and activating it": the road's clips are gone and the
+  radio arcs reach the rack (radioReach 175 → 255, radioAim 30 → 22, 1.3 s from "wireless"), the last landing on it as
+  "Go," lights the top unit. All three marked done with replies.
