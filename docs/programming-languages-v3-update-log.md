@@ -593,3 +593,9 @@ heart of it all can't understand a single word of any of them." Backup before: `
   over the whole phone at once, every surface fading to see-through, and the like pill (thumb + count, cut out of the page on
   its own sheet) kept solid; the like's dot stops casting while the glass is see-through. Clip `phone-xray` from "On"
   (7.46 s, 4.0 s): in by 8.1, held through the tick (10.58), solid again by 11.46, before "Underneath," (11.61).
+- **Then "poor fidelity, animate it starting from scene 1":** `xray` is now an iris closing on the like. Its radius (90 mm
+  → 0, even speed) passes each part, whose surface goes see-through and whose ink edges come in as it passes (a part round
+  the like fades over the whole close); the page cuts itself pixel by pixel to a soft-edged circle plus the pill, inside its
+  own texture (alpha-tested, so it stays the same opaque surface and the like's dot and the shading are unchanged; an extra
+  sheet over the page had shown AO blocks and a swollen dot). Clip `phone-xray` in scene 1 on "video." (6.02 s), 5.4 s:
+  closing 6.6–7.8 s in shot, held through the tick, reopening 10.9–11.4 s, before "Underneath,".

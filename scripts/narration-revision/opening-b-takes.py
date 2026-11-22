@@ -76,12 +76,13 @@ for c in c1:
     if c['id'] == 'camera-orbit-34':
         c['length'] = 7.5
         c['about'] = 'Music-only open (1.5 s): the phone whole while the feed lands, then one slow push to the like row through "Pause for a second…": the press shows on "tap"; settled in the pause.'
-# "On the surface,": the phone turns to wireframe, the like pill alone stays solid; solid again before "Underneath," (creator, 2026-11-22)
-c2 = [c for c in c2 if c['id'] != 'phone-surface']
-if not any(c['id'] == 'phone-xray' for c in c2):
-    c2.insert(0, {'id': 'phone-xray', 'target': 'phone', 'verb': 'keys', 'channel': 'xray', 'keys': [[0, 0], [0.15, 1, 'eio'], [0.82, 1, 'linear'], [1, 0, 'eio']],
-                  'length': 4.0, 'by': 'hand', 'start': {'part': 'p0206', 'scene': S, 'word': 0, 'said': 'On', 'lead': 0.1, 'by': 'hand', 'at': 0},
-                  'about': 'On the surface: the phone in wireframe, only the like pill and its count solid; through the tick, solid again before "Underneath,".'})
+# "On the surface,": an iris closes on the like from the end of scene 1 (on "video."): the phone to wireframe part by part, the
+# like pill alone solid; held through the tick, open again before "Underneath," (creator, 2026-11-22)
+c2 = [c for c in c2 if c['id'] not in ('phone-surface', 'phone-xray')]
+c1 = [c for c in c1 if c['id'] != 'phone-xray']
+c1.append({'id': 'phone-xray', 'target': 'phone', 'verb': 'keys', 'channel': 'xray', 'keys': [[0, 0], [0.35, 1, 'linear'], [0.87, 1, 'linear'], [1, 0, 'linear']],
+           'length': 5.4, 'by': 'hand', 'start': {'part': 'p0101', 'scene': 'the-tap', 'word': 16, 'said': 'video.', 'lead': 0, 'by': 'hand', 'at': 0},
+           'about': 'On the surface: an iris closes on the like from "video.", the phone to wireframe part by part, only the like pill solid; held through the tick, open before "Underneath,".'})
 n = 0
 for c in c1 + c2:
     s = c['start']
