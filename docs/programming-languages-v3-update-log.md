@@ -583,3 +583,8 @@ heart of it all can't understand a single word of any of them." Backup before: `
   a clear canvas sheet just over the page): a fine glint round the glass edge and a soft sheen sweeping corner to corner
   across the title and like row, aimed at what the close shot shows. Clip `phone-surface` from "On" (7.56 s), 2.6 s, so the
   sheen crosses the shot for about 2 s under "On the surface, a counter ticks…" and is gone before the count ticks at 10.6 s.
+- **Then "more like shader drawing layer by layer from wireframes":** `surface` now rebuilds the screen. The page drops to
+  a dark blueprint, its outlines (a Sobel pass over the page as drawn) draw in top to bottom behind a coral scan line, then it
+  fills back by brightness, darkest first (backgrounds, the picture and pills, last text and icons), and fades into the page.
+  The clip starts in the pause after "…on a video." (6.37 s, on "video." with a lead of −0.35) and runs 3.9 s, ending at
+  10.27 s, before the tick (10.58 s). ppu 10, redrawn in 72 steps; the edge pass is cached per page state.

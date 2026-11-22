@@ -32,6 +32,7 @@ TARGET = {
     'phone-ripple-37': ('p0101', 12, 'tap', 0, 'the-tap/p0101/12', None),
     'phone-dot-1':     ('p0101', 12, 'tap', 0, 'the-tap/p0101/12', None),
     'phone-count-36':  ('p0206', 9, 'forty-two.', 0, M('p0206', 9), None),
+    'phone-surface':   ('p0101', 16, 'video.', -0.35, None, 3.9),   # the screen rebuilt from its wireframe, through the pause and "On the surface…"
     # the long sentence
     'phone-stand-38':   ('p0201', 0, 'Underneath,', 0, M('p0201', 0), None),
     'camera-orbit-39':  ('p0201', 0, 'Underneath,', 0, M('p0201', 0), None),
@@ -80,7 +81,7 @@ for c in c1:
 if not any(c['id'] == 'phone-surface' for c in c2):
     c2.insert(0, {'id': 'phone-surface', 'target': 'phone', 'verb': 'drive', 'channel': 'surface', 'from': 0, 'to': 1, 'ease': 'linear', 'length': 2.6, 'by': 'hand',
                   'start': {'part': 'p0206', 'scene': S, 'word': 0, 'said': 'On', 'lead': 0, 'by': 'hand', 'at': 0},
-                  'about': 'On the surface: a glint round the glass and a sheen across it, under "On the surface, a counter ticks".'})
+                  'about': 'On the surface: the screen drawn again from its wireframe, layer by layer, from the pause to just before the tick.'})
 n = 0
 for c in c1 + c2:
     s = c['start']
